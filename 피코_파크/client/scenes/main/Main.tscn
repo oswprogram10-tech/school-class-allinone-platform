@@ -1,0 +1,175 @@
+[gd_scene load_steps=9 format=3 uid="uid://b6m9v4k2q8x1p"]
+
+[ext_resource type="Script" path="res://scripts/stage/StageManager.gd" id="1_sm"]
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/Block.tscn" id="3_block"]
+[ext_resource type="PackedScene" path="res://scenes/gimmicks/Switch.tscn" id="4_switch"]
+[ext_resource type="PackedScene" path="res://scenes/gimmicks/Door.tscn" id="5_door"]
+[ext_resource type="PackedScene" path="res://scenes/slots/AnswerSocket.tscn" id="6_socket"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(1280, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cliff"]
+size = Vector2(120, 160)
+
+[node name="MainStage" type="Node2D"]
+script = ExtResource("1_sm")
+
+[node name="Environment" type="Node2D" parent="."]
+
+[node name="Background" type="ColorRect" parent="Environment"]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.12, 0.14, 0.18, 1)
+
+[node name="Ground" type="StaticBody2D" parent="Environment"]
+position = Vector2(640, 696)
+collision_layer = 1
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Ground"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="Visual" type="ColorRect" parent="Environment/Ground"]
+offset_left = -640.0
+offset_top = -24.0
+offset_right = 640.0
+offset_bottom = 24.0
+color = Color(0.2, 0.25, 0.3, 1)
+
+[node name="Cliff" type="StaticBody2D" parent="Environment"]
+position = Vector2(500, 592)
+collision_layer = 1
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Cliff"]
+shape = SubResource("RectangleShape2D_cliff")
+
+[node name="Visual" type="ColorRect" parent="Environment/Cliff"]
+offset_left = -60.0
+offset_top = -80.0
+offset_right = 60.0
+offset_bottom = 80.0
+color = Color(0.25, 0.3, 0.35, 1)
+
+[node name="CliffLabel" type="Label" parent="Environment/Cliff"]
+offset_left = -50.0
+offset_top = -60.0
+offset_right = 50.0
+offset_bottom = -30.0
+theme_override_font_sizes/font_size = 12
+text = "3단 절벽 (탑쌓기)"
+horizontal_alignment = 1
+
+[node name="Players" type="Node2D" parent="."]
+
+[node name="Player1" parent="Players" instance=ExtResource("2_player")]
+position = Vector2(120, 672)
+player_id = 1
+
+[node name="Player2" parent="Players" instance=ExtResource("2_player")]
+position = Vector2(180, 672)
+player_id = 2
+
+[node name="Blocks" type="Node2D" parent="."]
+
+[node name="Block_6" parent="Blocks" instance=ExtResource("3_block")]
+position = Vector2(280, 672)
+block_text = "6"
+
+[node name="Block_Plus" parent="Blocks" instance=ExtResource("3_block")]
+position = Vector2(500, 500)
+block_text = "+"
+
+[node name="Block_4" parent="Blocks" instance=ExtResource("3_block")]
+position = Vector2(740, 672)
+block_text = "4"
+required_pushers = 2
+
+[node name="Block_Equals" parent="Blocks" instance=ExtResource("3_block")]
+position = Vector2(880, 672)
+block_text = "="
+
+[node name="Block_10" parent="Blocks" instance=ExtResource("3_block")]
+position = Vector2(960, 672)
+block_text = "10"
+
+[node name="Gimmicks" type="Node2D" parent="."]
+
+[node name="Switch" parent="Gimmicks" node_paths=PackedStringArray("linked_door") instance=ExtResource("4_switch")]
+position = Vector2(360, 672)
+linked_door = NodePath("../ChamberDoor")
+
+[node name="ChamberDoor" parent="Gimmicks" instance=ExtResource("5_door")]
+position = Vector2(680, 672)
+
+[node name="ExitDoor" parent="Gimmicks" instance=ExtResource("5_door")]
+position = Vector2(1220, 672)
+
+[node name="Sockets" type="Node2D" parent="."]
+position = Vector2(980, 560)
+
+[node name="Socket0" parent="Sockets" instance=ExtResource("6_socket")]
+position = Vector2(0, 0)
+socket_index = 0
+
+[node name="Socket1" parent="Sockets" instance=ExtResource("6_socket")]
+position = Vector2(56, 0)
+socket_index = 1
+
+[node name="Socket2" parent="Sockets" instance=ExtResource("6_socket")]
+position = Vector2(112, 0)
+socket_index = 2
+
+[node name="Socket3" parent="Sockets" instance=ExtResource("6_socket")]
+position = Vector2(168, 0)
+socket_index = 3
+
+[node name="Socket4" parent="Sockets" instance=ExtResource("6_socket")]
+position = Vector2(224, 0)
+socket_index = 4
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="HeaderPanel" type="Panel" parent="UI"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 1260.0
+offset_bottom = 80.0
+
+[node name="Title" type="Label" parent="UI/HeaderPanel"]
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 400.0
+offset_bottom = 40.0
+theme_override_font_sizes/font_size = 20
+text = "에듀 파크: Stage 2 [고저차 연산과 협동 밀기]"
+
+[node name="ControlsInfo" type="Label" parent="UI/HeaderPanel"]
+offset_left = 20.0
+offset_top = 36.0
+offset_right = 500.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_font_sizes/font_size = 13
+text = "P1: 방향키(←, →, ↑) | P2: WASD (A, D, W) | 동료 머리 위로 점프하여 탑 쌓기!"
+
+[node name="StatusLabel" type="Label" parent="UI"]
+offset_left = 500.0
+offset_top = 30.0
+offset_right = 1000.0
+offset_bottom = 70.0
+theme_override_font_sizes/font_size = 18
+text = "수식 완성도: [ ? ] [ ? ] [ ? ] [ ? ] [ ? ]"
+horizontal_alignment = 1
+
+[node name="TimerLabel" type="Label" parent="UI"]
+offset_left = 1100.0
+offset_top = 26.0
+offset_right = 1240.0
+offset_bottom = 66.0
+theme_override_colors/font_color = Color(0.9, 0.8, 0.2, 1)
+theme_override_font_sizes/font_size = 24
+text = "00:00.00"
+horizontal_alignment = 2

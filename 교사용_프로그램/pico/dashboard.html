@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>에듀 파크 (Edu-Park) - 교사용 실시간 관제 대시보드</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card-bg: #161b22;
+      --border: #30363d;
+      --accent: #2ea043;
+      --primary: #238636;
+      --text: #f0f6fc;
+      --muted: #8b949e;
+      --warning: #d29922;
+      --danger: #f85149;
+      --blue: #58a6ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Pretendard", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    header {
+      background: #161b22;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .header-title { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: bold; }
+    .status-badge {
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 12px;
+      background: rgba(46, 160, 67, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(46, 160, 67, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+
+    .control-bar {
+      background: #11141b;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+    .course-selector { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+    select, input[type="text"] {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    button {
+      background: #21262d;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    button:hover { background: #30363d; }
+    .btn-green { background: var(--primary); border-color: rgba(240,246,252,0.1); color: #fff; }
+    .btn-green:hover { background: #2ea043; }
+    .btn-blue { background: #1f6feb; border-color: rgba(240,246,252,0.1); color: #fff; }
+
+    main {
+      flex: 1;
+      display: flex;
+      gap: 20px;
+      padding: 20px 24px;
+      overflow: hidden;
+    }
+
+    /* 모둠 카드 그리드 */
+    .groups-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-gap: 16px;
+      overflow-y: auto;
+      align-content: start;
+    }
+    .group-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+    .group-card.in-progress { border-color: var(--blue); }
+    .group-card.cleared { border-color: var(--accent); }
+    .group-card.stuck { border-color: var(--warning); }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .group-title { font-size: 16px; font-weight: bold; display: flex; align-items: center; gap: 8px; }
+    .member-count { font-size: 12px; color: var(--muted); }
+
+    .stage-badge {
+      background: #0d1117;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .stage-name { font-size: 13px; font-weight: 600; color: var(--blue); }
+    .stage-timer { font-size: 16px; font-weight: bold; color: var(--warning); font-family: monospace; }
+
+    .members-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 11px; padding: 2px 8px; border-radius: 12px; background: #21262d; color: var(--muted); }
+
+    .clear-history {
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .history-item { display: flex; justify-content: space-between; }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: auto;
+    }
+    .btn-sm { padding: 4px 8px; font-size: 11px; flex: 1; justify-content: center; }
+
+    /* 우측 실시간 피드 */
+    .sidebar {
+      width: 320px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .sidebar-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .feed-container {
+      flex: 1;
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: monospace;
+      font-size: 12px;
+    }
+    .feed-item {
+      background: #0d1117;
+      padding: 8px 10px;
+      border-radius: 4px;
+      border-left: 3px solid var(--blue);
+      line-height: 1.4;
+    }
+    .feed-item.clear { border-left-color: var(--accent); }
+    .feed-time { color: var(--muted); font-size: 10px; }
+  </style>
+</head>
+<body>
+
+  <!-- 헤더 바 -->
+  <header>
+    <div class="header-title">
+      <span>🎮 에듀 파크 (Edu-Park) 관제센터</span>
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        <span id="serverInfoText">ONLINE (연결 중...)</span>
+      </div>
+    </div>
+    <div style="display: flex; gap: 8px;">
+      <button class="btn-blue" onclick="window.open('/studio', '_blank')">🎨 맵 커스텀 스튜디오</button>
+      <button onclick="downloadCsv()">📥 결과 CSV 다운로드</button>
+    </div>
+  </header>
+
+  <!-- 컨트롤 바 -->
+  <div class="control-bar">
+    <div class="course-selector">
+      <span>수업 과목:</span>
+      <select id="courseSubject" onchange="updateCourseConfig()">
+        <option value="MATH">수학 (Math) - 4학년 1학기 괄호와 혼합계산</option>
+        <option value="KOREAN">국어 (Korean) - 문장 성분과 어순 정렬</option>
+        <option value="SCIENCE">과학 (Science) - 생태계 먹이사슬과 상태변화</option>
+        <option value="SOCIAL">사회 (Social) - 역사 연대기 배열</option>
+        <option value="ENGLISH">영어 (English) - 5형식 문장 구성</option>
+        <option value="CUSTOM">커스텀 맵 (스튜디오 제작 맵)</option>
+      </select>
+    </div>
+
+    <div style="display: flex; gap: 8px;">
+      <button class="btn-green" onclick="startAllStages()">▶ 전체 일괄 시작</button>
+      <button onclick="pauseAllStages()">⏸ 일괄 정지</button>
+    </div>
+  </div>
+
+  <!-- 메인 관제 화면 -->
+  <main>
+    <div class="groups-grid" id="groupsContainer">
+      <!-- 1~6모둠 카드 동적 렌더링 -->
+    </div>
+
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <span>실시간 활동 로그</span>
+        <span style="font-size: 11px; color: var(--muted);">LIVE</span>
+      </div>
+      <div class="feed-container" id="feedContainer">
+        <div class="feed-item">
+          <div class="feed-time">15:00:00</div>
+          <div>서버가 초기화되었습니다. 학생들의 접속을 대기 중입니다.</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let ws = null;
+    let sessionData = null;
+
+    function connectWs() {
+      const loc = window.location;
+      const targetPort = (loc.port && loc.port !== '8000') ? loc.port : '5000';
+      const wsUrl = `ws://${loc.hostname || '127.0.0.1'}:${targetPort}`;
+      ws = new WebSocket(wsUrl);
+
+      ws.onopen = () => {
+        ws.send(JSON.stringify({ event: 'REGISTER_TEACHER_DASHBOARD' }));
+      };
+
+      ws.onmessage = (event) => {
+        try {
+          const msg = JSON.parse(event.data);
+          handleServerMessage(msg);
+        } catch (e) {
+          console.error(e);
+        }
+      };
+
+      ws.onclose = () => {
+        document.getElementById('serverInfoText').innerText = 'OFFLINE (재연결 시도 중...)';
+        setTimeout(connectWs, 2000);
+      };
+    }
+
+    function handleServerMessage(msg) {
+      if (msg.event === 'INIT_DASHBOARD_STATE') {
+        sessionData = msg.sessionState;
+        document.getElementById('serverInfoText').innerText = `ONLINE (${msg.localIp}:${msg.port})`;
+        renderGroups();
+      } else if (msg.event === 'DASHBOARD_UPDATE_GROUPS') {
+        sessionData.groups = msg.groups;
+        renderGroups();
+      } else if (msg.event === 'LOG_STAGE_CLEARED') {
+        addFeedLog(`🎉 [${msg.groupId}모둠] Stage ${msg.stageId} 클리어! (소요 시간: ${msg.clearTimeStr})`, true);
+        sessionData.groups = msg.groups;
+        renderGroups();
+      }
+    }
+
+    function renderGroups() {
+      const container = document.getElementById('groupsContainer');
+      container.innerHTML = '';
+      if (!sessionData || !sessionData.groups) return;
+
+      for (const gid of Object.keys(sessionData.groups)) {
+        const g = sessionData.groups[gid];
+        const card = document.createElement('div');
+        card.className = `group-card ${g.status.toLowerCase()}`;
+
+        const membersHtml = g.members.length > 0 
+          ? g.members.map(m => `<span class="tag">${m.name}</span>`).join('')
+          : '<span class="tag" style="color: #64748b;">접속자 없음</span>';
+
+        let historyHtml = '';
+        if (g.clearedStages && g.clearedStages.length > 0) {
+          historyHtml = g.clearedStages.map(s => 
+            `<div class="history-item"><span>Stage ${s.stageId}</span><span style="color: var(--accent); font-weight: bold;">${s.clearTimeStr}</span></div>`
+          ).join('');
+        } else {
+          historyHtml = '<div style="color: #64748b;">클리어 기록 없음</div>';
+        }
+
+        card.innerHTML = `
+          <div class="card-header">
+            <div class="group-title">
+              <span>${g.groupId}모둠</span>
+              <span class="member-count">(${g.members.length}명)</span>
+            </div>
+            <span class="tag" style="background: ${g.isStarted ? 'rgba(46, 160, 67, 0.2)' : '#21262d'}; color: ${g.isStarted ? 'var(--accent)' : 'var(--muted)'};">
+              ${g.isStarted ? '진행 중' : '대기'}
+            </span>
+          </div>
+
+          <div class="stage-badge">
+            <span class="stage-name">Stage ${g.currentStage}</span>
+            <span class="stage-timer" id="timer_${g.groupId}">00:00</span>
+          </div>
+
+          <div class="members-tags">${membersHtml}</div>
+
+          <div class="clear-history">
+            <div style="font-size: 11px; margin-bottom: 2px;">누적 클리어 기록:</div>
+            ${historyHtml}
+          </div>
+
+          <div class="card-actions">
+            <button class="btn-sm" onclick="sendHint(${g.groupId})">💡 힌트</button>
+            <button class="btn-sm" onclick="forcePass(${g.groupId})">🚪 문 열기</button>
+            <button class="btn-sm btn-green" onclick="startSingleGroup(${g.groupId})">▶ 시작</button>
+          </div>
+        `;
+        container.appendChild(card);
+      }
+    }
+
+    function addFeedLog(text, isClear = false) {
+      const feed = document.getElementById('feedContainer');
+      const now = new Date().toTimeString().split(' ')[0];
+      const div = document.createElement('div');
+      div.className = `feed-item ${isClear ? 'clear' : ''}`;
+      div.innerHTML = `<div class="feed-time">${now}</div><div>${text}</div>`;
+      feed.insertBefore(div, feed.firstChild);
+    }
+
+    function startAllStages() {
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ event: 'START_STAGE_COMMAND', groupId: 0 }));
+        addFeedLog('전체 모둠의 스테이지를 일괄 시작했습니다.');
+      }
+    }
+
+    function startSingleGroup(gid) {
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ event: 'START_STAGE_COMMAND', groupId: gid }));
+        addFeedLog(`[${gid}모둠] 스테이지를 시작했습니다.`);
+      }
+    }
+
+    function sendHint(gid) {
+      const msg = prompt(`[${gid}모둠]에게 전송할 힌트를 입력하세요:`, '인간 사다리를 3단으로 쌓아 높은 곳의 연산 기호를 회수하세요!');
+      if (msg && ws) {
+        ws.send(JSON.stringify({
+          event: 'TEACHER_INTERVENE',
+          groupId: gid,
+          action: 'SEND_HINT',
+          message: msg
+        }));
+        addFeedLog(`[${gid}모둠]에게 힌트 메시지를 전송했습니다.`);
+      }
+    }
+
+    function forcePass(gid) {
+      if (confirm(`[${gid}모둠]의 잠긴 문을 원격으로 강제 개방하시겠습니까?`)) {
+        if (ws) {
+          ws.send(JSON.stringify({
+            event: 'TEACHER_INTERVENE',
+            groupId: gid,
+            action: 'FORCE_OPEN_DOOR',
+            message: '선생님이 문을 원격으로 열어주었습니다!'
+          }));
+          addFeedLog(`[${gid}모둠]의 문을 원격으로 강제 개방했습니다.`);
+        }
+      }
+    }
+
+    function downloadCsv() {
+      const apiBase = (window.location.port === '5000') ? '' : `http://${window.location.hostname || 'localhost'}:5000`;
+      window.location.href = `${apiBase}/api/report/csv`;
+    }
+
+    function updateCourseConfig() {
+      const subject = document.getElementById('courseSubject').value;
+      if (ws) {
+        ws.send(JSON.stringify({
+          event: 'CONFIG_SUBJECT_ROOM',
+          subject: subject,
+          unitTitle: document.getElementById('courseSubject').selectedOptions[0].text
+        }));
+      }
+    }
+
+    connectWs();
+  </script>
+</body>
+</html>

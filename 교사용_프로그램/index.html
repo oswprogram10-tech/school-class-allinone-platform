@@ -1,0 +1,2621 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>교사용 실시간 학급 운영 대시보드 — Steep Editorial</title>
+  
+  <!-- Typography Fallbacks: Web Fonts for Signifier (Source Serif 4 / Newsreader) & Sohne (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;430;450;480;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Safe-Area Inset Tokens (iOS Notch & Android Gestures) */
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+      --sal: env(safe-area-inset-left, 0px);
+      --sar: env(safe-area-inset-right, 0px);
+
+      /* Steep Design Tokens — Colors */
+      --color-ink-black: #17191c;
+      --color-paper-white: #ffffff;
+      --color-mist-gray: #f2f2f3;
+      --color-fog-white: #fafafb;
+      --color-slate-gray: #777b86;
+      --color-ash-gray: #979799;
+      --color-smoke-gray: #a3a6af;
+      --color-blush-peach: #fbe1d1;
+      --color-sienna-brown: #5d2a1a;
+      --border-hairline: rgba(23, 25, 28, 0.08);
+
+      /* Typography Families */
+      --font-signifier: 'Signifier', 'Source Serif 4', 'Newsreader', Georgia, ui-serif, serif;
+      --font-sohne: 'Söhne', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+      /* Shapes & Radii */
+      --radius-cards: 24px;
+      --radius-elevatedcards: 20px;
+      --radius-inputs: 16px;
+      --radius-buttons: 9999px;
+
+      /* Shadows */
+      --shadow-subtle: oklab(0 0 0 / 0.05) 0px 0px 0px 1px, rgba(0, 0, 0, 0.06) 0px 4px 20px 0px;
+      --shadow-floating: 0 0 0 1px rgba(4, 23, 43, 0.05), 0 20px 25px -5px rgba(0, 0, 0, 0.07), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--color-paper-white);
+      color: var(--color-ink-black);
+      font-family: var(--font-sohne);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* -------------------------------------------------------------
+       Top Navigation (Whisper-quiet Editorial Top Bar)
+    ------------------------------------------------------------- */
+    header {
+      height: 68px;
+      background: var(--color-paper-white);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      z-index: 10;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .brand-title {
+      font-family: var(--font-signifier);
+      font-weight: 400;
+      font-size: 24px;
+      letter-spacing: -0.4px;
+      color: var(--color-ink-black);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title em {
+      font-style: italic;
+      color: var(--color-slate-gray);
+    }
+
+    .pill-badge {
+      font-family: var(--font-sohne);
+      font-size: 13px;
+      font-weight: 480;
+      padding: 4px 12px;
+      border-radius: var(--radius-buttons);
+      background: var(--color-ink-black);
+      color: var(--color-paper-white);
+      letter-spacing: -0.1px;
+    }
+
+    .subject-select {
+      font-family: var(--font-sohne);
+      font-size: 14px;
+      font-weight: 450;
+      color: var(--color-ink-black);
+      background: var(--color-fog-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-inputs);
+      padding: 8px 16px;
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .subject-select:focus,
+    .subject-select:hover {
+      background: var(--color-paper-white);
+      border-color: rgba(23, 25, 28, 0.2);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .sync-status {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--color-slate-gray);
+      font-weight: 430;
+    }
+
+    /* Live Interaction Breathing Pulse */
+    @keyframes quietBreathing {
+      0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.9);
+      }
+      50% {
+        opacity: 0.95;
+        transform: scale(1.15);
+      }
+    }
+
+    .sync-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--color-ink-black);
+      border-radius: 50%;
+      animation: quietBreathing 2.8s ease-in-out infinite;
+    }
+
+    /* Accent Peach Urgent Indicator (Steep Color Ratio) */
+    .urgent-pill {
+      background: var(--color-blush-peach);
+      color: var(--color-sienna-brown);
+      padding: 6px 14px;
+      border-radius: var(--radius-buttons);
+      font-size: 13px;
+      font-weight: 480;
+      letter-spacing: -0.15px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .urgent-pill strong {
+      font-weight: 600;
+    }
+
+    /* Pill Buttons (Filled & Ghost) */
+    .btn-pill {
+      font-family: var(--font-sohne);
+      font-size: 14px;
+      font-weight: 450;
+      padding: 0 18px;
+      height: 38px;
+      border-radius: var(--radius-buttons);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                  background-color 0.2s ease,
+                  border-color 0.2s ease,
+                  box-shadow 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-pill:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-pill:active {
+      transform: translateY(0);
+    }
+
+    .btn-pill-ghost {
+      background: transparent;
+      border: 1px solid var(--color-ink-black);
+      color: var(--color-ink-black);
+    }
+
+    .btn-pill-ghost:hover {
+      background: var(--color-mist-gray);
+    }
+
+    .btn-pill-filled {
+      background: var(--color-ink-black);
+      border: 1px solid var(--color-ink-black);
+      color: var(--color-paper-white);
+    }
+
+    .btn-pill-filled:hover {
+      opacity: 0.92;
+      box-shadow: 0 4px 12px rgba(23, 25, 28, 0.12);
+    }
+
+    /* -------------------------------------------------------------
+       Split-View Layout (Editorial Spacious Spread)
+    ------------------------------------------------------------- */
+    .split-layout {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+      background: var(--color-fog-white);
+    }
+
+    /* Left Pane: Student Feed */
+    .left-pane {
+      width: 38%;
+      min-width: 360px;
+      max-width: 460px;
+      background: var(--color-fog-white);
+      border-right: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      padding: 24px 20px 24px 28px;
+      gap: 16px;
+    }
+
+    /* Pill Tab Filters */
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      padding: 4px;
+      background: var(--color-mist-gray);
+      border-radius: var(--radius-buttons);
+    }
+
+    .filter-pill {
+      flex: 1;
+      padding: 6px 12px;
+      border-radius: var(--radius-buttons);
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-family: var(--font-sohne);
+      font-size: 13px;
+      font-weight: 450;
+      color: var(--color-slate-gray);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      text-align: center;
+    }
+
+    .filter-pill.active {
+      background: var(--color-paper-white);
+      color: var(--color-ink-black);
+      font-weight: 480;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Student List */
+    .student-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-right: 4px;
+    }
+
+    /* Quiet Fade-in Animation for Cards */
+    @keyframes cardAppear {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Floating Product Artifact: Student Card */
+    .student-card {
+      background: var(--color-paper-white);
+      border-radius: var(--radius-elevatedcards);
+      border: 1px solid var(--border-hairline);
+      padding: 18px 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      animation: cardAppear 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .student-card:hover {
+      border-color: rgba(23, 25, 28, 0.16);
+      transform: translateY(-1.5px);
+      box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.05);
+    }
+
+    .student-card.active {
+      border-color: var(--color-ink-black);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    /* Urgent Student Card: Soft Sienna/Peach Accent Indicator */
+    .student-card.urgent {
+      border-left: 5px solid var(--color-sienna-brown);
+      background: linear-gradient(90deg, rgba(251, 225, 209, 0.15) 0%, #ffffff 40%);
+    }
+
+    /* Arrival Peach Wash for live submissions */
+    @keyframes arrivalPeachWash {
+      0% {
+        background-color: var(--color-blush-peach);
+        transform: scale(1.01);
+      }
+      100% {
+        background-color: var(--color-paper-white);
+        transform: scale(1);
+      }
+    }
+
+    .arrival-wash {
+      animation: arrivalPeachWash 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .student-name-group {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .student-name {
+      font-family: var(--font-sohne);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--color-ink-black);
+      letter-spacing: -0.15px;
+    }
+
+    /* Typographic Tag (Söhne 14px #979799) */
+    .role-tag {
+      font-family: var(--font-sohne);
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--color-ash-gray);
+    }
+
+    .status-tag-urgent {
+      font-size: 12px;
+      font-weight: 480;
+      color: var(--color-sienna-brown);
+      background: var(--color-blush-peach);
+      padding: 2px 8px;
+      border-radius: var(--radius-buttons);
+      transition: opacity 0.2s ease;
+    }
+
+    .status-tag-resolved {
+      font-size: 12px;
+      font-weight: 450;
+      color: var(--color-slate-gray);
+      background: var(--color-mist-gray);
+      padding: 2px 8px;
+      border-radius: var(--radius-buttons);
+    }
+
+    .submission-preview {
+      font-family: var(--font-sohne);
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--color-slate-gray);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--color-ash-gray);
+      padding-top: 4px;
+    }
+
+    /* -------------------------------------------------------------
+       Right Pane: Detailed Diagnosis & Floating Artifacts
+    ------------------------------------------------------------- */
+    .right-pane {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px 36px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Whisper-quiet Detail Fade Transition */
+    @keyframes detailFadeIn {
+      from {
+        opacity: 0.35;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .detail-fade {
+      animation: detailFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Section Header / Student Metadata */
+    .student-header-card {
+      background: var(--color-paper-white);
+      border-radius: var(--radius-cards);
+      border: 1px solid var(--border-hairline);
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-subtle);
+      transition: all 0.25s ease;
+    }
+
+    .student-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .student-title-serif {
+      font-family: var(--font-signifier);
+      font-size: 32px;
+      font-weight: 400;
+      color: var(--color-ink-black);
+      letter-spacing: -0.66px;
+      line-height: 1.25;
+    }
+
+    .student-title-serif em {
+      font-style: italic;
+      color: var(--color-slate-gray);
+    }
+
+    .submission-box {
+      background: var(--color-mist-gray);
+      border-radius: var(--radius-inputs);
+      padding: 16px 20px;
+      font-family: var(--font-sohne);
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--color-ink-black);
+      border: none;
+    }
+
+    /* Floating Artifact: Radar Chart Card */
+    .radar-artifact-card {
+      background: var(--color-paper-white);
+      border-radius: var(--radius-cards);
+      border: 1px solid var(--border-hairline);
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: var(--shadow-floating);
+      transition: all 0.25s ease;
+    }
+
+    .radar-card-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+
+    .radar-card-title {
+      font-family: var(--font-signifier);
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: -0.3px;
+      color: var(--color-ink-black);
+    }
+
+    .radar-card-subject {
+      font-family: var(--font-sohne);
+      font-size: 13px;
+      color: var(--color-slate-gray);
+      font-weight: 430;
+    }
+
+    #radarCanvas {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      aspect-ratio: 360 / 260;
+      display: block;
+    }
+
+    /* Steep Accent Peach Card: Misconception Diagnosis (One per spread) */
+    .accent-peach-card {
+      background: var(--color-blush-peach);
+      color: var(--color-sienna-brown);
+      border-radius: var(--radius-cards);
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border: none;
+      transition: all 0.25s ease;
+    }
+
+    .peach-card-label {
+      font-family: var(--font-sohne);
+      font-size: 13px;
+      font-weight: 480;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--color-sienna-brown);
+      opacity: 0.85;
+    }
+
+    .peach-card-text {
+      font-family: var(--font-sohne);
+      font-size: 16px;
+      line-height: 1.55;
+      font-weight: 430;
+      color: var(--color-sienna-brown);
+    }
+
+    /* Neutral Card: Guided Inquiry Prompt (Mist Gray) */
+    .neutral-card {
+      background: var(--color-mist-gray);
+      border-radius: var(--radius-cards);
+      padding: 26px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border: none;
+      transition: all 0.25s ease;
+    }
+
+    .neutral-card-label {
+      font-family: var(--font-sohne);
+      font-size: 13px;
+      font-weight: 480;
+      color: var(--color-slate-gray);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .neutral-card-text {
+      font-family: var(--font-sohne);
+      font-size: 15px;
+      line-height: 1.55;
+      font-weight: 430;
+      color: var(--color-ink-black);
+    }
+
+    /* Full-width Signature Action Pill */
+    .btn-resolve-pill {
+      background: var(--color-ink-black);
+      color: var(--color-paper-white);
+      border: 1px solid var(--color-ink-black);
+      border-radius: var(--radius-buttons);
+      height: 52px;
+      font-family: var(--font-sohne);
+      font-size: 16px;
+      font-weight: 480;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(23, 25, 28, 0.12);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.2s ease,
+                  opacity 0.2s ease;
+      margin-top: 4px;
+    }
+
+    .btn-resolve-pill:hover {
+      opacity: 0.92;
+      transform: translateY(-1.5px);
+      box-shadow: 0 8px 20px rgba(23, 25, 28, 0.18);
+    }
+
+    .btn-resolve-pill:active {
+      transform: translateY(0);
+    }
+
+    .btn-resolve-pill:disabled {
+      background: var(--color-mist-gray);
+      border-color: var(--color-mist-gray);
+      color: var(--color-ash-gray);
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    /* Classroom Connect Modal (Steep Paper Editorial Style) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(23, 25, 28, 0.5);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .modal-card {
+      background: var(--color-paper-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-cards);
+      width: 100%;
+      max-width: 600px;
+      padding: 32px 36px;
+      box-shadow: 0 20px 48px rgba(23, 25, 28, 0.16);
+      animation: modalSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes modalSlideUp {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    .modal-title {
+      font-family: var(--font-signifier);
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--color-ink-black);
+      letter-spacing: -0.015em;
+    }
+
+    .modal-sub {
+      font-family: var(--font-sohne);
+      font-size: 13.5px;
+      color: var(--color-slate-gray);
+      margin-top: 4px;
+    }
+
+    .modal-close-btn {
+      background: none;
+      border: 1px solid var(--border-hairline);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-slate-gray);
+      transition: all 0.2s ease;
+    }
+    .modal-close-btn:hover {
+      background: var(--color-mist-gray);
+      color: var(--color-ink-black);
+    }
+
+    .modal-body-split {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .qr-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .qr-frame {
+      background: #ffffff;
+      padding: 12px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(23, 25, 28, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 174px;
+      min-height: 174px;
+    }
+
+    .qr-caption {
+      font-size: 12px;
+      color: var(--color-slate-gray);
+      margin-top: 10px;
+      font-weight: 450;
+    }
+
+    .info-column {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .code-display-card {
+      background: var(--color-mist-gray);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 16px 20px;
+      text-align: center;
+    }
+
+    .code-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-sienna);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .code-value {
+      font-family: var(--font-signifier);
+      font-size: 36px;
+      font-weight: 600;
+      letter-spacing: 6px;
+      color: var(--color-ink-black);
+      margin: 4px 0;
+    }
+
+    .code-hint {
+      font-size: 11.5px;
+      color: var(--color-slate-gray);
+    }
+
+    .url-display-card {
+      background: var(--color-paper-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .url-label {
+      font-size: 11px;
+      color: var(--color-slate-gray);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .url-value-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .url-value-row input {
+      flex: 1;
+      font-family: var(--font-sohne);
+      font-size: 12px;
+      background: var(--color-mist-gray);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 6px 10px;
+      color: var(--color-ink-black);
+      outline: none;
+    }
+
+    .btn-copy-url {
+      font-size: 12px;
+      background: var(--color-ink-black);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0 12px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+    .btn-copy-url:hover { opacity: 0.85; }
+
+    .room-code-tag {
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--color-sienna);
+      color: #ffffff;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      margin-left: 4px;
+    }
+
+    .btn-qr-trigger {
+      background: var(--color-mist-gray);
+      border: 1px solid var(--border-hairline);
+    }
+    .btn-qr-trigger:hover {
+      background: #e7e7e9;
+    }
+
+    /* Game Hub Modal Styles */
+    .game-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+      margin-left: 3px;
+      box-shadow: 0 0 6px rgba(16, 185, 129, 0.6);
+      animation: quietBreathing 2s infinite ease-in-out;
+    }
+    .game-hub-card {
+      max-width: 680px !important;
+    }
+    .game-hub-toolbar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: var(--color-mist-gray);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+    }
+    .game-select-box {
+      flex: 1;
+      font-family: var(--font-sohne);
+      font-size: 13.5px;
+      background: var(--color-paper-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: var(--color-ink-black);
+      outline: none;
+    }
+    .btn-game-action {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+    .btn-game-start {
+      background: #10b981;
+      color: #ffffff;
+    }
+    .btn-game-start:hover { background: #059669; }
+    .btn-game-stop {
+      background: #ef4444;
+      color: #ffffff;
+    }
+    .btn-game-stop:hover { background: #dc2626; }
+    .btn-game-reset {
+      background: var(--color-paper-white);
+      border: 1px solid var(--border-hairline);
+      color: var(--color-ink-black);
+    }
+    .btn-game-reset:hover { background: #e5e5e7; }
+
+    .podium-container {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      gap: 10px;
+      align-items: flex-end;
+      margin-bottom: 20px;
+      padding: 10px 0;
+    }
+    .podium-slot {
+      background: var(--color-mist-gray);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 16px 10px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    .podium-slot.first {
+      background: rgba(251, 225, 209, 0.5);
+      border-color: rgba(93, 42, 26, 0.3);
+      transform: translateY(-8px);
+      box-shadow: 0 8px 24px rgba(93, 42, 26, 0.08);
+    }
+    .podium-medal {
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+    .podium-name {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--color-ink-black);
+    }
+    .podium-score {
+      font-family: var(--font-signifier);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--color-sienna);
+      margin-top: 4px;
+    }
+
+    .leaderboard-table-wrap {
+      max-height: 200px;
+      overflow-y: auto;
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+    }
+    .leaderboard-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .leaderboard-table th {
+      background: var(--color-mist-gray);
+      padding: 8px 12px;
+      text-align: left;
+      font-weight: 500;
+      color: var(--color-slate-gray);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .leaderboard-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-hairline);
+      color: var(--color-ink-black);
+    }
+    .leaderboard-table tr:last-child td { border-bottom: none; }
+
+    /* -------------------------------------------------------------
+       Responsive Layout & Mobile/Tablet Tab Switching (< 1024px)
+    ------------------------------------------------------------- */
+    .mobile-back-feed-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--color-mist-gray);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-buttons);
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-ink-black);
+      cursor: pointer;
+      width: fit-content;
+      margin-bottom: 8px;
+    }
+
+    .teacher-mobile-bottom-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: calc(56px + var(--sab));
+      padding-bottom: var(--sab);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-hairline);
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.05);
+      z-index: 1000;
+      align-items: center;
+      justify-content: space-around;
+    }
+
+    .t-nav-btn {
+      flex: 1;
+      height: 100%;
+      background: transparent;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--color-slate-gray);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.15s;
+    }
+
+    .t-nav-btn.active {
+      color: var(--color-ink-black);
+      font-weight: 600;
+    }
+
+    .t-nav-badge {
+      position: absolute;
+      top: 6px;
+      right: 28%;
+      background: var(--color-ink-black);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 9999px;
+    }
+
+    .t-nav-badge.urgent {
+      background: var(--color-sienna-brown);
+      color: #fff;
+    }
+
+    @media (max-width: 1023px) {
+      body {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow-y: auto;
+        padding-bottom: calc(64px + var(--sab));
+      }
+      header {
+        height: auto;
+        padding: max(10px, var(--sat)) max(16px, var(--sar)) 10px max(16px, var(--sal));
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .header-left {
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .brand-title {
+        font-size: 20px;
+      }
+      .brand-title em {
+        display: none;
+      }
+      .header-right {
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .btn-pill {
+        height: 34px;
+        padding: 0 12px;
+        font-size: 12.5px;
+      }
+      .split-layout {
+        flex-direction: column;
+        overflow: visible;
+      }
+      .teacher-mobile-bottom-bar {
+        display: flex;
+      }
+      .mobile-back-feed-btn {
+        display: inline-flex;
+      }
+
+      /* View switching classes for tablet & mobile */
+      body.t-view-feed .left-pane {
+        display: flex !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        border-right: none !important;
+        padding: 16px 16px 24px;
+      }
+      body.t-view-feed .right-pane {
+        display: none !important;
+      }
+
+      body.t-view-detail .left-pane {
+        display: none !important;
+      }
+      body.t-view-detail .right-pane {
+        display: flex !important;
+        width: 100% !important;
+        padding: 16px 16px 28px;
+        gap: 16px;
+      }
+
+      .student-header-card, .radar-artifact-card, .accent-peach-card, .neutral-card {
+        padding: clamp(16px, 3.5vw, 24px);
+        border-radius: 18px;
+      }
+      .student-title-serif {
+        font-size: 22px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-left, .header-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .btn-pill span:not(.room-code-tag) {
+        font-size: 11.5px;
+      }
+      .modal-card {
+        width: 95vw !important;
+        max-height: 90dvh !important;
+        padding: clamp(16px, 4vw, 24px) !important;
+      }
+    }
+  </style>
+  <script src="qrcode.min.js"></script>
+</head>
+<body>
+
+<!-- Top Navigation (Editorial Bar) -->
+<header>
+  <div class="header-left">
+    <div class="brand-title">
+      Classroom Analytics <em>& Guidance</em>
+      <span class="pill-badge">Teacher</span>
+    </div>
+
+    <select id="teacherSubjectSelect" class="subject-select" onchange="broadcastSubjectChange()">
+      <option value="math" selected>수학 — 분수의 곱셈 원리</option>
+      <option value="korean">국어 — 인물의 행동과 타당한 근거</option>
+      <option value="science">과학 — 볼록 렌즈의 빛 굴절과 초점</option>
+      <option value="social">사회 — 지역 환경 문제와 실천적 대안</option>
+      <option value="english">영어 — 좋아하는 계절과 이유 표현</option>
+      <option value="arts">예체능 — 정크아트 창작 의도와 자기 성찰</option>
+    </select>
+  </div>
+
+  <div class="header-right">
+    <button class="btn-pill btn-qr-trigger" onclick="openClassConnectModal()" title="학생 태블릿 접속 안내 (QR코드 및 6자리 참여 코드)">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm13-2h3v2h-3v-2zm-3 2h2v3h-2v-3zm3 3h3v3h-3v-3zm-5 1h2v2h-2v-2zm2 2h3v1h-3v-1zm1-5h2v2h-2v-2z"/>
+      </svg>
+      <span>학급 접속 (QR / 코드)</span>
+      <span class="room-code-tag" id="navRoomCode">591-382</span>
+    </button>
+
+    <button class="btn-pill btn-pill-ghost" onclick="openGameHubModal()" title="학습 게임 서버 관제실 및 실시간 순위표">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+      </svg>
+      <span>학습 게임 관제실</span>
+      <span class="game-status-dot" id="headerGameDot"></span>
+    </button>
+
+    <button class="btn-pill btn-pill-ghost" onclick="openAlley8Modal()" style="border-color: rgba(225, 29, 72, 0.4); background: rgba(225, 29, 72, 0.06);" title="8번 골목 3D 루프 퍼즐 교사 호스트 관제실">
+      <span style="font-size:14px;">🏮</span>
+      <span>8번 골목 관제실</span>
+      <span class="game-status-dot" id="headerAlley8Dot" style="background:#ef4444;"></span>
+    </button>
+
+    <button class="btn-pill btn-pill-ghost" onclick="openDonutModal()" style="border-color: rgba(99, 102, 241, 0.4); background: rgba(99, 102, 241, 0.06);" title="스마트 도넛 카운티 2.5D 물리 퀴즈 배틀 관제실">
+      <span style="font-size:14px;">🍩</span>
+      <span>도넛 카운티 관제실</span>
+      <span class="game-status-dot" id="headerDonutDot" style="background:#ef4444;"></span>
+    </button>
+
+    <button class="btn-pill btn-pill-ghost" onclick="openPicoModal()" style="border-color: rgba(42, 157, 143, 0.4); background: rgba(42, 157, 143, 0.06);" title="피코 파크 (에듀 파크) 실시간 협동 퍼즐 관제실">
+      <span style="font-size:14px;">🐾</span>
+      <span>피코 파크 관제실</span>
+      <span class="game-status-dot" id="headerPicoDot" style="background:#ef4444;"></span>
+    </button>
+
+    <div class="sync-status">
+      <span class="sync-dot"></span>
+      <span id="syncStatusText">Student Sync Active</span>
+    </div>
+
+    <!-- Accent Peach Urgent Indicator -->
+    <div class="urgent-pill">
+      <span>개입 필요</span>
+      <strong id="urgentCount">0</strong>명
+    </div>
+
+    <button class="btn-pill btn-pill-ghost" onclick="injectDemoData()">시연 샘플 주입</button>
+  </div>
+</header>
+
+<!-- Main Split-View Layout -->
+<main class="split-layout">
+  <!-- Left Column: Student Feed -->
+  <aside class="left-pane">
+    <div class="filter-bar">
+      <button class="filter-pill active" onclick="setFilter('all', this)">전체</button>
+      <button class="filter-pill" onclick="setFilter('urgent', this)">개입 필요</button>
+      <button class="filter-pill" onclick="setFilter('done', this)">지도 완료</button>
+    </div>
+
+    <div class="student-list" id="studentList">
+      <div class="empty-state">
+        학생의 생각 제출을 대기하고 있습니다.<br>
+        상단의 <strong>'시연 샘플 주입'</strong>을 누르면<br>
+        가상 진단 데이터를 즉시 확인할 수 있습니다.
+      </div>
+    </div>
+  </aside>
+
+  <!-- Right Column: Steep Editorial Diagnostics & Radar Chart -->
+  <section class="right-pane">
+    <!-- Mobile Back to Student Feed Button (< 1024px) -->
+    <button class="mobile-back-feed-btn" id="btnMobileBackFeed" onclick="switchTeacherMobileView('feed')">
+      <span>← 학생 목록으로 돌아가기</span>
+    </button>
+
+    <!-- Student Header & Submission Card -->
+    <div class="student-header-card">
+      <div class="student-header-top">
+        <div>
+          <h2 class="student-title-serif" id="detName">학생을 선택하세요</h2>
+          <div style="margin-top: 4px;">
+            <span class="role-tag" id="detRole">1인 1역</span>
+          </div>
+        </div>
+        <div id="detBadge" class="urgent-pill" style="display:none;">
+          <span>🚨 교사 개입 필요</span>
+        </div>
+      </div>
+      <div class="submission-box" id="detSubmission">선택된 학생의 제출물이 없습니다.</div>
+    </div>
+
+    <!-- Floating Product Artifact: 120° 3-Axis Radar Chart -->
+    <div class="radar-artifact-card">
+      <div class="radar-card-header">
+        <span class="radar-card-title">3-Axis Rubric Geometry</span>
+        <span class="radar-card-subject" id="currentSubjectTag">수학 (math)</span>
+      </div>
+      <canvas id="radarCanvas" width="360" height="260"></canvas>
+    </div>
+
+    <!-- Steep Accent Peach Card: Misconception Deep Diagnosis (Single highlight per spread) -->
+    <div class="accent-peach-card">
+      <span class="peach-card-label">Diagnostic Findings & Misconceptions</span>
+      <div class="peach-card-text" id="detIssues">학생을 선택하면 심층 진단 분석 및 지도 포인트가 표시됩니다.</div>
+    </div>
+
+    <!-- Steep Neutral Mist Card: Guided Inquiry Prompt (Scaffolding) -->
+    <div class="neutral-card">
+      <span class="neutral-card-label">Scaffolding Prompt for Student</span>
+      <div class="neutral-card-text" id="detFeedback">학생 단말기로 전송된 3문장 생각 발판 발문이 표시됩니다.</div>
+    </div>
+
+    <!-- Signature Action: Steep Filled Pill Button -->
+    <button class="btn-resolve-pill" id="btnResolve" onclick="resolveIntervention()">
+      <span>✓ 1:1 개별 지도 완료 및 Google Sheets 원격 저장</span>
+    </button>
+  </section>
+</main>
+
+<script>
+  // Google Apps Script 웹앱 엔드포인트 URL
+  const BACKEND_URL = "https://script.google.com/macros/s/.../exec";
+
+  // 학급 명부 및 1인 1역 사전 정보 매핑
+  const STUDENT_ROSTER = {
+    "STD-01": { name: "김민준", role: "스마트기기 충전 관리자" },
+    "STD-02": { name: "이서연", role: "칠판 도우미" },
+    "STD-03": { name: "박도윤", role: "온습도 관리자" },
+    "STD-04": { name: "최지우", role: "도서 정리 도우미" },
+    "STD-05": { name: "정예준", role: "우유 급식 도우미" },
+    "STD-06": { name: "강하은", role: "알림장 도우미" }
+  };
+
+  let students = [];
+  let selectedId = null;
+  let filter = 'all';
+
+  // 1. 프로세스 간 실시간 채널 연결 (BroadcastChannel + LocalStorage)
+  let channel = null;
+  try {
+    channel = new BroadcastChannel('antigravity_classroom_channel');
+    channel.onmessage = (event) => {
+      handleIncomingStudentMessage(event.data);
+    };
+  } catch(e) {
+    console.warn("BroadcastChannel not supported.");
+  }
+
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'antigravity_student_msg' && e.newValue) {
+      try {
+        const data = JSON.parse(e.newValue);
+        handleIncomingStudentMessage(data);
+      } catch(err) {}
+    }
+  });
+
+  function handleIncomingStudentMessage(msg) {
+    if (!msg || msg.type !== 'STUDENT_SUBMIT' || !msg.report) return;
+    updateDashboardView(msg.report);
+  }
+
+  // 교사가 교과 변경 시 학생용 프로그램에 브로드캐스트 전파
+  function broadcastSubjectChange() {
+    const sub = document.getElementById('teacherSubjectSelect').value;
+    const payload = {
+      type: 'CHANGE_SUBJECT',
+      subject: sub
+    };
+    if (channel) channel.postMessage(payload);
+    try {
+      localStorage.setItem('antigravity_teacher_msg', JSON.stringify(payload));
+      localStorage.setItem('antigravity_teacher_ts', Date.now().toString());
+    } catch(err) {}
+
+    // 실시간 서버 릴레이 (Wi-Fi 연결 학생 태블릿 전송)
+    fetch('/api/message', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).catch(() => {});
+  }
+
+  // 2. 대시보드 데이터 수신 및 갱신 (부드러운 피치 워시 애니메이션 플래그 적용)
+  function updateDashboardView(data) {
+    if (!data) return;
+    const rosterInfo = STUDENT_ROSTER[data.student_id] || { role: "학급 구성원" };
+    data.role = rosterInfo.role;
+    data._isNewArrival = true; // Arrival animation flag
+
+    const idx = students.findIndex(s => s.student_id === data.student_id);
+    if (idx >= 0) {
+      students[idx] = Object.assign({}, students[idx], data);
+    } else {
+      students.unshift(data);
+    }
+    selectedId = data.student_id;
+    render();
+  }
+  window.updateDashboardView = updateDashboardView;
+
+  function setFilter(f, btn) {
+    filter = f;
+    document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    render();
+  }
+
+  function render() {
+    const list = document.getElementById('studentList');
+    list.innerHTML = '';
+    let urgent = 0;
+
+    const visibleList = students.filter(s => {
+      if (s.need_teacher_intervention && !s.resolved) urgent++;
+      if (filter === 'urgent' && (!s.need_teacher_intervention || s.resolved)) return false;
+      if (filter === 'done' && !s.resolved) return false;
+      return true;
+    });
+
+    if (visibleList.length === 0) {
+      list.innerHTML = '<div class="empty-state">해당 조건의 학생 제출물이 없습니다.</div>';
+    } else {
+      visibleList.forEach(s => {
+        const isUrgent = s.need_teacher_intervention && !s.resolved;
+        const c = document.createElement('div');
+        const arrivalClass = s._isNewArrival ? 'arrival-wash' : '';
+        c.className = `student-card ${s.student_id === selectedId ? 'active' : ''} ${isUrgent ? 'urgent' : ''} ${arrivalClass}`;
+        
+        c.onclick = () => { 
+          selectedId = s.student_id; 
+          render(); 
+          if (window.innerWidth < 1024) {
+            switchTeacherMobileView('detail');
+          }
+        };
+
+        c.innerHTML = `
+          <div class="card-top">
+            <div class="student-name-group">
+              <span class="student-name">${s.student_name}</span>
+              <span class="role-tag">${s.role || ''}</span>
+            </div>
+            <div>
+              ${isUrgent ? '<span class="status-tag-urgent">개입 필요</span>' : ''}
+              ${s.resolved ? '<span class="status-tag-resolved">✓ 지도 완료</span>' : ''}
+            </div>
+          </div>
+          <div class="submission-preview">${s.student_submission || '(제출 내용 없음)'}</div>
+          <div class="card-meta">
+            <span>${s.subject || '수학'}</span>
+            <span>${s.timestamp || ''}</span>
+          </div>
+        `;
+        list.appendChild(c);
+        
+        if (s._isNewArrival) {
+          setTimeout(() => { delete s._isNewArrival; }, 2400);
+        }
+      });
+    }
+
+    document.getElementById('urgentCount').innerText = urgent;
+    const mobileCount = document.getElementById('tNavStudentCount');
+    if (mobileCount) mobileCount.innerText = students.length;
+    const mobileUrgent = document.getElementById('tNavUrgentCount');
+    if (mobileUrgent) {
+      mobileUrgent.style.display = urgent > 0 ? 'inline-block' : 'none';
+      mobileUrgent.innerText = urgent;
+    }
+    renderDetail();
+  }
+
+  // 모바일 & 태블릿 (< 1024px) 탭 뷰 전환 컨트롤러
+  let currentTeacherMobileView = 'feed';
+  function switchTeacherMobileView(view) {
+    currentTeacherMobileView = view;
+    document.body.classList.remove('t-view-feed', 't-view-detail');
+    document.body.classList.add('t-view-' + view);
+    const btnFeed = document.getElementById('btnNavFeed');
+    const btnDetail = document.getElementById('btnNavDetail');
+    if (btnFeed) btnFeed.classList.toggle('active', view === 'feed');
+    if (btnDetail) btnDetail.classList.toggle('active', view === 'detail');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function checkTeacherResponsiveMode() {
+    if (window.innerWidth < 1024) {
+      if (!document.body.classList.contains('t-view-feed') && !document.body.classList.contains('t-view-detail')) {
+        switchTeacherMobileView('feed');
+      }
+    } else {
+      document.body.classList.remove('t-view-feed', 't-view-detail');
+    }
+  }
+  window.addEventListener('resize', checkTeacherResponsiveMode);
+  window.addEventListener('DOMContentLoaded', checkTeacherResponsiveMode);
+  checkTeacherResponsiveMode();
+
+  function renderDetail() {
+    const s = students.find(x => x.student_id === selectedId);
+    const resolveBtn = document.getElementById('btnResolve');
+
+    if (!s) {
+      document.getElementById('detName').innerHTML = "학생을 선택하세요";
+      document.getElementById('detRole').innerText = "";
+      document.getElementById('detSubmission').innerText = "좌측 목록에서 학생 카드를 선택하면 세부 진단 결과가 로드됩니다.";
+      document.getElementById('detIssues').innerText = "학생을 선택하면 심층 진단 분석 및 지도 포인트가 표시됩니다.";
+      document.getElementById('detFeedback').innerText = "학생 단말기로 전송된 3문장 생각 발판 발문이 표시됩니다.";
+      document.getElementById('detBadge').style.display = 'none';
+      resolveBtn.disabled = true;
+      clearCanvas(document.getElementById('radarCanvas'));
+      return;
+    }
+
+    resolveBtn.disabled = false;
+    document.getElementById('detName').innerHTML = `${s.student_name} <em>(${s.student_id})</em>`;
+    document.getElementById('detRole').innerText = s.role ? `1인 1역: ${s.role}` : "";
+    document.getElementById('detSubmission').innerText = s.student_submission;
+    document.getElementById('detIssues').innerText = s.key_issues || "특이사항 없음";
+    document.getElementById('detFeedback').innerText = s.student_feedback || "스캐폴딩 발문 없음";
+    document.getElementById('currentSubjectTag').innerText = `${s.subject || '수학'} (${s.subject_code || 'math'})`;
+
+    const isUrgent = s.need_teacher_intervention && !s.resolved;
+    document.getElementById('detBadge').style.display = isUrgent ? 'flex' : 'none';
+
+    // Right pane quiet fade transition
+    const animatedCards = document.querySelectorAll('.student-header-card, .accent-peach-card, .neutral-card');
+    animatedCards.forEach(card => {
+      card.classList.remove('detail-fade');
+      void card.offsetWidth; // trigger reflow
+      card.classList.add('detail-fade');
+    });
+
+    drawRadar(document.getElementById('radarCanvas'), s.scores, s.labels, isUrgent);
+  }
+
+  function clearCanvas(canvas) {
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+
+  /* -------------------------------------------------------------
+     Pure Canvas 120° 3-Axis Radar Chart — Dynamic Smooth Interpolation
+     (Cubic ease-out animation loop for weightless editorial motion)
+  ------------------------------------------------------------- */
+  let radarAnimId = null;
+  let currentAnimatedScores = { axis_1: 0, axis_2: 0, axis_3: 0 };
+
+  function drawRadar(canvas, targetScores, labels, isUrgent) {
+    if (!targetScores || !labels) return;
+
+    if (radarAnimId) {
+      cancelAnimationFrame(radarAnimId);
+    }
+
+    const startTime = performance.now();
+    const duration = 380; // ms: weightless, quiet motion duration
+
+    const initialScores = {
+      axis_1: currentAnimatedScores.axis_1 || 0,
+      axis_2: currentAnimatedScores.axis_2 || 0,
+      axis_3: currentAnimatedScores.axis_3 || 0
+    };
+
+    function step(timestamp) {
+      const elapsed = timestamp - startTime;
+      const progress = Math.min(1, elapsed / duration);
+      // Cubic ease-out curve: 1 - (1 - t)^3
+      const ease = 1 - Math.pow(1 - progress, 3);
+
+      const interpolatedScores = {
+        axis_1: initialScores.axis_1 + ((targetScores.axis_1 || 1) - initialScores.axis_1) * ease,
+        axis_2: initialScores.axis_2 + ((targetScores.axis_2 || 1) - initialScores.axis_2) * ease,
+        axis_3: initialScores.axis_3 + ((targetScores.axis_3 || 1) - initialScores.axis_3) * ease
+      };
+
+      currentAnimatedScores = interpolatedScores;
+      renderRadarCanvas(canvas, interpolatedScores, targetScores, labels, isUrgent);
+
+      if (progress < 1) {
+        radarAnimId = requestAnimationFrame(step);
+      } else {
+        currentAnimatedScores = { ...targetScores };
+        radarAnimId = null;
+      }
+    }
+
+    radarAnimId = requestAnimationFrame(step);
+  }
+
+  function renderRadarCanvas(canvas, animatedScores, targetScores, labels, isUrgent) {
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width;
+    const h = canvas.height;
+    const cx = w / 2;
+    const cy = h / 2 + 10;
+    const maxR = Math.min(cx, cy) - 48;
+
+    ctx.clearRect(0, 0, w, h);
+
+    // 3축 방사 각도: 12시(-90도), 4시(30도), 8시(150도)
+    const angles = [-Math.PI / 2, Math.PI / 6, (5 * Math.PI) / 6];
+    const keys = ['axis_1', 'axis_2', 'axis_3'];
+
+    // 1단계: 동심원 격자 (Hairline Mist & Fog Gray, 1~5 정수 척도)
+    for (let l = 1; l <= 5; l++) {
+      const r = (maxR / 5) * l;
+      ctx.beginPath();
+      angles.forEach((a, i) => {
+        const x = cx + r * Math.cos(a);
+        const y = cy + r * Math.sin(a);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.closePath();
+      ctx.strokeStyle = (l === 5) ? '#d1d2d6' : '#ececec';
+      ctx.lineWidth = (l === 5) ? 1.2 : 0.9;
+      ctx.stroke();
+
+      // 단계 수치 (Söhne 10px Slate Gray)
+      ctx.font = '10px "Inter", "Söhne", sans-serif';
+      ctx.fillStyle = '#a3a6af';
+      ctx.fillText(l.toString(), cx + 4, cy - r + 3);
+    }
+
+    // 2단계: 3축 방사선 및 세련된 레이블 텍스트
+    ctx.font = '13px "Inter", "Söhne", sans-serif';
+    ctx.textAlign = 'center';
+    angles.forEach((a, i) => {
+      const endX = cx + maxR * Math.cos(a);
+      const endY = cy + maxR * Math.sin(a);
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(endX, endY);
+      ctx.strokeStyle = '#e2e2e4';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      const labelText = labels[keys[i]] || `축${i+1}`;
+      const scoreVal = targetScores[keys[i]] !== undefined ? targetScores[keys[i]] : '-';
+      const labelDist = maxR + 25;
+      const lx = cx + labelDist * Math.cos(a);
+      const ly = cy + labelDist * Math.sin(a) + 4;
+
+      ctx.fillStyle = '#17191c';
+      ctx.fillText(`${labelText} ${scoreVal}점`, lx, ly);
+    });
+
+    // 3단계: 학생 3축 점수 다각형 (Interpolated Animated Shape)
+    ctx.beginPath();
+    angles.forEach((a, i) => {
+      const rawVal = animatedScores[keys[i]] !== undefined ? animatedScores[keys[i]] : 1;
+      const val = Math.max(0, Math.min(5, rawVal));
+      const r = (maxR / 5) * val;
+      const x = cx + r * Math.cos(a);
+      const y = cy + r * Math.sin(a);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+
+    if (isUrgent) {
+      // Steep Accent: Blush Peach fill with Sienna Brown stroke
+      ctx.fillStyle = 'rgba(251, 225, 209, 0.55)';
+      ctx.fill();
+      ctx.strokeStyle = '#5d2a1a';
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+    } else {
+      // Steep Neutral: Ink Black stroke with whisper mist fill
+      ctx.fillStyle = 'rgba(23, 25, 28, 0.08)';
+      ctx.fill();
+      ctx.strokeStyle = '#17191c';
+      ctx.lineWidth = 2.0;
+      ctx.stroke();
+    }
+
+    // 꼭짓점 원형 포인트 (4px Clean Gestural Marker Dots)
+    angles.forEach((a, i) => {
+      const rawVal = animatedScores[keys[i]] !== undefined ? animatedScores[keys[i]] : 1;
+      const val = Math.max(0, Math.min(5, rawVal));
+      const r = (maxR / 5) * val;
+      const x = cx + r * Math.cos(a);
+      const y = cy + r * Math.sin(a);
+      ctx.beginPath();
+      ctx.arc(x, y, 4, 0, 2 * Math.PI);
+      ctx.fillStyle = isUrgent ? '#5d2a1a' : '#17191c';
+      ctx.fill();
+    });
+  }
+
+  // 4. 1:1 개별 지도 완료 및 Google Sheets 원격 누적
+  function resolveIntervention() {
+    const s = students.find(x => x.student_id === selectedId);
+    if (!s) return;
+    if (s.resolved) {
+      alert("이미 지도가 완료된 학생입니다.");
+      return;
+    }
+
+    const memo = prompt(`[${s.student_name}] 학생의 지도 소견을 남겨주세요:`, "오개념 교정 완료, 구체물 모델로 원리 재지도함");
+    if (memo === null) return;
+
+    // 학생 프로그램에 완료 알림 브로드캐스트
+    const notifyPayload = {
+      type: 'TEACHER_RESOLVED',
+      student_id: s.student_id,
+      memo: memo
+    };
+    if (channel) channel.postMessage(notifyPayload);
+    try {
+      localStorage.setItem('antigravity_teacher_msg', JSON.stringify(notifyPayload));
+      localStorage.setItem('antigravity_teacher_ts', Date.now().toString());
+    } catch(err) {}
+
+    // 실시간 서버 릴레이 (Wi-Fi 연결 학생 태블릿 전송)
+    fetch('/api/message', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(notifyPayload)
+    }).catch(() => {});
+
+    // Google Apps Script 원격 DB 누적
+    const payload = {
+      action: "log_intervention",
+      student_id: s.student_id,
+      student_name: s.student_name,
+      subject: s.subject || "수학",
+      submission: s.student_submission,
+      labels: s.labels,
+      scores: s.scores,
+      key_issues: s.key_issues,
+      student_feedback: s.student_feedback,
+      teacher_memo: memo
+    };
+
+    fetch(BACKEND_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    })
+    .then(r => r.json())
+    .then(d => {
+      s.resolved = true;
+      render();
+      alert(`Google 스프레드시트 [1대1_개별지도_누적기록]에 저장되었습니다! (${d.logged_at || '기록 완료'})`);
+    })
+    .catch((err) => {
+      console.warn("원격 저장 통신 결과 (로컬 완료 처리):", err);
+      s.resolved = true;
+      render();
+      alert("지도 완료 처리되었습니다. (오프라인 모드)");
+    });
+  }
+
+  // 5. 시연용 샘플 학생 진단 데이터 주입
+  function injectDemoData() {
+    const sampleStudents = [
+      {
+        student_id: "STD-01",
+        student_name: "김민준",
+        role: "스마트기기 충전 관리자",
+        subject: "수학",
+        subject_code: "math",
+        student_submission: "분수를 곱할 때는 분모끼리 더하고 분자끼리 더하는 것 같아요. 1/2 곱하기 1/3은 2/5인 것 같습니다.",
+        student_feedback: "분수를 곱한다는 것은 어떤 것의 일부분을 다시 쪼개어 갖는 것과 같아요. 전체 도화지를 2칸으로 나눈 뒤 그 중 1칸을 다시 3칸으로 나누면 전체는 몇 칸이 될까요? 색칠된 칸의 개수를 세어보며 분모의 변화를 관찰해 보세요.",
+        labels: { axis_1: "개념 이해", axis_2: "풀이 과정", axis_3: "수학적 표현" },
+        scores: { axis_1: 1, axis_2: 2, axis_3: 2 },
+        key_issues: "분수의 곱셈에서 덧셈 원리를 혼동하는 심각한 오개념 발생(분모와 분자를 각각 더함). 영역 모델을 통한 곱셈 의미 재구조화 필수.",
+        need_teacher_intervention: true,
+        resolved: false,
+        timestamp: "오전 10:14"
+      },
+      {
+        student_id: "STD-02",
+        student_name: "이서연",
+        role: "칠판 도우미",
+        subject: "수학",
+        subject_code: "math",
+        student_submission: "가로가 1/2이고 세로가 1/3인 직사각형의 넓이를 구하면 전체 1을 6칸으로 나눈 것 중의 1칸이 되므로 1/6입니다. 분모는 2x3=6, 분자는 1x1=1이 됩니다.",
+        student_feedback: "직사각형의 넓이 모델을 활용해 분모와 분자의 곱셈 원리를 아주 명확하게 설명했군요! 곱셈의 결과가 왜 처음 분수들보다 작아졌는지 그 이유도 친구들에게 설명해 줄 수 있나요? 훌륭한 탐구력입니다.",
+        labels: { axis_1: "개념 이해", axis_2: "풀이 과정", axis_3: "수학적 표현" },
+        scores: { axis_1: 5, axis_2: 5, axis_3: 5 },
+        key_issues: "넓이 모델과 수식을 완벽하게 연계하여 설명함. 성취기준 완전 도달.",
+        need_teacher_intervention: false,
+        resolved: false,
+        timestamp: "오전 10:16"
+      },
+      {
+        student_id: "STD-03",
+        student_name: "박도윤",
+        role: "온습도 관리자",
+        subject: "수학",
+        subject_code: "math",
+        student_submission: "분모는 곱해서 6이고 분자도 1인데 왜 곱하면 더 작아지는지 아직 잘 이해가 안 돼요.",
+        student_feedback: "1보다 작은 수를 곱했을 때 왜 결과가 작아지는지 궁금해하는 질문은 아주 훌륭한 출발점입니다. 빵 반 개(1/2)를 친구 3명에게 똑같이 나누어 준다고 상상해 볼까요? 내가 받는 조각이 원래 빵보다 왜 작아지는지 생각해 보세요.",
+        labels: { axis_1: "개념 이해", axis_2: "풀이 과정", axis_3: "수학적 표현" },
+        scores: { axis_1: 3, axis_2: 3, axis_3: 2 },
+        key_issues: "연산 규칙은 암기하고 있으나 수 감각 및 양적 직관 형성이 미흡함. 조작물 활용 지도 권장.",
+        need_teacher_intervention: true,
+        resolved: false,
+        timestamp: "오전 10:19"
+      }
+    ];
+
+    students = sampleStudents;
+    selectedId = "STD-01";
+    render();
+  }
+
+  /* -------------------------------------------------------------
+     6. 학급 접속 모달 & 실시간 서버 상태 동기화 (QR & 6자리 코드)
+  ------------------------------------------------------------- */
+  let classroomCode = "591382";
+  let classroomStudentUrl = window.location.origin + "/학생용_프로그램/?code=591382";
+  let qrcodeInstance = null;
+  let lastServerMsgId = 0;
+
+  function initServerConnect() {
+    fetch('/api/status')
+      .then(res => res.json())
+      .then(data => {
+        if (data.status === 'online') {
+          classroomCode = data.class_code;
+          classroomStudentUrl = data.student_url;
+          const formatted = classroomCode.slice(0, 3) + ' · ' + classroomCode.slice(3);
+          document.getElementById('navRoomCode').innerText = classroomCode.slice(0, 3) + '-' + classroomCode.slice(3);
+          document.getElementById('modalCodeValue').innerText = formatted;
+          document.getElementById('modalStudentUrl').value = data.student_url;
+          document.getElementById('modalServerStatus').innerText = `로컬 실시간 서버 연결됨 (IP: ${data.ip}:${data.port})`;
+          renderQRCode(classroomStudentUrl);
+        }
+      })
+      .catch(err => {
+        console.log("로컬 서버 미응답 (오프라인 모드 동작)");
+        renderQRCode(classroomStudentUrl);
+      });
+
+    // 백그라운드 실시간 서버 폴링 (Wi-Fi 태블릿 동기화)
+    setInterval(pollServerMessages, 1200);
+  }
+
+  function renderQRCode(url) {
+    const container = document.getElementById('qrcodeCanvas');
+    if (!container) return;
+    container.innerHTML = '';
+    if (typeof QRCode !== 'undefined') {
+      try {
+        qrcodeInstance = new QRCode(container, {
+          text: url,
+          width: 150,
+          height: 150,
+          colorDark: "#17191c",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      } catch(e) {
+        container.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(url)}" alt="QR Code" style="width:150px;height:150px;" />`;
+      }
+    } else {
+      container.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(url)}" alt="QR Code" style="width:150px;height:150px;" />`;
+    }
+  }
+
+  function openClassConnectModal() {
+    document.getElementById('connectModal').style.display = 'flex';
+    if (!qrcodeInstance) renderQRCode(classroomStudentUrl);
+  }
+
+  function closeClassConnectModal(e) {
+    if (e && e.target !== e.currentTarget && !e.target.classList.contains('modal-close-btn')) return;
+    document.getElementById('connectModal').style.display = 'none';
+  }
+
+  function copyStudentUrl() {
+    const input = document.getElementById('modalStudentUrl');
+    input.select();
+    navigator.clipboard.writeText(input.value).then(() => {
+      alert("학생 접속 URL이 클립보드에 복사되었습니다!");
+    });
+  }
+
+  // 실시간 서버 메시지 폴링 (Wi-Fi 로컬 네트워크 학생 제출 수신)
+  function pollServerMessages() {
+    fetch(`/api/poll?since=${lastServerMsgId}`)
+      .then(res => res.json())
+      .then(data => {
+        if (data && data.messages && data.messages.length > 0) {
+          data.messages.forEach(msg => {
+            if (msg.id > lastServerMsgId) lastServerMsgId = msg.id;
+            if (msg.type === 'STUDENT_SUBMIT' && msg.report) {
+              updateDashboardView(msg.report);
+            }
+          });
+        }
+      })
+      .catch(() => {});
+  }
+
+  window.addEventListener('load', initServerConnect);
+
+  /* -------------------------------------------------------------
+     7. 학습 게임 관제실 (Game Hub & Live Leaderboard)
+  ------------------------------------------------------------- */
+  let gameHubInterval = null;
+
+  function openGameHubModal() {
+    document.getElementById('gameHubModal').style.display = 'flex';
+    fetchGameServerStatus();
+    if (!gameHubInterval) {
+      gameHubInterval = setInterval(fetchGameServerStatus, 1500);
+    }
+  }
+
+  function closeGameHubModal(e) {
+    if (e && e.target !== e.currentTarget && !e.target.classList.contains('modal-close-btn')) return;
+    document.getElementById('gameHubModal').style.display = 'none';
+    if (gameHubInterval) {
+      clearInterval(gameHubInterval);
+      gameHubInterval = null;
+    }
+  }
+
+  function fetchGameServerStatus() {
+    fetch('/api/game/status')
+      .then(r => r.json())
+      .then(data => updateGameHubUI(data))
+      .catch(() => {
+        fetch('http://localhost:8001/api/game/status')
+          .then(r => r.json())
+          .then(data => updateGameHubUI(data))
+          .catch(() => {
+            const lbl = document.getElementById('gameServerStatusLabel');
+            if (lbl) lbl.innerText = "게임 서버 오프라인 (게임_서버_시작.bat 실행 권장)";
+            const dot = document.getElementById('headerGameDot');
+            if (dot) dot.style.background = "#94a3b8";
+          });
+      });
+  }
+
+  function updateGameHubUI(data) {
+    if (!data) return;
+    const dot = document.getElementById('headerGameDot');
+    if (dot) dot.style.background = "#10b981";
+    const lbl = document.getElementById('gameServerStatusLabel');
+    if (lbl) lbl.innerText = `게임 서버 온라인 (IP: ${data.ip}:${data.port || 8000}) · 상태: ${data.status}`;
+    
+    const sel = document.getElementById('gameSelector');
+    if (data.available_games && data.available_games.length > 0 && sel && sel.options.length <= 1) {
+      sel.innerHTML = data.available_games.map(g => `
+        <option value="${g.id}" ${g.id === data.active_game_id ? 'selected' : ''}>${g.title}</option>
+      `).join('');
+    }
+
+    renderLeaderboard(data.leaderboard || []);
+  }
+
+  function renderLeaderboard(list) {
+    const p1 = list[0] || { student_name: "1위 대기 중", score: 0 };
+    const p2 = list[1] || { student_name: "2위 대기 중", score: 0 };
+    const p3 = list[2] || { student_name: "3위 대기 중", score: 0 };
+
+    const n1 = document.getElementById('podium1Name');
+    const s1 = document.getElementById('podium1Score');
+    if (n1 && s1) { n1.innerText = p1.student_name; s1.innerText = `${p1.score}점`; }
+
+    const n2 = document.getElementById('podium2Name');
+    const s2 = document.getElementById('podium2Score');
+    if (n2 && s2) { n2.innerText = p2.student_name; s2.innerText = `${p2.score}점`; }
+
+    const n3 = document.getElementById('podium3Name');
+    const s3 = document.getElementById('podium3Score');
+    if (n3 && s3) { n3.innerText = p3.student_name; s3.innerText = `${p3.score}점`; }
+
+    const tbody = document.getElementById('leaderboardTbody');
+    if (!tbody) return;
+    if (list.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;padding:24px;color:#94a3b8;">아직 점수를 제출한 학생이 없습니다.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = list.map(item => `
+      <tr>
+        <td style="font-weight:600;">${item.rank}위</td>
+        <td><strong>${item.student_name}</strong> <span style="font-size:11px;color:#686868;">(${item.student_id})</span></td>
+        <td style="font-weight:700;color:#5d2a1a;">${item.score}점</td>
+        <td style="font-size:12px;color:#686868;">${item.updated_at || '-'}</td>
+      </tr>
+    `).join('');
+  }
+
+  function triggerGameControl(action) {
+    const sel = document.getElementById('gameSelector');
+    const gameId = sel ? sel.value : 'fraction_blitz';
+    const payload = { action: action, game_id: gameId };
+
+    fetch('/api/game/control', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).catch(() => {
+      fetch('http://localhost:8001/api/game/control', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    });
+
+    if (channel) {
+      channel.postMessage({
+        type: 'CLASSROOM_GAME_UPDATE',
+        action: action,
+        game_id: gameId
+      });
+    }
+
+    if (action === 'start') {
+      alert(`[${sel && sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : gameId}] 게임을 학급 전체에 시작했습니다! 학생 화면에 게임이 즉시 열립니다.`);
+    } else if (action === 'stop') {
+      alert("게임을 종료하고 순위를 마감했습니다.");
+    } else if (action === 'reset') {
+      alert("순위표 기록을 초기화했습니다.");
+    }
+    fetchGameServerStatus();
+  }
+
+  /* -------------------------------------------------------------
+     8. 8번 골목 (The 8th Alley) 호스트 제어 및 실시간 감시
+  ------------------------------------------------------------- */
+  let isAlley8Running = false;
+  let alley8PollInterval = null;
+
+  function openAlley8Modal() {
+    document.getElementById('alley8HostModal').style.display = 'flex';
+    checkAlley8Status();
+    if (!alley8PollInterval) {
+      alley8PollInterval = setInterval(checkAlley8Status, 2000);
+    }
+  }
+
+  function closeAlley8Modal(e) {
+    if (e && e.target !== e.currentTarget && !e.target.classList.contains('modal-close-btn')) return;
+    document.getElementById('alley8HostModal').style.display = 'none';
+    if (alley8PollInterval) {
+      clearInterval(alley8PollInterval);
+      alley8PollInterval = null;
+    }
+  }
+
+  function checkAlley8Status() {
+    fetch('/api/alley8/status')
+      .then(r => r.json())
+      .then(d => {
+        isAlley8Running = d.running;
+        const dot = document.getElementById('headerAlley8Dot');
+        const stText = document.getElementById('alley8ServerStatusText');
+        const btnToggle = document.getElementById('btnAlley8ToggleServer');
+        const overlay = document.getElementById('alley8OfflineOverlay');
+        const frame = document.getElementById('alley8TeacherFrame');
+        const codeBadge = document.getElementById('alley8RoomCodeBadge');
+        const urlText = document.getElementById('alley8StudentUrlText');
+
+        if (d.running) {
+          if (dot) dot.style.background = '#10b981';
+          if (stText) stText.innerText = `호스트 서버 실행 중 (Port ${d.port}) · 룸 코드: ${d.roomCode || '생성됨'}`;
+          if (btnToggle) {
+            btnToggle.innerText = '🛑 서버 종료';
+            btnToggle.style.background = '#4b5563';
+          }
+          if (overlay) overlay.style.display = 'none';
+          if (codeBadge) codeBadge.innerText = d.roomCode || '----';
+          if (urlText) urlText.innerText = d.studentUrl || `http://${d.ip}:8080/student/`;
+
+          // iframe 로드 (최초 1회 또는 blank일 때)
+          const targetSrc = `http://${window.location.hostname}:8080/teacher/`;
+          if (frame && (frame.src === 'about:blank' || !frame.src.includes(':8080'))) {
+            frame.src = targetSrc;
+          }
+        } else {
+          if (dot) dot.style.background = '#ef4444';
+          if (stText) stText.innerText = '서버 중지됨 (학생 플레이 차단 상태)';
+          if (btnToggle) {
+            btnToggle.innerText = '🚀 8번 골목 서버 시작';
+            btnToggle.style.background = '#e11d48';
+          }
+          if (overlay) overlay.style.display = 'flex';
+          if (codeBadge) codeBadge.innerText = '----';
+          if (urlText) urlText.innerText = '서버 대기 중';
+          if (frame) frame.src = 'about:blank';
+        }
+      })
+      .catch(() => {
+        // 단독 실행 환경 fallback
+      });
+  }
+
+  function toggleAlley8Server() {
+    const endpoint = isAlley8Running ? '/api/alley8/stop' : '/api/alley8/start';
+    const btnToggle = document.getElementById('btnAlley8ToggleServer');
+    if (btnToggle) btnToggle.innerText = '처리 중...';
+
+    fetch(endpoint, { method: 'POST' })
+      .then(r => r.json())
+      .then(d => {
+        setTimeout(checkAlley8Status, 700);
+      })
+      .catch(err => {
+        alert("8번 골목 서버 제어 중 오류가 발생했습니다. (START_ALLEY8.bat 직접 실행 가능)");
+        checkAlley8Status();
+      });
+  }
+
+  function copyAlley8Url() {
+    const urlText = document.getElementById('alley8StudentUrlText');
+    if (!urlText) return;
+    navigator.clipboard.writeText(urlText.innerText).then(() => {
+      alert("8번 골목 학생 접속 주소가 클립보드에 복사되었습니다!");
+    });
+  }
+
+  function refreshAlley8Frame() {
+    const frame = document.getElementById('alley8TeacherFrame');
+    if (frame && isAlley8Running) {
+      frame.src = `http://${window.location.hostname}:8080/teacher/?t=` + Date.now();
+    }
+  }
+
+  // 주기적으로 8번 골목 서버 상태 헤더 도트 갱신
+  setInterval(() => {
+    fetch('/api/alley8/status')
+      .then(r => r.json())
+      .then(d => {
+        const dot = document.getElementById('headerAlley8Dot');
+        if (dot) dot.style.background = d.running ? '#10b981' : '#ef4444';
+      })
+      .catch(() => {});
+  }, 3500);
+
+  /* -------------------------------------------------------------
+     9. 스마트 도넛 카운티 (Donut County) 호스트 제어 및 실시간 감시
+  ------------------------------------------------------------- */
+  let isDonutRunning = false;
+  let donutPollInterval = null;
+
+  function openDonutModal() {
+    document.getElementById('donutHostModal').style.display = 'flex';
+    checkDonutStatus();
+    if (!donutPollInterval) {
+      donutPollInterval = setInterval(checkDonutStatus, 2000);
+    }
+  }
+
+  function closeDonutModal(e) {
+    if (e && e.target !== e.currentTarget && !e.target.classList.contains('modal-close-btn')) return;
+    document.getElementById('donutHostModal').style.display = 'none';
+    if (donutPollInterval) {
+      clearInterval(donutPollInterval);
+      donutPollInterval = null;
+    }
+  }
+
+  function checkDonutStatus() {
+    fetch('/api/donut/status')
+      .then(r => r.json())
+      .then(d => {
+        isDonutRunning = d.running;
+        const dot = document.getElementById('headerDonutDot');
+        const stText = document.getElementById('donutServerStatusText');
+        const btnToggle = document.getElementById('btnDonutToggleServer');
+        const overlay = document.getElementById('donutOfflineOverlay');
+        const frame = document.getElementById('donutTeacherFrame');
+        const urlText = document.getElementById('donutStudentUrlText');
+
+        if (d.running) {
+          if (dot) dot.style.background = '#10b981';
+          if (stText) stText.innerText = `호스트 서버 실행 중 (Port ${d.port}) · 2.5D 물리 퀴즈 배틀 준비 완료`;
+          if (btnToggle) {
+            btnToggle.innerText = '🛑 서버 종료';
+            btnToggle.style.background = '#4b5563';
+          }
+          if (overlay) overlay.style.display = 'none';
+          if (urlText) urlText.innerText = d.studentUrl || `http://${window.location.hostname}:3000/student.html`;
+
+          // iframe 로드 (최초 1회 또는 blank일 때)
+          const targetSrc = `http://${window.location.hostname}:3000/teacher.html`;
+          if (frame && (frame.src === 'about:blank' || !frame.src.includes(':3000'))) {
+            frame.src = targetSrc;
+          }
+        } else {
+          if (dot) dot.style.background = '#ef4444';
+          if (stText) stText.innerText = '서버 중지됨 (학생 플레이 차단 상태)';
+          if (btnToggle) {
+            btnToggle.innerText = '🍩 도넛 카운티 서버 시작';
+            btnToggle.style.background = '#6366f1';
+          }
+          if (overlay) overlay.style.display = 'flex';
+          if (urlText) urlText.innerText = '서버 대기 중';
+          if (frame) frame.src = 'about:blank';
+        }
+      })
+      .catch(() => {});
+  }
+
+  function toggleDonutServer() {
+    const endpoint = isDonutRunning ? '/api/donut/stop' : '/api/donut/start';
+    const btnToggle = document.getElementById('btnDonutToggleServer');
+    if (btnToggle) btnToggle.innerText = '처리 중...';
+
+    fetch(endpoint, { method: 'POST' })
+      .then(r => r.json())
+      .then(d => {
+        setTimeout(checkDonutStatus, 700);
+      })
+      .catch(err => {
+        alert("도넛 카운티 서버 제어 중 오류가 발생했습니다.");
+        checkDonutStatus();
+      });
+  }
+
+  function copyDonutUrl() {
+    const urlText = document.getElementById('donutStudentUrlText');
+    if (!urlText) return;
+    navigator.clipboard.writeText(urlText.innerText).then(() => {
+      alert("도넛 카운티 학생 접속 주소가 클립보드에 복사되었습니다!");
+    });
+  }
+
+  function refreshDonutFrame() {
+    const frame = document.getElementById('donutTeacherFrame');
+    if (frame && isDonutRunning) {
+      frame.src = `http://${window.location.hostname}:3000/teacher.html?t=` + Date.now();
+    }
+  }
+
+  // 주기적으로 도넛 카운티 서버 상태 헤더 도트 갱신
+  setInterval(() => {
+    fetch('/api/donut/status')
+      .then(r => r.json())
+      .then(d => {
+        const dot = document.getElementById('headerDonutDot');
+        if (dot) dot.style.background = d.running ? '#10b981' : '#ef4444';
+      })
+      .catch(() => {});
+  }, 3500);
+
+  /* -------------------------------------------------------------
+     10. 피코 파크 (Edu-Park) 호스트 제어 및 실시간 감시
+  ------------------------------------------------------------- */
+  let isPicoRunning = false;
+  let picoPollInterval = null;
+
+  function openPicoModal() {
+    document.getElementById('picoHostModal').style.display = 'flex';
+    checkPicoStatus();
+    if (!picoPollInterval) {
+      picoPollInterval = setInterval(checkPicoStatus, 2000);
+    }
+  }
+
+  function closePicoModal(e) {
+    if (e && e.target !== e.currentTarget && !e.target.classList.contains('modal-close-btn')) return;
+    document.getElementById('picoHostModal').style.display = 'none';
+    if (picoPollInterval) {
+      clearInterval(picoPollInterval);
+      picoPollInterval = null;
+    }
+  }
+
+  function checkPicoStatus() {
+    fetch('/api/pico/status')
+      .then(r => r.json())
+      .then(d => {
+        isPicoRunning = d.running;
+        const dot = document.getElementById('headerPicoDot');
+        const stText = document.getElementById('picoServerStatusText');
+        const btnToggle = document.getElementById('btnPicoToggleServer');
+        const overlay = document.getElementById('picoOfflineOverlay');
+        const frame = document.getElementById('picoTeacherFrame');
+        const urlText = document.getElementById('picoStudentUrlText');
+
+        if (d.running) {
+          if (dot) dot.style.background = '#10b981';
+          if (stText) stText.innerText = `호스트 서버 실행 중 (Port ${d.port}) · 1~6모둠 실시간 협동 세션 준비 완료`;
+          if (btnToggle) {
+            btnToggle.innerText = '🛑 서버 종료';
+            btnToggle.style.background = '#4b5563';
+          }
+          if (overlay) overlay.style.display = 'none';
+          if (urlText) urlText.innerText = d.studentUrl || `http://${window.location.hostname}:5000/student.html`;
+
+          // iframe 로드 (최초 1회 또는 blank일 때)
+          const targetSrc = `http://${window.location.hostname}:5000/dashboard`;
+          if (frame && (frame.src === 'about:blank' || !frame.src.includes(':5000'))) {
+            frame.src = targetSrc;
+          }
+        } else {
+          if (dot) dot.style.background = '#ef4444';
+          if (stText) stText.innerText = '서버 중지됨 (학생 플레이 차단 상태)';
+          if (btnToggle) {
+            btnToggle.innerText = '🐾 피코 파크 서버 시작';
+            btnToggle.style.background = '#2a9d8f';
+          }
+          if (overlay) overlay.style.display = 'flex';
+          if (urlText) urlText.innerText = '서버 대기 중';
+          if (frame) frame.src = 'about:blank';
+        }
+      })
+      .catch(() => {});
+  }
+
+  function togglePicoServer() {
+    const endpoint = isPicoRunning ? '/api/pico/stop' : '/api/pico/start';
+    const btnToggle = document.getElementById('btnPicoToggleServer');
+    if (btnToggle) btnToggle.innerText = '처리 중...';
+
+    fetch(endpoint, { method: 'POST' })
+      .then(r => r.json())
+      .then(d => {
+        setTimeout(checkPicoStatus, 700);
+      })
+      .catch(err => {
+        alert("피코 파크 서버 제어 중 오류가 발생했습니다.");
+        checkPicoStatus();
+      });
+  }
+
+  function copyPicoUrl() {
+    const urlText = document.getElementById('picoStudentUrlText');
+    if (!urlText) return;
+    navigator.clipboard.writeText(urlText.innerText).then(() => {
+      alert("피코 파크 학생 접속 주소가 클립보드에 복사되었습니다!");
+    });
+  }
+
+  function refreshPicoFrame() {
+    const frame = document.getElementById('picoTeacherFrame');
+    if (frame && isPicoRunning) {
+      frame.src = `http://${window.location.hostname}:5000/dashboard?t=` + Date.now();
+    }
+  }
+
+  function openPicoStudio() {
+    window.open(`http://${window.location.hostname}:5000/studio`, '_blank');
+  }
+
+  // 주기적으로 피코 파크 서버 상태 헤더 도트 갱신
+  setInterval(() => {
+    fetch('/api/pico/status')
+      .then(r => r.json())
+      .then(d => {
+        const dot = document.getElementById('headerPicoDot');
+        if (dot) dot.style.background = d.running ? '#10b981' : '#ef4444';
+      })
+      .catch(() => {});
+  }, 3500);
+</script>
+
+<!-- Classroom Connect Modal (Steep Paper Editorial Style) -->
+<div class="modal-backdrop" id="connectModal" onclick="closeClassConnectModal(event)">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">학급 참여 안내 (Classroom Connect)</div>
+        <div class="modal-sub">학생들은 같은 Wi-Fi에서 QR코드를 스캔하거나 6자리 코드를 입력해 접속합니다.</div>
+      </div>
+      <button class="modal-close-btn" onclick="closeClassConnectModal()">✕</button>
+    </div>
+
+    <div class="modal-body-split">
+      <div class="qr-column">
+        <div class="qr-frame">
+          <div id="qrcodeCanvas"></div>
+        </div>
+        <div class="qr-caption">태블릿 카메라로 QR코드 스캔 시 즉시 입장</div>
+      </div>
+
+      <div class="info-column">
+        <div class="code-display-card">
+          <div class="code-label">수업 참여 6자리 숫자 코드</div>
+          <div class="code-value" id="modalCodeValue">591 · 382</div>
+          <div class="code-hint">칠판에 적어주셔도 학생들이 쉽게 입력할 수 있습니다.</div>
+        </div>
+
+        <div class="url-display-card">
+          <div class="url-label">직접 접속 주소 (Local Wi-Fi URL)</div>
+          <div class="url-value-row">
+            <input type="text" id="modalStudentUrl" readonly value="http://localhost:8000/학생용_프로그램/">
+            <button class="btn-copy-url" onclick="copyStudentUrl()">주소 복사</button>
+          </div>
+        </div>
+
+        <div class="connect-status-note" style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--color-slate-gray);">
+          <span class="sync-dot"></span>
+          <span id="modalServerStatus">로컬 실시간 서버 연결 대기 중...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Classroom Game Hub Modal (Steep Paper Editorial Style) -->
+<div class="modal-backdrop" id="gameHubModal" onclick="closeGameHubModal(event)">
+  <div class="modal-card game-hub-card" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">🎮 학습 게임 관제실 (Classroom Game Hub)</div>
+        <div class="modal-sub" id="gameServerStatusLabel">게임 서버 연결 확인 중...</div>
+      </div>
+      <button class="modal-close-btn" onclick="closeGameHubModal()">✕</button>
+    </div>
+
+    <!-- Toolbar: Game Selection & Control -->
+    <div class="game-hub-toolbar">
+      <select id="gameSelector" class="game-select-box" onchange="triggerGameControl('change_game')">
+        <option value="fraction_blitz">⚡ 분수 연산 스피드 챌린지 (수학)</option>
+        <option value="word_match">🧩 교과 핵심 어휘 매칭 (다교과)</option>
+      </select>
+
+      <button class="btn-game-action btn-game-start" onclick="triggerGameControl('start')" title="학생 화면에 게임 실행 창 띄우기">
+        ▶ 전체 시작
+      </button>
+      <button class="btn-game-action btn-game-stop" onclick="triggerGameControl('stop')" title="게임 종료 및 결과 마감">
+        ⏹️ 게임 종료
+      </button>
+      <button class="btn-game-action btn-game-reset" onclick="triggerGameControl('reset')" title="순위표 초기화">
+        🔄 초기화
+      </button>
+    </div>
+
+    <!-- Live Podium (Top 3) -->
+    <div class="podium-container">
+      <div class="podium-slot">
+        <div class="podium-medal">🥈</div>
+        <div class="podium-name" id="podium2Name">2위 대기 중</div>
+        <div class="podium-score" id="podium2Score">0점</div>
+      </div>
+      <div class="podium-slot first">
+        <div class="podium-medal">🥇</div>
+        <div class="podium-name" id="podium1Name">1위 대기 중</div>
+        <div class="podium-score" id="podium1Score">0점</div>
+      </div>
+      <div class="podium-slot">
+        <div class="podium-medal">🥉</div>
+        <div class="podium-name" id="podium3Name">3위 대기 중</div>
+        <div class="podium-score" id="podium3Score">0점</div>
+      </div>
+    </div>
+
+    <!-- Full Leaderboard Table -->
+    <div class="leaderboard-table-wrap">
+      <table class="leaderboard-table">
+        <thead>
+          <tr>
+            <th style="width: 15%;">순위</th>
+            <th style="width: 40%;">학생 이름</th>
+            <th style="width: 25%;">실시간 점수</th>
+            <th style="width: 20%;">기록 시각</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardTbody">
+          <tr>
+            <td colspan="4" style="text-align:center;padding:20px;color:#94a3b8;">학급 전체 시작을 누르면 학생들의 점수가 실시간 집계됩니다.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--color-slate-gray);">
+      <span>💡 게임 파일 추가: <code>게임_서버/games/새폴더/index.html</code>에 넣으면 자동 감지</span>
+      <span style="font-weight:600;color:var(--color-ink-black);">포트: 8000 / 8001</span>
+    </div>
+  </div>
+</div>
+
+<!-- Alley 8 Host Controller Modal (8번 골목 교사 호스트 관제실) -->
+<div class="modal-backdrop" id="alley8HostModal" onclick="closeAlley8Modal(event)">
+  <div class="modal-card" style="max-width: 980px; width: 92%; height: 88vh; max-height: 840px; display: flex; flex-direction: column;" onclick="event.stopPropagation()">
+    <div class="modal-header" style="padding-bottom: 12px; border-bottom: 1px solid var(--border-hairline);">
+      <div style="display:flex; align-items:center; gap: 10px;">
+        <span style="font-size: 24px;">🏮</span>
+        <div>
+          <div class="modal-title">8번 골목 (The 8th Alley) · 교사 호스트 관제실</div>
+          <div class="modal-sub" id="alley8ServerStatusText">서버 상태 확인 중...</div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button id="btnAlley8ToggleServer" class="btn-game-action" onclick="toggleAlley8Server()" style="background:#e11d48; color:#fff; font-weight:600;">
+          🚀 8번 골목 서버 시작
+        </button>
+        <button class="modal-close-btn" onclick="closeAlley8Modal()">✕</button>
+      </div>
+    </div>
+
+    <!-- Quick Info Toolbar -->
+    <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 16px; background:var(--color-mist-gray); border-radius:10px; margin: 12px 0; font-size:13px;">
+      <div style="display:flex; align-items:center; gap:16px;">
+        <div><strong>룸 코드:</strong> <span id="alley8RoomCodeBadge" style="font-family:var(--font-sohne); font-size:16px; font-weight:700; color:#e11d48; letter-spacing:2px;">----</span></div>
+        <div style="color:var(--color-slate-gray);">학생 접속: <span id="alley8StudentUrlText">http://localhost:8080/student/</span></div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-game-action" onclick="copyAlley8Url()" style="background:#fff; border:1px solid var(--border-hairline); color:#17191c;">🔗 주소 복사</button>
+        <button class="btn-game-action" onclick="refreshAlley8Frame()" style="background:#fff; border:1px solid var(--border-hairline); color:#17191c;">🔄 화면 새로고침</button>
+      </div>
+    </div>
+
+    <!-- Embedded Alley 8 Teacher Host Dashboard Iframe -->
+    <div style="flex:1; width:100%; border: 1px solid var(--border-hairline); border-radius:12px; overflow:hidden; background:#18181b; position:relative;">
+      <iframe id="alley8TeacherFrame" src="about:blank" style="width:100%; height:100%; border:none;"></iframe>
+      <div id="alley8OfflineOverlay" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(24,24,27,0.95); flex-direction:column; align-items:center; justify-content:center; color:#fff; text-align:center; padding:20px;">
+        <div style="font-size:52px; margin-bottom:12px;">🔒</div>
+        <h3 style="font-size:18px; margin-bottom:6px; font-weight:600;">8번 골목 게임 서버가 꺼져 있습니다</h3>
+        <p style="color:#a1a1aa; font-size:14px; max-width:460px; line-height:1.6; margin-bottom:18px;">
+          학생은 선생님이 서버를 열기 전까지는 혼자서 게임에 입장할 수 없습니다.<br>
+          위의 <strong>[🚀 8번 골목 서버 시작]</strong> 버튼을 누르면 학급 서버가 즉시 열립니다.
+        </p>
+        <button onclick="toggleAlley8Server()" style="background:#e11d48; color:#fff; border:none; padding:10px 22px; border-radius:9999px; font-weight:600; cursor:pointer;">
+          지금 8번 골목 서버 시작하기
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Smart Donut County Host Controller Modal (스마트 도넛 카운티 교사 관제실) -->
+<div class="modal-backdrop" id="donutHostModal" onclick="closeDonutModal(event)">
+  <div class="modal-card" style="max-width: 1040px; width: 94%; height: 90vh; max-height: 860px; display: flex; flex-direction: column;" onclick="event.stopPropagation()">
+    <div class="modal-header" style="padding-bottom: 12px; border-bottom: 1px solid var(--border-hairline);">
+      <div style="display:flex; align-items:center; gap: 10px;">
+        <span style="font-size: 24px;">🍩</span>
+        <div>
+          <div class="modal-title">스마트 도넛 카운티 · 교사용 실시간 관제 센터</div>
+          <div class="modal-sub" id="donutServerStatusText">서버 상태 확인 중...</div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button id="btnDonutToggleServer" class="btn-game-action" onclick="toggleDonutServer()" style="background:#6366f1; color:#fff; font-weight:600;">
+          🍩 도넛 카운티 서버 시작
+        </button>
+        <button class="modal-close-btn" onclick="closeDonutModal()">✕</button>
+      </div>
+    </div>
+
+    <!-- Quick Info Toolbar -->
+    <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 16px; background:var(--color-mist-gray); border-radius:10px; margin: 12px 0; font-size:13px;">
+      <div style="display:flex; align-items:center; gap:16px;">
+        <div><strong>게임 유형:</strong> <span style="font-weight:600; color:#4f46e5;">2.5D 물리 흡수 퀴즈 배틀 (SSE 실시간 연동)</span></div>
+        <div style="color:var(--color-slate-gray);">학생 접속: <span id="donutStudentUrlText">http://localhost:3000/student.html</span></div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-game-action" onclick="copyDonutUrl()" style="background:#fff; border:1px solid var(--border-hairline); color:#17191c;">🔗 주소 복사</button>
+        <button class="btn-game-action" onclick="refreshDonutFrame()" style="background:#fff; border:1px solid var(--border-hairline); color:#17191c;">🔄 화면 새로고침</button>
+      </div>
+    </div>
+
+    <!-- Embedded Donut County Teacher Dashboard Iframe -->
+    <div style="flex:1; width:100%; border: 1px solid var(--border-hairline); border-radius:12px; overflow:hidden; background:#f8f9fa; position:relative;">
+      <iframe id="donutTeacherFrame" src="about:blank" style="width:100%; height:100%; border:none;"></iframe>
+      <div id="donutOfflineOverlay" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(24,24,27,0.92); flex-direction:column; align-items:center; justify-content:center; color:#fff; text-align:center; padding:20px;">
+        <div style="font-size:52px; margin-bottom:12px;">🔒</div>
+        <h3 style="font-size:18px; margin-bottom:6px; font-weight:600;">스마트 도넛 카운티 서버가 꺼져 있습니다</h3>
+        <p style="color:#a1a1aa; font-size:14px; max-width:460px; line-height:1.6; margin-bottom:18px;">
+          학생은 선생님이 서버를 열기 전까지는 혼자서 게임에 입장할 수 없습니다.<br>
+          위의 <strong>[🍩 도넛 카운티 서버 시작]</strong> 버튼을 누르면 학급 서버가 즉시 열립니다.
+        </p>
+        <button onclick="toggleDonutServer()" style="background:#6366f1; color:#fff; border:none; padding:10px 22px; border-radius:9999px; font-weight:600; cursor:pointer;">
+          지금 도넛 카운티 서버 시작하기
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Pico Park (Edu-Park) Host Controller Modal (피코 파크 교사 관제실) -->
+<div class="modal-backdrop" id="picoHostModal" onclick="closePicoModal(event)">
+  <div class="modal-card" style="max-width: 1060px; width: 95%; height: 90vh; max-height: 860px; display: flex; flex-direction: column;" onclick="event.stopPropagation()">
+    <div class="modal-header" style="padding-bottom: 12px; border-bottom: 1px solid var(--border-hairline);">
+      <div style="display:flex; align-items:center; gap: 10px;">
+        <span style="font-size: 24px;">🐾</span>
+        <div>
+          <div class="modal-title">피코 파크 (Edu-Park) · 교사 실시간 관제 및 룸 통제실</div>
+          <div class="modal-sub" id="picoServerStatusText">서버 상태 확인 중...</div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button class="btn-game-action" onclick="openPicoStudio()" style="background:#1e293b; color:#2a9d8f; border:1px solid #2a9d8f; font-weight:600;">
+          🎨 맵 스튜디오 열기
+        </button>
+        <button id="btnPicoToggleServer" class="btn-game-action" onclick="togglePicoServer()" style="background:#2a9d8f; color:#fff; font-weight:600;">
+          🐾 피코 파크 서버 시작
+        </button>
+        <button class="modal-close-btn" onclick="closePicoModal()">✕</button>
+      </div>
+    </div>
+
+    <!-- Quick Info Toolbar -->
+    <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 16px; background:var(--color-mist-gray); border-radius:10px; margin: 12px 0; font-size:13px;">
+      <div style="display:flex; align-items:center; gap:16px;">
+        <div><strong>세션 구성:</strong> <span style="font-weight:600; color:#2a9d8f;">1~6모둠 실시간 협동 퍼즐 (사다리 스택 & 무게 밀기)</span></div>
+        <div style="color:var(--color-slate-gray);">학생 접속: <span id="picoStudentUrlText">http://localhost:5000/student.html</span></div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-game-action" onclick="copyPicoUrl()" style="background:#fff; border:1px solid var(--border-hairline); color:#17191c;">🔗 주소 복사</button>
+        <button class="btn-game-action" onclick="refreshPicoFrame()" style="background:#fff; border:1px solid var(--border-hairline); color:#17191c;">🔄 화면 새로고침</button>
+      </div>
+    </div>
+
+    <!-- Embedded Pico Park Teacher Dashboard Iframe -->
+    <div style="flex:1; width:100%; border: 1px solid var(--border-hairline); border-radius:12px; overflow:hidden; background:#0d1117; position:relative;">
+      <iframe id="picoTeacherFrame" src="about:blank" style="width:100%; height:100%; border:none;"></iframe>
+      <div id="picoOfflineOverlay" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(13,17,23,0.95); flex-direction:column; align-items:center; justify-content:center; color:#fff; text-align:center; padding:20px;">
+        <div style="font-size:52px; margin-bottom:12px;">🔒</div>
+        <h3 style="font-size:18px; margin-bottom:6px; font-weight:600;">피코 파크 (에듀 파크) 게임 서버가 꺼져 있습니다</h3>
+        <p style="color:#8b949e; font-size:14px; max-width:460px; line-height:1.6; margin-bottom:18px;">
+          학생은 선생님이 서버를 열기 전까지는 혼자서 게임에 입장할 수 없습니다.<br>
+          위의 <strong>[🐾 피코 파크 서버 시작]</strong> 버튼을 누르면 학급 서버가 즉시 열립니다.
+        </p>
+        <button onclick="togglePicoServer()" style="background:#2a9d8f; color:#fff; border:none; padding:10px 22px; border-radius:9999px; font-weight:600; cursor:pointer;">
+          지금 피코 파크 서버 시작하기
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile Bottom Navigation Bar (< 1024px) -->
+<nav class="teacher-mobile-bottom-bar" id="teacherMobileBottomBar">
+  <button class="t-nav-btn active" id="btnNavFeed" onclick="switchTeacherMobileView('feed')">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+      <circle cx="9" cy="7" r="4"></circle>
+      <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+      <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+    </svg>
+    <span>학생 목록</span>
+    <span class="t-nav-badge" id="tNavStudentCount">0</span>
+  </button>
+  <button class="t-nav-btn" id="btnNavDetail" onclick="switchTeacherMobileView('detail')">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="18" y1="20" x2="18" y2="10"></line>
+      <line x1="12" y1="20" x2="12" y2="4"></line>
+      <line x1="6" y1="20" x2="6" y2="14"></line>
+    </svg>
+    <span>진단 상세</span>
+    <span class="t-nav-badge urgent" id="tNavUrgentCount" style="display:none;">!</span>
+  </button>
+</nav>
+</body>
+</html>

@@ -1,0 +1,42 @@
+[gd_scene load_steps=3 format=3 uid="uid://f4k8n1p2q9v7w"]
+
+[ext_resource type="Script" path="res://scripts/slots/AnswerSocket.gd" id="1_as"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_socket"]
+size = Vector2(48, 48)
+
+[node name="AnswerSocket" type="Area2D"]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("1_as")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -24)
+shape = SubResource("RectangleShape2D_socket")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="BackgroundRect" type="ColorRect" parent="Visual"]
+offset_left = -24.0
+offset_top = -48.0
+offset_right = 24.0
+color = Color(1, 1, 1, 0.1)
+
+[node name="Border" type="ReferenceRect" parent="Visual"]
+offset_left = -24.0
+offset_top = -48.0
+offset_right = 24.0
+border_color = Color(0.8, 0.8, 0.8, 0.6)
+border_width = 2.0
+editor_only = false
+
+[node name="HintLabel" type="Label" parent="Visual"]
+offset_left = -24.0
+offset_top = -44.0
+offset_right = 24.0
+offset_bottom = -4.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.4)
+theme_override_font_sizes/font_size = 20
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1

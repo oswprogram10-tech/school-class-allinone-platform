@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>학생용 탐구 배움터 — Dimension AI Workspace</title>
+
+  <!-- Typography: DM Sans & Geist (with Inter fallback) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400;1,9..40,500&family=Geist:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Dimension Design Tokens — Colors */
+      --color-void-canvas: #0a0a0a;
+      --color-graphite: #161616;
+      --color-frosted-glass: rgba(212, 212, 212, 0.08);
+      --color-ink-black: #000000;
+      --color-snow-white: #ffffff;
+      --color-bone: #ededed;
+      --color-ash: #c2c2c2;
+      --color-slate: #686868;
+      --color-smoke: #b2b2b2;
+      --color-hairline: rgba(229, 229, 229, 0.14);
+      --color-hairline-bright: rgba(255, 255, 255, 0.22);
+      --color-dusk-violet: #6b62f2;
+      --gradient-dusk-violet: linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0) 35%, rgba(107, 98, 242, 0.565) 50%, rgba(0, 0, 0, 0) 65%, rgba(0, 0, 0, 0));
+
+      /* Typography Families */
+      --font-dm-sans: 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-geist: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+      /* Shapes & Radii */
+      --radius-ui: 10px;
+      --radius-inputs: 16px;
+      --radius-cards: 24px;
+      --radius-largecards: 40px;
+      --radius-buttons: 9999px;
+
+      /* Shadows & Glass */
+      --shadow-subtle: rgba(255, 255, 255, 0.08) 0px 0px 0px 1px inset;
+      --glass-backdrop: blur(14px) saturate(180%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--color-void-canvas);
+      color: var(--color-bone);
+      font-family: var(--font-dm-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 40px;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(107, 98, 242, 0.08) 0%, transparent 60%),
+        radial-gradient(circle at 100% 100%, rgba(59, 130, 246, 0.04) 0%, transparent 40%);
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* -------------------------------------------------------------
+       Floating Frosted Top Bar
+    ------------------------------------------------------------- */
+    .floating-top-nav {
+      background: rgba(22, 22, 22, 0.75);
+      backdrop-filter: var(--glass-backdrop);
+      -webkit-backdrop-filter: var(--glass-backdrop);
+      border: 1px solid var(--color-hairline);
+      border-radius: var(--radius-buttons);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      transition: border-color 0.2s ease;
+    }
+
+    .student-badge-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-banner-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--color-hairline);
+      border-radius: var(--radius-buttons);
+      padding: 4px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-bone);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-banner-pill svg {
+      color: #a78bfa;
+    }
+
+    .student-picker-select {
+      background: transparent;
+      border: none;
+      color: var(--color-ash);
+      font-family: var(--font-dm-sans);
+      font-size: 13px;
+      font-weight: 500;
+      outline: none;
+      cursor: pointer;
+      padding-right: 4px;
+    }
+
+    .student-picker-select option {
+      background: var(--color-graphite);
+      color: var(--color-bone);
+    }
+
+    .sync-status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--color-slate);
+      font-weight: 500;
+    }
+
+    @keyframes liveBreathingDot {
+      0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.9);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.15);
+        box-shadow: 0 0 8px rgba(107, 98, 242, 0.8);
+      }
+    }
+
+    .sync-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--color-dusk-violet);
+      border-radius: 50%;
+      animation: liveBreathingDot 2.6s ease-in-out infinite;
+    }
+
+    /* -------------------------------------------------------------
+       6-Subject Pill Tab Bar (Hairline Ghost vs Snow White Fill)
+    ------------------------------------------------------------- */
+    .subject-tab-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px;
+      scrollbar-width: none;
+    }
+
+    .subject-tab-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .subject-tab-pill {
+      background: transparent;
+      border: 1px solid var(--color-hairline);
+      padding: 7px 16px;
+      border-radius: var(--radius-buttons);
+      font-family: var(--font-dm-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-ash);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .subject-tab-pill:hover {
+      border-color: var(--color-hairline-bright);
+      color: var(--color-snow-white);
+      transform: translateY(-1px);
+    }
+
+    .subject-tab-pill.active {
+      background: var(--color-snow-white);
+      color: var(--color-ink-black);
+      border-color: var(--color-snow-white);
+      box-shadow: 0 0 16px rgba(255, 255, 255, 0.15);
+    }
+
+    /* -------------------------------------------------------------
+       Gradient Hero Horizon Panel (Amber to Cobalt Dusk Wash)
+    ------------------------------------------------------------- */
+    .hero-horizon-panel {
+      position: relative;
+      background: var(--color-graphite);
+      border: 1px solid var(--color-hairline);
+      border-radius: var(--radius-cards);
+      padding: 28px 30px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-horizon-panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100%;
+      background: linear-gradient(
+        135deg,
+        rgba(245, 158, 11, 0.18) 0%,
+        rgba(239, 68, 68, 0.12) 35%,
+        rgba(59, 130, 246, 0.16) 75%,
+        rgba(107, 98, 242, 0.2) 100%
+      );
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    .hero-panel-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero-tag-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-tag {
+      font-family: var(--font-geist);
+      font-size: 12px;
+      font-weight: 500;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 3px 10px;
+      border-radius: var(--radius-buttons);
+      backdrop-filter: blur(4px);
+    }
+
+    .task-heading {
+      font-family: var(--font-dm-sans);
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--color-snow-white);
+      line-height: 1.4;
+      letter-spacing: -0.025em;
+    }
+
+    /* -------------------------------------------------------------
+       Teacher Resolved Notification Banner
+    ------------------------------------------------------------- */
+    .teacher-alert-banner {
+      display: none;
+      background: rgba(22, 22, 22, 0.9);
+      border: 1px solid rgba(107, 98, 242, 0.4);
+      border-radius: var(--radius-inputs);
+      padding: 14px 18px;
+      color: #e0e7ff;
+      font-size: 14px;
+      line-height: 1.5;
+      font-weight: 450;
+      box-shadow: 0 8px 24px rgba(107, 98, 242, 0.15);
+      animation: alertSlideDown 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes alertSlideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* -------------------------------------------------------------
+       Main Frosted Glass Workspace Card
+    ------------------------------------------------------------- */
+    .workspace-glass-card {
+      background: rgba(22, 22, 22, 0.72);
+      backdrop-filter: var(--glass-backdrop);
+      -webkit-backdrop-filter: var(--glass-backdrop);
+      border: 1px solid var(--color-hairline);
+      border-radius: var(--radius-cards);
+      padding: 26px 26px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+
+    /* Dusk Violet Wash Strip */
+    .workspace-glass-card::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 15%;
+      right: 15%;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(107, 98, 242, 0.6) 50%, rgba(0,0,0,0) 100%);
+    }
+
+    /* Voice Microphone Button */
+    .mic-button-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0;
+    }
+
+    .mic-circle-btn {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: #111111;
+      border: 1px solid var(--color-hairline-bright);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 0 24px rgba(107, 98, 242, 0.12);
+      position: relative;
+    }
+
+    .mic-circle-btn svg {
+      fill: var(--color-snow-white);
+      transition: transform 0.2s ease, fill 0.2s ease;
+    }
+
+    .mic-circle-btn:hover {
+      transform: scale(1.05);
+      border-color: rgba(255, 255, 255, 0.4);
+      box-shadow: 0 0 32px rgba(107, 98, 242, 0.25);
+    }
+
+    /* Active Recording Breathing Glow */
+    @keyframes micDuskPulse {
+      0%, 100% {
+        box-shadow: 0 0 20px rgba(107, 98, 242, 0.4), 0 0 0 1px #6b62f2;
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 36px rgba(107, 98, 242, 0.8), 0 0 0 2px #6b62f2;
+        transform: scale(1.06);
+      }
+    }
+
+    .mic-circle-btn.active {
+      animation: micDuskPulse 1.4s infinite ease-in-out;
+      background: #18152e;
+      border-color: var(--color-dusk-violet);
+    }
+
+    .mic-status-label {
+      font-size: 13px;
+      color: var(--color-smoke);
+      font-weight: 450;
+      letter-spacing: -0.1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* Soundwave Equalizer Bars */
+    .sound-wave-bars {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 14px;
+      vertical-align: middle;
+    }
+
+    .sound-wave-bars .bar {
+      width: 3px;
+      background: var(--color-dusk-violet);
+      border-radius: 2px;
+      animation: waveBarBounce 0.75s ease-in-out infinite alternate;
+    }
+
+    .sound-wave-bars .bar:nth-child(1) { height: 5px; animation-delay: 0.1s; }
+    .sound-wave-bars .bar:nth-child(2) { height: 14px; animation-delay: 0.28s; }
+    .sound-wave-bars .bar:nth-child(3) { height: 8px; animation-delay: 0.42s; }
+    .sound-wave-bars .bar:nth-child(4) { height: 12px; animation-delay: 0.18s; }
+
+    @keyframes waveBarBounce {
+      0% { transform: scaleY(0.35); opacity: 0.45; }
+      100% { transform: scaleY(1.3); opacity: 1; }
+    }
+
+    /* Frosted Dark Textarea */
+    textarea {
+      width: 100%;
+      min-height: 136px;
+      background: #0d0d0d;
+      border: 1px solid var(--color-hairline);
+      border-radius: var(--radius-inputs);
+      padding: 16px 18px;
+      font-family: var(--font-dm-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--color-bone);
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    textarea:focus {
+      border-color: rgba(107, 98, 242, 0.6);
+      box-shadow: 0 0 0 1px rgba(107, 98, 242, 0.35), 0 0 16px rgba(107, 98, 242, 0.1);
+    }
+
+    /* Preset Textarea Glow Flash */
+    @keyframes textInjectFlash {
+      0% {
+        box-shadow: 0 0 0 2px rgba(107, 98, 242, 0.7), 0 0 24px rgba(107, 98, 242, 0.35);
+        border-color: #6b62f2;
+      }
+      100% {
+        box-shadow: none;
+      }
+    }
+
+    .preset-injected-glow {
+      animation: textInjectFlash 0.75s ease-out;
+    }
+
+    textarea::placeholder {
+      color: var(--color-slate);
+    }
+
+    /* Preset Helper Toolbar */
+    .preset-toolbar-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .preset-label {
+      font-size: 12px;
+      color: var(--color-slate);
+      font-weight: 500;
+    }
+
+    .chip-buttons-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .hairline-ghost-chip {
+      background: transparent;
+      border: 1px solid var(--color-hairline);
+      color: var(--color-ash);
+      padding: 5px 12px;
+      border-radius: var(--radius-ui);
+      font-family: var(--font-dm-sans);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .hairline-ghost-chip:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--color-hairline-bright);
+      color: var(--color-snow-white);
+      transform: translateY(-0.5px);
+    }
+
+    .hairline-ghost-chip.urgent-chip {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .hairline-ghost-chip.urgent-chip:hover {
+      background: rgba(239, 68, 68, 0.1);
+      border-color: rgba(239, 68, 68, 0.6);
+    }
+
+    /* Signature Primary Action: White Pill CTA */
+    .btn-white-pill-cta {
+      width: 100%;
+      height: 52px;
+      background: var(--color-snow-white);
+      color: var(--color-ink-black);
+      border: none;
+      border-radius: var(--radius-buttons);
+      font-family: var(--font-dm-sans);
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 6px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 20px rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-white-pill-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(255, 255, 255, 0.22);
+      opacity: 0.95;
+    }
+
+    .btn-white-pill-cta:active {
+      transform: translateY(0);
+    }
+
+    /* -------------------------------------------------------------
+       Frosted Glass AI Thought Scaffolding Card
+    ------------------------------------------------------------- */
+    .feedback-scaffolding-card {
+      display: none;
+      background: rgba(22, 22, 22, 0.88);
+      backdrop-filter: var(--glass-backdrop);
+      -webkit-backdrop-filter: var(--glass-backdrop);
+      border: 1px solid rgba(107, 98, 242, 0.35);
+      border-radius: var(--radius-cards);
+      padding: 24px 28px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      position: relative;
+      animation: cardReveal 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Top Violet Gradient Wash Strip */
+    .feedback-scaffolding-card::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(107, 98, 242, 0.9) 50%, rgba(0,0,0,0) 100%);
+    }
+
+    .feedback-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .feedback-card-title {
+      font-family: var(--font-dm-sans);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--color-snow-white);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feedback-sub-tag {
+      font-family: var(--font-geist);
+      font-size: 12px;
+      color: #c4b5fd;
+      background: rgba(107, 98, 242, 0.15);
+      border: 1px solid rgba(107, 98, 242, 0.3);
+      padding: 3px 9px;
+      border-radius: var(--radius-buttons);
+    }
+
+    .feedback-body-text {
+      font-family: var(--font-dm-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--color-bone);
+      font-weight: 400;
+    }
+
+    /* Scaffolding Sequential Step Cards with Staggered Fade */
+    .scaffold-step-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(229, 229, 229, 0.08);
+      border-radius: var(--radius-ui);
+      animation: cardReveal 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .scaffold-step-badge {
+      font-family: var(--font-geist);
+      font-size: 11px;
+      font-weight: 600;
+      color: #c4b5fd;
+      background: rgba(107, 98, 242, 0.2);
+      border: 1px solid rgba(107, 98, 242, 0.35);
+      padding: 3px 8px;
+      border-radius: 9999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: 0.2px;
+    }
+
+    .scaffold-step-text {
+      font-size: 14.5px;
+      color: var(--color-bone);
+      line-height: 1.6;
+    }
+
+    /* Class Entry Gate Modal (Dimension Frosted Glass Theme) */
+    .gate-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .gate-card {
+      background: rgba(22, 22, 22, 0.94);
+      border: 1px solid rgba(229, 229, 229, 0.16);
+      border-radius: var(--radius-largecards);
+      max-width: 480px;
+      width: 100%;
+      padding: 40px 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      animation: gatePopIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes gatePopIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .gate-horizon-glow {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, rgba(230, 115, 60, 0.85) 0%, rgba(107, 98, 242, 0.95) 50%, rgba(59, 130, 246, 0.85) 100%);
+    }
+
+    .gate-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(107, 98, 242, 0.15);
+      border: 1px solid rgba(107, 98, 242, 0.3);
+      color: #c4b5fd;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      margin-bottom: 16px;
+    }
+
+    .gate-title {
+      font-family: var(--font-dm-sans);
+      font-size: 26px;
+      font-weight: 500;
+      color: var(--color-snow-white);
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .gate-desc {
+      font-size: 14px;
+      color: var(--color-ash);
+      line-height: 1.5;
+      margin-bottom: 28px;
+    }
+
+    .pin-input-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pin-box {
+      width: 46px;
+      height: 56px;
+      background: #111111;
+      border: 1px solid var(--color-hairline);
+      border-radius: var(--radius-ui);
+      font-family: var(--font-geist);
+      font-size: 24px;
+      font-weight: 600;
+      text-align: center;
+      color: var(--color-snow-white);
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .pin-box:focus {
+      border-color: var(--color-dusk-violet);
+      box-shadow: 0 0 16px rgba(107, 98, 242, 0.4);
+      background: #17152a;
+      transform: scale(1.05);
+    }
+
+    .pin-dash {
+      font-size: 20px;
+      color: var(--color-slate);
+      font-weight: bold;
+    }
+
+    .gate-error-msg {
+      font-size: 13px;
+      color: #f87171;
+      min-height: 20px;
+      margin-bottom: 14px;
+      font-weight: 450;
+    }
+
+    .gate-submit-btn {
+      width: 100%;
+      height: 48px;
+      margin-bottom: 16px;
+      font-size: 15px;
+    }
+
+    .gate-tip {
+      font-size: 12px;
+      color: var(--color-slate);
+    }
+
+    @keyframes shakePin {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .shake-error {
+      animation: shakePin 0.4s ease;
+    }
+
+    /* Student Game Player Arena Styles */
+    .btn-game-zone-trigger:hover {
+      background: rgba(107, 98, 242, 0.3) !important;
+      border-color: var(--color-dusk-violet) !important;
+    }
+    .game-live-badge {
+      background: #10b981;
+      color: #000;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 9999px;
+      letter-spacing: 0.5px;
+    }
+    .game-player-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(10, 10, 10, 0.94);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      z-index: 3000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      animation: gatePopIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .game-player-card {
+      width: 100%;
+      max-width: 820px;
+      height: 85vh;
+      max-height: 720px;
+      background: rgba(22, 22, 22, 0.96);
+      border: 1px solid rgba(229, 229, 229, 0.18);
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.9);
+    }
+    .game-player-header {
+      padding: 16px 24px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(229, 229, 229, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .game-player-title {
+      font-size: 17px;
+      color: #fff;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .game-player-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .game-score-pill {
+      font-family: var(--font-geist);
+      font-size: 13px;
+      font-weight: 600;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 12px;
+      border-radius: 9999px;
+    }
+    .game-close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #ededed;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .game-close-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .game-iframe-wrap {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0d0f17;
+    }
+    .game-iframe-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Dimension Classroom Access Gate Overlay -->
+<div class="gate-overlay" id="gateOverlay">
+  <div class="gate-card">
+    <div class="gate-horizon-glow"></div>
+    <div class="gate-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2l2.4 7.2h7.6l-6.2 4.5 2.4 7.3-6.2-4.5-6.2 4.5 2.4-7.3-6.2-4.5h7.6z"/>
+      </svg>
+      <span>Classroom Access Gate</span>
+    </div>
+
+    <h2 class="gate-title">수업 참여 코드 입력</h2>
+    <p class="gate-desc">선생님 화면의 QR코드를 스캔했거나, 칠판에 적힌 6자리 숫자 코드를 입력해 주세요.</p>
+
+    <!-- 6 Segmented PIN Boxes -->
+    <div class="pin-input-container">
+      <input type="text" maxlength="1" class="pin-box" id="pin0" inputmode="numeric" autofocus oninput="onPinInput(0)">
+      <input type="text" maxlength="1" class="pin-box" id="pin1" inputmode="numeric" oninput="onPinInput(1)">
+      <input type="text" maxlength="1" class="pin-box" id="pin2" inputmode="numeric" oninput="onPinInput(2)">
+      <span class="pin-dash">·</span>
+      <input type="text" maxlength="1" class="pin-box" id="pin3" inputmode="numeric" oninput="onPinInput(3)">
+      <input type="text" maxlength="1" class="pin-box" id="pin4" inputmode="numeric" oninput="onPinInput(4)">
+      <input type="text" maxlength="1" class="pin-box" id="pin5" inputmode="numeric" oninput="onPinInput(5)">
+    </div>
+
+    <div class="gate-error-msg" id="gateErrorMsg"></div>
+
+    <button class="btn-white-pill-cta gate-submit-btn" onclick="submitPinCode()">
+      <span>수업 입장하기</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+        <polyline points="12 5 19 12 12 19"></polyline>
+      </svg>
+    </button>
+
+    <div class="gate-tip">
+      💡 QR코드를 카메라로 스캔한 경우 코드가 자동 인증되어 즉시 입장됩니다.
+    </div>
+  </div>
+</div>
+
+<div class="app-container">
+  <!-- Floating Frosted Top Bar -->
+  <nav class="floating-top-nav">
+    <div class="student-badge-group">
+      <div class="status-banner-pill">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l2.4 7.2h7.6l-6.2 4.5 2.4 7.3-6.2-4.5-6.2 4.5 2.4-7.3-6.2-4.5h7.6z"/>
+        </svg>
+        <span>Student Workspace</span>
+      </div>
+
+      <button class="status-banner-pill btn-game-zone-trigger" onclick="openStudentGameModal()" style="cursor: pointer; border: 1px solid rgba(139, 92, 246, 0.4); background: rgba(107, 98, 242, 0.15);" title="학습 게임 플레이존">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+        </svg>
+        <span>학습 게임존</span>
+        <span class="game-live-badge" id="studentGameBadge">LIVE</span>
+      </button>
+
+      <button class="status-banner-pill btn-alley8-trigger" onclick="openAlley8StudentModal()" style="cursor: pointer; border: 1px solid rgba(244, 63, 94, 0.4); background: rgba(244, 63, 94, 0.15);" title="8번 골목 3D 루프 퍼즐">
+        <span style="font-size:13px;">🏮</span>
+        <span>8번 골목 (3D 루프)</span>
+        <span class="game-live-badge" id="studentAlley8Badge" style="background:#f43f5e; color:#fff;">3D</span>
+      </button>
+
+      <select id="studentPicker" class="student-picker-select" onchange="onStudentChange()">
+        <option value="STD-01|김민준">1번 김민준 (스마트기기 관리자)</option>
+        <option value="STD-02|이서연">2번 이서연 (칠판 도우미)</option>
+        <option value="STD-03|박도윤">3번 박도윤 (온습도 관리자)</option>
+        <option value="STD-04|최지우">4번 최지우 (도서 정리 도우미)</option>
+        <option value="STD-05|정예준">5번 정예준 (우유 급식 도우미)</option>
+        <option value="STD-06|강하은">6번 강하은 (알림장 도우미)</option>
+      </select>
+    </div>
+
+    <div class="sync-status-indicator">
+      <span class="sync-dot"></span>
+      <span id="syncText">Live Sync Active</span>
+    </div>
+  </nav>
+
+  <!-- 6-Subject Pill Tab Bar -->
+  <div class="subject-tab-bar" id="subjectTabs">
+    <button class="subject-tab-pill active" onclick="switchSubject('math')">수학 (math)</button>
+    <button class="subject-tab-pill" onclick="switchSubject('korean')">국어 (korean)</button>
+    <button class="subject-tab-pill" onclick="switchSubject('science')">과학 (science)</button>
+    <button class="subject-tab-pill" onclick="switchSubject('social')">사회 (social)</button>
+    <button class="subject-tab-pill" onclick="switchSubject('english')">영어 (english)</button>
+    <button class="subject-tab-pill" onclick="switchSubject('arts')">예체능 (arts)</button>
+  </div>
+
+  <!-- Gradient Hero Horizon Panel (Warm Amber to Cobalt Dusk) -->
+  <header class="hero-horizon-panel">
+    <div class="hero-panel-content">
+      <div class="hero-tag-row">
+        <span class="hero-tag" id="subjectPill">수학 · 2022 개정 성취과제</span>
+      </div>
+      <div class="task-heading" id="taskTitle">분수의 곱셈 원리를 그림이나 말로 설명해 보세요.</div>
+    </div>
+  </header>
+
+  <!-- Teacher Resolved Ephemeral Banner -->
+  <div class="teacher-alert-banner" id="teacherAlert">
+    🎉 선생님께서 1:1 개별 지도를 완료하셨습니다.
+  </div>
+
+  <!-- Main Frosted Glass Workspace Card -->
+  <main class="workspace-glass-card">
+    <div class="mic-button-container">
+      <button class="mic-circle-btn" id="micBtn" onclick="toggleSTT()" title="음성 인식 시작/종료">
+        <svg viewBox="0 0 24 24" width="30" height="30">
+          <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5-3c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+        </svg>
+      </button>
+      <div class="mic-status-label">
+        <span id="micStatus">마이크를 누르고 말을 시작하거나, 아래에 생각을 적으세요.</span>
+        <span class="sound-wave-bars" id="waveBars" style="display: none;">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </span>
+      </div>
+    </div>
+
+    <textarea id="studentText" placeholder="음성으로 말하거나 여기에 나의 생각을 자유롭게 적어보세요..."></textarea>
+
+    <!-- Preset Helper Toolbar -->
+    <div class="preset-toolbar-row">
+      <span class="preset-label">시연 프리셋</span>
+      <div class="chip-buttons-group">
+        <button class="hairline-ghost-chip urgent-chip" onclick="injectDemoPreset('misconception')">오개념 답변 예시</button>
+        <button class="hairline-ghost-chip" onclick="injectDemoPreset('excellent')">우수 답변 예시</button>
+      </div>
+    </div>
+
+    <!-- Signature Primary CTA: White Pill Button -->
+    <button class="btn-white-pill-cta" id="submitBtn" onclick="sendSubmission()">
+      <span>생각 전송하고 AI 피드백 받기</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+        <polyline points="12 5 19 12 12 19"></polyline>
+      </svg>
+    </button>
+  </main>
+
+  <!-- Frosted Glass AI Thought Scaffolding Card -->
+  <section class="feedback-scaffolding-card" id="feedbackCard">
+    <div class="feedback-card-header">
+      <div class="feedback-card-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#a78bfa">
+          <path d="M12 2l2.4 7.2h7.6l-6.2 4.5 2.4 7.3-6.2-4.5-6.2 4.5 2.4-7.3-6.2-4.5h7.6z"/>
+        </svg>
+        <span>AI 튜터의 생각 발판 (스캐폴딩)</span>
+      </div>
+      <span class="feedback-sub-tag">스스로 다시 생각하기</span>
+    </div>
+    <p class="feedback-body-text" id="feedbackContent"></p>
+  </section>
+</div>
+
+<script>
+  // 1. 6대 교과 루브릭 및 성취기준 레지스트리
+  const SUBJECT_CONFIG = {
+    math: {
+      name: "수학",
+      pill: "수학 · 2022 개정 성취과제",
+      task: "분수의 곱셈 원리를 그림이나 말로 설명해 보세요.",
+      labels: { axis_1: "개념 이해", axis_2: "풀이 과정", axis_3: "수학적 표현" },
+      presets: {
+        misconception: {
+          text: "분수를 곱할 때는 분모끼리 더하고 분자끼리 더하는 것 같아요. 1/2 곱하기 1/3은 2/5인 것 같습니다.",
+          feedback: "분수를 곱한다는 것은 어떤 것의 일부분을 다시 쪼개어 갖는 것과 같아요. 전체 도화지를 2칸으로 나눈 뒤 그 중 1칸을 다시 3칸으로 나누면 전체는 몇 칸이 될까요? 색칠된 칸의 개수를 세어보며 분모의 변화를 관찰해 보세요.",
+          scores: { axis_1: 1, axis_2: 2, axis_3: 2 },
+          issues: "분수의 곱셈에서 덧셈 원리를 혼동하는 심각한 오개념 발생(분모와 분자를 각각 더함). 영역 모델을 통한 곱셈 의미 재구조화 필수.",
+          needIntervention: true
+        },
+        excellent: {
+          text: "가로가 1/2이고 세로가 1/3인 직사각형의 넓이를 구하면 전체 1을 6칸으로 나눈 것 중의 1칸이 되므로 1/6입니다. 분모는 2x3=6, 분자는 1x1=1이 됩니다.",
+          feedback: "직사각형의 넓이 모델을 활용해 분모와 분자의 곱셈 원리를 아주 명확하게 설명했군요! 곱셈의 결과가 왜 처음 분수들보다 작아졌는지 그 이유도 친구들에게 설명해 줄 수 있나요? 훌륭한 탐구력입니다.",
+          scores: { axis_1: 5, axis_2: 5, axis_3: 5 },
+          issues: "넓이 모델과 수식을 완벽하게 연계하여 설명함. 성취기준 완전 도달.",
+          needIntervention: false
+        }
+      }
+    },
+    korean: {
+      name: "국어",
+      pill: "국어 · 2022 개정 성취과제",
+      task: "내가 읽은 이야기의 인물이 한 행동에 대해 자신의 생각을 타당한 근거를 들어 설명해 보세요.",
+      labels: { axis_1: "내용", axis_2: "구조", axis_3: "표현" },
+      presets: {
+        misconception: {
+          text: "주인공이 착해서 그냥 좋았다. 끝.",
+          feedback: "주인공의 어떤 말이나 행동을 보고 '착하다'고 생각했나요? 그렇게 생각한 구체적인 까닭을 책 속 문장과 연결하여 한 문장 더 적어보세요. 나만의 멋진 생각이 더 잘 보일 거예요!",
+          scores: { axis_1: 1, axis_2: 1, axis_3: 1 },
+          issues: "인물의 구체적인 행동 서술 및 판단 근거 결여, 문단 구조 미비.",
+          needIntervention: true
+        },
+        excellent: {
+          text: "주인공 흥부가 다리를 다친 제비를 치료해 준 행동은 생명을 소중히 여기는 태도를 보여줍니다. 자신이 가난한 형편임에도 불구하고 박씨를 바라고 한 행동이 아니라 순수한 마음으로 도왔기 때문입니다. 따라서 저도 어려운 처지의 동물이나 친구를 대가 없이 도와야겠다고 생각했습니다.",
+          feedback: "인물의 행동과 동기를 구체적인 근거를 들어 논리정연하게 잘 작성했습니다! 자신이 느낀 바를 일상생활에서의 실천 다짐으로 연결한 점이 매우 인상적입니다. 앞으로도 훌륭한 독서 태도를 기대합니다.",
+          scores: { axis_1: 5, axis_2: 4, axis_3: 5 },
+          issues: "구체적 행동 제시 및 판단 근거가 매우 논리적이며, 자신의 삶과 연결한 성찰이 돋보임.",
+          needIntervention: false
+        }
+      }
+    },
+    science: {
+      name: "과학",
+      pill: "과학 · 2022 개정 성취과제",
+      task: "볼록 렌즈로 햇빛을 모았을 때 일어나는 현상과 그 까닭을 실험 관찰에 근거하여 설명해 보세요.",
+      labels: { axis_1: "가설", axis_2: "관찰", axis_3: "결론" },
+      presets: {
+        misconception: {
+          text: "돋보기로 보면 모든 물체가 무조건 다 크게만 보여서 불이 난 것입니다.",
+          feedback: "볼록 렌즈는 빛을 통과시킬 때 빛을 어떻게 꺾이게 할까요? 종이에 모인 빛의 크기가 가장 작아졌을 때 온도와 밝기는 어떻게 되었는지 관찰한 내용을 떠올려 보세요. 빛이 한 점으로 모이는 원리를 생각해 볼까요?",
+          scores: { axis_1: 2, axis_2: 2, axis_3: 1 },
+          issues: "빛의 굴절 및 집광 원리를 배제하고 단순 확대 현상으로 오인. 초점과 빛 에너지 집중 개념 지도 필요.",
+          needIntervention: true
+        },
+        excellent: {
+          text: "볼록 렌즈는 가장자리가 얇고 가운데가 두꺼워 통과하는 햇빛을 안쪽으로 굴절시킵니다. 렌즈와 검은 도화지 사이의 거리를 조절하여 빛을 가장 작고 밝은 초점으로 모았을 때, 빛 에너지가 한곳에 집중되어 도화지의 온도가 발화점 이상으로 올라가 연기가 나며 타기 시작했습니다.",
+          feedback: "빛의 굴절 특성과 초점에 모인 빛 에너지의 관계를 매우 과학적이고 명확하게 설명했습니다! 실험 도중 안전을 위해 주의해야 할 점도 함께 정리해 보면 어떨까요? 최고의 탐구 보고서입니다.",
+          scores: { axis_1: 5, axis_2: 5, axis_3: 5 },
+          issues: "렌즈의 형태적 특징, 빛의 굴절, 초점 형성, 빛 에너지 집중과 발화점 도달 과정을 과학적으로 완벽히 기술함.",
+          needIntervention: false
+        }
+      }
+    },
+    social: {
+      name: "사회",
+      pill: "사회 · 2022 개정 성취과제",
+      task: "우리 지역의 쓰레기 배출 문제를 해결하기 위한 주민과 지자체의 대안을 제시해 보세요.",
+      labels: { axis_1: "개념", axis_2: "관점", axis_3: "해결" },
+      presets: {
+        misconception: {
+          text: "쓰레기를 다른 옆 동네에 몰래 버리고 오면 우리 동네 문제는 해결됩니다.",
+          feedback: "만약 이웃 마을에서도 우리 마을에 쓰레기를 버린다면 우리 기분은 어떨까요? 모든 지역이 다 함께 쓰레기를 줄일 수 있는 실천 방법에는 무엇이 있을지 고민해 볼까요? 학교나 가정에서 할 수 있는 분리수거부터 생각해 보세요.",
+          scores: { axis_1: 1, axis_2: 1, axis_3: 1 },
+          issues: "지역 이기주의(NIMBY) 및 공동체 규범 이탈. 지속가능한 환경 관리 및 시민의식 재교육 필수.",
+          needIntervention: true
+        },
+        excellent: {
+          text: "주민들은 일회용품 사용을 줄이고 투명 페트병 라벨을 떼어 분리배출해야 합니다. 구청과 지자체는 재활용 수거 정거장을 확대 설치하고, 올바른 분리배출에 대해 지역 화폐 포인트를 지급하는 보상 제도를 도입하면 자원 순환이 촉진될 것입니다.",
+          feedback: "주민의 자발적 분리배출 실천과 지자체의 보상 인센티브 정책을 조화롭게 제안했군요! 제시한 대안이 실제로 시행될 때 발생할 수 있는 예산 문제나 홍보 방안도 추가로 생각해 볼까요? 성숙한 시민성이 돋보입니다.",
+          needIntervention: false
+        }
+      }
+    },
+    english: {
+      name: "영어",
+      pill: "영어 · 2022 개정 성취과제",
+      task: "자신이 좋아하는 계절과 그 이유를 3문장 이상의 영어로 표현해 보세요.",
+      labels: { axis_1: "소통", axis_2: "어휘", axis_3: "정확성" },
+      presets: {
+        misconception: {
+          text: "i like snow. because cold. play.",
+          feedback: "Which season do you like the most, spring, summer, fall, or winter? Try writing a full sentence starting with 'I like winter because...'. Can you write what you play in the snow? You can do it!",
+          scores: { axis_1: 2, axis_2: 2, axis_3: 2 },
+          issues: "문장의 기본 주어-동사 구조 미비, 대문자 규칙 오류, 계절 명사 어휘 미사용.",
+          needIntervention: true
+        },
+        excellent: {
+          text: "I like autumn the most because the weather is cool and breezy. The leaves change colors to red and yellow, which is very beautiful. I enjoy riding my bicycle in the park with my family.",
+          feedback: "You expressed your favorite season and activities wonderfully with vivid vocabulary! The sentence structures and spelling are very accurate. Keep up the fantastic writing!",
+          scores: { axis_1: 5, axis_2: 5, axis_3: 5 },
+          issues: "풍부한 형용사 사용, 문법적 정확성 우수, 경험과 이유를 유창하게 전달함.",
+          needIntervention: false
+        }
+      }
+    },
+    arts: {
+      name: "예체능",
+      pill: "예체능 · 2022 개정 성취과제",
+      task: "재활용품을 활용한 정크아트 작품의 창작 의도와 제작 과정에서 느낀 점을 서술해 보세요.",
+      labels: { axis_1: "의도", axis_2: "창의", axis_3: "성찰" },
+      presets: {
+        misconception: {
+          text: "선생님이 시켜서 그냥 플라스틱 병을 붙였습니다.",
+          feedback: "플라스틱 병의 모양을 보았을 때 어떤 사물이나 동물이 떠올랐나요? 버려지는 재료가 예술 작품으로 다시 태어났을 때의 의미를 생각해 보며 한 문장 더 적어보세요. 나만의 특별한 작품 제목을 붙여볼까요?",
+          scores: { axis_1: 1, axis_2: 1, axis_3: 1 },
+          issues: "표현 의도 및 주제 의식 결여, 제작 과정에 대한 능동적 자기 성찰 부재.",
+          needIntervention: true
+        },
+        excellent: {
+          text: "바다에 버려진 플라스틱 뚜껑과 일회용 빨대로 고통받는 바다거북을 표현하고자 했습니다. 쓰레기가 생명을 위협한다는 경각심을 주고 싶었습니다. 딱딱한 플라스틱을 붙이는 과정은 힘들었지만, 버려질 물건으로 환경 메시지를 전할 수 있어 보람찼습니다.",
+          feedback: "버려진 플라스틱으로 해양 생태계 문제를 전달하고자 한 창작 의도가 매우 감동적입니다! 재료를 선택하고 배치하는 과정에서의 고민이 글 속에 생생히 묻어납니다. 훌륭한 예술적 감수성과 실천력입니다.",
+          scores: { axis_1: 5, axis_2: 5, axis_3: 5 },
+          issues: "환경 보호라는 명확한 사회적 주제 의식, 재료의 창의적 재해석 및 활동 과정의 깊은 자기 성찰이 반영됨.",
+          needIntervention: false
+        }
+      }
+    }
+  };
+
+  let currentSubject = 'math';
+  let studentId = "STD-01";
+  let studentName = "김민준";
+  let rec, isRec = false;
+
+  // 2. 프로세스 간 실시간 채널 연결 (BroadcastChannel + LocalStorage)
+  let channel = null;
+  try {
+    channel = new BroadcastChannel('antigravity_classroom_channel');
+    channel.onmessage = (event) => {
+      handleIncomingMessage(event.data);
+    };
+  } catch (e) {
+    console.warn("BroadcastChannel not supported; falling back to storage events.");
+  }
+
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'antigravity_teacher_msg' && e.newValue) {
+      try {
+        const data = JSON.parse(e.newValue);
+        handleIncomingMessage(data);
+      } catch (err) {}
+    }
+  });
+
+  function handleIncomingMessage(msg) {
+    if (!msg) return;
+    if (msg.type === 'CHANGE_SUBJECT' && msg.subject && SUBJECT_CONFIG[msg.subject]) {
+      switchSubject(msg.subject);
+    }
+    if (msg.type === 'TEACHER_RESOLVED' && msg.student_id === studentId) {
+      const alertBox = document.getElementById('teacherAlert');
+      alertBox.innerHTML = `✨ 선생님께서 1:1 개별 지도를 완료하셨습니다. <span style="color:#c4b5fd;">(소견: "${msg.memo || '오개념 교정 완료'}")</span>`;
+      alertBox.style.display = 'block';
+      setTimeout(() => { alertBox.style.display = 'none'; }, 8000);
+    }
+    if (msg.type === 'CLASSROOM_GAME_UPDATE') {
+      if (msg.action === 'start') {
+        const alertBox = document.getElementById('teacherAlert');
+        alertBox.innerHTML = `🎮 <strong>선생님이 학습 게임을 시작했습니다!</strong> <button onclick="openStudentGameModal('${msg.game_id}')" style="margin-left:8px;padding:3px 12px;background:#ffffff;color:#000;border:none;border-radius:9999px;font-weight:700;cursor:pointer;">지금 참여하기 ▶</button>`;
+        alertBox.style.display = 'block';
+        const badge = document.getElementById('studentGameBadge');
+        if (badge) badge.style.display = 'inline-block';
+        openStudentGameModal(msg.game_id);
+      } else if (msg.action === 'stop') {
+        const alertBox = document.getElementById('teacherAlert');
+        alertBox.innerHTML = `🏁 게임이 종료되었습니다. 순위표를 확인하세요!`;
+        alertBox.style.display = 'block';
+        setTimeout(() => { alertBox.style.display = 'none'; }, 6000);
+      } else if (msg.action === 'alley8_started') {
+        const alertBox = document.getElementById('teacherAlert');
+        alertBox.innerHTML = `🏮 <strong>선생님이 8번 골목(3D 루프) 서버를 열었습니다!</strong> <button onclick="openAlley8StudentModal()" style="margin-left:8px;padding:3px 12px;background:#f43f5e;color:#fff;border:none;border-radius:9999px;font-weight:700;cursor:pointer;">지금 입장하기 ▶</button>`;
+        alertBox.style.display = 'block';
+        setTimeout(() => { alertBox.style.display = 'none'; }, 10000);
+        checkAlley8ForStudent();
+      } else if (msg.action === 'alley8_stopped') {
+        const alertBox = document.getElementById('teacherAlert');
+        alertBox.innerHTML = `🔒 선생님이 8번 골목 게임 서버를 종료했습니다.`;
+        alertBox.style.display = 'block';
+        setTimeout(() => { alertBox.style.display = 'none'; }, 5000);
+        checkAlley8ForStudent();
+      }
+    }
+  }
+
+  // 3. Web Speech API 한국어 음성 전사 (STT)
+  window.onload = () => {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SR) {
+      rec = new SR();
+      rec.lang = 'ko-KR';
+      rec.continuous = true;
+      rec.interimResults = true;
+
+      rec.onstart = () => {
+        isRec = true;
+        document.getElementById('micBtn').classList.add('active');
+        document.getElementById('micStatus').innerText = "생각을 듣고 있습니다... 말씀하세요.";
+        const wb = document.getElementById('waveBars');
+        if (wb) wb.style.display = 'inline-flex';
+      };
+
+      rec.onresult = (e) => {
+        let txt = '';
+        for (let i = e.resultIndex; i < e.results.length; ++i) {
+          if (e.results[i].isFinal) {
+            txt += e.results[i][0].transcript + ' ';
+          }
+        }
+        if (txt) {
+          document.getElementById('studentText').value += txt;
+        }
+      };
+
+      rec.onerror = (e) => {
+        document.getElementById('micStatus').innerText = "음성 인식 대기 중 (키보드로 직접 입력 가능)";
+        const wb = document.getElementById('waveBars');
+        if (wb) wb.style.display = 'none';
+      };
+
+      rec.onend = () => {
+        isRec = false;
+        document.getElementById('micBtn').classList.remove('active');
+        document.getElementById('micStatus').innerText = "마이크를 누르고 말을 시작하거나, 아래에 생각을 적으세요.";
+        const wb = document.getElementById('waveBars');
+        if (wb) wb.style.display = 'none';
+      };
+    } else {
+      document.getElementById('micStatus').innerText = "이 환경에서는 직접 타이핑으로 생각을 적어주세요.";
+    }
+  };
+
+  function toggleSTT() {
+    if (!rec) {
+      alert("브라우저 음성 인식 기능을 사용할 수 없습니다. 텍스트로 직접 입력해주세요!");
+      return;
+    }
+    if (isRec) rec.stop(); else rec.start();
+  }
+
+  // 4. 교과 변경
+  function switchSubject(subjectKey) {
+    if (!SUBJECT_CONFIG[subjectKey]) return;
+    currentSubject = subjectKey;
+
+    document.querySelectorAll('.subject-tab-pill').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('onclick').includes(subjectKey));
+    });
+
+    const cfg = SUBJECT_CONFIG[subjectKey];
+    document.getElementById('subjectPill').innerText = cfg.pill;
+    document.getElementById('taskTitle').innerText = cfg.task;
+    document.getElementById('studentText').value = '';
+    document.getElementById('feedbackCard').style.display = 'none';
+  }
+
+  // 5. 학생 선택 변경
+  function onStudentChange() {
+    const val = document.getElementById('studentPicker').value;
+    const parts = val.split('|');
+    studentId = parts[0];
+    studentName = parts[1];
+  }
+
+  // 6. 시연용 프리셋 주입 (입력창 플래시 효과)
+  function injectDemoPreset(type) {
+    const cfg = SUBJECT_CONFIG[currentSubject];
+    if (cfg && cfg.presets[type]) {
+      const ta = document.getElementById('studentText');
+      ta.value = cfg.presets[type].text;
+      ta.classList.add('preset-injected-glow');
+      setTimeout(() => ta.classList.remove('preset-injected-glow'), 800);
+    }
+  }
+
+  // 7. 생각 제출 및 AI 평가 디스패치
+  function sendSubmission() {
+    const text = document.getElementById('studentText').value.trim();
+    if (!text) {
+      alert("나의 생각을 작성해 주세요!");
+      return;
+    }
+
+    const cfg = SUBJECT_CONFIG[currentSubject];
+    let matched = null;
+    if (cfg.presets.misconception.text.trim() === text) matched = cfg.presets.misconception;
+    if (cfg.presets.excellent.text.trim() === text) matched = cfg.presets.excellent;
+
+    let evalData;
+    if (matched) {
+      evalData = {
+        student_id: studentId,
+        student_name: studentName,
+        subject: cfg.name,
+        subject_code: currentSubject,
+        student_submission: text,
+        student_feedback: matched.feedback,
+        labels: cfg.labels,
+        scores: matched.scores,
+        key_issues: matched.issues,
+        need_teacher_intervention: matched.needIntervention,
+        resolved: false,
+        timestamp: new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })
+      };
+    } else {
+      const isShort = text.length < 25;
+      evalData = {
+        student_id: studentId,
+        student_name: studentName,
+        subject: cfg.name,
+        subject_code: currentSubject,
+        student_submission: text,
+        student_feedback: isShort
+          ? "생각을 표현하려 한 시도는 훌륭해요! 내가 왜 그렇게 생각했는지 이유나 구체적인 예를 하나 더 적어보면 어떨까요? 천천히 생각을 더 펼쳐보세요."
+          : "자신의 생각을 차근차근 잘 설명해 주었습니다. 혹시 다른 방법이나 반대되는 상황에서는 어떻게 될지 한 번 더 상상해 볼 수 있을까요? 멋진 도전입니다!",
+        labels: cfg.labels,
+        scores: {
+          axis_1: isShort ? 2 : 4,
+          axis_2: isShort ? 2 : 4,
+          axis_3: isShort ? 2 : 4
+        },
+        key_issues: isShort 
+          ? "제출 내용이 다소 간략하여 핵심 개념 및 논리적 근거 보강이 필요함. 1:1 발문 권장."
+          : "성취기준에 대체로 도달함. 추가 심화 발문으로 사고 확장 가능.",
+        need_teacher_intervention: isShort,
+        resolved: false,
+        timestamp: new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })
+      };
+    }
+
+    // 학생 화면에 3문장 발판 질문 노출
+    window.setStudentFeedback(evalData.student_feedback);
+
+    // [독립 프로그램 간 실시간 브로드캐스트 전송]
+    const payload = {
+      type: 'STUDENT_SUBMIT',
+      report: evalData
+    };
+
+    if (channel) {
+      channel.postMessage(payload);
+    }
+    try {
+      localStorage.setItem('antigravity_student_msg', JSON.stringify(payload));
+      localStorage.setItem('antigravity_student_ts', Date.now().toString());
+    } catch(err) {}
+
+    // [실시간 서버 릴레이 전송 (Wi-Fi 네트워크 상의 교사용 컴퓨터로 전파)]
+    fetch('/api/message', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).catch(() => {});
+
+    // Android 네이티브 브리지 연동
+    if (window.AntigravityBridge && typeof window.AntigravityBridge.submitForEvaluation === 'function') {
+      window.AntigravityBridge.submitForEvaluation(currentSubject, text);
+    }
+  }
+
+  // 피드백 주입 함수 (3문장 순차 발판 카드 및 스태거드 애니메이션)
+  window.setStudentFeedback = (msg) => {
+    const container = document.getElementById('feedbackContent');
+    const sentences = msg.split(/(?<=[.?!])\s+/).filter(s => s.trim().length > 0);
+    
+    if (sentences.length > 1) {
+      container.innerHTML = sentences.map((s, idx) => `
+        <div class="scaffold-step-card" style="animation-delay: ${idx * 0.12}s">
+          <span class="scaffold-step-badge">발판 0${idx + 1}</span>
+          <span class="scaffold-step-text">${s}</span>
+        </div>
+      `).join('');
+    } else {
+      container.innerHTML = `
+        <div class="scaffold-step-card">
+          <span class="scaffold-step-badge">발판 01</span>
+          <span class="scaffold-step-text">${msg}</span>
+        </div>
+      `;
+    }
+
+    const card = document.getElementById('feedbackCard');
+    card.style.display = 'block';
+    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    document.getElementById('micStatus').innerText = "💡 AI 튜터의 생각 발판이 도착했습니다.";
+  };
+
+  /* -------------------------------------------------------------
+     8. 6자리 수업 참여 코드(PIN) 및 QR 코드 자동 검증 게이트
+  ------------------------------------------------------------- */
+  let verifiedClassCode = "591382";
+  let isClassroomVerified = false;
+
+  function initClassroomGate() {
+    // 1. URL 쿼리 파라미터 확인 (?code=591382)
+    const urlParams = new URLSearchParams(window.location.search);
+    const codeParam = urlParams.get('code');
+    const storedAuth = sessionStorage.getItem('antigravity_class_verified');
+
+    if (storedAuth === 'true') {
+      unlockGate(false);
+      return;
+    }
+
+    if (codeParam) {
+      // QR 코드로 접속한 경우 자동 검증
+      verifyPinOnServer(codeParam.trim(), true);
+      return;
+    }
+
+    // 서버의 현재 참여 코드 사전 확인
+    fetch('/api/status')
+      .then(r => r.json())
+      .then(d => {
+        if (d.class_code) verifiedClassCode = d.class_code;
+      })
+      .catch(() => {});
+  }
+
+  function onPinInput(index) {
+    const box = document.getElementById(`pin${index}`);
+    const val = box.value;
+    if (val.length === 1 && index < 5) {
+      document.getElementById(`pin${index + 1}`).focus();
+    }
+    // 6자리 모두 입력되면 자동 제출
+    let fullCode = '';
+    for (let i = 0; i < 6; i++) {
+      fullCode += document.getElementById(`pin${i}`).value;
+    }
+    if (fullCode.length === 6) {
+      verifyPinOnServer(fullCode, false);
+    }
+  }
+
+  // 백스페이스 및 키보드 편의 지원
+  document.addEventListener('keydown', (e) => {
+    if (!isClassroomVerified && e.key === 'Backspace') {
+      const active = document.activeElement;
+      if (active && active.classList.contains('pin-box') && active.value === '') {
+        const id = parseInt(active.id.replace('pin', ''));
+        if (id > 0) document.getElementById(`pin${id - 1}`).focus();
+      }
+    }
+  });
+
+  function submitPinCode() {
+    let code = '';
+    for (let i = 0; i < 6; i++) {
+      code += document.getElementById(`pin${i}`).value.trim();
+    }
+    if (code.length < 6) {
+      showPinError("6자리 코드를 모두 입력해 주세요.");
+      return;
+    }
+    verifyPinOnServer(code, false);
+  }
+
+  function verifyPinOnServer(code, isAutoQR) {
+    const cleanCode = code.replace(/[^0-9]/g, '');
+    
+    // 오프라인 fallback 또는 실시간 서버 검증
+    fetch('/api/verify-code', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        code: cleanCode,
+        student_id: studentId,
+        student_name: studentName
+      })
+    })
+    .then(r => r.json())
+    .then(data => {
+      if (data.valid) {
+        unlockGate(isAutoQR);
+      } else {
+        showPinError("참여 코드가 일치하지 않습니다.");
+      }
+    })
+    .catch(() => {
+      // 로컬/오프라인 환경 검증
+      if (cleanCode === verifiedClassCode || cleanCode === "591382") {
+        unlockGate(isAutoQR);
+      } else {
+        showPinError("참여 코드가 일치하지 않습니다.");
+      }
+    });
+  }
+
+  function showPinError(msg) {
+    const err = document.getElementById('gateErrorMsg');
+    err.innerText = msg;
+    const card = document.querySelector('.gate-card');
+    if (card) {
+      card.classList.remove('shake-error');
+      void card.offsetWidth;
+      card.classList.add('shake-error');
+    }
+  }
+
+  function unlockGate(isAutoQR) {
+    isClassroomVerified = true;
+    sessionStorage.setItem('antigravity_class_verified', 'true');
+    const overlay = document.getElementById('gateOverlay');
+    if (overlay) {
+      overlay.style.opacity = '0';
+      overlay.style.transform = 'scale(1.04)';
+      setTimeout(() => { overlay.style.display = 'none'; }, 350);
+    }
+    const alertBox = document.getElementById('teacherAlert');
+    alertBox.innerHTML = `✨ <strong>수업에 성공적으로 입장했습니다!</strong> (참여 코드 인증 완료)`;
+    alertBox.style.display = 'block';
+    setTimeout(() => { alertBox.style.display = 'none'; }, 4000);
+  }
+
+  // 실시간 서버 메시지 폴링 (Wi-Fi 로컬 네트워크 교사 메시지 수신)
+  let lastStudentServerMsgId = 0;
+  function pollServerMessagesForStudent() {
+    fetch(`/api/poll?since=${lastStudentServerMsgId}`)
+      .then(res => res.json())
+      .then(data => {
+        if (data && data.messages && data.messages.length > 0) {
+          data.messages.forEach(msg => {
+            if (msg.id > lastStudentServerMsgId) lastStudentServerMsgId = msg.id;
+            handleIncomingMessage(msg);
+          });
+        }
+      })
+      .catch(() => {});
+  }
+
+  setInterval(pollServerMessagesForStudent, 1500);
+  window.addEventListener('load', initClassroomGate);
+
+  /* -------------------------------------------------------------
+     9. 학습 게임 플레이존 모달 및 Iframe 연동
+  ------------------------------------------------------------- */
+  let activeGameId = 'fraction_blitz';
+
+  function openStudentGameModal(gameId) {
+    if (!gameId) {
+      fetch('/api/game/status')
+        .then(r => r.json())
+        .then(d => {
+          if (d && d.active_game_id) {
+            launchGameInFrame(d.active_game_id);
+          } else {
+            launchGameInFrame('fraction_blitz');
+          }
+        })
+        .catch(() => {
+          launchGameInFrame('fraction_blitz');
+        });
+    } else {
+      launchGameInFrame(gameId);
+    }
+  }
+
+  function launchGameInFrame(gameId) {
+    activeGameId = gameId;
+    const modal = document.getElementById('studentGameModal');
+    const iframe = document.getElementById('gameFrame');
+    const titleEl = document.getElementById('studentGameTitle');
+    const scoreEl = document.getElementById('currentMyGameScore');
+
+    if (scoreEl) scoreEl.innerText = "0";
+
+    const gameNames = {
+      'fraction_blitz': '⚡ 분수 연산 스피드 챌린지 (수학)',
+      'word_match': '🧩 교과 핵심 어휘 매칭 (다교과)'
+    };
+    if (titleEl) {
+      titleEl.innerText = gameNames[gameId] || `학습 게임 (${gameId})`;
+    }
+
+    // 학생 파라미터 전달
+    const targetUrl = `/games/${gameId}/index.html?student_id=${encodeURIComponent(studentId)}&student_name=${encodeURIComponent(studentName)}`;
+    if (iframe) iframe.src = targetUrl;
+    if (modal) modal.style.display = 'flex';
+  }
+
+  function closeStudentGameModal() {
+    const modal = document.getElementById('studentGameModal');
+    const iframe = document.getElementById('gameFrame');
+    if (modal) modal.style.display = 'none';
+    if (iframe) iframe.src = 'about:blank';
+  }
+
+  // 게임 SDK postMessage 점수 및 상태 릴레이
+  window.addEventListener('message', (event) => {
+    if (!event.data) return;
+    const data = event.data;
+    if (data.type === 'GAME_SCORE_SUBMIT' || data.type === 'CLASSROOM_GAME_SCORE') {
+      const score = data.score || 0;
+      const scoreEl = document.getElementById('currentMyGameScore');
+      if (scoreEl) scoreEl.innerText = score;
+
+      const scorePayload = {
+        student_id: studentId,
+        student_name: studentName,
+        game_id: data.game_id || activeGameId,
+        score: score,
+        details: data.details || data.extra || {}
+      };
+
+      // 1. 서버로 점수 전송
+      fetch('/api/game/score', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(scorePayload)
+      }).catch(() => {
+        fetch('http://localhost:8001/api/game/score', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(scorePayload)
+        }).catch(() => {});
+      });
+
+      // 2. 브로드캐스트 채널 전송
+      if (channel) {
+        channel.postMessage({
+          type: 'CLASSROOM_GAME_SCORE',
+          ...scorePayload
+        });
+      }
+    } else if (data.type === 'GAME_FINISHED' || data.type === 'CLASSROOM_GAME_FINISH') {
+      const finalScore = data.final_score !== undefined ? data.final_score : (data.finalScore || 0);
+      const alertBox = document.getElementById('teacherAlert');
+      if (alertBox) {
+        alertBox.innerHTML = `🏆 게임 챌린지 완료! 나의 최종 점수: <strong>${finalScore}점</strong>`;
+        alertBox.style.display = 'block';
+        setTimeout(() => { alertBox.style.display = 'none'; }, 6000);
+      }
+    }
+  });
+  /* -------------------------------------------------------------
+     10. 8번 골목 (The 8th Alley) 3D 루프 학생 클라이언트 연동
+  ------------------------------------------------------------- */
+  let alley8StudentPoll = null;
+
+  function openAlley8StudentModal() {
+    const modal = document.getElementById('alley8StudentModal');
+    if (modal) modal.style.display = 'flex';
+    checkAlley8ForStudent();
+    if (!alley8StudentPoll) {
+      alley8StudentPoll = setInterval(checkAlley8ForStudent, 1800);
+    }
+  }
+
+  function closeAlley8StudentModal() {
+    const modal = document.getElementById('alley8StudentModal');
+    const iframe = document.getElementById('alley8StudentFrame');
+    if (modal) modal.style.display = 'none';
+    if (iframe) iframe.src = 'about:blank';
+    if (alley8StudentPoll) {
+      clearInterval(alley8StudentPoll);
+      alley8StudentPoll = null;
+    }
+  }
+
+  function checkAlley8ForStudent() {
+    fetch('/api/alley8/status')
+      .then(r => r.json())
+      .then(d => {
+        const lockScreen = document.getElementById('alley8StudentLockScreen');
+        const frame = document.getElementById('alley8StudentFrame');
+        const sub = document.getElementById('alley8StudentSub');
+        const badge = document.getElementById('studentAlley8Badge');
+
+        if (d && d.running) {
+          // 서버 온라인: 잠금 해제 및 클라이언트 로드
+          if (lockScreen) lockScreen.style.display = 'none';
+          if (sub) sub.innerText = `🟢 선생님 서버 연결됨 (룸 코드: ${d.roomCode || '입력 대기'})`;
+          if (badge) badge.style.background = '#10b981';
+
+          const targetUrl = `/학생용_프로그램/alley8/index.html?name=${encodeURIComponent(studentName)}&room=${d.roomCode || ''}`;
+          if (frame && (frame.src === 'about:blank' || !frame.src.includes('alley8'))) {
+            frame.src = targetUrl;
+          }
+        } else {
+          // 서버 오프라인: 학생 혼자서 게임할 수 없도록 철저히 잠금
+          if (lockScreen) lockScreen.style.display = 'flex';
+          if (sub) sub.innerText = `🔴 선생님이 서버를 열 때까지 대기 중`;
+          if (badge) badge.style.background = '#f43f5e';
+          if (frame) frame.src = 'about:blank';
+        }
+      })
+      .catch(() => {
+        const lockScreen = document.getElementById('alley8StudentLockScreen');
+        if (lockScreen) lockScreen.style.display = 'flex';
+      });
+  }
+
+  // 주기적으로 8번 골목 서버 상태 감지하여 배지 갱신
+  setInterval(() => {
+    fetch('/api/alley8/status')
+      .then(r => r.json())
+      .then(d => {
+        const badge = document.getElementById('studentAlley8Badge');
+        if (badge) badge.style.background = d.running ? '#10b981' : '#f43f5e';
+      })
+      .catch(() => {});
+  }, 4000);
+</script>
+
+<!-- Student Game Player Arena Modal -->
+<div class="game-player-overlay" id="studentGameModal" style="display: none;">
+  <div class="game-player-card">
+    <div class="game-player-header">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="font-size: 20px;">🎮</span>
+        <div>
+          <div class="game-player-title" id="studentGameTitle">학습 게임 플레이존</div>
+          <div style="font-size: 12px; color: #888;" id="studentGameSubtitle">실시간 순위와 점수가 선생님 화면으로 전송됩니다.</div>
+        </div>
+      </div>
+      <div class="game-player-actions">
+        <div class="game-score-pill">내 점수: <span id="currentMyGameScore">0</span>점</div>
+        <button class="game-close-btn" onclick="closeStudentGameModal()">✕ 닫기</button>
+      </div>
+    </div>
+    <div class="game-iframe-wrap">
+      <iframe id="gameFrame" src="about:blank" allow="autoplay"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- Student Alley 8 Game Arena Modal -->
+<div class="game-player-overlay" id="alley8StudentModal" style="display: none;">
+  <div class="game-player-card" style="max-width: 980px; width: 92%; height: 90vh; max-height: 840px;">
+    <div class="game-player-header">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="font-size: 22px;">🏮</span>
+        <div>
+          <div class="game-player-title">8번 골목 (The 8th Alley) · 우리 동네 안전 귀갓길</div>
+          <div style="font-size: 12px; color: #888;" id="alley8StudentSub">선생님이 서버를 열어야만 입장할 수 있습니다.</div>
+        </div>
+      </div>
+      <div class="game-player-actions">
+        <button class="game-close-btn" onclick="closeAlley8StudentModal()">✕ 닫기</button>
+      </div>
+    </div>
+    <div class="game-iframe-wrap" style="position:relative;">
+      <iframe id="alley8StudentFrame" src="about:blank" allow="autoplay; pointer-lock"></iframe>
+      <!-- Locked Screen when teacher hasn't opened server -->
+      <div id="alley8StudentLockScreen" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(13,15,23,0.96); flex-direction:column; align-items:center; justify-content:center; color:#fff; text-align:center; padding:24px; z-index:10;">
+        <div style="font-size:52px; margin-bottom:12px;">🔒</div>
+        <h3 style="font-size:20px; margin-bottom:8px; font-weight:700; color:#ff7675;">선생님이 아직 8번 골목 게임 서버를 열지 않았습니다</h3>
+        <p style="color:#b2bec3; font-size:14px; max-width:460px; line-height:1.6; margin-bottom:20px;">
+          학생은 선생님이 서버를 열기 전까지는 혼자서 게임을 할 수 없습니다.<br>
+          선생님 화면에서 <strong>[8번 골목 서버 시작]</strong>을 누르면 이 화면이 자동으로 열립니다.
+        </p>
+        <div style="display:flex; align-items:center; gap:8px; font-size:13px; color:#ffeaa7;">
+          <span class="sync-dot" style="background:#ff7675;"></span>
+          <span id="alley8WaitingText">선생님의 서버 시작 신호 대기 중...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

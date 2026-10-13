@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>8번 골목 (The 8th Alley)</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/three.min.js"></script>
+  <script>
+    if (!window.THREE) {
+      document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+  <div id="crosshair"></div>
+  <div id="hud">
+    <div class="stage-badge-container">
+      <div class="stage-badge">
+        <span>골목길</span>
+        <span class="number-highlight" id="hud-stage-num">튜토리얼</span>
+        <span id="hud-stage-max"></span>
+      </div>
+      <div class="stage-progress-bar">
+        <div class="stage-progress-fill" id="hud-progress-fill"></div>
+      </div>
+      <div id="hud-player-name" style="font-size:0.82rem;color:#a4b0be;margin-top:4px;"></div>
+    </div>
+    <div class="hud-buttons">
+      <button class="hud-btn" id="btn-sound"><span id="sound-icon">&#128266;</span> 소리</button>
+    </div>
+  </div>
+  <div id="guide-bar">
+    <div><span class="key-tag">W A S D</span> 이동</div>
+    <div><span class="key-tag">Shift</span> 달리기</div>
+    <div><span class="key-tag">마우스</span> 시선 회전</div>
+    <div><span class="key-tag">ESC</span> 일시정지</div>
+  </div>
+  <div id="fade-overlay"></div>
+  <div id="lobby-modal">
+    <div id="lobby-box">
+      <h1 class="game-title">8번 <span>골목</span></h1>
+      <p class="game-subtitle">초등 교육용 공간 탐색 루프 퍼즐</p>
+      <div class="lobby-form">
+        <label>이름 / 학번</label>
+        <input type="text" id="input-name" placeholder="예: 홍길동 / 3-2번" maxlength="20">
+        <label style="margin-top:12px;">수업 참여 코드 <span style="color:#a4b0be;font-size:0.8rem;">(교사에게 확인, 없으면 비워두세요)</span></label>
+        <input type="text" id="input-roomcode" placeholder="예: 1234" maxlength="10" style="letter-spacing:4px;font-family:monospace;">
+        <button class="start-btn" id="btn-enter" style="margin-top:18px;">골목길 입장하기</button>
+        <p id="lobby-error" style="color:#e74c3c;font-size:0.88rem;margin-top:8px;display:none;"></p>
+      </div>
+    </div>
+  </div>
+  <div id="blocker" style="display:none;">
+    <div id="instructions-box">
+      <h1 class="game-title">8번 <span>골목</span></h1>
+      <p class="game-subtitle">초등 교육용 공간 탐색 루프 퍼즐 : 우리 동네 안전·지식 귀갓길</p>
+      <div class="rule-box">
+        <p><strong>[ 게임 규칙 및 행동 지침 ]</strong></p>
+        <p>1. <strong>0번 골목</strong>은 게임 방법을 익히는 <strong>튜토리얼 스테이지</strong>입니다.</p>
+        <p>2. 알림판의 문제가 <strong>참(O)</strong>이면 <strong>오던 방향 그대로 직진(⬆)</strong>하세요.</p>
+        <p>3. 알림판의 문제가 <strong>거짓(X)</strong>이면 <strong>뒤로 돌아 U턴하여 되돌아가세요(⬇)</strong>.</p>
+        <p>4. 8문제를 연속으로 올바르게 판단하여 <strong>8번 골목</strong>을 빠져나가세요!</p>
+        <p style="color:#ff7675;margin-top:6px;">* 1번 골목부터는 오답 선택 시 <strong>1번 골목</strong>으로 되돌아갑니다. (0번 튜토리얼은 재방문하지 않음)</p>
+      </div>
+      <button class="start-btn" id="start-btn">골목길 출발하기 (클릭)</button>
+    </div>
+  </div>
+  <div id="explanation-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span class="icon">&#9888;&#65039;</span>
+        <h2>길을 잘못 들었습니다!</h2>
+      </div>
+      <div class="modal-quiz-preview" id="modal-question-text">문제가 여기에 표시됩니다.</div>
+      <div class="modal-answer-comparison">
+        <div class="answer-chip user-choice">
+          <div>내 선택</div>
+          <div style="font-size:1.4rem;" id="modal-user-choice">직진 (O)</div>
+        </div>
+        <div class="answer-chip correct-answer">
+          <div>올바른 정답</div>
+          <div style="font-size:1.4rem;" id="modal-correct-choice">유턴 (X)</div>
+        </div>
+      </div>
+      <div class="modal-explanation">
+        <strong>해설 및 안전 배움터:</strong><br>
+        <span id="modal-explanation-text"></span>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-retry-btn" id="modal-retry-btn">1번 골목에서 다시 시작하기</button>
+      </div>
+    </div>
+  </div>
+  <div id="victory-screen">
+    <div class="victory-box">
+      <div class="victory-trophy">&#127942;</div>
+      <h1 class="victory-title">귀가 성공!</h1>
+      <p class="victory-desc">
+        축하합니다! 8개의 안전 및 상식 문제를 모두 올바르게 판단하여<br>
+        어둡고 긴 8번 골목을 무사히 통과하고 밝은 큰길로 탈출했습니다!
+      </p>
+      <div style="margin-bottom:24px;color:#fbc531;font-size:1.1rem;" id="victory-stats">
+        총 시도 횟수: 1회 | 소요 시간: 00분 00초
+      </div>
+      <button class="victory-restart-btn" id="victory-restart-btn">처음부터 다시 플레이</button>
+    </div>
+  </div>
+  <script src="js/game.js"></script>
+</body>
+</html>

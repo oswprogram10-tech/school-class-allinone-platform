@@ -1,0 +1,59 @@
+# ==========================================
+# Antigravity Integrated Classroom System
+# .gitignore Configuration
+# ==========================================
+
+# 1. Dependency Directories
+node_modules/
+*/node_modules/
+*/*/node_modules/
+
+# 2. Python Cache & Virtual Environments
+__pycache__/
+*/__pycache__/
+*/*/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+
+# 3. Log Files & Databases
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.sqlite3
+*.db
+
+# 4. OS-Generated Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# 5. IDE & Editor Files
+.idea/
+.vscode/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# 6. Godot Engine Cache (Backup Client)
+.godot/
+*.translation
+export_presets.cfg
+
+# 7. Temporary / Scratch Files
+tmp/
+temp/
+scratch/
+*.tmp

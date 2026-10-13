@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>8번 골목 (The 8th Alley)</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/three.min.js"></script>
+  <script>
+    if (!window.THREE) {
+      document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+  <div id="crosshair"></div>
+  <div id="hud">
+    <div class="stage-badge-container">
+      <div class="stage-badge">
+        <span>골목길</span>
+        <span class="number-highlight" id="hud-stage-num">튜토리얼</span>
+        <span id="hud-stage-max"></span>
+      </div>
+      <div class="stage-progress-bar">
+        <div class="stage-progress-fill" id="hud-progress-fill"></div>
+      </div>
+      <div id="hud-player-name" style="font-size:0.82rem;color:#a4b0be;margin-top:4px;"></div>
+    </div>
+    <div class="hud-buttons">
+      <button class="hud-btn" id="btn-sound"><span id="sound-icon">&#128266;</span> 소리</button>
+    </div>
+  </div>
+  <div id="guide-bar">
+    <div><span class="key-tag">W A S D</span> 이동</div>
+    <div><span class="key-tag">Shift</span> 달리기</div>
+    <div><span class="key-tag">마우스</span> 시선 회전</div>
+    <div><span class="key-tag">ESC</span> 일시정지</div>
+  </div>
+
+  <!-- 모바일 & 태블릿 터치 가상 조작 컨트롤러 -->
+  <div id="touch-controls" style="display:none;">
+    <!-- 좌측 가상 방향 패드 (D-Pad) -->
+    <div id="touch-dpad">
+      <button class="dpad-btn dpad-up" id="btn-touch-up">▲</button>
+      <div class="dpad-row">
+        <button class="dpad-btn dpad-left" id="btn-touch-left">◀</button>
+        <div class="dpad-center"></div>
+        <button class="dpad-btn dpad-right" id="btn-touch-right">▶</button>
+      </div>
+      <button class="dpad-btn dpad-down" id="btn-touch-down">▼</button>
+    </div>
+
+    <!-- 우측 퀵 액션 버튼 (직진 O / U턴 X) -->
+    <div id="touch-actions">
+      <button class="touch-act-btn act-forward" id="btn-touch-forward">
+        <span class="act-icon">⭕</span>
+        <span class="act-label">직진 (O)</span>
+      </button>
+      <button class="touch-act-btn act-uturn" id="btn-touch-uturn">
+        <span class="act-icon">↩️</span>
+        <span class="act-label">U턴 (X)</span>
+      </button>
+    </div>
+  </div>
+  <div id="fade-overlay"></div>
+  <div id="lobby-modal">
+    <div id="lobby-box">
+      <h1 class="game-title">8번 <span>골목</span></h1>
+      <p class="game-subtitle">초등 교육용 공간 탐색 루프 퍼즐</p>
+      <!-- 교사 서버 실시간 상태 인디케이터 -->
+      <div id="server-status-pill" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 14px;border-radius:10px;background:#2d3436;border:1px solid #636e72;margin-bottom:16px;font-size:0.86rem;">
+        <span id="server-status-dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#e74c3c;box-shadow:0 0 8px rgba(231,76,60,0.8);"></span>
+        <span id="server-status-text" style="color:#dfe6e9;font-weight:500;">교사 서버 상태 확인 중...</span>
+      </div>
+
+      <div class="lobby-form">
+        <label>이름 / 학번</label>
+        <input type="text" id="input-name" placeholder="예: 김민준 / 1번" maxlength="20">
+        <label style="margin-top:12px;">선생님 룸 코드 <span style="color:#ff7675;font-size:0.8rem;">(필수 입력: 교사가 서버를 열어야 입장 가능)</span></label>
+        <input type="text" id="input-roomcode" placeholder="예: 4자리 코드" maxlength="10" style="letter-spacing:4px;font-family:monospace;">
+        <button class="start-btn" id="btn-enter" style="margin-top:18px;" disabled>🔒 교사가 서버를 시작할 때까지 대기 중</button>
+        <p id="lobby-error" style="color:#e74c3c;font-size:0.88rem;margin-top:8px;display:none;"></p>
+        <p id="lobby-tip" style="color:#a4b0be;font-size:0.8rem;margin-top:12px;line-height:1.4;">
+          ⚠️ 학생은 선생님이 게임 서버를 열기 전까지는 혼자서 게임을 진행할 수 없습니다. 선생님이 교사 화면에서 [8번 골목 서버 시작]을 누르면 잠시 후 입장이 활성화됩니다.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div id="session-ended-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.92);z-index:9999;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px;">
+    <div style="max-width:440px;background:#1e272e;padding:32px;border-radius:18px;border:1px solid #718093;">
+      <div style="font-size:48px;margin-bottom:12px;">🏁</div>
+      <h2 style="font-size:1.5rem;margin-bottom:8px;color:#f5f6fa;">수업 세션이 종료되었습니다</h2>
+      <p style="color:#dcdde1;font-size:0.95rem;line-height:1.6;margin-bottom:20px;">선생님이 게임 서버를 마감했거나 연결이 중단되었습니다.<br>교사용 대시보드에서 최종 결과를 확인해 주세요.</p>
+      <button class="start-btn" onclick="location.reload()" style="background:#0984e3;">다시 대기하기</button>
+    </div>
+  </div>
+  <div id="blocker" style="display:none;">
+    <div id="instructions-box">
+      <h1 class="game-title">8번 <span>골목</span></h1>
+      <p class="game-subtitle">초등 교육용 공간 탐색 루프 퍼즐 : 우리 동네 안전·지식 귀갓길</p>
+      <div class="rule-box">
+        <p><strong>[ 게임 규칙 및 행동 지침 ]</strong></p>
+        <p>1. <strong>0번 골목</strong>은 게임 방법을 익히는 <strong>튜토리얼 스테이지</strong>입니다.</p>
+        <p>2. 알림판의 문제가 <strong>참(O)</strong>이면 <strong>오던 방향 그대로 직진(⬆)</strong>하세요.</p>
+        <p>3. 알림판의 문제가 <strong>거짓(X)</strong>이면 <strong>뒤로 돌아 U턴하여 되돌아가세요(⬇)</strong>.</p>
+        <p>4. 8문제를 연속으로 올바르게 판단하여 <strong>8번 골목</strong>을 빠져나가세요!</p>
+        <p style="color:#ff7675;margin-top:6px;">* 1번 골목부터는 오답 선택 시 <strong>1번 골목</strong>으로 되돌아갑니다. (0번 튜토리얼은 재방문하지 않음)</p>
+      </div>
+      <button class="start-btn" id="start-btn">골목길 출발하기 (클릭)</button>
+    </div>
+  </div>
+  <div id="explanation-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span class="icon">&#9888;&#65039;</span>
+        <h2>길을 잘못 들었습니다!</h2>
+      </div>
+      <div class="modal-quiz-preview" id="modal-question-text">문제가 여기에 표시됩니다.</div>
+      <div class="modal-answer-comparison">
+        <div class="answer-chip user-choice">
+          <div>내 선택</div>
+          <div style="font-size:1.4rem;" id="modal-user-choice">직진 (O)</div>
+        </div>
+        <div class="answer-chip correct-answer">
+          <div>올바른 정답</div>
+          <div style="font-size:1.4rem;" id="modal-correct-choice">유턴 (X)</div>
+        </div>
+      </div>
+      <div class="modal-explanation">
+        <strong>해설 및 안전 배움터:</strong><br>
+        <span id="modal-explanation-text"></span>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-retry-btn" id="modal-retry-btn">1번 골목에서 다시 시작하기</button>
+      </div>
+    </div>
+  </div>
+  <div id="victory-screen">
+    <div class="victory-box">
+      <div class="victory-trophy">&#127942;</div>
+      <h1 class="victory-title">귀가 성공!</h1>
+      <p class="victory-desc">
+        축하합니다! 8개의 안전 및 상식 문제를 모두 올바르게 판단하여<br>
+        어둡고 긴 8번 골목을 무사히 통과하고 밝은 큰길로 탈출했습니다!
+      </p>
+      <div style="margin-bottom:24px;color:#fbc531;font-size:1.1rem;" id="victory-stats">
+        총 시도 횟수: 1회 | 소요 시간: 00분 00초
+      </div>
+      <button class="victory-restart-btn" id="victory-restart-btn">처음부터 다시 플레이</button>
+    </div>
+  </div>
+  <script src="js/game.js"></script>
+</body>
+</html>

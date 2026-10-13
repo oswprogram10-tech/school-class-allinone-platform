@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antigravity Multi-Subject Adaptive Assessment & Classroom Dashboard - 통합 시뮬레이터</title>
+  <style>
+    :root {
+      --primary: #4F46E5;
+      --primary-dark: #3730A3;
+      --bg-dark: #0F172A;
+      --card-bg: #1E293B;
+      --border-color: #334155;
+      --text-main: #F8FAFC;
+      --text-sub: #94A3B8;
+      --danger: #EF4444;
+      --success: #10B981;
+      --warning: #F59E0B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body { background: var(--bg-dark); color: var(--text-main); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+    /* 탑 헤더 툴바 */
+    .top-toolbar {
+      height: 60px;
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      z-index: 10;
+    }
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #6366F1, #4F46E5);
+      color: white;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .select-box, .api-input {
+      background: #0F172A;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      outline: none;
+    }
+    .select-box:focus, .api-input:focus {
+      border-color: var(--primary);
+    }
+    .preset-btn {
+      background: #334155;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .preset-btn:hover { background: #475569; }
+    .preset-btn.urgent { background: rgba(239, 68, 68, 0.2); border: 1px solid var(--danger); color: #FCA5A5; }
+    .preset-btn.urgent:hover { background: var(--danger); color: white; }
+
+    /* 메인 뷰포트 (듀얼 태블릿 시뮬레이션) */
+    .simulator-workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      padding: 16px;
+      overflow: hidden;
+      background: #0B0F19;
+    }
+    .device-frame {
+      display: flex;
+      flex-direction: column;
+      background: var(--card-bg);
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+    }
+    .device-header {
+      padding: 10px 16px;
+      background: #182234;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+    .device-header span.tag {
+      background: #334155;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      color: #CBD5E1;
+    }
+    iframe {
+      width: 100%;
+      flex: 1;
+      border: none;
+      background: #F8FAFC;
+    }
+
+    /* 하단 상태바 */
+    .status-bar {
+      height: 32px;
+      background: #0F172A;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      font-size: 0.78rem;
+      color: var(--text-sub);
+    }
+    .pulse-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      margin-right: 6px;
+      box-shadow: 0 0 8px var(--success);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 컨트롤 툴바 -->
+  <header class="top-toolbar">
+    <div class="brand-title">
+      <span>Antigravity Classroom Suite</span>
+      <span class="brand-badge">2022 개정 6대 교과 통합</span>
+    </div>
+
+    <div class="control-group">
+      <label style="font-size:0.85rem; color:var(--text-sub);">교과:</label>
+      <select id="subjectSelect" class="select-box" onchange="onSubjectChange()">
+        <option value="math" selected>수학 (math)</option>
+        <option value="korean">국어 (korean)</option>
+        <option value="science">과학 (science)</option>
+        <option value="social">사회 (social)</option>
+        <option value="english">영어 (english)</option>
+        <option value="arts">예체능 (arts)</option>
+      </select>
+
+      <label style="font-size:0.85rem; color:var(--text-sub); margin-left:8px;">시연 프리셋:</label>
+      <button class="preset-btn urgent" onclick="injectPreset('misconception')" title="오개념이 포함된 답변을 학생 화면에 입력">🚨 오개념 (개입 필요)</button>
+      <button class="preset-btn" onclick="injectPreset('excellent')" title="성취기준을 충족한 우수 답변 입력">✨ 우수 답변</button>
+
+      <button class="preset-btn" onclick="openStudentViewInTab()" style="margin-left:8px; background:#4F46E5; font-weight:700;">📱 [학생용 프로그램] 단독 실행</button>
+      <button class="preset-btn" onclick="openTeacherViewInTab()" style="background:#059669; font-weight:700;">💻 [교사용 프로그램] 단독 실행</button>
+    </div>
+  </header>
+
+  <!-- 메인 듀얼 태블릿 시뮬레이터 -->
+  <main class="simulator-workspace">
+    <!-- 좌측: 학생용 태블릿 -->
+    <div class="device-frame">
+      <div class="device-header">
+        <div>📱 학생용 배움 단말기 <span class="tag">Web Speech STT & 피드백</span></div>
+        <span id="studentCurrentInfo" style="font-size:0.8rem; color:#A5B4FC;">5학년 2반 1번 김민준</span>
+      </div>
+      <iframe id="studentFrame" src="학생용_프로그램/index.html"></iframe>
+    </div>
+
+    <!-- 우측: 교사용 태블릿 -->
+    <div class="device-frame">
+      <div class="device-header">
+        <div>💻 교사용 Split-View 태블릿 <span class="tag">120° 레이더 차트 & Google Sheets 연동</span></div>
+        <span style="font-size:0.8rem; color:#34D399;">실시간 모니터링 활성</span>
+      </div>
+      <iframe id="teacherFrame" src="교사용_프로그램/index.html"></iframe>
+    </div>
+  </main>
+
+  <!-- 하단 상태 바 -->
+  <footer class="status-bar">
+    <div>
+      <span class="pulse-dot"></span>
+      <span id="logStatus">Native Bridge & Evaluation Dispatcher 온라인 준비 완료</span>
+    </div>
+    <div>
+      <span>아키텍처: Android WebView ↔ Java Bridge ↔ Gemini 1.5 Flash ↔ Google Sheets DB</span>
+    </div>
+  </footer>
+
+  <script>
+    // 6대 교과 루브릭 & 성취과제 정의
+    const SUBJECT_REGISTRY = {
+      math: {
+        name: "수학",
+        task: "분수의 곱셈 원리를 그림이나 말로 설명해 보세요.",
+        labels: { axis_1: "개념 이해", axis_2: "풀이 과정", axis_3: "수학적 표현" },
+        presets: {
+          misconception: {
+            text: "분수를 곱할 때는 분모끼리 더하고 분자끼리 더하는 것 같아요. 1/2 곱하기 1/3은 2/5인 것 같습니다.",
+            scores: { axis_1: 1, axis_2: 2, axis_3: 2 },
+            issues: "분수의 곱셈에서 덧셈 원리를 혼동하는 심각한 오개념 발생(분모와 분자를 각각 더함). 영역 모델을 통한 곱셈 의미 재구조화 필수.",
+            feedback: "분수를 곱한다는 것은 어떤 것의 일부분을 다시 쪼개어 갖는 것과 같아요. 전체 도화지를 2칸으로 나눈 뒤 그 중 1칸을 다시 3칸으로 나누면 전체는 몇 칸이 될까요? 색칠된 칸의 개수를 세어보며 분모의 변화를 관찰해 보세요.",
+            needIntervention: true
+          },
+          excellent: {
+            text: "가로가 1/2이고 세로가 1/3인 직사각형의 넓이를 구하면 전체 1을 6칸으로 나눈 것 중의 1칸이 되므로 1/6입니다. 분모는 2x3=6, 분자는 1x1=1이 됩니다.",
+            scores: { axis_1: 5, axis_2: 5, axis_3: 5 },
+            issues: "넓이 모델과 수식을 완벽하게 연계하여 설명함. 성취기준 완전 도달.",
+            feedback: "직사각형의 넓이 모델을 활용해 분모와 분자의 곱셈 원리를 아주 명확하게 설명했군요! 곱셈의 결과가 왜 처음 분수들보다 작아졌는지 그 이유도 친구들에게 설명해 줄 수 있나요? 훌륭한 탐구력입니다.",
+            needIntervention: false
+          }
+        }
+      },
+      korean: {
+        name: "국어",
+        task: "내가 읽은 이야기의 인물이 한 행동에 대해 자신의 생각을 타당한 근거를 들어 설명해 보세요.",
+        labels: { axis_1: "내용", axis_2: "구조", axis_3: "표현" },
+        presets: {
+          misconception: {
+            text: "주인공이 착해서 그냥 좋았다. 끝.",
+            scores: { axis_1: 1, axis_2: 1, axis_3: 1 },
+            issues: "인물의 구체적인 행동에 대한 서술이 결여되어 있으며, 판단의 근거와 문단 구조가 전혀 갖추어지지 않음.",
+            feedback: "주인공의 어떤 말이나 행동을 보고 '착하다'고 생각했나요? 그렇게 생각한 구체적인 까닭을 책 속 문장과 연결하여 한 문장 더 적어보세요. 민준이만의 멋진 생각이 더 잘 보일 거예요!",
+            needIntervention: true
+          },
+          excellent: {
+            text: "주인공 흥부가 다리를 다친 제비를 치료해 준 행동은 생명을 소중히 여기는 태도를 보여줍니다. 자신이 가난한 형편임에도 불구하고 박씨를 바라고 한 행동이 아니라 순수한 마음으로 도왔기 때문입니다. 따라서 저도 어려운 처지의 동물이나 친구를 대가 없이 도와야겠다고 생각했습니다.",
+            scores: { axis_1: 5, axis_2: 4, axis_3: 5 },
+            issues: "구체적 행동 제시 및 판단 근거가 매우 논리적이며, 자신의 삶과 연결한 성찰이 돋보임.",
+            feedback: "인물의 행동과 동기를 구체적인 근거를 들어 논리정연하게 잘 작성했습니다! 자신이 느낀 바를 일상생활에서의 실천 다짐으로 연결한 점이 매우 인상적입니다. 앞으로도 훌륭한 독서 태도를 기대합니다.",
+            needIntervention: false
+          }
+        }
+      },
+      science: {
+        name: "과학",
+        task: "볼록 렌즈로 햇빛을 모았을 때 일어나는 현상과 그 까닭을 실험 관찰에 근거하여 설명해 보세요.",
+        labels: { axis_1: "가설", axis_2: "관찰", axis_3: "결론" },
+        presets: {
+          misconception: {
+            text: "돋보기로 보면 모든 물체가 무조건 다 크게만 보여서 불이 난 것입니다.",
+            scores: { axis_1: 2, axis_2: 2, axis_3: 1 },
+            issues: "빛의 굴절 및 집광 원리를 배제하고 단순 확대 현상으로 오인. 초점과 빛 에너지 집중 개념 지도 필요.",
+            feedback: "볼록 렌즈는 빛을 통과시킬 때 빛을 어떻게 꺾이게 할까요? 종이에 모인 빛의 크기가 가장 작아졌을 때 온도와 밝기는 어떻게 되었는지 관찰한 내용을 떠올려 보세요. 빛이 한 점으로 모이는 원리를 생각해 볼까요?",
+            needIntervention: true
+          },
+          excellent: {
+            text: "볼록 렌즈는 가장자리가 얇고 가운데가 두꺼워 통과하는 햇빛을 안쪽으로 굴절시킵니다. 렌즈와 검은 도화지 사이의 거리를 조절하여 빛을 가장 작고 밝은 초점으로 모았을 때, 빛 에너지가 한곳에 집중되어 도화지의 온도가 발화점 이상으로 올라가 연기가 나며 타기 시작했습니다.",
+            scores: { axis_1: 5, axis_2: 5, axis_5: 5, axis_3: 5 },
+            issues: "렌즈의 형태적 특징, 빛의 굴절, 초점 형성, 빛 에너지 집중과 발화점 도달 과정을 과학적으로 완벽히 기술함.",
+            feedback: "빛의 굴절 특성과 초점에 모인 빛 에너지의 관계를 매우 과학적이고 명확하게 설명했습니다! 실험 도중 안전을 위해 주의해야 할 점도 함께 정리해 보면 어떨까요? 최고의 탐구 보고서입니다.",
+            needIntervention: false
+          }
+        }
+      },
+      social: {
+        name: "사회",
+        task: "우리 지역의 쓰레기 배출 문제를 해결하기 위한 주민과 지자체의 대안을 제시해 보세요.",
+        labels: { axis_1: "개념", axis_2: "관점", axis_3: "해결" },
+        presets: {
+          misconception: {
+            text: "쓰레기를 다른 옆 동네에 몰래 버리고 오면 우리 동네 문제는 해결됩니다.",
+            scores: { axis_1: 1, axis_2: 1, axis_3: 1 },
+            issues: "지역 이기주의(NIMBY) 및 공동체 규범 이탈. 지속가능한 환경 관리 및 시민의식 재교육 필수.",
+            feedback: "만약 이웃 마을에서도 우리 마을에 쓰레기를 버린다면 우리 기분은 어떨까요? 모든 지역이 다 함께 쓰레기를 줄일 수 있는 실천 방법에는 무엇이 있을지 고민해 볼까요? 학교나 가정에서 할 수 있는 분리수거부터 생각해 보세요.",
+            needIntervention: true
+          },
+          excellent: {
+            text: "주민들은 일회용품 사용을 줄이고 투명 페트병 라벨을 떼어 분리배출해야 합니다. 구청과 지자체는 재활용 수거 정거장을 확대 설치하고, 올바른 분리배출에 대해 지역 화폐 포인트를 지급하는 보상 제도를 도입하면 자원 순환이 촉진될 것입니다.",
+            scores: { axis_1: 5, axis_2: 5, axis_3: 5 },
+            issues: "개인적 차원의 실천과 제도적/행정적 유인책을 다각도로 분석하여 실현 가능한 대안을 도출함.",
+            feedback: "주민의 자발적 분리배출 실천과 지자체의 보상 인센티브 정책을 조화롭게 제안했군요! 제시한 대안이 실제로 시행될 때 발생할 수 있는 예산 문제나 홍보 방안도 추가로 생각해 볼까요? 성숙한 시민성이 돋보입니다.",
+            needIntervention: false
+          }
+        }
+      },
+      english: {
+        name: "영어",
+        task: "자신이 좋아하는 계절과 그 이유를 3문장 이상의 영어로 표현해 보세요.",
+        labels: { axis_1: "소통", axis_2: "어휘", axis_3: "정확성" },
+        presets: {
+          misconception: {
+            text: "i like snow. because cold. play.",
+            scores: { axis_1: 2, axis_2: 2, axis_3: 2 },
+            issues: "문장의 기본 주어-동사 구조 미비, 대문자 규칙 오류, 계절 명사 어휘 미사용.",
+            feedback: "Which season do you like the most, spring, summer, fall, or winter? Try writing a full sentence starting with 'I like winter because...'. Can you write what you play in the snow? You can do it!",
+            needIntervention: true
+          },
+          excellent: {
+            text: "I like autumn the most because the weather is cool and breezy. The leaves change colors to red and yellow, which is very beautiful. I enjoy riding my bicycle in the park with my family.",
+            scores: { axis_1: 5, axis_2: 5, axis_3: 5 },
+            issues: "풍부한 형용사 사용, 문법적 정확성 우수, 경험과 이유를 유창하게 전달함.",
+            feedback: "You expressed your favorite season and activities wonderfully with vivid vocabulary! The sentence structures and spelling are very accurate. Keep up the fantastic writing!",
+            needIntervention: false
+          }
+        }
+      },
+      arts: {
+        name: "예체능",
+        task: "재활용품을 활용한 정크아트 작품의 창작 의도와 제작 과정에서 느낀 점을 서술해 보세요.",
+        labels: { axis_1: "의도", axis_2: "창의", axis_3: "성찰" },
+        presets: {
+          misconception: {
+            text: "선생님이 시켜서 그냥 플라스틱 병을 붙였습니다.",
+            scores: { axis_1: 1, axis_2: 1, axis_3: 1 },
+            issues: "표현 의도 및 주제 의식 결여, 제작 과정에 대한 능동적 자기 성찰 부재.",
+            feedback: "플라스틱 병의 모양을 보았을 때 어떤 사물이나 동물이 떠올랐나요? 버려지는 재료가 예술 작품으로 다시 태어났을 때의 의미를 생각해 보며 한 문장 더 적어보세요. 민준이만의 특별한 작품 제목을 붙여볼까요?",
+            needIntervention: true
+          },
+          excellent: {
+            text: "바다에 버려진 플라스틱 뚜껑과 일회용 빨대로 고통받는 바다거북을 표현하고자 했습니다. 쓰레기가 생명을 위협한다는 경각심을 주고 싶었습니다. 딱딱한 플라스틱을 붙이는 과정은 힘들었지만, 버려질 물건으로 환경 메시지를 전할 수 있어 보람찼습니다.",
+            scores: { axis_1: 5, axis_2: 5, axis_3: 5 },
+            issues: "환경 보호라는 명확한 사회적 주제 의식, 재료의 창의적 재해석 및 활동 과정의 깊은 자기 성찰이 반영됨.",
+            feedback: "버려진 플라스틱으로 해양 생태계 문제를 전달하고자 한 창작 의도가 매우 감동적입니다! 재료를 선택하고 배치하는 과정에서의 고민이 글 속에 생생히 묻어납니다. 훌륭한 예술적 감수성과 실천력입니다.",
+            needIntervention: false
+          }
+        }
+      }
+    };
+
+    let currentSubjectKey = 'math';
+
+    function onSubjectChange() {
+      currentSubjectKey = document.getElementById('subjectSelect').value;
+      const sub = SUBJECT_REGISTRY[currentSubjectKey];
+      
+      const sFrame = document.getElementById('studentFrame');
+      if (sFrame && sFrame.contentWindow) {
+        sFrame.contentWindow.postMessage({
+          type: 'SET_CONTEXT',
+          subject: currentSubjectKey,
+          title: sub.task,
+          studentId: "STD-01",
+          studentName: "김민준"
+        }, '*');
+      }
+
+      document.getElementById('logStatus').innerText = `교과 변경: [${sub.name}] - ${sub.task}`;
+    }
+
+    function injectPreset(type) {
+      const sub = SUBJECT_REGISTRY[currentSubjectKey];
+      const preset = sub.presets[type];
+      if (!preset) return;
+
+      const sFrame = document.getElementById('studentFrame');
+      if (sFrame && sFrame.contentWindow) {
+        const studentDoc = sFrame.contentDocument || sFrame.contentWindow.document;
+        const txtArea = studentDoc.getElementById('studentText');
+        if (txtArea) {
+          txtArea.value = preset.text;
+          document.getElementById('logStatus').innerText = `프리셋 주입됨: [${sub.name} - ${type === 'misconception' ? '오개념' : '우수'}]`;
+        }
+      }
+    }
+
+    // 학생 화면(iframe)에서 전송 이벤트 수신
+    window.addEventListener('message', (event) => {
+      if (event.data && event.data.type === 'STUDENT_SUBMIT') {
+        handleStudentSubmission(event.data);
+      }
+    });
+
+    function handleStudentSubmission(data) {
+      const sub = SUBJECT_REGISTRY[currentSubjectKey] || SUBJECT_REGISTRY.math;
+      document.getElementById('logStatus').innerText = `[Native Bridge] ${data.student_name} 학생 제출물 수신 → 3축 루브릭 평가 엔진 가동 중...`;
+
+      // 텍스트 기반 판별 (프리셋 매칭 or 동적 판별)
+      let matchedPreset = null;
+      for (const key of ['misconception', 'excellent']) {
+        if (sub.presets[key].text.trim() === data.submission.trim()) {
+          matchedPreset = sub.presets[key];
+          break;
+        }
+      }
+
+      let evalData;
+      if (matchedPreset) {
+        evalData = {
+          student_id: data.student_id,
+          student_name: data.student_name,
+          subject: sub.name,
+          student_submission: data.submission,
+          student_feedback: matchedPreset.feedback,
+          labels: sub.labels,
+          scores: matchedPreset.scores,
+          key_issues: matchedPreset.issues,
+          need_teacher_intervention: matchedPreset.needIntervention,
+          resolved: false
+        };
+      } else {
+        // 일반 입력인 경우 지능형 기본 채점 시뮬레이션
+        const isShort = data.submission.length < 25;
+        evalData = {
+          student_id: data.student_id,
+          student_name: data.student_name,
+          subject: sub.name,
+          student_submission: data.submission,
+          student_feedback: isShort 
+            ? "생각을 표현하려 한 시도는 훌륭해요! 내가 왜 그렇게 생각했는지 이유나 구체적인 예를 하나 더 적어보면 어떨까요? 천천히 생각을 더 펼쳐보세요."
+            : "자신의 생각을 차근차근 잘 설명해 주었습니다. 혹시 다른 방법이나 반대되는 상황에서는 어떻게 될지 한 번 더 상상해 볼 수 있을까요? 멋진 도전입니다!",
+          labels: sub.labels,
+          scores: {
+            axis_1: isShort ? 2 : 4,
+            axis_2: isShort ? 2 : 4,
+            axis_3: isShort ? 2 : 4
+          },
+          key_issues: isShort 
+            ? "제출 내용이 다소 간략하여 핵심 개념 및 논리적 근거 보강이 필요함. 1:1 발문 권장."
+            : "전반적인 성취수준에 부합함. 추가 심화 발문으로 사고 확장 가능.",
+          need_teacher_intervention: isShort,
+          resolved: false
+        };
+      }
+
+      // 1. 학생 화면으로 3문장 피드백 반환
+      const sFrame = document.getElementById('studentFrame');
+      if (sFrame && sFrame.contentWindow) {
+        sFrame.contentWindow.postMessage({
+          type: 'SET_FEEDBACK',
+          feedback: evalData.student_feedback
+        }, '*');
+      }
+
+      // 2. 교사 화면으로 3축 레이더 차트 및 진단 리포트 푸시
+      const tFrame = document.getElementById('teacherFrame');
+      if (tFrame && tFrame.contentWindow) {
+        tFrame.contentWindow.postMessage({
+          type: 'PUSH_REPORT',
+          report: evalData
+        }, '*');
+      }
+
+      document.getElementById('logStatus').innerText = 
+        `[평가 완료] 3축 점수: (${evalData.scores.axis_1}, ${evalData.scores.axis_2}, ${evalData.scores.axis_3}) | 개입 필요: ${evalData.need_teacher_intervention ? '🚨 YES' : 'NO'}`;
+    }
+
+    function openStudentViewInTab() {
+      window.open('학생용_프로그램/index.html', '_blank');
+    }
+    function openTeacherViewInTab() {
+      window.open('교사용_프로그램/index.html', '_blank');
+    }
+
+    // 초기화 동기화
+    window.onload = () => {
+      setTimeout(() => {
+        onSubjectChange();
+      }, 500);
+    };
+  </script>
+</body>
+</html>

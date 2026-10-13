@@ -1,0 +1,319 @@
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const os = require('os');
+const { WebSocketServer } = require('ws');
+
+const PORT = 8080;
+
+// 교내 로컬 IP 확인
+function getLocalIp() {
+  const interfaces = os.networkInterfaces();
+  for (const name of Object.keys(interfaces)) {
+    for (const iface of interfaces[name]) {
+      if (iface.family === 'IPv4' && !iface.internal) {
+        return iface.address;
+      }
+    }
+  }
+  return '127.0.0.1';
+}
+
+const LOCAL_IP = getLocalIp();
+
+// 전역 세션 및 룸 상태 관리
+const sessionState = {
+  subject: 'MATH',
+  grade: 4,
+  unitTitle: '4학년 1학기: 괄호와 곱셈 퍼즐',
+  totalGroups: 6,
+  startTime: null,
+  groups: {}
+};
+
+// 1~6모둠 초기화
+for (let i = 1; i <= sessionState.totalGroups; i++) {
+  sessionState.groups[i] = {
+    groupId: i,
+    members: [],
+    currentStage: 1,
+    stageStartTime: null,
+    isStarted: false,
+    clearedStages: [], // [{ stageId: 1, clearTimeStr: '01:25', rawSeconds: 85.0 }]
+    totalSeconds: 0,
+    status: 'WAITING' // WAITING, IN_PROGRESS, CLEARED, STUCK
+  };
+}
+
+// 1. HTTP 서버 (대시보드 웹 서빙 & CSV 리포트 API)
+const server = http.createServer((req, res) => {
+  if (req.url === '/' || req.url === '/dashboard') {
+    const dashPath = path.join(__dirname, 'dashboard.html');
+    fs.readFile(dashPath, 'utf8', (err, data) => {
+      if (err) {
+        res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+        return res.end('대시보드 파일을 불러올 수 없습니다.');
+      }
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end(data);
+    });
+  } else if (req.url === '/studio') {
+    const studioPath = path.join(__dirname, '..', 'studio', 'index.html');
+    fs.readFile(studioPath, 'utf8', (err, data) => {
+      if (err) {
+        res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+        return res.end('스튜디오 파일을 불러올 수 없습니다.');
+      }
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end(data);
+    });
+  } else if (req.url === '/api/report/csv') {
+    // CSV 결과 리포트 추출
+    let csv = '\uFEFF모둠,과목,단원,조원 명단,클리어 스테이지 수,총 소요 시간,세부 기록\n';
+    for (const gid of Object.keys(sessionState.groups)) {
+      const g = sessionState.groups[gid];
+      const membersStr = g.members.map(m => m.name).join(' / ') || '없음';
+      const detailStr = g.clearedStages.map(s => `Stage ${s.stageId}(${s.clearTimeStr})`).join('; ') || '기록 없음';
+      const totalMinutes = Math.floor(g.totalSeconds / 60);
+      const totalSecs = Math.floor(g.totalSeconds % 60);
+      const totalStr = `${totalMinutes}분 ${totalSecs}초`;
+      csv += `${g.groupId}모둠,${sessionState.subject},"${sessionState.unitTitle}","${membersStr}",${g.clearedStages.length},"${totalStr}","${detailStr}"\n`;
+    }
+    res.writeHead(200, {
+      'Content-Type': 'text/csv; charset=utf-8',
+      'Content-Disposition': 'attachment; filename="edupark_class_report.csv"'
+    });
+    res.end(csv);
+  } else {
+    res.writeHead(404, { 'Content-Type': 'text/plain' });
+    res.end('Not Found');
+  }
+});
+
+// 2. WebSocket 서버 (모둠별 룸 분리 채널 및 패킷 릴레이)
+const wss = new WebSocketServer({ server });
+
+const teacherClients = new Set();
+const studentClients = new Map(); // ws => { groupId, studentName, colorIdx }
+
+function broadcastToTeacher(payload) {
+  const msg = JSON.stringify(payload);
+  for (const ws of teacherClients) {
+    if (ws.readyState === ws.OPEN) {
+      ws.send(msg);
+    }
+  }
+}
+
+function broadcastToRoom(groupId, payload, excludeWs = null) {
+  const msg = JSON.stringify(payload);
+  for (const [ws, info] of studentClients.entries()) {
+    if (info.groupId === groupId && ws !== excludeWs && ws.readyState === ws.OPEN) {
+      ws.send(msg);
+    }
+  }
+}
+
+wss.on('connection', (ws) => {
+  ws.on('message', (message) => {
+    try {
+      const data = JSON.parse(message);
+      handleMessage(ws, data);
+    } catch (e) {
+      console.error('JSON 파싱 오류:', e);
+    }
+  });
+
+  ws.on('close', () => {
+    if (teacherClients.has(ws)) {
+      teacherClients.delete(ws);
+    } else if (studentClients.has(ws)) {
+      const info = studentClients.get(ws);
+      studentClients.delete(ws);
+      
+      // 모둠 명단에서 제거
+      const grp = sessionState.groups[info.groupId];
+      if (grp) {
+        grp.members = grp.members.filter(m => m.name !== info.studentName);
+        broadcastToTeacher({
+          event: 'DASHBOARD_UPDATE_GROUPS',
+          groups: sessionState.groups
+        });
+        broadcastToRoom(info.groupId, {
+          event: 'PLAYER_DISCONNECTED',
+          studentName: info.studentName
+        });
+      }
+    }
+  });
+});
+
+function handleMessage(ws, data) {
+  switch (data.event) {
+    // [교사] 대시보드 등록
+    case 'REGISTER_TEACHER_DASHBOARD': {
+      teacherClients.add(ws);
+      ws.send(JSON.stringify({
+        event: 'INIT_DASHBOARD_STATE',
+        sessionState: sessionState,
+        localIp: LOCAL_IP,
+        port: PORT
+      }));
+      break;
+    }
+
+    // [교사] 과목 및 룸 개설 설정 변경
+    case 'CONFIG_SUBJECT_ROOM': {
+      sessionState.subject = data.subject || 'MATH';
+      sessionState.grade = data.grade || 4;
+      sessionState.unitTitle = data.unitTitle || '';
+      broadcastToTeacher({
+        event: 'SESSION_CONFIG_CHANGED',
+        sessionState: sessionState
+      });
+      break;
+    }
+
+    // [교사] 전체 또는 특정 모둠 스테이지 시작 신호
+    case 'START_STAGE_COMMAND': {
+      const targetGroup = data.groupId; // 0이면 전체 모둠
+      const now = Date.now();
+      
+      const startGroup = (gid) => {
+        const g = sessionState.groups[gid];
+        if (g) {
+          g.isStarted = true;
+          g.status = 'IN_PROGRESS';
+          g.stageStartTime = now;
+          broadcastToRoom(gid, {
+            event: 'STAGE_START_SIGNAL',
+            stageId: g.currentStage,
+            startTimestamp: now
+          });
+        }
+      };
+
+      if (targetGroup === 0 || !targetGroup) {
+        for (const gid of Object.keys(sessionState.groups)) startGroup(gid);
+      } else {
+        startGroup(targetGroup);
+      }
+
+      broadcastToTeacher({
+        event: 'DASHBOARD_UPDATE_GROUPS',
+        groups: sessionState.groups
+      });
+      break;
+    }
+
+    // [교사] 원격 개입: 힌트 발송 or 강제 문 개방
+    case 'TEACHER_INTERVENE': {
+      const gid = data.groupId;
+      broadcastToRoom(gid, {
+        event: 'TEACHER_COMMAND',
+        action: data.action, // 'SEND_HINT' or 'FORCE_OPEN_DOOR'
+        message: data.message
+      });
+      break;
+    }
+
+    // [학생] 모둠 방 입장 요청
+    case 'JOIN_GROUP_REQUEST': {
+      const gid = parseInt(data.groupId);
+      const studentName = data.studentName || `학생_${Math.floor(Math.random()*1000)}`;
+      const colorIdx = data.colorIndex || 0;
+
+      studentClients.set(ws, { groupId: gid, studentName, colorIdx });
+      
+      const grp = sessionState.groups[gid];
+      if (grp) {
+        if (!grp.members.some(m => m.name === studentName)) {
+          grp.members.push({ name: studentName, colorIndex: colorIdx });
+        }
+      }
+
+      ws.send(JSON.stringify({
+        event: 'JOIN_GROUP_SUCCESS',
+        groupId: gid,
+        studentName: studentName,
+        currentStage: grp ? grp.currentStage : 1,
+        subject: sessionState.subject,
+        unitTitle: sessionState.unitTitle
+      }));
+
+      // 룸 내 다른 동료들에게 입장 알림
+      broadcastToRoom(gid, {
+        event: 'NEW_PLAYER_JOINED',
+        members: grp ? grp.members : []
+      }, ws);
+
+      // 교사 대시보드 인원 갱신
+      broadcastToTeacher({
+        event: 'DASHBOARD_UPDATE_GROUPS',
+        groups: sessionState.groups
+      });
+      break;
+    }
+
+    // [학생] 위치/이동 동기화 (같은 모둠 내에만 초고속 릴레이)
+    case 'PLAYER_POS_SYNC':
+    case 'PLAYER_INPUT_SYNC':
+    case 'BLOCK_SYNC': {
+      const info = studentClients.get(ws);
+      if (info) {
+        broadcastToRoom(info.groupId, data, ws);
+      }
+      break;
+    }
+
+    // [학생] 스테이지 클리어 보고 (정밀 타이머 기록)
+    case 'STAGE_CLEARED_EVENT': {
+      const info = studentClients.get(ws);
+      if (info) {
+        const grp = sessionState.groups[info.groupId];
+        if (grp && grp.isStarted) {
+          const rawSec = parseFloat(data.elapsedSeconds) || 0.0;
+          const mins = Math.floor(rawSec / 60);
+          const secs = Math.floor(rawSec % 60);
+          const clearStr = `${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+
+          grp.clearedStages.push({
+            stageId: grp.currentStage,
+            clearTimeStr: clearStr,
+            rawSeconds: rawSec
+          });
+          grp.totalSeconds += rawSec;
+          grp.currentStage += 1;
+          grp.isStarted = false;
+          grp.status = 'CLEARED';
+
+          // 교사 대시보드에 실시간 기록 로그 브로드캐스트
+          broadcastToTeacher({
+            event: 'LOG_STAGE_CLEARED',
+            groupId: info.groupId,
+            stageId: grp.currentStage - 1,
+            clearTimeStr: clearStr,
+            groups: sessionState.groups
+          });
+
+          // 룸 내 학생들에게 클리어 팡파레 브로드캐스트
+          broadcastToRoom(info.groupId, {
+            event: 'ROOM_STAGE_CLEARED_ANNOUNCEMENT',
+            clearTimeStr: clearStr,
+            nextStage: grp.currentStage
+          });
+        }
+      }
+      break;
+    }
+  }
+}
+
+server.listen(PORT, '0.0.0.0', () => {
+  console.log('================================================================');
+  console.log('🎮 [에듀 파크 (Edu-Park)] 교사 마스터 서버 & 룸 중계 시스템 구동 완료');
+  console.log(`🌐 로컬 관제 대시보드:  http://${LOCAL_IP}:${PORT}`);
+  console.log(`🎨 맵 커스텀 스튜디오:  http://${LOCAL_IP}:${PORT}/studio`);
+  console.log(`🔌 웹소켓 룸 중계 포트: ws://${LOCAL_IP}:${PORT}`);
+  console.log('================================================================');
+});

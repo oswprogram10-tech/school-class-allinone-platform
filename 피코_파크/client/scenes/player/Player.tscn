@@ -1,0 +1,81 @@
+[gd_scene load_steps=5 format=3 uid="uid://b8y1v2l7r8k3p"]
+
+[ext_resource type="Script" path="res://scripts/player/PlayerController.gd" id="1_pc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(36, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_head"]
+size = Vector2(34, 12)
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 7
+script = ExtResource("1_pc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -24)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="BodyRect" type="ColorRect" parent="Visual"]
+offset_left = -18.0
+offset_top = -48.0
+offset_right = 18.0
+color = Color(0.901961, 0.223529, 0.27451, 1)
+
+[node name="FaceRect" type="ColorRect" parent="Visual"]
+offset_left = -10.0
+offset_top = -38.0
+offset_right = 10.0
+offset_bottom = -28.0
+color = Color(1, 1, 1, 1)
+
+[node name="EyeLeft" type="ColorRect" parent="Visual/FaceRect"]
+offset_left = 3.0
+offset_top = 2.0
+offset_right = 7.0
+offset_bottom = 8.0
+color = Color(0.1, 0.1, 0.1, 1)
+
+[node name="EyeRight" type="ColorRect" parent="Visual/FaceRect"]
+offset_left = 13.0
+offset_top = 2.0
+offset_right = 17.0
+offset_bottom = 8.0
+color = Color(0.1, 0.1, 0.1, 1)
+
+[node name="PlayerLabel" type="Label" parent="Visual"]
+offset_left = -20.0
+offset_top = -68.0
+offset_right = 20.0
+offset_bottom = -48.0
+theme_override_font_sizes/font_size = 14
+text = "P1"
+horizontal_alignment = 1
+
+[node name="Sensors" type="Node2D" parent="."]
+
+[node name="FootRay" type="RayCast2D" parent="Sensors"]
+position = Vector2(0, -6)
+target_position = Vector2(0, 10)
+collision_mask = 3
+
+[node name="PushRayLeft" type="RayCast2D" parent="Sensors"]
+position = Vector2(0, -24)
+target_position = Vector2(-24, 0)
+collision_mask = 4
+
+[node name="PushRayRight" type="RayCast2D" parent="Sensors"]
+position = Vector2(0, -24)
+target_position = Vector2(24, 0)
+collision_mask = 4
+
+[node name="HeadArea" type="Area2D" parent="Sensors"]
+position = Vector2(0, -50)
+collision_layer = 16
+collision_mask = 2
+
+[node name="HeadCollision" type="CollisionShape2D" parent="Sensors/HeadArea"]
+shape = SubResource("RectangleShape2D_head")
