@@ -192,7 +192,8 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     await student.page.reload();await openAnswer(student.page,'경험 설명하기');await student.page.locator('textarea.answer').fill('근거를 보완한 수정 답안');await student.page.getByRole('button',{name:'제출하기',exact:true}).click();await student.page.getByText(/^제출 완료 ·/).waitFor();
     assert.equal((await json(student.context,'detail?assignment_id='+extendedAssignment.id)).result,null);
     await student.page.getByRole('button',{name:'최초·수정 답안 나란히 비교',exact:true}).click();await student.page.getByRole('heading',{name:'최초·수정 답안 비교',exact:true}).waitFor();
-    await student.page.getByText('경험에서 근거를 찾은 최초 답안',{exact:true}).first().waitFor();await student.page.getByText('근거를 보완한 수정 답안',{exact:true}).first().waitFor();await student.page.screenshot({path:path.join(out,'student-answer-comparison.png'),fullPage:true});
+    const comparison=student.page.getByRole('heading',{name:'최초·수정 답안 비교',exact:true}).locator('..');
+    await comparison.getByText('경험에서 근거를 찾은 최초 답안',{exact:true}).waitFor();await comparison.getByText('근거를 보완한 수정 답안',{exact:true}).waitFor();await student.page.screenshot({path:path.join(out,'student-answer-comparison.png'),fullPage:true});
     report.stages.push('P1 whole-assignment no-regrade permission, preserved versions and comparison without automatic republication');
     report.saveHttp=stats(report.requestMs.filter(r=>r.status===200).map(r=>r.ms));
     report.home=stats(report.homeMs);report.authenticatedHome=stats(report.homeRenderMs);report.problem=stats(report.detailMs);
