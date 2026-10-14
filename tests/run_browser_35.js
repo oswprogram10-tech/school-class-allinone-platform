@@ -1,0 +1,137 @@
+// Real Chromium, 35 isolated cookie jars, real HTTP + SQLite. Synthetic data only.
+// Viewport/touch emulation is explicitly not a physical PC/phone/Chromebook test.
+const {chromium}=require('playwright');
+const {spawn}=require('node:child_process');
+const fs=require('node:fs');
+const path=require('node:path');
+const assert=require('node:assert/strict');
+const {performance}=require('node:perf_hooks');
+
+const root=path.resolve(__dirname,'..');
+const out=path.join(__dirname,'device-results');fs.mkdirSync(out,{recursive:true});
+const fixturePath=path.join(__dirname,'tmp','device-test','fixture.json');
+const base='http://localhost:8766';
+const report={kind:'35 independent Chromium contexts against real HTTP server',physicalDevicesTested:0,
+  schoolWifiTested:false,viewports:[],requestMs:[],homeMs:[],detailMs:[],stages:[],browserErrors:[]};
+let server,browser,defaultAssignmentId;
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function json(context,url,body){const r=body?await context.request.post(base+'/api/essay/'+url,{data:body}):await context.request.get(base+'/api/essay/'+url);assert(r.ok(),url+': '+r.status()+' '+await r.text());return r.json();}
+async function login(page,credentials,role='student'){
+  const start=performance.now();
+  await page.goto(base+'/'+(role==='teacher'?'교사용_프로그램':'학생용_프로그램')+'/essay.html');
+  await page.locator('#login-form input[name=login]').fill(credentials.login);
+  await page.locator('#login-form input[name=password]').fill(credentials.password||credentials.code);
+  await page.locator('#login-form button').click();
+  await page.locator('#workspace').waitFor({state:'visible'});
+  if(role==='student')await page.getByRole('heading',{name:'오늘의 과제·학습 기록'}).waitFor();
+  report.homeMs.push(performance.now()-start);
+}
+async function openAnswer(page,title='증발 설명하기'){
+  const start=performance.now();
+  const card=title==='증발 설명하기'?page.locator('section[data-assignment-id="'+defaultAssignmentId+'"]'):page.getByRole('heading',{name:title,exact:true}).locator('..');
+  await card.getByRole('button',{name:'문제·답안·피드백 보기'}).click();
+  await page.locator('textarea.answer').waitFor();
+  report.detailMs.push(performance.now()-start);
+}
+function observe(page){
+  const times=new Map();
+  page.on('pageerror',e=>report.browserErrors.push(e.message));
+  page.on('request',r=>{if(r.url().includes('/api/essay/answer'))times.set(r,performance.now());});
+  page.on('response',r=>{if(times.has(r.request())){report.requestMs.push({status:r.status(),ms:performance.now()-times.get(r.request())});times.delete(r.request());}});
+  page.on('dialog',d=>d.accept());
+}
+async function saved(page){await page.getByText(/^저장됨 ·/).waitFor({timeout:25000});}
+function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorted.length,median:sorted[Math.floor(sorted.length*.5)]||0,p95:sorted[Math.max(0,Math.ceil(sorted.length*.95)-1)]||0,max:sorted.at(-1)||0};}
+
+(async()=>{
+  try{
+    server=spawn(process.env.PYTHON||'python',['-B','tests/device_server.py'],{cwd:root,stdio:['ignore','pipe','pipe']});
+    let ready=false;server.stdout.on('data',b=>{if(b.toString().includes('TEST_READY'))ready=true;});
+    server.stderr.on('data',b=>process.stderr.write(b));
+    for(let i=0;i<120&&!ready;i++){if(server.exitCode!==null)throw Error('Test server exited');await delay(500);}
+    assert(ready,'Test server startup timeout');
+    const fixture=JSON.parse(fs.readFileSync(fixturePath,'utf8'));
+    defaultAssignmentId=fixture.assignment_id;
+    browser=await chromium.launch({args:['--disable-dev-shm-usage']});
+    report.browserVersion=browser.version();
+    const teacherContext=await browser.newContext({locale:'ko-KR',timezoneId:'Asia/Seoul'});
+    const teacher=await teacherContext.newPage();observe(teacher);await login(teacher,fixture.teacher,'teacher');
+    await teacher.getByRole('heading',{name:'교사 대시보드'}).waitFor();
+    await teacher.getByRole('button',{name:'35 · 학급 학생',exact:true}).waitFor();
+    await teacher.screenshot({path:path.join(out,'teacher-desktop.png'),fullPage:true});
+    report.stages.push('teacher class count and dashboard rendered');
+
+    // Physical phones are not controlled here: these are responsive/touch cases.
+    for(const v of [{name:'PC viewport',width:1280,height:900,touch:false},{name:'Chromebook viewport',width:1366,height:768,touch:false},{name:'phone portrait emulation',width:390,height:844,touch:true},{name:'phone landscape emulation',width:844,height:390,touch:true}]){
+      const context=await browser.newContext({viewport:{width:v.width,height:v.height},isMobile:v.touch,hasTouch:v.touch,locale:'ko-KR',timezoneId:'Asia/Seoul'});
+      const page=await context.newPage();observe(page);await login(page,fixture.students[0]);await openAnswer(page);
+      assert(!await page.getByText('비공개 모범 답안: 증발').count());
+      assert(!await page.getByText('비공개 교사 메모').count());
+      assert(!await page.getByText('물의 상태 변화를 떠올려 보세요.').count());
+      const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+2);
+      assert(!overflow,'Horizontal overflow: '+v.name);
+      await page.screenshot({path:path.join(out,v.name.replaceAll(' ','-')+'.png'),fullPage:true});
+      report.viewports.push({...v,overflow,passed:true,physical:false});await context.close();
+    }
+    report.stages.push('responsive portrait/landscape and hidden teacher fields verified');
+
+    const clients=await Promise.all(fixture.students.map(async s=>{const context=await browser.newContext({viewport:{width:1280,height:900},locale:'ko-KR',timezoneId:'Asia/Seoul'});const page=await context.newPage();observe(page);return {student:s,context,page};}));
+    await Promise.all(clients.map(async c=>{await login(c.page,c.student);await openAnswer(c.page);}));
+    report.stages.push('35 independent browser logins and assignment views');
+    await Promise.all(clients.map(async(c,i)=>{await c.page.locator('textarea.answer').fill('자동 저장 '+(i+1)+'번 답안: 물은 증발하여 공기 중으로 이동합니다.');await saved(c.page);}));
+    report.stages.push('35 simultaneous actual 5-second autosaves');
+    await Promise.all(clients.map(async(c,i)=>{await c.page.reload();await openAnswer(c.page);assert.equal(await c.page.locator('textarea.answer').inputValue(),'자동 저장 '+(i+1)+'번 답안: 물은 증발하여 공기 중으로 이동합니다.');}));
+    report.stages.push('35 browser reloads restored server-confirmed answers');
+
+    const first=clients[0];await first.context.setOffline(true);
+    await first.page.locator('textarea.answer').fill('통신 끊김 후 입력 보존');
+    await first.page.getByRole('button',{name:'지금 저장·재시도'}).click();
+    await first.page.getByText(/^저장 실패:/).waitFor();
+    assert.equal(await first.page.locator('textarea.answer').inputValue(),'통신 끊김 후 입력 보존');
+    await first.context.setOffline(false);await first.page.getByRole('button',{name:'지금 저장·재시도'}).click();await saved(first.page);
+    report.stages.push('offline error preserves input and recovers using real browser network offline mode');
+
+    await Promise.all(clients.map(async(c,i)=>{
+      await c.page.locator('textarea.answer').fill('최종 제출 '+(i+1)+'번: 물이 증발해 공기 중으로 이동합니다.');
+      await c.page.getByRole('button',{name:'제출하기',exact:true}).click();
+      await c.page.getByText(/^제출 완료 ·/).waitFor({timeout:30000});
+      assert(await c.page.getByRole('button',{name:'제출하기',exact:true}).isDisabled());
+      const detail=await json(c.context,'detail?assignment_id='+fixture.assignment_id);
+      assert.equal(detail.version.body,'최종 제출 '+(i+1)+'번: 물이 증발해 공기 중으로 이동합니다.');
+      const retry=await json(c.context,'answer',{assignment_id:fixture.assignment_id,body:detail.version.body,submit:true,expected_version:detail.answer.current_version});
+      assert.equal(retry.version,detail.answer.current_version);
+    }));
+    report.stages.push('35 simultaneous final submissions, exact contents, disabled edit and duplicate HTTP retry verified');
+    const submissions=await json(teacherContext,'submissions?assignment_id='+fixture.assignment_id);
+    assert.equal(submissions.students.length,35);assert(submissions.students.every(s=>s.submission_status==='submitted'));
+    assert.equal(new Set(submissions.students.map(s=>s.id)).size,35);
+
+    const student=clients[0];let detail=await json(student.context,'detail?assignment_id='+fixture.assignment_id);assert.equal(detail.result,null);
+    const scores=Object.fromEntries(fixture.problem.rubrics.map(r=>[r.id,r.max_score]));
+    const g=await json(teacherContext,'grade',{answer_version_id:detail.version.id,scores,feedback:'학생 개인 피드백',confirm:true});
+    assert.equal((await json(student.context,'detail?assignment_id='+fixture.assignment_id)).result,null);
+    await json(teacherContext,'publish',{grading_id:g.id});await student.page.reload();await openAnswer(student.page);
+    await student.page.getByText('학생 개인 피드백',{exact:true}).first().waitFor();
+    assert.equal((await json(clients[1].context,'detail?assignment_id='+fixture.assignment_id)).result,null);
+    await student.page.screenshot({path:path.join(out,'student-public-feedback.png'),fullPage:true});
+    report.stages.push('grading hidden before publication; own feedback only after teacher publish');
+
+    await student.page.getByRole('button',{name:'과제 목록',exact:true}).click();
+    await openAnswer(student.page,'탐구 이어가기');await student.page.getByText('전체 2문항 · 현재 2번').waitFor();
+    await student.page.getByRole('button',{name:'이전 문제'}).click();await student.page.getByText('전체 2문항 · 현재 1번').waitFor();
+    report.stages.push('ordered multi-question previous/next navigation');
+
+    const csv=await teacherContext.request.get(base+'/api/essay/export?class_id='+fixture.class_id);assert(csv.ok());assert((await csv.text()).includes('개념 이해'));
+    report.stages.push('CSV readable rubric names and class output');
+    report.saveHttp=stats(report.requestMs.filter(r=>r.status===200).map(r=>r.ms));
+    report.home=stats(report.homeMs);report.problem=stats(report.detailMs);
+    report.students=35;report.exactFinalAnswers=35;report.passed=true;
+    report.threeSecondTarget={saveHttpP95:report.saveHttp.p95<=3000,homeP95:report.home.p95<=3000,homeMax:report.home.max<=3000,problemP95:report.problem.p95<=3000,problemMax:report.problem.max<=3000};
+    assert.equal(report.browserErrors.length,0,'Browser runtime errors');
+  }catch(error){report.passed=false;report.error=error.stack;console.error(error.stack);process.exitCode=1;}
+  finally{
+    fs.writeFileSync(path.join(out,'browser-35-results.json'),JSON.stringify(report,null,2));
+    console.log(JSON.stringify({passed:report.passed,students:report.students,stages:report.stages,saveHttp:report.saveHttp,home:report.home,problem:report.problem,threeSecondTarget:report.threeSecondTarget,error:report.error},null,2));
+    if(browser)await browser.close();if(server)server.kill();
+  }
+})();

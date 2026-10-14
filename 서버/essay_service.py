@@ -57,9 +57,9 @@ class EssayService(EssayStore):
             with closing(sqlite3.connect(self.path)) as db:
                 if db.execute("SELECT 1 FROM sqlite_master WHERE name='schema_meta'").fetchone():
                     version = db.execute("SELECT value FROM schema_meta WHERE key='schema_version'").fetchone()
-                    if version and int(version[0]) > 2:
+                    if version and int(version[0]) > 3:
                         raise EssayError('지원하지 않는 저장소 버전입니다. 서버를 업데이트해 주세요.',503)
-                    if version and int(version[0]) < 2:
+                    if version and int(version[0]) < 3:
                         self.daily_backup()
         super().__init__(path)
         with self.connection() as db:
@@ -86,6 +86,21 @@ class EssayService(EssayStore):
                     actor_id TEXT NOT NULL, request_id TEXT NOT NULL, fingerprint TEXT NOT NULL,
                     response TEXT NOT NULL, PRIMARY KEY(actor_id, request_id)
                 );
+                CREATE TABLE IF NOT EXISTS essay_problem_drafts (
+                    actor_id TEXT NOT NULL REFERENCES users(id), draft_key TEXT NOT NULL,
+                    document TEXT NOT NULL, updated_at TEXT NOT NULL, PRIMARY KEY(actor_id,draft_key)
+                );
+                CREATE TABLE IF NOT EXISTS essay_bundles (
+                    id TEXT PRIMARY KEY, title TEXT NOT NULL, class_id TEXT NOT NULL REFERENCES classes(id),
+                    teacher_id TEXT NOT NULL REFERENCES users(id), created_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS essay_bundle_items (
+                    bundle_id TEXT NOT NULL REFERENCES essay_bundles(id), assignment_id TEXT NOT NULL UNIQUE REFERENCES assignments(id),
+                    position INTEGER NOT NULL, PRIMARY KEY(bundle_id,position)
+                );
+                CREATE TABLE IF NOT EXISTS essay_recovery (
+                    user_id TEXT PRIMARY KEY REFERENCES users(id),salt TEXT NOT NULL,code_hash TEXT NOT NULL
+                );
             ''')
             # Additive upgrade: no existing assessment or Google Sheets rows are replaced.
             if 'number' not in {r['name'] for r in db.execute('PRAGMA table_info(class_members)')}:
@@ -94,7 +109,10 @@ class EssayService(EssayStore):
                 db.execute("ALTER TABLE problems ADD COLUMN evaluation_mode TEXT NOT NULL DEFAULT 'score'")
             if 'level' not in {r['name'] for r in db.execute('PRAGMA table_info(grading_results)')}:
                 db.execute('ALTER TABLE grading_results ADD COLUMN level TEXT')
-            db.execute("UPDATE schema_meta SET value='2' WHERE key='schema_version'")
+            for name,definition in [('show_hint',"INTEGER NOT NULL DEFAULT 1"),('teacher_memo',"TEXT NOT NULL DEFAULT ''"),('char_limit','INTEGER')]:
+                if name not in {r['name'] for r in db.execute('PRAGMA table_info(problems)')}:
+                    db.execute(f'ALTER TABLE problems ADD COLUMN {name} {definition}')
+            db.execute("UPDATE schema_meta SET value='3' WHERE key='schema_version'")
 
     def daily_backup(self):
         """A daily consistent SQLite copy, stored outside public mounts."""
@@ -137,11 +155,14 @@ class EssayService(EssayStore):
         if len(password) < 12:
             raise EssayError('비밀번호는 12자 이상으로 설정해 주세요.')
         user_id = ident()
+        recovery=secrets.token_urlsafe(24)
         with self.connection() as db:
             db.execute('INSERT INTO users(id,role,display_name,created_at) VALUES (?,\'teacher\',?,?)', (user_id, name, utc_now()))
             self.credential(db, user_id, login, password)
+            salt=secrets.token_hex(16)
+            db.execute('INSERT INTO essay_recovery VALUES (?,?,?)',(user_id,salt,digest(recovery,salt)))
             self._audit(db, user_id, 'register', 'user', user_id)
-        return {'id': user_id, 'name': name}
+        return {'id': user_id, 'name': name,'recovery_code':recovery}
 
     def login(self, payload):
         login = text(payload.get('login'), '접속 정보', 80)
@@ -236,11 +257,17 @@ class EssayService(EssayStore):
         clean = {k: text(problem.get(k, ''), k, 20000 if k in {'body','model_answer','hint'} else 200, k in {'title','subject','body'}) for k in ['title','subject','body','grade','unit','model_answer','hint']}
         checked = []
         mode = problem.get('evaluation_mode','score')
+        limit=problem.get('char_limit')
+        if limit is not None and (type(limit) is not int or not 1<=limit<=50000):
+            raise EssayError('글자 수 제한은 1~50000 또는 제한 없음으로 설정해 주세요.')
         if mode not in {'score','level','feedback'}:
             raise EssayError('평가 방식을 확인해 주세요.')
         for r in rubrics:
             if not isinstance(r, dict) or type(r.get('max_score')) is not int or not 0 <= r['max_score'] <= 1000:
                 raise EssayError('배점은 0~1000의 정수여야 합니다.')
+            guide=r.get('level_guide',{})
+            if not isinstance(guide,dict) or any(not str(k).isdigit() or not 0<=int(k)<=r['max_score'] or not isinstance(v,str) or len(v)>2000 for k,v in guide.items()):
+                raise EssayError('수준별 기준을 확인해 주세요.')
             checked.append({'id': ident(), 'label': text(r.get('label'), '평가 요소', 200), 'max_score': r['max_score'],
                             'description': text(r.get('description',''), '평가 내용', 2000, False), 'level_guide': r.get('level_guide', {})})
         if len(json.dumps(checked, ensure_ascii=False)) > 40000:
@@ -262,6 +289,7 @@ class EssayService(EssayStore):
             db.execute('INSERT INTO problems(id,title,grade,subject,unit,body,model_answer,hint,author_id,version,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
                        (clean['id'],clean['title'],clean['grade'],clean['subject'],clean['unit'],clean['body'],clean['model_answer'],clean['hint'],actor,clean['version'],now,now))
             db.execute('UPDATE problems SET evaluation_mode=? WHERE id=?',(mode,clean['id']))
+            db.execute('UPDATE problems SET show_hint=?,teacher_memo=?,char_limit=? WHERE id=?',(int(problem.get('show_hint',True) is True),text(problem.get('teacher_memo',''),'교사용 메모',10000,False),limit,clean['id']))
             for i,r in enumerate(checked):
                 db.execute('INSERT INTO rubrics(id,problem_id,label,description,max_score,level_guide,position) VALUES (?,?,?,?,?,?,?)',
                            (r['id'],clean['id'],r['label'],r['description'],r['max_score'],json.dumps(r['level_guide'],ensure_ascii=False),i))
@@ -286,12 +314,14 @@ class EssayService(EssayStore):
             db.execute('INSERT INTO assignments(id,problem_id,class_id,student_id,starts_at,due_at,allow_late,created_at) VALUES (?,?,?,?,?,?,?,?)',
                        (assignment_id,problem['id'],payload['class_id'],student_id,starts,due,int(payload.get('allow_late') is True),utc_now()))
             db.execute('INSERT INTO essay_snapshots VALUES (?,?)', (assignment_id,json.dumps(problem,ensure_ascii=False)))
+            if payload.get('draft') is True:
+                db.execute("UPDATE assignments SET status='draft' WHERE id=?",(assignment_id,))
             self._audit(db, actor, 'publish', 'assignment', assignment_id)
             return {'id': assignment_id}
 
     def assigned(self, db, actor, assignment_id):
         self.role(db, actor, 'student')
-        row = db.execute("SELECT a.* FROM assignments a JOIN class_members m ON m.class_id=a.class_id WHERE a.id=? AND m.student_id=? AND m.status='active' AND (a.student_id IS NULL OR a.student_id=?)", (assignment_id,actor,actor)).fetchone()
+        row = db.execute("SELECT a.* FROM assignments a JOIN class_members m ON m.class_id=a.class_id WHERE a.id=? AND a.status!='draft' AND m.student_id=? AND m.status='active' AND (a.student_id IS NULL OR a.student_id=?)", (assignment_id,actor,actor)).fetchone()
         if not row:
             raise EssayError('배정된 과제만 열람할 수 있습니다.', 403)
         return dict(row)
@@ -307,8 +337,18 @@ class EssayService(EssayStore):
                 rows = db.execute('SELECT a.*,c.name AS class_name,p.title FROM assignments a JOIN classes c ON c.id=a.class_id JOIN problems p ON p.id=a.problem_id WHERE c.teacher_id=? ORDER BY a.created_at DESC', (actor,))
             else:
                 self.role(db, actor, 'student')
-                rows = db.execute("SELECT a.*,p.title,an.submission_status,an.grading_status FROM assignments a JOIN class_members m ON m.class_id=a.class_id JOIN problems p ON p.id=a.problem_id LEFT JOIN answers an ON an.assignment_id=a.id AND an.student_id=? WHERE m.student_id=? AND m.status='active' AND (a.student_id IS NULL OR a.student_id=?) ORDER BY a.created_at DESC", (actor,actor,actor))
-            return [dict(r) for r in rows]
+                rows = db.execute("SELECT a.*,p.title,an.submission_status,an.grading_status FROM assignments a JOIN class_members m ON m.class_id=a.class_id JOIN problems p ON p.id=a.problem_id LEFT JOIN answers an ON an.assignment_id=a.id AND an.student_id=? WHERE a.status!='draft' AND m.student_id=? AND m.status='active' AND (a.student_id IS NULL OR a.student_id=?) ORDER BY a.created_at DESC", (actor,actor,actor))
+            result=[dict(r) for r in rows]
+            for a in result:
+                if a['status']=='draft':state='draft'
+                elif a['status']=='ended':state='ended'
+                elif a['status']=='closed' or (a['due_at'] and datetime.now(timezone.utc)>datetime.fromisoformat(a['due_at'])):state='closed'
+                elif a['starts_at'] and datetime.now(timezone.utc)<datetime.fromisoformat(a['starts_at']):state='scheduled'
+                else:state='active'
+                a['state']=state
+                bundle=db.execute('SELECT b.id,b.title,i.position FROM essay_bundle_items i JOIN essay_bundles b ON b.id=i.bundle_id WHERE i.assignment_id=?',(a['id'],)).fetchone()
+                if bundle:a['bundle']=dict(bundle)
+            return result
 
     def latest(self, db, answer):
         if not answer:
@@ -320,8 +360,9 @@ class EssayService(EssayStore):
         with self.connection() as db:
             assignment = self.assigned(db, actor, assignment_id)
             problem = self.snapshot(db, assignment)
-            for key in ['model_answer','author_id']:
+            for key in ['model_answer','author_id','teacher_memo']:
                 problem.pop(key, None)
+            if not problem.get('show_hint',True):problem['hint']=''
             answer_row = db.execute('SELECT * FROM answers WHERE assignment_id=? AND student_id=?', (assignment_id,actor)).fetchone()
             answer = dict(answer_row) if answer_row else None
             version = self.latest(db, answer)
@@ -334,11 +375,16 @@ class EssayService(EssayStore):
                     if f and f['public']:
                         result = {'total_score': grade['total_score'], 'level':grade['level'], 'feedback': f['body'], 'scores': {r['rubric_id']:r['score'] for r in db.execute('SELECT * FROM grading_scores WHERE grading_id=?',(grade['id'],))}}
             history = [dict(r) for r in db.execute('SELECT version,body,saved_at,submitted_at FROM answer_versions WHERE answer_id=? AND submitted_at IS NOT NULL ORDER BY version', (answer['id'],))] if answer else []
+            for h in history:
+                v=db.execute('SELECT id FROM answer_versions WHERE answer_id=? AND version=?',(answer['id'],h['version'])).fetchone()
+                h['result']=self.public_result(db,v['id'])
             exception = db.execute('SELECT * FROM essay_exceptions WHERE assignment_id=? AND student_id=?', (assignment_id,actor)).fetchone()
             if exception:
                 assignment['due_at'] = exception['due_at'] or assignment['due_at']
                 assignment['allow_resubmission'] = exception['allow_resubmission']
-            return {'assignment':assignment,'problem':problem,'answer':answer,'version':version,'result':result,'history':history}
+            bundle=db.execute('SELECT bundle_id FROM essay_bundle_items WHERE assignment_id=?',(assignment_id,)).fetchone()
+            navigation=[dict(r) for r in db.execute('SELECT assignment_id,position FROM essay_bundle_items WHERE bundle_id=? ORDER BY position',(bundle['bundle_id'],))] if bundle else [{'assignment_id':assignment_id,'position':0}]
+            return {'assignment':assignment,'problem':problem,'answer':answer,'version':version,'result':result,'history':history,'navigation':navigation}
 
     def save(self, actor, payload):
         text(payload.get('body',''), '답안', 50000, False)
@@ -348,6 +394,9 @@ class EssayService(EssayStore):
             raise EssayError('답안을 작성해 주세요.')
         with self.connection() as db:
             assignment = self.assigned(db, actor, payload.get('assignment_id'))
+            problem=self.snapshot(db,assignment)
+            if problem.get('char_limit') and len(body)>problem['char_limit']:
+                raise EssayError('문제에 설정된 글자 수 제한을 초과했습니다.')
             request_id = payload.get('request_id')
             fingerprint = hashlib.sha256(json.dumps({k:payload.get(k) for k in ['assignment_id','body','expected_version','submit']},sort_keys=True,ensure_ascii=False).encode()).hexdigest()
             if request_id is not None:
@@ -367,8 +416,10 @@ class EssayService(EssayStore):
             ex = db.execute('SELECT * FROM essay_exceptions WHERE assignment_id=? AND student_id=?',(assignment['id'],actor)).fetchone()
             due = ex['due_at'] if ex and ex['due_at'] else assignment['due_at']
             now = datetime.now(timezone.utc)
-            if assignment['status'] != 'published' or (assignment['starts_at'] and now < datetime.fromisoformat(assignment['starts_at'])):
+            if assignment['status'] not in {'published','closed'} or (assignment['starts_at'] and now < datetime.fromisoformat(assignment['starts_at'])):
                 raise EssayError('아직 제출 기간이 아닙니다.', 409)
+            if assignment['status']=='closed' and not (ex and ex['due_at'] and now<datetime.fromisoformat(ex['due_at'])):
+                raise EssayError('마감된 과제입니다.',409)
             if due and now > datetime.fromisoformat(due) and not assignment['allow_late']:
                 raise EssayError('마감된 과제입니다. 선생님께 기한 연장을 요청해 주세요.', 409)
             current = existing['current_version'] if existing else 0
@@ -471,11 +522,12 @@ class EssayService(EssayStore):
             self.own_class(db,actor,assignment['class_id'])
             student=payload.get('student_id')
             self.assigned(db,student,assignment['id'])
-            due=date(payload.get('due_at'))
-            retry=payload.get('allow_resubmission') is True
+            previous=db.execute('SELECT * FROM essay_exceptions WHERE assignment_id=? AND student_id=?',(assignment['id'],student)).fetchone()
+            due=date(payload['due_at']) if 'due_at' in payload else (previous['due_at'] if previous else None)
+            retry=payload['allow_resubmission'] is True if 'allow_resubmission' in payload else bool(previous['allow_resubmission']) if previous else False
             db.execute('INSERT OR REPLACE INTO essay_exceptions VALUES (?,?,?,?)',(assignment['id'],student,due,int(retry)))
             if retry:
-                db.execute("UPDATE answers SET submission_status='revision_allowed',grading_status='ungraded' WHERE assignment_id=? AND student_id=?",(assignment['id'],student))
+                db.execute("UPDATE answers SET submission_status='revision_allowed',grading_status='ungraded' WHERE assignment_id=? AND student_id=? AND submission_status IN ('submitted','resubmission_complete')",(assignment['id'],student))
             self._audit(db,actor,'allow_revision','assignment',assignment['id'],{'student_id':student,'due_at':due})
             return {'status':'updated'}
 
@@ -494,5 +546,131 @@ class EssayService(EssayStore):
             report=self.submissions(actor,a['id'])
             for s in report['students']:
                 grade=s['grade'] or {}
-                writer.writerow([safe(v) for v in [a['title'],s['number'],s['name'],s['submission_status'] or 'not_started',s['submitted_at'],(s['version'] or {}).get('body',''),s['grading_status'] or 'ungraded',grade.get('total_score'),grade.get('level'),json.dumps(grade.get('scores',{}),ensure_ascii=False),grade.get('feedback',''),grade.get('public',False)]])
+                named=[{'평가요소':r['label'],'배점':r['max_score'],'점수':grade.get('scores',{}).get(r['id'])} for r in report['problem']['rubrics']]
+                writer.writerow([safe(v) for v in [a['title'],s['number'],s['name'],s['submission_status'] or 'not_started',s['submitted_at'],(s['version'] or {}).get('body',''),s['grading_status'] or 'ungraded',grade.get('total_score'),grade.get('level'),json.dumps(named,ensure_ascii=False),grade.get('feedback',''),grade.get('public',False)]])
         return '\ufeff'+output.getvalue()
+
+    def public_result(self,db,version_id):
+        grade=db.execute('SELECT * FROM grading_results WHERE answer_version_id=? ORDER BY rowid DESC LIMIT 1',(version_id,)).fetchone()
+        if not grade or not grade['confirmed']:return None
+        f=db.execute('SELECT * FROM feedback WHERE grading_id=?',(grade['id'],)).fetchone()
+        if not f or not f['public']:return None
+        return {'total_score':grade['total_score'],'level':grade['level'],'feedback':f['body'],'scores':{r['rubric_id']:r['score'] for r in db.execute('SELECT * FROM grading_scores WHERE grading_id=?',(grade['id'],))}}
+
+    def drafts(self,actor):
+        with self.connection() as db:
+            self.role(db,actor,'teacher')
+            return [{'key':r['draft_key'],'document':json.loads(r['document']),'updated_at':r['updated_at']} for r in db.execute('SELECT * FROM essay_problem_drafts WHERE actor_id=? ORDER BY updated_at DESC',(actor,))]
+
+    def draft(self,actor,payload):
+        key=text(payload.get('key','new'),'임시저장 키',100)
+        document=payload.get('document')
+        if not isinstance(document,dict) or len(json.dumps(document,ensure_ascii=False))>80000:raise EssayError('임시저장 내용을 확인해 주세요.')
+        with self.connection() as db:
+            self.role(db,actor,'teacher')
+            db.execute('INSERT OR REPLACE INTO essay_problem_drafts VALUES (?,?,?,?)',(actor,key,json.dumps(document,ensure_ascii=False),utc_now()))
+        return {'status':'saved'}
+
+    def bundle(self,actor,payload):
+        ids=payload.get('problem_ids',[])
+        if not isinstance(ids,list) or not 1<=len(ids)<=30 or len(set(ids))!=len(ids):raise EssayError('1~30개의 서로 다른 문제를 선택해 주세요.')
+        # Outer transaction owns all child creations; inline inserts prevent partial bundles.
+        with self.connection() as db:
+            self.own_class(db,actor,payload.get('class_id'))
+            problems=[self.problem_data(db,p) for p in ids]
+            if any(p['author_id']!=actor or not p['rubrics'] for p in problems):raise EssayError('작성한 문제와 평가 기준을 확인해 주세요.')
+            start,due=date(payload.get('starts_at')),date(payload.get('due_at'))
+            if start and due and start>=due:raise EssayError('마감은 시작 이후여야 합니다.')
+            student=payload.get('student_id') or None
+            if student and not db.execute("SELECT 1 FROM class_members WHERE class_id=? AND student_id=? AND status='active'",(payload['class_id'],student)).fetchone():raise EssayError('담당 학급의 학생만 배정할 수 있습니다.',403)
+            bid=ident()
+            db.execute('INSERT INTO essay_bundles VALUES (?,?,?,?,?)',(bid,text(payload.get('title'),'과제 제목',200),payload['class_id'],actor,utc_now()))
+            for pos,p in enumerate(problems):
+                aid=ident()
+                db.execute('INSERT INTO assignments(id,problem_id,class_id,student_id,starts_at,due_at,allow_late,status,created_at) VALUES (?,?,?,?,?,?,?,?,?)',(aid,p['id'],payload['class_id'],student,start,due,int(payload.get('allow_late') is True),'draft' if payload.get('draft') is True else 'published',utc_now()))
+                db.execute('INSERT INTO essay_snapshots VALUES (?,?)',(aid,json.dumps(p,ensure_ascii=False)))
+                db.execute('INSERT INTO essay_bundle_items VALUES (?,?,?)',(bid,aid,pos))
+            self._audit(db,actor,'create_bundle','bundle',bid)
+            return {'id':bid}
+
+    def assignment_state(self,actor,payload):
+        state=payload.get('state')
+        if state not in {'published','closed','ended'}:raise EssayError('과제 상태를 확인해 주세요.')
+        with self.connection() as db:
+            a=db.execute('SELECT * FROM assignments WHERE id=?',(payload.get('assignment_id'),)).fetchone()
+            if not a:raise EssayError('과제를 찾을 수 없습니다.',404)
+            self.own_class(db,actor,a['class_id'])
+            bundle=db.execute('SELECT bundle_id FROM essay_bundle_items WHERE assignment_id=?',(a['id'],)).fetchone()
+            if bundle:db.execute('UPDATE assignments SET status=? WHERE id IN (SELECT assignment_id FROM essay_bundle_items WHERE bundle_id=?)',(state,bundle['bundle_id']))
+            else:db.execute('UPDATE assignments SET status=? WHERE id=?',(state,a['id']))
+            self._audit(db,actor,'assignment_state','assignment',a['id'],{'status':state})
+        return {'status':state}
+
+    def history(self,actor,assignment_id,student_id):
+        with self.connection() as db:
+            a=db.execute('SELECT * FROM assignments WHERE id=?',(assignment_id,)).fetchone()
+            if not a:raise EssayError('과제를 찾을 수 없습니다.',404)
+            self.own_class(db,actor,a['class_id'])
+            rows=db.execute('SELECT g.*,v.version,f.body AS feedback,f.public FROM answers a JOIN answer_versions v ON v.answer_id=a.id JOIN grading_results g ON g.answer_version_id=v.id LEFT JOIN feedback f ON f.grading_id=g.id WHERE a.assignment_id=? AND a.student_id=? ORDER BY g.rowid DESC',(assignment_id,student_id))
+            return [dict(r) for r in rows]
+
+    def account(self,actor,payload):
+        with self.connection() as db:
+            teacher=self.role(db,actor,'teacher')
+            target=payload.get('student_id') or actor
+            if target!=actor:self.own_class(db,actor,payload.get('class_id'))
+            if target!=actor and not db.execute('SELECT 1 FROM class_members WHERE class_id=? AND student_id=?',(payload.get('class_id'),target)).fetchone():raise EssayError('담당 학생만 변경할 수 있습니다.',403)
+            if payload.get('action')=='reissue' and target!=actor:
+                secret=secrets.token_urlsafe(12)
+                credential=db.execute('SELECT login FROM essay_credentials WHERE user_id=?',(target,)).fetchone()
+                db.execute('DELETE FROM essay_credentials WHERE user_id=?',(target,))
+                self.credential(db,target,credential['login'],secret)
+                result={'login':credential['login'],'code':secret}
+            elif payload.get('action')=='password' and target==actor:
+                credential=db.execute('SELECT * FROM essay_credentials WHERE user_id=?',(actor,)).fetchone()
+                old=text(payload.get('current_password'),'현재 비밀번호',200)
+                new=text(payload.get('new_password'),'새 비밀번호',200)
+                if not hmac.compare_digest(digest(old,credential['salt']),credential['secret_hash']) or len(new)<12:raise EssayError('현재 비밀번호와 새 비밀번호(12자 이상)를 확인해 주세요.')
+                db.execute('DELETE FROM essay_credentials WHERE user_id=?',(actor,))
+                self.credential(db,actor,credential['login'],new)
+                result={'status':'password_changed'}
+            elif payload.get('action')=='issue-recovery' and target==actor:
+                credential=db.execute('SELECT * FROM essay_credentials WHERE user_id=?',(actor,)).fetchone()
+                old=text(payload.get('current_password'),'현재 비밀번호',200)
+                if not hmac.compare_digest(digest(old,credential['salt']),credential['secret_hash']):raise EssayError('현재 비밀번호를 확인해 주세요.')
+                code=secrets.token_urlsafe(24);salt=secrets.token_hex(16)
+                db.execute('INSERT OR REPLACE INTO essay_recovery VALUES (?,?,?)',(actor,salt,digest(code,salt)))
+                result={'recovery_code':code}
+            elif payload.get('action')=='deactivate' and target!=actor:
+                db.execute("UPDATE users SET status='inactive' WHERE id=?",(target,))
+                result={'status':'inactive'}
+            elif payload.get('action')=='revoke':result={'status':'revoked'}
+            else:raise EssayError('계정 작업을 확인해 주세요.')
+            db.execute('DELETE FROM essay_sessions WHERE user_id=?',(target,))
+            self._audit(db,actor,'account_'+payload['action'],'user',target)
+            return result
+
+    def recover(self,payload):
+        login=text(payload.get('login'),'로그인 ID',80)
+        code=text(payload.get('recovery_code'),'복구 코드',200)
+        password=text(payload.get('new_password'),'새 비밀번호',200)
+        if len(password)<12:raise EssayError('새 비밀번호는 12자 이상이어야 합니다.')
+        with self.connection() as db:
+            key='recovery:'+login
+            attempt=db.execute('SELECT * FROM essay_auth_attempts WHERE login=?',(key,)).fetchone()
+            if attempt and attempt['blocked_until']>time.time():raise EssayError('잠시 후 다시 시도해 주세요.',429)
+            row=db.execute("SELECT c.user_id,r.salt,r.code_hash FROM essay_credentials c JOIN essay_recovery r ON r.user_id=c.user_id JOIN users u ON u.id=c.user_id WHERE c.login=? AND u.role='teacher' AND u.status='active'",(login,)).fetchone()
+            valid=row and hmac.compare_digest(digest(code,row['salt']),row['code_hash'])
+            if not valid:
+                count=(attempt['failures'] if attempt else 0)+1
+                db.execute('INSERT OR REPLACE INTO essay_auth_attempts VALUES (?,?,?)',(key,count,time.time()+300 if count>=5 else 0))
+            else:
+                db.execute('DELETE FROM essay_auth_attempts WHERE login=?',(key,))
+                db.execute('DELETE FROM essay_credentials WHERE user_id=?',(row['user_id'],))
+                self.credential(db,row['user_id'],login,password)
+                db.execute('DELETE FROM essay_sessions WHERE user_id=?',(row['user_id'],))
+                new_code=secrets.token_urlsafe(24);salt=secrets.token_hex(16)
+                db.execute('UPDATE essay_recovery SET salt=?,code_hash=? WHERE user_id=?',(salt,digest(new_code,salt),row['user_id']))
+                self._audit(db,row['user_id'],'recover_password','user',row['user_id'])
+        if not valid:raise EssayError('접속 정보와 복구 코드가 일치하지 않습니다.',401)
+        return {'status':'recovered','recovery_code':new_code}

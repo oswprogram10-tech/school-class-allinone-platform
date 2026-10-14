@@ -69,6 +69,9 @@ def dispatch(handler):
             handler.end_headers()
             handler.wfile.write(json.dumps(user,ensure_ascii=False).encode())
             return True
+        if action=='recover' and handler.command=='POST':
+            handler.json_response(200,service.recover(payload))
+            return True
         token=cookie_token(handler)
         user=service.authenticate(token)
         actor=user['id']
@@ -83,6 +86,8 @@ def dispatch(handler):
                 'assignments':lambda:service.assignments(actor),
                 'detail':lambda:service.detail(actor,q('assignment_id')),
                 'submissions':lambda:service.submissions(actor,q('assignment_id')),
+                'drafts':lambda:service.drafts(actor),
+                'history':lambda:service.history(actor,q('assignment_id'),q('student_id')),
             }
             if action=='export':
                 data=service.export_csv(actor,q('class_id')).encode('utf-8')
@@ -112,6 +117,10 @@ def dispatch(handler):
                 'grade':lambda:service.grade(actor,payload),
                 'publish':lambda:service.publish(actor,payload),
                 'exception':lambda:service.exception(actor,payload),
+                'problem-draft':lambda:service.draft(actor,payload),
+                'bundle':lambda:service.bundle(actor,payload),
+                'assignment-state':lambda:service.assignment_state(actor,payload),
+                'account':lambda:service.account(actor,payload),
             }
             if action not in writes:
                 raise EssayError('API를 찾을 수 없습니다.',404)

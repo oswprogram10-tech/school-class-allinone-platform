@@ -5,19 +5,19 @@ P1 일부가 구현되어도 P1 전체 완료로 표시하지 않는다.
 
 | ID | 현재 구현 | 근거 |
 |---|---|---|
-| T01 | 학급 선택·과제별 집계·제출/미제출·채점 대기 | 학생용_프로그램/essay.js dashboard |
+| T01 | 실제 학급 학생 수·과제별 제출 대상 집계 분리, 필터 이동·과제 상태 표시 | 학생용_프로그램/essay.js dashboard |
 | T02 | 학급 생성·학생 등록·정보 수정·접속 코드 | essay.js classView, 서버/essay_service.py |
 | T03 | 문제 목록·검색·복제·수정. 삭제는 보존 정책 확정 후 | essay.js problemView |
-| T04 | 제목·학년·교과·단원·문제·모범답안·힌트·루브릭·미리보기. 첨부 P1 | essay.js problemView |
-| T05 | 학급/학생 대상·시작·마감·늦은 제출. 여러 문항 순서는 후속 | essay.js assignmentView |
+| T04 | 서버 임시저장·복원, 수준별 판단 근거, 교사용 메모·힌트 공개·글자 수 제한·저장 후 배포. 첨부 P1 | essay.js problemView |
+| T05 | 전체/개별 배포, 임시저장·배포예정·진행·마감·종료, 여러 문항과 순서 | essay.js assignmentView |
 | T06 | 제출·채점 상태 필터·이름/번호 검색·기한 연장·CSV. 8초 간격 자동 갱신 (입력 중 제외) | essay.js openReport |
-| T07 | 직접 채점·범위 검증·합산·임시저장·피드백·공개·수정 이력·다음 학생 | essay.js gradeView |
+| T07 | 직접 채점·범위 검증·합산·임시저장·피드백·공개·이력 조회·이전/다음 학생·이동 전 저장 | essay.js gradeView |
 | T08 | 학습 이력 제공. 역량 성장 그래프·통계 P1/P2 | 서버/essay_service.py detail |
-| T09 | 로그인·CSV·운영 안내. 개인정보 삭제·계정 보안 관리 UI 후속 | essay.js recordsView |
-| S01 | 배정 과제·제출/채점 상태·마감 표시 | essay.js studentHome |
+| T09 | CSV·비밀번호 변경·복구 코드·세션 폐기. 개인정보 삭제 정책 UI 후속 | essay.js recordsView |
+| S01 | 전체·오늘·진행 중·완료 필터와 과제/답안/채점 상태 | essay.js studentHome |
 | S02 | 문제·힌트·답안·글자 수·5초/30초 저장·확인 제출·복원 | essay.js studentAnswer |
-| S03 | 교사가 공개한 본인 점수/수준/피드백 | essay_service.py detail |
-| S04 | 이전 제출·수정 답안 버전별 조회. 과거 버전별 피드백 조회 확장 후속 | essay.js studentAnswer |
+| S03 | 공개한 본인 항목별 점수/수준/피드백 | essay_service.py detail |
+| S04 | 최초·수정 제출 원문 및 해당 버전의 공개 피드백 조회 | essay.js studentAnswer |
 | FR01 | 독립 계정·학생 코드·세션 쿠키·서버 역할 검증 | essay_service.py login/authenticate |
 | FR02 | 학급명·학년·반·담당 교사 | new_class |
 | FR03 | 학생·학급 소속·개별 접속 정보 | student |

@@ -59,4 +59,5 @@ export_presets.cfg
 tmp/
 temp/
 scratch/
+tests/device-results/
 *.tmp
