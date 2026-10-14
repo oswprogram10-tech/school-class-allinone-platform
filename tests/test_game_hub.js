@@ -15,12 +15,12 @@ test('legacy game entry points navigate in the same page, preserving known conte
 });
 test('only the active iframe initially loads and engine URLs preserve HTTPS',()=>{
   const h=harness(true);vm.runInContext("gameHubRunning.alley8=true;gameHubRunning.donut=true;gameHubRunning.pico=true;switchGameHubTab('alley8')",h.context);
-  assert.equal(h.nodes.get('alley8TeacherFrame').src,'https://localhost:8080/teacher/');assert.equal(h.nodes.has('donutTeacherFrame'),false);
-  vm.runInContext("switchGameHubTab('donut')",h.context);assert.equal(h.nodes.get('donutTeacherFrame').src,'https://localhost:3000/teacher.html');assert.equal(h.nodes.get('alley8TeacherFrame').src,'https://localhost:8080/teacher/');
+  assert.equal(h.nodes.get('alley8TeacherFrame').src,'https://localhost:8000/play/alley8/teacher/');assert.equal(h.nodes.has('donutTeacherFrame'),false);
+  vm.runInContext("switchGameHubTab('donut')",h.context);assert.equal(h.nodes.get('donutTeacherFrame').src,'https://localhost:8000/play/donut/teacher.html');assert.equal(h.nodes.get('alley8TeacherFrame').src,'https://localhost:8000/play/alley8/teacher/');
 });
 test('Pico studio uses the large page iframe rather than a popup',()=>{
-  const h=harness(true);vm.runInContext("gameHubRunning.pico=true;openPicoStudio()",h.context);assert.equal(h.nodes.get('picoTeacherFrame').src,'https://localhost:5000/studio');assert.equal(new URL(h.location.href).searchParams.get('view'),'studio');
-  vm.runInContext('showPicoDashboard()',h.context);assert.equal(h.nodes.get('picoTeacherFrame').src,'https://localhost:5000/dashboard');assert.equal(new URL(h.location.href).searchParams.has('view'),false);
+  const h=harness(true);vm.runInContext("gameHubRunning.pico=true;openPicoStudio()",h.context);assert.equal(h.nodes.get('picoTeacherFrame').src,'https://localhost:8000/play/pico/studio');assert.equal(new URL(h.location.href).searchParams.get('view'),'studio');
+  vm.runInContext('showPicoDashboard()',h.context);assert.equal(h.nodes.get('picoTeacherFrame').src,'https://localhost:8000/play/pico/dashboard');assert.equal(new URL(h.location.href).searchParams.has('view'),false);
 });
 test('denied game controls never report success or fall back to a different server',async()=>{
   const calls=[],h=harness(true,async(url)=>{calls.push(url);return {ok:false,status:403};});h.nodes.set('gameSelector',{value:'fraction_blitz'});

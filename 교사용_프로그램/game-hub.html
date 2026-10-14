@@ -6,6 +6,14 @@
 <header class="page-header"><div><p class="eyebrow">교사 통합 운영</p><h1>🎮 통합 게임 관제실</h1><p>게임별 서버 제어·학생 접속 안내·실시간 관제를 한 페이지에서 관리합니다.</p></div><nav><a href="./">학급 대시보드로 돌아가기</a><a href="essay.html">생각쑥쑥 평가</a><button id="refreshAllGames" type="button" onclick="checkAllGamesStatus()">상태 새로고침</button></nav></header>
 <p class="page-notice" id="gameHubNotice" role="status" aria-live="polite"></p>
 <main id="gameHubMain">
+<section class="game-management" aria-label="공통 서버 관리">
+<h2>공통 서버 관리</h2>
+<label for="gameHubClass">게임 시작 시 연결할 학급</label> <select id="gameHubClass"><option value="">기존 공유 교실 (호환 모드)</option></select>
+<button id="gameHubRelease" type="button" onclick="releaseGameHubClass()" disabled>종료된 게임의 학급 연결 해제</button>
+<p id="gameHubClassHint">학급 제한 모드는 담당 교사와 해당 학급에 로그인한 학생만 접속합니다. 게임별 한 학급만 운영하며 실행 중 학급을 바꿀 수 없습니다.</p>
+<p>게임 서버 종료·재시작 시 기존 게임의 메모리 진행 상태는 초기화됩니다. 페이지 이동·탭 변경은 서버를 종료하지 않습니다.</p>
+<p id="gameHubRuntimeStatus" role="status">상태 확인 중…</p><details><summary>최근 서버 운영 기록</summary><pre id="gameHubRuntimeLog"></pre></details>
+</section>
 <!-- Hub Tabs Bar -->
     <div class="hub-tabs-bar" role="tablist" aria-label="게임 종류">
       <button class="hub-tab-btn active" id="hubTabBtn_minigame" onclick="switchGameHubTab('minigame')">

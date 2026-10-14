@@ -61,6 +61,23 @@ class TLSIntegrationTests(unittest.TestCase):
                 status,_,_=request(5000,'/',headers={'Connection':'Upgrade','Upgrade':'websocket','Sec-WebSocket-Key':base64.b64encode(b'synthetic-key-12').decode(),'Sec-WebSocket-Version':'13','Origin':'https://localhost:8000'})
                 self.assertEqual(status,101)
                 self.assertEqual(request(3000,'/api/room/create','POST',{'title':'차단'},{'Cookie':cookie,'Origin':'http://localhost:3000'})[0],403)
+                # Same external port: verify trusted certificate on both relay legs.
+                _,hdr,_=request(8000,'/'+__import__('urllib.parse',fromlist=['quote']).quote('교사용_프로그램')+'/')
+                main_cookie=hdr['Set-Cookie'].split(';')[0]
+                self.assertEqual(request(8000,'/play/alley8/teacher/',headers={'Cookie':main_cookie})[0],200)
+                status,_,_=request(8000,'/play/pico/',headers={'Cookie':main_cookie,'Connection':'Upgrade','Upgrade':'websocket','Sec-WebSocket-Key':base64.b64encode(b'synthetic-key-12').decode(),'Sec-WebSocket-Version':'13','Origin':'https://localhost:8000'})
+                self.assertEqual(status,101)
+                status,hdr,_=request(8000,'/play/donut/api/stream?pin='+pin+'&role=student',headers={'Origin':'https://localhost:8000'})
+                self.assertEqual(status,200);self.assertTrue(hdr['Content-Type'].startswith('text/event-stream'))
+                _,hdr,_=request(8000,'/api/essay/login','POST',{'login':'tls-test','password':'synthetic-password-123'})
+                account_cookie=hdr['Set-Cookie'].split(';')[0]
+                _,_,raw=request(8000,'/api/essay/class','POST',{'name':'합성 TLS 학급'},{'Cookie':account_cookie})
+                class_id=json.loads(raw)['id']
+                self.assertEqual(request(8000,'/api/games/pico/stop','POST',{}, {'Cookie':account_cookie})[0],200)
+                self.assertEqual(request(8000,'/api/games/pico/start','POST',{'class_id':class_id}, {'Cookie':account_cookie})[0],200)
+                self.assertEqual(request(5000,'/student.html')[0],403)
+                self.assertEqual(request(8000,'/play/pico/dashboard',headers={'Cookie':account_cookie})[0],200)
+                self.assertEqual(request(8000,'/play/pico/dashboard',headers={'Cookie':main_cookie})[0],403)
             finally:
                 if process.poll() is None:process.send_signal(signal.SIGINT)
                 try:process.wait(timeout=12)

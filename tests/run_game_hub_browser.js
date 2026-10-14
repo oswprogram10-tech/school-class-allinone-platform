@@ -47,6 +47,23 @@ async function data(route,body){const response=body?await context.request.post(b
     await page.setViewportSize({width:390,height:844});assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2));await page.screenshot({path:path.join(out,'game-hub-phone-page.png'),fullPage:true});report.stages.push('responsive narrow viewport has no horizontal page overflow (emulation only)');
     const denied=await browser.newContext();const response=await denied.request.post(base+'/api/game/control',{data:{action:'start'}});assert.equal(response.status(),403);await denied.close();report.stages.push('unauthenticated direct game control remains forbidden');
     await page.getByRole('link',{name:'학급 대시보드로 돌아가기',exact:true}).click();await page.waitForURL(url=>decodeURIComponent(url.pathname)==='/교사용_프로그램/');assert.equal((await data('/api/pico/status')).running,true);report.stages.push('return to class page does not stop games or lose server state');
+    // Exercise class selection through the real teacher UI, not only the API.
+    await data('/api/essay/register',{login:'game-ui-owner',name:'합성 게임 교사',password:'synthetic-password-123'});
+    await data('/api/essay/login',{login:'game-ui-owner',password:'synthetic-password-123'});
+    const classroom=await data('/api/essay/class',{name:'합성 관제 학급'});
+    const learner=await data('/api/essay/student',{class_id:classroom.id,name:'합성 게임 학생'});
+    await page.setViewportSize({width:1600,height:1000});await page.goto(base+'/교사용_프로그램/game-hub.html?tab=pico');
+    await page.frameLocator('#picoTeacherFrame').locator('#groupsContainer').waitFor();await page.locator('#btnPicoToggleServer').click();
+    await page.getByText('서버 중지됨 (학생 플레이 차단 상태)',{exact:true}).waitFor();await page.locator('#gameHubClass').selectOption({label:'합성 관제 학급'});
+    await page.locator('#btnPicoToggleServer').click();await page.frameLocator('#picoTeacherFrame').locator('#groupsContainer').waitFor();
+    assert.equal((await data('/api/pico/status')).scope.class_id,classroom.id);await page.getByText(/생각쑥쑥 학급 제한 모드/).waitFor();
+    await page.screenshot({path:path.join(out,'game-hub-class-bound.png'),fullPage:true});
+    const learnerContext=await browser.newContext();await learnerContext.request.post(base+'/api/essay/login',{data:{login:learner.login,password:learner.code}});
+    const learnerPage=await learnerContext.newPage();await learnerPage.goto(base+'/학생용_프로그램/game-entry.html');await learnerPage.getByRole('link',{name:'피코 파크 · 학급 제한'}).waitFor();
+    await learnerPage.screenshot({path:path.join(out,'game-student-entry.png'),fullPage:true});await learnerContext.close();
+    report.stages.push('teacher UI class reservation and authenticated student entry list work through the same main port');
+    await page.locator('#btnPicoToggleServer').click();await page.getByText('서버 중지됨 (학생 플레이 차단 상태)',{exact:true}).waitFor();await page.locator('#gameHubRelease').click();
+    await page.getByText('학급 연결을 해제했습니다. 다음 시작에서 학급을 선택할 수 있습니다.',{exact:true}).waitFor();assert.equal((await data('/api/pico/status')).scope,null);
     assert.equal(report.browserErrors.length,0,'Runtime errors');assert.equal(report.popups,0,'Unexpected popup');report.passed=true;
   }catch(error){report.error=error.stack;process.exitCode=1;console.error(error.stack);if(browser){const page=browser.contexts()[0]?.pages()[0];if(page)await page.screenshot({path:path.join(out,'game-hub-failure.png'),fullPage:true}).catch(()=>{});}}
   finally{

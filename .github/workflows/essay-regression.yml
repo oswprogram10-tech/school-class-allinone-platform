@@ -22,7 +22,7 @@ jobs:
       - name: Python workflow and regression tests
         run: python -B -m unittest discover -s tests -p "test_*.py" -v
       - name: Game security and essay UI logic
-        run: node --test tests/test_game_security.js tests/test_essay_browser.js tests/test_game_hub.js
+        run: node --test tests/test_game_security.js tests/test_essay_browser.js tests/test_game_hub.js tests/test_game_gateway.js
       - name: Certificate-verified HTTPS WSS SSE integration (synthetic records only)
         env:
           RUN_CLASSROOM_TLS_INTEGRATION: '1'
@@ -37,6 +37,10 @@ jobs:
         env:
           RUN_GAME_HUB_INTEGRATION: '1'
         run: node tests/run_game_hub_browser.js
+      - name: Common game lifecycle gateway class isolation and transport measurements
+        env:
+          RUN_GAME_STACK_INTEGRATION: '1'
+        run: node tests/run_game_stack.js
       - name: Upload browser screenshots and measured results
         if: always()
         uses: actions/upload-artifact@v4

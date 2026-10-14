@@ -527,7 +527,7 @@ function escapeHtml(value) {
           document.getElementById('livePin').textContent = roomPin;
 
           // 실제 서버 IP 기반 URL 재갱신
-          const realStudentUrl = `${location.protocol}//${json.localIp || window.location.hostname}:3000/student.html?pin=${roomPin}`;
+          const realStudentUrl = window.ClassroomGameURL ? ClassroomGameURL('/student.html?pin='+roomPin) : `${location.protocol}//${json.localIp || window.location.hostname}:3000/student.html?pin=${roomPin}`;
           document.getElementById('lobbyUrlText').textContent = realStudentUrl;
           qrBox.innerHTML = '';
           new QRCode(qrBox, { text: realStudentUrl, width: 180, height: 180 });

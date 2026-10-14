@@ -35,7 +35,7 @@ function connect() {
     switch(msg.type) {
       case 'server_info':
         document.getElementById('room-code-display').textContent = msg.roomCode;
-        document.getElementById('student-url').textContent = `${location.protocol}//${msg.ip}:${msg.port}/student/`;
+        document.getElementById('student-url').textContent = window.ClassroomGameURL ? ClassroomGameURL('/student/') : `${location.protocol}//${msg.ip}:${msg.port}/student/`;
         currentQuizData = msg.quizData || [...DEFAULT_QUIZ_DATA];
         buildRail();
         renderQuizList();

@@ -63,6 +63,8 @@ function broadcastToRoom(pin, event, data) {
 // HTTP 서버 생성
 const createServer=handler=>process.env.CLASSROOM_TLS_CERT?http.createServer(security.tlsOptions(),handler):http.createServer(handler);
 const server = createServer((req, res) => {
+  if (!security.gameAccess(req,res)) return;
+  if(req.method==='GET'&&req.url==='/api/health'){res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify(security.healthIdentity()));return;}
   security.publicCors(req, res);
   // CORS 헤더 설정
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
@@ -81,7 +83,7 @@ const server = createServer((req, res) => {
   if (['/api/room/create', '/api/room/control'].includes(pathname) && !security.requireTeacher(req, res)) return;
   if (pathname === '/api/status') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ running: true, port: PORT }));
+    res.end(JSON.stringify({ ...security.healthIdentity(), running: true, port: PORT }));
     return;
   }
 
@@ -101,8 +103,12 @@ const server = createServer((req, res) => {
     clients[clientId] = { res, role, pin, id: clientId };
     res.write(`event: connected\ndata: ${JSON.stringify({ clientId, localIp: LOCAL_IP })}\n\n`);
 
+    const heartbeat=setInterval(()=>{if(!res.writableEnded)res.write(': heartbeat\n\n');},2000);
+    heartbeat.unref();
+    res.on('close',()=>clearInterval(heartbeat));
     // 연결 종료 시 정리
     req.on('close', () => {
+      clearInterval(heartbeat);
       delete clients[clientId];
       if (role === 'student' && pin && rooms[pin]) {
         delete rooms[pin].students[clientId];

@@ -49,6 +49,8 @@ for (let i = 1; i <= sessionState.totalGroups; i++) {
 // 1. HTTP 서버 (대시보드 웹 서빙, 스튜디오 서빙 & CSV 리포트 API)
 const createServer=handler=>process.env.CLASSROOM_TLS_CERT?http.createServer(security.tlsOptions(),handler):http.createServer(handler);
 const server = createServer((req, res) => {
+  if (!security.gameAccess(req,res)) return;
+  if(req.method==='GET'&&req.url==='/api/health'){res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify(security.healthIdentity()));return;}
   security.publicCors(req, res);
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -105,6 +107,7 @@ const server = createServer((req, res) => {
   } else if (pathname === '/api/status') {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
     res.end(JSON.stringify({
+      ...security.healthIdentity(),
       running: true,
       port: PORT,
       ip: LOCAL_IP,
@@ -134,7 +137,7 @@ const server = createServer((req, res) => {
 });
 
 // 2. WebSocket 서버 (모둠별 룸 분리 채널 및 패킷 릴레이)
-const wss = new WebSocketServer({ server });
+const wss = new WebSocketServer({ server, verifyClient: ({req}) => security.gameRequestAllowed(req) && security.classroomOrigin(req) });
 
 const teacherClients = new Set();
 const studentClients = new Map(); // ws => { groupId, studentName, colorIdx }
