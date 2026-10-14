@@ -1,3 +1,6 @@
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
 const DEFAULT_QUIZ_DATA = [
   {"id":1,"subject":"생활안전","question":"횡단보도의 초록불이 깜빡일 때는 지금 바로 뛰어 건너야 한다.","answer":"X","explanation":"초록불이 깜빡일 때는 무리하게 건너지 말고, 다음 보행 신호를 안전선 뒤에서 기다려야 해요."},
   {"id":2,"subject":"과학","question":"식물은 햇빛을 받아 잎에서 스스로 영양분을 만든다.","answer":"O","explanation":"식물은 잎 속의 엽록체에서 햇빛, 물, 이산화탄소를 이용해 광합성을 하여 양분을 만듭니다."},
@@ -113,12 +116,12 @@ function renderStudentList() {
     const init = s.name.charAt(0);
     const stageText = s.stage === 0 ? '튜토리얼' : `${s.stage}번 골목`;
     item.innerHTML = `
-      <div class="student-avatar">${init}</div>
+      <div class="student-avatar">${escapeHtml(init)}</div>
       <div class="student-info">
-        <div class="student-name">${s.name}</div>
-        <div class="student-meta">현재 ${stageText} | 시도: ${s.attempts}회</div>
+        <div class="student-name">${escapeHtml(s.name)}</div>
+        <div class="student-meta">현재 ${escapeHtml(stageText)} | 시도: ${escapeHtml(s.attempts)}회</div>
       </div>
-      <div class="student-status-badge ${s.status}">${s.status === 'finished' ? '탈출 성공' : '진행 중'}</div>
+      <div class="student-status-badge ${escapeHtml(s.status)}">${s.status === 'finished' ? '탈출 성공' : '진행 중'}</div>
     `;
     list.appendChild(item);
   });
@@ -150,11 +153,11 @@ function renderQuizList() {
     item.className = 'quiz-item';
     item.innerHTML = `
       <div class="quiz-item-header">
-        <span class="quiz-subject">Q${idx+1}. ${q.subject}</span>
-        <span class="quiz-answer">정답: ${q.answer}</span>
+        <span class="quiz-subject">Q${idx+1}. ${escapeHtml(q.subject)}</span>
+        <span class="quiz-answer">정답: ${escapeHtml(q.answer)}</span>
       </div>
-      <div class="quiz-question">${q.question}</div>
-      <div class="quiz-explanation">${q.explanation}</div>
+      <div class="quiz-question">${escapeHtml(q.question)}</div>
+      <div class="quiz-explanation">${escapeHtml(q.explanation)}</div>
     `;
     listView.appendChild(item);
 
@@ -163,7 +166,7 @@ function renderQuizList() {
     editCard.className = 'quiz-edit-card';
     editCard.innerHTML = `
       <div class="quiz-edit-row">
-        <div><label>문제 번호/과목</label><input type="text" id="edit-subj-${idx}" value="${q.subject}"></div>
+        <div><label>문제 번호/과목</label><input type="text" id="edit-subj-${idx}" value="${escapeHtml(q.subject)}"></div>
         <div><label>정답 (O 또는 X)</label>
           <select id="edit-ans-${idx}">
             <option value="O" ${q.answer==='O'?'selected':''}>O</option>
@@ -171,8 +174,8 @@ function renderQuizList() {
           </select>
         </div>
       </div>
-      <label>질문</label><textarea id="edit-q-${idx}">${q.question}</textarea>
-      <label>해설</label><textarea id="edit-exp-${idx}">${q.explanation}</textarea>
+      <label>질문</label><textarea id="edit-q-${idx}">${escapeHtml(q.question)}</textarea>
+      <label>해설</label><textarea id="edit-exp-${idx}">${escapeHtml(q.explanation)}</textarea>
     `;
     editorList.appendChild(editCard);
   });
@@ -206,8 +209,8 @@ function showStats(stats) {
     item.innerHTML = `
       <div class="rank-medal">${medal}</div>
       <div class="rank-info">
-        <div class="student-name">${r.name}</div>
-        <div class="rank-meta">소요시간: ${timeStr} | 총 시도: ${r.attempts} | 상태: ${r.status === 'finished'?'탈출':'진행중(Stage '+r.stage+')'}</div>
+        <div class="student-name">${escapeHtml(r.name)}</div>
+        <div class="rank-meta">소요시간: ${escapeHtml(timeStr)} | 총 시도: ${escapeHtml(r.attempts)} | 상태: ${escapeHtml(r.status === 'finished'?'탈출':'진행중(Stage '+r.stage+')')}</div>
       </div>
     `;
     rankView.appendChild(item);
@@ -221,9 +224,9 @@ function showStats(stats) {
     const row = document.createElement('div');
     row.className = 'wrong-bar-row';
     row.innerHTML = `
-      <div class="wrong-label">Q${qNum}</div>
+      <div class="wrong-label">Q${escapeHtml(qNum)}</div>
       <div class="wrong-bar-container"><div class="wrong-bar-fill" style="width:${pct}%"></div></div>
-      <div class="wrong-count">${count}명</div>
+      <div class="wrong-count">${escapeHtml(count)}명</div>
     `;
     wrongView.appendChild(row);
   });

@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>학생용 탐구 배움터 — Dimension AI Workspace</title>
 
   <!-- Typography: DM Sans & Geist (with Inter fallback) -->
@@ -12,6 +12,12 @@
 
   <style>
     :root {
+      /* Safe-Area Inset Tokens (iOS Notch & Android Gestures) */
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+      --sal: env(safe-area-inset-left, 0px);
+      --sar: env(safe-area-inset-right, 0px);
+
       /* Dimension Design Tokens — Colors */
       --color-void-canvas: #0a0a0a;
       --color-graphite: #161616;
@@ -55,10 +61,11 @@
       color: var(--color-bone);
       font-family: var(--font-dm-sans);
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 24px 16px 40px;
+      padding: max(16px, var(--sat)) max(12px, var(--sar)) max(32px, var(--sab)) max(12px, var(--sal));
       background-image: 
         radial-gradient(circle at 50% 0%, rgba(107, 98, 242, 0.08) 0%, transparent 60%),
         radial-gradient(circle at 100% 100%, rgba(59, 130, 246, 0.04) 0%, transparent 40%);
@@ -710,23 +717,25 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: clamp(4px, 1.8vw, 8px);
       margin-bottom: 14px;
+      width: 100%;
     }
 
     .pin-box {
-      width: 46px;
-      height: 56px;
+      width: clamp(34px, 11vw, 48px);
+      height: clamp(44px, 13vw, 56px);
       background: #111111;
       border: 1px solid var(--color-hairline);
       border-radius: var(--radius-ui);
       font-family: var(--font-geist);
-      font-size: 24px;
+      font-size: clamp(18px, 5.5vw, 24px);
       font-weight: 600;
       text-align: center;
       color: var(--color-snow-white);
       outline: none;
       transition: all 0.2s ease;
+      flex-shrink: 1;
     }
 
     .pin-box:focus {
@@ -737,9 +746,10 @@
     }
 
     .pin-dash {
-      font-size: 20px;
+      font-size: clamp(14px, 4vw, 20px);
       color: var(--color-slate);
       font-weight: bold;
+      margin: 0 clamp(1px, 0.8vw, 4px);
     }
 
     .gate-error-msg {
@@ -863,6 +873,199 @@
       height: 100%;
       border: none;
     }
+
+    /* Unified Student Game Hub Styles */
+    .unified-student-game-card {
+      width: 100%;
+      max-width: 1060px;
+      height: 90vh;
+      max-height: 860px;
+      background: rgba(18, 18, 22, 0.98);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.95);
+    }
+    .student-game-tabs-bar {
+      display: flex;
+      gap: 6px;
+      padding: 6px 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .student-game-tabs-bar::-webkit-scrollbar { display: none; }
+    .student-game-tab-btn {
+      flex: 1;
+      min-width: 130px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      white-space: nowrap;
+    }
+    .student-game-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+    .student-game-tab-btn.active {
+      background: rgba(139, 92, 246, 0.2);
+      color: #fff;
+      border-color: rgba(139, 92, 246, 0.4);
+      box-shadow: 0 4px 14px rgba(107, 98, 242, 0.25);
+    }
+    .student-tab-badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+      font-weight: 700;
+    }
+    .student-game-tab-btn.active .student-tab-badge {
+      background: rgba(139, 92, 246, 0.6);
+      color: #fff;
+    }
+    .student-game-tab-pane {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 0;
+      position: relative;
+    }
+    .student-game-tab-pane.active {
+      display: flex;
+    }
+
+    /* -------------------------------------------------------------
+       Responsive / Fluid Breakpoints for Mobile & Tablet
+    ------------------------------------------------------------- */
+    @media (max-width: 640px) {
+      .app-container {
+        gap: 14px;
+      }
+      .floating-top-nav {
+        padding: 8px 12px;
+        border-radius: 18px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .student-badge-group {
+        flex-wrap: wrap;
+        gap: 6px;
+        width: 100%;
+        justify-content: space-between;
+      }
+      .status-banner-pill span:not(.game-live-badge) {
+        font-size: 11.5px;
+      }
+      .student-picker-select {
+        max-width: 140px;
+        font-size: 12px;
+        text-overflow: ellipsis;
+      }
+      .sync-status-indicator {
+        font-size: 11px;
+        width: 100%;
+        justify-content: flex-end;
+      }
+      .subject-tab-bar {
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 6px;
+      }
+      .subject-tab-pill {
+        scroll-snap-align: start;
+        padding: 6px 12px;
+        font-size: 12px;
+      }
+      .hero-horizon-panel {
+        padding: clamp(16px, 4vw, 24px);
+        border-radius: 20px;
+      }
+      .task-heading {
+        font-size: clamp(17px, 4.5vw, 22px);
+      }
+      .workspace-glass-card {
+        padding: clamp(16px, 4vw, 24px);
+        border-radius: 20px;
+      }
+      .mic-circle-btn {
+        width: 64px;
+        height: 64px;
+      }
+      textarea {
+        font-size: 14px;
+        min-height: 110px;
+        padding: 12px 14px;
+      }
+      .preset-toolbar-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .chip-buttons-group {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .hairline-ghost-chip {
+        font-size: 11px;
+        padding: 4px 10px;
+      }
+      .btn-white-pill-cta {
+        height: 48px;
+        font-size: 15px;
+      }
+      .gate-card {
+        padding: 28px 18px;
+        border-radius: 24px;
+      }
+      .gate-title {
+        font-size: 20px;
+      }
+      .gate-desc {
+        font-size: 13px;
+        margin-bottom: 20px;
+      }
+      .game-player-card {
+        width: 96vw;
+        height: 92dvh;
+        border-radius: 18px;
+      }
+      .game-player-header {
+        padding: 12px 16px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .student-picker-select {
+        max-width: 110px;
+      }
+      .pin-input-container {
+        gap: 3px;
+      }
+      .pin-box {
+        width: 33px;
+        height: 42px;
+        font-size: 17px;
+      }
+      .pin-dash {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -919,18 +1122,10 @@
         <span>Student Workspace</span>
       </div>
 
-      <button class="status-banner-pill btn-game-zone-trigger" onclick="openStudentGameModal()" style="cursor: pointer; border: 1px solid rgba(139, 92, 246, 0.4); background: rgba(107, 98, 242, 0.15);" title="학습 게임 플레이존">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
-        </svg>
-        <span>학습 게임존</span>
-        <span class="game-live-badge" id="studentGameBadge">LIVE</span>
-      </button>
-
-      <button class="status-banner-pill btn-alley8-trigger" onclick="openAlley8StudentModal()" style="cursor: pointer; border: 1px solid rgba(244, 63, 94, 0.4); background: rgba(244, 63, 94, 0.15);" title="8번 골목 3D 루프 퍼즐">
-        <span style="font-size:13px;">🏮</span>
-        <span>8번 골목 (3D 루프)</span>
-        <span class="game-live-badge" id="studentAlley8Badge" style="background:#f43f5e; color:#fff;">3D</span>
+      <button class="status-banner-pill btn-game-zone-trigger" onclick="openUnifiedStudentGameModal()" style="cursor: pointer; border: 1px solid rgba(139, 92, 246, 0.45); background: rgba(107, 98, 242, 0.18);" title="학습 게임 플레이존 (통합 멀티플레이 게임관)">
+        <span style="font-size:14px;">🎮</span>
+        <span>통합 게임존</span>
+        <span class="game-live-badge" id="studentUnifiedGameBadge" style="background:#8b5cf6; color:#fff;">LIVE</span>
       </button>
 
       <select id="studentPicker" class="student-picker-select" onchange="onStudentChange()">
@@ -1030,6 +1225,9 @@
 </div>
 
 <script>
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
   // 1. 6대 교과 루브릭 및 성취기준 레지스트리
   const SUBJECT_CONFIG = {
     math: {
@@ -1196,7 +1394,7 @@
     }
     if (msg.type === 'TEACHER_RESOLVED' && msg.student_id === studentId) {
       const alertBox = document.getElementById('teacherAlert');
-      alertBox.innerHTML = `✨ 선생님께서 1:1 개별 지도를 완료하셨습니다. <span style="color:#c4b5fd;">(소견: "${msg.memo || '오개념 교정 완료'}")</span>`;
+      alertBox.innerHTML = `✨ 선생님께서 1:1 개별 지도를 완료하셨습니다. <span style="color:#c4b5fd;">(소견: "${escapeHtml(msg.memo || '오개념 교정 완료')}")</span>`;
       alertBox.style.display = 'block';
       setTimeout(() => { alertBox.style.display = 'none'; }, 8000);
     }
@@ -1225,6 +1423,30 @@
         alertBox.style.display = 'block';
         setTimeout(() => { alertBox.style.display = 'none'; }, 5000);
         checkAlley8ForStudent();
+      } else if (msg.action === 'donut_started') {
+        const alertBox = document.getElementById('teacherAlert');
+        alertBox.innerHTML = `🍩 <strong>선생님이 스마트 도넛 카운티 서버를 열었습니다!</strong> <button onclick="openDonutStudentModal()" style="margin-left:8px;padding:3px 12px;background:#6366f1;color:#fff;border:none;border-radius:9999px;font-weight:700;cursor:pointer;">지금 입장하기 ▶</button>`;
+        alertBox.style.display = 'block';
+        setTimeout(() => { alertBox.style.display = 'none'; }, 10000);
+        checkDonutForStudent();
+      } else if (msg.action === 'donut_stopped') {
+        const alertBox = document.getElementById('teacherAlert');
+        alertBox.innerHTML = `🔒 선생님이 스마트 도넛 카운티 게임 서버를 종료했습니다.`;
+        alertBox.style.display = 'block';
+        setTimeout(() => { alertBox.style.display = 'none'; }, 5000);
+        checkDonutForStudent();
+      } else if (msg.action === 'pico_started') {
+        const alertBox = document.getElementById('teacherAlert');
+        alertBox.innerHTML = `🐾 <strong>선생님이 피코 파크(에듀 파크) 서버를 열었습니다!</strong> <button onclick="openPicoStudentModal()" style="margin-left:8px;padding:3px 12px;background:#2a9d8f;color:#fff;border:none;border-radius:9999px;font-weight:700;cursor:pointer;">지금 입장하기 ▶</button>`;
+        alertBox.style.display = 'block';
+        setTimeout(() => { alertBox.style.display = 'none'; }, 10000);
+        checkPicoForStudent();
+      } else if (msg.action === 'pico_stopped') {
+        const alertBox = document.getElementById('teacherAlert');
+        alertBox.innerHTML = `🔒 선생님이 피코 파크 게임 서버를 종료했습니다.`;
+        alertBox.style.display = 'block';
+        setTimeout(() => { alertBox.style.display = 'none'; }, 5000);
+        checkPicoForStudent();
       }
     }
   }
@@ -1413,14 +1635,14 @@
       container.innerHTML = sentences.map((s, idx) => `
         <div class="scaffold-step-card" style="animation-delay: ${idx * 0.12}s">
           <span class="scaffold-step-badge">발판 0${idx + 1}</span>
-          <span class="scaffold-step-text">${s}</span>
+          <span class="scaffold-step-text">${escapeHtml(s)}</span>
         </div>
       `).join('');
     } else {
       container.innerHTML = `
         <div class="scaffold-step-card">
           <span class="scaffold-step-badge">발판 01</span>
-          <span class="scaffold-step-text">${msg}</span>
+          <span class="scaffold-step-text">${escapeHtml(msg)}</span>
         </div>
       `;
     }
@@ -1434,19 +1656,12 @@
   /* -------------------------------------------------------------
      8. 6자리 수업 참여 코드(PIN) 및 QR 코드 자동 검증 게이트
   ------------------------------------------------------------- */
-  let verifiedClassCode = "591382";
   let isClassroomVerified = false;
 
   function initClassroomGate() {
     // 1. URL 쿼리 파라미터 확인 (?code=591382)
     const urlParams = new URLSearchParams(window.location.search);
     const codeParam = urlParams.get('code');
-    const storedAuth = sessionStorage.getItem('antigravity_class_verified');
-
-    if (storedAuth === 'true') {
-      unlockGate(false);
-      return;
-    }
 
     if (codeParam) {
       // QR 코드로 접속한 경우 자동 검증
@@ -1454,11 +1669,11 @@
       return;
     }
 
-    // 서버의 현재 참여 코드 사전 확인
-    fetch('/api/status')
+    // 새로고침 시에도 서버 세션으로 인증 상태를 확인한다.
+    fetch('/api/session')
       .then(r => r.json())
       .then(d => {
-        if (d.class_code) verifiedClassCode = d.class_code;
+        if (d.valid) unlockGate(false);
       })
       .catch(() => {});
   }
@@ -1505,7 +1720,7 @@
   function verifyPinOnServer(code, isAutoQR) {
     const cleanCode = code.replace(/[^0-9]/g, '');
     
-    // 오프라인 fallback 또는 실시간 서버 검증
+    // 서버가 발급한 세션이 있어야 제출할 수 있다.
     fetch('/api/verify-code', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -1524,12 +1739,7 @@
       }
     })
     .catch(() => {
-      // 로컬/오프라인 환경 검증
-      if (cleanCode === verifiedClassCode || cleanCode === "591382") {
-        unlockGate(isAutoQR);
-      } else {
-        showPinError("참여 코드가 일치하지 않습니다.");
-      }
+      showPinError("서버에 연결할 수 없습니다. 연결을 확인하고 다시 시도해 주세요.");
     });
   }
 
@@ -1571,6 +1781,7 @@
             handleIncomingMessage(msg);
           });
         }
+        if (Number.isInteger(data.next_cursor)) lastStudentServerMsgId = data.next_cursor;
       })
       .catch(() => {});
   }
@@ -1579,32 +1790,101 @@
   window.addEventListener('load', initClassroomGate);
 
   /* -------------------------------------------------------------
-     9. 학습 게임 플레이존 모달 및 Iframe 연동
+     9. 통합 게임존 (Unified Student Game Hub) & 클라이언트 연동
   ------------------------------------------------------------- */
+  let activeStudentGameTab = 'minigame';
   let activeGameId = 'fraction_blitz';
+  let unifiedStudentPoll = null;
+  let isAlley8Available = false;
+  let isDonutAvailable = false;
+  let isPicoAvailable = false;
 
-  function openStudentGameModal(gameId) {
-    if (!gameId) {
-      fetch('/api/game/status')
-        .then(r => r.json())
-        .then(d => {
-          if (d && d.active_game_id) {
-            launchGameInFrame(d.active_game_id);
-          } else {
-            launchGameInFrame('fraction_blitz');
-          }
-        })
-        .catch(() => {
-          launchGameInFrame('fraction_blitz');
-        });
-    } else {
-      launchGameInFrame(gameId);
+  function switchStudentGameTab(tabName) {
+    activeStudentGameTab = tabName;
+    const tabs = ['minigame', 'alley8', 'donut', 'pico'];
+    tabs.forEach(t => {
+      const btn = document.getElementById(`studentTabBtn_${t}`);
+      const pane = document.getElementById(`studentPane_${t}`);
+      if (btn) btn.classList.toggle('active', t === tabName);
+      if (pane) pane.classList.toggle('active', t === tabName);
+    });
+
+    if (tabName === 'minigame') {
+      const f = document.getElementById('gameFrame');
+      if (!f.src || f.src === 'about:blank') {
+        launchGameInFrame(activeGameId);
+      }
+    } else if (tabName === 'alley8') {
+      checkAlley8ForStudent();
+    } else if (tabName === 'donut') {
+      checkDonutForStudent();
+    } else if (tabName === 'pico') {
+      checkPicoForStudent();
     }
   }
 
+  function openUnifiedStudentGameModal(defaultTab, gameId) {
+    const modal = document.getElementById('unifiedStudentGameModal');
+    if (modal) modal.style.display = 'flex';
+    
+    const targetTab = defaultTab || activeStudentGameTab || 'minigame';
+    if (targetTab === 'minigame' && gameId) {
+      launchGameInFrame(gameId);
+    }
+    switchStudentGameTab(targetTab);
+
+    checkAllGamesForStudent();
+    if (!unifiedStudentPoll) {
+      unifiedStudentPoll = setInterval(checkAllGamesForStudent, 2000);
+    }
+  }
+
+  function closeUnifiedStudentGameModal() {
+    const modal = document.getElementById('unifiedStudentGameModal');
+    if (modal) modal.style.display = 'none';
+
+    const gFrame = document.getElementById('gameFrame');
+    const aFrame = document.getElementById('alley8StudentFrame');
+    const dFrame = document.getElementById('donutStudentFrame');
+    const pFrame = document.getElementById('picoStudentFrame');
+    if (gFrame) gFrame.src = 'about:blank';
+    if (aFrame) aFrame.src = 'about:blank';
+    if (dFrame) dFrame.src = 'about:blank';
+    if (pFrame) pFrame.src = 'about:blank';
+
+    if (unifiedStudentPoll) {
+      clearInterval(unifiedStudentPoll);
+      unifiedStudentPoll = null;
+    }
+  }
+
+  // Backward compatibility alias functions
+  function openStudentGameModal(gameId) { openUnifiedStudentGameModal('minigame', gameId); }
+  function closeStudentGameModal() { closeUnifiedStudentGameModal(); }
+  function openAlley8StudentModal() { openUnifiedStudentGameModal('alley8'); }
+  function closeAlley8StudentModal() { closeUnifiedStudentGameModal(); }
+  function openDonutStudentModal() { openUnifiedStudentGameModal('donut'); }
+  function closeDonutStudentModal() { closeUnifiedStudentGameModal(); }
+  function openPicoStudentModal() { openUnifiedStudentGameModal('pico'); }
+  function closePicoStudentModal() { closeUnifiedStudentGameModal(); }
+
+  function updateStudentHeaderGameBadge() {
+    const badge = document.getElementById('studentUnifiedGameBadge');
+    if (!badge) return;
+    const isAnyActive = isAlley8Available || isDonutAvailable || isPicoAvailable;
+    badge.innerText = isAnyActive ? 'LIVE' : 'PLAY';
+    badge.style.background = isAnyActive ? '#10b981' : '#8b5cf6';
+  }
+
+  function checkAllGamesForStudent() {
+    checkAlley8ForStudent();
+    checkDonutForStudent();
+    checkPicoForStudent();
+  }
+
+  /* --- 9-1. 기초 연산/어휘 (Minigame) --- */
   function launchGameInFrame(gameId) {
-    activeGameId = gameId;
-    const modal = document.getElementById('studentGameModal');
+    activeGameId = gameId || 'fraction_blitz';
     const iframe = document.getElementById('gameFrame');
     const titleEl = document.getElementById('studentGameTitle');
     const scoreEl = document.getElementById('currentMyGameScore');
@@ -1616,20 +1896,11 @@
       'word_match': '🧩 교과 핵심 어휘 매칭 (다교과)'
     };
     if (titleEl) {
-      titleEl.innerText = gameNames[gameId] || `학습 게임 (${gameId})`;
+      titleEl.innerText = gameNames[activeGameId] || `학습 게임 (${activeGameId})`;
     }
 
-    // 학생 파라미터 전달
-    const targetUrl = `/games/${gameId}/index.html?student_id=${encodeURIComponent(studentId)}&student_name=${encodeURIComponent(studentName)}`;
+    const targetUrl = `/games/${activeGameId}/index.html?student_id=${encodeURIComponent(studentId)}&student_name=${encodeURIComponent(studentName)}`;
     if (iframe) iframe.src = targetUrl;
-    if (modal) modal.style.display = 'flex';
-  }
-
-  function closeStudentGameModal() {
-    const modal = document.getElementById('studentGameModal');
-    const iframe = document.getElementById('gameFrame');
-    if (modal) modal.style.display = 'none';
-    if (iframe) iframe.src = 'about:blank';
   }
 
   // 게임 SDK postMessage 점수 및 상태 릴레이
@@ -1649,7 +1920,6 @@
         details: data.details || data.extra || {}
       };
 
-      // 1. 서버로 점수 전송
       fetch('/api/game/score', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -1662,7 +1932,6 @@
         }).catch(() => {});
       });
 
-      // 2. 브로드캐스트 채널 전송
       if (channel) {
         channel.postMessage({
           type: 'CLASSROOM_GAME_SCORE',
@@ -1679,31 +1948,8 @@
       }
     }
   });
-  /* -------------------------------------------------------------
-     10. 8번 골목 (The 8th Alley) 3D 루프 학생 클라이언트 연동
-  ------------------------------------------------------------- */
-  let alley8StudentPoll = null;
 
-  function openAlley8StudentModal() {
-    const modal = document.getElementById('alley8StudentModal');
-    if (modal) modal.style.display = 'flex';
-    checkAlley8ForStudent();
-    if (!alley8StudentPoll) {
-      alley8StudentPoll = setInterval(checkAlley8ForStudent, 1800);
-    }
-  }
-
-  function closeAlley8StudentModal() {
-    const modal = document.getElementById('alley8StudentModal');
-    const iframe = document.getElementById('alley8StudentFrame');
-    if (modal) modal.style.display = 'none';
-    if (iframe) iframe.src = 'about:blank';
-    if (alley8StudentPoll) {
-      clearInterval(alley8StudentPoll);
-      alley8StudentPoll = null;
-    }
-  }
-
+  /* --- 9-2. 8번 골목 (The 8th Alley) 3D 루프 연동 --- */
   function checkAlley8ForStudent() {
     fetch('/api/alley8/status')
       .then(r => r.json())
@@ -1711,94 +1957,262 @@
         const lockScreen = document.getElementById('alley8StudentLockScreen');
         const frame = document.getElementById('alley8StudentFrame');
         const sub = document.getElementById('alley8StudentSub');
-        const badge = document.getElementById('studentAlley8Badge');
+        const tabBadge = document.getElementById('studentTabBadge_alley8');
 
+        isAlley8Available = !!(d && d.running);
         if (d && d.running) {
-          // 서버 온라인: 잠금 해제 및 클라이언트 로드
           if (lockScreen) lockScreen.style.display = 'none';
           if (sub) sub.innerText = `🟢 선생님 서버 연결됨 (룸 코드: ${d.roomCode || '입력 대기'})`;
-          if (badge) badge.style.background = '#10b981';
+          if (tabBadge) {
+            tabBadge.innerText = '입장 가능';
+            tabBadge.style.background = '#10b981';
+            tabBadge.style.color = '#fff';
+          }
 
           const targetUrl = `/학생용_프로그램/alley8/index.html?name=${encodeURIComponent(studentName)}&room=${d.roomCode || ''}`;
-          if (frame && (frame.src === 'about:blank' || !frame.src.includes('alley8'))) {
+          if (frame && activeStudentGameTab === 'alley8' && (frame.src === 'about:blank' || !frame.src.includes('alley8'))) {
             frame.src = targetUrl;
           }
         } else {
-          // 서버 오프라인: 학생 혼자서 게임할 수 없도록 철저히 잠금
           if (lockScreen) lockScreen.style.display = 'flex';
           if (sub) sub.innerText = `🔴 선생님이 서버를 열 때까지 대기 중`;
-          if (badge) badge.style.background = '#f43f5e';
-          if (frame) frame.src = 'about:blank';
+          if (tabBadge) {
+            tabBadge.innerText = '대기 중';
+            tabBadge.style.background = 'rgba(255,255,255,0.1)';
+            tabBadge.style.color = '#cbd5e1';
+          }
+          if (frame && frame.src !== 'about:blank') frame.src = 'about:blank';
         }
+        updateStudentHeaderGameBadge();
       })
       .catch(() => {
+        isAlley8Available = false;
         const lockScreen = document.getElementById('alley8StudentLockScreen');
         if (lockScreen) lockScreen.style.display = 'flex';
+        updateStudentHeaderGameBadge();
       });
   }
 
-  // 주기적으로 8번 골목 서버 상태 감지하여 배지 갱신
-  setInterval(() => {
-    fetch('/api/alley8/status')
+  /* --- 9-3. 스마트 도넛 카운티 (Donut County) 연동 --- */
+  function checkDonutForStudent() {
+    fetch('/api/donut/status')
       .then(r => r.json())
       .then(d => {
-        const badge = document.getElementById('studentAlley8Badge');
-        if (badge) badge.style.background = d.running ? '#10b981' : '#f43f5e';
+        const lockScreen = document.getElementById('donutStudentLockScreen');
+        const frame = document.getElementById('donutStudentFrame');
+        const sub = document.getElementById('donutStudentSub');
+        const tabBadge = document.getElementById('studentTabBadge_donut');
+
+        isDonutAvailable = !!(d && d.running);
+        if (d && d.running) {
+          if (lockScreen) lockScreen.style.display = 'none';
+          if (sub) sub.innerText = `🟢 선생님 서버 연결됨 (Port ${d.port})`;
+          if (tabBadge) {
+            tabBadge.innerText = '입장 가능';
+            tabBadge.style.background = '#10b981';
+            tabBadge.style.color = '#fff';
+          }
+
+          const targetUrl = `/학생용_프로그램/donut/index.html?name=${encodeURIComponent(studentName)}`;
+          if (frame && activeStudentGameTab === 'donut' && (frame.src === 'about:blank' || !frame.src.includes('donut'))) {
+            frame.src = targetUrl;
+          }
+        } else {
+          if (lockScreen) lockScreen.style.display = 'flex';
+          if (sub) sub.innerText = `🔴 선생님이 서버를 열 때까지 대기 중`;
+          if (tabBadge) {
+            tabBadge.innerText = '대기 중';
+            tabBadge.style.background = 'rgba(255,255,255,0.1)';
+            tabBadge.style.color = '#cbd5e1';
+          }
+          if (frame && frame.src !== 'about:blank') frame.src = 'about:blank';
+        }
+        updateStudentHeaderGameBadge();
       })
-      .catch(() => {});
-  }, 4000);
+      .catch(() => {
+        isDonutAvailable = false;
+        const lockScreen = document.getElementById('donutStudentLockScreen');
+        if (lockScreen) lockScreen.style.display = 'flex';
+        updateStudentHeaderGameBadge();
+      });
+  }
+
+  /* --- 9-4. 피코 파크 (Edu-Park) 연동 --- */
+  function checkPicoForStudent() {
+    fetch('/api/pico/status')
+      .then(r => r.json())
+      .then(d => {
+        const lockScreen = document.getElementById('picoStudentLockScreen');
+        const frame = document.getElementById('picoStudentFrame');
+        const sub = document.getElementById('picoStudentSub');
+        const tabBadge = document.getElementById('studentTabBadge_pico');
+
+        isPicoAvailable = !!(d && d.running);
+        if (d && d.running) {
+          if (lockScreen) lockScreen.style.display = 'none';
+          if (sub) sub.innerText = `🟢 선생님 서버 연결됨 (Port ${d.port})`;
+          if (tabBadge) {
+            tabBadge.innerText = '입장 가능';
+            tabBadge.style.background = '#10b981';
+            tabBadge.style.color = '#fff';
+          }
+
+          const targetUrl = `/학생용_프로그램/pico/index.html?name=${encodeURIComponent(studentName)}`;
+          if (frame && activeStudentGameTab === 'pico' && (frame.src === 'about:blank' || !frame.src.includes('pico'))) {
+            frame.src = targetUrl;
+          }
+        } else {
+          if (lockScreen) lockScreen.style.display = 'flex';
+          if (sub) sub.innerText = `🔴 선생님이 서버를 열 때까지 대기 중`;
+          if (tabBadge) {
+            tabBadge.innerText = '대기 중';
+            tabBadge.style.background = 'rgba(255,255,255,0.1)';
+            tabBadge.style.color = '#cbd5e1';
+          }
+          if (frame && frame.src !== 'about:blank') frame.src = 'about:blank';
+        }
+        updateStudentHeaderGameBadge();
+      })
+      .catch(() => {
+        isPicoAvailable = false;
+        const lockScreen = document.getElementById('picoStudentLockScreen');
+        if (lockScreen) lockScreen.style.display = 'flex';
+        updateStudentHeaderGameBadge();
+      });
+  }
+
+  // 주기적 통합 게임 상태 감지
+  setInterval(checkAllGamesForStudent, 4000);
+
+  // 모바일 가상 키보드 팝업 시 입력창 시야 확보 및 CTA 접근성 유지
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', () => {
+      const activeElem = document.activeElement;
+      if (activeElem && (activeElem.tagName === 'TEXTAREA' || activeElem.tagName === 'INPUT')) {
+        setTimeout(() => {
+          activeElem.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 150);
+      }
+    });
+  }
 </script>
 
-<!-- Student Game Player Arena Modal -->
-<div class="game-player-overlay" id="studentGameModal" style="display: none;">
-  <div class="game-player-card">
+<!-- Unified Student Game Arena Modal (통합 게임존 모달) -->
+<div class="game-player-overlay" id="unifiedStudentGameModal" style="display: none;">
+  <div class="unified-student-game-card">
+    <!-- Header -->
     <div class="game-player-header">
       <div style="display: flex; align-items: center; gap: 10px;">
-        <span style="font-size: 20px;">🎮</span>
+        <span style="font-size: 22px;">🎮</span>
         <div>
-          <div class="game-player-title" id="studentGameTitle">학습 게임 플레이존</div>
-          <div style="font-size: 12px; color: #888;" id="studentGameSubtitle">실시간 순위와 점수가 선생님 화면으로 전송됩니다.</div>
+          <div class="game-player-title" id="studentUnifiedGameTitle">학급 멀티플레이 게임존 (All-in-One Game Arena)</div>
+          <div style="font-size: 12px; color: #94a3b8;" id="studentUnifiedGameSubtitle">선생님과 학급 친구들과 함께하는 실시간 교과 연계 게임</div>
         </div>
       </div>
       <div class="game-player-actions">
-        <div class="game-score-pill">내 점수: <span id="currentMyGameScore">0</span>점</div>
-        <button class="game-close-btn" onclick="closeStudentGameModal()">✕ 닫기</button>
+        <button class="game-close-btn" onclick="closeUnifiedStudentGameModal()">✕ 닫기</button>
       </div>
     </div>
-    <div class="game-iframe-wrap">
-      <iframe id="gameFrame" src="about:blank" allow="autoplay"></iframe>
-    </div>
-  </div>
-</div>
 
-<!-- Student Alley 8 Game Arena Modal -->
-<div class="game-player-overlay" id="alley8StudentModal" style="display: none;">
-  <div class="game-player-card" style="max-width: 980px; width: 92%; height: 90vh; max-height: 840px;">
-    <div class="game-player-header">
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <span style="font-size: 22px;">🏮</span>
-        <div>
-          <div class="game-player-title">8번 골목 (The 8th Alley) · 우리 동네 안전 귀갓길</div>
-          <div style="font-size: 12px; color: #888;" id="alley8StudentSub">선생님이 서버를 열어야만 입장할 수 있습니다.</div>
-        </div>
+    <!-- Student Game Tabs Bar -->
+    <div class="student-game-tabs-bar">
+      <button class="student-game-tab-btn active" id="studentTabBtn_minigame" onclick="switchStudentGameTab('minigame')">
+        <span>⚡ 기초 연산/어휘</span>
+        <span class="student-tab-badge" id="studentTabBadge_minigame">챌린지</span>
+      </button>
+      <button class="student-game-tab-btn" id="studentTabBtn_alley8" onclick="switchStudentGameTab('alley8')">
+        <span>🏮 8번 골목 (3D)</span>
+        <span class="student-tab-badge" id="studentTabBadge_alley8">대기 중</span>
+      </button>
+      <button class="student-game-tab-btn" id="studentTabBtn_donut" onclick="switchStudentGameTab('donut')">
+        <span>🍩 도넛 카운티</span>
+        <span class="student-tab-badge" id="studentTabBadge_donut">대기 중</span>
+      </button>
+      <button class="student-game-tab-btn" id="studentTabBtn_pico" onclick="switchStudentGameTab('pico')">
+        <span>🐾 피코 파크</span>
+        <span class="student-tab-badge" id="studentTabBadge_pico">대기 중</span>
+      </button>
+    </div>
+
+    <!-- Tab Pane 1: Mini Games (기초 연산 / 어휘 매칭) -->
+    <div class="student-game-tab-pane active" id="studentPane_minigame">
+      <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 16px; background:rgba(255,255,255,0.02); border-bottom:1px solid rgba(255,255,255,0.06); font-size:12.5px;">
+        <span id="studentGameTitle" style="font-weight:600; color:#cbd5e1;">분수 연산 / 어휘 매칭 챌린지</span>
+        <div class="game-score-pill">내 점수: <span id="currentMyGameScore">0</span>점</div>
       </div>
-      <div class="game-player-actions">
-        <button class="game-close-btn" onclick="closeAlley8StudentModal()">✕ 닫기</button>
+      <div class="game-iframe-wrap">
+        <iframe id="gameFrame" src="about:blank" allow="autoplay"></iframe>
       </div>
     </div>
-    <div class="game-iframe-wrap" style="position:relative;">
-      <iframe id="alley8StudentFrame" src="about:blank" allow="autoplay; pointer-lock"></iframe>
-      <!-- Locked Screen when teacher hasn't opened server -->
-      <div id="alley8StudentLockScreen" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(13,15,23,0.96); flex-direction:column; align-items:center; justify-content:center; color:#fff; text-align:center; padding:24px; z-index:10;">
-        <div style="font-size:52px; margin-bottom:12px;">🔒</div>
-        <h3 style="font-size:20px; margin-bottom:8px; font-weight:700; color:#ff7675;">선생님이 아직 8번 골목 게임 서버를 열지 않았습니다</h3>
-        <p style="color:#b2bec3; font-size:14px; max-width:460px; line-height:1.6; margin-bottom:20px;">
-          학생은 선생님이 서버를 열기 전까지는 혼자서 게임을 할 수 없습니다.<br>
-          선생님 화면에서 <strong>[8번 골목 서버 시작]</strong>을 누르면 이 화면이 자동으로 열립니다.
-        </p>
-        <div style="display:flex; align-items:center; gap:8px; font-size:13px; color:#ffeaa7;">
-          <span class="sync-dot" style="background:#ff7675;"></span>
-          <span id="alley8WaitingText">선생님의 서버 시작 신호 대기 중...</span>
+
+    <!-- Tab Pane 2: Alley 8 (8번 골목 3D 무한 루프) -->
+    <div class="student-game-tab-pane" id="studentPane_alley8">
+      <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 16px; background:rgba(255,255,255,0.02); border-bottom:1px solid rgba(255,255,255,0.06); font-size:12.5px;">
+        <span style="font-weight:600; color:#ff7675;">🏮 8번 골목 (The 8th Alley) 3D 실시간 세션</span>
+        <span id="alley8StudentSub" style="color:#94a3b8;">선생님이 서버를 열어야만 입장할 수 있습니다.</span>
+      </div>
+      <div class="game-iframe-wrap" style="position:relative;">
+        <iframe id="alley8StudentFrame" src="about:blank" allow="autoplay; pointer-lock"></iframe>
+        <!-- Locked Screen when teacher hasn't opened server -->
+        <div id="alley8StudentLockScreen" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(13,15,23,0.96); flex-direction:column; align-items:center; justify-content:center; color:#fff; text-align:center; padding:24px; z-index:10;">
+          <div style="font-size:52px; margin-bottom:12px;">🔒</div>
+          <h3 style="font-size:20px; margin-bottom:8px; font-weight:700; color:#ff7675;">선생님이 아직 8번 골목 게임 서버를 열지 않았습니다</h3>
+          <p style="color:#b2bec3; font-size:14px; max-width:460px; line-height:1.6; margin-bottom:20px;">
+            학생은 선생님이 서버를 열기 전까지는 혼자서 게임을 할 수 없습니다.<br>
+            선생님 화면에서 <strong>[8번 골목 서버 시작]</strong>을 누르면 이 화면이 자동으로 열립니다.
+          </p>
+          <div style="display:flex; align-items:center; gap:8px; font-size:13px; color:#ffeaa7;">
+            <span class="sync-dot" style="background:#ff7675;"></span>
+            <span id="alley8WaitingText">선생님의 서버 시작 신호 대기 중...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab Pane 3: Donut County (스마트 도넛 카운티 2.5D 물리 퀴즈) -->
+    <div class="student-game-tab-pane" id="studentPane_donut">
+      <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 16px; background:rgba(255,255,255,0.02); border-bottom:1px solid rgba(255,255,255,0.06); font-size:12.5px;">
+        <span style="font-weight:600; color:#818cf8;">🍩 스마트 도넛 카운티 2.5D 물리 흡수 퀴즈 배틀</span>
+        <span id="donutStudentSub" style="color:#94a3b8;">선생님이 서버를 열어야만 입장할 수 있습니다.</span>
+      </div>
+      <div class="game-iframe-wrap" style="position:relative;">
+        <iframe id="donutStudentFrame" src="about:blank" allow="autoplay; pointer-lock"></iframe>
+        <!-- Locked Screen when teacher hasn't opened server -->
+        <div id="donutStudentLockScreen" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(13,15,23,0.96); flex-direction:column; align-items:center; justify-content:center; color:#fff; text-align:center; padding:24px; z-index:10;">
+          <div style="font-size:52px; margin-bottom:12px;">🔒</div>
+          <h3 style="font-size:20px; margin-bottom:8px; font-weight:700; color:#818cf8;">선생님이 아직 스마트 도넛 카운티 게임 서버를 열지 않았습니다</h3>
+          <p style="color:#b2bec3; font-size:14px; max-width:460px; line-height:1.6; margin-bottom:20px;">
+            학생은 선생님이 서버를 열기 전까지는 혼자서 게임을 할 수 없습니다.<br>
+            선생님 화면에서 <strong>[도넛 카운티 서버 시작]</strong>을 누르면 이 화면이 자동으로 열립니다.
+          </p>
+          <div style="display:flex; align-items:center; gap:8px; font-size:13px; color:#ffeaa7;">
+            <span class="sync-dot" style="background:#818cf8;"></span>
+            <span id="donutWaitingText">선생님의 서버 시작 신호 대기 중...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab Pane 4: Pico Park (피코 파크 2D 실시간 협동 퍼즐) -->
+    <div class="student-game-tab-pane" id="studentPane_pico">
+      <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 16px; background:rgba(255,255,255,0.02); border-bottom:1px solid rgba(255,255,255,0.06); font-size:12.5px;">
+        <span style="font-weight:600; color:#2a9d8f;">🐾 피코 파크 (Edu-Park) 실시간 협동 퍼즐</span>
+        <span id="picoStudentSub" style="color:#94a3b8;">선생님이 서버를 열어야만 입장할 수 있습니다.</span>
+      </div>
+      <div class="game-iframe-wrap" style="position:relative;">
+        <iframe id="picoStudentFrame" src="about:blank" allow="autoplay; pointer-lock"></iframe>
+        <!-- Locked Screen when teacher hasn't opened server -->
+        <div id="picoStudentLockScreen" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(13,15,23,0.96); flex-direction:column; align-items:center; justify-content:center; color:#fff; text-align:center; padding:24px; z-index:10;">
+          <div style="font-size:52px; margin-bottom:12px;">🔒</div>
+          <h3 style="font-size:20px; margin-bottom:8px; font-weight:700; color:#2a9d8f;">선생님이 아직 피코 파크 게임 서버를 열지 않았습니다</h3>
+          <p style="color:#b2bec3; font-size:14px; max-width:460px; line-height:1.6; margin-bottom:20px;">
+            학생은 선생님이 서버를 열기 전까지는 혼자서 게임을 할 수 없습니다.<br>
+            선생님 화면에서 <strong>[피코 파크 서버 시작]</strong>을 누르면 이 화면이 자동으로 열립니다.
+          </p>
+          <div style="display:flex; align-items:center; gap:8px; font-size:13px; color:#ffeaa7;">
+            <span class="sync-dot" style="background:#2a9d8f;"></span>
+            <span id="picoWaitingText">선생님의 서버 시작 신호 대기 중...</span>
+          </div>
         </div>
       </div>
     </div>

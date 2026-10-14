@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 const { WebSocketServer } = require('ws');
+const security = require('../../서버/classroom_security');
 
 const PORT = process.env.PICO_PORT ? parseInt(process.env.PICO_PORT) : 5000;
 
@@ -47,7 +48,7 @@ for (let i = 1; i <= sessionState.totalGroups; i++) {
 
 // 1. HTTP 서버 (대시보드 웹 서빙, 스튜디오 서빙 & CSV 리포트 API)
 const server = http.createServer((req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  security.publicCors(req, res);
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
@@ -58,6 +59,9 @@ const server = http.createServer((req, res) => {
 
   const parsedUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   const pathname = parsedUrl.pathname;
+  if (['/', '/dashboard', '/dashboard.html', '/studio', '/studio.html', '/studio/index.html'].includes(pathname)
+      && !security.teacherPage(req, res)) return;
+  if (pathname === '/api/report/csv' && !security.requireTeacher(req, res)) return;
 
   if (pathname === '/' || pathname === '/dashboard' || pathname === '/dashboard.html') {
     const dashPath = path.join(__dirname, 'dashboard.html');
@@ -152,7 +156,10 @@ function broadcastToRoom(groupId, payload, excludeWs = null) {
   }
 }
 
-wss.on('connection', (ws) => {
+wss.on('connection', (ws, req) => {
+  if (!security.classroomOrigin(req)) { ws.close(1008, 'Invalid origin'); return; }
+  ws.isTeacher = security.validTeacher(req);
+  ws.on('error', () => ws.terminate());
   ws.on('message', (message) => {
     try {
       const data = JSON.parse(message);
@@ -187,6 +194,12 @@ wss.on('connection', (ws) => {
 });
 
 function handleMessage(ws, data) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return;
+  const teacherEvents = new Set(['REGISTER_TEACHER_DASHBOARD', 'CONFIG_SUBJECT_ROOM', 'START_STAGE_COMMAND', 'TEACHER_INTERVENE']);
+  if (teacherEvents.has(data.event) && !ws.isTeacher) {
+    ws.send(JSON.stringify({ event: 'ERROR', message: '교사 권한이 필요합니다.' }));
+    return;
+  }
   switch (data.event) {
     // [교사] 대시보드 등록
     case 'REGISTER_TEACHER_DASHBOARD': {
@@ -350,8 +363,8 @@ function handleMessage(ws, data) {
 server.listen(PORT, '0.0.0.0', () => {
   console.log('================================================================');
   console.log('🎮 [에듀 파크 (Edu-Park)] 교사 마스터 서버 & 룸 중계 시스템 구동 완료');
-  console.log(`🌐 로컬 관제 대시보드:  http://${LOCAL_IP}:${PORT}`);
-  console.log(`🎨 맵 커스텀 스튜디오:  http://${LOCAL_IP}:${PORT}/studio`);
+  console.log(`🌐 로컬 관제 대시보드:  http://localhost:${PORT}`);
+  console.log(`🎨 맵 커스텀 스튜디오:  http://localhost:${PORT}/studio`);
   console.log(`🔌 웹소켓 룸 중계 포트: ws://${LOCAL_IP}:${PORT}`);
   console.log('================================================================');
 });

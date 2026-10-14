@@ -8,6 +8,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
+const security = require('../../서버/classroom_security');
 
 const PORT = 3000;
 
@@ -61,8 +62,8 @@ function broadcastToRoom(pin, event, data) {
 
 // HTTP 서버 생성
 const server = http.createServer((req, res) => {
+  security.publicCors(req, res);
   // CORS 헤더 설정
-  res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
@@ -74,18 +75,26 @@ const server = http.createServer((req, res) => {
 
   const parsedUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   const pathname = parsedUrl.pathname;
+  if (!security.classroomOrigin(req)) { res.writeHead(403); res.end('Invalid origin'); return; }
+  if (['/', '/teacher.html'].includes(pathname) && !security.teacherPage(req, res)) return;
+  if (['/api/room/create', '/api/room/control'].includes(pathname) && !security.requireTeacher(req, res)) return;
+  if (pathname === '/api/status') {
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ running: true, port: PORT }));
+    return;
+  }
 
   // ─── 1. SSE 실시간 스트림 연결 (/api/stream) ───
   if (pathname === '/api/stream') {
     const clientId = parsedUrl.searchParams.get('clientId') || ('client_' + Date.now() + '_' + Math.random());
     const role = parsedUrl.searchParams.get('role') || 'student';
     const pin = parsedUrl.searchParams.get('pin');
+    if (role === 'teacher' && !security.requireTeacher(req, res)) return;
 
     res.writeHead(200, {
       'Content-Type': 'text/event-stream',
       'Cache-Control': 'no-cache',
       'Connection': 'keep-alive',
-      'Access-Control-Allow-Origin': '*'
     });
 
     clients[clientId] = { res, role, pin, id: clientId };
@@ -244,10 +253,10 @@ const server = http.createServer((req, res) => {
 
   // ─── 6. 정적 웹 파일 서빙 (teacher.html, student.html 등) ───
   let safePath = pathname === '/' ? '/teacher.html' : pathname;
-  let filePath = path.join(__dirname, safePath);
+  let filePath = security.safeStaticFile(__dirname, safePath.replace(/^\/+/, ''));
 
   // 디렉토리 탐색 방지
-  if (!filePath.startsWith(__dirname)) {
+  if (!filePath) {
     res.writeHead(403);
     res.end('Access Denied');
     return;

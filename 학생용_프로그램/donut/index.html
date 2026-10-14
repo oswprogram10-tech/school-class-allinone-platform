@@ -304,7 +304,7 @@
       try {
         const ctrl = new AbortController();
         const timeoutId = setTimeout(() => ctrl.abort(), 1200);
-        const res = await fetch(`${API_BASE}/teacher.html`, { method: 'HEAD', signal: ctrl.signal });
+        const res = await fetch(`${API_BASE}/api/status`, { signal: ctrl.signal });
         clearTimeout(timeoutId);
         if (res.ok || res.status === 200 || res.status === 304) {
           if (dot) { dot.style.background = '#10B981'; dot.style.boxShadow = '0 0 8px rgba(16,185,129,0.8)'; }

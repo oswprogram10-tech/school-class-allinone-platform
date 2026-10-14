@@ -11,6 +11,12 @@ import urllib.parse
 import urllib.request
 import subprocess
 import atexit
+import secrets
+import hmac
+import hashlib
+import ipaddress
+import mimetypes
+from http.cookies import SimpleCookie, CookieError
 
 try:
     if sys.stdout and hasattr(sys.stdout, 'reconfigure'):
@@ -22,10 +28,12 @@ except Exception:
 SERVER_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(SERVER_DIR)
 
-# 2. HTTP 서버의 작업 디렉터리를 프로젝트 루트로 설정하여 정적 파일(교사용, 학생용, 게임 등)을 원활히 서빙
-os.chdir(PROJECT_ROOT)
+# 공개 파일 경로는 PROJECT_ROOT를 기준으로 명시적으로 해석한다.
 
 PORT = 8000
+AUTH_SECRET = secrets.token_hex(32)
+# 자식 게임 서버와 서명 키를 공유한다. 브라우저에는 키를 보내지 않는다.
+os.environ['CLASSROOM_AUTH_SECRET'] = AUTH_SECRET
 CLASS_CODE = "591382"  # 6자리 학급 참여 기본 코드
 alley8_proc = None     # 8번 골목 백그라운드 프로세스 (Node.js Port 8080)
 donut_proc = None      # 스마트 도넛 카운티 백그라운드 프로세스 (Node.js Port 3000)
@@ -47,8 +55,37 @@ LOCAL_IP = get_local_ip()
 
 # 4. 실시간 학급 메시지 큐 (메모리 버스)
 message_history = []
-message_lock = threading.Lock()
+message_lock = threading.RLock()
+message_sequence = 0
 connected_students = {}  # { student_id: { name: ..., last_seen: ... } }
+
+def append_message(payload):
+    global message_sequence
+    with message_lock:
+        message_sequence += 1
+        payload = dict(payload, id=message_sequence, server_ts=time.time())
+        message_history.append(payload)
+        del message_history[:-300]
+        return message_sequence
+
+def session_token(role, expires=None):
+    expires = expires or int(time.time()) + 8 * 60 * 60
+    value = f'{role}.{expires}'
+    signature = hmac.new(AUTH_SECRET.encode(), value.encode(), hashlib.sha256).hexdigest()
+    return f'{value}.{signature}'
+
+def safe_file(base, relative):
+    # realpath는 .., Windows 경로 구분자 및 심볼릭 링크도 처리한다.
+    base = os.path.realpath(base)
+    candidate = os.path.realpath(os.path.join(base, relative))
+    try:
+        if os.path.commonpath([base, candidate]) != base:
+            return None
+    except ValueError:
+        return None
+    if any(part.startswith('.') for part in os.path.relpath(candidate, base).replace('\\', '/').split('/')):
+        return None
+    return candidate
 
 # 5. 학습 게임 허브 상태 관리
 game_state = {
@@ -108,12 +145,68 @@ def scan_available_games():
     return games_list
 
 class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
+    def same_origin(self):
+        origin = self.headers.get('Origin')
+        return not origin or origin == f'http://{self.headers.get("Host", "")}'
+
+    def local_teacher(self):
+        try:
+            address = ipaddress.ip_address(self.client_address[0])
+            host = urllib.parse.urlsplit('http://' + self.headers.get('Host', '')).hostname
+            return address.is_loopback and host in ('localhost', '127.0.0.1', '::1') and self.same_origin()
+        except ValueError:
+            return False
+
+    def has_session(self, role):
+        try:
+            cookies = SimpleCookie(self.headers.get('Cookie', ''))
+            token = cookies[f'classroom_{role}'].value
+            parts = token.split('.')
+            return (len(parts) == 3 and parts[0] == role and int(parts[1]) > time.time()
+                    and hmac.compare_digest(token, session_token(role, int(parts[1]))))
+        except (KeyError, ValueError, TypeError, CookieError):
+            return False
+
+    def set_session(self, role):
+        self.send_header('Set-Cookie', f'classroom_{role}={session_token(role)}; Path=/; HttpOnly; SameSite=Strict; Max-Age=28800')
+
+    def json_response(self, status, data):
+        self.send_response(status)
+        self.send_header('Content-Type', 'application/json; charset=utf-8')
+        self.end_headers()
+        self.wfile.write(json.dumps(data, ensure_ascii=False).encode('utf-8'))
+
+    def serve_public_file(self, filename, teacher=False):
+        if not filename or not os.path.isfile(filename):
+            self.send_error(404)
+            return
+        if os.path.splitext(filename)[1].lower() not in {'.html', '.js', '.css', '.json', '.png', '.jpg', '.jpeg', '.svg', '.ico', '.webp', '.mp3', '.wav', '.ogg', '.woff', '.woff2', '.ttf', '.glb', '.gltf'}:
+            self.send_error(403)
+            return
+        self.send_response(200)
+        if teacher and self.local_teacher():
+            self.set_session('teacher')
+        self.send_header('Content-Type', mimetypes.guess_type(filename)[0] or 'application/octet-stream')
+        self.send_header('Content-Length', str(os.path.getsize(filename)))
+        self.end_headers()
+        if self.command != 'HEAD':
+            with open(filename, 'rb') as source:
+                self.copyfile(source, self.wfile)
+
+    def do_HEAD(self):
+        # SimpleHTTPRequestHandler 기본 HEAD가 프로젝트 전체를 노출하지 않게 한다.
+        if urllib.parse.urlparse(self.path).path.startswith('/api/'):
+            self.send_error(405)
+            return
+        self.do_GET()
+
     def end_headers(self):
         # 실시간 통신 및 캐시 방지
         self.send_header('Cache-Control', 'no-store, no-cache, must-revalidate')
-        self.send_header('Access-Control-Allow-Origin', '*')
         self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
         self.send_header('Access-Control-Allow-Headers', 'Content-Type')
+        self.send_header('X-Content-Type-Options', 'nosniff')
+        self.send_header('Cross-Origin-Resource-Policy', 'same-origin')
         super().end_headers()
 
     def do_OPTIONS(self):
@@ -122,6 +215,9 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
+        if parsed.path == '/api/session':
+            self.json_response(200, {'valid': self.has_session('student'), 'teacher': self.has_session('teacher')})
+            return
         
         # 0) 루트 URL ('/' 또는 빈 경로) 접속 시 교사용 프로그램으로 자동 이동
         if parsed.path in ('/', ''):
@@ -140,9 +236,9 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
                 "status": "online",
                 "ip": LOCAL_IP,
                 "port": PORT,
-                "class_code": CLASS_CODE,
+                "class_code": CLASS_CODE if self.has_session('teacher') else None,
                 "teacher_url": f"http://localhost:{PORT}/교사용_프로그램/",
-                "student_url": f"http://{LOCAL_IP}:{PORT}/학생용_프로그램/?code={CLASS_CODE}",
+                "student_url": f"http://{LOCAL_IP}:{PORT}/학생용_프로그램/" + (f"?code={CLASS_CODE}" if self.has_session('teacher') else ''),
                 "student_direct_url": f"http://{LOCAL_IP}:{PORT}/학생용_프로그램/",
                 "connected_count": len(connected_students)
             }
@@ -151,16 +247,28 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
 
         # 2) 실시간 메시지 폴링 API (/api/poll?since=0)
         if parsed.path == '/api/poll':
+            if not (self.has_session('teacher') or self.has_session('student')):
+                self.json_response(401, {'error': '참여 코드 인증이 필요합니다.'})
+                return
             query = urllib.parse.parse_qs(parsed.query)
-            since_id = int(query.get('since', [0])[0])
+            try:
+                since_id = max(0, int(query.get('since', [0])[0]))
+            except ValueError:
+                self.json_response(400, {'error': '잘못된 메시지 번호입니다.'})
+                return
             
             with message_lock:
+                if since_id > message_sequence:
+                    since_id = 0
                 new_msgs = [m for m in message_history if m['id'] > since_id]
+                if not self.has_session('teacher'):
+                    new_msgs = [m for m in new_msgs if m.get('type') in {'CHANGE_SUBJECT', 'TEACHER_RESOLVED', 'CLASSROOM_GAME_UPDATE'}]
+                next_cursor = message_sequence
 
             self.send_response(200)
             self.send_header('Content-Type', 'application/json; charset=utf-8')
             self.end_headers()
-            self.wfile.write(json.dumps({"messages": new_msgs}, ensure_ascii=False).encode('utf-8'))
+            self.wfile.write(json.dumps({"messages": new_msgs, "next_cursor": next_cursor}, ensure_ascii=False).encode('utf-8'))
             return
 
         # 3) 게임 서버 상태 및 순위표 조회 (/api/game/status)
@@ -213,7 +321,7 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
                 "port": 8080,
                 "ip": LOCAL_IP,
                 "roomCode": room_code,
-                "teacherUrl": f"http://{LOCAL_IP}:8080/teacher/",
+                "teacherUrl": "http://localhost:8080/teacher/",
                 "studentUrl": f"http://{LOCAL_IP}:8080/student/"
             }, ensure_ascii=False).encode('utf-8'))
             return
@@ -237,7 +345,7 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
                 "running": is_running,
                 "port": 3000,
                 "ip": LOCAL_IP,
-                "teacherUrl": f"http://{LOCAL_IP}:3000/teacher.html",
+                "teacherUrl": "http://localhost:3000/teacher.html",
                 "studentUrl": f"http://{LOCAL_IP}:3000/student.html"
             }, ensure_ascii=False).encode('utf-8'))
             return
@@ -261,53 +369,70 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
                 "running": is_running,
                 "port": 5000,
                 "ip": LOCAL_IP,
-                "teacherUrl": f"http://{LOCAL_IP}:5000/dashboard",
-                "studioUrl": f"http://{LOCAL_IP}:5000/studio",
+                "teacherUrl": "http://localhost:5000/dashboard",
+                "studioUrl": "http://localhost:5000/studio",
                 "studentUrl": f"http://{LOCAL_IP}:5000/student.html"
             }, ensure_ascii=False).encode('utf-8'))
             return
 
-        # 4) 게임 정적 파일 및 SDK 라우팅 지원 (/games/..., /game_sdk.js)
+        # 4) 공개 폴더만 서빙. 정규화 전 경로를 검사하여 .. 탈출을 차단한다.
         clean_path = urllib.parse.unquote(parsed.path)
-        if clean_path.startswith('/games/') or clean_path.startswith('/게임_서버/games/') or clean_path.endswith('game_sdk.js'):
-            if clean_path.startswith('/games/'):
-                rel = clean_path.lstrip('/')
-                game_file = os.path.join(PROJECT_ROOT, '게임_서버', rel)
-            elif clean_path.endswith('game_sdk.js'):
-                game_file = os.path.join(PROJECT_ROOT, '게임_서버', 'game_sdk.js')
-            else:
-                rel = clean_path.lstrip('/')
-                game_file = os.path.join(PROJECT_ROOT, rel)
-
-            if os.path.isfile(game_file):
-                self.send_response(200)
-                if game_file.endswith('.html'):
-                    self.send_header('Content-Type', 'text/html; charset=utf-8')
-                elif game_file.endswith('.js'):
-                    self.send_header('Content-Type', 'application/javascript; charset=utf-8')
-                elif game_file.endswith('.css'):
-                    self.send_header('Content-Type', 'text/css; charset=utf-8')
-                self.end_headers()
-                with open(game_file, 'rb') as f:
-                    self.wfile.write(f.read())
+        if clean_path in ('/game_sdk.js', '/게임_서버/game_sdk.js', '/서버/game_sdk.js'):
+            self.serve_public_file(os.path.join(PROJECT_ROOT, '게임_서버', 'game_sdk.js'))
+            return
+        mounts = {'/games/': os.path.join(PROJECT_ROOT, '게임_서버', 'games'),
+                  '/게임_서버/games/': os.path.join(PROJECT_ROOT, '게임_서버', 'games'),
+                  '/학생용_프로그램/': os.path.join(PROJECT_ROOT, '학생용_프로그램'),
+                  '/교사용_프로그램/': os.path.join(PROJECT_ROOT, '교사용_프로그램')}
+        for prefix, base in mounts.items():
+            if clean_path.startswith(prefix):
+                teacher = prefix == '/교사용_프로그램/'
+                if teacher and not (self.local_teacher() or self.has_session('teacher')):
+                    self.send_error(403, 'Open the teacher dashboard on localhost on the teacher PC.')
+                    return
+                relative = clean_path[len(prefix):]
+                if not relative or relative.endswith('/'):
+                    relative += 'index.html'
+                # 교사용 폴더의 서버 소스 및 패키지 파일은 공개하지 않는다.
+                if any(part in {'node_modules', 'server.js', 'package.json', 'package-lock.json'} for part in relative.replace('\\', '/').split('/')):
+                    self.send_error(403)
+                    return
+                self.serve_public_file(safe_file(base, relative), teacher)
                 return
-
-        # 5) 일반 정적 파일 서빙 (프로젝트 루트 기준)
-        super().do_GET()
+        self.send_error(404)
 
     def do_POST(self):
-        global alley8_proc
+        global alley8_proc, donut_proc, pico_proc
         parsed = urllib.parse.urlparse(self.path)
-        content_length = int(self.headers.get('Content-Length', 0))
-        body = self.rfile.read(content_length).decode('utf-8') if content_length > 0 else '{}'
-
+        if not self.same_origin():
+            self.json_response(403, {'error': '다른 사이트에서의 요청은 허용하지 않습니다.'})
+            return
         try:
+            content_length = int(self.headers.get('Content-Length', 0))
+            if not 0 <= content_length <= 1024 * 1024:
+                self.json_response(413, {'error': '요청 크기가 너무 큽니다.'})
+                return
+            body = self.rfile.read(content_length).decode('utf-8') if content_length else '{}'
             payload = json.loads(body)
-        except Exception:
-            payload = {}
+            if not isinstance(payload, dict):
+                raise ValueError()
+        except (ValueError, UnicodeError):
+            self.json_response(400, {'error': '올바른 JSON 객체가 필요합니다.'})
+            return
+
+        teacher = self.has_session('teacher')
+        if parsed.path != '/api/verify-code':
+            student_request = (parsed.path == '/api/game/score' or
+                               (parsed.path == '/api/message' and payload.get('type') == 'STUDENT_SUBMIT'))
+            if not teacher and not (student_request and self.has_session('student')):
+                self.json_response(403, {'error': '이 요청을 실행할 권한이 없습니다.'})
+                return
 
         # 1) 6자리 참여 코드 검증 API
         if parsed.path == '/api/verify-code':
+            if 'student_id' in payload and not isinstance(payload['student_id'], str):
+                self.json_response(400, {'error': '학생 식별 정보가 잘못되었습니다.'})
+                return
             code_input = str(payload.get('code', '')).replace(' ', '').replace('-', '')
             is_valid = (code_input == CLASS_CODE)
             
@@ -318,25 +443,25 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
                 }
 
             self.send_response(200)
+            if is_valid:
+                self.set_session('student')
             self.send_header('Content-Type', 'application/json; charset=utf-8')
             self.end_headers()
             self.wfile.write(json.dumps({
                 "valid": is_valid,
-                "class_code": CLASS_CODE,
                 "message": "인증 성공" if is_valid else "코드가 일치하지 않습니다."
             }, ensure_ascii=False).encode('utf-8'))
             return
 
         # 2) 실시간 메시지 전송 API (학생 제출, 교사 피드백, 교과 변경)
         if parsed.path == '/api/message':
-            with message_lock:
-                msg_id = len(message_history) + 1
-                payload['id'] = msg_id
-                payload['server_ts'] = time.time()
-                message_history.append(payload)
-                # 최대 300개 기록 유지
-                if len(message_history) > 300:
-                    message_history.pop(0)
+            if payload.get('type') not in {'STUDENT_SUBMIT', 'CHANGE_SUBJECT', 'TEACHER_RESOLVED'}:
+                self.json_response(400, {'error': '허용하지 않는 메시지 종류입니다.'})
+                return
+            if payload.get('type') == 'STUDENT_SUBMIT' and not isinstance(payload.get('report'), dict):
+                self.json_response(400, {'error': '학생 제출 내용이 필요합니다.'})
+                return
+            msg_id = append_message(payload)
 
             self.send_response(200)
             self.send_header('Content-Type', 'application/json; charset=utf-8')
@@ -347,6 +472,12 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
         # 3) 게임 룸 제어 (/api/game/control)
         if parsed.path == '/api/game/control':
             action = payload.get('action')
+            if action not in {'start', 'stop', 'reset', 'change_game'}:
+                self.json_response(400, {'error': '잘못된 게임 명령입니다.'})
+                return
+            if action == 'change_game' and payload.get('game_id') not in {g['id'] for g in scan_available_games()}:
+                self.json_response(400, {'error': '존재하지 않는 게임입니다.'})
+                return
             with message_lock:
                 if action == 'start':
                     game_state["status"] = "RUNNING"
@@ -362,14 +493,13 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
 
                 # 학급 큐로도 게임 룸 상태 전파
                 event_payload = {
-                    "id": len(message_history) + 1,
                     "type": "CLASSROOM_GAME_UPDATE",
                     "action": action,
                     "game_id": game_state["active_game_id"],
                     "status": game_state["status"],
                     "server_ts": time.time()
                 }
-                message_history.append(event_payload)
+                append_message(event_payload)
 
             self.send_response(200)
             self.send_header('Content-Type', 'application/json; charset=utf-8')
@@ -381,7 +511,14 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
         if parsed.path == '/api/game/score':
             st_id = payload.get('student_id', 'STD-UNKNOWN')
             st_name = payload.get('student_name', '학생')
-            score = int(payload.get('score', 0))
+            try:
+                score = int(payload.get('score', 0))
+            except (TypeError, ValueError, OverflowError):
+                self.json_response(400, {'error': '점수는 정수여야 합니다.'})
+                return
+            if not isinstance(st_id, str) or not isinstance(st_name, str):
+                self.json_response(400, {'error': '학생 식별 정보가 잘못되었습니다.'})
+                return
             details = payload.get('details', {})
 
             with message_lock:
@@ -393,7 +530,6 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
                     "updated_at": time.strftime('%H:%M:%S')
                 }
                 event_payload = {
-                    "id": len(message_history) + 1,
                     "type": "GAME_SCORE_SUBMIT",
                     "student_id": st_id,
                     "student_name": st_name,
@@ -401,7 +537,7 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
                     "details": details,
                     "server_ts": time.time()
                 }
-                message_history.append(event_payload)
+                append_message(event_payload)
 
             self.send_response(200)
             self.send_header('Content-Type', 'application/json; charset=utf-8')
@@ -437,12 +573,11 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
             # 학생들에게 8번 골목 시작 알림 브로드캐스트
             with message_lock:
                 event_payload = {
-                    "id": len(message_history) + 1,
                     "type": "CLASSROOM_GAME_UPDATE",
                     "action": "alley8_started",
                     "server_ts": time.time()
                 }
-                message_history.append(event_payload)
+                append_message(event_payload)
 
             self.send_response(200)
             self.send_header('Content-Type', 'application/json; charset=utf-8')
@@ -455,18 +590,18 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
             if alley8_proc:
                 try:
                     alley8_proc.terminate()
+                    alley8_proc.wait(timeout=3)
                 except Exception:
                     pass
                 alley8_proc = None
 
             with message_lock:
                 event_payload = {
-                    "id": len(message_history) + 1,
                     "type": "CLASSROOM_GAME_UPDATE",
                     "action": "alley8_stopped",
                     "server_ts": time.time()
                 }
-                message_history.append(event_payload)
+                append_message(event_payload)
 
             self.send_response(200)
             self.send_header('Content-Type', 'application/json; charset=utf-8')
@@ -501,12 +636,11 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
 
             with message_lock:
                 event_payload = {
-                    "id": len(message_history) + 1,
                     "type": "CLASSROOM_GAME_UPDATE",
                     "action": "donut_started",
                     "server_ts": time.time()
                 }
-                message_history.append(event_payload)
+                append_message(event_payload)
 
             self.send_response(200)
             self.send_header('Content-Type', 'application/json; charset=utf-8')
@@ -519,18 +653,18 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
             if donut_proc:
                 try:
                     donut_proc.terminate()
+                    donut_proc.wait(timeout=3)
                 except Exception:
                     pass
                 donut_proc = None
 
             with message_lock:
                 event_payload = {
-                    "id": len(message_history) + 1,
                     "type": "CLASSROOM_GAME_UPDATE",
                     "action": "donut_stopped",
                     "server_ts": time.time()
                 }
-                message_history.append(event_payload)
+                append_message(event_payload)
 
             self.send_response(200)
             self.send_header('Content-Type', 'application/json; charset=utf-8')
@@ -565,12 +699,11 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
 
             with message_lock:
                 event_payload = {
-                    "id": len(message_history) + 1,
                     "type": "CLASSROOM_GAME_UPDATE",
                     "action": "pico_started",
                     "server_ts": time.time()
                 }
-                message_history.append(event_payload)
+                append_message(event_payload)
 
             self.send_response(200)
             self.send_header('Content-Type', 'application/json; charset=utf-8')
@@ -583,18 +716,18 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
             if pico_proc:
                 try:
                     pico_proc.terminate()
+                    pico_proc.wait(timeout=3)
                 except Exception:
                     pass
                 pico_proc = None
 
             with message_lock:
                 event_payload = {
-                    "id": len(message_history) + 1,
                     "type": "CLASSROOM_GAME_UPDATE",
                     "action": "pico_stopped",
                     "server_ts": time.time()
                 }
-                message_history.append(event_payload)
+                append_message(event_payload)
 
             self.send_response(200)
             self.send_header('Content-Type', 'application/json; charset=utf-8')

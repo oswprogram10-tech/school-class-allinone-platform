@@ -7,6 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const os = require('os');
+const security = require('../../서버/classroom_security');
 
 // 디렉터리 경로 자동 탐색 (교사용 및 학생용 분리 구조 지원)
 const TEACHER_DIR = fs.existsSync(path.join(__dirname, 'index.html'))
@@ -57,8 +58,8 @@ function getLocalIP() {
 }
 
 const server = http.createServer((req, res) => {
+  security.publicCors(req, res);
   // CORS 헤더 설정
-  res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
@@ -68,7 +69,10 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  let urlPath = req.url.split('?')[0];
+  let urlPath;
+  try { urlPath = decodeURIComponent(req.url.split('?')[0]); }
+  catch { res.writeHead(400); res.end('Invalid path'); return; }
+  res.setHeader('X-Content-Type-Options', 'nosniff');
 
   // 1) 서버 상태 확인 API (/api/status)
   if (urlPath === '/api/status') {
@@ -84,6 +88,8 @@ const server = http.createServer((req, res) => {
   }
 
   // 2) 정적 파일 라우팅
+  const teacherRoute = urlPath === '/' || urlPath === '/teacher' || urlPath.startsWith('/teacher/');
+  if (teacherRoute && !security.teacherPage(req, res)) return;
   let filePath;
   if (urlPath === '/' || urlPath === '/teacher' || urlPath === '/teacher/') {
     filePath = path.join(TEACHER_DIR, 'index.html');
@@ -105,6 +111,11 @@ const server = http.createServer((req, res) => {
       filePath = inTeacher;
     }
   }
+
+  const allowedTeacher = security.safeStaticFile(TEACHER_DIR, path.relative(TEACHER_DIR, filePath));
+  const allowedStudent = security.safeStaticFile(STUDENT_DIR, path.relative(STUDENT_DIR, filePath));
+  if (!allowedTeacher && !allowedStudent) { res.writeHead(403); res.end('Access Denied'); return; }
+  if (allowedTeacher && !teacherRoute && !security.requireTeacher(req, res)) return;
 
   const ext = path.extname(filePath);
   const contentType = MIME[ext] || 'application/octet-stream';
@@ -131,8 +142,16 @@ function wsParseFrame(buf) {
   const masked = (buf[1] & 0x80) !== 0;
   let payloadLen = buf[1] & 0x7f;
   let offset = 2;
-  if (payloadLen === 126) { payloadLen = buf.readUInt16BE(2); offset = 4; }
-  else if (payloadLen === 127) { payloadLen = Number(buf.readBigUInt64BE(2)); offset = 10; }
+  if (payloadLen === 126) {
+    if (buf.length < 4) return null;
+    payloadLen = buf.readUInt16BE(2); offset = 4;
+  } else if (payloadLen === 127) {
+    if (buf.length < 10) return null;
+    const length = buf.readBigUInt64BE(2);
+    if (length > 1024n * 1024n) throw new Error('Frame too large');
+    payloadLen = Number(length); offset = 10;
+  }
+  if (!masked || payloadLen > 1024 * 1024) throw new Error('Invalid client frame');
   const needed = offset + (masked ? 4 : 0) + payloadLen;
   if (buf.length < needed) return null;
   let payload;
@@ -180,6 +199,7 @@ function computeStats() {
 
 function handleMessage(socket, raw, isTeacher) {
   let msg; try { msg = JSON.parse(raw); } catch { return; }
+  if (!msg || typeof msg !== 'object' || Array.isArray(msg)) return;
   const { type } = msg;
   if (isTeacher) {
     if (type === 'teacher_init') {
@@ -227,19 +247,28 @@ function handleMessage(socket, raw, isTeacher) {
 }
 
 server.on('upgrade', (req, socket) => {
-  const isTeacher = req.url.includes('/ws/teacher');
+  const route = req.url.split('?')[0];
+  const isTeacher = route === '/ws/teacher';
+  if (!['/ws/teacher', '/ws/student'].includes(route) || !security.classroomOrigin(req)
+      || (isTeacher && !security.validTeacher(req))) {
+    socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n'); return;
+  }
   if (!req.headers['upgrade'] || req.headers['upgrade'].toLowerCase() !== 'websocket') { socket.destroy(); return; }
+  if (!req.headers['sec-websocket-key']) { socket.destroy(); return; }
   wsHandshake(req, socket);
   socket.setKeepAlive(true);
   let buf = Buffer.alloc(0);
   socket.on('data', chunk => {
-    buf = Buffer.concat([buf, chunk]);
-    while (true) {
-      const frame = wsParseFrame(buf); if (!frame) break;
-      buf = buf.slice(frame.totalLength);
-      if (frame.opcode === 1) handleMessage(socket, frame.payload.toString('utf8'), isTeacher);
-      else if (frame.opcode === 8) socket.destroy();
-    }
+    try {
+      buf = Buffer.concat([buf, chunk]);
+      if (buf.length > 1024 * 1024 + 14) throw new Error('Frame too large');
+      while (true) {
+        const frame = wsParseFrame(buf); if (!frame) break;
+        buf = buf.slice(frame.totalLength);
+        if (frame.opcode === 1) handleMessage(socket, frame.payload.toString('utf8'), isTeacher);
+        else if (frame.opcode === 8) socket.destroy();
+      }
+    } catch { socket.destroy(); }
   });
   socket.on('close', () => {
     if (isTeacher && socket === teacherSocket) teacherSocket = null;

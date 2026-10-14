@@ -1,18 +1,31 @@
 @echo off
+setlocal
 chcp 65001 >nul
-title [Antigravity] AI 학급 진단 대시보드 및 멀티플레이어 학습 플랫폼
+title Classroom Platform
 cd /d "%~dp0"
 
-echo ====================================================================
-echo   [Antigravity] AI 학급 진단 대시보드 및 멀티플레이어 학습 플랫폼 시작...
-echo ====================================================================
+where python >nul 2>&1
+if errorlevel 1 goto try_py
+python --version >nul 2>&1
+if errorlevel 1 goto try_py
+python "%~dp0launch.py" %*
+set "START_EXIT_CODE=%ERRORLEVEL%"
+goto finish
 
-if not exist "교사용_프로그램\pico\node_modules" (
-    echo [의존성 확인] 피코 파크 웹소켓 라이브러리(ws)를 자동으로 설치합니다...
-    cd /d "%~dp0교사용_프로그램\pico"
-    call npm install --silent
-    cd /d "%~dp0"
-)
+:try_py
+where py >nul 2>&1
+if errorlevel 1 goto missing_python
+py -3 --version >nul 2>&1
+if errorlevel 1 goto missing_python
+py -3 "%~dp0launch.py" %*
+set "START_EXIT_CODE=%ERRORLEVEL%"
+goto finish
 
-python "서버\start_server.py"
-pause
+:missing_python
+echo Python 3.9 or newer was not found. Install Python and enable Add Python to PATH.
+set "START_EXIT_CODE=1"
+
+:finish
+if not "%START_EXIT_CODE%"=="0" echo Startup failed. See the error message above.
+if not defined CLASSROOM_NO_PAUSE pause
+exit /b %START_EXIT_CODE%

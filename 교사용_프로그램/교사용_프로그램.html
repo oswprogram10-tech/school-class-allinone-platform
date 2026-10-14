@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>교사용 실시간 학급 운영 대시보드 — Steep Editorial</title>
   
   <!-- Typography Fallbacks: Web Fonts for Signifier (Source Serif 4 / Newsreader) & Sohne (Inter) -->
@@ -12,6 +12,12 @@
 
   <style>
     :root {
+      /* Safe-Area Inset Tokens (iOS Notch & Android Gestures) */
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+      --sal: env(safe-area-inset-left, 0px);
+      --sar: env(safe-area-inset-right, 0px);
+
       /* Steep Design Tokens — Colors */
       --color-ink-black: #17191c;
       --color-paper-white: #ffffff;
@@ -527,6 +533,14 @@
       font-weight: 430;
     }
 
+    #radarCanvas {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      aspect-ratio: 360 / 260;
+      display: block;
+    }
+
     /* Steep Accent Peach Card: Misconception Diagnosis (One per spread) */
     .accent-peach-card {
       background: var(--color-blush-peach);
@@ -851,6 +865,63 @@
     .game-hub-card {
       max-width: 680px !important;
     }
+    .unified-game-hub-card {
+      max-width: 1080px !important;
+      width: 95% !important;
+      height: 92vh !important;
+      max-height: 880px !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    .hub-tabs-bar {
+      display: flex;
+      gap: 6px;
+      padding: 6px;
+      background: var(--color-mist-gray);
+      border-radius: 12px;
+      margin: 10px 0 14px 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .hub-tabs-bar::-webkit-scrollbar { display: none; }
+    .hub-tab-btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--color-slate-gray);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      white-space: nowrap;
+    }
+    .hub-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.6);
+      color: var(--color-ink-black);
+    }
+    .hub-tab-btn.active {
+      background: var(--color-paper-white);
+      color: var(--color-ink-black);
+      border-color: var(--border-hairline);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .hub-tab-pane {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 0;
+    }
+    .hub-tab-pane.active {
+      display: flex;
+    }
     .game-hub-toolbar {
       display: flex;
       gap: 10px;
@@ -965,6 +1036,174 @@
       color: var(--color-ink-black);
     }
     .leaderboard-table tr:last-child td { border-bottom: none; }
+
+    /* -------------------------------------------------------------
+       Responsive Layout & Mobile/Tablet Tab Switching (< 1024px)
+    ------------------------------------------------------------- */
+    .mobile-back-feed-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--color-mist-gray);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-buttons);
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-ink-black);
+      cursor: pointer;
+      width: fit-content;
+      margin-bottom: 8px;
+    }
+
+    .teacher-mobile-bottom-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: calc(56px + var(--sab));
+      padding-bottom: var(--sab);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-hairline);
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.05);
+      z-index: 1000;
+      align-items: center;
+      justify-content: space-around;
+    }
+
+    .t-nav-btn {
+      flex: 1;
+      height: 100%;
+      background: transparent;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--color-slate-gray);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.15s;
+    }
+
+    .t-nav-btn.active {
+      color: var(--color-ink-black);
+      font-weight: 600;
+    }
+
+    .t-nav-badge {
+      position: absolute;
+      top: 6px;
+      right: 28%;
+      background: var(--color-ink-black);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 9999px;
+    }
+
+    .t-nav-badge.urgent {
+      background: var(--color-sienna-brown);
+      color: #fff;
+    }
+
+    @media (max-width: 1023px) {
+      body {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow-y: auto;
+        padding-bottom: calc(64px + var(--sab));
+      }
+      header {
+        height: auto;
+        padding: max(10px, var(--sat)) max(16px, var(--sar)) 10px max(16px, var(--sal));
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .header-left {
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .brand-title {
+        font-size: 20px;
+      }
+      .brand-title em {
+        display: none;
+      }
+      .header-right {
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .btn-pill {
+        height: 34px;
+        padding: 0 12px;
+        font-size: 12.5px;
+      }
+      .split-layout {
+        flex-direction: column;
+        overflow: visible;
+      }
+      .teacher-mobile-bottom-bar {
+        display: flex;
+      }
+      .mobile-back-feed-btn {
+        display: inline-flex;
+      }
+
+      /* View switching classes for tablet & mobile */
+      body.t-view-feed .left-pane {
+        display: flex !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        border-right: none !important;
+        padding: 16px 16px 24px;
+      }
+      body.t-view-feed .right-pane {
+        display: none !important;
+      }
+
+      body.t-view-detail .left-pane {
+        display: none !important;
+      }
+      body.t-view-detail .right-pane {
+        display: flex !important;
+        width: 100% !important;
+        padding: 16px 16px 28px;
+        gap: 16px;
+      }
+
+      .student-header-card, .radar-artifact-card, .accent-peach-card, .neutral-card {
+        padding: clamp(16px, 3.5vw, 24px);
+        border-radius: 18px;
+      }
+      .student-title-serif {
+        font-size: 22px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-left, .header-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .btn-pill span:not(.room-code-tag) {
+        font-size: 11.5px;
+      }
+      .modal-card {
+        width: 95vw !important;
+        max-height: 90dvh !important;
+        padding: clamp(16px, 4vw, 24px) !important;
+      }
+    }
   </style>
   <script src="qrcode.min.js"></script>
 </head>
@@ -997,18 +1236,10 @@
       <span class="room-code-tag" id="navRoomCode">591-382</span>
     </button>
 
-    <button class="btn-pill btn-pill-ghost" onclick="openGameHubModal()" title="학습 게임 서버 관제실 및 실시간 순위표">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
-      </svg>
-      <span>학습 게임 관제실</span>
-      <span class="game-status-dot" id="headerGameDot"></span>
-    </button>
-
-    <button class="btn-pill btn-pill-ghost" onclick="openAlley8Modal()" style="border-color: rgba(225, 29, 72, 0.4); background: rgba(225, 29, 72, 0.06);" title="8번 골목 3D 루프 퍼즐 교사 호스트 관제실">
-      <span style="font-size:14px;">🏮</span>
-      <span>8번 골목 관제실</span>
-      <span class="game-status-dot" id="headerAlley8Dot" style="background:#ef4444;"></span>
+    <button class="btn-pill btn-pill-filled" onclick="openUnifiedGameHubModal()" style="background:#1e1e24; border-color:#3f3f46; color:#fff;" title="교과 연계 멀티플레이어 학습 게임 통합 관제실">
+      <span style="font-size:15px;">🎮</span>
+      <span>통합 게임 관제실</span>
+      <span class="game-status-dot" id="headerUnifiedGameDot" style="background:#10b981;"></span>
     </button>
 
     <div class="sync-status">
@@ -1047,6 +1278,11 @@
 
   <!-- Right Column: Steep Editorial Diagnostics & Radar Chart -->
   <section class="right-pane">
+    <!-- Mobile Back to Student Feed Button (< 1024px) -->
+    <button class="mobile-back-feed-btn" id="btnMobileBackFeed" onclick="switchTeacherMobileView('feed')">
+      <span>← 학생 목록으로 돌아가기</span>
+    </button>
+
     <!-- Student Header & Submission Card -->
     <div class="student-header-card">
       <div class="student-header-top">
@@ -1092,6 +1328,9 @@
 </main>
 
 <script>
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
   // Google Apps Script 웹앱 엔드포인트 URL
   const BACKEND_URL = "https://script.google.com/macros/s/.../exec";
 
@@ -1204,25 +1443,33 @@
         c.onclick = () => { 
           selectedId = s.student_id; 
           render(); 
+          if (window.innerWidth < 1024) {
+            switchTeacherMobileView('detail');
+          }
         };
 
         c.innerHTML = `
           <div class="card-top">
             <div class="student-name-group">
-              <span class="student-name">${s.student_name}</span>
-              <span class="role-tag">${s.role || ''}</span>
+              <span class="student-name"></span>
+              <span class="role-tag"></span>
             </div>
             <div>
               ${isUrgent ? '<span class="status-tag-urgent">개입 필요</span>' : ''}
               ${s.resolved ? '<span class="status-tag-resolved">✓ 지도 완료</span>' : ''}
             </div>
           </div>
-          <div class="submission-preview">${s.student_submission || '(제출 내용 없음)'}</div>
+          <div class="submission-preview"></div>
           <div class="card-meta">
-            <span>${s.subject || '수학'}</span>
-            <span>${s.timestamp || ''}</span>
+            <span class="card-subject"></span>
+            <span class="card-timestamp"></span>
           </div>
         `;
+        c.querySelector('.student-name').textContent = s.student_name;
+        c.querySelector('.role-tag').textContent = s.role || '';
+        c.querySelector('.submission-preview').textContent = s.student_submission || '(제출 내용 없음)';
+        c.querySelector('.card-subject').textContent = s.subject || '수학';
+        c.querySelector('.card-timestamp').textContent = s.timestamp || '';
         list.appendChild(c);
         
         if (s._isNewArrival) {
@@ -1232,8 +1479,41 @@
     }
 
     document.getElementById('urgentCount').innerText = urgent;
+    const mobileCount = document.getElementById('tNavStudentCount');
+    if (mobileCount) mobileCount.innerText = students.length;
+    const mobileUrgent = document.getElementById('tNavUrgentCount');
+    if (mobileUrgent) {
+      mobileUrgent.style.display = urgent > 0 ? 'inline-block' : 'none';
+      mobileUrgent.innerText = urgent;
+    }
     renderDetail();
   }
+
+  // 모바일 & 태블릿 (< 1024px) 탭 뷰 전환 컨트롤러
+  let currentTeacherMobileView = 'feed';
+  function switchTeacherMobileView(view) {
+    currentTeacherMobileView = view;
+    document.body.classList.remove('t-view-feed', 't-view-detail');
+    document.body.classList.add('t-view-' + view);
+    const btnFeed = document.getElementById('btnNavFeed');
+    const btnDetail = document.getElementById('btnNavDetail');
+    if (btnFeed) btnFeed.classList.toggle('active', view === 'feed');
+    if (btnDetail) btnDetail.classList.toggle('active', view === 'detail');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function checkTeacherResponsiveMode() {
+    if (window.innerWidth < 1024) {
+      if (!document.body.classList.contains('t-view-feed') && !document.body.classList.contains('t-view-detail')) {
+        switchTeacherMobileView('feed');
+      }
+    } else {
+      document.body.classList.remove('t-view-feed', 't-view-detail');
+    }
+  }
+  window.addEventListener('resize', checkTeacherResponsiveMode);
+  window.addEventListener('DOMContentLoaded', checkTeacherResponsiveMode);
+  checkTeacherResponsiveMode();
 
   function renderDetail() {
     const s = students.find(x => x.student_id === selectedId);
@@ -1252,7 +1532,11 @@
     }
 
     resolveBtn.disabled = false;
-    document.getElementById('detName').innerHTML = `${s.student_name} <em>(${s.student_id})</em>`;
+    const detailName = document.getElementById('detName');
+    detailName.textContent = `${s.student_name} `;
+    const detailId = document.createElement('em');
+    detailId.textContent = `(${s.student_id})`;
+    detailName.appendChild(detailId);
     document.getElementById('detRole').innerText = s.role ? `1인 1역: ${s.role}` : "";
     document.getElementById('detSubmission').innerText = s.student_submission;
     document.getElementById('detIssues').innerText = s.key_issues || "특이사항 없음";
@@ -1632,6 +1916,7 @@
             }
           });
         }
+        if (Number.isInteger(data.next_cursor)) lastServerMsgId = data.next_cursor;
       })
       .catch(() => {});
   }
@@ -1639,55 +1924,128 @@
   window.addEventListener('load', initServerConnect);
 
   /* -------------------------------------------------------------
-     7. 학습 게임 관제실 (Game Hub & Live Leaderboard)
+     7. 통합 게임 관제실 (Unified Game Hub) & 하위 호스트 제어
   ------------------------------------------------------------- */
-  let gameHubInterval = null;
+  let currentActiveGameHubTab = 'minigame';
+  let unifiedGameHubInterval = null;
+  let isAlley8Running = false;
+  let isDonutRunning = false;
+  let isPicoRunning = false;
+  let isMinigameRunning = true; // Classroom server provides 8000 minigames by default
 
-  function openGameHubModal() {
-    document.getElementById('gameHubModal').style.display = 'flex';
-    fetchGameServerStatus();
-    if (!gameHubInterval) {
-      gameHubInterval = setInterval(fetchGameServerStatus, 1500);
+  function switchGameHubTab(tabName) {
+    currentActiveGameHubTab = tabName;
+    const tabs = ['minigame', 'alley8', 'donut', 'pico'];
+    tabs.forEach(t => {
+      const btn = document.getElementById(`hubTabBtn_${t}`);
+      const pane = document.getElementById(`hubPane_${t}`);
+      if (btn) btn.classList.toggle('active', t === tabName);
+      if (pane) pane.classList.toggle('active', t === tabName);
+    });
+
+    if (tabName === 'minigame') {
+      fetchGameServerStatus();
+    } else if (tabName === 'alley8') {
+      checkAlley8Status();
+    } else if (tabName === 'donut') {
+      checkDonutStatus();
+    } else if (tabName === 'pico') {
+      checkPicoStatus();
     }
   }
 
-  function closeGameHubModal(e) {
+  function openUnifiedGameHubModal(defaultTab) {
+    const modal = document.getElementById('unifiedGameHubModal');
+    if (modal) modal.style.display = 'flex';
+    if (defaultTab) {
+      switchGameHubTab(defaultTab);
+    } else {
+      switchGameHubTab(currentActiveGameHubTab || 'minigame');
+    }
+
+    checkAllGamesStatus();
+    if (!unifiedGameHubInterval) {
+      unifiedGameHubInterval = setInterval(checkAllGamesStatus, 2500);
+    }
+  }
+
+  function closeUnifiedGameHubModal(e) {
     if (e && e.target !== e.currentTarget && !e.target.classList.contains('modal-close-btn')) return;
-    document.getElementById('gameHubModal').style.display = 'none';
-    if (gameHubInterval) {
-      clearInterval(gameHubInterval);
-      gameHubInterval = null;
+    const modal = document.getElementById('unifiedGameHubModal');
+    if (modal) modal.style.display = 'none';
+    if (unifiedGameHubInterval) {
+      clearInterval(unifiedGameHubInterval);
+      unifiedGameHubInterval = null;
     }
   }
 
+  // Backward compatibility alias functions
+  function openGameHubModal() { openUnifiedGameHubModal('minigame'); }
+  function closeGameHubModal() { closeUnifiedGameHubModal(); }
+  function openAlley8Modal() { openUnifiedGameHubModal('alley8'); }
+  function closeAlley8Modal() { closeUnifiedGameHubModal(); }
+  function openDonutModal() { openUnifiedGameHubModal('donut'); }
+  function closeDonutModal() { closeUnifiedGameHubModal(); }
+  function openPicoModal() { openUnifiedGameHubModal('pico'); }
+  function closePicoModal() { closeUnifiedGameHubModal(); }
+
+  function updateUnifiedHeaderStatus() {
+    const dot = document.getElementById('headerUnifiedGameDot');
+    if (!dot) return;
+    const anyRunning = isAlley8Running || isDonutRunning || isPicoRunning || isMinigameRunning;
+    dot.style.background = anyRunning ? '#10b981' : '#ef4444';
+  }
+
+  function checkAllGamesStatus() {
+    fetchGameServerStatus();
+    checkAlley8Status();
+    checkDonutStatus();
+    checkPicoStatus();
+  }
+
+  /* --- 7-1. 기초 연산/어휘 (Minigame Hub & Live Leaderboard) --- */
   function fetchGameServerStatus() {
     fetch('/api/game/status')
       .then(r => r.json())
-      .then(data => updateGameHubUI(data))
+      .then(data => {
+        isMinigameRunning = true;
+        const tabDot = document.getElementById('tabDot_minigame');
+        if (tabDot) tabDot.style.background = '#10b981';
+        updateGameHubUI(data);
+        updateUnifiedHeaderStatus();
+      })
       .catch(() => {
         fetch('http://localhost:8001/api/game/status')
           .then(r => r.json())
-          .then(data => updateGameHubUI(data))
+          .then(data => {
+            isMinigameRunning = true;
+            const tabDot = document.getElementById('tabDot_minigame');
+            if (tabDot) tabDot.style.background = '#10b981';
+            updateGameHubUI(data);
+            updateUnifiedHeaderStatus();
+          })
           .catch(() => {
+            isMinigameRunning = false;
             const lbl = document.getElementById('gameServerStatusLabel');
             if (lbl) lbl.innerText = "게임 서버 오프라인 (게임_서버_시작.bat 실행 권장)";
-            const dot = document.getElementById('headerGameDot');
-            if (dot) dot.style.background = "#94a3b8";
+            const tabDot = document.getElementById('tabDot_minigame');
+            if (tabDot) tabDot.style.background = '#94a3b8';
+            updateUnifiedHeaderStatus();
           });
       });
   }
 
   function updateGameHubUI(data) {
     if (!data) return;
-    const dot = document.getElementById('headerGameDot');
-    if (dot) dot.style.background = "#10b981";
+    const tabDot = document.getElementById('tabDot_minigame');
+    if (tabDot) tabDot.style.background = '#10b981';
     const lbl = document.getElementById('gameServerStatusLabel');
     if (lbl) lbl.innerText = `게임 서버 온라인 (IP: ${data.ip}:${data.port || 8000}) · 상태: ${data.status}`;
     
     const sel = document.getElementById('gameSelector');
     if (data.available_games && data.available_games.length > 0 && sel && sel.options.length <= 1) {
       sel.innerHTML = data.available_games.map(g => `
-        <option value="${g.id}" ${g.id === data.active_game_id ? 'selected' : ''}>${g.title}</option>
+        <option value="${escapeHtml(g.id)}" ${g.id === data.active_game_id ? 'selected' : ''}>${escapeHtml(g.title)}</option>
       `).join('');
     }
 
@@ -1719,10 +2077,10 @@
     }
     tbody.innerHTML = list.map(item => `
       <tr>
-        <td style="font-weight:600;">${item.rank}위</td>
-        <td><strong>${item.student_name}</strong> <span style="font-size:11px;color:#686868;">(${item.student_id})</span></td>
-        <td style="font-weight:700;color:#5d2a1a;">${item.score}점</td>
-        <td style="font-size:12px;color:#686868;">${item.updated_at || '-'}</td>
+        <td style="font-weight:600;">${escapeHtml(item.rank)}위</td>
+        <td><strong>${escapeHtml(item.student_name)}</strong> <span style="font-size:11px;color:#686868;">(${escapeHtml(item.student_id)})</span></td>
+        <td style="font-weight:700;color:#5d2a1a;">${escapeHtml(item.score)}점</td>
+        <td style="font-size:12px;color:#686868;">${escapeHtml(item.updated_at || '-')}</td>
       </tr>
     `).join('');
   }
@@ -1762,35 +2120,13 @@
     fetchGameServerStatus();
   }
 
-  /* -------------------------------------------------------------
-     8. 8번 골목 (The 8th Alley) 호스트 제어 및 실시간 감시
-  ------------------------------------------------------------- */
-  let isAlley8Running = false;
-  let alley8PollInterval = null;
-
-  function openAlley8Modal() {
-    document.getElementById('alley8HostModal').style.display = 'flex';
-    checkAlley8Status();
-    if (!alley8PollInterval) {
-      alley8PollInterval = setInterval(checkAlley8Status, 2000);
-    }
-  }
-
-  function closeAlley8Modal(e) {
-    if (e && e.target !== e.currentTarget && !e.target.classList.contains('modal-close-btn')) return;
-    document.getElementById('alley8HostModal').style.display = 'none';
-    if (alley8PollInterval) {
-      clearInterval(alley8PollInterval);
-      alley8PollInterval = null;
-    }
-  }
-
+  /* --- 7-2. 8번 골목 (The 8th Alley) 3D 제어 --- */
   function checkAlley8Status() {
     fetch('/api/alley8/status')
       .then(r => r.json())
       .then(d => {
         isAlley8Running = d.running;
-        const dot = document.getElementById('headerAlley8Dot');
+        const tabDot = document.getElementById('tabDot_alley8');
         const stText = document.getElementById('alley8ServerStatusText');
         const btnToggle = document.getElementById('btnAlley8ToggleServer');
         const overlay = document.getElementById('alley8OfflineOverlay');
@@ -1799,7 +2135,7 @@
         const urlText = document.getElementById('alley8StudentUrlText');
 
         if (d.running) {
-          if (dot) dot.style.background = '#10b981';
+          if (tabDot) tabDot.style.background = '#10b981';
           if (stText) stText.innerText = `호스트 서버 실행 중 (Port ${d.port}) · 룸 코드: ${d.roomCode || '생성됨'}`;
           if (btnToggle) {
             btnToggle.innerText = '🛑 서버 종료';
@@ -1809,13 +2145,12 @@
           if (codeBadge) codeBadge.innerText = d.roomCode || '----';
           if (urlText) urlText.innerText = d.studentUrl || `http://${d.ip}:8080/student/`;
 
-          // iframe 로드 (최초 1회 또는 blank일 때)
           const targetSrc = `http://${window.location.hostname}:8080/teacher/`;
           if (frame && (frame.src === 'about:blank' || !frame.src.includes(':8080'))) {
             frame.src = targetSrc;
           }
         } else {
-          if (dot) dot.style.background = '#ef4444';
+          if (tabDot) tabDot.style.background = '#ef4444';
           if (stText) stText.innerText = '서버 중지됨 (학생 플레이 차단 상태)';
           if (btnToggle) {
             btnToggle.innerText = '🚀 8번 골목 서버 시작';
@@ -1826,9 +2161,10 @@
           if (urlText) urlText.innerText = '서버 대기 중';
           if (frame) frame.src = 'about:blank';
         }
+        updateUnifiedHeaderStatus();
       })
       .catch(() => {
-        // 단독 실행 환경 fallback
+        updateUnifiedHeaderStatus();
       });
   }
 
@@ -1863,16 +2199,164 @@
     }
   }
 
-  // 주기적으로 8번 골목 서버 상태 헤더 도트 갱신
-  setInterval(() => {
-    fetch('/api/alley8/status')
+  /* --- 7-3. 스마트 도넛 카운티 (Donut County) 제어 --- */
+  function checkDonutStatus() {
+    fetch('/api/donut/status')
       .then(r => r.json())
       .then(d => {
-        const dot = document.getElementById('headerAlley8Dot');
-        if (dot) dot.style.background = d.running ? '#10b981' : '#ef4444';
+        isDonutRunning = d.running;
+        const tabDot = document.getElementById('tabDot_donut');
+        const stText = document.getElementById('donutServerStatusText');
+        const btnToggle = document.getElementById('btnDonutToggleServer');
+        const overlay = document.getElementById('donutOfflineOverlay');
+        const frame = document.getElementById('donutTeacherFrame');
+        const urlText = document.getElementById('donutStudentUrlText');
+
+        if (d.running) {
+          if (tabDot) tabDot.style.background = '#10b981';
+          if (stText) stText.innerText = `호스트 서버 실행 중 (Port ${d.port}) · 2.5D 물리 퀴즈 배틀 준비 완료`;
+          if (btnToggle) {
+            btnToggle.innerText = '🛑 서버 종료';
+            btnToggle.style.background = '#4b5563';
+          }
+          if (overlay) overlay.style.display = 'none';
+          if (urlText) urlText.innerText = d.studentUrl || `http://${window.location.hostname}:3000/student.html`;
+
+          const targetSrc = `http://${window.location.hostname}:3000/teacher.html`;
+          if (frame && (frame.src === 'about:blank' || !frame.src.includes(':3000'))) {
+            frame.src = targetSrc;
+          }
+        } else {
+          if (tabDot) tabDot.style.background = '#ef4444';
+          if (stText) stText.innerText = '서버 중지됨 (학생 플레이 차단 상태)';
+          if (btnToggle) {
+            btnToggle.innerText = '🍩 도넛 카운티 서버 시작';
+            btnToggle.style.background = '#6366f1';
+          }
+          if (overlay) overlay.style.display = 'flex';
+          if (urlText) urlText.innerText = '서버 대기 중';
+          if (frame) frame.src = 'about:blank';
+        }
+        updateUnifiedHeaderStatus();
       })
-      .catch(() => {});
-  }, 3500);
+      .catch(() => {
+        updateUnifiedHeaderStatus();
+      });
+  }
+
+  function toggleDonutServer() {
+    const endpoint = isDonutRunning ? '/api/donut/stop' : '/api/donut/start';
+    const btnToggle = document.getElementById('btnDonutToggleServer');
+    if (btnToggle) btnToggle.innerText = '처리 중...';
+
+    fetch(endpoint, { method: 'POST' })
+      .then(r => r.json())
+      .then(d => {
+        setTimeout(checkDonutStatus, 700);
+      })
+      .catch(err => {
+        alert("도넛 카운티 서버 제어 중 오류가 발생했습니다.");
+        checkDonutStatus();
+      });
+  }
+
+  function copyDonutUrl() {
+    const urlText = document.getElementById('donutStudentUrlText');
+    if (!urlText) return;
+    navigator.clipboard.writeText(urlText.innerText).then(() => {
+      alert("도넛 카운티 학생 접속 주소가 클립보드에 복사되었습니다!");
+    });
+  }
+
+  function refreshDonutFrame() {
+    const frame = document.getElementById('donutTeacherFrame');
+    if (frame && isDonutRunning) {
+      frame.src = `http://${window.location.hostname}:3000/teacher.html?t=` + Date.now();
+    }
+  }
+
+  /* --- 7-4. 피코 파크 (Edu-Park) 제어 --- */
+  function checkPicoStatus() {
+    fetch('/api/pico/status')
+      .then(r => r.json())
+      .then(d => {
+        isPicoRunning = d.running;
+        const tabDot = document.getElementById('tabDot_pico');
+        const stText = document.getElementById('picoServerStatusText');
+        const btnToggle = document.getElementById('btnPicoToggleServer');
+        const overlay = document.getElementById('picoOfflineOverlay');
+        const frame = document.getElementById('picoTeacherFrame');
+        const urlText = document.getElementById('picoStudentUrlText');
+
+        if (d.running) {
+          if (tabDot) tabDot.style.background = '#10b981';
+          if (stText) stText.innerText = `호스트 서버 실행 중 (Port ${d.port}) · 1~6모둠 실시간 협동 세션 준비 완료`;
+          if (btnToggle) {
+            btnToggle.innerText = '🛑 서버 종료';
+            btnToggle.style.background = '#4b5563';
+          }
+          if (overlay) overlay.style.display = 'none';
+          if (urlText) urlText.innerText = d.studentUrl || `http://${window.location.hostname}:5000/student.html`;
+
+          const targetSrc = `http://${window.location.hostname}:5000/dashboard`;
+          if (frame && (frame.src === 'about:blank' || !frame.src.includes(':5000'))) {
+            frame.src = targetSrc;
+          }
+        } else {
+          if (tabDot) tabDot.style.background = '#ef4444';
+          if (stText) stText.innerText = '서버 중지됨 (학생 플레이 차단 상태)';
+          if (btnToggle) {
+            btnToggle.innerText = '🐾 피코 파크 서버 시작';
+            btnToggle.style.background = '#2a9d8f';
+          }
+          if (overlay) overlay.style.display = 'flex';
+          if (urlText) urlText.innerText = '서버 대기 중';
+          if (frame) frame.src = 'about:blank';
+        }
+        updateUnifiedHeaderStatus();
+      })
+      .catch(() => {
+        updateUnifiedHeaderStatus();
+      });
+  }
+
+  function togglePicoServer() {
+    const endpoint = isPicoRunning ? '/api/pico/stop' : '/api/pico/start';
+    const btnToggle = document.getElementById('btnPicoToggleServer');
+    if (btnToggle) btnToggle.innerText = '처리 중...';
+
+    fetch(endpoint, { method: 'POST' })
+      .then(r => r.json())
+      .then(d => {
+        setTimeout(checkPicoStatus, 700);
+      })
+      .catch(err => {
+        alert("피코 파크 서버 제어 중 오류가 발생했습니다.");
+        checkPicoStatus();
+      });
+  }
+
+  function copyPicoUrl() {
+    const urlText = document.getElementById('picoStudentUrlText');
+    if (!urlText) return;
+    navigator.clipboard.writeText(urlText.innerText).then(() => {
+      alert("피코 파크 학생 접속 주소가 클립보드에 복사되었습니다!");
+    });
+  }
+
+  function refreshPicoFrame() {
+    const frame = document.getElementById('picoTeacherFrame');
+    if (frame && isPicoRunning) {
+      frame.src = `http://${window.location.hostname}:5000/dashboard?t=` + Date.now();
+    }
+  }
+
+  function openPicoStudio() {
+    window.open(`http://${window.location.hostname}:5000/studio`, '_blank');
+  }
+
+  // 주기적 통합 게임 상태 갱신
+  setInterval(checkAllGamesStatus, 4000);
 </script>
 
 <!-- Classroom Connect Modal (Steep Paper Editorial Style) -->
@@ -1918,127 +2402,260 @@
   </div>
 </div>
 
-<!-- Classroom Game Hub Modal (Steep Paper Editorial Style) -->
-<div class="modal-backdrop" id="gameHubModal" onclick="closeGameHubModal(event)">
-  <div class="modal-card game-hub-card" onclick="event.stopPropagation()">
-    <div class="modal-header">
+<!-- Unified Game Hub Modal (통합 게임 관제실 - 4대 학습 게임 통합) -->
+<div class="modal-backdrop" id="unifiedGameHubModal" onclick="closeUnifiedGameHubModal(event)">
+  <div class="modal-card unified-game-hub-card" onclick="event.stopPropagation()">
+    <!-- Modal Header -->
+    <div class="modal-header" style="padding-bottom: 10px; border-bottom: 1px solid var(--border-hairline);">
       <div>
-        <div class="modal-title">🎮 학습 게임 관제실 (Classroom Game Hub)</div>
-        <div class="modal-sub" id="gameServerStatusLabel">게임 서버 연결 확인 중...</div>
+        <div class="modal-title" style="display:flex; align-items:center; gap:8px;">
+          <span>🎮 통합 게임 관제실</span>
+          <span style="font-size:12px; font-weight:500; padding:2px 8px; border-radius:12px; background:var(--color-mist-gray); color:var(--color-slate-gray);">Multiplayer Game Center</span>
+        </div>
+        <div class="modal-sub">교과 연계 멀티플레이어 학습 게임 통합 제어 및 실시간 관제</div>
       </div>
-      <button class="modal-close-btn" onclick="closeGameHubModal()">✕</button>
+      <button class="modal-close-btn" onclick="closeUnifiedGameHubModal()">✕</button>
     </div>
 
-    <!-- Toolbar: Game Selection & Control -->
-    <div class="game-hub-toolbar">
-      <select id="gameSelector" class="game-select-box" onchange="triggerGameControl('change_game')">
-        <option value="fraction_blitz">⚡ 분수 연산 스피드 챌린지 (수학)</option>
-        <option value="word_match">🧩 교과 핵심 어휘 매칭 (다교과)</option>
-      </select>
-
-      <button class="btn-game-action btn-game-start" onclick="triggerGameControl('start')" title="학생 화면에 게임 실행 창 띄우기">
-        ▶ 전체 시작
+    <!-- Hub Tabs Bar -->
+    <div class="hub-tabs-bar">
+      <button class="hub-tab-btn active" id="hubTabBtn_minigame" onclick="switchGameHubTab('minigame')">
+        <span>⚡ 기초 연산/어휘</span>
+        <span class="game-status-dot" id="tabDot_minigame" style="background:#10b981;"></span>
       </button>
-      <button class="btn-game-action btn-game-stop" onclick="triggerGameControl('stop')" title="게임 종료 및 결과 마감">
-        ⏹️ 게임 종료
+      <button class="hub-tab-btn" id="hubTabBtn_alley8" onclick="switchGameHubTab('alley8')">
+        <span>🏮 8번 골목 (3D)</span>
+        <span class="game-status-dot" id="tabDot_alley8" style="background:#ef4444;"></span>
       </button>
-      <button class="btn-game-action btn-game-reset" onclick="triggerGameControl('reset')" title="순위표 초기화">
-        🔄 초기화
+      <button class="hub-tab-btn" id="hubTabBtn_donut" onclick="switchGameHubTab('donut')">
+        <span>🍩 도넛 카운티</span>
+        <span class="game-status-dot" id="tabDot_donut" style="background:#ef4444;"></span>
+      </button>
+      <button class="hub-tab-btn" id="hubTabBtn_pico" onclick="switchGameHubTab('pico')">
+        <span>🐾 피코 파크</span>
+        <span class="game-status-dot" id="tabDot_pico" style="background:#ef4444;"></span>
       </button>
     </div>
 
-    <!-- Live Podium (Top 3) -->
-    <div class="podium-container">
-      <div class="podium-slot">
-        <div class="podium-medal">🥈</div>
-        <div class="podium-name" id="podium2Name">2위 대기 중</div>
-        <div class="podium-score" id="podium2Score">0점</div>
+    <!-- Tab Pane 1: Mini Games (기초 연산/어휘 스피드 챌린지) -->
+    <div class="hub-tab-pane active" id="hubPane_minigame">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; font-size:13px;">
+        <span id="gameServerStatusLabel" style="color:var(--color-slate-gray); font-weight:500;">게임 서버 연결 확인 중...</span>
+        <span style="font-size:12px; color:var(--color-slate-gray);">포트: <strong>8000</strong></span>
       </div>
-      <div class="podium-slot first">
-        <div class="podium-medal">🥇</div>
-        <div class="podium-name" id="podium1Name">1위 대기 중</div>
-        <div class="podium-score" id="podium1Score">0점</div>
+
+      <!-- Toolbar: Game Selection & Control -->
+      <div class="game-hub-toolbar">
+        <select id="gameSelector" class="game-select-box" onchange="triggerGameControl('change_game')">
+          <option value="fraction_blitz">⚡ 분수 연산 스피드 챌린지 (수학)</option>
+          <option value="word_match">🧩 교과 핵심 어휘 매칭 (다교과)</option>
+        </select>
+
+        <button class="btn-game-action btn-game-start" onclick="triggerGameControl('start')" title="학생 화면에 게임 실행 창 띄우기">
+          ▶ 전체 시작
+        </button>
+        <button class="btn-game-action btn-game-stop" onclick="triggerGameControl('stop')" title="게임 종료 및 결과 마감">
+          ⏹️ 게임 종료
+        </button>
+        <button class="btn-game-action btn-game-reset" onclick="triggerGameControl('reset')" title="순위표 초기화">
+          🔄 초기화
+        </button>
       </div>
-      <div class="podium-slot">
-        <div class="podium-medal">🥉</div>
-        <div class="podium-name" id="podium3Name">3위 대기 중</div>
-        <div class="podium-score" id="podium3Score">0점</div>
-      </div>
-    </div>
 
-    <!-- Full Leaderboard Table -->
-    <div class="leaderboard-table-wrap">
-      <table class="leaderboard-table">
-        <thead>
-          <tr>
-            <th style="width: 15%;">순위</th>
-            <th style="width: 40%;">학생 이름</th>
-            <th style="width: 25%;">실시간 점수</th>
-            <th style="width: 20%;">기록 시각</th>
-          </tr>
-        </thead>
-        <tbody id="leaderboardTbody">
-          <tr>
-            <td colspan="4" style="text-align:center;padding:20px;color:#94a3b8;">학급 전체 시작을 누르면 학생들의 점수가 실시간 집계됩니다.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--color-slate-gray);">
-      <span>💡 게임 파일 추가: <code>게임_서버/games/새폴더/index.html</code>에 넣으면 자동 감지</span>
-      <span style="font-weight:600;color:var(--color-ink-black);">포트: 8000 / 8001</span>
-    </div>
-  </div>
-</div>
-
-<!-- Alley 8 Host Controller Modal (8번 골목 교사 호스트 관제실) -->
-<div class="modal-backdrop" id="alley8HostModal" onclick="closeAlley8Modal(event)">
-  <div class="modal-card" style="max-width: 980px; width: 92%; height: 88vh; max-height: 840px; display: flex; flex-direction: column;" onclick="event.stopPropagation()">
-    <div class="modal-header" style="padding-bottom: 12px; border-bottom: 1px solid var(--border-hairline);">
-      <div style="display:flex; align-items:center; gap: 10px;">
-        <span style="font-size: 24px;">🏮</span>
-        <div>
-          <div class="modal-title">8번 골목 (The 8th Alley) · 교사 호스트 관제실</div>
-          <div class="modal-sub" id="alley8ServerStatusText">서버 상태 확인 중...</div>
+      <!-- Live Podium (Top 3) -->
+      <div class="podium-container">
+        <div class="podium-slot">
+          <div class="podium-medal">🥈</div>
+          <div class="podium-name" id="podium2Name">2위 대기 중</div>
+          <div class="podium-score" id="podium2Score">0점</div>
+        </div>
+        <div class="podium-slot first">
+          <div class="podium-medal">🥇</div>
+          <div class="podium-name" id="podium1Name">1위 대기 중</div>
+          <div class="podium-score" id="podium1Score">0점</div>
+        </div>
+        <div class="podium-slot">
+          <div class="podium-medal">🥉</div>
+          <div class="podium-name" id="podium3Name">3위 대기 중</div>
+          <div class="podium-score" id="podium3Score">0점</div>
         </div>
       </div>
-      <div style="display:flex; align-items:center; gap:8px;">
+
+      <!-- Full Leaderboard Table -->
+      <div class="leaderboard-table-wrap" style="flex:1; overflow-y:auto; min-height:160px;">
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th style="width: 15%;">순위</th>
+              <th style="width: 40%;">학생 이름</th>
+              <th style="width: 25%;">실시간 점수</th>
+              <th style="width: 20%;">기록 시각</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardTbody">
+            <tr>
+              <td colspan="4" style="text-align:center;padding:20px;color:#94a3b8;">학급 전체 시작을 누르면 학생들의 점수가 실시간 집계됩니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--color-slate-gray);">
+        <span>💡 게임 모듈 추가: <code>게임_서버/games/새폴더/index.html</code>에 배치 시 자동 감지</span>
+      </div>
+    </div>
+
+    <!-- Tab Pane 2: Alley 8 (8번 골목 3D 무한 루프) -->
+    <div class="hub-tab-pane" id="hubPane_alley8">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+        <div>
+          <strong style="font-size:14px; color:var(--color-ink-black);">8번 골목 (The 8th Alley) 3D 실시간 관제</strong>
+          <div class="modal-sub" id="alley8ServerStatusText" style="font-size:12px;">서버 상태 확인 중...</div>
+        </div>
         <button id="btnAlley8ToggleServer" class="btn-game-action" onclick="toggleAlley8Server()" style="background:#e11d48; color:#fff; font-weight:600;">
           🚀 8번 골목 서버 시작
         </button>
-        <button class="modal-close-btn" onclick="closeAlley8Modal()">✕</button>
+      </div>
+
+      <!-- Quick Info Toolbar -->
+      <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 14px; background:var(--color-mist-gray); border-radius:10px; margin-bottom:10px; font-size:13px;">
+        <div style="display:flex; align-items:center; gap:16px;">
+          <div><strong>룸 코드:</strong> <span id="alley8RoomCodeBadge" style="font-family:var(--font-sohne); font-size:15px; font-weight:700; color:#e11d48; letter-spacing:1px;">----</span></div>
+          <div style="color:var(--color-slate-gray);">학생 접속: <span id="alley8StudentUrlText">http://localhost:8080/student/</span></div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-game-action" onclick="copyAlley8Url()" style="background:#fff; border:1px solid var(--border-hairline); color:#17191c;">🔗 주소 복사</button>
+          <button class="btn-game-action" onclick="refreshAlley8Frame()" style="background:#fff; border:1px solid var(--border-hairline); color:#17191c;">🔄 화면 새로고침</button>
+        </div>
+      </div>
+
+      <!-- Embedded Alley 8 Teacher Host Dashboard Iframe -->
+      <div style="flex:1; width:100%; border: 1px solid var(--border-hairline); border-radius:12px; overflow:hidden; background:#18181b; position:relative; min-height:300px;">
+        <iframe id="alley8TeacherFrame" src="about:blank" style="width:100%; height:100%; border:none;"></iframe>
+        <div id="alley8OfflineOverlay" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(24,24,27,0.95); flex-direction:column; align-items:center; justify-content:center; color:#fff; text-align:center; padding:20px;">
+          <div style="font-size:46px; margin-bottom:10px;">🔒</div>
+          <h3 style="font-size:17px; margin-bottom:6px; font-weight:600;">8번 골목 게임 서버가 꺼져 있습니다</h3>
+          <p style="color:#a1a1aa; font-size:13.5px; max-width:460px; line-height:1.5; margin-bottom:16px;">
+            학생은 선생님이 서버를 열기 전까지는 혼자서 게임에 입장할 수 없습니다.<br>
+            위의 <strong>[🚀 8번 골목 서버 시작]</strong> 버튼을 누르면 학급 서버가 즉시 열립니다.
+          </p>
+          <button onclick="toggleAlley8Server()" style="background:#e11d48; color:#fff; border:none; padding:9px 20px; border-radius:9999px; font-weight:600; cursor:pointer;">
+            지금 8번 골목 서버 시작하기
+          </button>
+        </div>
       </div>
     </div>
 
-    <!-- Quick Info Toolbar -->
-    <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 16px; background:var(--color-mist-gray); border-radius:10px; margin: 12px 0; font-size:13px;">
-      <div style="display:flex; align-items:center; gap:16px;">
-        <div><strong>룸 코드:</strong> <span id="alley8RoomCodeBadge" style="font-family:var(--font-sohne); font-size:16px; font-weight:700; color:#e11d48; letter-spacing:2px;">----</span></div>
-        <div style="color:var(--color-slate-gray);">학생 접속: <span id="alley8StudentUrlText">http://localhost:8080/student/</span></div>
-      </div>
-      <div style="display:flex; gap:8px;">
-        <button class="btn-game-action" onclick="copyAlley8Url()" style="background:#fff; border:1px solid var(--border-hairline); color:#17191c;">🔗 주소 복사</button>
-        <button class="btn-game-action" onclick="refreshAlley8Frame()" style="background:#fff; border:1px solid var(--border-hairline); color:#17191c;">🔄 화면 새로고침</button>
-      </div>
-    </div>
-
-    <!-- Embedded Alley 8 Teacher Host Dashboard Iframe -->
-    <div style="flex:1; width:100%; border: 1px solid var(--border-hairline); border-radius:12px; overflow:hidden; background:#18181b; position:relative;">
-      <iframe id="alley8TeacherFrame" src="about:blank" style="width:100%; height:100%; border:none;"></iframe>
-      <div id="alley8OfflineOverlay" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(24,24,27,0.95); flex-direction:column; align-items:center; justify-content:center; color:#fff; text-align:center; padding:20px;">
-        <div style="font-size:52px; margin-bottom:12px;">🔒</div>
-        <h3 style="font-size:18px; margin-bottom:6px; font-weight:600;">8번 골목 게임 서버가 꺼져 있습니다</h3>
-        <p style="color:#a1a1aa; font-size:14px; max-width:460px; line-height:1.6; margin-bottom:18px;">
-          학생은 선생님이 서버를 열기 전까지는 혼자서 게임에 입장할 수 없습니다.<br>
-          위의 <strong>[🚀 8번 골목 서버 시작]</strong> 버튼을 누르면 학급 서버가 즉시 열립니다.
-        </p>
-        <button onclick="toggleAlley8Server()" style="background:#e11d48; color:#fff; border:none; padding:10px 22px; border-radius:9999px; font-weight:600; cursor:pointer;">
-          지금 8번 골목 서버 시작하기
+    <!-- Tab Pane 3: Donut County (스마트 도넛 카운티 2.5D 물리 퀴즈 배틀) -->
+    <div class="hub-tab-pane" id="hubPane_donut">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+        <div>
+          <strong style="font-size:14px; color:var(--color-ink-black);">스마트 도넛 카운티 · 교사용 실시간 관제 센터</strong>
+          <div class="modal-sub" id="donutServerStatusText" style="font-size:12px;">서버 상태 확인 중...</div>
+        </div>
+        <button id="btnDonutToggleServer" class="btn-game-action" onclick="toggleDonutServer()" style="background:#6366f1; color:#fff; font-weight:600;">
+          🍩 도넛 카운티 서버 시작
         </button>
+      </div>
+
+      <!-- Quick Info Toolbar -->
+      <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 14px; background:var(--color-mist-gray); border-radius:10px; margin-bottom:10px; font-size:13px;">
+        <div style="display:flex; align-items:center; gap:16px;">
+          <div><strong>게임 유형:</strong> <span style="font-weight:600; color:#4f46e5;">2.5D 물리 흡수 퀴즈 배틀 (SSE 실시간 연동)</span></div>
+          <div style="color:var(--color-slate-gray);">학생 접속: <span id="donutStudentUrlText">http://localhost:3000/student.html</span></div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-game-action" onclick="copyDonutUrl()" style="background:#fff; border:1px solid var(--border-hairline); color:#17191c;">🔗 주소 복사</button>
+          <button class="btn-game-action" onclick="refreshDonutFrame()" style="background:#fff; border:1px solid var(--border-hairline); color:#17191c;">🔄 화면 새로고침</button>
+        </div>
+      </div>
+
+      <!-- Embedded Donut County Teacher Dashboard Iframe -->
+      <div style="flex:1; width:100%; border: 1px solid var(--border-hairline); border-radius:12px; overflow:hidden; background:#f8f9fa; position:relative; min-height:300px;">
+        <iframe id="donutTeacherFrame" src="about:blank" style="width:100%; height:100%; border:none;"></iframe>
+        <div id="donutOfflineOverlay" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(24,24,27,0.92); flex-direction:column; align-items:center; justify-content:center; color:#fff; text-align:center; padding:20px;">
+          <div style="font-size:46px; margin-bottom:10px;">🔒</div>
+          <h3 style="font-size:17px; margin-bottom:6px; font-weight:600;">스마트 도넛 카운티 서버가 꺼져 있습니다</h3>
+          <p style="color:#a1a1aa; font-size:13.5px; max-width:460px; line-height:1.5; margin-bottom:16px;">
+            학생은 선생님이 서버를 열기 전까지는 혼자서 게임에 입장할 수 없습니다.<br>
+            위의 <strong>[🍩 도넛 카운티 서버 시작]</strong> 버튼을 누르면 학급 서버가 즉시 열립니다.
+          </p>
+          <button onclick="toggleDonutServer()" style="background:#6366f1; color:#fff; border:none; padding:9px 20px; border-radius:9999px; font-weight:600; cursor:pointer;">
+            지금 도넛 카운티 서버 시작하기
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab Pane 4: Pico Park (피코 파크 / Edu-Park 협동 퍼즐) -->
+    <div class="hub-tab-pane" id="hubPane_pico">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+        <div>
+          <strong style="font-size:14px; color:var(--color-ink-black);">피코 파크 (Edu-Park) · 교사 실시간 관제 및 룸 통제실</strong>
+          <div class="modal-sub" id="picoServerStatusText" style="font-size:12px;">서버 상태 확인 중...</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button class="btn-game-action" onclick="openPicoStudio()" style="background:#1e293b; color:#2a9d8f; border:1px solid #2a9d8f; font-weight:600;">
+            🎨 맵 스튜디오 열기
+          </button>
+          <button id="btnPicoToggleServer" class="btn-game-action" onclick="togglePicoServer()" style="background:#2a9d8f; color:#fff; font-weight:600;">
+            🐾 피코 파크 서버 시작
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Info Toolbar -->
+      <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 14px; background:var(--color-mist-gray); border-radius:10px; margin-bottom:10px; font-size:13px;">
+        <div style="display:flex; align-items:center; gap:16px;">
+          <div><strong>세션 구성:</strong> <span style="font-weight:600; color:#2a9d8f;">1~6모둠 실시간 협동 퍼즐 (사다리 스택 & 무게 밀기)</span></div>
+          <div style="color:var(--color-slate-gray);">학생 접속: <span id="picoStudentUrlText">http://localhost:5000/student.html</span></div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-game-action" onclick="copyPicoUrl()" style="background:#fff; border:1px solid var(--border-hairline); color:#17191c;">🔗 주소 복사</button>
+          <button class="btn-game-action" onclick="refreshPicoFrame()" style="background:#fff; border:1px solid var(--border-hairline); color:#17191c;">🔄 화면 새로고침</button>
+        </div>
+      </div>
+
+      <!-- Embedded Pico Park Teacher Dashboard Iframe -->
+      <div style="flex:1; width:100%; border: 1px solid var(--border-hairline); border-radius:12px; overflow:hidden; background:#0d1117; position:relative; min-height:300px;">
+        <iframe id="picoTeacherFrame" src="about:blank" style="width:100%; height:100%; border:none;"></iframe>
+        <div id="picoOfflineOverlay" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(13,17,23,0.95); flex-direction:column; align-items:center; justify-content:center; color:#fff; text-align:center; padding:20px;">
+          <div style="font-size:46px; margin-bottom:10px;">🔒</div>
+          <h3 style="font-size:17px; margin-bottom:6px; font-weight:600;">피코 파크 (에듀 파크) 게임 서버가 꺼져 있습니다</h3>
+          <p style="color:#8b949e; font-size:13.5px; max-width:460px; line-height:1.5; margin-bottom:16px;">
+            학생은 선생님이 서버를 열기 전까지는 혼자서 게임에 입장할 수 없습니다.<br>
+            위의 <strong>[🐾 피코 파크 서버 시작]</strong> 버튼을 누르면 학급 서버가 즉시 열립니다.
+          </p>
+          <button onclick="togglePicoServer()" style="background:#2a9d8f; color:#fff; border:none; padding:9px 20px; border-radius:9999px; font-weight:600; cursor:pointer;">
+            지금 피코 파크 서버 시작하기
+          </button>
+        </div>
       </div>
     </div>
   </div>
 </div>
+
+<!-- Mobile Bottom Navigation Bar (< 1024px) -->
+<nav class="teacher-mobile-bottom-bar" id="teacherMobileBottomBar">
+  <button class="t-nav-btn active" id="btnNavFeed" onclick="switchTeacherMobileView('feed')">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+      <circle cx="9" cy="7" r="4"></circle>
+      <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+      <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+    </svg>
+    <span>학생 목록</span>
+    <span class="t-nav-badge" id="tNavStudentCount">0</span>
+  </button>
+  <button class="t-nav-btn" id="btnNavDetail" onclick="switchTeacherMobileView('detail')">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="18" y1="20" x2="18" y2="10"></line>
+      <line x1="12" y1="20" x2="12" y2="4"></line>
+      <line x1="6" y1="20" x2="6" y2="14"></line>
+    </svg>
+    <span>진단 상세</span>
+    <span class="t-nav-badge urgent" id="tNavUrgentCount" style="display:none;">!</span>
+  </button>
+</nav>
 </body>
 </html>
