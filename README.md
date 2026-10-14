@@ -102,6 +102,18 @@ node --test tests/test_game_security.js
 
 ## 🛠️ 기술 스택 (Tech Stack)
 
+## 생각쑥쑥 서술형 평가 (P0 검토 버전)
+
+기존 교사·학생 화면의 생각쑥쑥 링크에서 문제 배포, 자동 저장, 교사 채점과 결과 공개를 사용할 수 있습니다.
+교사는 localhost에서 별도 계정을 만들고 학생별 접속 정보를 발급합니다.
+SQLite 답안·평가 기록과 일일 백업은 공개 파일 경로 및 Git에서 제외합니다.
+게임 기능과 기존 Google Apps Script/Sheets 데이터는 유지합니다.
+
+- [실행·백업·검증 안내](서버/ESSAY_OPERATIONS.md)
+- [T/S/FR/AT 구현 추적표](서버/ESSAY_TRACEABILITY.md)
+
+현재는 검토 버전입니다. 실제 브라우저·태블릿 및 35명 네트워크 접속 시험은 미완료이며, 인터넷 공개용 HTTPS 설정도 별도로 필요합니다.
+
 * **Frontend**: HTML5, CSS3, Modern JavaScript (ES6+), Canvas 2D API, WebGL, Three.js
 * **Backend**: Python 3 (http.server / socketserver), Node.js (HTTP / WebSocket / Server-Sent Events)
 * **Design Pattern**: Steep Paper Editorial Aesthetics, Multi-tier Anti-Solo Protection, Reactive Polling & SSE Relay

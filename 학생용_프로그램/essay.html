@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>생각쑥쑥 · 학생 배움터</title>
+  <link rel="stylesheet" href="/학생용_프로그램/essay.css">
+  <script defer src="/학생용_프로그램/essay.js"></script>
+</head>
+<body data-role="student">
+  <header><div><p class="eyebrow">생각을 쓰고, 배움을 이어가요</p><h1>생각쑥쑥</h1></div><nav><a href="./">기존 학급·게임 화면</a><span id="identity"></span><button id="logout" hidden>로그아웃</button></nav></header>
+  <main>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <section id="auth" class="card narrow">
+      <h2>학생 로그인</h2>
+      <p>선생님이 알려준 학생 ID와 접속 코드를 입력하세요.</p>
+      <form id="login-form"><label>로그인 ID<input name="login" autocomplete="username" required maxlength="80"></label><label>접속 코드<input name="password" type="password" autocomplete="current-password" required maxlength="200"></label><button>로그인</button></form>
+      
+    </section>
+    <div id="workspace" hidden></div>
+  </main>
+  <footer>답안과 평가 결과는 본인과 담당 선생님만 확인할 수 있습니다. 개인정보 문의는 담당 선생님께 해 주세요.</footer>
+</body>
+</html>

@@ -28,6 +28,9 @@ yarn-debug.log*
 yarn-error.log*
 *.sqlite3
 *.db
+*.sqlite3-*
+서버/data/
+backups/
 
 # 4. OS-Generated Files
 .DS_Store

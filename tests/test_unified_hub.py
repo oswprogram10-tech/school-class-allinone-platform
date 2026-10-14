@@ -42,7 +42,7 @@ class TestUnifiedHub(unittest.TestCase):
         allowed = {
             '8번_골목', 'tests', '게임_서버', '교사용_프로그램', '서버',
             '스마트_도넛_카운티', '피코_파크', '학생용_프로그램',
-            '.git', '.gitattributes', '.gitignore', 'launch.py', 'README.md', 'START.bat'
+            '.git', '.github', '.gitattributes', '.gitignore', 'launch.py', 'README.md', 'START.bat'
         }
         for item in ROOT.iterdir():
             self.assertIn(item.name, allowed, f"Unexpected root file or directory: {item.name}")

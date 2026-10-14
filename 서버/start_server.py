@@ -16,6 +16,11 @@ import hmac
 import hashlib
 import ipaddress
 import mimetypes
+# launch.py uses runpy; load the adapter as a package in all entry points.
+_essay_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _essay_root not in sys.path:
+    sys.path.insert(0, _essay_root)
+from 서버 import essay_api
 from http.cookies import SimpleCookie, CookieError
 
 try:
@@ -214,10 +219,13 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self):
+        if essay_api.dispatch(self):
+            return
         parsed = urllib.parse.urlparse(self.path)
         if parsed.path == '/api/session':
             self.json_response(200, {'valid': self.has_session('student'), 'teacher': self.has_session('teacher')})
             return
+
         
         # 0) 루트 URL ('/' 또는 빈 경로) 접속 시 교사용 프로그램으로 자동 이동
         if parsed.path in ('/', ''):
@@ -402,6 +410,8 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
         self.send_error(404)
 
     def do_POST(self):
+        if essay_api.dispatch(self):
+            return
         global alley8_proc, donut_proc, pico_proc
         parsed = urllib.parse.urlparse(self.path)
         if not self.same_origin():
@@ -468,6 +478,7 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(json.dumps({"status": "received", "id": msg_id}, ensure_ascii=False).encode('utf-8'))
             return
+
 
         # 3) 게임 룸 제어 (/api/game/control)
         if parsed.path == '/api/game/control':
@@ -871,7 +882,7 @@ def main():
 
     try:
         socketserver.TCPServer.allow_reuse_address = True
-        with socketserver.TCPServer(("", PORT), ClassroomHTTPHandler) as httpd:
+        with http.server.ThreadingHTTPServer(("", PORT), ClassroomHTTPHandler) as httpd:
             httpd.serve_forever()
     except (KeyboardInterrupt, SystemExit):
         print("\n[시스템 종료] 모든 통합 서버를 안전하게 종료합니다...")
