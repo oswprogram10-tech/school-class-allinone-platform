@@ -65,6 +65,7 @@ def restore(source, output):
     with service.connection() as db:
         db.execute('DELETE FROM essay_sessions')
         db.execute("UPDATE essay_ai_proposals SET state='failed',error='복구 후 진행 중 요청 폐기; 새로 검토해 주세요.' WHERE state IN ('pending','reviewing')")
+        db.execute('UPDATE essay_ai_accounts SET enabled=0')
     after=inspect(output)
     if before['records_sha256']!=after['records_sha256']:raise ValueError('복구한 평가 원문이 원본과 다릅니다.')
     after['sessions_revoked']=True;return after

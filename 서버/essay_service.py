@@ -16,10 +16,12 @@ try:
     from .essay_store import EssayStore, utc_now
     from .essay_features import EssayFeatureMixin
     from .essay_ai import EssayAIMixin
+    from .essay_setup import EssaySetupMixin
 except ImportError:
     from essay_store import EssayStore, utc_now
     from essay_features import EssayFeatureMixin
     from essay_ai import EssayAIMixin
+    from essay_setup import EssaySetupMixin
 
 
 class EssayError(Exception):
@@ -704,5 +706,5 @@ class _EssayCore(EssayStore):
         return {'status':'recovered','recovery_code':new_code}
 
 
-class EssayService(EssayAIMixin, EssayFeatureMixin, _EssayCore):
+class EssayService(EssaySetupMixin, EssayAIMixin, EssayFeatureMixin, _EssayCore):
     """P0 core with additive P1/operational behavior; preserves public imports."""

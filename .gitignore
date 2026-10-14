@@ -69,3 +69,4 @@ tests/device-results/
 *.p12
 *.pfx
 *.crt
+.essay-secrets/

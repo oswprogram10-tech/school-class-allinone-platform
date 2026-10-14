@@ -51,7 +51,9 @@ async function refresh() {
 async function start() {
   if(user.role!==role) { await api('logout',{}); throw new Error('이 화면에 맞는 계정으로 로그인해 주세요.'); }
   $('auth').hidden=true; $('logout').hidden=false; $('identity').textContent=user.name;
-  $('workspace').hidden=false; await refresh(); render();
+  $('workspace').hidden=false; await refresh();
+  if(role==='teacher'&&typeof onboardingView==='function'){teacherSetup=await api('teacher-setup');if(!teacherSetup.completed)currentView='setup';}
+  await render();
 }
 async function render(view=currentView) {
   await beforeNavigate();beforeNavigate=async()=>{};
@@ -64,11 +66,12 @@ async function render(view=currentView) {
   select.onchange=async()=>{try{await beforeNavigate();classId=select.value;await render();}catch(error){select.value=classId;showError(error);}};
   add(top,select,el('span','담당 학급의 자료만 표시됩니다.',{className:'muted'})); root.append(top);
   const layout=el('div',null,{className:'layout'}),nav=el('aside',null,{className:'sidebar'}),content=el('div');
-  [['dashboard','대시보드'],['classes','학급·학생 관리'],['problems','문제은행·출제'],['assignments','과제·제출·채점'],['statistics','학습 분석'],['records','자료·운영 설정']].forEach(([v,label])=>nav.append(button(label,()=>render(v),v!==view)));
+  [['dashboard','대시보드'],['classes','학급·학생 관리'],['problems','문제은행·출제'],['assignments','과제·제출·채점'],['statistics','학습 분석'],['records','자료·운영 설정'],['setup','내 운영 설정']].forEach(([v,label])=>nav.append(button(label,()=>render(v),v!==view)));
   add(layout,nav,content);root.append(layout);
-  return Promise.resolve(({dashboard:dashboard,classes:classView,problems:problemView,assignments:assignmentView,statistics:typeof statisticsView==='function'?statisticsView:recordsView,records:recordsView}[view] || dashboard)(content)).catch(showError);
+  return Promise.resolve(({dashboard:dashboard,classes:classView,problems:problemView,assignments:assignmentView,statistics:typeof statisticsView==='function'?statisticsView:recordsView,records:recordsView,setup:typeof onboardingView==='function'?onboardingView:recordsView}[view] || dashboard)(content)).catch(showError);
 }
 async function dashboard(parent) {
+  if(typeof setupSummary==='function')setupSummary(parent);
   let stopped=false;const timers=[];cleanup=()=>{stopped=true;timers.forEach(clearInterval);};
   const box=card(parent,'교사 대시보드');
   const list=assignments.filter(a=>a.class_id===classId);
@@ -323,8 +326,9 @@ async function studentAnswer(parent,id) {
   window.addEventListener('beforeunload',leave);
   cleanup=()=>{disposed=true;clearTimeout(timer);clearInterval(interval);window.removeEventListener('beforeunload',leave);};
 }
-$('login-form').onsubmit=async e=>{e.preventDefault();try{const previous=user;const authenticated=await api('login',Object.fromEntries(new FormData(e.target)));if(resumeSession&&previous&&previous.id!==authenticated.id){await api('logout',{});throw new Error('작성 중인 답안을 보존하려면 같은 계정으로 로그인해 주세요.');}user=authenticated;e.target.reset();notice();if(resumeSession){resumeSession=false;$('auth').hidden=true;notice('다시 로그인했습니다. 저장 재시도 버튼을 눌러 주세요.');}else await start();}catch(error){showError(error);}};
-if($('register-form'))$('register-form').onsubmit=async e=>{e.preventDefault();try{const r=await api('register',Object.fromEntries(new FormData(e.target)));e.target.reset();notice('계정을 만들었습니다. 로그인해 주세요.\n복구 코드: '+r.recovery_code+'\n한 번만 표시되니 안전하게 보관해 주세요.');}catch(error){showError(error);}};
+$('login-form').onsubmit=async e=>{e.preventDefault();const begun=typeof performance!=='undefined'?performance.now():null;try{const previous=user;const authenticated=await api('login',Object.fromEntries(new FormData(e.target)));if(resumeSession&&previous&&previous.id!==authenticated.id){await api('logout',{});throw new Error('작성 중인 답안을 보존하려면 같은 계정으로 로그인해 주세요.');}user=authenticated;e.target.reset();notice();if(resumeSession){resumeSession=false;$('auth').hidden=true;notice('다시 로그인했습니다. 저장 재시도 버튼을 눌러 주세요.');}else {await start();if(role==='teacher'&&begun!==null)api('login-measurement',{elapsed_ms:performance.now()-begun}).catch(()=>notice('로그인은 성공했지만 시간 측정 기록은 저장하지 못했습니다.'));}}catch(error){showError(error);}};
+if($('register-form'))$('register-form').onsubmit=async e=>{e.preventDefault();try{const credentials=Object.fromEntries(new FormData(e.target));const r=await api('register',credentials);e.target.reset();$('created-account').hidden=false;$('created-recovery').textContent='복구 코드: '+r.recovery_code;user=await api('login',{login:credentials.login,password:credentials.password});currentView='setup';await start();notice('계정을 만들었습니다. 복구 코드를 보관한 뒤 개인 운영 설정을 진행해 주세요.');}catch(error){showError(error);}};
+if($('dismiss-recovery'))$('dismiss-recovery').onclick=()=>{$('created-account').hidden=true;$('created-recovery').textContent='';};
 if($('recovery-form'))$('recovery-form').onsubmit=async e=>{e.preventDefault();try{const r=await api('recover',Object.fromEntries(new FormData(e.target)));e.target.reset();notice('비밀번호를 복구했습니다. 로그인해 주세요.\n새 복구 코드: '+r.recovery_code);}catch(error){showError(error);}};
 $('logout').onclick=async()=>{try{if(!confirm('현재 입력을 저장하고 로그아웃할까요?'))return;await beforeNavigate();cleanup();await api('logout',{});location.reload();}catch(error){showError(error);}};
 api('session').then(async r=>{user=r;await start();}).catch(e=>{if(e.status!==401)showError(e);});

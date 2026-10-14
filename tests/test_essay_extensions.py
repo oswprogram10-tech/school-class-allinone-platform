@@ -18,6 +18,7 @@ class EssayExtensionTests(unittest.TestCase):
     grade=fixture.EssayWorkflowTests.grade
 
     def policy(self, approved=True, external=False):
+        if external and not self.store.ai_settings('t')['configured']:self.store.ai_account_save('t',{'revision':0,'api_key':'sk-synthetic-key-for-tests-only','model':'synthetic-model','enabled':True})
         return self.store.policy_save('t',{'document':{**{k:'가상 학교 정책 시험' for k in ['purpose','items','retention','contact','deletion_procedure','backup_retention','consent_procedure','ai_review']},'approved':approved,'external_ai_approved':external}})
 
     def result(self):

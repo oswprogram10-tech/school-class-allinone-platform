@@ -309,13 +309,17 @@ class EssayFeatureMixin:
             row=db.execute('SELECT document FROM essay_policies WHERE owner_id=?',(owner,)).fetchone()
             return json.loads(row['document']) if row else {'approved':False,'notice':'학교의 개인정보 처리 안내를 아직 확정하지 않았습니다.'}
 
-    def policy_save(self, actor, payload):
-        doc=payload.get('document')
+    def normalize_policy(self, doc):
         if not isinstance(doc,dict):self.feature_error('정책을 확인해 주세요.')
         keys=['purpose','items','retention','contact','deletion_procedure','backup_retention','consent_procedure']
         clean={k:self.feature_text(doc.get(k,''),k,3000,doc.get('approved') is True) for k in keys}
         clean['approved']=doc.get('approved') is True;clean['external_ai_approved']=doc.get('external_ai_approved') is True and clean['approved']
-        if clean['external_ai_approved']:clean['ai_review']=self.feature_text(doc.get('ai_review'),'외부 AI 처리 검토 기록',3000)
+        clean['ai_review']=self.feature_text(doc.get('ai_review',''),'외부 AI 처리 검토 기록',3000,clean['external_ai_approved'])
+        clean['confirmation_note']=self.feature_text(doc.get('confirmation_note',''),'정책 확인 근거',3000,False)
+        return clean
+
+    def policy_save(self, actor, payload):
+        clean=self.normalize_policy(payload.get('document'))
         with self.connection() as db:
             self.role(db,actor,'teacher')
             db.execute('INSERT OR REPLACE INTO essay_policies VALUES (?,?,?)',(actor,json.dumps(clean,ensure_ascii=False),stamp()))

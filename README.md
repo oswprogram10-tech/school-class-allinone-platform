@@ -109,6 +109,7 @@ SQLite 답안·평가 기록과 일일 백업은 공개 파일 경로 및 Git에
 - [실행·백업·검증 안내](서버/ESSAY_OPERATIONS.md)
 - [T/S/FR/AT 구현 추적표](서버/ESSAY_TRACEABILITY.md)
 - [잔여 작업 구현·검증·운영 상태](서버/ESSAY_V2_STATUS.md)
+- [교사 첫 실행·개인 OpenAI 계정 설정](서버/ESSAY_FIRST_RUN.md)
 
 P1 문제은행·템플릿·문구·첨부·재제출 비교·통계, P2 교사 검토형 OpenAI 연동, 정책 요청·복구 도구와 다중 포트 HTTPS 설정을 추가했습니다. 실제 AI는 기본 꺼짐이며 학교 정책은 아직 미정입니다. 실제 인증서/기기 신뢰·학교 Wi-Fi·3초 성능 전체 승인·AI 품질/비용·main 병합/배포는 별도 확인이 필요합니다.
 

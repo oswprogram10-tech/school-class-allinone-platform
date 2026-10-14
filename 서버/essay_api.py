@@ -56,6 +56,10 @@ def dispatch(handler):
             payload=json.loads(handler.rfile.read(length).decode('utf-8') or '{}')
             if not isinstance(payload,dict):
                 raise EssayError('JSON 객체가 필요합니다.')
+            key_payload=payload.get('ai_account') if action=='teacher-setup-save' else payload if action=='ai-account-save' else None
+            if isinstance(key_payload,dict) and key_payload.get('api_key'):
+                from .classroom_tls import secure_request
+                if not secure_request(handler) and not handler.local_teacher():raise EssayError('API 키는 교사 PC의 localhost 또는 실제 HTTPS에서만 저장해 주세요.',403)
         elif handler.command!='GET':
             raise EssayError('지원하지 않는 요청입니다.',405)
         if action=='register' and handler.command=='POST':
@@ -101,6 +105,7 @@ def dispatch(handler):
                 'ai-proposals':lambda:service.ai_list(actor,q('assignment_id')),
                 'memberships':lambda:service.memberships(actor),
                 'archived-classes':lambda:service.archived_classes(actor),
+                'teacher-setup':lambda:service.teacher_setup(actor),
             }
             if action=='attachment':
                 data=service.attachment(actor,q('id'),q('assignment_id') or None)
@@ -154,9 +159,12 @@ def dispatch(handler):
                 'privacy-request':lambda:service.privacy_request(actor,payload),
                 'privacy-review':lambda:service.privacy_review(actor,payload),
                 'class-archive':lambda:service.archive_class(actor,payload),
+                'teacher-setup-save':lambda:service.teacher_setup_save(actor,payload),
+                'login-measurement':lambda:service.login_measurement(actor,payload),
                 'ai-preview':lambda:{k:v for k,v in service.ai_preview(actor,payload).items() if k!='_envelope'},
                 'ai-propose':lambda:service.ai_propose(actor,payload),
                 'ai-review':lambda:service.ai_review(actor,payload),
+                'ai-account-save':lambda:service.ai_account_save(actor,payload),
             }
             if action not in writes:
                 raise EssayError('API를 찾을 수 없습니다.',404)

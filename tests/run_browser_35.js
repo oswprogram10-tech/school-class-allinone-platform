@@ -56,6 +56,8 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     report.browserVersion=browser.version();
     const teacherContext=await browser.newContext({locale:'ko-KR',timezoneId:'Asia/Seoul'});
     const teacher=await teacherContext.newPage();observe(teacher);await login(teacher,fixture.teacher,'teacher');
+    await teacher.getByRole('heading',{name:'처음 사용하기 · 교사 개인 운영 설정',exact:true}).waitFor();
+    await teacher.getByRole('button',{name:'임시 저장하고 나중에 설정',exact:true}).click();
     await teacher.getByRole('heading',{name:'교사 대시보드'}).waitFor();
     await teacher.getByRole('button',{name:'35 · 학급 학생',exact:true}).waitFor();
     await teacher.screenshot({path:path.join(out,'teacher-desktop.png'),fullPage:true});
@@ -195,6 +197,25 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     const comparison=student.page.getByRole('heading',{name:'최초·수정 답안 비교',exact:true}).locator('..');
     await comparison.getByText('경험에서 근거를 찾은 최초 답안',{exact:true}).waitFor();await comparison.getByText('근거를 보완한 수정 답안',{exact:true}).waitFor();await student.page.screenshot({path:path.join(out,'student-answer-comparison.png'),fullPage:true});
     report.stages.push('P1 whole-assignment no-regrade permission, preserved versions and comparison without automatic republication');
+    // New-account first-run flow, private preferences, and honest target assessment.
+    const setupContext=await browser.newContext({locale:'ko-KR',timezoneId:'Asia/Seoul'}),setupPage=await setupContext.newPage();observe(setupPage);
+    await setupPage.goto(base+'/교사용_프로그램/essay.html');await setupPage.getByText('교사 계정 만들기',{exact:true}).click();
+    for(const [name,value] of Object.entries({name:'가상 설정 교사',login:'first-run-teacher',password:'synthetic-first-run-password'}))await setupPage.locator('#register-form input[name='+name+']').fill(value);
+    await setupPage.locator('#register-form button').click();await setupPage.getByRole('heading',{name:'처음 사용하기 · 교사 개인 운영 설정',exact:true}).waitFor();
+    await setupPage.getByText(/^복구 코드:/).waitFor();await setupPage.getByRole('button',{name:'복구 코드를 보관했어요',exact:true}).click();
+    await setupPage.locator('input[name=setupSchool]').fill('가상 학교');await setupPage.locator('input[name=device_phone]').fill('1');
+    await setupPage.getByRole('button',{name:'다음 단계',exact:true}).click();await setupPage.locator('input[name=loginTarget]').fill('10');await setupPage.getByRole('button',{name:'다음 단계',exact:true}).click();
+    await setupPage.locator('textarea[name=retention]').fill('학교 담당자 확인 전 미정');await setupPage.getByRole('button',{name:'다음 단계',exact:true}).click();
+    await setupPage.locator('input[name=openaiKey]').fill('sk-synthetic-browser-key-not-real');await setupPage.locator('input[name=openaiModel]').fill('synthetic-model');await setupPage.locator('input[name=openaiEnabled]').check();await setupPage.locator('input[name=setupAcknowledged]').check();
+    await setupPage.getByRole('button',{name:'설정 저장 후 시작',exact:true}).click();await setupPage.getByRole('heading',{name:'교사 대시보드',exact:true}).waitFor();
+    let setupState=await json(setupContext,'teacher-setup');assert.equal(setupState.completed,true);assert.equal(setupState.document.devices.phone,1);assert.equal(setupState.policy.approved,false);assert.equal(setupState.document.device_test.status,'not_tested');assert.equal(setupState.school_35_device_verified,false);
+    await json(setupContext,'login-measurement',{elapsed_ms:6500});setupState=await json(setupContext,'teacher-setup');assert.equal(setupState.measurements.personal_target_met,true);assert.equal(setupState.measurements.standard_three_seconds_met,false);
+    assert.equal((await json(teacherContext,'teacher-setup')).document.login_target_seconds,3);
+    const privateAI=await json(setupContext,'ai-settings');assert.equal(privateAI.has_key,true);assert.equal(privateAI.enabled,false);assert(!JSON.stringify(privateAI).includes('sk-synthetic-browser-key-not-real'));assert.equal((await json(teacherContext,'ai-settings')).has_key,false);
+    await setupPage.reload();await setupPage.getByRole('heading',{name:'교사 대시보드',exact:true}).waitFor();await setupPage.getByRole('button',{name:'내 운영 설정',exact:true}).click();await setupPage.getByRole('heading',{name:'내 운영 설정',exact:true}).waitFor();
+    assert.equal(await setupPage.locator('input[name=device_phone]').inputValue(),'1');await setupPage.getByRole('button',{name:'다음 단계',exact:true}).click();await setupPage.getByText('기본 3초 기준: 이 기록 구간에서 미달',{exact:true}).waitFor();
+    await setupPage.screenshot({path:path.join(out,'teacher-first-run-settings.png'),fullPage:true});await setupContext.close();
+    report.stages.push('new account auto-login, private onboarding and encrypted personal OpenAI key, policy draft and personal versus standard timing (no real AI calls)');
     report.saveHttp=stats(report.requestMs.filter(r=>r.status===200).map(r=>r.ms));
     report.home=stats(report.homeMs);report.authenticatedHome=stats(report.homeRenderMs);report.problem=stats(report.detailMs);
     report.homeTimingDefinition='home includes scripted page navigation, login field filling, button action and rendering; authenticatedHome measures 35 concurrent reloads with existing sessions';

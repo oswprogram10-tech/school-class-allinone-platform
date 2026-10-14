@@ -7,14 +7,16 @@
   <link rel="stylesheet" href="/학생용_프로그램/essay.css">
   <script defer src="/학생용_프로그램/essay.js"></script>
   <script defer src="/학생용_프로그램/essay-extra.js"></script>
+  <script defer src="/학생용_프로그램/essay-setup.js"></script>
 </head>
 <body data-role="teacher">
   <header><div><p class="eyebrow">생각을 쓰고, 배움을 이어가요</p><h1>생각쑥쑥</h1></div><nav><a href="./">기존 학급·게임 화면</a><span id="identity"></span><button id="logout" hidden>로그아웃</button></nav></header>
   <main>
     <p id="notice" role="status" aria-live="polite"></p>
+    <section id="created-account" class="card" hidden><h2>계정을 만들었습니다 · 복구 코드 보관</h2><p id="created-recovery"></p><p>복구 코드는 한 번만 표시됩니다. 다른 사람에게 공유하지 말고 안전하게 보관하세요.</p><button id="dismiss-recovery" type="button">복구 코드를 보관했어요</button></section>
     <section id="auth" class="card narrow">
       <h2>교사 로그인</h2>
-      <p>처음 사용한다면 교사 PC의 localhost에서 계정을 만들어 주세요.</p>
+      <p>처음 사용한다면 교사 PC의 localhost에서 계정을 만들어 주세요. 생성 후 기기·학교망·로그인 목표·개인정보 처리 설정을 안내합니다.</p>
       <form id="login-form"><label>로그인 ID<input name="login" autocomplete="username" required maxlength="80"></label><label>비밀번호<input name="password" type="password" autocomplete="current-password" required maxlength="200"></label><button>로그인</button></form>
       <details><summary>교사 계정 만들기</summary><form id="register-form"><label>이름<input name="name" required maxlength="80"></label><label>로그인 ID<input name="login" required autocomplete="username" maxlength="80"></label><label>비밀번호 (12자 이상)<input name="password" type="password" required minlength="12" maxlength="200" autocomplete="new-password"></label><button>계정 만들기</button></form></details>
       <details><summary>비밀번호를 잊었어요</summary><form id="recovery-form"><label>로그인 ID<input name="login" autocomplete="username" required></label><label>발급받은 복구 코드<input name="recovery_code" type="password" required autocomplete="off"></label><label>새 비밀번호 (12자 이상)<input name="new_password" type="password" required minlength="12" autocomplete="new-password"></label><button>계정 복구</button></form></details>
