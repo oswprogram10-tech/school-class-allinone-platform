@@ -1,5 +1,7 @@
 name: Classroom and essay regression
 on:
+  push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -48,3 +50,30 @@ jobs:
           name: essay-p0-browser-evidence
           path: tests/device-results/
           if-no-files-found: ignore
+  publish_v2:
+    name: Publish Think Grow 2.0 package
+    needs: regression
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency:
+      group: think-grow-release-v2.0
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build committed runtime only and verify package privacy
+        run: python scripts/build_release.py --output dist
+      - name: Keep deployment package as workflow evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: think-grow-2.0-deployment
+          path: dist/
+      - name: Publish version 2.0 without replacing existing releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/publish_release.py

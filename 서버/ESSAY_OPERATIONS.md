@@ -1,6 +1,6 @@
-# 생각쑥쑥 실행·검증·복구 안내 — v2 후속 검토본
+# 생각쑥쑥 2.0 실행·검증·복구 안내
 
-교사 PC·학교 내부망 운영용 검토본이다. 코드 구현과 학교 운영 승인은 별개다. 학교 개인정보 정책은 미정이고 실제 Sheets 이관 기록은 없다고 사용자가 확인했다. 실제 기기·학교 Wi-Fi·인증서 신뢰·AI 품질/비용·main 병합·배포는 완료로 처리하지 않는다.
+교사 PC·학교 내부망용 2.0 배포 안내다. 사용자가 main 병합과 GitHub 2.0 배포 파일 게시를 승인했다. 코드 구현·GitHub 배포와 학교 운영 승인은 별개다. 학교 개인정보 정책은 미정이고 실제 Sheets 이관 기록은 없다고 사용자가 확인했다. 실제 기기·학교 Wi-Fi·인증서 신뢰·AI 품질/비용·교사 PC 운영 설치는 완료로 처리하지 않는다. 실제 DB·개인 키·인증서를 배포 ZIP에 넣거나 새 코드 폴더에 자동 복사하지 않는다.
 
 ## 실행 환경과 HTTPS
 
@@ -87,7 +87,7 @@ python -B -m unittest discover -s tests -p "test_*.py" -v
 node --test tests/test_game_security.js tests/test_essay_browser.js
 ~~~
 
-로컬 Codex는 loopback 연결을 WinError 10013/EACCES로 차단하여 실제 HTTP/WS 각각 1건을 완료할 수 없다. 권한 검사를 완화하지 않고 CI에서 수행한다. TLS 통합은 격리 CI에서 CA/호스트 검증을 켜고 HTTPS 쿠키/Origin·WSS/SSE를 검사한다. Chromium 35세션은 저장·재로그인·오프라인·충돌·동시 제출과 P1 교사 채점·첨부·통계·재제출 UI를 시험한다. 화면/터치 재현은 실물 시험이 아니다.
+이전 로컬 loopback 제한은 추가 연결 권한 승인 후 해소되어 합성 HTTP/WS·게임 연결/권한/재실행 시험도 확인했다. TLS 통합은 격리 CI에서 CA/호스트 검증을 켜고 HTTPS 쿠키/Origin·WSS/SSE를 검사한다. Chromium 35세션은 저장·재로그인·오프라인·충돌·동시 제출과 P1 교사 채점·첨부·통계·재제출 UI를 시험한다. 화면/터치 재현은 실물 시험이 아니다.
 최신 결과는 ESSAY_V2_STATUS.md와 PR #1 CI. 옛 ESSAY_P0_TEST_RESULTS.md는 이전 P0 증거이며 후속 코드의 통과 증거가 아니다.
 학교에 남은 확인: 실기기 긴 답안/키보드/터치·CSV 한글/수준 결과·Wi-Fi 단절/재시작/응답 유실·35대/게임 병행/CPU/메모리/3초 성능·인증서 신뢰/전체 게임·별도 백업 복구 리허설·실제 AI 품질/비용/전송 승인.
-GitHub는 기존 초안 PR #1/feature/essay-assessment-p0에 반영한다. main 병합·배포·시범 수업·영구 삭제는 별도 승인 후 진행한다.
+GitHub는 기존 PR #1/feature/essay-assessment-p0의 전체 검사 성공 후 main에 병합하고, main에서도 전체 검사를 통과해야 v2.0 배포 파일을 게시한다. 학교 시범 수업·운영 설치·영구 삭제는 이번 GitHub 배포와 별개다.

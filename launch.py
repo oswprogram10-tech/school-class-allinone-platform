@@ -27,6 +27,8 @@ def main():
     if sys.stderr and hasattr(sys.stderr, 'reconfigure'):
         sys.stderr.reconfigure(encoding='utf-8')
     parser = argparse.ArgumentParser(description='학급 진단 및 게임 플랫폼 실행')
+    from 서버.app_version import VERSION
+    parser.add_argument('--version', action='version', version='생각쑥쑥 '+VERSION)
     parser.add_argument('--check', action='store_true', help='서버를 시작하지 않고 실행 환경만 확인')
     parser.add_argument('--config', help='보호된 환경 설정 파일 경로 (API 키 내용은 출력하지 않음)')
     args = parser.parse_args()

@@ -22,6 +22,7 @@ if _essay_root not in sys.path:
     sys.path.insert(0, _essay_root)
 from 서버 import essay_api
 from 서버 import classroom_tls, game_api, game_gateway, game_access
+from 서버.app_version import RELEASE, VERSION
 from 서버.game_runtime import GameRuntime, GameScopeStore, RuntimeErrorResponse
 from http.cookies import SimpleCookie, CookieError
 
@@ -228,6 +229,9 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self):
+        if urllib.parse.urlparse(self.path).path == '/api/version':
+            self.json_response(200, RELEASE)
+            return
         if essay_api.dispatch(self):
             return
         if game_api.dispatch(self, GAME_RUNTIME, append_message, LOCAL_IP, PORT):
@@ -254,6 +258,7 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
             self.end_headers()
             
             data = {
+                "version": VERSION,
                 "status": "online",
                 "ip": LOCAL_IP,
                 "port": PORT,

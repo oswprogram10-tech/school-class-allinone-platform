@@ -1,0 +1,87 @@
+"""Build an immutable, data-free LAN application ZIP from the committed Git tree."""
+import argparse
+import hashlib
+import json
+from pathlib import Path, PurePosixPath
+import re
+import subprocess
+import zipfile
+
+ROOT_FILES = {"START.bat", "launch.py", "README.md", "version.json", "RELEASE_NOTES_2.0.md"}
+REQUIRED = ROOT_FILES | {"교사용_프로그램/Code.gs", "교사용_프로그램/pico/package-lock.json", "서버/start_server.py"}
+ROOT_DIRS = {"서버", "교사용_프로그램", "학생용_프로그램", "게임_서버"}
+PRIVATE_DIRS = {".git", ".essay-secrets", "node_modules", "data", "backups", "tmp", "temp", "device-results"}
+PRIVATE_EXTS = {".db", ".sqlite", ".sqlite3", ".pem", ".key", ".crt", ".p12", ".pfx"}
+KEY_PATTERN = re.compile(rb"sk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{32,}")
+
+def eligible(path):
+    p = PurePosixPath(path)
+    if p.is_absolute() or ".." in p.parts or "\\" in path:
+        raise ValueError("Unsafe tracked path")
+    if p.parts[0] not in ROOT_DIRS and path not in ROOT_FILES:
+        return False
+    # Public quiz data directories are intentional; only server/data is private.
+    if any(part in PRIVATE_DIRS - {"data"} or part.startswith(".") for part in p.parts):
+        return False
+    if p.parts[:2] == ("서버", "data") or p.suffix.lower() in PRIVATE_EXTS:
+        return False
+    if re.search(r'\.(?:db|sqlite3?)-(?:wal|shm|journal)$',p.name) or p.name == ".env" or (p.name.startswith(".env.") and not p.name.endswith(".example")):
+        return False
+    return True
+
+def git(root, *args):
+    return subprocess.run(["git", *args], cwd=root, check=True, stdout=subprocess.PIPE).stdout
+
+def build(root, output):
+    root, output = Path(root).resolve(), Path(output).resolve()
+    head = git(root, "rev-parse", "HEAD").decode().strip()
+    version = json.loads(git(root, "show", "HEAD:version.json"))
+    if version != {"name":"생각쑥쑥","version":"2.0","tag":"v2.0"}:
+        raise ValueError("Release identity mismatch")
+    output.mkdir(parents=True, exist_ok=True)
+    paths = [output / "think-grow-2.0.zip", output / "SHA256SUMS.txt", output / "release-manifest.json"]
+    if any(p.exists() for p in paths):
+        raise FileExistsError("Existing release files are never overwritten")
+    entries = []
+    for item in git(root, "ls-tree", "-r", "-z", "HEAD").split(b"\0"):
+        if not item:
+            continue
+        meta, raw_path = item.split(b"\t", 1)
+        mode, kind, oid = meta.decode().split()
+        path = raw_path.decode("utf-8")
+        if not eligible(path):
+            continue
+        if kind != "blob" or mode not in {"100644", "100755"}:
+            raise ValueError("Symlink/submodule cannot enter the deployment ZIP")
+        content = git(root, "cat-file", "blob", oid)
+        if KEY_PATTERN.search(content):
+            raise ValueError("Possible API key in a deployment file; publication refused")
+        entries.append((path, content))
+    if not REQUIRED.issubset({p for p, _ in entries}):
+        raise ValueError("Required release entry point or documentation missing")
+    prefix = "think-grow-2.0/"
+    manifest = {**version, "commit":head, "files":[{"path":p,"sha256":hashlib.sha256(c).hexdigest()} for p,c in entries],
+                "containsStudentData":False, "containsAPIKeys":False, "deployment":"GitHub package only; school installation is separate"}
+    metadata = (json.dumps(manifest, ensure_ascii=False, indent=2)+"\n").encode("utf-8")
+    with zipfile.ZipFile(paths[0], "x", compression=zipfile.ZIP_DEFLATED) as archive:
+        for p, content in entries + [("release-manifest.json", metadata)]:
+            info = zipfile.ZipInfo(prefix+p, date_time=(2026,10,15,0,0,0))
+            info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o100644<<16
+            archive.writestr(info, content)
+    digest = hashlib.sha256(paths[0].read_bytes()).hexdigest()
+    paths[1].write_text(digest+"  think-grow-2.0.zip\n", encoding="utf-8")
+    paths[2].write_bytes(metadata)
+    with zipfile.ZipFile(paths[0]) as archive:
+        if archive.testzip() is not None:
+            raise ValueError("ZIP integrity failed")
+        for item in archive.namelist():
+            if item != prefix+"release-manifest.json" and not eligible(item[len(prefix):]):
+                raise ValueError("Unexpected private entry in package")
+    return {"version":version["version"], "commit":head, "sha256":digest, "files":len(entries), "zip":str(paths[0])}
+
+if __name__ == "__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--output",default="dist")
+    args=parser.parse_args()
+    print(json.dumps(build(Path(__file__).resolve().parents[1],args.output),ensure_ascii=False))
+
