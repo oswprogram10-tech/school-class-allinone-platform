@@ -25,6 +25,14 @@ class EssayOperationTests(unittest.TestCase):
         with self.assertRaises(ValueError):essay_ops.backup(self.path,backup)
         with self.assertRaises(ValueError):essay_ops.restore(backup,self.path)
 
+    def test_backup_digest_covers_per_criterion_scores_not_only_totals(self):
+        self.answer(True)
+        version=self.store.detail(self.sid,self.assignment)['version']['id']
+        self.store.grade('t',{'answer_version_id':version,'scores':{r['id']:1 for r in self.problem['rubrics']},'feedback':'합성 평가','confirm':True})
+        before=essay_ops.inspect(self.path)['records_sha256']
+        with self.store.connection() as db:db.execute('UPDATE grading_scores SET score=0 WHERE rubric_id=?',(self.problem['rubrics'][0]['id'],))
+        self.assertNotEqual(essay_ops.inspect(self.path)['records_sha256'],before)
+
     def test_tls_must_have_both_files_and_must_not_disable_client_verification(self):
         with patch.dict(os.environ,{'CLASSROOM_TLS_CERT':'','CLASSROOM_TLS_KEY':''},clear=False):
             self.assertFalse(classroom_tls.enabled())

@@ -30,8 +30,9 @@ async function compareView(parent,assignmentId,studentId) {
 }
 async function reportExtras(parent,report) {
   const box=card(parent,'학급 공통 피드백·재제출 설정');
+  let commonRequest=null;
   const body=field(box,'공통 피드백 (학생별 기존 의견 뒤에 추가, 비공개 초안)','commonFeedback','','textarea');
-  box.append(button('제출한 학생에게 공통 피드백 초안 적용',async()=>{if(!confirm('기존 공개 결과는 새 비공개 초안으로 가려집니다. 학생별 채점 확정·공개를 다시 할까요?'))return;const r=await api('common-feedback',{assignment_id:report.assignment.id,body:body.value,request_id:crypto.randomUUID()});notice(r.applied+'명에게 비공개 채점 초안을 만들었습니다.');},true));
+  box.append(button('제출한 학생에게 공통 피드백 초안 적용',async()=>{if(!confirm('기존 공개 결과는 새 비공개 초안으로 가려집니다. 학생별 채점 확정·공개를 다시 할까요?'))return;if(!commonRequest||commonRequest.body!==body.value)commonRequest={body:body.value,id:crypto.randomUUID()};const r=await api('common-feedback',{assignment_id:report.assignment.id,body:body.value,request_id:commonRequest.id});commonRequest=null;notice(r.applied+'명에게 비공개 채점 초안을 만들었습니다.');},true));
   const due=field(box,'재제출 마감일 (선택)','retakeDue','','datetime-local'),regrade=field(box,'재제출 뒤 새로 채점','regradeAll','','checkbox');regrade.checked=true;
   add(box,button('과제 전체 재제출 허용',async()=>{if(!confirm('배정된 모든 학생의 재제출을 허용할까요?'))return;await api('retake',{assignment_id:report.assignment.id,allowed:true,regrade:regrade.checked,due_at:localDate(due.value)});await openReport(parent,report.assignment.id);},true),button('과제 전체 재제출 허용 회수',async()=>{await api('retake',{assignment_id:report.assignment.id,allowed:false});await openReport(parent,report.assignment.id);},true));
   await aiBox(parent,{kind:'misconceptions',assignment_id:report.assignment.id},'학급 공통 오개념 제안');
@@ -68,8 +69,8 @@ async function aiBox(parent,payload,title,onApplied,modified) {
   };
   add(details,button('전송 내용 미리보기',async()=>{
     preview=await api('ai-preview',payload);previewBox.replaceChildren(el('p',preview.warning),el('pre',JSON.stringify(preview.data,null,2)));
-    const approved=field(previewBox,'개인 식별정보와 외부 전송 승인 범위를 확인했습니다.','reviewed','','checkbox');
-    previewBox.append(button('확인한 내용으로 AI 제안 요청',async()=>{if(!approved.checked)throw Error('개인정보 확인을 먼저 해 주세요.');const r=await api('ai-propose',{...payload,preview_hash:preview.hash,reviewed:true,request_id:crypto.randomUUID()});await load();if(r.state==='failed')throw Error(r.error);},true));
+    const approved=field(previewBox,'개인 식별정보와 외부 전송 승인 범위를 확인했습니다.','reviewed','','checkbox');let requestId=crypto.randomUUID();
+    previewBox.append(button('확인한 내용으로 AI 제안 요청',async()=>{if(!approved.checked)throw Error('개인정보 확인을 먼저 해 주세요.');const r=await api('ai-propose',{...payload,preview_hash:preview.hash,reviewed:true,request_id:requestId});await load();if(r.state==='failed'){requestId=crypto.randomUUID();throw Error(r.error);}notice('AI 요청 상태: '+r.state+' · 제안을 교사가 검토해 주세요.');},true));
   },true),button('이전 제안·검토 이력 불러오기',load,true));
 }
 async function statisticsView(parent) {
@@ -81,11 +82,13 @@ async function statisticsView(parent) {
     for(const group of data.groups){
       const rows=group.records.filter(r=>!student.value||r.student_id===student.value).sort((a,b)=>a.at.localeCompare(b.at));if(!rows.length)continue;
       const section=card(results,group.problem+' · '+group.mode);
+      const latest=new Map();rows.forEach(r=>latest.set(r.student_id,r));const samples=[...latest.values()];
       if(group.mode==='score'){
-        const mean=rows.reduce((n,r)=>n+r.total,0)/rows.length;section.append(el('p','같은 문제·기준 그룹 평균 '+mean.toFixed(2)+'점 / '+rows[0].maximum+'점'));
-        group.rubrics.forEach(r=>section.append(el('p',r.label+' 평균 '+(rows.reduce((n,x)=>n+(x.scores[r.id]||0),0)/rows.length).toFixed(2)+' / '+r.max_score)));
+        const mean=samples.reduce((n,r)=>n+r.total,0)/samples.length;section.append(el('p','같은 문제·기준 그룹 평균 '+mean.toFixed(2)+'점 / '+rows[0].maximum+'점'));
+        section.append(el('p','학생별 최신 확정 평가 '+samples.length+'명 기준 · 전체 버전은 아래 이력에 보존'));
+        group.rubrics.forEach(r=>section.append(el('p',r.label+' 평균 '+(samples.reduce((n,x)=>n+(x.scores[r.id]||0),0)/samples.length).toFixed(2)+' / '+r.max_score)));
         if(student.value){const canvas=el('canvas',null,{width:640,height:180,ariaLabel:'동일 기준 점수 성장 기록'}),ctx=canvas.getContext('2d');section.append(canvas);ctx.strokeStyle='#216747';ctx.lineWidth=3;ctx.beginPath();rows.forEach((r,i)=>{const x=25+i*590/Math.max(1,rows.length-1),y=155-130*(r.maximum?r.total/r.maximum:0);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);});ctx.stroke();}
-      }else if(group.mode==='level'){['매우 잘함','잘함','보통','노력 필요'].forEach(v=>section.append(el('p',v+': '+rows.filter(r=>r.level===v).length+'건')));}
+      }else if(group.mode==='level'){['매우 잘함','잘함','보통','노력 필요'].forEach(v=>section.append(el('p',v+': '+samples.filter(r=>r.level===v).length+'명 (최신 평가)')));}
       const table=el('table'),thead=el('thead'),tr=el('tr');['학생','시각·답안 버전','결과','피드백'].forEach(v=>tr.append(el('th',v)));thead.append(tr);table.append(thead);const tbody=el('tbody');rows.forEach(r=>{const line=el('tr');[r.student,stamp(r.at)+' · '+r.version,(r.total===null?r.level||'서술 피드백':r.total+'/'+r.maximum)+' · '+(r.public?'공개':'비공개'),r.feedback].forEach(v=>line.append(el('td',v)));tbody.append(line);});table.append(tbody);const wrap=el('div',null,{className:'table-wrap'});wrap.append(table);section.append(wrap);
     }
     if(!results.querySelector('table'))empty(results,'선택한 기간·학생에 확정된 평가 기록이 없습니다.');

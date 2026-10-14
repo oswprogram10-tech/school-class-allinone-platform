@@ -84,7 +84,7 @@ class EssayAIMixin:
         if kind=='recommend':
             grade=selected[0]['grade'];data['assessment']={'feedback':redact(grade['feedback']),'level':grade['level'],'scores':{alias:grade['scores'].get(r['id']) for alias,r in criteria.items()}}
             for i,problem in enumerate(self.problems(actor)[:30]):
-                alias=f'p{i+1}';catalog[alias]=problem['id'];data['catalog'].append({'alias':alias,'title':redact(problem['title']),'subject':problem['subject'],'unit':problem['unit'],'question':redact(problem['body'])})
+                alias=f'p{i+1}';catalog[alias]=problem['id'];data['catalog'].append({'alias':alias,'title':redact(problem['title']),'subject':redact(problem['subject']),'unit':redact(problem['unit']),'question':redact(problem['body'])})
         envelope={'data':data,'criteria':{alias:r['id'] for alias,r in criteria.items()},'maximums':{alias:r['max_score'] for alias,r in criteria.items()},
                   'sources':{f'a{i+1}':{'student_id':s['student_id'],'version_id':s['version']['id'],'version':s['version']['version']} for i,s in enumerate(selected)},'catalog':catalog}
         encoded=json.dumps(envelope,sort_keys=True,ensure_ascii=False)
@@ -111,8 +111,10 @@ class EssayAIMixin:
         if not settings['enabled'] or not settings['configured'] or not settings['policy_approved']:self.feature_error('AI 키/모델/서버 활성화와 학교 외부 전송 승인이 모두 필요합니다.',409)
         request_id=self.feature_text(payload.get('request_id'),'요청 ID',100)
         with self.connection() as db:
-            existing=db.execute('SELECT id,state FROM essay_ai_proposals WHERE owner_id=? AND request_id=?',(actor,request_id)).fetchone()
-            if existing:return dict(existing)
+            existing=db.execute('SELECT id,state,input_json,kind,assignment_id FROM essay_ai_proposals WHERE owner_id=? AND request_id=?',(actor,request_id)).fetchone()
+            if existing:
+                if existing['kind']!=payload['kind'] or existing['assignment_id']!=payload['assignment_id'] or json.loads(existing['input_json'])!=preview['_envelope']:self.feature_error('동일 AI 요청 ID의 내용이 달라졌습니다.',409)
+                return {'id':existing['id'],'state':existing['state']}
             budget=int(os.environ.get('ESSAY_AI_DAILY_REQUESTS','20'))
             count=db.execute('SELECT count(*) FROM essay_ai_proposals WHERE owner_id=? AND substr(created_at,1,10)=?',(actor,stamp()[:10])).fetchone()[0]
             if count>=budget:self.feature_error('설정된 일일 AI 요청 한도에 도달했습니다.',429)
@@ -131,6 +133,7 @@ class EssayAIMixin:
         if not isinstance(result,dict) or set(result)!=set(SCHEMA['properties']):self.feature_error('AI 응답 형식이 잘못되었습니다.')
         self.feature_text(result['feedback'],'AI 피드백',10000,False)
         if result['level'] is not None and result['level'] not in LEVELS:self.feature_error('AI 수준이 올바르지 않습니다.')
+        if envelope['data']['task']=='grade' and envelope['data']['mode']=='level' and result['level'] is None:self.feature_error('AI 성취 수준이 누락되었습니다.')
         for field in ['scores','issues','recommendations']:
             if not isinstance(result[field],list) or len(result[field])>35:self.feature_error('AI 제안 항목 수가 잘못되었습니다.')
         aliases=[]

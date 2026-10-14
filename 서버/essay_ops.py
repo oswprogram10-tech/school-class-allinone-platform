@@ -34,11 +34,15 @@ def inspect(path):
         for table,columns in [('answer_versions','id,answer_id,version,body,saved_at,submitted_at'),('grading_results','id,answer_version_id,total_score,confirmed,level'),('feedback','id,grading_id,body,public')]:
             if table=='grading_results' and 'level' not in grade_columns:columns=columns.replace(',level',',NULL AS level')
             for row in db.execute('SELECT '+columns+' FROM '+table+' ORDER BY id'):digest.update(json.dumps(row,ensure_ascii=False).encode())
+        for row in db.execute('SELECT grading_id,rubric_id,score FROM grading_scores ORDER BY grading_id,rubric_id'):digest.update(json.dumps(row,ensure_ascii=False).encode())
+        if db.execute("SELECT 1 FROM sqlite_master WHERE name='essay_snapshots'").fetchone():
+            for row in db.execute('SELECT assignment_id,data FROM essay_snapshots ORDER BY assignment_id'):digest.update(json.dumps(row,ensure_ascii=False).encode())
         if db.execute("SELECT 1 FROM sqlite_master WHERE name='essay_attachments'").fetchone():
-            for row in db.execute('SELECT id,sha256,content FROM essay_attachments ORDER BY id'):
+            for row in db.execute('SELECT id,sha256,content,name,mime,problem_id FROM essay_attachments ORDER BY id'):
                 actual=hashlib.sha256(row[2]).hexdigest()
                 if actual!=row[1]:raise ValueError('첨부 무결성 검사에 실패했습니다.')
                 digest.update((row[0]+actual).encode())
+                digest.update(json.dumps(row[3:],ensure_ascii=False).encode())
         return {'integrity':integrity,'foreign_key_errors':len(foreign),'schema_version':int(version),'counts':counts,'records_sha256':digest.hexdigest(),'free_bytes':shutil.disk_usage(Path(path).absolute().parent).free}
 
 

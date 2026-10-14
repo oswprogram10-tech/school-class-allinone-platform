@@ -272,7 +272,7 @@ async function studentAnswer(parent,id) {
   const answer=field(box,'내 생각을 써 보세요','body',detail.version?.body||'','textarea');answer.className='answer';
   if(detail.problem.char_limit)answer.maxLength=detail.problem.char_limit;
   const saved=el('p','저장된 답안을 불러왔습니다.',{role:'status',className:'saved'}),count=el('span');add(box,count,saved);
-  let version=detail.answer?.current_version||0,dirty=false,chain=Promise.resolve(),disposed=false,timer,pending=null;
+  let version=detail.answer?.current_version||0,dirty=false,chain=Promise.resolve(),disposed=false,timer,pending=null,comparisonBtn=null;
   const locked=['submitted','resubmission_complete'].includes(detail.answer?.submission_status)||(detail.history.length>0&&!detail.assignment.allow_resubmission);
   const closed=!!detail.assignment.due_at&&Date.now()>Date.parse(detail.assignment.due_at)&&!detail.assignment.allow_late;
   const future=!!detail.assignment.starts_at&&Date.now()<Date.parse(detail.assignment.starts_at);
@@ -294,7 +294,7 @@ async function studentAnswer(parent,id) {
         version=r.version;dirty=answer.value!==body;
         saved.textContent=submit?'제출 완료 · '+stamp(r.saved_at):'저장됨 · '+stamp(r.saved_at);
         saved.className='saved';
-        if(submit){answer.disabled=true;retry.disabled=true;submitBtn.disabled=true;await refresh();}
+        if(submit){answer.disabled=true;retry.disabled=true;submitBtn.disabled=true;if(comparisonBtn&&r.status==='resubmission_complete')comparisonBtn.hidden=false;await refresh();}
       } catch(error) {if(error.status&&error.status<500)pending=null;saved.textContent='저장 실패: '+error.message+' 입력은 화면에 유지됩니다. 재시도해 주세요.';saved.className='error';dirty=true;throw error;}
     });
     return chain;
@@ -317,7 +317,7 @@ async function studentAnswer(parent,id) {
   if(detail.result){add(resultBox,el('p',detail.result.level|| (detail.result.total_score===null?'선생님의 피드백':'총점 '+detail.result.total_score+'점')),el('p',detail.result.feedback));detail.problem.rubrics?.forEach(r=>{if(detail.result.scores?.[r.id]!==undefined)resultBox.append(el('p',r.label+': '+detail.result.scores[r.id]+'/'+r.max_score));});}
   else empty(resultBox,'선생님이 공개한 평가 결과가 아직 없습니다.');
   if(detail.history.length){const history=card(parent,'제출 답안 이력');detail.history.forEach(v=>{const d=el('details');add(d,el('summary','버전 '+v.version+' · '+stamp(v.submitted_at)),el('pre',v.body));if(v.result)d.append(el('p','당시 공개 피드백: '+v.result.feedback));history.append(d);});}
-  if(detail.history.length>1&&typeof compareView==='function')box.append(button('최초·수정 답안 나란히 비교',()=>compareView(parent,id),true));
+  if(detail.history.length&&typeof compareView==='function'){comparisonBtn=button('최초·수정 답안 나란히 비교',()=>compareView(parent,id),true);comparisonBtn.hidden=detail.history.length<2;box.append(comparisonBtn);}
   const interval=setInterval(()=>{if(dirty&&!answer.disabled)save().catch(()=>{});},30000);
   const leave=e=>{if(dirty){e.preventDefault();e.returnValue='';}};
   window.addEventListener('beforeunload',leave);
