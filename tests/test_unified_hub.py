@@ -56,7 +56,8 @@ class TestUnifiedHub(unittest.TestCase):
     def test_root_structure_clean(self):
         allowed = {
             'tests', '게임_서버', '교사용_프로그램', '서버', '학생용_프로그램',
-            '.git', '.github', '.gitattributes', '.gitignore', 'launch.py', 'README.md', 'START.bat'
+            '.git', '.github', '.gitattributes', '.gitignore', 'launch.py', 'README.md', 'START.bat',
+            'version.json', 'RELEASE_NOTES_2.0.md', 'scripts', 'dist'
         }
         for item in ROOT.iterdir():
             self.assertIn(item.name, allowed, f"Unexpected root file or directory: {item.name}")
