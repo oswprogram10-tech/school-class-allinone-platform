@@ -152,7 +152,7 @@ def relay(handler, runtime, authorize):
             handler.json_response(error.status, {"error": str(error)})
     except (OSError, ValueError, http.client.HTTPException):
         if not getattr(handler, "_game_response_started", False):
-            handler.json_response(502, {"error": "ゲーム接続を確認できません。状態を確認してください。"})
+            handler.json_response(502, {"error": "게임 연결을 확인하지 못했습니다. 서버 상태를 확인해 주세요."})
     finally:
         RELAY_SLOTS.release()
         if "conn" in locals():
