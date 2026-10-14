@@ -61,3 +61,11 @@ temp/
 scratch/
 tests/device-results/
 *.tmp
+.env
+.env.*
+!*.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt

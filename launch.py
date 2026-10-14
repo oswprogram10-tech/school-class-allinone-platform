@@ -1,5 +1,6 @@
 """Windows 배치 인코딩에 의존하지 않는 통합 실행기."""
 import argparse
+import os
 import pathlib
 import runpy
 import shutil
@@ -9,6 +10,16 @@ import traceback
 
 ROOT = pathlib.Path(__file__).resolve().parent
 
+def load_config(path):
+    if not path:return
+    allowed={'CLASSROOM_PUBLIC_HOST','CLASSROOM_TLS_CERT','CLASSROOM_TLS_KEY','CLASSROOM_TLS_CA','ESSAY_DB_PATH','ESSAY_AI_ENABLED','OPENAI_API_KEY','OPENAI_MODEL','ESSAY_AI_DAILY_REQUESTS'}
+    for line in pathlib.Path(path).read_text(encoding='utf-8-sig').splitlines():
+        if not line.strip() or line.lstrip().startswith('#'):continue
+        key,sep,value=line.partition('=');key=key.strip();value=value.strip()
+        if not sep or key not in allowed:raise ValueError('환경 설정 항목을 확인해 주세요. 지원하지 않는 키는 적용하지 않습니다.')
+        if len(value)>=2 and value[0]==value[-1] and value[0] in {'\"',"'"}:value=value[1:-1]
+        if value:os.environ.setdefault(key,value)
+
 
 def main():
     if sys.stdout and hasattr(sys.stdout, 'reconfigure'):
@@ -17,7 +28,14 @@ def main():
         sys.stderr.reconfigure(encoding='utf-8')
     parser = argparse.ArgumentParser(description='학급 진단 및 게임 플랫폼 실행')
     parser.add_argument('--check', action='store_true', help='서버를 시작하지 않고 실행 환경만 확인')
+    parser.add_argument('--config', help='보호된 환경 설정 파일 경로 (API 키 내용은 출력하지 않음)')
     args = parser.parse_args()
+    load_config(args.config)
+    sys.path.insert(0,str(ROOT))
+    from 서버 import classroom_tls
+    tls_context=classroom_tls.server_context()
+    if tls_context:os.environ['ESSAY_HTTPS']='1'
+    print('[확인] HTTPS: '+('인증서/키 로딩 성공 (기기 신뢰 설치·실제 접속은 별도 확인)' if tls_context else '미설정 — 합성 자료 시험 전용 HTTP'),flush=True)
 
     if sys.version_info < (3, 9):
         print('[오류] Python 3.9 이상이 필요합니다.')

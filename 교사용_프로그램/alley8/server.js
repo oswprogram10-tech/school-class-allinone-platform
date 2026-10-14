@@ -2,7 +2,7 @@
  * 8번 골목 - 교사 호스트 서버 (무설치 Node.js 내장 모듈 전용)
  */
 'use strict';
-const http = require('http');
+const http = process.env.CLASSROOM_TLS_CERT ? require('https') : require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
@@ -57,7 +57,8 @@ function getLocalIP() {
   return '127.0.0.1';
 }
 
-const server = http.createServer((req, res) => {
+const createServer=handler=>process.env.CLASSROOM_TLS_CERT?http.createServer(security.tlsOptions(),handler):http.createServer(handler);
+const server = createServer((req, res) => {
   security.publicCors(req, res);
   // CORS 헤더 설정
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');

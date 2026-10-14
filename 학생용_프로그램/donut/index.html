@@ -294,7 +294,7 @@
     let localBroadcast = null;
 
     // 포트가 3000이 아닐 경우(예: 8000번 대시보드에서 로드될 때) 도넛 서버(3000)로 자동 라우팅
-    const API_BASE = (location.port === '3000') ? '' : `http://${location.hostname || 'localhost'}:3000`;
+    const API_BASE = (location.port === '3000') ? '' : `${location.protocol}//${location.hostname || 'localhost'}:3000`;
 
     // 교사 서버 실시간 상태 점검 및 단독 플레이 방지
     async function checkDonutServer() {

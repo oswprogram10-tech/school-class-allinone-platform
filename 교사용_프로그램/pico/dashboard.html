@@ -268,7 +268,7 @@ function escapeHtml(value) {
     function connectWs() {
       const loc = window.location;
       const targetPort = (loc.port && loc.port !== '8000') ? loc.port : '5000';
-      const wsUrl = `ws://${loc.hostname || '127.0.0.1'}:${targetPort}`;
+      const wsUrl = `${location.protocol==='https:'?'wss:':'ws:'}//${loc.hostname || '127.0.0.1'}:${targetPort}`;
       ws = new WebSocket(wsUrl);
 
       ws.onopen = () => {
@@ -412,7 +412,7 @@ function escapeHtml(value) {
     }
 
     function downloadCsv() {
-      const apiBase = (window.location.port === '5000') ? '' : `http://${window.location.hostname || 'localhost'}:5000`;
+      const apiBase = (window.location.port === '5000') ? '' : `${location.protocol}//${window.location.hostname || 'localhost'}:5000`;
       window.location.href = `${apiBase}/api/report/csv`;
     }
 

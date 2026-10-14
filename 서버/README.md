@@ -1,4 +1,6 @@
 # [최종 통합 명세서 구현체] 초등 맞춤형 다교과 AI 피드백 & 실시간 학급 진단 시스템
+
+> 이 문서는 초기 AI/Android/시뮬레이터 설계 기록입니다. 현재 실행 구조는 루트 README와 ESSAY_OPERATIONS.md를 기준으로 합니다. 2026-10-14에 웹 실행에 연결되지 않은 Java/Godot 초안과 옛 시뮬레이터를 프로젝트 밖 복구 보관함으로 이동했고, 내용은 영구 삭제하지 않았습니다. 아래 과거 파일 경로는 현재 파일 목록을 뜻하지 않습니다. [정리 내역](FILE_CLEANUP.md)
 ### Antigravity Multi-Subject Adaptive Assessment & Classroom Dashboard System
 
 2022 개정 교육과정에 기반한 초등 맞춤형 개별화 교육(Individualized Education)을 지원하는 **다교과 3축 루브릭 평가, 실시간 음성(STT) 입력, 교사용 Split-View 120° 레이더 차트 대시보드 및 Google Sheets 자동 누적 파이프라인** 통합 프로젝트입니다.

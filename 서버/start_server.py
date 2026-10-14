@@ -21,6 +21,7 @@ _essay_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _essay_root not in sys.path:
     sys.path.insert(0, _essay_root)
 from 서버 import essay_api
+from 서버 import classroom_tls
 from http.cookies import SimpleCookie, CookieError
 
 try:
@@ -56,7 +57,7 @@ def get_local_ip():
         s.close()
     return ip
 
-LOCAL_IP = get_local_ip()
+LOCAL_IP = os.environ.get('CLASSROOM_PUBLIC_HOST') or get_local_ip()
 
 # 4. 실시간 학급 메시지 큐 (메모리 버스)
 message_history = []
@@ -72,6 +73,10 @@ def append_message(payload):
         message_history.append(payload)
         del message_history[:-300]
         return message_sequence
+
+def child_environment():
+    # Game servers need TLS/signing settings, but never the external AI API key.
+    return {k:v for k,v in os.environ.items() if k not in {'OPENAI_API_KEY','OPENAI_MODEL','ESSAY_AI_ENABLED'}}
 
 def session_token(role, expires=None):
     expires = expires or int(time.time()) + 8 * 60 * 60
@@ -134,7 +139,7 @@ def scan_available_games():
         games_list.append({
             "id": "donut",
             "title": "🍩 스마트 도넛 카운티 (2.5D 물리 흡수 퀴즈 배틀)",
-            "path": f"http://{LOCAL_IP}:3000/student.html",
+            "path": f"{classroom_tls.protocol()}://{LOCAL_IP}:3000/student.html",
             "is_donut": True
         })
 
@@ -144,7 +149,7 @@ def scan_available_games():
         games_list.append({
             "id": "pico",
             "title": "🐾 에듀 파크 (2D 교과 연계 협동 퍼즐 액션)",
-            "path": f"http://{LOCAL_IP}:5000/student.html",
+            "path": f"{classroom_tls.protocol()}://{LOCAL_IP}:5000/student.html",
             "is_pico": True
         })
     return games_list
@@ -152,7 +157,8 @@ def scan_available_games():
 class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
     def same_origin(self):
         origin = self.headers.get('Origin')
-        return not origin or origin == f'http://{self.headers.get("Host", "")}'
+        scheme='https' if classroom_tls.secure_request(self) else 'http'
+        return not origin or origin == f'{scheme}://{self.headers.get("Host", "")}'
 
     def local_teacher(self):
         try:
@@ -173,7 +179,8 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
             return False
 
     def set_session(self, role):
-        self.send_header('Set-Cookie', f'classroom_{role}={session_token(role)}; Path=/; HttpOnly; SameSite=Strict; Max-Age=28800')
+        secure='; Secure' if classroom_tls.secure_request(self) else ''
+        self.send_header('Set-Cookie', f'classroom_{role}={session_token(role)}; Path=/; HttpOnly; SameSite=Strict; Max-Age=28800{secure}')
 
     def json_response(self, status, data):
         self.send_response(status)
@@ -245,9 +252,9 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
                 "ip": LOCAL_IP,
                 "port": PORT,
                 "class_code": CLASS_CODE if self.has_session('teacher') else None,
-                "teacher_url": f"http://localhost:{PORT}/교사용_프로그램/",
-                "student_url": f"http://{LOCAL_IP}:{PORT}/학생용_프로그램/" + (f"?code={CLASS_CODE}" if self.has_session('teacher') else ''),
-                "student_direct_url": f"http://{LOCAL_IP}:{PORT}/학생용_프로그램/",
+                "teacher_url": f"{classroom_tls.protocol()}://localhost:{PORT}/교사용_프로그램/",
+                "student_url": f"{classroom_tls.protocol()}://{LOCAL_IP}:{PORT}/학생용_프로그램/" + (f"?code={CLASS_CODE}" if self.has_session('teacher') else ''),
+                "student_direct_url": f"{classroom_tls.protocol()}://{LOCAL_IP}:{PORT}/학생용_프로그램/",
                 "connected_count": len(connected_students)
             }
             self.wfile.write(json.dumps(data, ensure_ascii=False).encode('utf-8'))
@@ -313,7 +320,7 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
                 s.close()
                 is_running = True
                 try:
-                    req = urllib.request.urlopen('http://127.0.0.1:8080/api/status', timeout=0.6)
+                    req = urllib.request.urlopen(classroom_tls.protocol()+'://127.0.0.1:8080/api/status', timeout=0.6, context=classroom_tls.client_context())
                     st = json.loads(req.read().decode('utf-8'))
                     room_code = st.get('roomCode')
                 except Exception:
@@ -329,8 +336,8 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
                 "port": 8080,
                 "ip": LOCAL_IP,
                 "roomCode": room_code,
-                "teacherUrl": "http://localhost:8080/teacher/",
-                "studentUrl": f"http://{LOCAL_IP}:8080/student/"
+                "teacherUrl": f"{classroom_tls.protocol()}://localhost:8080/teacher/",
+                "studentUrl": f"{classroom_tls.protocol()}://{LOCAL_IP}:8080/student/"
             }, ensure_ascii=False).encode('utf-8'))
             return
 
@@ -353,8 +360,8 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
                 "running": is_running,
                 "port": 3000,
                 "ip": LOCAL_IP,
-                "teacherUrl": "http://localhost:3000/teacher.html",
-                "studentUrl": f"http://{LOCAL_IP}:3000/student.html"
+                "teacherUrl": f"{classroom_tls.protocol()}://localhost:3000/teacher.html",
+                "studentUrl": f"{classroom_tls.protocol()}://{LOCAL_IP}:3000/student.html"
             }, ensure_ascii=False).encode('utf-8'))
             return
 
@@ -377,9 +384,9 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
                 "running": is_running,
                 "port": 5000,
                 "ip": LOCAL_IP,
-                "teacherUrl": "http://localhost:5000/dashboard",
-                "studioUrl": "http://localhost:5000/studio",
-                "studentUrl": f"http://{LOCAL_IP}:5000/student.html"
+                "teacherUrl": f"{classroom_tls.protocol()}://localhost:5000/dashboard",
+                "studioUrl": f"{classroom_tls.protocol()}://localhost:5000/studio",
+                "studentUrl": f"{classroom_tls.protocol()}://{LOCAL_IP}:5000/student.html"
             }, ensure_ascii=False).encode('utf-8'))
             return
 
@@ -572,7 +579,7 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
                 server_js = os.path.join(PROJECT_ROOT, '교사용_프로그램', 'alley8', 'server.js')
                 cwd = os.path.join(PROJECT_ROOT, '교사용_프로그램', 'alley8')
                 try:
-                    alley8_proc = subprocess.Popen(['node', server_js], cwd=cwd)
+                    alley8_proc = subprocess.Popen(['node', server_js], cwd=cwd, env=child_environment())
                     time.sleep(0.8)
                 except Exception as e:
                     self.send_response(500)
@@ -636,7 +643,7 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
                 server_js = os.path.join(PROJECT_ROOT, '교사용_프로그램', 'donut', 'server.js')
                 cwd = os.path.join(PROJECT_ROOT, '교사용_프로그램', 'donut')
                 try:
-                    donut_proc = subprocess.Popen(['node', server_js], cwd=cwd)
+                    donut_proc = subprocess.Popen(['node', server_js], cwd=cwd, env=child_environment())
                     time.sleep(0.8)
                 except Exception as e:
                     self.send_response(500)
@@ -699,7 +706,7 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
                 server_js = os.path.join(PROJECT_ROOT, '교사용_프로그램', 'pico', 'server.js')
                 cwd = os.path.join(PROJECT_ROOT, '교사용_프로그램', 'pico')
                 try:
-                    pico_proc = subprocess.Popen(['node', server_js], cwd=cwd)
+                    pico_proc = subprocess.Popen(['node', server_js], cwd=cwd, env=child_environment())
                     time.sleep(0.8)
                 except Exception as e:
                     self.send_response(500)
@@ -794,7 +801,7 @@ def start_alley8_background():
     cwd = os.path.join(PROJECT_ROOT, '교사용_프로그램', 'alley8')
     if os.path.exists(server_js):
         try:
-            alley8_proc = subprocess.Popen(['node', server_js], cwd=cwd)
+            alley8_proc = subprocess.Popen(['node', server_js], cwd=cwd, env=child_environment())
             print("  [8번 골목 3D 서버] 백그라운드 가동 완료 (Port 8080)")
         except Exception as e:
             print(f"  [8번 골목 3D 서버] Node.js 실행 확인 필요: {e}")
@@ -816,7 +823,7 @@ def start_donut_background():
     cwd = os.path.join(PROJECT_ROOT, '교사용_프로그램', 'donut')
     if os.path.exists(server_js):
         try:
-            donut_proc = subprocess.Popen(['node', server_js], cwd=cwd)
+            donut_proc = subprocess.Popen(['node', server_js], cwd=cwd, env=child_environment())
             print("  [도넛 카운티 서버] 백그라운드 가동 완료 (Port 3000)")
         except Exception as e:
             print(f"  [도넛 카운티 서버] Node.js 실행 확인 필요: {e}")
@@ -838,19 +845,21 @@ def start_pico_background():
     cwd = os.path.join(PROJECT_ROOT, '교사용_프로그램', 'pico')
     if os.path.exists(server_js):
         try:
-            pico_proc = subprocess.Popen(['node', server_js], cwd=cwd)
+            pico_proc = subprocess.Popen(['node', server_js], cwd=cwd, env=child_environment())
             print("  [피코 파크 협동 서버] 백그라운드 가동 완료 (Port 5000)")
         except Exception as e:
             print(f"  [피코 파크 협동 서버] Node.js 실행 확인 필요: {e}")
 
 def open_teacher_tab():
     time.sleep(1.2)
-    teacher_url = f"http://localhost:{PORT}/교사용_프로그램/"
+    teacher_url = f"{classroom_tls.protocol()}://localhost:{PORT}/교사용_프로그램/"
     print(f"\n[교사용 대시보드 브라우저 자동 실행]")
     print(f"  접속 주소: {teacher_url}")
     webbrowser.open(teacher_url)
 
 def main():
+    tls_context=classroom_tls.server_context()
+    if tls_context:os.environ['ESSAY_HTTPS']='1'
     print("=" * 72)
     print("  🎓 [Antigravity 통합 시스템] AI 학급 진단 & 멀티 게임 원클릭 서버")
     print("=" * 72)
@@ -878,11 +887,13 @@ def main():
     start_pico_background()
 
     # 교사용 대시보드 브라우저 자동 실행
-    threading.Thread(target=open_teacher_tab, daemon=True).start()
+    if os.environ.get('CLASSROOM_NO_BROWSER')!='1':
+        threading.Thread(target=open_teacher_tab, daemon=True).start()
 
     try:
         socketserver.TCPServer.allow_reuse_address = True
         with http.server.ThreadingHTTPServer(("", PORT), ClassroomHTTPHandler) as httpd:
+            if tls_context:httpd.socket=tls_context.wrap_socket(httpd.socket,server_side=True)
             httpd.serve_forever()
     except (KeyboardInterrupt, SystemExit):
         print("\n[시스템 종료] 모든 통합 서버를 안전하게 종료합니다...")

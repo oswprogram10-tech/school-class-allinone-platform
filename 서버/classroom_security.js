@@ -5,14 +5,14 @@ const path = require('path');
 const secret = process.env.CLASSROOM_AUTH_SECRET || crypto.randomBytes(32).toString('hex');
 
 function sameOrigin(req) {
-  return !req.headers.origin || req.headers.origin === `http://${req.headers.host}`;
+  return !req.headers.origin || req.headers.origin === `${req.socket.encrypted?'https':'http'}://${req.headers.host}`;
 }
 function classroomOrigin(req) {
   if (!req.headers.origin) return true;
   try {
     const source = new URL(req.headers.origin);
     const target = new URL(`http://${req.headers.host}`);
-    return source.protocol === 'http:' && source.hostname === target.hostname
+    return source.protocol === (req.socket.encrypted?'https:':'http:') && source.hostname === target.hostname
       && ['8000', '8080', '3000', '5000', target.port].includes(source.port);
   } catch { return false; }
 }
@@ -61,7 +61,7 @@ function requireTeacher(req, res) {
 function teacherPage(req, res) {
   if (localTeacher(req)) {
     const port = new URL(`http://${req.headers.host}`).port || '80';
-    res.setHeader('Set-Cookie', `classroom_teacher_${port}=${sign(Math.floor(Date.now() / 1000) + 28800)}; Path=/; HttpOnly; SameSite=Strict; Max-Age=28800`);
+    res.setHeader('Set-Cookie', `classroom_teacher_${port}=${sign(Math.floor(Date.now() / 1000) + 28800)}; Path=/; HttpOnly; SameSite=Strict; Max-Age=28800${req.socket.encrypted?'; Secure':''}`);
     res.setHeader('Cache-Control', 'no-store');
     return true;
   }
@@ -78,4 +78,9 @@ function safeStaticFile(base, relative) {
     return fs.statSync(file).isFile() ? file : null;
   } catch { return null; }
 }
-module.exports = { sameOrigin, classroomOrigin, publicCors, localTeacher, validTeacher, requireTeacher, teacherPage, safeStaticFile };
+function tlsOptions() {
+  const cert=process.env.CLASSROOM_TLS_CERT,key=process.env.CLASSROOM_TLS_KEY;
+  if(Boolean(cert)!==Boolean(key))throw Error('Both TLS certificate and key must be configured');
+  return cert&&key?{cert:fs.readFileSync(cert),key:fs.readFileSync(key),minVersion:'TLSv1.2'}:null;
+}
+module.exports = { sameOrigin, classroomOrigin, publicCors, localTeacher, validTeacher, requireTeacher, teacherPage, safeStaticFile, tlsOptions };

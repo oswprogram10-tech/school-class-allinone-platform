@@ -2015,6 +2015,7 @@ function escapeHtml(value) {
         updateUnifiedHeaderStatus();
       })
       .catch(() => {
+        if(location.protocol==='https:'){isMinigameRunning=false;const label=document.getElementById('gameServerStatusLabel');if(label)label.innerText='HTTPS 통합 게임 서버 연결 실패';return;}
         fetch('http://localhost:8001/api/game/status')
           .then(r => r.json())
           .then(data => {
@@ -2095,6 +2096,7 @@ function escapeHtml(value) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     }).catch(() => {
+      if(location.protocol==='https:')return;
       fetch('http://localhost:8001/api/game/control', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -2143,9 +2145,9 @@ function escapeHtml(value) {
           }
           if (overlay) overlay.style.display = 'none';
           if (codeBadge) codeBadge.innerText = d.roomCode || '----';
-          if (urlText) urlText.innerText = d.studentUrl || `http://${d.ip}:8080/student/`;
+          if (urlText) urlText.innerText = d.studentUrl || `${location.protocol}//${d.ip}:8080/student/`;
 
-          const targetSrc = `http://${window.location.hostname}:8080/teacher/`;
+          const targetSrc = `${location.protocol}//${window.location.hostname}:8080/teacher/`;
           if (frame && (frame.src === 'about:blank' || !frame.src.includes(':8080'))) {
             frame.src = targetSrc;
           }
@@ -2195,7 +2197,7 @@ function escapeHtml(value) {
   function refreshAlley8Frame() {
     const frame = document.getElementById('alley8TeacherFrame');
     if (frame && isAlley8Running) {
-      frame.src = `http://${window.location.hostname}:8080/teacher/?t=` + Date.now();
+      frame.src = `${location.protocol}//${window.location.hostname}:8080/teacher/?t=` + Date.now();
     }
   }
 
@@ -2220,9 +2222,9 @@ function escapeHtml(value) {
             btnToggle.style.background = '#4b5563';
           }
           if (overlay) overlay.style.display = 'none';
-          if (urlText) urlText.innerText = d.studentUrl || `http://${window.location.hostname}:3000/student.html`;
+          if (urlText) urlText.innerText = d.studentUrl || `${location.protocol}//${window.location.hostname}:3000/student.html`;
 
-          const targetSrc = `http://${window.location.hostname}:3000/teacher.html`;
+          const targetSrc = `${location.protocol}//${window.location.hostname}:3000/teacher.html`;
           if (frame && (frame.src === 'about:blank' || !frame.src.includes(':3000'))) {
             frame.src = targetSrc;
           }
@@ -2271,7 +2273,7 @@ function escapeHtml(value) {
   function refreshDonutFrame() {
     const frame = document.getElementById('donutTeacherFrame');
     if (frame && isDonutRunning) {
-      frame.src = `http://${window.location.hostname}:3000/teacher.html?t=` + Date.now();
+      frame.src = `${location.protocol}//${window.location.hostname}:3000/teacher.html?t=` + Date.now();
     }
   }
 
@@ -2296,9 +2298,9 @@ function escapeHtml(value) {
             btnToggle.style.background = '#4b5563';
           }
           if (overlay) overlay.style.display = 'none';
-          if (urlText) urlText.innerText = d.studentUrl || `http://${window.location.hostname}:5000/student.html`;
+          if (urlText) urlText.innerText = d.studentUrl || `${location.protocol}//${window.location.hostname}:5000/student.html`;
 
-          const targetSrc = `http://${window.location.hostname}:5000/dashboard`;
+          const targetSrc = `${location.protocol}//${window.location.hostname}:5000/dashboard`;
           if (frame && (frame.src === 'about:blank' || !frame.src.includes(':5000'))) {
             frame.src = targetSrc;
           }
@@ -2347,12 +2349,12 @@ function escapeHtml(value) {
   function refreshPicoFrame() {
     const frame = document.getElementById('picoTeacherFrame');
     if (frame && isPicoRunning) {
-      frame.src = `http://${window.location.hostname}:5000/dashboard?t=` + Date.now();
+      frame.src = `${location.protocol}//${window.location.hostname}:5000/dashboard?t=` + Date.now();
     }
   }
 
   function openPicoStudio() {
-    window.open(`http://${window.location.hostname}:5000/studio`, '_blank');
+    window.open(`${location.protocol}//${window.location.hostname}:5000/studio`, '_blank');
   }
 
   // 주기적 통합 게임 상태 갱신

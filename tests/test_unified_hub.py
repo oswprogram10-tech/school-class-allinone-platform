@@ -40,8 +40,7 @@ class TestUnifiedHub(unittest.TestCase):
 
     def test_root_structure_clean(self):
         allowed = {
-            '8번_골목', 'tests', '게임_서버', '교사용_프로그램', '서버',
-            '스마트_도넛_카운티', '피코_파크', '학생용_프로그램',
+            'tests', '게임_서버', '교사용_프로그램', '서버', '학생용_프로그램',
             '.git', '.github', '.gitattributes', '.gitignore', 'launch.py', 'README.md', 'START.bat'
         }
         for item in ROOT.iterdir():

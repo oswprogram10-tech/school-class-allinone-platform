@@ -8,14 +8,18 @@ import secrets
 import sqlite3
 import time
 import uuid
-from contextlib import closing
+from contextlib import closing, contextmanager
 from pathlib import Path
 from datetime import datetime, timezone
 
 try:
     from .essay_store import EssayStore, utc_now
+    from .essay_features import EssayFeatureMixin
+    from .essay_ai import EssayAIMixin
 except ImportError:
     from essay_store import EssayStore, utc_now
+    from essay_features import EssayFeatureMixin
+    from essay_ai import EssayAIMixin
 
 
 class EssayError(Exception):
@@ -50,17 +54,18 @@ def date(value):
         raise EssayError('시간대가 포함된 날짜가 필요합니다.')
 
 
-class EssayService(EssayStore):
+class _EssayCore(EssayStore):
+    Error = EssayError
     def __init__(self, path):
         self.path = str(path)
         if Path(self.path).is_file():
             with closing(sqlite3.connect(self.path)) as db:
                 if db.execute("SELECT 1 FROM sqlite_master WHERE name='schema_meta'").fetchone():
                     version = db.execute("SELECT value FROM schema_meta WHERE key='schema_version'").fetchone()
-                    if version and int(version[0]) > 3:
+                    if version and int(version[0]) > 4:
                         raise EssayError('지원하지 않는 저장소 버전입니다. 서버를 업데이트해 주세요.',503)
-                    if version and int(version[0]) < 3:
-                        self.daily_backup()
+                    if version and int(version[0]) < 4:
+                        self.upgrade_backup()
         super().__init__(path)
         with self.connection() as db:
             db.executescript('''
@@ -112,7 +117,16 @@ class EssayService(EssayStore):
             for name,definition in [('show_hint',"INTEGER NOT NULL DEFAULT 1"),('teacher_memo',"TEXT NOT NULL DEFAULT ''"),('char_limit','INTEGER')]:
                 if name not in {r['name'] for r in db.execute('PRAGMA table_info(problems)')}:
                     db.execute(f'ALTER TABLE problems ADD COLUMN {name} {definition}')
-            db.execute("UPDATE schema_meta SET value='3' WHERE key='schema_version'")
+            db.execute("UPDATE schema_meta SET value='4' WHERE key='schema_version'")
+        self.initialize_features()
+
+    def upgrade_backup(self):
+        """Always snapshot the current pre-upgrade state, even after today's daily backup."""
+        directory=Path(self.path).parent/'backups';directory.mkdir(exist_ok=True)
+        target=directory/(datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')+'-before-schema4-'+ident()+'.sqlite3')
+        with closing(sqlite3.connect(self.path)) as source,closing(sqlite3.connect(target)) as destination:
+            source.backup(destination)
+        return str(target)
 
     def daily_backup(self):
         """A daily consistent SQLite copy, stored outside public mounts."""
@@ -167,12 +181,19 @@ class EssayService(EssayStore):
     def login(self, payload):
         login = text(payload.get('login'), '접속 정보', 80)
         secret = text(payload.get('password'), '비밀번호 또는 접속 코드', 200)
+        # PBKDF2 is deliberately expensive; it must not hold SQLite's global writer lock.
+        with self.read_connection() as db:
+            attempt=db.execute('SELECT * FROM essay_auth_attempts WHERE login=?',(login,)).fetchone()
+            if attempt and attempt['blocked_until']>time.time():raise EssayError('잠시 후 다시 시도해 주세요.',429)
+            checked=db.execute("SELECT c.*,u.role,u.display_name FROM essay_credentials c JOIN users u ON u.id=c.user_id WHERE c.login=? AND u.status='active'",(login,)).fetchone()
+        verified=bool(checked and hmac.compare_digest(digest(secret,checked['salt']),checked['secret_hash']))
         with self.connection() as db:
             attempt = db.execute('SELECT * FROM essay_auth_attempts WHERE login=?', (login,)).fetchone()
             if attempt and attempt['blocked_until'] > time.time():
                 raise EssayError('잠시 후 다시 시도해 주세요.', 429)
             row = db.execute("SELECT c.*,u.role,u.display_name FROM essay_credentials c JOIN users u ON u.id=c.user_id WHERE c.login=? AND u.status='active'", (login,)).fetchone()
-            valid = row and hmac.compare_digest(digest(secret, row['salt']), row['secret_hash'])
+            # Revalidate atomically in case a password/code/status changed while hashing.
+            valid = bool(verified and row and row['user_id']==checked['user_id'] and row['salt']==checked['salt'] and hmac.compare_digest(row['secret_hash'],checked['secret_hash']))
             if not valid:
                 failures = (attempt['failures'] if attempt else 0) + 1
                 db.execute('INSERT OR REPLACE INTO essay_auth_attempts VALUES (?,?,?)', (login, failures, time.time() + 300 if failures >= 5 else 0))
@@ -186,8 +207,14 @@ class EssayService(EssayStore):
             raise EssayError('접속 정보가 일치하지 않습니다.', 401)
         return token, result
 
+    @contextmanager
+    def read_connection(self):
+        with closing(sqlite3.connect(Path(self.path).absolute().as_uri()+'?mode=ro',uri=True,timeout=15)) as db:
+            db.row_factory=sqlite3.Row
+            yield db
+
     def authenticate(self, token):
-        with self.connection() as db:
+        with self.read_connection() as db:
             row = db.execute("SELECT u.id,u.role,u.display_name AS name FROM essay_sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires>? AND u.status='active'", (hashlib.sha256(token.encode()).hexdigest(), time.time())).fetchone()
             if not row:
                 raise EssayError('로그인이 필요합니다.', 401)
@@ -675,3 +702,7 @@ class EssayService(EssayStore):
                 self._audit(db,row['user_id'],'recover_password','user',row['user_id'])
         if not valid:raise EssayError('접속 정보와 복구 코드가 일치하지 않습니다.',401)
         return {'status':'recovered','recovery_code':new_code}
+
+
+class EssayService(EssayAIMixin, EssayFeatureMixin, _EssayCore):
+    """P0 core with additive P1/operational behavior; preserves public imports."""

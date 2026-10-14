@@ -4,7 +4,7 @@ import os
 import sqlite3
 import threading
 from http.cookies import SimpleCookie, CookieError
-from urllib.parse import urlparse, parse_qs
+from urllib.parse import urlparse, parse_qs, quote
 
 try:
     from .essay_service import EssayService, EssayError
@@ -33,7 +33,8 @@ def cookie_token(handler):
 
 def set_cookie(handler, token):
     # Configure ESSAY_HTTPS=1 only behind a trusted HTTPS reverse proxy.
-    secure = '; Secure' if os.environ.get('ESSAY_HTTPS') == '1' else ''
+    from .classroom_tls import secure_request
+    secure = '; Secure' if os.environ.get('ESSAY_HTTPS') == '1' or secure_request(handler) else ''
     handler.send_header('Set-Cookie', f'essay_session={token}; HttpOnly; SameSite=Strict; Path=/; Max-Age={28800 if token else 0}{secure}')
 
 
@@ -49,7 +50,8 @@ def dispatch(handler):
             if not handler.same_origin():
                 raise EssayError('다른 사이트의 요청은 허용되지 않습니다.',403)
             length=int(handler.headers.get('Content-Length','0'))
-            if not 0 <= length <= 256000:
+            maximum=3*1024*1024 if action=='attachment-add' else 256000
+            if not 0 <= length <= maximum:
                 raise EssayError('요청이 너무 큽니다.',413)
             payload=json.loads(handler.rfile.read(length).decode('utf-8') or '{}')
             if not isinstance(payload,dict):
@@ -88,7 +90,28 @@ def dispatch(handler):
                 'submissions':lambda:service.submissions(actor,q('assignment_id')),
                 'drafts':lambda:service.drafts(actor),
                 'history':lambda:service.history(actor,q('assignment_id'),q('student_id')),
+                'archived-problems':lambda:service.archived_problems(actor),
+                'library':lambda:service.library(actor,q('kind')),
+                'statistics':lambda:service.statistics(actor,q('class_id'),q('since') or None,q('until') or None),
+                'compare':lambda:service.compare(actor,q('assignment_id'),q('student_id') or None),
+                'policy':lambda:service.policy(actor,q('class_id') or None),
+                'privacy-requests':lambda:service.privacy_requests(actor),
+                'audit':lambda:service.audit(actor),
+                'ai-settings':lambda:service.ai_settings(actor),
+                'ai-proposals':lambda:service.ai_list(actor,q('assignment_id')),
+                'memberships':lambda:service.memberships(actor),
+                'archived-classes':lambda:service.archived_classes(actor),
             }
+            if action=='attachment':
+                data=service.attachment(actor,q('id'),q('assignment_id') or None)
+                handler.send_response(200)
+                handler.send_header('Content-Type',data['mime'])
+                handler.send_header('Content-Length',str(len(data['content'])))
+                disposition='inline' if data['mime'] in {'image/png','image/jpeg'} else 'attachment'
+                handler.send_header('Content-Disposition',disposition+"; filename*=UTF-8''"+quote(data['name']))
+                handler.send_header('X-Content-Type-Options','nosniff')
+                handler.send_header('Cache-Control','private, no-store')
+                handler.end_headers();handler.wfile.write(data['content']);return True
             if action=='export':
                 data=service.export_csv(actor,q('class_id')).encode('utf-8')
                 handler.send_response(200)
@@ -121,6 +144,19 @@ def dispatch(handler):
                 'bundle':lambda:service.bundle(actor,payload),
                 'assignment-state':lambda:service.assignment_state(actor,payload),
                 'account':lambda:service.account(actor,payload),
+                'library-save':lambda:service.library_save(actor,payload),
+                'library-archive':lambda:service.library_archive(actor,payload),
+                'problem-archive':lambda:service.archive_problem(actor,payload),
+                'attachment-add':lambda:service.attachment_add(actor,payload),
+                'retake':lambda:service.retake(actor,payload),
+                'common-feedback':lambda:service.common_feedback(actor,payload),
+                'policy-save':lambda:service.policy_save(actor,payload),
+                'privacy-request':lambda:service.privacy_request(actor,payload),
+                'privacy-review':lambda:service.privacy_review(actor,payload),
+                'class-archive':lambda:service.archive_class(actor,payload),
+                'ai-preview':lambda:{k:v for k,v in service.ai_preview(actor,payload).items() if k!='_envelope'},
+                'ai-propose':lambda:service.ai_propose(actor,payload),
+                'ai-review':lambda:service.ai_review(actor,payload),
             }
             if action not in writes:
                 raise EssayError('API를 찾을 수 없습니다.',404)
