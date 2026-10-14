@@ -199,6 +199,8 @@
     }
     .feed-item.clear { border-left-color: var(--accent); }
     .feed-time { color: var(--muted); font-size: 10px; }
+    @media(max-width:900px){header,.control-bar{flex-wrap:wrap;gap:10px;padding:12px}.header-title{flex-wrap:wrap;min-width:0}.course-selector{flex-wrap:wrap}main{flex-direction:column;overflow:auto;padding:12px}.groups-grid{grid-template-columns:repeat(2,minmax(0,1fr));flex:none;overflow:visible}.sidebar{width:100%;min-width:0;flex:none}body{overflow:auto;height:auto;min-height:100vh}}
+    @media(max-width:520px){.groups-grid{grid-template-columns:minmax(0,1fr)}.header-title{font-size:16px}input[type="text"]{max-width:100%}button{white-space:normal}.status-badge{max-width:100%;overflow-wrap:anywhere}}
   </style>
 </head>
 <body>
@@ -213,7 +215,7 @@
       </div>
     </div>
     <div style="display: flex; gap: 8px;">
-      <button class="btn-blue" onclick="window.open('/studio', '_blank')">🎨 맵 커스텀 스튜디오</button>
+      <button class="btn-blue" onclick="openMapStudio()">🎨 맵 커스텀 스튜디오</button>
       <button onclick="downloadCsv()">📥 결과 CSV 다운로드</button>
     </div>
   </header>
@@ -259,6 +261,11 @@
   </main>
 
   <script>
+    function openMapStudio(){
+      try{if(window.parent!==window&&typeof window.parent.openPicoStudio==='function'){window.parent.openPicoStudio();return;}}catch{}
+      const prefix=location.pathname.startsWith('/play/pico/')?'/play/pico':'';
+      location.assign(prefix+'/studio');
+    }
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 }
@@ -268,7 +275,7 @@ function escapeHtml(value) {
     function connectWs() {
       const loc = window.location;
       const targetPort = (loc.port && loc.port !== '8000') ? loc.port : '5000';
-      const wsUrl = `ws://${loc.hostname || '127.0.0.1'}:${targetPort}`;
+      const wsUrl = `${location.protocol==='https:'?'wss:':'ws:'}//${loc.hostname || '127.0.0.1'}:${targetPort}`;
       ws = new WebSocket(wsUrl);
 
       ws.onopen = () => {
@@ -412,7 +419,7 @@ function escapeHtml(value) {
     }
 
     function downloadCsv() {
-      const apiBase = (window.location.port === '5000') ? '' : `http://${window.location.hostname || 'localhost'}:5000`;
+      const apiBase = (window.location.port === '5000') ? '' : `${location.protocol}//${window.location.hostname || 'localhost'}:5000`;
       window.location.href = `${apiBase}/api/report/csv`;
     }
 

@@ -1,0 +1,79 @@
+name: Classroom and essay regression
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install existing Pico dependency
+        working-directory: 교사용_프로그램/pico
+        run: npm ci --ignore-scripts
+      - name: Python workflow and regression tests
+        run: python -B -m unittest discover -s tests -p "test_*.py" -v
+      - name: Game security and essay UI logic
+        run: node --test tests/test_game_security.js tests/test_essay_browser.js tests/test_game_hub.js tests/test_game_gateway.js
+      - name: Certificate-verified HTTPS WSS SSE integration (synthetic records only)
+        env:
+          RUN_CLASSROOM_TLS_INTEGRATION: '1'
+        run: python -B -m unittest discover -s tests -p "test_tls_integration.py" -v
+      - name: Install browser testing tools
+        run: npm install --no-save --package-lock=false playwright@1.64.0
+      - name: Install real Chromium
+        run: npx playwright install --with-deps chromium
+      - name: 35 browsers and responsive device emulation
+        run: node tests/run_browser_35.js
+      - name: Full-page game control with owned synthetic servers
+        env:
+          RUN_GAME_HUB_INTEGRATION: '1'
+        run: node tests/run_game_hub_browser.js
+      - name: Common game lifecycle gateway class isolation and transport measurements
+        env:
+          RUN_GAME_STACK_INTEGRATION: '1'
+        run: node tests/run_game_stack.js
+      - name: Upload browser screenshots and measured results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: essay-p0-browser-evidence
+          path: tests/device-results/
+          if-no-files-found: ignore
+  publish_v2:
+    name: Publish Think Grow 2.0 package
+    needs: regression
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency:
+      group: think-grow-release-v2.0
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build committed runtime only and verify package privacy
+        run: python scripts/build_release.py --output dist
+      - name: Keep deployment package as workflow evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: think-grow-2.0-deployment
+          path: dist/
+      - name: Publish version 2.0 without replacing existing releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/publish_release.py

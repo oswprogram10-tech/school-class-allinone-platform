@@ -126,6 +126,13 @@ test('classroom cross-port student traffic is allowed, unrelated sites are rejec
   assert.equal(security.classroomOrigin(req(3000, '/', { headers: { origin: 'http://localhost:9000' } })), false);
 });
 
+test('encrypted classroom origin and teacher cookies retain TLS boundaries', () => {
+  const request=req(3000,'/teacher.html',{peer:'127.0.0.1',headers:{origin:'https://localhost:3000'}});request.socket.encrypted=true;
+  let cookie;assert(security.teacherPage(request,{setHeader(name,value){if(name==='Set-Cookie')cookie=value;}}));assert.match(cookie,/; Secure/);
+  assert(security.sameOrigin(request));request.headers.origin='https://localhost:8000';assert(security.classroomOrigin(request));
+  request.headers.origin='http://localhost:8000';assert(!security.classroomOrigin(request));
+});
+
 test('static file validation blocks traversal, server source and package metadata', () => {
   const base = path.join(root, '교사용_프로그램/alley8');
   for (const target of ['../../README.md', '../pico/server.js', 'server.js', '.git/config', 'package.json']) {
@@ -214,6 +221,34 @@ test('donut permits student joins across ports but protects creation and control
   assert.equal(denied.status, 403);
   const started = await http(game, 3000, '/api/room/control', { method: 'POST', headers: { cookie }, body: { pin, action: 'start' } });
   assert.equal(JSON.parse(started.body).room.state, 'playing');
+});
+
+test('donut keeps student.html public URL with the canonical student source', async () => {
+  const game = loadGame('교사용_프로그램/donut/server.js');
+  const page = await http(game, 3000, '/student.html');
+  assert.equal(page.status, 200);
+  assert.equal(page.body, fs.readFileSync(path.join(root, '학생용_프로그램/donut/index.html'), 'utf8'));
+});
+
+test('legacy page aliases keep query and fragment without obsolete page copies', () => {
+  const aliases = {
+    '교사용_프로그램/교사용_프로그램.html': 'index.html',
+    '학생용_프로그램/학생용_프로그램.html': 'index.html',
+    '학생용_프로그램/pico/student.html': 'index.html',
+    '학생용_프로그램/donut/student.html': 'index.html',
+    '교사용_프로그램/pico/studio/index.html': '../studio.html',
+    '교사용_프로그램/donut/student.html': '../../학생용_프로그램/donut/index.html'
+  };
+  for (const [file, target] of Object.entries(aliases)) {
+    const source = fs.readFileSync(path.join(root, file), 'utf8');
+    let destination;
+    const location = {search:'?name=test&pin=123456',hash:'#record',replace(value){destination=value;}};
+    const script = source.match(/<script>([\s\S]*?)<\/script>/)[1];
+    vm.runInNewContext(script, {location});
+    assert.equal(destination,target+location.search+location.hash);
+    assert(fs.existsSync(path.resolve(path.dirname(path.join(root,file)),target)));
+    assert(source.length<700,file);
+  }
 });
 
 test('changed browser scripts compile and escaping treats markup as text', () => {

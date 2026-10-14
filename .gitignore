@@ -28,6 +28,9 @@ yarn-debug.log*
 yarn-error.log*
 *.sqlite3
 *.db
+*.sqlite3-*
+서버/data/
+backups/
 
 # 4. OS-Generated Files
 .DS_Store
@@ -56,4 +59,15 @@ export_presets.cfg
 tmp/
 temp/
 scratch/
+tests/device-results/
 *.tmp
+.env
+.env.*
+!*.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+.essay-secrets/
+dist/

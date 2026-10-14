@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>통합 게임 관제실 · 생각쑥쑥 2.0</title><link rel="stylesheet" href="game-hub.css"><script defer src="game-hub.js"></script></head>
+<body data-game-hub-page="true">
+<a class="skip-link" href="#gameHubMain">게임 관리 화면으로 바로 이동</a>
+<header class="page-header"><div><p class="eyebrow">교사 통합 운영</p><h1>🎮 통합 게임 관제실</h1><p>게임별 서버 제어·학생 접속 안내·실시간 관제를 한 페이지에서 관리합니다.</p></div><nav><a href="./">학급 대시보드로 돌아가기</a><a href="essay.html">생각쑥쑥 평가</a><button id="refreshAllGames" type="button" onclick="checkAllGamesStatus()">상태 새로고침</button></nav></header>
+<p class="page-notice" id="gameHubNotice" role="status" aria-live="polite"></p>
+<main id="gameHubMain">
+<section class="game-management" aria-label="공통 서버 관리">
+<h2>공통 서버 관리</h2>
+<label for="gameHubClass">게임 시작 시 연결할 학급</label> <select id="gameHubClass"><option value="">기존 공유 교실 (호환 모드)</option></select>
+<button id="gameHubRelease" type="button" onclick="releaseGameHubClass()" disabled>종료된 게임의 학급 연결 해제</button>
+<p id="gameHubClassHint">학급 제한 모드는 담당 교사와 해당 학급에 로그인한 학생만 접속합니다. 게임별 한 학급만 운영하며 실행 중 학급을 바꿀 수 없습니다.</p>
+<p>게임 서버 종료·재시작 시 기존 게임의 메모리 진행 상태는 초기화됩니다. 페이지 이동·탭 변경은 서버를 종료하지 않습니다.</p>
+<p id="gameHubRuntimeStatus" role="status">상태 확인 중…</p><details><summary>최근 서버 운영 기록</summary><pre id="gameHubRuntimeLog"></pre></details>
+</section>
+<!-- Hub Tabs Bar -->
+    <div class="hub-tabs-bar" role="tablist" aria-label="게임 종류">
+      <button class="hub-tab-btn active" id="hubTabBtn_minigame" onclick="switchGameHubTab('minigame')">
+        <span>⚡ 기초 연산/어휘</span>
+        <span class="game-status-dot" id="tabDot_minigame" style="background:#10b981;"></span>
+      </button>
+      <button class="hub-tab-btn" id="hubTabBtn_alley8" onclick="switchGameHubTab('alley8')">
+        <span>🏮 8번 골목 (3D)</span>
+        <span class="game-status-dot" id="tabDot_alley8" style="background:#ef4444;"></span>
+      </button>
+      <button class="hub-tab-btn" id="hubTabBtn_donut" onclick="switchGameHubTab('donut')">
+        <span>🍩 도넛 카운티</span>
+        <span class="game-status-dot" id="tabDot_donut" style="background:#ef4444;"></span>
+      </button>
+      <button class="hub-tab-btn" id="hubTabBtn_pico" onclick="switchGameHubTab('pico')">
+        <span>🐾 피코 파크</span>
+        <span class="game-status-dot" id="tabDot_pico" style="background:#ef4444;"></span>
+      </button>
+    </div>
+
+    <!-- Tab Pane 1: Mini Games (기초 연산/어휘 스피드 챌린지) -->
+    <div role="tabpanel" class="hub-tab-pane active" id="hubPane_minigame">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; font-size:13px;">
+        <span id="gameServerStatusLabel" style="color:var(--color-slate-gray); font-weight:500;">게임 서버 연결 확인 중...</span>
+        <span style="font-size:12px; color:var(--color-slate-gray);">포트: <strong>8000</strong></span>
+      </div>
+
+      <!-- Toolbar: Game Selection & Control -->
+      <div class="game-hub-toolbar">
+        <select id="gameSelector" class="game-select-box" onchange="triggerGameControl('change_game')">
+          <option value="fraction_blitz">⚡ 분수 연산 스피드 챌린지 (수학)</option>
+          <option value="word_match">🧩 교과 핵심 어휘 매칭 (다교과)</option>
+        </select>
+
+        <button class="btn-game-action btn-game-start" onclick="triggerGameControl('start')" title="학생 화면에 게임 실행 창 띄우기">
+          ▶ 전체 시작
+        </button>
+        <button class="btn-game-action btn-game-stop" onclick="triggerGameControl('stop')" title="게임 종료 및 결과 마감">
+          ⏹️ 게임 종료
+        </button>
+        <button class="btn-game-action btn-game-reset" onclick="triggerGameControl('reset')" title="순위표 초기화">
+          🔄 초기화
+        </button>
+      </div>
+
+      <!-- Live Podium (Top 3) -->
+      <div class="podium-container">
+        <div class="podium-slot">
+          <div class="podium-medal">🥈</div>
+          <div class="podium-name" id="podium2Name">2위 대기 중</div>
+          <div class="podium-score" id="podium2Score">0점</div>
+        </div>
+        <div class="podium-slot first">
+          <div class="podium-medal">🥇</div>
+          <div class="podium-name" id="podium1Name">1위 대기 중</div>
+          <div class="podium-score" id="podium1Score">0점</div>
+        </div>
+        <div class="podium-slot">
+          <div class="podium-medal">🥉</div>
+          <div class="podium-name" id="podium3Name">3위 대기 중</div>
+          <div class="podium-score" id="podium3Score">0점</div>
+        </div>
+      </div>
+
+      <!-- Full Leaderboard Table -->
+      <div class="leaderboard-table-wrap" style="flex:1; overflow-y:auto; min-height:160px;">
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th style="width: 15%;">순위</th>
+              <th style="width: 40%;">학생 이름</th>
+              <th style="width: 25%;">실시간 점수</th>
+              <th style="width: 20%;">기록 시각</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardTbody">
+            <tr>
+              <td colspan="4" style="text-align:center;padding:20px;color:#94a3b8;">학급 전체 시작을 누르면 학생들의 점수가 실시간 집계됩니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--color-slate-gray);">
+        <span>💡 게임 모듈 추가: <code>게임_서버/games/새폴더/index.html</code>에 배치 시 자동 감지</span>
+      </div>
+    </div>
+
+    <!-- Tab Pane 2: Alley 8 (8번 골목 3D 무한 루프) -->
+    <div role="tabpanel" class="hub-tab-pane" id="hubPane_alley8">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+        <div>
+          <strong style="font-size:14px; color:var(--color-ink-black);">8번 골목 (The 8th Alley) 3D 실시간 관제</strong>
+          <div class="modal-sub" id="alley8ServerStatusText" style="font-size:12px;">서버 상태 확인 중...</div>
+        </div>
+        <button id="btnAlley8ToggleServer" class="btn-game-action" onclick="toggleAlley8Server()" style="background:#e11d48; color:#fff; font-weight:600;">
+          🚀 8번 골목 서버 시작
+        </button>
+      </div>
+
+      <!-- Quick Info Toolbar -->
+      <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 14px; background:var(--color-mist-gray); border-radius:10px; margin-bottom:10px; font-size:13px;">
+        <div style="display:flex; align-items:center; gap:16px;">
+          <div><strong>룸 코드:</strong> <span id="alley8RoomCodeBadge" style="font-family:var(--font-sohne); font-size:15px; font-weight:700; color:#e11d48; letter-spacing:1px;">----</span></div>
+          <div style="color:var(--color-slate-gray);">학생 접속: <span id="alley8StudentUrlText">http://localhost:8080/student/</span></div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-game-action" onclick="copyAlley8Url()" style="background:#fff; border:1px solid var(--border-hairline); color:#17191c;">🔗 주소 복사</button>
+          <button class="btn-game-action" onclick="refreshAlley8Frame()" style="background:#fff; border:1px solid var(--border-hairline); color:#17191c;">🔄 화면 새로고침</button>
+        </div>
+      </div>
+
+      <!-- Embedded Alley 8 Teacher Host Dashboard Iframe -->
+      <div style="flex:1; width:100%; border: 1px solid var(--border-hairline); border-radius:12px; overflow:hidden; background:#18181b; position:relative; min-height:300px;">
+        <iframe title="8번 골목 교사 관제" id="alley8TeacherFrame" src="about:blank" style="width:100%; height:100%; border:none;"></iframe>
+        <div id="alley8OfflineOverlay" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(24,24,27,0.95); flex-direction:column; align-items:center; justify-content:center; color:#fff; text-align:center; padding:20px;">
+          <div style="font-size:46px; margin-bottom:10px;">🔒</div>
+          <h3 style="font-size:17px; margin-bottom:6px; font-weight:600;">8번 골목 게임 서버가 꺼져 있습니다</h3>
+          <p style="color:#a1a1aa; font-size:13.5px; max-width:460px; line-height:1.5; margin-bottom:16px;">
+            학생은 선생님이 서버를 열기 전까지는 혼자서 게임에 입장할 수 없습니다.<br>
+            위의 <strong>[🚀 8번 골목 서버 시작]</strong> 버튼을 누르면 학급 서버가 즉시 열립니다.
+          </p>
+          <button onclick="toggleAlley8Server()" style="background:#e11d48; color:#fff; border:none; padding:9px 20px; border-radius:9999px; font-weight:600; cursor:pointer;">
+            지금 8번 골목 서버 시작하기
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab Pane 3: Donut County (스마트 도넛 카운티 2.5D 물리 퀴즈 배틀) -->
+    <div role="tabpanel" class="hub-tab-pane" id="hubPane_donut">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+        <div>
+          <strong style="font-size:14px; color:var(--color-ink-black);">스마트 도넛 카운티 · 교사용 실시간 관제 센터</strong>
+          <div class="modal-sub" id="donutServerStatusText" style="font-size:12px;">서버 상태 확인 중...</div>
+        </div>
+        <button id="btnDonutToggleServer" class="btn-game-action" onclick="toggleDonutServer()" style="background:#6366f1; color:#fff; font-weight:600;">
+          🍩 도넛 카운티 서버 시작
+        </button>
+      </div>
+
+      <!-- Quick Info Toolbar -->
+      <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 14px; background:var(--color-mist-gray); border-radius:10px; margin-bottom:10px; font-size:13px;">
+        <div style="display:flex; align-items:center; gap:16px;">
+          <div><strong>게임 유형:</strong> <span style="font-weight:600; color:#4f46e5;">2.5D 물리 흡수 퀴즈 배틀 (SSE 실시간 연동)</span></div>
+          <div style="color:var(--color-slate-gray);">학생 접속: <span id="donutStudentUrlText">http://localhost:3000/student.html</span></div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-game-action" onclick="copyDonutUrl()" style="background:#fff; border:1px solid var(--border-hairline); color:#17191c;">🔗 주소 복사</button>
+          <button class="btn-game-action" onclick="refreshDonutFrame()" style="background:#fff; border:1px solid var(--border-hairline); color:#17191c;">🔄 화면 새로고침</button>
+        </div>
+      </div>
+
+      <!-- Embedded Donut County Teacher Dashboard Iframe -->
+      <div style="flex:1; width:100%; border: 1px solid var(--border-hairline); border-radius:12px; overflow:hidden; background:#f8f9fa; position:relative; min-height:300px;">
+        <iframe title="도넛 카운티 교사 관제" id="donutTeacherFrame" src="about:blank" style="width:100%; height:100%; border:none;"></iframe>
+        <div id="donutOfflineOverlay" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(24,24,27,0.92); flex-direction:column; align-items:center; justify-content:center; color:#fff; text-align:center; padding:20px;">
+          <div style="font-size:46px; margin-bottom:10px;">🔒</div>
+          <h3 style="font-size:17px; margin-bottom:6px; font-weight:600;">스마트 도넛 카운티 서버가 꺼져 있습니다</h3>
+          <p style="color:#a1a1aa; font-size:13.5px; max-width:460px; line-height:1.5; margin-bottom:16px;">
+            학생은 선생님이 서버를 열기 전까지는 혼자서 게임에 입장할 수 없습니다.<br>
+            위의 <strong>[🍩 도넛 카운티 서버 시작]</strong> 버튼을 누르면 학급 서버가 즉시 열립니다.
+          </p>
+          <button onclick="toggleDonutServer()" style="background:#6366f1; color:#fff; border:none; padding:9px 20px; border-radius:9999px; font-weight:600; cursor:pointer;">
+            지금 도넛 카운티 서버 시작하기
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab Pane 4: Pico Park (피코 파크 / Edu-Park 협동 퍼즐) -->
+    <div role="tabpanel" class="hub-tab-pane" id="hubPane_pico">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+        <div>
+          <strong style="font-size:14px; color:var(--color-ink-black);">피코 파크 (Edu-Park) · 교사 실시간 관제 및 룸 통제실</strong>
+          <div class="modal-sub" id="picoServerStatusText" style="font-size:12px;">서버 상태 확인 중...</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button class="btn-game-action" onclick="openPicoStudio()" style="background:#1e293b; color:#2a9d8f; border:1px solid #2a9d8f; font-weight:600;">
+            🎨 맵 스튜디오 열기
+          </button>
+          <button id="btnPicoStudioBack" class="btn-game-action" onclick="showPicoDashboard()" hidden>관제 화면으로 돌아가기</button>
+          <button id="btnPicoToggleServer" class="btn-game-action" onclick="togglePicoServer()" style="background:#2a9d8f; color:#fff; font-weight:600;">
+            🐾 피코 파크 서버 시작
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Info Toolbar -->
+      <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 14px; background:var(--color-mist-gray); border-radius:10px; margin-bottom:10px; font-size:13px;">
+        <div style="display:flex; align-items:center; gap:16px;">
+          <div><strong>세션 구성:</strong> <span style="font-weight:600; color:#2a9d8f;">1~6모둠 실시간 협동 퍼즐 (사다리 스택 & 무게 밀기)</span></div>
+          <div style="color:var(--color-slate-gray);">학생 접속: <span id="picoStudentUrlText">http://localhost:5000/student.html</span></div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-game-action" onclick="copyPicoUrl()" style="background:#fff; border:1px solid var(--border-hairline); color:#17191c;">🔗 주소 복사</button>
+          <button class="btn-game-action" onclick="refreshPicoFrame()" style="background:#fff; border:1px solid var(--border-hairline); color:#17191c;">🔄 화면 새로고침</button>
+        </div>
+      </div>
+
+      <!-- Embedded Pico Park Teacher Dashboard Iframe -->
+      <div style="flex:1; width:100%; border: 1px solid var(--border-hairline); border-radius:12px; overflow:hidden; background:#0d1117; position:relative; min-height:300px;">
+        <iframe title="피코 파크 교사 관제" id="picoTeacherFrame" src="about:blank" style="width:100%; height:100%; border:none;"></iframe>
+        <div id="picoOfflineOverlay" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(13,17,23,0.95); flex-direction:column; align-items:center; justify-content:center; color:#fff; text-align:center; padding:20px;">
+          <div style="font-size:46px; margin-bottom:10px;">🔒</div>
+          <h3 style="font-size:17px; margin-bottom:6px; font-weight:600;">피코 파크 (에듀 파크) 게임 서버가 꺼져 있습니다</h3>
+          <p style="color:#8b949e; font-size:13.5px; max-width:460px; line-height:1.5; margin-bottom:16px;">
+            학생은 선생님이 서버를 열기 전까지는 혼자서 게임에 입장할 수 없습니다.<br>
+            위의 <strong>[🐾 피코 파크 서버 시작]</strong> 버튼을 누르면 학급 서버가 즉시 열립니다.
+          </p>
+          <button onclick="togglePicoServer()" style="background:#2a9d8f; color:#fff; border:none; padding:9px 20px; border-radius:9999px; font-weight:600; cursor:pointer;">
+            지금 피코 파크 서버 시작하기
+          </button>
+        </div>
+      </div>
+    </div>
+</main>
+<footer>화면 이동만으로 게임을 시작·종료하지 않습니다. 게임 서버와 학생 접속 주소는 기존 구조를 유지합니다.</footer>
+</body></html>

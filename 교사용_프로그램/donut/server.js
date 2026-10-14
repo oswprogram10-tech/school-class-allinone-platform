@@ -4,7 +4,7 @@
  * 교사와 학생 간의 실시간 룸 생성, QR 접속, 원격 통제 및 상태 동기화를 처리합니다.
  */
 
-const http = require('http');
+const http = process.env.CLASSROOM_TLS_CERT ? require('https') : require('http');
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
@@ -61,7 +61,10 @@ function broadcastToRoom(pin, event, data) {
 }
 
 // HTTP 서버 생성
-const server = http.createServer((req, res) => {
+const createServer=handler=>process.env.CLASSROOM_TLS_CERT?http.createServer(security.tlsOptions(),handler):http.createServer(handler);
+const server = createServer((req, res) => {
+  if (!security.gameAccess(req,res)) return;
+  if(req.method==='GET'&&req.url==='/api/health'){res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify(security.healthIdentity()));return;}
   security.publicCors(req, res);
   // CORS 헤더 설정
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
@@ -80,7 +83,7 @@ const server = http.createServer((req, res) => {
   if (['/api/room/create', '/api/room/control'].includes(pathname) && !security.requireTeacher(req, res)) return;
   if (pathname === '/api/status') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ running: true, port: PORT }));
+    res.end(JSON.stringify({ ...security.healthIdentity(), running: true, port: PORT }));
     return;
   }
 
@@ -100,8 +103,12 @@ const server = http.createServer((req, res) => {
     clients[clientId] = { res, role, pin, id: clientId };
     res.write(`event: connected\ndata: ${JSON.stringify({ clientId, localIp: LOCAL_IP })}\n\n`);
 
+    const heartbeat=setInterval(()=>{if(!res.writableEnded)res.write(': heartbeat\n\n');},2000);
+    heartbeat.unref();
+    res.on('close',()=>clearInterval(heartbeat));
     // 연결 종료 시 정리
     req.on('close', () => {
+      clearInterval(heartbeat);
       delete clients[clientId];
       if (role === 'student' && pin && rooms[pin]) {
         delete rooms[pin].students[clientId];
@@ -252,8 +259,11 @@ const server = http.createServer((req, res) => {
   }
 
   // ─── 6. 정적 웹 파일 서빙 (teacher.html, student.html 등) ───
-  let safePath = pathname === '/' ? '/teacher.html' : pathname;
-  let filePath = security.safeStaticFile(__dirname, safePath.replace(/^\/+/, ''));
+  // Keep the public /student.html URL, but use the one maintained student page.
+  const studentPage = pathname === '/student.html';
+  const staticRoot = studentPage ? path.join(__dirname, '..', '..', '학생용_프로그램', 'donut') : __dirname;
+  let safePath = studentPage ? '/index.html' : (pathname === '/' ? '/teacher.html' : pathname);
+  let filePath = security.safeStaticFile(staticRoot, safePath.replace(/^\/+/, ''));
 
   // 디렉토리 탐색 방지
   if (!filePath) {

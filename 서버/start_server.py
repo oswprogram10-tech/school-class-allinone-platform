@@ -16,6 +16,14 @@ import hmac
 import hashlib
 import ipaddress
 import mimetypes
+# launch.py uses runpy; load the adapter as a package in all entry points.
+_essay_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _essay_root not in sys.path:
+    sys.path.insert(0, _essay_root)
+from 서버 import essay_api
+from 서버 import classroom_tls, game_api, game_gateway, game_access
+from 서버.app_version import RELEASE, VERSION
+from 서버.game_runtime import GameRuntime, GameScopeStore, RuntimeErrorResponse
 from http.cookies import SimpleCookie, CookieError
 
 try:
@@ -35,9 +43,6 @@ AUTH_SECRET = secrets.token_hex(32)
 # 자식 게임 서버와 서명 키를 공유한다. 브라우저에는 키를 보내지 않는다.
 os.environ['CLASSROOM_AUTH_SECRET'] = AUTH_SECRET
 CLASS_CODE = "591382"  # 6자리 학급 참여 기본 코드
-alley8_proc = None     # 8번 골목 백그라운드 프로세스 (Node.js Port 8080)
-donut_proc = None      # 스마트 도넛 카운티 백그라운드 프로세스 (Node.js Port 3000)
-pico_proc = None       # 피코 파크 (에듀 파크) 백그라운드 프로세스 (Node.js Port 5000)
 
 # 3. 로컬 네트워크 IP 감지
 def get_local_ip():
@@ -51,7 +56,7 @@ def get_local_ip():
         s.close()
     return ip
 
-LOCAL_IP = get_local_ip()
+LOCAL_IP = os.environ.get('CLASSROOM_PUBLIC_HOST') or get_local_ip()
 
 # 4. 실시간 학급 메시지 큐 (메모리 버스)
 message_history = []
@@ -67,6 +72,14 @@ def append_message(payload):
         message_history.append(payload)
         del message_history[:-300]
         return message_sequence
+
+def child_environment():
+    # Game servers need TLS/signing settings, but never the external AI API key.
+    return {k:v for k,v in os.environ.items() if k not in {'OPENAI_API_KEY','OPENAI_MODEL','ESSAY_AI_ENABLED'}}
+
+GAME_RUNTIME = GameRuntime(PROJECT_ROOT, AUTH_SECRET, child_environment, classroom_tls.protocol, classroom_tls.client_context,
+    scope_store=GameScopeStore(os.environ.get('ESSAY_DB_PATH', os.path.join(SERVER_DIR, 'data', 'essay_assessment.sqlite3'))))
+GAME_RUNTIME.public_origin = lambda: f'{classroom_tls.protocol()}://{LOCAL_IP}:{PORT}'
 
 def session_token(role, expires=None):
     expires = expires or int(time.time()) + 8 * 60 * 60
@@ -119,7 +132,7 @@ def scan_available_games():
         games_list.append({
             "id": "alley8",
             "title": "🏮 8번 골목 (우리 동네 안심 귀갓길 3D 루프)",
-            "path": "/학생용_프로그램/alley8/index.html",
+            "path": f"{classroom_tls.protocol()}://{LOCAL_IP}:{PORT}/play/alley8/student/",
             "is_alley8": True
         })
 
@@ -129,7 +142,7 @@ def scan_available_games():
         games_list.append({
             "id": "donut",
             "title": "🍩 스마트 도넛 카운티 (2.5D 물리 흡수 퀴즈 배틀)",
-            "path": f"http://{LOCAL_IP}:3000/student.html",
+            "path": f"{classroom_tls.protocol()}://{LOCAL_IP}:{PORT}/play/donut/student.html",
             "is_donut": True
         })
 
@@ -139,7 +152,7 @@ def scan_available_games():
         games_list.append({
             "id": "pico",
             "title": "🐾 에듀 파크 (2D 교과 연계 협동 퍼즐 액션)",
-            "path": f"http://{LOCAL_IP}:5000/student.html",
+            "path": f"{classroom_tls.protocol()}://{LOCAL_IP}:{PORT}/play/pico/student.html",
             "is_pico": True
         })
     return games_list
@@ -147,7 +160,8 @@ def scan_available_games():
 class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
     def same_origin(self):
         origin = self.headers.get('Origin')
-        return not origin or origin == f'http://{self.headers.get("Host", "")}'
+        scheme='https' if classroom_tls.secure_request(self) else 'http'
+        return not origin or origin == f'{scheme}://{self.headers.get("Host", "")}'
 
     def local_teacher(self):
         try:
@@ -168,7 +182,8 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
             return False
 
     def set_session(self, role):
-        self.send_header('Set-Cookie', f'classroom_{role}={session_token(role)}; Path=/; HttpOnly; SameSite=Strict; Max-Age=28800')
+        secure='; Secure' if classroom_tls.secure_request(self) else ''
+        self.send_header('Set-Cookie', f'classroom_{role}={session_token(role)}; Path=/; HttpOnly; SameSite=Strict; Max-Age=28800{secure}')
 
     def json_response(self, status, data):
         self.send_response(status)
@@ -214,10 +229,20 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self):
+        if urllib.parse.urlparse(self.path).path == '/api/version':
+            self.json_response(200, RELEASE)
+            return
+        if essay_api.dispatch(self):
+            return
+        if game_api.dispatch(self, GAME_RUNTIME, append_message, LOCAL_IP, PORT):
+            return
+        if game_gateway.relay(self, GAME_RUNTIME, lambda key: game_access.authorize(self, GAME_RUNTIME, key)):
+            return
         parsed = urllib.parse.urlparse(self.path)
         if parsed.path == '/api/session':
             self.json_response(200, {'valid': self.has_session('student'), 'teacher': self.has_session('teacher')})
             return
+
         
         # 0) 루트 URL ('/' 또는 빈 경로) 접속 시 교사용 프로그램으로 자동 이동
         if parsed.path in ('/', ''):
@@ -233,13 +258,14 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
             self.end_headers()
             
             data = {
+                "version": VERSION,
                 "status": "online",
                 "ip": LOCAL_IP,
                 "port": PORT,
                 "class_code": CLASS_CODE if self.has_session('teacher') else None,
-                "teacher_url": f"http://localhost:{PORT}/교사용_프로그램/",
-                "student_url": f"http://{LOCAL_IP}:{PORT}/학생용_프로그램/" + (f"?code={CLASS_CODE}" if self.has_session('teacher') else ''),
-                "student_direct_url": f"http://{LOCAL_IP}:{PORT}/학생용_프로그램/",
+                "teacher_url": f"{classroom_tls.protocol()}://localhost:{PORT}/교사용_프로그램/",
+                "student_url": f"{classroom_tls.protocol()}://{LOCAL_IP}:{PORT}/학생용_프로그램/" + (f"?code={CLASS_CODE}" if self.has_session('teacher') else ''),
+                "student_direct_url": f"{classroom_tls.protocol()}://{LOCAL_IP}:{PORT}/학생용_프로그램/",
                 "connected_count": len(connected_students)
             }
             self.wfile.write(json.dumps(data, ensure_ascii=False).encode('utf-8'))
@@ -294,91 +320,13 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
             self.wfile.write(json.dumps(res, ensure_ascii=False).encode('utf-8'))
             return
 
-        # 3-1) 8번 골목 서버 상태 조회 API (/api/alley8/status)
-        if parsed.path == '/api/alley8/status':
-            is_running = False
-            room_code = None
-            try:
-                s = socket.socket()
-                s.settimeout(0.4)
-                s.connect(('127.0.0.1', 8080))
-                s.close()
-                is_running = True
-                try:
-                    req = urllib.request.urlopen('http://127.0.0.1:8080/api/status', timeout=0.6)
-                    st = json.loads(req.read().decode('utf-8'))
-                    room_code = st.get('roomCode')
-                except Exception:
-                    pass
-            except Exception:
-                is_running = False
-
-            self.send_response(200)
-            self.send_header('Content-Type', 'application/json; charset=utf-8')
-            self.end_headers()
-            self.wfile.write(json.dumps({
-                "running": is_running,
-                "port": 8080,
-                "ip": LOCAL_IP,
-                "roomCode": room_code,
-                "teacherUrl": "http://localhost:8080/teacher/",
-                "studentUrl": f"http://{LOCAL_IP}:8080/student/"
-            }, ensure_ascii=False).encode('utf-8'))
-            return
-
-        # 3-2) 스마트 도넛 카운티 서버 상태 조회 API (/api/donut/status)
-        if parsed.path == '/api/donut/status':
-            is_running = False
-            try:
-                s = socket.socket()
-                s.settimeout(0.4)
-                s.connect(('127.0.0.1', 3000))
-                s.close()
-                is_running = True
-            except Exception:
-                is_running = False
-
-            self.send_response(200)
-            self.send_header('Content-Type', 'application/json; charset=utf-8')
-            self.end_headers()
-            self.wfile.write(json.dumps({
-                "running": is_running,
-                "port": 3000,
-                "ip": LOCAL_IP,
-                "teacherUrl": "http://localhost:3000/teacher.html",
-                "studentUrl": f"http://{LOCAL_IP}:3000/student.html"
-            }, ensure_ascii=False).encode('utf-8'))
-            return
-
-        # 3-3) 피코 파크 (에듀 파크) 서버 상태 조회 API (/api/pico/status)
-        if parsed.path == '/api/pico/status':
-            is_running = False
-            try:
-                s = socket.socket()
-                s.settimeout(0.4)
-                s.connect(('127.0.0.1', 5000))
-                s.close()
-                is_running = True
-            except Exception:
-                is_running = False
-
-            self.send_response(200)
-            self.send_header('Content-Type', 'application/json; charset=utf-8')
-            self.end_headers()
-            self.wfile.write(json.dumps({
-                "running": is_running,
-                "port": 5000,
-                "ip": LOCAL_IP,
-                "teacherUrl": "http://localhost:5000/dashboard",
-                "studioUrl": "http://localhost:5000/studio",
-                "studentUrl": f"http://{LOCAL_IP}:5000/student.html"
-            }, ensure_ascii=False).encode('utf-8'))
-            return
-
         # 4) 공개 폴더만 서빙. 정규화 전 경로를 검사하여 .. 탈출을 차단한다.
         clean_path = urllib.parse.unquote(parsed.path)
         if clean_path in ('/game_sdk.js', '/게임_서버/game_sdk.js', '/서버/game_sdk.js'):
             self.serve_public_file(os.path.join(PROJECT_ROOT, '게임_서버', 'game_sdk.js'))
+            return
+        if clean_path == '/game-gateway.js':
+            self.serve_public_file(os.path.join(PROJECT_ROOT, '게임_서버', 'game_gateway.js'))
             return
         mounts = {'/games/': os.path.join(PROJECT_ROOT, '게임_서버', 'games'),
                   '/게임_서버/games/': os.path.join(PROJECT_ROOT, '게임_서버', 'games'),
@@ -387,7 +335,9 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
         for prefix, base in mounts.items():
             if clean_path.startswith(prefix):
                 teacher = prefix == '/교사용_프로그램/'
-                if teacher and not (self.local_teacher() or self.has_session('teacher')):
+                if teacher and not (self.local_teacher() or self.has_session('teacher') or
+                                    (clean_path.rsplit('/', 1)[-1] in {'game-hub.html', 'game-hub.js', 'game-hub.css'}
+                                     and game_access.is_teacher(self))):
                     self.send_error(403, 'Open the teacher dashboard on localhost on the teacher PC.')
                     return
                 relative = clean_path[len(prefix):]
@@ -402,7 +352,12 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
         self.send_error(404)
 
     def do_POST(self):
-        global alley8_proc, donut_proc, pico_proc
+        if essay_api.dispatch(self):
+            return
+        if game_api.dispatch(self, GAME_RUNTIME, append_message, LOCAL_IP, PORT):
+            return
+        if game_gateway.relay(self, GAME_RUNTIME, lambda key: game_access.authorize(self, GAME_RUNTIME, key)):
+            return
         parsed = urllib.parse.urlparse(self.path)
         if not self.same_origin():
             self.json_response(403, {'error': '다른 사이트에서의 요청은 허용하지 않습니다.'})
@@ -468,6 +423,7 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(json.dumps({"status": "received", "id": msg_id}, ensure_ascii=False).encode('utf-8'))
             return
+
 
         # 3) 게임 룸 제어 (/api/game/control)
         if parsed.path == '/api/game/control':
@@ -545,301 +501,40 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
             self.wfile.write(json.dumps({"status": "recorded", "score": score}, ensure_ascii=False).encode('utf-8'))
             return
 
-        # 5) 8번 골목 서버 시작 API (/api/alley8/start)
-        if parsed.path == '/api/alley8/start':
-            already_running = False
-            try:
-                s = socket.socket()
-                s.settimeout(0.4)
-                s.connect(('127.0.0.1', 8080))
-                s.close()
-                already_running = True
-            except Exception:
-                already_running = False
-
-            if not already_running:
-                server_js = os.path.join(PROJECT_ROOT, '교사용_프로그램', 'alley8', 'server.js')
-                cwd = os.path.join(PROJECT_ROOT, '교사용_프로그램', 'alley8')
-                try:
-                    alley8_proc = subprocess.Popen(['node', server_js], cwd=cwd)
-                    time.sleep(0.8)
-                except Exception as e:
-                    self.send_response(500)
-                    self.send_header('Content-Type', 'application/json; charset=utf-8')
-                    self.end_headers()
-                    self.wfile.write(json.dumps({"success": False, "error": str(e)}, ensure_ascii=False).encode('utf-8'))
-                    return
-
-            # 학생들에게 8번 골목 시작 알림 브로드캐스트
-            with message_lock:
-                event_payload = {
-                    "type": "CLASSROOM_GAME_UPDATE",
-                    "action": "alley8_started",
-                    "server_ts": time.time()
-                }
-                append_message(event_payload)
-
-            self.send_response(200)
-            self.send_header('Content-Type', 'application/json; charset=utf-8')
-            self.end_headers()
-            self.wfile.write(json.dumps({"success": True, "running": True, "port": 8080}, ensure_ascii=False).encode('utf-8'))
-            return
-
-        # 6) 8번 골목 서버 종료 API (/api/alley8/stop)
-        if parsed.path == '/api/alley8/stop':
-            if alley8_proc:
-                try:
-                    alley8_proc.terminate()
-                    alley8_proc.wait(timeout=3)
-                except Exception:
-                    pass
-                alley8_proc = None
-
-            with message_lock:
-                event_payload = {
-                    "type": "CLASSROOM_GAME_UPDATE",
-                    "action": "alley8_stopped",
-                    "server_ts": time.time()
-                }
-                append_message(event_payload)
-
-            self.send_response(200)
-            self.send_header('Content-Type', 'application/json; charset=utf-8')
-            self.end_headers()
-            self.wfile.write(json.dumps({"success": True, "running": False}, ensure_ascii=False).encode('utf-8'))
-            return
-
-        # 7) 스마트 도넛 카운티 서버 시작 API (/api/donut/start)
-        if parsed.path == '/api/donut/start':
-            already_running = False
-            try:
-                s = socket.socket()
-                s.settimeout(0.4)
-                s.connect(('127.0.0.1', 3000))
-                s.close()
-                already_running = True
-            except Exception:
-                already_running = False
-
-            if not already_running:
-                server_js = os.path.join(PROJECT_ROOT, '교사용_프로그램', 'donut', 'server.js')
-                cwd = os.path.join(PROJECT_ROOT, '교사용_프로그램', 'donut')
-                try:
-                    donut_proc = subprocess.Popen(['node', server_js], cwd=cwd)
-                    time.sleep(0.8)
-                except Exception as e:
-                    self.send_response(500)
-                    self.send_header('Content-Type', 'application/json; charset=utf-8')
-                    self.end_headers()
-                    self.wfile.write(json.dumps({"success": False, "error": str(e)}, ensure_ascii=False).encode('utf-8'))
-                    return
-
-            with message_lock:
-                event_payload = {
-                    "type": "CLASSROOM_GAME_UPDATE",
-                    "action": "donut_started",
-                    "server_ts": time.time()
-                }
-                append_message(event_payload)
-
-            self.send_response(200)
-            self.send_header('Content-Type', 'application/json; charset=utf-8')
-            self.end_headers()
-            self.wfile.write(json.dumps({"success": True, "running": True, "port": 3000}, ensure_ascii=False).encode('utf-8'))
-            return
-
-        # 8) 스마트 도넛 카운티 서버 종료 API (/api/donut/stop)
-        if parsed.path == '/api/donut/stop':
-            if donut_proc:
-                try:
-                    donut_proc.terminate()
-                    donut_proc.wait(timeout=3)
-                except Exception:
-                    pass
-                donut_proc = None
-
-            with message_lock:
-                event_payload = {
-                    "type": "CLASSROOM_GAME_UPDATE",
-                    "action": "donut_stopped",
-                    "server_ts": time.time()
-                }
-                append_message(event_payload)
-
-            self.send_response(200)
-            self.send_header('Content-Type', 'application/json; charset=utf-8')
-            self.end_headers()
-            self.wfile.write(json.dumps({"success": True, "running": False}, ensure_ascii=False).encode('utf-8'))
-            return
-
-        # 9) 피코 파크 (에듀 파크) 서버 시작 API (/api/pico/start)
-        if parsed.path == '/api/pico/start':
-            already_running = False
-            try:
-                s = socket.socket()
-                s.settimeout(0.4)
-                s.connect(('127.0.0.1', 5000))
-                s.close()
-                already_running = True
-            except Exception:
-                already_running = False
-
-            if not already_running:
-                server_js = os.path.join(PROJECT_ROOT, '교사용_프로그램', 'pico', 'server.js')
-                cwd = os.path.join(PROJECT_ROOT, '교사용_프로그램', 'pico')
-                try:
-                    pico_proc = subprocess.Popen(['node', server_js], cwd=cwd)
-                    time.sleep(0.8)
-                except Exception as e:
-                    self.send_response(500)
-                    self.send_header('Content-Type', 'application/json; charset=utf-8')
-                    self.end_headers()
-                    self.wfile.write(json.dumps({"success": False, "error": str(e)}).encode('utf-8'))
-                    return
-
-            with message_lock:
-                event_payload = {
-                    "type": "CLASSROOM_GAME_UPDATE",
-                    "action": "pico_started",
-                    "server_ts": time.time()
-                }
-                append_message(event_payload)
-
-            self.send_response(200)
-            self.send_header('Content-Type', 'application/json; charset=utf-8')
-            self.end_headers()
-            self.wfile.write(json.dumps({"success": True, "port": 5000}).encode('utf-8'))
-            return
-
-        # 10) 피코 파크 (에듀 파크) 서버 종료 API (/api/pico/stop)
-        if parsed.path == '/api/pico/stop':
-            if pico_proc:
-                try:
-                    pico_proc.terminate()
-                    pico_proc.wait(timeout=3)
-                except Exception:
-                    pass
-                pico_proc = None
-
-            with message_lock:
-                event_payload = {
-                    "type": "CLASSROOM_GAME_UPDATE",
-                    "action": "pico_stopped",
-                    "server_ts": time.time()
-                }
-                append_message(event_payload)
-
-            self.send_response(200)
-            self.send_header('Content-Type', 'application/json; charset=utf-8')
-            self.end_headers()
-            self.wfile.write(json.dumps({"success": True, "running": False}, ensure_ascii=False).encode('utf-8'))
-            return
-
         self.send_response(404)
         self.end_headers()
 
 def cleanup_subprocesses():
-    global alley8_proc, donut_proc, pico_proc
-    if alley8_proc:
-        try:
-            alley8_proc.terminate()
-            alley8_proc.wait(timeout=1.0)
-        except Exception:
-            pass
-        alley8_proc = None
-
-    if donut_proc:
-        try:
-            donut_proc.terminate()
-            donut_proc.wait(timeout=1.0)
-        except Exception:
-            pass
-        donut_proc = None
-
-    if pico_proc:
-        try:
-            pico_proc.terminate()
-            pico_proc.wait(timeout=1.0)
-        except Exception:
-            pass
-        pico_proc = None
+    GAME_RUNTIME.close()
 
 atexit.register(cleanup_subprocesses)
 
-def start_alley8_background():
-    global alley8_proc
-    # 포트 8080이 이미 활성화되어 있는지 확인
+def start_game_background(key):
     try:
-        s = socket.socket()
-        s.settimeout(0.3)
-        s.connect(('127.0.0.1', 8080))
-        s.close()
-        print("  [8번 골목 3D 서버] 포트 8080 이미 실행 중 (연결됨)")
-        return
-    except Exception:
-        pass
+        result = GAME_RUNTIME.start(key, GAME_RUNTIME.states[key]['scope'])
+        print(f"  [{result['title']}] 준비 확인 완료 (Port {result['port']})")
+    except RuntimeErrorResponse as error:
+        print(f"  [{key}] 자동 실행 보류: {error}")
 
-    server_js = os.path.join(PROJECT_ROOT, '교사용_프로그램', 'alley8', 'server.js')
-    cwd = os.path.join(PROJECT_ROOT, '교사용_프로그램', 'alley8')
-    if os.path.exists(server_js):
-        try:
-            alley8_proc = subprocess.Popen(['node', server_js], cwd=cwd)
-            print("  [8번 골목 3D 서버] 백그라운드 가동 완료 (Port 8080)")
-        except Exception as e:
-            print(f"  [8번 골목 3D 서버] Node.js 실행 확인 필요: {e}")
+def start_alley8_background():
+    start_game_background('alley8')
 
 def start_donut_background():
-    global donut_proc
-    # 포트 3000이 이미 활성화되어 있는지 확인
-    try:
-        s = socket.socket()
-        s.settimeout(0.3)
-        s.connect(('127.0.0.1', 3000))
-        s.close()
-        print("  [도넛 카운티 서버] 포트 3000 이미 실행 중 (연결됨)")
-        return
-    except Exception:
-        pass
-
-    server_js = os.path.join(PROJECT_ROOT, '교사용_프로그램', 'donut', 'server.js')
-    cwd = os.path.join(PROJECT_ROOT, '교사용_프로그램', 'donut')
-    if os.path.exists(server_js):
-        try:
-            donut_proc = subprocess.Popen(['node', server_js], cwd=cwd)
-            print("  [도넛 카운티 서버] 백그라운드 가동 완료 (Port 3000)")
-        except Exception as e:
-            print(f"  [도넛 카운티 서버] Node.js 실행 확인 필요: {e}")
+    start_game_background('donut')
 
 def start_pico_background():
-    global pico_proc
-    # 포트 5000이 이미 활성화되어 있는지 확인
-    try:
-        s = socket.socket()
-        s.settimeout(0.3)
-        s.connect(('127.0.0.1', 5000))
-        s.close()
-        print("  [피코 파크 협동 서버] 포트 5000 이미 실행 중 (연결됨)")
-        return
-    except Exception:
-        pass
-
-    server_js = os.path.join(PROJECT_ROOT, '교사용_프로그램', 'pico', 'server.js')
-    cwd = os.path.join(PROJECT_ROOT, '교사용_프로그램', 'pico')
-    if os.path.exists(server_js):
-        try:
-            pico_proc = subprocess.Popen(['node', server_js], cwd=cwd)
-            print("  [피코 파크 협동 서버] 백그라운드 가동 완료 (Port 5000)")
-        except Exception as e:
-            print(f"  [피코 파크 협동 서버] Node.js 실행 확인 필요: {e}")
+    start_game_background('pico')
 
 def open_teacher_tab():
     time.sleep(1.2)
-    teacher_url = f"http://localhost:{PORT}/교사용_프로그램/"
+    teacher_url = f"{classroom_tls.protocol()}://localhost:{PORT}/교사용_프로그램/"
     print(f"\n[교사용 대시보드 브라우저 자동 실행]")
     print(f"  접속 주소: {teacher_url}")
     webbrowser.open(teacher_url)
 
 def main():
+    tls_context=classroom_tls.server_context()
+    if tls_context:os.environ['ESSAY_HTTPS']='1'
     print("=" * 72)
     print("  🎓 [Antigravity 통합 시스템] AI 학급 진단 & 멀티 게임 원클릭 서버")
     print("=" * 72)
@@ -857,21 +552,15 @@ def main():
     print("  * (종료하려면 이 콘솔 창을 닫거나 Ctrl+C를 누르세요)")
     print("=" * 72)
 
-    # 8번 골목 3D WebSocket 서버 자동 동시 구동
-    start_alley8_background()
-
-    # 스마트 도넛 카운티 멀티플레이어 서버 자동 동시 구동
-    start_donut_background()
-
-    # 피코 파크 (에듀 파크) 멀티플레이어 서버 자동 동시 구동
-    start_pico_background()
-
-    # 교사용 대시보드 브라우저 자동 실행
-    threading.Thread(target=open_teacher_tab, daemon=True).start()
-
     try:
         socketserver.TCPServer.allow_reuse_address = True
-        with socketserver.TCPServer(("", PORT), ClassroomHTTPHandler) as httpd:
+        with http.server.ThreadingHTTPServer(("", PORT), ClassroomHTTPHandler) as httpd:
+            start_alley8_background()
+            start_donut_background()
+            start_pico_background()
+            if os.environ.get('CLASSROOM_NO_BROWSER')!='1':
+                threading.Thread(target=open_teacher_tab, daemon=True).start()
+            if tls_context:httpd.socket=tls_context.wrap_socket(httpd.socket,server_side=True)
             httpd.serve_forever()
     except (KeyboardInterrupt, SystemExit):
         print("\n[시스템 종료] 모든 통합 서버를 안전하게 종료합니다...")

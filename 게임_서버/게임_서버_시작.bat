@@ -1,4 +1,2 @@
 @echo off
-cd /d "%~dp0"
-python game_server.py
-pause
+call "%~dp0START_GAME_SERVER.bat" %*

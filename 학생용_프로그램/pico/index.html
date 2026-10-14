@@ -370,8 +370,8 @@
     }
 
     const PICO_PORT = 5000;
-    const API_BASE = (location.port === String(PICO_PORT)) ? '' : `http://${location.hostname || 'localhost'}:${PICO_PORT}`;
-    const WS_BASE = `ws://${location.hostname || '127.0.0.1'}:${PICO_PORT}`;
+    const API_BASE = (location.port === String(PICO_PORT)) ? '' : `${location.protocol}//${location.hostname || 'localhost'}:${PICO_PORT}`;
+    const WS_BASE = `${location.protocol==='https:'?'wss:':'ws:'}//${location.hostname || '127.0.0.1'}:${PICO_PORT}`;
 
     let ws = null;
     let myName = '';

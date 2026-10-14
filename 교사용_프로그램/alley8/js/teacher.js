@@ -20,7 +20,7 @@ let reconnectTimer = null;
 
 function connect() {
   const host = (location.port === '8080') ? location.host : (location.hostname + ':8080');
-  const wsUrl = `ws://${host}/ws/teacher`;
+  const wsUrl = `${location.protocol==='https:'?'wss:':'ws:'}//${host}/ws/teacher`;
   ws = new WebSocket(wsUrl);
 
   ws.onopen = () => {
@@ -35,7 +35,7 @@ function connect() {
     switch(msg.type) {
       case 'server_info':
         document.getElementById('room-code-display').textContent = msg.roomCode;
-        document.getElementById('student-url').textContent = `http://${msg.ip}:${msg.port}/student/`;
+        document.getElementById('student-url').textContent = window.ClassroomGameURL ? ClassroomGameURL('/student/') : `${location.protocol}//${msg.ip}:${msg.port}/student/`;
         currentQuizData = msg.quizData || [...DEFAULT_QUIZ_DATA];
         buildRail();
         renderQuizList();

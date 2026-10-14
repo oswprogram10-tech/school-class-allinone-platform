@@ -10,19 +10,34 @@ class TestUnifiedHub(unittest.TestCase):
         with open(ROOT / '학생용_프로그램' / 'index.html', encoding='utf-8') as f:
             self.student_html = f.read()
 
-    def test_teacher_unified_modal_and_tabs(self):
-        self.assertIn('id="unifiedGameHubModal"', self.teacher_html)
+    def test_teacher_full_page_hub_and_legacy_navigation_aliases(self):
+        page=(ROOT/'교사용_프로그램'/'game-hub.html').read_text(encoding='utf-8')
+        script=(ROOT/'교사용_프로그램'/'game-hub.js').read_text(encoding='utf-8')
+        self.assertNotIn('id="unifiedGameHubModal"', self.teacher_html)
         self.assertIn('openUnifiedGameHubModal()', self.teacher_html)
+        self.assertIn('src="game-hub.js"',self.teacher_html)
+        self.assertIn('data-game-hub-page="true"',page)
+        self.assertNotIn('modal-backdrop',page)
+        self.assertIn('학급 대시보드로 돌아가기',page)
         for tab in ['minigame', 'alley8', 'donut', 'pico']:
-            self.assertIn(f'id="hubTabBtn_{tab}"', self.teacher_html)
-            self.assertIn(f'id="hubPane_{tab}"', self.teacher_html)
-            self.assertIn(f"switchGameHubTab('{tab}')", self.teacher_html)
+            self.assertIn(f'id="hubTabBtn_{tab}"', page)
+            self.assertIn(f'id="hubPane_{tab}"', page)
+            self.assertIn(f"switchGameHubTab('{tab}')", page)
 
         # Check aliases
-        self.assertIn('function openGameHubModal()', self.teacher_html)
-        self.assertIn('function openAlley8Modal()', self.teacher_html)
-        self.assertIn('function openDonutModal()', self.teacher_html)
-        self.assertIn('function openPicoModal()', self.teacher_html)
+        self.assertIn('function openGameHubModal()', script)
+        self.assertIn('function openAlley8Modal()', script)
+        self.assertIn('function openDonutModal()', script)
+        self.assertIn('function openPicoModal()', script)
+
+    def test_full_page_assets_keep_teacher_authorization(self):
+        from test_classroom_server import request
+        for file in ['game-hub.html','game-hub.js','game-hub.css']:
+            route='/교사용_프로그램/'+file
+            self.assertEqual(request(route,method='GET').status,200)
+            self.assertEqual(request(route,method='GET',peer='192.168.0.8').status,403)
+            self.assertEqual(request(route,method='GET',role='student',peer='192.168.0.8').status,403)
+            self.assertEqual(request(route,method='GET',role='teacher',peer='192.168.0.8').status,200)
 
     def test_student_unified_modal_and_tabs(self):
         self.assertIn('id="unifiedStudentGameModal"', self.student_html)
@@ -40,9 +55,9 @@ class TestUnifiedHub(unittest.TestCase):
 
     def test_root_structure_clean(self):
         allowed = {
-            '8번_골목', 'tests', '게임_서버', '교사용_프로그램', '서버',
-            '스마트_도넛_카운티', '피코_파크', '학생용_프로그램',
-            '.git', '.gitattributes', '.gitignore', 'launch.py', 'README.md', 'START.bat'
+            'tests', '게임_서버', '교사용_프로그램', '서버', '학생용_프로그램',
+            '.git', '.github', '.gitattributes', '.gitignore', 'launch.py', 'README.md', 'START.bat',
+            'version.json', 'RELEASE_NOTES_2.0.md', 'scripts', 'dist'
         }
         for item in ROOT.iterdir():
             self.assertIn(item.name, allowed, f"Unexpected root file or directory: {item.name}")

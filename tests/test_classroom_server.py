@@ -57,7 +57,8 @@ class ClassroomTests(unittest.TestCase):
         server.message_history.clear()
         server.message_sequence = 0
         server.game_state.update(status='IDLE', leaderboard={})
-        server.alley8_proc = server.donut_proc = server.pico_proc = None
+        server.GAME_RUNTIME = server.GameRuntime(server.PROJECT_ROOT, server.AUTH_SECRET,
+            server.child_environment, server.classroom_tls.protocol, server.classroom_tls.client_context)
 
     def test_message_ids_survive_retention_and_mixed_events(self):
         for n in range(1000):
@@ -119,22 +120,25 @@ class ClassroomTests(unittest.TestCase):
 
     def test_stop_terminates_and_reaps_each_owned_process(self):
         for game in ('alley8', 'donut', 'pico'):
-            process = Mock()
-            setattr(server, game + '_proc', process)
-            self.assertEqual(request(f'/api/{game}/stop', role='teacher').status, 200)
+            process = Mock(pid=123, poll=Mock(side_effect=[None, None, 0, 0, 0, 0, 0]))
+            server.GAME_RUNTIME.states[game]['proc'] = process
+            with patch.object(server.GAME_RUNTIME, 'occupied', return_value=False):
+                self.assertEqual(request(f'/api/{game}/stop', role='teacher').status, 200)
             process.terminate.assert_called_once()
             process.wait.assert_called_once_with(timeout=3)
-            self.assertIsNone(getattr(server, game + '_proc'))
-            self.assertEqual(request(f'/api/{game}/stop', role='teacher').status, 200)
+            process.poll.side_effect=None;process.poll.return_value=0
+            with patch.object(server.GAME_RUNTIME, 'occupied', return_value=False):
+                self.assertEqual(request(f'/api/{game}/stop', role='teacher').status, 200)
 
     def test_start_tracks_process_for_later_cleanup(self):
         for game in ('alley8', 'donut', 'pico'):
-            process = Mock()
-            with patch.object(server.socket, 'socket', side_effect=OSError), patch.object(server.subprocess, 'Popen', return_value=process), patch.object(server.time, 'sleep'):
+            process = Mock(pid=123, poll=Mock(return_value=None))
+            with patch.object(server.GAME_RUNTIME, 'occupied', return_value=False), patch.object(server.subprocess, 'Popen', return_value=process), patch.object(server.GAME_RUNTIME, 'health', return_value={'running':True}), patch('서버.game_runtime.process_metrics', return_value={'rssBytes':None,'cpuSeconds':None}):
                 self.assertEqual(request(f'/api/{game}/start', role='teacher').status, 200)
-            self.assertIs(getattr(server, game + '_proc'), process)
+            self.assertIs(server.GAME_RUNTIME.states[game]['proc'], process)
         server.cleanup_subprocesses()
-        self.assertTrue(all(getattr(server, game + '_proc') is None for game in ('alley8', 'donut', 'pico')))
+        self.assertTrue(server.GAME_RUNTIME.closed)
+        self.assertTrue(all(server.GAME_RUNTIME.states[game]['proc'].wait.called for game in ('alley8','donut','pico')))
 
     def test_static_mounts_do_not_escape_or_expose_sources(self):
         blocked = ['/games/../../README.md', '/games/%2e%2e/%2e%2e/README.md',
