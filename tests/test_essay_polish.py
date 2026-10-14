@@ -65,6 +65,14 @@ class EssayPolishTests(unittest.TestCase):
         self.store.assignment_state('t',{'assignment_id':self.assignment,'state':'closed'})
         self.assertEqual(self.grade()['total_score'],10)
 
+    def test_closed_assignment_deadline_extension_reopens_only_target_student(self):
+        self.store.assignment_state('t',{'assignment_id':self.assignment,'state':'closed'})
+        self.assertFalse(self.store.detail(self.sid,self.assignment)['assignment']['deadline_extended'])
+        with self.assertRaises(EssayError):self.answer(False)
+        self.store.exception('t',{'assignment_id':self.assignment,'student_id':self.sid,'due_at':'2099-01-01T00:00:00Z'})
+        self.assertTrue(self.store.detail(self.sid,self.assignment)['assignment']['deadline_extended'])
+        self.answer(True)
+
     def test_teacher_recovery_rotates_key_and_revokes_session(self):
         registered=self.store.register_teacher({'login':'recover-teacher','name':'복구 교사','password':'initial-password-123'})
         token,_=self.store.login({'login':'recover-teacher','password':'initial-password-123'})

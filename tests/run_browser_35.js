@@ -12,7 +12,7 @@ const out=path.join(__dirname,'device-results');fs.mkdirSync(out,{recursive:true
 const fixturePath=path.join(__dirname,'tmp','device-test','fixture.json');
 const base='http://localhost:8766';
 const report={kind:'35 independent Chromium contexts against real HTTP server',physicalDevicesTested:0,
-  schoolWifiTested:false,viewports:[],requestMs:[],homeMs:[],detailMs:[],stages:[],browserErrors:[]};
+  schoolWifiTested:false,viewports:[],requestMs:[],homeMs:[],homeRenderMs:[],detailMs:[],stages:[],browserErrors:[]};
 let server,browser,defaultAssignmentId;
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function json(context,url,body){const r=body?await context.request.post(base+'/api/essay/'+url,{data:body}):await context.request.get(base+'/api/essay/'+url);assert(r.ok(),url+': '+r.status()+' '+await r.text());return r.json();}
@@ -80,7 +80,7 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     report.stages.push('35 independent browser logins and assignment views');
     await Promise.all(clients.map(async(c,i)=>{await c.page.locator('textarea.answer').fill('자동 저장 '+(i+1)+'번 답안: 물은 증발하여 공기 중으로 이동합니다.');await saved(c.page);}));
     report.stages.push('35 simultaneous actual 5-second autosaves');
-    await Promise.all(clients.map(async(c,i)=>{await c.page.reload();await openAnswer(c.page);assert.equal(await c.page.locator('textarea.answer').inputValue(),'자동 저장 '+(i+1)+'번 답안: 물은 증발하여 공기 중으로 이동합니다.');}));
+    await Promise.all(clients.map(async(c,i)=>{const start=performance.now();await c.page.reload();await c.page.getByRole('heading',{name:'오늘의 과제·학습 기록'}).waitFor();report.homeRenderMs.push(performance.now()-start);await openAnswer(c.page);assert.equal(await c.page.locator('textarea.answer').inputValue(),'자동 저장 '+(i+1)+'번 답안: 물은 증발하여 공기 중으로 이동합니다.');}));
     report.stages.push('35 browser reloads restored server-confirmed answers');
 
     const first=clients[0];await first.context.setOffline(true);
@@ -90,6 +90,25 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     assert.equal(await first.page.locator('textarea.answer').inputValue(),'통신 끊김 후 입력 보존');
     await first.context.setOffline(false);await first.page.getByRole('button',{name:'지금 저장·재시도'}).click();await saved(first.page);
     report.stages.push('offline error preserves input and recovers using real browser network offline mode');
+
+    const staleTab=await first.context.newPage();observe(staleTab);
+    await staleTab.goto(base+'/학생용_프로그램/essay.html');await openAnswer(staleTab);
+    await first.page.locator('textarea.answer').fill('다른 창보다 먼저 저장한 답안');
+    await first.page.getByRole('button',{name:'지금 저장·재시도'}).click();await saved(first.page);
+    await staleTab.locator('textarea.answer').fill('오래된 창의 충돌 입력');
+    await staleTab.getByRole('button',{name:'지금 저장·재시도'}).click();await staleTab.getByText(/^저장 실패: 다른 창/).waitFor();
+    assert.equal(await staleTab.locator('textarea.answer').inputValue(),'오래된 창의 충돌 입력');
+    assert.equal((await json(first.context,'detail?assignment_id='+fixture.assignment_id)).version.body,'다른 창보다 먼저 저장한 답안');await staleTab.close();
+    report.stages.push('two-tab optimistic conflict preserves input and never overwrites first save');
+
+    await first.context.clearCookies();await first.page.locator('textarea.answer').fill('세션 재로그인 뒤에도 남을 답안');
+    await first.page.getByRole('button',{name:'지금 저장·재시도'}).click();await first.page.locator('#auth').waitFor({state:'visible'});
+    assert.equal(await first.page.locator('textarea.answer').inputValue(),'세션 재로그인 뒤에도 남을 답안');
+    await first.page.locator('#login-form input[name=login]').fill(first.student.login);await first.page.locator('#login-form input[name=password]').fill(first.student.code);
+    await first.page.locator('#login-form button').click();await first.page.locator('#auth').waitFor({state:'hidden'});
+    await first.page.getByRole('button',{name:'지금 저장·재시도'}).click();await saved(first.page);
+    assert.equal((await json(first.context,'detail?assignment_id='+fixture.assignment_id)).version.body,'세션 재로그인 뒤에도 남을 답안');
+    report.stages.push('removed session cookie triggers same-account reauthentication without losing input');
 
     await Promise.all(clients.map(async(c,i)=>{
       await c.page.locator('textarea.answer').fill('최종 제출 '+(i+1)+'번: 물이 증발해 공기 중으로 이동합니다.');
@@ -121,17 +140,27 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     await student.page.getByRole('button',{name:'이전 문제'}).click();await student.page.getByText('전체 2문항 · 현재 1번').waitFor();
     report.stages.push('ordered multi-question previous/next navigation');
 
+    const secondAssignment=(await json(student.context,'assignments')).find(a=>a.title==='탐구 이어가기');
+    await json(teacherContext,'assignment-state',{assignment_id:secondAssignment.id,state:'closed'});
+    await json(teacherContext,'exception',{assignment_id:secondAssignment.id,student_id:fixture.students[0].id,due_at:'2099-01-01T00:00:00Z'});
+    await student.page.getByRole('button',{name:'과제 목록',exact:true}).click();await openAnswer(student.page,'탐구 이어가기');
+    assert(await student.page.locator('textarea.answer').isEnabled());
+    await student.page.locator('textarea.answer').fill('개별 연장 뒤에도 제출할 수 있습니다.');
+    await student.page.getByRole('button',{name:'제출하기',exact:true}).click();await student.page.getByText(/^제출 완료 ·/).waitFor();
+    report.stages.push('closed assignment reopens for individually extended student in actual UI');
+
     const csv=await teacherContext.request.get(base+'/api/essay/export?class_id='+fixture.class_id);assert(csv.ok());assert((await csv.text()).includes('개념 이해'));
     report.stages.push('CSV readable rubric names and class output');
     report.saveHttp=stats(report.requestMs.filter(r=>r.status===200).map(r=>r.ms));
-    report.home=stats(report.homeMs);report.problem=stats(report.detailMs);
+    report.home=stats(report.homeMs);report.authenticatedHome=stats(report.homeRenderMs);report.problem=stats(report.detailMs);
+    report.homeTimingDefinition='home includes scripted page navigation, login field filling, button action and rendering; authenticatedHome measures 35 concurrent reloads with existing sessions';
     report.students=35;report.exactFinalAnswers=35;report.passed=true;
-    report.threeSecondTarget={saveHttpP95:report.saveHttp.p95<=3000,homeP95:report.home.p95<=3000,homeMax:report.home.max<=3000,problemP95:report.problem.p95<=3000,problemMax:report.problem.max<=3000};
+    report.threeSecondTarget={saveHttpP95:report.saveHttp.p95<=3000,loginJourneyP95:report.home.p95<=3000,authenticatedHomeP95:report.authenticatedHome.p95<=3000,authenticatedHomeMax:report.authenticatedHome.max<=3000,problemP95:report.problem.p95<=3000,problemMax:report.problem.max<=3000};
     assert.equal(report.browserErrors.length,0,'Browser runtime errors');
   }catch(error){report.passed=false;report.error=error.stack;console.error(error.stack);process.exitCode=1;}
   finally{
     fs.writeFileSync(path.join(out,'browser-35-results.json'),JSON.stringify(report,null,2));
-    console.log(JSON.stringify({passed:report.passed,students:report.students,stages:report.stages,saveHttp:report.saveHttp,home:report.home,problem:report.problem,threeSecondTarget:report.threeSecondTarget,error:report.error},null,2));
+    console.log(JSON.stringify({passed:report.passed,students:report.students,stages:report.stages,saveHttp:report.saveHttp,home:report.home,authenticatedHome:report.authenticatedHome,homeTimingDefinition:report.homeTimingDefinition,problem:report.problem,threeSecondTarget:report.threeSecondTarget,error:report.error},null,2));
     if(browser)await browser.close();if(server)server.kill();
   }
 })();

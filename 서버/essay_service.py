@@ -382,6 +382,7 @@ class EssayService(EssayStore):
             if exception:
                 assignment['due_at'] = exception['due_at'] or assignment['due_at']
                 assignment['allow_resubmission'] = exception['allow_resubmission']
+            assignment['deadline_extended'] = bool(exception and exception['due_at'] and datetime.now(timezone.utc)<datetime.fromisoformat(exception['due_at']))
             bundle=db.execute('SELECT bundle_id FROM essay_bundle_items WHERE assignment_id=?',(assignment_id,)).fetchone()
             navigation=[dict(r) for r in db.execute('SELECT assignment_id,position FROM essay_bundle_items WHERE bundle_id=? ORDER BY position',(bundle['bundle_id'],))] if bundle else [{'assignment_id':assignment_id,'position':0}]
             return {'assignment':assignment,'problem':problem,'answer':answer,'version':version,'result':result,'history':history,'navigation':navigation}

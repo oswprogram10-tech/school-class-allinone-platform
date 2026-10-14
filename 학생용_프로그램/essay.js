@@ -259,7 +259,7 @@ async function studentAnswer(parent,id) {
   const locked=['submitted','resubmission_complete'].includes(detail.answer?.submission_status);
   const closed=!!detail.assignment.due_at&&Date.now()>Date.parse(detail.assignment.due_at)&&!detail.assignment.allow_late;
   const future=!!detail.assignment.starts_at&&Date.now()<Date.parse(detail.assignment.starts_at);
-  answer.disabled=locked||closed||future||['closed','ended'].includes(detail.assignment.status);
+  answer.disabled=locked||closed||future||detail.assignment.status==='ended'||(detail.assignment.status==='closed'&&!detail.assignment.deadline_extended);
   async function save(submit=false) {
     if(disposed)return;
     chain=chain.catch(()=>{}).then(async()=>{
