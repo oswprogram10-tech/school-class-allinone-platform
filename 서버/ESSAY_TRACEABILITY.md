@@ -53,16 +53,21 @@ P1 일부가 구현되어도 P1 전체 완료로 표시하지 않는다.
 |---|---|---|
 | AT01 | test_AT01_classes_students_and_corrections | 브라우저 화면 |
 | AT02 | test_AT02_targeted_assignments_and_membership | 배정 화면 |
-| AT03 | test_AT03_draft_restores_after_restart | 새로고침·재로그인 |
+| AT03 | test_AT03_draft_restores_after_restart + 35개 실제 Chromium 세션 저장/새로고침 복원, 세션 쿠키 제거 후 재로그인 | 실물 기기 |
 | AT04 | test_AT04_duplicate_submit_and_write_after_submit | 최종 확인 UI |
 | AT05 | test_AT05_roster_includes_nonstarters | 제출 현황 UI |
 | AT06 | test_AT06_scores_are_integers_within_ranges | 채점 UI |
-| AT07 | test_AT07_AT08_publication_and_correction_hide_old_result | 공개 전/후 UI |
-| AT08 | 위 테스트 및 AT09 | 서로 다른 학생 브라우저 |
+| AT07 | test_AT07_AT08_publication_and_correction_hide_old_result + 실제 HTTP 공개 전/후 학생 화면 | 교사 채점 UI 전체 흐름·실물 기기 |
+| AT08 | 위 테스트 및 AT09 + 서로 다른 독립 Chromium 학생 세션의 공개 범위 | 실물 기기 |
 | AT09 | test_AT09_teacher_and_student_access_is_scoped + HTTP 세션 위조 테스트 | 실제 네트워크 |
 | AT10 | test_AT10_csv_escapes_formulas_and_contains_results | Excel/한글 CSV 표시 |
-| AT11 | test_AT11_conflict_is_recoverable_and_preserves_first_save + Node 저장 오류/재시도 | 실제 네트워크 단절 |
-| AT12 | test_AT12_35_parallel_service_submissions | 35개 브라우저 동시 접속·지연 측정 (미완료) |
+| AT11 | test_AT11_conflict_is_recoverable_and_preserves_first_save + Node 저장 오류/재시도 + Chromium 오프라인/두 탭 충돌/재로그인 | 실물 Wi-Fi 단절, 서버 재시작과 응답 유실의 종합 시험 |
+| AT12 | test_AT12_35_parallel_service_submissions + run_browser_35.js의 35개 독립 세션·실제 HTTP/SQLite 저장·제출·지연 측정 | 학교 Wi-Fi·35대 실물·게임 병행·CPU/메모리, 동시 로그인 진입 성능 |
+
+2026-10-14 CI: Python 45건·Node 14건과 실제 Chromium 기능 시험 통과.
+증거·측정 정의·남은 범위는 [ESSAY_P0_TEST_RESULTS.md](ESSAY_P0_TEST_RESULTS.md)를 참조한다.
+10번째 P0 보완 단위 테스트는 이전 버전 2 구조의 합성 DB에서 기존 행/원문/평가·업그레이드 전 백업 보존을 확인한다.
+기능 시험 성공과 3초 성능 합격은 별개이며, 실물 화면 시험은 아직 완료하지 않았다.
 
 기존 인증·경로·게임·WebSocket 테스트는 삭제하지 않고 유지한다.
 MVP의 수업 운영 최종 승인은 실제 브라우저와 학교 네트워크에서 위 검증을 마친 뒤 판단해야 한다.

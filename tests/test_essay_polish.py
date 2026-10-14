@@ -1,7 +1,8 @@
 import json
+import sqlite3
 import unittest
 import test_essay_workflow as fixture
-from 서버.essay_service import EssayError
+from 서버.essay_service import EssayError, EssayService
 
 # Reuse setup helpers but do not duplicate the inherited baseline test suite.
 class EssayPolishTests(unittest.TestCase):
@@ -81,3 +82,36 @@ class EssayPolishTests(unittest.TestCase):
         with self.assertRaises(EssayError):self.store.recover({'login':'recover-teacher','recovery_code':registered['recovery_code'],'new_password':'changed-password-456'})
         self.store.login({'login':'recover-teacher','password':'changed-password-123'})
         self.assertNotEqual(recovered['recovery_code'],registered['recovery_code'])
+
+    def test_version_two_additive_upgrade_preserves_all_existing_records_and_backup(self):
+        self.answer(True);g=self.grade();self.store.publish('t',{'grading_id':g['id']})
+        # Only this test's disposable database is reduced to the previous schema.
+        with self.store.connection() as db:
+            for table in ['essay_problem_drafts','essay_bundle_items','essay_bundles','essay_recovery']:
+                db.execute('DROP TABLE '+table)
+            for column in ['show_hint','teacher_memo','char_limit']:
+                db.execute('ALTER TABLE problems DROP COLUMN '+column)
+            snapshot=json.loads(db.execute('SELECT data FROM essay_snapshots WHERE assignment_id=?',(self.assignment,)).fetchone()['data'])
+            for key in ['show_hint','teacher_memo','char_limit']:snapshot.pop(key,None)
+            db.execute('UPDATE essay_snapshots SET data=? WHERE assignment_id=?',(json.dumps(snapshot),self.assignment))
+            db.execute("UPDATE schema_meta SET value='2' WHERE key='schema_version'")
+            tables=[r['name'] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT IN ('schema_meta','problems')")]
+            before={table:[tuple(r) for r in db.execute('SELECT * FROM '+table+' ORDER BY rowid')] for table in tables}
+            columns=[r['name'] for r in db.execute('PRAGMA table_info(problems)')]
+            old_problems=[tuple(r) for r in db.execute('SELECT '+','.join(columns)+' FROM problems ORDER BY rowid')]
+        self.store=EssayService(self.path)
+        with self.store.connection() as db:
+            self.assertEqual(db.execute("SELECT value FROM schema_meta WHERE key='schema_version'").fetchone()['value'],'3')
+            for table,rows in before.items():self.assertEqual([tuple(r) for r in db.execute('SELECT * FROM '+table+' ORDER BY rowid')],rows,table)
+            self.assertEqual([tuple(r) for r in db.execute('SELECT '+','.join(columns)+' FROM problems ORDER BY rowid')],old_problems)
+            self.assertEqual(db.execute('PRAGMA integrity_check').fetchone()[0],'ok')
+        detail=self.store.detail(self.sid,self.assignment)
+        self.assertEqual(detail['version']['body'],'학생 답안')
+        self.assertEqual(detail['result']['feedback'],'성장했어요')
+        backups=list(self.path.parent.joinpath('backups').glob('*.sqlite3'));self.assertEqual(len(backups),1)
+        backup=sqlite3.connect(backups[0])
+        try:
+            self.assertEqual(backup.execute("SELECT value FROM schema_meta WHERE key='schema_version'").fetchone()[0],'2')
+            self.assertEqual(backup.execute('SELECT body FROM answer_versions').fetchone()[0],'학생 답안')
+            self.assertEqual(backup.execute('PRAGMA integrity_check').fetchone()[0],'ok')
+        finally:backup.close()
