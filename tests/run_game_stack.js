@@ -88,6 +88,10 @@ async function deniedWS(client,route){
   for(let i=0;i<34;i++){const ws=await openWS(student,'/play/pico/');await message(ws,{event:'JOIN_GROUP_REQUEST',groupId:i%6+1,studentName:'합성 연결 '+i},'JOIN_GROUP_SUCCESS');}
   for(let i=0;i<8;i++){report.samples.push({phase:'35-ws-smoke',games:(await teacher.request('/api/games/status')).games});await wait(150);}
   report.checks.push('35 simultaneous same-port Pico WS transport connections; CPU/RSS/health samples recorded (not 35 unique users/full gameplay)');
+  const studentClosed=new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Logged-out student WS not revoked')),6000);studentWS.once('close',()=>{clearTimeout(timer);resolve();});});
+  await student.request('/api/essay/logout',{});await studentClosed;assert.equal(teacherWS.readyState,WebSocket.OPEN);
+  await student.request('/api/games/participation',undefined,401);await student.request('/api/essay/login',{login:studentData.login,password:studentData.code});
+  report.checks.push('student logout revokes established class-bound WS without disconnecting the teacher');
   // Only kill a verified direct child of this owned disposable launch, on CI Linux.
   const game=(await teacher.request('/api/games/status')).games.find(g=>g.id==='pico');
   if(process.platform==='linux'){

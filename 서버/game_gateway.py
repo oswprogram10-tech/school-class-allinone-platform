@@ -90,7 +90,8 @@ def relay(handler, runtime, authorize):
             last_check = time.monotonic()
             while runtime.states[key]["proc"] is proc and proc.poll() is None:
                 if time.monotonic() - last_check > 2:
-                    authorize(key)  # logout/member removal revokes long-lived access.
+                    if authorize(key) != role:
+                        raise RuntimeErrorResponse('로그인 권한이 변경되었습니다.',403)
                     last_check = time.monotonic()
                 readable, _, _ = select.select([handler.connection, upstream], [], [], .5)
                 if isinstance(upstream, ssl.SSLSocket) and upstream.pending():
@@ -130,7 +131,8 @@ def relay(handler, runtime, authorize):
             handler.end_headers(); handler.wfile.flush()
             # read1 forwards available bytes without buffering an entire SSE response.
             while runtime.states[key]["proc"] is proc and proc.poll() is None:
-                authorize(key)
+                if authorize(key) != role:
+                    raise RuntimeErrorResponse('로그인 권한이 변경되었습니다.',403)
                 chunk = response.read1(65536)
                 if not chunk: break
                 handler.wfile.write(chunk); handler.wfile.flush()
