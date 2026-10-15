@@ -3,11 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>생각쑥쑥 2.0 · 교사 배움터</title>
+  <title>생각쑥쑥 3.0 · 교사 배움터</title>
   <link rel="stylesheet" href="/학생용_프로그램/essay.css">
   <script defer src="/학생용_프로그램/essay.js"></script>
   <script defer src="/학생용_프로그램/essay-extra.js"></script>
   <script defer src="/학생용_프로그램/essay-setup.js"></script>
+  <script defer src="/교사용_프로그램/qrcode.min.js"></script>
+  <script defer src="/학생용_프로그램/essay-foundation.js"></script>
+  <script defer src="/학생용_프로그램/essay-curriculum.js"></script>
+  <script defer src="/학생용_프로그램/essay-stage2.js"></script>
+  <script defer src="/학생용_프로그램/essay-stage3.js"></script>
+  <script defer src="/학생용_프로그램/essay-stage4.js"></script>
 </head>
 <body data-role="teacher">
   <header><div><p class="eyebrow">생각을 쓰고, 배움을 이어가요</p><h1>생각쑥쑥</h1></div><nav><a href="./">기존 학급 화면</a><a href="game-hub.html">통합 게임 관제실</a><span id="identity"></span><button id="logout" hidden>로그아웃</button></nav></header>
@@ -17,9 +23,11 @@
     <section id="auth" class="card narrow">
       <h2>교사 로그인</h2>
       <p>처음 사용한다면 교사 PC의 localhost에서 계정을 만들어 주세요. 생성 후 기기·학교망·로그인 목표·개인정보 처리 설정을 안내합니다.</p>
-      <form id="login-form"><label>로그인 ID<input name="login" autocomplete="username" required maxlength="80"></label><label>비밀번호<input name="password" type="password" autocomplete="current-password" required maxlength="200"></label><button>로그인</button></form>
-      <details><summary>교사 계정 만들기</summary><form id="register-form"><label>이름<input name="name" required maxlength="80"></label><label>로그인 ID<input name="login" required autocomplete="username" maxlength="80"></label><label>비밀번호 (12자 이상)<input name="password" type="password" required minlength="12" maxlength="200" autocomplete="new-password"></label><button>계정 만들기</button></form></details>
-      <details><summary>비밀번호를 잊었어요</summary><form id="recovery-form"><label>로그인 ID<input name="login" autocomplete="username" required></label><label>발급받은 복구 코드<input name="recovery_code" type="password" required autocomplete="off"></label><label>새 비밀번호 (12자 이상)<input name="new_password" type="password" required minlength="12" autocomplete="new-password"></label><button>계정 복구</button></form></details>
+      <form id="login-form" method="post"><label>로그인 ID<input name="login" autocomplete="username" required maxlength="80"></label><label>비밀번호<input name="password" type="password" autocomplete="current-password" required maxlength="200"></label><button disabled>로그인</button></form>
+      <details><summary>교사 계정 만들기</summary><form id="register-form" method="post"><label>이름<input name="name" required maxlength="80"></label><label>로그인 ID<input name="login" required autocomplete="username" maxlength="80"></label><label>비밀번호 (12자 이상)<input name="password" type="password" required minlength="12" maxlength="200" autocomplete="new-password"></label><button disabled>계정 만들기</button></form></details>
+      <details><summary>비밀번호를 잊었어요</summary><form id="recovery-form" method="post"><label>로그인 ID<input name="login" autocomplete="username" required></label><label>발급받은 복구 코드<input name="recovery_code" type="password" required autocomplete="off"></label><label>새 비밀번호 (12자 이상)<input name="new_password" type="password" required minlength="12" autocomplete="new-password"></label><button disabled>계정 복구</button></form></details>
+      <p>버튼이 계속 비활성 상태라면 연결을 확인하고 화면을 새로 열어 주세요.</p>
+      <noscript>로그인하려면 브라우저에서 JavaScript를 허용해 주세요.</noscript>
     </section>
     <div id="workspace" hidden></div>
   </main>

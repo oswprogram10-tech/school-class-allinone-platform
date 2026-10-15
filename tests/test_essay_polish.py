@@ -2,7 +2,7 @@ import json
 import sqlite3
 import unittest
 import test_essay_workflow as fixture
-from 서버.essay_service import EssayError, EssayService
+from 서버.essay_service import EssayError, EssayService, SCHEMA_VERSION
 
 # Reuse setup helpers but do not duplicate the inherited baseline test suite.
 class EssayPolishTests(unittest.TestCase):
@@ -101,7 +101,7 @@ class EssayPolishTests(unittest.TestCase):
             old_problems=[tuple(r) for r in db.execute('SELECT '+','.join(columns)+' FROM problems ORDER BY rowid')]
         self.store=EssayService(self.path)
         with self.store.connection() as db:
-            self.assertEqual(db.execute("SELECT value FROM schema_meta WHERE key='schema_version'").fetchone()['value'],'4')
+            self.assertEqual(db.execute("SELECT value FROM schema_meta WHERE key='schema_version'").fetchone()['value'], str(SCHEMA_VERSION))
             for table,rows in before.items():self.assertEqual([tuple(r) for r in db.execute('SELECT * FROM '+table+' ORDER BY rowid')],rows,table)
             self.assertEqual([tuple(r) for r in db.execute('SELECT '+','.join(columns)+' FROM problems ORDER BY rowid')],old_problems)
             self.assertEqual(db.execute('PRAGMA integrity_check').fetchone()[0],'ok')

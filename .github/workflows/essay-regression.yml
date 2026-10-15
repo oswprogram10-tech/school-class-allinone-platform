@@ -10,6 +10,8 @@ jobs:
   regression:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      release_version: ${{ steps.identity.outputs.version }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,9 +20,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: Read runtime release identity
+        id: identity
+        run: >-
+          python -c "import json,os; v=json.load(open('version.json',encoding='utf-8'))['version']; f=open(os.environ['GITHUB_OUTPUT'],'a'); f.write('version='+v+'\n'); f.close()"
       - name: Install existing Pico dependency
         working-directory: 교사용_프로그램/pico
         run: npm ci --ignore-scripts
+      - name: Install synthetic image and local Korean OCR test dependencies
+        run: |
+          python -m pip install Pillow==12.1.1
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-kor fonts-nanum
       - name: Python workflow and regression tests
         run: python -B -m unittest discover -s tests -p "test_*.py" -v
       - name: Game security and essay UI logic
@@ -35,6 +46,10 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: 35 browsers and responsive device emulation
         run: node tests/run_browser_35.js
+      - name: Foundation permissions encrypted offline recovery and one-time entry
+        run: node tests/run_foundation_browser.js
+      - name: Curriculum provenance dual criteria and immutable assignment snapshots
+        run: node tests/run_curriculum_browser.js
       - name: Full-page game control with owned synthetic servers
         env:
           RUN_GAME_HUB_INTEGRATION: '1'
@@ -50,10 +65,18 @@ jobs:
           name: essay-p0-browser-evidence
           path: tests/device-results/
           if-no-files-found: ignore
+      - name: Build committed runtime and verify data-free deployment package
+        run: python scripts/build_release.py --output dist
+      - name: Keep tested deployment package for download
+        uses: actions/upload-artifact@v4
+        with:
+          name: think-grow-${{ steps.identity.outputs.version }}-package
+          path: dist/
+          if-no-files-found: error
   publish_v2:
     name: Publish Think Grow 2.0 package
     needs: regression
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.regression.outputs.release_version == '2.0'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

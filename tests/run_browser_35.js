@@ -9,9 +9,14 @@ const {performance}=require('node:perf_hooks');
 
 const root=path.resolve(__dirname,'..');
 const out=path.join(__dirname,'device-results');fs.mkdirSync(out,{recursive:true});
-const fixturePath=path.join(__dirname,'tmp','device-test','fixture.json');
-const base='http://localhost:8766';
+const fixtureDirectory=process.env.TEST_FIXTURE_DIRECTORY||path.join(__dirname,'tmp','device-test');
+const fixturePath=path.join(fixtureDirectory,'fixture.json');
+const testPort=process.env.TEST_PORT||'8766';
+const testHost=process.env.TEST_HOST||'localhost';
+assert(['localhost','127.0.0.1'].includes(testHost),'Synthetic browser tests are limited to loopback');
+const base='http://'+testHost+':'+testPort;
 const report={kind:'35 independent Chromium contexts against real HTTP server',physicalDevicesTested:0,
+  testOrigin:base,
   schoolWifiTested:false,viewports:[],requestMs:[],homeMs:[],homeRenderMs:[],detailMs:[],stages:[],browserErrors:[]};
 let server,browser,defaultAssignmentId;
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -22,7 +27,8 @@ async function login(page,credentials,role='student'){
   await page.locator('#login-form input[name=login]').fill(credentials.login);
   await page.locator('#login-form input[name=password]').fill(credentials.password||credentials.code);
   await page.locator('#login-form button').click();
-  await page.locator('#workspace').waitFor({state:'visible'});
+  try{await page.locator('#workspace').waitFor({state:'visible'});}
+  catch(error){throw Error('Synthetic login '+credentials.login+' failed: '+JSON.stringify(await page.evaluate(()=>({notice:document.querySelector('#notice').textContent,login:document.querySelector('input[name=login]').value,authHidden:document.querySelector('#auth').hidden,url:location.pathname,queryPresent:!!location.search,controller:typeof api,submitHandler:typeof document.querySelector('#login-form').onsubmit})))+'; '+error.message);}
   if(role==='student')await page.getByRole('heading',{name:'오늘의 과제·학습 기록'}).waitFor();
   report.homeMs.push(performance.now()-start);
 }
@@ -36,6 +42,7 @@ async function openAnswer(page,title='증발 설명하기'){
 function observe(page){
   const times=new Map();
   page.on('pageerror',e=>report.browserErrors.push(e.message));
+  page.on('requestfailed',r=>{(report.transportErrors??=[]).push(r.method()+' '+new URL(r.url()).pathname+' '+r.failure()?.errorText);});
   page.on('request',r=>{if(r.url().includes('/api/essay/answer'))times.set(r,performance.now());});
   page.on('response',r=>{if(times.has(r.request())){report.requestMs.push({status:r.status(),ms:performance.now()-times.get(r.request())});times.delete(r.request());}});
   page.on('dialog',d=>d.accept());
@@ -45,14 +52,14 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
 
 (async()=>{
   try{
-    server=spawn(process.env.PYTHON||'python',['-B','tests/device_server.py'],{cwd:root,stdio:['ignore','pipe','pipe']});
+    server=spawn(process.env.PYTHON||'python',['-B','tests/device_server.py','--port',testPort,'--results',fixtureDirectory,'--parent-pipe'],{cwd:root,stdio:['pipe','pipe','pipe']});
     let ready=false;server.stdout.on('data',b=>{if(b.toString().includes('TEST_READY'))ready=true;});
     server.stderr.on('data',b=>process.stderr.write(b));
     for(let i=0;i<120&&!ready;i++){if(server.exitCode!==null)throw Error('Test server exited');await delay(500);}
     assert(ready,'Test server startup timeout');
     const fixture=JSON.parse(fs.readFileSync(fixturePath,'utf8'));
     defaultAssignmentId=fixture.assignment_id;
-    browser=await chromium.launch({args:['--disable-dev-shm-usage']});
+    browser=await chromium.launch(require('./browser_launch_options'));
     report.browserVersion=browser.version();
     const teacherContext=await browser.newContext({locale:'ko-KR',timezoneId:'Asia/Seoul'});
     const teacher=await teacherContext.newPage();observe(teacher);await login(teacher,fixture.teacher,'teacher');
@@ -226,6 +233,6 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
   finally{
     fs.writeFileSync(path.join(out,'browser-35-results.json'),JSON.stringify(report,null,2));
     console.log(JSON.stringify({passed:report.passed,students:report.students,stages:report.stages,saveHttp:report.saveHttp,home:report.home,authenticatedHome:report.authenticatedHome,homeTimingDefinition:report.homeTimingDefinition,problem:report.problem,threeSecondTarget:report.threeSecondTarget,error:report.error},null,2));
-    if(browser)await browser.close();if(server)server.kill();
+    if(browser)await browser.close();if(server){server.stdin.end();await Promise.race([new Promise(resolve=>server.once('exit',resolve)),delay(10000)]);if(server.exitCode===null)server.kill();}
   }
 })();

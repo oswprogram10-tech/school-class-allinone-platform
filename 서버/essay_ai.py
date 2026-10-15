@@ -60,7 +60,7 @@ class EssayAIMixin:
     def ai_settings(self, actor):
         with self.connection() as db:
             self.role(db,actor,'teacher');row=db.execute('SELECT * FROM essay_ai_accounts WHERE owner_id=?',(actor,)).fetchone()
-        server_allowed=os.environ.get('ESSAY_AI_ENABLED','1')=='1'
+        server_allowed=os.environ.get('ESSAY_AI_ENABLED','0')=='1'
         return {'provider':'OpenAI','configured':bool(row and row['encrypted_key'] and row['model']),
                 'has_key':bool(row and row['encrypted_key']),'account_enabled':bool(row and row['enabled']),
                 'server_allowed':server_allowed,'revision':row['revision'] if row else 0,
@@ -101,6 +101,8 @@ class EssayAIMixin:
         kind=payload.get('kind')
         if kind not in {'grade','misconceptions','recommend'}:self.feature_error('AI 작업을 확인해 주세요.')
         report=self.submissions(actor,payload.get('assignment_id'))
+        with self.connection() as db:
+            self.assignment_access(db,actor,report['assignment']['id'],'grade' if kind=='grade' else 'read')
         names=[s['name'] for s in report['students'] if len(s['name'])>=2]
         names.extend(s['login'] for s in self.students(actor,report['assignment']['class_id']) if s.get('login'))
         def redact(value):
@@ -110,7 +112,9 @@ class EssayAIMixin:
             result=re.sub(r'(?<!\d)(?:01[016789][- ]?\d{3,4}[- ]?\d{4}|\d{6}[- ]?[1-4]\d{6})(?!\d)','[개인 식별정보]',result)
             return result
         selected=[s for s in report['students'] if s.get('version') and s['submission_status'] in {'submitted','resubmission_complete'} and (kind=='misconceptions' or s['student_id']==payload.get('student_id'))]
-        if not selected:self.feature_error('현재 제출된 답안을 선택해 주세요.',409)
+        with self.connection() as db:
+            selected=[s for s in selected if self.processing_allowed(db,report['assignment']['class_id'],s['student_id'])]
+        if not selected:self.feature_error('제출 답안과 학생별 외부 AI 처리 허용을 먼저 확인해 주세요.',409)
         if kind=='recommend' and (not selected[0].get('grade') or not selected[0]['grade']['confirmed']):self.feature_error('교사가 평가를 확정한 뒤 보충 문제를 추천할 수 있습니다.',409)
         p=report['problem'];criteria={f'r{i+1}':r for i,r in enumerate(p['rubrics'])}
         data={'task':kind,'mode':p.get('evaluation_mode','score'),'question':redact(p['body']),'model_answer':redact(p.get('model_answer')),
@@ -121,7 +125,7 @@ class EssayAIMixin:
             grade=selected[0]['grade'];data['assessment']={'feedback':redact(grade['feedback']),'level':grade['level'],'scores':{alias:grade['scores'].get(r['id']) for alias,r in criteria.items()}}
             for i,problem in enumerate(self.problems(actor)[:30]):
                 alias=f'p{i+1}';catalog[alias]=problem['id'];data['catalog'].append({'alias':alias,'title':redact(problem['title']),'subject':redact(problem['subject']),'unit':redact(problem['unit']),'question':redact(problem['body'])})
-        envelope={'data':data,'criteria':{alias:r['id'] for alias,r in criteria.items()},'maximums':{alias:r['max_score'] for alias,r in criteria.items()},
+        envelope={'data':data,'class_id':report['assignment']['class_id'],'criteria':{alias:r['id'] for alias,r in criteria.items()},'maximums':{alias:r['max_score'] for alias,r in criteria.items()},
                   'sources':{f'a{i+1}':{'student_id':s['student_id'],'version_id':s['version']['id'],'version':s['version']['version']} for i,s in enumerate(selected)},'catalog':catalog}
         encoded=json.dumps(envelope,sort_keys=True,ensure_ascii=False)
         if len(json.dumps(data,ensure_ascii=False))>50000:self.feature_error('전송할 자료가 너무 많습니다. 답안/문제를 줄여 주세요.',413)
@@ -147,6 +151,9 @@ class EssayAIMixin:
         if not settings['enabled'] or not settings['configured'] or not settings['policy_approved']:self.feature_error('AI 키/모델/서버 활성화와 학교 외부 전송 승인이 모두 필요합니다.',409)
         request_id=self.feature_text(payload.get('request_id'),'요청 ID',100)
         with self.connection() as db:
+            self.assignment_access(db,actor,payload['assignment_id'],'grade' if payload['kind']=='grade' else 'read')
+            if any(not self.processing_allowed(db,preview['_envelope']['class_id'],source['student_id']) for source in preview['_envelope']['sources'].values()):
+                self.feature_error('학생의 외부 처리 허용이 변경되었습니다. 다시 확인해 주세요.',409)
             account=db.execute('SELECT * FROM essay_ai_accounts WHERE owner_id=?',(actor,)).fetchone()
             if not account or not account['enabled'] or not self.policy_for_db(db,actor).get('external_ai_approved'):self.feature_error('개인 AI 설정 또는 외부 전송 승인이 변경되었습니다.',409)
             try:personal_key=SecretStore(self.path).decrypt(account['encrypted_key'],actor)
@@ -163,6 +170,10 @@ class EssayAIMixin:
             db.execute('INSERT INTO essay_ai_proposals(id,owner_id,kind,assignment_id,student_id,request_id,input_json,state,model,prompt_version,created_at) VALUES (?,?,?,?,?,?,?,\'pending\',?,?,?)',(key,actor,payload['kind'],payload['assignment_id'],payload.get('student_id'),request_id,json.dumps(preview['_envelope'],ensure_ascii=False),settings['model'],PROMPT_VERSION,stamp()))
         state,error,result='ready',None,None
         try:
+            with self.read_connection() as db:
+                self.assignment_access(db,actor,payload['assignment_id'],'grade' if payload['kind']=='grade' else 'read')
+                if any(not self.processing_allowed(db,preview['_envelope']['class_id'],source['student_id']) for source in preview['_envelope']['sources'].values()):
+                    self.feature_error('학생의 외부 처리 허용이 변경되었습니다.',409)
             result=send_openai(preview['data'],settings['model'],api_key=personal_key);self.ai_validate(result,preview['_envelope'])
         except (RuntimeError,ValueError,KeyError,TypeError,OSError,self.Error) as exc:state,error='failed',str(exc)[:500]
         with self.connection() as db:
@@ -197,6 +208,7 @@ class EssayAIMixin:
         with self.connection() as db:
             self.role(db,actor,'teacher');row=db.execute('SELECT * FROM essay_ai_proposals WHERE id=? AND owner_id=?',(payload.get('id'),actor)).fetchone()
             if not row:self.feature_error('담당 AI 제안만 검토할 수 있습니다.',403)
+            self.assignment_access(db,actor,row['assignment_id'])
             row=dict(row)
             if row['state']!='ready':self.feature_error('검토할 수 있는 제안 상태가 아닙니다.',409)
             envelope=json.loads(row['input_json'])

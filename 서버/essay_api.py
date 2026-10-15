@@ -8,11 +8,15 @@ from urllib.parse import urlparse, parse_qs, quote
 
 try:
     from .essay_service import EssayService, EssayError
+    from .essay_stage3 import MAX_MEDIA_FILE_BYTES
 except ImportError:
     from essay_service import EssayService, EssayError
+    from essay_stage3 import MAX_MEDIA_FILE_BYTES
 
 _store = None
 _lock = threading.Lock()
+# One bounded base64 file plus the ordinary JSON/metadata budget.
+MEDIA_JSON_MAX_BYTES = 4 * ((MAX_MEDIA_FILE_BYTES + 2) // 3) + 256000
 
 
 def store():
@@ -44,6 +48,8 @@ def dispatch(handler):
         return False
     action=parsed.path[len('/api/essay/'):]
     try:
+        if action == 'restore-backup':
+            raise EssayError('데이터베이스 복원은 서버를 중지한 뒤 교사 PC의 오프라인 운영 도구에서 실행해 주세요.', 403)
         service=store()
         payload={}
         if handler.command=='POST':
@@ -51,6 +57,8 @@ def dispatch(handler):
                 raise EssayError('다른 사이트의 요청은 허용되지 않습니다.',403)
             length=int(handler.headers.get('Content-Length','0'))
             maximum=3*1024*1024 if action=='attachment-add' else 256000
+            if action in {'media-upload', 'voice-feedback-save'}:
+                maximum = MEDIA_JSON_MAX_BYTES
             if not 0 <= length <= maximum:
                 raise EssayError('요청이 너무 큽니다.',413)
             payload=json.loads(handler.rfile.read(length).decode('utf-8') or '{}')
@@ -67,8 +75,12 @@ def dispatch(handler):
                 raise EssayError('교사 PC의 localhost에서 계정을 만들어 주세요.',403)
             handler.json_response(201, service.register_teacher(payload))
             return True
-        if action=='login' and handler.command=='POST':
-            token,user=service.login(payload)
+        if action in {'login','lesson-login'} and handler.command=='POST':
+            if action=='lesson-login':
+                from .classroom_tls import secure_request
+                if not secure_request(handler) and not handler.local_teacher():
+                    raise EssayError('수업 입장은 HTTPS 또는 이 PC의 localhost에서 사용해 주세요.',403)
+            token,user=(service.lesson_login(payload,handler.client_address[0]) if action=='lesson-login' else service.login(payload))
             handler.send_response(200)
             set_cookie(handler,token)
             handler.send_header('Content-Type','application/json; charset=utf-8')
@@ -84,6 +96,10 @@ def dispatch(handler):
         query=parse_qs(parsed.query)
         q=lambda key: query.get(key,[''])[0]
         if handler.command=='GET':
+            if action=='offline-key':
+                from .classroom_tls import secure_request
+                if not secure_request(handler) and not handler.local_teacher():
+                    raise EssayError('기기 답안 보관은 HTTPS 또는 이 PC의 localhost에서 사용해 주세요.',403)
             reads={
                 'session':lambda:user,
                 'classes':lambda:service.classes(actor),
@@ -106,7 +122,61 @@ def dispatch(handler):
                 'memberships':lambda:service.memberships(actor),
                 'archived-classes':lambda:service.archived_classes(actor),
                 'teacher-setup':lambda:service.teacher_setup(actor),
+                'class-grants':lambda:service.grants(actor,q('class_id')),
+                'processing-permissions':lambda:service.processing_permissions(actor,q('class_id')),
+                'lesson-preflight':lambda:service.lesson_preflight(actor,q('class_id')),
+                'offline-key':lambda:service.offline_key(actor),
+                'curriculum':lambda:service.curriculum_search(actor,q('query'),q('subject'),q('grade_band'),q('release_id'),q('offset') or '0',q('selected')),
+                'rubric-templates':lambda:service.rubric_level_templates(),
+                'package-export':lambda:service.export_problem_package(actor,q('problem_id')),
+                'revision-history':lambda:service.revision_history(actor,q('assignment_id'),q('student_id')),
+                'reflections-summary':lambda:service.class_reflections_summary(actor,q('assignment_id')),
+                'observations':lambda:service.list_observations(actor,q('class_id'),q('student_id') or None),
+                'learning-analysis':lambda:service.learning_analysis(actor,q('class_id')),
+                'lesson-templates':lambda:service.list_lesson_templates(actor),
+                'lesson-template-detail':lambda:service.get_lesson_template(actor,q('id')),
+                'ai-promise':lambda:service.get_ai_promise(actor,q('class_id')),
+                'transcripts':lambda:service.list_transcripts(actor,q('assignment_id'),q('student_id') or None),
+                'support-profile':lambda:service.get_support_profile(actor,student_id=q('student_id') or None,class_id=q('class_id') or None),
+                'voice-feedback':lambda:service.get_voice_feedback(actor,q('assignment_id'),q('student_id') or None),
+                'peer-review-task':lambda:service.get_peer_review_task(actor,q('assignment_id')),
+                'peer-reviews-teacher':lambda:service.list_peer_reviews_for_teacher(actor,q('assignment_id'),q('status') or None),
+                'peer-reviews-received':lambda:service.get_received_peer_reviews(actor,q('assignment_id')),
+                'media-integrity':lambda:service.verify_media_integrity(),
+                'ocr-available':lambda:{'available':service.is_local_ocr_available(),'engine':'Tesseract (kor)','languages':list(service.get_tesseract_languages())},
+                'evidence-search':lambda:service.search_local_evidence(actor,{'query':q('query') or '','class_id':q('class_id') or None,'subject':q('subject') or None}),
+                'ai-cost-observability':lambda:service.get_ai_cost_observability(actor,q('class_id') or None),
+                'ai-providers':lambda:service.ai_providers_list(actor),
+                'ai-provider-test':lambda:service.ai_provider_test_connection(actor,q('provider_id') or 'openai'),
+                'portfolio':lambda:service.generate_growth_portfolio(actor,q('class_id'),q('student_id') or (actor['id'] if isinstance(actor,dict) else actor)),
+                'school-record-draft':lambda:service.generate_school_record_draft(actor,q('class_id'),q('student_id'),q('subject') or '과학'),
+                'education-office-csv-preview':lambda:service.preview_education_office_csv(actor,q('class_id')),
+                'retention-policy':lambda:service.get_retention_policy(actor,q('class_id')),
+                'retention-delete-preview':lambda:service.preview_retention_deletion(actor,q('class_id')),
             }
+            if action=='education-office-csv-download':
+                csv_str=service.export_education_office_csv(actor,q('class_id'))
+                data=csv_str.encode('utf-8-sig')
+                handler.send_response(200)
+                handler.send_header('Content-Type','text/csv; charset=utf-8')
+                handler.send_header('Content-Disposition','attachment; filename="education-office-prototype.csv"')
+                handler.end_headers()
+                handler.wfile.write(data)
+                return True
+            if action=='media-download':
+                data=service.get_answer_media(actor,q('id'),q('assignment_id') or None)
+                handler.send_response(200)
+                mime=data['mime']
+                handler.send_header('Content-Type',mime)
+                handler.send_header('Content-Length',str(len(data['content'])))
+                safe_raster={'image/png','image/jpeg','image/webp'}
+                safe_audio={'audio/webm','audio/wav','audio/ogg','audio/mp4','audio/mpeg','audio/x-wav','video/webm'}
+                disposition='inline' if (mime in safe_raster or mime in safe_audio) else 'attachment'
+                handler.send_header('Content-Disposition',disposition+"; filename*=UTF-8''"+quote(data['name']))
+                handler.send_header('X-Content-Type-Options','nosniff')
+                handler.send_header('Content-Security-Policy',"default-src 'none'; sandbox")
+                handler.send_header('Cache-Control','private, no-store')
+                handler.end_headers();handler.wfile.write(data['content']);return True
             if action=='attachment':
                 data=service.attachment(actor,q('id'),q('assignment_id') or None)
                 handler.send_response(200)
@@ -140,6 +210,9 @@ def dispatch(handler):
                 'class':lambda:service.new_class(actor,payload),
                 'student':lambda:service.student(actor,payload),
                 'problem':lambda:service.problem(actor,payload),
+                'curriculum-preview':lambda:service.curriculum_preview(actor,payload),
+                'curriculum-import':lambda:service.curriculum_import(actor,payload),
+                'curriculum-archive':lambda:service.curriculum_archive(actor,payload),
                 'assignment':lambda:service.assignment(actor,payload),
                 'answer':lambda:service.save(actor,payload),
                 'grade':lambda:service.grade(actor,payload),
@@ -165,6 +238,43 @@ def dispatch(handler):
                 'ai-propose':lambda:service.ai_propose(actor,payload),
                 'ai-review':lambda:service.ai_review(actor,payload),
                 'ai-account-save':lambda:service.ai_account_save(actor,payload),
+                'class-grant-save':lambda:service.grant_save(actor,payload),
+                'processing-save':lambda:service.processing_save(actor,payload),
+                'lesson-open':lambda:service.lesson_open(actor,payload),
+                'lesson-close':lambda:service.lesson_close(actor,payload),
+                'package-preview':lambda:service.import_package_preview(actor,payload.get('package')),
+                'package-import':lambda:service.import_problem_package(actor,payload),
+                'proxy-answer':lambda:service.submit_proxy_answer(actor,payload),
+                'scaffold-view':lambda:service.record_scaffold_view(actor,payload),
+                'revision-guidance':lambda:service.save_revision_guidance(actor,payload),
+                'revision-submit':lambda:service.submit_revision(actor,payload),
+                'self-reflection':lambda:service.submit_self_reflection(actor,payload),
+                'observation-create':lambda:service.create_observation(actor,payload),
+                'remedial-assign':lambda:service.assign_remedial_task(actor,payload),
+                'game-event':lambda:service.log_game_event(actor,payload),
+                'game-reflection-assign':lambda:service.assign_game_reflection(actor,payload),
+                'lesson-template-clone':lambda:service.clone_lesson_template(actor,payload.get('id')),
+                'ai-promise-save':lambda:service.save_ai_promise(actor,payload),
+                'ai-promise-ack':lambda:service.acknowledge_ai_promise(actor,payload),
+                'media-upload':lambda:service.upload_answer_media(actor,payload),
+                'transcript-save':lambda:service.save_transcript_draft(actor,payload),
+                'support-profile-save':lambda:service.save_support_profile(actor,payload),
+                'voice-feedback-save':lambda:service.save_voice_feedback(actor,payload),
+                'peer-pairs-assign':lambda:service.assign_peer_pairs(actor,payload),
+                'peer-review-submit':lambda:service.submit_peer_review(actor,payload),
+                'peer-review-moderate':lambda:service.moderate_peer_review(actor,payload),
+                'peer-review-report':lambda:service.report_peer_review(actor,payload),
+                'ocr-recognize':lambda:service.perform_ocr(actor,payload),
+                'evidence-register':lambda:service.register_local_evidence(actor,payload),
+                'evidence-revoke':lambda:service.revoke_local_evidence(actor,payload.get('evidence_id')),
+                'ai-deliberation-preview':lambda:service.ai_deliberation_preview(actor,payload),
+                'ai-deliberation-confirm':lambda:service.ai_confirm_deliberation(actor,payload),
+                'ai-batch-propose':lambda:service.ai_batch_propose(actor,payload),
+                'portfolio-save':lambda:service.save_growth_portfolio(actor,payload),
+                'school-record-save':lambda:service.save_school_record_draft(actor,payload),
+                'retention-policy-save':lambda:service.save_retention_policy(actor,payload),
+                'retention-policy-confirm':lambda:service.confirm_retention_policy(actor,payload),
+                'retention-delete-execute':lambda:service.execute_retention_deletion(actor,payload),
             }
             if action not in writes:
                 raise EssayError('API를 찾을 수 없습니다.',404)

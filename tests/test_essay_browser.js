@@ -13,7 +13,7 @@ class Element {
   remove() {if(this.parentElement)this.parentElement.children=this.parentElement.children.filter(n=>n!==this);}
 }
 function all(root) {return [root,...root.children.filter(n=>n instanceof Element).flatMap(all)];}
-function harness(saveRequest) {
+function harness(saveRequest,readRequest) {
   const elements={}; ['notice','workspace','auth','identity','logout','login-form'].forEach(id=>elements[id]=new Element('div'));
   const intervals=[],timeouts=[],durations=[];
   const context=vm.createContext({console,document:{body:{dataset:{role:'student'}},getElementById:id=>elements[id],createElement:tag=>new Element(tag)},
@@ -22,7 +22,7 @@ function harness(saveRequest) {
     fetch:async(url,options)=>{
       if(url.includes('/session'))return {ok:false,status:401,json:async()=>({error:'login'})};
       if(url.includes('/detail'))return {ok:true,json:async()=>({assignment:{id:'a'},problem:{title:'문제',subject:'과학',body:'이유를 설명하세요'},answer:null,version:null,result:null,history:[]})};
-      if(url.includes('/assignments'))return {ok:true,json:async()=>[]};
+      if(url.includes('/assignments'))return readRequest?readRequest():{ok:true,json:async()=>[]};
       return saveRequest(JSON.parse(options.body));
     }});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../학생용_프로그램/essay.js'),'utf8'),context);
@@ -65,4 +65,16 @@ test('FR13 submission waits for acknowledgement and never claims success on fail
   accept();await pending;
   assert.equal(answer.disabled,true);
   assert.ok(all(h.elements.workspace).some(n=>n.textContent.startsWith('제출 완료')));
+});
+
+test('transient read failure recovers but a write is never replayed automatically',async()=>{
+  let reads=0,writes=0;
+  const h=harness(async()=>{writes++;throw Error('write connection lost');},async()=>{
+    if(++reads===1)throw Error('temporary read connection loss');
+    return {ok:true,json:async()=>[{id:'restored-assignment'}]};
+  });
+  h.context.setTimeout=setTimeout;
+  assert.equal((await vm.runInContext("api('assignments')",h.context))[0].id,'restored-assignment');
+  await assert.rejects(vm.runInContext("api('answer',{body:'preserve this draft'})",h.context),/write connection lost/);
+  assert.equal(writes,1);
 });

@@ -36,12 +36,19 @@ async function reportExtras(parent,report) {
   const due=field(box,'재제출 마감일 (선택)','retakeDue','','datetime-local'),regrade=field(box,'재제출 뒤 새로 채점','regradeAll','','checkbox');regrade.checked=true;
   add(box,button('과제 전체 재제출 허용',async()=>{if(!confirm('배정된 모든 학생의 재제출을 허용할까요?'))return;await api('retake',{assignment_id:report.assignment.id,allowed:true,regrade:regrade.checked,due_at:localDate(due.value)});await openReport(parent,report.assignment.id);},true),button('과제 전체 재제출 허용 회수',async()=>{await api('retake',{assignment_id:report.assignment.id,allowed:false});await openReport(parent,report.assignment.id);},true));
   await aiBox(parent,{kind:'misconceptions',assignment_id:report.assignment.id},'학급 공통 오개념 제안');
+  if(typeof renderTeacherPeerReviewsPanel==='function')await renderTeacherPeerReviewsPanel(parent,report.assignment.id);
 }
 async function gradeExtras(parent,box,report,student,feedback,fields,level) {
   const phrases=await api('library?kind=phrase'),select=field(box,'자주 쓰는 피드백','phrase','','select');option(select,'','선택하세요');phrases.forEach(p=>option(select,p.id,p.title));
   box.append(button('문구를 피드백에 추가',()=>{const p=phrases.find(p=>p.id===select.value);if(!p)return;feedback.value=(feedback.value+'\n'+p.document.body).trim();feedback.oninput();},true));
   const title=field(box,'문구 이름','phraseTitle');box.append(button('현재 피드백을 문구로 저장',async()=>{await api('library-save',{kind:'phrase',title:title.value,document:{body:feedback.value}});notice('문구를 저장했습니다.');},true));
   box.append(button('최초·수정 답안 비교',()=>compareView(parent,report.assignment.id,student.student_id),true));
+  if(typeof renderStage2TeacherTools==='function'){
+    renderStage2TeacherTools(box, report.assignment.id, student.student_id, student.name);
+  }
+  if(typeof renderStage3TeacherTools==='function'){
+    renderStage3TeacherTools(box, report.assignment.id, student.student_id, student.name);
+  }
   const apply=async()=>{const r=await api('submissions?assignment_id='+report.assignment.id),s=r.students.find(x=>x.student_id===student.student_id);await gradeView(parent,r,s);};
   const modified=original=>({...original,feedback:feedback.value,level:level.value||null,scores:original.scores.map(s=>{const f=fields[report.problem.rubrics[Number(s.criterion.slice(1))-1]?.id];if(f&&f.value==='')throw Error('모든 평가 항목의 점수를 입력해 주세요.');return {...s,score:f?Number(f.value):s.score};})});
   await aiBox(parent,{kind:'grade',assignment_id:report.assignment.id,student_id:student.student_id},'AI 채점 보조',apply,modified);

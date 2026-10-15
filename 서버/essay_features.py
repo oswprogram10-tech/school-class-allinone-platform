@@ -90,7 +90,9 @@ class EssayFeatureMixin:
         if previous:
             with self.connection() as db:
                 self.role(db,actor,'teacher')
-                if self.problem_data(db,previous)['author_id']!=actor:self.feature_error('본인의 문제만 복제할 수 있습니다.',403)
+                original=self.problem_data(db,previous)
+                if original['author_id']!=actor:self.feature_error('본인의 문제만 복제할 수 있습니다.',403)
+                if 'learning' in original and payload.get('learning') is None:self.feature_error('학생용 기준을 포함해 복제해 주세요.',409)
         result=super().problem(actor,payload)
         if previous:
             with self.connection() as db:
@@ -122,6 +124,7 @@ class EssayFeatureMixin:
             for r in document['rubrics']:
                 if not isinstance(r,dict):self.feature_error('평가 요소를 확인해 주세요.')
                 self.feature_text(r.get('label'),'평가 요소',200)
+                self.feature_text(r.get('student_description',''),'학생용 기준',2000,False)
                 if type(r.get('max_score')) is not int or not 0<=r['max_score']<=1000:self.feature_error('템플릿 배점을 확인해 주세요.')
                 guide=r.get('level_guide',{})
                 if isinstance(guide,str):
@@ -173,6 +176,9 @@ class EssayFeatureMixin:
             a=db.execute('SELECT * FROM essay_attachments WHERE id=?',(attachment_id,)).fetchone()
             if not a:self.feature_error('첨부를 찾을 수 없습니다.',404)
             if user['role']=='teacher' and a['owner_id']==actor:return dict(a)
+            if user['role']=='teacher' and assignment_id:
+                assigned=self.assignment_access(db,actor,assignment_id)
+                if attachment_id in {x['id'] for x in self.snapshot(db,assigned).get('attachments',[])}:return dict(a)
             if user['role']=='student' and assignment_id:
                 assigned=self.assigned(db,actor,assignment_id)
                 if attachment_id in {x['id'] for x in self.snapshot(db,assigned).get('attachments',[])}:return dict(a)
@@ -183,7 +189,7 @@ class EssayFeatureMixin:
         with self.connection() as db:
             a=db.execute('SELECT * FROM assignments WHERE id=?',(aid,)).fetchone()
             if not a:self.feature_error('과제를 찾을 수 없습니다.',404)
-            self.own_class(db,actor,a['class_id'])
+            self.assignment_access(db,actor,aid,'assign')
             if allowed and a['status']=='ended':self.feature_error('종료된 과제를 먼저 다시 진행해 주세요.',409)
             targets=[payload['student_id']] if payload.get('student_id') else [r['student_id'] for r in db.execute("SELECT m.student_id FROM class_members m JOIN users u ON u.id=m.student_id WHERE m.class_id=? AND m.status='active' AND u.status='active' AND (? IS NULL OR m.student_id=?)",(a['class_id'],a['student_id'],a['student_id']))]
             # Validate every target first, then update all permissions atomically.
@@ -218,7 +224,9 @@ class EssayFeatureMixin:
         if previous_grade and result['status']=='resubmission_complete':
             detail=self.detail(actor,payload['assignment_id'])
             if detail['version']['version']==result['version']:
-                self.grade(previous_grade['grader_id'],{'answer_version_id':detail['version']['id'],'scores':previous_grade['scores'],'feedback':previous_grade['body'],'level':previous_grade['level'],'confirm':True})
+                with self.read_connection() as db:
+                    owner=db.execute('SELECT teacher_id FROM classes WHERE id=?',(detail['assignment']['class_id'],)).fetchone()['teacher_id']
+                self.grade(owner,{'answer_version_id':detail['version']['id'],'scores':previous_grade['scores'],'feedback':previous_grade['body'],'level':previous_grade['level'],'confirm':True})
             # The teacher's no-regrade choice preserves the evaluation, never automatic publication.
         return result
 
@@ -229,7 +237,7 @@ class EssayFeatureMixin:
             if user['role']=='teacher':
                 a=db.execute('SELECT * FROM assignments WHERE id=?',(assignment_id,)).fetchone()
                 if not a:self.feature_error('과제를 찾을 수 없습니다.',404)
-                self.own_class(db,actor,a['class_id']);sid=student_id
+                self.assignment_access(db,actor,assignment_id);sid=student_id
             else:self.assigned(db,actor,assignment_id);sid=actor
             rows=[dict(r) for r in db.execute('SELECT v.* FROM answer_versions v JOIN answers a ON a.id=v.answer_id WHERE a.assignment_id=? AND a.student_id=? AND v.submitted_at IS NOT NULL ORDER BY v.version',(assignment_id,sid))]
             for r in rows:r['result']=self.public_result(db,r['id'])
@@ -245,7 +253,7 @@ class EssayFeatureMixin:
         report=self.submissions(actor,payload.get('assignment_id'));count=0
         fingerprint=hashlib.sha256(json.dumps({'assignment_id':payload.get('assignment_id'),'body':body},sort_keys=True,ensure_ascii=False).encode()).hexdigest()
         with self.connection() as db:
-            self.own_class(db,actor,report['assignment']['class_id'])
+            self.assignment_access(db,actor,report['assignment']['id'],'grade')
             existing=db.execute('SELECT response FROM essay_common_receipts WHERE owner_id=? AND request_id=?',(actor,request_id)).fetchone()
             if existing:
                 stored=json.loads(existing['response'])
@@ -276,9 +284,11 @@ class EssayFeatureMixin:
                 except (ValueError,TypeError):self.feature_error('통계 기간을 확인해 주세요.')
         if since and until and since>until:self.feature_error('통계 시작일과 종료일을 확인해 주세요.')
         with self.connection() as db:
-            self.own_class(db,actor,class_id)
+            self.class_access(db,actor,class_id,'analyze',roster=True)
             groups={};students={}
             for a in db.execute('SELECT * FROM assignments WHERE class_id=? ORDER BY created_at',(class_id,)).fetchall():
+                try:self.assignment_access(db,actor,a['id'],'analyze')
+                except self.Error:continue
                 p=self.snapshot(db,a);signature=hashlib.sha256(json.dumps({'problem_id':p['id'],'mode':p.get('evaluation_mode','score'),'rubrics':p['rubrics']},sort_keys=True,ensure_ascii=False).encode()).hexdigest()
                 group=groups.setdefault(signature,{'problem':p['title'],'mode':p.get('evaluation_mode','score'),'rubrics':p['rubrics'],'records':[]})
                 for row in db.execute('SELECT a.student_id,u.display_name,v.id AS version_id,v.version,v.submitted_at FROM answers a JOIN users u ON u.id=a.student_id JOIN answer_versions v ON v.answer_id=a.id WHERE a.assignment_id=? AND v.submitted_at IS NOT NULL ORDER BY v.submitted_at,v.version',(a['id'],)):

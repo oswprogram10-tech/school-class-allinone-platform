@@ -21,6 +21,11 @@ class PersonalAIAccountTests(unittest.TestCase):
         self.store.policy_save(actor,{'document':{**{k:'합성 정책 검토 기록' for k in ['purpose','items','retention','contact','deletion_procedure','backup_retention','consent_procedure','ai_review']},'approved':True,'external_ai_approved':True}})
 
     def proposal(self, actor, assignment, student):
+        class_id=self.store.submissions(actor,assignment)['assignment']['class_id']
+        existing=self.store.processing_permissions(actor,class_id)
+        previous=next((r for r in existing['records'] if r['student_id']==student and r['purpose']=='external_ai'),None)
+        self.store.processing_save(actor,{'class_id':class_id,'student_id':student,'purpose':'external_ai','state':'allowed',
+            'evidence':'합성 개인 계정 시험의 명시적 허용','policy_hash':existing['policy_hash'],'revision':previous['revision'] if previous else 0})
         body={'kind':'grade','assignment_id':assignment,'student_id':student,'request_id':'same-id-private-owner'}
         preview=self.store.ai_preview(actor,body)
         return {**body,'preview_hash':preview['hash'],'reviewed':True}

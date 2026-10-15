@@ -3,10 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>생각쑥쑥 2.0 · 학생 배움터</title>
+  <title>생각쑥쑥 3.0 · 학생 배움터</title>
   <link rel="stylesheet" href="/학생용_프로그램/essay.css">
+  <script defer src="/학생용_프로그램/essay-offline.js"></script>
   <script defer src="/학생용_프로그램/essay.js"></script>
   <script defer src="/학생용_프로그램/essay-extra.js"></script>
+  <script defer src="/학생용_프로그램/essay-foundation.js"></script>
+  <script defer src="/학생용_프로그램/essay-curriculum.js"></script>
+  <script defer src="/학생용_프로그램/essay-stage2.js"></script>
+  <script defer src="/학생용_프로그램/essay-stage3.js"></script>
+  <script defer src="/학생용_프로그램/essay-stage4.js"></script>
 </head>
 <body data-role="student">
   <header><div><p class="eyebrow">생각을 쓰고, 배움을 이어가요</p><h1>생각쑥쑥</h1></div><nav><a href="game-entry.html">학급 게임 참여</a><a href="./">기존 학급·게임 화면</a><span id="identity"></span><button id="logout" hidden>로그아웃</button></nav></header>
@@ -15,7 +21,9 @@
     <section id="auth" class="card narrow">
       <h2>학생 로그인</h2>
       <p>선생님이 알려준 학생 ID와 접속 코드를 입력하세요.</p>
-      <form id="login-form"><label>로그인 ID<input name="login" autocomplete="username" required maxlength="80"></label><label>접속 코드<input name="password" type="password" autocomplete="current-password" required maxlength="200"></label><button>로그인</button></form>
+      <form id="login-form" method="post"><label>로그인 ID<input name="login" autocomplete="username" required maxlength="80"></label><label>접속 코드<input name="password" type="password" autocomplete="current-password" required maxlength="200"></label><button disabled>로그인</button></form>
+      <p>로그인 버튼이 계속 비활성 상태라면 연결을 확인하고 화면을 새로 열어 주세요.</p>
+      <noscript>로그인하려면 브라우저에서 JavaScript를 허용해 주세요.</noscript>
       
     </section>
     <div id="workspace" hidden></div>

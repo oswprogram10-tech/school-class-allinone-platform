@@ -19,7 +19,16 @@ class EssayExtensionTests(unittest.TestCase):
 
     def policy(self, approved=True, external=False):
         if external and not self.store.ai_settings('t')['configured']:self.store.ai_account_save('t',{'revision':0,'api_key':'sk-synthetic-key-for-tests-only','model':'synthetic-model','enabled':True})
-        return self.store.policy_save('t',{'document':{**{k:'가상 학교 정책 시험' for k in ['purpose','items','retention','contact','deletion_procedure','backup_retention','consent_procedure','ai_review']},'approved':approved,'external_ai_approved':external}})
+        result=self.store.policy_save('t',{'document':{**{k:'가상 학교 정책 시험' for k in ['purpose','items','retention','contact','deletion_procedure','backup_retention','consent_procedure','ai_review']},'approved':approved,'external_ai_approved':external}})
+        if external:
+            for room in self.store.classes('t'):
+                if not room['owner']:continue
+                existing=self.store.processing_permissions('t',room['id'])
+                for s in self.store.students('t',room['id']):
+                    old=next((r for r in existing['records'] if r['student_id']==s['id'] and r['purpose']=='external_ai'),None)
+                    self.store.processing_save('t',{'class_id':room['id'],'student_id':s['id'],'purpose':'external_ai','state':'allowed',
+                        'evidence':'합성 시험에서 명시적으로 허용한 학생','policy_hash':existing['policy_hash'],'revision':old['revision'] if old else 0})
+        return result
 
     def result(self):
         return {'feedback':'제안 초안','level':None,'scores':[{'criterion':f'r{i+1}','score':r['max_score'],'evidence':'답안에 증발을 설명함'} for i,r in enumerate(self.problem['rubrics'])],'issues':[],'recommendations':[]}
@@ -146,14 +155,16 @@ class EssayExtensionTests(unittest.TestCase):
 
     def test_ai_policy_gate_preview_redaction_and_draft_acceptance(self):
         self.answer(True,'학생의 답안: 물은 증발합니다. 전화 010-1234-5678, email@example.com')
+        self.policy(external=True)
         payload={'kind':'grade','assignment_id':self.assignment,'student_id':self.sid}
         preview=self.store.ai_preview('t',payload)
         sent=json.dumps(preview['data'],ensure_ascii=False)
         self.assertNotIn(self.sid,sent);self.assertNotIn('010-1234-5678',sent);self.assertNotIn('email@example.com',sent)
         payload.update(preview_hash=preview['hash'],reviewed=True,request_id='ai-one')
         with patch.dict(os.environ,{'OPENAI_API_KEY':'synthetic-key','OPENAI_MODEL':'synthetic-model','ESSAY_AI_ENABLED':'1'}),patch.object(essay_ai,'send_openai',return_value=self.result()) as send:
-            with self.assertRaises(EssayError):self.store.ai_propose('t',payload)
-            send.assert_not_called();self.policy(external=True)
+            with patch.dict(os.environ,{'ESSAY_AI_ENABLED':'0'}):
+                with self.assertRaises(EssayError):self.store.ai_propose('t',payload)
+            send.assert_not_called()
             result=self.store.ai_propose('t',payload);self.assertEqual(result['state'],'ready')
             self.assertEqual(self.store.ai_propose('t',payload)['id'],result['id']);send.assert_called_once()
             other={**payload,'kind':'misconceptions'};different=self.store.ai_preview('t',other)

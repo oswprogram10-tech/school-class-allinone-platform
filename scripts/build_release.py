@@ -7,11 +7,11 @@ import re
 import subprocess
 import zipfile
 
-ROOT_FILES = {"START.bat", "launch.py", "README.md", "version.json", "RELEASE_NOTES_2.0.md"}
-REQUIRED = ROOT_FILES | {"교사용_프로그램/Code.gs", "교사용_프로그램/pico/package-lock.json", "서버/start_server.py"}
-ROOT_DIRS = {"서버", "교사용_프로그램", "학생용_프로그램", "게임_서버"}
-PRIVATE_DIRS = {".git", ".essay-secrets", "node_modules", "data", "backups", "tmp", "temp", "device-results"}
-PRIVATE_EXTS = {".db", ".sqlite", ".sqlite3", ".pem", ".key", ".crt", ".p12", ".pfx"}
+ROOT_FILES = {"START.bat", "launch.py", "README.md", "version.json", "RELEASE_NOTES_2.0.md", "RELEASE_NOTES_3.0.md"}
+REQUIRED = (ROOT_FILES - {"RELEASE_NOTES_2.0.md", "RELEASE_NOTES_3.0.md"}) | {"교사용_프로그램/Code.gs", "교사용_프로그램/pico/package-lock.json", "서버/start_server.py"}
+ROOT_DIRS = {"서버", "교사용_프로그램", "학생용_프로그램", "게임_서버", "docs"}
+PRIVATE_DIRS = {".git", ".essay-secrets", "__pycache__", "node_modules", "data", "backups", "tmp", "temp", "device-results"}
+PRIVATE_EXTS = {".db", ".sqlite", ".sqlite3", ".pem", ".key", ".crt", ".p12", ".pfx", ".pyc", ".pyo", ".log"}
 KEY_PATTERN = re.compile(rb"sk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{32,}")
 
 def eligible(path):
@@ -36,10 +36,13 @@ def build(root, output):
     root, output = Path(root).resolve(), Path(output).resolve()
     head = git(root, "rev-parse", "HEAD").decode().strip()
     version = json.loads(git(root, "show", "HEAD:version.json"))
-    if version != {"name":"생각쑥쑥","version":"2.0","tag":"v2.0"}:
+    value=version.get('version','')
+    if (set(version)!={'name','version','tag'} or version['name']!='생각쑥쑥'
+            or not re.fullmatch(r'(?:2\.0|3\.0(?:-(?:alpha|beta|rc)\.[1-9][0-9]*)?)',value) or version['tag']!='v'+value):
         raise ValueError("Release identity mismatch")
     output.mkdir(parents=True, exist_ok=True)
-    paths = [output / "think-grow-2.0.zip", output / "SHA256SUMS.txt", output / "release-manifest.json"]
+    filename='think-grow-'+value+'.zip'
+    paths = [output / filename, output / "SHA256SUMS.txt", output / "release-manifest.json"]
     if any(p.exists() for p in paths):
         raise FileExistsError("Existing release files are never overwritten")
     entries = []
@@ -57,9 +60,10 @@ def build(root, output):
         if KEY_PATTERN.search(content):
             raise ValueError("Possible API key in a deployment file; publication refused")
         entries.append((path, content))
-    if not REQUIRED.issubset({p for p, _ in entries}):
+    required=REQUIRED|{'RELEASE_NOTES_'+value.split('-')[0]+'.md'}
+    if not required.issubset({p for p, _ in entries}):
         raise ValueError("Required release entry point or documentation missing")
-    prefix = "think-grow-2.0/"
+    prefix = 'think-grow-'+value+'/'
     manifest = {**version, "commit":head, "files":[{"path":p,"sha256":hashlib.sha256(c).hexdigest()} for p,c in entries],
                 "containsStudentData":False, "containsAPIKeys":False, "deployment":"GitHub package only; school installation is separate"}
     metadata = (json.dumps(manifest, ensure_ascii=False, indent=2)+"\n").encode("utf-8")
@@ -69,7 +73,7 @@ def build(root, output):
             info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o100644<<16
             archive.writestr(info, content)
     digest = hashlib.sha256(paths[0].read_bytes()).hexdigest()
-    paths[1].write_text(digest+"  think-grow-2.0.zip\n", encoding="utf-8")
+    paths[1].write_text(digest+"  "+filename+"\n", encoding="utf-8")
     paths[2].write_bytes(metadata)
     with zipfile.ZipFile(paths[0]) as archive:
         if archive.testzip() is not None:

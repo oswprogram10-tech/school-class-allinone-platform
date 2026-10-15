@@ -31,7 +31,11 @@ def inspect(path):
         counts={name:db.execute('SELECT count(*) FROM '+name).fetchone()[0] for name in ['users','classes','assignments','answers','answer_versions','grading_results','feedback']}
         digest=hashlib.sha256()
         grade_columns={r[1] for r in db.execute('PRAGMA table_info(grading_results)')}
-        for table,columns in [('answer_versions','id,answer_id,version,body,saved_at,submitted_at'),('grading_results','id,answer_version_id,total_score,confirmed,level'),('feedback','id,grading_id,body,public')]:
+        av_columns={r[1] for r in db.execute('PRAGMA table_info(answer_versions)')}
+        av_cols='id,answer_id,version,body,saved_at,submitted_at'
+        if 'input_mode' in av_columns:
+            av_cols+=',input_mode,recorder_id,transcribed_at'
+        for table,columns in [('answer_versions',av_cols),('grading_results','id,answer_version_id,total_score,confirmed,level'),('feedback','id,grading_id,body,public')]:
             if table=='grading_results' and 'level' not in grade_columns:columns=columns.replace(',level',',NULL AS level')
             for row in db.execute('SELECT '+columns+' FROM '+table+' ORDER BY id'):digest.update(json.dumps(row,ensure_ascii=False).encode())
         for row in db.execute('SELECT grading_id,rubric_id,score FROM grading_scores ORDER BY grading_id,rubric_id'):digest.update(json.dumps(row,ensure_ascii=False).encode())
@@ -43,7 +47,25 @@ def inspect(path):
                 if actual!=row[1]:raise ValueError('첨부 무결성 검사에 실패했습니다.')
                 digest.update((row[0]+actual).encode())
                 digest.update(json.dumps(row[3:],ensure_ascii=False).encode())
-        return {'integrity':integrity,'foreign_key_errors':len(foreign),'schema_version':int(version),'counts':counts,'records_sha256':digest.hexdigest(),'free_bytes':shutil.disk_usage(Path(path).absolute().parent).free}
+        for stage2_table, s2_cols in [
+            ('answer_revisions', 'id,assignment_id,student_id,version_id,revision_points,next_action,reason,created_at'),
+            ('self_reflections', 'id,assignment_id,student_id,understanding,note,created_at'),
+            ('observations', 'id,teacher_id,class_id,student_id,standard_id,note_text,observed_at,created_at'),
+            ('scaffold_usage_logs', 'id,assignment_id,student_id,scaffold_step,viewed_at'),
+            ('game_activity_logs', 'id,game_id,class_id,student_id,event_type,details,sequence,created_at')
+        ]:
+            if db.execute('SELECT 1 FROM sqlite_master WHERE name=?', (stage2_table,)).fetchone():
+                for row in db.execute('SELECT '+s2_cols+' FROM '+stage2_table+' ORDER BY id'):
+                    digest.update(json.dumps(row, ensure_ascii=False).encode())
+        foundation=hashlib.sha256();foundation_counts={}
+        for table in ['class_teacher_grants','student_processing_permissions','student_offline_keys','foundation_migrations','game_runtime_scopes',
+                      'curriculum_releases','standards','problem_learning_specs','lesson_templates','ai_promise_acknowledgements']:
+            if db.execute('SELECT 1 FROM sqlite_master WHERE name=?',(table,)).fetchone():
+                rows=db.execute('SELECT * FROM '+table+' ORDER BY 1,2').fetchall();foundation_counts[table]=len(rows)
+                foundation.update(table.encode())
+                for row in rows:foundation.update(json.dumps(row,ensure_ascii=False).encode())
+        return {'integrity':integrity,'foreign_key_errors':len(foreign),'schema_version':int(version),'counts':counts,'records_sha256':digest.hexdigest(),
+                'foundation_sha256':foundation.hexdigest(),'foundation_counts':foundation_counts,'free_bytes':shutil.disk_usage(Path(path).absolute().parent).free}
 
 
 def backup(source, output):
@@ -55,6 +77,7 @@ def backup(source, output):
     with closing(readonly(source)) as db,closing(sqlite3.connect(target)) as destination:db.backup(destination)
     verified=inspect(target)
     if check['records_sha256']!=verified['records_sha256']:raise ValueError('백업 원문 대조에 실패했습니다. 원본은 그대로 유지됩니다.')
+    if check['foundation_sha256']!=verified['foundation_sha256']:raise ValueError('백업 권한·학생 처리 기록 대조에 실패했습니다.')
     return verified
 
 
@@ -64,6 +87,8 @@ def restore(source, output):
     service=EssayService(output)
     with service.connection() as db:
         db.execute('DELETE FROM essay_sessions')
+        db.execute('DELETE FROM lesson_entry_tokens')
+        db.execute("UPDATE lesson_sessions SET closed_at=COALESCE(closed_at,?)",(datetime.now(timezone.utc).isoformat(),))
         db.execute("UPDATE essay_ai_proposals SET state='failed',error='복구 후 진행 중 요청 폐기; 새로 검토해 주세요.' WHERE state IN ('pending','reviewing')")
         db.execute('UPDATE essay_ai_accounts SET enabled=0')
     after=inspect(output)

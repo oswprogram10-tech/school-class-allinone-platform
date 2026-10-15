@@ -157,6 +157,13 @@ def scan_available_games():
         })
     return games_list
 
+class ClassroomHTTPServer(http.server.ThreadingHTTPServer):
+    # 35 browsers each open several parallel static/API connections at lesson start.
+    # High backlog prevents SYN drops under burst load.
+    request_queue_size = 1024
+    allow_reuse_address = True
+
+
 class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
     def same_origin(self):
         origin = self.headers.get('Origin')
@@ -188,8 +195,10 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
     def json_response(self, status, data):
         self.send_response(status)
         self.send_header('Content-Type', 'application/json; charset=utf-8')
+        encoded = json.dumps(data, ensure_ascii=False).encode('utf-8')
+        self.send_header('Content-Length', str(len(encoded)))
         self.end_headers()
-        self.wfile.write(json.dumps(data, ensure_ascii=False).encode('utf-8'))
+        self.wfile.write(encoded)
 
     def serve_public_file(self, filename, teacher=False):
         if not filename or not os.path.isfile(filename):
@@ -302,12 +311,28 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
             self.send_response(200)
             self.send_header('Content-Type', 'application/json; charset=utf-8')
             self.end_headers()
+            is_teacher = self.has_session('teacher') or game_access.is_teacher(self)
             with message_lock:
                 avail_games = scan_available_games()
                 board_items = list(game_state["leaderboard"].values())
                 board_items.sort(key=lambda x: x.get("score", 0), reverse=True)
                 for rank, item in enumerate(board_items, 1):
                     item["rank"] = rank
+
+                total_score = sum(item.get("score", 0) for item in board_items)
+                curriculum_guides = {
+                    "fraction_blitz": "[수학 5~6학년군] 분수의 덧셈과 뺄셈 원리를 이해하고 빠르고 정확하게 계산하기",
+                    "word_match": "[국어/다교과 3~4학년군] 교과 핵심 어휘의 의미를 바르게 파악하고 문맥에 맞게 활용하기",
+                    "alley8": "[안전한 생활/실과] 우리 동네 교통안전 수칙과 보행자 안전 약속 지키기",
+                    "donut": "[어휘/과학] 다양한 물질의 성질과 교과 개념 낱말 짝 맞추기",
+                    "pico": "[협력/공동체] 친구들과 역할을 나누어 물리 퍼즐 문제를 함께 해결하기"
+                }
+                curriculum_guidance = curriculum_guides.get(game_state["active_game_id"], "교과 연계 기초 기능 협동 학습")
+
+                # W29: If public/student and ranks are not explicitly enabled, hide individual rankings
+                show_ranks = game_state.get("show_ranks", False) or is_teacher
+                public_board = board_items if show_ranks else []
+
                 res = {
                     "server": "online",
                     "ip": LOCAL_IP,
@@ -315,7 +340,13 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
                     "status": game_state["status"],
                     "active_game_id": game_state["active_game_id"],
                     "available_games": avail_games,
-                    "leaderboard": board_items
+                    "leaderboard": public_board,
+                    "curriculum_guidance": curriculum_guidance,
+                    "collaborative_goal": {
+                        "total_score": total_score,
+                        "submissions_count": len(board_items),
+                        "show_ranks": show_ranks
+                    }
                 }
             self.wfile.write(json.dumps(res, ensure_ascii=False).encode('utf-8'))
             return
@@ -375,11 +406,13 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
             self.json_response(400, {'error': '올바른 JSON 객체가 필요합니다.'})
             return
 
-        teacher = self.has_session('teacher')
+        teacher = self.has_session('teacher') or game_access.is_teacher(self)
+        student_user = game_access.actor(self)
+        is_essay_student = bool(student_user and student_user.get('role') == 'student')
         if parsed.path != '/api/verify-code':
             student_request = (parsed.path == '/api/game/score' or
                                (parsed.path == '/api/message' and payload.get('type') == 'STUDENT_SUBMIT'))
-            if not teacher and not (student_request and self.has_session('student')):
+            if not teacher and not (student_request and (self.has_session('student') or is_essay_student)):
                 self.json_response(403, {'error': '이 요청을 실행할 권한이 없습니다.'})
                 return
 
@@ -427,8 +460,11 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
 
         # 3) 게임 룸 제어 (/api/game/control)
         if parsed.path == '/api/game/control':
+            if not (self.has_session('teacher') or game_access.is_teacher(self)):
+                self.json_response(403, {'error': '교사 권한이 필요합니다.'})
+                return
             action = payload.get('action')
-            if action not in {'start', 'stop', 'reset', 'change_game'}:
+            if action not in {'start', 'stop', 'reset', 'change_game', 'toggle_ranks'}:
                 self.json_response(400, {'error': '잘못된 게임 명령입니다.'})
                 return
             if action == 'change_game' and payload.get('game_id') not in {g['id'] for g in scan_available_games()}:
@@ -446,6 +482,8 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
                 elif action == 'change_game':
                     game_state["active_game_id"] = payload.get('game_id', 'fraction_blitz')
                     game_state["leaderboard"] = {}
+                elif action == 'toggle_ranks':
+                    game_state["show_ranks"] = payload.get('show_ranks', not game_state.get('show_ranks', False))
 
                 # 학급 큐로도 게임 룸 상태 전파
                 event_payload = {
@@ -465,16 +503,45 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
 
         # 4) 게임 점수 제출 (/api/game/score)
         if parsed.path == '/api/game/score':
-            st_id = payload.get('student_id', 'STD-UNKNOWN')
-            st_name = payload.get('student_name', '학생')
+            user = game_access.actor(self)
+            has_student_session = self.has_session('student')
+            if not user and not has_student_session:
+                self.json_response(403, {'error': '학생 로그인이 필요합니다.'})
+                return
+
             try:
                 score = int(payload.get('score', 0))
             except (TypeError, ValueError, OverflowError):
                 self.json_response(400, {'error': '점수는 정수여야 합니다.'})
                 return
-            if not isinstance(st_id, str) or not isinstance(st_name, str):
-                self.json_response(400, {'error': '학생 식별 정보가 잘못되었습니다.'})
-                return
+
+            if user:
+                if user.get('role') != 'student':
+                    self.json_response(403, {'error': '학생만 게임 점수를 제출할 수 있습니다.'})
+                    return
+                st_id = user['id']
+                st_name = user['name']
+                # Determine student's active class_id
+                target_class_id = None
+                with essay_api.store().read_connection() as db:
+                    membership = db.execute(
+                        "SELECT class_id FROM class_members WHERE student_id=? AND status='active' LIMIT 1",
+                        (st_id,)
+                    ).fetchone()
+                    if membership:
+                        target_class_id = membership['class_id']
+                if not target_class_id:
+                    self.json_response(403, {'error': '참여 중인 학급이 없습니다.'})
+                    return
+            else:
+                candidate_id = payload.get('student_id')
+                if not candidate_id or not isinstance(candidate_id, str) or candidate_id not in connected_students:
+                    self.json_response(400, {'error': '인증되지 않은 학생 식별 정보입니다.'})
+                    return
+                st_id = candidate_id
+                st_name = connected_students[st_id].get('name', '학생')
+                target_class_id = None
+
             details = payload.get('details', {})
 
             with message_lock:
@@ -494,6 +561,17 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
                     "server_ts": time.time()
                 }
                 append_message(event_payload)
+
+            # Log to verified server game activity logs (W30) for authenticated essay students
+            if user and target_class_id:
+                essay_api.store().log_game_event(st_id, {
+                    'game_id': game_state['active_game_id'],
+                    'class_id': target_class_id,
+                    'student_id': st_id,
+                    'event_type': 'score_submit',
+                    'details': {'score': score, 'details': details},
+                    'sequence': int(time.time() * 1000) % 2147483647
+                })
 
             self.send_response(200)
             self.send_header('Content-Type', 'application/json; charset=utf-8')
@@ -554,7 +632,7 @@ def main():
 
     try:
         socketserver.TCPServer.allow_reuse_address = True
-        with http.server.ThreadingHTTPServer(("", PORT), ClassroomHTTPHandler) as httpd:
+        with ClassroomHTTPServer(("", PORT), ClassroomHTTPHandler) as httpd:
             start_alley8_background()
             start_donut_background()
             start_pico_background()

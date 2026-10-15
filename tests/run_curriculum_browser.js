@@ -1,0 +1,65 @@
+'use strict';
+// Own synthetic fixture and browser. No official catalog claims or external AI calls.
+const {chromium}=require('playwright'),{spawn}=require('node:child_process'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..'),tempRoot=path.join(__dirname,'tmp');fs.mkdirSync(tempRoot,{recursive:true});
+const directory=fs.mkdtempSync(path.join(tempRoot,'curriculum-browser-')),output=path.join(__dirname,'device-results');fs.mkdirSync(output,{recursive:true});
+const base='http://localhost:8883',report={kind:'synthetic curriculum teacher/student real browser',physicalDevicesTested:0,checks:[],errors:[],passed:false};
+let server,browser;
+async function api(context,route,data){const response=data===undefined?await context.request.get(base+'/api/essay/'+route):await context.request.post(base+'/api/essay/'+route,{data});assert(response.ok(),route+' '+response.status()+' '+await response.text());return response.json();}
+async function login(context,credentials,kind){const page=await context.newPage();page.on('pageerror',e=>report.errors.push(e.message));page.on('dialog',d=>d.accept());
+  await page.goto(base+'/'+(kind==='teacher'?'교사용_프로그램':'학생용_프로그램')+'/essay.html');await page.locator('#login-form input[name=login]').fill(credentials.login);await page.locator('#login-form input[name=password]').fill(credentials.password||credentials.code);await page.locator('#login-form button').click();await page.locator('#workspace').waitFor({state:'visible'});return page;}
+async function main(){
+  server=spawn(process.env.PYTHON||'python',['-B','tests/device_server.py','--port','8883','--results',directory,'--parent-pipe'],{cwd:root,stdio:['pipe','pipe','pipe']});
+  await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('fixture startup timeout')),45000);server.stdout.on('data',b=>{if(String(b).includes('TEST_READY')){clearTimeout(timer);resolve();}});server.stderr.on('data',b=>report.errors.push(String(b)));server.on('error',reject);server.on('exit',code=>{clearTimeout(timer);reject(Error('fixture stopped '+code));});});
+  const fixture=JSON.parse(fs.readFileSync(path.join(directory,'fixture.json'),'utf8'));
+  browser=await chromium.launch(require('./browser_launch_options'));
+  const teacher=await browser.newContext(),student=await browser.newContext();
+  const page=await login(teacher,fixture.teacher,'teacher');await page.getByRole('button',{name:'임시 저장하고 나중에 설정',exact:true}).click();
+  await page.getByRole('button',{name:'교육과정 자료',exact:true}).click();await page.getByRole('heading',{name:'성취기준 검색',exact:true}).waitFor();
+  const document={format:'think-grow-curriculum/v1',release:{title:'공식 자료가 아닌 합성 카탈로그',edition:'synthetic-browser-1',source_title:'합성 시험 원문',source_url:'https://example.org/synthetic',source_file_sha256:'a'.repeat(64),license_name:'합성 문구',license_url:'https://example.org/license',review_note:'비공개 합성 검수 메모'},
+    standards:[{code:'SYN-BROWSER-01',body:'실험에서 살펴본 근거를 설명하는 합성 기준',subject:'과학',grade_band:'합성 학년군',content_area:'관찰',source_location:'합성 1쪽'}]};
+  await page.locator('input[name=curriculumFile]').setInputFiles({name:'synthetic-curriculum.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(document),'utf8')});
+  await page.getByRole('button',{name:'파일 미리보기',exact:true}).click();await page.locator('input[name=catalogReviewed]').check();await page.getByRole('button',{name:'검수한 교육과정 저장',exact:true}).click();await page.getByText('교육과정 자료를 저장했습니다.',{exact:true}).waitFor();
+  const catalog=await api(teacher,'curriculum');assert.equal(catalog.total,1);report.checks.push('teacher previews and explicitly imports a provenance-bearing synthetic catalog');
+  await page.getByRole('button',{name:'문제은행·출제',exact:true}).click();
+  for(const [key,value] of Object.entries({title:'브라우저 이중 기준 문항',subject:'과학',grade:'5',unit:'합성 단원'}))await page.locator('input[name='+key+']').fill(value);
+  await page.locator('textarea[name=body]').fill('관찰한 내용과 생각을 연결해 설명하세요.');await page.locator('textarea[name=model_answer]').fill('비공개 정답 문자열');
+  await page.locator('input[name=learningEnabled]').check();await page.getByRole('button',{name:'단계별 예시 적용',exact:true}).click();
+  await page.locator('textarea[name=description]').fill('비공개 교사용 판단 기준');
+  await page.locator('input[name=standardQuery]').fill('SYN-BROWSER');await page.getByRole('button',{name:'검수한 성취기준 찾기',exact:true}).click();await page.getByRole('button',{name:'이 기준 연결',exact:true}).click();
+  const reviewKeys=['alignment','language','evidence','fairness'];for(const key of reviewKeys)await page.locator('input[name=review_'+key+']').check();
+  await page.locator('textarea[name=body]').fill('관찰한 근거와 자신의 생각을 연결해 설명하세요.');for(const key of reviewKeys)assert(!await page.locator('input[name=review_'+key+']').isChecked());
+  for(const key of reviewKeys)await page.locator('input[name=review_'+key+']').check();
+  await page.getByRole('button',{name:'임시 저장',exact:true}).click();await page.getByText('문제 초안을 서버에 저장했습니다.',{exact:true}).waitFor();
+  await page.getByRole('button',{name:'문제은행·출제',exact:true}).click();await page.getByRole('button',{name:'임시저장 불러오기 · 브라우저 이중 기준 문항',exact:true}).click();
+  assert(await page.locator('input[name=learningEnabled]').isChecked());await page.getByText('SYN-BROWSER-01 · 실험에서 살펴본 근거를 설명하는 합성 기준',{exact:true}).waitFor();
+  await page.getByRole('button',{name:'문제 저장',exact:true}).click();await page.getByText('문제를 저장했습니다. 이미 배포된 문제와 평가 기준은 유지됩니다.',{exact:true}).waitFor();
+  const problem=(await api(teacher,'problems')).find(p=>p.title==='브라우저 이중 기준 문항');assert(problem);assert.equal(problem.rubrics[0].max_score,2);assert.equal(problem.learning.standards.length,1);
+  report.checks.push('dual criterion authoring, three-level template, review invalidation and draft recovery');
+  const assignment=await api(teacher,'assignment',{class_id:fixture.class_id,problem_id:problem.id});
+  const learner=await login(student,fixture.students[0],'student');await learner.locator('section[data-assignment-id="'+assignment.id+'"]').getByRole('button',{name:'문제·답안·피드백 보기'}).click();
+  await learner.getByRole('heading',{name:'이번 글에서 확인해 볼 것',exact:true}).waitFor();await learner.getByText('내가 살펴본 것과 내 생각을 연결해 설명해 보아요.',{exact:true}).waitFor();
+  const detail=await api(student,'detail?assignment_id='+assignment.id);const raw=JSON.stringify(detail);
+  for(const secret of ['비공개 정답 문자열','비공개 교사용 판단 기준','비공개 합성 검수 메모'])assert(!raw.includes(secret));
+  const saved=await api(student,'answer',{assignment_id:assignment.id,body:'근거를 기록한 합성 답안입니다.',expected_version:0,submit:true});
+  const submitted=await api(student,'detail?assignment_id='+assignment.id);const grade=await api(teacher,'grade',{answer_version_id:submitted.version.id,scores:{[problem.rubrics[0].id]:2},feedback:'교사 확인 피드백',confirm:true});
+  assert.equal((await api(student,'detail?assignment_id='+assignment.id)).result,null);await api(teacher,'publish',{grading_id:grade.id});assert.equal((await api(student,'detail?assignment_id='+assignment.id)).result.total_score,2);
+  report.checks.push('student receives only easy criteria; real submission/grading/publication retains rubric IDs and scores');
+  await page.getByRole('button',{name:'브라우저 이중 기준 문항 · 과학 · 5학년 · 합성 단원',exact:true}).click();
+  await page.locator('textarea[name=student_description]').fill('수정한 버전에서만 보여야 하는 기준');for(const key of reviewKeys)await page.locator('input[name=review_'+key+']').check();
+  await page.getByRole('button',{name:'문제 저장',exact:true}).click();await page.getByText('문제를 저장했습니다. 이미 배포된 문제와 평가 기준은 유지됩니다.',{exact:true}).waitFor();
+  assert.equal((await api(student,'detail?assignment_id='+assignment.id)).problem.rubrics[0].student_description,problem.rubrics[0].student_description);
+  await page.getByRole('button',{name:'교육과정 자료',exact:true}).click();await page.getByRole('button',{name:'이 개정판 보관',exact:true}).click();await page.getByRole('button',{name:'이 개정판 다시 사용',exact:true}).waitFor();
+  assert.equal((await api(teacher,'curriculum')).total,0);assert.equal((await api(student,'detail?assignment_id='+assignment.id)).problem.learning.standards.length,1);
+  report.checks.push('problem edit and catalog archive preserve historical student assignment snapshots');
+  await page.setViewportSize({width:390,height:844});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+  await page.screenshot({path:path.join(output,'curriculum-teacher-narrow.png'),fullPage:true});
+  await learner.reload();await learner.locator('section[data-assignment-id="'+assignment.id+'"]').getByRole('button',{name:'문제·답안·피드백 보기'}).click();
+  await learner.screenshot({path:path.join(output,'curriculum-student-criteria.png'),fullPage:true});
+  assert.equal(report.errors.length,0,report.errors.join('\n'));report.passed=true;
+}
+main().catch(e=>{report.errors.push(e.stack||String(e));process.exitCode=1;}).finally(async()=>{
+  if(browser)await browser.close();
+  if(server){server.stdin.end();await new Promise(resolve=>{const timer=setTimeout(()=>{server.kill();resolve();},10000);if(server.exitCode!==null){clearTimeout(timer);resolve();}else server.once('exit',()=>{clearTimeout(timer);resolve();});});}
+  fs.writeFileSync(path.join(output,'curriculum-browser.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
+});

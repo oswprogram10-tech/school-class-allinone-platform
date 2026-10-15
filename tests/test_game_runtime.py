@@ -151,3 +151,13 @@ class GameAccountTests(unittest.TestCase):
             with self.assertRaises(RuntimeErrorResponse):game_access.authorize(self.handler(),self.runtime,'pico')
             self.assertEqual(game_access.authorize(self.handler(),self.runtime,'pico',True),'teacher')
 
+    def test_explicit_shared_game_grant_keeps_owner_scope_and_revokes(self):
+        with self.service.connection() as db:self.service.credential(db,'other','shared-game','synthetic-password')
+        grant={'class_id':self.class_id,'login':'shared-game','actions':['read','game'],'subjects':[],'revision':0}
+        self.service.grant_save('t',grant)
+        with patch.object(game_access,'actor',return_value={'id':'other','role':'teacher'}):
+            self.assertEqual(game_access.class_scope(self.handler(),self.class_id),self.scope)
+            self.assertEqual(game_access.authorize(self.handler(),self.runtime,'pico',True),'teacher')
+            self.service.grant_save('t',{**grant,'revision':1,'revoked':True})
+            with self.assertRaises(RuntimeErrorResponse):game_access.authorize(self.handler(),self.runtime,'pico',True)
+

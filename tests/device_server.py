@@ -6,6 +6,7 @@ import os
 import sqlite3
 import sys
 import tempfile
+import threading
 import uuid
 from contextlib import closing
 from pathlib import Path
@@ -23,6 +24,7 @@ def main():
     parser.add_argument('--results',default=str(ROOT/'tests'/'tmp'/'device-test'))
     parser.add_argument('--checkpoint',action='store_true',help='현재 가상 DB만 새 파일에 보존하고 종료')
     parser.add_argument('--resume-db',help='보존한 가상 DB 사본으로 시험 서버 재개')
+    parser.add_argument('--parent-pipe',action='store_true',help='자동 시험 부모 입력 파이프 종료 시 이 서버만 정상 종료')
     args=parser.parse_args()
     directory=Path(args.results);directory.mkdir(parents=True,exist_ok=True)
     if args.checkpoint or args.resume_db:
@@ -71,9 +73,14 @@ def serve(service,args):
         essay_api._store=service
         class QuietHandler(start_server.ClassroomHTTPHandler):
             def log_message(self,*args):pass
-        class TestHTTPServer(http.server.ThreadingHTTPServer):
-            request_queue_size=128
-        server=TestHTTPServer((args.host,args.port),QuietHandler)
+        server=start_server.ClassroomHTTPServer((args.host,args.port),QuietHandler)
+        start_server.PORT=server.server_address[1]
+        if args.host in {'127.0.0.1','localhost'}:start_server.LOCAL_IP=args.host
+        if args.parent_pipe:
+            def parent_closed():
+                sys.stdin.buffer.read()
+                server.shutdown()
+            threading.Thread(target=parent_closed,daemon=True).start()
         print(f'TEST_READY http://{args.host}:{args.port}',flush=True)
         try:server.serve_forever()
         except KeyboardInterrupt:pass

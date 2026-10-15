@@ -30,6 +30,12 @@ def authorize(handler, runtime, key, control=False):
                 raise RuntimeErrorResponse("연결한 학급이 비활성 상태입니다.", 403)
             if user["role"] == "teacher" and user["id"] == scope["teacher_id"]:
                 return "teacher"
+            if user['role']=='teacher':
+                try:
+                    essay_api.store().class_access(db,user['id'],scope['class_id'],'game')
+                    return 'teacher'
+                except essay_api.EssayError:
+                    pass
             member = db.execute("SELECT 1 FROM class_members WHERE class_id=? AND student_id=? AND status='active'",
                                 (scope["class_id"], user["id"])).fetchone()
             if not control and user["role"] == "student" and member:
@@ -47,7 +53,10 @@ def class_scope(handler, class_id):
     user = actor(handler)
     if not user or user["role"] != "teacher":
         raise RuntimeErrorResponse("학급 연결은 생각쑥쑥 교사 로그인이 필요합니다.", 403)
-    if not any(c["id"] == class_id for c in essay_api.store().classes(user["id"])):
-        raise RuntimeErrorResponse("담당하는 활성 학급만 연결할 수 있습니다.", 403)
-    return {"teacher_id": user["id"], "class_id": class_id}
+    try:
+        with essay_api.store().read_connection() as db:
+            room=essay_api.store().class_access(db,user['id'],class_id,'game')
+    except essay_api.EssayError as error:
+        raise RuntimeErrorResponse(str(error),error.status)
+    return {"teacher_id": room['teacher_id'], "class_id": class_id}
 

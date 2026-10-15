@@ -11,7 +11,10 @@ import secrets
 import shutil
 import stat
 import subprocess
+import threading
 from pathlib import Path
+
+_MASTER_LOCK=threading.Lock()
 
 
 class SecretStore:
@@ -32,6 +35,12 @@ class SecretStore:
         finally:kernel.LocalFree(ctypes.cast(out.data,ctypes.c_void_p))
 
     def master(self, create):
+        # One app process owns a DB. Concurrent first student logins must not
+        # observe the newly created shared POSIX key before its write completes.
+        with _MASTER_LOCK:
+            return self._master_locked(create)
+
+    def _master_locked(self, create):
         path=self.directory/'master.key'
         if create and not path.exists():
             self.directory.mkdir(parents=True,exist_ok=True,mode=0o700)
