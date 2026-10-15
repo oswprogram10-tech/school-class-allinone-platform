@@ -159,8 +159,10 @@ def scan_available_games():
 
 class ClassroomHTTPServer(http.server.ThreadingHTTPServer):
     # 35 browsers each open several parallel static/API connections at lesson start.
-    # High backlog prevents SYN drops under burst load.
-    request_queue_size = 1024
+    # Windows interprets SOMAXCONN as the provider's recommended maximum; a fixed
+    # Linux-sized backlog must not replace it during simultaneous asset loading.
+    # Configure before server_activate() calls listen(), not after binding.
+    request_queue_size = max(512, socket.SOMAXCONN)
     allow_reuse_address = True
 
 
