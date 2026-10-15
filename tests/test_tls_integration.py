@@ -6,6 +6,7 @@ import base64
 import http.client
 import json
 import os
+import shutil
 import signal
 import ssl
 import subprocess
@@ -25,7 +26,17 @@ class TLSIntegrationTests(unittest.TestCase):
             temp=Path(directory).resolve()
             self.assertTrue(temp.is_relative_to(tempRoot.resolve()))
             key,cert=temp/'test.key',temp/'test.pem'
-            subprocess.run(['openssl','req','-x509','-newkey','rsa:2048','-nodes','-sha256','-days','1','-subj','/CN=localhost','-addext','subjectAltName=DNS:localhost,IP:127.0.0.1','-keyout',str(key),'-out',str(cert)],check=True,capture_output=True)
+            openssl = shutil.which('openssl')
+            if not openssl and os.name == 'nt':
+                # Git for Windows ships both MSYS and native MinGW builds; the MSYS
+                # executable may be blocked in restricted Windows environments.
+                for candidate in (Path(os.environ.get('ProgramFiles', 'C:/Program Files'))/'Git/mingw64/bin/openssl.exe', Path('C:/Program Files/OpenSSL-Win64/bin/openssl.exe'), Path(os.environ.get('ProgramFiles', 'C:/Program Files'))/'Git/usr/bin/openssl.exe'):
+                    if candidate.is_file():
+                        openssl = str(candidate)
+                        break
+            if not openssl:
+                self.skipTest('격리 TLS 통합 시험에 필요한 OpenSSL 실행 파일이 없습니다.')
+            subprocess.run([openssl,'req','-x509','-newkey','rsa:2048','-nodes','-sha256','-days','1','-subj','/CN=localhost','-addext','subjectAltName=DNS:localhost,IP:127.0.0.1','-keyout',str(key),'-out',str(cert)],check=True,capture_output=True)
             env={**os.environ,'CLASSROOM_TLS_CERT':str(cert),'CLASSROOM_TLS_KEY':str(key),'CLASSROOM_TLS_CA':str(cert),'CLASSROOM_PUBLIC_HOST':'127.0.0.1','ESSAY_DB_PATH':str(temp/'synthetic.sqlite3'),'ESSAY_AI_ENABLED':'0','CLASSROOM_NO_BROWSER':'1'}
             env.pop('OPENAI_API_KEY',None)
             context=ssl.create_default_context(cafile=str(cert))
@@ -79,7 +90,9 @@ class TLSIntegrationTests(unittest.TestCase):
                 self.assertEqual(request(8000,'/play/pico/dashboard',headers={'Cookie':account_cookie})[0],200)
                 self.assertEqual(request(8000,'/play/pico/dashboard',headers={'Cookie':main_cookie})[0],403)
             finally:
-                if process.poll() is None:process.send_signal(signal.SIGINT)
+                if process.poll() is None:
+                    if os.name=='nt':process.terminate()  # This test's owned child only; Job/pipe cleans game children.
+                    else:process.send_signal(signal.SIGINT)
                 try:process.wait(timeout=12)
                 except subprocess.TimeoutExpired:process.kill();process.wait(timeout=5)
 

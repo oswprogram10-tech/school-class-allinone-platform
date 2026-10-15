@@ -14,7 +14,7 @@ async function data(route,body){const response=body?await context.request.post(b
     for(const key of ['OPENAI_API_KEY','OPENAI_MODEL','CLASSROOM_TLS_CERT','CLASSROOM_TLS_KEY','CLASSROOM_TLS_CA','ESSAY_HTTPS'])delete env[key];
     server=spawn(process.env.PYTHON||'python',['-B','launch.py'],{cwd:root,env,stdio:['ignore','pipe','pipe']});
     for(const stream of [server.stdout,server.stderr])stream.on('data',b=>serverLog=(serverLog+b.toString()).slice(-12000));
-    browser=await chromium.launch({args:['--disable-dev-shm-usage']});context=await browser.newContext({viewport:{width:1600,height:1000},locale:'ko-KR'});
+    browser=await chromium.launch(require('./browser_launch_options'));context=await browser.newContext({viewport:{width:1600,height:1000},locale:'ko-KR'});
     let ready=false;
     for(let i=0;i<100;i++){
       if(server.exitCode!==null)throw Error('Owned server exited: '+serverLog);

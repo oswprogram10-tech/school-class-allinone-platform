@@ -12,22 +12,34 @@ from contextlib import closing, contextmanager
 from pathlib import Path
 from datetime import datetime, timezone
 
+class EssayError(Exception):
+    def __init__(self, message, status=400):
+        super().__init__(message)
+        self.status = status
+
+
 try:
     from .essay_store import EssayStore, utc_now
     from .essay_features import EssayFeatureMixin
     from .essay_ai import EssayAIMixin
     from .essay_setup import EssaySetupMixin
+    from .essay_foundation import EssayFoundationMixin
+    from .essay_curriculum import EssayCurriculumMixin
+    from .essay_stage2 import EssayStage2Mixin, STAGE2_SCHEMA_VERSION
+    from .essay_stage3 import EssayStage3Mixin, STAGE3_SCHEMA_VERSION
+    from .essay_stage4 import EssayStage4Mixin, STAGE4_SCHEMA_VERSION
+    SCHEMA_VERSION = STAGE4_SCHEMA_VERSION
 except ImportError:
     from essay_store import EssayStore, utc_now
     from essay_features import EssayFeatureMixin
     from essay_ai import EssayAIMixin
     from essay_setup import EssaySetupMixin
-
-
-class EssayError(Exception):
-    def __init__(self, message, status=400):
-        super().__init__(message)
-        self.status = status
+    from essay_foundation import EssayFoundationMixin
+    from essay_curriculum import EssayCurriculumMixin
+    from essay_stage2 import EssayStage2Mixin, STAGE2_SCHEMA_VERSION
+    from essay_stage3 import EssayStage3Mixin, STAGE3_SCHEMA_VERSION
+    from essay_stage4 import EssayStage4Mixin, STAGE4_SCHEMA_VERSION
+    SCHEMA_VERSION = STAGE4_SCHEMA_VERSION
 
 
 def ident():
@@ -64,9 +76,9 @@ class _EssayCore(EssayStore):
             with closing(sqlite3.connect(self.path)) as db:
                 if db.execute("SELECT 1 FROM sqlite_master WHERE name='schema_meta'").fetchone():
                     version = db.execute("SELECT value FROM schema_meta WHERE key='schema_version'").fetchone()
-                    if version and int(version[0]) > 4:
+                    if version and int(version[0]) > SCHEMA_VERSION:
                         raise EssayError('지원하지 않는 저장소 버전입니다. 서버를 업데이트해 주세요.',503)
-                    if version and int(version[0]) < 4:
+                    if version and int(version[0]) < SCHEMA_VERSION:
                         self.upgrade_backup()
         super().__init__(path)
         with self.connection() as db:
@@ -119,13 +131,13 @@ class _EssayCore(EssayStore):
             for name,definition in [('show_hint',"INTEGER NOT NULL DEFAULT 1"),('teacher_memo',"TEXT NOT NULL DEFAULT ''"),('char_limit','INTEGER')]:
                 if name not in {r['name'] for r in db.execute('PRAGMA table_info(problems)')}:
                     db.execute(f'ALTER TABLE problems ADD COLUMN {name} {definition}')
-            db.execute("UPDATE schema_meta SET value='4' WHERE key='schema_version'")
+            db.execute("UPDATE schema_meta SET value='4' WHERE key='schema_version' AND CAST(value AS INTEGER)<4")
         self.initialize_features()
 
     def upgrade_backup(self):
         """Always snapshot the current pre-upgrade state, even after today's daily backup."""
         directory=Path(self.path).parent/'backups';directory.mkdir(exist_ok=True)
-        target=directory/(datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')+'-before-schema4-'+ident()+'.sqlite3')
+        target=directory/(datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')+'-before-schema'+str(SCHEMA_VERSION)+'-'+ident()+'.sqlite3')
         with closing(sqlite3.connect(self.path)) as source,closing(sqlite3.connect(target)) as destination:
             source.backup(destination)
         return str(target)
@@ -239,7 +251,7 @@ class _EssayCore(EssayStore):
 
     def students(self, actor, class_id):
         with self.connection() as db:
-            self.own_class(db, actor, class_id)
+            self.class_access(db, actor, class_id, roster=True)
             return [dict(r) for r in db.execute("SELECT u.id,u.display_name AS name,m.number,c.login FROM class_members m JOIN users u ON u.id=m.student_id LEFT JOIN essay_credentials c ON c.user_id=u.id WHERE m.class_id=? AND m.status='active' ORDER BY CAST(m.number AS INTEGER),u.display_name", (class_id,))]
 
     def student(self, actor, payload):
@@ -298,7 +310,8 @@ class _EssayCore(EssayStore):
             if not isinstance(guide,dict) or any(not str(k).isdigit() or not 0<=int(k)<=r['max_score'] or not isinstance(v,str) or len(v)>2000 for k,v in guide.items()):
                 raise EssayError('수준별 기준을 확인해 주세요.')
             checked.append({'id': ident(), 'label': text(r.get('label'), '평가 요소', 200), 'max_score': r['max_score'],
-                            'description': text(r.get('description',''), '평가 내용', 2000, False), 'level_guide': r.get('level_guide', {})})
+                            'description': text(r.get('description',''), '평가 내용', 2000, False), 'level_guide': r.get('level_guide', {}),
+                            'student_description':text(r.get('student_description',''),'학생용 기준',2000,False)})
         if len(json.dumps(checked, ensure_ascii=False)) > 40000:
             raise EssayError('평가 기준이 너무 깁니다.')
         with self.connection() as db:
@@ -308,6 +321,8 @@ class _EssayCore(EssayStore):
                 old = self.problem_data(db, problem_id)
                 if old['author_id'] != actor:
                     raise EssayError('작성한 문제만 수정할 수 있습니다.', 403)
+                if 'learning' in old and payload.get('learning') is None:
+                    raise EssayError('교육과정·학생용 기준 화면을 다시 불러온 뒤 수정해 주세요.',409)
                 # Copy-on-write: assignments referencing the old problem keep their rubric IDs.
                 clean['version'] = old['version'] + 1
                 db.execute("UPDATE problems SET status='archived' WHERE id=?", (problem_id,))
@@ -322,6 +337,7 @@ class _EssayCore(EssayStore):
             for i,r in enumerate(checked):
                 db.execute('INSERT INTO rubrics(id,problem_id,label,description,max_score,level_guide,position) VALUES (?,?,?,?,?,?,?)',
                            (r['id'],clean['id'],r['label'],r['description'],r['max_score'],json.dumps(r['level_guide'],ensure_ascii=False),i))
+            self.save_learning_spec(db,actor,clean['id'],payload,checked)
             self._audit(db, actor, 'save_problem', 'problem', clean['id'], {'previous_id': problem_id})
             return self.problem_data(db, clean['id'])
 
@@ -330,12 +346,13 @@ class _EssayCore(EssayStore):
         if starts and due and starts >= due:
             raise EssayError('마감은 시작 시간 이후여야 합니다.')
         with self.connection() as db:
-            self.own_class(db, actor, payload.get('class_id'))
             problem = self.problem_data(db, payload.get('problem_id'))
+            self.class_access(db, actor, payload.get('class_id'), 'assign', problem['subject'])
             if problem['author_id'] != actor:
                 raise EssayError('작성한 문제만 배포할 수 있습니다.', 403)
             if not problem['rubrics']:
                 raise EssayError('배포 전 평가 기준을 설정해 주세요.')
+            if payload.get('draft') is not True:self.require_learning_review(db,problem)
             student_id = payload.get('student_id') or None
             if student_id and not db.execute("SELECT 1 FROM class_members WHERE class_id=? AND student_id=? AND status='active'", (payload['class_id'], student_id)).fetchone():
                 raise EssayError('학급에 소속된 학생을 선택해 주세요.')
@@ -363,11 +380,18 @@ class _EssayCore(EssayStore):
         with self.connection() as db:
             user = db.execute('SELECT role FROM users WHERE id=?', (actor,)).fetchone()
             if user and user['role'] == 'teacher':
-                rows = db.execute('SELECT a.*,c.name AS class_name,p.title FROM assignments a JOIN classes c ON c.id=a.class_id JOIN problems p ON p.id=a.problem_id WHERE c.teacher_id=? ORDER BY a.created_at DESC', (actor,))
+                rows = db.execute("SELECT a.*,c.name AS class_name,p.title FROM assignments a JOIN classes c ON c.id=a.class_id JOIN problems p ON p.id=a.problem_id WHERE c.status='active' ORDER BY a.created_at DESC")
             else:
                 self.role(db, actor, 'student')
                 rows = db.execute("SELECT a.*,p.title,an.submission_status,an.grading_status FROM assignments a JOIN class_members m ON m.class_id=a.class_id JOIN problems p ON p.id=a.problem_id LEFT JOIN answers an ON an.assignment_id=a.id AND an.student_id=? WHERE a.status!='draft' AND m.student_id=? AND m.status='active' AND (a.student_id IS NULL OR a.student_id=?) ORDER BY a.created_at DESC", (actor,actor,actor))
             result=[dict(r) for r in rows]
+            if user and user['role']=='teacher':
+                accessible=[]
+                for item in result:
+                    try:self.assignment_access(db,actor,item['id'])
+                    except EssayError:continue
+                    accessible.append(item)
+                result=accessible
             for a in result:
                 if a['status']=='draft':state='draft'
                 elif a['status']=='ended':state='ended'
@@ -383,7 +407,33 @@ class _EssayCore(EssayStore):
         if not answer:
             return None
         version = db.execute('SELECT * FROM answer_versions WHERE answer_id=? AND version=?', (answer['id'],answer['current_version'])).fetchone()
-        return dict(version) if version else None
+        if not version:
+            return None
+        ver_dict = dict(version)
+        try:
+            media_rows = db.execute(
+                '''SELECT m.id, m.media_type, m.file_name, m.mime_type, m.byte_size, m.metadata_json, m.created_at
+                   FROM answer_media m
+                   JOIN answer_version_media vm ON vm.media_id = m.id
+                   WHERE vm.version_id = ?
+                   ORDER BY m.created_at ASC''',
+                (ver_dict['id'],)
+            ).fetchall()
+            ver_dict['media'] = [
+                {
+                    'id': r['id'],
+                    'media_type': r['media_type'],
+                    'file_name': r['file_name'],
+                    'mime_type': r['mime_type'],
+                    'byte_size': r['byte_size'],
+                    'metadata': json.loads(r['metadata_json'] or '{}'),
+                    'created_at': r['created_at']
+                }
+                for r in media_rows
+            ]
+        except Exception:
+            pass
+        return ver_dict
 
     def detail(self, actor, assignment_id):
         with self.connection() as db:
@@ -392,6 +442,7 @@ class _EssayCore(EssayStore):
             for key in ['model_answer','author_id','teacher_memo']:
                 problem.pop(key, None)
             if not problem.get('show_hint',True):problem['hint']=''
+            problem=self.student_problem(problem)
             answer_row = db.execute('SELECT * FROM answers WHERE assignment_id=? AND student_id=?', (assignment_id,actor)).fetchone()
             answer = dict(answer_row) if answer_row else None
             version = self.latest(db, answer)
@@ -414,7 +465,15 @@ class _EssayCore(EssayStore):
             assignment['deadline_extended'] = bool(exception and exception['due_at'] and datetime.now(timezone.utc)<datetime.fromisoformat(exception['due_at']))
             bundle=db.execute('SELECT bundle_id FROM essay_bundle_items WHERE assignment_id=?',(assignment_id,)).fetchone()
             navigation=[dict(r) for r in db.execute('SELECT assignment_id,position FROM essay_bundle_items WHERE bundle_id=? ORDER BY position',(bundle['bundle_id'],))] if bundle else [{'assignment_id':assignment_id,'position':0}]
-            return {'assignment':assignment,'problem':problem,'answer':answer,'version':version,'result':result,'history':history,'navigation':navigation}
+            reflection_data = None
+            if db.execute("SELECT 1 FROM sqlite_master WHERE name='self_reflections'").fetchone():
+                refl = db.execute(
+                    'SELECT understanding, note, created_at FROM self_reflections WHERE assignment_id=? AND student_id=? ORDER BY created_at DESC, rowid DESC LIMIT 1',
+                    (assignment_id, actor)
+                ).fetchone()
+                if refl:
+                    reflection_data = dict(refl)
+            return {'assignment':assignment,'problem':problem,'answer':answer,'version':version,'result':result,'history':history,'navigation':navigation,'reflection':reflection_data}
 
     def save(self, actor, payload):
         text(payload.get('body',''), '답안', 50000, False)
@@ -460,7 +519,7 @@ class _EssayCore(EssayStore):
                 db.execute('INSERT INTO answers(id,assignment_id,student_id) VALUES (?,?,?)',(answer_id,assignment['id'],actor))
             version,stamp = current+1,utc_now()
             version_id = ident()
-            db.execute('INSERT INTO answer_versions VALUES (?,?,?,?,?,?)',(version_id,answer_id,version,body,stamp,stamp if submit else None))
+            db.execute('INSERT INTO answer_versions(id,answer_id,version,body,saved_at,submitted_at) VALUES (?,?,?,?,?,?)',(version_id,answer_id,version,body,stamp,stamp if submit else None))
             status = ('resubmission_complete' if existing and existing['submitted_at'] else 'submitted') if submit else 'draft'
             db.execute("UPDATE answers SET current_version=?,submission_status=?,grading_status='ungraded',submitted_at=COALESCE(?,submitted_at) WHERE id=?",(version,status,stamp if submit else None,answer_id))
             if submit:
@@ -476,7 +535,7 @@ class _EssayCore(EssayStore):
             if not row:
                 raise EssayError('과제를 찾을 수 없습니다.',404)
             assignment = dict(row)
-            self.own_class(db,actor,assignment['class_id'])
+            self.assignment_access(db,actor,assignment_id)
             rows = db.execute("SELECT u.id AS student_id,u.display_name AS name,m.number,a.* FROM class_members m JOIN users u ON u.id=m.student_id LEFT JOIN answers a ON a.student_id=u.id AND a.assignment_id=? WHERE m.class_id=? AND m.status='active' AND (? IS NULL OR u.id=?) ORDER BY CAST(m.number AS INTEGER),u.display_name",(assignment_id,assignment['class_id'],assignment['student_id'],assignment['student_id']))
             result=[]
             for row in rows:
@@ -505,7 +564,7 @@ class _EssayCore(EssayStore):
             if not row:
                 raise EssayError('답안을 찾을 수 없습니다.',404)
             assignment=dict(db.execute('SELECT * FROM assignments WHERE id=?',(row['assignment_id'],)).fetchone())
-            self.own_class(db,actor,assignment['class_id'])
+            self.assignment_access(db,actor,assignment['id'],'grade')
             if row['version'] != row['current_version'] or row['submission_status'] not in {'submitted','resubmission_complete'}:
                 raise EssayError('현재 제출된 답안만 채점할 수 있습니다.',409)
             problem=self.snapshot(db,assignment)
@@ -535,7 +594,7 @@ class _EssayCore(EssayStore):
             if not row:
                 raise EssayError('채점 결과가 없습니다.',404)
             assignment=db.execute('SELECT * FROM assignments WHERE id=?',(row['assignment_id'],)).fetchone()
-            self.own_class(db,actor,assignment['class_id'])
+            self.assignment_access(db,actor,assignment['id'],'publish')
             latest=db.execute('SELECT id FROM grading_results WHERE answer_version_id=? ORDER BY rowid DESC LIMIT 1',(row['answer_version_id'],)).fetchone()
             if not row['confirmed'] or row['version']!=row['current_version'] or latest['id']!=row['id'] or row['submission_status'] not in {'submitted','resubmission_complete'}:
                 raise EssayError('현재 답안의 채점 완료 결과만 공개할 수 있습니다.',409)
@@ -549,7 +608,7 @@ class _EssayCore(EssayStore):
             assignment=db.execute('SELECT * FROM assignments WHERE id=?',(payload.get('assignment_id'),)).fetchone()
             if not assignment:
                 raise EssayError('과제를 찾을 수 없습니다.',404)
-            self.own_class(db,actor,assignment['class_id'])
+            self.assignment_access(db,actor,assignment['id'],'assign')
             student=payload.get('student_id')
             self.assigned(db,student,assignment['id'])
             previous=db.execute('SELECT * FROM essay_exceptions WHERE assignment_id=? AND student_id=?',(assignment['id'],student)).fetchone()
@@ -563,7 +622,7 @@ class _EssayCore(EssayStore):
 
     def export_csv(self, actor, class_id):
         with self.connection() as db:
-            self.own_class(db,actor,class_id)
+            self.class_access(db,actor,class_id,'export',roster=True)
         output=io.StringIO(newline='')
         writer=csv.writer(output)
         writer.writerow(['과제','학생번호','이름','제출상태','제출시각','답안','채점상태','총점','성취수준','항목별점수','피드백','공개여부'])
@@ -573,6 +632,8 @@ class _EssayCore(EssayStore):
         for a in self.assignments(actor):
             if a['class_id']!=class_id:
                 continue
+            with self.connection() as db:
+                self.assignment_access(db,actor,a['id'],'export')
             report=self.submissions(actor,a['id'])
             for s in report['students']:
                 grade=s['grade'] or {}
@@ -606,9 +667,11 @@ class _EssayCore(EssayStore):
         if not isinstance(ids,list) or not 1<=len(ids)<=30 or len(set(ids))!=len(ids):raise EssayError('1~30개의 서로 다른 문제를 선택해 주세요.')
         # Outer transaction owns all child creations; inline inserts prevent partial bundles.
         with self.connection() as db:
-            self.own_class(db,actor,payload.get('class_id'))
             problems=[self.problem_data(db,p) for p in ids]
+            for p in problems:self.class_access(db,actor,payload.get('class_id'),'assign',p['subject'])
             if any(p['author_id']!=actor or not p['rubrics'] for p in problems):raise EssayError('작성한 문제와 평가 기준을 확인해 주세요.')
+            if payload.get('draft') is not True:
+                for p in problems:self.require_learning_review(db,p)
             start,due=date(payload.get('starts_at')),date(payload.get('due_at'))
             if start and due and start>=due:raise EssayError('마감은 시작 이후여야 합니다.')
             student=payload.get('student_id') or None
@@ -629,7 +692,11 @@ class _EssayCore(EssayStore):
         with self.connection() as db:
             a=db.execute('SELECT * FROM assignments WHERE id=?',(payload.get('assignment_id'),)).fetchone()
             if not a:raise EssayError('과제를 찾을 수 없습니다.',404)
-            self.own_class(db,actor,a['class_id'])
+            self.assignment_access(db,actor,a['id'],'assign')
+            candidates=db.execute('SELECT a.* FROM assignments a JOIN essay_bundle_items i ON i.assignment_id=a.id WHERE i.bundle_id IN (SELECT bundle_id FROM essay_bundle_items WHERE assignment_id=?)',(a['id'],)).fetchall()
+            for candidate in candidates or [a]:
+                self.assignment_access(db,actor,candidate['id'],'assign')
+                if state=='published':self.require_learning_review(db,self.snapshot(db,candidate))
             bundle=db.execute('SELECT bundle_id FROM essay_bundle_items WHERE assignment_id=?',(a['id'],)).fetchone()
             if bundle:db.execute('UPDATE assignments SET status=? WHERE id IN (SELECT assignment_id FROM essay_bundle_items WHERE bundle_id=?)',(state,bundle['bundle_id']))
             else:db.execute('UPDATE assignments SET status=? WHERE id=?',(state,a['id']))
@@ -640,7 +707,7 @@ class _EssayCore(EssayStore):
         with self.connection() as db:
             a=db.execute('SELECT * FROM assignments WHERE id=?',(assignment_id,)).fetchone()
             if not a:raise EssayError('과제를 찾을 수 없습니다.',404)
-            self.own_class(db,actor,a['class_id'])
+            self.assignment_access(db,actor,a['id'])
             rows=db.execute('SELECT g.*,v.version,f.body AS feedback,f.public FROM answers a JOIN answer_versions v ON v.answer_id=a.id JOIN grading_results g ON g.answer_version_id=v.id LEFT JOIN feedback f ON f.grading_id=g.id WHERE a.assignment_id=? AND a.student_id=? ORDER BY g.rowid DESC',(assignment_id,student_id))
             return [dict(r) for r in rows]
 
@@ -706,5 +773,5 @@ class _EssayCore(EssayStore):
         return {'status':'recovered','recovery_code':new_code}
 
 
-class EssayService(EssaySetupMixin, EssayAIMixin, EssayFeatureMixin, _EssayCore):
+class EssayService(EssayStage4Mixin, EssayStage3Mixin, EssayStage2Mixin, EssayCurriculumMixin, EssayFoundationMixin, EssaySetupMixin, EssayAIMixin, EssayFeatureMixin, _EssayCore):
     """P0 core with additive P1/operational behavior; preserves public imports."""
