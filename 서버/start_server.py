@@ -226,6 +226,44 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
             return
         self.do_GET()
 
+    def serve_essay_bundle(self, teacher=False):
+        """Keep script order, but use one connection for classroom startup assets."""
+        student_dir = '학생용_프로그램/'
+        common = tuple(student_dir + name for name in (
+            'essay.js', 'essay-extra.js'))
+        tail = tuple(student_dir + name for name in (
+            'essay-foundation.js', 'essay-curriculum.js', 'essay-stage2.js',
+            'essay-stage3.js', 'essay-stage4.js'))
+        sources = (common + (student_dir + 'essay-setup.js', '교사용_프로그램/qrcode.min.js') + tail
+                   if teacher else (student_dir + 'essay-offline.js',) + common + tail)
+        try:
+            modules = []
+            for relative in sources:
+                filename = safe_file(PROJECT_ROOT, relative)
+                if filename is None:
+                    raise OSError('Invalid application asset')
+                with open(filename, 'rb') as source:
+                    modules.append({'path': '/' + relative, 'source': source.read().decode('utf-8-sig')})
+            # Each trusted file still executes as a separate classic script. Raw
+            # concatenation changes function hoisting and strict-mode boundaries.
+            encoded_modules = json.dumps(modules, ensure_ascii=False)
+            content = ("(function(){\n  const modules = " + encoded_modules + ";\n"
+                       "  for(const module of modules){\n"
+                       "    const script=document.createElement('script');\n"
+                       "    script.textContent=module.source+'\\n//# sourceURL='+module.path;\n"
+                       "    document.head.appendChild(script);\n"
+                       "    script.remove();\n"
+                       "  }\n})();\n").encode('utf-8')
+        except (OSError, UnicodeError):
+            self.send_error(503, 'Application scripts are unavailable. Check the installation.')
+            return
+        self.send_response(200)
+        self.send_header('Content-Type', 'application/javascript; charset=utf-8')
+        self.send_header('Content-Length', str(len(content)))
+        self.end_headers()
+        if self.command != 'HEAD':
+            self.wfile.write(content)
+
     def end_headers(self):
         # 실시간 통신 및 캐시 방지
         self.send_header('Cache-Control', 'no-store, no-cache, must-revalidate')
@@ -376,6 +414,9 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
                 relative = clean_path[len(prefix):]
                 if not relative or relative.endswith('/'):
                     relative += 'index.html'
+                if relative == 'essay-app.js' and prefix in {'/학생용_프로그램/', '/교사용_프로그램/'}:
+                    self.serve_essay_bundle(teacher)
+                    return
                 # 교사용 폴더의 서버 소스 및 패키지 파일은 공개하지 않는다.
                 if any(part in {'node_modules', 'server.js', 'package.json', 'package-lock.json'} for part in relative.replace('\\', '/').split('/')):
                     self.send_error(403)
