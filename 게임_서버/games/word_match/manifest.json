@@ -1,0 +1,31 @@
+{
+  "$schema": "https://antigravity.classroom/schemas/game-manifest-v1.json",
+  "schema_version": "1.0",
+  "id": "word_match",
+  "name": "어휘 매칭",
+  "version": "1.0.0",
+  "author": "생각쑥쑥",
+  "description": "교과 단어와 뜻을 올바르게 연결하는 낱말 퍼즐 게임",
+  "category": "국어/어휘",
+  "runtime": {
+    "type": "static",
+    "entry_file": "index.html",
+    "bundled_dependencies": true
+  },
+  "endpoints": {
+    "teacher": null,
+    "student": "/index.html",
+    "studio": null,
+    "health": null
+  },
+  "transports": ["http"],
+  "permissions": {
+    "scope_required": false,
+    "allowed_roles": ["student"]
+  },
+  "storage": {
+    "persists_data": false,
+    "data_dir": "data/",
+    "backup_supported": false
+  }
+}

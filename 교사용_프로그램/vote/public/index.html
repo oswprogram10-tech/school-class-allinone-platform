@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>익명 투표 & 확률 룰렛 (교사용 대시보드)</title>
+  <link rel="stylesheet" href="/vote/style.css">
+  <script src="/vote/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <!-- 네비게이션 헤더 -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+        <a href="/vote/" class="brand" style="text-decoration: none;">
+          <span class="logo-icon">🗳️</span>
+          <span>익명 투표 & 확률 룰렛 <small style="font-size: 0.8rem; font-weight: 600; color: #475569; margin-left: 0.3rem;">[교사용]</small></span>
+        </a>
+        <nav style="display: flex; gap: 0.5rem; align-items: center;">
+          <a href="/교사용_프로그램/" class="btn btn-secondary btn-mini" style="text-decoration: none;">🏠 학급 대시보드</a>
+          <a href="/교사용_프로그램/essay.html" class="btn btn-secondary btn-mini" style="text-decoration: none;">📝 서술형 평가</a>
+          <a href="/교사용_프로그램/game-hub.html" class="btn btn-secondary btn-mini" style="text-decoration: none;">🎮 통합 게임 관제실</a>
+        </nav>
+      </div>
+      <div style="display: flex; gap: 0.75rem; align-items: center;">
+        <span class="status-badge" id="connectionStatus">
+          <span class="status-dot"></span>
+          <span id="connectionText">서버 연결됨</span>
+        </span>
+        <button class="btn btn-primary" id="btnOpenCreateModal">
+          <span>➕</span> 새 투표 만들기
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- 학생 입장 초대 대형 배너 (빔프로젝터/모니터 띄우기용) -->
+    <section class="join-banner">
+      <div class="join-banner-left">
+        <div class="join-title-row">
+          <span class="join-badge">학생 참여 안내</span>
+          <span style="font-size: 0.95rem; color: #475569;">스마트폰이나 태블릿으로 참여하세요!</span>
+        </div>
+        <div class="code-display-box">
+          <div class="code-label">입장 코드 (6자리)</div>
+          <div class="code-number-boxes" id="codeBoxes">
+            <span class="code-digit">-</span>
+            <span class="code-digit">-</span>
+            <span class="code-digit">-</span>
+            <span class="code-digit">-</span>
+            <span class="code-digit">-</span>
+            <span class="code-digit">-</span>
+          </div>
+          <div class="code-help-text">
+            주소창에 <strong id="shortUrlText">...</strong> 접속 후 위 6자리 숫자를 입력하세요.
+          </div>
+        </div>
+      </div>
+
+      <div class="join-banner-right">
+        <div class="qr-card">
+          <img id="qrImage" src="" alt="학생 참여 QR코드">
+          <div style="font-size: 0.85rem; font-weight: 700; color: var(--primary); margin-top: 0.4rem;">
+            📸 카메라로 스캔하면 즉시 입장!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 투표 개요 배너 -->
+    <section class="poll-overview">
+      <div class="poll-info">
+        <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem;">
+          <h2 id="displayPollTitle">투표 제목 로딩 중...</h2>
+          <span class="badge" id="displayPollStatus" style="background: rgba(255,255,255,0.25); padding: 0.25rem 0.65rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 700;">진행 중</span>
+        </div>
+        <p id="displayPollDesc">학생들이 익명으로 안전하게 투표할 수 있습니다.</p>
+      </div>
+      <div class="poll-stats">
+        <div class="stat-item">
+          <div class="stat-value" id="displayTotalVoters">0</div>
+          <div class="stat-label">참여 학생 수</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="displayTotalVotes">0</div>
+          <div class="stat-label">총 득표 수</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="displayOptionCount">0</div>
+          <div class="stat-label">선택지 수</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2단 그리드: 제어 & 실시간 결과 차트 -->
+    <div class="dashboard-grid">
+      <!-- 1. 제어 및 링크 카드 -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">
+            <span>⚙️</span> 투표 진행 제어
+          </h3>
+          <div style="display: flex; gap: 0.4rem;">
+            <button class="btn btn-secondary btn-mini" id="btnToggleStatus">투표 마감</button>
+            <button class="btn btn-danger btn-mini" id="btnResetVotes">득표 초기화</button>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 1rem; padding: 0.5rem 0;">
+          <div class="info-row">
+            <span class="info-title">학생 참여 주소:</span>
+            <div class="vote-url-pill" style="margin-bottom: 0;">
+              <span class="vote-url-text" id="voteUrlText">주소 로딩 중...</span>
+              <button class="btn btn-secondary btn-mini" id="btnCopyUrl">주소 복사</button>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <a id="btnOpenStudentPage" href="/student.html" target="_blank" class="btn btn-secondary" style="font-size: 0.88rem; flex: 1;">
+              <span>📱</span> 학생 화면 직접 열기
+            </a>
+            <button class="btn btn-secondary" id="btnRefreshCode" style="font-size: 0.88rem;">
+              <span>🔄</span> 6자리 코드 변경
+            </button>
+          </div>
+
+          <div style="background: #f8fafc; padding: 0.85rem; border-radius: 8px; font-size: 0.85rem; color: var(--text-secondary); border: 1px dashed var(--border-color); display: flex; flex-direction: column; gap: 0.6rem;">
+            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: 600; color: var(--text-primary);">
+              <input type="checkbox" id="chkShowResults">
+              <span>학생 화면에 실시간 득표수 공개</span>
+            </label>
+            <div>💡 <strong>안내:</strong> 체크를 해제하면 학생 화면에는 투표 항목만 표시되고 득표수는 비공개 처리됩니다. 프로젝터 화면을 띄워두면 학생들은 <strong>QR 코드</strong>나 <strong>6자리 코드</strong>로 간편하게 참여합니다.</div>
+          </div>
+
+          <!-- 데이터 보존 정책 및 개인정보 보호 안내 카드 -->
+          <div style="background: #f1f5f9; padding: 0.85rem; border-radius: 8px; font-size: 0.83rem; color: #334155; border: 1px solid #cbd5e1; display: flex; flex-direction: column; gap: 0.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem;">
+              <div style="font-weight: 700; color: #1e293b; display: flex; align-items: center; gap: 0.4rem;">
+                <span>🔒 개인정보 보호 & 데이터 보존 정책</span>
+              </div>
+              <span class="badge" id="badgeRetentionPolicy" style="background: #e2e8f0; color: #475569; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600;">
+                정책 확인 중...
+              </span>
+            </div>
+            <div id="textRetentionSummary" style="line-height: 1.5; color: #475569;">
+              학생 실명이나 개인 식별 정보는 일절 수집·저장하지 않으며, 기기당 1회 중복 투표 방지를 위해 브라우저 토큰의 <strong>단방향 SHA-256 해시값만 보관</strong>합니다.
+            </div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.2rem;">
+              <button class="btn btn-secondary btn-mini" id="btnOpenRetentionModal">
+                ⚙️ 보유 정책 설정·확정
+              </button>
+              <button class="btn btn-secondary btn-mini" id="btnCreateBackup">
+                💾 지금 안전 백업 생성
+              </button>
+              <button class="btn btn-secondary btn-mini" id="btnPurgeTokenHashes" style="color: #dc2626; border-color: #fca5a5;">
+                🧹 중복 방지 토큰 해시만 정리
+              </button>
+            </div>
+            <div id="textBackupStatus" style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;">
+              💾 <strong>백업 현황:</strong> 확인 중...
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 실시간 투표 집계 현황 카드 -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">
+            <span>📊</span> 실시간 투표 결과 집계
+          </h3>
+          <span style="font-size: 0.85rem; color: var(--text-muted);">실시간 자동 갱신</span>
+        </div>
+
+        <div class="result-list" id="resultList">
+          <!-- 동적 항목 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. 대망의 확률 기반 룰렛 뽑기 카드 -->
+    <div class="card" style="margin-bottom: 2rem;">
+      <div class="card-header">
+        <h3 class="card-title">
+          <span>🎲</span> 투표 결과 기반 확률 룰렛 뽑기
+        </h3>
+        <span style="font-size: 0.88rem; color: var(--primary); font-weight: 600;">
+          ✨ 득표수와 득표율에 정확히 비례하여 당첨 확률이 배정됩니다!
+        </span>
+      </div>
+
+      <div class="roulette-container">
+        <!-- 룰렛 캔버스 -->
+        <div class="roulette-canvas-wrapper">
+          <canvas id="rouletteCanvas"></canvas>
+        </div>
+
+        <!-- 컨트롤 바 -->
+        <div class="roulette-controls">
+          <button class="roulette-btn-spin" id="btnSpinRoulette">
+            SPIN! 룰렛 돌리기
+          </button>
+
+          <div class="roulette-options-bar">
+            <label>
+              <input type="checkbox" id="chkExcludeZero" checked>
+              <span>0표 항목은 룰렛에서 제외 (득표 있는 항목만 추첨)</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 새 투표 만들기 모달 -->
+  <div class="modal-overlay" id="createModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>새 익명 투표 만들기</h3>
+        <button class="btn btn-secondary btn-mini" id="btnCloseCreateModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="inputTitle">투표 제목</label>
+          <input type="text" id="inputTitle" class="form-input" placeholder="예: 학급 반장 선거 / 동아리 활동 선정">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inputDesc">안내 문구 (선택)</label>
+          <input type="text" id="inputDesc" class="form-input" placeholder="예: 솔직한 한 표를 부탁해요!">
+        </div>
+        <div class="form-group">
+          <label class="form-label">선택지 목록 (최소 2개)</label>
+          <div id="optionsContainer">
+            <!-- 항목 동적 추가 -->
+          </div>
+          <button type="button" class="btn btn-secondary" style="width: 100%; margin-top: 0.5rem;" id="btnAddOption">
+            ➕ 항목 추가
+          </button>
+        </div>
+        <div class="form-group" style="margin-top: 1rem; display: flex; flex-direction: column; gap: 0.6rem;">
+          <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+            <input type="checkbox" id="chkMultiple">
+            <span style="font-size: 0.95rem; font-weight: 600;">복수 선택 허용</span>
+          </label>
+          <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+            <input type="checkbox" id="chkCreateShowResults">
+            <span style="font-size: 0.95rem; font-weight: 600;">학생 화면에 실시간 득표수 공개</span>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="btnCancelCreate">취소</button>
+        <button class="btn btn-primary" id="btnSubmitCreate">투표 시작하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 당첨 축하 모달 -->
+  <div class="modal-overlay" id="winnerModal">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="winner-card">
+        <div class="winner-icon">🎉</div>
+        <div class="winner-subtitle">확률 룰렛 추첨 결과!</div>
+        <div class="winner-name" id="winnerName">당첨 항목</div>
+        <div class="winner-detail" id="winnerDetail">
+          득표수: 0표 | 당첨 확률: 0.0%
+        </div>
+        <div style="display: flex; gap: 0.75rem; justify-content: center;">
+          <button class="btn btn-primary btn-lg" id="btnCloseWinnerModal">확인</button>
+        </div>
+      </div>
+    </div>
+  <!-- 데이터 보유 정책 설정 모달 -->
+  <div class="modal-overlay" id="retentionModal">
+    <div class="modal-card" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3>데이터 보유 정책 설정·확정</h3>
+        <button class="btn btn-secondary btn-mini" id="btnCloseRetentionModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.88rem; color: #475569; margin-bottom: 1rem; line-height: 1.4;">
+          학교 및 학급의 개인정보 처리 방침에 따라 투표 참여 식별자(단방향 토큰 해시)의 보유 기간과 관리 기준을 설정하고 확정합니다. 정책 확정 후 토큰 해시를 안전하게 정리할 수 있습니다.
+        </p>
+        <div class="form-group">
+          <label class="form-label" for="selectRetentionPeriod">보유 기간 기준</label>
+          <select id="selectRetentionPeriod" class="form-input" style="background: #fff;">
+            <option value="manual_only">수동 삭제 전까지 보관 (기본)</option>
+            <option value="session_end">수업 종료 시까지 보관 (투표 마감 시 정리)</option>
+            <option value="1_day">1일간 보관</option>
+            <option value="7_days">7일간 보관</option>
+            <option value="semester">학기 종료 시까지 보관 (1학기: 8월 말 / 2학기: 2월 말)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inputRetentionReason">정책 수립 근거 및 메모</label>
+          <input type="text" id="inputRetentionReason" class="form-input" placeholder="예: 2026학년도 학급 자치활동 규정 및 학교 개인정보 지침 준수">
+        </div>
+        <div class="form-group" style="margin-top: 0.75rem;">
+          <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+            <input type="checkbox" id="chkAutoDelete">
+            <span style="font-size: 0.88rem; font-weight: 600;">만료 시 자동 삭제 활성화</span>
+          </label>
+          <div style="font-size: 0.78rem; color: #64748b; margin-top: 0.2rem; margin-left: 1.5rem;">
+            ※ 체크 시 설정된 기간 경과 후 토큰 해시 정리 대상이 됩니다. (투표 집계 결과는 보존)
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="btnCancelRetention">취소</button>
+        <button class="btn btn-primary" id="btnSaveRetention">정책 확정 및 저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 스크립트 로드 -->
+  <script src="/vote/confetti.js"></script>
+  <script src="/vote/roulette.js"></script>
+  <script src="/vote/app.js"></script>
+</body>
+</html>

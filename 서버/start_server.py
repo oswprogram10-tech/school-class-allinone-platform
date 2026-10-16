@@ -22,6 +22,7 @@ if _essay_root not in sys.path:
     sys.path.insert(0, _essay_root)
 from 서버 import essay_api
 from 서버 import classroom_tls, game_api, game_gateway, game_access
+from 서버 import vote_runtime, vote_gateway, vote_ops
 from 서버.app_version import RELEASE, VERSION
 from 서버.game_runtime import GameRuntime, GameScopeStore, RuntimeErrorResponse
 from http.cookies import SimpleCookie, CookieError
@@ -80,6 +81,9 @@ def child_environment():
 GAME_RUNTIME = GameRuntime(PROJECT_ROOT, AUTH_SECRET, child_environment, classroom_tls.protocol, classroom_tls.client_context,
     scope_store=GameScopeStore(os.environ.get('ESSAY_DB_PATH', os.path.join(SERVER_DIR, 'data', 'essay_assessment.sqlite3'))))
 GAME_RUNTIME.public_origin = lambda: f'{classroom_tls.protocol()}://{LOCAL_IP}:{PORT}'
+
+VOTE_PORT = int(os.environ.get('VOTE_PORT', '3100'))
+VOTE_RUNTIME = vote_runtime.VoteRuntime(PROJECT_ROOT, AUTH_SECRET, child_environment, classroom_tls.protocol, port=VOTE_PORT)
 
 def session_token(role, expires=None):
     expires = expires or int(time.time()) + 8 * 60 * 60
@@ -283,6 +287,8 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
             return
         if essay_api.dispatch(self):
             return
+        if vote_gateway.relay(self, VOTE_RUNTIME):
+            return
         if game_api.dispatch(self, GAME_RUNTIME, append_message, LOCAL_IP, PORT):
             return
         if game_gateway.relay(self, GAME_RUNTIME, lambda key: game_access.authorize(self, GAME_RUNTIME, key)):
@@ -427,6 +433,8 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
 
     def do_POST(self):
         if essay_api.dispatch(self):
+            return
+        if vote_gateway.relay(self, VOTE_RUNTIME):
             return
         if game_api.dispatch(self, GAME_RUNTIME, append_message, LOCAL_IP, PORT):
             return
@@ -627,6 +635,10 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
 
 def cleanup_subprocesses():
     GAME_RUNTIME.close()
+    try:
+        VOTE_RUNTIME.stop()
+    except Exception:
+        pass
 
 atexit.register(cleanup_subprocesses)
 
@@ -656,16 +668,18 @@ def open_teacher_tab():
 def main():
     tls_context=classroom_tls.server_context()
     if tls_context:os.environ['ESSAY_HTTPS']='1'
+    scheme = classroom_tls.protocol()
     print("=" * 72)
     print("  🎓 [Antigravity 통합 시스템] AI 학급 진단 & 멀티 게임 원클릭 서버")
     print("=" * 72)
-    print(f"  [1] 학급 교사용 대시보드 : http://localhost:{PORT}/교사용_프로그램/")
-    print(f"  [2] 학생 태블릿 접속 주소: http://{LOCAL_IP}:{PORT}/학생용_프로그램/?code={CLASS_CODE}")
+    print(f"  [1] 학급 교사용 대시보드 : {scheme}://localhost:{PORT}/교사용_프로그램/")
+    print(f"  [2] 학생 태블릿 접속 주소: {scheme}://{LOCAL_IP}:{PORT}/학생용_프로그램/?code={CLASS_CODE}")
     print(f"  [3] 6자리 수업 입장 코드 : [ {CLASS_CODE[:3]}-{CLASS_CODE[3:]} ] ({CLASS_CODE})")
     print(f"  [4] 8번 골목 3D 게임 서버: http://{LOCAL_IP}:8080 (자동 연동)")
     print(f"  [5] 도넛 카운티 퀴즈 배틀: http://{LOCAL_IP}:3000 (자동 연동)")
     print(f"  [6] 피코 파크 협동 액션 : http://{LOCAL_IP}:5000 (자동 연동)")
     print(f"  [7] 교과 학습 게임존 허브 : 분수 블리츠, 어휘 매칭, 8번 골목 3D, 도넛 카운티, 피코 파크 통합 탑재")
+    print(f"  [8] 익명 투표·확률 룰렛 : {scheme}://localhost:{PORT}/vote/ (학생: {scheme}://{LOCAL_IP}:{PORT}/student)")
     print("=" * 72)
     print("  * 선생님 컴퓨터와 같은 Wi-Fi에 연결된 학생 태블릿에서")
     print("    QR코드를 스캔하거나 위 주소로 접속하면 즉시 실시간 동기화됩니다.")
@@ -679,6 +693,7 @@ def main():
             start_alley8_background()
             start_donut_background()
             start_pico_background()
+            threading.Thread(target=VOTE_RUNTIME.ensure_running, daemon=True).start()
             if os.environ.get('CLASSROOM_NO_BROWSER')!='1':
                 threading.Thread(target=open_teacher_tab, daemon=True).start()
             if tls_context:httpd.socket=tls_context.wrap_socket(httpd.socket,server_side=True)

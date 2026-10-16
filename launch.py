@@ -43,6 +43,12 @@ def main():
         print('[오류] Python 3.9 이상이 필요합니다.')
         return 1
     print(f'[확인] Python: {sys.executable}', flush=True)
+    try:
+        import cryptography.hazmat.primitives.asymmetric.ed25519  # noqa: F401
+    except ImportError:
+        print('[오류] 게임 모듈 서명 검증 라이브러리가 없습니다. 저장소 루트에서 python -m pip install -r requirements.txt 를 실행해주세요.')
+        return 1
+    print('[확인] Ed25519 서명 검증 라이브러리: cryptography', flush=True)
     node = shutil.which('node')
     if not node:
         print('[오류] Node.js를 찾을 수 없습니다. Node.js 18 이상 설치 후 실행창을 다시 열어주세요.')
@@ -76,6 +82,31 @@ def main():
         dependency = subprocess.run([node, '-e', "require('ws')"], cwd=pico, capture_output=True, timeout=10)
         if dependency.returncode:
             print('[오류] 설치 후에도 ws 라이브러리를 불러올 수 없습니다.')
+            return 1
+
+    vote_dir = ROOT / '교사용_프로그램' / 'vote'
+    if (vote_dir / 'package.json').is_file():
+        vote_dep = subprocess.run([node, '-e', "require('socket.io'); require('express'); require('qrcode')"], cwd=vote_dir, capture_output=True, timeout=10)
+        if vote_dep.returncode:
+            if args.check:
+                print('[오류] 익명 투표·룰렛 라이브러리가 없습니다. START.bat을 일반 실행하면 설치합니다.')
+                return 1
+            npm = shutil.which('npm.cmd') or shutil.which('npm')
+            if not npm:
+                print('[오류] npm을 찾을 수 없습니다. Node.js 설치를 확인해주세요.')
+                return 1
+            print('[설치] 익명 투표·룰렛 라이브러리를 설치합니다...', flush=True)
+            result = subprocess.run([npm, 'install'], cwd=vote_dir)
+            if result.returncode:
+                print('[오류] 라이브러리 설치 실패. 위의 npm 오류와 인터넷 연결을 확인해주세요.')
+                return result.returncode
+            vote_dep = subprocess.run([node, '-e', "require('socket.io'); require('express'); require('qrcode')"], cwd=vote_dir, capture_output=True, timeout=10)
+            if vote_dep.returncode:
+                print('[오류] 설치 후에도 익명 투표·룰렛 라이브러리를 불러올 수 없습니다.')
+                return 1
+        sqlite_check = subprocess.run([node, '-e', "require('node:sqlite')"], capture_output=True, timeout=10)
+        if sqlite_check.returncode:
+            print('[오류] Node.js 내장 node:sqlite 모듈이 지원되지 않습니다. 익명 투표 기능을 위해 Node.js 22.5.0 이상이 필요합니다.')
             return 1
     print('[확인] 실행 환경 검사 완료.', flush=True)
     if args.check:

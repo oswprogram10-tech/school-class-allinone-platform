@@ -1,0 +1,32 @@
+{
+  "$schema": "https://antigravity.classroom/schemas/game-manifest-v1.json",
+  "schema_version": "1.0",
+  "id": "pico",
+  "name": "피코 파크",
+  "version": "1.0.0",
+  "author": "생각쑥쑥",
+  "description": "모둠 협동으로 퍼즐과 미로를 탈출하는 멀티플레이 게임",
+  "category": "협동/퍼즐",
+  "runtime": {
+    "type": "node_builtin",
+    "entry_file": "server.js",
+    "min_node_version": ">=22.5.0",
+    "bundled_dependencies": true
+  },
+  "endpoints": {
+    "teacher": "/dashboard",
+    "student": "/student.html",
+    "studio": "/play/pico/studio",
+    "health": "/api/health"
+  },
+  "transports": ["websocket", "http"],
+  "permissions": {
+    "scope_required": true,
+    "allowed_roles": ["teacher", "student"]
+  },
+  "storage": {
+    "persists_data": true,
+    "data_dir": "data/",
+    "backup_supported": true
+  }
+}

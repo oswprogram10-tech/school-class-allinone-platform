@@ -1,0 +1,32 @@
+{
+  "$schema": "https://antigravity.classroom/schemas/game-manifest-v1.json",
+  "schema_version": "1.0",
+  "id": "alley8",
+  "name": "8번 골목",
+  "version": "1.0.0",
+  "author": "생각쑥쑥",
+  "description": "골목을 탐험하며 문제를 해결하는 협동 런닝 게임",
+  "category": "체육/모험",
+  "runtime": {
+    "type": "node_builtin",
+    "entry_file": "server.js",
+    "min_node_version": ">=22.5.0",
+    "bundled_dependencies": true
+  },
+  "endpoints": {
+    "teacher": "/teacher/",
+    "student": "/student/",
+    "studio": null,
+    "health": "/api/health"
+  },
+  "transports": ["websocket", "http"],
+  "permissions": {
+    "scope_required": true,
+    "allowed_roles": ["teacher", "student"]
+  },
+  "storage": {
+    "persists_data": true,
+    "data_dir": "data/",
+    "backup_supported": true
+  }
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>익명 투표 참여 (학생용)</title>
+  <link rel="stylesheet" href="/vote/style.css">
+  <script src="/vote/socket.io/socket.io.js"></script>
+</head>
+<body class="student-page-body">
+
+  <header class="student-navbar">
+    <div style="display: flex; align-items: center; gap: 0.5rem; font-weight: 800; color: var(--primary);">
+      <span style="font-size: 1.3rem;">🗳️</span>
+      <span>익명 투표 참여</span>
+    </div>
+    <span class="status-badge" id="studentConnStatus" style="font-size: 0.75rem; padding: 0.2rem 0.6rem;">
+      <span class="status-dot"></span>
+      <span>연결됨</span>
+    </span>
+  </header>
+
+  <div class="student-container">
+    <!-- 1단계: 6자리 코드 입력 화면 (QR로 들어왔다면 자동 스킵) -->
+    <div class="pin-entry-card" id="pinCard" style="display: none;">
+      <div class="pin-icon">🔑</div>
+      <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-primary);">
+        참여 코드 입력
+      </h2>
+      <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.4rem;">
+        선생님 화면에 표시된 <strong>6자리 숫자</strong>를 입력하세요.
+      </p>
+
+      <div class="pin-input-group">
+        <input type="text" id="inputPinCode" class="pin-input" maxlength="6" inputmode="numeric" pattern="[0-9]*" placeholder="000000" autofocus>
+      </div>
+
+      <div id="pinErrorMessage" style="display: none; color: #ef4444; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem;">
+        올바른 6자리 코드를 입력해주세요.
+      </div>
+
+      <button class="btn btn-primary btn-lg" id="btnVerifyPin" style="width: 100%;">
+        입장하기
+      </button>
+    </div>
+
+    <!-- 2단계: 투표 선택지 화면 -->
+    <div class="voter-card" id="voteCard" style="display: none;">
+      <div style="text-align: center; margin-bottom: 1.25rem;">
+        <h1 id="voterPollTitle" style="font-size: 1.35rem; font-weight: 800; color: var(--text-primary);">
+          투표 정보 로딩 중...
+        </h1>
+        <p id="voterPollDesc" style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.35rem;">
+          잠시만 기다려주세요.
+        </p>
+        <div id="closedNotice" style="display: none; margin-top: 0.75rem; background: #fee2e2; color: #991b1b; padding: 0.5rem 0.85rem; border-radius: 8px; font-weight: 600; font-size: 0.88rem;">
+          ⚠️ 이 투표는 현재 마감되었습니다.
+        </div>
+      </div>
+
+      <!-- 선택지 목록 -->
+      <div class="vote-choices-list" id="choicesList">
+        <!-- 동적 렌더링 -->
+      </div>
+
+      <!-- 제출 버튼 -->
+      <button class="btn btn-primary btn-lg" id="btnSubmitVote" style="width: 100%; margin-top: 0.5rem;" disabled>
+        익명 투표 제출하기
+      </button>
+
+      <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 1rem;">
+        🔒 개별 선택 내용은 저장되지 않고 총합만 안전하게 집계되며, 중복 방지를 위한 임의 식별값만 암호화되어 보관됩니다.
+      </p>
+    </div>
+
+    <!-- 3단계: 투표 완료 화면 -->
+    <div class="voter-card voter-completed" id="completedCard" style="display: none;">
+      <div class="voter-completed-icon">🎉</div>
+      <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.5rem;">
+        투표가 완료되었습니다!
+      </h2>
+      <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.5rem;">
+        소중한 익명 투표가 정상적으로 제출되었습니다.<br>
+        선생님 화면의 실시간 결과와 확률 룰렛을 지켜봐 주세요!
+      </p>
+      <div style="padding: 1rem; background: #f8fafc; border-radius: 12px; border: 1px solid var(--border-color); font-size: 0.88rem; color: var(--text-secondary);">
+        🎲 득표율에 따라 룰렛 부채꼴 면적과 당첨 확률이 실시간으로 결정됩니다.
+      </div>
+    </div>
+  </div>
+
+  <script src="/vote/student.js"></script>
+</body>
+</html>

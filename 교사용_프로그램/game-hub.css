@@ -7,3 +7,18 @@ main{padding:20px 28px;width:100%;max-width:none}.page-notice{padding:0 28px;col
 @media(max-width:800px){.page-header{padding:18px;display:block}.page-header nav{margin-top:16px}h1{font-size:24px}main{padding:12px}.page-notice{padding:0 12px}.hub-tab-btn{min-width:140px;padding:12px;flex-basis:calc(50% - 8px)}.hub-tab-pane{padding:14px}.game-select-box{min-width:0;flex-basis:100%}iframe{min-height:520px}.podium-container{gap:6px}.podium-slot{padding:12px 6px}.leaderboard-table{font-size:14px}}
 
 .game-management{padding:16px 20px;margin-bottom:16px;border:1px solid var(--border-hairline);border-radius:12px;background:white}.game-management h2{font-size:19px;margin:0 0 10px}.game-management p{font-size:13px;color:var(--color-slate-gray);margin:8px 0}.game-management select{max-width:100%;padding:8px;border:1px solid var(--border-hairline);border-radius:8px}.game-management pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}.game-management button{margin-top:6px}
+
+.module-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:14px}
+.module-card{border:1px solid var(--border-hairline);border-radius:12px;padding:18px;background:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.module-card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.module-card-title{font-size:16px;font-weight:700;margin:0}
+.module-badge{display:inline-block;padding:3px 8px;border-radius:9999px;font-size:11px;font-weight:600}
+.badge-verified{background:#dcfce7;color:#166534}
+.badge-static{background:#fef9c3;color:#854d0e}
+.badge-blocked{background:#fee2e2;color:#991b1b}
+.module-card-meta{font-size:12.5px;color:var(--color-slate-gray);line-height:1.4}
+.module-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.module-dialog{border:none;border-radius:14px;padding:24px;width:min(680px,94vw);max-height:88vh;overflow-y:auto;box-shadow:0 12px 30px rgba(0,0,0,0.25)}
+.module-dialog::backdrop{background:rgba(0,0,0,0.45)}
+.inspect-card{background:var(--color-mist-gray);border-radius:10px;padding:16px;margin:14px 0;font-size:13.5px}
+.inspect-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(0,0,0,0.05)}

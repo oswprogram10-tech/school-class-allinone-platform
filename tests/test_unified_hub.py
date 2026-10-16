@@ -57,7 +57,7 @@ class TestUnifiedHub(unittest.TestCase):
         allowed = {
             'tests', '게임_서버', '교사용_프로그램', '서버', '학생용_프로그램',
             '.git', '.github', '.gitattributes', '.gitignore', 'launch.py', 'README.md', 'START.bat',
-            'version.json', 'RELEASE_NOTES_2.0.md', 'RELEASE_NOTES_3.0.md', 'scripts', 'dist', 'docs',
+            'requirements.txt', 'version.json', 'RELEASE_NOTES_2.0.md', 'RELEASE_NOTES_3.0.md', 'scripts', 'dist', 'docs',
             'node_modules'  # Ignored local/CI Playwright dependency, never packaged.
         }
         for item in ROOT.iterdir():

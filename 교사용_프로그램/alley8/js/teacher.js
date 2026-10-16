@@ -18,6 +18,25 @@ let currentQuizData = [];
 let sessionStats = null;
 let reconnectTimer = null;
 
+function renderStudentEntry(roomCode) {
+  const code = String(roomCode || '').trim();
+  const url = code
+    ? (window.ClassroomGameURL
+      ? ClassroomGameURL('/student/?room=' + encodeURIComponent(code))
+      : `${location.origin}/student/?room=${encodeURIComponent(code)}`)
+    : '';
+  const label = document.getElementById('student-url');
+  const qr = document.getElementById('student-entry-qr');
+  if (label) label.textContent = url || '룸 코드 발급 대기 중';
+  if (!qr) return;
+  qr.replaceChildren();
+  if (url && typeof QRCode !== 'undefined') {
+    new QRCode(qr, { text: url, width: 144, height: 144, correctLevel: QRCode.CorrectLevel.M });
+  } else if (url) {
+    qr.textContent = 'QR 코드를 불러오지 못했습니다. 학생 주소를 사용하세요.';
+  }
+}
+
 function connect() {
   const host = (location.port === '8080') ? location.host : (location.hostname + ':8080');
   const wsUrl = `${location.protocol==='https:'?'wss:':'ws:'}//${host}/ws/teacher`;
@@ -35,13 +54,14 @@ function connect() {
     switch(msg.type) {
       case 'server_info':
         document.getElementById('room-code-display').textContent = msg.roomCode;
-        document.getElementById('student-url').textContent = window.ClassroomGameURL ? ClassroomGameURL('/student/') : `${location.protocol}//${msg.ip}:${msg.port}/student/`;
+        renderStudentEntry(msg.roomCode);
         currentQuizData = msg.quizData || [...DEFAULT_QUIZ_DATA];
         buildRail();
         renderQuizList();
         break;
       case 'room_code_updated':
         document.getElementById('room-code-display').textContent = msg.roomCode;
+        renderStudentEntry(msg.roomCode);
         break;
       case 'student_list':
         students = {};

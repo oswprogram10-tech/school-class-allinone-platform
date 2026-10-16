@@ -1,0 +1,14 @@
+{
+  "name": "anonymous-vote-roulette",
+  "version": "1.0.0",
+  "description": "익명 투표 및 투표 결과 기반 확률 룰렛 뽑기 프로그램",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.1"
+  }
+}

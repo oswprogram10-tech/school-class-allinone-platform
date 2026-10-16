@@ -1,0 +1,31 @@
+{
+  "$schema": "https://antigravity.classroom/schemas/game-manifest-v1.json",
+  "schema_version": "1.0",
+  "id": "fraction_blitz",
+  "name": "분수 블리츠",
+  "version": "1.0.0",
+  "author": "생각쑥쑥",
+  "description": "분수 덧셈과 뺄셈을 빠르게 계산하는 스피드 미니게임",
+  "category": "수학",
+  "runtime": {
+    "type": "static",
+    "entry_file": "index.html",
+    "bundled_dependencies": true
+  },
+  "endpoints": {
+    "teacher": null,
+    "student": "/index.html",
+    "studio": null,
+    "health": null
+  },
+  "transports": ["http"],
+  "permissions": {
+    "scope_required": false,
+    "allowed_roles": ["student"]
+  },
+  "storage": {
+    "persists_data": false,
+    "data_dir": "data/",
+    "backup_supported": false
+  }
+}

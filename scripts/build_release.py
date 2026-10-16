@@ -7,8 +7,8 @@ import re
 import subprocess
 import zipfile
 
-ROOT_FILES = {"START.bat", "launch.py", "README.md", "version.json", "RELEASE_NOTES_2.0.md", "RELEASE_NOTES_3.0.md"}
-REQUIRED = (ROOT_FILES - {"RELEASE_NOTES_2.0.md", "RELEASE_NOTES_3.0.md"}) | {"교사용_프로그램/Code.gs", "교사용_프로그램/pico/package-lock.json", "서버/start_server.py"}
+ROOT_FILES = {"START.bat", "launch.py", "README.md", "requirements.txt", "version.json", "RELEASE_NOTES_2.0.md", "RELEASE_NOTES_3.0.md"}
+REQUIRED = (ROOT_FILES - {"RELEASE_NOTES_2.0.md", "RELEASE_NOTES_3.0.md", "requirements.txt"}) | {"교사용_프로그램/Code.gs", "교사용_프로그램/pico/package-lock.json", "서버/start_server.py"}
 ROOT_DIRS = {"서버", "교사용_프로그램", "학생용_프로그램", "게임_서버", "docs"}
 PRIVATE_DIRS = {".git", ".essay-secrets", "__pycache__", "node_modules", "data", "backups", "tmp", "temp", "device-results"}
 PRIVATE_EXTS = {".db", ".sqlite", ".sqlite3", ".pem", ".key", ".crt", ".p12", ".pfx", ".pyc", ".pyo", ".log"}

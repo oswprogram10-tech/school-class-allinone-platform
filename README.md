@@ -25,9 +25,10 @@
 
 ## 실행
 
-Python 3.10 이상과 Node.js 18 이상이 필요합니다. Windows에서 `START.bat`을 실행하거나 저장소 루트에서 다음을 실행하세요.
+Python 3.10 이상, `requirements.txt`의 암호화 의존성, Node.js 18 이상이 필요합니다. 새 PC에서는 저장소 루트에서 먼저 의존성을 설치한 뒤 Windows의 `START.bat` 또는 아래 명령으로 실행하세요.
 
 ~~~powershell
+python -m pip install -r requirements.txt
 python -B launch.py --check
 python -B launch.py
 ~~~
@@ -49,7 +50,7 @@ python -B launch.py --config "C:\학교운영\classroom.env"
 
 기본 평가 DB는 `서버/data/essay_assessment.sqlite3`이며 `ESSAY_DB_PATH`가 설정돼 있으면 그 경로를 사용합니다. 3.0의 DB 구조 번호는 9이며 제품 버전 3.0과 별개입니다. 기존 DB는 먼저 백업하고 새 코드 폴더에서 업그레이드하세요. 암호화 보호 파일과 실행 OS 계정도 함께 보존해야 합니다.
 
-배포 ZIP은 커밋된 실행 파일·문서로만 만들며 DB·학생 미디어·백업·API 키·인증서·캐시를 제외합니다. GitHub Actions의 성공한 실행에서 `think-grow-3.0-package` 산출물을 받을 수 있습니다. 기존 v2.0 Release는 보존됩니다.
+배포 ZIP은 커밋된 실행 파일·문서로만 만들며 DB·학생 미디어·백업·API 키·인증서·캐시를 제외합니다. 서명 검증에는 `cryptography` 라이브러리를 사용합니다. 유출된 과거 신뢰키는 폐기했고, 새 프로젝트 자체 키의 공개키만 앱에 등록했습니다. 개인키는 저장소·앱·배포물에 포함하지 않으며 이 키는 교육청 등 외부 기관의 인증을 뜻하지 않습니다. GitHub Actions의 성공한 실행에서 `think-grow-3.0-package` 산출물을 받을 수 있습니다. 기존 v2.0 Release는 보존됩니다.
 
 ## 이번 완료 기준과 남은 현장 확인
 

@@ -15,11 +15,34 @@ def is_teacher(handler):
     user = actor(handler)
     return handler.has_session("teacher") or bool(user and user["role"] == "teacher")
 
+def _has_expired_session_cookie(handler):
+    from http.cookies import SimpleCookie, CookieError
+    import time
+    raw_cookie = handler.headers.get("Cookie", "") if hasattr(handler, "headers") else ""
+    if not raw_cookie:
+        return False
+    try:
+        cookies = SimpleCookie(raw_cookie)
+    except CookieError:
+        return False
+    now = int(time.time())
+    for name in ("classroom_teacher", "classroom_student"):
+        if name in cookies:
+            parts = cookies[name].value.split(".")
+            if len(parts) == 3 and parts[0] in ("teacher", "student") and parts[1].isdigit():
+                if int(parts[1]) <= now:
+                    return True
+    return False
+
 def authorize(handler, runtime, key, control=False):
+    if hasattr(runtime, "_ensure_game"):
+        runtime._ensure_game(key)
     scope = runtime.states[key]["scope"]
     user = actor(handler)
     if scope:
         if not user:
+            if _has_expired_session_cookie(handler):
+                raise RuntimeErrorResponse("세션 권한이 만료되었습니다. 다시 로그인해 주세요.", 403)
             raise RuntimeErrorResponse("생각쑥쑥에 로그인한 담당 학급만 접근할 수 있습니다.", 403)
         if control and user['role']=='teacher' and user['id']==scope['teacher_id']:
             return 'teacher'  # Owner may stop/release an archived reservation safely.
@@ -41,6 +64,8 @@ def authorize(handler, runtime, key, control=False):
             if not control and user["role"] == "student" and member:
                 return "student"
         raise RuntimeErrorResponse("다른 교사·학급의 게임에는 접근할 수 없습니다.", 403)
+    if _has_expired_session_cookie(handler) and not is_teacher(handler) and not handler.has_session("student") and not user:
+        raise RuntimeErrorResponse("세션 권한이 만료되었습니다. 다시 로그인해 주세요.", 403)
     if is_teacher(handler) or (handler.command in {"GET", "HEAD"} and handler.local_teacher()):
         return "teacher"
     if control:

@@ -46,4 +46,11 @@ test('direct-port pages are not patched by the gateway browser adapter',()=>{
   vm.runInNewContext(fs.readFileSync(path.join(root,'게임_서버/game_gateway.js'),'utf8'),{window,location:new URL('http://localhost:5000/student.html')});
   assert.equal(window.fetch,fetch);assert.equal(window.WebSocket,Native);
 });
-
+test('browser relay rewrites custom module IDs and dynamic module ports',async()=>{
+  const calls=[],Native=class{static OPEN=1;constructor(url){calls.push(url);}};
+  const location=new URL('https://school.test:8000/play/chem-lab/student/index.html');
+  const window={fetch:async url=>{calls.push(url);},WebSocket:Native,EventSource:Native,ClassroomGamePublicOrigin:'https://school.test:8000',ClassroomGameModulePort:8123};
+  const context={window,location,URL,Request};vm.runInNewContext(fs.readFileSync(path.join(root,'게임_서버/game_gateway.js'),'utf8'),context);
+  await window.fetch('/api/lab');new window.WebSocket('wss://school.test:8123/ws');new window.EventSource('/events');
+  assert.deepEqual(calls,['https://school.test:8000/play/chem-lab/api/lab','wss://school.test:8000/play/chem-lab/ws','https://school.test:8000/play/chem-lab/events']);
+});

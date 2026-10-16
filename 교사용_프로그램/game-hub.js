@@ -1,13 +1,13 @@
 'use strict';
 // A full-page control surface; game engines and their existing auth stay separate.
-const gameHubTabs=['minigame','alley8','donut','pico'];
+const gameHubTabs=['minigame','alley8','donut','pico','modules'];
 const gameHubPage=()=>document.body.dataset.gameHubPage==='true';
 const gameHubEngines={
   alley8:{port:8080,path:'/teacher/',prefix:'alley8',title:'8번 골목',color:'#e11d48',offline:'🚀 8번 골목 서버 시작'},
   donut:{port:3000,path:'/teacher.html',prefix:'donut',title:'도넛 카운티',color:'#6366f1',offline:'🍩 도넛 카운티 서버 시작'},
   pico:{port:5000,path:'/dashboard',prefix:'pico',title:'피코 파크',color:'#2a9d8f',offline:'🐾 피코 파크 서버 시작'}
 };
-const gameHubRunning={minigame:false,alley8:false,donut:false,pico:false};
+const gameHubRunning={minigame:false,alley8:false,donut:false,pico:false,modules:false};
 const gameHubProblems=new Map(),gameHubRuntime=new Map();
 let currentActiveGameHubTab='minigame',gameHubStudio=false,unifiedGameHubInterval=null,gameHubChecking=false,gameHubChannel=null;
 function gameHubNode(id){return document.getElementById(id);}
@@ -40,6 +40,7 @@ function switchGameHubTab(tabName,keepView=false){
   gameHubTabs.forEach(tab=>{const button=gameHubNode('hubTabBtn_'+tab),pane=gameHubNode('hubPane_'+tab),active=tab===currentActiveGameHubTab;if(button){button.classList.toggle('active',active);button.setAttribute('role','tab');button.setAttribute('aria-selected',String(active));button.setAttribute('aria-controls','hubPane_'+tab);}if(pane){pane.classList.toggle('active',active);pane.hidden=!active;pane.setAttribute('aria-labelledby','hubTabBtn_'+tab);}});
   if(gameHubPage()){const url=gameHubURL(currentActiveGameHubTab);if(gameHubStudio&&currentActiveGameHubTab==='pico')url.searchParams.set('view','studio');history.replaceState(null,'',url.href);}
   const back=gameHubNode('btnPicoStudioBack');if(back)back.hidden=!gameHubStudio;
+  if(currentActiveGameHubTab==='modules')loadInstalledModulesList();
   loadActiveGameHubFrame();renderGameHubManagement();updateGameHubNotice();
 }
 function openUnifiedGameHubModal(defaultTab){
@@ -90,7 +91,7 @@ async function checkGameHubEngine(tab){
 function checkAlley8Status(){return checkGameHubEngine('alley8');}
 function checkDonutStatus(){return checkGameHubEngine('donut');}
 function checkPicoStatus(){return checkGameHubEngine('pico');}
-async function checkAllGamesStatus(){if(gameHubChecking)return;gameHubChecking=true;try{await Promise.all([fetchGameServerStatus(),checkAlley8Status(),checkDonutStatus(),checkPicoStatus()]);}finally{gameHubChecking=false;renderGameHubManagement();}}
+async function checkAllGamesStatus(){if(gameHubChecking)return;gameHubChecking=true;try{await Promise.all([fetchGameServerStatus(),checkAlley8Status(),checkDonutStatus(),checkPicoStatus(),loadInstalledModulesList()]);}finally{gameHubChecking=false;renderGameHubManagement();}}
 async function toggleGameHubEngine(tab){
   const engine=gameHubEngines[tab],button=gameHubNode('btn'+engine.prefix[0].toUpperCase()+engine.prefix.slice(1)+'ToggleServer');if(button&&button.disabled)return;
   if(button){button.disabled=true;button.textContent='처리 중…';}
@@ -152,3 +153,519 @@ function initGameHubPage(){
 window.addEventListener('DOMContentLoaded',initGameHubPage);
 window.addEventListener('pagehide',()=>{clearInterval(unifiedGameHubInterval);unifiedGameHubInterval=null;if(gameHubChannel)gameHubChannel.close();gameHubChannel=null;});
 window.addEventListener('pageshow',event=>{if(event.persisted)initGameHubPage();});
+
+let currentInstalledModules=[],currentInspectData=null,targetUninstallModuleId=null,packageBase64=null;
+
+function openModuleModal(){
+  const modal=gameHubNode('moduleModal');
+  if(modal){
+    if(typeof modal.showModal==='function')modal.showModal();
+    else modal.setAttribute('open','');
+    switchModalTab('catalog');
+    loadCatalogList();
+  }
+}
+
+function closeModuleModal(){
+  const modal=gameHubNode('moduleModal');
+  if(modal){
+    if(typeof modal.close==='function')modal.close();
+    else modal.removeAttribute('open');
+  }
+  currentInspectData=null;
+  packageBase64=null;
+  const card=gameHubNode('packageInspectCard');
+  if(card)card.style.display='none';
+  const fileInput=gameHubNode('packageFileInput');
+  if(fileInput)fileInput.value='';
+  const msg=gameHubNode('installStatusMessage');
+  if(msg)msg.textContent='';
+}
+
+function switchModalTab(tab){
+  const btnCat=gameHubNode('tabBtnModalCatalog'),btnUp=gameHubNode('tabBtnModalUpload');
+  const viewCat=gameHubNode('modalCatalogView'),viewUp=gameHubNode('modalUploadView');
+  if(btnCat){btnCat.style.background=tab==='catalog'?'#216747':'#fff';btnCat.style.color=tab==='catalog'?'#fff':'#17191c';}
+  if(btnUp){btnUp.style.background=tab==='upload'?'#216747':'#fff';btnUp.style.color=tab==='upload'?'#fff':'#17191c';}
+  if(viewCat)viewCat.style.display=tab==='catalog'?'block':'none';
+  if(viewUp)viewUp.style.display=tab==='upload'?'block':'none';
+}
+
+async function loadCatalogList(){
+  const container=gameHubNode('catalogListContainer');
+  if(!container)return;
+  container.innerHTML='<p style="color:var(--color-slate-gray);font-size:13px;">카탈로그를 불러오는 중...</p>';
+  try{
+    const res=await gameHubRequest('/api/games/catalog');
+    const catalog=res.catalog||[];
+    container.innerHTML='';
+    if(!catalog.length){
+      container.innerHTML='<p style="font-size:13px;">사용 가능한 카탈로그 항목이 없습니다.</p>';
+      return;
+    }
+    catalog.forEach(item=>{
+      const card=document.createElement('div');
+      card.style.cssText='border:1px solid var(--border-hairline);border-radius:10px;padding:14px;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;';
+      const info=document.createElement('div');
+
+      const titleRow=document.createElement('div');
+      titleRow.style.cssText='font-weight:700;font-size:14.5px;';
+      titleRow.textContent=(item.name||item.id)+' ';
+      const subSpan=document.createElement('span');
+      subSpan.style.cssText='font-size:12px;color:var(--color-slate-gray);font-weight:normal;';
+      subSpan.textContent=`v${item.version||'1.0.0'} · ${item.author||'미상'}`;
+      titleRow.appendChild(subSpan);
+
+      const descDiv=document.createElement('div');
+      descDiv.style.cssText='font-size:12.5px;color:var(--color-slate-gray);margin-top:3px;';
+      descDiv.textContent=item.description||'';
+
+      const tagDiv=document.createElement('div');
+      tagDiv.style.cssText='font-size:11.5px;margin-top:5px;display:flex;gap:6px;';
+      const badgeSpan=document.createElement('span');
+      badgeSpan.className=`module-badge ${item.signature_status==='verified'?'badge-verified':'badge-static'}`;
+      badgeSpan.textContent=item.runtime_type==='static'?'정적 웹 (샌드박스)':'프로젝트 서명 서버';
+      const catSpan=document.createElement('span');
+      catSpan.style.color='var(--color-slate-gray)';
+      catSpan.textContent=item.category||'';
+      tagDiv.append(badgeSpan,catSpan);
+
+      info.append(titleRow,descDiv,tagDiv);
+
+      const act=document.createElement('div');
+      if(item.installed){
+        const instSpan=document.createElement('span');
+        instSpan.style.cssText='font-size:12.5px;color:#166534;font-weight:600;';
+        instSpan.textContent='✓ 설치됨';
+        act.append(instSpan);
+      }else{
+        const btn=document.createElement('button');
+        btn.type='button';
+        btn.textContent='📥 설치하기';
+        btn.style.cssText='background:#216747;color:#fff;font-weight:600;padding:6px 14px;font-size:13px;';
+        btn.addEventListener('click',()=>installCatalogItem(item.id,btn));
+        act.append(btn);
+      }
+      card.append(info,act);
+      container.append(card);
+    });
+  }catch(err){
+    container.innerHTML=`<p style="color:#dc2626;font-size:13px;">카탈로그 로드 실패: ${err.message}</p>`;
+  }
+}
+
+async function installCatalogItem(catalogId,btn){
+  if(btn){btn.disabled=true;btn.textContent='설치 중...';}
+  const statusMsg=gameHubNode('installStatusMessage');
+  if(statusMsg)statusMsg.textContent='모듈 설치 중입니다...';
+  try{
+    const res=await gameHubRequest('/api/games/install',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({catalog_id:catalogId})
+    });
+    if(statusMsg)statusMsg.textContent=`✓ [${res.name}] 모듈이 성공적으로 설치되었습니다!`;
+    await loadCatalogList();
+    await loadInstalledModulesList();
+    setTimeout(()=>closeModuleModal(),1200);
+  }catch(err){
+    if(statusMsg)statusMsg.textContent=`설치 실패: ${err.message}`;
+    if(btn){btn.disabled=false;btn.textContent='📥 설치하기';}
+  }
+}
+
+function handlePackageFileSelect(event){
+  const file=event.target.files&&event.target.files[0];
+  if(!file)return;
+  const statusMsg=gameHubNode('installStatusMessage');
+  if(statusMsg)statusMsg.textContent='패키지 무결성 및 서명 검사 중...';
+  const reader=new FileReader();
+  reader.onload=async(e)=>{
+    const arrayBuffer=e.target.result;
+    const bytes=new Uint8Array(arrayBuffer);
+    let binary='';
+    const chunk=8192;
+    for(let i=0;i<bytes.length;i+=chunk){
+      binary+=String.fromCharCode.apply(null,bytes.subarray(i,i+chunk));
+    }
+    packageBase64=btoa(binary);
+    try{
+      const report=await gameHubRequest('/api/games/inspect',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({package_base64:packageBase64})
+      });
+      displayInspectCard(report);
+      if(statusMsg)statusMsg.textContent=report.valid?'검사 완료: 설치 가능한 패키지입니다.':'검사 결과: 설치 조건을 만족하지 않습니다.';
+    }catch(err){
+      if(statusMsg)statusMsg.textContent=`검사 요청 실패: ${err.message}`;
+      const card=gameHubNode('packageInspectCard');
+      if(card)card.style.display='none';
+    }
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function displayInspectCard(report){
+  currentInspectData=report;
+  const card=gameHubNode('packageInspectCard');
+  if(!card)return;
+  card.style.display='block';
+
+  const badge=gameHubNode('inspectBadge');
+  const btnInstall=gameHubNode('btnConfirmInstall');
+  const warningsDiv=gameHubNode('inspectWarnings');
+  const errorsDiv=gameHubNode('inspectErrors');
+
+  const setT=(id,v)=>{const n=gameHubNode(id);if(n)n.textContent=v;};
+  setT('inspectTitle',report.name||'알 수 없는 패키지');
+  setT('inspectId',report.id||'-');
+  setT('inspectVersionAuthor',`${report.version||'0.0.0'} / ${report.author||'미상'}`);
+  setT('inspectCategory',report.category||'기타');
+  setT('inspectRuntime',report.runtime_type==='static'?'정적 웹 모듈 (브라우저 격리)':'Node.js 서버형 모듈');
+  setT('inspectFilesSize',`${report.file_count||0}개 파일 / ${(report.total_size?(report.total_size/1024).toFixed(1):0)} KB`);
+  setT('inspectTransports',(report.transports||[]).join(', ')||'http');
+  setT('inspectStorage',report.storage?.persists_data?'데이터 영속 저장 사용':'데이터 저장 안 함');
+
+  if(badge){
+    if(report.signature_status==='verified'){
+      badge.className='module-badge badge-verified';
+      badge.textContent='🟢 프로젝트 서명 확인';
+    }else if(report.signature_status==='static'){
+      badge.className='module-badge badge-static';
+      badge.textContent='🟡 정적 웹 모듈';
+    }else if(report.signature_status==='unsigned'){
+      badge.className='module-badge badge-blocked';
+      badge.textContent='🔴 미서명 서버 모듈 (차단)';
+    }else{
+      badge.className='module-badge badge-blocked';
+      badge.textContent='🔴 서명 위조/불일치';
+    }
+  }
+
+  if(warningsDiv){
+    if(report.warnings&&report.warnings.length){
+      warningsDiv.style.display='block';
+      warningsDiv.textContent='⚠️ '+report.warnings.join(' · ');
+    }else{
+      warningsDiv.style.display='none';
+    }
+  }
+
+  if(errorsDiv){
+    if(report.reasons&&report.reasons.length){
+      errorsDiv.style.display='block';
+      errorsDiv.textContent='⛔ '+report.reasons.join(' · ');
+    }else{
+      errorsDiv.style.display='none';
+    }
+  }
+
+  if(btnInstall){
+    btnInstall.disabled=!report.can_install;
+    btnInstall.title=(!report.can_install&&report.requires_operator_approval)?'미서명 또는 비인가 서버 모듈은 일반 교사가 설치할 수 없습니다.':'';
+  }
+}
+
+async function confirmPackageInstall(){
+  if(!packageBase64||!currentInspectData||!currentInspectData.can_install)return;
+  const btn=gameHubNode('btnConfirmInstall');
+  if(btn){btn.disabled=true;btn.textContent='설치 중...';}
+  const statusMsg=gameHubNode('installStatusMessage');
+  if(statusMsg)statusMsg.textContent='패키지를 설치하고 등록하는 중입니다...';
+  try{
+    const res=await gameHubRequest('/api/games/install',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({package_base64:packageBase64})
+    });
+    if(statusMsg)statusMsg.textContent=`✓ [${res.name}] 모듈이 성공적으로 설치되었습니다!`;
+    await loadInstalledModulesList();
+    setTimeout(()=>closeModuleModal(),1200);
+  }catch(err){
+    if(statusMsg)statusMsg.textContent=`설치 실패: ${err.message}`;
+    if(btn){btn.disabled=false;btn.textContent='설치 진행';}
+  }
+}
+
+async function loadInstalledModulesList(){
+  const container=gameHubNode('installedModulesContainer');
+  const empty=gameHubNode('installedModulesEmpty');
+  if(!container)return;
+  try{
+    const data=await gameHubRequest('/api/games/status');
+    const games=data.games||[];
+    const builtins=new Set(['alley8','donut','pico','fraction_blitz','word_match']);
+    currentInstalledModules=games.filter(g=>!builtins.has(g.id));
+    renderInstalledModules(currentInstalledModules);
+    updateCategoryFilter(currentInstalledModules);
+    const dot=gameHubNode('tabDot_modules');
+    if(dot)dot.style.background=currentInstalledModules.some(m=>m.running)?'#10b981':'#64748b';
+  }catch(err){
+    console.error('Failed to load installed modules:',err);
+  }
+}
+
+function updateCategoryFilter(modules){
+  const filter=gameHubNode('moduleCategoryFilter');
+  if(!filter)return;
+  const old=filter.value;
+  const cats=new Set();
+  modules.forEach(m=>{if(m.category)cats.add(m.category);});
+  filter.innerHTML='<option value="">전체 과목 / 분류</option>';
+  cats.forEach(c=>{
+    const opt=document.createElement('option');
+    opt.value=c;
+    opt.textContent=c;
+    filter.append(opt);
+  });
+  filter.value=old||'';
+}
+
+function filterInstalledModules(){
+  const search=(gameHubNode('moduleSearchInput')?.value||'').toLowerCase().trim();
+  const cat=gameHubNode('moduleCategoryFilter')?.value||'';
+  const rtype=gameHubNode('moduleRuntimeFilter')?.value||'';
+  const filtered=currentInstalledModules.filter(m=>{
+    if(cat&&m.category!==cat)return false;
+    if(rtype==='static'&&m.runtime_type&&m.runtime_type!=='static')return false;
+    if(rtype==='server'&&m.runtime_type==='static')return false;
+    if(search){
+      const match=(m.name||'').toLowerCase().includes(search)||(m.id||'').toLowerCase().includes(search)||(m.author||'').toLowerCase().includes(search)||(m.category||'').toLowerCase().includes(search);
+      if(!match)return false;
+    }
+    return true;
+  });
+  renderInstalledModules(filtered);
+}
+
+function safeHttpUrl(rawUrl){
+  if(!rawUrl||typeof rawUrl!=='string')return null;
+  const trimmed=rawUrl.trim();
+  try{
+    const base=(typeof window!=='undefined'&&window.location&&window.location.origin)?window.location.origin:'http://localhost';
+    const u=new URL(trimmed,base);
+    if(u.protocol==='http:'||u.protocol==='https:'){
+      return u.href;
+    }
+  }catch{
+    return null;
+  }
+  return null;
+}
+
+function renderInstalledModules(modules){
+  const container=gameHubNode('installedModulesContainer');
+  const empty=gameHubNode('installedModulesEmpty');
+  if(!container)return;
+  container.innerHTML='';
+  if(!modules.length){
+    if(empty)empty.style.display='block';
+    return;
+  }
+  if(empty)empty.style.display='none';
+
+  const baseOrigin=(typeof window!=='undefined'&&window.location&&window.location.origin)?window.location.origin:'';
+
+  modules.forEach(mod=>{
+    const card=document.createElement('div');
+    card.className='module-card';
+    const isRunning=mod.running===true;
+    const isStatic=mod.runtime_type==='static'||!mod.port;
+
+    const rawStudentUrl=mod.studentUrl||(mod.studentPath?baseOrigin+mod.studentPath:(mod.id?`${baseOrigin}/play/${mod.id}/`:''));
+    const studentUrl=safeHttpUrl(rawStudentUrl)||'';
+
+    const rawTeacherUrl=mod.teacherUrl||(mod.teacherPath?baseOrigin+mod.teacherPath:null);
+    const teacherUrl=rawTeacherUrl?safeHttpUrl(rawTeacherUrl):null;
+
+    // Left info section
+    const infoSection=document.createElement('div');
+
+    // Header (Title & Badge)
+    const cardHeader=document.createElement('div');
+    cardHeader.className='module-card-header';
+
+    const titleH3=document.createElement('h3');
+    titleH3.className='module-card-title';
+    titleH3.textContent=mod.name||mod.title||mod.id||'알 수 없는 모듈';
+
+    const badgeSpan=document.createElement('span');
+    badgeSpan.className=`module-badge ${isStatic?'badge-static':'badge-verified'}`;
+    badgeSpan.textContent=isStatic?'정적 웹':'프로젝트 서명 서버';
+
+    cardHeader.append(titleH3,badgeSpan);
+
+    // Meta section
+    const metaDiv=document.createElement('div');
+    metaDiv.className='module-card-meta';
+    metaDiv.style.marginTop='6px';
+
+    // Row 1: ID & Version
+    const row1=document.createElement('div');
+    const strongId=document.createElement('strong');
+    strongId.textContent='ID: ';
+    const codeId=document.createElement('code');
+    codeId.textContent=mod.id||'-';
+    const spanSep=document.createTextNode(' · ');
+    const strongVer=document.createElement('strong');
+    strongVer.textContent='버전: ';
+    const textVer=document.createTextNode(mod.version||'1.0.0');
+    row1.append(strongId,codeId,spanSep,strongVer,textVer);
+
+    // Row 2: Status
+    const row2=document.createElement('div');
+    const strongStatus=document.createElement('strong');
+    strongStatus.textContent='상태: ';
+    const spanStatus=document.createElement('span');
+    spanStatus.style.fontWeight='600';
+    spanStatus.style.color=isRunning?'#16a34a':'#4b5563';
+    spanStatus.textContent=isRunning?'🟢 실행 중':'⚪ 대기 중';
+    row2.append(strongStatus,spanStatus);
+    if(mod.port){
+      const textPort=document.createTextNode(` (Port ${mod.port})`);
+      row2.appendChild(textPort);
+    }
+
+    // Row 3: Student URL
+    const row3=document.createElement('div');
+    row3.style.cssText='margin-top:4px;font-size:12px;color:var(--color-slate-gray);word-break:break-all;';
+    const strongUrl=document.createElement('strong');
+    strongUrl.textContent='학생 주소: ';
+    const textUrl=document.createTextNode(studentUrl||'(유효하지 않은 주소)');
+    row3.append(strongUrl,textUrl);
+
+    metaDiv.append(row1,row2,row3);
+    infoSection.append(cardHeader,metaDiv);
+
+    // Action buttons section
+    const actionsDiv=document.createElement('div');
+    actionsDiv.className='module-card-actions';
+
+    if(!isStatic){
+      const btnToggle=document.createElement('button');
+      btnToggle.type='button';
+      btnToggle.className=`btn-game-action ${isRunning?'btn-game-stop':'btn-game-start'}`;
+      btnToggle.textContent=isRunning?'⏹️ 서버 중지':'▶️ 서버 시작';
+      btnToggle.addEventListener('click',()=>toggleInstalledModule(mod.id,isRunning));
+      actionsDiv.appendChild(btnToggle);
+    }
+
+    if(teacherUrl){
+      const aTeacher=document.createElement('a');
+      aTeacher.href=teacherUrl;
+      aTeacher.target='_blank';
+      aTeacher.rel='noopener noreferrer';
+      aTeacher.style.textDecoration='none';
+
+      const btnTeacher=document.createElement('button');
+      btnTeacher.type='button';
+      btnTeacher.className='btn-game-action';
+      btnTeacher.style.background='#f3f4f6';
+      btnTeacher.textContent='🖥️ 교사 화면';
+
+      aTeacher.appendChild(btnTeacher);
+      actionsDiv.appendChild(aTeacher);
+    }
+
+    if(studentUrl){
+      const btnCopy=document.createElement('button');
+      btnCopy.type='button';
+      btnCopy.className='btn-game-action';
+      btnCopy.textContent='🔗 학생 주소 복사';
+      btnCopy.addEventListener('click',()=>copyTextToClipboard(studentUrl,'학생 접속 주소를 복사했습니다.'));
+      actionsDiv.appendChild(btnCopy);
+    }
+
+    const btnUninstall=document.createElement('button');
+    btnUninstall.type='button';
+    btnUninstall.className='btn-game-action';
+    btnUninstall.style.cssText='background:#fee2e2;color:#991b1b;border-color:#fecaca;margin-left:auto;';
+    btnUninstall.textContent='🗑️ 제거';
+    btnUninstall.addEventListener('click',()=>openModuleUninstallModal(mod.id,mod.name||mod.id));
+    actionsDiv.appendChild(btnUninstall);
+
+    card.append(infoSection,actionsDiv);
+    container.append(card);
+  });
+}
+
+async function toggleInstalledModule(id,isRunning){
+  const action=isRunning?'stop':'start';
+  try{
+    await gameHubRequest(`/api/games/${id}/${action}`,{method:'POST'});
+    await loadInstalledModulesList();
+    gameHubNotice(`[${id}] 모듈을 ${isRunning?'중지':'시작'}했습니다.`);
+  }catch(err){
+    gameHubNotice(`모듈 제어 실패: ${err.message}`);
+  }
+}
+
+async function copyTextToClipboard(text,successMsg){
+  try{
+    await navigator.clipboard.writeText(text);
+    gameHubNotice(successMsg);
+  }catch{
+    prompt('접속 주소:',text);
+  }
+}
+
+async function openModuleUninstallModal(id,name){
+  targetUninstallModuleId=id;
+  const modal=gameHubNode('moduleUninstallModal');
+  const targetText=gameHubNode('uninstallModalTargetText');
+  const statsText=gameHubNode('uninstallDataStats');
+  if(targetText)targetText.textContent=`[${name}] 모듈의 실행 코드를 안전하게 제거합니다.`;
+  if(statsText)statsText.textContent='데이터 상태 확인 중...';
+  if(modal){
+    if(typeof modal.showModal==='function')modal.showModal();
+    else modal.setAttribute('open','');
+  }
+  try{
+    const dataInfo=await gameHubRequest(`/api/games/${id}/data`);
+    if(statsText){
+      if(dataInfo.has_data&&dataInfo.file_count>0){
+        statsText.textContent=`저장된 학생 활동 데이터: ${dataInfo.file_count}개 파일 (${(dataInfo.total_size/1024).toFixed(1)} KB)이 존재합니다.`;
+      }else{
+        statsText.textContent='이 모듈에 별도로 영속 저장된 데이터 파일이 없습니다.';
+      }
+    }
+  }catch{
+    if(statsText)statsText.textContent='저장 데이터 상태를 조회하지 못했습니다.';
+  }
+}
+
+function closeModuleUninstallModal(){
+  const modal=gameHubNode('moduleUninstallModal');
+  if(modal){
+    if(typeof modal.close==='function')modal.close();
+    else modal.removeAttribute('open');
+  }
+  targetUninstallModuleId=null;
+}
+
+async function executeModuleUninstall(){
+  if(!targetUninstallModuleId)return;
+  const id=targetUninstallModuleId;
+  const keepData=gameHubNode('chkKeepData')?.checked??true;
+  const btn=gameHubNode('btnExecuteUninstall');
+  if(btn){btn.disabled=true;btn.textContent='제거 중...';}
+  try{
+    const res=await gameHubRequest(`/api/games/${id}/uninstall`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({keep_data:keepData})
+    });
+    closeModuleUninstallModal();
+    await loadInstalledModulesList();
+    if(res.data_archived){
+      gameHubNotice(`[${id}] 모듈이 제거되었습니다. 데이터는 보관소(${res.data_archived})에 안전하게 보존되었습니다.`);
+    }else{
+      gameHubNotice(`[${id}] 모듈이 제거되었습니다.`);
+    }
+  }catch(err){
+    gameHubNotice(`모듈 제거 실패: ${err.message}`);
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent='제거 확인';}
+  }
+}

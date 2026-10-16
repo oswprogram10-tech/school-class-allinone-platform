@@ -260,6 +260,7 @@
     </div>
   </main>
 
+  <script src="/교사용_프로그램/qrcode.min.js"></script>
   <script>
     function openMapStudio(){
       try{if(window.parent!==window&&typeof window.parent.openPicoStudio==='function'){window.parent.openPicoStudio();return;}}catch{}
@@ -300,6 +301,7 @@ function escapeHtml(value) {
     function handleServerMessage(msg) {
       if (msg.event === 'INIT_DASHBOARD_STATE') {
         sessionData = msg.sessionState;
+        sessionData.joinCodes = msg.joinCodes || {};
         document.getElementById('serverInfoText').innerText = `ONLINE (${msg.localIp}:${msg.port})`;
         renderGroups();
       } else if (msg.event === 'DASHBOARD_UPDATE_GROUPS') {
@@ -353,6 +355,11 @@ function escapeHtml(value) {
 
           <div class="members-tags">${membersHtml}</div>
 
+          <div style="display:flex;align-items:center;gap:12px;padding:10px;background:#0d1117;border:1px solid var(--border);border-radius:8px;">
+            <div id="picoJoinQr_${g.groupId}" aria-label="${g.groupId}모둠 학생 입장 QR 코드"></div>
+            <div><strong>${g.groupId}모둠 입장 코드</strong><div style="font:700 24px monospace;letter-spacing:4px;color:var(--accent);" id="picoJoinCode_${g.groupId}">----</div><small style="color:var(--muted);">QR을 찍거나 숫자 코드를 입력하세요.</small></div>
+          </div>
+
           <div class="clear-history">
             <div style="font-size: 11px; margin-bottom: 2px;">누적 클리어 기록:</div>
             ${historyHtml}
@@ -365,6 +372,16 @@ function escapeHtml(value) {
           </div>
         `;
         container.appendChild(card);
+        const joinCode = sessionData.joinCodes && sessionData.joinCodes[g.groupId];
+        const codeLabel = document.getElementById(`picoJoinCode_${g.groupId}`);
+        const qrBox = document.getElementById(`picoJoinQr_${g.groupId}`);
+        if (codeLabel) codeLabel.textContent = joinCode || '----';
+        if (qrBox && joinCode && typeof QRCode !== 'undefined') {
+          const studentUrl = window.ClassroomGameURL
+            ? ClassroomGameURL(`/student.html?group=${g.groupId}&code=${encodeURIComponent(joinCode)}`)
+            : new URL(`/student.html?group=${g.groupId}&code=${encodeURIComponent(joinCode)}`, location.origin).href;
+          new QRCode(qrBox, { text: studentUrl, width: 104, height: 104, correctLevel: QRCode.CorrectLevel.M });
+        }
       }
     }
 

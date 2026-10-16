@@ -3,10 +3,10 @@ const test=require('node:test'),assert=require('node:assert/strict'),vm=require(
 const source=fs.readFileSync(path.join(__dirname,'../교사용_프로그램/game-hub.js'),'utf8');
 function harness(page=false,fetcher=async()=>({ok:true,json:async()=>({running:false})})){
   const nodes=new Map(),listeners={},timers=new Set(),navigations=[];
-  function node(){const values=new Set();return {style:{},dataset:{},children:[],src:'about:blank',hidden:false,disabled:false,textContent:'',classList:{toggle(c,on){if(on)values.add(c);else values.delete(c);},contains(c){return values.has(c);}},setAttribute(k,v){this[k]=v;},append(n){this.children.push(n);},replaceChildren(){this.children=[];}};}
-  const document={body:{dataset:{gameHubPage:page?'true':''}},getElementById(id){if(!nodes.has(id))nodes.set(id,node());return nodes.get(id);},createElement:node,querySelectorAll(){return [];}};
+  function node(){const values=new Set();return {style:{},dataset:{},children:[],src:'about:blank',hidden:false,disabled:false,textContent:'',classList:{toggle(c,on){if(on)values.add(c);else values.delete(c);},contains(c){return values.has(c);}},setAttribute(k,v){this[k]=v;},append(...ns){this.children.push(...ns);},appendChild(n){this.children.push(n);return n;},addEventListener(name,fn){(this._listeners=this._listeners||{})[name]=fn;},replaceChildren(){this.children=[];}};}
+  const document={body:{dataset:{gameHubPage:page?'true':''}},getElementById(id){if(!nodes.has(id))nodes.set(id,node());return nodes.get(id);},createElement:node,createTextNode(t){return {textContent:t,nodeType:3};},querySelectorAll(){return [];}};
   const location={href:'https://localhost:8000/교사용_프로그램/index.html?code=synthetic',origin:'https://localhost:8000',protocol:'https:',hostname:'localhost',search:'?code=synthetic',assign(u){navigations.push(u);}};
-  const context=vm.createContext({document,window:{addEventListener(name,fn){listeners[name]=fn;}},location,history:{replaceState(a,b,u){location.href=u;}},URL,AbortController,fetch:fetcher,navigator:{clipboard:{writeText:async()=>{}}},setTimeout,clearTimeout,setInterval(fn,ms){const id={fn,ms};timers.add(id);return id;},clearInterval(id){timers.delete(id);},BroadcastChannel:class{postMessage(){}close(){}},console});
+  const context=vm.createContext({document,window:{addEventListener(name,fn){listeners[name]=fn;},location},location,history:{replaceState(a,b,u){location.href=u;}},URL,AbortController,fetch:fetcher,navigator:{clipboard:{writeText:async()=>{}}},setTimeout,clearTimeout,setInterval(fn,ms){const id={fn,ms};timers.add(id);return id;},clearInterval(id){timers.delete(id);},BroadcastChannel:class{postMessage(){}close(){}},console});
   vm.runInContext(source,context);return {context,nodes,listeners,timers,navigations,location};
 }
 test('legacy game entry points navigate in the same page, preserving known context',()=>{
@@ -31,4 +31,59 @@ test('page polling is single and cleaned up without stopping engines',async()=>{
 });
 test('leaderboard names remain text rather than executable markup',()=>{
   const h=harness(true);vm.runInContext("renderLeaderboard([{rank:1,student_name:'<img src=x onerror=alert(1)>',student_id:'synthetic',score:10}])",h.context);assert.equal(h.nodes.get('podium1Name').textContent,'<img src=x onerror=alert(1)>');assert.equal(h.nodes.get('leaderboardTbody').children[0].children[1].textContent,'<img src=x onerror=alert(1)> (synthetic)');
+});
+test('installed modules render safely with textContent and block dangerous URLs',()=>{
+  const h=harness(true);
+  vm.runInContext(`renderInstalledModules([{
+    id: 'xss-module',
+    name: '<script>alert("xss")</script>',
+    version: '1.0.0',
+    runtime_type: 'static',
+    studentUrl: 'javascript:alert(1)',
+    teacherUrl: 'javascript:alert(2)'
+  }])`, h.context);
+  const container=h.nodes.get('installedModulesContainer');
+  assert.equal(container.children.length, 1);
+  const card=container.children[0];
+  const infoSection=card.children[0];
+  const header=infoSection.children[0];
+  const titleNode=header.children[0];
+  // Verify title is strictly treated as text node
+  assert.equal(titleNode.textContent, '<script>alert("xss")</script>');
+  assert.equal(titleNode.children.length, 0);
+
+  // Verify dangerous teacher URL was blocked
+  const actions=card.children[1];
+  const links=actions.children.filter(c=>c.href!==undefined);
+  assert.equal(links.length, 0, 'javascript: teacherUrl must not create anchor element');
+
+  // Verify badge is '정적 웹'
+  const badge=header.children[1];
+  assert.equal(badge.textContent, '정적 웹');
+});
+test('module signature badges display project trusted signature text correctly',()=>{
+  const h=harness(true);
+  // 1. Installed verified server module
+  vm.runInContext(`renderInstalledModules([{
+    id: 'server-mod',
+    name: '신뢰 서버 모듈',
+    version: '1.2.0',
+    runtime_type: 'node_builtin',
+    port: 3200
+  }])`, h.context);
+  const container=h.nodes.get('installedModulesContainer');
+  const card=container.children[0];
+  const badge=card.children[0].children[0].children[1];
+  assert.equal(badge.textContent, '프로젝트 서명 서버');
+
+  // 2. Inspection card verified badge
+  vm.runInContext(`displayInspectCard({
+    id: 'pkg-signed',
+    name: '서명된 패키지',
+    version: '2.0.0',
+    signature_status: 'verified',
+    can_install: true
+  })`, h.context);
+  const inspectBadge=h.nodes.get('inspectBadge');
+  assert.equal(inspectBadge.textContent, '🟢 프로젝트 서명 확인');
 });

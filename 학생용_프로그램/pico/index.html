@@ -307,6 +307,11 @@
         </select>
       </div>
 
+      <div class="input-group">
+        <label class="input-label" for="inputJoinCode">선생님이 안내한 4자리 모둠 코드</label>
+        <input type="text" id="inputJoinCode" class="text-input" inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="[0-9]{4}" placeholder="예: 0427">
+      </div>
+
       <button id="btnEnterRoom" class="btn-join" onclick="enterRoom()">
         🚀 모둠 방 입장하기
       </button>
@@ -368,6 +373,10 @@
     if (initialName) {
       document.getElementById('inputStudentName').value = initialName;
     }
+    const initialGroup = urlParams.get('group');
+    const initialJoinCode = urlParams.get('code');
+    if (/^[1-6]$/.test(initialGroup || '')) document.getElementById('selectGroup').value = initialGroup;
+    if (/^\d{4}$/.test(initialJoinCode || '')) document.getElementById('inputJoinCode').value = initialJoinCode;
 
     const PICO_PORT = 5000;
     const API_BASE = (location.port === String(PICO_PORT)) ? '' : `${location.protocol}//${location.hostname || 'localhost'}:${PICO_PORT}`;
@@ -424,11 +433,17 @@
     function enterRoom() {
       const name = document.getElementById('inputStudentName').value.trim();
       const gid = parseInt(document.getElementById('selectGroup').value);
+      const joinCode = document.getElementById('inputJoinCode').value.trim();
       const errBox = document.getElementById('lobbyErrorText');
       errBox.style.display = 'none';
 
       if (!name) {
         errBox.innerText = '학생 이름을 입력하세요.';
+        errBox.style.display = 'block';
+        return;
+      }
+      if (!/^\d{4}$/.test(joinCode)) {
+        errBox.innerText = '선생님이 안내한 4자리 숫자 코드를 입력하세요.';
         errBox.style.display = 'block';
         return;
       }
@@ -450,6 +465,7 @@
         ws.send(JSON.stringify({
           event: 'JOIN_GROUP_REQUEST',
           groupId: myGroupId,
+          joinCode,
           studentName: myName,
           colorIndex: (myGroupId % 4)
         }));
@@ -479,6 +495,11 @@
         if (msg.unitTitle) {
           document.getElementById('waitingUnitText').innerText = `${msg.subject || '수학'}: ${msg.unitTitle}`;
         }
+      } else if (msg.event === 'JOIN_GROUP_REJECTED') {
+        const errBox = document.getElementById('lobbyErrorText');
+        errBox.innerText = msg.message || '모둠 코드가 맞지 않습니다.';
+        errBox.style.display = 'block';
+        switchScreen('Lobby');
       } else if (msg.event === 'NEW_PLAYER_JOINED') {
         renderMemberList(msg.members || []);
       } else if (msg.event === 'STAGE_START_SIGNAL') {

@@ -29,7 +29,7 @@ jobs:
         run: npm ci --ignore-scripts
       - name: Install synthetic image and local Korean OCR test dependencies
         run: |
-          python -m pip install Pillow==12.1.1
+          python -m pip install -r requirements.txt Pillow==12.1.1
           sudo apt-get update
           sudo apt-get install -y tesseract-ocr tesseract-ocr-kor fonts-nanum
       - name: Python workflow and regression tests

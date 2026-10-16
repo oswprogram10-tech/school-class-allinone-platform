@@ -2,6 +2,7 @@ const http = process.env.CLASSROOM_TLS_CERT ? require('https') : require('http')
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
+const crypto = require('crypto');
 const { WebSocketServer } = require('ws');
 const security = require('../../서버/classroom_security');
 
@@ -31,6 +32,15 @@ const sessionState = {
   startTime: null,
   groups: {}
 };
+
+const joinCodes = {};
+const issuedJoinCodes = new Set();
+for (let i = 1; i <= sessionState.totalGroups; i++) {
+  let code;
+  do { code = String(crypto.randomInt(0, 10000)).padStart(4, '0'); } while (issuedJoinCodes.has(code));
+  issuedJoinCodes.add(code);
+  joinCodes[i] = code;
+}
 
 // 1~6모둠 초기화
 for (let i = 1; i <= sessionState.totalGroups; i++) {
@@ -211,6 +221,7 @@ function handleMessage(ws, data) {
       ws.send(JSON.stringify({
         event: 'INIT_DASHBOARD_STATE',
         sessionState: sessionState,
+        joinCodes: ws.isTeacher ? joinCodes : undefined,
         localIp: LOCAL_IP,
         port: PORT
       }));
@@ -275,12 +286,17 @@ function handleMessage(ws, data) {
     // [학생] 모둠 방 입장 요청
     case 'JOIN_GROUP_REQUEST': {
       const gid = parseInt(data.groupId);
+      const suppliedCode = String(data.joinCode || '');
+      const grp = sessionState.groups[gid];
+      if (!grp || !/^\d{4}$/.test(suppliedCode) || suppliedCode !== joinCodes[gid]) {
+        ws.send(JSON.stringify({ event: 'JOIN_GROUP_REJECTED', message: '모둠 코드가 맞지 않습니다. 선생님이 안내한 QR 코드나 4자리 숫자를 확인해 주세요.' }));
+        return;
+      }
       const studentName = data.studentName || `학생_${Math.floor(Math.random()*1000)}`;
       const colorIdx = data.colorIndex || 0;
 
       studentClients.set(ws, { groupId: gid, studentName, colorIdx });
-      
-      const grp = sessionState.groups[gid];
+
       if (grp) {
         if (!grp.members.some(m => m.name === studentName)) {
           grp.members.push({ name: studentName, colorIndex: colorIdx });

@@ -24,6 +24,7 @@
         <h2>현재 룸 코드</h2>
         <div id="room-code-display" class="room-code">----</div>
         <div class="room-url">학생 접속 URL: <span id="student-url"></span></div>
+        <div id="student-entry-qr" aria-label="학생 입장 QR 코드" style="margin-top:10px;background:#fff;padding:8px;width:max-content;border-radius:8px;"></div>
       </div>
       <div class="room-actions">
         <button id="btn-copy-url" class="btn btn-ghost">🔗 URL 복사</button>
@@ -95,6 +96,7 @@
     </div>
   </div>
 
+  <script src="/교사용_프로그램/qrcode.min.js"></script>
   <script src="js/teacher.js"></script>
 </body>
 </html>

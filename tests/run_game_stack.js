@@ -70,10 +70,10 @@ async function deniedWS(client,route){
   assert.equal((await outsider.request('/api/games/participation')).games.length,0);
   await student.request('/play/pico/dashboard',undefined,403);await deniedWS(outsider,'/play/pico/');
   const teacherWS=await openWS(teacher,'/play/pico/');
-  await message(teacherWS,{event:'REGISTER_TEACHER_DASHBOARD'},'INIT_DASHBOARD_STATE');
+  const initState=await message(teacherWS,{event:'REGISTER_TEACHER_DASHBOARD'},'INIT_DASHBOARD_STATE');
   const studentWS=await openWS(student,'/play/pico/');
   await message(studentWS,{event:'REGISTER_TEACHER_DASHBOARD'},'ERROR');
-  await message(studentWS,{event:'JOIN_GROUP_REQUEST',groupId:1,studentName:'합성 학생'},'JOIN_GROUP_SUCCESS');
+  await message(studentWS,{event:'JOIN_GROUP_REQUEST',groupId:1,joinCode:initState.joinCodes[1],studentName:'합성 학생'},'JOIN_GROUP_SUCCESS');
   const alleyWS=await openWS(teacher,'/play/alley8/ws/teacher');await message(alleyWS,{type:'teacher_init'},'server_info');
   await deniedWS(student,'/play/alley8/ws/teacher');
   report.checks.push('same-port Pico/Alley WS authenticated relay, teacher commands denied to student');
@@ -85,7 +85,7 @@ async function deniedWS(client,route){
   await student.request('/play/donut/api/room/control',{pin:room.pin,action:'start'},403);
   controller.abort();report.checks.push('same-port Donut HTTP and streaming SSE; teacher-only controls retained');
   // 35 transport connections, one synthetic account. Not a 35-student gameplay certification.
-  for(let i=0;i<34;i++){const ws=await openWS(student,'/play/pico/');await message(ws,{event:'JOIN_GROUP_REQUEST',groupId:i%6+1,studentName:'합성 연결 '+i},'JOIN_GROUP_SUCCESS');}
+  for(let i=0;i<34;i++){const ws=await openWS(student,'/play/pico/');await message(ws,{event:'JOIN_GROUP_REQUEST',groupId:i%6+1,joinCode:initState.joinCodes[i%6+1],studentName:'합성 연결 '+i},'JOIN_GROUP_SUCCESS');}
   for(let i=0;i<8;i++){report.samples.push({phase:'35-ws-smoke',games:(await teacher.request('/api/games/status')).games});await wait(150);}
   report.checks.push('35 simultaneous same-port Pico WS transport connections; CPU/RSS/health samples recorded (not 35 unique users/full gameplay)');
   const studentClosed=new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Logged-out student WS not revoked')),6000);studentWS.once('close',()=>{clearTimeout(timer);resolve();});});
