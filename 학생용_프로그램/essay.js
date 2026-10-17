@@ -18,6 +18,62 @@ function button(label, action, secondary = false) {
 }
 function notice(message = '', error = false) { $('notice').textContent = message; $('notice').className = error?'error':''; }
 function showError(error) { notice(error.message || String(error), true); }
+function credentialModal(title, message) {
+  // One-time codes belong only in this explicitly opened dialog, never in the
+  // persistent/live-region notice where they could remain after dismissal.
+  notice('');
+  const root = $('workspace');
+  if (!root) return;
+  const previousFocus = document.activeElement;
+  const backdrop = el('div', null, {className:'credential-modal-backdrop'});
+  const dialog = el('section', null, {className:'credential-modal', role:'dialog', ariaModal:'true', ariaLabel:title});
+  const codeBox = el('pre', message, {className:'credential-code-box'});
+  const copyBtn = button('내용 복사', async () => {
+    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(message);
+        copyBtn.textContent = '복사 완료';
+      } catch {
+        copyBtn.textContent = '복사 실패 — 내용을 선택해 복사해 주세요';
+      }
+    } else {
+      copyBtn.textContent = '자동 복사 불가 — 내용을 선택해 복사해 주세요';
+    }
+  }, true);
+  const printBtn = button('이 화면 인쇄', () => { if (typeof window !== 'undefined') window.print?.(); }, true);
+  const closeBtn = button('확인·닫기', () => {
+    backdrop.remove();
+    document.body.classList?.remove('credential-modal-open');
+    notice('');
+    previousFocus?.focus?.();
+  });
+  const actions = el('div', null, {className:'actions'});
+  add(actions, copyBtn, printBtn, closeBtn);
+  add(dialog, el('h3', title), codeBox, actions);
+  dialog.onkeydown = event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeBtn.click();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const focusable = Array.from(dialog.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+    if (!focusable.length) {
+      event.preventDefault();
+      dialog.focus?.();
+    } else if (event.shiftKey && document.activeElement === focusable[0]) {
+      event.preventDefault();
+      focusable[focusable.length - 1].focus();
+    } else if (!event.shiftKey && document.activeElement === focusable[focusable.length - 1]) {
+      event.preventDefault();
+      focusable[0].focus();
+    }
+  };
+  backdrop.append(dialog);
+  root.append(backdrop);
+  document.body.classList?.add('credential-modal-open');
+  closeBtn.focus?.();
+}
 async function api(path, data) {
   const options=data === undefined ? {cache:'no-store'} : {
     method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)
@@ -79,13 +135,17 @@ async function render(view=currentView) {
   option(select,'','학급을 선택해 주세요'); classes.forEach(c=>option(select,c.id,c.name)); select.value=classId;
   select.onchange=async()=>{try{await beforeNavigate();classId=select.value;await render();}catch(error){select.value=classId;showError(error);}};
   add(top,select,el('span','담당 학급의 자료만 표시됩니다.',{className:'muted'})); root.append(top);
-  const layout=el('div',null,{className:'layout'}),nav=el('aside',null,{className:'sidebar'}),content=el('div');
-  const views=[['dashboard','대시보드'],['classes','학급·학생 관리'],['problems','문제은행·출제'],['assignments','과제·제출·채점'],['statistics','학습 분석'],['records','자료·운영 설정'],['setup','내 운영 설정']];
-  if(typeof foundationView==='function')views.push(['foundation','수업·공동 운영']);
-  if(typeof curriculumView==='function')views.push(['curriculum','교육과정 자료']);
-  if(typeof lessonTemplatesView==='function')views.push(['templates','수업 템플릿·약속']);
-  if(typeof stage4View==='function')views.push(['stage4','학습 확장·관측 (4단계)']);
-  views.forEach(([v,label])=>nav.append(button(label,()=>render(v),v!==view)));
+  const layout=el('div',null,{className:'layout'}),nav=el('aside',null,{className:'sidebar',ariaLabel:'교사 메뉴'}),content=el('div');
+  const navGroups=[
+    ['수업·진행',[['dashboard','대시보드'],['assignments','과제·제출·채점'],...(typeof foundationView==='function'?[['foundation','수업·공동 운영']]:[])]],
+    ['출제·수업 자료',[['problems','문제은행·출제'],...(typeof curriculumView==='function'?[['curriculum','교육과정 자료']]:[]),...(typeof lessonTemplatesView==='function'?[['templates','수업 템플릿·약속']]:[])]],
+    ['분석·확장',[['statistics','학습 분석'],...(typeof stage4View==='function'?[['stage4','학습 확장·관측 (4단계)']]:[])]],
+    ['학급·운영 설정',[['classes','학급·학생 관리'],['records','자료·운영 설정'],['setup','내 운영 설정']]]
+  ];
+  navGroups.forEach(([groupTitle,items])=>{
+    nav.append(el('h2',groupTitle,{className:'sidebar-group-label'}));
+    items.forEach(([v,label])=>nav.append(button(label,()=>render(v),v!==view)));
+  });
   if(typeof renderViewSettingsPanel==='function')nav.append(button('화면 맞춤 설정',()=>renderViewSettingsPanel(content),true));
   add(layout,nav,content);root.append(layout);
   return Promise.resolve(({dashboard:dashboard,classes:classView,problems:problemView,assignments:assignmentView,statistics:typeof statisticsView==='function'?statisticsView:recordsView,records:recordsView,setup:typeof onboardingView==='function'?onboardingView:recordsView,foundation:typeof foundationView==='function'?foundationView:recordsView,curriculum:typeof curriculumView==='function'?curriculumView:recordsView,templates:typeof lessonTemplatesView==='function'?lessonTemplatesView:recordsView,stage4:typeof stage4View==='function'?stage4View:recordsView}[view] || dashboard)(content)).catch(showError);
@@ -96,15 +156,25 @@ async function dashboard(parent) {
   const box=card(parent,'교사 대시보드');
   const list=assignments.filter(a=>a.class_id===classId);
   if(!classId) { empty(box,'학급을 생성하고 학생을 등록해 주세요.');return; }
-  const stats=el('div',null,{className:'grid'});
+  const stats=el('div',null,{className:'grid stats-grid'});
   box.append(stats);
+  const statButtons=[['학급 학생',''],['배포 과제',''],['제출 완료','submitted'],['미제출','missing'],['채점 대기','pending']].map(([label,filter])=>{
+    const btn=button('0 · '+label,()=>{reportFilter=filter;return render('assignments');},true);
+    btn.className='secondary stat-card';
+    stats.append(btn);
+    return {btn,label};
+  });
   async function updateStats(){
     const reports=await Promise.all(list.map(a=>api('submissions?assignment_id='+a.id)));
     if(stopped)return;
     let submitted=0,pending=0,total=0;
     reports.forEach(r=>r.students.forEach(s=>{total++;if(['submitted','resubmission_complete'].includes(s.submission_status)){submitted++;if(!['graded','published'].includes(s.grading_status))pending++;}}));
     const students=await api('students?class_id='+classId);if(stopped)return;
-    stats.replaceChildren();[[students.length,'학급 학생',''],[list.length,'배포 과제',''],[submitted,'제출 완료','submitted'],[total-submitted,'미제출','missing'],[pending,'채점 대기','pending']].forEach(([n,label,filter])=>stats.append(button(n+' · '+label,()=>{reportFilter=filter;return render('assignments');},true)));
+    const counts=[students.length,list.length,submitted,total-submitted,pending];
+    statButtons.forEach((item,i)=>{
+      const nextText=counts[i]+' · '+item.label;
+      if(item.btn.textContent!==nextText)item.btn.textContent=nextText;
+    });
   }
   await updateStats();if(!stopped)timers.push(setInterval(()=>updateStats().catch(showError),8000));
   add(box,button('새 문제 만들기',()=>render('problems')),el('p','제출 수는 선택 학급의 과제별 제출 대상 합계를 기준으로 집계합니다.',{className:'muted'}));
@@ -124,14 +194,15 @@ async function classView(parent) {
   const number=field(member,'번호','number'),studentName=field(member,'이름','name');
   member.append(button('학생 등록·접속 정보 발급',async()=>{
     const r=await api('student',{class_id:classId,name:studentName.value,number:number.value});
-    notice('학생 ID: '+r.login+'\n접속 코드: '+r.code+'\n코드는 이때만 표시됩니다. 학생에게 안전하게 전달해 주세요.');
-    render('classes');
+    await render('classes');
+    credentialModal('학생 접속 정보 발급','학생 ID: '+r.login+'\n접속 코드: '+r.code+'\n코드는 이때만 표시됩니다. 학생에게 안전하게 전달해 주세요.');
   }));
-  const box=card(parent,'학생 목록'),students=await api('students?class_id='+classId);
+  const box=card(parent,'학생 목록'),rosterList=el('div',null,{className:'roster-list'}),students=await api('students?class_id='+classId);
+  box.append(rosterList);
   students.forEach(s=>{
-    const row=el('div',null,{className:'card'}),n=field(row,'번호','number',s.number),name=field(row,'이름','name',s.name);
-    add(row,el('p','학생 ID: '+s.login),button('수정 저장',async()=>{await api('student',{id:s.id,class_id:classId,name:name.value,number:n.value});notice('학생 정보를 저장했습니다.');}),button('접속 코드 재발급',async()=>{if(!confirm('이 학생의 기존 로그인을 종료하고 코드를 재발급할까요?'))return;const r=await api('account',{action:'reissue',class_id:classId,student_id:s.id});notice('학생 ID: '+r.login+'\n새 코드: '+r.code+'\n한 번만 표시됩니다.');},true),button('학생 로그인 정지',async()=>{if(!confirm('학생 로그인을 정지할까요? 답안은 보존됩니다.'))return;await api('account',{action:'deactivate',class_id:classId,student_id:s.id});notice('학생 로그인을 정지했습니다.');},true));
-    box.append(row);
+    const row=el('div',null,{className:'card roster-row'}),n=field(row,'번호','number',s.number),name=field(row,'이름','name',s.name);
+    add(row,el('p','학생 ID: '+s.login),button('수정 저장',async()=>{await api('student',{id:s.id,class_id:classId,name:name.value,number:n.value});notice('학생 정보를 저장했습니다.');}),button('접속 코드 재발급',async()=>{if(!confirm('이 학생의 기존 로그인을 종료하고 코드를 재발급할까요?'))return;const r=await api('account',{action:'reissue',class_id:classId,student_id:s.id});credentialModal('학생 접속 코드 재발급','학생 ID: '+r.login+'\n새 코드: '+r.code+'\n한 번만 표시됩니다.');},true),button('학생 로그인 정지',async()=>{if(!confirm('학생 로그인을 정지할까요? 답안은 보존됩니다.'))return;await api('account',{action:'deactivate',class_id:classId,student_id:s.id});notice('학생 로그인을 정지했습니다.');},true));
+    rosterList.append(row);
   });
 }
 async function problemView(parent) {
@@ -222,13 +293,13 @@ async function openReport(parent,id,preset='') {
   option(grading,'','전체');['ungraded','grading','graded','published'].forEach(s=>option(grading,s,status(s)));
   const sort=field(filters,'정렬','sort','','select');[['number','학생 번호순'],['submitted','제출순'],['ungraded','미채점 먼저']].forEach(([v,label])=>option(sort,v,label));
   box.append(filters);
-  const summary=el('p'),list=el('div');add(box,summary,list);
+  const summary=el('p'),list=el('div',null,{className:'roster-list'});add(box,summary,list);
   let rows=report.students;
   function draw() {
     summary.textContent='전체 '+rows.length+'명 · 제출 '+rows.filter(s=>['submitted','resubmission_complete'].includes(s.submission_status)).length+'명 · 마감 '+stamp(report.assignment.due_at);
     list.replaceChildren();
     rows.filter(s=>(s.name+' '+s.number).includes(search.value)&&(!preset||(preset==='missing'?!['submitted','resubmission_complete'].includes(s.submission_status):['submitted','resubmission_complete'].includes(s.submission_status)&&(preset!=='pending'||['ungraded','grading'].includes(s.grading_status||'ungraded'))))&&(!submission.value||(s.submission_status||'not_started')===submission.value)&&(!grading.value||(s.grading_status||'ungraded')===grading.value)).sort((a,b)=>sort.value==='submitted'?String(a.submitted_at||'9999').localeCompare(String(b.submitted_at||'9999')):sort.value==='ungraded'?(Number(['graded','published'].includes(a.grading_status))-Number(['graded','published'].includes(b.grading_status))||Number(a.number||9999)-Number(b.number||9999)):Number(a.number||9999)-Number(b.number||9999)).forEach(s=>{
-      const row=el('div',null,{className:'card'});
+      const row=el('div',null,{className:'card roster-row'});
       add(row,el('h3',s.number+' '+s.name),el('p',status(s.submission_status)+' · '+status(s.grading_status||'ungraded')+' · '+stamp(s.submitted_at)));
       if(s.version)add(row,button('답안·채점',()=>gradeView(parent,report,s)));
       const extension=field(row,'학생별 새 마감일','due','','datetime-local');
@@ -250,7 +321,9 @@ async function gradeView(parent,report,student) {
   cleanup();cleanup=()=>{};
   parent.replaceChildren();
   const box=card(parent,student.name+' · 답안 채점');
-  add(box,el('p',report.problem.body),el('div',student.version.body,{className:'answer-text'}));
+  const split=el('div',null,{className:'grading-split-layout'}),answerPane=el('div',null,{className:'grading-answer-pane'}),rubricPane=el('div',null,{className:'card grading-rubric-pane'});
+  add(split,answerPane,rubricPane);box.append(split);
+  add(answerPane,el('p',report.problem.body),el('div',student.version.body,{className:'answer-text'}));
   if(student.version?.media?.length){
     const mediaWrap=el('div',null,{className:'student-version-media',style:'margin:10px 0;padding:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;'});
     mediaWrap.append(el('strong','제출된 그림·미디어 답안:'));
@@ -260,32 +333,39 @@ async function gradeView(parent,report,student) {
         if(m.metadata?.alt_text)mediaWrap.append(el('p','그림 설명: '+m.metadata.alt_text,{className:'muted'}));
       }
     });
-    box.append(mediaWrap);
+    answerPane.append(mediaWrap);
   }
-  if(typeof renderAttachments==='function')renderAttachments(box,report.problem.attachments||[],report.assignment.id);
-  const model=el('details');add(model,el('summary','모범 답안'),el('p',report.problem.model_answer));box.append(model);
+  if(typeof renderAttachments==='function')renderAttachments(answerPane,report.problem.attachments||[],report.assignment.id);
+  const model=el('details');add(model,el('summary','모범 답안'),el('p',report.problem.model_answer));answerPane.append(model);
+  const stampState=s=>s==='published'?['grading-stamp is-published','채점 상태: 결과 공개 완료']:s==='graded'?['grading-stamp is-graded','채점 상태: 채점 완료 (공개 전)']:s==='grading'?['grading-stamp','채점 상태: 임시 저장됨']:['grading-stamp','채점 상태: 미채점'];
+  const [initStampClass,initStampText]=stampState(student.grading_status);
+  const gradingStamp=el('p',initStampText,{className:initStampClass,role:'status',ariaLive:'polite'});
+  rubricPane.append(gradingStamp);
   const mode=report.problem.evaluation_mode||'score';
-  const fields={};if(mode==='score')report.problem.rubrics.forEach(r=>{const f=field(box,r.label+' (0~'+r.max_score+'점) '+r.description,r.id,student.grade?.scores?.[r.id]??'','number');f.min=0;f.max=r.max_score;f.step=1;fields[r.id]=f;});
-  const level=field(box,'성취 수준','level','','select');option(level,'','선택하세요');['매우 잘함','잘함','보통','노력 필요'].forEach(v=>option(level,v,v));level.value=student.grade?.level||'';level.parentElement.hidden=mode!=='level';
-  const sum=el('p');sum.hidden=mode!=='score';box.append(sum);const update=()=>{sum.textContent='합계 '+Object.values(fields).reduce((n,f)=>n+Number(f.value),0)+'점';};Object.values(fields).forEach(f=>f.oninput=update);update();
-  const feedback=field(box,'교사 피드백','feedback',student.grade?.feedback||'','textarea');
+  const fields={};if(mode==='score')report.problem.rubrics.forEach(r=>{const f=field(rubricPane,r.label+' (0~'+r.max_score+'점) '+r.description,r.id,student.grade?.scores?.[r.id]??'','number');f.min=0;f.max=r.max_score;f.step=1;fields[r.id]=f;});
+  const level=field(rubricPane,'성취 수준','level','','select');option(level,'','선택하세요');['매우 잘함','잘함','보통','노력 필요'].forEach(v=>option(level,v,v));level.value=student.grade?.level||'';level.parentElement.hidden=mode!=='level';
+  const sum=el('p');sum.hidden=mode!=='score';rubricPane.append(sum);const update=()=>{sum.textContent='합계 '+Object.values(fields).reduce((n,f)=>n+Number(f.value),0)+'점';};Object.values(fields).forEach(f=>f.oninput=update);update();
+  const feedback=field(rubricPane,'교사 피드백','feedback',student.grade?.feedback||'','textarea');
   let gradeId=student.grade?.id,dirty=false;
   Object.values(fields).forEach(f=>{f.oninput=()=>{gradeId=null;dirty=true;update();};});
   feedback.oninput=level.onchange=()=>{gradeId=null;dirty=true;};
   async function save(confirm) {
     const scores={};Object.entries(fields).forEach(([k,f])=>{if(f.value!=='')scores[k]=Number(f.value);});
     const r=await api('grade',{answer_version_id:student.version.id,scores,feedback:feedback.value,confirm,level:level.value});
-    gradeId=r.id;dirty=false;notice(confirm?'채점을 완료했습니다. 학생에게 공개하려면 결과 공개를 눌러 주세요.':'채점을 임시 저장했습니다.');
+    gradeId=r.id;dirty=false;
+    const [nextClass,nextText]=stampState(confirm?'graded':'grading');
+    gradingStamp.className=nextClass;gradingStamp.textContent=nextText;
+    notice(confirm?'채점을 완료했습니다. 학생에게 공개하려면 결과 공개를 눌러 주세요.':'채점을 임시 저장했습니다.');
   }
   beforeNavigate=async()=>{if(dirty)await save(false);};
-  add(box,button('채점 임시 저장',()=>save(false),true),button('채점 완료 저장',()=>save(true)),button('결과 공개',async()=>{if(!gradeId)throw new Error('채점 완료 저장을 먼저 해 주세요.');await api('publish',{grading_id:gradeId});notice('평가 결과를 공개했습니다.');}),
+  add(rubricPane,button('채점 임시 저장',()=>save(false),true),button('채점 완료 저장',()=>save(true)),button('결과 공개',async()=>{if(!gradeId)throw new Error('채점 완료 저장을 먼저 해 주세요.');await api('publish',{grading_id:gradeId});const [pubClass,pubText]=stampState('published');gradingStamp.className=pubClass;gradingStamp.textContent=pubText;notice('평가 결과를 공개했습니다.');}),
     button('목록으로',()=>openReport(parent,report.assignment.id),true));
   const index=report.students.indexOf(student);
-  if(index>0)box.append(button('이전 학생',async()=>{await beforeNavigate();beforeNavigate=async()=>{};const previous=report.students.slice(0,index).reverse().find(s=>s.version);if(previous)await gradeView(parent,report,previous);},true));
-  if(index+1<report.students.length)box.append(button('저장 후 다음 학생',async()=>{await save(true);const next=report.students.slice(index+1).find(s=>s.version);if(next)gradeView(parent,report,next);else await openReport(parent,report.assignment.id);},true));
+  if(index>0)rubricPane.append(button('이전 학생',async()=>{await beforeNavigate();beforeNavigate=async()=>{};const previous=report.students.slice(0,index).reverse().find(s=>s.version);if(previous)await gradeView(parent,report,previous);},true));
+  if(index+1<report.students.length)rubricPane.append(button('저장 후 다음 학생',async()=>{await save(true);const next=report.students.slice(index+1).find(s=>s.version);if(next)gradeView(parent,report,next);else await openReport(parent,report.assignment.id);},true));
   const history=await api('history?assignment_id='+report.assignment.id+'&student_id='+student.student_id);
-  const historyBox=el('details');historyBox.append(el('summary','채점 수정·공개 이력'));history.forEach(h=>historyBox.append(el('p','답안 버전 '+h.version+' · '+stamp(h.created_at)+' · '+(h.public?'공개':'비공개')+' · '+(h.total_score??h.level??'피드백')+' · '+h.feedback)));box.append(historyBox);
-  if(typeof gradeExtras==='function')await gradeExtras(parent,box,report,student,feedback,fields,level);
+  const historyBox=el('details');historyBox.append(el('summary','채점 수정·공개 이력'));history.forEach(h=>historyBox.append(el('p','답안 버전 '+h.version+' · '+stamp(h.created_at)+' · '+(h.public?'공개':'비공개')+' · '+(h.total_score??h.level??'피드백')+' · '+h.feedback)));answerPane.append(historyBox);
+  if(typeof gradeExtras==='function')await gradeExtras(parent,rubricPane,report,student,feedback,fields,level);
   if(typeof selectedClassPermission==='function'){
     if(!selectedClassPermission('grade')){
       Object.values(fields).forEach(e=>e.disabled=true);feedback.disabled=level.disabled=true;beforeNavigate=async()=>{};
@@ -299,7 +379,7 @@ async function recordsView(parent) {
   if(classId&&(typeof selectedClassPermission!=='function'||selectedClassPermission('export')))box.append(el('a','선택 학급 답안·평가 CSV 다운로드',{href:'/api/essay/export?class_id='+classId,className:'button'}));
   const current=field(box,'현재 비밀번호','currentPassword','','password'),next=field(box,'새 비밀번호 (12자 이상)','newPassword','','password');
   box.append(button('비밀번호 변경·모든 세션 종료',async()=>{await api('account',{action:'password',current_password:current.value,new_password:next.value});current.value=next.value='';cleanup();location.reload();}));
-  box.append(button('복구 코드 발급',async()=>{const r=await api('account',{action:'issue-recovery',current_password:current.value});current.value='';notice('복구 코드: '+r.recovery_code+'\n안전한 곳에 별도로 보관해 주세요.');},true));
+  box.append(button('복구 코드 발급',async()=>{const r=await api('account',{action:'issue-recovery',current_password:current.value});current.value='';credentialModal('복구 코드 발급','복구 코드: '+r.recovery_code+'\n안전한 곳에 별도로 보관해 주세요.');},true));
   box.append(button('내 모든 세션 종료',async()=>{await api('account',{action:'revoke'});cleanup();location.reload();},true));
   add(box,el('p','학생 기록은 과제별 제출 현황과 학생 홈에서 확인합니다. 점수 수정과 공개 작업은 변경 이력으로 보관합니다.'),
     el('p','접속 코드는 학생에게 개별 전달해 주세요. 인터넷 공개 운영은 HTTPS 설정과 학교 개인정보 처리 안내를 완료한 뒤 진행해 주세요.'),
@@ -326,22 +406,88 @@ async function studentAnswer(parent,id) {
   cleanup();
   const detail=await api('detail?assignment_id='+id);parent.replaceChildren();
   const box=card(parent,detail.problem.title);
-  add(box,el('p',detail.problem.subject+' · '+status(detail.answer?.submission_status)),el('p',detail.problem.body));
+  const stepBar=el('div',null,{className:'student-step-bar',role:'list',ariaLabel:'학습 진행 단계'});
+  const stepNodes=['1. 문제 읽기','2. 내 생각 쓰기','3. 제출 완료','4. 피드백·성찰'].map(label=>{
+    const item=el('div',label,{className:'step-item',role:'listitem'});
+    stepBar.append(item);
+    return item;
+  });
+  let isSubmitted=['submitted','resubmission_complete'].includes(detail.answer?.submission_status);
+  function updateStepBar( currentText=detail.version?.body||'' ){
+    const activeStep=detail.result?4:isSubmitted?3:String(currentText).trim().length>0?2:1;
+    stepNodes.forEach((node,idx)=>{
+      const stepNum=idx+1;
+      node.className=stepNum<activeStep?'step-item is-done':stepNum===activeStep?'step-item is-current':'step-item';
+      node.ariaCurrent=stepNum===activeStep?'step':'false';
+    });
+  }
+  updateStepBar();
+  add(box,stepBar,el('p',detail.problem.subject+' · '+status(detail.answer?.submission_status)),el('p',detail.problem.body));
   if(typeof renderSupportProfileBanner==='function')api('support-profile').then(sp=>renderSupportProfileBanner(box,sp)).catch(()=>{});
   if(typeof renderLearningCriteria==='function')renderLearningCriteria(box,detail.problem);
   if(detail.problem.hint){const hint=el('details');add(hint,el('summary','힌트 보기'),el('p',detail.problem.hint));box.append(hint);}
   if(typeof renderAttachments==='function')renderAttachments(box,detail.problem.attachments||[],id);
   if(typeof renderWritingScaffold==='function')renderWritingScaffold(box,detail.problem,id);
-  let pendingMedia=[];
-  if(typeof renderTouchCanvas==='function'&&!['submitted','resubmission_complete'].includes(detail.answer?.submission_status)){
-    renderTouchCanvas(box,id,mid=>pendingMedia.push(mid));
+  let pendingMedia=[],voiceCard=null;
+  const editable=!['submitted','resubmission_complete'].includes(detail.answer?.submission_status);
+  const hasMultimodal=editable&&(typeof renderTouchCanvas==='function'||typeof renderVoiceInputComponent==='function'||typeof renderOcrPhotoComponent==='function');
+  const writePane=el('div',null,{className:'expression-pane',role:hasMultimodal?'tabpanel':undefined});
+  const drawPane=el('div',null,{className:'expression-pane',role:'tabpanel',hidden:true});
+  const voicePane=el('div',null,{className:'expression-pane',role:'tabpanel',hidden:true});
+  const ocrPane=el('div',null,{className:'expression-pane',role:'tabpanel',hidden:true});
+  let selectTab=()=>{};
+  if(hasMultimodal){
+    const tabBar=el('div',null,{className:'expression-tabs',role:'tablist',ariaLabel:'답안 표현 도구 선택'});
+    const tabItems=[['write','✏️ 글로 쓰기',writePane]];
+    if(typeof renderTouchCanvas==='function')tabItems.push(['draw','🎨 그림·손글씨',drawPane]);
+    if(typeof renderVoiceInputComponent==='function')tabItems.push(['voice','🎤 말로 쓰기',voicePane]);
+    if(typeof renderOcrPhotoComponent==='function')tabItems.push(['ocr','📷 사진 찍기',ocrPane]);
+    const tabButtons=tabItems.map(([key,label,pane])=>{
+      const btn=button(label,()=>selectTab(key),key!=='write');
+      btn.id='answer-tab-'+key;btn.role='tab';btn.ariaSelected=String(key==='write');btn.ariaControls='answer-panel-'+key;btn.tabIndex=key==='write'?0:-1;
+      pane.id='answer-panel-'+key;pane.ariaLabelledby=btn.id;
+      tabBar.append(btn);
+      return {key,btn,pane};
+    });
+    selectTab=targetKey=>{
+      if(targetKey!=='voice')voiceCard?.stopVoiceListening?.();
+      tabButtons.forEach(({key,btn,pane})=>{
+        const active=key===targetKey;
+        pane.hidden=!active;
+        btn.className=active?'':'secondary';
+        btn.ariaSelected=String(active);
+        btn.tabIndex=active?0:-1;
+      });
+    };
+    tabButtons.forEach(({key,btn},index)=>{
+      btn.onkeydown=event=>{
+        let next=index;
+        if(event.key==='ArrowRight')next=(index+1)%tabButtons.length;
+        else if(event.key==='ArrowLeft')next=(index+tabButtons.length-1)%tabButtons.length;
+        else if(event.key==='Home')next=0;
+        else if(event.key==='End')next=tabButtons.length-1;
+        else return;
+        event.preventDefault();
+        const item=tabButtons[next];
+        item.btn.focus?.();
+        selectTab(item.key);
+      };
+    });
+    box.append(tabBar);
   }
-  const answer=field(box,'내 생각을 써 보세요','body',detail.version?.body||'','textarea');answer.className='answer';
-  if(typeof renderVoiceInputComponent==='function'&&!['submitted','resubmission_complete'].includes(detail.answer?.submission_status)){
-    renderVoiceInputComponent(box,id,text=>{answer.value=(answer.value?answer.value+'\n':'')+text;dirty=true;count.textContent=answer.value.length+'자';answer.dispatchEvent(new Event('input'));});
+  const answer=field(writePane,'내 생각을 써 보세요','body',detail.version?.body||'','textarea');answer.className='answer';
+  box.append(writePane);
+  if(typeof renderTouchCanvas==='function'&&editable){
+    renderTouchCanvas(drawPane,id,mid=>pendingMedia.push(mid));
+    box.append(drawPane);
   }
-  if(typeof renderOcrPhotoComponent==='function'&&!['submitted','resubmission_complete'].includes(detail.answer?.submission_status)){
-    renderOcrPhotoComponent(box,id,mid=>pendingMedia.push(mid));
+  if(typeof renderVoiceInputComponent==='function'&&editable){
+    voiceCard=renderVoiceInputComponent(voicePane,id,text=>{answer.value=(answer.value?answer.value+'\n':'')+text;dirty=true;count.textContent=answer.value.length+'자';answer.dispatchEvent(new Event('input'));selectTab('write');});
+    box.append(voicePane);
+  }
+  if(typeof renderOcrPhotoComponent==='function'&&editable){
+    renderOcrPhotoComponent(ocrPane,id,mid=>pendingMedia.push(mid));
+    box.append(ocrPane);
   }
   if(detail.version?.media?.length){
     const mediaCard=card(box,'제출한 그림·미디어 답안');
@@ -372,7 +518,7 @@ async function studentAnswer(parent,id) {
     chain=chain.catch(()=>{}).then(async()=>{
       if(disposed)return;
       const body=answer.value;
-      saved.textContent='저장 중…';
+      saved.textContent='저장 중…';saved.className='saved is-saving';
       try {
         async function transmit() {
           await preserve();
@@ -388,7 +534,7 @@ async function studentAnswer(parent,id) {
     return chain;
   }
   async function finished(r,submitted){
-    if(submitted){dirty=false;pendingMedia=[];}
+    if(submitted){dirty=false;pendingMedia=[];isSubmitted=true;updateStepBar(answer.value);}
     notice();
     saved.textContent=submitted?'제출 완료 · '+stamp(r.saved_at):'저장됨 · '+stamp(r.saved_at);saved.className='saved';
     if(typeof EssayOffline!=='undefined'&&EssayOffline.ready()){
@@ -396,10 +542,10 @@ async function studentAnswer(parent,id) {
     }
     if(submitted){dirty=false;answer.disabled=true;retry.disabled=true;submitBtn.disabled=true;if(comparisonBtn&&r.status==='resubmission_complete')comparisonBtn.hidden=false;await refresh();}
   }
-  answer.oninput=()=>{dirty=true;count.textContent=answer.value.length+'자';saved.textContent='저장 대기 중';preserve().then(()=>{if(dirty&&typeof EssayOffline!=='undefined'&&EssayOffline.ready()&&saved.className!=='error')saved.textContent='이 기기에 보관됨 · 서버 저장 대기';});clearTimeout(timer);timer=setTimeout(()=>save().catch(()=>{}),5000);};
+  answer.oninput=()=>{dirty=true;updateStepBar(answer.value);count.textContent=answer.value.length+'자';saved.textContent='저장 대기 중';saved.className='saved is-saving';preserve().then(()=>{if(dirty&&typeof EssayOffline!=='undefined'&&EssayOffline.ready()&&saved.className!=='error')saved.textContent='이 기기에 보관됨 · 서버 저장 대기';});clearTimeout(timer);timer=setTimeout(()=>save().catch(()=>{}),5000);};
   count.textContent=answer.value.length+'자';
   const retry=button('지금 저장·재시도',()=>save(),true);
-  beforeNavigate=async()=>{if(dirty)await save();};
+  beforeNavigate=async()=>{voiceCard?.stopVoiceListening?.();if(dirty)await save();};
   const submitBtn=button('제출하기',async()=>{
     if(!confirm('이 답안으로 제출할까요? 제출 후에는 선생님이 허용해야 수정할 수 있어요.'))return;
     clearTimeout(timer);answer.disabled=true;submitBtn.disabled=true;
@@ -447,7 +593,7 @@ async function studentAnswer(parent,id) {
   const leave=e=>{if(dirty){e.preventDefault();e.returnValue='';}};
   window.addEventListener('beforeunload',leave);
   const reconnect=()=>{if(dirty&&!answer.disabled)save().catch(()=>{});};window.addEventListener('online',reconnect);
-  cleanup=()=>{disposed=true;clearTimeout(timer);clearInterval(interval);window.removeEventListener('beforeunload',leave);window.removeEventListener('online',reconnect);};
+  cleanup=()=>{disposed=true;voiceCard?.stopVoiceListening?.();clearTimeout(timer);clearInterval(interval);window.removeEventListener('beforeunload',leave);window.removeEventListener('online',reconnect);};
 }
 $('login-form').onsubmit=async e=>{e.preventDefault();const begun=typeof performance!=='undefined'?performance.now():null;try{const previous=user;const authenticated=await api('login',Object.fromEntries(new FormData(e.target)));if(resumeSession&&previous&&previous.id!==authenticated.id){await api('logout',{});throw new Error('작성 중인 답안을 보존하려면 같은 계정으로 로그인해 주세요.');}user=authenticated;e.target.reset();notice();if(resumeSession){resumeSession=false;$('auth').hidden=true;notice('다시 로그인했습니다. 저장 재시도 버튼을 눌러 주세요.');}else {await start();if(role==='teacher'&&begun!==null)api('login-measurement',{elapsed_ms:performance.now()-begun}).catch(()=>notice('로그인은 성공했지만 시간 측정 기록은 저장하지 못했습니다.'));}}catch(error){showError(error);}};
 if($('register-form'))$('register-form').onsubmit=async e=>{e.preventDefault();try{const credentials=Object.fromEntries(new FormData(e.target));const r=await api('register',credentials);e.target.reset();$('created-account').hidden=false;$('created-recovery').textContent='복구 코드: '+r.recovery_code;user=await api('login',{login:credentials.login,password:credentials.password});currentView='setup';await start();notice('계정을 만들었습니다. 복구 코드를 보관한 뒤 개인 운영 설정을 진행해 주세요.');}catch(error){showError(error);}};

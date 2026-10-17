@@ -255,6 +255,7 @@ function renderTouchCanvas(parent, assignmentId, onMediaAttached) {
     }
   });
   cardBox.append(uploadBtn);
+  return cardBox;
 }
 
 // -----------------------------------------------------------------------------
@@ -281,10 +282,23 @@ function renderVoiceInputComponent(parent, assignmentId, onTranscriptConfirmed) 
 
   const transcriptBox = field(box, '인식된 음성 초안 (필요하면 고쳐 쓸 수 있어요)', 'voice_draft', '', 'textarea');
   transcriptBox.placeholder = '음성을 인식하면 여기에 초안 문장이 나타납니다.';
+  box.stopVoiceListening = () => false;
 
   if (isSupported) {
     let recognition = null;
     let isListening = false;
+    let stoppedByTabSwitch = false;
+
+    box.stopVoiceListening = () => {
+      if (!isListening) return false;
+      stoppedByTabSwitch = true;
+      isListening = false;
+      try { if (recognition) recognition.stop(); } catch {}
+      micBtn.textContent = '🎤 음성 인식 시작';
+      micBtn.classList.remove('recording');
+      statusText.textContent = '탭 이동으로 음성 인식을 일시 정지했습니다. 인식된 초안은 유지됩니다.';
+      return true;
+    };
 
     const micBtn = button('🎤 음성 인식 시작', () => {
       if (!consentCheckbox.checked) {
@@ -293,6 +307,7 @@ function renderVoiceInputComponent(parent, assignmentId, onTranscriptConfirmed) 
       }
       if (!isListening) {
         try {
+          stoppedByTabSwitch = false;
           recognition = new SpeechRecognition();
           recognition.lang = 'ko-KR';
           recognition.continuous = true;
@@ -324,7 +339,9 @@ function renderVoiceInputComponent(parent, assignmentId, onTranscriptConfirmed) 
             isListening = false;
             micBtn.textContent = '🎤 음성 인식 시작';
             micBtn.classList.remove('recording');
-            statusText.textContent = '음성 인식이 완료되었습니다. 문장을 확인해 보세요.';
+            if (!stoppedByTabSwitch) {
+              statusText.textContent = '음성 인식이 완료되었습니다. 문장을 확인해 보세요.';
+            }
           };
 
           recognition.start();
@@ -365,6 +382,7 @@ function renderVoiceInputComponent(parent, assignmentId, onTranscriptConfirmed) 
     actionRow.append(micBtn, applyBtn);
     box.append(actionRow);
   }
+  return box;
 }
 
 // -----------------------------------------------------------------------------
@@ -544,6 +562,7 @@ function renderOcrPhotoComponent(parent, assignmentId, onMediaAttached) {
   const actionRow = el('div', null, { style: 'display: flex; gap: 10px; margin-top: 8px;' });
   actionRow.append(uploadPhotoBtn, runOcrBtn);
   box.append(actionRow);
+  return box;
 }
 
 // -----------------------------------------------------------------------------
