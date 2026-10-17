@@ -212,4 +212,3 @@ test('Student Expansion UI: multimodal tabs preserve DOM state and auto-stop mic
   await submitBtn.onclick();
   assert.ok(steps[2].className.includes('is-current'));
 });
-

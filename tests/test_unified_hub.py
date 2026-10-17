@@ -59,7 +59,7 @@ class TestUnifiedHub(unittest.TestCase):
             'tests', '게임_서버', '교사용_프로그램', '서버', '학생용_프로그램',
             '.git', '.github', '.gitattributes', '.gitignore', '.mece', '.opencode', 'AGENTS.md',
             'launch.py', 'README.md', 'START.bat',
-            'requirements.txt', 'version.json', 'RELEASE_NOTES_2.0.md', 'RELEASE_NOTES_3.0.md', 'scripts', 'dist', 'docs',
+            'requirements.txt', 'version.json', 'RELEASE_NOTES_2.0.md', 'RELEASE_NOTES_3.0.md', 'RELEASE_NOTES_3.1.md', 'scripts', 'dist', 'docs',
             'cloud', '.dockerignore',
             'firebase.production.json',
             'node_modules'  # Ignored local/CI Playwright dependency, never packaged.

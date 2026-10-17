@@ -7,8 +7,9 @@ import re
 import subprocess
 import zipfile
 
-ROOT_FILES = {"START.bat", "launch.py", "README.md", "requirements.txt", "version.json", "RELEASE_NOTES_2.0.md", "RELEASE_NOTES_3.0.md"}
-REQUIRED = (ROOT_FILES - {"RELEASE_NOTES_2.0.md", "RELEASE_NOTES_3.0.md", "requirements.txt"}) | {"교사용_프로그램/Code.gs", "교사용_프로그램/pico/package-lock.json", "서버/start_server.py"}
+ROOT_FILES = {"START.bat", "launch.py", "README.md", "requirements.txt", "version.json", "RELEASE_NOTES_2.0.md", "RELEASE_NOTES_3.0.md", "RELEASE_NOTES_3.1.md"}
+RELEASE_NOTES = {"RELEASE_NOTES_2.0.md", "RELEASE_NOTES_3.0.md", "RELEASE_NOTES_3.1.md"}
+REQUIRED = (ROOT_FILES - RELEASE_NOTES - {"requirements.txt"}) | {"교사용_프로그램/Code.gs", "교사용_프로그램/pico/package-lock.json", "서버/start_server.py"}
 ROOT_DIRS = {"서버", "교사용_프로그램", "학생용_프로그램", "게임_서버", "docs"}
 PRIVATE_DIRS = {".git", ".essay-secrets", "__pycache__", "node_modules", "data", "backups", "tmp", "temp", "device-results"}
 PRIVATE_EXTS = {".db", ".sqlite", ".sqlite3", ".pem", ".key", ".crt", ".p12", ".pfx", ".pyc", ".pyo", ".log"}
@@ -32,14 +33,28 @@ def eligible(path):
 def git(root, *args):
     return subprocess.run(["git", *args], cwd=root, check=True, stdout=subprocess.PIPE).stdout
 
+def validate_release_identity(version):
+    if not isinstance(version, dict):
+        raise ValueError("Release identity mismatch")
+    value = version.get('version', '')
+    fields = set(version)
+    valid_fields = fields in ({'name', 'version', 'tag'}, {'name', 'version', 'tag', 'releaseName'})
+    supported_version = isinstance(value, str) and bool(
+        re.fullmatch(r'(?:2\.0|3\.[01](?:-(?:alpha|beta|rc)\.[1-9][0-9]*)?)', value)
+    )
+    stable_label_matches = (value == '3.1' and version.get('releaseName') == 'Stable 1.0') or (
+        value != '3.1' and 'releaseName' not in version
+    )
+    if (not valid_fields or version.get('name') != '생각쑥쑥' or not supported_version
+            or version.get('tag') != 'v' + value or not stable_label_matches):
+        raise ValueError("Release identity mismatch")
+    return version
+
 def build(root, output):
     root, output = Path(root).resolve(), Path(output).resolve()
     head = git(root, "rev-parse", "HEAD").decode().strip()
-    version = json.loads(git(root, "show", "HEAD:version.json"))
-    value=version.get('version','')
-    if (set(version)!={'name','version','tag'} or version['name']!='생각쑥쑥'
-            or not re.fullmatch(r'(?:2\.0|3\.0(?:-(?:alpha|beta|rc)\.[1-9][0-9]*)?)',value) or version['tag']!='v'+value):
-        raise ValueError("Release identity mismatch")
+    version = validate_release_identity(json.loads(git(root, "show", "HEAD:version.json")))
+    value=version['version']
     output.mkdir(parents=True, exist_ok=True)
     filename='think-grow-'+value+'.zip'
     paths = [output / filename, output / "SHA256SUMS.txt", output / "release-manifest.json"]

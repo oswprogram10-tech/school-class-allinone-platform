@@ -36,4 +36,3 @@
   "backup_scheduler_email": "think-grow-backup-scheduler@schoolclassscorecheck.iam.gserviceaccount.com",
   "backup_schedule": "daily UTC; five-minute bounded-resume ticks"
 }
-
