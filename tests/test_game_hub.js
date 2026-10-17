@@ -26,6 +26,14 @@ test('denied game controls never report success or fall back to a different serv
   const calls=[],h=harness(true,async(url)=>{calls.push(url);return {ok:false,status:403};});h.nodes.set('gameSelector',{value:'fraction_blitz'});
   await vm.runInContext("triggerGameControl('start')",h.context);assert.match(h.nodes.get('gameHubNotice').textContent,/실패/);assert.deepEqual(calls,['/api/game/control']);
 });
+test('class release sends the currently scoped class id to the server',async()=>{
+  const calls=[],h=harness(true,async(url,options)=>{calls.push({url,options});return {ok:true,json:async()=>url==='/api/games/pico/release'?{success:true,released:true}:{running:false,phase:'stopped',scope:null,metrics:{},events:[]}};});
+  h.nodes.set('gameHubClass',{value:'synthetic-class',disabled:true});
+  vm.runInContext("currentActiveGameHubTab='pico';gameHubRuntime.set('pico',{scope:{class_id:'synthetic-class'}})",h.context);
+  await vm.runInContext('releaseGameHubClass()',h.context);
+  assert.equal(calls[0].url,'/api/games/pico/release');assert.equal(JSON.parse(calls[0].options.body).class_id,'synthetic-class');
+  assert.equal(h.nodes.get('gameHubNotice').textContent,'학급 연결을 해제했습니다. 다음 시작에서 학급을 선택할 수 있습니다.');
+});
 test('page polling is single and cleaned up without stopping engines',async()=>{
   const calls=[],h=harness(false,async(url)=>{calls.push(url);return {ok:true,json:async()=>({running:false,leaderboard:[]})};});h.nodes.set('gameSelector',null);await vm.runInContext('initGameHubPage();initGameHubPage()',h.context);assert.equal(h.timers.size,1);h.listeners.pagehide();assert.equal(h.timers.size,0);assert(!calls.some(u=>u.endsWith('/stop')));
 });

@@ -48,7 +48,8 @@ def essay_bundle(root, teacher):
             if module["path"].endswith("/essay.js"):
                 module["source"] = module["source"].replace(
                     "$('workspace').hidden=false; await refresh();",
-                    "$('workspace').hidden=false; teacherSetup=await api('teacher-setup');"
+                    "$('workspace').hidden=false; ['cloud-game-link','cloud-vote-link'].forEach(id=>{const link=$(id);if(link)link.hidden=false;});"
+                    "teacherSetup=await api('teacher-setup');"
                     "if(teacherSetup.cloud.data_access_allowed){await refresh();}"
                     "else{classes=[];problems=[];assignments=[];currentView='setup';}")
                 module["source"] = module["source"].replace(
@@ -97,6 +98,24 @@ def cloud_teacher_page(data):
     page = page.replace('로그인 ID<input name="login" autocomplete="username" required>',
                         '이메일<input name="login" type="email" autocomplete="username" required maxlength="254">')
     page = page.replace('<a href="./">기존 학급 화면</a>', '<a href="/">온라인 배움터 홈</a>')
+    page = page.replace('<a href="game-hub.html">통합 게임 관제실</a>',
+                        '<a id="cloud-game-link" href="game-hub.html" hidden>통합 게임 관제실</a>')
+    page = page.replace('<a href="vote.html">익명 투표·룰렛</a>',
+                        '<a id="cloud-vote-link" href="vote.html" hidden>익명 투표·룰렛</a>')
+    return page.encode("utf-8")
+
+
+def cloud_student_page(data):
+    """Make online student access start from a teacher-issued, one-use QR card."""
+    page = data.decode("utf-8-sig")
+    page = page.replace(
+        '<p>선생님이 알려준 학생 ID와 접속 코드를 입력하세요.</p>',
+        '<p>학생은 선생님이 나눠 준 개인 입장 QR을 먼저 스캔해야 로그인할 수 있습니다.</p>')
+    page = page.replace('<form id="login-form" method="post">',
+                        '<form id="login-form" method="post" hidden>')
+    page = page.replace(
+        '<p>로그인 버튼이 계속 비활성 상태라면 연결을 확인하고 화면을 새로 열어 주세요.</p>',
+        '<p>입장 QR이 없거나 만료되었다면 담당 선생님께 새 카드를 요청하세요.</p>')
     return page.encode("utf-8")
 
 
@@ -144,6 +163,12 @@ def prepare(root, output):
             data = path.read_bytes()
             if folder == "교사용_프로그램" and relative.as_posix() == "essay.html":
                 data = cloud_teacher_page(data)
+            if folder == "학생용_프로그램" and relative.as_posix() == "essay.html":
+                data = cloud_student_page(data)
+            if folder == "학생용_프로그램" and relative.as_posix() == "lesson-entry.html":
+                data = (root / "cloud/site/student-entry.html").read_bytes()
+            if folder == "학생용_프로그램" and relative.as_posix() == "lesson-entry.js":
+                data = (root / "cloud/site/student-entry.js").read_bytes()
             if folder == "교사용_프로그램" and relative.as_posix() in {"game-hub.html", "vote.html"}:
                 cloud_page = "cloud-games.html" if relative.as_posix() == "game-hub.html" else "vote.html"
                 data = (root / "cloud/site" / cloud_page).read_bytes()

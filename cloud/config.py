@@ -24,6 +24,7 @@ class Settings:
     service_state: str = "active"
     production_verified: bool = False
     onboarding_required: bool = False
+    student_qr_login_required: bool = False
 
     @classmethod
     def load(cls, environment=None):
@@ -72,7 +73,7 @@ class Settings:
                    env.get("FIREBASE_WEB_API_KEY", ""), env.get("THINKGROW_TEACHER_SIGNUP_INVITE", ""),
                    env.get("FIREBASE_AUTH_EMULATOR_HOST", EMULATOR_HOSTS["FIREBASE_AUTH_EMULATOR_HOST"]),
                    env.get("FIRESTORE_EMULATOR_HOST", EMULATOR_HOSTS["FIRESTORE_EMULATOR_HOST"]),
-                   state, env.get("THINKGROW_PRODUCTION_VERIFIED") == "1", mode == "cloud")
+                   state, env.get("THINKGROW_PRODUCTION_VERIFIED") == "1", mode == "cloud", mode == "cloud")
 
     def status(self):
         ready = (self.mode == "cloud" and self.service_state == "active" and self.production_verified
@@ -84,6 +85,7 @@ class Settings:
             "production_ready": ready,
             "service_state": self.service_state,
             "onboarding_required": self.onboarding_required,
+            "student_qr_login_required": self.student_qr_login_required,
             "release_scope": "limited_online_pilot",
             "legacy_feature_parity": False,
             "features": {

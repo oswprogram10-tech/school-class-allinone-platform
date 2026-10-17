@@ -2,15 +2,14 @@
 
 ## Active wave status — 2026-10-18
 
-- The prior OpenCode connection smoke test and `FIX-AUDIO-DUE` cell below are historical completed work; they are not the active instructions.
-- Current active wave: `TEACHER-BACKUP-POLICY`, defined by `.mece/WAVE.md` and `.mece/cells/TEACHER-BACKUP-POLICY/TASK.md`.
-- The first attempt followed stale smoke-wave context and produced no report or product-code changes. Its log is retained under `.mece/runs/20261017-202026-591-TEACHER-BACKUP-POLICY/`.
-- The active wave and allowlist were reset to this single feature cell. OpenCode then wrote the required report and changed only the four approved source/test files.
-- Codex review added a final policy recheck immediately before dispatch and rejected UTC offsets beyond ±14:00; focused tests cover both.
-- Verification: `python -B tests/test_firebase_backup.py` — 32 passed; `python -B tests/test_firebase_backup_schedule.py` — 16 passed; `node --check cloud/site/cloud-backup-ui.js` — passed; `node tests/test_firebase_cloud_ui.js` — 13 scenarios passed (mock API only, no network/emulators/devices); `git diff --check` — passed.
-- Expanded verification on 2026-10-18: `python -B scripts/firebase_local.py test` completed successfully against `demo-think-grow` only. Preflight reported 22 checks passed and 1 unverified; curriculum 11, assessment 11, stage 4 12, stage 5 8, onboarding 7, learning extensions 38, learning security 6, backup 32, backup consistency 24, backup emulator 5, completion 3, backup schedule 16, backup modules 19, and backup media 10 all passed (0 failures/errors/skips in these groups). `production_ready=false` remains because the Auth Emulator does not verify refresh-token revocation. A production inspect attempt could not refresh Firebase CLI login; no production access or mutation occurred.
-- Compatibility review searched all source/tests/scripts for `backupPolicies` and exact-shape consumers; no conflicting exact-equality consumer was found outside the focused policy tests. `git diff --check` passed.
-- Cell status: implementation and focused verification complete. No deployment, commit, push, branch operation, production data access, or cloud resource change was performed.
+- The prior OpenCode connection smoke test, `FIX-AUDIO-DUE`, and `TEACHER-BACKUP-POLICY` are historical completed work; preserve their reports and archived wave.
+- Current bounded cell: `ONLINE-GAME-MODULE-CATALOG`, defined by `.mece/WAVE.md` and `.mece/cells/ONLINE-GAME-MODULE-CATALOG/TASK.md`.
+- OpenCode was configured to the cell allowlist but produced no output, report, or product-code change after approximately nine minutes. At the user's direction, the runner was interrupted; Codex completed the work and recorded it in `.mece/cells/ONLINE-GAME-MODULE-CATALOG/REPORT.md`.
+- Codex added the teacher approved-static catalog/install and owner status/version/rollback UI; extended the student QR join to use an authenticated participation record and server-provided path for installed static modules; exposed the required status metadata; and fixed the legacy game hub release payload's missing class ID. No arbitrary upload/runtime, data deletion UI, or production change was added.
+- Verification on this work: `python -B scripts/firebase_local.py test` passed against demo emulators only (22 checks passed, 1 Auth Emulator revocation item unverified; 204 tests passed, no failures/errors/skips; `production_ready=false`). `node tests/run_firebase_preview.js` passed with mocked APIs. Additional passes: cloud UI VM 13, game gateway 9, cloud game runtime 2, game hub unit 11, cloud engine browser 4 engines, and game hub browser 9 stages. All were local/synthetic; physical device count was 0.
+- `scripts/firebase_prepare.py` built 86 Hosting files. Docker was unavailable. Production inspection could not refresh Firebase CLI credentials; there was no live cloud inspection or mutation. Firebase deployment remains pending; a source-only GitHub `main` update is included in this handoff.
+- Broader Python discovery ran 510 tests with 59 skips; its sole failure was the stale root allowlist omitting already tracked `AGENTS.md`, `.mece`, `.opencode`, and `firebase.production.json`. The allowlist was corrected and its four-test suite passed; the full 510-test run was not repeated after that correction. The 3.0 release-packaging script also generated a 325-file local package, but its manifest refers to the pre-push HEAD and was not used as a release.
+- Cell implementation and local verification are complete. GitHub source upload is part of this handoff. The overall online-release task remains open pending Firebase CLI reauthentication, release-readiness review, and live-safe deployment verification.
 
 ## Historical results
 

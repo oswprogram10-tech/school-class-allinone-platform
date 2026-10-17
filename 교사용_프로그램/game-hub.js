@@ -141,7 +141,7 @@ async function initGameHubClasses(){
 }
 async function releaseGameHubClass(){
   const tab=currentActiveGameHubTab;if(!gameHubEngines[tab])return;
-  try{await gameHubRequest('/api/games/'+tab+'/release',{method:'POST'});await checkGameHubEngine(tab);const select=gameHubNode('gameHubClass');if(select)select.value='';gameHubNotice('학급 연결을 해제했습니다. 다음 시작에서 학급을 선택할 수 있습니다.');}
+  try{const select=gameHubNode('gameHubClass'),classId=gameHubRuntime.get(tab)?.scope?.class_id||select?.value;if(!classId)throw Error('해제할 학급 연결을 확인할 수 없습니다.');await gameHubRequest('/api/games/'+tab+'/release',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({class_id:classId})});await checkGameHubEngine(tab);if(select)select.value='';gameHubNotice('학급 연결을 해제했습니다. 다음 시작에서 학급을 선택할 수 있습니다.');}
   catch(error){gameHubNotice(error.message);}
 }
 

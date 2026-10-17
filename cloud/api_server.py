@@ -240,6 +240,11 @@ def handler_for(settings, static_root=None):
                 self.send_json(200, {}, (("Set-Cookie", cookie),))
                 return True
             try:
+                if (path == "/api/essay/login" and settings.student_qr_login_required
+                        and "@" not in str(payload.get("login", ""))):
+                    from .identity import IdentityError
+                    raise IdentityError("학생은 선생님이 발급한 QR 입장 카드에서 학생 ID와 접속 코드로 로그인해 주세요.",
+                                        403, "STUDENT_QR_REQUIRED")
                 service = identity()
                 if path == "/api/essay/register":
                     self.send_json(201, service.register_teacher(payload))

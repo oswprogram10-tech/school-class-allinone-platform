@@ -349,10 +349,21 @@ class GameService:
             is_running = bool(room_data and room_data.get("status") == "running")
             scope_matches_class = bool(class_id and scope_data and scope_data.get("class_id") == class_id)
             is_owned = bool(scope_matches_class and scope_data.get("teacher_id") == actor["id"])
+            module_status = "built-in" if spec else (installed.get("status", "installed") if installed else "not-installed")
+            previous_version = installed.get("previous_version") if installed and module_status == "installed" else None
+            has_rollback = False
+            if previous_version and previous_version != installed.get("version"):
+                backup = self.db.collection("gameModuleBackups").document(f"{key}__{previous_version}").get()
+                has_rollback = backup.exists
 
             games_list.append({
                 "id": key,
                 "title": title,
+                "is_builtin": bool(spec),
+                "module_status": module_status,
+                "version": installed.get("version") if installed else None,
+                "previous_version": previous_version if has_rollback else None,
+                "has_rollback": has_rollback,
                 "running": is_running,
                 "owned": is_owned,
                 # A global dashboard must not reveal another class's identity or owner.
@@ -399,20 +410,27 @@ class GameService:
             data = r.to_dict()
             gid = data.get("game_id")
             spec = BUILTIN_GAMES.get(gid)
-            title = spec["title"] if spec else gid
             if spec:
+                title = spec["title"]
                 path = spec["student_path"]
+                runtime_type = spec.get("runtime_type", "static")
             else:
                 module_snap = self.db.collection("gameModules").document(gid).get()
                 module_doc = module_snap.to_dict() if module_snap.exists else {}
+                if not module_snap.exists or module_doc.get("status") != "installed":
+                    continue
+                title = module_doc.get("name") or gid
                 path = _module_content_url(
                     gid,
                     (module_doc.get("endpoints") or {}).get("student") or module_doc.get("entry_file"),
                 )
+                runtime_type = module_doc.get("runtime_type", "static")
             entries.append({
                 "id": gid,
                 "title": title,
                 "path": path,
+                "class_id": class_id,
+                "runtime_type": runtime_type,
                 "mode": "학급 제한",
             })
 

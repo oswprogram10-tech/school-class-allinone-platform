@@ -936,6 +936,10 @@ class FirebaseStage5Tests(unittest.TestCase):
         self.assertTrue(any(g["id"] == module_id for g in g_status["games"]))
         module_status = next(g for g in g_status["games"] if g["id"] == module_id)
         self.assertEqual(module_status["studentPath"], f"/api/games/{module_id}/content/index.html")
+        self.assertFalse(module_status["is_builtin"])
+        self.assertEqual(module_status["module_status"], "installed")
+        self.assertEqual(module_status["version"], "1.0.0")
+        self.assertFalse(module_status["has_rollback"])
 
         # 8. Upgrade module to v2.0.0 (triggers automatic backup of v1.0.0)
         buf_v2 = io.BytesIO()
@@ -961,11 +965,36 @@ class FirebaseStage5Tests(unittest.TestCase):
         self.assertEqual(status, 200, inst_v2)
         self.assertEqual(inst_v2["version"], "2.0.0")
 
+        status, upgraded_status, _ = self.call("/api/games/status", cookie=t1["cookie"])
+        self.assertEqual(status, 200, upgraded_status)
+        upgraded_module = next(g for g in upgraded_status["games"] if g["id"] == module_id)
+        self.assertEqual(upgraded_module["version"], "2.0.0")
+        self.assertEqual(upgraded_module["previous_version"], "1.0.0")
+        self.assertTrue(upgraded_module["has_rollback"])
+
         # Served content now reflects v2.0
         status, v2_html, _ = self.call(f"/api/games/{module_id}/content/index.html", cookie=t1["cookie"])
         self.assertEqual(status, 200)
         v2_str = v2_html if isinstance(v2_html, str) else v2_html.decode("utf-8")
         self.assertIn("v2.0 업그레이드", v2_str)
+
+        # Installed static modules appear in the student's authenticated participation list.
+        class_id = self.create_class(t1, "설치 모듈 참여 확인")["id"]
+        self.created_scopes.append(module_id)
+        self.created_rooms.append(f"{module_id}__{class_id}")
+        status, opened, _ = self.call(f"/api/games/{module_id}/start", "POST", {"class_id": class_id}, cookie=t1["cookie"])
+        self.assertEqual(status, 200, opened)
+        student = self.create_student(t1, class_id, "모듈 입장 학생", "08")
+        status, joined, _ = self.call(f"/api/games/{module_id}/join", "POST",
+                                      {"class_id": class_id, "room_code": opened["room_code"]}, cookie=student["cookie"])
+        self.assertEqual(status, 200, joined)
+        status, participation, _ = self.call("/api/games/participation", cookie=student["cookie"])
+        self.assertEqual(status, 200, participation)
+        module_entry = next(g for g in participation["games"] if g["id"] == module_id)
+        self.assertEqual(module_entry["class_id"], class_id)
+        self.assertEqual(module_entry["title"], "플래시 퀴즈 카드 v2")
+        self.assertEqual(module_entry["path"], f"/api/games/{module_id}/content/index.html")
+        self.assertEqual(module_entry["runtime_type"], "static")
 
         # An interrupted upload must never switch the active Firestore pointer.
         manifest_v3 = dict(manifest_v2)
