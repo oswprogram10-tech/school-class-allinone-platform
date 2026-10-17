@@ -39,6 +39,8 @@ jobs:
           python -m pip install -r requirements.txt Pillow==12.1.1
           sudo apt-get update
           sudo apt-get install -y tesseract-ocr tesseract-ocr-kor fonts-nanum
+      - name: Install Firebase API test dependencies
+        run: python -m pip install --disable-pip-version-check -r cloud/requirements.txt
       - name: Python workflow and regression tests
         run: python -B -m unittest discover -s tests -p "test_*.py" -v
       - name: Game security and essay UI logic
