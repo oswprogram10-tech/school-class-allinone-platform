@@ -81,25 +81,29 @@ class CloudError(RuntimeError):
 
 class Client:
     def __init__(self):
-        self.token, self.token_time = None, 0
+        self.token, self.token_expires_at = None, 0
 
     def access_token(self):
-        if self.token and time.monotonic() - self.token_time < 2400:
+        if self.token and time.time() < self.token_expires_at - 120:
             return self.token
         script = '''const a=require('./cloud/node_modules/firebase-tools/lib/auth');
         (async()=>{const u=a.getGlobalDefaultAccount();if(!u)throw Error('Firebase login required');
-        const t=await a.getAccessToken(u.tokens.refresh_token,['https://www.googleapis.com/auth/cloud-platform']);
-        process.stdout.write(JSON.stringify({access_token:t.access_token}));})()
+        const cached=u.tokens;
+        if(cached.access_token&&Number(cached.expires_at)>Date.now()+120000){
+        process.stdout.write(JSON.stringify({access_token:cached.access_token,expires_at:cached.expires_at}));return;}
+        const t=await a.getAccessToken(cached.refresh_token,['https://www.googleapis.com/auth/cloud-platform']);
+        process.stdout.write(JSON.stringify({access_token:t.access_token,expires_at:t.expires_at}));})()
         .catch(()=>{process.stderr.write('Firebase credential refresh failed');process.exitCode=1;});'''
         result = subprocess.run([shutil.which("node") or "node", "-e", script], cwd=ROOT,
                                 capture_output=True, text=True, timeout=45)
         if result.returncode:
             raise RuntimeError("Firebase login refresh failed; reauthenticate the CLI without sharing credentials")
         try:
-            self.token = json.loads(result.stdout)["access_token"]
+            credential = json.loads(result.stdout)
+            self.token = credential["access_token"]
         except (ValueError, KeyError):
             raise RuntimeError("Firebase CLI did not return an access token") from None
-        self.token_time = time.monotonic()
+        self.token_expires_at = float(credential.get("expires_at") or ((time.time() + 3600) * 1000)) / 1000
         return self.token
 
     def request(self, host, path, method="GET", payload=None, raw=None, content_type="application/json", _retry=0):
@@ -660,3 +664,4 @@ if __name__ == "__main__":
     except (CloudError, RuntimeError, ValueError, OSError) as error:
         print(str(error), file=sys.stderr)
         raise SystemExit(1)
+

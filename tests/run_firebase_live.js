@@ -41,7 +41,7 @@ const report={origin,readOnly:true,physicalDevicesTested:0,schoolWifiTested:fals
   }
   await page.goto(origin+'/cloud-games.html');
   await page.getByRole('heading',{name:'온라인 게임 관제실',exact:true}).waitFor();
-  await page.getByText('온라인 게임 관제실은 교사 전용입니다.',{exact:true}).waitFor();
+  await page.getByText('온라인 게임 관제실은 교사 전용입니다. 교사 계정으로 로그인한 뒤 다시 열어 주세요.',{exact:true}).waitFor();
   assert.equal(await page.locator('#dashboard').isVisible(),false);
   await page.goto(origin+'/vote.html');
   await page.getByText('교사가 안내한 QR로 참여',{exact:true}).waitFor();
@@ -51,3 +51,4 @@ const report={origin,readOnly:true,physicalDevicesTested:0,schoolWifiTested:fals
  }catch(e){report.error=e.message;console.error(e.message);process.exitCode=1;}
  finally{if(browser)await browser.close();fs.mkdirSync(output,{recursive:true});fs.writeFileSync(path.join(output,'firebase-live-browser.json'),JSON.stringify(report,null,2));}
 })();
+
