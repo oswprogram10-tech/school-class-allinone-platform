@@ -1,4 +1,4 @@
-"""Offline regression tests for daily backups driven by hourly scheduler ticks."""
+"""Offline regression tests for per-teacher daily/weekly scheduler dispatch."""
 from datetime import datetime, timedelta, timezone
 import unittest
 from unittest import mock
@@ -81,6 +81,21 @@ class DailyScheduleTests(unittest.TestCase):
         self.assertEqual(result["skipped"][0]["reason"], "policy_not_confirmed")
         self.assertEqual(self.runs(), {})
 
+    def test_policy_disabled_during_account_check_is_rechecked_before_dispatch(self):
+        original_teacher_uid = self.service._teacher_uid
+        policy = self.db.collection("backupPolicies").document("t1")
+
+        def disable_after_account_check(owner_id):
+            result = original_teacher_uid(owner_id)
+            policy.update({"enabled": False})
+            return result
+
+        with mock.patch.object(self.service, "_teacher_uid", side_effect=disable_after_account_check):
+            result = self.tick(self.day)
+        self.assertEqual(result["started"], 0)
+        self.assertEqual(result["skipped"][0]["reason"], "policy_not_confirmed")
+        self.assertEqual(self.runs(), {})
+
     def test_current_policy_and_active_account_gate_resumes(self):
         with mock.patch.object(self.service, "_advance_documents", return_value=False):
             self.tick(self.day)
@@ -130,6 +145,131 @@ class DailyScheduleTests(unittest.TestCase):
         self.assertEqual(result["started"], 0)
         self.assertEqual(result["skipped"][0]["reason"], "deadline")
         self.assertEqual(self.runs(), {})
+
+    def test_unconfirmed_policy_is_not_dispatched_even_when_due(self):
+        policy = self.db.collection("backupPolicies").document("t1")
+        original = policy.get().to_dict()
+        policy.update({"retention": {"status": "undecided", "days": None, "basis": "", "manual_hold": False}})
+        result = self.tick(self.day + timedelta(hours=5))
+        self.assertEqual(result["started"], 0, result)
+        self.assertEqual(result["skipped"][0]["reason"], "policy_not_confirmed")
+        self.assertEqual(self.runs(), {})
+        policy.set(original)
+
+
+class WeeklyScheduleTests(unittest.TestCase):
+    def setUp(self):
+        self.service, self.db, self.backup, self.media = F.build_service()
+        F.seed(self.db, self.media)
+        self.actor = {"id": "t1", "role": "teacher"}
+        payload = dict(F.FULL_POLICY)
+        payload["schedule"] = {"cadence": "weekly", "weekday": "wed",
+                               "time_of_day": "09:00", "timezone": "UTC"}
+        self.service.save_policy(self.actor, payload)
+        base = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
+        self.wednesday = base - timedelta(days=(base.weekday() - 2) % 7)
+
+    def tick(self, instant, **kwargs):
+        with mock.patch("cloud.backup_service._now", return_value=instant):
+            return self.service.run_due(**kwargs)
+
+    def runs(self):
+        return {path: value for path, value in self.db.data.items() if path.startswith("backupRuns/")}
+
+    def test_not_due_before_scheduled_moment_or_on_other_weekdays(self):
+        earlier = self.tick(self.wednesday + timedelta(hours=8, minutes=59))
+        self.assertEqual(earlier["started"], 0, earlier)
+        self.assertEqual(earlier["skipped"][0]["reason"], "not_due")
+        monday = self.tick(self.wednesday - timedelta(days=2) + timedelta(hours=12))
+        self.assertEqual(monday["started"], 0, monday)
+        self.assertEqual(monday["skipped"][0]["reason"], "not_due")
+        self.assertEqual(self.runs(), {})
+
+    def test_due_at_scheduled_moment_and_once_per_week(self):
+        first = self.tick(self.wednesday + timedelta(hours=9))
+        self.assertEqual(first["started"], 1, first)
+        run_id = first["runs"][0]["run_id"]
+        self.assertTrue(self.db.data["backupRuns/" + run_id]["idempotency_key"].startswith("week:"))
+        later = self.tick(self.wednesday + timedelta(days=1, hours=10))
+        self.assertEqual(later["started"], 0, later)
+        self.assertEqual(later["skipped"][0]["reason"], "already_complete")
+        next_week = self.tick(self.wednesday + timedelta(days=7, hours=9))
+        self.assertEqual(next_week["started"], 1, next_week)
+        self.assertNotEqual(next_week["runs"][0]["run_id"], run_id)
+        self.assertEqual(len(self.runs()), 2)
+
+    def test_weekly_unfinished_run_resumes_within_the_same_week(self):
+        with mock.patch.object(self.service, "_advance_documents", return_value=False):
+            first = self.tick(self.wednesday + timedelta(hours=9))
+        self.assertEqual(first["runs"][0]["status"], "running")
+        run_id = first["runs"][0]["run_id"]
+        second = self.tick(self.wednesday + timedelta(days=2, hours=12))
+        self.assertEqual(second["runs"][0]["run_id"], run_id)
+        self.assertEqual(second["runs"][0]["status"], "complete")
+        self.assertEqual(len(self.runs()), 1)
+
+
+class TimezoneScheduleTests(unittest.TestCase):
+    def setUp(self):
+        self.service, self.db, self.backup, self.media = F.build_service()
+        F.seed(self.db, self.media)
+        self.actor = {"id": "t1", "role": "teacher"}
+        payload = dict(F.FULL_POLICY)
+        payload["schedule"] = {"cadence": "daily", "timezone": "UTC+09:00",
+                               "time_of_day": "09:00", "weekday": "mon"}
+        self.service.save_policy(self.actor, payload)
+
+    def tick(self, instant, **kwargs):
+        with mock.patch("cloud.backup_service._now", return_value=instant):
+            return self.service.run_due(**kwargs)
+
+    def test_local_time_and_day_boundary(self):
+        before = datetime(2026, 10, 16, 23, 59, tzinfo=timezone.utc)  # 10-17 08:59 local
+        due = datetime(2026, 10, 17, 0, 0, tzinfo=timezone.utc)       # 10-17 09:00 local
+        result = self.tick(before)
+        self.assertEqual(result["started"], 0, result)
+        self.assertEqual(result["skipped"][0]["reason"], "not_due")
+        result = self.tick(due)
+        self.assertEqual(result["started"], 1, result)
+        run_id = result["runs"][0]["run_id"]
+        self.assertEqual(self.db.data["backupRuns/" + run_id]["idempotency_key"], "day:20261017")
+
+
+class TeacherIsolationTests(unittest.TestCase):
+    def setUp(self):
+        self.service, self.db, self.backup, self.media = F.build_service()
+        F.seed(self.db, self.media)
+        self.db.collection("teachers").document("t2").set(
+            {"uid": "uid-t2", "name": "T2", "active": True, "email": "t2@example.com", "updated_at": F.NOW})
+        self.db.collection("classes").document("c9").set({"owner_id": "t2", "name": "C9", "updated_at": F.NOW})
+        self.service.save_policy({"id": "t1", "role": "teacher"}, dict(F.FULL_POLICY))
+        late = dict(F.FULL_POLICY)
+        late["schedule"] = {"cadence": "daily", "timezone": "UTC", "time_of_day": "23:00", "weekday": "mon"}
+        self.service.save_policy({"id": "t2", "role": "teacher"}, late)
+        self.noon = datetime.now(timezone.utc).replace(hour=12, minute=0, second=0, microsecond=0)
+
+    def tick(self, instant, **kwargs):
+        with mock.patch("cloud.backup_service._now", return_value=instant):
+            return self.service.run_due(**kwargs)
+
+    def runs(self):
+        return {path: value for path, value in self.db.data.items() if path.startswith("backupRuns/")}
+
+    def test_only_the_due_teacher_is_dispatched(self):
+        result = self.tick(self.noon)
+        self.assertEqual(result["started"], 1, result)
+        self.assertEqual({item["owner_id"]: item["reason"] for item in result["skipped"]}, {"t2": "not_due"})
+        rows = self.runs()
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(next(iter(rows.values()))["owner_id"], "t1")
+
+    def test_each_teacher_gets_their_own_period_run(self):
+        self.tick(self.noon)
+        result = self.tick(self.noon.replace(hour=23))
+        self.assertEqual(result["started"], 1, result)
+        run_id = result["runs"][0]["run_id"]
+        self.assertEqual(self.db.data["backupRuns/" + run_id]["owner_id"], "t2")
+        self.assertEqual(len(self.runs()), 2)
 
 
 if __name__ == "__main__":

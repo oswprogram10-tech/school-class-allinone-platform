@@ -59,6 +59,14 @@ MAX_GET_CHUNK = 300
 RETENTION_STATUSES = {"undecided", "confirmed"}
 PRIVACY_STATUSES = {"undecided", "confirmed"}
 CONFIRMATION_STATUSES = {"unknown", "confirmed", "withdrawn"}
+SCHEDULE_CADENCES = {"daily", "weekly"}
+WEEKDAY_INDEX = {"mon": 0, "tue": 1, "wed": 2, "thu": 3, "fri": 4, "sat": 5, "sun": 6}
+# Backward-compatible default: daily at UTC midnight behaves exactly like the
+# previous "once per UTC day" scheduler, so legacy policy documents never run
+# more often than before and never bypass the confirmation gates.
+DEFAULT_SCHEDULE = {"cadence": "daily", "timezone": "UTC", "time_of_day": "00:00", "weekday": "mon"}
+TIME_OF_DAY_RE = re.compile(r"^([01][0-9]|2[0-3]):([0-5][0-9])$")
+UTC_OFFSET_RE = re.compile(r"^UTC([+-])(\d{1,2})(?::?(\d{2}))?$")
 NAMESPACE_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{3,31}$")
 
 OPERATIONAL_COLLECTIONS = frozenset(S.KNOWN_COLLECTIONS) | frozenset({POLICY_COLLECTION, RUN_COLLECTION,
@@ -244,6 +252,7 @@ class BackupService:
     # ---------------------------------------------------------------- policy
     def _normalize_policy(self, raw, owner_id):
         policy = _default_policy(owner_id)
+        raw_schedule = raw.get("schedule") if isinstance(raw, dict) else None
         if isinstance(raw, dict):
             policy["enabled"] = raw.get("enabled") is True
             policy["revision"] = int(raw.get("revision", 0) or 0)
@@ -267,9 +276,11 @@ class BackupService:
             }
             policy["updated_at"] = M._iso(raw.get("updated_at"))
         policy["schedulable"] = self._policy_schedulable(policy)
+        configured = self._safe_schedule(raw_schedule)
         policy["schedule"] = {
+            **configured,
             "status": "enabled" if policy["schedulable"] else "disabled",
-            "frequency": "daily",
+            "frequency": configured["cadence"],
             "note": "정책이 미확정이면 자동 실행과 자동 삭제를 활성화하지 않습니다.",
         }
         return policy
@@ -289,8 +300,96 @@ class BackupService:
             and confirmation.get("status") == "confirmed"
         )
 
+    @staticmethod
+    def _resolve_timezone(name):
+        """Resolve "UTC", an IANA zone when available, or an explicit UTC offset."""
+        text = str(name or "").strip()
+        if text.upper() == "UTC":
+            return timezone.utc
+        try:
+            from zoneinfo import ZoneInfo
+            return ZoneInfo(text)
+        except Exception:
+            pass
+        match = UTC_OFFSET_RE.fullmatch(text)
+        if match:
+            sign = 1 if match.group(1) == "+" else -1
+            hours = int(match.group(2))
+            minutes = int(match.group(3) or 0)
+            if minutes <= 59 and (hours < 14 or (hours == 14 and minutes == 0)):
+                return timezone(sign * timedelta(hours=hours, minutes=minutes))
+        raise IdentityError("자동 백업 시간대를 확인해 주세요.", 400, "BACKUP_SCHEDULE_INVALID")
+
+    def _safe_schedule(self, raw):
+        """Operational schedule for a stored policy; corrupt/legacy data fails safe."""
+        raw = raw if isinstance(raw, dict) else {}
+        cadence = raw.get("cadence")
+        if not (isinstance(cadence, str) and cadence in SCHEDULE_CADENCES):
+            cadence = DEFAULT_SCHEDULE["cadence"]
+        weekday = raw.get("weekday")
+        if not (isinstance(weekday, str) and weekday in WEEKDAY_INDEX):
+            weekday = DEFAULT_SCHEDULE["weekday"]
+        time_of_day = raw.get("time_of_day")
+        if not (isinstance(time_of_day, str) and TIME_OF_DAY_RE.match(time_of_day)):
+            time_of_day = DEFAULT_SCHEDULE["time_of_day"]
+        timezone_name = raw.get("timezone")
+        if not isinstance(timezone_name, str) or not timezone_name.strip():
+            timezone_name = DEFAULT_SCHEDULE["timezone"]
+        else:
+            timezone_name = timezone_name.strip()
+            try:
+                self._resolve_timezone(timezone_name)
+            except IdentityError:
+                timezone_name = DEFAULT_SCHEDULE["timezone"]
+        return {"cadence": cadence, "timezone": timezone_name,
+                "time_of_day": time_of_day, "weekday": weekday}
+
+    def _validate_schedule(self, raw):
+        """Strictly validate a teacher's schedule input and return explicit values."""
+        if raw is None:
+            return dict(DEFAULT_SCHEDULE)
+        if not isinstance(raw, dict):
+            raise IdentityError("자동 백업 일정 형식을 확인해 주세요.", 400, "BACKUP_SCHEDULE_INVALID")
+        cadence = raw.get("cadence", DEFAULT_SCHEDULE["cadence"])
+        if not isinstance(cadence, str) or cadence not in SCHEDULE_CADENCES:
+            raise IdentityError("자동 백업 주기는 매일 또는 매주 중에서 선택해 주세요.", 400, "BACKUP_SCHEDULE_INVALID")
+        time_of_day = raw.get("time_of_day", DEFAULT_SCHEDULE["time_of_day"])
+        if not isinstance(time_of_day, str) or not TIME_OF_DAY_RE.match(time_of_day):
+            raise IdentityError("자동 백업 시각을 24시간 HH:MM 형식으로 입력해 주세요.", 400, "BACKUP_SCHEDULE_INVALID")
+        weekday = raw.get("weekday", DEFAULT_SCHEDULE["weekday"])
+        if not isinstance(weekday, str) or weekday not in WEEKDAY_INDEX:
+            raise IdentityError("자동 백업 요일을 확인해 주세요.", 400, "BACKUP_SCHEDULE_INVALID")
+        timezone_name = raw.get("timezone", DEFAULT_SCHEDULE["timezone"])
+        if not isinstance(timezone_name, str) or not timezone_name.strip() or len(timezone_name.strip()) > 64:
+            raise IdentityError("자동 백업 시간대를 확인해 주세요.", 400, "BACKUP_SCHEDULE_INVALID")
+        self._resolve_timezone(timezone_name)
+        return {"cadence": cadence, "timezone": timezone_name.strip(),
+                "time_of_day": time_of_day, "weekday": weekday}
+
+    def _due_period(self, schedule):
+        """Return ``(is_due, idempotency_key)`` for the teacher's own local period.
+
+        The key is scoped to the teacher (via ``_run_id_for``) and to the local
+        daily/weekly period, so a retry in the same period resumes the identical
+        run while the next period starts exactly once.
+        """
+        tzinfo = self._resolve_timezone(schedule.get("timezone"))
+        local = _now().astimezone(tzinfo)
+        match = TIME_OF_DAY_RE.match(str(schedule.get("time_of_day", DEFAULT_SCHEDULE["time_of_day"])))
+        hour, minute = (int(match.group(1)), int(match.group(2))) if match else (0, 0)
+        if schedule.get("cadence") == "weekly":
+            target = WEEKDAY_INDEX.get(schedule.get("weekday"), WEEKDAY_INDEX[DEFAULT_SCHEDULE["weekday"]])
+            if (local.weekday(), local.hour, local.minute) < (target, hour, minute):
+                return False, None
+            iso = local.isocalendar()
+            return True, "week:%04dW%02d" % (iso[0], iso[1])
+        if (local.hour, local.minute) < (hour, minute):
+            return False, None
+        return True, "day:" + local.strftime("%Y%m%d")
+
     def _validate_policy_input(self, payload, owner_id):
         current = self._normalize_policy(payload, owner_id)
+        current["schedule"] = self._validate_schedule(payload.get("schedule"))
         retention = current["retention"]
         privacy = current["privacy_basis"]
         confirmation = current["school_confirmation"]
@@ -338,6 +437,7 @@ class BackupService:
             "retention": candidate["retention"],
             "privacy_basis": candidate["privacy_basis"],
             "school_confirmation": candidate["school_confirmation"],
+            "schedule": candidate["schedule"],
             "updated_at": _now(),
         }
         @self.identity._transactional
@@ -1158,11 +1258,15 @@ class BackupService:
 
     # ------------------------------------------------------------- scheduling
     def run_due(self, *, deadline_seconds=DEFAULT_OPERATOR_DEADLINE):
-        """Operator-only: advance at most one policy-confirmed run per UTC day.
+        """Operator-only: advance at most one run per teacher's own local period.
 
-        Hourly scheduler ticks resume the same unfinished run. A completed run
-        is skipped; an expired snapshot fails closed under the same daily key
-        rather than starting another snapshot and claiming daily success.
+        The global scheduler tick is unchanged and runs at least hourly. For each
+        enabled policy this rechecks the *current* policy and dispatches only when
+        the teacher's own cadence (daily/weekly), timezone and time-of-day say the
+        local period is due. Retries in the same period reuse the identical run id
+        and resume the same unfinished run; a completed run is skipped. An expired
+        snapshot fails closed under the same period key rather than starting
+        another snapshot and claiming success.
         """
         try:
             deadline = int(deadline_seconds)
@@ -1172,7 +1276,6 @@ class BackupService:
         start = time.monotonic()
         started = []
         skipped = []
-        idempotency_key = "day:" + _now().astimezone(timezone.utc).strftime("%Y%m%d")
         for snap in self.db.collection(POLICY_COLLECTION).where("enabled", "==", True).stream():
             owner_id = snap.id
             if int(deadline - (time.monotonic() - start)) < 3:
@@ -1184,6 +1287,10 @@ class BackupService:
             policy = self._normalize_policy(current.to_dict() or {}, owner_id)
             if not policy.get("schedulable"):
                 skipped.append({"owner_id": owner_id, "reason": "policy_not_confirmed"})
+                continue
+            due, idempotency_key = self._due_period(policy["schedule"])
+            if not due:
+                skipped.append({"owner_id": owner_id, "reason": "not_due"})
                 continue
             try:
                 self._teacher_uid(owner_id)
@@ -1201,6 +1308,24 @@ class BackupService:
             if remaining < 3:
                 skipped.append({"owner_id": owner_id, "reason": "deadline"})
                 break
+            # Re-read after account/school gates and immediately before deriving
+            # the run key. A policy change during those checks must stop dispatch.
+            latest = self.db.collection(POLICY_COLLECTION).document(owner_id).get()
+            if not latest.exists:
+                skipped.append({"owner_id": owner_id, "reason": "policy_not_confirmed"})
+                continue
+            latest_policy = self._normalize_policy(latest.to_dict() or {}, owner_id)
+            if not latest_policy.get("schedulable"):
+                skipped.append({"owner_id": owner_id, "reason": "policy_not_confirmed"})
+                continue
+            latest_due, latest_key = self._due_period(latest_policy["schedule"])
+            if not latest_due:
+                skipped.append({"owner_id": owner_id, "reason": "not_due"})
+                continue
+            if latest_key != idempotency_key:
+                skipped.append({"owner_id": owner_id, "reason": "policy_changed"})
+                continue
+            policy = latest_policy
             run_id = self._run_id_for(owner_id, idempotency_key)
             existing = self.db.collection(RUN_COLLECTION).document(run_id).get()
             previous = existing.to_dict() or {}

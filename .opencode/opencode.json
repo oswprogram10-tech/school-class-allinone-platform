@@ -5,12 +5,17 @@
     { "action": "*", "resource": "*", "effect": "deny" },
     { "action": "read", "resource": "AGENTS.md", "effect": "allow" },
     { "action": "read", "resource": ".mece/WAVE.md", "effect": "allow" },
-    { "action": "read", "resource": ".mece/cells/SMOKE-A/TASK.md", "effect": "allow" },
-    { "action": "read", "resource": ".mece/cells/SMOKE-A/INPUT.txt", "effect": "allow" },
-    { "action": "read", "resource": ".mece/cells/SMOKE-B/TASK.md", "effect": "allow" },
-    { "action": "read", "resource": ".mece/cells/SMOKE-B/INPUT.txt", "effect": "allow" },
-    { "action": "edit", "resource": ".mece/cells/SMOKE-A/REPORT.md", "effect": "allow" },
-    { "action": "edit", "resource": ".mece/cells/SMOKE-B/REPORT.md", "effect": "allow" }
+    { "action": "read", "resource": ".mece/cells/TEACHER-BACKUP-POLICY/TASK.md", "effect": "allow" },
+    { "action": "read", "resource": ".mece/cells/TEACHER-BACKUP-POLICY/INPUT.txt", "effect": "allow" },
+    { "action": "read", "resource": "README.md", "effect": "allow" },
+    { "action": "read", "resource": "cloud/backup_service.py", "effect": "allow" },
+    { "action": "read", "resource": "cloud/site/cloud-backup-ui.js", "effect": "allow" },
+    { "action": "read", "resource": "tests/test_firebase_backup.py", "effect": "allow" },
+    { "action": "read", "resource": "tests/test_firebase_backup_schedule.py", "effect": "allow" },
+    { "action": "edit", "resource": ".mece/cells/TEACHER-BACKUP-POLICY/REPORT.md", "effect": "allow" },
+    { "action": "edit", "resource": "cloud/backup_service.py", "effect": "allow" },
+    { "action": "edit", "resource": "cloud/site/cloud-backup-ui.js", "effect": "allow" },
+    { "action": "edit", "resource": "tests/test_firebase_backup.py", "effect": "allow" },
+    { "action": "edit", "resource": "tests/test_firebase_backup_schedule.py", "effect": "allow" }
   ]
 }
-
