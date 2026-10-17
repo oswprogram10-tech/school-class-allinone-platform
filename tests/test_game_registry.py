@@ -196,6 +196,10 @@ class GameRegistryTests(unittest.TestCase):
         self.assertNotIn("corrupted", self.registry)
         # Built-ins must remain healthy
         self.assertIn("pico", self.registry)
+        self.assertIn("edu-runner-3d", self.registry)
+        self.assertTrue(self.registry["edu-runner-3d"].is_builtin)
+        self.assertEqual(self.registry["edu-runner-3d"].runtime_type, "node_builtin")
+        self.assertTrue(self.registry["edu-runner-3d"].port is None or 8100 <= self.registry["edu-runner-3d"].port <= 8900)
 
     def test_mapping_interface(self):
         self.assertTrue(len(self.registry) >= 5)

@@ -61,6 +61,30 @@ test('installed modules render safely with textContent and block dangerous URLs'
   const badge=header.children[1];
   assert.equal(badge.textContent, '정적 웹');
 });
+test('static installed modules have a safe direct launch link',()=>{
+  const h=harness(true);
+  vm.runInContext(`renderInstalledModules([{
+    id: 'shape-clippers', name: '싹둑! 도형 공작소', version: '1.0.0',
+    runtime_type: 'static', studentUrl: 'https://localhost:8000/play/shape-clippers/'
+  }])`,h.context);
+  const actions=h.nodes.get('installedModulesContainer').children[0].children[1];
+  const launch=actions.children.find(child=>child.href==='https://localhost:8000/play/shape-clippers/');
+  assert.ok(launch,'static game should have a direct launch link');
+  assert.equal(launch.target,'_blank');
+  assert.equal(launch.rel,'noopener noreferrer');
+  assert.equal(launch.children[0].textContent,'🎮 게임 열기');
+});
+test('built-in server modules are labeled as built-in and cannot be removed',()=>{
+  const h=harness(true);
+  vm.runInContext(`renderInstalledModules([{
+    id: 'edu-runner-3d', name: '에듀런 3D', version: '1.0.0',
+    runtime_type: 'node_builtin', port: 8120, is_builtin: true,
+    studentUrl: 'https://localhost:8000/play/edu-runner-3d/'
+  }])`,h.context);
+  const card=h.nodes.get('installedModulesContainer').children[0];
+  assert.equal(card.children[0].children[0].children[1].textContent,'기본 통합 게임');
+  assert.equal(card.children[1].children.some(child=>child.textContent==='🗑️ 제거'),false);
+});
 test('module signature badges display project trusted signature text correctly',()=>{
   const h=harness(true);
   // 1. Installed verified server module

@@ -1,0 +1,580 @@
+"""Firebase-backed identity for the cloud transition; never opens the legacy SQLite DB."""
+import hashlib
+import hmac
+import json
+import re
+import secrets
+import threading
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import uuid
+from datetime import datetime, timedelta, timezone
+
+
+class IdentityError(Exception):
+    def __init__(self, message, status=400, code="IDENTITY_ERROR"):
+        super().__init__(message)
+        self.status = status
+        self.code = code
+
+
+SESSION_COOKIE = "__session"
+SESSION_SECONDS = 8 * 60 * 60
+MAX_SECRET_LENGTH = 200
+PBKDF2_ROUNDS = 210_000  # Matches the existing SQLite credential format.
+
+
+def _field(value, name, limit, required=True):
+    if not isinstance(value, str) or len(value) > limit or (required and not value.strip()):
+        raise IdentityError(f"{name}을(를) 확인해 주세요.")
+    return value.strip()
+
+
+def _password_hash(secret, salt):
+    return hashlib.pbkdf2_hmac("sha256", secret.encode("utf-8"), salt.encode("utf-8"), PBKDF2_ROUNDS).hex()
+
+
+def _email_key(email):
+    return hashlib.sha256(email.strip().casefold().encode("utf-8")).hexdigest()
+
+
+def _digest(value):
+    return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+
+def _timestamp(value):
+    if hasattr(value, "timestamp"):
+        return value.timestamp()
+    if isinstance(value, datetime):
+        return value.replace(tzinfo=value.tzinfo or timezone.utc).timestamp()
+    return value if isinstance(value, (int, float)) else None
+
+
+class IdentityService:
+    """Keep credentials server-side and derive roles from Firestore, never request fields."""
+
+    def __init__(self, settings):
+        self.settings = settings
+        self._attempts = {}
+        self._attempt_lock = threading.Lock()
+        try:
+            import firebase_admin
+            from firebase_admin import credentials, firestore
+        except ImportError as error:
+            raise IdentityError("서버 인증 구성 요소가 설치되지 않았습니다.", 503, "IDENTITY_NOT_CONFIGURED") from error
+
+        try:
+            self.app = firebase_admin.get_app()
+            if self.app.project_id != settings.project_id:
+                raise IdentityError("Firebase 프로젝트 설정이 일치하지 않습니다.", 503, "IDENTITY_NOT_CONFIGURED")
+        except ValueError:
+            options = {"projectId": settings.project_id}
+            if settings.mode == "emulator":
+                # A throw-away signer lets the Auth emulator exercise custom-token flows.
+                # It is generated in memory, never written to disk, and is forbidden in cloud mode.
+                from cryptography.hazmat.primitives import serialization
+                from cryptography.hazmat.primitives.asymmetric import rsa
+                private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+                pem = private_key.private_bytes(serialization.Encoding.PEM,
+                                                serialization.PrivateFormat.PKCS8,
+                                                serialization.NoEncryption()).decode("ascii")
+                fake_account = {
+                    "type": "service_account", "project_id": settings.project_id,
+                    "private_key_id": "local-emulator-only", "private_key": pem,
+                    "client_email": f"emulator-admin@{settings.project_id}.iam.gserviceaccount.com",
+                    "client_id": "0", "token_uri": "http://127.0.0.1/token",
+                }
+                self.app = firebase_admin.initialize_app(credentials.Certificate(fake_account), options=options)
+            else:
+                # Cloud Run uses its attached service identity through Application Default Credentials.
+                self.app = firebase_admin.initialize_app(options=options)
+        self.firestore = firestore
+        self.db = firestore.client(app=self.app)
+        self.auth = __import__("firebase_admin.auth", fromlist=["auth"])
+
+    def _auth_base(self):
+        if self.settings.mode == "emulator":
+            return "http://" + self.settings.auth_emulator_host + "/identitytoolkit.googleapis.com/v1"
+        return "https://identitytoolkit.googleapis.com/v1"
+
+    def _web_key(self):
+        key = "demo-local-only" if self.settings.mode == "emulator" else self.settings.firebase_web_api_key
+        if not key:
+            raise IdentityError("Firebase 웹 앱 설정이 아직 완료되지 않았습니다.", 503, "IDENTITY_NOT_CONFIGURED")
+        return key
+
+    def _auth_request(self, action, payload):
+        url = self._auth_base() + "/accounts:" + action + "?key=" + urllib.parse.quote(self._web_key(), safe="")
+        request = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"),
+                                        headers={"Content-Type": "application/json"}, method="POST")
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}) if self.settings.mode == "emulator"
+                                             else urllib.request.ProxyHandler())
+        try:
+            with opener.open(request, timeout=12) as response:
+                return json.loads(response.read(64 * 1024))
+        except urllib.error.HTTPError as error:
+            try:
+                message = json.loads(error.read(16 * 1024)).get("error", {}).get("message", "")
+            except (ValueError, AttributeError):
+                message = ""
+            if message in {"EMAIL_EXISTS", "EMAIL_ALREADY_EXISTS"}:
+                raise IdentityError("이미 등록된 이메일입니다.", 409, "ACCOUNT_EXISTS") from None
+            if message in {"INVALID_LOGIN_CREDENTIALS", "EMAIL_NOT_FOUND", "INVALID_PASSWORD", "USER_DISABLED"}:
+                raise IdentityError("로그인 정보가 일치하지 않습니다.", 401, "INVALID_CREDENTIALS") from None
+            if message == "TOO_MANY_ATTEMPTS_TRY_LATER":
+                raise IdentityError("잠시 후 다시 시도해 주세요.", 429, "RATE_LIMITED") from None
+            if message in {"OPERATION_NOT_ALLOWED", "CONFIGURATION_NOT_FOUND"}:
+                raise IdentityError("Firebase 이메일·비밀번호 로그인이 아직 활성화되지 않았습니다.", 503, "IDENTITY_NOT_CONFIGURED") from None
+            raise IdentityError("Firebase 인증 요청을 완료하지 못했습니다.", 503, "IDENTITY_UNAVAILABLE") from None
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
+            raise IdentityError("Firebase 인증 서비스에 연결하지 못했습니다.", 503, "IDENTITY_UNAVAILABLE") from None
+
+    def _throttle(self, login, remote_addr):
+        # Hash identifiers rather than retaining raw email/student codes in memory.
+        key = _digest((login.casefold() + "\0" + (remote_addr or "unknown"))[:300])
+        now = time.monotonic()
+        with self._attempt_lock:
+            failures, blocked_until = self._attempts.get(key, (0, 0.0))
+            if blocked_until > now:
+                raise IdentityError("잠시 후 다시 시도해 주세요.", 429, "RATE_LIMITED")
+            self._attempts[key] = (failures, now)
+
+    def _failed(self, login, remote_addr):
+        key = _digest((login.casefold() + "\0" + (remote_addr or "unknown"))[:300])
+        now = time.monotonic()
+        with self._attempt_lock:
+            failures, _ = self._attempts.get(key, (0, 0.0))
+            failures += 1
+            self._attempts[key] = (failures, now + 300 if failures >= 5 else now)
+
+    def _success(self, login, remote_addr):
+        key = _digest((login.casefold() + "\0" + (remote_addr or "unknown"))[:300])
+        with self._attempt_lock:
+            self._attempts.pop(key, None)
+
+    def _teacher_profile(self, uid):
+        mapping_ref = self.db.collection("uidMappings").document(uid)
+        mapping = mapping_ref.get()
+        if not mapping.exists:
+            raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
+        data = mapping.to_dict() or {}
+        if data.get("role") != "teacher" or data.get("active") is not True:
+            raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
+        app_user_id = data.get("app_user_id")
+        if not isinstance(app_user_id, str) or not app_user_id:
+            raise IdentityError("교사 계정 연결을 확인할 수 없습니다.", 403, "ACCOUNT_INACTIVE")
+        user_ref = self.db.collection("teachers").document(app_user_id)
+        user = user_ref.get()
+        profile = user.to_dict() if user.exists else None
+        if not profile or profile.get("active") is not True or profile.get("uid") != uid:
+            raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
+        return {"id": app_user_id, "role": "teacher", "name": profile["name"],
+                "login": profile["email"]}
+
+    def _student_profile(self, student_id):
+        student_ref = self.db.collection("students").document(student_id)
+        student_snap = student_ref.get()
+        student = student_snap.to_dict() if student_snap.exists else None
+        if not student or student.get("active") is not True:
+            raise IdentityError("로그인 정보가 일치하지 않습니다.", 401, "INVALID_CREDENTIALS")
+        memberships = self.db.collection("classMemberships").where("student_id", "==", student_id).stream()
+        active_membership = False
+        for member in memberships:
+            row = member.to_dict() or {}
+            if row.get("active") is not True or not isinstance(row.get("class_id"), str):
+                continue
+            room = self.db.collection("classes").document(row["class_id"]).get()
+            if room.exists and (room.to_dict() or {}).get("active") is True:
+                active_membership = True
+                break
+        if not active_membership:
+            raise IdentityError("현재 학급의 학생 계정이 아닙니다.", 403, "ACCOUNT_INACTIVE")
+        uid = student.get("uid") or student_id
+        if not isinstance(uid, str) or not uid or len(uid) > 128:
+            raise IdentityError("학생 계정 연결을 확인할 수 없습니다.", 403, "ACCOUNT_INACTIVE")
+        mapping_ref = self.db.collection("uidMappings").document(uid)
+        mapping = mapping_ref.get()
+        if mapping.exists:
+            mapped = mapping.to_dict() or {}
+            if mapped.get("role") != "student" or mapped.get("active") is not True or mapped.get("app_user_id") != student_id:
+                raise IdentityError("학생 계정 연결을 확인할 수 없습니다.", 403, "ACCOUNT_INACTIVE")
+        else:
+            mapping_ref.set({"app_user_id": student_id, "role": "student", "active": True,
+                             "created_at": datetime.now(timezone.utc)})
+        if not student.get("uid"):
+            student_ref.update({"uid": uid})
+        try:
+            auth_user = self.auth.get_user(uid, app=self.app)
+        except self.auth.UserNotFoundError:
+            auth_user = self.auth.create_user(uid=uid, app=self.app)
+        if auth_user.disabled:
+            raise IdentityError("학생 로그인이 정지되었습니다.", 403, "ACCOUNT_INACTIVE")
+        return {"id": student_id, "role": "student", "name": student.get("name", "학생"), "login": student.get("login", "")}, uid
+
+    def authorize_teacher_class(self, uid, class_id, action="read", subject=None, roster=False):
+        """Server-side class gate shared by phase-3 assessment APIs."""
+        teacher = self._teacher_profile(uid)
+        if not isinstance(class_id, str) or not class_id or action not in {"read", "assign", "grade", "publish", "export", "analyze", "game", "vote"}:
+            raise IdentityError("학급 또는 작업 권한을 확인해 주세요.", 403, "CLASS_ACCESS_DENIED")
+        room_ref = self.db.collection("classes").document(class_id)
+        room_snap = room_ref.get()
+        room = room_snap.to_dict() if room_snap.exists else None
+        if not room or room.get("active") is not True:
+            raise IdentityError("활성 학급 접근 권한이 없습니다.", 403, "CLASS_ACCESS_DENIED")
+        self._require_school_decision(room)
+        if room.get("owner_id") == teacher["id"]:
+            return room
+        grant_ref = self.db.collection("classTeacherGrants").document(class_id + "__" + teacher["id"])
+        grant_snap = grant_ref.get()
+        grant = grant_snap.to_dict() if grant_snap.exists else None
+        expires = _timestamp(grant.get("expires_at")) if grant else None
+        subjects = grant.get("subjects", []) if grant else []
+        actions = grant.get("actions", []) if grant else []
+        if (not grant or grant.get("revoked") is True or (expires is not None and expires <= time.time())
+                or not isinstance(actions, list) or action not in actions
+                or not isinstance(subjects, list) or (subjects and not roster and subject not in subjects)):
+            raise IdentityError("이 학급 또는 작업의 권한이 없거나 종료되었습니다.", 403, "CLASS_ACCESS_DENIED")
+        return room
+
+    def authorize_student_class(self, student_id, class_id):
+        """Require a live student record, UID mapping, class, and exact membership."""
+        profile, _ = self._student_profile(student_id)
+        if not isinstance(class_id, str) or not class_id:
+            raise IdentityError("학급 접근 권한이 없습니다.", 403, "CLASS_ACCESS_DENIED")
+        member_ref = self.db.collection("classMemberships").document(class_id + "__" + student_id)
+        member = member_ref.get()
+        room = self.db.collection("classes").document(class_id).get()
+        if (not member.exists or (member.to_dict() or {}).get("active") is not True
+                or not room.exists or (room.to_dict() or {}).get("active") is not True):
+            raise IdentityError("현재 학급의 학생 계정이 아닙니다.", 403, "CLASS_ACCESS_DENIED")
+        self._require_school_decision(room.to_dict())
+        return profile
+
+    def _require_school_decision(self, room):
+        if self.settings.onboarding_required:
+            # A co-teacher's own approval cannot override the class owner's withdrawal.
+            from .account_setup import AccountSetupService
+            AccountSetupService(self).require_owners([room.get("owner_id")])
+
+    def _new_session_cookie(self, id_token):
+        try:
+            return self.auth.create_session_cookie(id_token, expires_in=timedelta(seconds=SESSION_SECONDS), app=self.app)
+        except Exception:
+            raise IdentityError("인증 세션을 안전하게 만들지 못했습니다.", 503, "IDENTITY_UNAVAILABLE") from None
+
+    def _student_token_session(self, profile, uid):
+        try:
+            custom_token = self.auth.create_custom_token(uid, {"role": "student"}, app=self.app)
+            if isinstance(custom_token, bytes):
+                custom_token = custom_token.decode("utf-8")
+            identity = self._auth_request("signInWithCustomToken", {"token": custom_token, "returnSecureToken": True})
+            cookie = self._new_session_cookie(identity["idToken"])
+            return profile, cookie
+        except IdentityError:
+            raise
+        except Exception:
+            raise IdentityError("학생 입장을 완료하지 못했습니다.", 503, "IDENTITY_UNAVAILABLE") from None
+
+    def _teacher_register(self, payload):
+        name = _field(payload.get("name"), "이름", 80)
+        email = _field(payload.get("login"), "이메일", 254).casefold()
+        password = _field(payload.get("password"), "비밀번호", MAX_SECRET_LENGTH)
+        if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email):
+            raise IdentityError("이메일 주소를 확인해 주세요.")
+        if len(password) < 12:
+            raise IdentityError("비밀번호는 12자 이상으로 설정해 주세요.")
+        if self.settings.mode == "cloud":
+            invite = self.settings.teacher_signup_invite
+            provided = payload.get("signup_invite", "")
+            if not invite or not isinstance(provided, str) or not hmac.compare_digest(invite, provided):
+                raise IdentityError("교사 가입은 학교에서 받은 초대 코드가 필요합니다.", 403, "INVITE_REQUIRED")
+        self._web_key()
+        account = self._auth_request("signUp", {"email": email, "password": password, "returnSecureToken": True})
+        uid = account.get("localId")
+        if not isinstance(uid, str) or not uid:
+            raise IdentityError("교사 계정을 만들지 못했습니다.", 503, "IDENTITY_UNAVAILABLE")
+        app_user_id = uuid.uuid4().hex
+        recovery_code = secrets.token_urlsafe(24)
+        salt = secrets.token_hex(16)
+        created_at = datetime.now(timezone.utc)
+        try:
+            mapping_ref = self.db.collection("uidMappings").document(uid)
+            teacher_ref = self.db.collection("teachers").document(app_user_id)
+            email_ref = self.db.collection("teacherEmails").document(_email_key(email))
+            recovery_ref = self.db.collection("teacherRecovery").document(uid)
+            transaction = self.db.transaction()
+
+            @self._transactional
+            def create_profile(tx):
+                tx.create(mapping_ref, {"app_user_id": app_user_id, "role": "teacher", "active": True,
+                                        "created_at": created_at})
+                tx.create(teacher_ref, {"uid": uid, "email": email, "name": name, "active": True,
+                                        "created_at": created_at})
+                tx.create(email_ref, {"uid": uid, "active": True})
+                tx.create(recovery_ref, {"salt": salt, "code_hash": _password_hash(recovery_code, salt),
+                                         "revision": 1, "created_at": created_at})
+
+            create_profile(transaction)
+        except Exception:
+            try:
+                self.auth.delete_user(uid, app=self.app)
+            except Exception:
+                pass
+            raise IdentityError("교사 계정 정보를 안전하게 저장하지 못했습니다. 다시 시도해 주세요.", 503, "IDENTITY_UNAVAILABLE") from None
+        return {"id": app_user_id, "name": name, "recovery_code": recovery_code}
+
+    def _teacher_login(self, email, password, remote_addr):
+        self._throttle(email, remote_addr)
+        try:
+            account = self._auth_request("signInWithPassword", {"email": email, "password": password, "returnSecureToken": True})
+            profile = self._teacher_profile(account["localId"])
+            cookie = self._new_session_cookie(account["idToken"])
+            self._success(email, remote_addr)
+            return profile, cookie
+        except IdentityError as error:
+            if error.status in {401, 403}:
+                self._failed(email, remote_addr)
+            raise
+
+    def _student_login(self, login, code, remote_addr):
+        self._throttle(login, remote_addr)
+        login_key = hashlib.sha256(login.casefold().encode("utf-8")).hexdigest()
+        index = self.db.collection("studentLogins").document(login_key).get()
+        if not index.exists:
+            self._failed(login, remote_addr)
+            raise IdentityError("로그인 정보가 일치하지 않습니다.", 401, "INVALID_CREDENTIALS")
+        student_id = (index.to_dict() or {}).get("student_id")
+        if not isinstance(student_id, str) or not student_id:
+            raise IdentityError("로그인 정보가 일치하지 않습니다.", 401, "INVALID_CREDENTIALS")
+        student = self.db.collection("students").document(student_id).get()
+        data = student.to_dict() if student.exists else None
+        if not data or data.get("active") is not True or data.get("login") != login:
+            self._failed(login, remote_addr)
+            raise IdentityError("로그인 정보가 일치하지 않습니다.", 401, "INVALID_CREDENTIALS")
+        salt, expected = data.get("code_salt"), data.get("code_hash")
+        if not isinstance(salt, str) or not isinstance(expected, str) or not hmac.compare_digest(_password_hash(code, salt), expected):
+            self._failed(login, remote_addr)
+            raise IdentityError("로그인 정보가 일치하지 않습니다.", 401, "INVALID_CREDENTIALS")
+        try:
+            profile, uid = self._student_profile(student_id)
+            profile, cookie = self._student_token_session(profile, uid)
+            self._success(login, remote_addr)
+            return profile, cookie
+        except IdentityError as error:
+            if error.status in {401, 403}:
+                self._failed(login, remote_addr)
+            raise
+
+    def login(self, payload, remote_addr=""):
+        login = _field(payload.get("login"), "로그인 ID", 254)
+        secret = _field(payload.get("password"), "비밀번호 또는 접속 코드", MAX_SECRET_LENGTH)
+        if "@" in login:
+            return self._teacher_login(login.casefold(), secret, remote_addr)
+        return self._student_login(login, secret, remote_addr)
+
+    def register_teacher(self, payload):
+        return self._teacher_register(payload)
+
+    def update_account(self, actor, payload):
+        if actor.get("role") != "teacher":
+            raise IdentityError("교사 권한이 필요합니다.", 403, "TEACHER_REQUIRED")
+        teacher = self.db.collection("teachers").document(actor["id"]).get()
+        if not teacher.exists:
+            raise IdentityError("교사 계정을 확인해 주세요.", 403, "ACCOUNT_INACTIVE")
+        row = teacher.to_dict(); uid = row["uid"]
+        self._teacher_profile(uid)
+        action = payload.get("action")
+        if action in {"reissue", "deactivate"}:
+            class_id = _field(payload.get("class_id"), "학급", 128)
+            self.authorize_teacher_class(uid, class_id, action="assign", roster=True)
+            student_id = _field(payload.get("student_id"), "학생", 128)
+            self.authorize_student_class(student_id, class_id)
+            ref = self.db.collection("students").document(student_id)
+            student = ref.get().to_dict()
+            update = {"updated_at": datetime.now(timezone.utc)}
+            code = None
+            if action == "reissue":
+                code = secrets.token_urlsafe(9); salt = secrets.token_hex(16)
+                update.update(code_salt=salt, code_hash=_password_hash(code, salt))
+            else:
+                update["active"] = False
+            ref.update(update)
+            if student.get("uid"):
+                self.auth.revoke_refresh_tokens(student["uid"], app=self.app)
+            return {"login": student["login"], **({"code": code} if code else {}), "saved": True}
+        if action not in {"password", "issue-recovery", "revoke"}:
+            raise IdentityError("계정 작업을 확인해 주세요.")
+        result = {"logged_out": True}
+        if action in {"password", "issue-recovery"}:
+            password = _field(payload.get("current_password"), "현재 비밀번호", MAX_SECRET_LENGTH)
+            account = self._auth_request("signInWithPassword", {"email": row["email"], "password": password, "returnSecureToken": True})
+            if account.get("localId") != uid:
+                raise IdentityError("계정 확인에 실패했습니다.", 403, "INVALID_CREDENTIALS")
+            if action == "password":
+                new_password = _field(payload.get("new_password"), "새 비밀번호", MAX_SECRET_LENGTH)
+                if len(new_password) < 12:
+                    raise IdentityError("비밀번호는 12자 이상으로 설정해 주세요.")
+                self.auth.update_user(uid, password=new_password, app=self.app)
+            else:
+                code = secrets.token_urlsafe(24); salt = secrets.token_hex(16)
+                recovery = self.db.collection("teacherRecovery").document(uid)
+                tx = self.db.transaction()
+                @self._transactional
+                def rotate(transaction):
+                    snap = recovery.get(transaction=transaction)
+                    revision = (snap.to_dict() or {}).get("revision", 0) if snap.exists else 0
+                    transaction.set(recovery, {"salt": salt, "code_hash": _password_hash(code, salt),
+                        "revision": revision + 1, "created_at": datetime.now(timezone.utc)})
+                rotate(tx)
+                result["recovery_code"] = code
+        self.auth.revoke_refresh_tokens(uid, app=self.app)
+        return result
+
+    def recover_teacher(self, payload):
+        email = _field(payload.get("login"), "이메일", 254).casefold()
+        code = _field(payload.get("recovery_code"), "복구 코드", 200)
+        password = _field(payload.get("new_password"), "새 비밀번호", MAX_SECRET_LENGTH)
+        if len(password) < 12:
+            raise IdentityError("비밀번호는 12자 이상으로 설정해 주세요.")
+        mapping = self.db.collection("teacherEmails").document(_email_key(email)).get()
+        if not mapping.exists or (mapping.to_dict() or {}).get("active") is not True:
+            raise IdentityError("이메일 또는 복구 코드가 일치하지 않습니다.", 401, "INVALID_RECOVERY")
+        uid = (mapping.to_dict() or {}).get("uid")
+        ref = self.db.collection("teacherRecovery").document(uid)
+        snapshot = ref.get()
+        current = snapshot.to_dict() if snapshot.exists else None
+        if not current or not hmac.compare_digest(_password_hash(code, current.get("salt", "")), current.get("code_hash", "")):
+            raise IdentityError("이메일 또는 복구 코드가 일치하지 않습니다.", 401, "INVALID_RECOVERY")
+        lease = secrets.token_urlsafe(18)
+        transaction = self.db.transaction()
+
+        @self._transactional
+        def claim(tx):
+            latest = ref.get(transaction=tx)
+            data = latest.to_dict() if latest.exists else None
+            lease_until = data.get("recovery_lease_until") if data else None
+            if hasattr(lease_until, "timestamp"):
+                lease_until = lease_until.timestamp()
+            elif isinstance(lease_until, datetime):
+                lease_until = lease_until.replace(tzinfo=lease_until.tzinfo or timezone.utc).timestamp()
+            lease_active = data and data.get("recovery_lease") and isinstance(lease_until, (int, float)) and lease_until > time.time()
+            if (not data or data.get("revision") != current.get("revision")
+                    or data.get("code_hash") != current.get("code_hash") or lease_active):
+                raise IdentityError("복구 코드가 이미 사용되었거나 변경되었습니다.", 409, "RECOVERY_CONFLICT")
+            tx.update(ref, {"recovery_lease": lease, "recovery_lease_until": datetime.now(timezone.utc) + timedelta(minutes=2)})
+
+        claim(transaction)
+        new_code = secrets.token_urlsafe(24)
+        new_salt = secrets.token_hex(16)
+        try:
+            self.auth.update_user(uid, password=password, app=self.app)
+            self.auth.revoke_refresh_tokens(uid, app=self.app)
+            transaction = self.db.transaction()
+
+            @self._transactional
+            def finish(tx):
+                latest = ref.get(transaction=tx)
+                data = latest.to_dict() if latest.exists else None
+                if not data or data.get("recovery_lease") != lease:
+                    raise IdentityError("복구 확인이 만료되었습니다. 다시 시도해 주세요.", 409, "RECOVERY_CONFLICT")
+                tx.update(ref, {"salt": new_salt, "code_hash": _password_hash(new_code, new_salt),
+                                "revision": int(data.get("revision", 0)) + 1,
+                                "recovery_lease": self.firestore.DELETE_FIELD,
+                                "recovery_lease_until": self.firestore.DELETE_FIELD,
+                                "updated_at": datetime.now(timezone.utc)})
+
+            finish(transaction)
+        except IdentityError:
+            raise
+        except Exception:
+            try:
+                ref.update({"recovery_lease": self.firestore.DELETE_FIELD,
+                            "recovery_lease_until": self.firestore.DELETE_FIELD})
+            except Exception:
+                pass
+            raise IdentityError("계정 복구를 완료하지 못했습니다. 학교 담당자에게 문의해 주세요.", 503, "IDENTITY_UNAVAILABLE") from None
+        return {"recovery_code": new_code}
+
+    @property
+    def _transactional(self):
+        from google.cloud.firestore import transactional
+        return transactional
+
+    def lesson_login(self, payload, remote_addr=""):
+        token = _field(payload.get("token"), "수업 입장 카드", 500)
+        token_ref = self.db.collection("lessonEntryTokens").document(_digest(token))
+        snapshot = token_ref.get()
+        row = snapshot.to_dict() if snapshot.exists else None
+        if not row or row.get("consumed") is True:
+            raise IdentityError("수업 입장 카드가 만료되었거나 이미 사용되었습니다.", 401, "LESSON_TOKEN_INVALID")
+        student_id = row.get("student_id")
+        if not isinstance(student_id, str) or not student_id:
+            raise IdentityError("수업 입장 카드가 올바르지 않습니다.", 401, "LESSON_TOKEN_INVALID")
+        profile, uid = self._student_profile(student_id)
+        lesson_id = row.get("lesson_id")
+        if not isinstance(lesson_id, str) or not lesson_id:
+            raise IdentityError("수업 입장 카드가 올바르지 않습니다.", 401, "LESSON_TOKEN_INVALID")
+        lesson_ref = self.db.collection("lessons").document(lesson_id)
+        student_ref = self.db.collection("students").document(student_id)
+        transaction = self.db.transaction()
+
+        @self._transactional
+        def consume(tx):
+            entry = token_ref.get(transaction=tx)
+            lesson = lesson_ref.get(transaction=tx)
+            student = student_ref.get(transaction=tx)
+            entry_data = entry.to_dict() if entry.exists else None
+            lesson_data = lesson.to_dict() if lesson.exists else None
+            student_data = student.to_dict() if student.exists else None
+            expires = _timestamp(lesson_data.get("expires_at")) if lesson_data else None
+            class_id = lesson_data.get("class_id") if lesson_data else None
+            member = self.db.collection("classMemberships").document(class_id + "__" + student_id).get(transaction=tx) if isinstance(class_id, str) else None
+            valid = (entry_data and entry_data.get("consumed") is not True and lesson_data
+                     and lesson_data.get("active") is True and lesson_data.get("closed_at") is None
+                     and isinstance(expires, (int, float)) and expires > time.time()
+                     and student_data and student_data.get("active") is True
+                     and member and member.exists and (member.to_dict() or {}).get("active") is True
+                     and entry_data.get("class_id") == class_id)
+            if not valid:
+                raise IdentityError("수업 입장 카드가 만료되었거나 사용할 수 없습니다.", 401, "LESSON_TOKEN_INVALID")
+            tx.update(token_ref, {"consumed": True, "consumed_at": datetime.now(timezone.utc)})
+
+        consume(transaction)
+        profile, cookie = self._student_token_session(profile, uid)
+        return profile, cookie
+
+    def session(self, cookie):
+        if not cookie:
+            raise IdentityError("로그인이 필요합니다.", 401, "AUTH_REQUIRED")
+        try:
+            claims = self.auth.verify_session_cookie(cookie, check_revoked=True, app=self.app)
+            uid = claims.get("uid")
+            if not isinstance(uid, str) or not uid:
+                raise IdentityError("로그인이 필요합니다.", 401, "AUTH_REQUIRED")
+            mapping = self.db.collection("uidMappings").document(uid).get()
+            data = mapping.to_dict() if mapping.exists else None
+            if not data or data.get("active") is not True:
+                raise IdentityError("계정이 비활성화되었습니다.", 401, "ACCOUNT_INACTIVE")
+            if data.get("role") == "teacher":
+                return self._teacher_profile(uid)
+            if data.get("role") == "student":
+                profile, _ = self._student_profile(data.get("app_user_id", ""))
+                if profile["id"] != data.get("app_user_id"):
+                    raise IdentityError("학생 계정 연결을 확인할 수 없습니다.", 403, "ACCOUNT_INACTIVE")
+                return profile
+            raise IdentityError("계정 역할을 확인할 수 없습니다.", 403, "ACCOUNT_INACTIVE")
+        except IdentityError:
+            raise
+        except Exception:
+            raise IdentityError("로그인이 만료되었습니다. 다시 로그인해 주세요.", 401, "AUTH_REQUIRED") from None
+
+    @staticmethod
+    def cookie_header(value, secure):
+        flags = "; Path=/; HttpOnly; SameSite=Strict"
+        if secure:
+            flags += "; Secure"
+        if value:
+            return f"{SESSION_COOKIE}={value}; Max-Age={SESSION_SECONDS}" + flags
+        return f"{SESSION_COOKIE}=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT" + flags

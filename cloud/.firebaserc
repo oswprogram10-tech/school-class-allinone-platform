@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "demo-think-grow",
+    "online": "schoolclassscorecheck"
+  }
+}

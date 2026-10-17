@@ -71,3 +71,5 @@ tests/device-results/
 *.crt
 .essay-secrets/
 dist/
+*.tsbuildinfo
+.firebase/

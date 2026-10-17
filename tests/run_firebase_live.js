@@ -1,0 +1,49 @@
+'use strict';
+// Explicit read-only verification of this authorized deployment. No login or data writes.
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const origin='https://schoolclassscorecheck.web.app';
+const output=path.join(__dirname,'device-results');
+const report={origin,readOnly:true,physicalDevicesTested:0,schoolWifiTested:false,passed:false,games:[]};
+(async()=>{
+ let browser;
+ try{
+  browser=await chromium.launch(require('./browser_launch_options'));
+  const context=await browser.newContext({viewport:{width:1280,height:800},locale:'ko-KR'});
+  const status=await context.request.get(origin+'/ready');
+  assert.equal(status.status(),200);const ready=await status.json();
+  assert.equal(ready.service_state,'active');assert.equal(ready.onboarding_required,true);
+  assert.equal(ready.release_scope,'limited_online_pilot');assert.equal(ready.legacy_feature_parity,false);
+  assert.equal((await context.request.get(origin+'/api/essay/classes')).status(),401);
+  assert.equal((await context.request.get(origin+'/health')).status(),200);
+  assert.equal((await context.request.get(origin+'/cloud/deployment-state.json')).status(),404);
+  const page=await context.newPage();const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(origin);await page.getByRole('link',{name:'교사 로그인 · 처음 설정하기'}).waitFor();
+  fs.mkdirSync(output,{recursive:true});
+  await page.screenshot({path:path.join(output,'firebase-live-desktop.png'),fullPage:true});
+  await page.setViewportSize({width:390,height:844});
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await page.screenshot({path:path.join(output,'firebase-live-phone.png'),fullPage:true});
+  await page.getByRole('link',{name:'교사 로그인 · 처음 설정하기'}).click();
+  await page.locator('#login-form button:not([disabled])').waitFor();
+  assert.equal(await page.locator('#register-form input[name=signup_invite]').count(),1);
+  assert.equal(await page.locator('#login-form input[name=login]').getAttribute('type'),'email');
+  for(const id of ['drawer-sort','shape-clippers','edu-road','colorful-lab']){
+   await page.goto(origin+'/play/'+id+'/index.html');
+   await page.locator('#root > *').first().waitFor({timeout:20000});
+   assert.equal(await page.evaluate(()=>window.origin),'null');
+   report.games.push({id,rendered:true,opaqueOrigin:true});
+  }
+  await page.goto(origin+'/cloud-games.html');
+  await page.getByRole('heading',{name:'온라인 게임 관제실',exact:true}).waitFor();
+  await page.getByRole('link',{name:'게임 열기'}).first().waitFor();
+  await page.goto(origin+'/vote.html');
+  await page.getByRole('button',{name:'참여 코드 확인'}).waitFor();
+  assert.deepEqual(errors,[]);report.ready=ready;report.passed=true;
+  console.log(JSON.stringify(report));
+ }catch(e){report.error=e.message;console.error(e.message);process.exitCode=1;}
+ finally{if(browser)await browser.close();fs.mkdirSync(output,{recursive:true});fs.writeFileSync(path.join(output,'firebase-live-browser.json'),JSON.stringify(report,null,2));}
+})();

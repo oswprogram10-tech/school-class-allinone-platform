@@ -1,0 +1,110 @@
+"""Real demo integration of independently delivered learning/backup API contracts."""
+import unittest
+import uuid
+from unittest.mock import patch
+import test_firebase_assessment_data as fixtures
+from cloud.identity import IdentityService
+
+
+@unittest.skipUnless(fixtures.EMULATOR_SETTINGS is not None, fixtures.EMULATOR_REASON)
+class CompletionIntegrationTests(unittest.TestCase):
+    setUpClass = classmethod(fixtures.FirebaseAssessmentDataTests.setUpClass.__func__)
+    tearDownClass = classmethod(fixtures.FirebaseAssessmentDataTests.tearDownClass.__func__)
+    setUp = fixtures.FirebaseAssessmentDataTests.setUp
+    call = fixtures.FirebaseAssessmentDataTests.call
+    _json = staticmethod(fixtures.FirebaseAssessmentDataTests._json)
+    _cookie = staticmethod(fixtures.FirebaseAssessmentDataTests._cookie)
+    register_teacher = fixtures.FirebaseAssessmentDataTests.register_teacher
+    create_class = fixtures.FirebaseAssessmentDataTests.create_class
+    create_student = fixtures.FirebaseAssessmentDataTests.create_student
+    setup_problem_and_curriculum = fixtures.FirebaseAssessmentDataTests.setup_problem_and_curriculum
+    _cleanup = fixtures.FirebaseAssessmentDataTests._cleanup
+
+    def test_lesson_api_and_encrypted_offline_key(self):
+        teacher = self.register_teacher("completion")
+        room = self.create_class(teacher); student = self.create_student(teacher, room["id"])
+        db = IdentityService(self.settings).db
+        self.addCleanup(self.clean_extensions, teacher["id"], student["id"], room["id"])
+        status, result, _ = self.call("/api/essay/lesson-preflight?class_id=" + room["id"], cookie=teacher["cookie"])
+        self.assertEqual(status, 200, result); self.assertIsNone(result["free_bytes"])
+        status, opened, _ = self.call("/api/essay/lesson-open", "POST", {"class_id": room["id"]}, teacher["cookie"])
+        self.assertEqual(status, 200, opened); self.assertEqual(len(opened["cards"]), 1)
+        token = opened["cards"][0]["token"]
+        self.assertNotIn(token, str([s.to_dict() for s in db.collection("lessonEntryTokens").where("class_id", "==", room["id"]).stream()]))
+        self.assertEqual(self.call("/api/essay/lesson-login", "POST", {"token": token})[0], 200)
+        self.assertEqual(self.call("/api/essay/lesson-login", "POST", {"token": token})[0], 401)
+        first = self.call("/api/essay/offline-key", cookie=student["cookie"])
+        second = self.call("/api/essay/offline-key", cookie=student["cookie"])
+        self.assertEqual(first[0], 200, first[1]); self.assertEqual(first[1], second[1])
+        stored = db.collection("studentOfflineKeys").document(student["id"]).get().to_dict()
+        self.assertNotIn(first[1]["key"], str(stored))
+        status, closed, _ = self.call("/api/essay/lesson-close", "POST", {"id": opened["id"]}, teacher["cookie"])
+        self.assertEqual(status, 200, closed); self.assertNotEqual(closed["backup"], "saved")
+
+    def test_backup_policy_isolation_and_operator_auth(self):
+        teacher = self.register_teacher("backup-route")
+        room = self.create_class(teacher)
+        self.addCleanup(self.clean_extensions, teacher["id"], None, room["id"])
+        status, data, _ = self.call("/api/essay/backup-policy", cookie=teacher["cookie"])
+        self.assertEqual(status, 200, data); self.assertFalse(data["enabled"])
+        status, error, _ = self.call("/api/essay/backup-create", "POST", {}, teacher["cookie"])
+        self.assertEqual(status, 400, error)
+        self.assertEqual(self.call("/internal/backup/run-due", "POST", {})[0], 503)
+
+    def test_engine_admission_replay_scope_fencing_and_revocation(self):
+        from cloud.engine_bridge import EngineBridge
+        from cloud.game_service import GameService
+        from cloud.evaluation_materials import EvaluationMaterialsService
+        from cloud.identity import IdentityError
+        teacher=self.register_teacher("engine-bridge")
+        room=self.create_class(teacher); student=self.create_student(teacher,room["id"])
+        identity=IdentityService(self.settings); db=identity.db
+        bridge=EngineBridge(identity,GameService(identity),EvaluationMaterialsService(identity))
+        actor=identity.session(student["cookie"])
+        status,started,_=self.call("/api/games/alley8/start","POST",{"class_id":room["id"]},teacher["cookie"])
+        self.assertEqual(status,200,started)
+        self.addCleanup(self.clean_engine,room["id"])
+        with patch.dict("os.environ",{"THINKGROW_ENGINE_ORIGIN":"http://127.0.0.1:19876"}):
+            with self.assertRaises(IdentityError) as error:
+                bridge.issue(actor,"alley8",{"class_id":room["id"]},student["cookie"])
+            self.assertEqual(error.exception.code,"ROOM_NOT_JOINED")
+            self.assertEqual(self.call("/api/games/alley8/join","POST",{"class_id":room["id"],"room_code":started["room_code"]},student["cookie"])[0],200)
+            ticket=bridge.issue(actor,"alley8",{"class_id":room["id"]},student["cookie"])
+        self.assertNotIn(ticket["token"],ticket["launch_url"])
+        session=bridge.exchange({"token":ticket["token"]})
+        with self.assertRaises(IdentityError):bridge.exchange({"token":ticket["token"]})
+        request={"session":session["session"],"game_id":"alley8","runtime_id":"synthetic-runtime"}
+        self.assertEqual(bridge.authorize(request)["actor_id"],student["id"])
+        lease=bridge.lease({**request,"load":True})
+        with self.assertRaises(IdentityError) as error:
+            bridge.lease({**request,"runtime_id":"competing-runtime"})
+        self.assertEqual(error.exception.code,"ENGINE_LEASE_BUSY")
+        state={"quizData":[],"students":[],"roomCode":"4321"}
+        checkpoint={"game_id":"alley8","class_id":room["id"],"runtime_id":"synthetic-runtime","fence":lease["fence"],"state":state}
+        self.assertTrue(bridge.checkpoint(checkpoint)["saved"])
+        self.assertEqual(bridge.lease({**request,"load":True})["state"],state)
+        with self.assertRaises(IdentityError) as error:bridge.checkpoint({**checkpoint,"fence":lease["fence"]+1})
+        self.assertEqual(error.exception.code,"ENGINE_LEASE_LOST")
+        db.collection("classMemberships").document(room["id"]+"__"+student["id"]).update({"active":False})
+        with self.assertRaises(IdentityError):bridge.authorize(request)
+
+    def clean_engine(self,class_id):
+        from cloud.evaluation_materials import EvaluationMaterialsService
+        identity=IdentityService(self.settings); db=identity.db; materials=EvaluationMaterialsService(identity)
+        for collection in ("engineEntryTokens","engineSessions","engineStates","gameRooms"):
+            for snap in db.collection(collection).where("class_id","==",class_id).stream():
+                if collection=="engineStates":
+                    data=snap.to_dict();materials.bucket.blob(data["object"]).delete(if_generation_match=data["generation"])
+                snap.reference.delete();self.assertFalse(snap.reference.get().exists)
+        for collection in ("engineLeases","gameScopes"):
+            ref=db.collection(collection).document("alley8");snap=ref.get()
+            if snap.exists and snap.to_dict().get("class_id")==class_id:ref.delete()
+
+    def clean_extensions(self, owner, student, class_id):
+        db = IdentityService(self.settings).db
+        for collection in ("lessons", "lessonEntryTokens", "privacyRequests", "supportProfiles", "scaffoldUsageLogs"):
+            for row in db.collection(collection).where("class_id", "==", class_id).stream():
+                row.reference.delete(); self.assertFalse(row.reference.get().exists)
+        for collection, ident in (("studentOfflineKeys", student), ("backupPolicies", owner)):
+            if ident:
+                ref = db.collection(collection).document(ident); ref.delete(); self.assertFalse(ref.get().exists)

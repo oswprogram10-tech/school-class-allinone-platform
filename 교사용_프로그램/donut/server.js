@@ -10,7 +10,7 @@ const path = require('path');
 const os = require('os');
 const security = require('../../서버/classroom_security');
 
-const PORT = 3000;
+const PORT = Number(process.env.CLASSROOM_GAME_PORT || 3000);
 
 // 방 관리 데이터베이스 (인메모리)
 // rooms[pin] = { pin, title, teacherId, quizData, state: 'lobby'|'playing'|'paused'|'ended', students: { [id]: { id, name, radius, stage, correctCount, wrongCount, lastUpdate } } }
@@ -89,7 +89,8 @@ const server = createServer((req, res) => {
 
   // ─── 1. SSE 실시간 스트림 연결 (/api/stream) ───
   if (pathname === '/api/stream') {
-    const clientId = parsedUrl.searchParams.get('clientId') || ('client_' + Date.now() + '_' + Math.random());
+    const actor=process.env.THINKGROW_CLOUD_RUNTIME==='1'?security.proxyIdentity(req):null;
+    const clientId = actor?.actor_id||parsedUrl.searchParams.get('clientId') || ('client_' + Date.now() + '_' + Math.random());
     const role = parsedUrl.searchParams.get('role') || 'student';
     const pin = parsedUrl.searchParams.get('pin');
     if (role === 'teacher' && !security.requireTeacher(req, res)) return;
@@ -111,7 +112,9 @@ const server = createServer((req, res) => {
       clearInterval(heartbeat);
       delete clients[clientId];
       if (role === 'student' && pin && rooms[pin]) {
-        delete rooms[pin].students[clientId];
+        if(process.env.THINKGROW_CLOUD_RUNTIME==='1'){
+          if(rooms[pin].students[clientId])rooms[pin].students[clientId].connected=false;
+        }else delete rooms[pin].students[clientId];
         broadcastToRoom(pin, 'room_updated', rooms[pin]);
       }
     });
@@ -150,6 +153,8 @@ const server = createServer((req, res) => {
 
   // ─── 3. 학생 방 입장 (/api/room/join) ───
   if (pathname === '/api/room/join' && req.method === 'POST') {
+    const actor=process.env.THINKGROW_CLOUD_RUNTIME==='1'?security.proxyIdentity(req):null;
+    if(process.env.THINKGROW_CLOUD_RUNTIME==='1'&&actor?.role!=='student'){res.writeHead(403);res.end(JSON.stringify({error:'학생 계정이 필요합니다.'}));return;}
     let body = '';
     req.on('data', chunk => body += chunk);
     req.on('end', () => {
@@ -162,10 +167,10 @@ const server = createServer((req, res) => {
           return;
         }
 
-        const sid = studentId || ('std_' + Date.now());
-        room.students[sid] = {
+        const sid = actor?.actor_id||studentId || ('std_' + Date.now());
+        room.students[sid] = actor&&room.students[sid]?{...room.students[sid],connected:true}:{
           id: sid,
-          name: studentName || '익명 학생',
+          name: actor?.display_name||studentName || '익명 학생',
           radius: 40,
           stage: 1,
           correctCount: 0,
@@ -231,11 +236,15 @@ const server = createServer((req, res) => {
 
   // ─── 5. 학생의 실시간 상태 업데이트 (/api/student/update) ───
   if (pathname === '/api/student/update' && req.method === 'POST') {
+    const actor=process.env.THINKGROW_CLOUD_RUNTIME==='1'?security.proxyIdentity(req):null;
+    if(process.env.THINKGROW_CLOUD_RUNTIME==='1'&&actor?.role!=='student'){res.writeHead(403);res.end(JSON.stringify({error:'학생 계정이 필요합니다.'}));return;}
     let body = '';
     req.on('data', chunk => body += chunk);
     req.on('end', () => {
       try {
-        const { pin, studentId, radius, stage, correctCount, wrongCount } = JSON.parse(body || '{}');
+        const { pin, studentId:claimedId, radius, stage, correctCount, wrongCount } = JSON.parse(body || '{}');
+        const studentId=actor?.actor_id||claimedId;
+        if(actor&&claimedId&&claimedId!==actor.actor_id){res.writeHead(403);res.end(JSON.stringify({error:'다른 학생 기록은 변경할 수 없습니다.'}));return;}
         const room = rooms[pin];
         if (room && room.students[studentId]) {
           const s = room.students[studentId];
@@ -288,7 +297,11 @@ const server = createServer((req, res) => {
 });
 
 // 서버 기동
-server.listen(PORT, '0.0.0.0', () => {
+if(process.env.THINKGROW_CLOUD_RUNTIME==='1')require('../../cloud/engine_state').attach(
+  () => ({rooms}),
+  data => {if(data?.rooms&&typeof data.rooms==='object'){for(const id of Object.keys(rooms))delete rooms[id];Object.assign(rooms,data.rooms);}}
+);
+server.listen(PORT, process.env.THINKGROW_CLOUD_RUNTIME==='1'?'127.0.0.1':'0.0.0.0', () => {
   console.log('\n======================================================');
   console.log('🍩 [스마트 도넛 카운티] 교실 멀티플레이어 서버 가동!');
   console.log('======================================================');

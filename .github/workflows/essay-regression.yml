@@ -19,7 +19,7 @@ jobs:
           python-version: '3.11'
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
       - name: Read runtime release identity
         id: identity
         run: >-
@@ -27,6 +27,13 @@ jobs:
       - name: Install existing Pico dependency
         working-directory: 교사용_프로그램/pico
         run: npm ci --ignore-scripts
+      - name: Install vote and runner server dependencies
+        run: |
+          npm ci --prefix 교사용_프로그램/vote --omit=dev --no-audit --no-fund
+          npm ci --prefix 교사용_프로그램/edu-runner-3d --omit=dev --no-audit --no-fund
+      - name: Runner HTTP and Socket.IO regression
+        working-directory: 교사용_프로그램/edu-runner-3d
+        run: npm test
       - name: Install synthetic image and local Korean OCR test dependencies
         run: |
           python -m pip install -r requirements.txt Pillow==12.1.1

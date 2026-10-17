@@ -1,0 +1,150 @@
+"""Privacy boundary, recovery snapshot, and real HTTP checks for cloud stage 1."""
+import hashlib
+from contextlib import closing
+from http.client import HTTPConnection
+import json
+from pathlib import Path
+import sqlite3
+import tempfile
+import threading
+import unittest
+
+from cloud.api_server import ThreadingHTTPServer, handler_for
+from cloud.config import Settings
+from scripts.firebase_baseline import snapshot_database
+from scripts.firebase_prepare import prepare, web_files
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class FirebaseFoundationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        (ROOT / "dist").mkdir(exist_ok=True)
+        cls.temp = tempfile.TemporaryDirectory(dir=ROOT / "dist")
+        cls.output = Path(cls.temp.name) / "bundle"
+        cls.build = prepare(ROOT, cls.output)
+        cls.settings = Settings.load({})
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), handler_for(cls.settings, cls.output / "hosting"))
+        cls.worker = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls.worker.start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+        cls.worker.join(timeout=5)
+        cls.temp.cleanup()
+
+    def request(self, path, method="GET", body=None, headers=None):
+        connection = HTTPConnection("127.0.0.1", self.server.server_port, timeout=5)
+        try:
+            request_headers = {"Content-Type": "application/json", **(headers or {})}
+            connection.request(method, path, body, request_headers)
+            response = connection.getresponse()
+            return response.status, dict(response.getheaders()), response.read()
+        finally:
+            connection.close()
+
+    def test_process_liveness_is_distinct_from_application_readiness(self):
+        self.assertEqual(self.request("/healthz")[0], 200)
+        self.assertEqual(self.request("/health")[0], 200)
+        status, headers, body = self.request("/readyz")
+        self.assertEqual(status, 503)
+        self.assertFalse(json.loads(body)["ready"])
+        self.assertEqual(headers["Cache-Control"], "no-store")
+
+    def test_production_routes_never_leak_into_demo_configuration(self):
+        local = json.loads((ROOT / "cloud/firebase.json").read_text(encoding="utf-8"))
+        production = json.loads((ROOT / "firebase.production.json").read_text(encoding="utf-8"))
+        self.assertFalse(local["hosting"].get("rewrites"))
+        self.assertEqual(production["hosting"]["site"], "schoolclassscorecheck")
+        self.assertEqual((ROOT / production["hosting"]["public"]).resolve(),
+                         (ROOT / "cloud" / local["hosting"]["public"]).resolve())
+        for rewrite in production["hosting"]["rewrites"]:
+            self.assertEqual(rewrite["run"], {"serviceId": "think-grow-api", "region": "us-central1"})
+
+    def test_login_requires_origin_and_unimplemented_data_routes_stay_closed(self):
+        for path in ("/api/essay/register", "/api/essay/login"):
+            status, _, body = self.request(path, "POST", '{"login":"synthetic"}')
+            self.assertEqual(status, 403)
+            self.assertEqual(json.loads(body)["code"], "ORIGIN_REJECTED")
+        status, _, body = self.request("/api/essay/save", "POST", '{"login":"synthetic"}')
+        self.assertEqual(status, 503)
+        self.assertEqual(json.loads(body)["code"], "CLOUD_DATA_MIGRATION_PENDING")
+        status, _, body = self.request("/api/games/start", "POST", '{"login":"synthetic"}',
+                                       {"Origin": self.settings.public_origin})
+        self.assertEqual(status, 503)
+        self.assertEqual(json.loads(body)["code"], "CLOUD_MIGRATION_PENDING")
+        status, _, body = self.request("/api/essay/game-modules")
+        self.assertEqual(status, 503)
+        self.assertEqual(json.loads(body)["code"], "CLOUD_DATA_MIGRATION_PENDING")
+
+    def test_private_files_traversal_and_listing_are_not_served(self):
+        for path in ("/.env", "/cloud/config.py", "/%2e%2e/version.json", "/%5c..%5cversion.json", "/api/../.env"):
+            self.assertEqual(self.request(path)[0], 404, path)
+        self.assertEqual(self.request("/")[0], 200)
+
+    def test_static_game_sandbox_and_ephemeral_storage_are_preserved(self):
+        status, headers, body = self.request("/play/drawer-sort/index.html")
+        self.assertEqual(status, 200)
+        self.assertIn("sandbox allow-scripts allow-forms", headers["Content-Security-Policy"])
+        self.assertNotIn("allow-same-origin", headers["Content-Security-Policy"])
+        self.assertIn(b'Object.defineProperty(window,"localStorage"', body)
+        self.assertEqual(headers["Access-Control-Allow-Origin"], "*")
+
+    def test_built_artifact_excludes_server_files_manifests_and_credentials(self):
+        manifest = json.loads((self.output / "build-manifest.json").read_text(encoding="utf-8"))
+        names = {entry["path"] for entry in manifest["files"]}
+        self.assertIn("학생용_프로그램/essay-app.js", names)
+        self.assertIn("교사용_프로그램/essay-app.js", names)
+        self.assertFalse(any(name.endswith((".py", ".db", ".sqlite", "server.js", "manifest.json")) for name in names))
+        self.assertFalse(any("node_modules" in name or name.startswith("서버/") for name in names))
+        self.assertFalse(manifest["production_ready"])
+
+    def test_public_build_rejects_unmanaged_files_in_previous_output(self):
+        with tempfile.TemporaryDirectory(dir=ROOT / "dist") as temp:
+            output = Path(temp) / "bundle"
+            prepare(ROOT, output)
+            (output / "hosting/accidental-private.txt").write_text("synthetic secret", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                prepare(ROOT, output)
+
+    def test_public_asset_selection_excludes_local_files(self):
+        with tempfile.TemporaryDirectory(dir=ROOT / "dist") as temp:
+            root = Path(temp)
+            for name in ("index.html", "server.js", ".env", "private.sqlite3", "manifest.json"):
+                (root / name).write_text("synthetic", encoding="utf-8")
+            self.assertEqual([relative.as_posix() for _, relative in web_files(root)], ["index.html"])
+
+    def test_snapshot_is_consistent_and_never_modifies_or_overwrites_source(self):
+        with tempfile.TemporaryDirectory(dir=ROOT / "dist") as temp:
+            source, target = Path(temp) / "source.sqlite3", Path(temp) / "copy.sqlite3"
+            with closing(sqlite3.connect(source)) as db:
+                with db:
+                    db.execute("CREATE TABLE answers(id TEXT PRIMARY KEY, body TEXT)")
+                    db.execute("INSERT INTO answers VALUES ('synthetic', 'kept')")
+            before = hashlib.sha256(source.read_bytes()).hexdigest()
+            result = snapshot_database(source, target)
+            self.assertEqual(result["table_counts"], {"answers": 1})
+            self.assertEqual(before, hashlib.sha256(source.read_bytes()).hexdigest())
+            with closing(sqlite3.connect(target)) as db:
+                self.assertEqual(db.execute("SELECT body FROM answers").fetchone()[0], "kept")
+            with self.assertRaises(FileExistsError):
+                snapshot_database(source, target)
+
+    def test_real_cloud_and_demo_configuration_cannot_be_mixed(self):
+        with self.assertRaises(ValueError):
+            handler_for(self.settings, ROOT)
+        for env in ({"GCLOUD_PROJECT": "live-school-project"}, {"FIRESTORE_EMULATOR_HOST": "remote.invalid:8080"},
+                    {"THINKGROW_ENV": "cloud", "GCLOUD_PROJECT": "live-school-project", "THINKGROW_PUBLIC_ORIGIN": "https://example.invalid", "FIREBASE_AUTH_EMULATOR_HOST": "127.0.0.1:9099"},
+                    {"THINKGROW_ENV": "cloud", "GCLOUD_PROJECT": "live-school-project", "THINKGROW_PUBLIC_ORIGIN": "http://example.invalid"}):
+            with self.assertRaises(ValueError):
+                Settings.load(env)
+        settings = Settings.load({"THINKGROW_ENV": "cloud", "GCLOUD_PROJECT": "live-school-project", "THINKGROW_PUBLIC_ORIGIN": "https://example.invalid"})
+        with self.assertRaises(ValueError):
+            handler_for(settings, self.output)
+
+
+if __name__ == "__main__":
+    unittest.main()

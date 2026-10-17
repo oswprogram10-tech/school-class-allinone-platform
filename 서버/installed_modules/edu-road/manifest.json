@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "id": "edu-road",
+  "name": "에듀-로드: 우리 고장 연결망",
+  "version": "1.0.0",
+  "author": "사용자 제작 (Antigravity)",
+  "description": "도로와 물류망을 설계하고 교통 흐름과 병목을 살펴보는 사회·정보 교육 시뮬레이션입니다.",
+  "category": "사회/실과",
+  "runtime": {
+    "type": "static",
+    "entry_file": "index.html",
+    "bundled_dependencies": true
+  },
+  "endpoints": {
+    "teacher": null,
+    "student": "/index.html",
+    "studio": null,
+    "health": null
+  },
+  "transports": ["http"],
+  "permissions": {
+    "scope_required": false,
+    "allowed_roles": ["teacher", "student"]
+  },
+  "storage": {
+    "persists_data": false,
+    "data_dir": "data/",
+    "backup_supported": false
+  }
+}

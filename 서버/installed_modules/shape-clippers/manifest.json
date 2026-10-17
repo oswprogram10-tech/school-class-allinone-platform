@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "id": "shape-clippers",
+  "name": "싹둑! 도형 공작소",
+  "version": "1.0.0",
+  "author": "사용자 제작 (Antigravity)",
+  "description": "도형을 겹치고 자르는 조작 퍼즐로 넓이와 도형의 성질을 탐구합니다.",
+  "category": "수학",
+  "runtime": {
+    "type": "static",
+    "entry_file": "index.html",
+    "bundled_dependencies": true
+  },
+  "endpoints": {
+    "teacher": null,
+    "student": "/index.html",
+    "studio": null,
+    "health": null
+  },
+  "transports": ["http"],
+  "permissions": {
+    "scope_required": false,
+    "allowed_roles": ["teacher", "student"]
+  },
+  "storage": {
+    "persists_data": false,
+    "data_dir": "data/",
+    "backup_supported": false
+  }
+}

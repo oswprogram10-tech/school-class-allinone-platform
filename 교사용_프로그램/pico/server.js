@@ -173,6 +173,7 @@ function broadcastToRoom(groupId, payload, excludeWs = null) {
 wss.on('connection', (ws, req) => {
   if (!security.classroomOrigin(req)) { ws.close(1008, 'Invalid origin'); return; }
   ws.isTeacher = security.validTeacher(req);
+  ws.centralActor=process.env.THINKGROW_CLOUD_RUNTIME==='1'?security.proxyIdentity(req):null;
   ws.on('error', () => ws.terminate());
   ws.on('message', (message) => {
     try {
@@ -292,7 +293,8 @@ function handleMessage(ws, data) {
         ws.send(JSON.stringify({ event: 'JOIN_GROUP_REJECTED', message: '모둠 코드가 맞지 않습니다. 선생님이 안내한 QR 코드나 4자리 숫자를 확인해 주세요.' }));
         return;
       }
-      const studentName = data.studentName || `학생_${Math.floor(Math.random()*1000)}`;
+      if(process.env.THINKGROW_CLOUD_RUNTIME==='1'&&ws.centralActor?.role!=='student'){ws.send(JSON.stringify({event:'ERROR',message:'학생 계정이 필요합니다.'}));return;}
+      const studentName = ws.centralActor?.display_name||data.studentName || `학생_${Math.floor(Math.random()*1000)}`;
       const colorIdx = data.colorIndex || 0;
 
       studentClients.set(ws, { groupId: gid, studentName, colorIdx });
@@ -380,7 +382,11 @@ function handleMessage(ws, data) {
   }
 }
 
-server.listen(PORT, '0.0.0.0', () => {
+if(process.env.THINKGROW_CLOUD_RUNTIME==='1')require('../../cloud/engine_state').attach(
+  () => ({sessionState,joinCodes}),
+  data => {if(data?.sessionState&&data.joinCodes){Object.assign(sessionState,data.sessionState);for(const key of Object.keys(joinCodes))delete joinCodes[key];Object.assign(joinCodes,data.joinCodes);}}
+);
+server.listen(PORT, process.env.THINKGROW_CLOUD_RUNTIME==='1'?'127.0.0.1':'0.0.0.0', () => {
   console.log('================================================================');
   console.log('🎮 [에듀 파크 (Edu-Park)] 교사 마스터 서버 & 룸 중계 시스템 구동 완료');
   console.log(`🌐 로컬 관제 대시보드:  http://localhost:${PORT}`);

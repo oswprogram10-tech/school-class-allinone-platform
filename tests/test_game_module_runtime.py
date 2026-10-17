@@ -146,7 +146,7 @@ class GameRuntimeIntegrationTests(unittest.TestCase):
         # Install custom static game
         static_dir = self.installed_dir / "custom-static"
         static_dir.mkdir()
-        (static_dir / "index.html").write_text("<h1>Custom Static</h1>", encoding="utf-8")
+        (static_dir / "index.html").write_text("<head></head><h1>Custom Static</h1>", encoding="utf-8")
         manifest_static = {
             "schema_version": "1.0",
             "id": "custom-static",
@@ -253,6 +253,8 @@ class GameRuntimeIntegrationTests(unittest.TestCase):
         self.assertIn("nosniff", h_relay.response_headers.get("X-Content-Type-Options", ""))
         body = h_relay.wfile.getvalue().decode("utf-8")
         self.assertIn("<h1>Custom Static</h1>", body)
+        self.assertIn('Object.defineProperty(window,"localStorage"', body)
+        self.assertIn("const values=new Map()", body)
 
         # 2. Non-existent asset returns 404
         h_404 = Handler("/play/custom-static/missing.js", None, "student", "GET", "127.0.0.1", None, None)

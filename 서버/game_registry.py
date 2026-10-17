@@ -177,6 +177,37 @@ BUILTIN_LEGACY_MODULES: Dict[str, Dict[str, Any]] = {
             "backup_supported": True,
         },
     },
+    "edu-runner-3d": {
+        "schema_version": "1.0",
+        "id": "edu-runner-3d",
+        "name": "에듀런 3D",
+        "version": "1.0.0",
+        "author": "사용자 제작 (Antigravity)",
+        "description": "문제를 풀며 달리는 3D 협동 OX 러닝 게임",
+        "category": "수학/과학/체육",
+        "runtime": {
+            "type": "node_builtin",
+            "entry_file": "server.js",
+            "min_node_version": ">=22.5.0",
+            "bundled_dependencies": True,
+        },
+        "endpoints": {
+            "teacher": "/teacher.html",
+            "student": "/",
+            "studio": None,
+            "health": "/api/health",
+        },
+        "transports": ["http", "websocket"],
+        "permissions": {
+            "scope_required": True,
+            "allowed_roles": ["teacher", "student"],
+        },
+        "storage": {
+            "persists_data": True,
+            "data_dir": "data/",
+            "backup_supported": True,
+        },
+    },
     "fraction_blitz": {
         "schema_version": "1.0",
         "id": "fraction_blitz",
@@ -286,6 +317,13 @@ class GameRegistry:
                     validated = validate_manifest_dict(raw)
 
                 port = LEGACY_FIXED_PORTS.get(key)
+                if port is None and validated["runtime"]["type"] in ("node_builtin", "node_packaged"):
+                    try:
+                        port = self.port_pool.get_port(key)
+                    except OSError:
+                        # Keep the catalog available when the configured range is temporarily full;
+                        # the runtime retries allocation when the teacher starts this module.
+                        port = None
                 new_modules[key] = GameModuleDescriptor(
                     id=key,
                     name=validated["name"],
@@ -331,7 +369,10 @@ class GameRegistry:
                     # Allocate loopback port if server runtime
                     port = None
                     if manifest["runtime"]["type"] in ("node_builtin", "node_packaged"):
-                        port = self.port_pool.get_port(module_id)
+                        try:
+                            port = self.port_pool.get_port(module_id)
+                        except OSError:
+                            port = None
 
                     new_modules[module_id] = GameModuleDescriptor(
                         id=module_id,

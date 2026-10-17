@@ -1,0 +1,293 @@
+"""Declarative backup scope: which collections/objects belong to one teacher.
+
+The scope is data, not code, so that a manifest can record exactly what was
+intended to be captured and a reviewer can diff it against the live schema.
+Every collection the cloud service currently reads or writes is classified
+below; :func:`validate_coverage` fails if a collection is added to
+:data:`KNOWN_COLLECTIONS` without a rule (the "omission check").
+
+Ownership model (derived from the phase 3-7 services, see OPENCORE_RESULT.md):
+- a teacher owns ``classes`` where ``owner_id`` is the teacher's app user id;
+- assignment/answer/media/observation chains hang off an owned class;
+- ``problems``, drafts, templates, curriculum releases, AI proposals, and audit
+  entries are keyed directly by the teacher id;
+- identity documents are keyed by the teacher's Auth uid or e-mail hash.
+
+Co-taught classes are intentionally *not* expanded into a second teacher's
+backup: only the grant relation itself is copied so a backup cannot silently
+contain another owner's student work. Installed game-module registry and rollback
+documents belong to their explicit owner_id. Unattributed legacy module documents
+require operator review and are excluded; ownership is never inferred. The shared
+BUILTIN_GAMES catalog lives in trusted application code, not Firestore. The shared
+curriculum ``standards`` catalog is also excluded.
+"""
+import ast
+from pathlib import Path
+import re
+
+# Link kinds understood by cloud.backup_service.
+DOC_OWNER = "doc_owner"          # document id == teacher app user id
+DOC_UID = "doc_uid"              # document id == an Auth uid (teacher or student)
+DOC_TEACHER_UID = "doc_teacher_uid"  # document id == the teacher's Auth uid only
+DOC_EMAIL = "doc_email"          # document id == sha256(casefolded e-mail)
+DOC_CLASS = "doc_class"          # document id == an owned class id
+DOC_STUDENT = "doc_student"      # document id == a student id in an owned class
+WHERE_TEACHER = "where_teacher"  # where(field == teacher app user id)
+WHERE_CLASS = "where_class"      # where(field in owned class ids)
+WHERE_ASSIGNMENT = "where_assignment"  # where(field in owned assignment ids)
+WHERE_VERSION = "where_version"  # where(field in owned answer-version ids)
+WHERE_MEDIA = "where_media"      # where(field in owned media ids)
+WHERE_STUDENT = "where_student"  # where(field in owned student ids)
+
+
+class ScopeError(ValueError):
+    def __init__(self, message, code="SCOPE_INVALID"):
+        super().__init__(message)
+        self.code = code
+
+
+class CollectionRule:
+    __slots__ = ("collection", "links", "privacy", "runtime", "storage", "note")
+
+    def __init__(self, collection, links, privacy="normal", runtime=False, storage=False, note=""):
+        self.collection = collection
+        self.links = tuple(links)
+        self.privacy = privacy
+        self.runtime = runtime
+        self.storage = storage
+        self.note = note
+
+    def __repr__(self):  # pragma: no cover - debugging aid
+        return f"CollectionRule({self.collection!r}, links={self.links!r})"
+
+
+# --- Included, teacher-owned document collections -------------------------
+
+COLLECTION_RULES = (
+    # Identity anchors (documents keyed by Auth uid / e-mail hash).
+    CollectionRule("teachers", ((DOC_OWNER, None),), privacy="identity"),
+    CollectionRule("uidMappings", ((DOC_UID, None),), privacy="identity"),
+    CollectionRule("teacherEmails", ((DOC_EMAIL, None),), privacy="identity"),
+    CollectionRule("teacherRecovery", ((DOC_TEACHER_UID, None),), privacy="auth_hash",
+                   note="salt+hash+revision only; the recovery code itself is never stored"),
+    CollectionRule("teacherSetups", ((DOC_OWNER, None),)),
+    CollectionRule("teacherPolicies", ((DOC_OWNER, None),)),
+    CollectionRule("teacherAIAccounts", ((DOC_OWNER, None),), privacy="encrypted_secret",
+                   note="AES-GCM ciphertext+nonce and owner AAD only; the master key stays in Secret Manager"),
+    # Owner-keyed work products.
+    CollectionRule("problems", ((WHERE_TEACHER, "author_id"),)),
+    CollectionRule("attachments", ((WHERE_TEACHER, "owner_id"),), storage=True,
+                   note="also copies the attachments/{id} object bytes"),
+    CollectionRule("aiProposals", ((WHERE_TEACHER, "owner_id"),)),
+    CollectionRule("aiRequestMetrics", ((WHERE_TEACHER, "actor_id"),)),
+    CollectionRule("teacherDrafts", ((WHERE_TEACHER, "owner_id"),)),
+    CollectionRule("teacherLibraries", ((WHERE_TEACHER, "owner_id"),)),
+    CollectionRule("localEvidenceRecords", ((WHERE_TEACHER, "author_id"),)),
+    CollectionRule("curriculumReleases", ((WHERE_TEACHER, "owner_id"),)),
+    CollectionRule("curriculumStandards", ((WHERE_TEACHER, "owner_id"),)),
+    CollectionRule("observations", ((WHERE_TEACHER, "teacher_id"),)),
+    CollectionRule("auditLogs", ((WHERE_TEACHER, "actor_id"),), privacy="audit"),
+    CollectionRule("gameModules", ((WHERE_TEACHER, "owner_id"),), storage=True,
+                   note="owner-scoped metadata plus verified immutable package ZIP containing every serving file"),
+    CollectionRule("gameModuleBackups", ((WHERE_TEACHER, "owner_id"),), storage=True,
+                   note="owner-scoped rollback metadata plus verified immutable package ZIP; never infer ownership"),
+    # Classes owned by the teacher and everything keyed to them.
+    CollectionRule("classes", ((DOC_CLASS, None),)),
+    CollectionRule("classMemberships", ((WHERE_CLASS, "class_id"),)),
+    CollectionRule("classTeacherGrants", ((WHERE_CLASS, "class_id"), (WHERE_TEACHER, "teacher_id")),
+                   note="owner-side grants plus grants where the teacher is the co-teacher"),
+    CollectionRule("assignments", ((WHERE_CLASS, "class_id"),)),
+    CollectionRule("assignmentBundles", ((WHERE_CLASS, "class_id"),)),
+    CollectionRule("assignmentExceptions", ((WHERE_ASSIGNMENT, "assignment_id"),)),
+    CollectionRule("answers", ((WHERE_ASSIGNMENT, "assignment_id"),)),
+    CollectionRule("answerVersions", ((WHERE_ASSIGNMENT, "assignment_id"),)),
+    CollectionRule("answerRevisions", ((WHERE_ASSIGNMENT, "assignment_id"),)),
+    CollectionRule("answerMedia", ((WHERE_ASSIGNMENT, "assignment_id"),), storage=True,
+                   note="also copies the media/{id} object bytes"),
+    CollectionRule("answerTranscripts", ((WHERE_ASSIGNMENT, "assignment_id"),)),
+    CollectionRule("selfReflections", ((WHERE_ASSIGNMENT, "assignment_id"),)),
+    CollectionRule("gradingResults", ((WHERE_VERSION, "answer_version_id"),)),
+    CollectionRule("answerVersionMedia", ((WHERE_VERSION, "version_id"),)),
+    CollectionRule("aiVirtualDeliberations", ((WHERE_VERSION, "version_id"),)),
+    CollectionRule("teacherVoiceFeedbacks", ((WHERE_MEDIA, "media_id"),)),
+    CollectionRule("students", ((DOC_STUDENT, None),), privacy="student_identity",
+                   note="salted code hash, never a plaintext code"),
+    CollectionRule("studentLogins", ((WHERE_STUDENT, "student_id"),), privacy="identity"),
+    CollectionRule("studentProcessingPermissions", ((WHERE_CLASS, "class_id"),)),
+    CollectionRule("studentPortfolios", ((WHERE_CLASS, "class_id"),)),
+    CollectionRule("schoolRecordDrafts", ((WHERE_CLASS, "class_id"),)),
+    CollectionRule("lessons", ((WHERE_CLASS, "class_id"),)),
+    CollectionRule("polls", ((WHERE_CLASS, "class_id"),)),
+    CollectionRule("pollVoterHashes", ((WHERE_CLASS, "class_id"),), privacy="pseudonymous",
+                   note="one-way SHA-256 device tokens only; no identities"),
+    CollectionRule("pollRetentionPolicies", ((DOC_CLASS, None),)),
+    CollectionRule("retentionPolicies", ((DOC_CLASS, None),)),
+    CollectionRule("retentionDeletionLogs", ((WHERE_CLASS, "class_id"),)),
+    # Live session state; copied for completeness but never auto-activated on restore.
+    CollectionRule("gameScopes", ((WHERE_CLASS, "class_id"),), runtime=True),
+    CollectionRule("gameRooms", ((WHERE_CLASS, "class_id"),), runtime=True),
+    CollectionRule("engineStates", ((WHERE_CLASS, "class_id"),), runtime=True, storage=True,
+                   note="checkpoint document plus its exact private Storage object generation and SHA-256"),
+    CollectionRule("studentOfflineKeys", ((DOC_STUDENT, None),), privacy="encrypted_secret"),
+    CollectionRule("privacyRequests", ((WHERE_CLASS, "class_id"),)),
+    CollectionRule("commonFeedbackReceipts", ((WHERE_TEACHER, "owner_id"),)),
+    CollectionRule("scaffoldUsageLogs", ((WHERE_ASSIGNMENT, "assignment_id"),)),
+    CollectionRule("lessonTemplates", ((WHERE_TEACHER, "created_by"),)),
+    CollectionRule("classroomAiPromises", ((DOC_CLASS, None),)),
+    CollectionRule("studentAiAcknowledgments", ((WHERE_CLASS, "class_id"),)),
+    CollectionRule("gameActivityLogs", ((WHERE_CLASS, "class_id"),)),
+    CollectionRule("supportProfiles", ((WHERE_CLASS, "class_id"),)),
+    CollectionRule("voiceFeedbacks", ((WHERE_ASSIGNMENT, "assignment_id"),)),
+    CollectionRule("peerReviewPairs", ((WHERE_ASSIGNMENT, "assignment_id"),)),
+    CollectionRule("peerReviews", ((WHERE_ASSIGNMENT, "assignment_id"),)),
+    CollectionRule("backupPolicies", ((DOC_OWNER, None),)),
+    CollectionRule("schoolDecisions", ((DOC_OWNER, None),)),
+)
+
+# --- Deliberately excluded collections ------------------------------------
+
+EXCLUDED_RULES = (
+    CollectionRule("engineLeases", (), note="ephemeral fenced runtime leases; never replay"),
+    CollectionRule("engineSessions", (), note="ephemeral runtime credentials; never replay"),
+    CollectionRule("engineEntryTokens", (), note="one-time runtime entry capabilities; never replay"),
+    CollectionRule("backupRuns", (), note="backup execution ledger, not source application data"),
+    CollectionRule("backupRehearsals", (), note="isolation namespace ownership ledger, never restore as source data"),
+    CollectionRule("lessonEntryTokens", (),
+                   note="one-time lesson entry capability; excluded so a backup cannot replay entry"),
+    CollectionRule("rateLimits", (),
+                   note="ephemeral shared rate-limit ledger"),
+    CollectionRule("standards", (),
+                   note="shared reference curriculum catalog; not per-teacher data"),
+)
+
+# These are document-level exclusions within included collections, not rules
+# excluding those collections wholesale. No global enumeration is required and
+# no unknown or foreign document ids/content are exposed to a teacher's backup.
+DOCUMENT_EXCLUSIONS = tuple({
+    "collection": collection,
+    "predicate": "owner_id missing, empty, or invalid",
+    "reason": "unattributed legacy module metadata is excluded; ownership requires operator review",
+    "status": "operator_review",
+    "enumerated": False,
+    "action": "preserve_source",
+} for collection in ("gameModules", "gameModuleBackups"))
+
+SHARED_DEPENDENCIES = ({
+    "source": "cloud.game_service.BUILTIN_GAMES",
+    "kind": "trusted_application_catalog",
+    "firestore_collection": False,
+    "included": False,
+},)
+
+EXTERNAL_DEPENDENCIES = ()
+
+# Every collection this cloud package currently touches. A rule (included or
+# excluded) must exist for each name or validate_coverage() fails.
+KNOWN_COLLECTIONS = (
+    "engineStates", "engineLeases", "engineSessions", "engineEntryTokens", "schoolDecisions",
+    "backupRuns", "backupRehearsals",
+    "studentOfflineKeys", "privacyRequests", "commonFeedbackReceipts", "scaffoldUsageLogs",
+    "lessonTemplates", "classroomAiPromises", "studentAiAcknowledgments", "gameActivityLogs",
+    "supportProfiles", "voiceFeedbacks", "peerReviewPairs", "peerReviews", "backupPolicies",
+    "aiProposals", "aiRequestMetrics", "aiVirtualDeliberations", "answerMedia",
+    "answerRevisions", "answers", "answerTranscripts", "answerVersionMedia",
+    "answerVersions", "assignmentBundles", "assignmentExceptions", "assignments",
+    "attachments", "auditLogs", "classes", "classMemberships", "classTeacherGrants",
+    "curriculumReleases", "curriculumStandards", "gameModuleBackups", "gameModules",
+    "gameRooms", "gameScopes", "gradingResults", "lessonEntryTokens", "lessons",
+    "localEvidenceRecords", "observations", "pollRetentionPolicies", "polls",
+    "pollVoterHashes", "problems", "rateLimits", "retentionDeletionLogs",
+    "retentionPolicies", "schoolRecordDrafts", "selfReflections", "standards",
+    "studentLogins", "studentPortfolios", "studentProcessingPermissions", "students",
+    "teacherAIAccounts", "teacherDrafts", "teacherEmails", "teacherLibraries",
+    "teacherPolicies", "teacherRecovery", "teachers", "teacherSetups",
+    "teacherVoiceFeedbacks", "uidMappings",
+)
+
+# Storage object families. Keys are collection rules whose documents point at an
+# object; the value is the object prefix inside the media bucket.
+STORAGE_PREFIXES = {
+    "attachments": "attachments/",
+    "answerMedia": "media/",
+    "engineStates": "engines/",
+    "gameModules": "game-modules/",
+    "gameModuleBackups": "game-modules/",
+}
+
+
+def engine_state_source(ident, row):
+    """Validate a checkpoint's object binding before any Storage access."""
+    game = row.get("game_id")
+    class_id = row.get("class_id")
+    if (not isinstance(game, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,100}", game)
+            or not isinstance(class_id, str) or not re.fullmatch(r"[A-Za-z0-9_.:-]{1,200}", class_id)
+            or ident != game + "__" + class_id):
+        raise ScopeError("invalid engine checkpoint identity", "BACKUP_ENGINE_STATE_INVALID")
+    path = row.get("object")
+    prefix = f"engines/{game}/{class_id}/"
+    generation = row.get("generation")
+    if (not isinstance(path, str) or not re.fullmatch(re.escape(prefix) + r"[0-9a-f]{32}\.json", path)
+            or isinstance(generation, bool) or not isinstance(generation, (int, str))
+            or not re.fullmatch(r"[1-9][0-9]*", str(generation))
+            or not isinstance(row.get("sha256"), str) or not re.fullmatch(r"[0-9a-f]{64}", row["sha256"])
+            or type(row.get("bytes")) is not int or row["bytes"] < 0):
+        raise ScopeError("invalid engine checkpoint object binding", "BACKUP_ENGINE_STATE_INVALID")
+    return {"object": path, "generation": str(generation), "sha256": row["sha256"], "bytes": row["bytes"]}
+
+
+def collection_literals(source):
+    """Inventory literal .collection('name') calls without importing services."""
+    return {node.args[0].value for node in ast.walk(ast.parse(source))
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+            and node.func.attr == "collection" and node.args
+            and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str)}
+
+
+def source_collection_literals():
+    result = set()
+    # This service package is flat; bundled node_modules/site assets are not
+    # Python service sources and must not be traversed at runtime.
+    for path in Path(__file__).parent.glob("*.py"):
+        result.update(collection_literals(path.read_text(encoding="utf-8-sig")))
+    return result
+
+
+def included_rules():
+    return tuple(rule for rule in COLLECTION_RULES if rule.links)
+
+
+def excluded_rules():
+    return tuple(rule for rule in COLLECTION_RULES if not rule.links) + EXCLUDED_RULES
+
+
+def rule_for(collection):
+    for rule in COLLECTION_RULES:
+        if rule.collection == collection:
+            return rule
+    for rule in EXCLUDED_RULES:
+        if rule.collection == collection:
+            return rule
+    raise ScopeError("unknown collection: " + str(collection), "SCOPE_UNKNOWN_COLLECTION")
+
+
+def classified_collections():
+    return {rule.collection for rule in COLLECTION_RULES} | {rule.collection for rule in EXCLUDED_RULES}
+
+
+def validate_coverage(source_collections=None):
+    """Fail if any known collection lacks exactly one rule (the omission check)."""
+    seen = {}
+    for rule in tuple(COLLECTION_RULES) + tuple(EXCLUDED_RULES):
+        if rule.collection in seen:
+            raise ScopeError("duplicate scope rule for " + rule.collection, "SCOPE_DUPLICATE")
+        seen[rule.collection] = rule
+    missing = sorted(set(KNOWN_COLLECTIONS) - set(seen))
+    extra = sorted(set(seen) - set(KNOWN_COLLECTIONS))
+    if missing:
+        raise ScopeError("unclassified collections: " + ", ".join(missing), "SCOPE_OMISSION")
+    if extra:
+        raise ScopeError("scope rules for unknown collections: " + ", ".join(extra), "SCOPE_EXTRA")
+    unclassified = set(source_collection_literals() if source_collections is None else source_collections) - set(seen)
+    if unclassified:
+        raise ScopeError("unclassified source collections: " + ", ".join(sorted(unclassified)), "SCOPE_OMISSION")
+    return True

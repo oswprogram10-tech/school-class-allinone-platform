@@ -46,6 +46,18 @@ test('direct-port pages are not patched by the gateway browser adapter',()=>{
   vm.runInNewContext(fs.readFileSync(path.join(root,'게임_서버/game_gateway.js'),'utf8'),{window,location:new URL('http://localhost:5000/student.html')});
   assert.equal(window.fetch,fetch);assert.equal(window.WebSocket,Native);
 });
+test('cloud classroom QR goes through central login and keeps native group codes without credentials',()=>{
+ const Native=class{},location=new URL('https://runtime.test/play/pico/dashboard');
+ const calls=[],Tracking=class{constructor(url){calls.push(url);}};
+ const window={fetch:async url=>calls.push(url),WebSocket:Tracking,EventSource:Native,ClassroomGameModulePort:13500,
+  ClassroomGameEntryInfo:{hosting_origin:'https://school.test',class_id:'synthetic-class',room_code:'4321'}};
+ vm.runInNewContext(fs.readFileSync(path.join(root,'게임_서버/game_gateway.js'),'utf8'),{window,location,URL,Request});
+ const qr=new URL(window.ClassroomGameURL('/student.html?group=2&code=1234&token=must-not-copy'));
+ assert.equal(qr.origin,'https://school.test');assert.equal(qr.pathname,'/game-entry.html');
+ assert.equal(qr.searchParams.get('game'),'pico');assert.equal(qr.searchParams.get('room_code'),'4321');
+ assert.equal(qr.searchParams.get('group'),'2');assert.equal(qr.searchParams.get('code'),'1234');assert.equal(qr.searchParams.has('token'),false);
+ new window.WebSocket('wss://runtime.test:5000');assert.equal(calls[0],'wss://runtime.test/play/pico/');
+});
 test('browser relay rewrites custom module IDs and dynamic module ports',async()=>{
   const calls=[],Native=class{static OPEN=1;constructor(url){calls.push(url);}};
   const location=new URL('https://school.test:8000/play/chem-lab/student/index.html');

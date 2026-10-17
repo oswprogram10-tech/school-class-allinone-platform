@@ -1,0 +1,32 @@
+FROM node:24-bookworm-slim AS games
+WORKDIR /app
+COPY ["교사용_프로그램/pico/", "/app/교사용_프로그램/pico/"]
+COPY ["교사용_프로그램/edu-runner-3d/", "/app/교사용_프로그램/edu-runner-3d/"]
+RUN npm ci --omit=dev --prefix /app/교사용_프로그램/pico \
+    && npm ci --omit=dev --prefix /app/교사용_프로그램/edu-runner-3d
+
+FROM python:3.12-slim-bookworm
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 THINKGROW_ENV=cloud PORT=8080
+WORKDIR /app
+RUN useradd --create-home --uid 10001 app
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    tesseract-ocr \
+    tesseract-ocr-kor \
+    libstdc++6 \
+    && rm -rf /var/lib/apt/lists/*
+COPY cloud/ /app/cloud/
+RUN pip install --no-cache-dir --disable-pip-version-check -r /app/cloud/requirements.txt
+COPY version.json /app/version.json
+COPY --from=games /usr/local/bin/node /usr/local/bin/node
+COPY --from=games /app/ /app/
+COPY ["교사용_프로그램/alley8/", "/app/교사용_프로그램/alley8/"]
+COPY ["교사용_프로그램/donut/", "/app/교사용_프로그램/donut/"]
+COPY ["학생용_프로그램/alley8/", "/app/학생용_프로그램/alley8/"]
+COPY ["학생용_프로그램/donut/", "/app/학생용_프로그램/donut/"]
+COPY ["학생용_프로그램/pico/", "/app/학생용_프로그램/pico/"]
+COPY ["서버/classroom_security.js", "/app/서버/classroom_security.js"]
+COPY ["게임_서버/game_gateway.js", "/app/게임_서버/game_gateway.js"]
+COPY ["교사용_프로그램/qrcode.min.js", "/app/교사용_프로그램/qrcode.min.js"]
+USER app
+EXPOSE 8080
+CMD ["node", "cloud/games_runtime.js"]

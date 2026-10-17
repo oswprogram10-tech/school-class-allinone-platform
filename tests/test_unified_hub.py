@@ -1,5 +1,6 @@
 import unittest
 import pathlib
+import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -58,10 +59,15 @@ class TestUnifiedHub(unittest.TestCase):
             'tests', '게임_서버', '교사용_프로그램', '서버', '학생용_프로그램',
             '.git', '.github', '.gitattributes', '.gitignore', 'launch.py', 'README.md', 'START.bat',
             'requirements.txt', 'version.json', 'RELEASE_NOTES_2.0.md', 'RELEASE_NOTES_3.0.md', 'scripts', 'dist', 'docs',
+            'cloud', '.dockerignore',
             'node_modules'  # Ignored local/CI Playwright dependency, never packaged.
         }
-        for item in ROOT.iterdir():
-            self.assertIn(item.name, allowed, f"Unexpected root file or directory: {item.name}")
+        # Check distributable working files, not ignored DB backups, logs or caches.
+        result = subprocess.run(['git', 'ls-files', '--cached', '--others', '--exclude-standard', '-z'],
+                                cwd=ROOT, check=True, stdout=subprocess.PIPE)
+        names = {name.decode('utf-8').split('/')[0] for name in result.stdout.split(b'\0') if name}
+        for name in names:
+            self.assertIn(name, allowed, f"Unexpected root file or directory: {name}")
 
 if __name__ == '__main__':
     unittest.main()

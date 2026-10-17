@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "id": "colorful-lab",
+  "name": "컬러풀 랩: 빛과 색의 연구소",
+  "version": "1.0.0",
+  "author": "사용자 제작 (Antigravity)",
+  "description": "색과 붓 조작으로 식물·자석·빛·용액·전기 개념을 탐구하는 과학 퍼즐 어드벤처입니다.",
+  "category": "과학",
+  "runtime": {
+    "type": "static",
+    "entry_file": "index.html",
+    "bundled_dependencies": true
+  },
+  "endpoints": {
+    "teacher": null,
+    "student": "/index.html",
+    "studio": null,
+    "health": null
+  },
+  "transports": ["http"],
+  "permissions": {
+    "scope_required": false,
+    "allowed_roles": ["teacher", "student"]
+  },
+  "storage": {
+    "persists_data": false,
+    "data_dir": "data/",
+    "backup_supported": false
+  }
+}

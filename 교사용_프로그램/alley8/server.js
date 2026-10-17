@@ -19,7 +19,7 @@ if (!fs.existsSync(STUDENT_DIR)) {
   STUDENT_DIR = path.join(__dirname, '..', 'student');
 }
 
-const PORT = 8080;
+const PORT = Number(process.env.CLASSROOM_GAME_PORT || 8080);
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -229,12 +229,16 @@ function handleMessage(socket, raw, isTeacher) {
       if (msg.roomCode !== roomCode) {
         wsSend(socket, JSON.stringify({ type: 'join_error', reason: '룸 코드가 올바르지 않습니다.' })); return;
       }
-      const id = crypto.randomBytes(4).toString('hex');
+      const actor=socket._centralActor;
+      if(process.env.THINKGROW_CLOUD_RUNTIME==='1'&&actor?.role!=='student'){wsSend(socket,JSON.stringify({type:'join_error',reason:'학생 계정이 필요합니다.'}));return;}
+      const id = actor?.actor_id||crypto.randomBytes(4).toString('hex');
       socket._studentId = id;
-      students.set(id, { socket, name: msg.name || '익명', stage: 0, status: 'playing',
-        attempts: 0, wrongQuestions: [], joinedAt: Date.now(), finishedAt: null });
-      wsSend(socket, JSON.stringify({ type: 'join_ok', sessionId: id, quizData }));
-      broadcastTeacher(JSON.stringify({ type: 'student_joined', id, name: msg.name || '익명', stage: 0, status: 'playing', attempts: 0 }));
+      const old=actor&&students.get(id);
+      if(old?.socket&&old.socket!==socket)old.socket.destroy();
+      const state=old||{stage:0,status:'playing',attempts:0,wrongQuestions:[],joinedAt:Date.now(),finishedAt:null};
+      state.socket=socket;state.name=actor?.display_name||msg.name||'익명';students.set(id,state);
+      wsSend(socket, JSON.stringify({ type: 'join_ok', sessionId: id, quizData, progress:actor?{stage:state.stage,status:state.status,attempts:state.attempts}:undefined }));
+      broadcastTeacher(JSON.stringify({ type: 'student_joined', id, name:state.name,stage:state.stage,status:state.status,attempts:state.attempts }));
     } else if (type === 'progress_update') {
       const id = socket._studentId;
       const s = students.get(id); if (!s) return;
@@ -261,6 +265,7 @@ server.on('upgrade', (req, socket) => {
   if (!req.headers['upgrade'] || req.headers['upgrade'].toLowerCase() !== 'websocket') { socket.destroy(); return; }
   if (!req.headers['sec-websocket-key']) { socket.destroy(); return; }
   wsHandshake(req, socket);
+  socket._centralActor=process.env.THINKGROW_CLOUD_RUNTIME==='1'?security.proxyIdentity(req):null;
   socket.setKeepAlive(true);
   let buf = Buffer.alloc(0);
   socket.on('data', chunk => {
@@ -278,14 +283,21 @@ server.on('upgrade', (req, socket) => {
   socket.on('close', () => {
     if (isTeacher && socket === teacherSocket) teacherSocket = null;
     if (socket._studentId) {
-      students.delete(socket._studentId);
+      const pupil=students.get(socket._studentId);
+      if(pupil?.socket!==socket)return;
+      if(process.env.THINKGROW_CLOUD_RUNTIME==='1')pupil.socket=null;
+      else students.delete(socket._studentId);
       broadcastTeacher(JSON.stringify({ type: 'student_left', id: socket._studentId }));
     }
   });
   socket.on('error', () => socket.destroy());
 });
 
-server.listen(PORT, '0.0.0.0', () => {
+if(process.env.THINKGROW_CLOUD_RUNTIME==='1')require('../../cloud/engine_state').attach(
+  () => ({roomCode, quizData, students:[...students.entries()].map(([id,s])=>[id,{...s,socket:null}])}),
+  data => {if(data&&Array.isArray(data.quizData)&&Array.isArray(data.students)){roomCode=data.roomCode;quizData=data.quizData;students=new Map(data.students.map(([id,s])=>[id,{...s,socket:null}]));}}
+);
+server.listen(PORT, process.env.THINKGROW_CLOUD_RUNTIME==='1'?'127.0.0.1':'0.0.0.0', () => {
   const ip = getLocalIP();
   console.log('========================================');
   console.log('  8번 골목 - 교사 호스트 서버 시작!');

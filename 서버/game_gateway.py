@@ -212,7 +212,21 @@ def relay(handler, runtime, authorize):
             if ext == '.html' and handler.command != "HEAD":
                 public_origin = runtime.public_origin() if hasattr(runtime, 'public_origin') else None
                 config = json.dumps(public_origin).replace('<', '\\u003c')
-                script = ('<script>window.ClassroomGamePublicOrigin=' + config + '; </script><script src="/game-gateway.js"></script>').encode('utf-8')
+                script = '<script>window.ClassroomGamePublicOrigin=' + config + '; </script>'
+                if not desc.storage.get("persists_data", False):
+                    # Static modules run in an opaque-origin sandbox. Supply a frame-local,
+                    # non-persistent Storage-compatible shim so games using localStorage
+                    # continue to work without granting same-origin access or retaining data.
+                    script += ('<script>(function(){const values=new Map();const storage={'
+                               'getItem:k=>values.has(String(k))?values.get(String(k)):null,'
+                               'setItem:(k,v)=>values.set(String(k),String(v)),'
+                               'removeItem:k=>values.delete(String(k)),clear:()=>values.clear(),'
+                               'key:i=>Array.from(values.keys())[i]??null};'
+                               'Object.defineProperty(storage,"length",{get:()=>values.size});'
+                               'Object.defineProperty(window,"localStorage",{configurable:true,value:storage});'
+                               '})();</script>')
+                script += '<script src="/game-gateway.js"></script>'
+                script = script.encode('utf-8')
                 data = data.replace(b"<head>", b"<head>" + script, 1)
 
             handler.send_header("Content-Length", str(len(data)))

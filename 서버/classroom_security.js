@@ -20,7 +20,9 @@ function proxyIdentity(req){
     const expected=crypto.createHmac('sha256',secret).update(value).digest('hex');
     if(signature.length!==expected.length||!crypto.timingSafeEqual(Buffer.from(signature),Buffer.from(expected)))return null;
     const data=JSON.parse(Buffer.from(value,'base64url').toString('utf8'));
-    if(data.game!==gameId||data.instance!==instance||data.method!==req.method||data.path!==req.url
+    // Express mounted middleware trims req.url; its originalUrl retains the
+    // actual signed request target. Plain HTTP and upgrade requests use url.
+    if(data.game!==gameId||data.instance!==instance||data.method!==req.method||data.path!==(req.originalUrl||req.url)
       ||data.expires<=Date.now()/1000||data.expires>Date.now()/1000+31
       ||JSON.stringify(data.scope)!==JSON.stringify(gameScope)||!['teacher','student','health'].includes(data.role))return null;
     if(data.role==='health'&&(req.method!=='GET'||req.url!=='/api/health'))return null;
@@ -115,4 +117,4 @@ function tlsOptions() {
   if(Boolean(cert)!==Boolean(key))throw Error('Both TLS certificate and key must be configured');
   return cert&&key?{cert:fs.readFileSync(cert),key:fs.readFileSync(key),minVersion:'TLSv1.2'}:null;
 }
-module.exports = { sameOrigin, classroomOrigin, publicCors, localTeacher, validTeacher, requireTeacher, teacherPage, safeStaticFile, tlsOptions, gameAccess, gameRequestAllowed, healthIdentity };
+module.exports = { sameOrigin, classroomOrigin, publicCors, localTeacher, validTeacher, requireTeacher, teacherPage, safeStaticFile, tlsOptions, gameAccess, gameRequestAllowed, healthIdentity, proxyIdentity };

@@ -1,0 +1,1 @@
+승인된 합성 테스트 셀 SMOKE-B를 실행하세요. `.mece/cells/SMOKE-B/INPUT.txt`만 읽고 두 정수를 찾아 합계를 독립적으로 계산하세요. 프로젝트 소스, 데이터베이스, 설정 파일, 비밀 정보는 읽지 마세요. 셸 명령이나 다른 도구를 사용하지 마세요. `.mece/cells/SMOKE-B/REPORT.md`에 다음 문구를 그대로 적으세요: `CELL=SMOKE-B`, `INPUT=.mece/cells/SMOKE-B/INPUT.txt`, `RESULT=5`. 그 아래 계산을 간단히 설명하는 한 문장을 쓰세요. 다른 파일은 편집하지 마세요.

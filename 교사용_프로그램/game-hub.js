@@ -471,7 +471,7 @@ function renderInstalledModules(modules){
     const card=document.createElement('div');
     card.className='module-card';
     const isRunning=mod.running===true;
-    const isStatic=mod.runtime_type==='static'||!mod.port;
+    const isStatic=mod.runtime_type==='static';
 
     const rawStudentUrl=mod.studentUrl||(mod.studentPath?baseOrigin+mod.studentPath:(mod.id?`${baseOrigin}/play/${mod.id}/`:''));
     const studentUrl=safeHttpUrl(rawStudentUrl)||'';
@@ -492,7 +492,7 @@ function renderInstalledModules(modules){
 
     const badgeSpan=document.createElement('span');
     badgeSpan.className=`module-badge ${isStatic?'badge-static':'badge-verified'}`;
-    badgeSpan.textContent=isStatic?'정적 웹':'프로젝트 서명 서버';
+    badgeSpan.textContent=mod.is_builtin?'기본 통합 게임':isStatic?'정적 웹':'프로젝트 서명 서버';
 
     cardHeader.append(titleH3,badgeSpan);
 
@@ -542,6 +542,21 @@ function renderInstalledModules(modules){
     const actionsDiv=document.createElement('div');
     actionsDiv.className='module-card-actions';
 
+    if(isStatic&&studentUrl){
+      const aLaunch=document.createElement('a');
+      aLaunch.href=studentUrl;
+      aLaunch.target='_blank';
+      aLaunch.rel='noopener noreferrer';
+      aLaunch.style.textDecoration='none';
+
+      const btnLaunch=document.createElement('button');
+      btnLaunch.type='button';
+      btnLaunch.className='btn-game-action btn-game-start';
+      btnLaunch.textContent='🎮 게임 열기';
+      aLaunch.appendChild(btnLaunch);
+      actionsDiv.appendChild(aLaunch);
+    }
+
     if(!isStatic){
       const btnToggle=document.createElement('button');
       btnToggle.type='button';
@@ -577,13 +592,15 @@ function renderInstalledModules(modules){
       actionsDiv.appendChild(btnCopy);
     }
 
-    const btnUninstall=document.createElement('button');
-    btnUninstall.type='button';
-    btnUninstall.className='btn-game-action';
-    btnUninstall.style.cssText='background:#fee2e2;color:#991b1b;border-color:#fecaca;margin-left:auto;';
-    btnUninstall.textContent='🗑️ 제거';
-    btnUninstall.addEventListener('click',()=>openModuleUninstallModal(mod.id,mod.name||mod.id));
-    actionsDiv.appendChild(btnUninstall);
+    if(!mod.is_builtin){
+      const btnUninstall=document.createElement('button');
+      btnUninstall.type='button';
+      btnUninstall.className='btn-game-action';
+      btnUninstall.style.cssText='background:#fee2e2;color:#991b1b;border-color:#fecaca;margin-left:auto;';
+      btnUninstall.textContent='🗑️ 제거';
+      btnUninstall.addEventListener('click',()=>openModuleUninstallModal(mod.id,mod.name||mod.id));
+      actionsDiv.appendChild(btnUninstall);
+    }
 
     card.append(infoSection,actionsDiv);
     container.append(card);

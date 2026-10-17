@@ -311,6 +311,7 @@ class GameRuntime:
                 student_path = f"/play/{key}{desc.student}"
                 studio_path = f"/play/{key}{desc.studio}" if desc.studio else None
                 return {"id": key, "title": title, "port": None, "transport": transport,
+                        "is_builtin": bool(desc and desc.is_builtin),
                         "running": bool(h), "owned": True, "phase": "healthy" if h else "stopped",
                         "pid": None, "exitCode": None, "uptimeSeconds": None,
                         "healthMs": 0.1, "metrics": {"rssBytes": None, "cpuSeconds": None},
@@ -329,6 +330,7 @@ class GameRuntime:
             student_rel = spec.student if spec else (desc.student if desc else "/student/")
             studio_rel = "/studio" if (key == "pico" or (desc and desc.studio)) else None
             return {"id": key, "title": title, "port": port, "transport": transport,
+                    "is_builtin": bool(desc and desc.is_builtin),
                     "running": bool(health), "owned": alive, "phase": phase,
                     "pid": proc.pid if alive else None, "exitCode": proc.poll() if proc and not alive else None,
                     "uptimeSeconds": round(time.monotonic() - state["started"], 2) if (alive and state["started"]) else None,
@@ -392,6 +394,12 @@ class GameRuntime:
                 raise RuntimeErrorResponse("게임 실행 파일이 없습니다.", 503)
 
             port = spec.port if spec else (desc.port if desc else None)
+            if not port and desc and desc.runtime_type in ("node_builtin", "node_packaged") and self.registry:
+                try:
+                    port = self.registry.port_pool.get_port(key)
+                    desc.port = port
+                except OSError:
+                    raise RuntimeErrorResponse("게임 서버용 포트를 확보할 수 없습니다. 잠시 후 다시 시도해 주세요.", 503)
             if not port or not isinstance(port, int):
                 raise RuntimeErrorResponse("게임 포트 설정이 올바르지 않습니다.", 503)
             if spec:
@@ -417,6 +425,8 @@ class GameRuntime:
                            CLASSROOM_GAME_SCOPE=json.dumps(scope, separators=(",", ":")), CLASSROOM_MANAGED_CHILD='1')
                 if key == "pico":
                     env["PICO_PORT"] = str(port)
+                if key == "edu-runner-3d":
+                    env["NODE_ENV"] = "production" if self.protocol() == "https" else "development"
                 env["PORT"] = str(port)
                 env["CLASSROOM_GAME_PORT"] = str(port)
                 env["CLASSROOM_INSTANCE_TOKEN"] = state["instance_token"]

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "permissions": [
+    { "action": "*", "resource": "*", "effect": "deny" },
+    { "action": "read", "resource": "AGENTS.md", "effect": "allow" },
+    { "action": "read", "resource": ".mece/WAVE.md", "effect": "allow" },
+    { "action": "read", "resource": ".mece/cells/SMOKE-A/TASK.md", "effect": "allow" },
+    { "action": "read", "resource": ".mece/cells/SMOKE-A/INPUT.txt", "effect": "allow" },
+    { "action": "read", "resource": ".mece/cells/SMOKE-B/TASK.md", "effect": "allow" },
+    { "action": "read", "resource": ".mece/cells/SMOKE-B/INPUT.txt", "effect": "allow" },
+    { "action": "edit", "resource": ".mece/cells/SMOKE-A/REPORT.md", "effect": "allow" },
+    { "action": "edit", "resource": ".mece/cells/SMOKE-B/REPORT.md", "effect": "allow" }
+  ]
+}
+

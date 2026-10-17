@@ -1,0 +1,86 @@
+# 생각쑥쑥 온라인 시범 운영 배포 결과
+
+확인일: 2026-10-17 (한국 시간)  
+프로젝트: `thinkgrowing` / `schoolclassscorecheck` / `633953503766`  
+접속: **https://schoolclassscorecheck.web.app**  
+판정: **온라인 시범 운영 배포 완료. 기존 로컬 버전의 모든 기능을 옮긴 정식 완전 전환판은 아님.**
+
+## 1. 사용자가 직접 할 일
+
+1. 프로젝트 소유자는 [Secret Manager 초대 코드](https://console.cloud.google.com/security/secret-manager/secret/thinkgrow-signup-invite/versions?project=schoolclassscorecheck)에서 활성 버전 값을 확인한다. 이를 교사에게만 비공개로 전달한다. 키·코드를 Git이나 채팅에 올리지 않는다.
+2. 웹의 **교사 로그인 → 교사 계정 만들기**에서 이름·이메일·12자 이상 비밀번호·초대 코드를 입력한다. 표시되는 일회성 복구 코드를 안전하게 따로 보관한다.
+3. 첫 로그인에서 학교 표시명, 실물 기기·학교망 시험 기록, 개인 로그인 목표, 개인정보 처리 정책, 학교 처리·미국 저장·공개 서비스 이용 확인을 기록한다. 실제 확인 담당자와 근거가 필요하다. 확인이 안 된 사항은 미정/거부로 저장할 수 있다.
+4. 정책/학교 확인이 완료되지 않은 계정은 학생 자료를 조회·생성하지 못한다. 앱의 체크박스가 실제 학교 승인이나 법적 적합성 검토를 대신하지 않는다. 미국 저장이 허용되지 않으면 학생 자료를 입력하지 않는다.
+5. AI는 선택이다. 교사 본인의 OpenAI 키/모델을 첫 설정에 등록한다. 키는 암호화하고 원문을 다시 반환하지 않는다. 실제 답안 전송에는 외부 전송 확인·학급 정책·동의 등의 별도 조건이 적용된다. 유료 API는 이번 배포 시험에서 호출하지 않았다.
+
+계정 화면은 서버 전체 결제·IAM·저장 위치를 변경하지 않는다. 개인 정책이 다른 교사에게 적용되지 않으며, 학생에게는 자신의 소속 학급 정책 안내만 표시한다. 학교 확인 철회 시 자료는 보존하고 다음 요청의 접근을 차단한다. 공동 교사도 학급 소유자의 철회를 우회할 수 없다.
+
+## 2. 생성·배포한 자원
+
+| 자원 | 실제 결과 |
+|---|---|
+| Firebase Hosting | 기본 사이트 첫 배포 완료. 출시 버전 `8cd5015a19583bd6`, UTC `2026-10-17T02:30:24.565Z` |
+| Cloud Run | `think-grow-api`, `us-central1`, 활성 리비전 `think-grow-api-00004-5jc` |
+| 컨테이너 | Cloud Build `cf8adfbb-3cf0-4891-b061-a8c2e7f4b809`, 빌드 성공, 불변 이미지 SHA-256 `920495326446c69a6ed33f46ad8377ebffb55a1f3fddd90a740ee29d33504fa0` |
+| Firestore | Native `(default)`, `us-central1`, DB 삭제 보호 활성화. 클라이언트 직접 접근 거부 규칙과 복합 인덱스 5개 배포, 모두 `READY` |
+| Auth | 웹 앱 등록, 이메일/비밀번호 활성화, Hosting 도메인 등록. 학생은 기존 앱 코드 로그인과 서버 발급 토큰 사용 |
+| 비공개 Storage | `schoolclassscorecheck-media`, `schoolclassscorecheck-retention-backups`, `schoolclassscorecheck-builds`, 미국 `us-central1`. 균일 권한·공개 접근 방지 적용 |
+| 실행 계정 | 전용 런타임/빌드 서비스 계정 분리, 런타임의 백업 버킷 삭제 권한 제외, 학생 토큰 서명용 자기 계정 권한 구성 |
+| 비밀값 | 마스터 키·교사 가입 초대 코드·인증 웹 키를 Secret Manager에 생성하고 런타임에 주입. 평문 값은 보고서/공개 산출물에 포함하지 않음 |
+| 비용 | 결제 연결 확인. 월 **10,000원** 예산의 50/90/100% 알림. 알림은 지출 상한·자동 차단이 아님 |
+| 실행 규모 | 최소 0대·최대 1대, 1 CPU, 512MiB, 동시 요청 40, 요청 제한 55초. 콜드 스타트·부하로 3초 목표를 보장하지 않음 |
+
+공개 웹 파일은 허용 목록 80개, 원본 크기 합계 3,290,914바이트(약 3.14MiB)다. 서버 코드·DB·환경파일·키·node_modules는 Hosting에 넣지 않았다. 소스 빌드 버킷만 7일 수명주기를 적용했으며 학생 미디어/백업에 임의 자동 삭제 기간을 적용하지 않았다.
+
+## 3. 실제 확인한 것
+
+- `python -B scripts/firebase_local.py test`: 기반 통합 21 + 교육과정 11 + 평가 9 + 평가 자료 12 + 투표/게임 8 + 최초 설정 7 = **68개 통과**, 실패·오류·건너뜀 0개. 합성 학생의 정책 안내 범위도 포함한다.
+- 기반 단위/HTTP·빌드 경계 검사 **10개**, 비파괴적 포트 검사 **4개** 통과. 로컬 demo 설정에 운영 재작성 경로가 섞이지 않는지 검사했다.
+- Chromium 로컬 미리보기: 실제 정적 게임 4종 실행·격리, PC/모바일 화면 크기, 최초 설정 미정 저장, 승인 전 자료 요청 없음. 게임 방 QR/투표 QR/익명 제출 화면은 모의 backend로 추가 확인했다.
+- 실제 Firebase Auth에서 세션 쿠키를 발급·검증하고 `revoke_refresh_tokens()` 뒤 거부됨을 확인했다. 로컬 에뮬레이터가 철회 쿠키를 받아들이는 한계와 별개의 실제 증거다.
+- 실제 Cloud Run 직접 주소 **및 Hosting 경유**에서 가입·로그인·`__session` 세션 복원·초기 설정 조회/저장·잘못된 Origin 403·미승인 자료 409·점검 모드 자료 쓰기 503을 확인했다. 임시 합성 교사와 해당 ID의 설정만 삭제했다. 학교 승인을 가정한 실제 학생 자료는 만들지 않았다.
+- 활성화 후 `GET /health`와 `/ready` 200, 미인증 `/api/essay/classes` 401을 확인했다.
+- `verify-active`로 활성화된 Hosting에서 별도 합성 교사로 가입·로그인·미승인 쓰기 409를 확인하고, 최초 설정 미완료 상태에서도 자신의 세션 종료 기능이 동작하며 기존 세션으로 다시 요청하면 실제 API가 **401**을 반환함을 확인했다. Auth·프로필·설정·UID/이메일 연결을 삭제한 뒤 부재를 재조회했다.
+- `node tests/run_firebase_live.js`: 실제 공개 주소에서 PC/모바일 크기 화면·로그인 폼/가입 초대 입력·정적 게임 4종 실제 실행/불투명 출처 격리·관제실/투표 초기 화면을 읽기 전용으로 확인했다. 실제 스마트폰/학교망 시험은 아니다.
+- 증거: `deployment-state.json`, `tests/device-results/firebase-emulator-smoke.json`, `firebase-preview-browser.json`, `firebase-live-browser.json`. 브라우저 증거와 캡처는 Git에서 제외한다.
+
+`/ready`의 `production_ready: true`는 이 배포 이미지의 서비스 활성화·인증 경계 확인을 의미한다. 동시에 `release_scope: limited_online_pilot`, `legacy_feature_parity: false`를 반환한다. 모든 기능·실제 수업 품질·기관 적법성을 인증한 것으로 해석하지 않는다.
+
+## 4. 남아 있는 범위와 제한
+
+- **완전 기능 동등성 미완료:** 종합 통계, 실시간 수업 템플릿/QR 운영 화면, 동료 평가, 개인 맞춤 지원, 음성 피드백, 패키지 교환, 개인정보 요청함 등 일부 기존 UI의 서버 경로가 아직 없다. 온라인 화면은 주요 미전환 메뉴를 숨기고 범위 안내를 제공한다. 확장 화면의 일부 세부 작업도 후속 연결/종단간 검증이 필요하다. 기존 로컬 기능을 삭제한 것이 아니다.
+- **게임:** 실제 Hosting에서 정적 게임 4종을 각각 독립 경로로 제공한다. 진행 기록은 평가 자료에 저장하지 않는다. 방 코드/QR API와 게임 엔진 실행은 다른 문제다. 8번 골목·에듀 파크·도넛 등 기존 다인용 엔진은 전용 온라인 실행 서버 연결이 남았으며 방 API 통과를 실제 다인용 플레이 완료로 주장하지 않는다.
+- **백업/영구 삭제:** 별도 백업 버킷은 생성했으나 공식 보존 기간이 미정이어서 되돌릴 수 없는 Bucket Lock은 적용하지 않았다. 기존 삭제 전 잠금 검증으로 보존 영구 삭제는 차단된다. 정기 백업 자동화·재해 복구 실습은 완료하지 않았다. 실제 수업의 유일한 저장소로 쓰기 전에 이 운영 작업을 마쳐야 한다.
+- **실물/성능/AI:** 실제 스마트폰·학교 Wi-Fi·35명 동시 수업·로그인 3초 p95·실제 유료 AI 품질은 미검증이다. 교사 개인 설정 기록은 자가 보고이며 이러한 시험을 자동 충족시키지 않는다. Tesseract 한국어 패키지를 이미지에 포함했지만 실제 수업 손글씨 OCR 품질은 별도 확인한다.
+- **보안 경계:** Hosting 연동을 위해 Run 호출 권한은 공개다. 직접 Run URL도 인터넷에서 호출할 수 있으나 자료는 앱 인증·권한·학교 확인으로 보호한다. WAF/IP 제한·운영 부하/침투 시험은 별도다.
+- **기존 자료/형상:** 기존 SQLite 및 로컬 원본은 자동 이관·변경·삭제하지 않았다. 기존 dirty 변경을 보존했으며 이번 작업에서 Git 커밋·브랜치·PR·push는 하지 않았다. 클라우드 배포와 GitHub 업로드는 별개다.
+
+## 5. 재현·점검·복구
+
+작업 위치는 저장소 루트다. 아래 운영 명령은 실제 프로젝트를 변경하므로 운영자가 의도한 때에만 실행한다. 동시에 여러 배포 단계를 실행하지 않는다.
+
+```powershell
+# 로컬 전용 검증: 실제 프로젝트를 사용하지 않음
+python -B scripts/firebase_local.py test
+node tests/run_firebase_preview.js
+
+# 읽기 전용 실제 상태/브라우저 점검
+python -B scripts/firebase_deploy.py inspect
+node tests/run_firebase_live.js
+
+# 새 코드 배포: 먼저 점검 모드, 불변 이미지와 양쪽 경로 검증 후 활성화
+python -B scripts/firebase_deploy.py build
+python -B scripts/firebase_deploy.py deploy
+python -B scripts/firebase_prepare.py
+node cloud/node_modules/firebase-tools/lib/bin/firebase.js deploy --only hosting --config firebase.production.json --project schoolclassscorecheck --non-interactive
+python -B scripts/firebase_deploy.py verify-app
+python -B scripts/firebase_deploy.py verify-hosting
+python -B scripts/firebase_deploy.py activate
+python -B scripts/firebase_deploy.py verify-active
+```
+
+빌드 뒤 연결이 끊기면 새 빌드를 중복 생성하지 말고 `resume-build`로 기존 빌드를 재조회한다. 인증 철회 시험을 다시 할 때는 `verify-auth`를 사용한다. 이 시험 명령은 고유한 합성 교사/인증 fixture를 잠시 생성·정리하므로 읽기 전용 점검과 구분한다.
+
+장애 시 먼저 운영 상태와 직전 정상 이미지/리비전을 확인한다. 긴급 쓰기 중지는 `deploy`로 같은 이미지를 점검 모드로 되돌린다. 더 빠른 공개 차단이 필요하면 운영자가 Cloud Run의 공개 호출 권한을 회수한다(Hosting API도 멈춤). 자료/버킷/프로젝트를 삭제하거나 결제를 바로 끊지 않는다. 화면 문제는 Firebase Hosting의 이전 출시 버전으로 복구할 수 있다. 이미지 복구는 Cloud Run의 검증된 이전 리비전으로 트래픽을 전환하되 **자료 스키마 하위 호환성을 먼저 확인**한다. 현재 `00003-mws`는 같은 이미지의 점검 모드 리비전이다.
+
+상태 주소에 `/healthz`를 쓰면 Google 공개 프런트엔드의 예약 경로와 충돌할 수 있어 `/health`를 사용한다. [공식 Cloud Run 제한](https://docs.cloud.google.com/run/docs/known-issues#reserved-url-paths). 비용 알림은 차단이 아니므로 [결제 예산 콘솔](https://console.cloud.google.com/billing?project=schoolclassscorecheck)과 사용량을 정기 확인한다.

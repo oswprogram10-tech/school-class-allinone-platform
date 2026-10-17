@@ -1,0 +1,239 @@
+"""First-run account isolation, approval withdrawal and maintenance boundaries."""
+import copy
+import hashlib
+from dataclasses import replace
+from http.client import HTTPConnection
+from http.cookies import SimpleCookie
+import json
+import os
+import threading
+import unittest
+import uuid
+
+from cloud.account_setup import defaults, normalize_approvals, normalize_document, normalize_policy
+from cloud.api_server import ThreadingHTTPServer, handler_for
+from cloud.config import Settings
+from cloud.identity import IdentityError, IdentityService, _email_key
+
+
+class AccountSetupValidationTests(unittest.TestCase):
+    def test_pending_decisions_are_preserved_and_approval_requires_evidence(self):
+        self.assertEqual(normalize_approvals({})["overseas_storage"], "pending")
+        with self.assertRaises(IdentityError):
+            normalize_approvals({"school_processing": "approved"})
+        with self.assertRaises(IdentityError):
+            normalize_policy({"approved": True})
+        with self.assertRaises(IdentityError):
+            normalize_document({"login_target_seconds": float("nan")})
+
+    def test_maintenance_blocks_writes_and_readiness_requires_verification(self):
+        env = {"THINKGROW_ENV": "cloud", "GCLOUD_PROJECT": "synthetic-project",
+               "THINKGROW_PUBLIC_ORIGIN": "https://example.invalid", "FIREBASE_WEB_API_KEY": "synthetic",
+               "THINKGROW_TEACHER_SIGNUP_INVITE": "synthetic"}
+        settings = Settings.load(env)
+        self.assertFalse(settings.status()["ready"])
+        with ThreadingHTTPServer(("127.0.0.1", 0), handler_for(settings)) as server:
+            worker = threading.Thread(target=server.serve_forever, daemon=True)
+            worker.start()
+            try:
+                conn = HTTPConnection("127.0.0.1", server.server_port, timeout=3)
+                conn.request("POST", "/api/essay/answer", "{}", {"Content-Type": "application/json"})
+                response = conn.getresponse()
+                self.assertEqual(response.status, 503)
+                self.assertEqual(json.loads(response.read())["code"], "MAINTENANCE_READ_ONLY")
+                conn.close()
+                conn = HTTPConnection("127.0.0.1", server.server_port, timeout=3)
+                conn.request("GET", "/health")
+                response = conn.getresponse(); response.read()
+                self.assertEqual(response.status, 200)
+                conn.close()
+            finally:
+                server.shutdown()
+                worker.join(5)
+        self.assertFalse(Settings.load({**env, "THINKGROW_SERVICE_STATE": "active"}).status()["ready"])
+        self.assertTrue(Settings.load({**env, "THINKGROW_SERVICE_STATE": "active",
+                                      "THINKGROW_PRODUCTION_VERIFIED": "1"}).status()["ready"])
+
+
+EMULATOR = bool(os.environ.get("FIREBASE_AUTH_EMULATOR_HOST") and os.environ.get("FIRESTORE_EMULATOR_HOST"))
+
+
+@unittest.skipUnless(EMULATOR, "Requires isolated demo Firebase emulators")
+class FirebaseAccountSetupTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        settings = Settings.load()
+        if settings.mode != "emulator" or settings.project_id != "demo-think-grow":
+            raise RuntimeError("Account setup regression refuses live projects")
+        cls.settings = replace(settings, onboarding_required=True)
+        cls.identity = IdentityService(settings)
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), handler_for(cls.settings))
+        cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls.thread.start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+        cls.thread.join(5)
+
+    def setUp(self):
+        self.accounts, self.classes, self.students = [], [], []
+        self.addCleanup(self.cleanup_fixtures)
+
+    def call(self, path, payload=None, cookie="", origin=None):
+        conn = HTTPConnection("127.0.0.1", self.server.server_port, timeout=20)
+        try:
+            headers = {"Cookie": "__session=" + cookie}
+            if payload is not None:
+                headers.update({"Origin": origin or self.settings.public_origin, "Content-Type": "application/json"})
+            conn.request("POST" if payload is not None else "GET", path,
+                         json.dumps(payload) if payload is not None else None, headers)
+            response = conn.getresponse()
+            return response.status, json.loads(response.read()), dict(response.getheaders())
+        finally:
+            conn.close()
+
+    def teacher(self):
+        email = "setup-" + uuid.uuid4().hex + "@example.invalid"
+        status, row, _ = self.call("/api/essay/register", {"name": "합성 교사", "login": email,
+                                  "password": "Synthetic-Password-Only!"})
+        self.assertEqual(status, 201, row)
+        self.accounts.append((row["id"], email))
+        status, _, headers = self.call("/api/essay/login", {"login": email, "password": "Synthetic-Password-Only!"})
+        self.assertEqual(status, 200)
+        jar = SimpleCookie(); jar.load(headers["Set-Cookie"])
+        return row["id"], jar["__session"].value
+
+    def approved_payload(self, revision=0):
+        doc = defaults(); doc.update(school="합성 학교", acknowledged=True)
+        return {"revision": revision, "complete": True, "document": doc,
+                "policy": {**{key: "합성 학교 정책 확인 기록" for key in
+                    ("purpose", "items", "retention", "contact", "deletion_procedure", "backup_retention",
+                     "consent_procedure", "confirmation_note")}, "approved": True},
+                "cloud_approvals": {"school_processing": "approved", "overseas_storage": "approved",
+                    "public_endpoint": "approved", "approver": "합성 담당자", "reference": "합성 문서 1"}}
+
+    def test_initial_setup_gate_and_immediate_withdrawal(self):
+        owner, cookie = self.teacher()
+        status, row, _ = self.call("/api/essay/teacher-setup", cookie=cookie)
+        self.assertEqual(status, 200); self.assertFalse(row["cloud"]["data_access_allowed"])
+        status, row, _ = self.call("/api/essay/class", {"name": "합성 학급", "grade": "4"}, cookie)
+        self.assertEqual((status, row["code"]), (409, "ACCOUNT_SETUP_REQUIRED"))
+        payload = self.approved_payload()
+        status, row, _ = self.call("/api/essay/teacher-setup-save", payload, cookie)
+        self.assertEqual(status, 200, row); self.assertTrue(row["cloud"]["data_access_allowed"])
+        status, room, _ = self.call("/api/essay/class", {"name": "합성 학급", "grade": "4"}, cookie)
+        self.assertEqual(status, 200, room); self.classes.append(room["id"])
+        status, student, _ = self.call("/api/essay/student", {"class_id": room["id"], "name": "합성 학생", "number": "1"}, cookie)
+        self.assertEqual(status, 200); self.students.append(student)
+        status, _, headers = self.call("/api/essay/login", {"login": student["login"], "password": student["code"]})
+        self.assertEqual(status, 200)
+        jar = SimpleCookie(); jar.load(headers["Set-Cookie"])
+        status, policy, _ = self.call("/api/essay/policy", cookie=jar["__session"].value)
+        self.assertEqual(status, 200); self.assertTrue(policy["approved"])
+        self.assertIn("합성 학급", policy["contact"])
+        self.assertNotIn("owner_id", policy); self.assertNotIn("confirmation_note", policy)
+        payload["revision"] = 1; payload["cloud_approvals"]["overseas_storage"] = "pending"
+        status, row, _ = self.call("/api/essay/teacher-setup-save", payload, cookie)
+        self.assertEqual(status, 200, row); self.assertFalse(row["cloud"]["data_access_allowed"])
+        self.assertEqual(self.call("/api/essay/classes", cookie=cookie)[0], 409)
+        self.assertTrue(self.identity.db.collection("classes").document(room["id"]).get().exists)
+
+    def test_isolation_revision_conflict_and_draft(self):
+        owner, cookie = self.teacher(); other, second = self.teacher()
+        payload = self.approved_payload(); payload["owner_id"] = other
+        self.assertEqual(self.call("/api/essay/teacher-setup-save", payload, cookie)[0], 200)
+        self.assertEqual(self.call("/api/essay/teacher-setup-save", payload, cookie)[0], 409)
+        status, row, _ = self.call("/api/essay/teacher-setup", cookie=second)
+        self.assertEqual(status, 200); self.assertEqual(row["revision"], 0)
+        self.assertFalse(row["cloud"]["data_access_allowed"])
+        self.assertEqual(self.call("/api/essay/teacher-setup-save", payload, cookie, "https://wrong.invalid")[0], 403)
+        payload = {"revision": 0, "complete": False, "document": defaults(), "policy": {}, "cloud_approvals": {}}
+        self.assertEqual(self.call("/api/essay/teacher-setup-save", payload, second)[0], 200)
+        self.assertFalse(self.call("/api/essay/teacher-setup", cookie=second)[1]["completed"])
+        self.assertEqual(self.call("/api/essay/classes")[0], 401)
+
+    def test_class_owner_withdrawal_blocks_approved_co_teacher(self):
+        owner, cookie = self.teacher(); other, second = self.teacher()
+        for session in (cookie, second):
+            self.assertEqual(self.call("/api/essay/teacher-setup-save", self.approved_payload(), session)[0], 200)
+        status, room, _ = self.call("/api/essay/class", {"name": "합성 공동 학급", "grade": "4"}, cookie)
+        self.assertEqual(status, 200); self.classes.append(room["id"])
+        grant = self.identity.db.collection("classTeacherGrants").document(room["id"] + "__" + other)
+        grant.set({"class_id": room["id"], "teacher_id": other, "actions": ["read"], "subjects": [], "revoked": False})
+        self.assertEqual(self.call("/api/essay/students?class_id=" + room["id"], cookie=second)[0], 200)
+        withdrawn = self.approved_payload(1); withdrawn["cloud_approvals"]["overseas_storage"] = "pending"
+        self.assertEqual(self.call("/api/essay/teacher-setup-save", withdrawn, cookie)[0], 200)
+        self.assertEqual(self.call("/api/essay/students?class_id=" + room["id"], cookie=second)[0], 409)
+        self.assertTrue(self.identity.db.collection("classes").document(room["id"]).get().exists)
+
+    def test_setup_with_ai_key_preserves_blank_and_never_returns_secret(self):
+        owner, cookie = self.teacher()
+        payload = self.approved_payload()
+        key = "sk-" + "synthetic" * 8
+        payload["ai_account"] = {"revision": 0, "api_key": key, "model": "synthetic-model", "enabled": True}
+        status, row, _ = self.call("/api/essay/teacher-setup-save", payload, cookie)
+        self.assertEqual(status, 200, row); self.assertNotIn(key, json.dumps(row))
+        stored = self.identity.db.collection("teacherAIAccounts").document(owner).get().to_dict()
+        self.assertNotIn(key, json.dumps(stored, default=str))
+        payload["revision"] = 1; payload["ai_account"].update(revision=1, api_key="")
+        self.assertEqual(self.call("/api/essay/teacher-setup-save", payload, cookie)[0], 200)
+        after = self.identity.db.collection("teacherAIAccounts").document(owner).get().to_dict()
+        self.assertEqual(stored["encrypted_key"], after["encrypted_key"])
+        self.assertTrue(self.call("/api/essay/ai-settings", cookie=cookie)[1]["account_enabled"])
+
+    def test_problem_bank_compatibility_and_anonymous_vote_follow_school_gate(self):
+        owner, cookie = self.teacher()
+        self.assertEqual(self.call("/api/essay/teacher-setup-save", self.approved_payload(), cookie)[0], 200)
+        for path in ("drafts", "library?kind=rubric", "archived-problems"):
+            self.assertEqual(self.call("/api/essay/" + path, cookie=cookie)[:2], (200, []))
+        status, _, _ = self.call("/api/essay/problem-draft", {"key": "new", "document": {"problem": {"title": "합성 초안"}}}, cookie)
+        self.assertEqual(status, 200)
+        self.assertEqual(len(self.call("/api/essay/drafts", cookie=cookie)[1]), 1)
+        status, room, _ = self.call("/api/essay/class", {"name": "합성 투표 학급", "grade": "4"}, cookie)
+        self.assertEqual(status, 200); self.classes.append(room["id"])
+        status, result, _ = self.call("/api/vote/create", {"class_id": room["id"], "title": "합성 투표", "options": ["가", "나"]}, cookie)
+        self.assertEqual(status, 200, result)
+        snapshot = next(self.identity.db.collection("polls").where("class_id", "==", room["id"]).stream())
+        poll = snapshot.to_dict()
+        status, _, _ = self.call("/api/vote/verify-code", {"class_id": room["id"], "code": poll["join_code"]})
+        self.assertEqual(status, 200)
+        revoke = self.approved_payload(1); revoke["cloud_approvals"]["public_endpoint"] = "denied"
+        self.assertEqual(self.call("/api/essay/teacher-setup-save", revoke, cookie)[0], 200)
+        self.assertEqual(self.call("/api/vote/verify-code", {"class_id": room["id"], "code": poll["join_code"]})[0], 409)
+
+    def cleanup_fixtures(self):
+        for student in self.students:
+            for member in self.identity.db.collection("classMemberships").where("student_id", "==", student["id"]).stream():
+                member.reference.delete()
+            for collection in ("students", "uidMappings"):
+                self.identity.db.collection(collection).document(student["id"]).delete()
+            self.identity.db.collection("studentLogins").document(hashlib.sha256(student["login"].encode()).hexdigest()).delete()
+            try:
+                self.identity.auth.delete_user(student["id"], app=self.identity.app)
+            except self.identity.auth.UserNotFoundError:
+                pass
+        for room in self.classes:
+            for row in self.identity.db.collection("classTeacherGrants").where("class_id", "==", room).stream():
+                row.reference.delete()
+            for row in self.identity.db.collection("polls").where("class_id", "==", room).stream():
+                row.reference.delete()
+            self.identity.db.collection("classes").document(room).delete()
+        for owner, email in self.accounts:
+            teacher = self.identity.db.collection("teachers").document(owner).get()
+            if not teacher.exists:
+                continue
+            uid = teacher.to_dict()["uid"]
+            for collection in ("teacherSetups", "teacherPolicies", "teacherAIAccounts", "teachers"):
+                ref = self.identity.db.collection(collection).document(owner); ref.delete()
+                self.assertFalse(ref.get().exists)
+            for collection in ("uidMappings", "teacherRecovery"):
+                self.identity.db.collection(collection).document(uid).delete()
+            self.identity.db.collection("teacherEmails").document(_email_key(email)).delete()
+            for row in self.identity.db.collection("auditLogs").where("actor_id", "==", owner).stream():
+                row.reference.delete()
+            for collection in ("teacherDrafts", "teacherLibraries"):
+                for row in self.identity.db.collection(collection).where("owner_id", "==", owner).stream():
+                    row.reference.delete()
+            self.identity.auth.delete_user(uid, app=self.identity.app)

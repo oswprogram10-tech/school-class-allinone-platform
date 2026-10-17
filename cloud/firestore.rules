@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Firestore data is server-only; the Admin API enforces scoped authorization per request.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

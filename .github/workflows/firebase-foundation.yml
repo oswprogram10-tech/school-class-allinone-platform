@@ -1,0 +1,68 @@
+name: Firebase foundation (local demo only)
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-cloud-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Firebase Admin SDK for the identity API
+        run: python -m pip install --disable-pip-version-check -r cloud/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: cloud/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install pinned local Firebase tools
+        run: npm ci --prefix cloud --ignore-scripts --no-audit --no-fund
+      - name: Build data-free Hosting preview
+        run: python -B scripts/firebase_prepare.py
+      - name: Privacy, snapshot and HTTP tests
+        run: python -B -m unittest discover -s tests -p test_firebase_foundation.py -v
+      - name: Real demo Auth Firestore Storage Hosting checks
+        run: python -B scripts/firebase_local.py test
+      - name: Install trusted bundled engine dependencies
+        run: |
+          npm ci --prefix 교사용_프로그램/pico --no-audit --no-fund
+          npm ci --prefix 교사용_프로그램/edu-runner-3d --no-audit --no-fund
+      - name: Real bundled engines and gateway security
+        run: node --test tests/test_game_gateway.js tests/test_cloud_games_runtime.js
+      - name: Install browser verification
+        run: |
+          npm install --no-save --package-lock=false playwright@1.64.0
+          npx playwright install --with-deps chromium
+      - name: Preview and sandboxed static games in a real browser
+        run: node tests/run_firebase_preview.js
+      - name: Build isolated Cloud Run foundation image
+        run: docker build -f cloud/Dockerfile -t think-grow-foundation:ci .
+      - name: Verify container liveness and unfinished readiness
+        run: |
+          docker run --rm -d --name think-grow-foundation-ci -p 127.0.0.1:5201:8080 -e GCLOUD_PROJECT=ci-foundation-project -e THINKGROW_PUBLIC_ORIGIN=https://ci.example.invalid think-grow-foundation:ci
+          trap 'docker stop think-grow-foundation-ci' EXIT
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:5201/healthz; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:5201/healthz
+          test "$(curl --silent -o /dev/null -w '%{http_code}' http://127.0.0.1:5201/readyz)" = 503
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: firebase-foundation-evidence
+          path: |
+            dist/firebase/build-manifest.json
+            tests/device-results/firebase-emulator-smoke.json
+            tests/device-results/firebase-preview-browser.json
+            tests/device-results/firebase-foundation-*.png
+          if-no-files-found: warn

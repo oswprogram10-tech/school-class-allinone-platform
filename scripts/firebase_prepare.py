@@ -1,0 +1,204 @@
+"""Build a managed, allowlisted Hosting preview; never deploy or read databases."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+WEB_EXTENSIONS = {".html", ".js", ".css", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico", ".woff", ".woff2", ".ttf", ".mp3", ".wav", ".ogg", ".glb", ".gltf"}
+PRIVATE_PARTS = {"node_modules", "data", "prisma", "test", "tests", "dist", "source_games", "__pycache__", "client"}
+PRIVATE_NAMES = {"server.js", "package.json", "package-lock.json", "manifest.json", "package.sig"}
+STATIC_MODULES = ("drawer-sort", "shape-clippers", "edu-road", "colorful-lab")
+SECRET_PATTERN = re.compile(rb"sk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{32,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----")
+STORAGE_SHIM = ('<script>(function(){const values=new Map();const storage={'
+    'getItem:k=>values.has(String(k))?values.get(String(k)):null,'
+    'setItem:(k,v)=>values.set(String(k),String(v)),'
+    'removeItem:k=>values.delete(String(k)),clear:()=>values.clear(),'
+    'key:i=>Array.from(values.keys())[i]??null};'
+    'Object.defineProperty(storage,"length",{get:()=>values.size});'
+    'Object.defineProperty(window,"localStorage",{configurable:true,value:storage});'
+    '})();</script>')
+
+
+def web_files(directory):
+    if directory.is_symlink():
+        raise ValueError("Symlink source directory refused")
+    for path in sorted(directory.rglob("*")):
+        relative = path.relative_to(directory)
+        if any(part in PRIVATE_PARTS or part.startswith(".") for part in relative.parts):
+            continue
+        if path.is_symlink():
+            raise ValueError("Symlink source file refused")
+        if path.is_file() and path.suffix.lower() in WEB_EXTENSIONS and path.name not in PRIVATE_NAMES:
+            if not path.resolve().is_relative_to(directory.resolve()):
+                raise ValueError("Source file escaped public asset directory")
+            yield path, relative
+
+
+def essay_bundle(root, teacher):
+    prefix = "학생용_프로그램/"
+    common = [prefix + name for name in ("essay.js", "essay-extra.js")]
+    tail = [prefix + name for name in ("essay-foundation.js", "essay-curriculum.js", "essay-stage2.js", "essay-stage3.js", "essay-stage4.js")]
+    paths = (common + [prefix + "essay-setup.js", "교사용_프로그램/qrcode.min.js"] + tail
+             if teacher else [prefix + "essay-offline.js"] + common + tail)
+    modules = [{"path": "/" + name, "source": (root / name).read_text(encoding="utf-8-sig")} for name in paths]
+    if teacher:
+        for module in modules:
+            if module["path"].endswith("/essay.js"):
+                module["source"] = module["source"].replace(
+                    "$('workspace').hidden=false; await refresh();",
+                    "$('workspace').hidden=false; teacherSetup=await api('teacher-setup');"
+                    "if(teacherSetup.cloud.data_access_allowed){await refresh();}"
+                    "else{classes=[];problems=[];assignments=[];currentView='setup';}")
+                module["source"] = module["source"].replace(
+                    "async function render(view=currentView) {",
+                    "async function render(view=currentView) {\n"
+                    "if(teacherSetup?.cloud&&!teacherSetup.cloud.data_access_allowed)view='setup';")
+            elif module["path"].endswith("/essay-setup.js"):
+                module["source"] = module["source"].replace("학교 표시 이름 (선택)", "학교 표시 이름 (학생 자료 이용 시 필수)")
+                module["source"] = module["source"].replace(
+                    "policyApproved.checked=savedSetup.policy.approved===true;",
+                    "policyApproved.checked=savedSetup.policy.approved===true;"
+                    "const cloudApproval=cloudApprovalFields(pages[2],savedSetup);")
+                module["source"] = module["source"].replace(
+                    "complete,document:{", "complete,cloud_approvals:cloudApproval(),document:{")
+                module["source"] = module["source"].replace(
+                    "notice(complete?'개인 운영 설정을 저장했습니다. 미시험·정책 미확정 상태는 그대로 표시됩니다.':'입력한 설정을 임시 저장했습니다. 다음 로그인에서 이어서 설정할 수 있습니다.');",
+                    "notice(teacherSetup.cloud.data_access_allowed?'운영 설정을 저장했습니다. 학급 기능을 이용할 수 있습니다.':"
+                    "'설정을 저장했습니다. 학교 확인과 개인정보 정책이 완료되면 학생 자료를 이용할 수 있습니다.');")
+        modules.append({"path": "/cloud-account-setup.js", "source": (root / "cloud/site/cloud-account-setup.js").read_text(encoding="utf-8")})
+        modules.append({"path": "/cloud-backup-ui.js", "source": (root / "cloud/site/cloud-backup-ui.js").read_text(encoding="utf-8")})
+    for module in modules:
+        module["source"] = module["source"].replace("/api/media-download", "/api/essay/media-download")
+        if module["path"].endswith("/essay-stage4.js"):
+            module["source"] = module["source"].replace("window.classId", "classId").replace("window.assignments", "assignments")
+    modules.append({"path": "/cloud-learning-ui.js", "source": (root / "cloud/site/cloud-learning-ui.js").read_text(encoding="utf-8")})
+    modules.append({"path": "/cloud-ui-scope.js", "source": (root / "cloud/site/cloud-ui-scope.js").read_text(encoding="utf-8")})
+    # Keep separate classic-script execution, as the existing LAN bundler does.
+    return ("(function(){\nconst modules=" + json.dumps(modules, ensure_ascii=False) + ";\n"
+            "for(const module of modules){const script=document.createElement('script');"
+            "script.textContent=module.source+'\\n//# sourceURL='+module.path;"
+            "document.head.appendChild(script);script.remove();}\n})();\n").encode("utf-8")
+
+
+def cloud_teacher_page(data):
+    """Adapt only the generated cloud copy; the local teacher app remains unchanged."""
+    page = data.decode("utf-8-sig")
+    page = page.replace("처음 사용한다면 교사 PC의 localhost에서 계정을 만들어 주세요. 생성 후 기기·학교망·로그인 목표·개인정보 처리 설정을 안내합니다.",
+                        "교사 이메일과 비밀번호로 로그인합니다. 신규 가입은 운영자에게 받은 초대 코드가 필요합니다. 첫 로그인에서 학교 확인 사항·개인정보 정책·기기 환경을 설정합니다.")
+    page = page.replace('로그인 ID<input name="login" autocomplete="username" required maxlength="80">',
+                        '이메일<input name="login" type="email" autocomplete="username" required maxlength="254">')
+    page = page.replace('로그인 ID<input name="login" required autocomplete="username" maxlength="80">',
+                        '이메일<input name="login" type="email" required autocomplete="username" maxlength="254">')
+    page = page.replace('<label>비밀번호 (12자 이상)<input name="password"',
+                        '<label>학교 초대 코드<input name="signup_invite" type="password" autocomplete="off" maxlength="200"></label>'
+                        '<label>비밀번호 (12자 이상)<input name="password"')
+    page = page.replace('로그인 ID<input name="login" autocomplete="username" required>',
+                        '이메일<input name="login" type="email" autocomplete="username" required maxlength="254">')
+    page = page.replace('<a href="./">기존 학급 화면</a>', '<a href="/">온라인 배움터 홈</a>')
+    return page.encode("utf-8")
+
+
+def canonical_cloud_page(data):
+    redirect = (b'<script>if(location.hostname==="schoolclassscorecheck.firebaseapp.com")'
+                b'location.replace("https://schoolclassscorecheck.web.app"+location.pathname+location.search+location.hash);</script>')
+    return re.sub(rb'<head(?:\s[^>]*)?>', lambda m: m.group(0) + redirect, data, count=1, flags=re.I)
+
+
+def prepare(root, output):
+    if Path(output).is_symlink():
+        raise ValueError("Symlink build output refused")
+    root, output = Path(root).resolve(), Path(output).resolve()
+    if output == root or output in root.parents or (output.is_relative_to(root) and output.relative_to(root).parts[0] != "dist"):
+        raise ValueError("Generated in-project hosting files must be inside dist/")
+    public = output / "hosting"
+    marker = output / "build-manifest.json"
+    previous = None
+    if output.exists() and any(output.iterdir()):
+        if not marker.is_file():
+            raise ValueError("Existing unmanaged output is never overwritten")
+        previous = json.loads(marker.read_text(encoding="utf-8"))
+        if previous.get("generated_by") != "think-grow-firebase-prepare-v1" or previous.get("source_root") != str(root):
+            raise ValueError("Existing build belongs to another source")
+        if public.is_symlink():
+            raise ValueError("Symlink public directory refused")
+        allowed_previous = {item["path"] for item in previous["files"]}
+        for path in public.rglob("*"):
+            if path.is_symlink() or (path.is_file() and path.relative_to(public).as_posix() not in allowed_previous):
+                raise ValueError("Unmanaged file in public directory; build refused")
+    entries = {}
+
+    def add(name, data):
+        if SECRET_PATTERN.search(data):
+            raise ValueError("Possible credential in public asset; build refused")
+        if name in entries:
+            raise ValueError("Duplicate public asset")
+        entries[name] = data
+
+    for folder in ("교사용_프로그램", "학생용_프로그램"):
+        for path, relative in web_files(root / folder):
+            # Runner routes need the game service and will be enabled in stage 5.
+            if relative.parts[0] == "edu-runner-3d":
+                continue
+            data = path.read_bytes()
+            if folder == "교사용_프로그램" and relative.as_posix() == "essay.html":
+                data = cloud_teacher_page(data)
+            if folder == "교사용_프로그램" and relative.as_posix() in {"game-hub.html", "vote.html"}:
+                cloud_page = "cloud-games.html" if relative.as_posix() == "game-hub.html" else "vote.html"
+                data = (root / "cloud/site" / cloud_page).read_bytes()
+            if path.suffix == ".html":
+                data = canonical_cloud_page(data)
+            add(folder + "/" + relative.as_posix(), data)
+    for path, relative in web_files(root / "게임_서버" / "games"):
+        add("games/" + relative.as_posix(), path.read_bytes())
+    for module_id in STATIC_MODULES:
+        directory = root / "서버" / "installed_modules" / module_id
+        manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8-sig"))
+        if manifest.get("runtime", {}).get("type") != "static" or manifest.get("storage", {}).get("persists_data", True):
+            raise ValueError("Public preview accepts only non-persistent static modules")
+        for path, relative in web_files(directory):
+            data = path.read_bytes()
+            if path.suffix == ".html":
+                data = re.sub(b"<head\\s*>", lambda match: match.group(0) + STORAGE_SHIM.encode("utf-8"), data, count=1, flags=re.I)
+            add("play/" + module_id + "/" + relative.as_posix(), data)
+    for path, relative in web_files(root / "cloud" / "site"):
+        add(relative.as_posix(), canonical_cloud_page(path.read_bytes()) if path.suffix == ".html" else path.read_bytes())
+    add("game-gateway.js", (root / "게임_서버" / "game_gateway.js").read_bytes())
+    for teacher, folder in ((True, "교사용_프로그램"), (False, "학생용_프로그램")):
+        add(folder + "/essay-app.js", essay_bundle(root, teacher))
+    # Check Vite module entry assets before producing a deployable directory.
+    for name, data in entries.items():
+        if name.startswith("play/") and name.endswith(".html"):
+            for reference in re.findall(rb'(?:src|href)="(\./[^"?#]+)', data):
+                target = str(Path(name).parent.joinpath(reference.decode("utf-8"))).replace("\\", "/")
+                if target not in entries:
+                    raise ValueError("Static game references a missing public asset: " + target)
+    output.mkdir(parents=True, exist_ok=True)
+    public.mkdir(exist_ok=True)
+    if previous:
+        old_files = {item["path"] for item in previous["files"]}
+        for name in old_files - entries.keys():
+            target = (public / name).resolve()
+            if not target.is_relative_to(public.resolve()):
+                raise ValueError("Invalid previous artifact path")
+            if target.is_file():
+                target.unlink()  # Only this builder's obsolete, generated files.
+    for name, data in sorted(entries.items()):
+        target = public / name
+        if target.is_symlink() or not target.resolve().is_relative_to(public.resolve()):
+            raise ValueError("Public output path escaped managed build directory")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+    manifest = {"generated_by": "think-grow-firebase-prepare-v1", "source_root": str(root),
+                "stage": "problem-bank-foundation", "production_ready": False,
+                "files": [{"path": name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()} for name, data in sorted(entries.items())]}
+    marker.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return {"output": str(public), "files": len(entries), "bytes": sum(map(len, entries.values())), "production_ready": False}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=ROOT / "dist" / "firebase")
+    args = parser.parse_args()
+    print(json.dumps(prepare(ROOT, args.output), ensure_ascii=False))

@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+
+/* 디자인 토큰 (기존 팔레트 유지) */
+@theme {
+  --color-bg: #0f172a;
+  --color-panel: #1e293b;
+  --color-panel2: #334155;
+  --color-field: #0b1220;
+  --color-pri: #6366f1;
+  --color-ok: #22c55e;
+  --color-bad: #ef4444;
+  --color-warn: #f59e0b;
+  --color-muted: #94a3b8;
+  --font-sans: 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif;
+  --animate-pop: pop 0.3s ease-out;
+  @keyframes pop {
+    from { transform: scale(0.3); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+}
+
+@layer base {
+  body { @apply m-0 bg-bg font-sans text-slate-100; }
+  h1, h2, h3 { @apply mb-2 mt-0; }
+  label { @apply mb-1 mt-2.5 block text-sm text-muted; }
+  input:not([type='checkbox']), select, textarea {
+    @apply w-full rounded-lg border border-panel2 bg-field px-3 py-2 text-slate-100;
+  }
+}
+
+/* 반복되는 UI 프리미티브만 컴포넌트 클래스로 묶고, 레이아웃은 JSX에서 유틸리티로 작성 */
+@layer components {
+  .btn { @apply cursor-pointer rounded-xl border-0 bg-pri px-4 py-2.5 font-bold text-white hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-sec { @apply bg-panel2; }
+  .btn-ok { @apply bg-ok; }
+  .btn-bad { @apply bg-bad; }
+  .btn-sm { @apply px-2.5 py-1.5 text-sm; }
+  .card { @apply rounded-2xl bg-panel p-[18px]; }
+  .chip { @apply m-0.5 inline-block rounded-full bg-panel2 px-2.5 py-0.5 text-xs; }
+  .bar { @apply h-3.5 overflow-hidden rounded-full bg-field; }
+  .bar > i { @apply block h-full bg-ok transition-[width] duration-300; }
+  .bar.bad > i { @apply bg-bad; }
+}

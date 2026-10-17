@@ -1,0 +1,15 @@
+{
+  "decisionDate": "2026-10-16",
+  "basis": "User selected a US free-tier eligible location, subject to permission for overseas data storage.",
+  "projectId": "schoolclassscorecheck",
+  "projectDisplayName": "thinkgrowing",
+  "projectAccessVerifiedDate": "2026-10-16",
+  "firestoreLocation": "us-central1",
+  "storageLocation": "us-central1",
+  "cloudRunRegion": "us-central1",
+  "hostingLocation": "global CDN; application assets only",
+  "authLocation": "Firebase-managed service; not selected by this file",
+  "provisioned": true,
+  "provisionedDate": "2026-10-17",
+  "approvalBoundary": "Account user's first-run school decision; infrastructure owner separately authorized provisioning and deployment"
+}

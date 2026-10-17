@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #0f172a;
+    font-family: 'Gowun Dodum', sans-serif;
+  }
+}
+
+.font-jua {
+  font-family: 'Jua', sans-serif;
+}
+
+.font-gaegu {
+  font-family: 'Gaegu', cursive;
+}
+
+.font-gowun {
+  font-family: 'Gowun Dodum', sans-serif;
+}
+
+/* Chicory & Lab sketch styles */
+.lab-card {
+  background: #ffffff;
+  border: 3px solid #1e293b;
+  box-shadow: 4px 4px 0px #1e293b;
+  border-radius: 14px;
+}
+
+.lab-card-sm {
+  background: #ffffff;
+  border: 2px solid #1e293b;
+  box-shadow: 2px 2px 0px #1e293b;
+  border-radius: 10px;
+}
+
+.lab-card-dark {
+  background: #1e293b;
+  border: 3px solid #0f172a;
+  box-shadow: 4px 4px 0px #0f172a;
+  border-radius: 14px;
+}
+
+.lab-btn {
+  border: 2.5px solid #1e293b;
+  box-shadow: 2px 3px 0px #1e293b;
+  transition: all 0.1s ease-in-out;
+}
+
+.lab-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px #1e293b;
+}
+
+/* Animations */
+@keyframes pulseSlow {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+.animate-pulse-slow {
+  animation: pulseSlow 2.5s infinite ease-in-out;
+}
+
+.animate-float {
+  animation: floatGentle 2s infinite ease-in-out;
+}
