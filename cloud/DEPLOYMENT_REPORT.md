@@ -96,4 +96,3 @@ python -B scripts/firebase_deploy.py verify-active
 장애 시 먼저 운영 상태와 직전 정상 이미지/리비전을 확인한다. 긴급 쓰기 중지는 `deploy`로 같은 이미지를 점검 모드로 되돌린다. 더 빠른 공개 차단이 필요하면 운영자가 Cloud Run의 공개 호출 권한을 회수한다(Hosting API도 멈춤). 자료/버킷/프로젝트를 삭제하거나 결제를 바로 끊지 않는다. 화면 문제는 Firebase Hosting의 이전 출시 버전으로 복구할 수 있다. 이미지 복구는 Cloud Run의 검증된 이전 리비전으로 트래픽을 전환하되 **자료 스키마 하위 호환성을 먼저 확인**한다. 이번 업데이트 전 활성 리비전은 `think-grow-api-00008-k4j`, 현재 활성 리비전은 `think-grow-api-00010-bqc`다. 해당 두 리비전의 상태·이미지를 먼저 대조한 뒤 복구한다.
 
 상태 주소에 `/healthz`를 쓰면 Google 공개 프런트엔드의 예약 경로와 충돌할 수 있어 `/health`를 사용한다. [공식 Cloud Run 제한](https://docs.cloud.google.com/run/docs/known-issues#reserved-url-paths). 비용 알림은 차단이 아니므로 [결제 예산 콘솔](https://console.cloud.google.com/billing?project=schoolclassscorecheck)과 사용량을 정기 확인한다.
-

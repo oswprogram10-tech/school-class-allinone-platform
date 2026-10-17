@@ -51,4 +51,3 @@ const report={origin,readOnly:true,physicalDevicesTested:0,schoolWifiTested:fals
  }catch(e){report.error=e.message;console.error(e.message);process.exitCode=1;}
  finally{if(browser)await browser.close();fs.mkdirSync(output,{recursive:true});fs.writeFileSync(path.join(output,'firebase-live-browser.json'),JSON.stringify(report,null,2));}
 })();
-

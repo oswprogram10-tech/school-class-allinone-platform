@@ -603,4 +603,3 @@ $('logout').onclick=async()=>{try{if(!confirm('현재 입력을 저장하고 로
 // Never allow the browser's default credential form navigation before handlers exist.
 for(const id of ['login-form','register-form','recovery-form'])if($(id)?.querySelector)$(id).querySelector('button').disabled=false;
 api('session').then(async r=>{user=r;await start();}).catch(e=>{if(e.status!==401)showError(e);});
-

@@ -848,4 +848,3 @@ function renderStage3TeacherTools(parent, assignmentId, studentId, studentName) 
 
   parent.append(wrap);
 }
-

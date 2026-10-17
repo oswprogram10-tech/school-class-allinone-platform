@@ -30,7 +30,7 @@ def source_files(root):
                 continue
             if name.startswith(".env") or any(x in name.lower() for x in (".sqlite-wal", ".sqlite-shm", ".sqlite3-wal", ".sqlite3-shm", ".db-wal", ".db-shm")):
                 continue
-            if not relative.parts and name not in {".gitignore", ".gitattributes", "launch.py", "START.bat", "README.md", "requirements.txt", "version.json", "RELEASE_NOTES_2.0.md", "RELEASE_NOTES_3.0.md"}:
+            if not relative.parts and name not in {".gitignore", ".gitattributes", "launch.py", "START.bat", "README.md", "requirements.txt", "version.json", "RELEASE_NOTES_2.0.md", "RELEASE_NOTES_3.0.md", "RELEASE_NOTES_3.1.md"}:
                 continue
             yield path
 
