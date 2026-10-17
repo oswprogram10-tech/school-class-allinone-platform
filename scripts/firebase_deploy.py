@@ -402,7 +402,8 @@ def deploy(client, activate=False):
                      or state.get("verified_image") != state["image"] or state.get("hosting_verified_image") != state["image"]):
         raise RuntimeError("Live Auth, direct-URL and Hosting image verification are required before activation")
     if existing:
-        state.setdefault("previous_ready_revision", existing.get("latestReadyRevision"))
+        if not activate:
+            state["previous_ready_revision"] = existing.get("latestReadyRevision") or state.get("previous_ready_revision")
         op = client.request("run.googleapis.com", base + "?updateMask=description,ingress,scaling,template", "PATCH", body)
     else:
         op = client.request("run.googleapis.com", f"/v2/projects/{PROJECT}/locations/{REGION}/services?serviceId={SERVICE}", "POST", body)
