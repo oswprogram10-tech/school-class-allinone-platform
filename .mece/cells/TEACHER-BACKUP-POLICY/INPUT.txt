@@ -1,0 +1,5 @@
+User request: Let each teacher configure automatic backup and personally decide/confirm the retention duration.
+
+Known context: `backupPolicies/{teacher_id}` already stores `retention.days` and `manual_hold`; the scheduled backup currently runs daily UTC. The production backup bucket has a global locked retention policy. Per-teacher hard deletion is unsafe/incompatible unless the storage architecture is redesigned; do not delete objects or misrepresent expiry.
+
+The historical `.mece/WAVE.md` describes a separate read-only smoke-test wave. This feature task is separately user-authorized; follow this cell's scoped write permissions and safety boundaries, not the old smoke-test task scope.

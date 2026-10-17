@@ -489,6 +489,55 @@ class PolicyTests(unittest.TestCase):
             self.service.create_backup(self.actor, {})
         self.assertEqual(ctx.exception.code, "BACKUP_POLICY_NOT_CONFIRMED")
 
+    def test_schedule_defaults_are_backward_compatible(self):
+        policy = self.service.save_policy(self.actor, dict(FULL_POLICY))
+        self.assertEqual(policy["schedule"]["cadence"], "daily")
+        self.assertEqual(policy["schedule"]["frequency"], "daily")
+        self.assertEqual(policy["schedule"]["timezone"], "UTC")
+        self.assertEqual(policy["schedule"]["time_of_day"], "00:00")
+        self.assertEqual(policy["schedule"]["weekday"], "mon")
+        # Explicit values are persisted, not left implicit.
+        self.assertEqual(self.db.data["backupPolicies/t1"]["schedule"],
+                         {"cadence": "daily", "timezone": "UTC", "time_of_day": "00:00", "weekday": "mon"})
+
+    def test_schedule_accepts_weekly_and_offset_timezone(self):
+        payload = dict(FULL_POLICY)
+        payload["schedule"] = {"cadence": "weekly", "timezone": "UTC+09:00",
+                               "time_of_day": "09:30", "weekday": "fri"}
+        policy = self.service.save_policy(self.actor, payload)
+        self.assertTrue(policy["schedulable"])
+        self.assertEqual(policy["schedule"]["cadence"], "weekly")
+        self.assertEqual(policy["schedule"]["weekday"], "fri")
+        self.assertEqual(policy["schedule"]["time_of_day"], "09:30")
+        self.assertEqual(policy["schedule"]["timezone"], "UTC+09:00")
+
+    def test_schedule_rejects_bad_inputs(self):
+        for bad in ({"cadence": "hourly"}, {"time_of_day": "25:00"}, {"time_of_day": "9:00"},
+                    {"timezone": "Mars/Olympus"}, {"timezone": "UTC+14:01"},
+                    {"timezone": "UTC-14:59"}, {"timezone": "UTC+15:00"},
+                    {"timezone": "   "}, {"weekday": "funday"},
+                    {"cadence": "weekly", "weekday": "noday"}, {"cadence": ["daily"]},
+                    {"weekday": ["mon"]}, ["daily"]):
+            payload = dict(FULL_POLICY)
+            payload["schedule"] = bad
+            with self.assertRaises(IdentityError) as ctx:
+                self.service.save_policy(self.actor, payload)
+            self.assertEqual(ctx.exception.code, "BACKUP_SCHEDULE_INVALID", bad)
+        # A rejected schedule must not write a policy document.
+        self.assertFalse(self.db.collection("backupPolicies").document("t1").get().exists)
+
+    def test_legacy_policy_without_schedule_stays_daily(self):
+        self.db.collection("backupPolicies").document("t1").set({
+            "owner_id": "t1", "revision": 1, "enabled": True,
+            "retention": {"status": "confirmed", "days": 30, "basis": "학교 기준", "manual_hold": False},
+            "privacy_basis": {"status": "confirmed", "note": "개인정보 근거"},
+            "school_confirmation": {"status": "confirmed", "source": "교장 승인"}})
+        policy = self.service.get_policy(self.actor)
+        self.assertTrue(policy["schedulable"])
+        self.assertEqual(policy["schedule"]["status"], "enabled")
+        self.assertEqual(policy["schedule"]["cadence"], "daily")
+        self.assertEqual(policy["schedule"]["time_of_day"], "00:00")
+
 
 class StorageWriteTests(unittest.TestCase):
     def setUp(self):

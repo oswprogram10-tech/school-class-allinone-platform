@@ -1,5 +1,19 @@
 ﻿# MECE smoke-test synthesis
 
+## Active wave status — 2026-10-18
+
+- The prior OpenCode connection smoke test and `FIX-AUDIO-DUE` cell below are historical completed work; they are not the active instructions.
+- Current active wave: `TEACHER-BACKUP-POLICY`, defined by `.mece/WAVE.md` and `.mece/cells/TEACHER-BACKUP-POLICY/TASK.md`.
+- The first attempt followed stale smoke-wave context and produced no report or product-code changes. Its log is retained under `.mece/runs/20261017-202026-591-TEACHER-BACKUP-POLICY/`.
+- The active wave and allowlist were reset to this single feature cell. OpenCode then wrote the required report and changed only the four approved source/test files.
+- Codex review added a final policy recheck immediately before dispatch and rejected UTC offsets beyond ±14:00; focused tests cover both.
+- Verification: `python -B tests/test_firebase_backup.py` — 32 passed; `python -B tests/test_firebase_backup_schedule.py` — 16 passed; `node --check cloud/site/cloud-backup-ui.js` — passed; `node tests/test_firebase_cloud_ui.js` — 13 scenarios passed (mock API only, no network/emulators/devices); `git diff --check` — passed.
+- Expanded verification on 2026-10-18: `python -B scripts/firebase_local.py test` completed successfully against `demo-think-grow` only. Preflight reported 22 checks passed and 1 unverified; curriculum 11, assessment 11, stage 4 12, stage 5 8, onboarding 7, learning extensions 38, learning security 6, backup 32, backup consistency 24, backup emulator 5, completion 3, backup schedule 16, backup modules 19, and backup media 10 all passed (0 failures/errors/skips in these groups). `production_ready=false` remains because the Auth Emulator does not verify refresh-token revocation. A production inspect attempt could not refresh Firebase CLI login; no production access or mutation occurred.
+- Compatibility review searched all source/tests/scripts for `backupPolicies` and exact-shape consumers; no conflicting exact-equality consumer was found outside the focused policy tests. `git diff --check` passed.
+- Cell status: implementation and focused verification complete. No deployment, commit, push, branch operation, production data access, or cloud resource change was performed.
+
+## Historical results
+
 - Date: 2026-10-17 14:33:40 +09:00
 - Project: C:\Users\oswtv\Documents\Codex\2026-10-14\referenced-chatgpt-conversation-this-is-an-2\work\졸업 작품 임시.01
 - OpenCode CLI: opencode v2.0.32
