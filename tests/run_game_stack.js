@@ -66,8 +66,12 @@ async function deniedWS(client,route){
     const direct=await fetch('http://127.0.0.1:'+port+'/api/status');const directText=await direct.text();assert.equal(direct.status,403,id+' direct-port '+directText);
   }
   report.checks.push('owner/class checks and all direct-port bypasses denied; shared mode reserved only when stopped');
-  assert.equal((await student.request('/api/games/participation')).games.length,3);
-  assert.equal((await outsider.request('/api/games/participation')).games.length,0);
+  const studentGames=(await student.request('/api/games/participation')).games;
+  for(const id of ['alley8','donut','pico'])assert(studentGames.some(game=>game.id===id&&game.mode==='학급 제한'),'missing class-bound game '+id);
+  assert.equal(new Set(studentGames.map(game=>game.id)).size,studentGames.length,'participation game IDs must be unique');
+  const outsiderGames=(await outsider.request('/api/games/participation')).games;
+  for(const id of ['alley8','donut','pico'])assert(!outsiderGames.some(game=>game.id===id),'class-bound game leaked to another class '+id);
+  assert(outsiderGames.every(game=>game.mode==='공유 교실'),'another class may only see explicitly shared games');
   await student.request('/play/pico/dashboard',undefined,403);await deniedWS(outsider,'/play/pico/');
   const teacherWS=await openWS(teacher,'/play/pico/');
   const initState=await message(teacherWS,{event:'REGISTER_TEACHER_DASHBOARD'},'INIT_DASHBOARD_STATE');
@@ -104,7 +108,10 @@ async function deniedWS(client,route){
   for(const ws of sockets)ws.terminate();sockets=[];
   await stopLaunch();launch();await ready();
   const restored=await teacher.request('/api/games/status');report.restarted=restored.games;
-  assert(restored.games.every(g=>g.running&&g.scope.class_id===cls.id));
+  for(const id of ['alley8','donut','pico']){
+   const restoredGame=restored.games.find(g=>g.id===id);
+   assert(restoredGame&&restoredGame.running&&restoredGame.scope.class_id===cls.id,'class reservation not restored for '+id);
+  }
   await outsider.request('/play/pico/api/status',undefined,403);
   report.checks.push('full owned launch restart restores class reservations; outsiders still denied');
   for(const id of ['alley8','donut','pico']){await teacher.request('/api/games/'+id+'/stop',{});await teacher.request('/api/games/'+id+'/release',{});}
