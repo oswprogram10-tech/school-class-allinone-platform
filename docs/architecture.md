@@ -14,8 +14,13 @@
 | `cloud/site/` | 온라인판의 정적 화면 원본 |
 | `cloud/` | 온라인 API, Firestore/Storage 서비스, Firebase 설정·규칙 |
 | `cloud/*_routes.py` | 온라인 API의 도메인별 HTTP 경로·요청 계약 처리 |
+| `cloud/game_package.py` | 게임 ZIP 패키지의 순수 형식·경로·위험 파일 검사 |
+| `cloud/backup_schedule.py` | 백업 일정 입력 검증·시간대 해석·실행 주기 계산 |
+| `cloud/learning_peer_review.py` | 동료 피드백 배정·제출·교사 검토·신고 흐름을 `LearningExtensionsService`와 동일한 권한·트랜잭션 객체로 구성 |
+| `cloud/learning_common.py` | 학습 도메인 공통 텍스트·ID·시간 직렬화 보조 함수 |
 | `cloud/service_container.py` | Cloud Run 서비스의 프로세스 단위 지연 생성·의존성 구성 |
 | `cloud/inquiry_file_validation.py` | PDF/PPTX 업로드의 파일 형식·압축·매크로·XML 안전성 검증 |
+| `cloud/inquiry_pptx.py` | 접근 검증 후 전달된 PPTX 바이트에서 슬라이드·서식·발표자 노트·이미지를 추출 |
 | `cloud/evaluation_exports.py` | 교사 권한 확인을 유지하는 평가 CSV·교육행정 CSV 미리보기/내보내기 |
 | `cloud/evaluation_ocr.py` | 한국어 Tesseract 탐지·OCR 실행·전사 초안 저장/조회 |
 | `cloud/evaluation_ai.py` | 교사별 AI 키 암호화·계정 설정·제공자 연결·응답 검증 |
@@ -45,8 +50,8 @@
 |---|---|---|
 | 교사 PC 서술형 평가 | `서버/essay_service.py`가 저장소·기초 기능·교육과정·단계별 평가 mixin과 문항 형식 모듈을 조합 | 이미 잘 분리된 편. 새 문제 유형은 기존 검증·채점 경계를 재사용 |
 | 교사 PC API·기능 | `essay_api.py`, `inquiry_api.py`, `game_api.py`, 투표 gateway/runtime/operations가 별도 파일 | 도메인별 분리는 되어 있음. 진입점 `start_server.py`와 인증 흐름은 유지 |
-| 게임 | 게임별 `게임_서버/source_games/<id>/` 소스, `manifest.json`, 공통 registry/installer/runtime/gateway 및 `서버/installed_modules/<id>/` 배포본 | 모듈식 추가를 지원함. 원본과 설치본을 수동 동기화하지 말고 검증된 패키징 흐름을 사용 |
-| 온라인 Firebase API | 도메인별 `cloud/*_routes.py`와 Cloud 서비스 컨테이너, 평가·수업·게임·백업 서비스가 분리됨. PDF/PPTX 검증도 `cloud/inquiry_file_validation.py`로 분리 | 라우트 분리는 완료됨. `cloud/api_server.py`에는 공통 HTTP 처리와 디스패치가 남고 일부 도메인 서비스가 큼 |
+| 게임 | 게임별 `게임_서버/source_games/<id>/` 소스, `manifest.json`, 공통 registry/installer/runtime/gateway 및 `서버/installed_modules/<id>/` 배포본. 온라인판 ZIP 검사는 `cloud/game_package.py`로 분리하고 설치·권한·Storage 생명주기는 `GameService`에 유지 | 모듈식 추가를 지원함. 원본과 설치본을 수동 동기화하지 말고 검증된 패키징 흐름을 사용 |
+| 온라인 Firebase API | 도메인별 `cloud/*_routes.py`와 Cloud 서비스 컨테이너, 평가·수업·게임·백업 서비스가 분리됨. PDF/PPTX 검증과 PPTX 해석, 게임 ZIP 검사, 백업 예약 계산, 동료 피드백 흐름도 각각의 모듈로 분리 | 라우트 분리는 완료됨. `cloud/api_server.py`에는 공통 HTTP 처리와 디스패치가 남고 일부 도메인 서비스가 큼 |
 | 데이터·인증 | 로컬 SQLite와 온라인 Firestore/Storage, 로컬·Firebase 인증 경로가 분리됨 | 의도된 분리이므로 통합하지 않음. 파일 이동만으로도 경로·배포 동작이 바뀌지 않는지 검사 |
 | 테스트·운영 문서 | 테스트는 도메인별 파일이지만 다수가 `tests/` 평면 구조와 명시 경로에 의존 | 논리적 분류는 있으나 폴더 이동은 우선순위가 낮음. 러너와 CI 경로를 함께 바꿀 때만 진행 |
 
