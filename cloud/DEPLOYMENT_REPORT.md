@@ -1,7 +1,7 @@
 # 생각쑥쑥 온라인 시범 운영 배포 결과
 
-확인일: 2026-10-17 (한국 시간)  
-안내 문서·공개 자산 재대조: 2026-10-18 (한국 시간)
+확인일: 2026-10-18 (한국 시간)
+최신 전체 소스 배포·실사이트 검증: 2026-10-18 (한국 시간)
 프로젝트: `thinkgrowing` / `schoolclassscorecheck` / `633953503766`  
 접속: **https://schoolclassscorecheck.web.app**  
 판정: **온라인 시범 운영 배포 완료. 기존 로컬 버전의 모든 기능을 옮긴 정식 완전 전환판은 아님.**
@@ -20,18 +20,18 @@
 
 | 자원 | 실제 결과 |
 |---|---|
-| Firebase Hosting | 기본 사이트 첫 배포 완료. 출시 버전 `8cd5015a19583bd6`, UTC `2026-10-17T02:30:24.565Z` |
-| Cloud Run | `think-grow-api`, `us-central1`, 활성 리비전 `think-grow-api-00004-5jc` |
-| 컨테이너 | Cloud Build `cf8adfbb-3cf0-4891-b061-a8c2e7f4b809`, 빌드 성공, 불변 이미지 SHA-256 `920495326446c69a6ed33f46ad8377ebffb55a1f3fddd90a740ee29d33504fa0` |
+| Firebase Hosting | 최신 전체 소스 배포 출시 `1792306333378000`, UTC `2026-10-18T06:52:13.378Z`; 허용 목록 92개 파일 |
+| Cloud Run | `think-grow-api`, `us-central1`, 활성 리비전 `think-grow-api-00014-jj8` |
+| 컨테이너 | Cloud Build 성공, 불변 이미지 SHA-256 `47b506c6b30081d267d285c683ed8d217fc8e6ffca746776b7c65404c993204d`; 소스 아카이브 SHA-256 `a5db19026382d6f0f8ecdfae01862769141e317b06b6bbfc77b25ca6a2d3766c` |
 | Firestore | Native `(default)`, `us-central1`, DB 삭제 보호 활성화. 클라이언트 직접 접근 거부 규칙과 복합 인덱스 5개 배포, 모두 `READY` |
 | Auth | 웹 앱 등록, 이메일/비밀번호 활성화, Hosting 도메인 등록. 학생은 기존 앱 코드 로그인과 서버 발급 토큰 사용 |
 | 비공개 Storage | `schoolclassscorecheck-media`, `schoolclassscorecheck-retention-backups`, `schoolclassscorecheck-builds`, 미국 `us-central1`. 균일 권한·공개 접근 방지 적용 |
 | 실행 계정 | 전용 런타임/빌드 서비스 계정 분리, 런타임의 백업 버킷 삭제 권한 제외, 학생 토큰 서명용 자기 계정 권한 구성 |
 | 비밀값 | 마스터 키·교사 가입 초대 코드·인증 웹 키를 Secret Manager에 생성하고 런타임에 주입. 평문 값은 보고서/공개 산출물에 포함하지 않음 |
 | 비용 | 결제 연결 확인. 월 **10,000원** 예산의 50/90/100% 알림. 알림은 지출 상한·자동 차단이 아님 |
-| 실행 규모 | 최소 0대·최대 1대, 1 CPU, 512MiB, 동시 요청 40, 요청 제한 55초. 콜드 스타트·부하로 3초 목표를 보장하지 않음 |
+| 실행 규모 | 최소 0대·최대 1대, 1 CPU, 1GiB, 동시 요청 80, 요청 제한 3,600초. 콜드 스타트·부하로 3초 목표를 보장하지 않음 |
 
-공개 웹 파일은 허용 목록 80개, 원본 크기 합계 3,290,914바이트(약 3.14MiB)다. 서버 코드·DB·환경파일·키·node_modules는 Hosting에 넣지 않았다. 소스 빌드 버킷만 7일 수명주기를 적용했으며 학생 미디어/백업에 임의 자동 삭제 기간을 적용하지 않았다.
+최신 공개 웹 산출물은 허용 목록 92개, 합계 3,793,061바이트(약 3.62MiB)다. 서버 코드·DB·환경파일·키·node_modules는 Hosting에 넣지 않았다. 소스 빌드 버킷만 7일 수명주기를 적용했으며 학생 미디어/백업에 임의 자동 삭제 기간을 적용하지 않았다.
 
 ## 3. 실제 확인한 것
 
@@ -47,7 +47,8 @@
 - 2026-10-18 안내 갱신 배포: 배포 전 공개 정적 파일 84개 중 83개가 산출물과 일치하고 `online-scope.html`만 변경되는 것을 확인한 뒤 Hosting만 갱신했다(Cloud Run/API는 배포하지 않음). 공개 URL이 HTTP 200을 반환하고 응답 SHA-256이 로컬 산출물과 일치하는 것을 재확인했다. Firebase CLI는 `release complete`를 출력한 뒤 인증/update-check 관련 오류와 비정상 종료 코드를 남겼지만, 공개 URL의 독립 확인으로 Hosting 반영을 검증했다.
 - 2026-10-18 로그인 경계·학생 QR·게임 카탈로그 배포: GitHub `main`의 최신 소스를 기준으로 Hosting 허용 목록 86개(3,517,139바이트)를 검사했다. 배포 전 16개 파일만 달랐고 Hosting만 갱신했다(학생·게임·투표의 로그인 전 직접 진입 차단, 학생 QR 입장, 승인된 정적 게임 카탈로그 화면 포함). Firebase Hosting API의 최신 출시 `1792270858165000`(2026-10-17T21:00:58.165Z)을 확인했고, 공개 파일 86/86의 SHA-256이 로컬 산출물과 일치했다. CLI는 배포 완료를 출력했지만 뒤이어 업데이트 확인 오류와 종료 코드 1을 반환했다. 공개 URL·파일 해시·실사이트 브라우저 검사로 출시 여부를 독립 확인했다.
 - 2026-10-18 서버 API 갱신: 기존 활성 리비전보다 최신 GitHub `main`의 게임 카탈로그·학생 입장·교사 백업 정책 서버 코드가 새로워 불변 이미지를 빌드했다. 새 Cloud Run 리비전을 점검 모드로 배포한 뒤 직접 주소와 Hosting 경유로 합성 교사만 가입·로그인·세션 복원·설정/쓰기 차단 검증하고, 임시 Auth·Firestore 자료를 정리했다. 같은 이미지를 활성화하고 세션 철회 후 401을 확인했다. 활성 리비전은 `think-grow-api-00010-bqc`, 이미지 SHA-256은 `71ee1bffae3a67f2a1b0f7a74b85384608c998916ac21ac817126f829d582abe`다. 기존 Firestore 스키마·자료는 변경하지 않았고(검증용 임시 합성 기록만 생성 후 확인 삭제), Storage 객체, Auth 설정, IAM, 백업 일정은 변경하지 않았다.
-- 최신 로컬 결과: `python -B scripts/firebase_local.py test` 성공(격리된 `demo-think-grow`만 사용), 기반 확인 22개 통과/인증 철회 1개 미검증, 교육과정 11·평가 11·4단계 12·5단계 8·최초 설정 9·학습/백업 153 등 **204개 테스트 통과**, 실패·오류·생략 0. 서비스 준비 상태는 의도대로 `production_ready: false`다.
+- 2026-10-18 최신 전체 소스 배포: GitHub `main`의 배포 대상과 비교해 직전 Cloud Run 빌드 아카이브에서 서버 파일 9개, Hosting에서 정적 파일 14개가 달라진 것을 확인한 뒤 반영했다. 새 이미지는 먼저 유지보수 모드로 배포하고 Hosting을 갱신한 다음, 실제 Firebase Auth 세션 철회·직접 API·Hosting 경유 가입/로그인/초기 설정/학교 미승인 쓰기 차단/Origin 검증을 통과시켰다. 활성 리비전은 `think-grow-api-00014-jj8`, 이미지 SHA-256은 `47b506c6b30081d267d285c683ed8d217fc8e6ffca746776b7c65404c993204d`다. 최신 Hosting 출시 `1792306333378000` 뒤 공개 정적 파일 92/92의 SHA-256이 로컬 산출물과 일치했고, 읽기 전용 Chromium 검사에서 로그인 전 교사 전용 메뉴·학생 QR 입장 경계·게임/투표 접근 차단과 정적 게임 4종을 확인했다. `/ready`는 `production_ready: true`, `release_scope: limited_online_pilot`, `legacy_feature_parity: false`를 반환한다. 합성 계정·자료는 정확한 ID로 삭제 확인했다. 기존 학생 자료, Firestore 스키마, Storage 객체, Auth 설정, IAM, 백업 일정은 변경하지 않았다. Firebase CLI는 Hosting `release complete` 이후 로컬 업데이트 확인 오류와 종료 코드 1을 남겼지만, Firebase API·공개 파일 해시·실사이트 점검으로 반영을 확인했다.
+- 2026-10-18 로컬 에뮬레이터 회귀: `python -B scripts/firebase_local.py test` 성공(격리된 `demo-think-grow`만 사용), 기반 확인 22개 통과/에뮬레이터 인증 철회 1개 미검증, 교육과정 11·평가 11·4단계 12·5단계 8·최초 설정 9·학습/백업 153 등 **204개 테스트 통과**, 실패·오류·생략 0. 이 에뮬레이터의 `production_ready: false`는 로컬 demo 상태이며, 실제 운영 서비스의 `/ready`는 이번 배포에서 별도로 `production_ready: true`로 확인했다.
 - `node tests/run_firebase_preview.js`: 실제 Chromium + 모의 API로 정적 게임 4개 격리, 교사만 관제실 접근, 승인 카탈로그 설치, 본인 설치 모듈 상태, 내장·설치형 게임 QR, 학생 세션·설치형 서버 경로, 익명 투표를 통과했다. 실물 기기·실운영 API 검증은 아니다.
 - 추가 로컬 회귀: `node tests/test_firebase_cloud_ui.js` 13개, `node --test tests/test_game_gateway.js` 9개, `node --test tests/test_cloud_games_runtime.js` 2개, `node --test tests/test_game_hub.js` 11개, `node tests/run_cloud_engines_browser.js` 4개 엔진/실제 WebSocket(합성 신원·저장소), `RUN_GAME_HUB_INTEGRATION=1 node tests/run_game_hub_browser.js` 9개 화면 단계가 모두 통과했다. 모든 장비 시험은 에뮬레이션/합성 기반이며 실물 기기는 0대다.
 - 2026-10-18 전체 Python 회귀 보충: 임시 폴더를 저장소 내 허용 경로로 지정해 전체 발견 검사를 실행했다(510개, 59개 skip). 유일한 실패는 기존 루트 구조 허용 목록에서 이미 추적 중인 `AGENTS.md`, `.mece`, `.opencode`, `firebase.production.json`이 빠진 검사 명세 불일치였다. 허용 목록을 보완한 뒤 `test_unified_hub.py` 4개 전체 통과를 확인했다. 전체 510개 재실행은 아직 하지 않았다.
@@ -65,7 +66,7 @@
 - **백업/영구 삭제:** 배포 상태 기록에는 교사별 일정에 따라 실행되는 전용 Cloud Scheduler 작업(`think-grow-account-backups`, 매일 UTC 점검·5분 단위 재개)이 구성된 것으로 남아 있으며, 교사는 백업 일정·보존 정책을 설정할 수 있다. 이번 문서 재대조에서는 최근 자동 실행 성공 여부를 확인하지 않았다. 공식 보존 기간이 미정이므로 되돌릴 수 없는 Bucket Lock은 적용하지 않았고, 보존 영구 삭제는 차단된다. 복원·재해 복구 실습은 완료되지 않아 실제 운영 전에 실행 기록 확인과 복원 연습이 필요하다.
 - **실물/성능/AI:** 실제 스마트폰·학교 Wi-Fi·35명 동시 수업·로그인 3초 p95·실제 유료 AI 품질은 미검증이다. 교사 개인 설정 기록은 자가 보고이며 이러한 시험을 자동 충족시키지 않는다. Tesseract 한국어 패키지를 이미지에 포함했지만 실제 수업 손글씨 OCR 품질은 별도 확인한다.
 - **보안 경계:** Hosting 연동을 위해 Run 호출 권한은 공개다. 직접 Run URL도 인터넷에서 호출할 수 있으나 자료는 앱 인증·권한·학교 확인으로 보호한다. WAF/IP 제한·운영 부하/침투 시험은 별도다.
-- **기존 자료/형상:** 기존 SQLite 및 로컬 원본은 자동 이관·변경·삭제하지 않았다. 기존 로컬 dirty 변경은 보존했다. 기능 소스는 GitHub `main`에 이미 반영되어 있었으며, 배포 결과와 실사이트 검사 수정은 별도 GitHub 커밋으로 반영했다. 로컬 dirty 브랜치를 직접 push하거나 덮어쓰지 않았다. 클라우드 배포와 GitHub 업로드는 별개다.
+- **기존 자료/형상:** 기존 SQLite 및 로컬 원본은 자동 이관·변경·삭제하지 않았다. 기능 소스는 GitHub `main` 커밋 `44475697e427b84da196bcde2eebabd13d35b984`에 반영했다. 클라우드 배포와 GitHub 업로드는 별개이며, 최신 배포 메타데이터와 이 보고서는 배포 후속 커밋으로 동기화한다.
 
 ## 5. 재현·점검·복구
 
@@ -93,6 +94,6 @@ python -B scripts/firebase_deploy.py verify-active
 
 빌드 뒤 연결이 끊기면 새 빌드를 중복 생성하지 말고 `resume-build`로 기존 빌드를 재조회한다. 인증 철회 시험을 다시 할 때는 `verify-auth`를 사용한다. 이 시험 명령은 고유한 합성 교사/인증 fixture를 잠시 생성·정리하므로 읽기 전용 점검과 구분한다.
 
-장애 시 먼저 운영 상태와 직전 정상 이미지/리비전을 확인한다. 긴급 쓰기 중지는 `deploy`로 같은 이미지를 점검 모드로 되돌린다. 더 빠른 공개 차단이 필요하면 운영자가 Cloud Run의 공개 호출 권한을 회수한다(Hosting API도 멈춤). 자료/버킷/프로젝트를 삭제하거나 결제를 바로 끊지 않는다. 화면 문제는 Firebase Hosting의 이전 출시 버전으로 복구할 수 있다. 이미지 복구는 Cloud Run의 검증된 이전 리비전으로 트래픽을 전환하되 **자료 스키마 하위 호환성을 먼저 확인**한다. 이번 업데이트 전 활성 리비전은 `think-grow-api-00008-k4j`, 현재 활성 리비전은 `think-grow-api-00010-bqc`다. 해당 두 리비전의 상태·이미지를 먼저 대조한 뒤 복구한다.
+장애 시 먼저 운영 상태와 직전 정상 이미지/리비전을 확인한다. 긴급 쓰기 중지는 `deploy`로 같은 이미지를 점검 모드로 되돌린다. 더 빠른 공개 차단이 필요하면 운영자가 Cloud Run의 공개 호출 권한을 회수한다(Hosting API도 멈춤). 자료/버킷/프로젝트를 삭제하거나 결제를 바로 끊지 않는다. 화면 문제는 Firebase Hosting의 이전 출시 버전으로 복구할 수 있다. 이미지 복구는 Cloud Run의 검증된 이전 리비전으로 트래픽을 전환하되 **자료 스키마 하위 호환성을 먼저 확인**한다. 이번 최신 배포 직전 활성 리비전은 `think-grow-api-00012-4nk`, 현재 활성 리비전은 `think-grow-api-00014-jj8`다. 각 리비전의 상태·이미지를 먼저 대조한 뒤 복구한다.
 
 상태 주소에 `/healthz`를 쓰면 Google 공개 프런트엔드의 예약 경로와 충돌할 수 있어 `/health`를 사용한다. [공식 Cloud Run 제한](https://docs.cloud.google.com/run/docs/known-issues#reserved-url-paths). 비용 알림은 차단이 아니므로 [결제 예산 콘솔](https://console.cloud.google.com/billing?project=schoolclassscorecheck)과 사용량을 정기 확인한다.
