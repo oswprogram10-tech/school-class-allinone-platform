@@ -872,6 +872,73 @@ class FirebaseStage5Tests(unittest.TestCase):
         )
         self.assertEqual(status, 200, left)
 
+    def test_vote_route_contract_origin_and_legacy_alias(self):
+        status, blocked, headers = self.call(
+            "/api/vote/create", "POST", {}, origin="https://untrusted.invalid")
+        self.assertEqual(status, 403, blocked)
+        self.assertEqual(blocked.get("code"), "ORIGIN_REJECTED")
+        self.assertIsNone(headers.get("Access-Control-Allow-Origin"))
+        self.assertEqual(headers.get("Cache-Control"), "no-store")
+
+        status, alias_blocked, _ = self.call(
+            "/vote/api/verify-code", "POST", {"class_id": "synthetic", "code": "123456"},
+            origin="https://untrusted.invalid")
+        self.assertEqual(status, 405, alias_blocked)
+        self.assertEqual(alias_blocked.get("error"), "Method not allowed")
+
+        teacher = self.register_teacher("vote-route-contract")
+        room = self.create_class(teacher)
+        status, poll, _ = self.call("/api/vote/polls", "POST",
+            {"class_id": room["id"], "options": ["가", "나"]}, cookie=teacher["cookie"])
+        self.assertEqual(status, 200, poll)
+        self.created_polls.append(poll["id"])
+        status, alias_info, _ = self.call(
+            "/vote/api/server-info?class_id=" + room["id"], cookie=teacher["cookie"])
+        self.assertEqual(status, 200, alias_info)
+        self.assertEqual(alias_info.get("join_code"), poll["join_code"])
+
+    def test_game_route_contract_origin_auth_alias_and_response_headers(self):
+        """Pin current game API routing, origin rejection, auth errors, and headers."""
+        status, catalog, headers = self.call("/api/games/catalog")
+        self.assertEqual(status, 200, catalog)
+        self.assertIsInstance(catalog.get("catalog"), list)
+        self.assertEqual(headers.get("Cache-Control"), "no-store")
+        self.assertEqual(headers.get("X-Content-Type-Options"), "nosniff")
+        self.assertTrue(headers.get("Content-Type", "").startswith("application/json"))
+
+        status, blocked, headers = self.call(
+            "/api/games/pico/start", "POST", {"class_id": "contract-synthetic-class"},
+            origin="https://untrusted.invalid",
+        )
+        self.assertEqual(status, 403, blocked)
+        self.assertEqual(blocked.get("code"), "ORIGIN_REJECTED")
+        self.assertIsNone(headers.get("Access-Control-Allow-Origin"))
+        self.assertEqual(headers.get("Cache-Control"), "no-store")
+
+        status, alias_blocked, _ = self.call(
+            "/api/game-modules/install", "POST", {}, origin="https://untrusted.invalid",
+        )
+        self.assertEqual(status, 403, alias_blocked)
+        self.assertEqual(alias_blocked.get("code"), "ORIGIN_REJECTED")
+
+        status, alias_auth_error, _ = self.call(
+            "/api/game-modules/install", "POST", {}, origin=self.settings.public_origin,
+        )
+        self.assertEqual(status, 403, alias_auth_error)
+        self.assertEqual(alias_auth_error.get("code"), "CLASS_ACCESS_DENIED")
+
+        status, unauthorized, headers = self.call(
+            "/api/games/pico/start", "POST", {"class_id": "contract-synthetic-class"},
+            origin=self.settings.public_origin,
+        )
+        self.assertEqual(status, 401, unauthorized)
+        self.assertEqual(unauthorized.get("code"), "AUTH_REQUIRED")
+        self.assertEqual(headers.get("Cache-Control"), "no-store")
+
+        status, missing, _ = self.call("/api/games/not-a-route")
+        self.assertEqual(status, 503, missing)
+        self.assertEqual(missing.get("code"), "CLOUD_MIGRATION_PENDING")
+
     def test_game_module_inspection_catalog_install_and_uninstall(self):
         """Inspects packages and verifies immutable install, rollback, and failure safety."""
         t1 = self.register_teacher("module-t")
@@ -936,6 +1003,10 @@ class FirebaseStage5Tests(unittest.TestCase):
         self.assertTrue(any(g["id"] == module_id for g in g_status["games"]))
         module_status = next(g for g in g_status["games"] if g["id"] == module_id)
         self.assertEqual(module_status["studentPath"], f"/api/games/{module_id}/content/index.html")
+        self.assertFalse(module_status["is_builtin"])
+        self.assertEqual(module_status["module_status"], "installed")
+        self.assertEqual(module_status["version"], "1.0.0")
+        self.assertFalse(module_status["has_rollback"])
 
         # 8. Upgrade module to v2.0.0 (triggers automatic backup of v1.0.0)
         buf_v2 = io.BytesIO()
@@ -961,11 +1032,36 @@ class FirebaseStage5Tests(unittest.TestCase):
         self.assertEqual(status, 200, inst_v2)
         self.assertEqual(inst_v2["version"], "2.0.0")
 
+        status, upgraded_status, _ = self.call("/api/games/status", cookie=t1["cookie"])
+        self.assertEqual(status, 200, upgraded_status)
+        upgraded_module = next(g for g in upgraded_status["games"] if g["id"] == module_id)
+        self.assertEqual(upgraded_module["version"], "2.0.0")
+        self.assertEqual(upgraded_module["previous_version"], "1.0.0")
+        self.assertTrue(upgraded_module["has_rollback"])
+
         # Served content now reflects v2.0
         status, v2_html, _ = self.call(f"/api/games/{module_id}/content/index.html", cookie=t1["cookie"])
         self.assertEqual(status, 200)
         v2_str = v2_html if isinstance(v2_html, str) else v2_html.decode("utf-8")
         self.assertIn("v2.0 업그레이드", v2_str)
+
+        # Installed static modules appear in the student's authenticated participation list.
+        class_id = self.create_class(t1, "설치 모듈 참여 확인")["id"]
+        self.created_scopes.append(module_id)
+        self.created_rooms.append(f"{module_id}__{class_id}")
+        status, opened, _ = self.call(f"/api/games/{module_id}/start", "POST", {"class_id": class_id}, cookie=t1["cookie"])
+        self.assertEqual(status, 200, opened)
+        student = self.create_student(t1, class_id, "모듈 입장 학생", "08")
+        status, joined, _ = self.call(f"/api/games/{module_id}/join", "POST",
+                                      {"class_id": class_id, "room_code": opened["room_code"]}, cookie=student["cookie"])
+        self.assertEqual(status, 200, joined)
+        status, participation, _ = self.call("/api/games/participation", cookie=student["cookie"])
+        self.assertEqual(status, 200, participation)
+        module_entry = next(g for g in participation["games"] if g["id"] == module_id)
+        self.assertEqual(module_entry["class_id"], class_id)
+        self.assertEqual(module_entry["title"], "플래시 퀴즈 카드 v2")
+        self.assertEqual(module_entry["path"], f"/api/games/{module_id}/content/index.html")
+        self.assertEqual(module_entry["runtime_type"], "static")
 
         # An interrupted upload must never switch the active Firestore pointer.
         manifest_v3 = dict(manifest_v2)

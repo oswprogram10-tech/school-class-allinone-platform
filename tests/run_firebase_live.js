@@ -22,6 +22,8 @@ const report={origin,readOnly:true,physicalDevicesTested:0,schoolWifiTested:fals
   const page=await context.newPage();const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(origin);await page.getByRole('link',{name:'교사 로그인 · 처음 설정하기'}).waitFor();
+  assert.equal(await page.getByRole('link',{name:'학생 입장'}).count(),0);
+  assert.equal(await page.getByRole('link',{name:/온라인 게임 관제실|익명 투표/}).count(),0);
   fs.mkdirSync(output,{recursive:true});
   await page.screenshot({path:path.join(output,'firebase-live-desktop.png'),fullPage:true});
   await page.setViewportSize({width:390,height:844});
@@ -39,9 +41,11 @@ const report={origin,readOnly:true,physicalDevicesTested:0,schoolWifiTested:fals
   }
   await page.goto(origin+'/cloud-games.html');
   await page.getByRole('heading',{name:'온라인 게임 관제실',exact:true}).waitFor();
-  await page.getByRole('link',{name:'게임 열기'}).first().waitFor();
+  await page.getByText('온라인 게임 관제실은 교사 전용입니다. 교사 계정으로 로그인한 뒤 다시 열어 주세요.',{exact:true}).waitFor();
+  assert.equal(await page.locator('#dashboard').isVisible(),false);
   await page.goto(origin+'/vote.html');
-  await page.getByRole('button',{name:'참여 코드 확인'}).waitFor();
+  await page.getByText('교사가 안내한 QR로 참여',{exact:true}).waitFor();
+  assert.equal(await page.locator('input').count(),0);
   assert.deepEqual(errors,[]);report.ready=ready;report.passed=true;
   console.log(JSON.stringify(report));
  }catch(e){report.error=e.message;console.error(e.message);process.exitCode=1;}

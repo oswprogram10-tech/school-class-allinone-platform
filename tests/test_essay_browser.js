@@ -7,16 +7,19 @@ const vm = require('node:vm');
 const path = require('node:path');
 
 class Element {
-  constructor(tag) { this.tagName=tag.toUpperCase();this.children=[];this.value='';this.textContent='';this.disabled=false;this.dataset={}; }
+  constructor(tag) { this.tagName=tag.toUpperCase();this.children=[];this.value='';this.textContent='';this.disabled=false;this.dataset={};this.style={}; }
   append(...nodes) { nodes.forEach(n=>{if(n&&typeof n==='object')n.parentElement=this;this.children.push(n);}); }
   replaceChildren(...nodes) {this.children=[];this.append(...nodes);}
   remove() {if(this.parentElement)this.parentElement.children=this.parentElement.children.filter(n=>n!==this);}
+  dispatchEvent(evt) { if(evt&&evt.type==='input'&&typeof this.oninput==='function') this.oninput(evt); }
+  setAttribute(k, v) { this[k] = v; }
+  getAttribute(k) { return this[k]; }
 }
 function all(root) {return [root,...root.children.filter(n=>n instanceof Element).flatMap(all)];}
-function harness(saveRequest,readRequest) {
+function harness(saveRequest,readRequest,role='student') {
   const elements={}; ['notice','workspace','auth','identity','logout','login-form'].forEach(id=>elements[id]=new Element('div'));
   const intervals=[],timeouts=[],durations=[];
-  const context=vm.createContext({console,document:{body:{dataset:{role:'student'}},getElementById:id=>elements[id],createElement:tag=>new Element(tag)},
+  const context=vm.createContext({console,document:{body:{dataset:{role}},getElementById:id=>elements[id],createElement:tag=>new Element(tag)},
     window:{addEventListener(){},removeEventListener(){}},location:{reload(){}},confirm:()=>true,crypto:{randomUUID:require('node:crypto').randomUUID},
     setTimeout:(fn,ms)=>{timeouts.push(fn);durations.push(ms);return timeouts.length;},clearTimeout(){},setInterval:(fn,ms)=>{intervals.push(fn);durations.push(ms);return intervals.length;},clearInterval(){},
     fetch:async(url,options)=>{
@@ -211,4 +214,422 @@ test('Student Expansion UI: multimodal tabs preserve DOM state and auto-stop mic
   const submitBtn=all(h.elements.workspace).find(n=>n.tagName==='BUTTON'&&n.textContent==='제출하기');
   await submitBtn.onclick();
   assert.ok(steps[2].className.includes('is-current'));
+});
+
+test('Question Types UI: teacher editor dynamically switches config forms for all question types', async () => {
+  const requests = [];
+  const h = harness(async p => { requests.push(p); return { ok: true, json: async () => ({ id: 'new-problem' }) }; }, null, 'teacher');
+  h.context.fetch = async (url) => {
+    return { ok: true, json: async () => [] };
+  };
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  const selects = all(h.elements.workspace).filter(n => n.name === 'question_type');
+  assert.equal(selects.length, 1);
+  const qSelect = selects[0];
+
+  // Test switching to true_false
+  qSelect.value = 'true_false';
+  qSelect.onchange();
+  let box = all(h.elements.workspace).find(n => (n.className || '').includes('qtype-config-box'));
+  assert.ok(box, 'true_false config box rendered');
+
+  // Test switching to multiple_choice
+  qSelect.value = 'multiple_choice';
+  qSelect.onchange();
+  box = all(h.elements.workspace).find(n => (n.className || '').includes('qtype-config-box'));
+  assert.ok(box, 'multiple_choice config box rendered');
+
+  // Test switching to matching
+  qSelect.value = 'matching';
+  qSelect.onchange();
+  box = all(h.elements.workspace).find(n => (n.className || '').includes('qtype-config-box'));
+  assert.ok(box, 'matching config box rendered');
+
+  // Test switching to ordering
+  qSelect.value = 'ordering';
+  qSelect.onchange();
+  box = all(h.elements.workspace).find(n => (n.className || '').includes('qtype-config-box'));
+  assert.ok(box, 'ordering config box rendered');
+
+  // Test switching to short_answer
+  qSelect.value = 'short_answer';
+  qSelect.onchange();
+  box = all(h.elements.workspace).find(n => (n.className || '').includes('qtype-config-box'));
+  assert.ok(box, 'short_answer config box rendered');
+
+  // Test switching to fill_in_blank
+  qSelect.value = 'fill_in_blank';
+  qSelect.onchange();
+  box = all(h.elements.workspace).find(n => (n.className || '').includes('qtype-config-box'));
+  assert.ok(box, 'fill_in_blank config box rendered');
+});
+
+test('Question Types UI: student solving widgets render, interact, sync structured answer and submit', async () => {
+  const requests = [];
+  const mcProblem = {
+    title: '과일 퀴즈',
+    subject: '과학',
+    body: '노란색 과일은?',
+    question_type: 'multiple_choice',
+    question_config: {
+      max_score: 5,
+      options: [
+        { id: 'opt_apple', text: '사과' },
+        { id: 'opt_banana', text: '바나나' }
+      ]
+    }
+  };
+  const h = harness(
+    async p => { requests.push(p); return { ok: true, json: async () => ({ version: 1, saved_at: '2026-10-18T10:00:00Z' }) }; },
+    null
+  );
+  // Override /detail to return mcProblem
+  const origFetch = h.context.fetch;
+  h.context.fetch = async (url, options) => {
+    if (url.includes('/detail')) {
+      return {
+        ok: true,
+        json: async () => ({
+          assignment: { id: 'a_mc', due_at: null, starts_at: null, allow_late: false },
+          problem: mcProblem,
+          answer: null,
+          version: null,
+          result: null,
+          history: []
+        })
+      };
+    }
+    return origFetch(url, options);
+  };
+
+  await vm.runInContext("studentAnswer($('workspace'), 'a_mc')", h.context);
+  const widget = all(h.elements.workspace).find(n => (n.className || '').includes('qtype-student-widget'));
+  assert.ok(widget, 'qtype-student-widget container is rendered');
+
+  const optionBtns = all(widget).filter(n => (n.className || '').includes('mc-option-btn'));
+  assert.equal(optionBtns.length, 2);
+
+  const bananaBtn = optionBtns.find(b => all(b).some(n => n.textContent.includes('바나나')));
+  assert.ok(bananaBtn);
+  await bananaBtn.onclick();
+
+  const answer = all(h.elements.workspace).find(n => n.tagName === 'TEXTAREA');
+  assert.equal(answer.value, '바나나');
+
+  const submitBtn = all(h.elements.workspace).find(n => n.tagName === 'BUTTON' && n.textContent === '제출하기');
+  await submitBtn.onclick();
+
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].submit, true);
+  assert.equal(requests[0].body, '바나나');
+  assert.deepEqual(requests[0].structured_answer, { selected_option_id: 'opt_banana' });
+});
+
+test('Question Types UI: gradeView renders structured comparisons for true_false, matching, and ordering', async () => {
+  const h = harness(async () => ({ ok: true, json: async () => ({}) }));
+  h.context.fetch = async (url) => {
+    if (url.includes('/history')) return { ok: true, json: async () => ([]) };
+    return { ok: true, json: async () => ({}) };
+  };
+
+  // 1. True / False test
+  const tfReport = {
+    assignment: { id: 'a_tf' },
+    problem: {
+      id: 'p_tf',
+      body: '물은 100도에서 끓는다.',
+      question_type: 'true_false',
+      question_config: { correct_answer: true, max_score: 5 }
+    },
+    students: []
+  };
+  const tfStudent = {
+    name: '김학생',
+    version: { id: 'v1', body: '참 (True)', structured_answer: { selected: true } },
+    grade: null
+  };
+  h.context.__report = tfReport; h.context.__student = tfStudent;
+  await vm.runInContext("gradeView($('workspace'), __report, __student)", h.context);
+  let cmp = all(h.elements.workspace).find(n => (n.className || '').includes('grade-comparison-box'));
+  assert.ok(cmp, 'comparison box rendered for true_false');
+  assert.ok(all(cmp).some(n => (n.textContent || '').includes('✅ 정답')));
+
+  // 2. Matching test
+  const mReport = {
+    assignment: { id: 'a_m' },
+    problem: {
+      id: 'p_m',
+      body: '짝을 맞추세요.',
+      question_type: 'matching',
+      question_config: {
+        left_items: [{ id: 'L1', text: '사자' }, { id: 'L2', text: '고래' }],
+        right_items: [{ id: 'R1', text: '육지' }, { id: 'R2', text: '바다' }],
+        pairs: [{ left_id: 'L1', right_id: 'R1' }, { left_id: 'L2', right_id: 'R2' }],
+        points_per_pair: 2,
+        max_score: 4
+      }
+    },
+    students: []
+  };
+  const mStudent = {
+    name: '박학생',
+    version: {
+      id: 'v2',
+      body: '사자 ➔ 육지\n고래 ➔ 바다',
+      structured_answer: { pairs: [{ left_id: 'L1', right_id: 'R1' }, { left_id: 'L2', right_id: 'R2' }] }
+    },
+    grade: null
+  };
+  h.context.__report = mReport; h.context.__student = mStudent;
+  await vm.runInContext("gradeView($('workspace'), __report, __student)", h.context);
+  cmp = all(h.elements.workspace).find(n => (n.className || '').includes('grade-comparison-box'));
+  assert.ok(cmp, 'comparison box rendered for matching');
+  assert.ok(all(cmp).some(n => (n.textContent || '').includes('연결 일치: 2 / 2 쌍')));
+
+  // 3. Ordering test
+  const oReport = {
+    assignment: { id: 'a_o' },
+    problem: {
+      id: 'p_o',
+      body: '순서대로 나열하세요.',
+      question_type: 'ordering',
+      question_config: {
+        items: [{ id: 'ord_seed', text: '씨앗' }, { id: 'ord_sprout', text: '새싹' }],
+        max_score: 5
+      }
+    },
+    students: []
+  };
+  const oStudent = {
+    name: '최학생',
+    version: {
+      id: 'v3',
+      body: '씨앗 ➔ 새싹',
+      structured_answer: { ordered_ids: ['ord_seed', 'ord_sprout'] }
+    },
+    grade: null
+  };
+  h.context.__report = oReport; h.context.__student = oStudent;
+  await vm.runInContext("gradeView($('workspace'), __report, __student)", h.context);
+  cmp = all(h.elements.workspace).find(n => (n.className || '').includes('grade-comparison-box'));
+  assert.ok(cmp, 'comparison box rendered for ordering');
+  assert.ok(all(cmp).some(n => (n.textContent || '').includes('✅ 순서 일치')));
+});
+
+test('Question Types UI: editor serializes matching pairs and converts fill_in_blank tokens on save', async () => {
+  let savedData = null;
+  const h = harness(async () => ({ ok: true, json: async () => ({}) }), null, 'teacher');
+  h.context.fetch = async (url, options) => {
+    if (options?.body) {
+      savedData = JSON.parse(options.body);
+      return { ok: true, json: async () => ({ id: 'saved_p' }) };
+    }
+    return { ok: true, json: async () => [] };
+  };
+
+  // 1. Matching editor serialization
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  const qSelect = all(h.elements.workspace).find(n => n.name === 'question_type');
+  assert.ok(qSelect);
+  qSelect.value = 'matching';
+  qSelect.onchange();
+
+  const titleInput = all(h.elements.workspace).find(n => n.name === 'title');
+  if (titleInput) titleInput.value = '연결형 테스트';
+
+  const saveBtn = all(h.elements.workspace).find(n => n.tagName === 'BUTTON' && n.textContent === '문제 저장');
+  assert.ok(saveBtn);
+  await saveBtn.onclick();
+
+  assert.ok(savedData, 'saved problem payload exists');
+  assert.equal(savedData.problem.question_type, 'matching');
+  assert.equal(savedData.problem.question_config.left_items.length, 2);
+  assert.equal(savedData.problem.question_config.pairs.length, 2);
+  assert.equal(savedData.problem.question_config.points_per_pair, 2);
+  assert.equal(savedData.problem.question_config.max_score, 4);
+
+  // 2. Fill in blank token insertion and conversion
+  savedData = null;
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  const qSelect2 = all(h.elements.workspace).find(n => n.name === 'question_type');
+  assert.ok(qSelect2);
+  qSelect2.value = 'fill_in_blank';
+  qSelect2.onchange();
+
+  const bodyArea = all(h.elements.workspace).find(n => n.name === 'body');
+  assert.ok(bodyArea);
+  bodyArea.value = '물은 100도에서 (      )가 된다.';
+
+  const insertBtn = all(h.elements.workspace).find(n => n.tagName === 'BUTTON' && n.textContent.includes('빈칸 (      ) 삽입'));
+  assert.ok(insertBtn, 'insert blank button rendered');
+
+  const saveBtn2 = all(h.elements.workspace).find(n => n.tagName === 'BUTTON' && n.textContent === '문제 저장');
+  assert.ok(saveBtn2);
+  await saveBtn2.onclick();
+
+  assert.ok(savedData);
+  assert.equal(savedData.problem.question_type, 'fill_in_blank');
+  assert.ok(savedData.problem.body.includes('[[blank:b1]]'), 'parentheses blank automatically converted to token [[blank:b1]]');
+});
+
+test('Question Types UI: matching draft then save preserves pair text and generates non-correlating IDs', async () => {
+  const savedPayloads = [];
+  const h = harness(async () => ({ ok: true, json: async () => ({}) }), null, 'teacher');
+  h.context.fetch = async (url, options) => {
+    if (options?.body) {
+      savedPayloads.push(JSON.parse(options.body));
+      return { ok: true, json: async () => ({ id: 'saved_p' }) };
+    }
+    return { ok: true, json: async () => [] };
+  };
+
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  const qSelect = all(h.elements.workspace).find(n => n.name === 'question_type');
+  qSelect.value = 'matching';
+  qSelect.onchange();
+
+  // 1. Click "임시 저장" (draft)
+  const draftBtn = all(h.elements.workspace).find(n => n.tagName === 'BUTTON' && n.textContent === '임시 저장');
+  assert.ok(draftBtn);
+  await draftBtn.onclick();
+  assert.equal(savedPayloads.length, 1);
+  const draftDoc = savedPayloads[0].document;
+  assert.equal(draftDoc.problem.question_config.left_items[0].text, '항목 1');
+  assert.equal(draftDoc.problem.question_config.right_items[0].text, '설명 1');
+
+  // Verify non-correlating IDs (anti-leak)
+  const draftL1 = draftDoc.problem.question_config.pairs[0].left_id;
+  const draftR1 = draftDoc.problem.question_config.pairs[0].right_id;
+  assert.notEqual(draftL1, draftR1);
+  assert.ok(draftL1.startsWith('ml_'));
+  assert.ok(draftR1.startsWith('mr_'));
+
+  // 2. Click "문제 저장" (save)
+  const saveBtn = all(h.elements.workspace).find(n => n.tagName === 'BUTTON' && n.textContent === '문제 저장');
+  assert.ok(saveBtn);
+  await saveBtn.onclick();
+  assert.equal(savedPayloads.length, 2);
+  const saveDoc = savedPayloads[1];
+  // Pair text must NOT be empty!
+  assert.equal(saveDoc.problem.question_config.left_items[0].text, '항목 1');
+  assert.equal(saveDoc.problem.question_config.right_items[0].text, '설명 1');
+});
+
+test('Question Types UI: score editing persists to max_score and binds correctly from existing max_score', async () => {
+  let savedData = null;
+  const existingProb = {
+    id: 'p_score_test',
+    title: '배점 테스트',
+    subject: '과학',
+    grade: '5',
+    unit: '1단원',
+    question_type: 'short_answer',
+    question_config: {
+      canonical_answer: '답안',
+      max_score: 5
+    }
+  };
+  const h = harness(async () => ({ ok: true, json: async () => ({}) }), null, 'teacher');
+  h.context.__prob = existingProb;
+  h.context.fetch = async (url, options) => {
+    if (options?.body) {
+      savedData = JSON.parse(options.body);
+      return { ok: true, json: async () => ({ id: 'saved_p' }) };
+    }
+    if (url.includes('/problems')) {
+      return { ok: true, json: async () => [existingProb] };
+    }
+    return { ok: true, json: async () => [] };
+  };
+
+  vm.runInContext("problems = [__prob];", h.context);
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  const probBtn = all(h.elements.workspace).find(n => n.tagName === 'BUTTON' && (n.textContent || '').includes('배점 테스트'));
+  assert.ok(probBtn, 'found existing problem button');
+  await probBtn.onclick();
+  const pointsInput = all(h.elements.workspace).find(n => n.name === 'q_points');
+  assert.ok(pointsInput);
+  // Must initialize to existing max_score (5), not 10!
+  assert.equal(pointsInput.value, 5);
+
+  // Edit points to 8
+  pointsInput.value = 8;
+  pointsInput.oninput();
+
+  const saveBtn = all(h.elements.workspace).find(n => n.tagName === 'BUTTON' && n.textContent === '문제 저장');
+  assert.ok(saveBtn);
+  await saveBtn.onclick();
+
+  assert.ok(savedData);
+  assert.equal(savedData.problem.question_config.max_score, 8);
+  assert.equal(savedData.rubrics[0].max_score, 8);
+});
+
+test('Student UI: save failure retry reuses request_id if answer unchanged, issues new request_id if answer changed', async () => {
+  const requests = [];
+  let shouldFail = true;
+
+  const h = harness(async p => {
+    requests.push(p);
+    if (shouldFail) {
+      throw Error('연결 끊김');
+    }
+    return { ok: true, json: async () => ({ version: requests.length, saved_at: '2026-10-18T01:00:00Z' }) };
+  });
+
+  const origFetch = h.context.fetch;
+  h.context.fetch = async (url, options) => {
+    if (url.includes('/detail')) {
+      return {
+        ok: true,
+        json: async () => ({
+          assignment: { id: 'a_tf' },
+          problem: {
+            id: 'p_tf',
+            title: '진위형 문제',
+            question_type: 'true_false',
+            question_config: { max_score: 5 }
+          },
+          answer: null,
+          version: null,
+          result: null,
+          history: []
+        })
+      };
+    }
+    return origFetch(url, options);
+  };
+
+  await vm.runInContext("studentAnswer($('workspace'), 'a_tf')", h.context);
+  const nodes = all(h.elements.workspace);
+  const tfTrueBtn = nodes.find(n => (n.className || '').includes('tf-btn') && n.textContent.includes('참'));
+  const tfFalseBtn = nodes.find(n => (n.className || '').includes('tf-btn') && n.textContent.includes('거짓'));
+  const retryBtn = nodes.find(n => n.textContent === '지금 저장·재시도');
+
+  // 1. Select True and trigger save (which fails)
+  tfTrueBtn.onclick();
+  await retryBtn.onclick();
+  assert.equal(requests.length, 1);
+  const req1Id = requests[0].request_id;
+  assert.equal(requests[0].structured_answer.selected, true);
+
+  // 2. Change selection to False while offline/error
+  tfFalseBtn.onclick();
+
+  // 3. Network recovers and retry clicked
+  shouldFail = false;
+  await retryBtn.onclick();
+
+  // When student changed answer after failure:
+  // First, previous failed request is replayed with original request_id
+  assert.ok(requests.length >= 2);
+  const replayedReq = requests[1];
+  assert.equal(replayedReq.request_id, req1Id);
+  assert.equal(replayedReq.structured_answer.selected, true);
+
+  // Then, changed answer is sent with fresh request_id
+  const freshReq = requests[2];
+  assert.ok(freshReq, 'fresh request sent for modified answer');
+  assert.notEqual(freshReq.request_id, req1Id);
+  assert.equal(freshReq.structured_answer.selected, false);
 });

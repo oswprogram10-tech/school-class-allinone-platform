@@ -8,7 +8,7 @@ const assert=require('node:assert/strict');
 const {performance}=require('node:perf_hooks');
 
 const root=path.resolve(__dirname,'..');
-const out=path.join(__dirname,'device-results');fs.mkdirSync(out,{recursive:true});
+const out=path.resolve(process.env.TEST_RESULT_DIRECTORY||path.join(__dirname,'device-results'));fs.mkdirSync(out,{recursive:true});
 const fixtureDirectory=process.env.TEST_FIXTURE_DIRECTORY||path.join(__dirname,'tmp','device-test');
 const fixturePath=path.join(fixtureDirectory,'fixture.json');
 const testPort=process.env.TEST_PORT||'8766';

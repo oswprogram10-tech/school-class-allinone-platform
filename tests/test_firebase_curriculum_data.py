@@ -264,6 +264,23 @@ class FirebaseCurriculumDataTests(unittest.TestCase):
         return data
 
     # -------------------------------------------------------------------- tests
+    def test_curriculum_route_contract_origin_auth_and_fallback(self):
+        status, data, headers = self.call("/api/essay/curriculum")
+        self.assertEqual(status, 401, data)
+        self.assertEqual(headers.get("X-Content-Type-Options"), "nosniff")
+        self.assertEqual(headers.get("Cache-Control"), "no-store")
+
+        status, data, headers = self.call(
+            "/api/essay/curriculum-preview", "POST", {}, origin="https://unexpected.invalid")
+        self.assertEqual(status, 403, data)
+        self.assertEqual(data.get("code"), "ORIGIN_REJECTED")
+        self.assertEqual(headers.get("X-Content-Type-Options"), "nosniff")
+
+        # Preserve the existing migration-pending fallback for unsupported methods.
+        status, data, _ = self.call("/api/essay/curriculum", "PUT", {})
+        self.assertEqual(status, 503, data)
+        self.assertEqual(data.get("code"), "CLOUD_DATA_MIGRATION_PENDING")
+
     def test_curriculum_requires_teacher_session_and_isolates_teachers(self):
         status, data, _ = self.call("/api/essay/curriculum")
         self.assertEqual(status, 401, f"curriculum search must require a teacher session: {data}")

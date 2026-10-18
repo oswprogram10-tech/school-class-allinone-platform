@@ -751,6 +751,12 @@ class BackupService:
         assignment_ids = sorted(self._ids("assignments", "class_id", owned_classes))
         version_ids = sorted(self._ids("answerVersions", "assignment_id", assignment_ids))
         media_ids = sorted(self._ids("answerMedia", "assignment_id", assignment_ids))
+        inquiry_activity_ids = sorted(self._ids("inquiryActivities", "class_id", owned_classes))
+        inquiry_group_ids = sorted(self._ids("inquiryGroups", "activity_id", inquiry_activity_ids))
+        inquiry_file_rows = self._where_in("inquiryFiles", "class_id", owned_classes)
+        inquiry_file_ids = sorted(row.id for row in inquiry_file_rows)
+        inquiry_active_file_ids = sorted(
+            row.id for row in inquiry_file_rows if (row.to_dict() or {}).get("status") == "active")
         attachment_ids = sorted(self._ids("attachments", "owner_id", [owner_id]))
         student_ids = sorted({
             (m.to_dict() or {}).get("student_id")
@@ -765,6 +771,8 @@ class BackupService:
 
         for label, items in (("classes", owned_classes), ("assignments", assignment_ids),
                              ("answerVersions", version_ids), ("answerMedia", media_ids),
+                             ("inquiryActivities", inquiry_activity_ids), ("inquiryGroups", inquiry_group_ids),
+                             ("inquiryFiles", inquiry_file_ids),
                              ("attachments", attachment_ids), ("students", student_ids)):
             if len(items) > MAX_IDS_PER_SET:
                 raise IdentityError(f"백업 대상({label})이 너무 많습니다.", 413, "BACKUP_TOO_LARGE")
@@ -783,6 +791,8 @@ class BackupService:
             S.WHERE_VERSION: version_ids,
             S.WHERE_MEDIA: media_ids,
             S.WHERE_STUDENT: student_ids,
+            S.WHERE_ACTIVITY: inquiry_activity_ids,
+            S.WHERE_GROUP: inquiry_group_ids,
         }
         tasks = []
         for rule in S.included_rules():
@@ -802,6 +812,8 @@ class BackupService:
             media_tasks.append({"collection": "attachments", "ids": list(attachment_ids)})
         if media_ids:
             media_tasks.append({"collection": "answerMedia", "ids": list(media_ids)})
+        if inquiry_active_file_ids:
+            media_tasks.append({"collection": "inquiryFiles", "ids": list(inquiry_active_file_ids)})
         if engine_sources:
             media_tasks.append({"collection": "engineStates", "ids": sorted(engine_sources), "sources": engine_sources})
         if sum(len(task["ids"]) for task in media_tasks) > M.MAX_MEDIA_OBJECTS:
@@ -1134,7 +1146,7 @@ class BackupService:
     def _read_referenced_media(bucket, collection, media_id, row):
         """Read required media once at a known generation; never skip a missing object."""
         try:
-            if collection not in {"attachments", "answerMedia"}:
+            if collection not in {"attachments", "answerMedia", "inquiryFiles"}:
                 raise ValueError("unknown media family")
             path = S.STORAGE_PREFIXES[collection] + media_id
             if row.get("storage_path") is not None and row["storage_path"] != path:
@@ -1158,7 +1170,7 @@ class BackupService:
                 raise ValueError("media generation differs from the pinned document")
             if size > M.MAX_MEDIA_OBJECT_BYTES:
                 raise IdentityError("미디어 파일이 백업 한도를 초과했습니다.", 413, "BACKUP_TOO_LARGE")
-            for field in ("byte_size", "bytes"):
+            for field in ("byte_size", "bytes", "file_size"):
                 expected_size = row.get(field)
                 if expected_size is not None and (type(expected_size) is not int or expected_size != size):
                     raise ValueError("media size differs from the pinned document")
@@ -1654,6 +1666,8 @@ class BackupService:
         owner = manifest.get("owner_id")
         classes = records.get("classes", {})
         students = records.get("students", {})
+        inquiry_activities = records.get("inquiryActivities", {})
+        inquiry_groups = records.get("inquiryGroups", {})
         assignments = records.get("assignments", {})
         versions = records.get("answerVersions", {})
         answers = records.get("answers", {})
@@ -1671,10 +1685,12 @@ class BackupService:
                S.DOC_EMAIL: {_email_key(teacher.get("email", ""))}, S.DOC_CLASS: set(classes),
                S.DOC_STUDENT: set(students), S.WHERE_TEACHER: {owner}, S.WHERE_CLASS: set(classes),
                S.WHERE_ASSIGNMENT: set(assignments), S.WHERE_VERSION: set(versions),
-               S.WHERE_MEDIA: set(records.get("answerMedia", {})), S.WHERE_STUDENT: set(students)}
+               S.WHERE_MEDIA: set(records.get("answerMedia", {})), S.WHERE_STUDENT: set(students),
+               S.WHERE_ACTIVITY: set(inquiry_activities), S.WHERE_GROUP: set(inquiry_groups)}
         relations = {"class_id": classes, "student_id": students, "assignment_id": assignments,
                      "answer_id": answers, "answer_version_id": versions, "version_id": versions,
-                     "media_id": records.get("answerMedia", {}), "reviewer_id": students, "reviewee_id": students}
+                     "media_id": records.get("answerMedia", {}), "reviewer_id": students, "reviewee_id": students,
+                     "activity_id": inquiry_activities, "group_id": inquiry_groups}
 
         def references_exist(value):
             if isinstance(value, list):
@@ -1711,6 +1727,19 @@ class BackupService:
                     return False
                 if class_id and row.get("student_id") and (class_id, row["student_id"]) not in memberships:
                     return False
+                activity_id = row.get("activity_id")
+                if activity_id and row.get("student_id"):
+                    activity = inquiry_activities.get(activity_id)
+                    if not activity or (activity.get("class_id"), row["student_id"]) not in memberships:
+                        return False
+                group_id = row.get("group_id")
+                if group_id and activity_id and (inquiry_groups.get(group_id) or {}).get("activity_id") != activity_id:
+                    return False
+                uploader_id = row.get("uploader_id")
+                if activity_id and uploader_id in students:
+                    activity = inquiry_activities.get(activity_id)
+                    if not activity or (activity.get("class_id"), uploader_id) not in memberships:
+                        return False
                 for field, targets in (("answer_id", answers), ("answer_version_id", versions), ("version_id", versions)):
                     related = targets.get(row.get(field))
                     if related and any(row.get(key) is not None and related.get(key) is not None

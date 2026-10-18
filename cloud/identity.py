@@ -512,6 +512,24 @@ class IdentityService:
         student_id = row.get("student_id")
         if not isinstance(student_id, str) or not student_id:
             raise IdentityError("수업 입장 카드가 올바르지 않습니다.", 401, "LESSON_TOKEN_INVALID")
+        if self.settings.student_qr_login_required:
+            login = _field(payload.get("login"), "학생 ID", 254)
+            code = _field(payload.get("password"), "학생 접속 코드", MAX_SECRET_LENGTH)
+            self._throttle(login, remote_addr)
+            login_key = hashlib.sha256(login.casefold().encode("utf-8")).hexdigest()
+            index = self.db.collection("studentLogins").document(login_key).get()
+            student_snap = self.db.collection("students").document(student_id).get()
+            student_data = student_snap.to_dict() if student_snap.exists else None
+            if (not index.exists or (index.to_dict() or {}).get("student_id") != student_id
+                    or not student_data or student_data.get("active") is not True
+                    or student_data.get("login") != login):
+                self._failed(login, remote_addr)
+                raise IdentityError("학생 ID와 접속 코드를 확인해 주세요.", 401, "INVALID_CREDENTIALS")
+            salt, expected = student_data.get("code_salt"), student_data.get("code_hash")
+            if (not isinstance(salt, str) or not isinstance(expected, str)
+                    or not hmac.compare_digest(_password_hash(code, salt), expected)):
+                self._failed(login, remote_addr)
+                raise IdentityError("학생 ID와 접속 코드를 확인해 주세요.", 401, "INVALID_CREDENTIALS")
         profile, uid = self._student_profile(student_id)
         lesson_id = row.get("lesson_id")
         if not isinstance(lesson_id, str) or not lesson_id:
@@ -543,6 +561,8 @@ class IdentityService:
 
         consume(transaction)
         profile, cookie = self._student_token_session(profile, uid)
+        if self.settings.student_qr_login_required:
+            self._success(login, remote_addr)
         return profile, cookie
 
     def session(self, cookie):

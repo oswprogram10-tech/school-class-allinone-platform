@@ -19,6 +19,7 @@ import base64
 import copy
 from datetime import datetime, timedelta, timezone
 import hashlib
+from http.client import HTTPConnection
 from http.cookies import SimpleCookie
 import io
 import json
@@ -203,6 +204,43 @@ class RetentionBackupSafetyUnitTests(unittest.TestCase):
             )
         self.assertEqual(completed_error.exception.code, "RETENTION_CLEANUP_JOURNAL_FAILED")
         self.assertIn("operation-123", str(completed_error.exception))
+
+
+class EvaluationMaterialsHttpRouteContractTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.settings = Settings.load({})
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), handler_for(cls.settings))
+        cls.worker = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls.worker.start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+        cls.worker.join(timeout=5)
+
+    def request(self, path, method="POST", body="{}", origin="https://unexpected.invalid"):
+        connection = HTTPConnection("127.0.0.1", self.server.server_port, timeout=5)
+        try:
+            connection.request(method, path, body, {
+                "Origin": origin, "Content-Type": "application/json",
+            })
+            response = connection.getresponse()
+            return response.status, dict(response.getheaders()), json.loads(response.read())
+        finally:
+            connection.close()
+
+    def test_post_origin_rejection_and_unsupported_method_fallback(self):
+        status, headers, payload = self.request("/api/essay/ai-account-save")
+        self.assertEqual(status, 403)
+        self.assertEqual(payload["code"], "ORIGIN_REJECTED")
+        self.assertEqual(headers["Cache-Control"], "no-store")
+
+        status, _, payload = self.request(
+            "/api/essay/ai-account-save", method="PUT", origin=self.settings.public_origin)
+        self.assertEqual(status, 503)
+        self.assertEqual(payload["code"], "CLOUD_DATA_MIGRATION_PENDING")
 
 
 @unittest.skipUnless(EMULATOR_SETTINGS is not None, EMULATOR_REASON)

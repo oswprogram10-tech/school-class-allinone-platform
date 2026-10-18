@@ -182,6 +182,17 @@ class EssayStore:
                 );
                 """
             )
+            def _ensure_col(table: str, col: str, col_type: str) -> None:
+                cols = [r[1] for r in db.execute(f"PRAGMA table_info({table})").fetchall()]
+                if col not in cols:
+                    db.execute(f"ALTER TABLE {table} ADD COLUMN {col} {col_type}")
+
+            _ensure_col("problems", "question_type", "TEXT DEFAULT 'essay'")
+            _ensure_col("problems", "question_config", "TEXT DEFAULT '{}'")
+            _ensure_col("problems", "response_schema_version", "INTEGER DEFAULT 1")
+            _ensure_col("answer_versions", "structured_answer", "TEXT DEFAULT '{}'")
+            _ensure_col("grading_results", "auto_graded", "INTEGER DEFAULT 0")
+            _ensure_col("grading_results", "grading_details", "TEXT DEFAULT '{}'")
 
     def _audit(self, db: sqlite3.Connection, actor_id: str | None, action: str,
                target_type: str, target_id: str, details: dict[str, Any] | None = None) -> None:
@@ -218,12 +229,17 @@ class EssayStore:
         if any(not str(problem.get(key, "")).strip() for key in required):
             raise ValueError("title, subject, body and id are required")
         now = utc_now()
+        q_type = problem.get("question_type", "essay") or "essay"
+        q_conf = problem.get("question_config", {})
+        if not isinstance(q_conf, str):
+            q_conf = json.dumps(q_conf, ensure_ascii=False)
+        schema_ver = int(problem.get("response_schema_version", 1) or 1)
         with self.connection() as db:
             db.execute(
-                "INSERT INTO problems(id, title, grade, subject, unit, body, model_answer, hint, author_id, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                "INSERT INTO problems(id, title, grade, subject, unit, body, model_answer, hint, author_id, created_at, updated_at, question_type, question_config, response_schema_version) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (problem["id"], problem["title"].strip(), problem.get("grade", ""), problem["subject"],
                  problem.get("unit", ""), problem["body"], problem.get("model_answer", ""), problem.get("hint", ""),
-                 author_id, now, now),
+                 author_id, now, now, q_type, q_conf, schema_ver),
             )
             for position, rubric in enumerate(rubrics):
                 if int(rubric.get("max_score", 0)) < 0:
@@ -247,7 +263,7 @@ class EssayStore:
             self._audit(db, actor_id, "publish", "assignment", assignment["id"])
 
     def save_answer(self, answer_id: str, assignment_id: str, student_id: str, body: str,
-                    submit: bool = False) -> dict[str, Any]:
+                    submit: bool = False, structured_answer: dict[str, Any] | None = None) -> dict[str, Any]:
         with self.connection() as db:
             existing = db.execute("SELECT * FROM answers WHERE id = ?", (answer_id,)).fetchone()
             if existing and existing["submission_status"] in {"submitted", "resubmission_complete"} and not submit:
@@ -260,8 +276,9 @@ class EssayStore:
                 version = int(existing["current_version"]) + 1
             now = utc_now()
             version_id = f"{answer_id}:v{version}"
-            db.execute("INSERT INTO answer_versions(id, answer_id, version, body, saved_at, submitted_at) VALUES (?, ?, ?, ?, ?, ?)",
-                       (version_id, answer_id, version, body, now, now if submit else None))
+            struct_json = json.dumps(structured_answer or {}, ensure_ascii=False)
+            db.execute("INSERT INTO answer_versions(id, answer_id, version, body, saved_at, submitted_at, structured_answer) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                       (version_id, answer_id, version, body, now, now if submit else None, struct_json))
             status = "submitted" if submit else "draft"
             db.execute("UPDATE answers SET submission_status = ?, current_version = ?, submitted_at = COALESCE(?, submitted_at) WHERE id = ?",
                        (status, version, now if submit else None, answer_id))

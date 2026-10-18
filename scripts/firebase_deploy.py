@@ -30,12 +30,16 @@ RUNTIME = f"think-grow-api-sa@{PROJECT}.iam.gserviceaccount.com"
 BUILDER = f"think-grow-build-sa@{PROJECT}.iam.gserviceaccount.com"
 STATE = ROOT / "cloud/deployment-state.json"
 SOURCE_FILES = (".dockerignore", "version.json", "cloud/Dockerfile", "cloud/requirements.txt",
-                "cloud/__init__.py", "cloud/config.py", "cloud/api_server.py", "cloud/identity.py",
+                "cloud/__init__.py", "cloud/config.py", "cloud/api_server.py", "cloud/identity.py", "cloud/identity_routes.py", "cloud/evaluation_materials_routes.py", "cloud/account_setup_routes.py", "cloud/assessment_routes.py", "cloud/backup_routes.py", "cloud/classroom_routes.py", "cloud/curriculum_routes.py", "cloud/teacher_tools_routes.py",
                 "cloud/account_setup.py", "cloud/teacher_tools.py", "cloud/classroom_data.py", "cloud/assessment_data.py",
                 "cloud/curriculum_data.py", "cloud/evaluation_materials.py", "cloud/vote_service.py",
-                "cloud/game_service.py", "cloud/rate_limiter.py", "cloud/learning_extensions.py",
+                "cloud/game_service.py", "cloud/game_routes.py", "cloud/rate_limiter.py", "cloud/learning_extensions.py", "cloud/learning_routes.py", "cloud/vote_routes.py",
                 "cloud/backup_service.py", "cloud/backup_scope.py", "cloud/backup_manifest.py", "cloud/backup_snapshot.py",
                 "cloud/backup_oidc.py", "cloud/engine_bridge.py", "cloud/games_runtime.js", "cloud/engine_state.js",
+                "cloud/inquiry_service.py", "cloud/inquiry_routes.py", "cloud/inquiry_file_validation.py", "cloud/evaluation_exports.py",
+                "cloud/evaluation_common.py", "cloud/evaluation_ocr.py", "cloud/evaluation_ai.py", "cloud/evaluation_ai_workflow.py",
+                "cloud/evaluation_media.py", "cloud/evaluation_growth.py", "cloud/evaluation_retention_logic.py", "cloud/question_types.py",
+                "cloud/secret_keys.py", "cloud/service_container.py",
                 "서버/classroom_security.js", "게임_서버/game_gateway.js", "교사용_프로그램/qrcode.min.js")
 
 
@@ -81,25 +85,29 @@ class CloudError(RuntimeError):
 
 class Client:
     def __init__(self):
-        self.token, self.token_time = None, 0
+        self.token, self.token_expires_at = None, 0
 
     def access_token(self):
-        if self.token and time.monotonic() - self.token_time < 2400:
+        if self.token and time.time() < self.token_expires_at - 120:
             return self.token
         script = '''const a=require('./cloud/node_modules/firebase-tools/lib/auth');
         (async()=>{const u=a.getGlobalDefaultAccount();if(!u)throw Error('Firebase login required');
-        const t=await a.getAccessToken(u.tokens.refresh_token,['https://www.googleapis.com/auth/cloud-platform']);
-        process.stdout.write(JSON.stringify({access_token:t.access_token}));})()
+        const cached=u.tokens;
+        if(cached.access_token&&Number(cached.expires_at)>Date.now()+120000){
+        process.stdout.write(JSON.stringify({access_token:cached.access_token,expires_at:cached.expires_at}));return;}
+        const t=await a.getAccessToken(cached.refresh_token,['https://www.googleapis.com/auth/cloud-platform']);
+        process.stdout.write(JSON.stringify({access_token:t.access_token,expires_at:t.expires_at}));})()
         .catch(()=>{process.stderr.write('Firebase credential refresh failed');process.exitCode=1;});'''
         result = subprocess.run([shutil.which("node") or "node", "-e", script], cwd=ROOT,
                                 capture_output=True, text=True, timeout=45)
         if result.returncode:
             raise RuntimeError("Firebase login refresh failed; reauthenticate the CLI without sharing credentials")
         try:
-            self.token = json.loads(result.stdout)["access_token"]
+            credential = json.loads(result.stdout)
+            self.token = credential["access_token"]
         except (ValueError, KeyError):
             raise RuntimeError("Firebase CLI did not return an access token") from None
-        self.token_time = time.monotonic()
+        self.token_expires_at = float(credential.get("expires_at") or ((time.time() + 3600) * 1000)) / 1000
         return self.token
 
     def request(self, host, path, method="GET", payload=None, raw=None, content_type="application/json", _retry=0):
@@ -398,7 +406,8 @@ def deploy(client, activate=False):
                      or state.get("verified_image") != state["image"] or state.get("hosting_verified_image") != state["image"]):
         raise RuntimeError("Live Auth, direct-URL and Hosting image verification are required before activation")
     if existing:
-        state.setdefault("previous_ready_revision", existing.get("latestReadyRevision"))
+        if not activate:
+            state["previous_ready_revision"] = existing.get("latestReadyRevision") or state.get("previous_ready_revision")
         op = client.request("run.googleapis.com", base + "?updateMask=description,ingress,scaling,template", "PATCH", body)
     else:
         op = client.request("run.googleapis.com", f"/v2/projects/{PROJECT}/locations/{REGION}/services?serviceId={SERVICE}", "POST", body)

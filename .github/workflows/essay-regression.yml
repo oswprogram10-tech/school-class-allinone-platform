@@ -39,6 +39,8 @@ jobs:
           python -m pip install -r requirements.txt Pillow==12.1.1
           sudo apt-get update
           sudo apt-get install -y tesseract-ocr tesseract-ocr-kor fonts-nanum
+      - name: Install Firebase API test dependencies
+        run: python -m pip install --disable-pip-version-check -r cloud/requirements.txt
       - name: Python workflow and regression tests
         run: python -B -m unittest discover -s tests -p "test_*.py" -v
       - name: Game security and essay UI logic
@@ -80,16 +82,16 @@ jobs:
           name: think-grow-${{ steps.identity.outputs.version }}-package
           path: dist/
           if-no-files-found: error
-  publish_v2:
-    name: Publish Think Grow 2.0 package
+  publish_release:
+    name: Publish Think Grow stable package
     needs: regression
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.regression.outputs.release_version == '2.0'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && (needs.regression.outputs.release_version == '2.0' || needs.regression.outputs.release_version == '3.0' || needs.regression.outputs.release_version == '3.1')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: write
     concurrency:
-      group: think-grow-release-v2.0
+      group: think-grow-release-${{ needs.regression.outputs.release_version }}
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
@@ -101,9 +103,9 @@ jobs:
       - name: Keep deployment package as workflow evidence
         uses: actions/upload-artifact@v4
         with:
-          name: think-grow-2.0-deployment
+          name: think-grow-${{ needs.regression.outputs.release_version }}-deployment
           path: dist/
-      - name: Publish version 2.0 without replacing existing releases
+      - name: Publish the tested stable version without replacing an existing release
         env:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/publish_release.py

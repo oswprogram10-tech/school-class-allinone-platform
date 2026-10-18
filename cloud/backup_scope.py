@@ -38,6 +38,8 @@ WHERE_ASSIGNMENT = "where_assignment"  # where(field in owned assignment ids)
 WHERE_VERSION = "where_version"  # where(field in owned answer-version ids)
 WHERE_MEDIA = "where_media"      # where(field in owned media ids)
 WHERE_STUDENT = "where_student"  # where(field in owned student ids)
+WHERE_ACTIVITY = "where_activity"  # where(field in owned inquiry-activity ids)
+WHERE_GROUP = "where_group"      # where(field in owned inquiry-group ids)
 
 
 class ScopeError(ValueError):
@@ -142,6 +144,23 @@ COLLECTION_RULES = (
     CollectionRule("peerReviews", ((WHERE_ASSIGNMENT, "assignment_id"),)),
     CollectionRule("backupPolicies", ((DOC_OWNER, None),)),
     CollectionRule("schoolDecisions", ((DOC_OWNER, None),)),
+    # Together Inquiry: activities are class-owned; all child work is linked
+    # through activity/group ids derived only from activities in owned classes.
+    CollectionRule("inquiryActivities", ((WHERE_CLASS, "class_id"),)),
+    CollectionRule("inquiryGroups", ((WHERE_ACTIVITY, "activity_id"),)),
+    CollectionRule("inquiryGroupMembers", ((WHERE_ACTIVITY, "activity_id"),), privacy="student_assignment",
+                   note="student-to-group membership and assigned classroom roles"),
+    CollectionRule("inquiryGroupHistory", ((WHERE_ACTIVITY, "activity_id"),), privacy="student_work",
+                   note="group assignment snapshots can contain student names and learning work"),
+    CollectionRule("inquirySharedNotes", ((WHERE_ACTIVITY, "activity_id"),),
+                   privacy="student_work", note="shared student ideas and group conclusions"),
+    CollectionRule("inquiryGroupReflections", ((WHERE_ACTIVITY, "activity_id"),),
+                   privacy="student_work", note="group reflection content"),
+    CollectionRule("inquiryExitTickets", ((WHERE_ACTIVITY, "activity_id"),), privacy="student_private",
+                   note="individual student reflection; included only in that teacher's class backup"),
+    CollectionRule("inquiryTeacherNotes", ((WHERE_ACTIVITY, "activity_id"),), privacy="teacher_notes"),
+    CollectionRule("inquiryFiles", ((WHERE_CLASS, "class_id"),), privacy="student_work", storage=True,
+                   note="copies exact inquiry_materials/{id} bytes for active files; retains deleted-file metadata only"),
 )
 
 # --- Deliberately excluded collections ------------------------------------
@@ -201,7 +220,9 @@ KNOWN_COLLECTIONS = (
     "studentLogins", "studentPortfolios", "studentProcessingPermissions", "students",
     "teacherAIAccounts", "teacherDrafts", "teacherEmails", "teacherLibraries",
     "teacherPolicies", "teacherRecovery", "teachers", "teacherSetups",
-    "teacherVoiceFeedbacks", "uidMappings",
+    "teacherVoiceFeedbacks", "uidMappings", "inquiryActivities", "inquiryExitTickets",
+    "inquiryFiles", "inquiryGroupHistory", "inquiryGroupMembers", "inquiryGroupReflections",
+    "inquiryGroups", "inquirySharedNotes", "inquiryTeacherNotes",
 )
 
 # Storage object families. Keys are collection rules whose documents point at an
@@ -212,6 +233,7 @@ STORAGE_PREFIXES = {
     "engineStates": "engines/",
     "gameModules": "game-modules/",
     "gameModuleBackups": "game-modules/",
+    "inquiryFiles": "inquiry_materials/",
 }
 
 

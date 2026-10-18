@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>생각쑥쑥 · 함께 탐구실 (학생 배움터)</title>
+  <link rel="stylesheet" href="/학생용_프로그램/essay.css">
+  <link rel="stylesheet" href="inquiry.css">
+  <script defer src="inquiry.js"></script>
+</head>
+<body data-role="student">
+  <header>
+    <div>
+      <p class="eyebrow">친구들과 생각을 모아요</p>
+      <h1>🤝 함께 탐구실</h1>
+    </div>
+    <nav>
+      <a href="game-entry.html">학급 게임 참여</a>
+      <a href="./">기존 학급·게임 화면</a>
+      <a href="essay.html">생각쑥쑥 평가</a>
+      <span id="identity"></span>
+      <button id="logout" type="button" hidden>로그아웃</button>
+    </nav>
+  </header>
+
+  <main>
+    <p id="notice" role="status" aria-live="polite"></p>
+
+    <!-- 1. Code / QR Entry Section -->
+    <section id="entrySection" class="card narrow">
+      <h2>함께 탐구실 참여</h2>
+      <p>선생님이 알려준 6자리 참여 코드를 입력하여 모둠 탐구실에 입장하세요.</p>
+      <form id="joinCodeForm">
+        <label>참여 코드 (6자리)
+          <input id="inputEntryCode" required maxlength="6" style="font-family:monospace;font-size:24px;letter-spacing:4px;text-align:center;text-transform:uppercase;" placeholder="예: K9X2M7">
+        </label>
+        <button type="submit" style="width:100%;margin-top:12px;font-size:18px;font-weight:700;">🚀 탐구실 입장하기</button>
+      </form>
+      <div id="studentLoginPrompt" style="margin-top:20px;border-top:1px solid var(--line);padding-top:16px;" hidden>
+        <p style="font-size:14px;color:var(--muted);margin:0 0 8px;">아직 학생 로그인이 되어 있지 않다면 로그인해 주세요:</p>
+        <form id="studentLoginForm">
+          <label>학생 ID
+            <input name="login" required maxlength="80">
+          </label>
+          <label>접속 코드
+            <input name="password" type="password" required maxlength="200">
+          </label>
+          <button type="submit" class="secondary" style="width:100%;">학생 로그인</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. Group Workspace Section -->
+    <section id="workspaceSection" hidden>
+      <!-- Paused / Finished Alerts -->
+      <div id="pausedBanner" class="pause-banner" hidden>
+        ⏸️ 선생님이 활동을 일시 정지했습니다. 선생님의 설명을 듣고 기다려 주세요.
+      </div>
+      <div id="finishedBanner" class="card" style="background:#fee2e2;border-color:#fca5a5;color:#991b1b;font-weight:700;text-align:center;" hidden>
+        ⏹️ 탐구 활동이 종료되었습니다. 기록한 내용을 확인하고 출구 티켓을 마무리하세요.
+      </div>
+
+      <!-- Top Header & Stepper -->
+      <div class="card" style="margin-top:0;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h2 id="activityTitle" style="margin:0 0 4px;"></h2>
+            <p id="learningGoal" class="muted" style="margin:0;font-size:15px;"></p>
+          </div>
+          <div style="text-align:right;">
+            <span id="activityStatusBadge" class="chip">진행 중</span>
+          </div>
+        </div>
+
+        <!-- Student Progress Stepper -->
+        <div id="studentStepper" class="student-stepper">
+          <!-- Steps rendered by JS -->
+        </div>
+
+        <p id="activityGuide" style="background:#f8fafc;padding:10px 14px;border-radius:8px;font-size:14px;margin:8px 0 0;white-space:pre-wrap;"></p>
+      </div>
+
+      <!-- Group Banner & My Role -->
+      <div id="groupBanner" class="group-banner">
+        <div>
+          <h3 id="groupName" style="margin:0 0 6px;font-size:22px;"></h3>
+          <div id="groupMembersList" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+        </div>
+        <div>
+          <div id="myRoleBadge" class="my-role-badge">
+            <span>내 역할:</span>
+            <strong id="myRoleText">진행자</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Workspace Tabs -->
+      <div class="workspace-tabs" role="tablist">
+        <button id="tabBtnCards" type="button" class="tab-btn active">💡 생각 카드 & 모둠 기록</button>
+        <button id="tabBtnMission" type="button" class="tab-btn">🎯 협력 미션</button>
+        <button id="tabBtnReflection" type="button" class="tab-btn">🌱 모둠 성찰</button>
+        <button id="tabBtnExitTicket" type="button" class="tab-btn">🎫 나의 출구 티켓 (비밀 보장)</button>
+        <button id="tabBtnFiles" type="button" class="tab-btn">📁 모둠 제출 자료 (PDF·PPT)</button>
+      </div>
+
+      <!-- Tab 1: Cards & Shared Conclusion -->
+      <div id="paneCards" class="tab-pane">
+        <!-- Add Card Box -->
+        <div class="card" style="margin-top:0;">
+          <h4 style="margin:0 0 8px;">💡 내 생각 카드 붙이기</h4>
+          <form id="addCardForm" style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <span style="font-size:13px;font-weight:600;color:var(--muted);">카드 종류:</span>
+              <button type="button" class="category-filter-chip selected" data-cat="생각">생각</button>
+              <button type="button" class="category-filter-chip" data-cat="질문">질문</button>
+              <button type="button" class="category-filter-chip" data-cat="발견">발견</button>
+              <button type="button" class="category-filter-chip" data-cat="의견">의견</button>
+              <button type="button" class="category-filter-chip" data-cat="근거">근거</button>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <input id="inputCardText" required maxlength="300" placeholder="친구들과 나누고 싶은 생각, 질문, 발견한 점을 적어보세요..." style="flex:1;">
+              <button type="submit" style="white-space:nowrap;">붙이기</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Sticky Idea Cards Grid -->
+        <div id="ideaCardsGrid" class="cards-grid">
+          <!-- Cards rendered by JS -->
+        </div>
+
+        <!-- Shared Consensus Conclusion Editor -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <div>
+              <h3 style="margin:0;">📝 모둠 합의 결론</h3>
+              <p class="muted" style="margin:2px 0 0;font-size:13px;">친구들과 의논한 최종 결론을 기록자가 정리합니다. (모든 모둠원이 함께 실시간으로 확인 가능)</p>
+            </div>
+            <span id="syncStatusNotice" style="font-size:13px;color:var(--green);font-weight:600;">동기화됨</span>
+          </div>
+          <textarea id="sharedConclusionText" class="answer" style="min-height:160px;font-size:17px;" placeholder="우리 모둠의 탐구 결론을 작성하세요..."></textarea>
+          <div class="actions" style="justify-content:flex-end;margin-top:10px;">
+            <button id="btnSaveConclusion" type="button">모둠 결론 저장하기</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Cooperative Mission -->
+      <div id="paneMission" class="tab-pane" hidden>
+        <div class="card" style="margin-top:0;">
+          <h3 id="missionTitle" style="margin:0 0 8px;">🎯 협력 미션 안내</h3>
+          <div id="missionContentBox" style="padding:14px;background:#f8fafc;border-radius:10px;line-height:1.7;">
+            <!-- Mission details rendered here -->
+          </div>
+
+          <div style="margin-top:20px;">
+            <h4 style="margin:0 0 8px;">✅ 모둠 협력 체크리스트</h4>
+            <div id="missionChecklistContainer"></div>
+          </div>
+
+          <!-- Group Game Mission Submission & Score Tracker -->
+          <div id="missionProgressCard" style="margin-top:24px;border-top:1px solid var(--line);padding-top:16px;">
+            <h4 style="margin:0 0 8px;">🎯 모둠 협력 미션 수행 기록 & 소감 제출</h4>
+            <p class="muted" style="font-size:13px;margin:0 0 12px;">모둠원들과 협력하여 게임 또는 과제 미션을 수행하고, 달성한 기록과 전략 노트를 정리해 제출해 주세요. (선생님 관제실에 실시간으로 공유됩니다)</p>
+            <form id="missionProgressForm">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <label>모둠 달성 기록 / 점수 (자체 보고)
+                  <input id="inputMissionScore" type="number" min="0" max="999999" placeholder="예: 850">
+                </label>
+                <label>미션 진행 상태
+                  <select id="selectMissionStatus">
+                    <option value="in_progress">진행 중</option>
+                    <option value="submitted">제출 완료 (선생님 확인 대기)</option>
+                  </select>
+                </label>
+              </div>
+              <label style="margin-top:10px;">모둠 협력 전략 및 탐구 노트
+                <textarea id="inputMissionStrategy" maxlength="500" style="min-height:70px;" placeholder="우리 모둠이 미션을 달성하기 위해 사용한 협력 전략, 과학적 발견을 기록하세요..."></textarea>
+              </label>
+              <div class="actions" style="justify-content:flex-end;margin-top:12px;">
+                <button id="btnSaveMissionProgress" type="submit">미션 수행 기록 제출</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Group Reflection -->
+      <div id="paneReflection" class="tab-pane" hidden>
+        <div class="card" style="margin-top:0;">
+          <h3>🌱 모둠 협력 성찰 (모둠 공통)</h3>
+          <p class="muted" style="font-size:14px;">모둠원들과 함께 의논하여 탐구 과정을 돌아보고 기록해 보세요. (선생님과 모둠 친구들에게 공유됩니다)</p>
+          <form id="groupReflectionForm">
+            <label>1. 우리 모둠 협력 칭찬하기
+              <textarea id="refPraise" required maxlength="1000" style="min-height:90px;" placeholder="서로 잘 협력한 점이나 칭찬하고 싶은 친구의 멋진 행동을 적어보세요..."></textarea>
+            </label>
+            <label>2. 우리가 사용한 탐구 근거
+              <textarea id="refEvidence" required maxlength="1000" style="min-height:90px;" placeholder="우리가 결론을 내리기 위해 사용한 실험 결과, 관찰 사실, 자료 근거를 적어보세요..."></textarea>
+            </label>
+            <label>3. 다음 탐구에서 더 발전시킬 점
+              <textarea id="refImprovements" maxlength="1000" style="min-height:90px;" placeholder="다음 모둠 활동에서 더 잘 협력하기 위해 개선하고 싶은 점을 적어보세요..."></textarea>
+            </label>
+            <div class="actions" style="justify-content:flex-end;margin-top:16px;">
+              <button type="submit">모둠 성찰 저장</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Tab 4: Individual Exit Ticket -->
+      <div id="paneExitTicket" class="tab-pane" hidden>
+        <div class="card" style="margin-top:0;">
+          <div class="confidential-box">
+            <span style="font-size:24px;">🔒</span>
+            <div>
+              <strong>출구 티켓 비밀 보장 안내</strong>
+              <div style="font-size:13px;line-height:1.5;">이 출구 티켓은 <strong>오직 나와 선생님만</strong> 볼 수 있습니다. 다른 모둠 친구들에게는 공개되지 않으니, 솔직하고 자유롭게 오늘 나의 배움을 적어 주세요.</div>
+            </div>
+          </div>
+
+          <form id="exitTicketForm">
+            <label>1. 오늘 탐구에서 내가 기여한 점
+              <textarea id="exitContribution" required maxlength="1000" style="min-height:90px;" placeholder="내가 낸 아이디어, 맡은 역할 수행, 친구를 도와준 일 등을 적어보세요..."></textarea>
+            </label>
+            <label>2. 새롭게 알게 된 점
+              <textarea id="exitLearned" required maxlength="1000" style="min-height:90px;" placeholder="오늘 수업과 탐구를 통해 새롭게 알게 된 개념이나 지식을 적어보세요..."></textarea>
+            </label>
+            <label>3. 더 알고 싶거나 궁금한 점
+              <textarea id="exitQuestions" maxlength="1000" style="min-height:90px;" placeholder="선생님께 질문하고 싶거나 스스로 더 탐구해 보고 싶은 점을 적어보세요..."></textarea>
+            </label>
+            <div class="actions" style="justify-content:flex-end;margin-top:16px;">
+              <button id="btnSubmitExitTicket" type="submit">출구 티켓 제출하기</button>
+            </div>
+          </form>
+          <p id="exitTicketSubmittedNotice" class="saved" style="font-weight:600;margin-top:12px;" hidden>
+            ✅ 출구 티켓이 제출되었습니다. 선생님께서 확인하실 수 있습니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- Tab 5: Group File Submissions (PDF & PPTX) -->
+      <div id="paneFiles" class="tab-pane" hidden>
+        <div class="card" style="margin-top:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <h3 style="margin:0;">📁 모둠 제출 자료 (PDF · PPT)</h3>
+              <p class="muted" style="margin:2px 0 0;font-size:14px;">모둠원들과 함께 발표할 PDF 또는 PowerPoint(PPTX) 파일을 제출하고 프로그램 내에서 즉시 열람·발표하세요.</p>
+            </div>
+            <span id="groupFileQuotaBadge" class="chip" style="font-weight:700;">제출 0 / 5개</span>
+          </div>
+
+          <!-- Quota & Policy Notice -->
+          <div style="background:#f8fafc;border-left:4px solid var(--green);padding:10px 14px;border-radius:6px;font-size:13px;margin:12px 0;line-height:1.5;">
+            📌 <strong>제출 안내:</strong> PDF(<code>.pdf</code>) 및 PowerPoint(<code>.pptx</code>) 파일 지원 (파일당 최대 20MB, 모둠당 최대 5개)<br>
+            ⚠️ <em>.ppt 형식은 지원되지 않으므로 PowerPoint에서 '다른 이름으로 저장'을 눌러 .pptx 또는 .pdf로 변환하여 올려주세요.</em>
+          </div>
+
+          <!-- Upload Drop Zone -->
+          <div id="fileUploadDropZone" class="file-upload-zone">
+            <span style="font-size:36px;display:block;margin-bottom:6px;">📤</span>
+            <strong>여기로 파일을 끌어다 놓거나 클릭하여 선택하세요.</strong>
+            <div class="muted" style="font-size:13px;margin-top:4px;">.pdf 또는 .pptx (최대 20MB)</div>
+            <input type="file" id="groupFileInput" accept=".pdf,.pptx" style="display:none;">
+          </div>
+
+          <!-- Upload Progress Container -->
+          <div id="uploadProgressSection" hidden>
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:4px;">
+              <span id="uploadStatusText">업로드 중...</span>
+              <span id="uploadProgressPercent">0%</span>
+            </div>
+            <div class="upload-progress-container">
+              <div id="uploadProgressBar" class="upload-progress-bar"></div>
+            </div>
+          </div>
+
+          <!-- Upload Notice / Retry prompt -->
+          <div id="uploadResultNotice" role="status" style="margin:8px 0;" hidden></div>
+
+          <!-- Submitted Files List -->
+          <div style="margin-top:20px;">
+            <h4 style="margin:0 0 10px;">우리 모둠 제출 목록</h4>
+            <div id="groupFilesListContainer">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- In-App Presentation & Document Viewer Modal -->
+  <div id="viewerModalOverlay" class="viewer-modal-overlay" hidden>
+    <div class="viewer-modal-container">
+      <div class="viewer-header-bar">
+        <div style="display:flex;align-items:center;gap:10px;overflow:hidden;">
+          <span id="viewerFileIcon" style="font-size:20px;">📄</span>
+          <span id="viewerFileTitle" style="font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:320px;">자료 제목</span>
+          <span id="viewerFileTypeBadge" class="file-badge-pptx">PPTX</span>
+        </div>
+        <div class="viewer-controls-group">
+          <!-- Navigation Controls -->
+          <button id="viewerBtnPrev" type="button" class="viewer-btn" title="이전 (← 키)">◀ 이전</button>
+          <span id="viewerPageCounter" style="font-size:14px;font-weight:700;min-width:70px;text-align:center;">1 / 1</span>
+          <button id="viewerBtnNext" type="button" class="viewer-btn" title="다음 (→ / Space 키)">다음 ▶</button>
+          <select id="viewerSlideSelect" class="viewer-btn" style="padding:4px 8px;font-size:12px;background:#334155;color:white;" title="슬라이드 바로 이동"></select>
+
+          <!-- Zoom Controls for PDF -->
+          <div id="viewerZoomControls" class="viewer-controls-group" style="display:none;">
+            <button id="viewerBtnZoomOut" type="button" class="viewer-btn" title="축소">-</button>
+            <button id="viewerBtnZoomReset" type="button" class="viewer-btn" title="원래 크기">100%</button>
+            <button id="viewerBtnZoomIn" type="button" class="viewer-btn" title="확대">+</button>
+          </div>
+
+          <!-- Fullscreen & Download & Close -->
+          <button id="viewerBtnFullscreen" type="button" class="viewer-btn" title="전체 화면 발표 (F 키)">⛶ 전체 화면</button>
+          <a id="viewerBtnNewTab" class="viewer-btn" target="_blank" style="text-decoration:none;display:inline-flex;align-items:center;" title="새 창에서 전체화면으로 열기">↗ 새 창</a>
+          <a id="viewerBtnDownload" class="viewer-btn" style="text-decoration:none;display:inline-flex;align-items:center;" download title="파일 다운로드">💾 다운로드</a>
+          <button id="viewerBtnClose" type="button" class="viewer-btn" style="background:#dc2626;border-color:#ef4444;" title="닫기 (Esc 키)">✕ 닫기</button>
+        </div>
+      </div>
+
+      <!-- Viewer Body -->
+      <div id="viewerBodyContainer" class="viewer-body-container">
+        <div id="viewerLoadingSpinner" style="color:white;font-size:16px;font-weight:600;" hidden>
+          ⏳ 자료를 불러오는 중입니다...
+        </div>
+        <div id="viewerErrorBox" style="color:#fca5a5;background:#7f1d1d;padding:16px 24px;border-radius:10px;text-align:center;" hidden>
+          <p id="viewerErrorMessage" style="margin:0 0 10px;font-weight:700;"></p>
+          <button id="viewerBtnRetry" type="button" class="viewer-btn">다시 시도</button>
+        </div>
+        <!-- Slide presentation canvas -->
+        <div id="viewerSlideCanvas" class="slide-stage-canvas" style="display:none;">
+          <h2 id="viewerSlideTitle" class="slide-stage-title"></h2>
+          <div id="viewerSlideContentArea" class="slide-stage-content-area">
+            <div id="viewerSlideBullets" class="slide-stage-bullets"></div>
+            <div id="viewerSlideMedia" class="slide-stage-media" style="display:none;"></div>
+          </div>
+          <div id="viewerSlideNotesDrawer" class="slide-notes-drawer" style="display:none;">
+            <strong>💡 발표자 메모:</strong> <span id="viewerSlideNotesText"></span>
+          </div>
+        </div>
+        <!-- PDF iframe container -->
+        <iframe id="viewerPdfFrame" src="about:blank" sandbox="allow-scripts allow-same-origin" style="width:100%;height:100%;border:none;background:white;display:none;"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>생각쑥쑥 · 함께 탐구실은 안전하고 즐거운 모둠 협력 학습을 지원합니다.</p>
+  </footer>
+</body>
+</html>

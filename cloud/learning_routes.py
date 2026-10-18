@@ -1,0 +1,32 @@
+"""HTTP route dispatch for lessons, scaffolds, and collaborative learning APIs."""
+from urllib.parse import parse_qs, urlsplit
+
+
+def dispatch_learning_route(handler, path, *, settings, identity_provider, learning_provider):
+    if not path.startswith("/api/essay/"):
+        return False
+    from .learning_extensions import READ_ACTIONS, WRITE_ACTIONS
+    action = path.removeprefix("/api/essay/")
+    read = handler.command in {"GET", "HEAD"} and action in READ_ACTIONS
+    write = handler.command == "POST" and action in WRITE_ACTIONS
+    if not (read or write):
+        return False
+    try:
+        actor = identity_provider().session(handler.cookie_value())
+        if write:
+            if handler.headers.get("Origin", "") != settings.public_origin:
+                handler.send_json(403, {"error": "허용된 웹 주소에서만 요청할 수 있습니다.", "code": "ORIGIN_REJECTED"})
+                return True
+            # A near-cap 8 MiB recording expands to roughly 10.7 MiB as base64, so the
+            # JSON envelope must allow the encoded payload plus bounded metadata/text
+            # overhead. The decoded media is still capped at 8 MiB during validation.
+            payload = handler.read_json(12 * 1024 * 1024 if action == "voice-feedback-save" else 512 * 1024)
+            if payload is None:
+                return True
+            result = learning_provider().write(actor, action, payload)
+        else:
+            result = learning_provider().read(actor, action, parse_qs(urlsplit(handler.path).query))
+        handler.send_json(200, result)
+    except Exception as error:
+        handler.identity_error(error)
+    return True

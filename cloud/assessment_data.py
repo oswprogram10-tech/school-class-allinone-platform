@@ -12,6 +12,20 @@ import re
 import uuid
 
 from .identity import IdentityError
+from .secret_keys import master_key
+
+try:
+    from .question_types import (
+        QUESTION_TYPES, validate_question_config, sanitize_question_for_student,
+        auto_grade_answer, format_answer_body, QuestionValidationError,
+        canonicalize_matching_pairs, project_matching_pairs_for_student
+    )
+except ImportError:
+    from question_types import (
+        QUESTION_TYPES, validate_question_config, sanitize_question_for_student,
+        auto_grade_answer, format_answer_body, QuestionValidationError,
+        canonicalize_matching_pairs, project_matching_pairs_for_student
+    )
 
 REVIEW_KEYS = ("alignment", "language", "evidence", "fairness")
 
@@ -70,8 +84,8 @@ def _compute_state(assignment, now=None):
     return "active"
 
 
-def student_problem(problem):
-    result = copy.deepcopy(problem)
+def student_problem(problem, student_id="", assignment_id="", matching_id_secret=None):
+    result = sanitize_question_for_student(problem, student_id, assignment_id, matching_id_secret)
     result["created_at"] = _iso(result.get("created_at"))
     result["updated_at"] = _iso(result.get("updated_at"))
     for key in ("model_answer", "author_id", "teacher_memo"):
@@ -109,6 +123,18 @@ class AssessmentDataService:
     def __init__(self, identity_service):
         self.identity = identity_service
         self.db = identity_service.db
+        self._matching_id_secret = None
+
+    def matching_id_secret(self):
+        if self._matching_id_secret is None:
+            settings = getattr(self.identity, "settings", None)
+            if settings is None:
+                raise IdentityError("연결형 문항 보안 키를 사용할 수 없습니다.", 503, "SECRET_KEY_NOT_CONFIGURED")
+            try:
+                self._matching_id_secret = master_key(settings)
+            except RuntimeError as error:
+                raise IdentityError("연결형 문항 보안 키가 구성되지 않았습니다.", 503, "SECRET_KEY_NOT_CONFIGURED") from error
+        return self._matching_id_secret
 
     @staticmethod
     def _teacher(actor):
@@ -308,6 +334,26 @@ class AssessmentDataService:
             if not isinstance(previous_id, str) or not previous_id or len(previous_id) > 128:
                 raise IdentityError("문제 ID를 확인해 주세요.", 400, "INVALID_REQUEST")
             old_ref = self.db.collection("problems").document(previous_id)
+
+        question_type = problem.get("question_type", "essay") or "essay"
+        if question_type not in QUESTION_TYPES:
+            raise IdentityError(f"지원하지 않는 문항 유형입니다: {question_type}", 400, "INVALID_REQUEST")
+        q_config = problem.get("question_config", {})
+        if question_type != "essay":
+            try:
+                q_config = validate_question_config(question_type, q_config, clean["body"])
+            except QuestionValidationError as e:
+                raise IdentityError(str(e), 400, "INVALID_REQUEST")
+            if not checked:
+                checked = [{
+                    "id": uuid.uuid4().hex,
+                    "label": "문항 배점",
+                    "max_score": q_config.get("max_score", q_config.get("points", 10)),
+                    "description": "문항 유형별 자동 채점 배점",
+                    "level_guide": {},
+                    "student_description": "문항 배점",
+                }]
+
         new_id = uuid.uuid4().hex
         new_ref = self.db.collection("problems").document(new_id)
         audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
@@ -317,6 +363,9 @@ class AssessmentDataService:
             "teacher_memo": teacher_memo, "char_limit": char_limit,
             "author_id": teacher_id, "version": version, "status": "draft",
             "rubrics": checked, "created_at": now, "updated_at": now,
+            "question_type": question_type,
+            "question_config": q_config,
+            "response_schema_version": 1,
         }
         transaction = self.db.transaction()
 
@@ -403,7 +452,7 @@ class AssessmentDataService:
             raise IdentityError("문제를 찾을 수 없습니다.", 404, "NOT_FOUND")
         if problem.get("author_id") != teacher_id:
             raise IdentityError("작성한 문제만 배포할 수 있습니다.", 403, "PROBLEM_ACCESS_DENIED")
-        if not problem.get("rubrics"):
+        if not problem.get("rubrics") and problem.get("question_type", "essay") == "essay":
             raise IdentityError("배포 전 평가 기준을 설정해 주세요.", 400, "INVALID_REQUEST")
 
         self.identity.authorize_teacher_class(uid, class_id, action="assign", subject=problem.get("subject"))
@@ -493,7 +542,7 @@ class AssessmentDataService:
             p = p_snap.to_dict() if p_snap.exists else None
             if not p or p.get("status") == "archived":
                 raise IdentityError("문제를 찾을 수 없습니다.", 404, "NOT_FOUND")
-            if p.get("author_id") != teacher_id or not p.get("rubrics"):
+            if p.get("author_id") != teacher_id or (not p.get("rubrics") and p.get("question_type", "essay") == "essay"):
                 raise IdentityError("작성한 문제와 평가 기준을 확인해 주세요.", 403, "PROBLEM_ACCESS_DENIED")
             self.identity.authorize_teacher_class(uid, class_id, action="assign", subject=p.get("subject"))
             p["id"] = pid
@@ -665,8 +714,10 @@ class AssessmentDataService:
 
     def get_assignment_detail(self, actor, assignment_id):
         assignment, raw_problem = self._authorize_student_assignment(actor, assignment_id)
-        problem = student_problem(raw_problem)
         student_id = actor["id"]
+        problem = student_problem(raw_problem, student_id=student_id, assignment_id=assignment_id,
+                                  matching_id_secret=(self.matching_id_secret()
+                                                      if raw_problem.get("question_type") == "matching" else None))
 
         ans_snap = self.db.collection("answers").document(f"{assignment_id}__{student_id}").get()
         answer = ans_snap.to_dict() if ans_snap.exists else None
@@ -728,6 +779,18 @@ class AssessmentDataService:
         if version:
             version["saved_at"] = _iso(version.get("saved_at"))
             version["submitted_at"] = _iso(version.get("submitted_at"))
+            if raw_problem.get("question_type") == "matching":
+                v_struct = version.get("structured_answer")
+                if isinstance(v_struct, dict) and "pairs" in v_struct:
+                    version = copy.deepcopy(version)
+                    version["structured_answer"]["pairs"] = project_matching_pairs_for_student(
+                        v_struct.get("pairs"),
+                        raw_problem.get("question_config") or {},
+                        student_id=student_id,
+                        assignment_id=assignment_id,
+                        problem_id=str(raw_problem.get("id", "")),
+                        id_secret=self.matching_id_secret(),
+                    )
 
         return {
             "assignment": a_clean,
@@ -781,6 +844,7 @@ class AssessmentDataService:
                         "id": ver["id"],
                         "version": ver.get("version"),
                         "body": ver.get("body", ""),
+                        "structured_answer": ver.get("structured_answer", {}),
                         "saved_at": _iso(ver.get("saved_at")),
                         "submitted_at": _iso(ver.get("submitted_at")),
                         "input_mode": ver.get("input_mode", "student_web"),
@@ -800,6 +864,8 @@ class AssessmentDataService:
                             "level": g.get("level"),
                             "total_score": g.get("total_score"),
                             "public": g.get("public", False),
+                            "auto_graded": g.get("auto_graded", False),
+                            "grading_details": g.get("grading_details", {}),
                             "created_at": _iso(g.get("created_at")),
                         }
 
@@ -825,15 +891,39 @@ class AssessmentDataService:
         p_clean["updated_at"] = _iso(p_clean.get("updated_at"))
         return {"assignment": a_clean, "problem": p_clean, "students": students}
 
-    # ---------------------------------------------------------------- Answers & Submissions
     def save_answer(self, actor, payload):
         student_id = self._student(actor)
         assignment_id = _text(payload.get("assignment_id"), "과제 ID", 128)
         assignment, problem = self._authorize_student_assignment(actor, assignment_id)
 
         body = _text(payload.get("body", ""), "답안", 50000, required=False)
+        structured_answer = payload.get("structured_answer")
+        if structured_answer is not None and not isinstance(structured_answer, dict):
+            raise IdentityError("구조화 답안 형식이 올바르지 않습니다.", 400, "INVALID_REQUEST")
+
+        q_type = problem.get("question_type", "essay") or "essay"
+        q_config = problem.get("question_config") or {}
+
+        if q_type == "matching" and isinstance(structured_answer, dict):
+            structured_answer = copy.deepcopy(structured_answer)
+            try:
+                structured_answer["pairs"] = canonicalize_matching_pairs(
+                    structured_answer.get("pairs"),
+                    q_config,
+                    student_id=student_id,
+                    assignment_id=assignment_id,
+                    problem_id=str(problem.get("id", "")),
+                    id_secret=self.matching_id_secret(),
+                )
+            except QuestionValidationError as e:
+                raise IdentityError(str(e), 400, "INVALID_REQUEST")
+
+        if not body and structured_answer and q_type != "essay":
+            body = format_answer_body(q_type, q_config, structured_answer,
+                                      matching_id_secret=(self.matching_id_secret() if q_type == "matching" else None))
+
         submit = payload.get("submit") is True
-        if submit and not body.strip():
+        if submit and not body.strip() and not structured_answer:
             raise IdentityError("답안을 작성해 주세요.", 400, "INVALID_REQUEST")
         if problem.get("char_limit") and len(body) > problem["char_limit"]:
             raise IdentityError("문제에 설정된 글자 수 제한을 초과했습니다.", 400, "INVALID_REQUEST")
@@ -888,7 +978,8 @@ class AssessmentDataService:
                                .where("version", "==", current)
                                .stream())
                 latest_body = v_snaps[0].to_dict().get("body", "") if v_snaps else ""
-                if submit and latest_body == body:
+                latest_struct = v_snaps[0].to_dict().get("structured_answer", {}) if v_snaps else {}
+                if submit and latest_body == body and latest_struct == (structured_answer or {}):
                     result_holder["response"] = {
                         "answer_id": ans_id,
                         "version": current,
@@ -909,6 +1000,7 @@ class AssessmentDataService:
                 "assignment_id": assignment_id,
                 "version": new_ver,
                 "body": body,
+                "structured_answer": structured_answer or {},
                 "saved_at": now_iso,
                 "submitted_at": now_iso if submit else None,
                 "input_mode": "student_web",
@@ -929,13 +1021,44 @@ class AssessmentDataService:
             }
             if not existing:
                 a_doc["created_at"] = now
-            tx.set(ans_ref, a_doc, merge=True)
 
             if submit:
+                if q_type != "essay":
+                    auto_res = auto_grade_answer(
+                        q_type, q_config, structured_answer or {}, body,
+                        student_id=student_id, assignment_id=assignment_id, problem_id=str(problem.get("id", "")),
+                        allow_canonical_matching_ids=True,
+                        matching_id_secret=(self.matching_id_secret() if q_type == "matching" else None),
+                    )
+                    gid = uuid.uuid4().hex
+                    rubrics = problem.get("rubrics", [])
+                    r_scores = {}
+                    if rubrics:
+                        r_scores = {rubrics[0]["id"]: auto_res.get("score", 0)}
+                    g_doc = {
+                        "id": gid,
+                        "answer_version_id": vid,
+                        "answer_id": ans_id,
+                        "grader_id": None,
+                        "scores": r_scores,
+                        "total_score": auto_res.get("score", 0),
+                        "feedback": auto_res.get("feedback", ""),
+                        "confirmed": False,
+                        "public": False,
+                        "auto_graded": True,
+                        "grading_details": auto_res.get("details", {}),
+                        "created_at": now,
+                        "updated_at": now,
+                    }
+                    tx.set(self.db.collection("gradingResults").document(gid), g_doc)
+                    a_doc["grading_status"] = "grading"
+
                 tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
                     "actor_id": student_id, "action": "submit", "target_type": "answer",
                     "target_id": ans_id, "details": {"version": new_ver}, "created_at": now,
                 })
+
+            tx.set(ans_ref, a_doc, merge=True)
 
             result_holder["vid"] = vid
             result_holder["response"] = {

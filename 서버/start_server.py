@@ -21,6 +21,7 @@ _essay_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _essay_root not in sys.path:
     sys.path.insert(0, _essay_root)
 from 서버 import essay_api
+from 서버 import inquiry_api
 from 서버 import classroom_tls, game_api, game_gateway, game_access
 from 서버 import vote_runtime, vote_gateway, vote_ops
 from 서버.app_version import RELEASE, VERSION
@@ -287,6 +288,8 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
             return
         if essay_api.dispatch(self):
             return
+        if inquiry_api.dispatch(self):
+            return
         if vote_gateway.relay(self, VOTE_RUNTIME):
             return
         if game_api.dispatch(self, GAME_RUNTIME, append_message, LOCAL_IP, PORT):
@@ -413,7 +416,7 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
             if clean_path.startswith(prefix):
                 teacher = prefix == '/교사용_프로그램/'
                 if teacher and not (self.local_teacher() or self.has_session('teacher') or
-                                    (clean_path.rsplit('/', 1)[-1] in {'game-hub.html', 'game-hub.js', 'game-hub.css'}
+                                    (clean_path.rsplit('/', 1)[-1] in {'game-hub.html', 'game-hub.js', 'game-hub.css', 'inquiry.html', 'inquiry.js', 'inquiry.css'}
                                      and game_access.is_teacher(self))):
                     self.send_error(403, 'Open the teacher dashboard on localhost on the teacher PC.')
                     return
@@ -433,6 +436,8 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
 
     def do_POST(self):
         if essay_api.dispatch(self):
+            return
+        if inquiry_api.dispatch(self):
             return
         if vote_gateway.relay(self, VOTE_RUNTIME):
             return

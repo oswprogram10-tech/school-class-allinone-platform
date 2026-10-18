@@ -54,6 +54,25 @@ class AccountSetupValidationTests(unittest.TestCase):
         self.assertTrue(Settings.load({**env, "THINKGROW_SERVICE_STATE": "active",
                                       "THINKGROW_PRODUCTION_VERIFIED": "1"}).status()["ready"])
 
+    def test_cloud_student_password_login_requires_teacher_qr(self):
+        settings = Settings.load({"THINKGROW_ENV": "cloud", "GCLOUD_PROJECT": "synthetic-project",
+                                  "THINKGROW_PUBLIC_ORIGIN": "https://example.invalid"})
+        with ThreadingHTTPServer(("127.0.0.1", 0), handler_for(settings)) as server:
+            worker = threading.Thread(target=server.serve_forever, daemon=True)
+            worker.start()
+            try:
+                conn = HTTPConnection("127.0.0.1", server.server_port, timeout=3)
+                payload = json.dumps({"login": "synthetic-student", "password": "synthetic-code"})
+                conn.request("POST", "/api/essay/login", payload,
+                             {"Origin": settings.public_origin, "Content-Type": "application/json"})
+                response = conn.getresponse(); result = json.loads(response.read())
+                self.assertEqual(response.status, 403)
+                self.assertEqual(result["code"], "STUDENT_QR_REQUIRED")
+                conn.close()
+            finally:
+                server.shutdown()
+                worker.join(5)
+
 
 EMULATOR = bool(os.environ.get("FIREBASE_AUTH_EMULATOR_HOST") and os.environ.get("FIRESTORE_EMULATOR_HOST"))
 
@@ -78,7 +97,7 @@ class FirebaseAccountSetupTests(unittest.TestCase):
         cls.thread.join(5)
 
     def setUp(self):
-        self.accounts, self.classes, self.students = [], [], []
+        self.accounts, self.classes, self.students, self.lessons = [], [], [], []
         self.addCleanup(self.cleanup_fixtures)
 
     def call(self, path, payload=None, cookie="", origin=None):
@@ -123,6 +142,10 @@ class FirebaseAccountSetupTests(unittest.TestCase):
         payload = self.approved_payload()
         status, row, _ = self.call("/api/essay/teacher-setup-save", payload, cookie)
         self.assertEqual(status, 200, row); self.assertTrue(row["cloud"]["data_access_allowed"])
+        status, row, _ = self.call("/api/essay/class", {"name": "허용되지 않은 출처", "grade": "4"},
+                                   cookie, "https://unexpected.invalid")
+        self.assertEqual(status, 403, row)
+        self.assertEqual(row.get("code"), "ORIGIN_REJECTED")
         status, room, _ = self.call("/api/essay/class", {"name": "합성 학급", "grade": "4"}, cookie)
         self.assertEqual(status, 200, room); self.classes.append(room["id"])
         status, student, _ = self.call("/api/essay/student", {"class_id": room["id"], "name": "합성 학생", "number": "1"}, cookie)
@@ -139,6 +162,35 @@ class FirebaseAccountSetupTests(unittest.TestCase):
         self.assertEqual(status, 200, row); self.assertFalse(row["cloud"]["data_access_allowed"])
         self.assertEqual(self.call("/api/essay/classes", cookie=cookie)[0], 409)
         self.assertTrue(self.identity.db.collection("classes").document(room["id"]).get().exists)
+
+    def test_cloud_lesson_qr_requires_matching_student_credentials(self):
+        owner, cookie = self.teacher()
+        self.assertEqual(self.call("/api/essay/teacher-setup-save", self.approved_payload(), cookie)[0], 200)
+        status, room, _ = self.call("/api/essay/class", {"name": "합성 QR 학급", "grade": "4"}, cookie)
+        self.assertEqual(status, 200); self.classes.append(room["id"])
+        status, student, _ = self.call("/api/essay/student", {
+            "class_id": room["id"], "name": "합성 QR 학생", "number": "1"}, cookie)
+        self.assertEqual(status, 200); self.students.append(student)
+        status, lesson, _ = self.call("/api/essay/lesson-open", {
+            "class_id": room["id"], "minutes": 30}, cookie)
+        self.assertEqual(status, 200, lesson); self.lessons.append(lesson["id"])
+        card = lesson["cards"][0]
+        previous = self.identity.settings
+        self.identity.settings = replace(previous, student_qr_login_required=True)
+        try:
+            with self.assertRaises(IdentityError) as wrong:
+                self.identity.lesson_login({"token": card["token"], "login": student["login"],
+                                            "password": "incorrect-synthetic-code"}, "127.0.0.1")
+            self.assertEqual(wrong.exception.code, "INVALID_CREDENTIALS")
+            user, _ = self.identity.lesson_login({"token": card["token"], "login": student["login"],
+                                                  "password": student["code"]}, "127.0.0.1")
+            self.assertEqual(user["id"], student["id"])
+            with self.assertRaises(IdentityError) as replay:
+                self.identity.lesson_login({"token": card["token"], "login": student["login"],
+                                            "password": student["code"]}, "127.0.0.1")
+            self.assertEqual(replay.exception.code, "LESSON_TOKEN_INVALID")
+        finally:
+            self.identity.settings = previous
 
     def test_isolation_revision_conflict_and_draft(self):
         owner, cookie = self.teacher(); other, second = self.teacher()
@@ -184,8 +236,15 @@ class FirebaseAccountSetupTests(unittest.TestCase):
         self.assertTrue(self.call("/api/essay/ai-settings", cookie=cookie)[1]["account_enabled"])
 
     def test_problem_bank_compatibility_and_anonymous_vote_follow_school_gate(self):
+        status, data, _ = self.call("/api/essay/drafts")
+        self.assertEqual(status, 401, data)
         owner, cookie = self.teacher()
         self.assertEqual(self.call("/api/essay/teacher-setup-save", self.approved_payload(), cookie)[0], 200)
+        status, data, _ = self.call("/api/essay/problem-draft",
+            {"key": "blocked", "document": {"problem": {"title": "합성 초안"}}},
+            cookie, "https://unexpected.invalid")
+        self.assertEqual(status, 403, data)
+        self.assertEqual(data.get("code"), "ORIGIN_REJECTED")
         for path in ("drafts", "library?kind=rubric", "archived-problems"):
             self.assertEqual(self.call("/api/essay/" + path, cookie=cookie)[:2], (200, []))
         status, _, _ = self.call("/api/essay/problem-draft", {"key": "new", "document": {"problem": {"title": "합성 초안"}}}, cookie)
@@ -204,6 +263,10 @@ class FirebaseAccountSetupTests(unittest.TestCase):
         self.assertEqual(self.call("/api/vote/verify-code", {"class_id": room["id"], "code": poll["join_code"]})[0], 409)
 
     def cleanup_fixtures(self):
+        for lesson_id in self.lessons:
+            for token in self.identity.db.collection("lessonEntryTokens").where("lesson_id", "==", lesson_id).stream():
+                token.reference.delete()
+            self.identity.db.collection("lessons").document(lesson_id).delete()
         for student in self.students:
             for member in self.identity.db.collection("classMemberships").where("student_id", "==", student["id"]).stream():
                 member.reference.delete()

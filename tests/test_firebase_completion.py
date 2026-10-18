@@ -21,10 +21,16 @@ class CompletionIntegrationTests(unittest.TestCase):
     _cleanup = fixtures.FirebaseAssessmentDataTests._cleanup
 
     def test_lesson_api_and_encrypted_offline_key(self):
+        status, error, _ = self.call("/api/essay/lesson-preflight?class_id=synthetic")
+        self.assertEqual(status, 401, error)
         teacher = self.register_teacher("completion")
         room = self.create_class(teacher); student = self.create_student(teacher, room["id"])
         db = IdentityService(self.settings).db
         self.addCleanup(self.clean_extensions, teacher["id"], student["id"], room["id"])
+        status, error, _ = self.call("/api/essay/lesson-open", "POST", {"class_id": room["id"]},
+                                     teacher["cookie"], origin="https://unexpected.invalid")
+        self.assertEqual(status, 403, error)
+        self.assertEqual(error.get("code"), "ORIGIN_REJECTED")
         status, result, _ = self.call("/api/essay/lesson-preflight?class_id=" + room["id"], cookie=teacher["cookie"])
         self.assertEqual(status, 200, result); self.assertIsNone(result["free_bytes"])
         status, opened, _ = self.call("/api/essay/lesson-open", "POST", {"class_id": room["id"]}, teacher["cookie"])
@@ -42,11 +48,17 @@ class CompletionIntegrationTests(unittest.TestCase):
         self.assertEqual(status, 200, closed); self.assertNotEqual(closed["backup"], "saved")
 
     def test_backup_policy_isolation_and_operator_auth(self):
+        status, data, _ = self.call("/api/essay/backup-policy")
+        self.assertEqual(status, 401, data)
         teacher = self.register_teacher("backup-route")
         room = self.create_class(teacher)
         self.addCleanup(self.clean_extensions, teacher["id"], None, room["id"])
         status, data, _ = self.call("/api/essay/backup-policy", cookie=teacher["cookie"])
         self.assertEqual(status, 200, data); self.assertFalse(data["enabled"])
+        status, error, _ = self.call("/api/essay/backup-create", "POST", {}, teacher["cookie"],
+                                     origin="https://unexpected.invalid")
+        self.assertEqual(status, 403, error)
+        self.assertEqual(error.get("code"), "ORIGIN_REJECTED")
         status, error, _ = self.call("/api/essay/backup-create", "POST", {}, teacher["cookie"])
         self.assertEqual(status, 400, error)
         self.assertEqual(self.call("/internal/backup/run-due", "POST", {})[0], 503)
