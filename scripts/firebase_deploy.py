@@ -36,6 +36,7 @@ SOURCE_FILES = (".dockerignore", "version.json", "cloud/Dockerfile", "cloud/requ
                 "cloud/game_service.py", "cloud/rate_limiter.py", "cloud/learning_extensions.py",
                 "cloud/backup_service.py", "cloud/backup_scope.py", "cloud/backup_manifest.py", "cloud/backup_snapshot.py",
                 "cloud/backup_oidc.py", "cloud/engine_bridge.py", "cloud/games_runtime.js", "cloud/engine_state.js",
+                "cloud/inquiry_service.py", "cloud/question_types.py", "cloud/secret_keys.py",
                 "서버/classroom_security.js", "게임_서버/game_gateway.js", "교사용_프로그램/qrcode.min.js")
 
 

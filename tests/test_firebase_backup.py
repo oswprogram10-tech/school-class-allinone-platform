@@ -608,6 +608,60 @@ class EngineTests(unittest.TestCase):
         self.assertFalse(any(path.startswith("reh_drill1") for path in self.db.data))
         self.assertFalse(any(path.startswith("rehearsal/drill1/") for path in self.media.store))
 
+    def test_backup_includes_owned_inquiry_work_and_uploaded_files(self):
+        self.db.collection("inquiryActivities").document("ia1").set(
+            {"class_id": "c1", "teacher_id": "t1", "title": "탐구", "entry_code": "ABC234"})
+        self.db.collection("inquiryGroups").document("g1").set(
+            {"activity_id": "ia1", "name": "1모둠", "status": "active"})
+        self.db.collection("inquiryGroupMembers").document("ia1__s1").set(
+            {"activity_id": "ia1", "group_id": "g1", "student_id": "s1", "role": "기록자"})
+        self.db.collection("inquiryGroupHistory").document("hist1").set(
+            {"activity_id": "ia1", "snapshot_type": "manual_assign", "data_json": "{}"})
+        self.db.collection("inquirySharedNotes").document("g1").set(
+            {"activity_id": "ia1", "group_id": "g1", "cards": [{"text": "합성 의견"}]})
+        self.db.collection("inquiryGroupReflections").document("g1").set(
+            {"activity_id": "ia1", "group_id": "g1", "collaboration_praise": "합성 칭찬"})
+        self.db.collection("inquiryExitTickets").document("ia1__s1").set(
+            {"activity_id": "ia1", "group_id": "g1", "student_id": "s1", "learned_new": "합성 소감"})
+        self.db.collection("inquiryTeacherNotes").document("ia1__g1").set(
+            {"activity_id": "ia1", "group_id": "g1", "teacher_id": "t1", "note": "합성 관찰"})
+        file_bytes = b"synthetic inquiry presentation"
+        file_hash = M.sha256_hex(file_bytes)
+        self.db.collection("inquiryFiles").document("if1").set({
+            "activity_id": "ia1", "group_id": "g1", "class_id": "c1", "file_name": "sample.pptx",
+            "file_size": len(file_bytes), "sha256": file_hash, "storage_path": "inquiry_materials/if1",
+            "uploader_id": "s1", "status": "active"})
+        self.db.collection("inquiryFiles").document("if-deleted").set({
+            "activity_id": "ia1", "group_id": "g1", "class_id": "c1", "file_name": "removed.pdf",
+            "storage_path": "inquiry_materials/if-deleted", "uploader_id": "s1", "status": "deleted"})
+        # A foreign-class activity and its child rows must not cross the owner boundary.
+        self.db.collection("inquiryActivities").document("ia2").set(
+            {"class_id": "c2", "teacher_id": "t2", "title": "다른 학급"})
+        self.db.collection("inquiryGroups").document("g2").set({"activity_id": "ia2"})
+        self.media.put("inquiry_materials/if1", file_bytes)
+
+        run_id = self._complete_run("inquiry-scope")
+        run = self.db.collection("backupRuns").document(run_id).get().to_dict()
+        manifest = self.service._load_manifest(run)
+        counts = {item["collection"]: item["expected_documents"]
+                  for item in manifest["scope"]["collections"]}
+        for collection in ("inquiryActivities", "inquiryGroups", "inquiryGroupMembers", "inquiryGroupHistory",
+                           "inquirySharedNotes", "inquiryGroupReflections", "inquiryExitTickets",
+                           "inquiryTeacherNotes"):
+            self.assertEqual(counts.get(collection), 1, collection)
+        self.assertEqual(counts.get("inquiryFiles"), 2)
+        inquiry_media = [item for item in manifest["media"] if item["collection"] == "inquiryFiles"]
+        self.assertEqual(len(inquiry_media), 1)
+        self.assertEqual(inquiry_media[0]["sha256"], file_hash)
+        self.assertEqual(self.service._read_object(self.backup, inquiry_media[0]["object"])[0], file_bytes)
+
+        report = self.service.rehearse_restore(self.actor, {"run_id": run_id, "target_namespace": "inquirytest"})
+        self.assertTrue(report["verified"], report)
+        self.assertTrue(report["cleanup"]["verified"])
+        self.assertNotIn("ia2", self.db.data)
+        self.assertNotIn("g2", self.db.data)
+        self.assertNotIn("rehearsal/inquirytest/inquiryFiles/if1", self.media.store)
+
     def test_preview_never_trusts_arbitrary_paths(self):
         run_id = self._complete_run("k2")
         with self.assertRaises(IdentityError):

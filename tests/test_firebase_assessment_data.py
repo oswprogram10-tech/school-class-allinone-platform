@@ -10,6 +10,7 @@ Safety & Scope:
 from datetime import datetime, timedelta, timezone
 from http.cookies import SimpleCookie
 import base64
+import hashlib
 import json
 import os
 import secrets
@@ -22,7 +23,7 @@ import uuid
 
 from cloud.api_server import ThreadingHTTPServer, handler_for
 from cloud.config import Settings
-from cloud.identity import _digest, _email_key
+from cloud.identity import IdentityService, _digest, _email_key
 
 REVIEW_KEYS = ("alignment", "language", "evidence", "fairness")
 EMULATOR_VARIABLES = ("FIREBASE_AUTH_EMULATOR_HOST", "FIRESTORE_EMULATOR_HOST")
@@ -970,6 +971,189 @@ class FirebaseAssessmentDataTests(unittest.TestCase):
         }, cookie=teacher["cookie"])
         self.assertEqual(status, 413, err)
         self.assertEqual(err.get("code"), "MEDIA_TOO_LARGE")
+
+    def test_matching_rejects_guessed_legacy_ids_and_grades_student_ids(self):
+        """Legacy canonical IDs cannot be submitted directly; opaque student IDs still grade correctly."""
+        teacher = self.register_teacher("assess-matching-guard")
+        room = self.create_class(teacher)
+        student = self.create_student(teacher, room["id"])
+        matching_problem = {
+            "title": "합성 연결형 문항",
+            "subject": "과학",
+            "grade": "4",
+            "unit": "동물의 서식지",
+            "body": "동물과 알맞은 서식지를 연결하세요.",
+            "question_type": "matching",
+            "question_config": {
+                "left_items": [{"id": "L1", "text": "사자"}, {"id": "L2", "text": "고래"}],
+                "right_items": [{"id": "R1", "text": "육지"}, {"id": "R2", "text": "바다"}],
+                "pairs": [{"left_id": "L1", "right_id": "R1"}, {"left_id": "L2", "right_id": "R2"}],
+                "points_per_pair": 2,
+                "max_score": 4,
+            },
+        }
+        status, problem, _ = self.call("/api/essay/problem", "POST", {"problem": matching_problem}, cookie=teacher["cookie"])
+        self.assertEqual(status, 200, problem)
+        status, assignment, _ = self.call("/api/essay/assignment", "POST", {
+            "problem_id": problem["id"], "class_id": room["id"],
+        }, cookie=teacher["cookie"])
+        self.assertEqual(status, 200, assignment)
+        aid = assignment["id"]
+
+        # Emulate an already-created assignment snapshot from before validation remapped L1/R1 IDs.
+        identity = IdentityService(self.settings)
+        assignment_ref = identity.db.collection("assignments").document(aid)
+        stored_assignment = assignment_ref.get().to_dict()
+        stored_assignment["snapshot"]["question_config"] = {
+            "left_items": [{"id": "L1", "text": "사자"}, {"id": "L2", "text": "고래"}],
+            "right_items": [{"id": "R1", "text": "육지"}, {"id": "R2", "text": "바다"}],
+            "pairs": [{"left_id": "L1", "right_id": "R1"}, {"left_id": "L2", "right_id": "R2"}],
+            "points_per_pair": 2,
+            "max_score": 4,
+        }
+        assignment_ref.set(stored_assignment)
+
+        status, detail, _ = self.call(f"/api/essay/detail?assignment_id={aid}", cookie=student["cookie"])
+        self.assertEqual(status, 200, detail)
+        student_config = detail["problem"]["question_config"]
+        # A client can reproduce the old, unkeyed SHA-256 IDs from these public values.
+        # The keyed server IDs must make that guessed answer unusable.
+        pid = detail["problem"]["id"]
+        guessed_left = "sl_" + hashlib.sha256(f"{aid}:{student['id']}:{pid}:left:L1".encode()).hexdigest()[:10]
+        guessed_right = "sr_" + hashlib.sha256(f"{aid}:{student['id']}:{pid}:right:R1".encode()).hexdigest()[:10]
+        self.assertNotIn(guessed_left, {item["id"] for item in student_config["left_items"]})
+        self.assertNotIn(guessed_right, {item["id"] for item in student_config["right_items"]})
+        status, hash_error, _ = self.call("/api/essay/answer", "POST", {
+            "assignment_id": aid,
+            "structured_answer": {"pairs": [{"left_id": guessed_left, "right_id": guessed_right}]},
+            "submit": True,
+            "expected_version": 0,
+        }, cookie=student["cookie"])
+        self.assertEqual(status, 400, hash_error)
+
+        # A guessed legacy answer-key submission is rejected before saving or grading.
+        status, error, _ = self.call("/api/essay/answer", "POST", {
+            "assignment_id": aid,
+            "structured_answer": {"pairs": [
+                {"left_id": "L1", "right_id": "R1"},
+                {"left_id": "L2", "right_id": "R2"},
+            ]},
+            "submit": True,
+            "expected_version": 0,
+        }, cookie=student["cookie"])
+        self.assertEqual(status, 400, error)
+        self.assertEqual(error.get("code"), "INVALID_REQUEST")
+
+        left_ids = {item["text"]: item["id"] for item in student_config["left_items"]}
+        right_ids = {item["text"]: item["id"] for item in student_config["right_items"]}
+        status, saved, _ = self.call("/api/essay/answer", "POST", {
+            "assignment_id": aid,
+            "structured_answer": {"pairs": [
+                {"left_id": left_ids["사자"], "right_id": right_ids["육지"]},
+                {"left_id": left_ids["고래"], "right_id": right_ids["바다"]},
+            ]},
+            "submit": True,
+            "expected_version": 0,
+        }, cookie=student["cookie"])
+        self.assertEqual(status, 200, saved)
+        status, submissions, _ = self.call(f"/api/essay/submissions?assignment_id={aid}", cookie=teacher["cookie"])
+        self.assertEqual(status, 200, submissions)
+        row = next(s for s in submissions["students"] if s["student_id"] == student["id"])
+        self.assertEqual(row["grade"]["total_score"], 4)
+
+    def test_question_types_e2e_workflow(self):
+        """Verify expanded question types in Firebase: authoring with points/body, student projection masking, auto-grading, and draft status."""
+        teacher = self.register_teacher("assess-qtype")
+        room = self.create_class(teacher)
+        student = self.create_student(teacher, room["id"])
+
+        # 1. Author a True/False problem with points field and no explicit rubrics
+        tf_problem = {
+            "title": "합성 진위형 문항",
+            "subject": "과학",
+            "grade": "4",
+            "unit": "증발과 끓음",
+            "body": "물은 끓는점 이전에도 증발한다.",
+            "question_type": "true_false",
+            "question_config": {
+                "correct_answer": True,
+                "points": 5,
+                "explanation": "증발은 모든 온도에서 액체 표면에서 일어납니다.",
+            },
+        }
+        status, p_data, _ = self.call("/api/essay/problem", "POST", {"problem": tf_problem}, cookie=teacher["cookie"])
+        self.assertEqual(status, 200, p_data)
+        self.assertEqual(p_data["question_type"], "true_false")
+        self.assertEqual(p_data["rubrics"][0]["max_score"], 5)
+        pid = p_data["id"]
+
+        # 2. Deploy assignment
+        status, assign, _ = self.call("/api/essay/assignment", "POST", {
+            "problem_id": pid, "class_id": room["id"],
+        }, cookie=teacher["cookie"])
+        self.assertEqual(status, 200, assign)
+        aid = assign["id"]
+
+        # 3. Student fetches detail: verify answer key and explanation are masked
+        status, detail, _ = self.call(f"/api/essay/detail?assignment_id={aid}", cookie=student["cookie"])
+        self.assertEqual(status, 200, detail)
+        student_qcfg = detail["problem"]["question_config"]
+        self.assertEqual(student_qcfg["max_score"], 5)
+        self.assertNotIn("correct_answer", student_qcfg)
+        self.assertNotIn("explanation", student_qcfg)
+
+        # 4. Student submits correct answer
+        status, submit_res, _ = self.call("/api/essay/answer", "POST", {
+            "assignment_id": aid,
+            "structured_answer": {"selected": True},
+            "submit": True,
+            "expected_version": 0,
+        }, cookie=student["cookie"])
+        self.assertEqual(status, 200, submit_res)
+
+        # 5. Teacher checks submissions: auto-graded score exists as unconfirmed draft
+        status, subs, _ = self.call(f"/api/essay/submissions?assignment_id={aid}", cookie=teacher["cookie"])
+        self.assertEqual(status, 200, subs)
+        st_row = [s for s in subs["students"] if s["student_id"] == student["id"]][0]
+        self.assertEqual(st_row["submission_status"], "submitted")
+        self.assertIsNotNone(st_row["grade"])
+        self.assertEqual(st_row["grade"]["total_score"], 5)
+        self.assertTrue(st_row["grade"]["auto_graded"])
+        self.assertFalse(st_row["grade"]["confirmed"])
+        self.assertFalse(st_row["grade"]["public"])
+
+        # 6. Student cannot see the unconfirmed/unpublic grade yet
+        status, detail_after, _ = self.call(f"/api/essay/detail?assignment_id={aid}", cookie=student["cookie"])
+        self.assertEqual(status, 200, detail_after)
+        self.assertIsNone(detail_after["result"])
+
+        # 7. Unconfirmed grade cannot be published directly
+        unconfirmed_gid = st_row["grade"]["id"]
+        status, err_pub, _ = self.call("/api/essay/publish", "POST", {"grading_id": unconfirmed_gid}, cookie=teacher["cookie"])
+        self.assertEqual(status, 409)
+        self.assertEqual(err_pub.get("code"), "UNCONFIRMED_GRADING")
+
+        # 8. Teacher confirms grade
+        version_id = st_row["version"]["id"]
+        rubric_id = subs["problem"]["rubrics"][0]["id"]
+        status, grade_res, _ = self.call("/api/essay/grade", "POST", {
+            "answer_version_id": version_id,
+            "scores": {rubric_id: 5},
+            "feedback": "참 잘했습니다.",
+            "confirm": True,
+        }, cookie=teacher["cookie"])
+        self.assertEqual(status, 200, grade_res)
+        confirmed_gid = grade_res["grading_id"]
+
+        # 9. Teacher publishes the confirmed grade
+        status, pub_res, _ = self.call("/api/essay/publish", "POST", {"grading_id": confirmed_gid}, cookie=teacher["cookie"])
+        self.assertEqual(status, 200, pub_res)
+
+        # 10. Student now sees the published grade
+        status, detail_pub, _ = self.call(f"/api/essay/detail?assignment_id={aid}", cookie=student["cookie"])
+        self.assertEqual(status, 200, detail_pub)
+        self.assertIsNotNone(detail_pub["result"])
+        self.assertEqual(detail_pub["result"]["total_score"], 5)
 
 
 if __name__ == "__main__":

@@ -225,6 +225,225 @@ async function problemView(parent) {
     fields.evaluation_mode=field(editorBox,'평가 방식','evaluation_mode','','select');
     [['score','점수형'],['level','수준형'],['feedback','서술 피드백형']].forEach(([v,label])=>option(fields.evaluation_mode,v,label));
     fields.evaluation_mode.value=p.evaluation_mode||'score';
+
+    fields.question_type=field(editorBox,'문항 유형','question_type','','select');
+    [['essay','서술형·논술형 (기본)'],['true_false','진위형 (O/X)'],['multiple_choice','선다형 (단일 선택)'],['matching','연결형'],['ordering','배열형'],['short_answer','단답형'],['fill_in_blank','괄호형 빈칸']].forEach(([v,label])=>option(fields.question_type,v,label));
+    fields.question_type.value=p.question_type||'essay';
+
+    const qtypeBox=el('div',null,{className:'qtype-config-box'});
+    editorBox.append(qtypeBox);
+    let currentConfig = (typeof p.question_config === 'string' ? JSON.parse(p.question_config || '{}') : p.question_config) || {};
+
+    function drawQTypeEditor() {
+      const type = fields.question_type.value;
+      qtypeBox.replaceChildren();
+      if (type === 'essay') {
+        qtypeBox.hidden = true;
+        return;
+      }
+      qtypeBox.hidden = false;
+      const typeLabel = fields.question_type.options?.[fields.question_type.selectedIndex]?.text || fields.question_type.value || type;
+      const defaultScore = (type === 'matching' ? ((currentConfig.pairs?.length || 2) * (currentConfig.points_per_pair || 2)) : 5);
+      const initialPoints = Number(currentConfig.max_score ?? currentConfig.points ?? defaultScore);
+      currentConfig.max_score = initialPoints;
+      currentConfig.points = initialPoints;
+      const pointsField = field(qtypeBox, '문항 배점 (점)', 'q_points', initialPoints, 'number');
+      pointsField.min = 1; pointsField.max = 1000;
+      pointsField.oninput = () => {
+        const val = Number(pointsField.value);
+        currentConfig.points = val;
+        currentConfig.max_score = val;
+      };
+
+      if (type === 'true_false') {
+        const sel = field(qtypeBox, '정답', 'q_tf_ans', '', 'select');
+        option(sel, 'true', '참 (O)');
+        option(sel, 'false', '거짓 (X)');
+        sel.value = currentConfig.correct_answer === false ? 'false' : 'true';
+        sel.onchange = () => { currentConfig.correct_answer = sel.value === 'true'; };
+        currentConfig.correct_answer = sel.value === 'true';
+        const exp = field(qtypeBox, '해설 (선택)', 'q_tf_exp', currentConfig.explanation || '', 'textarea');
+        exp.oninput = () => { currentConfig.explanation = exp.value; };
+      } else if (type === 'multiple_choice') {
+        qtypeBox.append(el('p', '보기를 2~6개 작성하고 정답을 하나 선택하세요.', {className: 'muted'}));
+        const optList = el('div');
+        qtypeBox.append(optList);
+        currentConfig.options = Array.isArray(currentConfig.options) && currentConfig.options.length ? currentConfig.options : [
+          {id: 'opt_1', text: '보기 1'}, {id: 'opt_2', text: '보기 2'}
+        ];
+        if (!currentConfig.correct_option_id && currentConfig.options.length) {
+          currentConfig.correct_option_id = currentConfig.options[0].id;
+        }
+        function drawOpts() {
+          optList.replaceChildren();
+          currentConfig.options.forEach((opt, idx) => {
+            const row = el('div', null, {className: 'qtype-choice-item'});
+            const rdo = el('input', null, {type: 'radio', name: 'correct_opt'});
+            rdo.checked = opt.id === currentConfig.correct_option_id;
+            rdo.onchange = () => { currentConfig.correct_option_id = opt.id; };
+            const txt = el('input', null, {type: 'text', value: opt.text || ''});
+            txt.placeholder = '보기 ' + (idx + 1);
+            txt.oninput = () => { opt.text = txt.value; };
+            add(row, rdo, el('span', '정답'), txt);
+            if (currentConfig.options.length > 2) {
+              row.append(button('삭제', () => {
+                currentConfig.options.splice(idx, 1);
+                if (currentConfig.correct_option_id === opt.id) {
+                  currentConfig.correct_option_id = currentConfig.options[0]?.id;
+                }
+                drawOpts();
+              }, true));
+            }
+            optList.append(row);
+          });
+        }
+        drawOpts();
+        if (currentConfig.options.length < 6) {
+          qtypeBox.append(button('보기 추가', () => {
+            if (currentConfig.options.length >= 6) return;
+            const newId = 'opt_' + (currentConfig.options.length + 1) + '_' + Math.random().toString(36).slice(2, 6);
+            currentConfig.options.push({id: newId, text: ''});
+            drawOpts();
+          }, true));
+        }
+      } else if (type === 'matching') {
+        qtypeBox.append(el('p', '왼쪽 항목과 오른쪽 항목의 정답 연결 쌍을 작성하세요 (2~8개).', {className: 'muted'}));
+        const pairList = el('div');
+        qtypeBox.append(pairList);
+        if (currentConfig.left_items && currentConfig.right_items && Array.isArray(currentConfig.pairs) && currentConfig.pairs[0]?.left_id) {
+          const lMap = Object.fromEntries(currentConfig.left_items.map(it => [it.id, it.text]));
+          const rMap = Object.fromEntries(currentConfig.right_items.map(it => [it.id, it.text]));
+          currentConfig.pairs = currentConfig.pairs.map(p => ({
+            left_text: lMap[p.left_id] || p.left_id,
+            right_text: rMap[p.right_id] || p.right_id
+          }));
+        }
+        currentConfig.pairs = Array.isArray(currentConfig.pairs) && currentConfig.pairs.length ? currentConfig.pairs : [
+          {left_text: '항목 1', right_text: '설명 1'}, {left_text: '항목 2', right_text: '설명 2'}
+        ];
+        function drawPairs() {
+          pairList.replaceChildren();
+          currentConfig.pairs.forEach((pair, idx) => {
+            const row = el('div', null, {className: 'qtype-pair-item'});
+            const leftInput = el('input', null, {type: 'text', value: pair.left_text || ''});
+            leftInput.placeholder = '왼쪽 항목 ' + (idx + 1);
+            leftInput.oninput = () => { pair.left_text = leftInput.value; };
+            const rightInput = el('input', null, {type: 'text', value: pair.right_text || ''});
+            rightInput.placeholder = '오른쪽 연결 항목 ' + (idx + 1);
+            rightInput.oninput = () => { pair.right_text = rightInput.value; };
+            add(row, leftInput, el('span', '↔'), rightInput);
+            if (currentConfig.pairs.length > 2) {
+              row.append(button('삭제', () => {
+                currentConfig.pairs.splice(idx, 1);
+                drawPairs();
+              }, true));
+            }
+            pairList.append(row);
+          });
+        }
+        drawPairs();
+        if (currentConfig.pairs.length < 8) {
+          qtypeBox.append(button('연결 쌍 추가', () => {
+            if (currentConfig.pairs.length >= 8) return;
+            currentConfig.pairs.push({left_text: '', right_text: ''});
+            drawPairs();
+          }, true));
+        }
+      } else if (type === 'ordering') {
+        qtypeBox.append(el('p', '올바른 순서대로 항목을 나열하세요 (2~8개). 학생에게는 섞여서 출제됩니다.', {className: 'muted'}));
+        const orderList = el('div');
+        qtypeBox.append(orderList);
+        currentConfig.items = Array.isArray(currentConfig.items) && currentConfig.items.length ? currentConfig.items : [
+          {text: '첫 번째 단계'}, {text: '두 번째 단계'}
+        ];
+        function drawOrders() {
+          orderList.replaceChildren();
+          currentConfig.items.forEach((item, idx) => {
+            const row = el('div', null, {className: 'qtype-order-item'});
+            add(row, el('strong', (idx + 1) + '. '));
+            const txt = el('input', null, {type: 'text', value: item.text || ''});
+            txt.placeholder = '항목 ' + (idx + 1);
+            txt.oninput = () => { item.text = txt.value; };
+            row.append(txt);
+            if (idx > 0) row.append(button('▲', () => { [currentConfig.items[idx-1], currentConfig.items[idx]] = [currentConfig.items[idx], currentConfig.items[idx-1]]; drawOrders(); }, true));
+            if (idx < currentConfig.items.length - 1) row.append(button('▼', () => { [currentConfig.items[idx], currentConfig.items[idx+1]] = [currentConfig.items[idx+1], currentConfig.items[idx]]; drawOrders(); }, true));
+            if (currentConfig.items.length > 2) row.append(button('삭제', () => { currentConfig.items.splice(idx, 1); drawOrders(); }, true));
+            orderList.append(row);
+          });
+        }
+        drawOrders();
+        if (currentConfig.items.length < 8) {
+          qtypeBox.append(button('항목 추가', () => {
+            if (currentConfig.items.length >= 8) return;
+            currentConfig.items.push({text: ''});
+            drawOrders();
+          }, true));
+        }
+      } else if (type === 'short_answer') {
+        const can = field(qtypeBox, '기준 정답 (필수)', 'q_canonical', currentConfig.canonical_answer || '', 'text');
+        can.oninput = () => { currentConfig.canonical_answer = can.value; };
+        const acc = field(qtypeBox, '추가 인정 답안 (줄바꿈으로 구분)', 'q_acceptable', (currentConfig.acceptable_answers || []).join('\n'), 'textarea');
+        acc.oninput = () => { currentConfig.acceptable_answers = acc.value.split('\n').map(s=>s.trim()).filter(Boolean); };
+        const cs = field(qtypeBox, '영문 대소문자 구분', 'q_case', '', 'checkbox');
+        cs.checked = currentConfig.case_sensitive === true;
+        cs.onchange = () => { currentConfig.case_sensitive = cs.checked; };
+      } else if (type === 'fill_in_blank') {
+        qtypeBox.append(el('p', '문제 내용 본문에 (      ) 또는 [[blank:b1]] 형태로 빈칸을 넣으세요.', {className: 'muted'}));
+        qtypeBox.append(button('본문에 빈칸 (      ) 삽입', () => {
+          const bodyEl = fields.body;
+          if (bodyEl) {
+            const blankText = '(      )';
+            const start = bodyEl.selectionStart ?? bodyEl.value.length;
+            const end = bodyEl.selectionEnd ?? bodyEl.value.length;
+            const val = bodyEl.value;
+            bodyEl.value = val.substring(0, start) + blankText + val.substring(end);
+            bodyEl.selectionStart = bodyEl.selectionEnd = start + blankText.length;
+            bodyEl.focus();
+            if (typeof Event !== 'undefined' && typeof bodyEl.dispatchEvent === 'function') {
+              try { bodyEl.dispatchEvent(new Event('input')); } catch(e) {}
+            }
+          }
+        }, true));
+        const blankList = el('div');
+        qtypeBox.append(blankList);
+        currentConfig.blanks = Array.isArray(currentConfig.blanks) && currentConfig.blanks.length ? currentConfig.blanks : [
+          {id: 'b1', canonical_answer: '', acceptable_answers: [], points: 5}
+        ];
+        function drawBlanks() {
+          blankList.replaceChildren();
+          currentConfig.blanks.forEach((b, idx) => {
+            const row = el('div', null, {className: 'qtype-blank-item'});
+            add(row, el('strong', '빈칸 ' + (idx + 1) + ' (' + (b.id || ('b' + (idx + 1))) + ')'));
+            const can = el('input', null, {type: 'text', value: b.canonical_answer || ''});
+            can.placeholder = '기준 정답';
+            can.oninput = () => { b.canonical_answer = can.value; };
+            const acc = el('input', null, {type: 'text', value: (b.acceptable_answers || []).join(', ')});
+            acc.placeholder = '추가 인정(쉼표 구분)';
+            acc.oninput = () => { b.acceptable_answers = acc.value.split(',').map(s=>s.trim()).filter(Boolean); };
+            const pts = el('input', null, {type: 'number', value: b.points ?? 5});
+            if (pts.style) pts.style.width = '70px'; pts.min = 1; pts.max = 1000;
+            pts.oninput = () => { b.points = Number(pts.value); };
+            add(row, can, acc, pts, el('span', '점'));
+            if (currentConfig.blanks.length > 1) {
+              row.append(button('삭제', () => { currentConfig.blanks.splice(idx, 1); drawBlanks(); }, true));
+            }
+            blankList.append(row);
+          });
+        }
+        drawBlanks();
+        if (currentConfig.blanks.length < 10) {
+          qtypeBox.append(button('빈칸 추가', () => {
+            if (currentConfig.blanks.length >= 10) return;
+            const newId = 'b' + (currentConfig.blanks.length + 1);
+            currentConfig.blanks.push({id: newId, canonical_answer: '', acceptable_answers: [], points: 5});
+            drawBlanks();
+          }, true));
+        }
+      }
+    }
+    fields.question_type.onchange = () => { drawQTypeEditor(); };
+    drawQTypeEditor();
+
     const learning=typeof learningEditor==='function'?learningEditor(editorBox,p,()=>fields.subject.value):null;
     const rubricBox=el('div');editorBox.append(el('h3','평가 기준'),rubricBox);
     const rubricFields=[];
@@ -249,7 +468,75 @@ async function problemView(parent) {
     const templateName=field(editorBox,'템플릿 이름','templateName');
     editorBox.append(button('현재 기준을 템플릿으로 저장',async()=>{const d=document();await api('library-save',{kind:'rubric',title:templateName.value,document:{rubrics:d.rubrics,evaluation_mode:d.problem.evaluation_mode}});notice('템플릿을 저장했습니다. 다시 열면 선택할 수 있습니다.');},true));
     if(typeof attachmentEditor==='function')attachmentEditor(editorBox,p);
-    function document(){const problem=Object.fromEntries(Object.entries(fields).map(([k,e])=>[k,e.value]));if(p.id)problem.id=p.id;problem.show_hint=fields.show_hint.checked;problem.char_limit=fields.char_limit.value?Number(fields.char_limit.value):null;const data={problem,rubrics:rubricFields.map(r=>({label:r.label.value,max_score:Number(r.score.value),description:r.description.value,student_description:learning?.enabled()?r.studentDescription.value:'',level_guide:Object.fromEntries(r.guide.value.split('\n').filter(Boolean).map(line=>{const index=line.indexOf(':');if(index<1)throw new Error('수준 기준은 점수:설명 형식으로 입력해 주세요.');return [line.slice(0,index).trim(),line.slice(index+1).trim()];}))}))};const spec=learning?.document();if(spec)data.learning=spec;return data;}
+    function document(){
+      const problem=Object.fromEntries(Object.entries(fields).map(([k,e])=>[k,e.value]));
+      if(p.id)problem.id=p.id;
+      problem.show_hint=fields.show_hint.checked;
+      problem.char_limit=fields.char_limit.value?Number(fields.char_limit.value):null;
+      problem.question_type=fields.question_type.value;
+      let targetMaxScore = Number(currentConfig.max_score ?? currentConfig.points ?? 5);
+      if (problem.question_type !== 'essay') {
+        const qConfigToSave = { ...currentConfig };
+        if (problem.question_type === 'matching') {
+          const rawPairs = currentConfig.pairs || [];
+          const synthLeft = [];
+          const synthRight = [];
+          const synthPairs = [];
+          rawPairs.forEach((pair) => {
+            const lid = 'ml_' + Math.random().toString(36).slice(2, 10);
+            const rid = 'mr_' + Math.random().toString(36).slice(2, 10);
+            synthLeft.push({id: lid, text: String(pair.left_text || pair.left || '').trim()});
+            synthRight.push({id: rid, text: String(pair.right_text || pair.right || '').trim()});
+            synthPairs.push({left_id: lid, right_id: rid});
+          });
+          const pairCount = Math.max(1, synthPairs.length);
+          const pts = Math.max(1, Math.floor(targetMaxScore / pairCount) || 1);
+          const totalPairPoints = pts * pairCount;
+          targetMaxScore = Math.max(targetMaxScore, totalPairPoints);
+          qConfigToSave.left_items = synthLeft;
+          qConfigToSave.right_items = synthRight;
+          qConfigToSave.pairs = synthPairs;
+          qConfigToSave.points_per_pair = pts;
+          qConfigToSave.max_score = targetMaxScore;
+          qConfigToSave.points = targetMaxScore;
+        } else if (problem.question_type === 'fill_in_blank') {
+          let bIdx = 0;
+          const blanks = (currentConfig.blanks || []).map(b => ({ ...b }));
+          problem.body = (fields.body.value || '').replace(/\([ _\s]{2,}\)|（[ _\s]{2,}）|\(\s*\)/g, () => {
+            const bid = blanks[bIdx]?.id || ('b' + (bIdx + 1));
+            bIdx++;
+            return `[[blank:${bid}]]`;
+          });
+          fields.body.value = problem.body;
+          const totalBlankScore = blanks.reduce((acc, b) => acc + Number(b.max_score || b.points || 2), 0);
+          targetMaxScore = Number(currentConfig.max_score || totalBlankScore);
+          qConfigToSave.blanks = blanks;
+          qConfigToSave.max_score = targetMaxScore;
+          qConfigToSave.points = targetMaxScore;
+        } else if (problem.question_type === 'short_answer') {
+          qConfigToSave.case_sensitive = currentConfig.case_sensitive === true;
+          qConfigToSave.max_score = targetMaxScore;
+          qConfigToSave.points = targetMaxScore;
+        } else {
+          qConfigToSave.max_score = targetMaxScore;
+          qConfigToSave.points = targetMaxScore;
+        }
+        problem.question_config = qConfigToSave;
+      }
+      let rubricsToSave = rubricFields.map(r=>({label:r.label.value,max_score:Number(r.score.value),description:r.description.value,student_description:learning?.enabled()?r.studentDescription.value:'',level_guide:Object.fromEntries(r.guide.value.split('\n').filter(Boolean).map(line=>{const index=line.indexOf(':');if(index<1)throw new Error('수준 기준은 점수:설명 형식으로 입력해 주세요.');return [line.slice(0,index).trim(),line.slice(index+1).trim()];}))}));
+      if (problem.question_type !== 'essay' && (!rubricsToSave.length || (rubricsToSave.length === 1 && !rubricsToSave[0].label))) {
+        rubricsToSave = [{
+          label: '문항 배점',
+          max_score: targetMaxScore,
+          description: '문항 유형별 자동 채점 배점',
+          student_description: '문항 배점',
+          level_guide: {}
+        }];
+      }
+      const data={problem,rubrics:rubricsToSave};
+      const spec=learning?.document();if(spec)data.learning=spec;
+      return data;
+    }
     async function draft(){await api('problem-draft',{key:p.id||'new',document:document()});notice('문제 초안을 서버에 저장했습니다.');}
     add(editorBox,button('평가 항목 추가',()=>{rubric();learning?.invalidate();},true),button('임시 저장',draft,true),button('미리보기',()=>{notice(fields.body.value+'\n총점: '+rubricFields.reduce((n,r)=>n+Number(r.score.value),0)+(learning?.enabled()?'\n학생용 기준:\n'+rubricFields.map(r=>r.studentDescription.value).join('\n'):''));},true),
       button('문제 저장',async()=>save(p.id)),button('저장 후 배포',async()=>{await save(p.id);await render('assignments');}),button('새 문제로 복제',async()=>save(null),true));
@@ -323,7 +610,62 @@ async function gradeView(parent,report,student) {
   const box=card(parent,student.name+' · 답안 채점');
   const split=el('div',null,{className:'grading-split-layout'}),answerPane=el('div',null,{className:'grading-answer-pane'}),rubricPane=el('div',null,{className:'card grading-rubric-pane'});
   add(split,answerPane,rubricPane);box.append(split);
-  add(answerPane,el('p',report.problem.body),el('div',student.version.body,{className:'answer-text'}));
+  add(answerPane,el('p',report.problem.body));
+
+  const qType = report.problem.question_type || 'essay';
+  const qConfig = (typeof report.problem.question_config === 'string' ? JSON.parse(report.problem.question_config || '{}') : report.problem.question_config) || {};
+  const studentStructured = (typeof student.version?.structured_answer === 'string' ? JSON.parse(student.version?.structured_answer || '{}') : student.version?.structured_answer) || {};
+
+  if (qType !== 'essay') {
+    const qLabels = {true_false: '진위형 (O/X)', multiple_choice: '선다형', matching: '연결형', ordering: '배열형', short_answer: '단답형', fill_in_blank: '괄호형 빈칸'};
+    const cmp = el('div', null, {className: 'grade-comparison-box'});
+    cmp.append(el('h4', '문항 유형: ' + (qLabels[qType] || qType)));
+    if (qType === 'true_false') {
+      const stSelected = studentStructured.selected ?? studentStructured.answer;
+      const stAns = stSelected === true ? '참 (O)' : stSelected === false ? '거짓 (X)' : (student.version?.body || '미응답');
+      const corAns = qConfig.correct_answer === true ? '참 (O)' : '거짓 (X)';
+      const isMatch = stSelected === qConfig.correct_answer;
+      add(cmp, el('p', '학생 답안: ' + stAns + (isMatch ? ' ✅ 정답' : ' ❌ 오답')), el('p', '정답: ' + corAns, {className: 'muted'}));
+      if (qConfig.explanation) cmp.append(el('p', '해설: ' + qConfig.explanation, {className: 'muted'}));
+    } else if (qType === 'multiple_choice') {
+      const chosenOpt = (qConfig.options || []).find(o => o.id === studentStructured.selected_option_id);
+      const correctOpt = (qConfig.options || []).find(o => o.id === qConfig.correct_option_id);
+      const isMatch = studentStructured.selected_option_id === qConfig.correct_option_id;
+      add(cmp, el('p', '학생 선택: ' + (chosenOpt ? chosenOpt.text : (student.version?.body || '미응답')) + (isMatch ? ' ✅ 정답' : ' ❌ 오답')), el('p', '정답 보기: ' + (correctOpt ? correctOpt.text : ''), {className: 'muted'}));
+    } else if (qType === 'matching') {
+      const stPairs = studentStructured.pairs || [];
+      const corMap = qConfig.correct_pairs || Object.fromEntries((qConfig.pairs || []).map(p => [p.left_id, p.right_id]));
+      const leftMap = Object.fromEntries((qConfig.left_items || []).map(i => [i.id, i.text]));
+      const rightMap = Object.fromEntries((qConfig.right_items || []).map(i => [i.id, i.text]));
+      let matchCount = 0;
+      stPairs.forEach(p => {
+        const isCor = corMap[p.left_id] === p.right_id;
+        if (isCor) matchCount++;
+        cmp.append(el('p', (leftMap[p.left_id] || p.left_id) + ' → ' + (rightMap[p.right_id] || p.right_id) + (isCor ? ' ✅' : ' ❌')));
+      });
+      cmp.append(el('p', '연결 일치: ' + matchCount + ' / ' + Object.keys(corMap).length + ' 쌍', {className: 'muted'}));
+    } else if (qType === 'ordering') {
+      const stOrder = studentStructured.ordered_ids || studentStructured.ordered_item_ids || [];
+      const corOrder = qConfig.correct_order || (qConfig.items || []).map(i => i.id);
+      const itemMap = Object.fromEntries((qConfig.items || []).map(i => [i.id, i.text]));
+      const isMatch = stOrder.length > 0 && JSON.stringify(stOrder) === JSON.stringify(corOrder);
+      cmp.append(el('p', '학생 배열: ' + (stOrder.map((id, i) => (i+1) + '. ' + (itemMap[id] || id)).join(' → ') || student.version?.body || '미응답') + (isMatch ? ' ✅ 순서 일치' : ' ❌ 순서 불일치')));
+      cmp.append(el('p', '정답 순서: ' + corOrder.map((id, i) => (i+1) + '. ' + (itemMap[id] || id)).join(' → '), {className: 'muted'}));
+    } else if (qType === 'short_answer') {
+      const stText = studentStructured.text || student.version?.body || '';
+      cmp.append(el('p', '학생 답안: ' + (stText || '미응답')));
+      cmp.append(el('p', '기준 정답: ' + (qConfig.canonical_answer || ''), {className: 'muted'}));
+      if (qConfig.acceptable_answers?.length) cmp.append(el('p', '인정 답안: ' + qConfig.acceptable_answers.join(', '), {className: 'muted'}));
+    } else if (qType === 'fill_in_blank') {
+      const stBlanks = studentStructured.blanks || {};
+      (qConfig.blanks || []).forEach((b, idx) => {
+        const val = stBlanks[b.id] || '';
+        cmp.append(el('p', '빈칸 ' + (idx + 1) + ' (' + b.id + ') 학생 답안: ' + (val || '미응답') + ' | 정답: ' + b.canonical_answer + (b.acceptable_answers?.length ? ' (인정: ' + b.acceptable_answers.join(', ') + ')' : '')));
+      });
+    }
+    answerPane.append(cmp);
+  }
+  add(answerPane,el('div',student.version?.body||'',{className:'answer-text'}));
   if(student.version?.media?.length){
     const mediaWrap=el('div',null,{className:'student-version-media',style:'margin:10px 0;padding:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;'});
     mediaWrap.append(el('strong','제출된 그림·미디어 답안:'));
@@ -340,9 +682,12 @@ async function gradeView(parent,report,student) {
   const stampState=s=>s==='published'?['grading-stamp is-published','채점 상태: 결과 공개 완료']:s==='graded'?['grading-stamp is-graded','채점 상태: 채점 완료 (공개 전)']:s==='grading'?['grading-stamp','채점 상태: 임시 저장됨']:['grading-stamp','채점 상태: 미채점'];
   const [initStampClass,initStampText]=stampState(student.grading_status);
   const gradingStamp=el('p',initStampText,{className:initStampClass,role:'status',ariaLive:'polite'});
+  if (student.grade?.auto_graded) {
+    rubricPane.append(el('div', '⚡ 자동 채점 결과 반영됨 (교사 확인 후 완료/공개 가능)', {className: 'grade-auto-badge'}));
+  }
   rubricPane.append(gradingStamp);
   const mode=report.problem.evaluation_mode||'score';
-  const fields={};if(mode==='score')report.problem.rubrics.forEach(r=>{const f=field(rubricPane,r.label+' (0~'+r.max_score+'점) '+r.description,r.id,student.grade?.scores?.[r.id]??'','number');f.min=0;f.max=r.max_score;f.step=1;fields[r.id]=f;});
+  const fields={};if(mode==='score')(report.problem.rubrics||[]).forEach(r=>{const f=field(rubricPane,r.label+' (0~'+r.max_score+'점) '+r.description,r.id,student.grade?.scores?.[r.id]??'','number');f.min=0;f.max=r.max_score;f.step=1;fields[r.id]=f;});
   const level=field(rubricPane,'성취 수준','level','','select');option(level,'','선택하세요');['매우 잘함','잘함','보통','노력 필요'].forEach(v=>option(level,v,v));level.value=student.grade?.level||'';level.parentElement.hidden=mode!=='level';
   const sum=el('p');sum.hidden=mode!=='score';rubricPane.append(sum);const update=()=>{sum.textContent='합계 '+Object.values(fields).reduce((n,f)=>n+Number(f.value),0)+'점';};Object.values(fields).forEach(f=>f.oninput=update);update();
   const feedback=field(rubricPane,'교사 피드백','feedback',student.grade?.feedback||'','textarea');
@@ -422,7 +767,10 @@ async function studentAnswer(parent,id) {
     });
   }
   updateStepBar();
-  add(box,stepBar,el('p',detail.problem.subject+' · '+status(detail.answer?.submission_status)),el('p',detail.problem.body));
+  const qType=detail.problem.question_type||'essay';
+  const qConfig=detail.problem.question_config||{};
+  const displayBody=qType==='fill_in_blank'?(detail.problem.body||'').replace(/\[\[blank:[^\]]+\]\]/g,'(      )'):detail.problem.body;
+  add(box,stepBar,el('p',detail.problem.subject+' · '+status(detail.answer?.submission_status)),el('p',displayBody));
   if(typeof renderSupportProfileBanner==='function')api('support-profile').then(sp=>renderSupportProfileBanner(box,sp)).catch(()=>{});
   if(typeof renderLearningCriteria==='function')renderLearningCriteria(box,detail.problem);
   if(detail.problem.hint){const hint=el('details');add(hint,el('summary','힌트 보기'),el('p',detail.problem.hint));box.append(hint);}
@@ -430,8 +778,8 @@ async function studentAnswer(parent,id) {
   if(typeof renderWritingScaffold==='function')renderWritingScaffold(box,detail.problem,id);
   let pendingMedia=[],voiceCard=null;
   const editable=!['submitted','resubmission_complete'].includes(detail.answer?.submission_status);
-  const hasMultimodal=editable&&(typeof renderTouchCanvas==='function'||typeof renderVoiceInputComponent==='function'||typeof renderOcrPhotoComponent==='function');
-  const writePane=el('div',null,{className:'expression-pane',role:hasMultimodal?'tabpanel':undefined});
+  const hasMultimodal=editable&&qType==='essay'&&(typeof renderTouchCanvas==='function'||typeof renderVoiceInputComponent==='function'||typeof renderOcrPhotoComponent==='function');
+  const writePane=el('div',null,{className:'expression-pane',role:hasMultimodal?'tabpanel':undefined,hidden:qType!=='essay'});
   const drawPane=el('div',null,{className:'expression-pane',role:'tabpanel',hidden:true});
   const voicePane=el('div',null,{className:'expression-pane',role:'tabpanel',hidden:true});
   const ocrPane=el('div',null,{className:'expression-pane',role:'tabpanel',hidden:true});
@@ -477,15 +825,15 @@ async function studentAnswer(parent,id) {
   }
   const answer=field(writePane,'내 생각을 써 보세요','body',detail.version?.body||'','textarea');answer.className='answer';
   box.append(writePane);
-  if(typeof renderTouchCanvas==='function'&&editable){
+  if(typeof renderTouchCanvas==='function'&&editable&&qType==='essay'){
     renderTouchCanvas(drawPane,id,mid=>pendingMedia.push(mid));
     box.append(drawPane);
   }
-  if(typeof renderVoiceInputComponent==='function'&&editable){
+  if(typeof renderVoiceInputComponent==='function'&&editable&&qType==='essay'){
     voiceCard=renderVoiceInputComponent(voicePane,id,text=>{answer.value=(answer.value?answer.value+'\n':'')+text;dirty=true;count.textContent=answer.value.length+'자';answer.dispatchEvent(new Event('input'));selectTab('write');});
     box.append(voicePane);
   }
-  if(typeof renderOcrPhotoComponent==='function'&&editable){
+  if(typeof renderOcrPhotoComponent==='function'&&editable&&qType==='essay'){
     renderOcrPhotoComponent(ocrPane,id,mid=>pendingMedia.push(mid));
     box.append(ocrPane);
   }
@@ -498,14 +846,236 @@ async function studentAnswer(parent,id) {
       }
     });
   }
+  let widgetPane=null;
+  let currentStructured=detail.version?.structured_answer||null;
+  if(!currentStructured&&detail.version?.body){
+    if(qType==='true_false'){
+      const b=detail.version.body.trim();
+      if(b==='참 (True)'||b==='참'||b==='true')currentStructured={selected:true};
+      else if(b==='거짓 (False)'||b==='거짓'||b==='false')currentStructured={selected:false};
+    }else if(qType==='short_answer'){
+      currentStructured={text:detail.version.body.trim()};
+    }
+  }
+  if(!currentStructured){
+    if(qType==='true_false')currentStructured={selected:null};
+    else if(qType==='multiple_choice')currentStructured={selected_option_id:''};
+    else if(qType==='matching')currentStructured={pairs:[]};
+    else if(qType==='ordering')currentStructured={ordered_ids:(qConfig.items||[]).map(it=>it.id)};
+    else if(qType==='short_answer')currentStructured={text:''};
+    else if(qType==='fill_in_blank')currentStructured={blanks:{}};
+  }
+  function syncFromWidget(){
+    if(qType==='true_false'){
+      answer.value=currentStructured.selected===true?'참 (True)':currentStructured.selected===false?'거짓 (False)':'';
+    }else if(qType==='multiple_choice'){
+      const opt=(qConfig.options||[]).find(o=>o.id===currentStructured.selected_option_id);
+      answer.value=opt?opt.text:(currentStructured.selected_option_id||'');
+    }else if(qType==='matching'){
+      const lMap=Object.fromEntries((qConfig.left_items||[]).map(i=>[i.id,i.text]));
+      const rMap=Object.fromEntries((qConfig.right_items||[]).map(i=>[i.id,i.text]));
+      answer.value=(currentStructured.pairs||[]).map(p=>(lMap[p.left_id]||p.left_id)+' ➔ '+(rMap[p.right_id]||p.right_id)).join('\n');
+    }else if(qType==='ordering'){
+      const itMap=Object.fromEntries((qConfig.items||[]).map(i=>[i.id,i.text]));
+      answer.value=(currentStructured.ordered_ids||[]).map(iid=>itMap[iid]||iid).join(' ➔ ');
+    }else if(qType==='short_answer'){
+      answer.value=currentStructured.text||'';
+    }else if(qType==='fill_in_blank'){
+      const parts=[];const bDict=currentStructured.blanks||{};
+      (qConfig.blanks||[]).forEach((b,idx)=>{parts.push(`(${idx+1}번: ${bDict[b.id]||''})`);});
+      answer.value=parts.join(', ');
+    }
+    if(typeof Event!=='undefined'&&typeof answer.dispatchEvent==='function'){try{answer.dispatchEvent(new Event('input'));}catch(e){answer.oninput?.();}}else{answer.oninput?.();}
+  }
+  function renderStudentWidget(){
+    if(!widgetPane)return;
+    widgetPane.replaceChildren();
+    if(qType==='true_false'){
+      const container=el('div',null,{className:'tf-buttons'});
+      const btnTrue=button('⭕ 참 (True)',()=>{
+        if(answer.disabled)return;
+        currentStructured.selected=true;renderStudentWidget();syncFromWidget();
+      },currentStructured.selected!==true);
+      btnTrue.className='tf-btn'+(currentStructured.selected===true?' selected':'');
+      btnTrue.setAttribute('aria-pressed',String(currentStructured.selected===true));
+
+      const btnFalse=button('❌ 거짓 (False)',()=>{
+        if(answer.disabled)return;
+        currentStructured.selected=false;renderStudentWidget();syncFromWidget();
+      },currentStructured.selected!==false);
+      btnFalse.className='tf-btn'+(currentStructured.selected===false?' selected':'');
+      btnFalse.setAttribute('aria-pressed',String(currentStructured.selected===false));
+
+      if(answer.disabled){btnTrue.disabled=true;btnFalse.disabled=true;}
+      container.append(btnTrue,btnFalse);
+      widgetPane.append(container);
+    }else if(qType==='multiple_choice'){
+      const container=el('div',null,{className:'mc-options',role:'radiogroup',ariaLabel:'보기 선택'});
+      (qConfig.options||[]).forEach((opt,idx)=>{
+        const isSelected=currentStructured.selected_option_id===opt.id;
+        const optBtn=el('button',null,{
+          type:'button',
+          className:'mc-option-btn'+(isSelected?' selected':''),
+          role:'radio',
+          ariaChecked:String(isSelected)
+        });
+        if(answer.disabled)optBtn.disabled=true;
+        const numBadge=el('strong',` ${idx+1}. `);
+        const label=el('span',opt.text);
+        optBtn.append(numBadge,label);
+        optBtn.onclick=()=>{
+          if(answer.disabled)return;
+          currentStructured.selected_option_id=opt.id;
+          renderStudentWidget();
+          syncFromWidget();
+        };
+        container.append(optBtn);
+      });
+      widgetPane.append(container);
+    }else if(qType==='matching'){
+      const container=el('div',null,{className:'matching-container'});
+      container.append(el('p','각 왼쪽 항목에 알맞은 오른쪽 항목을 골라 연결해 보세요.',{className:'muted'}));
+      const pairMap={};
+      (currentStructured.pairs||[]).forEach(p=>{pairMap[p.left_id]=p.right_id;});
+      const rightItems=qConfig.right_items||[];
+
+      (qConfig.left_items||[]).forEach(lItem=>{
+        const row=el('div',null,{className:'matching-row'});
+        const lLabel=el('div',lItem.text,{className:'matching-left-label'});
+        const arrow=el('span','➔',{style:'color: var(--muted); font-size: 1.2rem;'});
+        const select=el('select',null,{className:'matching-right-select',ariaLabel:lItem.text+'에 연결할 항목'});
+        if(answer.disabled)select.disabled=true;
+
+        const defaultOpt=el('option','-- 선택하세요 --',{value:''});
+        select.append(defaultOpt);
+        rightItems.forEach(rItem=>{
+          const o=el('option',rItem.text,{value:rItem.id});
+          if(pairMap[lItem.id]===rItem.id)o.selected=true;
+          select.append(o);
+        });
+
+        select.onchange=()=>{
+          if(answer.disabled)return;
+          if(select.value)pairMap[lItem.id]=select.value;
+          else delete pairMap[lItem.id];
+          currentStructured.pairs=Object.entries(pairMap).map(([left_id,right_id])=>({left_id,right_id}));
+          syncFromWidget();
+        };
+
+        row.append(lLabel,arrow,select);
+        container.append(row);
+      });
+      widgetPane.append(container);
+    }else if(qType==='ordering'){
+      const container=el('div',null,{className:'ordering-container'});
+      container.append(el('p','위·아래 이동 버튼을 눌러 올바른 순서대로 나열해 보세요.',{className:'muted'}));
+      const itemMap=Object.fromEntries((qConfig.items||[]).map(it=>[it.id,it]));
+      let ordered=(currentStructured.ordered_ids||[]).filter(id=>itemMap[id]);
+      if(ordered.length===0){
+        ordered=(qConfig.items||[]).map(it=>it.id);
+        currentStructured.ordered_ids=ordered;
+      }
+
+      ordered.forEach((iid,idx)=>{
+        const it=itemMap[iid];
+        if(!it)return;
+        const row=el('div',null,{className:'ordering-item'});
+        const numBadge=el('strong',`[${idx+1}] `,{style:'color: var(--green); min-width: 32px;'});
+        const text=el('span',it.text,{className:'ordering-item-text'});
+        const actions=el('div',null,{className:'ordering-item-actions'});
+
+        const upBtn=button('▲ 위로',()=>{
+          if(answer.disabled||idx===0)return;
+          const temp=ordered[idx];
+          ordered[idx]=ordered[idx-1];
+          ordered[idx-1]=temp;
+          currentStructured.ordered_ids=[...ordered];
+          renderStudentWidget();
+          syncFromWidget();
+        },true);
+        upBtn.disabled=answer.disabled||idx===0;
+
+        const downBtn=button('▼ 아래로',()=>{
+          if(answer.disabled||idx===ordered.length-1)return;
+          const temp=ordered[idx];
+          ordered[idx]=ordered[idx+1];
+          ordered[idx+1]=temp;
+          currentStructured.ordered_ids=[...ordered];
+          renderStudentWidget();
+          syncFromWidget();
+        },true);
+        downBtn.disabled=answer.disabled||idx===ordered.length-1;
+
+        actions.append(upBtn,downBtn);
+        row.append(numBadge,text,actions);
+        container.append(row);
+      });
+      widgetPane.append(container);
+    }else if(qType==='short_answer'){
+      const container=el('div',null,{style:'margin: 14px 0;'});
+      container.append(el('label','단답형 답안 입력:',{style:'display: block; font-weight: bold; margin-bottom: 8px;'}));
+      const input=el('input',null,{
+        type:'text',
+        className:'short-answer-input',
+        placeholder:'정답을 입력하세요',
+        value:currentStructured.text||'',
+        ariaLabel:'단답형 답안'
+      });
+      if(answer.disabled)input.disabled=true;
+      input.oninput=()=>{
+        currentStructured.text=input.value;
+        syncFromWidget();
+      };
+      container.append(input);
+      widgetPane.append(container);
+    }else if(qType==='fill_in_blank'){
+      const container=el('div',null,{className:'fill-blank-text'});
+      const bodyText=detail.problem.body||'';
+      const blankMap=Object.fromEntries((qConfig.blanks||[]).map(b=>[b.id,b]));
+      const currentBlanks=currentStructured.blanks||{};
+      const regex=/\[\[blank:([^\]]+)\]\]|\([ _\s]{2,}\)|（[ _\s]{2,}）/g;
+      let lastIdx=0,match,fallbackIdx=0;
+
+      while((match=regex.exec(bodyText))!==null){
+        const textBefore=bodyText.substring(lastIdx,match.index);
+        if(textBefore)container.append(document.createTextNode(textBefore));
+        const bid=match[1]||((qConfig.blanks||[])[fallbackIdx]?.id||('b'+(fallbackIdx+1)));
+        fallbackIdx++;
+        const blankInput=el('input',null,{
+          type:'text',
+          className:'fill-blank-input',
+          placeholder:'빈칸 입력',
+          value:currentBlanks[bid]||'',
+          ariaLabel:(blankMap[bid]?'빈칸 '+bid:'빈칸')
+        });
+        if(answer.disabled)blankInput.disabled=true;
+        blankInput.oninput=()=>{
+          currentBlanks[bid]=blankInput.value;
+          currentStructured.blanks=currentBlanks;
+          syncFromWidget();
+        };
+        container.append(blankInput);
+        lastIdx=regex.lastIndex;
+      }
+      const textAfter=bodyText.substring(lastIdx);
+      if(textAfter)container.append(document.createTextNode(textAfter));
+      widgetPane.append(container);
+    }
+  }
+  if(qType!=='essay'){
+    widgetPane=el('div',null,{className:'qtype-student-widget',role:'region',ariaLabel:'문항 풀이 영역'});
+    box.append(widgetPane);
+    renderStudentWidget();
+  }
   if(detail.problem.char_limit)answer.maxLength=detail.problem.char_limit;
   const saved=el('p','저장된 답안을 불러왔습니다.',{role:'status',className:'saved'}),count=el('span');add(box,count,saved);
+  if(qType!=='essay')count.hidden=true;
   let version=detail.answer?.current_version||0,dirty=false,chain=Promise.resolve(),disposed=false,timer,pending=null,comparisonBtn=null;
   const localClient=crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random(),recovery=card(box,'이 기기에 보관한 답안'),conflicts=el('div');box.append(conflicts);
   let localRevision='',localWrites=Promise.resolve();
   async function preserve(){
     if(typeof EssayOffline==='undefined'||!EssayOffline.ready())return;
-    const record={body:answer.value,baseVersion:version,pending,revision:crypto.randomUUID(),updatedAt:Date.now()};localRevision=record.revision;
+    const record={body:answer.value,structured_answer:currentStructured,baseVersion:version,pending,revision:crypto.randomUUID(),updatedAt:Date.now()};localRevision=record.revision;
     localWrites=localWrites.catch(()=>{}).then(()=>EssayOffline.put(id,localClient,record));
     try{await localWrites;}catch(error){saved.textContent='기기 보관 실패: '+error.message;saved.className='error';}
   }
@@ -513,6 +1083,7 @@ async function studentAnswer(parent,id) {
   const closed=!!detail.assignment.due_at&&Date.now()>Date.parse(detail.assignment.due_at)&&!detail.assignment.allow_late;
   const future=!!detail.assignment.starts_at&&Date.now()<Date.parse(detail.assignment.starts_at);
   answer.disabled=locked||closed||future||detail.assignment.status==='ended'||(detail.assignment.status==='closed'&&!detail.assignment.deadline_extended);
+  renderStudentWidget();
   async function save(submit=false) {
     if(disposed)return;
     chain=chain.catch(()=>{}).then(async()=>{
@@ -525,10 +1096,28 @@ async function studentAnswer(parent,id) {
           const result=await api('answer',pending);
           version=result.version;pending=null;return result;
         }
-        if(pending){const previous=pending,replayed=await transmit();if(previous.submit||previous.body===body&&previous.submit===submit){dirty=answer.value!==previous.body;await finished(replayed,previous.submit);return;}}
-        pending={assignment_id:id,body,expected_version:version,submit,media_ids:pendingMedia,request_id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2)};
+        if(pending){
+          const previous=pending,replayed=await transmit();
+          const isSameBody=(previous.body===body);
+          const isSameStructured=JSON.stringify(previous.structured_answer??null)===JSON.stringify(currentStructured??null);
+          if(previous.submit||(isSameBody&&isSameStructured&&previous.submit===submit)){
+            dirty=(answer.value!==previous.body)||(JSON.stringify(previous.structured_answer??null)!==JSON.stringify(currentStructured??null));
+            await finished(replayed,previous.submit);
+            return;
+          }
+        }
+        pending={
+          assignment_id:id,
+          body,
+          structured_answer:currentStructured?JSON.parse(JSON.stringify(currentStructured)):null,
+          expected_version:version,
+          submit,
+          media_ids:pendingMedia,
+          request_id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2)
+        };
         const r=await transmit();
-        dirty=answer.value!==body;await finished(r,submit);
+        dirty=(answer.value!==body)||(JSON.stringify(currentStructured??null)!==JSON.stringify(pending?.structured_answer??null));
+        await finished(r,submit);
       } catch(error) {if(error.status&&error.status<500&&error.status!==401)pending=null;dirty=true;await preserve();saved.textContent='저장 실패: '+error.message+' 기기 보관 상태를 확인하고 재시도해 주세요.';saved.className='error';if(error.status===409)conflicts.hidden=false;throw error;}
     });
     return chain;
@@ -540,7 +1129,7 @@ async function studentAnswer(parent,id) {
     if(typeof EssayOffline!=='undefined'&&EssayOffline.ready()){
       if(dirty)await preserve();else{await localWrites.catch(()=>{});await EssayOffline.remove(id,localClient,localRevision);}
     }
-    if(submitted){dirty=false;answer.disabled=true;retry.disabled=true;submitBtn.disabled=true;if(comparisonBtn&&r.status==='resubmission_complete')comparisonBtn.hidden=false;await refresh();}
+    if(submitted){dirty=false;answer.disabled=true;retry.disabled=true;submitBtn.disabled=true;renderStudentWidget();if(comparisonBtn&&r.status==='resubmission_complete')comparisonBtn.hidden=false;await refresh();}
   }
   answer.oninput=()=>{dirty=true;updateStepBar(answer.value);count.textContent=answer.value.length+'자';saved.textContent='저장 대기 중';saved.className='saved is-saving';preserve().then(()=>{if(dirty&&typeof EssayOffline!=='undefined'&&EssayOffline.ready()&&saved.className!=='error')saved.textContent='이 기기에 보관됨 · 서버 저장 대기';});clearTimeout(timer);timer=setTimeout(()=>save().catch(()=>{}),5000);};
   count.textContent=answer.value.length+'자';
@@ -548,8 +1137,8 @@ async function studentAnswer(parent,id) {
   beforeNavigate=async()=>{voiceCard?.stopVoiceListening?.();if(dirty)await save();};
   const submitBtn=button('제출하기',async()=>{
     if(!confirm('이 답안으로 제출할까요? 제출 후에는 선생님이 허용해야 수정할 수 있어요.'))return;
-    clearTimeout(timer);answer.disabled=true;submitBtn.disabled=true;
-    try {await save(true);}catch(error){answer.disabled=false;submitBtn.disabled=false;throw error;}
+    clearTimeout(timer);answer.disabled=true;submitBtn.disabled=true;renderStudentWidget();
+    try {await save(true);}catch(error){answer.disabled=false;submitBtn.disabled=false;renderStudentWidget();throw error;}
   });
   retry.disabled=submitBtn.disabled=answer.disabled;
   add(box,retry,submitBtn,button('과제 목록',async()=>{if(dirty)await save();await refresh();render();},true));
@@ -565,7 +1154,7 @@ async function studentAnswer(parent,id) {
     records.forEach(record=>{
       const row=card(recovery,'보관 시각 '+stamp(record.updatedAt));row.append(el('pre',record.body));
       const restored=()=>{row.remove();if(!recovery.querySelector('.card'))recovery.hidden=true;};
-      const restore=button('이 답안 이어 쓰기',async()=>{if(!confirm('기기 보관 답안을 화면에 불러올까요? 서버 답안은 아직 바뀌지 않습니다.'))return;answer.value=record.body;version=record.baseVersion;pending=record.pending;dirty=true;count.textContent=answer.value.length+'자';await preserve();await EssayOffline.remove(id,record.client,record.revision);restored();saved.textContent='기기 답안 복원 · 서버 확인 전';},true);restore.disabled=answer.disabled;
+      const restore=button('이 답안 이어 쓰기',async()=>{if(!confirm('기기 보관 답안을 화면에 불러올까요? 서버 답안은 아직 바뀌지 않습니다.'))return;answer.value=record.body;if(record.structured_answer){currentStructured=record.structured_answer;renderStudentWidget();}version=record.baseVersion;pending=record.pending;dirty=true;count.textContent=answer.value.length+'자';await preserve();await EssayOffline.remove(id,record.client,record.revision);restored();saved.textContent='기기 답안 복원 · 서버 확인 전';},true);restore.disabled=answer.disabled;
       add(row,restore,button('이 기기 보관본 지우기',async()=>{if(!confirm('서버 자료는 유지됩니다. 이 기기의 보관본을 지울까요?'))return;await EssayOffline.remove(id,record.client,record.revision);restored();},true));
     });
   }else recovery.hidden=true;

@@ -205,8 +205,17 @@ class EssayCurriculumMixin:
             if not db.execute('SELECT 1 FROM curriculum_releases WHERE id=? AND archived=0',(standard['release_id'],)).fetchone():
                 raise self.Error('보관된 교육과정 자료가 연결되어 있습니다. 문제의 기준을 다시 확인해 주세요.',409)
 
-    def student_problem(self, problem):
-        result=copy.deepcopy(problem)
+    def student_problem(self, problem, student_id: str = "", assignment_id: str = ""):
+        try:
+            from .essay_questions import sanitize_question_for_student
+            from .essay_secrets import SecretStore
+        except ImportError:
+            from essay_questions import sanitize_question_for_student
+            from essay_secrets import SecretStore
+        result = sanitize_question_for_student(
+            problem, student_id, assignment_id,
+            matching_id_secret=(self.matching_id_secret()
+                                if problem.get('question_type') == 'matching' else None))
         if 'learning' in result:
             result['learning']={'version':1,'standards':[{k:s[k] for k in ['code','body','subject','grade_band','content_area','source_location','release']} for s in result['learning']['standards']]}
             # Release review notes are teacher material, not student guidance.
@@ -223,3 +232,10 @@ class EssayCurriculumMixin:
         else:
             result['rubrics']=[{k:r[k] for k in ['id','label','max_score'] if k in r} for r in result['rubrics']]
         return result
+
+    def matching_id_secret(self):
+        try:
+            from .essay_secrets import SecretStore
+        except ImportError:
+            from essay_secrets import SecretStore
+        return SecretStore(self.path).matching_id_secret()

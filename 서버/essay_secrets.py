@@ -40,6 +40,26 @@ class SecretStore:
         with _MASTER_LOCK:
             return self._master_locked(create)
 
+    def matching_id_secret(self):
+        """Return a stable server-only key for per-student matching IDs."""
+        if os.name != 'nt':
+            return self.master(create=True)
+        path=self.directory/'matching-id.key'
+        owner='matching-id-map-v1'
+        with _MASTER_LOCK:
+            self.directory.mkdir(parents=True,exist_ok=True,mode=0o700)
+            if not path.exists():
+                protected=self.dpapi(secrets.token_bytes(32),owner)
+                try:
+                    fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+                except FileExistsError:
+                    pass
+                else:
+                    with os.fdopen(fd,'wb') as f:
+                        f.write(protected);f.flush();os.fsync(f.fileno())
+            encrypted=path.read_bytes()
+            return self.dpapi(encrypted,owner,True)
+
     def _master_locked(self, create):
         path=self.directory/'master.key'
         if create and not path.exists():

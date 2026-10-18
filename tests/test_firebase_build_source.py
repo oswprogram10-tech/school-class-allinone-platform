@@ -13,6 +13,8 @@ class RuntimeSourceTests(unittest.TestCase):
             self.assertIn(f"교사용_프로그램/{game}/server.js",files)
         self.assertIn("교사용_프로그램/edu-runner-3d/frontend_build/teacher.html",files)
         self.assertIn("학생용_프로그램/alley8/data/quiz_data.json",files)
+        for name in ("cloud/inquiry_service.py", "cloud/question_types.py", "cloud/secret_keys.py"):
+            self.assertIn(name, files)
         self.assertTrue(any(name.endswith("migration.sql") for name in files))
         for name in files:
             self.assertNotIn("node_modules",Path(name).parts)

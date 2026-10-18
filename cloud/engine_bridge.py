@@ -25,7 +25,7 @@ ENGINES = {
 
 
 class EngineBridge:
-    def __init__(self, identity, games, materials):
+    def __init__(self, identity, games, materials=None):
         self.identity, self.db, self.games, self.materials = identity, identity.db, games, materials
 
     @staticmethod

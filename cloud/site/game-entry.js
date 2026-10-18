@@ -1,7 +1,11 @@
 'use strict';
 (()=>{
- const params=new URLSearchParams(location.hash.slice(1));
- const id=params.get('game'),classId=params.get('class_id'),roomCode=params.get('room_code');
+ const searchParams=new URLSearchParams(location.search);
+ const hashParams=new URLSearchParams(location.hash.startsWith('#')?location.hash.slice(1):location.hash);
+ const getParam=k=>searchParams.get(k)||hashParams.get(k);
+ let id=getParam('game')||getParam('game_id'),classId=getParam('class_id'),roomCode=getParam('room_code');
+ const activityId=getParam('activity_id');
+ let groupName=getParam('group');
  history.replaceState(null,'',location.pathname+location.search);
  const engines=new Set(['alley8','donut','pico','edu-runner-3d']);
  const note=text=>document.getElementById('notice').textContent=text;
@@ -15,11 +19,16 @@
  }
  let selected=null;
  async function launch(){
-  await api('games/'+encodeURIComponent(id)+'/join',{class_id:classId,room_code:join.elements.room_code.value.trim()});
+  const code=join.elements.room_code.value.trim();
+  if(!/^[0-9]{4}$/.test(code))throw Error('4자리 숫자 방 코드를 입력해 주세요.');
+  await api('games/'+encodeURIComponent(id)+'/join',{class_id:classId,room_code:code});
   if(engines.has(id)){
    const ticket=await api('games/'+encodeURIComponent(id)+'/engine-ticket',{class_id:classId});
    const url=new URL(ticket.launch_url);if(url.protocol!=='https:'&&!(location.hostname==='127.0.0.1'&&url.hostname==='127.0.0.1'))throw Error('안전한 게임 실행 주소가 아닙니다.');
-   const native=new URLSearchParams();for(const key of ['room','code','group','pin'])if(params.has(key))native.set(key,params.get(key));
+   const native=new URLSearchParams();for(const key of ['room','code','group','pin']){const val=getParam(key);if(val)native.set(key,val);}
+   if(groupName)native.set('group',groupName);
+   native.set('code',code);
+   native.set('room',code);
    const form=document.createElement('form');form.method='POST';form.action=url.href;
    for(const [name,value]of Object.entries({token:ticket.token,native_query:native.toString()})){const input=document.createElement('input');input.type='hidden';input.name=name;input.value=value;form.append(input);}
    document.body.append(form);form.submit();return;
@@ -28,14 +37,29 @@
  }
  join.addEventListener('submit',event=>{event.preventDefault();const button=join.querySelector('button');button.disabled=true;launch().catch(error=>note(error.message)).finally(()=>{button.disabled=false;});});
  (async()=>{
-  if(!/^[A-Za-z0-9_-]{1,128}$/.test(id||'')||!classId||!/^[A-Za-z0-9_-]{1,128}$/.test(classId)||!/^[0-9]{4}$/.test(roomCode||''))throw Error('올바른 게임 입장 QR이 아닙니다. 선생님에게 새 QR을 요청해 주세요.');
-  join.elements.room_code.value=roomCode;
+  if(activityId){
+   const q=new URLSearchParams({activity_id:activityId});
+   if(id)q.set('game_id',id);
+   const verified=await api('inquiry/game-launch?'+q.toString());
+   id=verified.game_id||id;
+   classId=verified.class_id||classId;
+   roomCode=verified.room_code||roomCode;
+   groupName=verified.group_name||groupName;
+  }
+  if(!/^[A-Za-z0-9_-]{1,128}$/.test(id||'')||!classId||!/^[A-Za-z0-9_-]{1,128}$/.test(classId))throw Error('올바른 게임 입장 QR이 아닙니다. 선생님에게 새 QR을 요청해 주세요.');
+  if(!roomCode&&!activityId)throw Error('올바른 게임 입장 QR이 아닙니다. 선생님에게 새 QR을 요청해 주세요.');
+  if(roomCode){
+   if(!/^[0-9]{4}$/.test(roomCode))throw Error('올바른 게임 입장 QR이 아닙니다. 선생님에게 새 QR을 요청해 주세요.');
+   join.elements.room_code.value=roomCode;
+  }
   let user;try{user=await api('essay/session');}catch{}
   if(user?.role!=='student'){note(user?.role==='teacher'?'교사는 게임 관제실에서 게임을 열어 주세요.':'학생은 선생님이 나눠 준 개인 입장 QR로 먼저 로그인해 주세요.');loginHelp.hidden=false;return;}
   const data=await api('games/participation');
   selected=(data.games||[]).find(game=>game.id===id&&game.class_id===classId);
   if(!selected){note('이 학급에서 현재 참여할 수 있는 게임이 아닙니다. 선생님에게 새 QR을 요청해 주세요.');return;}
   document.getElementById('game-title').textContent=selected.title||'선생님이 안내한 게임';
-  join.hidden=false;note(user.name+' 학생, 안내받은 게임 방으로 입장할 수 있어요.');
+  join.hidden=false;
+  const welcomeMsg=groupName?`${user.name} 학생 [${groupName} 모둠], 안내받은 게임 방으로 입장할 수 있어요.`:`${user.name} 학생, 안내받은 게임 방으로 입장할 수 있어요.`;
+  note(welcomeMsg);
  })().catch(error=>note(error.message));
 })();

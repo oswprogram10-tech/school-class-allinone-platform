@@ -1,0 +1,402 @@
+/* Together Inquiry Lab ('함께 탐구실') Student Stylesheet */
+
+.student-stepper {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 0;
+  margin: 12px 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.student-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  font-size: 14px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.student-step.active {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+  font-weight: 700;
+}
+
+.student-step.completed {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.group-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 20px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  border-left-width: 8px;
+  margin-bottom: 20px;
+}
+
+.my-role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: #f0fdf4;
+  border: 2px solid #86efac;
+  border-radius: 24px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #166534;
+}
+
+/* Tab Bar */
+.workspace-tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 2px solid var(--line);
+  margin-bottom: 20px;
+  overflow-x: auto;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 10px 18px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 16px;
+}
+
+.tab-btn:hover {
+  background: rgba(0,0,0,0.02);
+}
+
+.tab-btn.active {
+  color: var(--green);
+  border-bottom-color: var(--green);
+  background: none;
+}
+
+/* Idea Cards Board */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.idea-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 120px;
+  border-top-width: 5px;
+}
+
+.cat-질문 { border-top-color: #3b82f6; }
+.cat-발견 { border-top-color: #f59e0b; }
+.cat-의견 { border-top-color: #10b981; }
+.cat-근거 { border-top-color: #8b5cf6; }
+.cat-생각 { border-top-color: #64748b; }
+
+.card-category-chip {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.category-filter-chip {
+  padding: 4px 12px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: white;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.category-filter-chip.selected {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+
+/* Confidentiality banner */
+.confidential-box {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #166534;
+}
+
+/* Pause banner */
+.pause-banner {
+  background: #fef3c7;
+  border: 2px solid #f59e0b;
+  border-radius: 12px;
+  padding: 16px 20px;
+  color: #92400e;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* File Upload & Submitted Materials */
+.file-upload-zone {
+  border: 2px dashed #94a3b8;
+  border-radius: 12px;
+  padding: 24px 20px;
+  text-align: center;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin: 12px 0;
+}
+.file-upload-zone:hover, .file-upload-zone.dragover {
+  border-color: var(--green, #1E6B4B);
+  background: #f0fdf4;
+}
+.upload-progress-container {
+  margin: 12px 0;
+  background: #e2e8f0;
+  border-radius: 8px;
+  height: 12px;
+  overflow: hidden;
+  position: relative;
+}
+.upload-progress-bar {
+  background: var(--green, #1E6B4B);
+  height: 100%;
+  width: 0%;
+  transition: width 0.15s ease;
+}
+.file-badge-pdf {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #fee2e2;
+  color: #991b1b;
+}
+.file-badge-pptx {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #dbeafe;
+  color: #1e40af;
+}
+.file-item-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  background: white;
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+
+/* In-App Presentation & Document Viewer Modal */
+.viewer-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.75);
+  display: flex;
+  flex-direction: column;
+  z-index: 9999;
+  backdrop-filter: blur(4px);
+}
+.viewer-modal-container {
+  display: flex;
+  flex-direction: column;
+  width: 96vw;
+  max-width: 1280px;
+  height: 92vh;
+  margin: auto;
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+}
+.viewer-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 20px;
+  background: #1e293b;
+  color: #f8fafc;
+}
+.viewer-controls-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.viewer-btn {
+  background: #334155;
+  color: #f8fafc;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 32px;
+}
+.viewer-btn:hover {
+  background: #475569;
+}
+.viewer-btn.active {
+  background: var(--green, #1E6B4B);
+  border-color: #86efac;
+}
+.viewer-body-container {
+  flex: 1;
+  background: #0f172a;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 16px;
+}
+/* Slide Presentation Stage */
+.slide-stage-canvas {
+  width: 100%;
+  max-width: 1000px;
+  min-height: 540px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  padding: 40px 50px;
+  box-sizing: border-box;
+}
+.slide-stage-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 28px 0;
+  padding-bottom: 16px;
+  border-bottom: 3px solid #e2e8f0;
+  line-height: 1.3;
+}
+.slide-stage-content-area {
+  display: flex;
+  gap: 28px;
+  flex: 1;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+}
+.slide-stage-bullets {
+  flex: 1.2;
+  font-size: 20px;
+  line-height: 1.8;
+  color: #1e293b;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.slide-stage-bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.slide-bullet-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green, #1E6B4B);
+  margin-top: 14px;
+  flex-shrink: 0;
+}
+.slide-bullet-text {
+  flex: 1;
+}
+.slide-stage-media {
+  flex: 1;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+}
+.slide-stage-media img {
+  max-width: 100%;
+  max-height: 380px;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  border: 1px solid #cbd5e1;
+}
+.slide-stage-media.has-only-images {
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+}
+.slide-stage-media.has-only-images img {
+  max-height: 440px;
+}
+.slide-notes-drawer {
+  background: #f8fafc;
+  border-top: 2px dashed #cbd5e1;
+  padding: 14px 20px;
+  font-size: 14px;
+  color: #475569;
+  border-radius: 6px;
+  margin-top: 16px;
+}
+/* Fullscreen presentation modifier */
+.viewer-modal-overlay.is-fullscreen .viewer-modal-container {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  border-radius: 0;
+}
+.viewer-modal-overlay.is-fullscreen .slide-stage-canvas {
+  max-width: 1300px;
+  min-height: 700px;
+  font-size: 24px;
+}
+.viewer-modal-overlay.is-fullscreen .slide-stage-title {
+  font-size: 42px;
+}
+

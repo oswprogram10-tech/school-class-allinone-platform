@@ -1,4 +1,5 @@
 """Authenticated essay workflows; the classroom/game bus stays independent."""
+import copy
 import csv
 import hashlib
 import hmac
@@ -28,6 +29,11 @@ try:
     from .essay_stage2 import EssayStage2Mixin, STAGE2_SCHEMA_VERSION
     from .essay_stage3 import EssayStage3Mixin, STAGE3_SCHEMA_VERSION
     from .essay_stage4 import EssayStage4Mixin, STAGE4_SCHEMA_VERSION
+    from .essay_questions import (
+        QUESTION_TYPES, validate_question_config, auto_grade_answer,
+        format_answer_body, QuestionValidationError,
+        canonicalize_matching_pairs, project_matching_pairs_for_student
+    )
     SCHEMA_VERSION = STAGE4_SCHEMA_VERSION
 except ImportError:
     from essay_store import EssayStore, utc_now
@@ -39,6 +45,11 @@ except ImportError:
     from essay_stage2 import EssayStage2Mixin, STAGE2_SCHEMA_VERSION
     from essay_stage3 import EssayStage3Mixin, STAGE3_SCHEMA_VERSION
     from essay_stage4 import EssayStage4Mixin, STAGE4_SCHEMA_VERSION
+    from essay_questions import (
+        QUESTION_TYPES, validate_question_config, auto_grade_answer,
+        format_answer_body, QuestionValidationError,
+        canonicalize_matching_pairs, project_matching_pairs_for_student
+    )
     SCHEMA_VERSION = STAGE4_SCHEMA_VERSION
 
 
@@ -283,6 +294,15 @@ class _EssayCore(EssayStore):
             raise EssayError('문제를 찾을 수 없습니다.', 404)
         result = dict(row)
         result['rubrics'] = [dict(r) for r in db.execute('SELECT * FROM rubrics WHERE problem_id=? ORDER BY position', (problem_id,))]
+        if 'question_config' in result and isinstance(result['question_config'], str):
+            try:
+                result['question_config'] = json.loads(result['question_config'] or '{}')
+            except Exception:
+                result['question_config'] = {}
+        if not result.get('question_type'):
+            result['question_type'] = 'essay'
+        if not result.get('response_schema_version'):
+            result['response_schema_version'] = 1
         return result
 
     def problems(self, actor):
@@ -303,15 +323,30 @@ class _EssayCore(EssayStore):
             raise EssayError('글자 수 제한은 1~50000 또는 제한 없음으로 설정해 주세요.')
         if mode not in {'score','level','feedback'}:
             raise EssayError('평가 방식을 확인해 주세요.')
-        for r in rubrics:
-            if not isinstance(r, dict) or type(r.get('max_score')) is not int or not 0 <= r['max_score'] <= 1000:
-                raise EssayError('배점은 0~1000의 정수여야 합니다.')
-            guide=r.get('level_guide',{})
-            if not isinstance(guide,dict) or any(not str(k).isdigit() or not 0<=int(k)<=r['max_score'] or not isinstance(v,str) or len(v)>2000 for k,v in guide.items()):
-                raise EssayError('수준별 기준을 확인해 주세요.')
-            checked.append({'id': ident(), 'label': text(r.get('label'), '평가 요소', 200), 'max_score': r['max_score'],
-                            'description': text(r.get('description',''), '평가 내용', 2000, False), 'level_guide': r.get('level_guide', {}),
-                            'student_description':text(r.get('student_description',''),'학생용 기준',2000,False)})
+
+        question_type = problem.get('question_type', 'essay') or 'essay'
+        if question_type not in QUESTION_TYPES:
+            raise EssayError(f'지원하지 않는 문항 유형입니다: {question_type}')
+        q_config = {}
+        if question_type != 'essay':
+            try:
+                q_config = validate_question_config(question_type, problem.get('question_config'), clean['body'])
+            except QuestionValidationError as err:
+                raise EssayError(str(err))
+            if not rubrics:
+                checked = [{'id': ident(), 'label': '문항 배점', 'max_score': q_config.get('max_score', 5),
+                            'description': '자동 채점', 'level_guide': {}, 'student_description': ''}]
+
+        if question_type == 'essay' or rubrics:
+            for r in rubrics:
+                if not isinstance(r, dict) or type(r.get('max_score')) is not int or not 0 <= r['max_score'] <= 1000:
+                    raise EssayError('배점은 0~1000의 정수여야 합니다.')
+                guide=r.get('level_guide',{})
+                if not isinstance(guide,dict) or any(not str(k).isdigit() or not 0<=int(k)<=r['max_score'] or not isinstance(v,str) or len(v)>2000 for k,v in guide.items()):
+                    raise EssayError('수준별 기준을 확인해 주세요.')
+                checked.append({'id': ident(), 'label': text(r.get('label'), '평가 요소', 200), 'max_score': r['max_score'],
+                                'description': text(r.get('description',''), '평가 내용', 2000, False), 'level_guide': r.get('level_guide', {}),
+                                'student_description':text(r.get('student_description',''),'학생용 기준',2000,False)})
         if len(json.dumps(checked, ensure_ascii=False)) > 40000:
             raise EssayError('평가 기준이 너무 깁니다.')
         with self.connection() as db:
@@ -330,8 +365,8 @@ class _EssayCore(EssayStore):
                 clean['version'] = 1
             clean['id'] = ident()
             now = utc_now()
-            db.execute('INSERT INTO problems(id,title,grade,subject,unit,body,model_answer,hint,author_id,version,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
-                       (clean['id'],clean['title'],clean['grade'],clean['subject'],clean['unit'],clean['body'],clean['model_answer'],clean['hint'],actor,clean['version'],now,now))
+            db.execute('INSERT INTO problems(id,title,grade,subject,unit,body,model_answer,hint,author_id,version,created_at,updated_at,question_type,question_config,response_schema_version) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                       (clean['id'],clean['title'],clean['grade'],clean['subject'],clean['unit'],clean['body'],clean['model_answer'],clean['hint'],actor,clean['version'],now,now,question_type,json.dumps(q_config, ensure_ascii=False),1))
             db.execute('UPDATE problems SET evaluation_mode=? WHERE id=?',(mode,clean['id']))
             db.execute('UPDATE problems SET show_hint=?,teacher_memo=?,char_limit=? WHERE id=?',(int(problem.get('show_hint',True) is True),text(problem.get('teacher_memo',''),'교사용 메모',10000,False),limit,clean['id']))
             for i,r in enumerate(checked):
@@ -350,7 +385,7 @@ class _EssayCore(EssayStore):
             self.class_access(db, actor, payload.get('class_id'), 'assign', problem['subject'])
             if problem['author_id'] != actor:
                 raise EssayError('작성한 문제만 배포할 수 있습니다.', 403)
-            if not problem['rubrics']:
+            if not problem.get('rubrics') and problem.get('question_type', 'essay') == 'essay':
                 raise EssayError('배포 전 평가 기준을 설정해 주세요.')
             if payload.get('draft') is not True:self.require_learning_review(db,problem)
             student_id = payload.get('student_id') or None
@@ -374,7 +409,17 @@ class _EssayCore(EssayStore):
 
     def snapshot(self, db, assignment):
         snap = db.execute('SELECT data FROM essay_snapshots WHERE assignment_id=?', (assignment['id'],)).fetchone()
-        return json.loads(snap['data']) if snap else self.problem_data(db, assignment['problem_id'])
+        res = json.loads(snap['data']) if snap else self.problem_data(db, assignment['problem_id'])
+        if not res.get('question_type'):
+            res['question_type'] = 'essay'
+        if not res.get('response_schema_version'):
+            res['response_schema_version'] = 1
+        if 'question_config' in res and isinstance(res['question_config'], str):
+            try:
+                res['question_config'] = json.loads(res['question_config'] or '{}')
+            except Exception:
+                res['question_config'] = {}
+        return res
 
     def assignments(self, actor):
         with self.connection() as db:
@@ -410,6 +455,13 @@ class _EssayCore(EssayStore):
         if not version:
             return None
         ver_dict = dict(version)
+        if 'structured_answer' in ver_dict and isinstance(ver_dict['structured_answer'], str):
+            try:
+                ver_dict['structured_answer'] = json.loads(ver_dict['structured_answer'] or '{}')
+            except Exception:
+                ver_dict['structured_answer'] = {}
+        elif 'structured_answer' not in ver_dict or ver_dict['structured_answer'] is None:
+            ver_dict['structured_answer'] = {}
         try:
             media_rows = db.execute(
                 '''SELECT m.id, m.media_type, m.file_name, m.mime_type, m.byte_size, m.metadata_json, m.created_at
@@ -439,13 +491,31 @@ class _EssayCore(EssayStore):
         with self.connection() as db:
             assignment = self.assigned(db, actor, assignment_id)
             problem = self.snapshot(db, assignment)
+            raw_cfg = copy.deepcopy(problem.get('question_config') or {})
+            if isinstance(raw_cfg, str):
+                try:
+                    raw_cfg = json.loads(raw_cfg)
+                except Exception:
+                    raw_cfg = {}
             for key in ['model_answer','author_id','teacher_memo']:
                 problem.pop(key, None)
             if not problem.get('show_hint',True):problem['hint']=''
-            problem=self.student_problem(problem)
+            problem=self.student_problem(problem, actor, assignment_id)
             answer_row = db.execute('SELECT * FROM answers WHERE assignment_id=? AND student_id=?', (assignment_id,actor)).fetchone()
             answer = dict(answer_row) if answer_row else None
             version = self.latest(db, answer)
+            if version and raw_cfg and problem.get('question_type') == 'matching':
+                v_struct = version.get('structured_answer')
+                if isinstance(v_struct, dict) and 'pairs' in v_struct:
+                    version = copy.deepcopy(version)
+                    version['structured_answer']['pairs'] = project_matching_pairs_for_student(
+                        v_struct.get('pairs'),
+                        raw_cfg,
+                        student_id=actor,
+                        assignment_id=assignment_id,
+                        problem_id=str(problem.get('id', '')),
+                        id_secret=self.matching_id_secret(),
+                    )
             result = None
             if version:
                 # Only the newest grading revision counts; a corrected draft hides the previous publication.
@@ -478,80 +548,135 @@ class _EssayCore(EssayStore):
     def save(self, actor, payload):
         text(payload.get('body',''), '답안', 50000, False)
         body = payload.get('body','')
+        structured_answer = payload.get('structured_answer')
+        if structured_answer is not None and not isinstance(structured_answer, dict):
+            raise EssayError('구조화 답안 형식이 올바르지 않습니다.')
         submit = payload.get('submit') is True
-        if submit and not body:
-            raise EssayError('답안을 작성해 주세요.')
         with self.connection() as db:
             assignment = self.assigned(db, actor, payload.get('assignment_id'))
-            problem=self.snapshot(db,assignment)
-            if problem.get('char_limit') and len(body)>problem['char_limit']:
+            problem = self.snapshot(db, assignment)
+            q_type = problem.get('question_type', 'essay') or 'essay'
+            q_config = problem.get('question_config') or {}
+            if isinstance(q_config, str):
+                try:
+                    q_config = json.loads(q_config)
+                except Exception:
+                    q_config = {}
+
+            if q_type == 'matching' and isinstance(structured_answer, dict):
+                structured_answer = copy.deepcopy(structured_answer)
+                try:
+                    structured_answer['pairs'] = canonicalize_matching_pairs(
+                        structured_answer.get('pairs'),
+                        q_config,
+                        student_id=actor,
+                        assignment_id=payload.get('assignment_id'),
+                        problem_id=str(problem.get('id', '')),
+                        id_secret=self.matching_id_secret(),
+                    )
+                except QuestionValidationError as err:
+                    raise EssayError(str(err), 400)
+
+            if not body and structured_answer and q_type != 'essay':
+                body = format_answer_body(q_type, q_config, structured_answer,
+                                          matching_id_secret=self.matching_id_secret())
+
+            if submit and not body and not structured_answer:
+                raise EssayError('답안을 작성해 주세요.')
+
+            if problem.get('char_limit') and len(body) > problem['char_limit']:
                 raise EssayError('문제에 설정된 글자 수 제한을 초과했습니다.')
             request_id = payload.get('request_id')
-            fingerprint = hashlib.sha256(json.dumps({k:payload.get(k) for k in ['assignment_id','body','expected_version','submit']},sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+            fingerprint = hashlib.sha256(json.dumps({k: payload.get(k) for k in ['assignment_id','body','expected_version','submit','structured_answer'] if k in payload}, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
             if request_id is not None:
-                text(request_id,'저장 요청 ID',100)
-                receipt = db.execute('SELECT * FROM essay_receipts WHERE actor_id=? AND request_id=?',(actor,request_id)).fetchone()
+                text(request_id, '저장 요청 ID', 100)
+                receipt = db.execute('SELECT * FROM essay_receipts WHERE actor_id=? AND request_id=?', (actor, request_id)).fetchone()
                 if receipt:
                     if receipt['fingerprint'] != fingerprint:
-                        raise EssayError('동일 요청 ID의 내용이 달라졌습니다.',409)
+                        raise EssayError('동일 요청 ID의 내용이 달라졌습니다.', 409)
                     return json.loads(receipt['response'])
-            existing = db.execute('SELECT * FROM answers WHERE assignment_id=? AND student_id=?', (assignment['id'],actor)).fetchone()
+            existing = db.execute('SELECT * FROM answers WHERE assignment_id=? AND student_id=?', (assignment['id'], actor)).fetchone()
             existing = dict(existing) if existing else None
             latest = self.latest(db, existing)
-            if existing and existing['submission_status'] in {'submitted','resubmission_complete'}:
-                if submit and latest['body'] == body:
-                    return {'answer_id':existing['id'],'version':existing['current_version'],'status':existing['submission_status'],'saved_at':latest['saved_at']}
+            if existing and existing['submission_status'] in {'submitted', 'resubmission_complete'}:
+                if submit and latest and latest.get('body') == body and latest.get('structured_answer', {}) == (structured_answer or {}):
+                    return {'answer_id': existing['id'], 'version': existing['current_version'], 'status': existing['submission_status'], 'saved_at': latest['saved_at']}
                 raise EssayError('제출된 답안은 수정할 수 없습니다.', 409)
-            ex = db.execute('SELECT * FROM essay_exceptions WHERE assignment_id=? AND student_id=?',(assignment['id'],actor)).fetchone()
+            ex = db.execute('SELECT * FROM essay_exceptions WHERE assignment_id=? AND student_id=?', (assignment['id'], actor)).fetchone()
             due = ex['due_at'] if ex and ex['due_at'] else assignment['due_at']
             now = datetime.now(timezone.utc)
-            if assignment['status'] not in {'published','closed'} or (assignment['starts_at'] and now < datetime.fromisoformat(assignment['starts_at'])):
+            if assignment['status'] not in {'published', 'closed'} or (assignment['starts_at'] and now < datetime.fromisoformat(assignment['starts_at'])):
                 raise EssayError('아직 제출 기간이 아닙니다.', 409)
-            if assignment['status']=='closed' and not (ex and ex['due_at'] and now<datetime.fromisoformat(ex['due_at'])):
-                raise EssayError('마감된 과제입니다.',409)
+            if assignment['status'] == 'closed' and not (ex and ex['due_at'] and now < datetime.fromisoformat(ex['due_at'])):
+                raise EssayError('마감된 과제입니다.', 409)
             if due and now > datetime.fromisoformat(due) and not assignment['allow_late']:
                 raise EssayError('마감된 과제입니다. 선생님께 기한 연장을 요청해 주세요.', 409)
             current = existing['current_version'] if existing else 0
             if type(payload.get('expected_version')) is not int or payload['expected_version'] != current:
-                raise EssayError('다른 창에서 답안이 변경되었습니다. 새로 열어 확인해 주세요.',409)
+                raise EssayError('다른 창에서 답안이 변경되었습니다. 새로 열어 확인해 주세요.', 409)
             answer_id = existing['id'] if existing else ident()
             if not existing:
-                db.execute('INSERT INTO answers(id,assignment_id,student_id) VALUES (?,?,?)',(answer_id,assignment['id'],actor))
-            version,stamp = current+1,utc_now()
+                db.execute('INSERT INTO answers(id,assignment_id,student_id) VALUES (?,?,?)', (answer_id, assignment['id'], actor))
+            version, stamp = current + 1, utc_now()
             version_id = ident()
-            db.execute('INSERT INTO answer_versions(id,answer_id,version,body,saved_at,submitted_at) VALUES (?,?,?,?,?,?)',(version_id,answer_id,version,body,stamp,stamp if submit else None))
+            struct_str = json.dumps(structured_answer or {}, ensure_ascii=False)
+            db.execute('INSERT INTO answer_versions(id,answer_id,version,body,saved_at,submitted_at,structured_answer) VALUES (?,?,?,?,?,?,?)', (version_id, answer_id, version, body, stamp, stamp if submit else None, struct_str))
             status = ('resubmission_complete' if existing and existing['submitted_at'] else 'submitted') if submit else 'draft'
-            db.execute("UPDATE answers SET current_version=?,submission_status=?,grading_status='ungraded',submitted_at=COALESCE(?,submitted_at) WHERE id=?",(version,status,stamp if submit else None,answer_id))
+            db.execute("UPDATE answers SET current_version=?,submission_status=?,grading_status='ungraded',submitted_at=COALESCE(?,submitted_at) WHERE id=?", (version, status, stamp if submit else None, answer_id))
             if submit:
-                self._audit(db,actor,'submit','answer',answer_id,{'version':version})
-            response = {'answer_id':answer_id,'version':version,'status':status,'saved_at':stamp}
+                if q_type != 'essay':
+                    auto_res = auto_grade_answer(
+                        q_type, q_config, structured_answer or {}, body,
+                        student_id=actor, assignment_id=payload.get('assignment_id'), problem_id=str(problem.get('id', '')),
+                        allow_canonical_matching_ids=True,
+                        matching_id_secret=self.matching_id_secret(),
+                    )
+                    grade_id = ident()
+                    db.execute(
+                        'INSERT INTO grading_results(id, answer_version_id, grader_id, confirmed, total_score, created_at, updated_at, auto_graded, grading_details) VALUES (?,?,?,?,?,?,?,?,?)',
+                        (grade_id, version_id, None, 0, auto_res.get('score', 0), stamp, stamp, 1, json.dumps(auto_res.get('details', {}), ensure_ascii=False))
+                    )
+                    rubrics = problem.get('rubrics', [])
+                    if rubrics:
+                        r_id = rubrics[0]['id']
+                        db.execute('INSERT INTO grading_scores(grading_id, rubric_id, score) VALUES (?,?,?)', (grade_id, r_id, auto_res.get('score', 0)))
+                    db.execute('INSERT INTO feedback(id, grading_id, body, public, created_at, updated_at) VALUES (?,?,?,0,?,?)',
+                               (ident(), grade_id, auto_res.get('feedback', ''), stamp, stamp))
+                    db.execute("UPDATE answers SET grading_status='grading' WHERE id=?", (answer_id,))
+                self._audit(db, actor, 'submit', 'answer', answer_id, {'version': version})
+            response = {'answer_id': answer_id, 'version': version, 'status': status, 'saved_at': stamp}
             if request_id:
-                db.execute('INSERT INTO essay_receipts VALUES (?,?,?,?)',(actor,request_id,fingerprint,json.dumps(response)))
+                db.execute('INSERT INTO essay_receipts VALUES (?,?,?,?)', (actor, request_id, fingerprint, json.dumps(response)))
             return response
 
     def submissions(self, actor, assignment_id):
         with self.connection() as db:
-            row = db.execute('SELECT * FROM assignments WHERE id=?',(assignment_id,)).fetchone()
+            row = db.execute('SELECT * FROM assignments WHERE id=?', (assignment_id,)).fetchone()
             if not row:
-                raise EssayError('과제를 찾을 수 없습니다.',404)
+                raise EssayError('과제를 찾을 수 없습니다.', 404)
             assignment = dict(row)
-            self.assignment_access(db,actor,assignment_id)
-            rows = db.execute("SELECT u.id AS student_id,u.display_name AS name,m.number,a.* FROM class_members m JOIN users u ON u.id=m.student_id LEFT JOIN answers a ON a.student_id=u.id AND a.assignment_id=? WHERE m.class_id=? AND m.status='active' AND (? IS NULL OR u.id=?) ORDER BY CAST(m.number AS INTEGER),u.display_name",(assignment_id,assignment['class_id'],assignment['student_id'],assignment['student_id']))
-            result=[]
+            self.assignment_access(db, actor, assignment_id)
+            rows = db.execute("SELECT u.id AS student_id,u.display_name AS name,m.number,a.* FROM class_members m JOIN users u ON u.id=m.student_id LEFT JOIN answers a ON a.student_id=u.id AND a.assignment_id=? WHERE m.class_id=? AND m.status='active' AND (? IS NULL OR u.id=?) ORDER BY CAST(m.number AS INTEGER),u.display_name", (assignment_id, assignment['class_id'], assignment['student_id'], assignment['student_id']))
+            result = []
             for row in rows:
-                item=dict(row)
-                item['version']=self.latest(db,item) if item['id'] else None
-                item['grade']=None
+                item = dict(row)
+                item['version'] = self.latest(db, item) if item['id'] else None
+                item['grade'] = None
                 if item['version']:
-                    grade=db.execute('SELECT * FROM grading_results WHERE answer_version_id=? ORDER BY rowid DESC LIMIT 1',(item['version']['id'],)).fetchone()
+                    grade = db.execute('SELECT * FROM grading_results WHERE answer_version_id=? ORDER BY rowid DESC LIMIT 1', (item['version']['id'],)).fetchone()
                     if grade:
-                        item['grade']=dict(grade)
-                        f=db.execute('SELECT * FROM feedback WHERE grading_id=?',(grade['id'],)).fetchone()
-                        item['grade']['feedback']=f['body'] if f else ''
-                        item['grade']['public']=bool(f['public']) if f else False
-                        item['grade']['scores']={r['rubric_id']:r['score'] for r in db.execute('SELECT * FROM grading_scores WHERE grading_id=?',(grade['id'],))}
+                        item['grade'] = dict(grade)
+                        if 'grading_details' in item['grade'] and isinstance(item['grade']['grading_details'], str):
+                            try:
+                                item['grade']['grading_details'] = json.loads(item['grade']['grading_details'] or '{}')
+                            except Exception:
+                                item['grade']['grading_details'] = {}
+                        f = db.execute('SELECT * FROM feedback WHERE grading_id=?', (grade['id'],)).fetchone()
+                        item['grade']['feedback'] = f['body'] if f else ''
+                        item['grade']['public'] = bool(f['public']) if f else False
+                        item['grade']['scores'] = {r['rubric_id']: r['score'] for r in db.execute('SELECT * FROM grading_scores WHERE grading_id=?', (grade['id'],))}
                 result.append(item)
-            return {'assignment':assignment,'problem':self.snapshot(db,assignment),'students':result}
+            return {'assignment': assignment, 'problem': self.snapshot(db, assignment), 'students': result}
 
     def grade(self, actor, payload):
         scores=payload.get('scores',{})

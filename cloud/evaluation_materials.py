@@ -25,6 +25,7 @@ from datetime import datetime, timezone
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 from .identity import IdentityError, _email_key, _timestamp
+from .secret_keys import master_key
 
 MAX_ATTACHMENT_BYTES = 2 * 1024 * 1024
 MAX_MEDIA_FILE_BYTES = 5 * 1024 * 1024
@@ -366,23 +367,10 @@ class EvaluationMaterialsService:
         return uid
 
     def _master_key(self):
-        env_key = os.environ.get("THINKGROW_SECRET_MASTER_KEY")
-        if env_key:
-            return hashlib.sha256(env_key.encode("utf-8")).digest()
-        if self.settings.mode != "emulator":
+        try:
+            return master_key(self.settings)
+        except RuntimeError:
             raise IdentityError("클라우드 환경에서는 THINKGROW_SECRET_MASTER_KEY 환경 변수 또는 Secret Manager가 반드시 구성되어야 합니다.", 500, "SECRET_KEY_NOT_CONFIGURED")
-        # Fallback to local deterministic key in tmp/firebase-runtime for demo/emulator
-        base_dir = Path("tmp/firebase-runtime")
-        base_dir.mkdir(parents=True, exist_ok=True)
-        key_file = base_dir / "master.key"
-        if not key_file.exists():
-            k = secrets.token_bytes(32)
-            key_file.write_bytes(k)
-            return k
-        k = key_file.read_bytes()
-        if len(k) != 32:
-            k = hashlib.sha256(k).digest()
-        return k
 
     def _encrypt_secret(self, secret, owner_id):
         key = self._master_key()
