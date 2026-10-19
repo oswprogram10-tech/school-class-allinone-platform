@@ -29,6 +29,11 @@ try:
     from .essay_stage2 import EssayStage2Mixin, STAGE2_SCHEMA_VERSION
     from .essay_stage3 import EssayStage3Mixin, STAGE3_SCHEMA_VERSION
     from .essay_stage4 import EssayStage4Mixin, STAGE4_SCHEMA_VERSION
+    from .essay_tasks import EssayTasksMixin
+    from .essay_toolkit import EssayToolkitMixin
+    from .growth_timeline import GrowthTimelineLocalMixin
+    from .essay_ai_authoring import EssayAIAuthoringMixin
+    from .game_content_local import GameContentLocalMixin
     from .essay_questions import (
         QUESTION_TYPES, validate_question_config, auto_grade_answer,
         format_answer_body, QuestionValidationError,
@@ -45,6 +50,11 @@ except ImportError:
     from essay_stage2 import EssayStage2Mixin, STAGE2_SCHEMA_VERSION
     from essay_stage3 import EssayStage3Mixin, STAGE3_SCHEMA_VERSION
     from essay_stage4 import EssayStage4Mixin, STAGE4_SCHEMA_VERSION
+    from essay_tasks import EssayTasksMixin
+    from essay_toolkit import EssayToolkitMixin
+    from growth_timeline import GrowthTimelineLocalMixin
+    from essay_ai_authoring import EssayAIAuthoringMixin
+    from game_content_local import GameContentLocalMixin
     from essay_questions import (
         QUESTION_TYPES, validate_question_config, auto_grade_answer,
         format_answer_body, QuestionValidationError,
@@ -898,5 +908,5 @@ class _EssayCore(EssayStore):
         return {'status':'recovered','recovery_code':new_code}
 
 
-class EssayService(EssayStage4Mixin, EssayStage3Mixin, EssayStage2Mixin, EssayCurriculumMixin, EssayFoundationMixin, EssaySetupMixin, EssayAIMixin, EssayFeatureMixin, _EssayCore):
+class EssayService(GameContentLocalMixin, EssayAIAuthoringMixin, GrowthTimelineLocalMixin, EssayToolkitMixin, EssayTasksMixin, EssayStage4Mixin, EssayStage3Mixin, EssayStage2Mixin, EssayCurriculumMixin, EssayFoundationMixin, EssaySetupMixin, EssayAIMixin, EssayFeatureMixin, _EssayCore):
     """P0 core with additive P1/operational behavior; preserves public imports."""

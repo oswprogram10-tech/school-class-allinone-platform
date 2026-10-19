@@ -44,6 +44,24 @@ def stage4_canonical_json(data):
     return json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
 
 
+def _is_before_retention_cutoff(value, cutoff_iso):
+    """Fail closed for missing or malformed timestamps in retention preview and deletion."""
+    if not isinstance(value, str) or not value.strip():
+        return False
+    try:
+        normalized = value.strip().replace("Z", "+00:00")
+        created_at = datetime.fromisoformat(normalized)
+        cutoff_norm = cutoff_iso.strip().replace("Z", "+00:00")
+        cutoff = datetime.fromisoformat(cutoff_norm)
+        if created_at.tzinfo is None:
+            created_at = created_at.replace(tzinfo=timezone.utc)
+        if cutoff.tzinfo is None:
+            cutoff = cutoff.replace(tzinfo=timezone.utc)
+        return created_at.astimezone(timezone.utc) < cutoff.astimezone(timezone.utc)
+    except (TypeError, ValueError):
+        return False
+
+
 class EssayStage4Mixin:
     # --------------------------------------------------------------------------
     # Database Migration for Stage 4
@@ -937,14 +955,11 @@ class EssayStage4Mixin:
             # 1. Answer version histories (W16)
             ans_rows = db.execute(
                 '''SELECT a.id as answer_id, asgn.id as assignment_id, p.title as problem_title, p.subject,
-                          v.id as version_id, v.version, v.body, v.saved_at as created_at,
-                          g.confirmed, g.total_score, g.level, f.body as feedback
+                          v.id as version_id, v.version, v.body, v.saved_at as created_at
                    FROM answers a
                    JOIN assignments asgn ON asgn.id=a.assignment_id
                    JOIN problems p ON p.id=asgn.problem_id
                    JOIN answer_versions v ON v.answer_id=a.id
-                   LEFT JOIN grading_results g ON g.answer_version_id=v.id
-                   LEFT JOIN feedback f ON f.grading_id=g.id
                    WHERE asgn.class_id=? AND a.student_id=?
                    ORDER BY asgn.created_at, v.version''',
                 (class_id, student_id)
@@ -954,13 +969,24 @@ class EssayStage4Mixin:
             for r in ans_rows:
                 if r['version_id'] in excluded_ids:
                     continue
-                # Never convert unassessed to 0
-                is_pub = (r['confirmed'] == 1)
+                # Select newest grading revision only (ORDER BY rowid DESC LIMIT 1)
+                grade = db.execute(
+                    "SELECT * FROM grading_results WHERE answer_version_id=? ORDER BY rowid DESC LIMIT 1",
+                    (r['version_id'],)
+                ).fetchone()
+                f = None
+                if grade:
+                    f = db.execute(
+                        "SELECT body, public FROM feedback WHERE grading_id=?",
+                        (grade['id'],)
+                    ).fetchone()
+                # Public only if grade is confirmed and feedback has public == 1
+                is_pub = bool(grade and grade['confirmed'] and f and f['public'])
                 eval_display = {
                     'status': 'published' if is_pub else '미평가',
-                    'score': r['total_score'] if (is_pub and r['total_score'] is not None) else ('미평가' if not is_pub else None),
-                    'level': (r['level'] or ('잘함' if r['total_score'] and r['total_score'] >= 4 else ('보통' if r['total_score'] else None))) if is_pub else '미평가',
-                    'feedback': r['feedback'] if (is_pub and r['feedback']) else ''
+                    'score': grade['total_score'] if (is_pub and grade and grade['total_score'] is not None) else ('미평가' if not is_pub else None),
+                    'level': ((grade['level'] if grade else None) or ('잘함' if grade and grade['total_score'] and grade['total_score'] >= 4 else ('보통' if grade and grade['total_score'] else None))) if is_pub else '미평가',
+                    'feedback': (f['body'] if (is_pub and f and f['body']) else '')
                 }
                 history_items.append({
                     'item_id': r['version_id'],
@@ -1518,6 +1544,39 @@ class EssayStage4Mixin:
                 db.execute('SELECT COUNT(*) FROM answer_transcripts WHERE media_id=?', (mid,)).fetchone()[0]
                 for mid, keep in media_plan if not keep
             )
+            all_ai_jobs = db.execute(
+                '''SELECT id, question_type, count, status, created_at
+                   FROM essay_ai_authoring_jobs
+                   WHERE class_id=? ORDER BY created_at''',
+                (class_id,)
+            ).fetchall()
+            expired_ai_jobs = [
+                row for row in all_ai_jobs
+                if _is_before_retention_cutoff(row['created_at'], cutoff_iso)
+            ]
+            game_sessions = db.execute(
+                "SELECT id,status,closed_at FROM game_content_sessions WHERE class_id=? AND status!='active' AND closed_at IS NOT NULL",
+                (class_id,)
+            ).fetchall()
+            expired_game_sessions = [row for row in game_sessions
+                                     if _is_before_retention_cutoff(row['closed_at'], cutoff_iso)]
+            expired_game_session_ids = [row['id'] for row in expired_game_sessions]
+            game_attempts_count = 0
+            game_progress_count = 0
+            game_participants_count = 0
+            if expired_game_session_ids:
+                for offset in range(0, len(expired_game_session_ids), 300):
+                    batch = expired_game_session_ids[offset:offset + 300]
+                    marks = ','.join('?' for _ in batch)
+                    game_attempts_count += db.execute(
+                        f"SELECT COUNT(*) FROM game_content_attempts WHERE session_id IN ({marks})", batch
+                    ).fetchone()[0]
+                    game_progress_count += db.execute(
+                        f"SELECT COUNT(*) FROM game_content_progress WHERE session_id IN ({marks})", batch
+                    ).fetchone()[0]
+                    game_participants_count += db.execute(
+                        f"SELECT COUNT(*) FROM game_content_participants WHERE session_id IN ({marks})", batch
+                    ).fetchone()[0]
             return {
                 'class_id': class_id,
                 'can_execute': True,
@@ -1529,8 +1588,18 @@ class EssayStage4Mixin:
                 'preserved_media_count': sum(bool(keep) for _, keep in media_plan),
                 'expired_transcripts_count': total_transcripts,
                 'expired_gradings_count': total_gradings,
+                'expired_ai_authoring_jobs_count': len(expired_ai_jobs),
+                'expired_ai_authoring_jobs': [dict(row) for row in expired_ai_jobs],
+                'expired_game_content_sessions_count': len(expired_game_sessions),
+                'expired_game_content_attempts_count': game_attempts_count,
+                'expired_game_content_progress_count': game_progress_count,
+                'expired_game_content_participants_count': game_participants_count,
+                'expired_game_content_sessions': [
+                    {'session_id': row['id'], 'status': row['status'], 'closed_at': row['closed_at']}
+                    for row in expired_game_sessions
+                ],
                 'details': details,
-                'notice': '불변 백업(backups) 및 과제 스냅샷(essay_snapshots)은 삭제 대상에서 영구 제외됩니다.'
+                'notice': '학급에 연결된 AI 초안과 종료된 문항 게임의 학생 시도·진행 기록은 확정된 보존 기간과 2인 승인 삭제 절차를 따릅니다. 교사가 재사용하는 문항 세트, 불변 백업, 과제 스냅샷은 삭제 대상에서 제외됩니다.'
             }
 
     def _retention_media_plan(self, db, version_ids):
@@ -1636,6 +1705,19 @@ class EssayStage4Mixin:
                 (class_id, cutoff_iso)
             ).fetchall()
 
+            all_ai_jobs = db.execute(
+                '''SELECT id, owner_id, class_id, request_id, request_fingerprint, status,
+                          question_type, count, standards_json, input_json, result_json,
+                          usage_json, error, created_at, updated_at
+                   FROM essay_ai_authoring_jobs WHERE class_id=?''',
+                (class_id,)
+            ).fetchall()
+            expired_ai_jobs = [
+                row for row in all_ai_jobs
+                if _is_before_retention_cutoff(row['created_at'], cutoff_iso)
+            ]
+            expired_ai_job_ids = [row['id'] for row in expired_ai_jobs]
+
             v_ids = [r['version_id'] for r in expired_versions]
             deleted_answers_cnt = 0
             deleted_gradings_cnt = 0
@@ -1690,6 +1772,40 @@ class EssayStage4Mixin:
                         db.execute("DELETE FROM answers WHERE id=?", (aid,))
                         deleted_answers_cnt += 1
 
+            deleted_ai_authoring_jobs_cnt = 0
+            if expired_ai_job_ids:
+                placeholders = ','.join('?' for _ in expired_ai_job_ids)
+                deleted_ai_authoring_jobs_cnt = db.execute(
+                    f"DELETE FROM essay_ai_authoring_jobs WHERE id IN ({placeholders})",
+                    expired_ai_job_ids,
+                ).rowcount
+
+            # Expired, already-closed game sessions and their student records are
+            # removed; active sessions and teacher-owned reusable sets are retained.
+            game_session_rows = db.execute(
+                "SELECT id,closed_at FROM game_content_sessions WHERE class_id=? AND status!='active' AND closed_at IS NOT NULL",
+                (class_id,)
+            ).fetchall()
+            expired_game_session_ids = [row['id'] for row in game_session_rows
+                                        if _is_before_retention_cutoff(row['closed_at'], cutoff_iso)]
+            deleted_game_attempts_cnt = 0
+            deleted_game_progress_cnt = 0
+            deleted_game_participants_cnt = 0
+            for offset in range(0, len(expired_game_session_ids), 300):
+                batch = expired_game_session_ids[offset:offset + 300]
+                placeholders = ','.join('?' for _ in batch)
+                deleted_game_attempts_cnt += db.execute(
+                    f"DELETE FROM game_content_attempts WHERE session_id IN ({placeholders})", batch
+                ).rowcount
+                deleted_game_progress_cnt += db.execute(
+                    f"DELETE FROM game_content_progress WHERE session_id IN ({placeholders})", batch
+                ).rowcount
+                deleted_game_participants_cnt += db.execute(
+                    f"DELETE FROM game_content_participants WHERE session_id IN ({placeholders})", batch
+                ).rowcount
+                db.execute(f"DELETE FROM game_content_sessions WHERE id IN ({placeholders})", batch)
+            deleted_game_sessions_cnt = len(expired_game_session_ids)
+
             # Record deletion execution log
             lid = uuid.uuid4().hex
             now_ts = datetime.now(timezone.utc).isoformat()
@@ -1704,6 +1820,13 @@ class EssayStage4Mixin:
                     'deleted_media_count': deleted_media_cnt,
                     'deleted_transcripts_count': deleted_transcripts_cnt,
                     'deleted_gradings_count': deleted_gradings_cnt,
+                    'deleted_ai_authoring_jobs_count': deleted_ai_authoring_jobs_cnt,
+                    'ai_authoring_job_ids': expired_ai_job_ids,
+                    'deleted_game_content_sessions_count': deleted_game_sessions_cnt,
+                    'deleted_game_content_attempts_count': deleted_game_attempts_cnt,
+                    'deleted_game_content_progress_count': deleted_game_progress_cnt,
+                    'deleted_game_content_participants_count': deleted_game_participants_cnt,
+                    'teacher_game_content_sets_preserved': True,
                     'approver_1': actor_id,
                     'approver_2': target_id,
                     'pre_deletion_backup': pre_deletion_backup_path,
@@ -1714,6 +1837,10 @@ class EssayStage4Mixin:
             self._audit(db, actor_id, 'execute_retention_deletion', 'class', class_id, {
                 'log_id': lid, 'deleted_versions': len(v_ids), 'deleted_answers': deleted_answers_cnt,
                 'deleted_media': deleted_media_cnt, 'deleted_transcripts': deleted_transcripts_cnt,
+                'deleted_ai_authoring_jobs': deleted_ai_authoring_jobs_cnt,
+                'deleted_game_content_sessions': deleted_game_sessions_cnt,
+                'deleted_game_content_attempts': deleted_game_attempts_cnt,
+                'deleted_game_content_progress': deleted_game_progress_cnt,
                 'pre_deletion_backup': pre_deletion_backup_path
             })
 
@@ -1725,10 +1852,16 @@ class EssayStage4Mixin:
             'deleted_media_count': deleted_media_cnt,
             'deleted_transcripts_count': deleted_transcripts_cnt,
             'deleted_gradings_count': deleted_gradings_cnt,
+            'deleted_ai_authoring_jobs_count': deleted_ai_authoring_jobs_cnt,
+            'deleted_game_content_sessions_count': deleted_game_sessions_cnt,
+            'deleted_game_content_attempts_count': deleted_game_attempts_cnt,
+            'deleted_game_content_progress_count': deleted_game_progress_cnt,
+            'deleted_game_content_participants_count': deleted_game_participants_cnt,
+            'teacher_game_content_sets_preserved': True,
             'pre_deletion_backup': pre_deletion_backup_path,
             'preserved_snapshots': True,
             'preserved_backups': True,
-            'message': f'보존 기한 경과 데이터(답안 버전 {len(v_ids)}건, 미디어 {deleted_media_cnt}건, 전사문 {deleted_transcripts_cnt}건)를 안전하게 영구 삭제했습니다. 불변 백업 및 스냅샷은 안전하게 영구 보존됩니다.'
+            'message': f'보존 기한 경과 데이터(답안 버전 {len(v_ids)}건, 미디어 {deleted_media_cnt}건, 전사문 {deleted_transcripts_cnt}건, AI 초안 {deleted_ai_authoring_jobs_cnt}건)를 안전하게 삭제했습니다. 삭제 전 복구용 백업이 생성되었습니다.'
         }
 
     def restore_from_backup(self, backup_path, actor=None):

@@ -22,6 +22,11 @@
   const code=join.elements.room_code.value.trim();
   if(!/^[0-9]{4}$/.test(code))throw Error('4자리 숫자 방 코드를 입력해 주세요.');
   await api('games/'+encodeURIComponent(id)+'/join',{class_id:classId,room_code:code});
+  if(selected?.content_mode){
+   const target=new URL('/game-content-student.html',location.origin);
+   target.searchParams.set('game_id',id);target.searchParams.set('class_id',classId);
+   location.replace(target.pathname+target.search);return;
+  }
   if(engines.has(id)){
    const ticket=await api('games/'+encodeURIComponent(id)+'/engine-ticket',{class_id:classId});
    const url=new URL(ticket.launch_url);if(url.protocol!=='https:'&&!(location.hostname==='127.0.0.1'&&url.hostname==='127.0.0.1'))throw Error('안전한 게임 실행 주소가 아닙니다.');

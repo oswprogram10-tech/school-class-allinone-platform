@@ -12,6 +12,11 @@ import uuid
 from datetime import datetime, timezone
 from urllib.parse import urlsplit
 
+try:
+    from .essay_questions import QUESTION_TYPES, validate_question_config, QuestionValidationError
+except ImportError:
+    from essay_questions import QUESTION_TYPES, validate_question_config, QuestionValidationError
+
 STAGE2_SCHEMA_VERSION = 7
 LEVEL_TEMPLATES = {
     '3_level': [
@@ -336,23 +341,37 @@ class EssayStage2Mixin:
     # W09 Shared Package Export / Import
     # --------------------------------------------------------------------------
     def export_problem_package(self, actor, problem_id):
-        """Export problem, rubrics, dual rubric spec, and scaffolds. Strictly excludes student data, answers, and keys."""
+        """Export problem, rubrics, dual rubric spec, scaffolds, and question config for all 7 question types. Strictly excludes student data, answers, and keys."""
         with self.read_connection() as db:
             self.role(db, actor, 'teacher')
             p = self.problem_data(db, problem_id)
             if p['author_id'] != actor:
                 raise self.Error('본인이 작성한 문제만 내보낼 수 있습니다.', 403)
 
+            q_type = p.get('question_type', 'essay') or 'essay'
+            if q_type not in QUESTION_TYPES:
+                q_type = 'essay'
+            raw_cfg = p.get('question_config') or {}
+            if isinstance(raw_cfg, str):
+                try:
+                    raw_cfg = json.loads(raw_cfg)
+                except Exception:
+                    raw_cfg = {}
+
             # Exclude student data, teacher memo, model answers
             package_problem = {
                 'title': p['title'],
                 'subject': p['subject'],
                 'unit': p.get('unit', ''),
-                'grade_band': p.get('grade_band', ''),
+                'grade_band': p.get('grade_band', p.get('grade', '')),
+                'grade': p.get('grade', p.get('grade_band', '')),
+                'char_limit': p.get('char_limit'),
                 'body': p['body'],
                 'hint': p.get('hint', ''),
                 'show_hint': bool(p.get('show_hint')),
-                'evaluation_mode': p.get('evaluation_mode', 'score')
+                'evaluation_mode': p.get('evaluation_mode', 'score'),
+                'question_type': q_type,
+                'question_config': copy.deepcopy(raw_cfg) if q_type != 'essay' else {},
             }
             package_rubrics = []
             for r in p.get('rubrics', []):
@@ -394,6 +413,11 @@ class EssayStage2Mixin:
         if not isinstance(manifest, dict) or not manifest.get('sha256'):
             raise self.Error('패키지 무결성 검증 정보(manifest.sha256)가 누락되었습니다.', 400)
 
+        schema_ver = manifest.get('schema_version')
+        if schema_ver is not None:
+            if not isinstance(schema_ver, int) or schema_ver < 1 or schema_ver > STAGE2_SCHEMA_VERSION:
+                raise self.Error('지원하지 않는 패키지 버전입니다.', 400)
+
         copy_pkg = copy.deepcopy(package)
         copy_pkg.pop('manifest', None)
         expected_digest = hashlib.sha256(canonical_json(copy_pkg).encode('utf-8')).hexdigest()
@@ -402,22 +426,64 @@ class EssayStage2Mixin:
 
         problem = package.get('problem')
         rubrics = package.get('rubrics')
-        if not isinstance(problem, dict) or not isinstance(rubrics, list) or not rubrics:
+        if not isinstance(problem, dict) or not isinstance(rubrics, list):
             raise self.Error('패키지에 유효한 문제 내용과 루브릭이 포함되어야 합니다.')
 
         # Sanitize against script injection
         title = self.feature_text(problem.get('title'), '문제 제목', 200)
         subject = self.feature_text(problem.get('subject'), '교과', 100)
-        body = self.feature_text(problem.get('body'), '문제 내용', 5000)
+        body = self.feature_text(problem.get('body'), '문제 내용', 20000)
 
         for text_val in [title, subject, body]:
             if '<script' in text_val.lower() or 'javascript:' in text_val.lower():
                 raise self.Error('패키지에 허용되지 않는 스크립트 코드가 포함되어 있습니다.')
 
+        # Validate question_type & question_config
+        q_type = problem.get('question_type')
+        if q_type is None or q_type == '':
+            # Legacy package: backwards compatibility
+            q_type = 'essay'
+            clean_q_config = {}
+        else:
+            if not isinstance(q_type, str) or q_type not in QUESTION_TYPES:
+                raise self.Error(f'지원하지 않는 문항 유형입니다: {q_type}', 400)
+            if q_type == 'essay':
+                clean_q_config = {}
+            else:
+                raw_cfg = copy.deepcopy(problem.get('question_config'))
+                if not isinstance(raw_cfg, dict):
+                    raise self.Error('문항 세부 설정(question_config)이 올바르지 않습니다.', 400)
+                try:
+                    clean_q_config = validate_question_config(q_type, raw_cfg, body)
+                except QuestionValidationError as e:
+                    raise self.Error(f'문항 설정 검증 실패: {e}', 400)
+
+        if q_type == 'essay' and not rubrics:
+            raise self.Error('패키지에 유효한 문제 내용과 루브릭이 포함되어야 합니다.')
+
+        if clean_q_config:
+            q_cfg_str = canonical_json(clean_q_config).lower()
+            if '<script' in q_cfg_str or 'javascript:' in q_cfg_str:
+                raise self.Error('패키지에 허용되지 않는 스크립트 코드가 포함되어 있습니다.')
+
+        max_score = clean_q_config.get('max_score', sum(int(r.get('max_score', 0)) for r in rubrics)) if q_type != 'essay' else sum(int(r.get('max_score', 0)) for r in rubrics)
+        q_type_labels = {
+            'essay': '서술형 (기본)',
+            'true_false': '진위형 (O/X)',
+            'multiple_choice': '선다형 (단일 선택)',
+            'matching': '연결형',
+            'ordering': '배열형',
+            'short_answer': '단답형',
+            'fill_in_blank': '괄호형 빈칸',
+        }
+
         preview_hash = hashlib.sha256((actor + canonical_json(package)).encode('utf-8')).hexdigest()
         return {
             'title': title,
             'subject': subject,
+            'question_type': q_type,
+            'question_type_label': q_type_labels.get(q_type, q_type),
+            'max_score': max_score,
             'rubrics_count': len(rubrics),
             'has_learning_spec': bool(package.get('learning_spec')),
             'preview_hash': preview_hash,
@@ -436,20 +502,38 @@ class EssayStage2Mixin:
         prob_data = pkg['problem']
         rubrics_data = pkg['rubrics']
 
+        q_type = preview.get('question_type', prob_data.get('question_type', 'essay')) or 'essay'
+        if q_type not in QUESTION_TYPES:
+            raise self.Error(f'지원하지 않는 문항 유형입니다: {q_type}', 400)
+
+        if q_type != 'essay':
+            raw_cfg = copy.deepcopy(prob_data.get('question_config') or {})
+            try:
+                q_config = validate_question_config(q_type, raw_cfg, prob_data.get('body', ''))
+            except QuestionValidationError as err:
+                raise self.Error(str(err), 400)
+        else:
+            q_config = {}
+
         problem_payload = {
             'problem': {
                 'title': prob_data['title'],
                 'subject': prob_data['subject'],
                 'unit': prob_data.get('unit', ''),
+                'grade': prob_data.get('grade', prob_data.get('grade_band', '')),
                 'body': prob_data['body'],
                 'hint': prob_data.get('hint', ''),
                 'show_hint': prob_data.get('show_hint', False),
-                'evaluation_mode': prob_data.get('evaluation_mode', 'score')
+                'evaluation_mode': prob_data.get('evaluation_mode', 'score'),
+                'char_limit': prob_data.get('char_limit'),
+                'model_answer': prob_data.get('model_answer', ''),
+                'question_type': q_type,
+                'question_config': q_config,
             },
             'rubrics': [
                 {
-                    'label': r['label'],
-                    'max_score': r['max_score'],
+                    'label': r.get('label', '문항 배점'),
+                    'max_score': r.get('max_score'),
                     'description': r.get('description', ''),
                     'level_guide': json.loads(r['level_guide']) if isinstance(r.get('level_guide'), str) else (r.get('level_guide') or {}),
                     'student_description': r.get('student_description', '')

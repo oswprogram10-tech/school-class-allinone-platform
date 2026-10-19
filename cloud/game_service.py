@@ -7,7 +7,6 @@ Adheres to Cloud Run stateless constraints:
 - Atomic module installation with previous-version rollback.
 """
 from datetime import datetime, timezone
-import hashlib
 import hmac
 import io
 import json
@@ -26,6 +25,7 @@ from urllib.parse import quote, unquote
 from firebase_admin import storage
 
 from .identity import IdentityError, _timestamp
+from .game_package import inspect_package as _inspect_game_package
 from .rate_limiter import check_rate_limit, record_failed_attempt, clear_failed_attempts
 
 
@@ -69,6 +69,16 @@ def _module_storage_prefix(module_id, module_doc):
 
 
 BUILTIN_GAMES = {
+    "question-quiz": {
+        "id": "question-quiz", "title": "공통 문항 퀴즈", "runtime_type": "content-game",
+        "student_path": "/game-content-student.html", "teacher_path": "/game-content-teacher.html",
+        "is_builtin": True, "content_mode": True,
+    },
+    "class-goal": {
+        "id": "class-goal", "title": "학급 공동 목표", "runtime_type": "content-game",
+        "student_path": "/game-content-student.html", "teacher_path": "/game-content-teacher.html",
+        "is_builtin": True, "content_mode": True,
+    },
     **{key: {"id": key, "title": title, "runtime_type": "static",
              "student_path": f"/play/{key}/index.html", "teacher_path": None, "is_builtin": True}
        for key, title in (("drawer-sort", "서랍 정리"), ("shape-clippers", "도형 자르기"),
@@ -373,6 +383,7 @@ class GameService:
                 "studentPath": student_path,
                 "teacherPath": teacher_path,
                 "runtime_type": spec.get("runtime_type", "static") if spec else installed.get("runtime_type", "static"),
+                "content_mode": bool(spec and spec.get("content_mode")),
                 "engine_configured": bool(os.environ.get("THINKGROW_ENGINE_ORIGIN") and os.environ.get("THINKGROW_ENGINE_BRIDGE_SECRET")),
             })
 
@@ -431,6 +442,8 @@ class GameService:
                 "path": path,
                 "class_id": class_id,
                 "runtime_type": runtime_type,
+                "content_mode": bool(spec and spec.get("content_mode")),
+                "content_session_id": data.get("content_session_id") if spec and spec.get("content_mode") else None,
                 "mode": "학급 제한",
             })
 
@@ -443,6 +456,9 @@ class GameService:
         class_id = _safe_id(payload.get("class_id"), "학급 ID")
         self._verify_class_access(actor, class_id, required_role="teacher", action="game")
         game_id = _safe_id(game_id, "게임 ID")
+
+        if BUILTIN_GAMES.get(game_id, {}).get("content_mode"):
+            raise IdentityError("문항 게임은 교사 문항 세트와 모드를 선택해 시작해 주세요.", 409, "CONTENT_SESSION_REQUIRED")
 
         if game_id not in BUILTIN_GAMES:
             module = self._owned_module(actor, game_id)
@@ -518,6 +534,10 @@ class GameService:
 
         now_iso = datetime.now(timezone.utc).isoformat()
         room_ref.update({"status": "stopped", "updated_at": now_iso})
+        content_session_id = (snap.to_dict() or {}).get("content_session_id")
+        if content_session_id:
+            self.db.collection("gameContentSessions").document(content_session_id).update(
+                {"status": "stopped", "ended_at": now_iso, "updated_at": now_iso})
         return {"success": True, "status": "stopped"}
 
     def release_game(self, actor, game_id, payload):
@@ -534,9 +554,14 @@ class GameService:
             scope_ref.delete()
 
         room_ref = self.db.collection("gameRooms").document(f"{game_id}__{class_id}")
-        if room_ref.get().exists:
+        room_snap = room_ref.get()
+        if room_snap.exists:
             now_iso = datetime.now(timezone.utc).isoformat()
             room_ref.update({"status": "stopped", "updated_at": now_iso})
+            content_session_id = (room_snap.to_dict() or {}).get("content_session_id")
+            if content_session_id:
+                self.db.collection("gameContentSessions").document(content_session_id).update(
+                    {"status": "stopped", "ended_at": now_iso, "updated_at": now_iso})
 
         return {"success": True, "released": True}
 
@@ -728,100 +753,12 @@ class GameService:
         return catalog
 
     def inspect_package(self, payload_or_bytes):
-        reasons = []
-        warnings = []
-        manifest_data = None
-        source_bytes = None
-
-        if isinstance(payload_or_bytes, (bytes, bytearray)):
-            source_bytes = payload_or_bytes
-        elif isinstance(payload_or_bytes, dict):
-            if "catalog_id" in payload_or_bytes:
-                cid = payload_or_bytes["catalog_id"]
-                item = next((c for c in APPROVED_CATALOG if c["id"] == cid), None)
-                if not item:
-                    raise IdentityError("카탈로그 항목을 찾을 수 없습니다.", 404, "CATALOG_NOT_FOUND")
-                buf = io.BytesIO()
-                with zipfile.ZipFile(buf, "w") as zf:
-                    for fn, fc in item["package_files"].items():
-                        zf.writestr(fn, fc)
-                source_bytes = buf.getvalue()
-            elif "package_base64" in payload_or_bytes:
-                import base64
-                try:
-                    source_bytes = base64.b64decode(payload_or_bytes["package_base64"])
-                except Exception:
-                    raise IdentityError("올바른 Base64 패키지가 아닙니다.", 400, "INVALID_PACKAGE")
-            else:
-                raise IdentityError("올바른 패키지 데이터 또는 catalog_id가 필요합니다.", 400, "INVALID_REQUEST")
-        else:
-            raise IdentityError("지원하지 않는 패키지 형식입니다.", 400, "INVALID_REQUEST")
-
-        if len(source_bytes) > 50 * 1024 * 1024:
-            raise IdentityError("패키지 용량이 최대 허용치(50MB)를 초과했습니다.", 413, "PACKAGE_TOO_LARGE")
-
-        total_unpacked_size = 0
-        file_count = 0
-
-        try:
-            with zipfile.ZipFile(io.BytesIO(source_bytes)) as zf:
-                infolist = zf.infolist()
-                if len(infolist) > 1000:
-                    raise IdentityError("파일 개수(1,000개)를 초과했습니다.", 400, "FILE_COUNT_EXCEEDED")
-
-                for info in infolist:
-                    norm_path = info.filename.replace("\\", "/").rstrip("/")
-                    if not norm_path:
-                        continue
-
-                    # Zip-Slip defense
-                    parts = norm_path.split("/")
-                    if any(p in {".", ".."} or ":" in p for p in parts):
-                        raise IdentityError(f"경로 순회 문자가 감지되었습니다: {norm_path}", 400, "ZIP_SLIP_DETECTED")
-
-                    for p in parts:
-                        base = p.split(".")[0].lower()
-                        if base in WINDOWS_DEVICE_NAMES:
-                            raise IdentityError(f"예약 파일명입니다: {p}", 400, "RESERVED_DEVICE_NAME")
-
-                    if info.is_dir():
-                        continue
-
-                    file_count += 1
-                    total_unpacked_size += info.file_size
-                    if total_unpacked_size > 200 * 1024 * 1024:
-                        raise IdentityError("압축 해제 용량이 200MB를 초과했습니다.", 400, "UNPACKED_SIZE_EXCEEDED")
-
-                    # Check forbidden extension
-                    suffix = "." + norm_path.split(".")[-1].lower() if "." in norm_path else ""
-                    if suffix in PROHIBITED_EXTENSIONS:
-                        reasons.append(f"금지된 실행 파일 확장자입니다: {norm_path}")
-
-                    if norm_path == "manifest.json":
-                        try:
-                            manifest_data = json.loads(zf.read(info).decode("utf-8"))
-                        except Exception:
-                            reasons.append("manifest.json 파일 형식이 올바르지 않습니다.")
-
-        except zipfile.BadZipFile:
-            raise IdentityError("손상되었거나 유효하지 않은 ZIP 아카이브입니다.", 400, "BAD_ZIP_FILE")
-
-        if not manifest_data:
-            reasons.append("manifest.json 파일이 누락되었습니다.")
-
-        is_valid = len(reasons) == 0
-        sha256_hash = hashlib.sha256(source_bytes).hexdigest()
-
-        return {
-            "valid": is_valid,
-            "reasons": reasons,
-            "warnings": warnings,
-            "file_count": file_count,
-            "unpacked_size": total_unpacked_size,
-            "sha256": sha256_hash,
-            "manifest": manifest_data,
-            "_source_bytes": source_bytes,
-        }
+        return _inspect_game_package(
+            payload_or_bytes,
+            approved_catalog=APPROVED_CATALOG,
+            prohibited_extensions=PROHIBITED_EXTENSIONS,
+            windows_device_names=WINDOWS_DEVICE_NAMES,
+        )
 
     def install_module(self, actor, payload):
         self._teacher_uid(actor)

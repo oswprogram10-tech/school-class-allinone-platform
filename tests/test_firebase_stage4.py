@@ -19,6 +19,7 @@ import base64
 import copy
 from datetime import datetime, timedelta, timezone
 import hashlib
+from http.client import HTTPConnection
 from http.cookies import SimpleCookie
 import io
 import json
@@ -203,6 +204,43 @@ class RetentionBackupSafetyUnitTests(unittest.TestCase):
             )
         self.assertEqual(completed_error.exception.code, "RETENTION_CLEANUP_JOURNAL_FAILED")
         self.assertIn("operation-123", str(completed_error.exception))
+
+
+class EvaluationMaterialsHttpRouteContractTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.settings = Settings.load({})
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), handler_for(cls.settings))
+        cls.worker = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls.worker.start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+        cls.worker.join(timeout=5)
+
+    def request(self, path, method="POST", body="{}", origin="https://unexpected.invalid"):
+        connection = HTTPConnection("127.0.0.1", self.server.server_port, timeout=5)
+        try:
+            connection.request(method, path, body, {
+                "Origin": origin, "Content-Type": "application/json",
+            })
+            response = connection.getresponse()
+            return response.status, dict(response.getheaders()), json.loads(response.read())
+        finally:
+            connection.close()
+
+    def test_post_origin_rejection_and_unsupported_method_fallback(self):
+        status, headers, payload = self.request("/api/essay/ai-account-save")
+        self.assertEqual(status, 403)
+        self.assertEqual(payload["code"], "ORIGIN_REJECTED")
+        self.assertEqual(headers["Cache-Control"], "no-store")
+
+        status, _, payload = self.request(
+            "/api/essay/ai-account-save", method="PUT", origin=self.settings.public_origin)
+        self.assertEqual(status, 503)
+        self.assertEqual(payload["code"], "CLOUD_DATA_MIGRATION_PENDING")
 
 
 @unittest.skipUnless(EMULATOR_SETTINGS is not None, EMULATOR_REASON)
@@ -427,6 +465,11 @@ class FirebaseStage4Tests(unittest.TestCase):
             for acc in admin.db.collection("teacherAIAccounts").where("owner_id", "==", tid).stream():
                 track(acc.reference)
             track(admin.db.collection("teacherAIAccounts").document(tid))
+            for ai_job in admin.db.collection("aiAuthoringJobs").where("owner_id", "==", tid).stream():
+                track(ai_job.reference)
+            for daily_usage in admin.db.collection("aiAuthoringDailyUsage").where("owner_id", "==", tid).stream():
+                track(daily_usage.reference)
+            track(admin.db.collection("teacherPolicies").document(tid))
             track(admin.db.collection("retentionPolicies").document(tid))
             for met in admin.db.collection("aiRequestMetrics").where("actor_id", "==", tid).stream():
                 track(met.reference)
@@ -1003,6 +1046,27 @@ class FirebaseStage4Tests(unittest.TestCase):
         self.assertEqual(len(v_snaps), 1)
         v_snaps[0].reference.update({"saved_at": expired_date})
         vid = v_snaps[0].id
+        ai_job_ref = admin.db.collection("aiAuthoringJobs").document("retention-expired-ai-job")
+        ai_job_ref.set({
+            "id": "retention-expired-ai-job",
+            "owner_id": t1["id"],
+            "class_id": c1["id"],
+            "status": "ready",
+            "question_type": "short_answer",
+            "count": 1,
+            "created_at": expired_date,
+            "items": [{"title": "합성 보존 만료 초안"}],
+        })
+        malformed_ai_job_ref = admin.db.collection("aiAuthoringJobs").document("retention-malformed-ai-job")
+        malformed_ai_job_ref.set({
+            "id": "retention-malformed-ai-job",
+            "owner_id": t1["id"],
+            "class_id": c1["id"],
+            "status": "ready",
+            "question_type": "short_answer",
+            "count": 1,
+            "created_at": "not-a-timestamp",
+        })
         test_bucket = EvaluationMaterialsService(admin).bucket
 
         # 5. Preview deletion: detects expired version, answer, media, transcript
@@ -1013,6 +1077,7 @@ class FirebaseStage4Tests(unittest.TestCase):
         self.assertEqual(prev["expired_answers_count"], 1)
         self.assertEqual(prev["expired_media_count"], 1)
         self.assertEqual(prev["expired_transcripts_count"], 1)
+        self.assertEqual(prev["expired_ai_authoring_jobs_count"], 1)
         preview_hash = prev.get("preview_hash")
         self.assertTrue(preview_hash)
 
@@ -1081,6 +1146,8 @@ class FirebaseStage4Tests(unittest.TestCase):
         operation_ref = admin.db.collection("retentionDeletionLogs").document(operation_id)
         self.assertEqual(operation_ref.get().to_dict().get("status"), "pending_storage_cleanup")
         self.assertFalse(v_snaps[0].reference.get().exists, "Firestore batch should be committed before Storage cleanup")
+        self.assertFalse(ai_job_ref.get().exists, "Expired class-linked AI job should be deleted after its backup is recorded")
+        self.assertTrue(malformed_ai_job_ref.get().exists, "Malformed retention timestamps must fail closed and never be purged")
 
         restarted_service = EvaluationMaterialsService(admin)
         recovery = restarted_service.recover_pending_retention_deletions(force=True)
@@ -1095,6 +1162,7 @@ class FirebaseStage4Tests(unittest.TestCase):
         self.assertEqual(exec_res["deleted_answers_count"], 1)
         self.assertEqual(exec_res["deleted_media_count"], 1)
         self.assertEqual(exec_res["deleted_transcripts_count"], 1)
+        self.assertEqual(exec_res["deleted_ai_authoring_jobs_count"], 1)
         self.assertTrue(exec_res["preserved_snapshots"])
         self.assertTrue(exec_res["preserved_backups"])
 
@@ -1122,6 +1190,7 @@ class FirebaseStage4Tests(unittest.TestCase):
         self.assertIn("answers", backup_data)
         self.assertIn("media", backup_data)
         self.assertIn("transcripts", backup_data)
+        self.assertEqual(len(backup_data["ai_authoring_jobs"]), 1)
         self.assertEqual(len(backup_data["media"]), 1)
         restored_media_bytes = base64.b64decode(backup_data["media"][0]["bytes_b64"])
         self.assertEqual(restored_media_bytes, TINY_PNG, "Pre-deletion backup must preserve complete media bytes for recovery")

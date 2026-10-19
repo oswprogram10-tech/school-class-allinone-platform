@@ -599,3 +599,37 @@ body.theme-high-contrast .mc-option-btn.selected {
   color: #000000 !important;
   font-weight: bold !important;
 }
+
+/* 공통 수업 도구 (classroom toolkit) */
+.toolkit-launcher{position:fixed;right:20px;bottom:20px;z-index:900;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.toolkit-panel-overlay{position:fixed;inset:0;background:rgba(20,30,24,.35);z-index:950;display:flex;justify-content:flex-end}
+.toolkit-panel{width:min(560px,96vw);height:100%;overflow-y:auto;background:white;border-left:1px solid var(--line);padding:20px}
+.toolkit-panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}
+.toolkit-panel-head h2{margin:0}
+.toolkit-class-line{font-weight:600}
+.toolkit-section{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:#fbfcfa}
+.toolkit-section h3{margin-top:0}
+.toolkit-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.toolkit-inline{display:inline-flex;align-items:center;gap:4px;margin:0}
+.toolkit-inline input{width:auto}
+.toolkit-minutes{width:90px}
+.toolkit-timer-display{font-size:38px;font-weight:700;letter-spacing:1px;color:var(--green);margin:6px 0}
+.toolkit-timer-display.done{color:#b91c1c}
+.toolkit-notice{min-height:1px;padding:8px 10px;border-radius:8px}
+.toolkit-notice:empty{display:none}
+.toolkit-notice.error{background:#fde8e8;color:#9b2525}
+.toolkit-roster{max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.toolkit-roster-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:white}
+.toolkit-roster-row.excluded{opacity:.5}
+.toolkit-pick-result{font-weight:700;font-size:18px}
+.toolkit-canvas-wrap{margin-top:8px}
+.toolkit-canvas{width:100%;border:1px solid var(--line);border-radius:10px;background:white;touch-action:none}
+.toolkit-student-badge{position:fixed;left:16px;bottom:16px;z-index:880;display:flex;gap:8px;align-items:center;background:white;border:1px solid var(--line);border-radius:24px;padding:6px 10px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.toolkit-badge-timer{font-weight:700;font-variant-numeric:tabular-nums}
+.toolkit-guide{position:fixed;inset:0;z-index:890;pointer-events:none;display:flex;align-items:flex-start;justify-content:center;padding-top:40px}
+.toolkit-guide-card{pointer-events:none;max-width:min(720px,92vw);background:#1f3b2c;color:#fff;border-radius:18px;padding:22px 30px;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.toolkit-guide-title{margin:0 0 6px;font-size:15px;opacity:.85;letter-spacing:1px}
+.toolkit-guide-message{margin:0;font-size:30px;font-weight:700;line-height:1.35;white-space:pre-wrap}
+.toolkit-guide-count{margin:10px 0 0;color:#cfe6d8}
+body.theme-high-contrast .toolkit-section,body.theme-high-contrast .toolkit-panel{background:#111;color:#fff;border-color:#ffff00}
+body.theme-high-contrast .toolkit-guide-card{background:#000;color:#ffff00;border:2px solid #ffff00}

@@ -235,7 +235,7 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
         """Keep script order, but use one connection for classroom startup assets."""
         student_dir = '학생용_프로그램/'
         common = tuple(student_dir + name for name in (
-            'essay.js', 'essay-extra.js'))
+            'essay.js', 'essay-extra.js', 'essay-toolkit.js'))
         tail = tuple(student_dir + name for name in (
             'essay-foundation.js', 'essay-curriculum.js', 'essay-stage2.js',
             'essay-stage3.js', 'essay-stage4.js'))

@@ -1,0 +1,51 @@
+def dispatch_identity_route(self, path, *, settings, identity_provider):
+    identity = identity_provider
+    if path == "/api/essay/session" and self.command in {"GET", "HEAD"}:
+        try:
+            self.send_json(200, identity().session(self.cookie_value()))
+        except Exception as error:
+            self.identity_error(error)
+        return True
+    identity_posts = {"/api/essay/register", "/api/essay/login", "/api/essay/recover",
+                      "/api/essay/lesson-login", "/api/essay/logout", "/api/essay/account"}
+    if self.command != "POST" or path not in identity_posts:
+        return False
+    if self.headers.get("Origin", "") != settings.public_origin:
+        self.send_json(403, {"error": "허용된 웹 주소에서만 요청할 수 있습니다.", "code": "ORIGIN_REJECTED"})
+        return True
+    payload = self.read_json()
+    if payload is None:
+        return True
+    if path == "/api/essay/logout":
+        cookie = identity().cookie_header("", settings.mode == "cloud")
+        self.send_json(200, {}, (("Set-Cookie", cookie),))
+        return True
+    try:
+        if (path == "/api/essay/login" and settings.student_qr_login_required
+                and "@" not in str(payload.get("login", ""))):
+            from .identity import IdentityError
+            raise IdentityError("학생은 선생님이 발급한 QR 입장 카드에서 학생 ID와 접속 코드로 로그인해 주세요.",
+                                403, "STUDENT_QR_REQUIRED")
+        service = identity()
+        if path == "/api/essay/register":
+            self.send_json(201, service.register_teacher(payload))
+        elif path == "/api/essay/login":
+            user, session = service.login(payload, self.client_address[0])
+            cookie = service.cookie_header(session, settings.mode == "cloud")
+            self.send_json(200, user, (("Set-Cookie", cookie),))
+        elif path == "/api/essay/recover":
+            self.send_json(200, service.recover_teacher(payload))
+        elif path == "/api/essay/account":
+            actor = service.session(self.cookie_value())
+            result = service.update_account(actor, payload)
+            cookie = (("Set-Cookie", service.cookie_header("", settings.mode == "cloud")),) if result.get("logged_out") else ()
+            self.send_json(200, result, cookie)
+        elif path == "/api/essay/lesson-login":
+            user, session = service.lesson_login(payload, self.client_address[0])
+            cookie = service.cookie_header(session, settings.mode == "cloud")
+            self.send_json(200, user, (("Set-Cookie", cookie),))
+        return True
+    except Exception as error:
+        self.identity_error(error)
+        return True
+

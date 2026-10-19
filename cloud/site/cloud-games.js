@@ -35,6 +35,13 @@ function roomUrl(gameId,classId,roomCode){const url=new URL('/game-entry.html',l
    if(game.runtime_type==='bundled-engine')box.append(node('p','함께 하는 게임 · 학생은 개인 입장 후 이 학급 QR로 참여합니다.'));
    else if(game.is_builtin&&String(game.studentPath||'').startsWith('/')){const link=node('a','게임 미리 열기');link.href=game.studentPath;box.append(link);}
    const room=node('div');box.append(room);if(game.running&&game.room_code)showRoom(room,game,{room_code:game.room_code});
+   if(game.content_mode){
+    box.append(node('p','교사가 만든 불변 문항 세트를 기존 서버 채점으로 풉니다. 서술형은 자동 채점에서 제외되며 공식 성적에 반영되지 않습니다.'));
+    const manage=node('a','문항 세트 만들기 / 모드 시작');manage.href='/game-content-teacher.html'+(classId?'?class_id='+encodeURIComponent(classId):'');box.append(manage);
+    if(classId&&game.running)box.append(action('방 닫기',async()=>{await call('/api/games/'+encodeURIComponent(game.id)+'/stop',{class_id:classId});await refreshStatus();note('문항 게임 방을 닫았습니다.');}));
+    if(classId)box.append(action('학급 연결 해제',async()=>{await call('/api/games/'+encodeURIComponent(game.id)+'/release',{class_id:classId});await refreshStatus();note('학급 연결을 해제했습니다. 다음 시작에서 다른 학급을 선택할 수 있습니다.');}));
+    grid.append(box);continue;
+   }
    if(classId){
     box.append(action(game.running?'학급 방 다시 열기 · QR 새로 만들기':'학급 방 열기 · QR/코드 만들기',async()=>{await call('/api/games/'+encodeURIComponent(game.id)+'/start',{class_id:classId});await refreshStatus();note('학급 게임 방을 열었습니다. QR 또는 참여 링크를 학생에게 안내해 주세요.');}));
     box.append(action('방 닫기',async()=>{await call('/api/games/'+encodeURIComponent(game.id)+'/stop',{class_id:classId});await refreshStatus();note('게임 방을 닫았습니다.');}));

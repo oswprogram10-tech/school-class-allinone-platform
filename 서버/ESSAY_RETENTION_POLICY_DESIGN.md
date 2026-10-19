@@ -44,6 +44,8 @@
 | **접속 세션 및 입장권** | `essay_sessions`, `lesson_entry_tokens` | 수업 종료 또는 로그아웃 시 | 즉시 만료 및 세션 테이블 삭제 | 재사용 및 하이재킹 차단 |
 | **감사 로그** | `audit_logs` | 학교 정책 미설정 (최소 6개월 이상 권장) | 보안 감사용 읽기 전용 보존 | 위·변조 방지 |
 | **게임 활동 로그** | `game_activity_logs` | 학교 정책 미설정 (교사/관리자 확인 필요) | 수업 집계 후 상세 로그 정리 | 교과 성적 공식 반영 금지 |
+| **공통 문항 게임의 학생 기록** | `game_content_sessions`, `game_content_participants`, `game_content_attempts`, `game_content_progress` | 학급별 확정 보존 기간 및 2인 승인 | 기한이 지난 종료 세션과 참여·시도·진행 기록만 사전 백업 후 삭제 | 활성 세션은 제외, 답안 원문은 저장하지 않음, 공식 성적·학급 경제 미연계 |
+| **교사 재사용 문항 세트** | `game_content_sets` | 교사가 관리하는 원본 콘텐츠 | 현재 학생자료 보존기간 자동 삭제에서 제외 | 불변 스냅샷, 학생 기록과 별도 관리 |
 
 ---
 
@@ -102,9 +104,11 @@ flowchart TD
   6. `self_reflections`, `scaffold_usage_logs` (자식: `assignments`, `users` 참조)
   7. `observations` (자식: `classes`, `users` 참조)
   8. `game_activity_logs` (자식: `classes`, `users` 참조)
-  9. `student_processing_permissions`, `student_offline_keys`, `student_ai_acknowledgments`
-  10. `class_members` (해당 학급 소속 관계)
-  11. `users` (해당 학생이 타 학급이나 타 학년도에 속해 있지 않은 경우에 한함)
+  9. `game_content_attempts`, `game_content_progress`, `game_content_participants` (종료 및 보존 기간 만료 세션만)
+  10. `game_content_sessions` (종료 및 보존 기간 만료 세션만; 재사용 세트는 유지)
+  11. `student_processing_permissions`, `student_offline_keys`, `student_ai_acknowledgments`
+  12. `class_members` (해당 학급 소속 관계)
+  13. `users` (해당 학생이 타 학급이나 타 학년도에 속해 있지 않은 경우에 한함)
 
 ### 단계 4: 오프라인 키 및 로컬 기기 보관본 폐기
 * `student_offline_keys`가 만료되거나 삭제될 때, 학생 클라이언트 브라우저의 WebCrypto 암호화 키를 파기하고 IndexedDB(`think_grow_offline_store`)에 저장된 로컬 답안 사본을 `EssayOffline.clear()`로 함께 삭제합니다.

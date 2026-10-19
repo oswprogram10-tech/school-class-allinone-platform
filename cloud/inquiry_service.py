@@ -14,20 +14,17 @@ Manages:
 from __future__ import annotations
 
 from datetime import datetime, timezone
-import base64
 import hashlib
-import io
 import json
 import os
 import random
-import re
 import secrets
 from typing import Any, Dict, List, Optional
 import uuid
-import xml.etree.ElementTree as ET
-import zipfile
 
 from .identity import IdentityError
+from .inquiry_file_validation import InquiryFileValidationMixin
+from .jigsaw_inquiry import JigsawInquiryMixin
 
 
 GROUP_COLORS = [
@@ -74,7 +71,7 @@ def _generate_entry_code() -> str:
     return "".join(secrets.choice(chars) for _ in range(6))
 
 
-class CloudInquiryService:
+class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
     """Firestore-backed collaborative group inquiry learning service."""
 
     def __init__(self, identity_service, assessment_data_service=None, storage_bucket=None):
@@ -266,6 +263,19 @@ class CloudInquiryService:
         if not isinstance(mission_config, dict):
             mission_config = {}
 
+        mode = str(payload.get("mode") or "standard").strip().lower()
+        if mode not in ("standard", "jigsaw"):
+            mode = "standard"
+
+        jigsaw_config = payload.get("jigsaw_config") or {}
+        if not isinstance(jigsaw_config, dict):
+            jigsaw_config = {}
+        if mode == "jigsaw":
+            jigsaw_config.setdefault("stage", "home_prep")
+            jigsaw_config.setdefault("revision", 1)
+            jigsaw_config.setdefault("topics", [])
+            jigsaw_config.setdefault("exemptions", [])
+
         now = _utc_now()
         activity_id = f"inq_{_ident()}"
 
@@ -294,6 +304,8 @@ class CloudInquiryService:
             "entry_code": entry_code,
             "code_active": True,
             "mission_config": mission_config,
+            "mode": mode,
+            "jigsaw_config": jigsaw_config,
             "created_at": now,
             "updated_at": now,
             "closed_at": None,
@@ -327,12 +339,20 @@ class CloudInquiryService:
             raise IdentityError("활동을 찾을 수 없습니다.", 404, "ACTIVITY_NOT_FOUND")
         act = act_doc.to_dict()
 
+        if act.get("mode") == "jigsaw":
+            act["jigsaw_config"] = act.get("jigsaw_config") or {}
+            act["mode"] = "jigsaw"
+        else:
+            act["jigsaw_config"] = None
+
         role = actor.get("role")
         if role == "teacher":
             if act["teacher_id"] != actor["id"]:
                 raise IdentityError("해당 활동에 대한 접근 권한이 없습니다.", 403, "ACCESS_DENIED")
             groups = self._fetch_activity_groups_detail(activity_id)
             act["groups"] = groups
+            mem_snaps = self.db.collection("inquiryGroupMembers").where("activity_id", "==", activity_id).stream()
+            act["members"] = [m.to_dict() for m in mem_snaps]
             act["is_teacher"] = True
             act["mission_status"] = self._resolve_mission_status(act.get("mission_config", {}))
             return act
@@ -343,14 +363,36 @@ class CloudInquiryService:
             my_group = None
             if mem_ref:
                 m_data = mem_ref[0].to_dict()
-                g_doc = self.db.collection("inquiryGroups").document(m_data["group_id"]).get()
-                g_data = g_doc.to_dict() if g_doc.exists else {}
+                target_gid = m_data.get("group_id")
+                if act.get("mode") == "jigsaw":
+                    j_stage = (act.get("jigsaw_config") or {}).get("stage", "home_prep")
+                    if j_stage == "expert_inquiry":
+                        target_gid = m_data.get("expert_group_id") or target_gid
+                    else:
+                        target_gid = m_data.get("home_group_id") or target_gid
+
+                g_doc = self.db.collection("inquiryGroups").document(target_gid).get() if target_gid else None
+                g_data = g_doc.to_dict() if g_doc and g_doc.exists else {}
                 my_group = {
-                    "group_id": m_data["group_id"],
+                    "group_id": target_gid,
+                    "home_group_id": m_data.get("home_group_id"),
+                    "expert_group_id": m_data.get("expert_group_id"),
+                    "topic_id": m_data.get("topic_id"),
                     "role": m_data.get("role", "진행자"),
                     "group_name": g_data.get("name", ""),
                     "group_color": g_data.get("color", "#1E6B4B"),
+                    "explanation_status": m_data.get("explanation_status", "pending"),
+                    "teacher_confirmed": m_data.get("teacher_confirmed", False),
                 }
+                if act.get("mode") == "jigsaw":
+                    act["jigsaw_info"] = {
+                        "mode": "jigsaw",
+                        "stage": (act.get("jigsaw_config") or {}).get("stage", "home_prep"),
+                        "active_group_id": target_gid,
+                        "home_group_id": m_data.get("home_group_id"),
+                        "expert_group_id": m_data.get("expert_group_id"),
+                        "topic_id": m_data.get("topic_id"),
+                    }
             act["is_teacher"] = False
             act["my_group"] = my_group
             act["mission_status"] = self._resolve_mission_status(act.get("mission_config", {}))
@@ -442,6 +484,8 @@ class CloudInquiryService:
             "entry_code": entry_code,
             "code_active": True,
             "mission_config": original.get("mission_config", {}),
+            "mode": original.get("mode", "standard"),
+            "jigsaw_config": dict(original.get("jigsaw_config") or {}),
             "created_at": now,
             "updated_at": now,
             "closed_at": None,
@@ -473,14 +517,22 @@ class CloudInquiryService:
         group_list = [g.to_dict() for g in grps if (g.to_dict() or {}).get("status") != "inactive"]
         group_list.sort(key=lambda x: (x.get("order_index", 0), x.get("created_at", "")))
 
+        all_mem_snaps = list(self.db.collection("inquiryGroupMembers").where("activity_id", "==", activity_id).stream())
+        all_mems = [m.to_dict() for m in all_mem_snaps]
+
         result = []
         for g in group_list:
             g_id = g["id"]
-            # members
-            m_snaps = self.db.collection("inquiryGroupMembers").where("group_id", "==", g_id).stream()
+            g_type = g.get("group_type", "standard")
+            if g_type == "expert":
+                matched = [m for m in all_mems if m.get("expert_group_id") == g_id]
+            elif g_type == "home":
+                matched = [m for m in all_mems if m.get("home_group_id") == g_id or (not m.get("home_group_id") and m.get("group_id") == g_id)]
+            else:
+                matched = [m for m in all_mems if m.get("group_id") == g_id or m.get("home_group_id") == g_id]
+
             members = []
-            for m in m_snaps:
-                m_data = m.to_dict()
+            for m_data in matched:
                 s_id = m_data.get("student_id")
                 s_doc = self.db.collection("students").document(s_id).get() if s_id else None
                 s_name = (s_doc.to_dict() if s_doc and s_doc.exists else {}).get("name", s_id)
@@ -488,11 +540,17 @@ class CloudInquiryService:
                 mem_rec = self.db.collection("classMemberships").where("student_id", "==", s_id).limit(1).get()
                 s_num = mem_rec[0].to_dict().get("number", "") if mem_rec else ""
                 members.append({
-                    "id": m.id,
+                    "id": m_data.get("id", f"{activity_id}__{s_id}"),
                     "student_id": s_id,
                     "role": m_data.get("role", "진행자"),
                     "display_name": s_name,
                     "number": s_num,
+                    "home_group_id": m_data.get("home_group_id"),
+                    "expert_group_id": m_data.get("expert_group_id"),
+                    "topic_id": m_data.get("topic_id"),
+                    "explanation_status": m_data.get("explanation_status", "pending"),
+                    "explanation_note": m_data.get("explanation_note", ""),
+                    "teacher_confirmed": m_data.get("teacher_confirmed", False),
                 })
             try:
                 members.sort(key=lambda x: int(x["number"]) if str(x["number"]).isdigit() else 9999)
@@ -948,9 +1006,17 @@ class CloudInquiryService:
             if not m_doc.exists:
                 raise IdentityError("아직 모둠에 배정되지 않았습니다. 선생님께 문의해 주세요.", 403, "NOT_ASSIGNED")
             my_m = m_doc.to_dict()
-            if group_id and group_id != my_m["group_id"]:
-                raise IdentityError("다른 모둠의 탐구실에는 접근할 수 없습니다.", 403, "ACCESS_DENIED")
-            group_id = my_m["group_id"]
+            if act.get("mode") == "jigsaw":
+                stage = (act.get("jigsaw_config") or {}).get("stage", "home_prep")
+                allowed_group = my_m.get("expert_group_id") if stage == "expert_inquiry" else (my_m.get("home_group_id") or my_m.get("group_id"))
+                if group_id and group_id != allowed_group:
+                    stage_name = "전문가 탐구" if stage == "expert_inquiry" else "모집단"
+                    raise IdentityError(f"현재 {stage_name} 단계에서는 지정된 모둠에만 접근할 수 있습니다.", 403, "ACCESS_DENIED")
+                group_id = allowed_group
+            else:
+                if group_id and group_id != my_m["group_id"]:
+                    raise IdentityError("다른 모둠의 탐구실에는 접근할 수 없습니다.", 403, "ACCESS_DENIED")
+                group_id = my_m["group_id"]
 
         grp = self._verify_group_in_activity(group_id, activity_id)
         now = _utc_now()
@@ -1003,18 +1069,22 @@ class CloudInquiryService:
         teacher_note = (t_note_doc.to_dict() if t_note_doc.exists else {}).get("note", "")
 
         # Fetch group members
-        m_snaps = self.db.collection("inquiryGroupMembers").where("group_id", "==", group_id).stream()
+        all_mem_snaps = list(self.db.collection("inquiryGroupMembers").where("activity_id", "==", activity_id).stream())
         members = []
-        for m in m_snaps:
+        for m in all_mem_snaps:
             m_data = m.to_dict()
-            s_id = m_data.get("student_id")
-            s_doc = self.db.collection("students").document(s_id).get() if s_id else None
-            s_name = (s_doc.to_dict() if s_doc and s_doc.exists else {}).get("name", s_id)
-            members.append({
-                "student_id": s_id,
-                "role": m_data.get("role", "진행자"),
-                "display_name": s_name,
-            })
+            if m_data.get("group_id") == group_id or m_data.get("home_group_id") == group_id or m_data.get("expert_group_id") == group_id:
+                s_id = m_data.get("student_id")
+                s_doc = self.db.collection("students").document(s_id).get() if s_id else None
+                s_name = (s_doc.to_dict() if s_doc and s_doc.exists else {}).get("name", s_id)
+                members.append({
+                    "student_id": s_id,
+                    "role": m_data.get("role", "진행자"),
+                    "display_name": s_name,
+                    "home_group_id": m_data.get("home_group_id"),
+                    "expert_group_id": m_data.get("expert_group_id"),
+                    "topic_id": m_data.get("topic_id"),
+                })
 
         return {
             "activity": {
@@ -1055,6 +1125,11 @@ class CloudInquiryService:
             "teacher_note": teacher_note if is_teacher else "",
             "files": self.list_group_files(actor, activity_id, group_id),
             "is_teacher": is_teacher,
+            "jigsaw": {
+                "mode": act.get("mode", "standard"),
+                "stage": (act.get("jigsaw_config") or {}).get("stage", "home_prep"),
+                "topics": (act.get("jigsaw_config") or {}).get("topics", []),
+            } if act.get("mode") == "jigsaw" else None,
         }
 
     def sync_shared_notes(
@@ -1074,8 +1149,18 @@ class CloudInquiryService:
         role = actor.get("role")
         if role == "student":
             mem = self.db.collection("inquiryGroupMembers").document(f"{activity_id}__{actor['id']}").get()
-            if not mem.exists or mem.to_dict().get("group_id") != group_id:
+            if not mem.exists:
                 raise IdentityError("소속 모둠의 공유 기록만 수정할 수 있습니다.", 403, "ACCESS_DENIED")
+            m_data = mem.to_dict()
+            if act.get("mode") == "jigsaw":
+                stage = (act.get("jigsaw_config") or {}).get("stage", "home_prep")
+                allowed_group = m_data.get("expert_group_id") if stage == "expert_inquiry" else (m_data.get("home_group_id") or m_data.get("group_id"))
+                if group_id != allowed_group:
+                    stage_name = "전문가 탐구" if stage == "expert_inquiry" else "모집단"
+                    raise IdentityError(f"현재 {stage_name} 단계에서 허용된 모둠의 공유 기록만 수정할 수 있습니다.", 403, "ACCESS_DENIED")
+            else:
+                if m_data.get("group_id") != group_id:
+                    raise IdentityError("소속 모둠의 공유 기록만 수정할 수 있습니다.", 403, "ACCESS_DENIED")
         elif role == "teacher":
             if act["teacher_id"] != actor["id"]:
                 raise IdentityError("담당 교사만 수정할 수 있습니다.", 403, "ACCESS_DENIED")
@@ -1183,6 +1268,16 @@ class CloudInquiryService:
         }
         note_ref.update(updated_note)
 
+        if act.get("mode") == "jigsaw":
+            self.record_process_event(
+                activity_id=activity_id,
+                class_id=act["class_id"],
+                group_id=group_id,
+                student_id=actor["id"] if role == "student" else None,
+                event_type="artifact_version",
+                details={"version": new_version, "cards_count": len(cards), "action": "sync_notes"},
+            )
+
         return {
             "conflict": False,
             "version": new_version,
@@ -1209,9 +1304,19 @@ class CloudInquiryService:
         author_name = actor.get("name", "학생")
         if role == "student":
             mem = self.db.collection("inquiryGroupMembers").document(f"{activity_id}__{actor['id']}").get()
-            if not mem.exists or mem.to_dict().get("group_id") != group_id:
+            if not mem.exists:
                 raise IdentityError("해당 모둠의 학생만 카드를 추가할 수 있습니다.", 403, "ACCESS_DENIED")
-            user_role_label = mem.to_dict().get("role", "학생")
+            m_data = mem.to_dict()
+            if act.get("mode") == "jigsaw":
+                stage = (act.get("jigsaw_config") or {}).get("stage", "home_prep")
+                allowed_group = m_data.get("expert_group_id") if stage == "expert_inquiry" else (m_data.get("home_group_id") or m_data.get("group_id"))
+                if group_id != allowed_group:
+                    stage_name = "전문가 탐구" if stage == "expert_inquiry" else "모집단"
+                    raise IdentityError(f"현재 {stage_name} 단계에서 허용된 모둠에만 카드를 추가할 수 있습니다.", 403, "ACCESS_DENIED")
+            else:
+                if m_data.get("group_id") != group_id:
+                    raise IdentityError("해당 모둠의 학생만 카드를 추가할 수 있습니다.", 403, "ACCESS_DENIED")
+            user_role_label = m_data.get("role", "학생")
         elif role == "teacher":
             if act["teacher_id"] != actor["id"]:
                 raise IdentityError("해당 활동의 담당 교사만 카드를 추가할 수 있습니다.", 403, "ACCESS_DENIED")
@@ -1245,6 +1350,16 @@ class CloudInquiryService:
             "updated_by": actor["id"],
             "updated_at": now,
         })
+
+        if act.get("mode") == "jigsaw":
+            self.record_process_event(
+                activity_id=activity_id,
+                class_id=act["class_id"],
+                group_id=group_id,
+                student_id=actor["id"] if role == "student" else None,
+                event_type="artifact_version",
+                details={"version": new_version, "cards_count": len(cards), "action": "add_card"},
+            )
 
         return {
             "card": new_card,
@@ -1570,299 +1685,11 @@ class CloudInquiryService:
     # --------------------------------------------------------------------------
     # Group File Submission & In-App Presentation (PDF & PPTX)
     # --------------------------------------------------------------------------
-    MAX_FILE_BYTES = 20 * 1024 * 1024          # 20 MiB
-    MAX_UNCOMPRESSED_BYTES = 60 * 1024 * 1024    # 60 MiB
     MAX_GROUP_FILES = 5
 
-    def _sanitize_pdf(self, file_bytes: bytes) -> None:
-        if not file_bytes.startswith(b"%PDF-"):
-            raise IdentityError("파일 내용이 올바른 PDF 형식이 아닙니다.", 400, "INVALID_FILE_CONTENT")
-        if len(file_bytes) < 32:
-            raise IdentityError("손상되었거나 너무 짧은 PDF 파일입니다.", 400, "INVALID_FILE_CONTENT")
-
-    def _sanitize_pptx(self, file_bytes: bytes) -> None:
-        try:
-            zf = zipfile.ZipFile(io.BytesIO(file_bytes))
-        except Exception as e:
-            raise IdentityError("손상되었거나 올바르지 않은 PPTX 파일입니다.", 400, "INVALID_PPTX") from e
-
-        with zf:
-            infolist = zf.infolist()
-            if not infolist:
-                raise IdentityError("비어 있는 프레젠테이션 파일입니다.", 400, "EMPTY_PPTX")
-
-            total_uncompressed = 0
-            total_compressed = 0
-            disallowed_extensions = (
-                ".bin", ".exe", ".dll", ".bat", ".cmd", ".msi", ".vbs", ".js", ".ps1", ".scr", ".com", ".pif"
-            )
-
-            for info in infolist:
-                filename = info.filename
-                if ".." in filename or filename.startswith("/") or filename.startswith("\\") or filename.startswith("~"):
-                    raise IdentityError("보안상 안전하지 않은 파일 경로가 포함되어 있습니다.", 400, "INSECURE_PPTX_PATH")
-
-                lower_name = filename.lower()
-                if "vbaproject.bin" in lower_name or any(lower_name.endswith(ext) for ext in disallowed_extensions):
-                    raise IdentityError("매크로 또는 실행 파일이 포함된 프레젠테이션은 업로드할 수 없습니다.", 400, "MACRO_EXEC_DISALLOWED")
-
-                total_uncompressed += info.file_size
-                total_compressed += info.compress_size
-
-                if info.file_size > 30 * 1024 * 1024:
-                    raise IdentityError("단일 슬라이드 또는 내부 파일 크기가 너무 큽니다.", 413, "ZIP_BOMB_DETECTED")
-
-                if lower_name.endswith(".xml") or lower_name.endswith(".rels"):
-                    entry_bytes = zf.read(info)
-                    entry_upper = entry_bytes.upper()
-                    if b"<!DOCTYPE" in entry_upper or b"<!ENTITY" in entry_upper:
-                        raise IdentityError("보안상 안전하지 않은 XML 선언(DTD/ENTITY)이 포함되어 있습니다.", 400, "XXE_DETECTED")
-
-            if total_uncompressed > self.MAX_UNCOMPRESSED_BYTES:
-                raise IdentityError("압축 해제 크기가 안전 기준(60MB)을 초과했습니다.", 413, "ZIP_BOMB_DETECTED")
-
-            ratio = total_uncompressed / max(1, total_compressed)
-            if ratio > 100.0 and total_uncompressed > 1024 * 1024:
-                raise IdentityError("압축률이 비정상적으로 높아 업로드할 수 없습니다.", 400, "SUSPICIOUS_COMPRESSION_RATIO")
-
-    def _validate_file_upload(self, filename: str, file_bytes: bytes) -> tuple[str, str]:
-        if not file_bytes or len(file_bytes) == 0:
-            raise IdentityError("파일 내용이 비어 있습니다.", 400, "EMPTY_FILE")
-
-        if len(file_bytes) > self.MAX_FILE_BYTES:
-            raise IdentityError("파일 크기가 허용 범위(20MB)를 초과했습니다.", 413, "REQUEST_TOO_LARGE")
-
-        clean_name = os.path.basename(filename.strip().replace("\\", "/"))
-        if not clean_name or len(clean_name) > 150:
-            raise IdentityError("파일 이름을 확인해 주세요.", 400, "INVALID_FILENAME")
-
-        if any(c in clean_name for c in "\r\n\x00"):
-            raise IdentityError("파일 이름에 유효하지 않은 문자가 포함되어 있습니다.", 400, "INVALID_FILENAME")
-
-        if "." not in clean_name:
-            raise IdentityError("파일 확장자가 누락되었습니다.", 400, "INVALID_FILE_TYPE")
-
-        ext = clean_name.rsplit(".", 1)[-1].lower()
-
-        if ext == "ppt":
-            raise IdentityError(
-                "옛날 PPT 형식(.ppt)은 지원되지 않습니다. PowerPoint에서 '다른 이름으로 저장'을 눌러 .pptx 또는 .pdf로 변환한 후 올려주세요.",
-                400,
-                "PPT_NOT_SUPPORTED",
-            )
-
-        if ext not in ("pdf", "pptx"):
-            raise IdentityError(
-                "PDF(.pdf) 또는 PowerPoint(.pptx) 파일만 제출할 수 있습니다.",
-                400,
-                "INVALID_FILE_TYPE",
-            )
-
-        if ext == "pdf":
-            self._sanitize_pdf(file_bytes)
-            file_type = "pdf"
-        elif ext == "pptx":
-            if not file_bytes.startswith(b"PK\x03\x04"):
-                raise IdentityError("파일 내용이 올바른 PPTX 형식이 아닙니다.", 400, "INVALID_FILE_CONTENT")
-            self._sanitize_pptx(file_bytes)
-            file_type = "pptx"
-
-        return clean_name, file_type
-
     def _extract_pptx_slides(self, file_bytes: bytes) -> List[Dict[str, Any]]:
-        slides_data = []
-        with zipfile.ZipFile(io.BytesIO(file_bytes)) as zf:
-            slide_filenames = [
-                f for f in zf.namelist()
-                if re.match(r"^ppt/slides/slide\d+\.xml$", f)
-            ]
-            def _slide_sort_key(name):
-                match = re.search(r"slide(\d+)\.xml$", name)
-                return int(match.group(1)) if match else 999999
-
-            slide_filenames.sort(key=_slide_sort_key)
-
-            try:
-                if "ppt/presentation.xml" in zf.namelist() and "ppt/_rels/presentation.xml.rels" in zf.namelist():
-                    rels_root = ET.fromstring(zf.read("ppt/_rels/presentation.xml.rels"))
-                    rid_to_target = {}
-                    for rel in rels_root:
-                        rid = rel.attrib.get("Id")
-                        target = rel.attrib.get("Target", "")
-                        if target.startswith("slides/"):
-                            rid_to_target[rid] = f"ppt/{target}"
-                        elif target.startswith("/ppt/slides/"):
-                            rid_to_target[rid] = target.lstrip("/")
-
-                    pres_root = ET.fromstring(zf.read("ppt/presentation.xml"))
-                    ordered_slides = []
-                    for elem in pres_root.iter():
-                        if elem.tag.endswith("sldId"):
-                            rid = elem.attrib.get("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id") or elem.attrib.get("id")
-                            if rid in rid_to_target and rid_to_target[rid] in zf.namelist():
-                                ordered_slides.append(rid_to_target[rid])
-                    if ordered_slides:
-                        slide_filenames = ordered_slides
-            except Exception:
-                pass
-
-            for idx, slide_name in enumerate(slide_filenames, start=1):
-                slide_xml_bytes = zf.read(slide_name)
-                slide_root = ET.fromstring(slide_xml_bytes)
-
-                slide_title = ""
-                paragraphs = []
-                formatted_paragraphs = []
-
-                for sp in slide_root.iter():
-                    if sp.tag.endswith("}sp"):
-                        is_title = False
-                        for ph in sp.iter():
-                            if ph.tag.endswith("}ph"):
-                                ph_type = ph.attrib.get("type", "")
-                                if ph_type in ("title", "ctrTitle"):
-                                    is_title = True
-                                    break
-
-                        shape_paras = []
-                        shape_rich = []
-                        for p in sp.iter():
-                            if p.tag.endswith("}p"):
-                                align = "left"
-                                for child in p:
-                                    if child.tag.endswith("}pPr"):
-                                        algn = child.attrib.get("algn", "")
-                                        if algn == "ctr":
-                                            align = "center"
-                                        elif algn in ("r", "dist"):
-                                            align = "right"
-                                        elif algn == "l":
-                                            align = "left"
-                                runs = []
-                                for r in p:
-                                    if r.tag.endswith("}r"):
-                                        run_text = ""
-                                        bold = False
-                                        italic = False
-                                        color = None
-                                        for elem in r:
-                                            if elem.tag.endswith("}rPr"):
-                                                bold = elem.attrib.get("b") in ("1", "true")
-                                                italic = elem.attrib.get("i") in ("1", "true")
-                                                for c in elem.iter():
-                                                    if c.tag.endswith("}srgbClr"):
-                                                        color = "#" + c.attrib.get("val", "")
-                                            elif elem.tag.endswith("}t") and elem.text:
-                                                run_text += elem.text
-                                        if run_text:
-                                            runs.append({"text": run_text, "bold": bold, "italic": italic, "color": color})
-                                full_line = "".join(r["text"] for r in runs).strip()
-                                if full_line:
-                                    shape_paras.append(full_line)
-                                    shape_rich.append({"text": full_line, "runs": runs, "align": align})
-
-                        if shape_paras:
-                            if is_title and not slide_title:
-                                slide_title = shape_paras[0]
-                                if len(shape_paras) > 1:
-                                    paragraphs.extend(shape_paras[1:])
-                                    formatted_paragraphs.extend(shape_rich[1:])
-                            else:
-                                paragraphs.extend(shape_paras)
-                                formatted_paragraphs.extend(shape_rich)
-
-                if not slide_title:
-                    if paragraphs:
-                        slide_title = paragraphs[0]
-                        paragraphs = paragraphs[1:]
-                        if formatted_paragraphs:
-                            formatted_paragraphs = formatted_paragraphs[1:]
-                    else:
-                        slide_title = f"슬라이드 {idx}"
-
-                image_rels = {}
-                notes = ""
-                base_name = slide_name.split("/")[-1]
-                slide_rels_path = f"ppt/slides/_rels/{base_name}.rels"
-                if slide_rels_path in zf.namelist():
-                    try:
-                        srels_root = ET.fromstring(zf.read(slide_rels_path))
-                        for rel in srels_root:
-                            rel_type = rel.attrib.get("Type", "")
-                            target = rel.attrib.get("Target", "")
-                            rid = rel.attrib.get("Id", "")
-                            if "notesSlide" in rel_type:
-                                note_path = f"ppt/{target}" if not target.startswith("ppt/") else target
-                                note_path = note_path.replace("slides/../", "")
-                                if note_path in zf.namelist():
-                                    note_root = ET.fromstring(zf.read(note_path))
-                                    note_lines = []
-                                    for t in note_root.iter():
-                                        if t.tag.endswith("}t") and t.text:
-                                            note_lines.append(t.text)
-                                    notes = " ".join(note_lines).strip()
-                            elif "image" in rel_type:
-                                img_path = target.replace("../", "ppt/")
-                                if not img_path.startswith("ppt/"):
-                                    img_path = f"ppt/{img_path.lstrip('/')}"
-                                if img_path in zf.namelist():
-                                    image_rels[rid] = img_path
-                    except Exception:
-                        pass
-
-                if not notes:
-                    direct_note_path = f"ppt/notesSlides/notesSlide{idx}.xml"
-                    if direct_note_path in zf.namelist():
-                        try:
-                            note_root = ET.fromstring(zf.read(direct_note_path))
-                            note_lines = []
-                            for t in note_root.iter():
-                                if t.tag.endswith("}t") and t.text:
-                                    note_lines.append(t.text)
-                            notes = " ".join(note_lines).strip()
-                        except Exception:
-                            pass
-
-                slide_images = []
-                used_rids = set()
-                for blip in slide_root.iter():
-                    if blip.tag.endswith("}blip"):
-                        for k, v in blip.attrib.items():
-                            if k.endswith("}embed") and v in image_rels and v not in used_rids:
-                                used_rids.add(v)
-                                img_path = image_rels[v]
-                                try:
-                                    img_bytes = zf.read(img_path)
-                                    if len(img_bytes) <= 4 * 1024 * 1024:
-                                        ext = img_path.split(".")[-1].lower()
-                                        mime = {
-                                            "png": "image/png",
-                                            "jpg": "image/jpeg",
-                                            "jpeg": "image/jpeg",
-                                            "gif": "image/gif",
-                                            "webp": "image/webp",
-                                            "svg": "image/svg+xml",
-                                        }.get(ext, "image/png")
-                                        b64 = base64.b64encode(img_bytes).decode("ascii")
-                                        slide_images.append({
-                                            "rId": v,
-                                            "name": img_path.split("/")[-1],
-                                            "mime": mime,
-                                            "data_url": f"data:{mime};base64,{b64}",
-                                        })
-                                except Exception:
-                                    pass
-
-                slides_data.append({
-                    "index": idx,
-                    "title": slide_title,
-                    "paragraphs": paragraphs,
-                    "formatted_paragraphs": formatted_paragraphs,
-                    "images": slide_images,
-                    "notes": notes,
-                })
-
-        return slides_data
+        from .inquiry_pptx import extract_pptx_slides
+        return extract_pptx_slides(file_bytes)
 
     def upload_group_file(
         self, actor: Dict[str, Any], activity_id: str, group_id: str, filename: str, file_bytes: bytes, mime_type: Optional[str] = None
@@ -1890,8 +1717,18 @@ class CloudInquiryService:
         elif role == "student":
             self._verify_class_access(actor, act["class_id"], required_role="student")
             m_doc = self.db.collection("inquiryGroupMembers").document(f"{activity_id}__{actor['id']}").get()
-            if not m_doc.exists or m_doc.to_dict().get("group_id") != group_id:
+            if not m_doc.exists:
                 raise IdentityError("소속 모둠에만 자료를 제출할 수 있습니다.", 403, "ACCESS_DENIED")
+            m_data = m_doc.to_dict()
+            if act.get("mode") == "jigsaw":
+                stage = (act.get("jigsaw_config") or {}).get("stage", "home_prep")
+                allowed_group = m_data.get("expert_group_id") if stage == "expert_inquiry" else (m_data.get("home_group_id") or m_data.get("group_id"))
+                if group_id != allowed_group:
+                    stage_name = "전문가 탐구" if stage == "expert_inquiry" else "모집단"
+                    raise IdentityError(f"현재 {stage_name} 단계에서 허용된 모둠에만 자료를 제출할 수 있습니다.", 403, "ACCESS_DENIED")
+            else:
+                if m_data.get("group_id") != group_id:
+                    raise IdentityError("소속 모둠에만 자료를 제출할 수 있습니다.", 403, "ACCESS_DENIED")
         else:
             raise IdentityError("유효한 역할이 아닙니다.", 403, "ACCESS_DENIED")
 
@@ -1942,6 +1779,16 @@ class CloudInquiryService:
         }
         self.db.collection("inquiryFiles").document(file_id).set(file_meta)
 
+        if act.get("mode") == "jigsaw":
+            self.record_process_event(
+                activity_id=activity_id,
+                class_id=act["class_id"],
+                group_id=group_id,
+                student_id=actor["id"] if role == "student" else None,
+                event_type="artifact_version",
+                details={"action": "file_upload", "file_id": file_id, "file_name": clean_filename, "file_type": file_type},
+            )
+
         return {
             "ok": True,
             "file": file_meta,
@@ -1967,10 +1814,27 @@ class CloudInquiryService:
             m_doc = self.db.collection("inquiryGroupMembers").document(f"{activity_id}__{actor['id']}").get()
             if not m_doc.exists:
                 raise IdentityError("아직 모둠에 배정되지 않았습니다.", 403, "NOT_ASSIGNED")
-            my_grp = m_doc.to_dict().get("group_id")
-            if group_id and group_id != my_grp:
-                raise IdentityError("다른 모둠의 자료에는 접근할 수 없습니다.", 403, "ACCESS_DENIED")
-            group_id = my_grp
+            m_data = m_doc.to_dict()
+            if act.get("mode") == "jigsaw":
+                stage = (act.get("jigsaw_config") or {}).get("stage", "home_prep")
+                allowed_groups = {m_data.get("home_group_id"), m_data.get("expert_group_id"), m_data.get("group_id")} - {None}
+                if stage in ("home_sharing", "final_submission"):
+                    home_grp = m_data.get("home_group_id")
+                    if home_grp:
+                        peer_snaps = self.db.collection("inquiryGroupMembers").where("activity_id", "==", activity_id).where("home_group_id", "==", home_grp).stream()
+                        for ps in peer_snaps:
+                            eg = ps.to_dict().get("expert_group_id")
+                            if eg:
+                                allowed_groups.add(eg)
+                if group_id and group_id not in allowed_groups:
+                    raise IdentityError("다른 모둠의 자료에는 접근할 수 없습니다.", 403, "ACCESS_DENIED")
+                if not group_id:
+                    group_id = m_data.get("expert_group_id") if stage == "expert_inquiry" else (m_data.get("home_group_id") or m_data.get("group_id"))
+            else:
+                my_grp = m_data.get("group_id")
+                if group_id and group_id != my_grp:
+                    raise IdentityError("다른 모둠의 자료에는 접근할 수 없습니다.", 403, "ACCESS_DENIED")
+                group_id = my_grp
         else:
             raise IdentityError("유효한 역할이 아닙니다.", 403, "ACCESS_DENIED")
 
@@ -2015,8 +1879,25 @@ class CloudInquiryService:
         elif role == "student":
             self._verify_class_access(actor, act["class_id"], required_role="student")
             m_doc = self.db.collection("inquiryGroupMembers").document(f"{activity_id}__{actor['id']}").get()
-            if not m_doc.exists or m_doc.to_dict().get("group_id") != group_id:
+            if not m_doc.exists:
                 raise IdentityError("소속 모둠의 파일만 열람할 수 있습니다.", 403, "ACCESS_DENIED")
+            m_data = m_doc.to_dict()
+            if act.get("mode") == "jigsaw":
+                stage = (act.get("jigsaw_config") or {}).get("stage", "home_prep")
+                allowed_groups = {m_data.get("home_group_id"), m_data.get("expert_group_id"), m_data.get("group_id")} - {None}
+                if stage in ("home_sharing", "final_submission"):
+                    home_grp = m_data.get("home_group_id")
+                    if home_grp:
+                        peer_snaps = self.db.collection("inquiryGroupMembers").where("activity_id", "==", activity_id).where("home_group_id", "==", home_grp).stream()
+                        for ps in peer_snaps:
+                            eg = ps.to_dict().get("expert_group_id")
+                            if eg:
+                                allowed_groups.add(eg)
+                if group_id not in allowed_groups:
+                    raise IdentityError("소속 모둠의 파일만 열람할 수 있습니다.", 403, "ACCESS_DENIED")
+            else:
+                if m_data.get("group_id") != group_id:
+                    raise IdentityError("소속 모둠의 파일만 열람할 수 있습니다.", 403, "ACCESS_DENIED")
         else:
             raise IdentityError("유효한 역할이 아닙니다.", 403, "ACCESS_DENIED")
 

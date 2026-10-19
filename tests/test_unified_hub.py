@@ -59,7 +59,7 @@ class TestUnifiedHub(unittest.TestCase):
             'tests', '게임_서버', '교사용_프로그램', '서버', '학생용_프로그램',
             '.git', '.github', '.gitattributes', '.gitignore', '.mece', '.opencode', 'AGENTS.md',
             'launch.py', 'README.md', 'START.bat',
-            'requirements.txt', 'version.json', 'RELEASE_NOTES_2.0.md', 'RELEASE_NOTES_3.0.md', 'RELEASE_NOTES_3.1.md', 'scripts', 'dist', 'docs',
+            'requirements.txt', 'version.json', 'scripts', 'dist', 'docs',
             'cloud', '.dockerignore',
             'firebase.production.json',
             'node_modules'  # Ignored local/CI Playwright dependency, never packaged.
@@ -68,6 +68,7 @@ class TestUnifiedHub(unittest.TestCase):
         result = subprocess.run(['git', 'ls-files', '--cached', '--others', '--exclude-standard', '-z'],
                                 cwd=ROOT, check=True, stdout=subprocess.PIPE)
         names = {name.decode('utf-8').split('/')[0] for name in result.stdout.split(b'\0') if name}
+        names = {name for name in names if (ROOT / name).exists()}
         for name in names:
             self.assertIn(name, allowed, f"Unexpected root file or directory: {name}")
 

@@ -114,10 +114,16 @@
 
     // Tab buttons
     $('tabBtnCards')?.addEventListener('click', () => switchTab('paneCards', 'tabBtnCards'));
+    $('tabBtnJigsaw')?.addEventListener('click', () => switchTab('paneJigsaw', 'tabBtnJigsaw'));
     $('tabBtnMission')?.addEventListener('click', () => switchTab('paneMission', 'tabBtnMission'));
     $('tabBtnReflection')?.addEventListener('click', () => switchTab('paneReflection', 'tabBtnReflection'));
     $('tabBtnExitTicket')?.addEventListener('click', () => switchTab('paneExitTicket', 'tabBtnExitTicket'));
     $('tabBtnFiles')?.addEventListener('click', () => switchTab('paneFiles', 'tabBtnFiles'));
+
+    // Jigsaw action buttons
+    $('btnSavePersonalSummary')?.addEventListener('click', handleSavePersonalSummary);
+    $('btnReportExplanation')?.addEventListener('click', handleReportExplanation);
+    $('btnSubmitFinalJigsaw')?.addEventListener('click', handleSubmitFinalJigsaw);
 
     bindFileViewerEvents();
 
@@ -256,6 +262,7 @@
     if (!workspaceData) return;
     renderActivityStatus();
     renderGroupInfo();
+    renderJigsaw();
     renderIdeaCards();
     renderSharedConclusion();
     renderMission();
@@ -1264,6 +1271,238 @@
     if (pdfFrame) pdfFrame.src = 'about:blank';
     currentViewerFile = null;
     currentViewerSlides = [];
+  }
+
+  // -------------------------------------------------------------
+  // Jigsaw Student Controls
+  // -------------------------------------------------------------
+  let myPersonalSummaryLoaded = false;
+
+  async function renderJigsaw() {
+    const act = workspaceData?.activity;
+    const tabBtn = $('tabBtnJigsaw');
+    const banner = $('jigsawStageBanner');
+    if (!act || act.mode !== 'jigsaw') {
+      if (tabBtn) tabBtn.hidden = true;
+      if (banner) banner.hidden = true;
+      return;
+    }
+
+    if (tabBtn) tabBtn.hidden = false;
+    if (banner) banner.hidden = false;
+
+    const jstage = act.jigsaw_info?.stage || (act.jigsaw_config || {}).stage || 'home_prep';
+    const myGrp = workspaceData?.group || {};
+    const myTopicId = act.jigsaw_info?.topic_id;
+    const topics = (act.jigsaw_config || {}).topics || [];
+    const myTopic = topics.find((t) => t.id === myTopicId);
+
+    const stageLabels = {
+      home_prep: '1. 모집단 준비',
+      expert_inquiry: '2. 전문가 탐구',
+      home_sharing: '3. 모집단 복귀·설명',
+      final_submission: '4. 최종 종합 제출',
+    };
+
+    $('jigsawCurrentStageBadge').textContent = stageLabels[jstage] || jstage;
+    $('jigsawMyTopicTitle').textContent = myTopic ? myTopic.title : (myTopicId || '배정 대기');
+
+    const canEditPersonalSummary = jstage === 'expert_inquiry';
+    const summaryText = $('jigsawSummaryText');
+    const summaryPoints = $('jigsawKeyPointsInput');
+    const saveSummaryBtn = $('btnSavePersonalSummary');
+    if (summaryText) summaryText.readOnly = !canEditPersonalSummary;
+    if (summaryPoints) summaryPoints.readOnly = !canEditPersonalSummary;
+    if (saveSummaryBtn) saveSummaryBtn.disabled = !canEditPersonalSummary;
+
+    const noticeMap = {
+      home_prep: '모집단 모둠원들과 함께 탐구할 주제와 역할을 확인하고, 전문가 모둠으로 이동할 준비를 하세요.',
+      expert_inquiry: '전문가 모둠 활동 중입니다. 소주제를 깊이 있게 탐구하고 [직소 소주제 요약 & 공유] 탭에서 핵심 내용을 정리하세요.',
+      home_sharing: '모집단(홈 모둠)으로 복귀했습니다! 내가 탐구한 소주제를 친구들에게 설명하고 완료 보고를 누르세요.',
+      final_submission: '모든 소주제의 준비가 끝났는지 확인하고 모둠 최종 결론을 제출하세요.',
+    };
+    $('jigsawStageNoticeText').textContent = noticeMap[jstage] || '';
+
+    if (!myPersonalSummaryLoaded) {
+      loadPersonalSummary();
+    }
+
+    $('jigsawSharingSection').hidden = jstage !== 'home_sharing' && jstage !== 'final_submission';
+    $('jigsawFinalGateSection').hidden = jstage !== 'final_submission';
+
+    const expStatus = myGrp.explanation_status || 'pending';
+    const confirmed = Boolean(myGrp.teacher_confirmed);
+    $('jigsawExplanationStatusBadge').textContent = expStatus === 'completed' ? '보고 완료' : '대기 중';
+    $('jigsawExplanationStatusBadge').style.background = expStatus === 'completed' ? '#dcfce7' : '#f1f5f9';
+    $('jigsawExplanationStatusBadge').style.color = expStatus === 'completed' ? '#166534' : '#475569';
+    $('jigsawTeacherConfirmedBadge').hidden = !confirmed;
+
+    const btnReport = $('btnReportExplanation');
+    if (btnReport) {
+      if (expStatus === 'completed') {
+        btnReport.textContent = '✅ 설명 완료 보고됨 (수정 가능)';
+      } else {
+        btnReport.textContent = '✅ 친구들에게 설명 완료했습니다';
+      }
+    }
+
+    if (jstage === 'home_sharing' || jstage === 'final_submission') {
+      loadPeerSummaries();
+    }
+
+    if (jstage === 'final_submission') {
+      checkJigsawGate();
+    }
+  }
+
+  async function loadPersonalSummary() {
+    if (!currentActivityId) return;
+    try {
+      const res = await api(`/api/inquiry/jigsaw-personal-summary?activity_id=${currentActivityId}`);
+      if (res && res.found) {
+        $('jigsawSummaryText').value = res.summary_text || res.summary?.summary_text || '';
+        const pts = res.key_points || res.summary?.key_points || [];
+        $('jigsawKeyPointsInput').value = Array.isArray(pts) ? pts.join(', ') : '';
+      }
+      myPersonalSummaryLoaded = true;
+    } catch (_) {}
+  }
+
+  async function handleSavePersonalSummary() {
+    if (!currentActivityId) return;
+    const summaryText = $('jigsawSummaryText').value.trim();
+    const rawPoints = $('jigsawKeyPointsInput').value.trim();
+    const keyPoints = rawPoints ? rawPoints.split(',').map((p) => p.trim()).filter(Boolean) : [];
+
+    try {
+      await api('/api/inquiry/jigsaw-personal-summary', {
+        method: 'POST',
+        body: JSON.stringify({
+          activity_id: currentActivityId,
+          summary_text: summaryText,
+          key_points: keyPoints,
+        }),
+      });
+      $('jigsawSummarySaveNotice').textContent = '✓ 소주제 요약이 저장되었습니다.';
+      setTimeout(() => {
+        if ($('jigsawSummarySaveNotice')) $('jigsawSummarySaveNotice').textContent = '';
+      }, 3000);
+      notice('내 소주제 탐구 요약이 저장되었습니다.');
+    } catch (err) {
+      notice(err.message, true);
+    }
+  }
+
+  async function handleReportExplanation() {
+    if (!currentActivityId) return;
+    const note = prompt('모둠원들에게 설명한 내용을 간단히 남겨주세요 (선택 사항):', '모둠원들에게 담당 소주제 핵심 내용을 설명했습니다.');
+    if (note === null) return;
+    try {
+      await api('/api/inquiry/jigsaw-explain-report', {
+        method: 'POST',
+        body: JSON.stringify({
+          activity_id: currentActivityId,
+          note,
+        }),
+      });
+      notice('설명 완료가 보고되었습니다. 선생님 확인 대기 중입니다.');
+      await loadWorkspace();
+    } catch (err) {
+      notice(err.message, true);
+    }
+  }
+
+  async function loadPeerSummaries() {
+    const listEl = $('jigsawPeerSummariesList');
+    if (!listEl || !workspaceData) return;
+
+    const members = workspaceData.members || [];
+    const myId = workspaceData.activity?.my_group?.student_id;
+    const peers = members.filter((m) => m.student_id !== myId);
+
+    if (peers.length === 0) {
+      listEl.innerHTML = '<div style="font-size:13px;color:var(--muted);">다른 모둠원이 없습니다.</div>';
+      return;
+    }
+
+    listEl.innerHTML = '';
+    for (const p of peers) {
+      try {
+        const s = await api(`/api/inquiry/jigsaw-personal-summary?activity_id=${currentActivityId}&student_id=${p.student_id}`);
+        const card = document.createElement('div');
+        card.style.background = '#f8fafc';
+        card.style.border = '1px solid #e2e8f0';
+        card.style.borderRadius = '8px';
+        card.style.padding = '10px 14px';
+
+        const pts = (s.key_points || s.summary?.key_points || []).map((pt) => `<li>${escapeHtml(pt)}</li>`).join('');
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong>${escapeHtml(p.display_name || p.student_name || p.student_id)}</strong>
+            <span class="chip">${escapeHtml(s.topic_title || p.topic_id || '소주제')}</span>
+          </div>
+          <p style="margin:0 0 6px;font-size:14px;white-space:pre-wrap;">${escapeHtml(s.summary_text || s.summary?.summary_text || '(아직 작성 중)')}</p>
+          ${pts ? `<ul style="margin:0;padding-left:18px;font-size:13px;color:var(--muted);">${pts}</ul>` : ''}
+        `;
+        listEl.appendChild(card);
+      } catch (_) {}
+    }
+  }
+
+  async function checkJigsawGate() {
+    const listEl = $('jigsawGateChecklist');
+    if (!listEl || !currentActivityId || !currentGroupId) return;
+    try {
+      const gate = await api(`/api/inquiry/jigsaw-gate?activity_id=${currentActivityId}&group_id=${currentGroupId}`);
+      listEl.innerHTML = '';
+      const topics = gate.status_by_topic || [];
+      topics.forEach((t) => {
+        const item = document.createElement('div');
+        item.style.padding = '8px 12px';
+        item.style.marginBottom = '6px';
+        item.style.borderRadius = '6px';
+        item.style.display = 'flex';
+        item.style.justifyContent = 'space-between';
+        item.style.alignItems = 'center';
+        item.style.background = t.satisfied ? '#ecfdf5' : '#fff1f2';
+        item.style.border = `1px solid ${t.satisfied ? '#a7f3d0' : '#fecdd3'}`;
+        item.innerHTML = `
+          <span><strong>${escapeHtml(t.title)}:</strong> <span style="font-size:13px;color:var(--muted);">${escapeHtml(t.status_label)}</span></span>
+          <span style="font-weight:700;color:${t.satisfied ? '#15803d' : '#be123c'};">${t.satisfied ? '✓ 완료' : '미완료'}</span>
+        `;
+        listEl.appendChild(item);
+      });
+
+      const btnSubmit = $('btnSubmitFinalJigsaw');
+      if (btnSubmit) {
+        btnSubmit.disabled = !gate.can_submit;
+        if (!gate.can_submit) {
+          btnSubmit.title = gate.message;
+        } else {
+          btnSubmit.title = '';
+        }
+      }
+    } catch (_) {}
+  }
+
+  async function handleSubmitFinalJigsaw() {
+    if (!currentActivityId || !currentGroupId) return;
+    const conclusion = $('sharedConclusionText')?.value || '';
+    if (!confirm('우리 모둠의 최종 결론을 선생님께 제출하시겠습니까?')) return;
+    try {
+      await api('/api/inquiry/jigsaw-final-submit', {
+        method: 'POST',
+        body: JSON.stringify({
+          activity_id: currentActivityId,
+          group_id: currentGroupId,
+          final_report: conclusion,
+        }),
+      });
+      notice('모둠 최종 종합 결론이 성공적으로 제출되었습니다!');
+      await loadWorkspace();
+    } catch (err) {
+      notice(err.message, true);
+    }
   }
 
   function escapeHtml(str) {

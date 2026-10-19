@@ -142,6 +142,10 @@ class FirebaseAccountSetupTests(unittest.TestCase):
         payload = self.approved_payload()
         status, row, _ = self.call("/api/essay/teacher-setup-save", payload, cookie)
         self.assertEqual(status, 200, row); self.assertTrue(row["cloud"]["data_access_allowed"])
+        status, row, _ = self.call("/api/essay/class", {"name": "허용되지 않은 출처", "grade": "4"},
+                                   cookie, "https://unexpected.invalid")
+        self.assertEqual(status, 403, row)
+        self.assertEqual(row.get("code"), "ORIGIN_REJECTED")
         status, room, _ = self.call("/api/essay/class", {"name": "합성 학급", "grade": "4"}, cookie)
         self.assertEqual(status, 200, room); self.classes.append(room["id"])
         status, student, _ = self.call("/api/essay/student", {"class_id": room["id"], "name": "합성 학생", "number": "1"}, cookie)
@@ -232,8 +236,15 @@ class FirebaseAccountSetupTests(unittest.TestCase):
         self.assertTrue(self.call("/api/essay/ai-settings", cookie=cookie)[1]["account_enabled"])
 
     def test_problem_bank_compatibility_and_anonymous_vote_follow_school_gate(self):
+        status, data, _ = self.call("/api/essay/drafts")
+        self.assertEqual(status, 401, data)
         owner, cookie = self.teacher()
         self.assertEqual(self.call("/api/essay/teacher-setup-save", self.approved_payload(), cookie)[0], 200)
+        status, data, _ = self.call("/api/essay/problem-draft",
+            {"key": "blocked", "document": {"problem": {"title": "합성 초안"}}},
+            cookie, "https://unexpected.invalid")
+        self.assertEqual(status, 403, data)
+        self.assertEqual(data.get("code"), "ORIGIN_REJECTED")
         for path in ("drafts", "library?kind=rubric", "archived-problems"):
             self.assertEqual(self.call("/api/essay/" + path, cookie=cookie)[:2], (200, []))
         status, _, _ = self.call("/api/essay/problem-draft", {"key": "new", "document": {"problem": {"title": "합성 초안"}}}, cookie)

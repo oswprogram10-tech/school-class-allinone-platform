@@ -6,12 +6,13 @@
 
 ## 사용 안내
 
+- [프로젝트 구조와 데이터 경계](docs/architecture.md)
 - [학생용 안내](docs/3.0/student.md)
 - [교사용 빠른 시작](docs/3.0/teacher.md)
 - [운영자 점검표](docs/3.0/operations.md)
 - [설치·업그레이드·복구](docs/3.0/installation.md)
-- [3.1 Stable 1.0 변경 사항과 검증 범위](RELEASE_NOTES_3.1.md)
-- [3.0 기반 기능과 검증 범위](RELEASE_NOTES_3.0.md)
+- [3.1 Stable 1.0 변경 사항과 검증 범위](docs/releases/RELEASE_NOTES_3.1.md)
+- [3.0 기반 기능과 검증 범위](docs/releases/RELEASE_NOTES_3.0.md)
 
 ## 주요 기능
 

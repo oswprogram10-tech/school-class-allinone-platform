@@ -333,12 +333,25 @@ async function lessonTemplatesView(parent) {
   const pkgBox = card(parent, '📦 문제 공유 패키지 가져오기 및 내보내기 (W09)');
   pkgBox.append(el('p', '학생 개인정보와 채점 결과를 엄격히 제외한 생각쑥쑥 문제 공유 패키지(think-grow-package/v1)를 가져오거나 내보냅니다.'));
 
+  const qTypeLabels = {
+    essay: '서술형',
+    true_false: '진위형(O/X)',
+    multiple_choice: '선다형',
+    matching: '연결형',
+    ordering: '배열형',
+    short_answer: '단답형',
+    fill_in_blank: '괄호형 빈칸'
+  };
+
   // Export Section
   const expDiv = el('div', null, { style: 'margin: 12px 0;' });
   expDiv.append(el('h3', '문제 내보내기 (JSON 파일)'));
   const allProblems = await api('problems');
   const probSelect = field(expDiv, '내보낼 문제 선택', 'exportProblemSelect', '', 'select');
-  allProblems.forEach(p => option(probSelect, p.id, p.title + ' (' + p.subject + ')'));
+  allProblems.forEach(p => {
+    const typeLabel = qTypeLabels[p.question_type || 'essay'] || '서술형';
+    option(probSelect, p.id, `[${typeLabel}] ${p.title} (${p.subject})`);
+  });
   expDiv.append(button('선택한 문제 패키지 다운로드', async () => {
     if (!probSelect.value) return;
     const pkg = await api('package-export?problem_id=' + encodeURIComponent(probSelect.value));
@@ -348,7 +361,8 @@ async function lessonTemplatesView(parent) {
     document.body.append(a);
     a.click();
     a.remove();
-    notice('문제 패키지를 내보냈습니다. (SHA256: ' + pkg.manifest.sha256.slice(0, 12) + '...)');
+    const qTypeBadge = qTypeLabels[pkg.problem?.question_type || 'essay'] || '서술형';
+    notice(`[${qTypeBadge}] 문제 패키지를 내보냈습니다. (SHA256: ${pkg.manifest.sha256.slice(0, 12)}...)`);
   }, true));
   pkgBox.append(expDiv);
 
@@ -365,9 +379,10 @@ async function lessonTemplatesView(parent) {
       const parsed = JSON.parse(jsonArea.value);
       const prev = await api('package-preview', { package: parsed });
       currentPreview = prev;
+      const typeLabel = prev.question_type_label || qTypeLabels[prev.question_type || 'essay'] || '서술형';
       previewArea.replaceChildren(
-        el('h4', '미리보기: ' + prev.title + ' (' + prev.subject + ')'),
-        el('p', '평가 기준: ' + prev.rubrics_count + '개 · 성취기준 연결: ' + (prev.has_learning_spec ? '있음' : '없음'))
+        el('h4', `미리보기: [${typeLabel}] ${prev.title} (${prev.subject})`),
+        el('p', `문항 유형: ${typeLabel} · 배점: ${prev.max_score || 0}점 · 평가 기준: ${prev.rubrics_count}개 · 성취기준 연결: ${prev.has_learning_spec ? '있음' : '없음'}`)
       );
       const revCheck = field(previewArea, '교사로서 패키지 내용을 검토하였으며 학교 수업 목적에 맞게 활용할 것을 확인합니다.', 'impReview', '', 'checkbox');
       previewArea.append(button('검토 확인 및 내 문제은행으로 가져오기', async () => {

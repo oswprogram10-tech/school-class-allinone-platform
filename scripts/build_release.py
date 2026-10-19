@@ -7,9 +7,8 @@ import re
 import subprocess
 import zipfile
 
-ROOT_FILES = {"START.bat", "launch.py", "README.md", "requirements.txt", "version.json", "RELEASE_NOTES_2.0.md", "RELEASE_NOTES_3.0.md", "RELEASE_NOTES_3.1.md"}
-RELEASE_NOTES = {"RELEASE_NOTES_2.0.md", "RELEASE_NOTES_3.0.md", "RELEASE_NOTES_3.1.md"}
-REQUIRED = (ROOT_FILES - RELEASE_NOTES - {"requirements.txt"}) | {"교사용_프로그램/Code.gs", "교사용_프로그램/pico/package-lock.json", "서버/start_server.py"}
+ROOT_FILES = {"START.bat", "launch.py", "README.md", "requirements.txt", "version.json"}
+REQUIRED = ROOT_FILES - {"requirements.txt"} | {"교사용_프로그램/Code.gs", "교사용_프로그램/pico/package-lock.json", "서버/start_server.py"}
 ROOT_DIRS = {"서버", "교사용_프로그램", "학생용_프로그램", "게임_서버", "docs"}
 PRIVATE_DIRS = {".git", ".essay-secrets", "__pycache__", "node_modules", "data", "backups", "tmp", "temp", "device-results"}
 PRIVATE_EXTS = {".db", ".sqlite", ".sqlite3", ".pem", ".key", ".crt", ".p12", ".pfx", ".pyc", ".pyo", ".log"}
@@ -75,7 +74,7 @@ def build(root, output):
         if KEY_PATTERN.search(content):
             raise ValueError("Possible API key in a deployment file; publication refused")
         entries.append((path, content))
-    required=REQUIRED|{'RELEASE_NOTES_'+value.split('-')[0]+'.md'}
+    required=REQUIRED|{'docs/releases/RELEASE_NOTES_'+value.split('-')[0]+'.md'}
     if not required.issubset({p for p, _ in entries}):
         raise ValueError("Required release entry point or documentation missing")
     prefix = 'think-grow-'+value+'/'

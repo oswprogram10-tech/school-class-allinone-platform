@@ -1,0 +1,164 @@
+"""Lazy composition root for Cloud Run application services.
+
+HTTP routes depend on these providers instead of constructing data services
+inside the request-handler factory. Instances remain process-scoped and lazy.
+"""
+import threading
+
+
+class CloudServices:
+    """Create one lazily initialized instance of each cloud service."""
+
+    def __init__(self, settings, identity_service=None, inquiry_service=None):
+        self.settings = settings
+        self._lock = threading.RLock()
+        self._identity = identity_service
+        self._account_setup = None
+        self._teacher_tools = None
+        self._learning = None
+        self._backups = None
+        self._engines = None
+        self._classroom_data = None
+        self._assessment_data = None
+        self._curriculum_data = None
+        self._evaluation_materials = None
+        self._vote = None
+        self._game = None
+        self._inquiry = inquiry_service
+        self._tasks_announcements = None
+        self._classroom_toolkit = None
+        self._growth_timeline = None
+        self._ai_authoring = None
+        self._game_content = None
+
+    def _get(self, attribute, factory):
+        value = getattr(self, attribute)
+        if value is None:
+            with self._lock:
+                value = getattr(self, attribute)
+                if value is None:
+                    value = factory()
+                    setattr(self, attribute, value)
+        return value
+
+    def identity(self):
+        def create():
+            from .identity import IdentityService
+            return IdentityService(self.settings)
+        return self._get("_identity", create)
+
+    def account_setup(self):
+        def create():
+            from .account_setup import AccountSetupService
+            return AccountSetupService(self.identity(), self.evaluation_materials)
+        return self._get("_account_setup", create)
+
+    def teacher_tools(self):
+        def create():
+            from .teacher_tools import TeacherToolsService
+            return TeacherToolsService(self.identity())
+        return self._get("_teacher_tools", create)
+
+    def learning(self):
+        def create():
+            from .learning_extensions import LearningExtensionsService
+            return LearningExtensionsService(
+                self.identity(), self.assessment_data(), self.evaluation_materials(),
+                self.curriculum_data(), self.classroom_data(),
+            )
+        return self._get("_learning", create)
+
+    def backups(self):
+        def create():
+            from .backup_service import BackupService
+            return BackupService(self.identity(), self.evaluation_materials())
+        return self._get("_backups", create)
+
+    def engines(self):
+        def create():
+            from .engine_bridge import EngineBridge
+            try:
+                materials = self.evaluation_materials()
+            except Exception:
+                materials = None
+            return EngineBridge(self.identity(), self.game(), materials)
+        return self._get("_engines", create)
+
+    def classroom_data(self):
+        def create():
+            from .classroom_data import ClassroomDataService
+            return ClassroomDataService(self.identity())
+        return self._get("_classroom_data", create)
+
+    def assessment_data(self):
+        def create():
+            from .assessment_data import AssessmentDataService
+            return AssessmentDataService(self.identity())
+        return self._get("_assessment_data", create)
+
+    def curriculum_data(self):
+        def create():
+            from .curriculum_data import CurriculumDataService
+            return CurriculumDataService(self.identity())
+        return self._get("_curriculum_data", create)
+
+    def evaluation_materials(self):
+        def create():
+            from .evaluation_materials import EvaluationMaterialsService
+            return EvaluationMaterialsService(self.identity(), self.assessment_data())
+
+        service = self._get("_evaluation_materials", create)
+        # A previous process may have stopped after committing Firestore but
+        # before deleting Storage blobs; retry before serving the API.
+        service.recover_pending_retention_deletions()
+        return service
+
+    def vote(self):
+        def create():
+            from .vote_service import VoteService
+            return VoteService(self.identity())
+        return self._get("_vote", create)
+
+    def game(self):
+        def create():
+            from .game_service import GameService
+            return GameService(self.identity())
+        return self._get("_game", create)
+
+    def game_content(self):
+        def create():
+            from .game_content import GameContentService
+            return GameContentService(self.identity(), self.assessment_data(), self.game())
+        return self._get("_game_content", create)
+
+    def inquiry(self):
+        def create():
+            from .inquiry_service import CloudInquiryService
+            return CloudInquiryService(self.identity(), self.assessment_data())
+        return self._get("_inquiry", create)
+
+    def tasks_announcements(self):
+        def create():
+            from .tasks_announcements import TasksAnnouncementsService
+            return TasksAnnouncementsService(self.identity(), self.classroom_data())
+        return self._get("_tasks_announcements", create)
+
+    def classroom_toolkit(self):
+        def create():
+            from .classroom_toolkit import ClassroomToolkitService
+            return ClassroomToolkitService(self.identity(), self.classroom_data())
+        return self._get("_classroom_toolkit", create)
+
+    def growth_timeline(self):
+        def create():
+            from .growth_timeline import GrowthTimelineService
+            return GrowthTimelineService(self.identity(), self.assessment_data(), self.classroom_data())
+        return self._get("_growth_timeline", create)
+
+    def ai_authoring(self):
+        def create():
+            from .ai_authoring import AIAuthoringService
+            return AIAuthoringService(
+                self.identity(), self.curriculum_data(), self.assessment_data(), self.evaluation_materials()
+            )
+        return self._get("_ai_authoring", create)
