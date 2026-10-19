@@ -325,6 +325,19 @@ class FirebaseAssessmentDataTests(unittest.TestCase):
             raise AssertionError(f"synthetic cleanup incomplete: docs={leftovers} auth={remaining_auth}")
 
     # ---------------------------------------------------------------- Test Cases
+    def test_assessment_route_contract_auth_origin_and_fallback(self):
+        status, data, headers = self.call("/api/essay/problems")
+        self.assertEqual(status, 401, data)
+        self.assertEqual(headers.get("X-Content-Type-Options"), "nosniff")
+
+        status, data, _ = self.call("/api/essay/problem", "POST", {}, origin="https://unexpected.invalid")
+        self.assertEqual(status, 403, data)
+        self.assertEqual(data.get("code"), "ORIGIN_REJECTED")
+
+        status, data, _ = self.call("/api/essay/problems", "PUT", {})
+        self.assertEqual(status, 503, data)
+        self.assertEqual(data.get("code"), "CLOUD_DATA_MIGRATION_PENDING")
+
     def test_assignment_lifecycle_and_problem_immutability(self):
         """Teacher creates assignment with immutable problem snapshot; subsequent problem edits don't change assignment."""
         teacher = self.register_teacher("assess-t1")

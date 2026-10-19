@@ -9,11 +9,12 @@ class RuntimeSourceTests(unittest.TestCase):
         files=set(build_source_files())
         for name in SOURCE_FILES:
             self.assertIn(name, files)
+        self.assertIn("cloud/game_package.py", files)
         for game in ("alley8", "donut", "pico", "edu-runner-3d"):
             self.assertIn(f"교사용_프로그램/{game}/server.js",files)
         self.assertIn("교사용_프로그램/edu-runner-3d/frontend_build/teacher.html",files)
         self.assertIn("학생용_프로그램/alley8/data/quiz_data.json",files)
-        for name in ("cloud/inquiry_service.py", "cloud/question_types.py", "cloud/secret_keys.py"):
+        for name in ("cloud/inquiry_service.py", "cloud/inquiry_routes.py", "cloud/identity_routes.py", "cloud/evaluation_materials_routes.py", "cloud/inquiry_file_validation.py", "cloud/inquiry_pptx.py", "cloud/evaluation_exports.py", "cloud/evaluation_common.py", "cloud/evaluation_ocr.py", "cloud/evaluation_ai.py", "cloud/evaluation_ai_workflow.py", "cloud/evaluation_media.py", "cloud/evaluation_growth.py", "cloud/evaluation_retention_logic.py", "cloud/game_routes.py", "cloud/account_setup_routes.py", "cloud/assessment_routes.py", "cloud/backup_routes.py", "cloud/backup_schedule.py", "cloud/classroom_routes.py", "cloud/curriculum_routes.py", "cloud/learning_common.py", "cloud/learning_peer_review.py", "cloud/learning_routes.py", "cloud/teacher_tools_routes.py", "cloud/vote_routes.py", "cloud/question_types.py", "cloud/secret_keys.py", "cloud/service_container.py"):
             self.assertIn(name, files)
         self.assertTrue(any(name.endswith("migration.sql") for name in files))
         for name in files:

@@ -30,13 +30,16 @@ RUNTIME = f"think-grow-api-sa@{PROJECT}.iam.gserviceaccount.com"
 BUILDER = f"think-grow-build-sa@{PROJECT}.iam.gserviceaccount.com"
 STATE = ROOT / "cloud/deployment-state.json"
 SOURCE_FILES = (".dockerignore", "version.json", "cloud/Dockerfile", "cloud/requirements.txt",
-                "cloud/__init__.py", "cloud/config.py", "cloud/api_server.py", "cloud/identity.py",
+                "cloud/__init__.py", "cloud/config.py", "cloud/api_server.py", "cloud/identity.py", "cloud/identity_routes.py", "cloud/evaluation_materials_routes.py", "cloud/account_setup_routes.py", "cloud/assessment_routes.py", "cloud/backup_routes.py", "cloud/classroom_routes.py", "cloud/curriculum_routes.py", "cloud/teacher_tools_routes.py",
                 "cloud/account_setup.py", "cloud/teacher_tools.py", "cloud/classroom_data.py", "cloud/assessment_data.py",
                 "cloud/curriculum_data.py", "cloud/evaluation_materials.py", "cloud/vote_service.py",
-                "cloud/game_service.py", "cloud/rate_limiter.py", "cloud/learning_extensions.py",
-                "cloud/backup_service.py", "cloud/backup_scope.py", "cloud/backup_manifest.py", "cloud/backup_snapshot.py",
-                "cloud/backup_oidc.py", "cloud/engine_bridge.py", "cloud/games_runtime.js", "cloud/engine_state.js",
-                "cloud/inquiry_service.py", "cloud/question_types.py", "cloud/secret_keys.py",
+                "cloud/game_service.py", "cloud/game_package.py", "cloud/game_routes.py", "cloud/rate_limiter.py", "cloud/learning_extensions.py", "cloud/learning_routes.py", "cloud/vote_routes.py",
+                "cloud/backup_service.py", "cloud/backup_schedule.py", "cloud/backup_scope.py", "cloud/backup_manifest.py", "cloud/backup_snapshot.py",
+                "cloud/backup_oidc.py", "cloud/learning_common.py", "cloud/learning_peer_review.py", "cloud/engine_bridge.py", "cloud/games_runtime.js", "cloud/engine_state.js",
+                "cloud/inquiry_service.py", "cloud/inquiry_routes.py", "cloud/inquiry_file_validation.py", "cloud/inquiry_pptx.py", "cloud/evaluation_exports.py",
+                "cloud/evaluation_common.py", "cloud/evaluation_ocr.py", "cloud/evaluation_ai.py", "cloud/evaluation_ai_workflow.py",
+                "cloud/evaluation_media.py", "cloud/evaluation_growth.py", "cloud/evaluation_retention_logic.py", "cloud/question_types.py",
+                "cloud/secret_keys.py", "cloud/service_container.py",
                 "서버/classroom_security.js", "게임_서버/game_gateway.js", "교사용_프로그램/qrcode.min.js")
 
 

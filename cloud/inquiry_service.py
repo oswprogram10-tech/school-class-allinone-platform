@@ -14,20 +14,16 @@ Manages:
 from __future__ import annotations
 
 from datetime import datetime, timezone
-import base64
 import hashlib
-import io
 import json
 import os
 import random
-import re
 import secrets
 from typing import Any, Dict, List, Optional
 import uuid
-import xml.etree.ElementTree as ET
-import zipfile
 
 from .identity import IdentityError
+from .inquiry_file_validation import InquiryFileValidationMixin
 
 
 GROUP_COLORS = [
@@ -74,7 +70,7 @@ def _generate_entry_code() -> str:
     return "".join(secrets.choice(chars) for _ in range(6))
 
 
-class CloudInquiryService:
+class CloudInquiryService(InquiryFileValidationMixin):
     """Firestore-backed collaborative group inquiry learning service."""
 
     def __init__(self, identity_service, assessment_data_service=None, storage_bucket=None):
@@ -1570,299 +1566,11 @@ class CloudInquiryService:
     # --------------------------------------------------------------------------
     # Group File Submission & In-App Presentation (PDF & PPTX)
     # --------------------------------------------------------------------------
-    MAX_FILE_BYTES = 20 * 1024 * 1024          # 20 MiB
-    MAX_UNCOMPRESSED_BYTES = 60 * 1024 * 1024    # 60 MiB
     MAX_GROUP_FILES = 5
 
-    def _sanitize_pdf(self, file_bytes: bytes) -> None:
-        if not file_bytes.startswith(b"%PDF-"):
-            raise IdentityError("파일 내용이 올바른 PDF 형식이 아닙니다.", 400, "INVALID_FILE_CONTENT")
-        if len(file_bytes) < 32:
-            raise IdentityError("손상되었거나 너무 짧은 PDF 파일입니다.", 400, "INVALID_FILE_CONTENT")
-
-    def _sanitize_pptx(self, file_bytes: bytes) -> None:
-        try:
-            zf = zipfile.ZipFile(io.BytesIO(file_bytes))
-        except Exception as e:
-            raise IdentityError("손상되었거나 올바르지 않은 PPTX 파일입니다.", 400, "INVALID_PPTX") from e
-
-        with zf:
-            infolist = zf.infolist()
-            if not infolist:
-                raise IdentityError("비어 있는 프레젠테이션 파일입니다.", 400, "EMPTY_PPTX")
-
-            total_uncompressed = 0
-            total_compressed = 0
-            disallowed_extensions = (
-                ".bin", ".exe", ".dll", ".bat", ".cmd", ".msi", ".vbs", ".js", ".ps1", ".scr", ".com", ".pif"
-            )
-
-            for info in infolist:
-                filename = info.filename
-                if ".." in filename or filename.startswith("/") or filename.startswith("\\") or filename.startswith("~"):
-                    raise IdentityError("보안상 안전하지 않은 파일 경로가 포함되어 있습니다.", 400, "INSECURE_PPTX_PATH")
-
-                lower_name = filename.lower()
-                if "vbaproject.bin" in lower_name or any(lower_name.endswith(ext) for ext in disallowed_extensions):
-                    raise IdentityError("매크로 또는 실행 파일이 포함된 프레젠테이션은 업로드할 수 없습니다.", 400, "MACRO_EXEC_DISALLOWED")
-
-                total_uncompressed += info.file_size
-                total_compressed += info.compress_size
-
-                if info.file_size > 30 * 1024 * 1024:
-                    raise IdentityError("단일 슬라이드 또는 내부 파일 크기가 너무 큽니다.", 413, "ZIP_BOMB_DETECTED")
-
-                if lower_name.endswith(".xml") or lower_name.endswith(".rels"):
-                    entry_bytes = zf.read(info)
-                    entry_upper = entry_bytes.upper()
-                    if b"<!DOCTYPE" in entry_upper or b"<!ENTITY" in entry_upper:
-                        raise IdentityError("보안상 안전하지 않은 XML 선언(DTD/ENTITY)이 포함되어 있습니다.", 400, "XXE_DETECTED")
-
-            if total_uncompressed > self.MAX_UNCOMPRESSED_BYTES:
-                raise IdentityError("압축 해제 크기가 안전 기준(60MB)을 초과했습니다.", 413, "ZIP_BOMB_DETECTED")
-
-            ratio = total_uncompressed / max(1, total_compressed)
-            if ratio > 100.0 and total_uncompressed > 1024 * 1024:
-                raise IdentityError("압축률이 비정상적으로 높아 업로드할 수 없습니다.", 400, "SUSPICIOUS_COMPRESSION_RATIO")
-
-    def _validate_file_upload(self, filename: str, file_bytes: bytes) -> tuple[str, str]:
-        if not file_bytes or len(file_bytes) == 0:
-            raise IdentityError("파일 내용이 비어 있습니다.", 400, "EMPTY_FILE")
-
-        if len(file_bytes) > self.MAX_FILE_BYTES:
-            raise IdentityError("파일 크기가 허용 범위(20MB)를 초과했습니다.", 413, "REQUEST_TOO_LARGE")
-
-        clean_name = os.path.basename(filename.strip().replace("\\", "/"))
-        if not clean_name or len(clean_name) > 150:
-            raise IdentityError("파일 이름을 확인해 주세요.", 400, "INVALID_FILENAME")
-
-        if any(c in clean_name for c in "\r\n\x00"):
-            raise IdentityError("파일 이름에 유효하지 않은 문자가 포함되어 있습니다.", 400, "INVALID_FILENAME")
-
-        if "." not in clean_name:
-            raise IdentityError("파일 확장자가 누락되었습니다.", 400, "INVALID_FILE_TYPE")
-
-        ext = clean_name.rsplit(".", 1)[-1].lower()
-
-        if ext == "ppt":
-            raise IdentityError(
-                "옛날 PPT 형식(.ppt)은 지원되지 않습니다. PowerPoint에서 '다른 이름으로 저장'을 눌러 .pptx 또는 .pdf로 변환한 후 올려주세요.",
-                400,
-                "PPT_NOT_SUPPORTED",
-            )
-
-        if ext not in ("pdf", "pptx"):
-            raise IdentityError(
-                "PDF(.pdf) 또는 PowerPoint(.pptx) 파일만 제출할 수 있습니다.",
-                400,
-                "INVALID_FILE_TYPE",
-            )
-
-        if ext == "pdf":
-            self._sanitize_pdf(file_bytes)
-            file_type = "pdf"
-        elif ext == "pptx":
-            if not file_bytes.startswith(b"PK\x03\x04"):
-                raise IdentityError("파일 내용이 올바른 PPTX 형식이 아닙니다.", 400, "INVALID_FILE_CONTENT")
-            self._sanitize_pptx(file_bytes)
-            file_type = "pptx"
-
-        return clean_name, file_type
-
     def _extract_pptx_slides(self, file_bytes: bytes) -> List[Dict[str, Any]]:
-        slides_data = []
-        with zipfile.ZipFile(io.BytesIO(file_bytes)) as zf:
-            slide_filenames = [
-                f for f in zf.namelist()
-                if re.match(r"^ppt/slides/slide\d+\.xml$", f)
-            ]
-            def _slide_sort_key(name):
-                match = re.search(r"slide(\d+)\.xml$", name)
-                return int(match.group(1)) if match else 999999
-
-            slide_filenames.sort(key=_slide_sort_key)
-
-            try:
-                if "ppt/presentation.xml" in zf.namelist() and "ppt/_rels/presentation.xml.rels" in zf.namelist():
-                    rels_root = ET.fromstring(zf.read("ppt/_rels/presentation.xml.rels"))
-                    rid_to_target = {}
-                    for rel in rels_root:
-                        rid = rel.attrib.get("Id")
-                        target = rel.attrib.get("Target", "")
-                        if target.startswith("slides/"):
-                            rid_to_target[rid] = f"ppt/{target}"
-                        elif target.startswith("/ppt/slides/"):
-                            rid_to_target[rid] = target.lstrip("/")
-
-                    pres_root = ET.fromstring(zf.read("ppt/presentation.xml"))
-                    ordered_slides = []
-                    for elem in pres_root.iter():
-                        if elem.tag.endswith("sldId"):
-                            rid = elem.attrib.get("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id") or elem.attrib.get("id")
-                            if rid in rid_to_target and rid_to_target[rid] in zf.namelist():
-                                ordered_slides.append(rid_to_target[rid])
-                    if ordered_slides:
-                        slide_filenames = ordered_slides
-            except Exception:
-                pass
-
-            for idx, slide_name in enumerate(slide_filenames, start=1):
-                slide_xml_bytes = zf.read(slide_name)
-                slide_root = ET.fromstring(slide_xml_bytes)
-
-                slide_title = ""
-                paragraphs = []
-                formatted_paragraphs = []
-
-                for sp in slide_root.iter():
-                    if sp.tag.endswith("}sp"):
-                        is_title = False
-                        for ph in sp.iter():
-                            if ph.tag.endswith("}ph"):
-                                ph_type = ph.attrib.get("type", "")
-                                if ph_type in ("title", "ctrTitle"):
-                                    is_title = True
-                                    break
-
-                        shape_paras = []
-                        shape_rich = []
-                        for p in sp.iter():
-                            if p.tag.endswith("}p"):
-                                align = "left"
-                                for child in p:
-                                    if child.tag.endswith("}pPr"):
-                                        algn = child.attrib.get("algn", "")
-                                        if algn == "ctr":
-                                            align = "center"
-                                        elif algn in ("r", "dist"):
-                                            align = "right"
-                                        elif algn == "l":
-                                            align = "left"
-                                runs = []
-                                for r in p:
-                                    if r.tag.endswith("}r"):
-                                        run_text = ""
-                                        bold = False
-                                        italic = False
-                                        color = None
-                                        for elem in r:
-                                            if elem.tag.endswith("}rPr"):
-                                                bold = elem.attrib.get("b") in ("1", "true")
-                                                italic = elem.attrib.get("i") in ("1", "true")
-                                                for c in elem.iter():
-                                                    if c.tag.endswith("}srgbClr"):
-                                                        color = "#" + c.attrib.get("val", "")
-                                            elif elem.tag.endswith("}t") and elem.text:
-                                                run_text += elem.text
-                                        if run_text:
-                                            runs.append({"text": run_text, "bold": bold, "italic": italic, "color": color})
-                                full_line = "".join(r["text"] for r in runs).strip()
-                                if full_line:
-                                    shape_paras.append(full_line)
-                                    shape_rich.append({"text": full_line, "runs": runs, "align": align})
-
-                        if shape_paras:
-                            if is_title and not slide_title:
-                                slide_title = shape_paras[0]
-                                if len(shape_paras) > 1:
-                                    paragraphs.extend(shape_paras[1:])
-                                    formatted_paragraphs.extend(shape_rich[1:])
-                            else:
-                                paragraphs.extend(shape_paras)
-                                formatted_paragraphs.extend(shape_rich)
-
-                if not slide_title:
-                    if paragraphs:
-                        slide_title = paragraphs[0]
-                        paragraphs = paragraphs[1:]
-                        if formatted_paragraphs:
-                            formatted_paragraphs = formatted_paragraphs[1:]
-                    else:
-                        slide_title = f"슬라이드 {idx}"
-
-                image_rels = {}
-                notes = ""
-                base_name = slide_name.split("/")[-1]
-                slide_rels_path = f"ppt/slides/_rels/{base_name}.rels"
-                if slide_rels_path in zf.namelist():
-                    try:
-                        srels_root = ET.fromstring(zf.read(slide_rels_path))
-                        for rel in srels_root:
-                            rel_type = rel.attrib.get("Type", "")
-                            target = rel.attrib.get("Target", "")
-                            rid = rel.attrib.get("Id", "")
-                            if "notesSlide" in rel_type:
-                                note_path = f"ppt/{target}" if not target.startswith("ppt/") else target
-                                note_path = note_path.replace("slides/../", "")
-                                if note_path in zf.namelist():
-                                    note_root = ET.fromstring(zf.read(note_path))
-                                    note_lines = []
-                                    for t in note_root.iter():
-                                        if t.tag.endswith("}t") and t.text:
-                                            note_lines.append(t.text)
-                                    notes = " ".join(note_lines).strip()
-                            elif "image" in rel_type:
-                                img_path = target.replace("../", "ppt/")
-                                if not img_path.startswith("ppt/"):
-                                    img_path = f"ppt/{img_path.lstrip('/')}"
-                                if img_path in zf.namelist():
-                                    image_rels[rid] = img_path
-                    except Exception:
-                        pass
-
-                if not notes:
-                    direct_note_path = f"ppt/notesSlides/notesSlide{idx}.xml"
-                    if direct_note_path in zf.namelist():
-                        try:
-                            note_root = ET.fromstring(zf.read(direct_note_path))
-                            note_lines = []
-                            for t in note_root.iter():
-                                if t.tag.endswith("}t") and t.text:
-                                    note_lines.append(t.text)
-                            notes = " ".join(note_lines).strip()
-                        except Exception:
-                            pass
-
-                slide_images = []
-                used_rids = set()
-                for blip in slide_root.iter():
-                    if blip.tag.endswith("}blip"):
-                        for k, v in blip.attrib.items():
-                            if k.endswith("}embed") and v in image_rels and v not in used_rids:
-                                used_rids.add(v)
-                                img_path = image_rels[v]
-                                try:
-                                    img_bytes = zf.read(img_path)
-                                    if len(img_bytes) <= 4 * 1024 * 1024:
-                                        ext = img_path.split(".")[-1].lower()
-                                        mime = {
-                                            "png": "image/png",
-                                            "jpg": "image/jpeg",
-                                            "jpeg": "image/jpeg",
-                                            "gif": "image/gif",
-                                            "webp": "image/webp",
-                                            "svg": "image/svg+xml",
-                                        }.get(ext, "image/png")
-                                        b64 = base64.b64encode(img_bytes).decode("ascii")
-                                        slide_images.append({
-                                            "rId": v,
-                                            "name": img_path.split("/")[-1],
-                                            "mime": mime,
-                                            "data_url": f"data:{mime};base64,{b64}",
-                                        })
-                                except Exception:
-                                    pass
-
-                slides_data.append({
-                    "index": idx,
-                    "title": slide_title,
-                    "paragraphs": paragraphs,
-                    "formatted_paragraphs": formatted_paragraphs,
-                    "images": slide_images,
-                    "notes": notes,
-                })
-
-        return slides_data
+        from .inquiry_pptx import extract_pptx_slides
+        return extract_pptx_slides(file_bytes)
 
     def upload_group_file(
         self, actor: Dict[str, Any], activity_id: str, group_id: str, filename: str, file_bytes: bytes, mime_type: Optional[str] = None

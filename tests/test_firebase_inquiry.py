@@ -1104,7 +1104,7 @@ class FirebaseInquiryHttpApiTests(unittest.TestCase):
         cls.student_cookie = "sess_student_http"
         cls.identity.sessions[cls.student_cookie] = cls.student
 
-        cls.service = CloudInquiryService(cls.identity)
+        cls.service = CloudInquiryService(cls.identity, storage_bucket=FakeStorageBucket())
         cls.server = ThreadingHTTPServer(
             ("127.0.0.1", 0),
             handler_for(cls.settings, identity_service=cls.identity, inquiry_service_override=cls.service),
@@ -1151,6 +1151,17 @@ class FirebaseInquiryHttpApiTests(unittest.TestCase):
         res_headers = {k.lower(): v for k, v in res.getheaders()}
         conn.close()
         return res.status, data, res_headers
+
+    def test_http_route_contract_auth_and_origin(self):
+        status, data = self._request("GET", "/api/inquiry/activities")
+        self.assertEqual(status, 401, data)
+
+        status, body, headers = self._request_raw(
+            "POST", "/api/inquiry/activity-create", b"{}", "application/json",
+            cookie=self.teacher_cookie, origin="https://untrusted.invalid")
+        self.assertEqual(status, 403)
+        self.assertEqual(json.loads(body).get("code"), "ORIGIN_REJECTED")
+        self.assertEqual(headers.get("cache-control"), "no-store")
 
     def test_http_01_activity_crud_and_code_info(self):
         # 1. Create activity via POST /api/inquiry/activity-create

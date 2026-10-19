@@ -872,6 +872,73 @@ class FirebaseStage5Tests(unittest.TestCase):
         )
         self.assertEqual(status, 200, left)
 
+    def test_vote_route_contract_origin_and_legacy_alias(self):
+        status, blocked, headers = self.call(
+            "/api/vote/create", "POST", {}, origin="https://untrusted.invalid")
+        self.assertEqual(status, 403, blocked)
+        self.assertEqual(blocked.get("code"), "ORIGIN_REJECTED")
+        self.assertIsNone(headers.get("Access-Control-Allow-Origin"))
+        self.assertEqual(headers.get("Cache-Control"), "no-store")
+
+        status, alias_blocked, _ = self.call(
+            "/vote/api/verify-code", "POST", {"class_id": "synthetic", "code": "123456"},
+            origin="https://untrusted.invalid")
+        self.assertEqual(status, 405, alias_blocked)
+        self.assertEqual(alias_blocked.get("error"), "Method not allowed")
+
+        teacher = self.register_teacher("vote-route-contract")
+        room = self.create_class(teacher)
+        status, poll, _ = self.call("/api/vote/polls", "POST",
+            {"class_id": room["id"], "options": ["가", "나"]}, cookie=teacher["cookie"])
+        self.assertEqual(status, 200, poll)
+        self.created_polls.append(poll["id"])
+        status, alias_info, _ = self.call(
+            "/vote/api/server-info?class_id=" + room["id"], cookie=teacher["cookie"])
+        self.assertEqual(status, 200, alias_info)
+        self.assertEqual(alias_info.get("join_code"), poll["join_code"])
+
+    def test_game_route_contract_origin_auth_alias_and_response_headers(self):
+        """Pin current game API routing, origin rejection, auth errors, and headers."""
+        status, catalog, headers = self.call("/api/games/catalog")
+        self.assertEqual(status, 200, catalog)
+        self.assertIsInstance(catalog.get("catalog"), list)
+        self.assertEqual(headers.get("Cache-Control"), "no-store")
+        self.assertEqual(headers.get("X-Content-Type-Options"), "nosniff")
+        self.assertTrue(headers.get("Content-Type", "").startswith("application/json"))
+
+        status, blocked, headers = self.call(
+            "/api/games/pico/start", "POST", {"class_id": "contract-synthetic-class"},
+            origin="https://untrusted.invalid",
+        )
+        self.assertEqual(status, 403, blocked)
+        self.assertEqual(blocked.get("code"), "ORIGIN_REJECTED")
+        self.assertIsNone(headers.get("Access-Control-Allow-Origin"))
+        self.assertEqual(headers.get("Cache-Control"), "no-store")
+
+        status, alias_blocked, _ = self.call(
+            "/api/game-modules/install", "POST", {}, origin="https://untrusted.invalid",
+        )
+        self.assertEqual(status, 403, alias_blocked)
+        self.assertEqual(alias_blocked.get("code"), "ORIGIN_REJECTED")
+
+        status, alias_auth_error, _ = self.call(
+            "/api/game-modules/install", "POST", {}, origin=self.settings.public_origin,
+        )
+        self.assertEqual(status, 403, alias_auth_error)
+        self.assertEqual(alias_auth_error.get("code"), "CLASS_ACCESS_DENIED")
+
+        status, unauthorized, headers = self.call(
+            "/api/games/pico/start", "POST", {"class_id": "contract-synthetic-class"},
+            origin=self.settings.public_origin,
+        )
+        self.assertEqual(status, 401, unauthorized)
+        self.assertEqual(unauthorized.get("code"), "AUTH_REQUIRED")
+        self.assertEqual(headers.get("Cache-Control"), "no-store")
+
+        status, missing, _ = self.call("/api/games/not-a-route")
+        self.assertEqual(status, 503, missing)
+        self.assertEqual(missing.get("code"), "CLOUD_MIGRATION_PENDING")
+
     def test_game_module_inspection_catalog_install_and_uninstall(self):
         """Inspects packages and verifies immutable install, rollback, and failure safety."""
         t1 = self.register_teacher("module-t")

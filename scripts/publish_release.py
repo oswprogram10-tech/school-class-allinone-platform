@@ -20,7 +20,7 @@ def release_metadata(manifest, commit_sha):
         raise ValueError("Pre-release builds cannot be published as stable releases")
     if manifest.get("commit") != commit_sha:
         raise ValueError("Release build does not match this tested commit")
-    notes = f"RELEASE_NOTES_{version}.md"
+    notes = f"docs/releases/RELEASE_NOTES_{version}.md"
     title = f"생각쑥쑥 {version}"
     if identity.get("releaseName"):
         title += f" — {identity['releaseName']}"

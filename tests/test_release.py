@@ -36,7 +36,7 @@ class ReleaseTests(unittest.TestCase):
         result=release_metadata(manifest,"abc123")
         self.assertEqual(result["tag"],"v3.1")
         self.assertEqual(result["title"],"생각쑥쑥 3.1 — Stable 1.0")
-        self.assertEqual(result["notes"],"RELEASE_NOTES_3.1.md")
+        self.assertEqual(result["notes"],"docs/releases/RELEASE_NOTES_3.1.md")
         self.assertEqual(result["package"],"think-grow-3.1.zip")
         self.assertEqual(result["assets"],{"think-grow-3.1.zip","SHA256SUMS.txt","release-manifest.json"})
         with self.assertRaises(ValueError):
@@ -49,7 +49,8 @@ class ReleaseTests(unittest.TestCase):
             self.assertFalse(eligible(path)) if not path.startswith("../") else self.assertRaises(ValueError,eligible,path)
         self.assertTrue(eligible("교사용_프로그램/alley8/data/default_quizzes.json"))
         self.assertTrue(eligible("서버/classroom.env.example"))
-        self.assertTrue(eligible("RELEASE_NOTES_3.1.md"))
+        self.assertFalse(eligible("RELEASE_NOTES_3.1.md"))
+        self.assertTrue(eligible("docs/releases/RELEASE_NOTES_3.1.md"))
         self.assertTrue(eligible("docs/3.0/installation.md"))
 
     def test_zip_is_committed_only_verifiable_and_never_overwrites(self):
