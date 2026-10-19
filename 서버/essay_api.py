@@ -44,9 +44,11 @@ def set_cookie(handler, token):
 
 def dispatch(handler):
     parsed=urlparse(handler.path)
-    if not parsed.path.startswith('/api/essay/'):
+    local_game_content = parsed.path.startswith('/api/games/content-')
+    if not parsed.path.startswith('/api/essay/') and not local_game_content:
         return False
-    action=parsed.path[len('/api/essay/'):]
+    action=(parsed.path[len('/api/games/'):] if local_game_content
+            else parsed.path[len('/api/essay/'):])
     try:
         if action == 'restore-backup':
             raise EssayError('데이터베이스 복원은 서버를 중지한 뒤 교사 PC의 오프라인 운영 도구에서 실행해 주세요.', 403)
@@ -95,6 +97,31 @@ def dispatch(handler):
         actor=user['id']
         query=parse_qs(parsed.query)
         q=lambda key: query.get(key,[''])[0]
+        if local_game_content:
+            if handler.command == 'GET':
+                reads = {
+                    'content-library': lambda: service.game_content_library(actor, q('class_id')),
+                    'content-sets': lambda: service.game_content_list_sets(actor, q('class_id')),
+                    'content-run': lambda: service.game_content_run(actor, q('game_id'), q('class_id')),
+                    'content-session': lambda: service.game_content_teacher_session(actor, q('class_id'), q('game_id')),
+                }
+                if action not in reads:
+                    raise EssayError('API를 찾을 수 없습니다.',404)
+                handler.json_response(200, reads[action]())
+                return True
+            if handler.command != 'POST':
+                raise EssayError('지원하지 않는 요청입니다.',405)
+            writes = {
+                'content-sets': lambda: service.game_content_create_set(actor, payload),
+                'content-start': lambda: service.game_content_start(actor, payload),
+                'content-stop': lambda: service.game_content_stop(actor, payload),
+                'content-join': lambda: service.game_content_join(actor, payload),
+                'content-answer': lambda: service.game_content_submit_answer(actor, payload),
+            }
+            if action not in writes:
+                raise EssayError('API를 찾을 수 없습니다.',404)
+            handler.json_response(200, writes[action]())
+            return True
         if handler.command=='GET':
             if action=='offline-key':
                 from .classroom_tls import secure_request
@@ -153,6 +180,17 @@ def dispatch(handler):
                 'education-office-csv-preview':lambda:service.preview_education_office_csv(actor,q('class_id')),
                 'retention-policy':lambda:service.get_retention_policy(actor,q('class_id')),
                 'retention-delete-preview':lambda:service.preview_retention_deletion(actor,q('class_id')),
+                'general-tasks':lambda:service.get_general_tasks(actor,q('class_id') or None,q('status') or None),
+                'general-task-records':lambda:service.get_general_task_records(actor,q('task_id')),
+                'announcements':lambda:service.get_announcements(actor,q('class_id') or None),
+                'announcement-reads':lambda:service.get_announcement_reads(actor,q('announcement_id')),
+                'toolkit-state':lambda:service.get_toolkit_state(actor,q('class_id') or None),
+                'growth-timeline':lambda:service.get_growth_timeline(
+                    actor, q('class_id'), q('student_id') or (actor['id'] if isinstance(actor,dict) else actor),
+                    {k: q(k) for k in ('subject', 'source_type', 'evidence_type', 'date_from', 'date_to', 'page', 'limit') if q(k)}
+                ),
+                'ai-authoring-jobs':lambda:service.ai_authoring_list(actor,int(q('limit') or 20)),
+                'ai-authoring-job':lambda:service.ai_authoring_job(actor,q('id') or q('job_id')),
             }
             if action=='education-office-csv-download':
                 csv_str=service.export_education_office_csv(actor,q('class_id'))
@@ -275,6 +313,23 @@ def dispatch(handler):
                 'retention-policy-save':lambda:service.save_retention_policy(actor,payload),
                 'retention-policy-confirm':lambda:service.confirm_retention_policy(actor,payload),
                 'retention-delete-execute':lambda:service.execute_retention_deletion(actor,payload),
+                'general-task-save':lambda:service.save_general_task(actor,payload),
+                'general-task-status':lambda:service.set_general_task_status(actor,payload),
+                'general-task-complete':lambda:service.complete_general_task(actor,payload),
+                'general-task-verify':lambda:service.verify_general_task_record(actor,payload),
+                'general-task-revision':lambda:service.request_general_task_revision(actor,payload),
+                'general-task-exempt':lambda:service.exempt_general_task_record(actor,payload),
+                'general-task-reopen':lambda:service.reopen_general_task_record(actor,payload),
+                'announcement-save':lambda:service.save_announcement(actor,payload),
+                'announcement-status':lambda:service.set_announcement_status(actor,payload),
+                'announcement-acknowledge':lambda:service.acknowledge_announcement(actor,payload),
+                'toolkit-timer':lambda:service.toolkit_timer(actor,payload),
+                'toolkit-focus':lambda:service.toolkit_focus(actor,payload),
+                'toolkit-board':lambda:service.toolkit_board(actor,payload),
+                'toolkit-picker':lambda:service.toolkit_picker(actor,payload),
+                'ai-authoring-preview':lambda:service.ai_authoring_preview(actor,payload),
+                'ai-authoring-generate':lambda:service.ai_authoring_generate(actor,payload),
+                'ai-authoring-job-delete':lambda:service.ai_authoring_delete(actor,payload),
             }
             if action not in writes:
                 raise EssayError('API를 찾을 수 없습니다.',404)

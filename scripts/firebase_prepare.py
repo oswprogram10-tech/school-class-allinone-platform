@@ -38,7 +38,7 @@ def web_files(directory):
 
 def essay_bundle(root, teacher):
     prefix = "학생용_프로그램/"
-    common = [prefix + name for name in ("essay.js", "essay-extra.js")]
+    common = [prefix + name for name in ("essay.js", "essay-extra.js", "essay-toolkit.js")]
     tail = [prefix + name for name in ("essay-foundation.js", "essay-curriculum.js", "essay-stage2.js", "essay-stage3.js", "essay-stage4.js")]
     paths = (common + [prefix + "essay-setup.js", "교사용_프로그램/qrcode.min.js"] + tail
              if teacher else [prefix + "essay-offline.js"] + common + tail)
@@ -159,6 +159,10 @@ def prepare(root, output):
         for path, relative in web_files(root / folder):
             # Runner routes need the game service and will be enabled in stage 5.
             if relative.parts[0] == "edu-runner-3d":
+                continue
+            # The local SQLite experience has its own student join and stop
+            # endpoints. Cloud Hosting uses the separately reviewed cloud/site UI.
+            if relative.as_posix() in {"game-content.html", "game-content.js"}:
                 continue
             data = path.read_bytes()
             if folder == "교사용_프로그램" and relative.as_posix() == "essay.html":

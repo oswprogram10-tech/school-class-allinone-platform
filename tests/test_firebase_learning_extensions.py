@@ -723,6 +723,98 @@ class TestFirebaseLearningExtensions(unittest.TestCase):
         })
         self.assertEqual(imported["author_id"], "t_alice")
 
+    def test_scenario_07b_matching_package_preview_integrity_with_correlated_ids(self):
+        """Verifies that Cloud preview does not mutate input matching package with correlating IDs,
+        hash remains identical, import succeeds, and tampered package is rejected."""
+        raw_matching_pkg = {
+            "format": "think-grow-package/v1",
+            "exported_at": "2026-10-19T00:00:00Z",
+            "problem": {
+                "title": "상태 변화 연결",
+                "subject": "과학",
+                "unit": "물질의 상태",
+                "grade_band": "3~4학년군",
+                "grade": "3~4학년군",
+                "body": "현상과 상태 변화를 연결하세요.",
+                "hint": "",
+                "show_hint": False,
+                "evaluation_mode": "score",
+                "question_type": "matching",
+                "question_config": {
+                    "left_items": [
+                        {"id": "ml_1", "text": "물이 줄어듦"},
+                        {"id": "ml_2", "text": "물방울이 맺힘"},
+                    ],
+                    "right_items": [
+                        {"id": "mr_1", "text": "증발"},
+                        {"id": "mr_2", "text": "응결"},
+                    ],
+                    "pairs": [
+                        {"left_id": "ml_1", "right_id": "mr_1"},
+                        {"left_id": "ml_2", "right_id": "mr_2"},
+                    ],
+                    "points_per_pair": 3,
+                    "max_score": 6,
+                },
+            },
+            "rubrics": [
+                {
+                    "label": "문항 배점",
+                    "max_score": 6,
+                    "description": "자동 채점",
+                    "level_guide": {},
+                    "student_description": "",
+                }
+            ],
+        }
+
+        # Calculate canonical SHA-256 manifest
+        copy_pkg = copy.deepcopy(raw_matching_pkg)
+        initial_hash = hashlib.sha256(json.dumps(copy_pkg, sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode("utf-8")).hexdigest()
+        raw_matching_pkg["manifest"] = {
+            "sha256": initial_hash,
+            "schema_version": 7,
+        }
+
+        pkg_before = copy.deepcopy(raw_matching_pkg)
+
+        # 1. Preview via dispatcher
+        prev = self.service.write(self.t_alice, "package-preview", {"package": raw_matching_pkg})
+        self.assertEqual(prev["question_type"], "matching")
+        self.assertIn("preview_hash", prev)
+
+        # Verify input package not mutated
+        self.assertEqual(raw_matching_pkg, pkg_before)
+        pkg_no_man = {k: v for k, v in raw_matching_pkg.items() if k != "manifest"}
+        recalculated_hash = hashlib.sha256(json.dumps(pkg_no_man, sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode("utf-8")).hexdigest()
+        self.assertEqual(recalculated_hash, initial_hash)
+        self.assertEqual(raw_matching_pkg["manifest"]["sha256"], initial_hash)
+
+        # 2. Import with preview hash succeeds
+        imported = self.service.write(self.t_alice, "package-import", {
+            "package": raw_matching_pkg,
+            "preview_hash": prev["preview_hash"],
+            "reviewed": True,
+        })
+        self.assertEqual(imported["question_type"], "matching")
+        self.assertEqual(imported["author_id"], "t_alice")
+
+        # Stored question_config has randomized IDs
+        stored_cfg = imported["question_config"]
+        left_ids = [it["id"] for it in stored_cfg["left_items"]]
+        right_ids = [it["id"] for it in stored_cfg["right_items"]]
+        self.assertNotIn("ml_1", left_ids)
+        self.assertNotIn("mr_1", right_ids)
+        self.assertEqual(len(stored_cfg["pairs"]), 2)
+
+        # 3. Tampered package is rejected
+        tampered = copy.deepcopy(raw_matching_pkg)
+        tampered["problem"]["title"] = "변조된 제목"
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.write(self.t_alice, "package-preview", {"package": tampered})
+        self.assertEqual(ctx.exception.status, 400)
+        self.assertIn("무결성", str(ctx.exception))
+
     # --------------------------------------------------------------------------
     # Scenario 8: Support Profile Clinical Term Blocking & Peer Review Moderation
     # --------------------------------------------------------------------------

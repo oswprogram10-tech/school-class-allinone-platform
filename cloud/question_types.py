@@ -123,9 +123,9 @@ def validate_question_config(question_type: str, config: dict[str, Any] | None, 
                 "points_per_pair": config.get("points_per_pair", config.get("points", 2)),
             }
 
-        left = config.get("left_items")
-        right = config.get("right_items")
-        pairs = config.get("pairs")
+        left = copy.deepcopy(config.get("left_items"))
+        right = copy.deepcopy(config.get("right_items"))
+        pairs = copy.deepcopy(config.get("pairs"))
         if not isinstance(left, list) or not 2 <= len(left) <= 8:
             raise QuestionValidationError("연결형 왼쪽 항목은 2~8개 사이여야 합니다.")
         if not isinstance(right, list) or not 2 <= len(right) <= 8:

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>문항 게임 준비 · 생각쑥쑥</title><link rel="stylesheet" href="/학생용_프로그램/essay.css">
+<script defer src="qrcode.min.js"></script><script defer src="game-content.js"></script></head>
+<body data-role="teacher"><header><h1>문항 세트 게임 준비</h1><nav><a href="game-hub.html">통합 게임 관제실</a><a href="essay.html">평가 관리</a></nav></header>
+<main><p id="notice" role="status" aria-live="polite"></p><section id="workspace" class="card" hidden>
+<p>내가 만든 자동 채점 문항을 원본과 분리된 스냅샷으로 묶습니다. 서술형은 자동 정오 보상 대상이 아니며, 결과는 공식 성적이나 학급 경제에 연결되지 않습니다.</p>
+<label>학급<select id="class-select"></select></label><h2>문항 세트 만들기</h2>
+<label>세트 이름<input id="set-title" maxlength="100" value="오늘의 문항 미션"></label><div id="problem-list"></div>
+<button id="create-set" type="button">선택 문항을 세트로 저장</button><h2>저장된 내 세트</h2><label>문항 세트<select id="set-select"></select></label>
+<label>게임 모드<select id="mode"><option value="question-quiz">공통 문항 퀴즈 · 개인 진행</option><option value="class-goal">학급 공동 목표 · 학생별·문항별 1회 기여</option></select></label>
+<label id="goal-wrap" hidden>학급 목표 기여 수<input id="goal-target" type="number" min="1" max="10000"></label>
+<button id="start" type="button">게임 방·QR 만들기</button><button id="stop" type="button" hidden>게임 종료</button>
+<div id="room" hidden><h2>학생 입장</h2><p id="room-code"></p><a id="join-link"></a><div id="qr"></div><p>학생은 먼저 기존 개인 수업 입장 QR로 로그인한 뒤 이 게임 QR을 엽니다. 네 자리 코드는 참여 확인용이며 로그인 대신 사용할 수 없습니다.</p></div>
+</section></main></body></html>

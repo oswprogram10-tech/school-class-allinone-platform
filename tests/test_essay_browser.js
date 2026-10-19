@@ -9,17 +9,49 @@ const path = require('node:path');
 class Element {
   constructor(tag) { this.tagName=tag.toUpperCase();this.children=[];this.value='';this.textContent='';this.disabled=false;this.dataset={};this.style={}; }
   append(...nodes) { nodes.forEach(n=>{if(n&&typeof n==='object')n.parentElement=this;this.children.push(n);}); }
+  prepend(...nodes) { nodes.slice().reverse().forEach(n=>{if(n&&typeof n==='object')n.parentElement=this;this.children.unshift(n);}); }
   replaceChildren(...nodes) {this.children=[];this.append(...nodes);}
   remove() {if(this.parentElement)this.parentElement.children=this.parentElement.children.filter(n=>n!==this);}
   dispatchEvent(evt) { if(evt&&evt.type==='input'&&typeof this.oninput==='function') this.oninput(evt); }
   setAttribute(k, v) { this[k] = v; }
   getAttribute(k) { return this[k]; }
+  querySelector(sel) {
+    const match = sel.toUpperCase();
+    const search = (node) => {
+      for (const child of node.children) {
+        if (child instanceof Element) {
+          if (child.tagName === match || (sel.startsWith('.') && (child.className || '').split(' ').includes(sel.slice(1)))) return child;
+          const res = search(child);
+          if (res) return res;
+        }
+      }
+      return null;
+    };
+    return search(this);
+  }
+  querySelectorAll(sel) {
+    const match = sel.toUpperCase();
+    const results = [];
+    const search = (node) => {
+      for (const child of node.children) {
+        if (child instanceof Element) {
+          if (child.tagName === match || (sel.startsWith('.') && (child.className || '').split(' ').includes(sel.slice(1)))) results.push(child);
+          search(child);
+        }
+      }
+    };
+    search(this);
+    return results;
+  }
 }
 function all(root) {return [root,...root.children.filter(n=>n instanceof Element).flatMap(all)];}
 function harness(saveRequest,readRequest,role='student') {
-  const elements={}; ['notice','workspace','auth','identity','logout','login-form'].forEach(id=>elements[id]=new Element('div'));
+  const elements={}; ['notice','workspace','auth','identity','logout','login-form','register-form','recovery-form'].forEach(id=>{
+    elements[id]=new Element('div');
+    elements[id].append(new Element('button'));
+  });
   const intervals=[],timeouts=[],durations=[];
-  const context=vm.createContext({console,document:{body:{dataset:{role}},getElementById:id=>elements[id],createElement:tag=>new Element(tag)},
+  const context=vm.createContext({console,document:{body:{dataset:{role}},getElementById:id=>elements[id],createElement:tag=>new Element(tag),createTextNode:text=>{const e=new Element('span');e.textContent=text;return e;}},
     window:{addEventListener(){},removeEventListener(){}},location:{reload(){}},confirm:()=>true,crypto:{randomUUID:require('node:crypto').randomUUID},
     setTimeout:(fn,ms)=>{timeouts.push(fn);durations.push(ms);return timeouts.length;},clearTimeout(){},setInterval:(fn,ms)=>{intervals.push(fn);durations.push(ms);return intervals.length;},clearInterval(){},
     fetch:async(url,options)=>{
@@ -30,6 +62,46 @@ function harness(saveRequest,readRequest,role='student') {
     }});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../학생용_프로그램/essay.js'),'utf8'),context);
   return {context,elements,intervals,timeouts,durations};
+}
+
+// Harness for the standalone classroom-toolkit script: a real Element body so the
+// panel/receiver can append nodes, a canvas stub, and a fetch recorder.
+function toolkitHarness(role, fetchImpl, scope) {
+  const body = new Element('body');
+  body.dataset = { role, toolkitScope: scope || '' };
+  const ids = {};
+  const intervals = [], durations = [], requests = [];
+  const context = vm.createContext({
+    console,
+    document: {
+      body,
+      readyState: 'complete',
+      getElementById: id => ids[id] || null,
+      createElement: tag => {
+        const node = new Element(tag);
+        if (tag === 'canvas') {
+          node.width = 0; node.height = 0;
+          node.getContext = () => ({
+            clearRect() {}, fillRect() {}, beginPath() {}, moveTo() {}, lineTo() {}, stroke() {},
+          });
+          node.getBoundingClientRect = () => ({ left: 0, top: 0, width: 520, height: 300 });
+        }
+        return node;
+      },
+      addEventListener() {},
+    },
+    window: {},
+    setTimeout: () => 0,
+    clearTimeout() {},
+    setInterval: (fn, ms) => { intervals.push(fn); durations.push(ms); return intervals.length; },
+    clearInterval() {},
+    fetch: async (url, options) => {
+      requests.push({ url, options, body: options && options.body ? JSON.parse(options.body) : null });
+      return fetchImpl(url, options);
+    },
+  });
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../학생용_프로그램/essay-toolkit.js'),'utf8'),context);
+  return {context,body,ids,intervals,durations,requests};
 }
 
 test('AT11 save error keeps input, shows failure, and retries the same receipt',async()=>{
@@ -632,4 +704,701 @@ test('Student UI: save failure retry reuses request_id if answer unchanged, issu
   assert.ok(freshReq, 'fresh request sent for modified answer');
   assert.notEqual(freshReq.request_id, req1Id);
   assert.equal(freshReq.structured_answer.selected, false);
+});
+
+test('General Tasks & Announcements UI: teacher create/publish -> student complete -> teacher revision request -> student re-complete -> teacher verify -> announcement publish/ack -> recheck cycle', async () => {
+  let taskDoc = {
+    id: 'gt_1',
+    class_id: 'c1',
+    title: '사회과 우리 고장 탐방',
+    description: '탐방 보고서 작성',
+    target_type: 'all',
+    status: 'published',
+    due_at: '2026-10-25T09:00:00Z',
+    created_at: '2026-10-18T00:00:00Z',
+  };
+  let taskRecord = {
+    id: 'gt_1__s1',
+    task_id: 'gt_1',
+    class_id: 'c1',
+    student_id: 's1',
+    status: 'assigned',
+    revision: 1,
+    completed_at: null,
+    verified_at: null,
+    revision_requested_at: null,
+    revision_note: '',
+    exemption_reason: '',
+  };
+  let announcementDoc = {
+    id: 'ann_1',
+    class_id: 'c1',
+    title: '현장체험학습 동의서 제출',
+    content: '금요일까지 동의서를 제출하세요.',
+    status: 'published',
+    version: 1,
+    require_recheck: 0,
+    published_at: '2026-10-18T00:00:00Z',
+    read_status: {
+      acknowledged: false,
+      acknowledged_version: 0,
+      needs_recheck: true,
+      is_latest_version: false,
+    },
+  };
+  const calls = [];
+  let promptAnswer = '';
+
+  const h = harness(async () => ({ ok: true, json: async () => ({}) }), null, 'teacher');
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '../학생용_프로그램/essay-extra.js'), 'utf8'), h.context);
+  h.context.prompt = (msg, def) => promptAnswer || def;
+  vm.runInContext("classId = 'c1';", h.context);
+
+  h.context.fetch = async (url, options) => {
+    const action = url.split('/').pop().split('?')[0];
+    const data = options?.body ? JSON.parse(options.body) : null;
+    calls.push({ action, data, url });
+
+    if (action === 'students') {
+      return { ok: true, json: async () => [{ id: 's1', number: '1', name: '김하나' }] };
+    }
+    if (action === 'general-task-save') {
+      taskDoc = { ...taskDoc, ...data, id: 'gt_1' };
+      return { ok: true, json: async () => taskDoc };
+    }
+    if (action === 'general-tasks') {
+      if (h.context.document.body.dataset.role === 'teacher') {
+        return { ok: true, json: async () => [{ ...taskDoc, stats: { assigned: taskRecord.status === 'assigned' ? 1 : 0, completed: taskRecord.status === 'completed' ? 1 : 0, verified: taskRecord.status === 'verified' ? 1 : 0, needs_revision: taskRecord.status === 'needs_revision' ? 1 : 0 } }] };
+      } else {
+        return { ok: true, json: async () => [{ ...taskDoc, record: { ...taskRecord } }] };
+      }
+    }
+    if (action === 'general-task-complete') {
+      taskRecord.status = 'completed';
+      taskRecord.revision += 1;
+      taskRecord.completed_at = '2026-10-18T01:00:00Z';
+      return { ok: true, json: async () => ({ ...taskRecord, already_completed: false }) };
+    }
+    if (action === 'general-task-records') {
+      return {
+        ok: true,
+        json: async () => ({
+          task: taskDoc,
+          records: [{ ...taskRecord, student_name: '김하나', student_number: '1' }],
+          summary: { assigned: 0, completed: 1, verified: 0, needs_revision: 0, exempted: 0, cancelled: 0, total_records: 1 },
+        }),
+      };
+    }
+    if (action === 'general-task-revision') {
+      taskRecord.status = 'needs_revision';
+      taskRecord.revision_note = data.revision_note;
+      taskRecord.revision += 1;
+      taskRecord.revision_requested_at = '2026-10-18T02:00:00Z';
+      return { ok: true, json: async () => taskRecord };
+    }
+    if (action === 'general-task-verify') {
+      taskRecord.status = 'verified';
+      taskRecord.revision += 1;
+      taskRecord.verified_at = '2026-10-18T03:00:00Z';
+      return { ok: true, json: async () => taskRecord };
+    }
+    if (action === 'announcements') {
+      return { ok: true, json: async () => [announcementDoc] };
+    }
+    if (action === 'announcement-acknowledge') {
+      announcementDoc.read_status.acknowledged = true;
+      announcementDoc.read_status.acknowledged_version = announcementDoc.version;
+      announcementDoc.read_status.needs_recheck = false;
+      announcementDoc.read_status.is_latest_version = true;
+      announcementDoc.read_status.acknowledged_at = '2026-10-18T04:00:00Z';
+      return { ok: true, json: async () => ({ acknowledged_version: announcementDoc.version }) };
+    }
+    return { ok: true, json: async () => [] };
+  };
+
+  // 1) Teacher creates & publishes general task
+  await vm.runInContext("generalTasksView($('workspace'))", h.context);
+  const nodes1 = all(h.elements.workspace);
+  const titleField = nodes1.find(n => n.name === 'taskTitle');
+  assert.ok(titleField, 'found taskTitle field');
+  titleField.value = '사회과 우리 고장 탐방';
+  const descField = nodes1.find(n => n.name === 'taskDesc');
+  assert.ok(descField, 'found taskDesc field');
+  descField.value = '탐방 보고서 작성';
+  const publishBtn = nodes1.find(n => n.tagName === 'BUTTON' && n.textContent === '과제 배포 확정');
+  assert.ok(publishBtn, 'found publish button');
+  await publishBtn.onclick();
+
+  const saveCall = calls.find(c => c.action === 'general-task-save');
+  assert.ok(saveCall);
+  assert.equal(saveCall.data.title, '사회과 우리 고장 탐방');
+  assert.equal(saveCall.data.status, 'published');
+
+  // 2) Switch to student view: student sees task and clicks complete
+  h.context.document.body.dataset.role = 'student';
+  await vm.runInContext("studentTasksView($('workspace'))", h.context);
+  const sNodes1 = all(h.elements.workspace);
+  assert.ok(sNodes1.some(n => (n.textContent || '').includes('사회과 우리 고장 탐방')));
+  assert.ok(sNodes1.some(n => (n.textContent || '').includes('미완료')));
+  const completeBtn = sNodes1.find(n => n.tagName === 'BUTTON' && n.textContent.includes('완료했어요'));
+  assert.ok(completeBtn, 'found complete button');
+  await completeBtn.onclick();
+
+  const completeCall = calls.find(c => c.action === 'general-task-complete');
+  assert.ok(completeCall);
+  assert.equal(completeCall.data.task_id, 'gt_1');
+  assert.equal(taskRecord.status, 'completed');
+
+  // 3) Teacher opens task records modal and requests revision
+  h.context.document.body.dataset.role = 'teacher';
+  promptAnswer = '사진 자료를 보완해 주세요.';
+  await vm.runInContext("openTaskRecordsModal($('workspace'), 'gt_1')", h.context);
+  const tModalNodes = all(h.elements.workspace);
+  const revBtn = tModalNodes.find(n => n.tagName === 'BUTTON' && n.textContent === '보완 요청');
+  assert.ok(revBtn, 'found revision request button');
+  await revBtn.onclick();
+
+  const revCall = calls.find(c => c.action === 'general-task-revision');
+  assert.ok(revCall);
+  assert.equal(revCall.data.revision_note, '사진 자료를 보완해 주세요.');
+  assert.equal(taskRecord.status, 'needs_revision');
+
+  // 4) Student re-completes task, then teacher verifies
+  h.context.document.body.dataset.role = 'student';
+  await vm.runInContext("studentTasksView($('workspace'))", h.context);
+  const sNodes2 = all(h.elements.workspace);
+  assert.ok(sNodes2.some(n => (n.textContent || '').includes('다시 확인 필요')));
+  assert.ok(sNodes2.some(n => (n.textContent || '').includes('사진 자료를 보완해 주세요.')));
+  const reCompleteBtn = sNodes2.find(n => n.tagName === 'BUTTON' && n.textContent === '다시 완료했어요');
+  assert.ok(reCompleteBtn, 'found re-complete button');
+  await reCompleteBtn.onclick();
+  assert.equal(taskRecord.status, 'completed');
+
+  // Teacher verifies
+  h.context.document.body.dataset.role = 'teacher';
+  await vm.runInContext("openTaskRecordsModal($('workspace'), 'gt_1')", h.context);
+  const tModalNodes2 = all(h.elements.workspace);
+  const verifyBtn = tModalNodes2.find(n => n.tagName === 'BUTTON' && n.textContent.includes('확인 완료'));
+  assert.ok(verifyBtn, 'found verify button');
+  await verifyBtn.onclick();
+
+  const verCall = calls.find(c => c.action === 'general-task-verify');
+  assert.ok(verCall);
+  assert.equal(taskRecord.status, 'verified');
+
+  // 5 & 6) Student views announcements and acknowledges
+  h.context.document.body.dataset.role = 'student';
+  await vm.runInContext("studentTasksView($('workspace'))", h.context);
+  const sNodes3 = all(h.elements.workspace);
+  assert.ok(sNodes3.some(n => (n.textContent || '').includes('현장체험학습 동의서 제출')));
+  const ackBtn = sNodes3.find(n => n.tagName === 'BUTTON' && n.textContent.includes('확인했어요'));
+  assert.ok(ackBtn, 'found acknowledge button');
+  await ackBtn.onclick();
+
+  const ackCall = calls.find(c => c.action === 'announcement-acknowledge');
+  assert.ok(ackCall);
+  assert.equal(ackCall.data.announcement_id, 'ann_1');
+  assert.equal(announcementDoc.read_status.acknowledged, true);
+
+  // 7 & 8) Teacher updates announcement requiring recheck, student re-acknowledges
+  announcementDoc.version = 2;
+  announcementDoc.content = '금요일까지 동의서 및 준비물을 제출하세요. (내용 추가)';
+  announcementDoc.read_status.needs_recheck = true;
+  announcementDoc.read_status.is_latest_version = false;
+
+  await vm.runInContext("studentTasksView($('workspace'))", h.context);
+  const sNodes4 = all(h.elements.workspace);
+  assert.ok(sNodes4.some(n => (n.textContent || '').includes('다시 확인이 필요합니다')));
+  const recheckBtn = sNodes4.find(n => n.tagName === 'BUTTON' && n.textContent === '새 내용 확인했어요');
+  assert.ok(recheckBtn, 'found recheck button');
+  await recheckBtn.onclick();
+
+  assert.equal(announcementDoc.read_status.needs_recheck, false);
+  assert.equal(announcementDoc.read_status.acknowledged_version, 2);
+});
+
+test('Classroom Toolkit UI: teacher panel names class, ticks timer DOM-only, and drives focus/picker/board', async () => {
+  const state = {
+    class_id: 'c1',
+    class_name: '5학년 1반',
+    server_now: '2026-10-19T00:00:00+00:00',
+    timer: { state: 'running', active: true, duration_seconds: 60, remaining_seconds: 0, seconds_left: 60, ends_at: '2026-10-19T00:01:00+00:00', revision: 2 },
+    focus: { active: false, message: '', page_scope: 'all', seconds_left: 0, ends_at: null, revision: 1 },
+    board: { strokes: [
+      { points: [[0.1, 0.1], [0.2, 0.2]], mode: 'pen', color: '#1f2937', width: 3 },
+      { points: [[0.3, 0.3]], mode: 'pen', color: '#1f2937', width: 3 },
+    ], revision: 3 },
+    picker: { roster: [
+      { id: 's1', number: '1', name: '김하나', excluded: false },
+      { id: 's2', number: '2', name: '이둘', excluded: false },
+    ], excluded_ids: [], last_picked_id: null, revision: 1 },
+  };
+  const h = toolkitHarness('teacher', async (url, options) => {
+    if (url.includes('session')) return { ok: true, json: async () => ({ id: 't1', role: 'teacher' }) };
+    const payload = options && options.body ? JSON.parse(options.body) : {};
+    if (url.includes('toolkit-state')) return { ok: true, json: async () => JSON.parse(JSON.stringify(state)) };
+    if (url.includes('toolkit-timer')) return { ok: true, json: async () => JSON.parse(JSON.stringify(state.timer)) };
+    if (url.includes('toolkit-focus')) {
+      state.focus = payload.action === 'publish'
+        ? { active: true, message: payload.message, page_scope: payload.page_scope, seconds_left: payload.duration_seconds, ends_at: '2026-10-19T00:05:00+00:00', revision: state.focus.revision + 1 }
+        : { active: false, message: '', page_scope: 'all', seconds_left: 0, ends_at: null, revision: state.focus.revision + 1 };
+      return { ok: true, json: async () => JSON.parse(JSON.stringify(state.focus)) };
+    }
+    if (url.includes('toolkit-picker')) {
+      if (payload.action === 'record') state.picker.last_picked_id = payload.student_id;
+      if (payload.action === 'exclude' && !state.picker.excluded_ids.includes(payload.student_id)) state.picker.excluded_ids.push(payload.student_id);
+      if (payload.action === 'include') state.picker.excluded_ids = state.picker.excluded_ids.filter(id => id !== payload.student_id);
+      if (payload.action === 'reset') state.picker.excluded_ids = [];
+      state.picker.roster.forEach(m => { m.excluded = state.picker.excluded_ids.includes(m.id); });
+      state.picker.revision += 1;
+      return { ok: true, json: async () => JSON.parse(JSON.stringify(state.picker)) };
+    }
+    if (url.includes('toolkit-board')) {
+      state.board.strokes = payload.action === 'clear' ? [] : (payload.strokes || []);
+      state.board.revision += 1;
+      return { ok: true, json: async () => JSON.parse(JSON.stringify(state.board)) };
+    }
+    return { ok: true, json: async () => ({}) };
+  });
+
+  const T = h.context.window.EssayToolkit;
+  vm.runInContext("classId='c1';", h.context);
+  // The teacher panel mounts only after the server confirms an authenticated teacher.
+  await T.ready;
+  assert.equal(T.isStudent, false);
+  assert.ok(all(h.body).some(n => (n.className || '').includes('toolkit-launcher')), 'authenticated teacher sees the launcher');
+  await vm.runInContext("window.EssayToolkit.refresh()", h.context);
+
+  await T.open();
+  const classLine = all(h.body).find(n => (n.className || '').includes('toolkit-class-line'));
+  assert.ok(classLine, 'panel names the current class');
+  assert.equal(classLine.textContent, '현재 학급: 5학년 1반');
+
+  const timerDisplay = all(h.body).find(n => (n.className || '').includes('toolkit-timer-display'));
+  assert.equal(timerDisplay.textContent, '01:00');
+
+  // The not-yet-wired game scope option is present but disabled so it cannot be chosen.
+  const scopeSelect = all(h.body).find(n => n.tagName === 'SELECT');
+  const gameOption = all(scopeSelect).find(n => n.tagName === 'OPTION' && n.value === 'game');
+  assert.ok(gameOption, 'game scope option exists');
+  assert.equal(gameOption.disabled, true, 'unsupported game scope is disabled');
+  const allOption = all(scopeSelect).find(n => n.tagName === 'OPTION' && n.value === 'all');
+  assert.equal(allOption.disabled, false, 'supported scopes stay selectable');
+
+  // The 1-second display interval is DOM-only: it must never issue a request/write.
+  const tickIndex = h.durations.indexOf(1000);
+  assert.ok(tickIndex >= 0, 'a 1-second display interval is registered');
+  const fetchesBeforeTick = h.requests.length;
+  h.intervals[tickIndex]();
+  h.intervals[tickIndex]();
+  assert.equal(h.requests.length, fetchesBeforeTick, 'display tick performs no fetch or write');
+
+  // Remaining time is derived on the client from server-provided seconds_left.
+  T.state.fetchedAt = Date.now() - 30000;
+  h.intervals[tickIndex]();
+  assert.equal(timerDisplay.textContent, '00:30');
+
+  // Focus guide publish carries the class, message and scope.
+  const messageInput = all(h.body).find(n => n.tagName === 'INPUT' && n.type === 'text');
+  messageInput.value = '지금부터 설명을 듣습니다.';
+  const publishBtn = all(h.body).find(n => n.tagName === 'BUTTON' && n.textContent === '안내 시작');
+  await publishBtn.onclick();
+  const focusReq = h.requests.filter(r => r.url.includes('toolkit-focus')).at(-1);
+  assert.equal(focusReq.body.action, 'publish');
+  assert.equal(focusReq.body.message, '지금부터 설명을 듣습니다.');
+  assert.equal(focusReq.body.class_id, 'c1');
+
+  // Student picker: redraw records the pick and excludes that student from the active roster.
+  const redrawBtn = all(h.body).find(n => n.tagName === 'BUTTON' && n.textContent === '다시 뽑기');
+  await redrawBtn.onclick();
+  const pickerActions = h.requests.filter(r => r.url.includes('toolkit-picker')).map(r => r.body.action);
+  assert.ok(pickerActions.includes('record'));
+  assert.ok(pickerActions.includes('exclude'));
+  assert.equal(state.picker.excluded_ids.length, 1);
+  const pickResult = all(h.body).find(n => (n.className || '').includes('toolkit-pick-result'));
+  assert.ok(pickResult.textContent.startsWith('뽑힌 학생: '));
+
+  // Board: persisted strokes load on open, undo saves, and the explicit clear empties them.
+  const boardReqs = () => h.requests.filter(r => r.url.includes('toolkit-board'));
+  const undoBtn = all(h.body).find(n => n.tagName === 'BUTTON' && n.textContent === '되돌리기');
+  await undoBtn.onclick();
+  assert.equal(boardReqs().at(-1).body.action, 'save');
+  assert.equal(boardReqs().at(-1).body.strokes.length, 1);
+
+  const clearBtn = all(h.body).find(n => n.tagName === 'BUTTON' && n.textContent === '비우기');
+  await clearBtn.onclick();
+  assert.equal(boardReqs().at(-1).body.action, 'clear');
+  assert.deepEqual(state.board.strokes, []);
+});
+
+test('Classroom Toolkit UI: student receiver shows focus guide, auto-clears on expiry, and badges the timer', async () => {
+  const views = [{
+    class_id: 'c1',
+    class_name: '5학년 1반',
+    server_now: '2026-10-19T00:00:00+00:00',
+    timer: { state: 'idle', active: false, seconds_left: 0, remaining_seconds: 0, revision: 1 },
+    focus: { active: true, message: '조용히 읽어 봅시다.', page_scope: 'inquiry', seconds_left: 30, ends_at: '2026-10-19T00:00:30+00:00', revision: 4 },
+  }];
+  const h = toolkitHarness('student', async () => ({ ok: true, json: async () => JSON.parse(JSON.stringify(views)) }), 'inquiry');
+  const T = h.context.window.EssayToolkit;
+  assert.equal(T.isStudent, true);
+
+  await T.refreshReceiver();
+  const guide = all(h.body).find(n => n.id === 'toolkit-guide');
+  assert.ok(guide, 'student guide overlay is mounted');
+  assert.equal(guide.hidden, false);
+  const message = all(guide).find(n => (n.className || '').includes('toolkit-guide-message'));
+  assert.equal(message.textContent, '조용히 읽어 봅시다.');
+
+  // Page scope: a guide scoped to another page is not shown in the inquiry room.
+  views[0].focus = { active: true, message: '평가실 전용 안내', page_scope: 'assessment', seconds_left: 30, ends_at: '2026-10-19T00:00:30+00:00', revision: 5 };
+  await T.refreshReceiver();
+  assert.equal(guide.hidden, true, 'assessment-scoped guide does not appear in the inquiry room');
+
+  // 'all' reaches every supported page.
+  views[0].focus = { active: true, message: '모두에게 안내', page_scope: 'all', seconds_left: 30, ends_at: '2026-10-19T00:00:30+00:00', revision: 6 };
+  await T.refreshReceiver();
+  assert.equal(guide.hidden, false);
+  assert.equal(message.textContent, '모두에게 안내');
+
+  // Pure scope helpers.
+  assert.equal(T.scopeMatches('all', 'assessment'), true);
+  assert.equal(T.scopeMatches('inquiry', 'inquiry'), true);
+  assert.equal(T.scopeMatches('assessment', 'inquiry'), false);
+  assert.equal(T.scopeMatches('inquiry', ''), false);
+  assert.equal(T.scopeMatches('', 'inquiry'), true);
+
+  // Server reports expired focus as inactive -> overlay auto-clears with no student action.
+  views[0].focus = { active: false, message: '조용히 읽어 봅시다.', page_scope: 'inquiry', seconds_left: 0, ends_at: '2000-01-01T00:00:00+00:00', revision: 4 };
+  await T.refreshReceiver();
+  assert.equal(guide.hidden, true);
+
+  // A running timer shows a badge even without a focus guide.
+  views[0].timer = { state: 'running', active: true, seconds_left: 90, remaining_seconds: 90, revision: 2 };
+  await T.refreshReceiver();
+  const badge = all(h.body).find(n => n.id === 'toolkit-student-badge');
+  assert.equal(badge.hidden, false);
+  const badgeTimer = all(badge).find(n => (n.className || '').includes('toolkit-badge-timer'));
+  assert.equal(badgeTimer.textContent, '⏱️ 01:30');
+
+  // Pure display helpers.
+  assert.equal(T.formatClock(90), '01:30');
+  assert.equal(T.formatClock(5), '00:05');
+  assert.equal(T.liveSecondsLeft({ state: 'running', seconds_left: 60 }, 30000), 30);
+  assert.equal(T.liveSecondsLeft({ state: 'paused', seconds_left: 60 }, 30000), 0);
+  assert.equal(T.focusVisible({ active: true, seconds_left: 10 }, 0), true);
+  assert.equal(T.focusVisible({ active: true, seconds_left: 5 }, 6000), false);
+
+  // A student never receives teacher controls.
+  assert.equal(all(h.body).filter(n => (n.className || '').includes('toolkit-launcher')).length, 0);
+  assert.equal(all(h.body).filter(n => (n.className || '').includes('toolkit-panel')).length, 0);
+});
+
+test('Classroom Toolkit UI: teacher controls stay hidden without an authenticated teacher session', async () => {
+  // A page marked as a teacher page, but the session is not an authenticated teacher.
+  const h = toolkitHarness('teacher', async (url) => {
+    if (url.includes('session')) return { ok: false, status: 401, json: async () => ({ error: '로그인이 필요합니다.' }) };
+    return { ok: true, json: async () => ({}) };
+  });
+  const T = h.context.window.EssayToolkit;
+  await T.ready;
+  assert.equal(T.state.role, 'unknown', 'unverified page is not treated as teacher');
+  assert.equal(all(h.body).filter(n => (n.className || '').includes('toolkit-launcher')).length, 0);
+  assert.equal(all(h.body).filter(n => (n.className || '').includes('toolkit-panel')).length, 0);
+});
+
+test('Classroom Toolkit UI: an unmarked page does not assume the teacher role', async () => {
+  const h = toolkitHarness('', async (url) => {
+    if (url.includes('session')) return { ok: false, status: 401, json: async () => ({}) };
+    return { ok: true, json: async () => ({}) };
+  });
+  const T = h.context.window.EssayToolkit;
+  await T.ready;
+  assert.equal(T.isStudent, false);
+  assert.equal(T.state.role, 'unknown');
+  assert.equal(all(h.body).filter(n => (n.className || '').includes('toolkit-launcher')).length, 0);
+});
+
+test('AI Authoring UI: open modal -> search standards -> inspect masked PII preview -> agree -> generate -> load draft into editor', async () => {
+  const requests = [];
+  const h = harness(async () => ({ ok: true, json: async () => ({ id: 'new-problem' }) }), null, 'teacher');
+  vm.runInContext("classId='c1'", h.context);
+  h.context.fetch = async (url, options) => {
+    const body = options && options.body ? JSON.parse(options.body) : null;
+    requests.push({ url, body });
+
+    if (url.includes('curriculum')) {
+      return {
+        ok: true,
+        json: async () => ({
+          standards: [
+            { id: 'std_mock_1', code: '4과05-01', body: '증발 현상을 설명할 수 있다.', subject: '과학', grade_band: '초등 3~4학년' }
+          ]
+        })
+      };
+    }
+    if (url.includes('ai-authoring-preview')) {
+      return {
+        ok: true,
+        json: async () => ({
+          preview_hash: 'hash_test_authoring_123',
+          data: {
+            class_id: 'c1',
+            subject: '과학',
+            grade_band: '초등 3~4학년',
+            question_type: 'short_answer',
+            difficulty: '중',
+            count: 1,
+            standards: [{ id: 'std_mock_1', code: '4과05-01', body: '증발 현상을 설명할 수 있다.' }],
+            source_text: '물이 증발하는 실험입니다. 문의: test@school.kr',
+            requirements: '3학년 눈높이로 출제'
+          },
+          standards: [{ id: 'std_mock_1', code: '4과05-01', body: '증발 현상을 설명할 수 있다.' }],
+          standards_count: 1,
+          source_char_count: 35,
+          redacted_source: '물이 증발하는 실험입니다. 문의: [이메일]',
+          redacted_requirements: '3학년 눈높이로 출제',
+          redaction_notice: '이메일·전화번호·식별번호 패턴이 마스킹되었습니다.',
+          warning: '교재 및 지문 원문은 AI 서비스로 전송됩니다.',
+          estimate: { prompt_tokens: 120, completion_tokens: 280, total_tokens: 400, is_estimate: true }
+        })
+      };
+    }
+    if (url.includes('ai-authoring-generate')) {
+      return {
+        ok: true,
+        json: async () => ({
+          job_id: 'job_test_123',
+          status: 'ready',
+          question_type: 'short_answer',
+          count: 1,
+          items: [
+            {
+              title: '생각쑥쑥 AI 초안: 물의 상태 변화',
+              body: '물이 표면에서 수증기로 변하는 현상을 무엇이라고 합니까?',
+              question_type: 'short_answer',
+              model_answer: '증발',
+              question_config: {
+                canonical_answer: '증발',
+                acceptable_answers: ['증발 현상'],
+                case_sensitive: false,
+                max_score: 5
+              },
+              rubrics: [
+                { label: '정답 배점', max_score: 5, student_description: '증발 용어를 올바르게 씀', level_guide: {} }
+              ],
+              learning: {
+                standards: [{ id: 'std_mock_1', code: '4과05-01' }],
+                review: { alignment: false, language: false, evidence: false, fairness: false }
+              }
+            }
+          ],
+          usage: { prompt_tokens: 120, completion_tokens: 280, total_tokens: 400, is_estimate: false }
+        })
+      };
+    }
+    return { ok: true, json: async () => [] };
+  };
+
+  // 1. Render problemView in workspace
+  await vm.runInContext("problemView($('workspace'))", h.context);
+
+  // 2. Click the AI Authoring button
+  const authoringBtn = all(h.elements.workspace).find(n => n.tagName === 'BUTTON' && n.textContent.includes('AI 문항 저작'));
+  assert.ok(authoringBtn, 'AI authoring modal open button should be present in problemView');
+  await authoringBtn.onclick();
+
+  // 3. Modal opens
+  const modal = all(h.elements.workspace).find(n => (n.className || '').includes('ai-authoring-modal'));
+  assert.ok(modal, 'ai-authoring-modal dialog should be appended to DOM');
+
+  // Verify standards search
+  const stdSearchBtn = all(modal).find(n => n.tagName === 'BUTTON' && n.textContent.includes('성취기준 조회'));
+  assert.ok(stdSearchBtn);
+  await stdSearchBtn.onclick();
+
+  const stdSelectBtn = all(modal).find(n => n.tagName === 'BUTTON' && n.textContent === '선택');
+  assert.ok(stdSelectBtn, 'Standard select button should appear after search');
+  await stdSelectBtn.onclick();
+
+  // Input source text containing PII
+  const sourceInput = all(modal).find(n => n.name === 'authoringSource');
+  assert.ok(sourceInput);
+  sourceInput.value = '물이 증발하는 실험입니다. 문의: test@school.kr';
+
+  const reqsInput = all(modal).find(n => n.name === 'authoringRequirements');
+  assert.ok(reqsInput);
+  reqsInput.value = '3학년 눈높이로 출제';
+
+  // 4. Click 1단계 Preview button
+  const previewBtn = all(modal).find(n => n.tagName === 'BUTTON' && n.textContent.includes('1단계: 전송 데이터 및 개인정보 검토하기'));
+  assert.ok(previewBtn);
+  await previewBtn.onclick();
+
+  // Check preview rendered masked PII and standard details
+  const maskedSourceEl = all(modal).find(n => (n.className || '').includes('ai-authoring-masked-source'));
+  assert.ok(maskedSourceEl, 'Masked source text inspection box should be rendered');
+  assert.equal(maskedSourceEl.textContent, '물이 증발하는 실험입니다. 문의: [이메일]');
+
+  const maskedReqsEl = all(modal).find(n => (n.className || '').includes('ai-authoring-masked-reqs'));
+  assert.ok(maskedReqsEl, 'Masked requirements inspection box should be rendered');
+  assert.equal(maskedReqsEl.textContent, '3학년 눈높이로 출제');
+
+  // Verify consent checkbox is present
+  const agreeCheckbox = all(modal).find(n => n.name === 'aiAuthoringAgree');
+  assert.ok(agreeCheckbox, 'Consent checkbox must be present in preview');
+
+  // 5. Try generating without consent -> should reject
+  const generateBtn = all(modal).find(n => n.tagName === 'BUTTON' && n.textContent.includes('2단계: AI 문항 초안 생성 요청하기'));
+  assert.ok(generateBtn);
+
+  agreeCheckbox.checked = false;
+  await generateBtn.onclick();
+  assert.equal(h.elements.notice.textContent, '전송 데이터 및 개인정보 검토 확인 체크박스에 동의해 주세요.');
+
+  // Check consent and generate
+  agreeCheckbox.checked = true;
+  await generateBtn.onclick();
+
+  // Verify API was called with standard_ids and reviewed=true
+  const genReq = requests.find(r => r.url.includes('ai-authoring-generate'));
+  const previewReq = requests.find(r => r.url.includes('ai-authoring-preview'));
+  assert.ok(genReq, 'Generate API must have been called');
+  assert.equal(previewReq.body.class_id, 'c1', 'AI draft history is scoped to the selected class retention policy');
+  assert.equal(genReq.body.class_id, 'c1');
+  assert.equal(genReq.body.reviewed, true);
+  assert.deepEqual(genReq.body.standard_ids, ['std_mock_1']);
+  assert.equal(genReq.body.preview_hash, 'hash_test_authoring_123');
+
+  // 6. Generated draft item card rendered with button to import to editor
+  const loadBtn = all(modal).find(n => n.tagName === 'BUTTON' && n.textContent.includes('이 초안을 문제 편집기에 불러와'));
+  assert.ok(loadBtn, 'Draft card import to editor button must be rendered');
+  await loadBtn.onclick();
+
+  // Verify modal is closed
+  assert.equal(all(h.elements.workspace).filter(n => (n.className || '').includes('ai-authoring-modal')).length, 0);
+
+  // Verify editor fields are loaded with the draft question
+  const titleField = all(h.elements.workspace).find(n => n.name === 'title');
+  assert.ok(titleField);
+  assert.equal(titleField.value, '생각쑥쑥 AI 초안: 물의 상태 변화');
+
+  const bodyField = all(h.elements.workspace).find(n => n.name === 'body');
+  assert.ok(bodyField);
+  assert.equal(bodyField.value, '물이 표면에서 수증기로 변하는 현상을 무엇이라고 합니까?');
+
+  const qTypeField = all(h.elements.workspace).find(n => n.name === 'question_type');
+  assert.ok(qTypeField);
+  assert.equal(qTypeField.value, 'short_answer');
+});
+
+test('AI Authoring UI: teacher unlinked draft history listing, load, and deletion', async () => {
+  const requests = [];
+  let deletedJobId = null;
+  const h = harness(async () => ({ ok: true, json: async () => [] }), null, 'teacher');
+
+  h.context.fetch = async (url, options) => {
+    requests.push({ url, method: options?.method || 'GET', body: options?.body ? JSON.parse(options.body) : null });
+
+    if (url.includes('ai-authoring-jobs')) {
+      if (deletedJobId === 'job_hist_1') {
+        return { ok: true, json: async () => [] };
+      }
+      return {
+        ok: true,
+        json: async () => [
+          {
+            job_id: 'job_hist_1',
+            question_type: 'short_answer',
+            count: 1,
+            status: 'ready',
+            class_linked: false,
+            created_at: '2026-10-19T00:00:00Z',
+          },
+          {
+            job_id: 'job_hist_linked',
+            question_type: 'essay',
+            count: 1,
+            status: 'ready',
+            class_linked: true,
+            created_at: '2026-10-18T00:00:00Z',
+          }
+        ]
+      };
+    }
+    if (url.includes('ai-authoring-job?')) {
+      return {
+        ok: true,
+        json: async () => ({
+          job_id: 'job_hist_1',
+          question_type: 'short_answer',
+          status: 'ready',
+          created_at: '2026-10-19T00:00:00Z',
+          items: [
+            {
+              title: '이전 저장 초안: 수증기 증발',
+              body: '물이 증발하는 조건을 쓰시오.',
+              question_type: 'short_answer',
+              model_answer: '온도가 높을 때',
+              question_config: { canonical_answer: '온도', max_score: 5 },
+              rubrics: [],
+              learning: { standards: [{ code: '4과05-01' }] }
+            }
+          ]
+        })
+      };
+    }
+    if (url.includes('ai-authoring-job-delete')) {
+      deletedJobId = JSON.parse(options.body).job_id;
+      return { ok: true, json: async () => ({ deleted: true, job_id: deletedJobId }) };
+    }
+    if (url.includes('curriculum')) {
+      return { ok: true, json: async () => ({ standards: [] }) };
+    }
+    return { ok: true, json: async () => [] };
+  };
+
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  const openModalBtn = all(h.elements.workspace).find(n => n.tagName === 'BUTTON' && n.textContent.includes('성취기준 AI 문항 저작'));
+  assert.ok(openModalBtn);
+  await openModalBtn.onclick();
+
+  const modal = all(h.elements.workspace).find(n => (n.className || '').includes('ai-authoring-modal'));
+  assert.ok(modal);
+
+  // 1. Refresh history to wait for fetch
+  const refreshBtn = all(modal).find(n => n.tagName === 'BUTTON' && n.textContent.includes('저작 이력 새로고침'));
+  assert.ok(refreshBtn, 'Refresh button should be present in history card');
+  await refreshBtn.onclick();
+
+  const historyList = all(modal).find(n => (n.className || '').includes('ai-authoring-history-list'));
+  assert.ok(historyList, 'History list container must be rendered');
+  const historyRow = all(historyList).find(n => (n.className || '').includes('ai-authoring-history-row'));
+  assert.ok(historyRow, 'History row for job_hist_1 must be rendered');
+  assert.ok(all(historyRow).some(n => (n.textContent || '').includes('short_answer')));
+  const historyRows = all(historyList).filter(n => (n.className || '').includes('ai-authoring-history-row'));
+  const linkedRow = historyRows.find(row => all(row).some(n => (n.textContent || '').includes('보존 정책 승인 절차로만 삭제')));
+  assert.ok(linkedRow, 'Class-linked history row must be rendered');
+  assert.ok(all(linkedRow).some(n => (n.textContent || '').includes('보존 정책 승인 절차로만 삭제')));
+  assert.equal(all(linkedRow).some(n => (n.className || '').includes('ai-authoring-delete-btn')), false,
+    'Class-linked jobs must not expose a direct-delete button');
+
+  // 2. Click "불러오기" button to load draft items into resultBox
+  const loadBtn = all(historyRow).find(n => n.tagName === 'BUTTON' && n.textContent === '불러오기');
+  assert.ok(loadBtn, 'Load button must be present in history row');
+  await loadBtn.onclick();
+
+  const itemCard = all(modal).find(n => n.textContent.includes('이전 저장 초안: 수증기 증발'));
+  assert.ok(itemCard, 'Draft item card should be rendered after loading from history');
+
+  // 3. Click "삭제" button to delete job
+  const delBtn = all(historyRow).find(n => n.tagName === 'BUTTON' && (n.className || '').includes('ai-authoring-delete-btn'));
+  assert.ok(delBtn, 'Delete button must be present in history row');
+  await delBtn.onclick();
+
+  assert.equal(deletedJobId, 'job_hist_1', 'Delete API should be called with job_hist_1');
+  const deleteReq = requests.find(r => r.url.includes('ai-authoring-job-delete'));
+  assert.ok(deleteReq);
+  assert.equal(deleteReq.body.job_id, 'job_hist_1');
+  assert.ok(h.elements.notice.textContent.includes('AI 저작 이력을 삭제했습니다.'));
 });

@@ -12,6 +12,8 @@ def retention_deletion_preview_hash(
     grading_ids: Iterable[str],
     deliberation_ids: Iterable[str],
     version_media_ids: Iterable[str],
+    ai_authoring_job_ids: Iterable[str] = (),
+    game_content_ids: Iterable[str] = (),
 ) -> str:
     """Return the stable preview fingerprint used to fence deletion execution.
 
@@ -28,4 +30,11 @@ def retention_deletion_preview_hash(
         ",".join(sorted(deliberation_ids)),
         ",".join(sorted(version_media_ids)),
     ]
+    ai_job_ids = tuple(ai_authoring_job_ids)
+    # Preserve the original fingerprint for existing previews with no AI jobs.
+    if ai_job_ids:
+        hash_elements.append(",".join(sorted(ai_job_ids)))
+    game_ids = tuple(game_content_ids)
+    if game_ids:
+        hash_elements.append(",".join(sorted(game_ids)))
     return hashlib.sha256(":".join(hash_elements).encode("utf-8")).hexdigest()

@@ -69,6 +69,16 @@ def _module_storage_prefix(module_id, module_doc):
 
 
 BUILTIN_GAMES = {
+    "question-quiz": {
+        "id": "question-quiz", "title": "공통 문항 퀴즈", "runtime_type": "content-game",
+        "student_path": "/game-content-student.html", "teacher_path": "/game-content-teacher.html",
+        "is_builtin": True, "content_mode": True,
+    },
+    "class-goal": {
+        "id": "class-goal", "title": "학급 공동 목표", "runtime_type": "content-game",
+        "student_path": "/game-content-student.html", "teacher_path": "/game-content-teacher.html",
+        "is_builtin": True, "content_mode": True,
+    },
     **{key: {"id": key, "title": title, "runtime_type": "static",
              "student_path": f"/play/{key}/index.html", "teacher_path": None, "is_builtin": True}
        for key, title in (("drawer-sort", "서랍 정리"), ("shape-clippers", "도형 자르기"),
@@ -373,6 +383,7 @@ class GameService:
                 "studentPath": student_path,
                 "teacherPath": teacher_path,
                 "runtime_type": spec.get("runtime_type", "static") if spec else installed.get("runtime_type", "static"),
+                "content_mode": bool(spec and spec.get("content_mode")),
                 "engine_configured": bool(os.environ.get("THINKGROW_ENGINE_ORIGIN") and os.environ.get("THINKGROW_ENGINE_BRIDGE_SECRET")),
             })
 
@@ -431,6 +442,8 @@ class GameService:
                 "path": path,
                 "class_id": class_id,
                 "runtime_type": runtime_type,
+                "content_mode": bool(spec and spec.get("content_mode")),
+                "content_session_id": data.get("content_session_id") if spec and spec.get("content_mode") else None,
                 "mode": "학급 제한",
             })
 
@@ -443,6 +456,9 @@ class GameService:
         class_id = _safe_id(payload.get("class_id"), "학급 ID")
         self._verify_class_access(actor, class_id, required_role="teacher", action="game")
         game_id = _safe_id(game_id, "게임 ID")
+
+        if BUILTIN_GAMES.get(game_id, {}).get("content_mode"):
+            raise IdentityError("문항 게임은 교사 문항 세트와 모드를 선택해 시작해 주세요.", 409, "CONTENT_SESSION_REQUIRED")
 
         if game_id not in BUILTIN_GAMES:
             module = self._owned_module(actor, game_id)
@@ -518,6 +534,10 @@ class GameService:
 
         now_iso = datetime.now(timezone.utc).isoformat()
         room_ref.update({"status": "stopped", "updated_at": now_iso})
+        content_session_id = (snap.to_dict() or {}).get("content_session_id")
+        if content_session_id:
+            self.db.collection("gameContentSessions").document(content_session_id).update(
+                {"status": "stopped", "ended_at": now_iso, "updated_at": now_iso})
         return {"success": True, "status": "stopped"}
 
     def release_game(self, actor, game_id, payload):
@@ -534,9 +554,14 @@ class GameService:
             scope_ref.delete()
 
         room_ref = self.db.collection("gameRooms").document(f"{game_id}__{class_id}")
-        if room_ref.get().exists:
+        room_snap = room_ref.get()
+        if room_snap.exists:
             now_iso = datetime.now(timezone.utc).isoformat()
             room_ref.update({"status": "stopped", "updated_at": now_iso})
+            content_session_id = (room_snap.to_dict() or {}).get("content_session_id")
+            if content_session_id:
+                self.db.collection("gameContentSessions").document(content_session_id).update(
+                    {"status": "stopped", "ended_at": now_iso, "updated_at": now_iso})
 
         return {"success": True, "released": True}
 

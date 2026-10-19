@@ -144,6 +144,31 @@ def dispatch_inquiry_route(self, path, *, settings, identity_provider, inquiry_s
                 )
                 self.reply(200, file_bytes, mime, headers=headers)
                 return True
+            elif action == "jigsaw-personal-summary":
+                activity_id = q("activity_id")
+                student_id = q("student_id") or None
+                if not activity_id:
+                    raise IdentityError("activity_id가 필요합니다.", 400, "INVALID_REQUEST")
+                result = svc.get_personal_summary(actor, activity_id, student_id)
+                self.send_json(200, result)
+                return True
+            elif action == "jigsaw-gate":
+                activity_id = q("activity_id")
+                group_id = q("group_id")
+                if not activity_id or not group_id:
+                    raise IdentityError("activity_id와 group_id가 필요합니다.", 400, "INVALID_REQUEST")
+                result = svc.check_final_submission_gate(actor, activity_id, group_id)
+                self.send_json(200, result)
+                return True
+            elif action == "jigsaw-events":
+                activity_id = q("activity_id")
+                group_id = q("group_id") or None
+                student_id = q("student_id") or None
+                if not activity_id:
+                    raise IdentityError("activity_id가 필요합니다.", 400, "INVALID_REQUEST")
+                result = svc.list_process_events(actor, activity_id, group_id, student_id)
+                self.send_json(200, {"events": result})
+                return True
             else:
                 return False
             self.send_json(200, result)
@@ -333,6 +358,63 @@ def dispatch_inquiry_route(self, path, *, settings, identity_provider, inquiry_s
                 if not file_id:
                     raise IdentityError("file_id가 필요합니다.", 400, "INVALID_REQUEST")
                 result = svc.delete_group_file(actor, file_id)
+                self.send_json(200, result)
+                return True
+            elif action == "jigsaw-topics":
+                activity_id = payload.get("activity_id")
+                if not activity_id:
+                    raise IdentityError("activity_id가 필요합니다.", 400, "INVALID_REQUEST")
+                result = svc.configure_jigsaw_topics(actor, activity_id, payload)
+                self.send_json(200, result)
+                return True
+            elif action == "jigsaw-assign":
+                activity_id = payload.get("activity_id")
+                if not activity_id:
+                    raise IdentityError("activity_id가 필요합니다.", 400, "INVALID_REQUEST")
+                result = svc.assign_jigsaw_groups(actor, activity_id, payload)
+                self.send_json(200, result)
+                return True
+            elif action == "jigsaw-stage":
+                activity_id = payload.get("activity_id")
+                if not activity_id:
+                    raise IdentityError("activity_id가 필요합니다.", 400, "INVALID_REQUEST")
+                result = svc.set_jigsaw_stage(actor, activity_id, payload)
+                self.send_json(200, result)
+                return True
+            elif action == "jigsaw-personal-summary":
+                activity_id = payload.get("activity_id")
+                if not activity_id:
+                    raise IdentityError("activity_id가 필요합니다.", 400, "INVALID_REQUEST")
+                result = svc.save_personal_summary(actor, activity_id, payload)
+                self.send_json(200, result)
+                return True
+            elif action == "jigsaw-explain-report":
+                activity_id = payload.get("activity_id")
+                if not activity_id:
+                    raise IdentityError("activity_id가 필요합니다.", 400, "INVALID_REQUEST")
+                result = svc.report_jigsaw_explanation(actor, activity_id, payload)
+                self.send_json(200, result)
+                return True
+            elif action == "jigsaw-explain-confirm":
+                activity_id = payload.get("activity_id")
+                if not activity_id:
+                    raise IdentityError("activity_id가 필요합니다.", 400, "INVALID_REQUEST")
+                result = svc.confirm_jigsaw_explanation(actor, activity_id, payload)
+                self.send_json(200, result)
+                return True
+            elif action == "jigsaw-exemption":
+                activity_id = payload.get("activity_id")
+                if not activity_id:
+                    raise IdentityError("activity_id가 필요합니다.", 400, "INVALID_REQUEST")
+                result = svc.set_student_jigsaw_exemption(actor, activity_id, payload)
+                self.send_json(200, result)
+                return True
+            elif action == "jigsaw-final-submit":
+                activity_id = payload.get("activity_id")
+                group_id = payload.get("group_id")
+                if not activity_id or not group_id:
+                    raise IdentityError("activity_id와 group_id가 필요합니다.", 400, "INVALID_REQUEST")
+                result = svc.submit_final_jigsaw(actor, activity_id, group_id, payload)
                 self.send_json(200, result)
                 return True
             else:

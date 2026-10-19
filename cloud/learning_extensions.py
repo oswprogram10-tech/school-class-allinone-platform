@@ -23,6 +23,11 @@ from .learning_common import iso as _iso, safe_id as _safe_id, text as _text
 from .learning_peer_review import DEFAULT_PEER_ALIASES, PeerReviewMixin
 
 try:
+    from .question_types import QUESTION_TYPES, validate_question_config, QuestionValidationError
+except ImportError:
+    from question_types import QUESTION_TYPES, validate_question_config, QuestionValidationError
+
+try:
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 except ImportError:
     AESGCM = None
@@ -1265,26 +1270,44 @@ class LearningExtensionsService(PeerReviewMixin):
         if p.get("author_id") != teacher_id:
             raise IdentityError("본인이 작성한 문제만 내보낼 수 있습니다.", 403, "PROBLEM_ACCESS_DENIED")
 
+        q_type = p.get("question_type", "essay") or "essay"
+        if q_type not in QUESTION_TYPES:
+            q_type = "essay"
+        raw_cfg = p.get("question_config") or {}
+        if isinstance(raw_cfg, str):
+            try:
+                raw_cfg = json.loads(raw_cfg)
+            except Exception:
+                raw_cfg = {}
+
         package_problem = {
             "title": p.get("title", ""),
             "subject": p.get("subject", ""),
             "unit": p.get("unit", ""),
-            "grade_band": p.get("grade_band", ""),
-            "grade": p.get("grade", ""),
+            "grade_band": p.get("grade_band", p.get("grade", "")),
+            "grade": p.get("grade", p.get("grade_band", "")),
             "char_limit": p.get("char_limit"),
             "model_answer": p.get("model_answer", ""),
             "body": p.get("body", ""),
             "hint": p.get("hint", ""),
             "show_hint": bool(p.get("show_hint")),
             "evaluation_mode": p.get("evaluation_mode", "score"),
+            "question_type": q_type,
+            "question_config": copy.deepcopy(raw_cfg) if q_type != "essay" else {},
         }
         package_rubrics = []
         for r in p.get("rubrics", []):
+            guide = r.get("level_guide", {})
+            if isinstance(guide, str):
+                try:
+                    guide = json.loads(guide)
+                except Exception:
+                    guide = {}
             package_rubrics.append({
                 "label": r.get("label", ""),
                 "max_score": r.get("max_score", 0),
                 "description": r.get("description", ""),
-                "level_guide": r.get("level_guide", {}),
+                "level_guide": guide if isinstance(guide, dict) else {},
                 "student_description": r.get("student_description", ""),
             })
 
@@ -1308,6 +1331,11 @@ class LearningExtensionsService(PeerReviewMixin):
         if not isinstance(manifest, dict) or not manifest.get("sha256"):
             raise IdentityError("패키지 무결성 검증 정보(manifest.sha256)가 누락되었습니다.", 400, "INVALID_REQUEST")
 
+        schema_ver = manifest.get("schema_version")
+        if schema_ver is not None:
+            if not isinstance(schema_ver, int) or schema_ver < 1 or schema_ver > 7:
+                raise IdentityError("지원하지 않는 패키지 버전입니다.", 400, "UNSUPPORTED_PACKAGE_VERSION")
+
         copy_pkg = copy.deepcopy(package)
         copy_pkg.pop("manifest", None)
         expected_digest = hashlib.sha256(_canonical_json(copy_pkg).encode("utf-8")).hexdigest()
@@ -1316,21 +1344,62 @@ class LearningExtensionsService(PeerReviewMixin):
 
         problem = package.get("problem")
         rubrics = package.get("rubrics")
-        if not isinstance(problem, dict) or not isinstance(rubrics, list) or not rubrics:
+        if not isinstance(problem, dict) or not isinstance(rubrics, list):
             raise IdentityError("패키지에 유효한 문제 내용과 루브릭이 포함되어야 합니다.", 400, "INVALID_REQUEST")
 
         title = _text(problem.get("title"), "문제 제목", 200)
         subject = _text(problem.get("subject"), "교과", 100)
-        body = _text(problem.get("body"), "문제 내용", 5000)
+        body = _text(problem.get("body"), "문제 내용", 20000)
 
         for t_val in (title, subject, body):
             if "<script" in t_val.lower() or "javascript:" in t_val.lower():
                 raise IdentityError("패키지에 허용되지 않는 스크립트 코드가 포함되어 있습니다.", 400, "INVALID_REQUEST")
 
+        # Validate question_type & question_config
+        q_type = problem.get("question_type")
+        if q_type is None or q_type == "":
+            q_type = "essay"
+            clean_q_config = {}
+        else:
+            if not isinstance(q_type, str) or q_type not in QUESTION_TYPES:
+                raise IdentityError(f"지원하지 않는 문항 유형입니다: {q_type}", 400, "UNSUPPORTED_QUESTION_TYPE")
+            if q_type == "essay":
+                clean_q_config = {}
+            else:
+                raw_cfg = copy.deepcopy(problem.get("question_config"))
+                if not isinstance(raw_cfg, dict):
+                    raise IdentityError("문항 세부 설정(question_config)이 올바르지 않습니다.", 400, "INVALID_QUESTION_CONFIG")
+                try:
+                    clean_q_config = validate_question_config(q_type, raw_cfg, body)
+                except QuestionValidationError as e:
+                    raise IdentityError(f"문항 설정 검증 실패: {e}", 400, "INVALID_QUESTION_CONFIG")
+
+        if q_type == "essay" and not rubrics:
+            raise IdentityError("패키지에 유효한 문제 내용과 루브릭이 포함되어야 합니다.", 400, "INVALID_REQUEST")
+
+        if clean_q_config:
+            q_cfg_str = _canonical_json(clean_q_config).lower()
+            if "<script" in q_cfg_str or "javascript:" in q_cfg_str:
+                raise IdentityError("패키지에 허용되지 않는 스크립트 코드가 포함되어 있습니다.", 400, "INVALID_REQUEST")
+
+        max_score = clean_q_config.get("max_score", sum(int(r.get("max_score", 0)) for r in rubrics)) if q_type != "essay" else sum(int(r.get("max_score", 0)) for r in rubrics)
+        q_type_labels = {
+            "essay": "서술형 (기본)",
+            "true_false": "진위형 (O/X)",
+            "multiple_choice": "선다형 (단일 선택)",
+            "matching": "연결형",
+            "ordering": "배열형",
+            "short_answer": "단답형",
+            "fill_in_blank": "괄호형 빈칸",
+        }
+
         preview_hash = hashlib.sha256((actor["id"] + _canonical_json(package)).encode("utf-8")).hexdigest()
         return {
             "title": title,
             "subject": subject,
+            "question_type": q_type,
+            "question_type_label": q_type_labels.get(q_type, q_type),
+            "max_score": max_score,
             "rubrics_count": len(rubrics),
             "has_learning_spec": bool(package.get("learning_spec")),
             "preview_hash": preview_hash,
@@ -1349,8 +1418,24 @@ class LearningExtensionsService(PeerReviewMixin):
         prob_data = pkg["problem"]
         rubrics_data = pkg["rubrics"]
 
+        q_type = preview.get("question_type", prob_data.get("question_type", "essay")) or "essay"
+        if q_type not in QUESTION_TYPES:
+            raise IdentityError(f"지원하지 않는 문항 유형입니다: {q_type}", 400, "UNSUPPORTED_QUESTION_TYPE")
+
+        if q_type != "essay":
+            raw_cfg = copy.deepcopy(prob_data.get("question_config") or {})
+            try:
+                q_config = validate_question_config(q_type, raw_cfg, prob_data.get("body", ""))
+            except QuestionValidationError as err:
+                raise IdentityError(str(err), 400, "INVALID_QUESTION_CONFIG")
+        else:
+            q_config = {}
+
         problem = {k: copy.deepcopy(v) for k, v in prob_data.items() if k not in {"id", "author_id"}}
         problem.setdefault("grade", prob_data.get("grade_band", ""))
+        problem["question_type"] = q_type
+        problem["question_config"] = q_config
+
         save_payload = {"problem": problem, "rubrics": copy.deepcopy(rubrics_data)}
         spec = pkg.get("learning_spec")
         if spec is not None and not isinstance(spec, dict):

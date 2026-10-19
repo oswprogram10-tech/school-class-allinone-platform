@@ -12,6 +12,7 @@ from urllib.parse import unquote, urlsplit
 from .config import Settings
 from .identity import IdentityError
 from .game_routes import dispatch_game_route
+from .game_content_routes import dispatch_game_content_route
 from .curriculum_routes import dispatch_curriculum_route
 from .teacher_tools_routes import dispatch_teacher_tools_route
 from .account_setup_routes import dispatch_account_setup_route
@@ -21,6 +22,10 @@ from .backup_routes import dispatch_backup_route
 from .learning_routes import dispatch_learning_route
 from .vote_routes import dispatch_vote_route
 from .inquiry_routes import dispatch_inquiry_route
+from .tasks_announcements_routes import dispatch_tasks_announcements_route
+from .classroom_toolkit_routes import dispatch_classroom_toolkit_route
+from .growth_timeline_routes import dispatch_growth_timeline_route
+from .ai_authoring_routes import dispatch_ai_authoring_route
 from .identity_routes import dispatch_identity_route
 from .evaluation_materials_routes import dispatch_evaluation_materials_route
 from .service_container import CloudServices
@@ -51,7 +56,12 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
     evaluation_materials = services.evaluation_materials
     vote_service = services.vote
     game_service = services.game
+    game_content_service = services.game_content
     inquiry_service = services.inquiry
+    tasks_announcements_service = services.tasks_announcements
+    classroom_toolkit_service = services.classroom_toolkit
+    growth_timeline_service = services.growth_timeline
+    ai_authoring_service = services.ai_authoring
 
     class Handler(BaseHTTPRequestHandler):
         server_version = "ThinkGrow"
@@ -180,10 +190,39 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                 game_service_provider=game_service, engine_provider=engines,
             )
 
+        def game_content_route(self, path):
+            return dispatch_game_content_route(
+                self, path, settings=settings, identity_provider=identity,
+                service_provider=game_content_service,
+            )
+
         def inquiry_route(self, path):
             return dispatch_inquiry_route(
                 self, path, settings=settings, identity_provider=identity,
                 inquiry_service_provider=inquiry_service, account_setup_provider=account_setup)
+        def tasks_announcements_route(self, path):
+            return dispatch_tasks_announcements_route(
+                self, path, settings=settings, identity_provider=identity,
+                tasks_announcements_provider=tasks_announcements_service)
+
+        def classroom_toolkit_route(self, path):
+            return dispatch_classroom_toolkit_route(
+                self, path, settings=settings, identity_provider=identity,
+                classroom_toolkit_provider=classroom_toolkit_service)
+
+        def growth_timeline_route(self, path):
+            return dispatch_growth_timeline_route(
+                self, path, settings=settings, identity_provider=identity,
+                growth_timeline_provider=growth_timeline_service)
+
+        def ai_authoring_route(self, path):
+            # Keep unrelated requests lazy: creating this service also initializes
+            # Firestore/Storage-backed dependencies and recovery checks.
+            if not (path.startswith("/api/essay/ai-authoring-") or path.startswith("/api/essay/ai-authoring/")):
+                return False
+            return dispatch_ai_authoring_route(
+                self, path, svc=ai_authoring_service(), identity_svc=identity())
+
         def dispatch(self):
             path = unquote(urlsplit(self.path).path)
             if any(part in {".", ".."} or "\\" in part for part in path.split("/")):
@@ -260,9 +299,17 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                         return
                     if self.vote_route(path):
                         return
+                    if self.game_content_route(path):
+                        return
                     if self.game_route(path):
                         return
                     if self.inquiry_route(path):
+                        return
+                    if self.tasks_announcements_route(path):
+                        return
+                    if self.classroom_toolkit_route(path):
+                        return
+                    if self.ai_authoring_route(path):
                         return
                     code = "CLOUD_DATA_MIGRATION_PENDING" if path.startswith("/api/essay/") else "CLOUD_MIGRATION_PENDING"
                     self.send_json(503, {"error": "온라인 기능을 준비하고 있습니다. 이 API는 아직 사용할 수 없습니다.", "code": code})
@@ -300,7 +347,17 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                 return
             elif path.startswith("/api/essay/") and self.extension_route(path):
                 return
+            elif path.startswith("/api/essay/") and self.tasks_announcements_route(path):
+                return
+            elif path.startswith("/api/essay/") and self.classroom_toolkit_route(path):
+                return
+            elif path.startswith("/api/essay/") and self.growth_timeline_route(path):
+                return
+            elif path.startswith("/api/essay/") and self.ai_authoring_route(path):
+                return
             elif (path.startswith("/api/vote/") or path.startswith("/vote/api/")) and self.vote_route(path):
+                return
+            elif path.startswith("/api/games/content-") and self.game_content_route(path):
                 return
             elif path.startswith("/api/games") and self.game_route(path):
                 return

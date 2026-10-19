@@ -46,6 +46,15 @@ class RetentionPreviewHashTests(unittest.TestCase):
 
         self.assertNotEqual(before, moved)
 
+    def test_hash_covers_expired_ai_authoring_jobs(self):
+        before = retention_deletion_preview_hash(
+            "class-1", [], [], [], [], [], [], [], [],
+        )
+        after = retention_deletion_preview_hash(
+            "class-1", [], [], [], [], [], [], [], ["ai-job-1"],
+        )
+        self.assertNotEqual(before, after)
+
 
 if __name__ == "__main__":
     unittest.main()

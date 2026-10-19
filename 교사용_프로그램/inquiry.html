@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="/학생용_프로그램/essay.css">
   <link rel="stylesheet" href="inquiry.css">
   <script src="/교사용_프로그램/qrcode.min.js"></script>
+  <script defer src="/학생용_프로그램/essay-toolkit.js"></script>
   <script defer src="inquiry.js"></script>
 </head>
 <body data-role="teacher">
@@ -156,6 +157,67 @@
         </div>
       </div>
 
+      <!-- Jigsaw Cooperative Learning Control Card -->
+      <div id="jigsawControlCard" class="card" style="border-left:4px solid #10b981;" hidden>
+        <div class="inquiry-header-bar">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="chip" style="background:#ecfdf5;color:#065f46;border-color:#a7f3d0;font-weight:700;">🧩 직소 협동학습</span>
+              <h3 style="margin:0;">직소 단계 전환 및 참여·게이트 관리</h3>
+            </div>
+            <p class="muted" style="margin:4px 0 0;font-size:14px;">
+              모집단(홈 모둠)과 전문가 집단 간의 단계 이동을 제어하고, 각 소주제별 설명 완료 및 게이트 통과 현황을 점검합니다.
+            </p>
+          </div>
+          <div style="text-align:right;">
+            <span style="font-size:13px;color:var(--muted);font-weight:600;">현재 직소 단계:</span>
+            <span id="currentJigsawStageBadge" class="chip" style="font-weight:700;font-size:14px;background:#e0f2fe;color:#0369a1;border-color:#bae6fd;">모집단 준비</span>
+          </div>
+        </div>
+
+        <!-- Jigsaw Stage Transition Buttons -->
+        <div style="display:flex;align-items:center;gap:8px;margin:14px 0;flex-wrap:wrap;background:#f8fafc;padding:10px 14px;border-radius:8px;">
+          <strong style="font-size:14px;">단계 전환:</strong>
+          <button id="btnStageHomePrep" type="button" class="secondary" style="min-height:36px;font-size:13px;">1. 모집단 준비 (home_prep)</button>
+          <button id="btnStageExpertInquiry" type="button" class="secondary" style="min-height:36px;font-size:13px;">2. 전문가 탐구 (expert_inquiry)</button>
+          <button id="btnStageHomeSharing" type="button" class="secondary" style="min-height:36px;font-size:13px;">3. 모집단 복귀·설명 (home_sharing)</button>
+          <button id="btnStageFinalSubmission" type="button" class="secondary" style="min-height:36px;font-size:13px;">4. 최종 종합 제출 (final_submission)</button>
+        </div>
+
+        <!-- Jigsaw Student Matrix / Explanation Confirmation -->
+        <h4 style="margin:16px 0 8px;">📋 학생별 소주제 배정 및 설명 완료 확인</h4>
+        <div class="table-wrap" style="max-height:320px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;">
+          <table style="width:100%;border-collapse:collapse;font-size:14px;">
+            <thead>
+              <tr style="position:sticky;top:0;background:#f1f5f9;z-index:1;">
+                <th style="width:50px;">번호</th>
+                <th style="width:100px;">이름</th>
+                <th style="width:120px;">모집단 (홈)</th>
+                <th>담당 소주제</th>
+                <th style="width:130px;">전문가 모둠</th>
+                <th style="width:100px;">설명 보고</th>
+                <th style="width:120px;">교사 승인</th>
+                <th style="width:100px;">결석/면제</th>
+              </tr>
+            </thead>
+            <tbody id="jigsawStudentMatrixTbody">
+              <!-- Rendered by inquiry.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Final Submission Gate Inspector -->
+        <div id="jigsawGateInspectSection" style="margin-top:20px;padding:14px;background:#fefce8;border:1px solid #fef08a;border-radius:8px;">
+          <h4 style="margin:0 0 6px;color:#854d0e;">🚪 최종 제출 게이트 점검 (모집단별)</h4>
+          <p class="muted" style="margin:0 0 10px;font-size:13px;">
+            모든 소주제의 개인 정리나 설명이 완료되었거나 교사 승인 면제된 모집단만 최종 결론을 제출할 수 있습니다.
+          </p>
+          <div id="jigsawGateStatusCards" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));gap:10px;">
+            <!-- Rendered by inquiry.js -->
+          </div>
+        </div>
+      </div>
+
       <!-- Live Group Monitoring Cards Grid -->
       <div class="card">
         <div class="inquiry-header-bar">
@@ -218,6 +280,17 @@
           <label>활동 제목
             <input id="formTitle" required maxlength="100" placeholder="예: [과학] 물의 증발과 우리 생활 속 활용">
           </label>
+          <label>협력 탐구 모드
+            <select id="formMode">
+              <option value="standard">기본 협력 모드 (단일 모둠 탐구)</option>
+              <option value="jigsaw">직소 협동학습 모드 (모집단 ↔ 전문가 집단)</option>
+            </select>
+          </label>
+          <div id="jigsawTopicsConfigField" style="border:1px solid #10b981;background:#ecfdf5;border-radius:8px;padding:12px;margin:12px 0;" hidden>
+            <h4 style="margin:0 0 6px;color:#065f46;">🧩 직소 소주제(전문가 영역) 목록</h4>
+            <p class="muted" style="font-size:13px;margin:0 0 8px;">학생들이 전문가 모둠에서 분담하여 깊이 있게 탐구할 소주제들을 줄 단위로 입력하세요. (최소 2개)</p>
+            <textarea id="formJigsawTopics" style="min-height:80px;font-size:14px;" placeholder="예:&#10;1. 물의 증발 조건 (온도, 바람, 습도)&#10;2. 물의 응결 조건과 현상&#10;3. 우리 생활 속 증발의 활용과 사례"></textarea>
+          </div>
           <label>학습 목표
             <textarea id="formGoal" required maxlength="500" style="min-height:80px;" placeholder="예: 물이 증발하는 조건과 현상을 탐구하고, 일상생활의 모둠 해결 방안을 토의하여 결론을 도출한다."></textarea>
           </label>
@@ -318,6 +391,25 @@
         <div class="actions" style="justify-content:flex-end;">
           <button id="btnCloseHistoryModal" type="button" class="secondary">닫기</button>
         </div>
+      </div>
+    <!-- Jigsaw Exemption Modal -->
+    <div id="jigsawExemptionModal" class="modal-overlay" hidden>
+      <div class="modal-content" style="max-width:500px;">
+        <h3>🛡️ 직소 학습 결석·면제 예외 승인</h3>
+        <p class="muted" style="font-size:14px;margin:0 0 12px;">
+          결석, 전학 등으로 해당 소주제 활동 수행이 어려운 학생을 명시적인 사유와 함께 최종 제출 게이트 검사에서 면제합니다.
+        </p>
+        <form id="jigsawExemptionForm">
+          <input type="hidden" id="exemptionStudentId">
+          <p id="exemptionStudentInfo" style="font-weight:600;margin-bottom:8px;"></p>
+          <label>면제/예외 사유 (필수)
+            <textarea id="exemptionReasonInput" required maxlength="500" style="min-height:80px;" placeholder="예: 당일 병결로 인한 참여 불가 확인 및 교사 면제 승인"></textarea>
+          </label>
+          <div class="actions" style="justify-content:flex-end;margin-top:16px;">
+            <button id="btnCancelExemption" type="button" class="secondary">취소</button>
+            <button id="btnSaveExemption" type="submit">면제 승인 저장</button>
+          </div>
+        </form>
       </div>
     </div>
   </main>

@@ -329,6 +329,165 @@ async function stage4View(parent) {
   w33Card.append(portfViewDiv);
 
   // ---------------------------------------------------------------------------
+  // 5-2. Growth Evidence Timeline (통합 학생 성장 근거 타임라인)
+  // ---------------------------------------------------------------------------
+  const timelineCard = card(wrap, '⏱️ 학생별 성장 근거 통합 타임라인');
+  timelineCard.append(el('p', '서술형 평가 답안 버전, 교사 관찰 기록, 함께 탐구실(개인 성찰 및 모둠 산출물), 게임 활동, 일반 과제(1A) 수행 이력을 학생별 단일 타임라인에서 다각도로 확인합니다.'));
+
+  const tlStudentPicker = field(timelineCard, '학생 선택', 'tl_student', '', 'select');
+  option(tlStudentPicker, '', '학생을 선택해 주세요');
+  api('students?class_id=' + encodeURIComponent(currentClassId)).then(stus => {
+    (stus || []).forEach(s => option(tlStudentPicker, s.id, s.number + '번 ' + s.name));
+  }).catch(() => {});
+
+  const filterRow = el('div', null, { style: 'display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0;' });
+  const subjSelect = field(filterRow, '교과 필터', 'tl_subject', '', 'select');
+  option(subjSelect, '', '전체 교과');
+  option(subjSelect, '과학', '과학');
+  option(subjSelect, '수학', '수학');
+  option(subjSelect, '국어', '국어');
+  option(subjSelect, '사회', '사회');
+  option(subjSelect, '일반', '일반 (과제)');
+  option(subjSelect, '공통', '공통');
+
+  const srcSelect = field(filterRow, '출처 종류', 'tl_source_type', '', 'select');
+  option(srcSelect, '', '전체 출처');
+  option(srcSelect, 'essay_answer', '서술형 답안');
+  option(srcSelect, 'observation', '교사 관찰');
+  option(srcSelect, 'inquiry_reflection', '탐구 개인 성찰');
+  option(srcSelect, 'inquiry_product', '탐구 모둠 산출물');
+  option(srcSelect, 'game_event', '게임 활동');
+  option(srcSelect, 'general_task', '일반 과제');
+
+  const eviSelect = field(filterRow, '근거 성격', 'tl_evidence_type', '', 'select');
+  option(eviSelect, '', '전체 성격');
+  option(eviSelect, 'individual_work', '개인 수행');
+  option(eviSelect, 'team_product', '모둠 산출물');
+  option(eviSelect, 'teacher_observation', '교사 관찰');
+  option(eviSelect, 'self_report', '자기 보고');
+
+  timelineCard.append(filterRow);
+
+  let currentTlPage = 1;
+  const tlResultsDiv = el('div', null, { style: 'margin-top: 10px;' });
+
+  async function loadTimeline(page = 1) {
+    if (!tlStudentPicker.value) {
+      notice('학생을 선택해 주세요.');
+      return;
+    }
+    currentTlPage = page;
+    let url = 'growth-timeline?class_id=' + encodeURIComponent(currentClassId) +
+              '&student_id=' + encodeURIComponent(tlStudentPicker.value) +
+              '&page=' + page + '&limit=15';
+    if (subjSelect.value) url += '&subject=' + encodeURIComponent(subjSelect.value);
+    if (srcSelect.value) url += '&source_type=' + encodeURIComponent(srcSelect.value);
+    if (eviSelect.value) url += '&evidence_type=' + encodeURIComponent(eviSelect.value);
+
+    try {
+      const data = await api(url);
+      tlResultsDiv.replaceChildren();
+
+      // Summary
+      const summaryBar = el('div', null, { className: 'card', style: 'padding: 8px 12px; margin-bottom: 10px; background: #f8fafc;' });
+      summaryBar.append(el('strong', data.student.student_name + ' 학생 (' + data.student.student_number + '번) 근거 타임라인 '));
+      summaryBar.append(el('span', '총 ' + (data.pagination.total_items || 0) + '건의 근거 기록', { className: 'badge' }));
+
+      // Badges summary
+      const badgeWrap = el('div', null, { style: 'margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap;' });
+      if (data.summary && data.summary.by_evidence_type) {
+        const et = data.summary.by_evidence_type;
+        if (et.individual_work) badgeWrap.append(el('span', '개인 수행: ' + et.individual_work + '건', { className: 'badge badge-info' }));
+        if (et.team_product) badgeWrap.append(el('span', '모둠 산출물: ' + et.team_product + '건', { className: 'badge badge-primary' }));
+        if (et.teacher_observation) badgeWrap.append(el('span', '교사 관찰: ' + et.teacher_observation + '건', { className: 'badge badge-success' }));
+        if (et.self_report) badgeWrap.append(el('span', '자기 보고: ' + et.self_report + '건', { className: 'badge badge-warning' }));
+      }
+      summaryBar.append(badgeWrap);
+      tlResultsDiv.append(summaryBar);
+
+      if (!data.items || !data.items.length) {
+        tlResultsDiv.append(el('p', '조건에 부합하는 성장 근거 기록이 없습니다.', { className: 'muted' }));
+        return;
+      }
+
+      // Timeline items list
+      data.items.forEach(item => {
+        const itemCard = el('div', null, {
+          className: 'card',
+          style: 'padding: 10px; margin-bottom: 8px; border-left: 4px solid ' +
+            (item.evidence_type === 'team_product' ? '#2563eb' :
+             item.evidence_type === 'self_report' ? '#f59e0b' :
+             item.evidence_type === 'teacher_observation' ? '#10b981' : 'var(--accent)')
+        });
+
+        const headerLine = el('div', null, { style: 'display: flex; justify-content: space-between; align-items: center;' });
+        const leftHeader = el('div');
+
+        // Evidence type pill
+        let typeLabel = '개인 수행';
+        let typeBadgeClass = 'badge badge-info';
+        if (item.evidence_type === 'team_product') {
+          typeLabel = '모둠 산출물';
+          typeBadgeClass = 'badge badge-primary';
+        } else if (item.evidence_type === 'self_report') {
+          typeLabel = '자기 보고 (비공식)';
+          typeBadgeClass = 'badge badge-warning';
+        } else if (item.evidence_type === 'teacher_observation') {
+          typeLabel = '교사 관찰';
+          typeBadgeClass = 'badge badge-success';
+        }
+        leftHeader.append(el('span', typeLabel, { className: typeBadgeClass, style: 'margin-right: 6px;' }));
+        leftHeader.append(el('span', item.subject || '공통', { className: 'badge', style: 'margin-right: 6px;' }));
+        leftHeader.append(el('strong', item.title));
+
+        const rightHeader = el('span', stamp(item.occurred_at), { className: 'muted', style: 'font-size: 0.85em;' });
+        headerLine.append(leftHeader, rightHeader);
+        itemCard.append(headerLine);
+
+        // Summary content
+        itemCard.append(el('p', item.summary, { style: 'margin: 6px 0; color: #374151;' }));
+
+        // Status line
+        const metaLine = el('div', null, { style: 'display: flex; justify-content: space-between; align-items: center; font-size: 0.88em; margin-top: 4px;' });
+        const statusSpan = el('span', '확인 상태: ' + (item.verification_status || '미확인'), { className: 'muted' });
+        metaLine.append(statusSpan);
+
+        if (item.origin_path) {
+          const originLink = el('a', '원문 이동 ↗', {
+            href: item.origin_path,
+            target: '_blank',
+            rel: 'noopener noreferrer',
+            className: 'link',
+            style: 'color: var(--accent); text-decoration: underline;'
+          });
+          metaLine.append(originLink);
+        }
+
+        itemCard.append(metaLine);
+        tlResultsDiv.append(itemCard);
+      });
+
+      // Pagination controls
+      if (data.pagination && data.pagination.total_pages > 1) {
+        const pagDiv = el('div', null, { style: 'display: flex; gap: 8px; justify-content: center; align-items: center; margin-top: 12px;' });
+        if (data.pagination.has_prev) {
+          pagDiv.append(button('◀ 이전', () => loadTimeline(currentTlPage - 1), true));
+        }
+        pagDiv.append(el('span', `${data.pagination.page} / ${data.pagination.total_pages} 페이지 (총 ${data.pagination.total_items}건)`, { className: 'muted' }));
+        if (data.pagination.has_next) {
+          pagDiv.append(button('다음 ▶', () => loadTimeline(currentTlPage + 1), true));
+        }
+        tlResultsDiv.append(pagDiv);
+      }
+    } catch (err) {
+      showError(err);
+    }
+  }
+
+  timelineCard.append(button('성장 근거 타임라인 조회', () => loadTimeline(1), true));
+  timelineCard.append(tlResultsDiv);
+
+  // ---------------------------------------------------------------------------
   // 6. W34: Elementary School Record Draft Grounded in MOE 2026 Guidelines
   // ---------------------------------------------------------------------------
   const w34Card = card(wrap, '📝 학교생활기록부 교과학습발달상황 문안 생성 (W34)');
@@ -498,7 +657,7 @@ async function stage4View(parent) {
         delBox.append(el('h4', '⚠️ 보존 기간 경과 데이터 안전 삭제 실행'));
         const prevDel = await api('retention-delete-preview?class_id=' + encodeURIComponent(currentClassId));
         delBox.append(el('p', '만료 기준 일시: ' + stamp(prevDel.cutoff_date)));
-        delBox.append(el('p', `만료 대상: 답안 ${prevDel.expired_answers_count || 0}건 · 버전 ${prevDel.expired_versions_count || 0}건 · 미디어 ${prevDel.expired_media_count || 0}건 · 전사문 ${prevDel.expired_transcripts_count || 0}건 · 채점 ${prevDel.expired_gradings_count || 0}건`));
+        delBox.append(el('p', `만료 대상: 답안 ${prevDel.expired_answers_count || 0}건 · 버전 ${prevDel.expired_versions_count || 0}건 · 미디어 ${prevDel.expired_media_count || 0}건 · 전사문 ${prevDel.expired_transcripts_count || 0}건 · 채점 ${prevDel.expired_gradings_count || 0}건 · AI 초안 ${prevDel.expired_ai_authoring_jobs_count || 0}건`));
 
         if (prevDel.details && prevDel.details.length) {
           delBox.append(el('h5', '삭제 대상 상세 목록 (미리보기):'));

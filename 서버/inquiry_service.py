@@ -72,7 +72,10 @@ def generate_entry_code() -> str:
     return "".join(secrets.choice(alphabet) for _ in range(6))
 
 
-class InquiryService:
+from .jigsaw_inquiry import JigsawInquiryLocalMixin
+
+
+class InquiryService(JigsawInquiryLocalMixin):
     def __init__(self, db_path: Optional[str] = None):
         self.db_path = str(
             db_path
@@ -226,6 +229,28 @@ class InquiryService:
                     file_blob BLOB
                 );
 
+                CREATE TABLE IF NOT EXISTS inquiry_personal_summaries (
+                    id TEXT PRIMARY KEY,
+                    activity_id TEXT NOT NULL REFERENCES inquiry_activities(id) ON DELETE CASCADE,
+                    student_id TEXT NOT NULL REFERENCES users(id),
+                    topic_id TEXT NOT NULL,
+                    summary_text TEXT NOT NULL DEFAULT '',
+                    key_points TEXT NOT NULL DEFAULT '[]',
+                    updated_at TEXT NOT NULL,
+                    UNIQUE(activity_id, student_id)
+                );
+
+                CREATE TABLE IF NOT EXISTS inquiry_process_events (
+                    id TEXT PRIMARY KEY,
+                    activity_id TEXT NOT NULL REFERENCES inquiry_activities(id) ON DELETE CASCADE,
+                    class_id TEXT NOT NULL,
+                    group_id TEXT,
+                    student_id TEXT,
+                    event_type TEXT NOT NULL,
+                    details_json TEXT NOT NULL DEFAULT '{}',
+                    created_at TEXT NOT NULL
+                );
+
                 CREATE INDEX IF NOT EXISTS idx_inquiry_act_class ON inquiry_activities(class_id);
                 CREATE INDEX IF NOT EXISTS idx_inquiry_act_teacher ON inquiry_activities(teacher_id);
                 CREATE INDEX IF NOT EXISTS idx_inquiry_act_code ON inquiry_activities(entry_code);
@@ -234,12 +259,27 @@ class InquiryService:
                 CREATE INDEX IF NOT EXISTS idx_inquiry_ticket_act_std ON inquiry_exit_tickets(activity_id, student_id);
                 CREATE INDEX IF NOT EXISTS idx_inquiry_hist_act ON inquiry_group_history(activity_id);
                 CREATE INDEX IF NOT EXISTS idx_inquiry_files_act_grp ON inquiry_files(activity_id, group_id);
+                CREATE INDEX IF NOT EXISTS idx_inquiry_ps_act_std ON inquiry_personal_summaries(activity_id, student_id);
+                CREATE INDEX IF NOT EXISTS idx_inquiry_pe_act ON inquiry_process_events(activity_id);
                 """
             )
-            try:
-                db.execute("ALTER TABLE inquiry_groups ADD COLUMN status TEXT NOT NULL DEFAULT 'active'")
-            except sqlite3.OperationalError:
-                pass
+            for col_sql in (
+                "ALTER TABLE inquiry_groups ADD COLUMN status TEXT NOT NULL DEFAULT 'active'",
+                "ALTER TABLE inquiry_activities ADD COLUMN mode TEXT NOT NULL DEFAULT 'standard'",
+                "ALTER TABLE inquiry_activities ADD COLUMN jigsaw_config TEXT NOT NULL DEFAULT '{}'",
+                "ALTER TABLE inquiry_groups ADD COLUMN group_type TEXT NOT NULL DEFAULT 'standard'",
+                "ALTER TABLE inquiry_groups ADD COLUMN topic_id TEXT",
+                "ALTER TABLE inquiry_group_members ADD COLUMN home_group_id TEXT",
+                "ALTER TABLE inquiry_group_members ADD COLUMN expert_group_id TEXT",
+                "ALTER TABLE inquiry_group_members ADD COLUMN topic_id TEXT",
+                "ALTER TABLE inquiry_group_members ADD COLUMN explanation_status TEXT NOT NULL DEFAULT 'pending'",
+                "ALTER TABLE inquiry_group_members ADD COLUMN explanation_note TEXT NOT NULL DEFAULT ''",
+                "ALTER TABLE inquiry_group_members ADD COLUMN teacher_confirmed INTEGER NOT NULL DEFAULT 0",
+            ):
+                try:
+                    db.execute(col_sql)
+                except sqlite3.OperationalError:
+                    pass
 
     # ---------------------------------------------------------
     # Authorization & Validation Helpers
@@ -311,6 +351,21 @@ class InquiryService:
             raise InquiryError("해당 학급 학생만 참여할 수 있습니다.", 403)
         return dict(member)
 
+    def list_class_students(self, actor: str, class_id: str) -> List[Dict[str, Any]]:
+        with self.read_connection() as db:
+            self._verify_class_owner(db, actor, class_id)
+            rows = db.execute(
+                """
+                SELECT u.id, u.display_name, cm.number, cm.status
+                FROM class_members cm
+                JOIN users u ON u.id=cm.student_id
+                WHERE cm.class_id=? AND cm.status='active' AND u.status='active'
+                ORDER BY CAST(cm.number AS INTEGER), u.display_name
+                """,
+                (class_id,),
+            ).fetchall()
+            return [dict(r) for r in rows]
+
     # ---------------------------------------------------------
     # Activity CRUD
     # ---------------------------------------------------------
@@ -333,6 +388,20 @@ class InquiryService:
             mission_config = {}
         mission_json = json.dumps(mission_config, ensure_ascii=False)
 
+        mode = str(payload.get("mode") or "standard").strip().lower()
+        if mode not in ("standard", "jigsaw"):
+            mode = "standard"
+
+        jigsaw_config = payload.get("jigsaw_config") or {}
+        if not isinstance(jigsaw_config, dict):
+            jigsaw_config = {}
+        if mode == "jigsaw":
+            jigsaw_config.setdefault("stage", "home_prep")
+            jigsaw_config.setdefault("revision", 1)
+            jigsaw_config.setdefault("topics", [])
+            jigsaw_config.setdefault("exemptions", [])
+        jigsaw_json = json.dumps(jigsaw_config, ensure_ascii=False)
+
         activity_id = ident()
         now = utc_now()
 
@@ -354,8 +423,8 @@ class InquiryService:
                 INSERT INTO inquiry_activities (
                     id, class_id, teacher_id, title, learning_goal, guide,
                     expected_duration, stages, current_stage_index, status,
-                    entry_code, code_active, mission_config, created_at, updated_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, 'waiting', ?, 1, ?, ?, ?)
+                    entry_code, code_active, mission_config, mode, jigsaw_config, created_at, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, 'waiting', ?, 1, ?, ?, ?, ?, ?)
                 """,
                 (
                     activity_id,
@@ -368,6 +437,8 @@ class InquiryService:
                     stages_json,
                     entry_code,
                     mission_json,
+                    mode,
+                    jigsaw_json,
                     now,
                     now,
                 ),
@@ -409,6 +480,11 @@ class InquiryService:
             act = dict(row)
             act["stages"] = json.loads(act["stages"])
             act["mission_config"] = json.loads(act["mission_config"])
+            if act.get("mode") == "jigsaw":
+                act["jigsaw_config"] = json.loads(act["jigsaw_config"]) if isinstance(act.get("jigsaw_config"), str) else (act.get("jigsaw_config") or {})
+                act["mode"] = "jigsaw"
+            else:
+                act["jigsaw_config"] = None
 
             # Check if actor is teacher or student
             user = db.execute(
@@ -423,6 +499,16 @@ class InquiryService:
                 # Fetch groups and member summary
                 groups = self._fetch_activity_groups_detail(db, activity_id)
                 act["groups"] = groups
+                m_rows = db.execute(
+                    """SELECT m.id, m.group_id, m.home_group_id, m.expert_group_id, m.topic_id,
+                              m.student_id, m.role, m.explanation_status, m.explanation_note, m.teacher_confirmed,
+                              u.display_name as student_name
+                       FROM inquiry_group_members m
+                       LEFT JOIN users u ON u.id = m.student_id
+                       WHERE m.activity_id=?""",
+                    (activity_id,),
+                ).fetchall()
+                act["members"] = [dict(r) for r in m_rows]
                 act["is_teacher"] = True
                 act["mission_status"] = self._resolve_mission_status(db, act["mission_config"])
                 return act
@@ -432,16 +518,51 @@ class InquiryService:
                 # Find student's group
                 mem = db.execute(
                     """
-                    SELECT m.group_id, m.role, g.name AS group_name, g.color AS group_color
+                    SELECT m.group_id, m.home_group_id, m.expert_group_id, m.topic_id, m.role,
+                           m.explanation_status, m.explanation_note, m.teacher_confirmed
                     FROM inquiry_group_members m
-                    JOIN inquiry_groups g ON g.id=m.group_id
                     WHERE m.activity_id=? AND m.student_id=?
                     """,
                     (activity_id, actor),
                 ).fetchone()
 
+                my_group = None
+                if mem:
+                    m_data = dict(mem)
+                    target_gid = m_data.get("group_id")
+                    if act.get("mode") == "jigsaw":
+                        j_stage = (act.get("jigsaw_config") or {}).get("stage", "home_prep")
+                        if j_stage == "expert_inquiry":
+                            target_gid = m_data.get("expert_group_id") or target_gid
+                        else:
+                            target_gid = m_data.get("home_group_id") or target_gid
+
+                    g_row = db.execute("SELECT name, color FROM inquiry_groups WHERE id=?", (target_gid,)).fetchone() if target_gid else None
+                    g_data = dict(g_row) if g_row else {}
+                    my_group = {
+                        "group_id": target_gid,
+                        "home_group_id": m_data.get("home_group_id"),
+                        "expert_group_id": m_data.get("expert_group_id"),
+                        "topic_id": m_data.get("topic_id"),
+                        "role": m_data.get("role", "진행자"),
+                        "group_name": g_data.get("name", ""),
+                        "group_color": g_data.get("color", "#1E6B4B"),
+                        "explanation_status": m_data.get("explanation_status", "pending"),
+                        "explanation_note": m_data.get("explanation_note", ""),
+                        "teacher_confirmed": bool(m_data.get("teacher_confirmed", 0)),
+                    }
+                    if act.get("mode") == "jigsaw":
+                        act["jigsaw_info"] = {
+                            "mode": "jigsaw",
+                            "stage": (act.get("jigsaw_config") or {}).get("stage", "home_prep"),
+                            "active_group_id": target_gid,
+                            "home_group_id": m_data.get("home_group_id"),
+                            "expert_group_id": m_data.get("expert_group_id"),
+                            "topic_id": m_data.get("topic_id"),
+                        }
+
                 act["is_teacher"] = False
-                act["my_group"] = dict(mem) if mem else None
+                act["my_group"] = my_group
                 act["mission_status"] = self._resolve_mission_status(db, act["mission_config"])
                 return act
 
@@ -539,8 +660,8 @@ class InquiryService:
                 INSERT INTO inquiry_activities (
                     id, class_id, teacher_id, title, learning_goal, guide,
                     expected_duration, stages, current_stage_index, status,
-                    entry_code, code_active, mission_config, created_at, updated_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, 'waiting', ?, 1, ?, ?, ?)
+                    entry_code, code_active, mission_config, mode, jigsaw_config, created_at, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, 'waiting', ?, 1, ?, ?, ?, ?, ?)
                 """,
                 (
                     new_id,
@@ -553,6 +674,8 @@ class InquiryService:
                     original["stages"],
                     entry_code,
                     original["mission_config"],
+                    original.get("mode", "standard"),
+                    original.get("jigsaw_config", "{}"),
                     now,
                     now,
                 ),
@@ -580,17 +703,28 @@ class InquiryService:
         result = []
         for g in groups:
             group_dict = dict(g)
+            g_type = group_dict.get("group_type", "standard")
+            if g_type == "expert":
+                where_clause = "m.expert_group_id=?"
+            elif g_type == "home":
+                where_clause = "(m.home_group_id=? OR (m.group_id=? AND m.home_group_id IS NULL))"
+            else:
+                where_clause = "(m.group_id=? OR m.home_group_id=?)"
+
+            where_params = (g["id"],) if g_type == "expert" else (g["id"], g["id"])
             members = db.execute(
-                """
-                SELECT m.id AS member_id, m.student_id, m.role, u.display_name, cm.number
+                f"""
+                SELECT m.id AS member_id, m.student_id, m.role, u.display_name, cm.number,
+                       m.home_group_id, m.expert_group_id, m.topic_id,
+                       m.explanation_status, m.explanation_note, m.teacher_confirmed
                 FROM inquiry_group_members m
                 JOIN users u ON u.id=m.student_id
                 JOIN inquiry_activities a ON a.id=m.activity_id
                 LEFT JOIN class_members cm ON cm.class_id=a.class_id AND cm.student_id=m.student_id
-                WHERE m.group_id=?
+                WHERE {where_clause}
                 ORDER BY CAST(cm.number AS INTEGER), u.display_name
                 """,
-                (g["id"],),
+                where_params,
             ).fetchall()
             group_dict["members"] = [dict(m) for m in members]
 
@@ -1056,14 +1190,22 @@ class InquiryService:
                 self._verify_student_in_class(db, student_id, act["class_id"])
                 mem = db.execute(
                     """
-                    SELECT m.group_id, m.role, g.name AS group_name, g.color AS group_color
+                    SELECT m.group_id, m.home_group_id, m.expert_group_id, m.topic_id, m.role, g.name AS group_name, g.color AS group_color
                     FROM inquiry_group_members m
                     JOIN inquiry_groups g ON g.id=m.group_id
                     WHERE m.activity_id=? AND m.student_id=?
                     """,
                     (act["id"], student_id),
                 ).fetchone()
-                result["my_group"] = dict(mem) if mem else None
+                if mem:
+                    mem_dict = dict(mem)
+                    if act["mode"] == "jigsaw":
+                        j_cfg = json.loads(act["jigsaw_config"]) if act["jigsaw_config"] else {}
+                        stg = j_cfg.get("stage", "home_prep")
+                        mem_dict["active_group_id"] = mem_dict.get("expert_group_id") if stg == "expert_inquiry" else (mem_dict.get("home_group_id") or mem_dict.get("group_id"))
+                    result["my_group"] = mem_dict
+                else:
+                    result["my_group"] = None
                 result["requires_login"] = False
             else:
                 result["requires_login"] = True
@@ -1105,29 +1247,38 @@ class InquiryService:
                 self._verify_student_in_class(db, actor, act["class_id"])
                 # Student: must determine or verify group
                 my_membership = db.execute(
-                    "SELECT group_id, role FROM inquiry_group_members WHERE activity_id=? AND student_id=?",
+                    "SELECT group_id, home_group_id, expert_group_id, role, topic_id FROM inquiry_group_members WHERE activity_id=? AND student_id=?",
                     (activity_id, actor),
                 ).fetchone()
                 if not my_membership:
                     raise InquiryError("아직 모둠에 배정되지 않았습니다. 선생님께 문의해 주세요.", 403)
 
-                if group_id and group_id != my_membership["group_id"]:
-                    raise InquiryError("다른 모둠의 탐구실에는 접근할 수 없습니다.", 403)
-                group_id = my_membership["group_id"]
+                if act["mode"] == "jigsaw":
+                    jigsaw_cfg = json.loads(act["jigsaw_config"]) if act["jigsaw_config"] else {}
+                    stage = jigsaw_cfg.get("stage", "home_prep")
+                    allowed_group = my_membership["expert_group_id"] if stage == "expert_inquiry" else (my_membership["home_group_id"] or my_membership["group_id"])
+                    if group_id and group_id != allowed_group:
+                        stage_name = "전문가 탐구" if stage == "expert_inquiry" else "모집단"
+                        raise InquiryError(f"현재 {stage_name} 단계에서는 지정된 모둠에만 접근할 수 있습니다.", 403)
+                    group_id = allowed_group
+                else:
+                    if group_id and group_id != my_membership["group_id"]:
+                        raise InquiryError("다른 모둠의 탐구실에는 접근할 수 없습니다.", 403)
+                    group_id = my_membership["group_id"]
 
             # Load group details
             grp = self._verify_group_in_activity(db, group_id, activity_id)
 
             members = db.execute(
                 """
-                SELECT m.student_id, m.role, u.display_name, cm.number
+                SELECT m.student_id, m.role, m.home_group_id, m.expert_group_id, m.topic_id, u.display_name, cm.number
                 FROM inquiry_group_members m
                 JOIN users u ON u.id=m.student_id
                 LEFT JOIN class_members cm ON cm.class_id=? AND cm.student_id=m.student_id
-                WHERE m.group_id=?
+                WHERE (m.group_id=? OR m.home_group_id=? OR m.expert_group_id=?) AND m.activity_id=?
                 ORDER BY CAST(cm.number AS INTEGER), u.display_name
                 """,
-                (act["class_id"], group_id),
+                (act["class_id"], group_id, group_id, group_id, activity_id),
             ).fetchall()
 
             # Shared notes
@@ -1190,6 +1341,15 @@ class InquiryService:
             mission_config = json.loads(act["mission_config"])
             mission_status = self._resolve_mission_status(db, mission_config)
 
+            jigsaw_data = None
+            if act["mode"] == "jigsaw":
+                j_cfg = json.loads(act["jigsaw_config"]) if act["jigsaw_config"] else {}
+                jigsaw_data = {
+                    "mode": "jigsaw",
+                    "stage": j_cfg.get("stage", "home_prep"),
+                    "topics": j_cfg.get("topics", []),
+                }
+
             return {
                 "activity": {
                     "id": act["id"],
@@ -1229,6 +1389,7 @@ class InquiryService:
                 "teacher_note": t_note["note"] if (t_note and is_teacher) else "",
                 "files": self.list_group_files(actor, activity_id, group_id),
                 "is_teacher": is_teacher,
+                "jigsaw": jigsaw_data,
             }
 
     def sync_shared_notes(
@@ -1252,11 +1413,21 @@ class InquiryService:
 
             if user["role"] == "student":
                 mem = db.execute(
-                    "SELECT 1 FROM inquiry_group_members WHERE group_id=? AND student_id=? AND activity_id=?",
-                    (group_id, actor, activity_id),
+                    "SELECT group_id, home_group_id, expert_group_id FROM inquiry_group_members WHERE activity_id=? AND student_id=?",
+                    (activity_id, actor),
                 ).fetchone()
                 if not mem:
                     raise InquiryError("소속 모둠의 공유 기록만 수정할 수 있습니다.", 403)
+                if act["mode"] == "jigsaw":
+                    jigsaw_cfg = json.loads(act["jigsaw_config"]) if act["jigsaw_config"] else {}
+                    stage = jigsaw_cfg.get("stage", "home_prep")
+                    allowed_group = mem["expert_group_id"] if stage == "expert_inquiry" else (mem["home_group_id"] or mem["group_id"])
+                    if group_id != allowed_group:
+                        stage_name = "전문가 탐구" if stage == "expert_inquiry" else "모집단"
+                        raise InquiryError(f"현재 {stage_name} 단계에서 허용된 모둠의 공유 기록만 수정할 수 있습니다.", 403)
+                else:
+                    if mem["group_id"] != group_id:
+                        raise InquiryError("소속 모둠의 공유 기록만 수정할 수 있습니다.", 403)
             elif user["role"] == "teacher":
                 if act["teacher_id"] != actor:
                     raise InquiryError("담당 교사만 수정할 수 있습니다.", 403)
@@ -1371,6 +1542,17 @@ class InquiryService:
                 (new_version, cards_json, conclusion_text, checklist_json, mission_json, actor, now, group_id),
             )
 
+            if act["mode"] == "jigsaw":
+                self.record_process_event(
+                    activity_id=activity_id,
+                    class_id=act["class_id"],
+                    group_id=group_id,
+                    student_id=actor if user["role"] == "student" else None,
+                    event_type="artifact_version",
+                    details={"version": new_version, "cards_count": len(json.loads(cards_json)), "action": "sync_notes"},
+                    db=db,
+                )
+
             return {
                 "conflict": False,
                 "version": new_version,
@@ -1408,11 +1590,21 @@ class InquiryService:
             role = "학생"
             if user["role"] == "student":
                 mem = db.execute(
-                    "SELECT role FROM inquiry_group_members WHERE group_id=? AND student_id=? AND activity_id=?",
-                    (group_id, actor, activity_id),
+                    "SELECT role, group_id, home_group_id, expert_group_id FROM inquiry_group_members WHERE activity_id=? AND student_id=?",
+                    (activity_id, actor),
                 ).fetchone()
                 if not mem:
                     raise InquiryError("해당 모둠의 학생만 카드를 추가할 수 있습니다.", 403)
+                if act["mode"] == "jigsaw":
+                    jigsaw_cfg = json.loads(act["jigsaw_config"]) if act["jigsaw_config"] else {}
+                    stage = jigsaw_cfg.get("stage", "home_prep")
+                    allowed_group = mem["expert_group_id"] if stage == "expert_inquiry" else (mem["home_group_id"] or mem["group_id"])
+                    if group_id != allowed_group:
+                        stage_name = "전문가 탐구" if stage == "expert_inquiry" else "모집단"
+                        raise InquiryError(f"현재 {stage_name} 단계에서 허용된 모둠에만 카드를 추가할 수 있습니다.", 403)
+                else:
+                    if mem["group_id"] != group_id:
+                        raise InquiryError("해당 모둠의 학생만 카드를 추가할 수 있습니다.", 403)
                 role = mem["role"]
             elif user["role"] == "teacher":
                 if act["teacher_id"] != actor:
@@ -1450,6 +1642,17 @@ class InquiryService:
                 """,
                 (new_version, cards_json, actor, now, group_id),
             )
+
+            if act["mode"] == "jigsaw":
+                self.record_process_event(
+                    activity_id=activity_id,
+                    class_id=act["class_id"],
+                    group_id=group_id,
+                    student_id=actor if user["role"] == "student" else None,
+                    event_type="artifact_version",
+                    details={"action": "add_card", "card_id": new_card["id"], "category": category},
+                    db=db,
+                )
 
             return {
                 "card": new_card,
@@ -2112,11 +2315,21 @@ class InquiryService:
             elif role == "student":
                 self._verify_student_in_class(db, actor, act["class_id"])
                 mem = db.execute(
-                    "SELECT group_id FROM inquiry_group_members WHERE activity_id=? AND student_id=?",
+                    "SELECT group_id, home_group_id, expert_group_id FROM inquiry_group_members WHERE activity_id=? AND student_id=?",
                     (activity_id, actor),
                 ).fetchone()
-                if not mem or mem["group_id"] != group_id:
+                if not mem:
                     raise InquiryError("소속 모둠에만 자료를 제출할 수 있습니다.", 403)
+                if act["mode"] == "jigsaw":
+                    jigsaw_cfg = json.loads(act["jigsaw_config"]) if act["jigsaw_config"] else {}
+                    stage = jigsaw_cfg.get("stage", "home_prep")
+                    allowed_group = mem["expert_group_id"] if stage == "expert_inquiry" else (mem["home_group_id"] or mem["group_id"])
+                    if group_id != allowed_group:
+                        stage_name = "전문가 탐구" if stage == "expert_inquiry" else "모집단"
+                        raise InquiryError(f"현재 {stage_name} 단계에서 허용된 모둠에만 자료를 제출할 수 있습니다.", 403)
+                else:
+                    if mem["group_id"] != group_id:
+                        raise InquiryError("소속 모둠에만 자료를 제출할 수 있습니다.", 403)
             else:
                 raise InquiryError("유효한 역할이 아닙니다.", 403)
 
@@ -2161,6 +2374,18 @@ class InquiryService:
                 "uploaded_at": now,
                 "status": "active",
             }
+
+            if act["mode"] == "jigsaw":
+                self.record_process_event(
+                    activity_id=activity_id,
+                    class_id=act["class_id"],
+                    group_id=group_id,
+                    student_id=actor if role == "student" else None,
+                    event_type="artifact_version",
+                    details={"action": "file_upload", "file_id": file_id, "file_name": clean_filename, "file_type": file_type},
+                    db=db,
+                )
+
             return {"ok": True, "file": file_meta}
 
     def list_group_files(
@@ -2179,15 +2404,34 @@ class InquiryService:
             elif role == "student":
                 self._verify_student_in_class(db, actor, act["class_id"])
                 mem = db.execute(
-                    "SELECT group_id FROM inquiry_group_members WHERE activity_id=? AND student_id=?",
+                    "SELECT group_id, home_group_id, expert_group_id FROM inquiry_group_members WHERE activity_id=? AND student_id=?",
                     (activity_id, actor),
                 ).fetchone()
                 if not mem:
                     raise InquiryError("아직 모둠에 배정되지 않았습니다.", 403)
-                my_grp = mem["group_id"]
-                if group_id and group_id != my_grp:
-                    raise InquiryError("다른 모둠의 자료에는 접근할 수 없습니다.", 403)
-                group_id = my_grp
+                if act["mode"] == "jigsaw":
+                    jigsaw_cfg = json.loads(act["jigsaw_config"]) if act["jigsaw_config"] else {}
+                    stage = jigsaw_cfg.get("stage", "home_prep")
+                    allowed_groups = {mem["home_group_id"], mem["expert_group_id"], mem["group_id"]} - {None}
+                    if stage in ("home_sharing", "final_submission"):
+                        home_grp = mem["home_group_id"]
+                        if home_grp:
+                            peers = db.execute(
+                                "SELECT expert_group_id FROM inquiry_group_members WHERE activity_id=? AND home_group_id=?",
+                                (activity_id, home_grp),
+                            ).fetchall()
+                            for p in peers:
+                                if p["expert_group_id"]:
+                                    allowed_groups.add(p["expert_group_id"])
+                    if group_id and group_id not in allowed_groups:
+                        raise InquiryError("다른 모둠의 자료에는 접근할 수 없습니다.", 403)
+                    if not group_id:
+                        group_id = mem["expert_group_id"] if stage == "expert_inquiry" else (mem["home_group_id"] or mem["group_id"])
+                else:
+                    my_grp = mem["group_id"]
+                    if group_id and group_id != my_grp:
+                        raise InquiryError("다른 모둠의 자료에는 접근할 수 없습니다.", 403)
+                    group_id = my_grp
             else:
                 raise InquiryError("유효한 역할이 아닙니다.", 403)
 
@@ -2227,11 +2471,30 @@ class InquiryService:
             elif role == "student":
                 self._verify_student_in_class(db, actor, act["class_id"])
                 mem = db.execute(
-                    "SELECT group_id FROM inquiry_group_members WHERE activity_id=? AND student_id=?",
+                    "SELECT group_id, home_group_id, expert_group_id FROM inquiry_group_members WHERE activity_id=? AND student_id=?",
                     (activity_id, actor),
                 ).fetchone()
-                if not mem or mem["group_id"] != group_id:
+                if not mem:
                     raise InquiryError("소속 모둠의 파일만 열람할 수 있습니다.", 403)
+                if act["mode"] == "jigsaw":
+                    jigsaw_cfg = json.loads(act["jigsaw_config"]) if act["jigsaw_config"] else {}
+                    stage = jigsaw_cfg.get("stage", "home_prep")
+                    allowed_groups = {mem["home_group_id"], mem["expert_group_id"], mem["group_id"]} - {None}
+                    if stage in ("home_sharing", "final_submission"):
+                        home_grp = mem["home_group_id"]
+                        if home_grp:
+                            peers = db.execute(
+                                "SELECT expert_group_id FROM inquiry_group_members WHERE activity_id=? AND home_group_id=?",
+                                (activity_id, home_grp),
+                            ).fetchall()
+                            for p in peers:
+                                if p["expert_group_id"]:
+                                    allowed_groups.add(p["expert_group_id"])
+                    if group_id not in allowed_groups:
+                        raise InquiryError("소속 모둠의 파일만 열람할 수 있습니다.", 403)
+                else:
+                    if mem["group_id"] != group_id:
+                        raise InquiryError("소속 모둠의 파일만 열람할 수 있습니다.", 403)
             else:
                 raise InquiryError("유효한 역할이 아닙니다.", 403)
 

@@ -803,6 +803,22 @@ class EssayStage4Tests(unittest.TestCase):
         # Backdate this version to 60 days ago (past the 30-day retention cutoff)
         with self.service.connection() as db:
             db.execute("UPDATE answer_versions SET saved_at='2025-01-01T00:00:00Z' WHERE id=?", (expired_v_id,))
+            db.execute(
+                '''INSERT INTO essay_ai_authoring_jobs(
+                       id, owner_id, request_id, request_fingerprint, class_id, status,
+                       question_type, count, standards_json, input_json, created_at, updated_at
+                   ) VALUES (?,?,?,?,?,'ready','short_answer',1,'[]','{}','2000-01-01T00:00:00Z','2000-01-01T00:00:00Z')''',
+                ('expired-ai-job-w36', self.teacher1['id'], 'expired-ai-job-w36', 'synthetic-fingerprint',
+                 self.cls1['id'])
+            )
+            db.execute(
+                '''INSERT INTO essay_ai_authoring_jobs(
+                       id, owner_id, request_id, request_fingerprint, class_id, status,
+                       question_type, count, standards_json, input_json, created_at, updated_at
+                   ) VALUES (?,?,?,?,?,'ready','short_answer',1,'[]','{}','not-a-timestamp','not-a-timestamp')''',
+                ('malformed-ai-job-w36', self.teacher1['id'], 'malformed-ai-job-w36', 'synthetic-fingerprint-2',
+                 self.cls1['id'])
+            )
 
         # Create an immutable snapshot and fresh backup file before deletion
         backup_path = self.service.upgrade_backup()
@@ -825,6 +841,7 @@ class EssayStage4Tests(unittest.TestCase):
         self.assertGreaterEqual(prev['expired_media_count'], 1)
         self.assertGreaterEqual(prev['expired_transcripts_count'], 1)
         self.assertGreaterEqual(prev['expired_gradings_count'], 1)
+        self.assertEqual(prev['expired_ai_authoring_jobs_count'], 1)
         self.assertGreaterEqual(len(prev['details']), 1)
         d0 = prev['details'][0]
         self.assertEqual(d0['version_id'], expired_v_id)
@@ -856,6 +873,7 @@ class EssayStage4Tests(unittest.TestCase):
         self.assertGreaterEqual(del_res['deleted_media_count'], 1)
         self.assertGreaterEqual(del_res['deleted_transcripts_count'], 1)
         self.assertGreaterEqual(del_res['deleted_gradings_count'], 1)
+        self.assertEqual(del_res['deleted_ai_authoring_jobs_count'], 1)
         self.assertTrue(del_res['preserved_snapshots'])
         self.assertTrue(del_res['preserved_backups'])
 
@@ -866,6 +884,8 @@ class EssayStage4Tests(unittest.TestCase):
 
         # 10. REAL DATABASE DELETION VERIFICATION (Live DB):
         with self.service.read_connection() as db:
+            self.assertIsNone(db.execute("SELECT 1 FROM essay_ai_authoring_jobs WHERE id='expired-ai-job-w36'").fetchone())
+            self.assertIsNotNone(db.execute("SELECT 1 FROM essay_ai_authoring_jobs WHERE id='malformed-ai-job-w36'").fetchone(), "Malformed timestamps must fail closed and be preserved")
             # Answer versions deleted
             self.assertIsNone(db.execute("SELECT 1 FROM answer_versions WHERE id=?", (expired_v_id,)).fetchone())
             # Empty answers deleted

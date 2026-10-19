@@ -179,6 +179,24 @@
       if (currentActivityId) refreshWorkspaceSummary();
     });
 
+    // Jigsaw Mode change in modal
+    $('formMode')?.addEventListener('change', (e) => {
+      $('jigsawTopicsConfigField').hidden = e.target.value !== 'jigsaw';
+    });
+
+    // Jigsaw Stage buttons
+    $('btnStageHomePrep')?.addEventListener('click', () => handleJigsawStageChange('home_prep'));
+    $('btnStageExpertInquiry')?.addEventListener('click', () => handleJigsawStageChange('expert_inquiry'));
+    $('btnStageHomeSharing')?.addEventListener('click', () => handleJigsawStageChange('home_sharing'));
+    $('btnStageFinalSubmission')?.addEventListener('click', () => handleJigsawStageChange('final_submission'));
+
+    // Jigsaw Exemption modal
+    $('btnCancelExemption')?.addEventListener('click', () => { $('jigsawExemptionModal').hidden = true; });
+    $('jigsawExemptionForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await handleSaveExemption();
+    });
+
     bindFileViewerEvents();
   }
 
@@ -635,6 +653,8 @@
       });
     }
 
+    renderJigsawControl(act);
+
     $('lastSyncTime').textContent = `최근 동기화: ${new Date().toLocaleTimeString()}`;
   }
 
@@ -697,8 +717,32 @@
   }
 
   async function handleAutoAssign() {
-    if (!currentActivityId) return;
+    if (!currentActivityId || !currentSummary) return;
+    const act = currentSummary.activity;
     const size = parseInt($('groupSizeInput')?.value || 4, 10);
+
+    if (act && act.mode === 'jigsaw') {
+      const jcfg = act.jigsaw_config || {};
+      const rev = jcfg.revision || 1;
+      const numHome = Math.max(1, Math.round((currentSummary.student_count || 4) / size));
+      if (!confirm(`직소 협동학습 모둠을 자동 배정하시겠습니까?\n모집단 ${numHome}개와 소주제별 전문가 집단이 동시에 생성·배정됩니다.`)) return;
+      try {
+        await api('/api/inquiry/jigsaw-assign', {
+          method: 'POST',
+          body: JSON.stringify({
+            activity_id: currentActivityId,
+            num_home_groups: numHome,
+            expected_revision: rev,
+          }),
+        });
+        notice('직소 모집단 및 전문가 집단이 배정되었습니다.');
+        await refreshWorkspaceSummary();
+      } catch (err) {
+        notice(err.message, true);
+      }
+      return;
+    }
+
     if (!confirm(`학급 학생들을 모둠당 약 ${size}명씩 무작위로 재배정하시겠습니까? 현재 모둠 구성은 이력 스냅샷으로 안전하게 보존되며 언제든 복원할 수 있습니다.`)) return;
 
     try {
@@ -989,6 +1033,13 @@
       $('formClassId').value = act.class_id;
       $('formClassId').disabled = true;
       $('formTitle').value = act.title;
+      $('formMode').value = act.mode || 'standard';
+      $('jigsawTopicsConfigField').hidden = $('formMode').value !== 'jigsaw';
+      if (act.mode === 'jigsaw' && act.jigsaw_config?.topics) {
+        $('formJigsawTopics').value = (act.jigsaw_config.topics || []).map((t) => t.title).join('\n');
+      } else {
+        $('formJigsawTopics').value = '';
+      }
       $('formGoal').value = act.learning_goal;
       $('formGuide').value = act.guide || '';
       $('formDuration').value = act.expected_duration || 40;
@@ -1007,6 +1058,9 @@
       $('formClassId').disabled = false;
       if (classes.length > 0) $('formClassId').value = classes[0].id;
       $('formTitle').value = '';
+      $('formMode').value = 'standard';
+      $('jigsawTopicsConfigField').hidden = true;
+      $('formJigsawTopics').value = '1. 물의 증발 조건 (온도, 바람, 습도)\n2. 물의 응결 조건과 현상\n3. 우리 생활 속 증발의 활용과 사례';
       $('formGoal').value = '';
       $('formGuide').value = '1. 각자 생각 카드를 1개 이상 작성하세요.\n2. 친구의 의견에 질문을 남기세요.\n3. 기록자는 모둠 결론을 정리하세요.';
       $('formDuration').value = 40;
@@ -1041,6 +1095,7 @@
     }
     missionConfig.description = $('formMissionDesc').value.trim();
 
+    const mode = $('formMode').value || 'standard';
     const payload = {
       class_id: $('formClassId').value,
       title: $('formTitle').value.trim(),
@@ -1049,7 +1104,16 @@
       expected_duration: parseInt($('formDuration').value || 40, 10),
       stages,
       mission_config: missionConfig,
+      mode,
     };
+
+    if (mode === 'jigsaw') {
+      const topicTitles = $('formJigsawTopics').value
+        .split('\n')
+        .map((s) => s.trim())
+        .filter(Boolean);
+      payload.topics = topicTitles.map((t, idx) => ({ id: `top_${idx + 1}`, title: t }));
+    }
 
     try {
       if (isEdit) {
@@ -1404,6 +1468,202 @@
     if (pdfFrame) pdfFrame.src = 'about:blank';
     currentViewerFile = null;
     currentViewerSlides = [];
+  }
+
+  // -------------------------------------------------------------
+  // Jigsaw Cooperative Inquiry Controls
+  // -------------------------------------------------------------
+  async function handleJigsawStageChange(targetStage) {
+    if (!currentActivityId || !currentSummary) return;
+    const act = currentSummary.activity;
+    const rev = (act.jigsaw_config || {}).revision || 1;
+    try {
+      await api('/api/inquiry/jigsaw-stage', {
+        method: 'POST',
+        body: JSON.stringify({
+          activity_id: currentActivityId,
+          stage: targetStage,
+          expected_revision: rev,
+        }),
+      });
+      notice(`직소 단계가 전환되었습니다.`);
+      await refreshWorkspaceSummary();
+    } catch (err) {
+      notice(err.message, true);
+      await refreshWorkspaceSummary();
+    }
+  }
+
+  let selectedExemptionStudentId = null;
+  function openExemptionModal(studentId, studentName, isExempt) {
+    selectedExemptionStudentId = studentId;
+    $('exemptionStudentId').value = studentId;
+    $('exemptionStudentInfo').textContent = `${studentName} 학생 (${studentId})`;
+    $('exemptionReasonInput').value = isExempt ? '기존 면제 승인됨 (사유 수정 가능)' : '';
+    $('jigsawExemptionModal').hidden = false;
+  }
+
+  async function handleSaveExemption() {
+    if (!currentActivityId || !selectedExemptionStudentId) return;
+    const reason = $('exemptionReasonInput').value.trim();
+    if (!reason) {
+      alert('면제/예외 사유를 입력해 주세요.');
+      return;
+    }
+    try {
+      await api('/api/inquiry/jigsaw-exemption', {
+        method: 'POST',
+        body: JSON.stringify({
+          activity_id: currentActivityId,
+          student_id: selectedExemptionStudentId,
+          is_exempt: true,
+          reason,
+        }),
+      });
+      notice('면제 승인이 저장되었습니다.');
+      $('jigsawExemptionModal').hidden = true;
+      await refreshWorkspaceSummary();
+    } catch (err) {
+      notice(err.message, true);
+    }
+  }
+
+  async function renderJigsawControl(act) {
+    const card = $('jigsawControlCard');
+    if (!card) return;
+    if (act.mode !== 'jigsaw') {
+      card.hidden = true;
+      return;
+    }
+    card.hidden = false;
+
+    const jcfg = act.jigsaw_config || {};
+    const stage = jcfg.stage || 'home_prep';
+    const stageBadge = $('currentJigsawStageBadge');
+    const stageLabels = {
+      home_prep: '1. 모집단 준비',
+      expert_inquiry: '2. 전문가 탐구',
+      home_sharing: '3. 모집단 복귀·설명',
+      final_submission: '4. 최종 종합 제출',
+    };
+    if (stageBadge) {
+      stageBadge.textContent = stageLabels[stage] || stage;
+    }
+
+    const stageBtns = {
+      home_prep: $('btnStageHomePrep'),
+      expert_inquiry: $('btnStageExpertInquiry'),
+      home_sharing: $('btnStageHomeSharing'),
+      final_submission: $('btnStageFinalSubmission'),
+    };
+    Object.entries(stageBtns).forEach(([k, btn]) => {
+      if (btn) {
+        if (k === stage) {
+          btn.style.background = '#10b981';
+          btn.style.color = '#ffffff';
+          btn.style.fontWeight = '700';
+        } else {
+          btn.style.background = '';
+          btn.style.color = '';
+          btn.style.fontWeight = '';
+        }
+      }
+    });
+
+    // Render Student Matrix
+    const tbody = $('jigsawStudentMatrixTbody');
+    if (tbody) {
+      tbody.innerHTML = '';
+      const members = act.members || [];
+      const topics = jcfg.topics || [];
+      const exemptions = jcfg.exemptions || [];
+      const groups = currentSummary?.groups || [];
+
+      if (members.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="muted" style="text-align:center;padding:16px;">모둠 배정 후 학생별 소주제 현황이 표시됩니다.</td></tr>';
+      } else {
+        members.forEach((m) => {
+          const sId = m.student_id;
+          const tr = document.createElement('tr');
+          const homeG = groups.find((g) => g.id === m.home_group_id);
+          const expertG = groups.find((g) => g.id === m.expert_group_id);
+          const topic = topics.find((t) => t.id === m.topic_id);
+          const isExempt = exemptions.some((e) => e.student_id === sId && (!e.topic_id || e.topic_id === m.topic_id));
+          const explanationReported = m.explanation_status === 'completed';
+          const teacherConfirmed = Boolean(m.teacher_confirmed);
+
+          tr.innerHTML = `
+            <td>${m.number || m.student_number || '-'}</td>
+            <td><strong>${escapeHtml(m.display_name || m.student_name || sId)}</strong></td>
+            <td><span class="chip">${escapeHtml(homeG?.name || m.home_group_id || '-')}</span></td>
+            <td><strong>${escapeHtml(topic?.title || m.topic_id || '-')}</strong></td>
+            <td><span class="chip" style="background:#ecfdf5;color:#065f46;">${escapeHtml(expertG?.name || m.expert_group_id || '-')}</span></td>
+            <td>
+              ${explanationReported ? '<span style="color:#16a34a;font-weight:700;">✅ 보고됨</span>' : '<span class="muted">대기</span>'}
+            </td>
+            <td>
+              <button type="button" class="btn-confirm-toggle secondary" style="padding:2px 8px;font-size:12px;min-height:28px;${teacherConfirmed ? 'background:#dcfce7;color:#15803d;font-weight:700;' : ''}">
+                ${teacherConfirmed ? '✓ 승인 완료' : '미확인'}
+              </button>
+            </td>
+            <td>
+              <button type="button" class="btn-exemption-toggle secondary" style="padding:2px 8px;font-size:12px;min-height:28px;${isExempt ? 'color:#dc2626;font-weight:700;' : ''}">
+                ${isExempt ? '면제됨' : '면제'}
+              </button>
+            </td>
+          `;
+
+          tr.querySelector('.btn-confirm-toggle')?.addEventListener('click', async () => {
+            try {
+              await api('/api/inquiry/jigsaw-explain-confirm', {
+                method: 'POST',
+                body: JSON.stringify({
+                  activity_id: currentActivityId,
+                  student_id: sId,
+                  confirmed: !teacherConfirmed,
+                }),
+              });
+              await refreshWorkspaceSummary();
+            } catch (err) {
+              notice(err.message, true);
+            }
+          });
+
+          tr.querySelector('.btn-exemption-toggle')?.addEventListener('click', () => {
+            openExemptionModal(sId, m.display_name || m.student_name || sId, isExempt);
+          });
+
+          tbody.appendChild(tr);
+        });
+      }
+    }
+
+    // Render Gate Cards for Home Groups
+    const gateContainer = $('jigsawGateStatusCards');
+    if (gateContainer) {
+      gateContainer.innerHTML = '';
+      const homeGroups = (currentSummary?.groups || []).filter((g) => g.group_type === 'home' || !g.group_type || g.group_type === 'standard');
+      for (const hg of homeGroups) {
+        try {
+          const gate = await api(`/api/inquiry/jigsaw-gate?activity_id=${currentActivityId}&group_id=${hg.id}`);
+          const cardEl = document.createElement('div');
+          cardEl.style.background = '#ffffff';
+          cardEl.style.padding = '10px 12px';
+          cardEl.style.border = `1px solid ${gate.can_submit ? '#86efac' : '#fca5a5'}`;
+          cardEl.style.borderRadius = '8px';
+          cardEl.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>${escapeHtml(hg.name)}</strong>
+              <span class="chip" style="${gate.can_submit ? 'background:#dcfce7;color:#166534;' : 'background:#fee2e2;color:#991b1b;'}font-weight:700;">
+                ${gate.can_submit ? '통과 가능' : '보완 필요'}
+              </span>
+            </div>
+            <div style="font-size:12px;color:var(--muted);">${escapeHtml(gate.message || '')}</div>
+          `;
+          gateContainer.appendChild(cardEl);
+        } catch (_) {}
+      }
+    }
   }
 
   function escapeHtml(str) {

@@ -98,6 +98,12 @@ class FirebaseFoundationTests(unittest.TestCase):
         names = {entry["path"] for entry in manifest["files"]}
         self.assertIn("학생용_프로그램/essay-app.js", names)
         self.assertIn("교사용_프로그램/essay-app.js", names)
+        self.assertIn("game-content-teacher.html", names)
+        self.assertIn("game-content-student.html", names)
+        self.assertNotIn("교사용_프로그램/game-content.html", names)
+        self.assertNotIn("교사용_프로그램/game-content.js", names)
+        self.assertNotIn("학생용_프로그램/game-content.html", names)
+        self.assertNotIn("학생용_프로그램/game-content.js", names)
         self.assertFalse(any(name.endswith((".py", ".db", ".sqlite", "server.js", "manifest.json")) for name in names))
         self.assertFalse(any("node_modules" in name or name.startswith("서버/") for name in names))
         self.assertFalse(manifest["production_ready"])

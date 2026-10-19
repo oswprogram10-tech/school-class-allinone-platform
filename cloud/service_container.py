@@ -25,6 +25,11 @@ class CloudServices:
         self._vote = None
         self._game = None
         self._inquiry = inquiry_service
+        self._tasks_announcements = None
+        self._classroom_toolkit = None
+        self._growth_timeline = None
+        self._ai_authoring = None
+        self._game_content = None
 
     def _get(self, attribute, factory):
         value = getattr(self, attribute)
@@ -120,8 +125,40 @@ class CloudServices:
             return GameService(self.identity())
         return self._get("_game", create)
 
+    def game_content(self):
+        def create():
+            from .game_content import GameContentService
+            return GameContentService(self.identity(), self.assessment_data(), self.game())
+        return self._get("_game_content", create)
+
     def inquiry(self):
         def create():
             from .inquiry_service import CloudInquiryService
             return CloudInquiryService(self.identity(), self.assessment_data())
         return self._get("_inquiry", create)
+
+    def tasks_announcements(self):
+        def create():
+            from .tasks_announcements import TasksAnnouncementsService
+            return TasksAnnouncementsService(self.identity(), self.classroom_data())
+        return self._get("_tasks_announcements", create)
+
+    def classroom_toolkit(self):
+        def create():
+            from .classroom_toolkit import ClassroomToolkitService
+            return ClassroomToolkitService(self.identity(), self.classroom_data())
+        return self._get("_classroom_toolkit", create)
+
+    def growth_timeline(self):
+        def create():
+            from .growth_timeline import GrowthTimelineService
+            return GrowthTimelineService(self.identity(), self.assessment_data(), self.classroom_data())
+        return self._get("_growth_timeline", create)
+
+    def ai_authoring(self):
+        def create():
+            from .ai_authoring import AIAuthoringService
+            return AIAuthoringService(
+                self.identity(), self.curriculum_data(), self.assessment_data(), self.evaluation_materials()
+            )
+        return self._get("_ai_authoring", create)

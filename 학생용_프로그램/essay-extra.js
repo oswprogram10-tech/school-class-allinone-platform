@@ -129,3 +129,289 @@ async function studentPrivacyView(parent) {
   add(box,button('담당 선생님에게 요청 접수',async()=>{await api('privacy-request',{class_id:cls.value,kind:kind.value,body:body.value});await studentPrivacyView(parent);notice('요청을 접수했습니다. 삭제가 즉시 실행되는 것은 아닙니다.');},true),button('과제 목록',()=>render(),true));
   (await api('privacy-requests')).forEach(r=>add(box,el('p',r.kind+' · '+r.status+' · '+r.body),el('p',r.response)));
 }
+
+async function generalTasksView(parent) {
+  await beforeNavigate();beforeNavigate=async()=>{};cleanup();parent.replaceChildren();
+  if(!classId){
+    const b=card(parent,'일반 과제·알림장');empty(b,'먼저 상단에서 학급을 선택해 주세요.');return;
+  }
+  const mainBox=card(parent,'일반 과제 및 알림장 관리');
+  add(mainBox,el('p','서술형 평가 점수와 분리된 공책·준비물·실기 과제 및 학급 공지사항을 운영합니다.'));
+
+  // 1. 새 일반 과제 등록
+  const taskForm=card(parent,'새 일반 과제 만들기');
+  const taskTitle=field(taskForm,'과제 제목','taskTitle');
+  const taskDesc=field(taskForm,'과제 안내·준비물·안내 사항','taskDesc','','textarea');
+  const targetType=field(taskForm,'배정 대상','targetType','all','select');
+  option(targetType,'all','학급 전체');
+  option(targetType,'selected','일부 학생 선택');
+  const students=await api('students?class_id='+encodeURIComponent(classId));
+  const studentSelectorBox=el('div',null,{className:'task-student-selector',style:'display:none;margin:8px 0;padding:8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;'});
+  const selectedStudentIds=new Set();
+  students.forEach(s=>{
+    const lbl=el('label',s.number+' '+s.name,{style:'display:inline-block;margin:4px 8px;'});
+    const cb=el('input',null,{type:'checkbox',value:s.id});
+    cb.onchange=()=>{if(cb.checked)selectedStudentIds.add(s.id);else selectedStudentIds.delete(s.id);};
+    lbl.prepend(cb);
+    studentSelectorBox.append(lbl);
+  });
+  targetType.onchange=()=>{studentSelectorBox.style.display=targetType.value==='selected'?'block':'none';};
+  taskForm.append(studentSelectorBox);
+  const taskDue=field(taskForm,'마감일 (선택)','taskDue','','datetime-local');
+
+  async function submitTask(status){
+    const payload={
+      class_id:classId,
+      title:taskTitle.value,
+      description:taskDesc.value,
+      due_at:localDate(taskDue.value),
+      target_type:targetType.value,
+      target_student_ids:targetType.value==='selected'?[...selectedStudentIds]:[],
+      status
+    };
+    await api('general-task-save',payload);
+    notice(status==='published'?'일반 과제를 배포했습니다.':'일반 과제 초안을 저장했습니다.');
+    await generalTasksView(parent);
+  }
+  add(taskForm,button('과제 초안 저장',()=>submitTask('draft'),true),button('과제 배포 확정',()=>submitTask('published')));
+
+  // 2. 일반 과제 목록 및 학생 확인 현황
+  const taskListBox=card(parent,'일반 과제 목록 및 학생 확인 현황');
+  const taskItems=await api('general-tasks?class_id='+encodeURIComponent(classId));
+  if(!taskItems.length)empty(taskListBox,'등록된 일반 과제가 없습니다.');
+  taskItems.forEach(t=>{
+    const item=card(taskListBox,t.title);
+    const targetLabel=t.target_type==='selected'?'선택 '+t.target_student_ids?.length+'명':'학급 전체';
+    const stLabel={draft:'임시 초안',published:'진행 중 (배포됨)',archived:'보관됨'}[t.status]||t.status;
+    const stats=t.stats||{};
+    add(item,el('p',stLabel+' · 대상: '+targetLabel+' · 마감: '+stamp(t.due_at)));
+    if(t.description)add(item,el('p',t.description,{className:'muted'}));
+    const statP=el('p','학생 완료: '+(stats.completed||0)+'명 · 교사 확인: '+(stats.verified||0)+'명 · 재확인 대기: '+(stats.needs_revision||0)+'명 · 미완료: '+(stats.assigned||0)+'명 · 면제/취소: '+((stats.exempted||0)+(stats.cancelled||0))+'명',{style:'font-weight:600;'});
+    item.append(statP);
+
+    add(item,
+      button('학생별 진행 현황·확인/재확인',()=>openTaskRecordsModal(parent,t.id),true),
+      button(t.status==='published'?'초안으로 전환':'배포하기',async()=>{
+        await api('general-task-status',{id:t.id,status:t.status==='published'?'draft':'published'});
+        await generalTasksView(parent);
+      },true),
+      button('보관',async()=>{
+        await api('general-task-status',{id:t.id,status:'archived'});
+        await generalTasksView(parent);
+      },true)
+    );
+  });
+
+  // 3. 새 알림장 작성
+  const annForm=card(parent,'새 알림장 작성');
+  const annTitle=field(annForm,'알림장 제목','annTitle');
+  const annContent=field(annForm,'알림장 내용','annContent','','textarea');
+  const annRecheck=field(annForm,'내용 수정 시 학생 다시 확인 필수 (require_recheck)','annRecheck','','checkbox');
+  async function submitAnn(status){
+    const payload={
+      class_id:classId,
+      title:annTitle.value,
+      content:annContent.value,
+      require_recheck:annRecheck.checked,
+      status
+    };
+    await api('announcement-save',payload);
+    notice(status==='published'?'알림장을 게시했습니다.':'알림장 초안을 저장했습니다.');
+    await generalTasksView(parent);
+  }
+  add(annForm,button('알림장 초안 저장',()=>submitAnn('draft'),true),button('알림장 게시',()=>submitAnn('published')));
+
+  // 4. 게시된 알림장 목록
+  const annListBox=card(parent,'게시된 알림장 목록');
+  const annItems=await api('announcements?class_id='+encodeURIComponent(classId));
+  if(!annItems.length)empty(annListBox,'등록된 알림장이 없습니다.');
+  annItems.forEach(a=>{
+    const item=card(annListBox,a.title);
+    const stLabel={draft:'임시 초안',published:'게시 중',archived:'보관됨'}[a.status]||a.status;
+    const stats=a.stats||{};
+    add(item,el('p',stLabel+' · 버전: v'+a.version+(a.require_recheck?' · 수정 시 재확인 필수':'')+' · 게시: '+stamp(a.published_at)));
+    if(a.content)add(item,el('p',a.content,{className:'muted'}));
+    add(item,el('p','확인한 학생: '+(stats.acknowledged_count||0)+'명 / 전체 '+(stats.total_students||0)+'명',{style:'font-weight:600;'}));
+    add(item,
+      button('확인한 학생 명단 보기',()=>openAnnouncementReadsModal(a.id),true),
+      button(a.status==='published'?'초안으로 전환':'게시하기',async()=>{
+        await api('announcement-status',{id:a.id,status:a.status==='published'?'draft':'published'});
+        await generalTasksView(parent);
+      },true),
+      button('보관',async()=>{
+        await api('announcement-status',{id:a.id,status:'archived'});
+        await generalTasksView(parent);
+      },true)
+    );
+  });
+}
+
+async function openTaskRecordsModal(parent, taskId) {
+  const data=await api('general-task-records?task_id='+encodeURIComponent(taskId));
+  const backdrop=el('div',null,{className:'credential-modal-backdrop'});
+  const dialog=el('section',null,{className:'credential-modal',role:'dialog',ariaModal:'true',style:'max-width:720px;max-height:85vh;overflow-y:auto;'});
+  dialog.append(el('h3','학생별 과제 확인 현황: '+data.task.title));
+  const listDiv=el('div',null,{className:'task-records-list'});
+
+  const stNames={assigned:'미완료',completed:'학생 완료',verified:'교사 확인 완료',needs_revision:'재확인 요청 중',exempted:'면제',cancelled:'취소'};
+
+  data.records.forEach(r=>{
+    const row=el('div',null,{className:'card roster-row',style:'margin:8px 0;padding:12px;'});
+    const badgeColor={assigned:'#64748b',completed:'#2563eb',verified:'#16a34a',needs_revision:'#d97706',exempted:'#9333ea',cancelled:'#dc2626'}[r.status]||'#64748b';
+    const badge=el('span',' ['+(stNames[r.status]||r.status)+']',{style:'color:'+badgeColor+';font-weight:700;margin-left:6px;'});
+    const heading=el('h4',r.student_number+' '+r.student_name);
+    heading.append(badge);
+    row.append(heading);
+
+    if(r.completed_at)row.append(el('p','학생 완료 시각: '+stamp(r.completed_at),{className:'muted'}));
+    if(r.verified_at)row.append(el('p','교사 확인 시각: '+stamp(r.verified_at),{className:'muted'}));
+    if(r.revision_note)row.append(el('p','재확인 안내 문구: '+r.revision_note,{style:'color:#d97706;'}));
+    if(r.exemption_reason)row.append(el('p','면제/취소 사유: '+r.exemption_reason,{style:'color:#9333ea;'}));
+
+    const actions=el('div',null,{className:'toolbar',style:'margin-top:6px;'});
+    if(r.status==='completed'){
+      actions.append(button('확인 완료 (확인 도장)',async()=>{
+        await api('general-task-verify',{task_id:taskId,student_id:r.student_id,expected_revision:r.revision});
+        backdrop.remove();
+        openTaskRecordsModal(parent,taskId);
+        notice(r.student_name+' 학생의 과제를 확인 완료했습니다.');
+      }));
+      actions.append(button('보완 요청',async()=>{
+        const note=prompt('학생에게 보낼 보완 안내 문구를 입력하세요:','과제 내용을 보완하여 다시 제출해 주세요.');
+        if(!note)return;
+        await api('general-task-revision',{task_id:taskId,student_id:r.student_id,revision_note:note,expected_revision:r.revision});
+        backdrop.remove();
+        openTaskRecordsModal(parent,taskId);
+        notice(r.student_name+' 학생에게 보완을 요청했습니다.');
+      },true));
+    } else if(r.status==='verified'){
+      actions.append(button('확인 취소 (재검토)',async()=>{
+        const reason=prompt('확인을 취소하고 재검토로 전환하는 사유를 입력하세요:','확인 내용 재점검');
+        if(!reason)return;
+        await api('general-task-reopen',{task_id:taskId,student_id:r.student_id,reason,status:'completed',expected_revision:r.revision});
+        backdrop.remove();
+        openTaskRecordsModal(parent,taskId);
+        notice(r.student_name+' 학생의 과제 확인을 취소하고 재검토 상태로 전환했습니다.');
+      },true));
+    } else if(r.status==='exempted'||r.status==='cancelled'){
+      actions.append(button('면제/취소 해제 (과제 재개)',async()=>{
+        const reason=prompt('면제/취소를 해제하고 과제를 재개하는 사유를 입력하세요:','학생 요청/출석으로 재개');
+        if(!reason)return;
+        await api('general-task-reopen',{task_id:taskId,student_id:r.student_id,reason,status:'assigned',expected_revision:r.revision});
+        backdrop.remove();
+        openTaskRecordsModal(parent,taskId);
+        notice(r.student_name+' 학생의 과제를 재개했습니다.');
+      },true));
+    }
+
+    if(r.status!=='exempted'&&r.status!=='cancelled'){
+      actions.append(button('면제/취소',async()=>{
+        const reason=prompt('과제 면제/취소 사유를 입력하세요 (예: 결석, 보건실):','결석');
+        if(!reason)return;
+        await api('general-task-exempt',{task_id:taskId,student_id:r.student_id,status:'exempted',reason,expected_revision:r.revision});
+        backdrop.remove();
+        openTaskRecordsModal(parent,taskId);
+        notice(r.student_name+' 학생의 과제를 면제 처리했습니다.');
+      },true));
+    }
+    row.append(actions);
+    listDiv.append(row);
+  });
+
+  dialog.append(listDiv);
+  const closeBtn=button('닫기',()=>backdrop.remove());
+  dialog.append(closeBtn);
+  backdrop.append(dialog);
+  $('workspace')?.append(backdrop);
+}
+
+async function openAnnouncementReadsModal(announcementId) {
+  const data=await api('announcement-reads?announcement_id='+encodeURIComponent(announcementId));
+  const backdrop=el('div',null,{className:'credential-modal-backdrop'});
+  const dialog=el('section',null,{className:'credential-modal',role:'dialog',ariaModal:'true',style:'max-width:640px;max-height:85vh;overflow-y:auto;'});
+  dialog.append(el('h3','알림장 읽음/확인 명단: '+data.announcement.title+' (v'+data.announcement.version+')'));
+  const listDiv=el('div',null,{className:'announcement-reads-list',style:'margin:10px 0;'});
+
+  data.reads.forEach(r=>{
+    const p=el('p',r.student_number+' '+r.student_name+' — ');
+    if(r.is_current_version){
+      p.append(el('span','확인 완료 (v'+r.acknowledged_version+' · '+stamp(r.acknowledged_at)+')',{style:'color:#16a34a;font-weight:600;'}));
+    }else if(r.acknowledged){
+      p.append(el('span','이전 버전만 확인 (v'+r.acknowledged_version+' · 재확인 대기)',{style:'color:#d97706;'}));
+    }else{
+      p.append(el('span','미확인',{style:'color:#94a3b8;'}));
+    }
+    listDiv.append(p);
+  });
+  dialog.append(listDiv);
+  dialog.append(button('닫기',()=>backdrop.remove()));
+  backdrop.append(dialog);
+  $('workspace')?.append(backdrop);
+}
+
+async function studentTasksView(parent) {
+  await beforeNavigate();beforeNavigate=async()=>{};cleanup();parent.replaceChildren();
+  parent.append(button('← 서술형 과제 목록으로',async()=>{await refresh();render();},true));
+
+  // 1. 내 할 일 (일반 과제)
+  const taskBox=card(parent,'내 할 일 (일반 과제)');
+  const tasks=await api('general-tasks');
+  if(!tasks.length)empty(taskBox,'배정된 일반 과제가 없습니다.');
+  const stNames={assigned:'미완료',completed:'완료 (선생님 확인 대기)',verified:'확인 완료 ✅',needs_revision:'다시 확인 필요 ⚠️',exempted:'면제됨',cancelled:'취소됨'};
+
+  tasks.forEach(t=>{
+    const rec=t.record||{};
+    const item=card(taskBox,t.title);
+    const badgeColor={assigned:'#64748b',completed:'#2563eb',verified:'#16a34a',needs_revision:'#d97706',exempted:'#9333ea',cancelled:'#dc2626'}[rec.status]||'#64748b';
+    const badge=el('span',' ['+(stNames[rec.status]||rec.status)+']',{style:'color:'+badgeColor+';font-weight:700;margin-left:6px;'});
+    item.querySelector('h2')?.append(badge);
+
+    if(t.description)add(item,el('p',t.description));
+    if(t.due_at)add(item,el('p','마감: '+stamp(t.due_at),{className:'muted'}));
+
+    if(rec.status==='needs_revision'&&rec.revision_note){
+      item.append(el('p','선생님의 재확인 안내: '+rec.revision_note,{style:'color:#d97706;background:#fffbeb;padding:8px;border-radius:6px;margin:6px 0;'}));
+    }
+    if(rec.exemption_reason){
+      item.append(el('p','사유: '+rec.exemption_reason,{style:'color:#9333ea;'}));
+    }
+
+    if(rec.status==='assigned'||rec.status==='needs_revision'){
+      item.append(button(rec.status==='needs_revision'?'다시 완료했어요':'완료했어요 (완료 표시)',async()=>{
+        await api('general-task-complete',{task_id:t.id,expected_revision:rec.revision});
+        notice('과제 완료를 표시했습니다.');
+        await studentTasksView(parent);
+      }));
+    }else if(rec.status==='completed'){
+      item.append(el('p','선생님 확인 대기 중입니다. (완료 시각: '+stamp(rec.completed_at)+')',{style:'color:#2563eb;font-weight:600;'}));
+    }else if(rec.status==='verified'){
+      item.append(el('p','선생님이 확인 완료했습니다! (확인 시각: '+stamp(rec.verified_at)+')',{style:'color:#16a34a;font-weight:600;'}));
+    }
+  });
+
+  // 2. 우리 반 알림장
+  const annBox=card(parent,'우리 반 알림장');
+  const anns=await api('announcements');
+  if(!anns.length)empty(annBox,'게시된 알림장이 없습니다.');
+
+  anns.forEach(a=>{
+    const item=card(annBox,a.title);
+    add(item,el('p','버전: v'+a.version+' · 게시: '+stamp(a.published_at),{className:'muted'}));
+    if(a.content)add(item,el('p',a.content,{style:'white-space:pre-wrap;margin:8px 0;'}));
+
+    const readSt=a.read_status||{};
+    if(readSt.acknowledged&&!readSt.needs_recheck){
+      item.append(el('p','확인 완료 (v'+readSt.acknowledged_version+' · '+stamp(readSt.acknowledged_at)+')',{style:'color:#16a34a;font-weight:600;'}));
+    }else{
+      if(readSt.acknowledged&&readSt.needs_recheck){
+        item.append(el('p','⚠️ 공지 내용이 수정되어 다시 확인이 필요합니다!',{style:'color:#d97706;font-weight:600;'}));
+      }
+      item.append(button(readSt.acknowledged?'새 내용 확인했어요':'확인했어요 (읽음 표시)',async()=>{
+        await api('announcement-acknowledge',{announcement_id:a.id});
+        notice('알림장을 확인했습니다.');
+        await studentTasksView(parent);
+      }));
+    }
+  });
+}
+

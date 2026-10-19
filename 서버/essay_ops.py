@@ -59,7 +59,8 @@ def inspect(path):
                     digest.update(json.dumps(row, ensure_ascii=False).encode())
         foundation=hashlib.sha256();foundation_counts={}
         for table in ['class_teacher_grants','student_processing_permissions','student_offline_keys','foundation_migrations','game_runtime_scopes',
-                      'curriculum_releases','standards','problem_learning_specs','lesson_templates','ai_promise_acknowledgements']:
+                      'curriculum_releases','standards','problem_learning_specs','lesson_templates','ai_promise_acknowledgements',
+                      'game_content_sets','game_content_sessions','game_content_participants','game_content_attempts','game_content_progress']:
             if db.execute('SELECT 1 FROM sqlite_master WHERE name=?',(table,)).fetchone():
                 rows=db.execute('SELECT * FROM '+table+' ORDER BY 1,2').fetchall();foundation_counts[table]=len(rows)
                 foundation.update(table.encode())

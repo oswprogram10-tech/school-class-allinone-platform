@@ -6,9 +6,10 @@
   <title>생각쑥쑥 · 함께 탐구실 (학생 배움터)</title>
   <link rel="stylesheet" href="/학생용_프로그램/essay.css">
   <link rel="stylesheet" href="inquiry.css">
+  <script defer src="/학생용_프로그램/essay-toolkit.js"></script>
   <script defer src="inquiry.js"></script>
 </head>
-<body data-role="student">
+<body data-role="student" data-toolkit-scope="inquiry">
   <header>
     <div>
       <p class="eyebrow">친구들과 생각을 모아요</p>
@@ -80,6 +81,22 @@
         <p id="activityGuide" style="background:#f8fafc;padding:10px 14px;border-radius:8px;font-size:14px;margin:8px 0 0;white-space:pre-wrap;"></p>
       </div>
 
+      <!-- Jigsaw Stage Banner (Shown in Jigsaw mode) -->
+      <div id="jigsawStageBanner" class="card" style="background:#f0fdf4;border-color:#86efac;margin-bottom:12px;" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <span class="chip" style="background:#dcfce7;color:#166534;font-weight:700;">🧩 직소 협동학습</span>
+            <span id="jigsawCurrentStageBadge" class="chip" style="background:#e0f2fe;color:#0369a1;font-weight:700;margin-left:6px;">단계명</span>
+            <div id="jigsawTopicAssigned" style="margin-top:6px;font-weight:600;color:#14532d;">
+              내 담당 소주제: <span id="jigsawMyTopicTitle">...</span>
+            </div>
+          </div>
+          <div id="jigsawStageNoticeText" style="font-size:14px;color:#166534;max-width:400px;">
+            안내 메시지
+          </div>
+        </div>
+      </div>
+
       <!-- Group Banner & My Role -->
       <div id="groupBanner" class="group-banner">
         <div>
@@ -97,6 +114,7 @@
       <!-- Workspace Tabs -->
       <div class="workspace-tabs" role="tablist">
         <button id="tabBtnCards" type="button" class="tab-btn active">💡 생각 카드 & 모둠 기록</button>
+        <button id="tabBtnJigsaw" type="button" class="tab-btn" hidden>🧩 직소 소주제 요약 & 공유</button>
         <button id="tabBtnMission" type="button" class="tab-btn">🎯 협력 미션</button>
         <button id="tabBtnReflection" type="button" class="tab-btn">🌱 모둠 성찰</button>
         <button id="tabBtnExitTicket" type="button" class="tab-btn">🎫 나의 출구 티켓 (비밀 보장)</button>
@@ -283,6 +301,64 @@
             <div id="groupFilesListContainer">
               <!-- Rendered by JS -->
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Jigsaw: Personal Subtopic Summary, Sharing, & Gate -->
+      <div id="paneJigsaw" class="tab-pane" hidden>
+        <!-- 1. Personal Subtopic Summary Editor (Expert Inquiry) -->
+        <div class="card" style="margin-top:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <div>
+              <h3 style="margin:0;">📝 나의 소주제 탐구 요약 (전문가 활동)</h3>
+              <p class="muted" style="margin:2px 0 0;font-size:13px;">전문가 모둠에서 탐구한 핵심 내용을 정리하세요. 모집단으로 돌아가 모둠원들에게 설명할 때 이 요약본을 활용합니다.</p>
+            </div>
+            <span id="jigsawSummarySaveNotice" style="font-size:13px;color:var(--green);font-weight:600;"></span>
+          </div>
+          <label style="font-weight:600;font-size:14px;margin-bottom:4px;" for="jigsawSummaryText">소주제 핵심 정리 (요약글)
+            <textarea id="jigsawSummaryText" class="answer" style="min-height:120px;font-size:16px;margin-top:4px;" placeholder="내가 맡은 소주제의 핵심 내용과 이유, 발견한 사실을 알기 쉽게 요약하세요..."></textarea>
+          </label>
+          <label style="font-weight:600;font-size:14px;margin-top:10px;margin-bottom:4px;" for="jigsawKeyPointsInput">모둠원에게 전할 핵심 요점 (쉼표 또는 줄바꿈으로 구분)
+            <input id="jigsawKeyPointsInput" placeholder="예: 햇빛이 강할수록 증발 빠름, 표면적이 넓을수록 빠름, 바람이 불수록 빠름" style="margin-top:4px;">
+          </label>
+          <div class="actions" style="justify-content:flex-end;margin-top:12px;">
+            <button id="btnSavePersonalSummary" type="button">💾 내 소주제 요약 저장하기</button>
+          </div>
+        </div>
+
+        <!-- 2. Home Group Sharing & Explanation Reporting (Home Sharing Stage) -->
+        <div id="jigsawSharingSection" class="card" style="border-left:4px solid #3b82f6;">
+          <h3 style="margin:0 0 6px;">🗣️ 모집단 복귀·설명 완료 보고</h3>
+          <p class="muted" style="margin:0 0 10px;font-size:13px;">
+            모집단(홈 모둠)으로 돌아와 자신이 맡은 소주제를 친구들에게 모두 설명했다면, 아래 버튼을 눌러 완료를 보고하세요.
+          </p>
+          <div id="jigsawExplanationStatusBox" style="padding:10px 14px;background:#f8fafc;border-radius:8px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <div>
+              <span style="font-size:14px;font-weight:600;">나의 설명 완료 상태:</span>
+              <span id="jigsawExplanationStatusBadge" class="chip">대기 중</span>
+              <span id="jigsawTeacherConfirmedBadge" class="chip" style="background:#ecfdf5;color:#065f46;margin-left:6px;" hidden>선생님 확인 완료</span>
+            </div>
+            <button id="btnReportExplanation" type="button" style="min-height:36px;">✅ 친구들에게 설명 완료했습니다</button>
+          </div>
+          <!-- Peer summaries in my home group -->
+          <div style="margin-top:16px;">
+            <h4 style="margin:0 0 8px;">👥 우리 모집단 친구들의 소주제 요약 살펴보기</h4>
+            <div id="jigsawPeerSummariesList" style="display:flex;flex-direction:column;gap:8px;">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Final Submission Gate Status (Final Submission Stage) -->
+        <div id="jigsawFinalGateSection" class="card" style="border-left:4px solid #f59e0b;">
+          <h3 style="margin:0 0 6px;">🚪 모둠 최종 종합 제출 게이트</h3>
+          <p class="muted" style="margin:0 0 10px;font-size:13px;">
+            우리 모집단의 모든 소주제 준비가 끝났는지 확인하고 모둠의 최종 결론을 제출합니다.
+          </p>
+          <div id="jigsawGateChecklist" style="margin-bottom:12px;"></div>
+          <div class="actions" style="justify-content:flex-end;">
+            <button id="btnSubmitFinalJigsaw" type="button" style="font-weight:700;font-size:16px;">🏁 모둠 최종 결론 제출하기</button>
           </div>
         </div>
       </div>

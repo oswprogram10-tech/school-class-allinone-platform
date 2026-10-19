@@ -441,6 +441,100 @@ def dispatch(handler) -> bool:
             handler.json_response(200, res)
             return True
 
+        # --- Jigsaw Learning Routes ---
+        if action == "jigsaw-personal-summary" and handler.command == "GET":
+            activity_id = q("activity_id")
+            student_id = q("student_id") or None
+            if not activity_id:
+                raise InquiryError("activity_id가 필요합니다.", 400)
+            res = service.get_personal_summary(actor, activity_id, student_id)
+            handler.json_response(200, res)
+            return True
+
+        if action == "jigsaw-gate" and handler.command == "GET":
+            activity_id = q("activity_id")
+            group_id = q("group_id")
+            if not activity_id or not group_id:
+                raise InquiryError("activity_id와 group_id가 필요합니다.", 400)
+            res = service.check_final_submission_gate(actor, activity_id, group_id)
+            handler.json_response(200, res)
+            return True
+
+        if action == "jigsaw-events" and handler.command == "GET":
+            activity_id = q("activity_id")
+            group_id = q("group_id") or None
+            student_id = q("student_id") or None
+            if not activity_id:
+                raise InquiryError("activity_id가 필요합니다.", 400)
+            res = service.list_process_events(actor, activity_id, group_id, student_id)
+            handler.json_response(200, {"events": res})
+            return True
+
+        if action == "jigsaw-topics" and handler.command == "POST":
+            activity_id = payload.get("activity_id")
+            if not activity_id:
+                raise InquiryError("activity_id가 필요합니다.", 400)
+            res = service.configure_jigsaw_topics(actor, activity_id, payload)
+            handler.json_response(200, res)
+            return True
+
+        if action == "jigsaw-assign" and handler.command == "POST":
+            activity_id = payload.get("activity_id")
+            if not activity_id:
+                raise InquiryError("activity_id가 필요합니다.", 400)
+            res = service.assign_jigsaw_groups(actor, activity_id, payload)
+            handler.json_response(200, res)
+            return True
+
+        if action == "jigsaw-stage" and handler.command == "POST":
+            activity_id = payload.get("activity_id")
+            if not activity_id:
+                raise InquiryError("activity_id가 필요합니다.", 400)
+            res = service.set_jigsaw_stage(actor, activity_id, payload)
+            handler.json_response(200, res)
+            return True
+
+        if action == "jigsaw-personal-summary" and handler.command == "POST":
+            activity_id = payload.get("activity_id")
+            if not activity_id:
+                raise InquiryError("activity_id가 필요합니다.", 400)
+            res = service.save_personal_summary(actor, activity_id, payload)
+            handler.json_response(200, res)
+            return True
+
+        if action == "jigsaw-explain-report" and handler.command == "POST":
+            activity_id = payload.get("activity_id")
+            if not activity_id:
+                raise InquiryError("activity_id가 필요합니다.", 400)
+            res = service.report_jigsaw_explanation(actor, activity_id, payload)
+            handler.json_response(200, res)
+            return True
+
+        if action == "jigsaw-explain-confirm" and handler.command == "POST":
+            activity_id = payload.get("activity_id")
+            if not activity_id:
+                raise InquiryError("activity_id가 필요합니다.", 400)
+            res = service.confirm_jigsaw_explanation(actor, activity_id, payload)
+            handler.json_response(200, res)
+            return True
+
+        if action == "jigsaw-exemption" and handler.command == "POST":
+            activity_id = payload.get("activity_id")
+            if not activity_id:
+                raise InquiryError("activity_id가 필요합니다.", 400)
+            res = service.set_student_jigsaw_exemption(actor, activity_id, payload)
+            handler.json_response(200, res)
+            return True
+
+        if action == "jigsaw-final-submit" and handler.command == "POST":
+            activity_id = payload.get("activity_id")
+            group_id = payload.get("group_id")
+            if not activity_id or not group_id:
+                raise InquiryError("activity_id와 group_id가 필요합니다.", 400)
+            res = service.submit_final_jigsaw(actor, activity_id, group_id, payload)
+            handler.json_response(200, res)
+            return True
+
         raise InquiryError(f"알 수 없는 요청 경로입니다: {action}", 404)
 
     except InquiryError as err:

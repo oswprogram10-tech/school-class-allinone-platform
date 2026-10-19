@@ -24,6 +24,7 @@ import uuid
 
 from .identity import IdentityError
 from .inquiry_file_validation import InquiryFileValidationMixin
+from .jigsaw_inquiry import JigsawInquiryMixin
 
 
 GROUP_COLORS = [
@@ -70,7 +71,7 @@ def _generate_entry_code() -> str:
     return "".join(secrets.choice(chars) for _ in range(6))
 
 
-class CloudInquiryService(InquiryFileValidationMixin):
+class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
     """Firestore-backed collaborative group inquiry learning service."""
 
     def __init__(self, identity_service, assessment_data_service=None, storage_bucket=None):
@@ -262,6 +263,19 @@ class CloudInquiryService(InquiryFileValidationMixin):
         if not isinstance(mission_config, dict):
             mission_config = {}
 
+        mode = str(payload.get("mode") or "standard").strip().lower()
+        if mode not in ("standard", "jigsaw"):
+            mode = "standard"
+
+        jigsaw_config = payload.get("jigsaw_config") or {}
+        if not isinstance(jigsaw_config, dict):
+            jigsaw_config = {}
+        if mode == "jigsaw":
+            jigsaw_config.setdefault("stage", "home_prep")
+            jigsaw_config.setdefault("revision", 1)
+            jigsaw_config.setdefault("topics", [])
+            jigsaw_config.setdefault("exemptions", [])
+
         now = _utc_now()
         activity_id = f"inq_{_ident()}"
 
@@ -290,6 +304,8 @@ class CloudInquiryService(InquiryFileValidationMixin):
             "entry_code": entry_code,
             "code_active": True,
             "mission_config": mission_config,
+            "mode": mode,
+            "jigsaw_config": jigsaw_config,
             "created_at": now,
             "updated_at": now,
             "closed_at": None,
@@ -323,12 +339,20 @@ class CloudInquiryService(InquiryFileValidationMixin):
             raise IdentityError("활동을 찾을 수 없습니다.", 404, "ACTIVITY_NOT_FOUND")
         act = act_doc.to_dict()
 
+        if act.get("mode") == "jigsaw":
+            act["jigsaw_config"] = act.get("jigsaw_config") or {}
+            act["mode"] = "jigsaw"
+        else:
+            act["jigsaw_config"] = None
+
         role = actor.get("role")
         if role == "teacher":
             if act["teacher_id"] != actor["id"]:
                 raise IdentityError("해당 활동에 대한 접근 권한이 없습니다.", 403, "ACCESS_DENIED")
             groups = self._fetch_activity_groups_detail(activity_id)
             act["groups"] = groups
+            mem_snaps = self.db.collection("inquiryGroupMembers").where("activity_id", "==", activity_id).stream()
+            act["members"] = [m.to_dict() for m in mem_snaps]
             act["is_teacher"] = True
             act["mission_status"] = self._resolve_mission_status(act.get("mission_config", {}))
             return act
@@ -339,14 +363,36 @@ class CloudInquiryService(InquiryFileValidationMixin):
             my_group = None
             if mem_ref:
                 m_data = mem_ref[0].to_dict()
-                g_doc = self.db.collection("inquiryGroups").document(m_data["group_id"]).get()
-                g_data = g_doc.to_dict() if g_doc.exists else {}
+                target_gid = m_data.get("group_id")
+                if act.get("mode") == "jigsaw":
+                    j_stage = (act.get("jigsaw_config") or {}).get("stage", "home_prep")
+                    if j_stage == "expert_inquiry":
+                        target_gid = m_data.get("expert_group_id") or target_gid
+                    else:
+                        target_gid = m_data.get("home_group_id") or target_gid
+
+                g_doc = self.db.collection("inquiryGroups").document(target_gid).get() if target_gid else None
+                g_data = g_doc.to_dict() if g_doc and g_doc.exists else {}
                 my_group = {
-                    "group_id": m_data["group_id"],
+                    "group_id": target_gid,
+                    "home_group_id": m_data.get("home_group_id"),
+                    "expert_group_id": m_data.get("expert_group_id"),
+                    "topic_id": m_data.get("topic_id"),
                     "role": m_data.get("role", "진행자"),
                     "group_name": g_data.get("name", ""),
                     "group_color": g_data.get("color", "#1E6B4B"),
+                    "explanation_status": m_data.get("explanation_status", "pending"),
+                    "teacher_confirmed": m_data.get("teacher_confirmed", False),
                 }
+                if act.get("mode") == "jigsaw":
+                    act["jigsaw_info"] = {
+                        "mode": "jigsaw",
+                        "stage": (act.get("jigsaw_config") or {}).get("stage", "home_prep"),
+                        "active_group_id": target_gid,
+                        "home_group_id": m_data.get("home_group_id"),
+                        "expert_group_id": m_data.get("expert_group_id"),
+                        "topic_id": m_data.get("topic_id"),
+                    }
             act["is_teacher"] = False
             act["my_group"] = my_group
             act["mission_status"] = self._resolve_mission_status(act.get("mission_config", {}))
@@ -438,6 +484,8 @@ class CloudInquiryService(InquiryFileValidationMixin):
             "entry_code": entry_code,
             "code_active": True,
             "mission_config": original.get("mission_config", {}),
+            "mode": original.get("mode", "standard"),
+            "jigsaw_config": dict(original.get("jigsaw_config") or {}),
             "created_at": now,
             "updated_at": now,
             "closed_at": None,
@@ -469,14 +517,22 @@ class CloudInquiryService(InquiryFileValidationMixin):
         group_list = [g.to_dict() for g in grps if (g.to_dict() or {}).get("status") != "inactive"]
         group_list.sort(key=lambda x: (x.get("order_index", 0), x.get("created_at", "")))
 
+        all_mem_snaps = list(self.db.collection("inquiryGroupMembers").where("activity_id", "==", activity_id).stream())
+        all_mems = [m.to_dict() for m in all_mem_snaps]
+
         result = []
         for g in group_list:
             g_id = g["id"]
-            # members
-            m_snaps = self.db.collection("inquiryGroupMembers").where("group_id", "==", g_id).stream()
+            g_type = g.get("group_type", "standard")
+            if g_type == "expert":
+                matched = [m for m in all_mems if m.get("expert_group_id") == g_id]
+            elif g_type == "home":
+                matched = [m for m in all_mems if m.get("home_group_id") == g_id or (not m.get("home_group_id") and m.get("group_id") == g_id)]
+            else:
+                matched = [m for m in all_mems if m.get("group_id") == g_id or m.get("home_group_id") == g_id]
+
             members = []
-            for m in m_snaps:
-                m_data = m.to_dict()
+            for m_data in matched:
                 s_id = m_data.get("student_id")
                 s_doc = self.db.collection("students").document(s_id).get() if s_id else None
                 s_name = (s_doc.to_dict() if s_doc and s_doc.exists else {}).get("name", s_id)
@@ -484,11 +540,17 @@ class CloudInquiryService(InquiryFileValidationMixin):
                 mem_rec = self.db.collection("classMemberships").where("student_id", "==", s_id).limit(1).get()
                 s_num = mem_rec[0].to_dict().get("number", "") if mem_rec else ""
                 members.append({
-                    "id": m.id,
+                    "id": m_data.get("id", f"{activity_id}__{s_id}"),
                     "student_id": s_id,
                     "role": m_data.get("role", "진행자"),
                     "display_name": s_name,
                     "number": s_num,
+                    "home_group_id": m_data.get("home_group_id"),
+                    "expert_group_id": m_data.get("expert_group_id"),
+                    "topic_id": m_data.get("topic_id"),
+                    "explanation_status": m_data.get("explanation_status", "pending"),
+                    "explanation_note": m_data.get("explanation_note", ""),
+                    "teacher_confirmed": m_data.get("teacher_confirmed", False),
                 })
             try:
                 members.sort(key=lambda x: int(x["number"]) if str(x["number"]).isdigit() else 9999)
@@ -944,9 +1006,17 @@ class CloudInquiryService(InquiryFileValidationMixin):
             if not m_doc.exists:
                 raise IdentityError("아직 모둠에 배정되지 않았습니다. 선생님께 문의해 주세요.", 403, "NOT_ASSIGNED")
             my_m = m_doc.to_dict()
-            if group_id and group_id != my_m["group_id"]:
-                raise IdentityError("다른 모둠의 탐구실에는 접근할 수 없습니다.", 403, "ACCESS_DENIED")
-            group_id = my_m["group_id"]
+            if act.get("mode") == "jigsaw":
+                stage = (act.get("jigsaw_config") or {}).get("stage", "home_prep")
+                allowed_group = my_m.get("expert_group_id") if stage == "expert_inquiry" else (my_m.get("home_group_id") or my_m.get("group_id"))
+                if group_id and group_id != allowed_group:
+                    stage_name = "전문가 탐구" if stage == "expert_inquiry" else "모집단"
+                    raise IdentityError(f"현재 {stage_name} 단계에서는 지정된 모둠에만 접근할 수 있습니다.", 403, "ACCESS_DENIED")
+                group_id = allowed_group
+            else:
+                if group_id and group_id != my_m["group_id"]:
+                    raise IdentityError("다른 모둠의 탐구실에는 접근할 수 없습니다.", 403, "ACCESS_DENIED")
+                group_id = my_m["group_id"]
 
         grp = self._verify_group_in_activity(group_id, activity_id)
         now = _utc_now()
@@ -999,18 +1069,22 @@ class CloudInquiryService(InquiryFileValidationMixin):
         teacher_note = (t_note_doc.to_dict() if t_note_doc.exists else {}).get("note", "")
 
         # Fetch group members
-        m_snaps = self.db.collection("inquiryGroupMembers").where("group_id", "==", group_id).stream()
+        all_mem_snaps = list(self.db.collection("inquiryGroupMembers").where("activity_id", "==", activity_id).stream())
         members = []
-        for m in m_snaps:
+        for m in all_mem_snaps:
             m_data = m.to_dict()
-            s_id = m_data.get("student_id")
-            s_doc = self.db.collection("students").document(s_id).get() if s_id else None
-            s_name = (s_doc.to_dict() if s_doc and s_doc.exists else {}).get("name", s_id)
-            members.append({
-                "student_id": s_id,
-                "role": m_data.get("role", "진행자"),
-                "display_name": s_name,
-            })
+            if m_data.get("group_id") == group_id or m_data.get("home_group_id") == group_id or m_data.get("expert_group_id") == group_id:
+                s_id = m_data.get("student_id")
+                s_doc = self.db.collection("students").document(s_id).get() if s_id else None
+                s_name = (s_doc.to_dict() if s_doc and s_doc.exists else {}).get("name", s_id)
+                members.append({
+                    "student_id": s_id,
+                    "role": m_data.get("role", "진행자"),
+                    "display_name": s_name,
+                    "home_group_id": m_data.get("home_group_id"),
+                    "expert_group_id": m_data.get("expert_group_id"),
+                    "topic_id": m_data.get("topic_id"),
+                })
 
         return {
             "activity": {
@@ -1051,6 +1125,11 @@ class CloudInquiryService(InquiryFileValidationMixin):
             "teacher_note": teacher_note if is_teacher else "",
             "files": self.list_group_files(actor, activity_id, group_id),
             "is_teacher": is_teacher,
+            "jigsaw": {
+                "mode": act.get("mode", "standard"),
+                "stage": (act.get("jigsaw_config") or {}).get("stage", "home_prep"),
+                "topics": (act.get("jigsaw_config") or {}).get("topics", []),
+            } if act.get("mode") == "jigsaw" else None,
         }
 
     def sync_shared_notes(
@@ -1070,8 +1149,18 @@ class CloudInquiryService(InquiryFileValidationMixin):
         role = actor.get("role")
         if role == "student":
             mem = self.db.collection("inquiryGroupMembers").document(f"{activity_id}__{actor['id']}").get()
-            if not mem.exists or mem.to_dict().get("group_id") != group_id:
+            if not mem.exists:
                 raise IdentityError("소속 모둠의 공유 기록만 수정할 수 있습니다.", 403, "ACCESS_DENIED")
+            m_data = mem.to_dict()
+            if act.get("mode") == "jigsaw":
+                stage = (act.get("jigsaw_config") or {}).get("stage", "home_prep")
+                allowed_group = m_data.get("expert_group_id") if stage == "expert_inquiry" else (m_data.get("home_group_id") or m_data.get("group_id"))
+                if group_id != allowed_group:
+                    stage_name = "전문가 탐구" if stage == "expert_inquiry" else "모집단"
+                    raise IdentityError(f"현재 {stage_name} 단계에서 허용된 모둠의 공유 기록만 수정할 수 있습니다.", 403, "ACCESS_DENIED")
+            else:
+                if m_data.get("group_id") != group_id:
+                    raise IdentityError("소속 모둠의 공유 기록만 수정할 수 있습니다.", 403, "ACCESS_DENIED")
         elif role == "teacher":
             if act["teacher_id"] != actor["id"]:
                 raise IdentityError("담당 교사만 수정할 수 있습니다.", 403, "ACCESS_DENIED")
@@ -1179,6 +1268,16 @@ class CloudInquiryService(InquiryFileValidationMixin):
         }
         note_ref.update(updated_note)
 
+        if act.get("mode") == "jigsaw":
+            self.record_process_event(
+                activity_id=activity_id,
+                class_id=act["class_id"],
+                group_id=group_id,
+                student_id=actor["id"] if role == "student" else None,
+                event_type="artifact_version",
+                details={"version": new_version, "cards_count": len(cards), "action": "sync_notes"},
+            )
+
         return {
             "conflict": False,
             "version": new_version,
@@ -1205,9 +1304,19 @@ class CloudInquiryService(InquiryFileValidationMixin):
         author_name = actor.get("name", "학생")
         if role == "student":
             mem = self.db.collection("inquiryGroupMembers").document(f"{activity_id}__{actor['id']}").get()
-            if not mem.exists or mem.to_dict().get("group_id") != group_id:
+            if not mem.exists:
                 raise IdentityError("해당 모둠의 학생만 카드를 추가할 수 있습니다.", 403, "ACCESS_DENIED")
-            user_role_label = mem.to_dict().get("role", "학생")
+            m_data = mem.to_dict()
+            if act.get("mode") == "jigsaw":
+                stage = (act.get("jigsaw_config") or {}).get("stage", "home_prep")
+                allowed_group = m_data.get("expert_group_id") if stage == "expert_inquiry" else (m_data.get("home_group_id") or m_data.get("group_id"))
+                if group_id != allowed_group:
+                    stage_name = "전문가 탐구" if stage == "expert_inquiry" else "모집단"
+                    raise IdentityError(f"현재 {stage_name} 단계에서 허용된 모둠에만 카드를 추가할 수 있습니다.", 403, "ACCESS_DENIED")
+            else:
+                if m_data.get("group_id") != group_id:
+                    raise IdentityError("해당 모둠의 학생만 카드를 추가할 수 있습니다.", 403, "ACCESS_DENIED")
+            user_role_label = m_data.get("role", "학생")
         elif role == "teacher":
             if act["teacher_id"] != actor["id"]:
                 raise IdentityError("해당 활동의 담당 교사만 카드를 추가할 수 있습니다.", 403, "ACCESS_DENIED")
@@ -1241,6 +1350,16 @@ class CloudInquiryService(InquiryFileValidationMixin):
             "updated_by": actor["id"],
             "updated_at": now,
         })
+
+        if act.get("mode") == "jigsaw":
+            self.record_process_event(
+                activity_id=activity_id,
+                class_id=act["class_id"],
+                group_id=group_id,
+                student_id=actor["id"] if role == "student" else None,
+                event_type="artifact_version",
+                details={"version": new_version, "cards_count": len(cards), "action": "add_card"},
+            )
 
         return {
             "card": new_card,
@@ -1598,8 +1717,18 @@ class CloudInquiryService(InquiryFileValidationMixin):
         elif role == "student":
             self._verify_class_access(actor, act["class_id"], required_role="student")
             m_doc = self.db.collection("inquiryGroupMembers").document(f"{activity_id}__{actor['id']}").get()
-            if not m_doc.exists or m_doc.to_dict().get("group_id") != group_id:
+            if not m_doc.exists:
                 raise IdentityError("소속 모둠에만 자료를 제출할 수 있습니다.", 403, "ACCESS_DENIED")
+            m_data = m_doc.to_dict()
+            if act.get("mode") == "jigsaw":
+                stage = (act.get("jigsaw_config") or {}).get("stage", "home_prep")
+                allowed_group = m_data.get("expert_group_id") if stage == "expert_inquiry" else (m_data.get("home_group_id") or m_data.get("group_id"))
+                if group_id != allowed_group:
+                    stage_name = "전문가 탐구" if stage == "expert_inquiry" else "모집단"
+                    raise IdentityError(f"현재 {stage_name} 단계에서 허용된 모둠에만 자료를 제출할 수 있습니다.", 403, "ACCESS_DENIED")
+            else:
+                if m_data.get("group_id") != group_id:
+                    raise IdentityError("소속 모둠에만 자료를 제출할 수 있습니다.", 403, "ACCESS_DENIED")
         else:
             raise IdentityError("유효한 역할이 아닙니다.", 403, "ACCESS_DENIED")
 
@@ -1650,6 +1779,16 @@ class CloudInquiryService(InquiryFileValidationMixin):
         }
         self.db.collection("inquiryFiles").document(file_id).set(file_meta)
 
+        if act.get("mode") == "jigsaw":
+            self.record_process_event(
+                activity_id=activity_id,
+                class_id=act["class_id"],
+                group_id=group_id,
+                student_id=actor["id"] if role == "student" else None,
+                event_type="artifact_version",
+                details={"action": "file_upload", "file_id": file_id, "file_name": clean_filename, "file_type": file_type},
+            )
+
         return {
             "ok": True,
             "file": file_meta,
@@ -1675,10 +1814,27 @@ class CloudInquiryService(InquiryFileValidationMixin):
             m_doc = self.db.collection("inquiryGroupMembers").document(f"{activity_id}__{actor['id']}").get()
             if not m_doc.exists:
                 raise IdentityError("아직 모둠에 배정되지 않았습니다.", 403, "NOT_ASSIGNED")
-            my_grp = m_doc.to_dict().get("group_id")
-            if group_id and group_id != my_grp:
-                raise IdentityError("다른 모둠의 자료에는 접근할 수 없습니다.", 403, "ACCESS_DENIED")
-            group_id = my_grp
+            m_data = m_doc.to_dict()
+            if act.get("mode") == "jigsaw":
+                stage = (act.get("jigsaw_config") or {}).get("stage", "home_prep")
+                allowed_groups = {m_data.get("home_group_id"), m_data.get("expert_group_id"), m_data.get("group_id")} - {None}
+                if stage in ("home_sharing", "final_submission"):
+                    home_grp = m_data.get("home_group_id")
+                    if home_grp:
+                        peer_snaps = self.db.collection("inquiryGroupMembers").where("activity_id", "==", activity_id).where("home_group_id", "==", home_grp).stream()
+                        for ps in peer_snaps:
+                            eg = ps.to_dict().get("expert_group_id")
+                            if eg:
+                                allowed_groups.add(eg)
+                if group_id and group_id not in allowed_groups:
+                    raise IdentityError("다른 모둠의 자료에는 접근할 수 없습니다.", 403, "ACCESS_DENIED")
+                if not group_id:
+                    group_id = m_data.get("expert_group_id") if stage == "expert_inquiry" else (m_data.get("home_group_id") or m_data.get("group_id"))
+            else:
+                my_grp = m_data.get("group_id")
+                if group_id and group_id != my_grp:
+                    raise IdentityError("다른 모둠의 자료에는 접근할 수 없습니다.", 403, "ACCESS_DENIED")
+                group_id = my_grp
         else:
             raise IdentityError("유효한 역할이 아닙니다.", 403, "ACCESS_DENIED")
 
@@ -1723,8 +1879,25 @@ class CloudInquiryService(InquiryFileValidationMixin):
         elif role == "student":
             self._verify_class_access(actor, act["class_id"], required_role="student")
             m_doc = self.db.collection("inquiryGroupMembers").document(f"{activity_id}__{actor['id']}").get()
-            if not m_doc.exists or m_doc.to_dict().get("group_id") != group_id:
+            if not m_doc.exists:
                 raise IdentityError("소속 모둠의 파일만 열람할 수 있습니다.", 403, "ACCESS_DENIED")
+            m_data = m_doc.to_dict()
+            if act.get("mode") == "jigsaw":
+                stage = (act.get("jigsaw_config") or {}).get("stage", "home_prep")
+                allowed_groups = {m_data.get("home_group_id"), m_data.get("expert_group_id"), m_data.get("group_id")} - {None}
+                if stage in ("home_sharing", "final_submission"):
+                    home_grp = m_data.get("home_group_id")
+                    if home_grp:
+                        peer_snaps = self.db.collection("inquiryGroupMembers").where("activity_id", "==", activity_id).where("home_group_id", "==", home_grp).stream()
+                        for ps in peer_snaps:
+                            eg = ps.to_dict().get("expert_group_id")
+                            if eg:
+                                allowed_groups.add(eg)
+                if group_id not in allowed_groups:
+                    raise IdentityError("소속 모둠의 파일만 열람할 수 있습니다.", 403, "ACCESS_DENIED")
+            else:
+                if m_data.get("group_id") != group_id:
+                    raise IdentityError("소속 모둠의 파일만 열람할 수 있습니다.", 403, "ACCESS_DENIED")
         else:
             raise IdentityError("유효한 역할이 아닙니다.", 403, "ACCESS_DENIED")
 
