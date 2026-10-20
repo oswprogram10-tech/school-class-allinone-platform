@@ -324,7 +324,8 @@ def validate_manifest(manifest):
         expected = media_object_path(run_id, media_collection, media_id)
         if entry.get("object") != expected:
             raise ManifestError("media object path does not match the run id")
-        limit = (MAX_MODULE_PACKAGE_BYTES if media_collection in {"gameModules", "gameModuleBackups"}
+        limit = (MAX_MODULE_PACKAGE_BYTES
+                 if media_collection in {"gameModules", "gameModuleBackups", "gameShares", "gameSubmissions"}
                  else MAX_ENGINE_STATE_BYTES if media_collection == "engineStates" else MAX_MEDIA_OBJECT_BYTES)
         if not isinstance(entry.get("bytes"), int) or not (0 <= entry["bytes"] <= limit):
             raise ManifestError("media byte size out of range", "MANIFEST_LIMIT")
@@ -336,7 +337,7 @@ def validate_manifest(manifest):
             if (not isinstance(source, str) or not source.startswith("engines/")
                     or not isinstance(generation, str) or not re.fullmatch(r"[1-9][0-9]*", generation)):
                 raise ManifestError("engine media source binding missing")
-        if media_collection in {"gameModules", "gameModuleBackups"}:
+        if media_collection in {"gameModules", "gameModuleBackups", "gameShares", "gameSubmissions"}:
             package = entry.get("module_package")
             if (not isinstance(package, dict) or not isinstance(package.get("module_id"), str)
                     or not re.fullmatch(r"[A-Za-z0-9_-]{1,200}", package["module_id"])
@@ -348,11 +349,30 @@ def validate_manifest(manifest):
                     or not isinstance(entry.get("source_generation"), str)
                     or not re.fullmatch(r"[1-9][0-9]*", entry["source_generation"])):
                 raise ManifestError("module package metadata invalid")
-            prefix = f"game-modules/{package['module_id']}/versions/{package['version']}/{entry['sha256']}/"
-            if (package.get("prefix") != prefix or entry.get("source_object") != prefix + "__package.zip"
-                    or media_id != (package["module_id"] if media_collection == "gameModules"
-                                    else package["module_id"] + "__" + package["version"])):
-                raise ManifestError("module package identity binding invalid")
+            if media_collection == "gameShares":
+                if package.get("share_id") != media_id:
+                    raise ManifestError("shared game package identity binding invalid")
+                prefix = f"game-shares/{media_id}/{entry['sha256']}/"
+                if (package.get("prefix") != prefix
+                        or entry.get("source_object") != prefix + "package.zip"):
+                    raise ManifestError("shared game package path binding invalid")
+            elif media_collection == "gameSubmissions":
+                if package.get("submission_id") != media_id:
+                    raise ManifestError("game submission package identity binding invalid")
+                prefix = f"game-submissions/{media_id}/{entry['sha256']}/"
+                if (package.get("prefix") != prefix
+                        or entry.get("source_object") != prefix + "package.zip"):
+                    raise ManifestError("game submission package path binding invalid")
+            else:
+                install_id = package.get("install_id") or package["module_id"]
+                if (not isinstance(install_id, str)
+                        or not re.fullmatch(r"[A-Za-z0-9_-]{1,200}", install_id)):
+                    raise ManifestError("module package install id invalid")
+                prefix = f"game-modules/{install_id}/versions/{package['version']}/{entry['sha256']}/"
+                if (package.get("prefix") != prefix or entry.get("source_object") != prefix + "__package.zip"
+                        or media_id != (install_id if media_collection == "gameModules"
+                                        else install_id + "__" + package["version"])):
+                    raise ManifestError("module package identity binding invalid")
         total_media_bytes += entry["bytes"]
     if total_media_bytes > MAX_RUN_MEDIA_BYTES:
         raise ManifestError("media bytes exceed the per-run limit", "MANIFEST_LIMIT")
@@ -361,7 +381,7 @@ def validate_manifest(manifest):
     if (sum(entry["count"] for entry in fragments if entry["collection"] == "engineStates")
             != sum(entry["collection"] == "engineStates" for entry in media)):
         raise ManifestError("engine checkpoint documents require matching object bytes")
-    for collection in ("gameModules", "gameModuleBackups"):
+    for collection in ("gameModules", "gameModuleBackups", "gameShares", "gameSubmissions"):
         if (sum(entry["count"] for entry in fragments if entry["collection"] == collection)
                 != sum(entry["collection"] == collection for entry in media)):
             raise ManifestError("owned module documents require verified package bytes")

@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-WEB_EXTENSIONS = {".html", ".js", ".css", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico", ".woff", ".woff2", ".ttf", ".mp3", ".wav", ".ogg", ".glb", ".gltf"}
+WEB_EXTENSIONS = {".html", ".js", ".mjs", ".css", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico", ".woff", ".woff2", ".ttf", ".pfb", ".bcmap", ".wasm", ".mp3", ".wav", ".ogg", ".glb", ".gltf"}
 PRIVATE_PARTS = {"node_modules", "data", "prisma", "test", "tests", "dist", "source_games", "__pycache__", "client"}
 PRIVATE_NAMES = {"server.js", "package.json", "package-lock.json", "manifest.json", "package.sig"}
 STATIC_MODULES = ("drawer-sort", "shape-clippers", "edu-road", "colorful-lab")
@@ -155,8 +155,13 @@ def prepare(root, output):
             raise ValueError("Duplicate public asset")
         entries[name] = data
 
+    teacher_entry_page = None
     for folder in ("교사용_프로그램", "학생용_프로그램"):
         for path, relative in web_files(root / folder):
+            # Express/Socket.IO vote pages belong to the LAN server. The online
+            # vote entry below is replaced by cloud/site/vote.html instead.
+            if folder == "교사용_프로그램" and relative.parts[0] == "vote":
+                continue
             # Runner routes need the game service and will be enabled in stage 5.
             if relative.parts[0] == "edu-runner-3d":
                 continue
@@ -165,8 +170,17 @@ def prepare(root, output):
             if relative.as_posix() in {"game-content.html", "game-content.js"}:
                 continue
             data = path.read_bytes()
+            if relative.as_posix() == "inquiry.js":
+                # Only the cloud copy uses the trusted canvas PDF renderer.
+                # The original LAN app and raw attachment sandbox stay intact.
+                data = data.replace(b'pdfFrame.src = `/api/inquiry/file-download?file_id=',
+                                    b'pdfFrame.src = `/inquiry-pdf-viewer.html?file_id=')
+                data = data.replace(b'if (newTabBtn) newTabBtn.href = downloadUrl;',
+                    b'if (newTabBtn) newTabBtn.href = file.file_type === "pdf" ? '
+                    b'`/inquiry-pdf-viewer.html?file_id=${encodeURIComponent(file.id)}` : downloadUrl;')
             if folder == "교사용_프로그램" and relative.as_posix() == "essay.html":
                 data = cloud_teacher_page(data)
+                teacher_entry_page = data
             if folder == "학생용_프로그램" and relative.as_posix() == "essay.html":
                 data = cloud_student_page(data)
             if folder == "학생용_프로그램" and relative.as_posix() == "lesson-entry.html":
@@ -192,8 +206,19 @@ def prepare(root, output):
                 data = re.sub(b"<head\\s*>", lambda match: match.group(0) + STORAGE_SHIM.encode("utf-8"), data, count=1, flags=re.I)
             add("play/" + module_id + "/" + relative.as_posix(), data)
     for path, relative in web_files(root / "cloud" / "site"):
+        if relative.as_posix() in {"index.html", "game-sdk-cloud.js"}:
+            continue  # The site root is the teacher app itself, not a separate landing screen.
         add(relative.as_posix(), canonical_cloud_page(path.read_bytes()) if path.suffix == ".html" else path.read_bytes())
+    pdf_vendor = root / "cloud/site/vendor/pdfjs"
+    for pdf_license in sorted(pdf_vendor.rglob("LICENSE*.txt")):
+        if pdf_license.is_symlink() or not pdf_license.resolve().is_relative_to(pdf_vendor.resolve()):
+            raise ValueError("Linked PDF license refused")
+        add("vendor/pdfjs/" + pdf_license.relative_to(pdf_vendor).as_posix(), pdf_license.read_bytes())
+    if teacher_entry_page is None:
+        raise ValueError("Teacher entry page is missing from the Hosting build")
+    add("index.html", canonical_cloud_page(teacher_entry_page))
     add("game-gateway.js", (root / "게임_서버" / "game_gateway.js").read_bytes())
+    add("game_sdk.js", (root / "cloud/site/game-sdk-cloud.js").read_bytes())
     for teacher, folder in ((True, "교사용_프로그램"), (False, "학생용_프로그램")):
         add(folder + "/essay-app.js", essay_bundle(root, teacher))
     # Check Vite module entry assets before producing a deployable directory.

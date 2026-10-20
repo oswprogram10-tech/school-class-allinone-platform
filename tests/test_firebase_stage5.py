@@ -25,18 +25,44 @@ import os
 from pathlib import Path
 import random
 import secrets
+import tempfile
 import threading
 import time
 import unittest
+from unittest import mock
 import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
 import zipfile
 
+from cloud import game_package
 from cloud.api_server import ThreadingHTTPServer, handler_for
 from cloud.config import Settings
 from cloud.identity import IdentityError, _digest, _email_key
+from 서버.game_crypto import create_package_signature, ed25519_publickey
+
+TEST_SIGNING_KEY_ID = "synthetic-stage5-cloud-authority"
+TEST_SIGNING_SEED = bytes.fromhex("7e" * 32)
+TEST_SIGNING_PUBLIC_KEY = ed25519_publickey(TEST_SIGNING_SEED).hex()
+TEST_TRUSTED_KEYS = {TEST_SIGNING_KEY_ID: TEST_SIGNING_PUBLIC_KEY}
+
+
+def _signed_zip(files):
+    with tempfile.TemporaryDirectory() as raw:
+        folder = Path(raw)
+        for filename, content in files.items():
+            target = folder / filename
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(content, encoding="utf-8")
+        create_package_signature(folder, TEST_SIGNING_SEED, TEST_SIGNING_KEY_ID)
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w") as archive:
+            for filename in list(files) + ["package.sig"]:
+                info = zipfile.ZipInfo(filename, date_time=(1980, 1, 1, 0, 0, 0))
+                info.compress_type = zipfile.ZIP_STORED
+                archive.writestr(info, (folder / filename).read_bytes())
+        return base64.b64encode(buffer.getvalue()).decode("utf-8")
 
 EMULATOR_VARIABLES = ("FIREBASE_AUTH_EMULATOR_HOST", "FIRESTORE_EMULATOR_HOST", "FIREBASE_STORAGE_EMULATOR_HOST")
 
@@ -61,6 +87,9 @@ EMULATOR_REASON = "Firebase Phase 5 tests require demo Auth+Firestore+Storage em
 class FirebaseStage5Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        cls._trust_patch = mock.patch.object(
+            game_package, "TRUSTED_PACKAGE_SIGNING_KEYS", TEST_TRUSTED_KEYS)
+        cls._trust_patch.start()
         storage_host = os.environ.get("FIREBASE_STORAGE_EMULATOR_HOST", "127.0.0.1:9199")
         if not os.environ.get("STORAGE_EMULATOR_HOST"):
             os.environ["STORAGE_EMULATOR_HOST"] = (
@@ -80,6 +109,7 @@ class FirebaseStage5Tests(unittest.TestCase):
         self.created_scopes = []
         self.created_rooms = []
         self.installed_modules = []
+        self.minigame_events = []
         self.addCleanup(self._cleanup)
 
     @classmethod
@@ -87,6 +117,7 @@ class FirebaseStage5Tests(unittest.TestCase):
         cls.server.shutdown()
         cls.server.server_close()
         cls.worker.join(timeout=5)
+        cls._trust_patch.stop()
 
     def call(self, path, method="GET", payload=None, cookie=None, origin=None):
         headers = {}
@@ -181,6 +212,10 @@ class FirebaseStage5Tests(unittest.TestCase):
     def _cleanup(self):
         from cloud.identity import IdentityService
         admin = IdentityService(self.settings)
+        for event_id in self.minigame_events:
+            ref = admin.db.collection("gameActivityLogs").document(event_id)
+            ref.delete()
+            self.assertFalse(ref.get().exists, "Synthetic mini-game log cleanup failed")
 
         # 1. Clean up polls and voter hashes
         for pid in self.created_polls:
@@ -330,6 +365,91 @@ class FirebaseStage5Tests(unittest.TestCase):
     # =========================================================================
     # Test Cases
     # =========================================================================
+
+    def test_minigame_scores_session_order_replay_and_class_isolation(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from cloud.identity import IdentityService
+        teacher = self.register_teacher("mini-a")
+        other = self.register_teacher("mini-b")
+        cls = self.create_class(teacher)
+        cls_b = self.create_class(other)
+        student = self.create_student(teacher, cls["id"])
+        student2 = self.create_student(teacher, cls["id"], "합성 둘", "02")
+        outsider = self.create_student(other, cls_b["id"])
+        admin = IdentityService(self.settings)
+        for game in ("fraction_blitz", "word_match"):
+            base = "/api/games/" + game
+            self.created_scopes.append(game)
+            self.created_rooms.append(game + "__" + cls["id"])
+            code, room, _ = self.call(base + "/start", "POST", {"class_id": cls["id"]}, cookie=teacher["cookie"])
+            self.assertEqual(code, 200, room)
+            query = "?class_id=" + cls["id"]
+            self.assertEqual(self.call(base + "/mini-session" + query)[0], 401)
+            self.assertEqual(self.call(base + "/mini-session" + query, cookie=teacher["cookie"])[0], 403)
+            self.assertEqual(self.call(base + "/mini-session" + query, cookie=student["cookie"])[0], 403)
+            for pupil in (student, student2):
+                code, data, _ = self.call(base + "/join", "POST", {"class_id": cls["id"], "room_code": room["room_code"]}, cookie=pupil["cookie"])
+                self.assertEqual(code, 200, data)
+            code, session, _ = self.call(base + "/mini-session" + query, cookie=student["cookie"])
+            self.assertEqual(code, 200, session)
+            payload = {"class_id": cls["id"], "run_id": session["run_id"], "sequence": 1, "event_type": "start", "score": 0, "details": {}}
+            def send(body, **kwargs):
+                result = self.call(base + "/mini-score", "POST", body, cookie=kwargs.pop("cookie", student["cookie"]), **kwargs)
+                if result[0] == 200 and result[1].get("event_id"):
+                    self.minigame_events.append(result[1]["event_id"])
+                return result
+            self.assertEqual(send(payload, origin=False)[0], 403)
+            self.assertEqual(send({**payload, "student_id": outsider["id"]})[0], 400)
+            self.assertEqual(send(payload, cookie=outsider["cookie"])[0], 403)
+            self.assertEqual(send({**payload, "score": True})[0], 400)
+            self.assertEqual(send({**payload, "score": 100001})[0], 400)
+            self.assertEqual(send({**payload, "sequence": 2})[0], 409)
+            # Concurrent duplicate delivery creates one immutable event, not two.
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                replies = list(pool.map(lambda _: send(payload), range(2)))
+            self.assertTrue(all(reply[0] == 200 for reply in replies), replies)
+            self.assertEqual(sorted(reply[1]["duplicate"] for reply in replies), [False, True])
+            self.assertEqual(send({**payload, "score": 5})[0], 409)
+            # A wrong answer at zero is still a score event, not a new start.
+            self.assertEqual(send({**payload, "sequence": 2, "event_type": "score", "details": {"lastAnswer": "1/2"}})[0], 200)
+            self.assertEqual(send({**payload, "sequence": 3, "event_type": "score", "score": 42})[0], 200)
+            self.assertEqual(self.call(base + "/sync", "POST", {"class_id": cls["id"], "participant_state": {"mini_progress": "spoof"}}, cookie=student["cookie"])[0], 200)
+            self.assertEqual(self.call(base + "/join", "POST", {"class_id": cls["id"], "room_code": room["room_code"]}, cookie=student["cookie"])[0], 200)
+            self.assertEqual(self.call(base + "/mini-session" + query, cookie=student["cookie"])[1]["progress"]["score"], 42)
+            self.assertEqual(self.call(base + "/leave", "POST", {"class_id": cls["id"]}, cookie=student["cookie"])[0], 200)
+            self.assertEqual(self.call(base + "/mini-session" + query, cookie=student["cookie"])[0], 403)
+            self.assertEqual(self.call(base + "/join", "POST", {"class_id": cls["id"], "room_code": room["room_code"]}, cookie=student["cookie"])[0], 200)
+            self.assertEqual(self.call(base + "/mini-session" + query, cookie=student["cookie"])[1]["next_sequence"], 4)
+            self.assertEqual(send({**payload, "sequence": 4, "event_type": "finish", "score": 42})[0], 200)
+            self.assertEqual(send({**payload, "sequence": 5})[0], 200)
+            self.assertEqual(send({**payload, "sequence": 6, "event_type": "finish", "score": 12})[0], 200)
+            code, scores, _ = self.call(base + "/mini-scores" + query, cookie=teacher["cookie"])
+            self.assertEqual(code, 200, scores)
+            self.assertEqual(len(scores["scores"]), 1)
+            self.assertEqual(scores["scores"][0]["attempt"], 2)
+            self.assertFalse(scores["official_grade"])
+            self.assertEqual(self.call(base + "/mini-scores" + query, cookie=other["cookie"])[0], 403)
+            self.assertEqual(self.call(base + "/mini-scores" + query, cookie=student["cookie"])[0], 403)
+            # The other pupil has a separate sequence and score.
+            self.assertEqual(send(payload, cookie=student2["cookie"])[0], 200)
+            self.assertEqual(self.call(base + "/mini-session" + query, cookie=student2["cookie"])[1]["next_sequence"], 2)
+            old_run = session["run_id"]
+            self.assertEqual(self.call(base + "/stop", "POST", {"class_id": cls["id"]}, cookie=teacher["cookie"])[0], 200)
+            self.assertEqual(send({**payload, "sequence": 7})[0], 409)
+            code, room, _ = self.call(base + "/start", "POST", {"class_id": cls["id"]}, cookie=teacher["cookie"])
+            self.assertEqual(code, 200)
+            self.assertEqual(self.call(base + "/mini-session" + query, cookie=student["cookie"])[0], 403)
+            self.assertEqual(self.call(base + "/join", "POST", {"class_id": cls["id"], "room_code": room["room_code"]}, cookie=student["cookie"])[0], 200)
+            fresh = self.call(base + "/mini-session" + query, cookie=student["cookie"])[1]
+            self.assertNotEqual(fresh["run_id"], old_run)
+            self.assertEqual(fresh["next_sequence"], 1)
+            self.assertEqual(send({**payload, "sequence": 7})[0], 409)
+            self.assertEqual(self.call(base + "/mini-scores" + query, cookie=teacher["cookie"])[1]["scores"], [])
+            for event_id in set(self.minigame_events):
+                log = admin.db.collection("gameActivityLogs").document(event_id).get().to_dict()
+                self.assertEqual(log["details"]["official_grade"], False)
+                self.assertEqual(log["details"]["score_source"], "student_device_report")
+            self.assertEqual(self.call(base + "/release", "POST", {"class_id": cls["id"]}, cookie=teacher["cookie"])[0], 200)
 
     def test_independent_poll_creation_options_and_status_controls(self):
         """Teacher creates poll, rotates join code, toggles results, closes, and reopens."""
@@ -942,17 +1062,16 @@ class FirebaseStage5Tests(unittest.TestCase):
     def test_game_module_inspection_catalog_install_and_uninstall(self):
         """Inspects packages and verifies immutable install, rollback, and failure safety."""
         t1 = self.register_teacher("module-t")
-        module_id = "quiz-cards"
-        self.installed_modules.append(module_id)
+        source_module_id = "quiz-cards"
 
         # 1. Get Catalog
         status, cat_res, _ = self.call("/api/games/catalog", cookie=t1["cookie"])
         self.assertEqual(status, 200, cat_res)
         catalog = cat_res["catalog"]
-        self.assertTrue(any(c["id"] == module_id for c in catalog))
+        self.assertTrue(any(c["id"] == source_module_id for c in catalog))
 
         # 2. Inspect valid package from catalog
-        status, insp_ok, _ = self.call("/api/games/inspect", "POST", {"catalog_id": module_id}, cookie=t1["cookie"])
+        status, insp_ok, _ = self.call("/api/games/inspect", "POST", {"catalog_id": source_module_id}, cookie=t1["cookie"])
         self.assertEqual(status, 200, insp_ok)
         self.assertTrue(insp_ok["valid"])
         self.assertTrue(insp_ok["sha256"])
@@ -969,22 +1088,42 @@ class FirebaseStage5Tests(unittest.TestCase):
         self.assertEqual(status, 400, insp_bad)
         self.assertEqual(insp_bad.get("code"), "ZIP_SLIP_DETECTED")
 
-        # 4. Install module from catalog (v1.0.0)
-        status, inst_res, _ = self.call("/api/games/install", "POST", {"catalog_id": module_id}, cookie=t1["cookie"])
+        # 4. Install module from catalog (v1.0.0). The installation id is
+        # deliberately different from the catalog/source game id.
+        status, inst_res, _ = self.call("/api/games/install", "POST", {"catalog_id": source_module_id},
+                                        cookie=t1["cookie"])
         self.assertEqual(status, 200, inst_res)
         self.assertTrue(inst_res["success"])
-        self.assertEqual(inst_res["module_id"], module_id)
+        self.assertEqual(inst_res["source_module_id"], source_module_id)
+        self.assertRegex(inst_res["module_id"], r"^install-[0-9a-f]{32}$")
+        self.assertEqual(inst_res["module_id"], inst_res["install_id"])
         self.assertEqual(inst_res["version"], "1.0.0")
+        install_id = inst_res["module_id"]
+        self.installed_modules.append(install_id)
 
         from cloud.identity import IdentityService
         from cloud.game_service import GameService
         admin = IdentityService(self.settings)
-        first_module_doc = admin.db.collection("gameModules").document(module_id).get().to_dict()
+        first_module_doc = admin.db.collection("gameModules").document(install_id).get().to_dict()
         self.assertEqual(first_module_doc["storage_layout"], "versioned")
+        self.assertEqual(first_module_doc["source_module_id"], source_module_id)
+        self.assertEqual(first_module_doc["install_id"], install_id)
         self.assertRegex(first_module_doc["package_hash"], r"^[0-9a-f]{64}$")
+        self.assertRegex(first_module_doc["content_hash"], r"^[0-9a-f]{64}$")
+        self.assertEqual(first_module_doc["source_type"], "approved_catalog")
+
+        status, repeat, _ = self.call("/api/games/install", "POST", {"catalog_id": source_module_id},
+                                      cookie=t1["cookie"])
+        self.assertEqual(status, 200, repeat)
+        self.assertTrue(repeat["already_installed"])
+        self.assertEqual(repeat["module_id"], install_id)
+        owned_modules = [row.id for row in admin.db.collection("gameModules").where(
+            "owner_id", "==", t1["id"]).stream()]
+        self.assertEqual(owned_modules, [install_id])
 
         # 5. Static module content serving with CSP sandbox
-        status, html_content, headers = self.call(f"/api/games/{module_id}/content/index.html", cookie=t1["cookie"])
+        status, html_content, headers = self.call(f"/api/games/{install_id}/content/index.html",
+                                                  cookie=t1["cookie"])
         self.assertEqual(status, 200)
         content_str = html_content if isinstance(html_content, str) else html_content.decode("utf-8")
         self.assertIn("플래시 퀴즈 카드", content_str)
@@ -994,82 +1133,89 @@ class FirebaseStage5Tests(unittest.TestCase):
         self.assertIn("no-store", headers.get("Cache-Control", ""))
 
         # 6. Path traversal in content serving is blocked
-        status, bad_path_res, _ = self.call(f"/api/games/{module_id}/content/../secret.txt", cookie=t1["cookie"])
+        status, bad_path_res, _ = self.call(f"/api/games/{install_id}/content/../secret.txt", cookie=t1["cookie"])
         self.assertIn(status, {400, 404})
 
         # 7. Check status in game list
         status, g_status, _ = self.call("/api/games/status", cookie=t1["cookie"])
         self.assertEqual(status, 200, g_status)
-        self.assertTrue(any(g["id"] == module_id for g in g_status["games"]))
-        module_status = next(g for g in g_status["games"] if g["id"] == module_id)
-        self.assertEqual(module_status["studentPath"], f"/api/games/{module_id}/content/index.html")
+        self.assertTrue(any(g["id"] == install_id for g in g_status["games"]))
+        module_status = next(g for g in g_status["games"] if g["source_module_id"] == source_module_id)
+        self.assertEqual(module_status["id"], install_id)
+        self.assertEqual(module_status["install_id"], install_id)
+        self.assertEqual(module_status["studentPath"], f"/api/games/{install_id}/content/index.html")
         self.assertFalse(module_status["is_builtin"])
         self.assertEqual(module_status["module_status"], "installed")
         self.assertEqual(module_status["version"], "1.0.0")
         self.assertFalse(module_status["has_rollback"])
 
-        # 8. Upgrade module to v2.0.0 (triggers automatic backup of v1.0.0)
-        buf_v2 = io.BytesIO()
-        with zipfile.ZipFile(buf_v2, "w") as zf:
-            manifest_v2 = {
-                "schema_version": "1.0",
-                "id": module_id,
-                "name": "플래시 퀴즈 카드 v2",
-                "version": "2.0.0",
-                "author": "한국교육학술정보원",
-                "category": "종합 퀴즈",
-                "description": "업그레이드된 퀴즈 카드 2.0",
-                "runtime": {"type": "static", "entry_file": "index.html", "bundled_dependencies": True},
-                "endpoints": {"student": "/index.html", "teacher": "/teacher.html"},
-                "transports": ["http"],
-                "permissions": {"scope_required": True, "allowed_roles": ["teacher", "student"]},
-                "storage": {"persists_data": False, "backup_supported": True},
-            }
-            zf.writestr("manifest.json", json.dumps(manifest_v2, indent=2))
-            zf.writestr("index.html", "<!doctype html><meta charset='utf-8'><title>퀴즈 카드 v2</title><h1>플래시 퀴즈 카드 (v2.0 업그레이드)</h1>")
-        pkg_b64_v2 = base64.b64encode(buf_v2.getvalue()).decode("utf-8")
-        status, inst_v2, _ = self.call("/api/games/install", "POST", {"package_base64": pkg_b64_v2}, cookie=t1["cookie"])
+        # 8. Upgrade module to v2.0.0 (signed test package; triggers backup)
+        manifest_v2 = {
+            "schema_version": "1.0",
+            "id": source_module_id,
+            "name": "플래시 퀴즈 카드 v2",
+            "version": "2.0.0",
+            "author": "한국교육학술정보원",
+            "category": "종합 퀴즈",
+            "description": "업그레이드된 퀴즈 카드 2.0",
+            "runtime": {"type": "static", "entry_file": "index.html", "bundled_dependencies": True},
+            "endpoints": {"student": "/index.html", "teacher": "/teacher.html"},
+            "transports": ["http"],
+            "permissions": {"scope_required": True, "allowed_roles": ["teacher", "student"]},
+            "storage": {"persists_data": False, "backup_supported": True},
+        }
+        pkg_b64_v2 = _signed_zip({
+            "manifest.json": json.dumps(manifest_v2, indent=2),
+            "index.html": "<!doctype html><meta charset='utf-8'><title>퀴즈 카드 v2</title><h1>플래시 퀴즈 카드 (v2.0 업그레이드)</h1>",
+        })
+        status, inst_v2, _ = self.call("/api/games/install", "POST", {"package_base64": pkg_b64_v2},
+                                       cookie=t1["cookie"])
         self.assertEqual(status, 200, inst_v2)
+        self.assertEqual(inst_v2["module_id"], install_id)
+        self.assertEqual(inst_v2["source_module_id"], source_module_id)
+        self.assertEqual(inst_v2["source_type"], "trusted_signature")
         self.assertEqual(inst_v2["version"], "2.0.0")
 
         status, upgraded_status, _ = self.call("/api/games/status", cookie=t1["cookie"])
         self.assertEqual(status, 200, upgraded_status)
-        upgraded_module = next(g for g in upgraded_status["games"] if g["id"] == module_id)
+        upgraded_module = next(g for g in upgraded_status["games"] if g["id"] == install_id)
         self.assertEqual(upgraded_module["version"], "2.0.0")
         self.assertEqual(upgraded_module["previous_version"], "1.0.0")
         self.assertTrue(upgraded_module["has_rollback"])
 
         # Served content now reflects v2.0
-        status, v2_html, _ = self.call(f"/api/games/{module_id}/content/index.html", cookie=t1["cookie"])
+        status, v2_html, _ = self.call(f"/api/games/{install_id}/content/index.html", cookie=t1["cookie"])
         self.assertEqual(status, 200)
         v2_str = v2_html if isinstance(v2_html, str) else v2_html.decode("utf-8")
         self.assertIn("v2.0 업그레이드", v2_str)
 
         # Installed static modules appear in the student's authenticated participation list.
         class_id = self.create_class(t1, "설치 모듈 참여 확인")["id"]
-        self.created_scopes.append(module_id)
-        self.created_rooms.append(f"{module_id}__{class_id}")
-        status, opened, _ = self.call(f"/api/games/{module_id}/start", "POST", {"class_id": class_id}, cookie=t1["cookie"])
+        self.created_scopes.append(install_id)
+        self.created_rooms.append(f"{install_id}__{class_id}")
+        status, opened, _ = self.call(f"/api/games/{install_id}/start", "POST", {"class_id": class_id},
+                                      cookie=t1["cookie"])
         self.assertEqual(status, 200, opened)
         student = self.create_student(t1, class_id, "모듈 입장 학생", "08")
-        status, joined, _ = self.call(f"/api/games/{module_id}/join", "POST",
-                                      {"class_id": class_id, "room_code": opened["room_code"]}, cookie=student["cookie"])
+        status, joined, _ = self.call(f"/api/games/{install_id}/join", "POST",
+                                      {"class_id": class_id, "room_code": opened["room_code"]},
+                                      cookie=student["cookie"])
         self.assertEqual(status, 200, joined)
         status, participation, _ = self.call("/api/games/participation", cookie=student["cookie"])
         self.assertEqual(status, 200, participation)
-        module_entry = next(g for g in participation["games"] if g["id"] == module_id)
+        module_entry = next(g for g in participation["games"] if g["id"] == install_id)
         self.assertEqual(module_entry["class_id"], class_id)
         self.assertEqual(module_entry["title"], "플래시 퀴즈 카드 v2")
-        self.assertEqual(module_entry["path"], f"/api/games/{module_id}/content/index.html")
+        self.assertEqual(module_entry["path"], f"/api/games/{install_id}/content/index.html")
         self.assertEqual(module_entry["runtime_type"], "static")
 
         # An interrupted upload must never switch the active Firestore pointer.
         manifest_v3 = dict(manifest_v2)
         manifest_v3.update({"name": "플래시 퀴즈 카드 v3", "version": "3.0.0"})
-        buf_v3 = io.BytesIO()
-        with zipfile.ZipFile(buf_v3, "w") as zf:
-            zf.writestr("manifest.json", json.dumps(manifest_v3, indent=2))
-            zf.writestr("index.html", "<h1>v3 staged but never activated</h1>")
+        pkg_b64_v3 = _signed_zip({
+            "manifest.json": json.dumps(manifest_v3, indent=2),
+            "index.html": "<h1>v3 staged but never activated</h1>",
+        })
 
         class FailingBlob:
             def __init__(self, bucket, blob):
@@ -1098,29 +1244,32 @@ class FirebaseStage5Tests(unittest.TestCase):
         with self.assertRaises(IdentityError) as staging_error:
             module_service.install_module(
                 admin.session(t1["cookie"]),
-                {"package_base64": base64.b64encode(buf_v3.getvalue()).decode("utf-8")},
+                {"package_base64": pkg_b64_v3},
             )
         self.assertEqual(staging_error.exception.code, "STORAGE_STAGING_FAILED")
-        active_doc = admin.db.collection("gameModules").document(module_id).get().to_dict()
+        active_doc = admin.db.collection("gameModules").document(install_id).get().to_dict()
         self.assertEqual(active_doc["version"], "2.0.0")
-        status, still_v2, _ = self.call(f"/api/games/{module_id}/content/index.html", cookie=t1["cookie"])
+        status, still_v2, _ = self.call(f"/api/games/{install_id}/content/index.html", cookie=t1["cookie"])
         self.assertEqual(status, 200)
         self.assertIn("v2.0 업그레이드", still_v2 if isinstance(still_v2, str) else still_v2.decode("utf-8"))
 
         # 9. Rollback to v1.0.0 (restores Firestore document and Cloud Storage content files)
+        status, stopped, _ = self.call(f"/api/games/{install_id}/stop", "POST",
+                                      {"class_id": class_id}, cookie=t1["cookie"])
+        self.assertEqual(status, 200, stopped)
         status, roll_res, _ = self.call(
-            f"/api/games/{module_id}/rollback", "POST",
+            f"/api/games/{install_id}/rollback", "POST",
             {"target_version": "1.0.0"},
             cookie=t1["cookie"]
         )
         self.assertEqual(status, 200, roll_res)
         self.assertEqual(roll_res["restored_version"], "1.0.0")
-        restored_doc = admin.db.collection("gameModules").document(module_id).get().to_dict()
+        restored_doc = admin.db.collection("gameModules").document(install_id).get().to_dict()
         self.assertEqual(restored_doc["storage_layout"], "versioned")
         self.assertEqual(restored_doc["package_hash"], first_module_doc["package_hash"])
 
         # Served content is restored to v1.0.0
-        status, v1_restored_html, _ = self.call(f"/api/games/{module_id}/content/index.html", cookie=t1["cookie"])
+        status, v1_restored_html, _ = self.call(f"/api/games/{install_id}/content/index.html", cookie=t1["cookie"])
         self.assertEqual(status, 200)
         v1_str = v1_restored_html if isinstance(v1_restored_html, str) else v1_restored_html.decode("utf-8")
         self.assertIn("플래시 퀴즈 카드 (학생용)", v1_str)
@@ -1136,7 +1285,7 @@ class FirebaseStage5Tests(unittest.TestCase):
 
         # 11. Uninstall custom module with keep_data=False -> purges Storage files
         status, un_res, _ = self.call(
-            f"/api/games/{module_id}/uninstall", "POST",
+            f"/api/games/{install_id}/uninstall", "POST",
             {"keep_data": False},
             cookie=t1["cookie"]
         )
@@ -1150,7 +1299,7 @@ class FirebaseStage5Tests(unittest.TestCase):
             from google.cloud import storage as gcs
             gcs_client = gcs.Client(project=self.settings.project_id, credentials=AnonymousCredentials())
             bucket = gcs_client.bucket(f"{self.settings.project_id}.appspot.com")
-            remaining_blobs = list(bucket.list_blobs(prefix=f"game-modules/{module_id}/"))
+            remaining_blobs = list(bucket.list_blobs(prefix=f"game-modules/{install_id}/"))
             self.assertEqual(len(remaining_blobs), 0)
         except Exception:
             pass

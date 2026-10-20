@@ -38,7 +38,9 @@
    for(const [name,value]of Object.entries({token:ticket.token,native_query:native.toString()})){const input=document.createElement('input');input.type='hidden';input.name=name;input.value=value;form.append(input);}
    document.body.append(form);form.submit();return;
   }
-  location.replace(localModulePath(selected));
+  const target=new URL(localModulePath(selected),location.origin);
+  if(id==='fraction_blitz'||id==='word_match')target.searchParams.set('class_id',classId);
+  location.replace(target.pathname+target.search);
  }
  join.addEventListener('submit',event=>{event.preventDefault();const button=join.querySelector('button');button.disabled=true;launch().catch(error=>note(error.message)).finally(()=>{button.disabled=false;});});
  (async()=>{

@@ -60,6 +60,11 @@ class MockDocumentReference:
     def set(self, data):
         self.col_ref._set_data(self.id, data)
 
+    def create(self, data):
+        if self.id in self.col_ref._docs:
+            raise ValueError("document already exists")
+        self.col_ref._set_data(self.id, data)
+
     def update(self, data):
         self.col_ref._update_data(self.id, data)
 
@@ -68,18 +73,27 @@ class MockDocumentReference:
 
 
 class MockQuery:
-    def __init__(self, col_ref, filters=None):
+    def __init__(self, col_ref, filters=None, order_bys=None, max_results=None):
         self.col_ref = col_ref
         self.filters = filters or []
+        self.order_bys = order_bys or []
+        self.max_results = max_results
 
     def where(self, field, op, value):
         new_filters = list(self.filters)
         new_filters.append((field, op, value))
-        return MockQuery(self.col_ref, new_filters)
+        return MockQuery(self.col_ref, new_filters, self.order_bys, self.max_results)
+
+    def order_by(self, field, direction="ASCENDING"):
+        return MockQuery(self.col_ref, self.filters, self.order_bys + [(field, direction)], self.max_results)
+
+    def limit(self, count):
+        return MockQuery(self.col_ref, self.filters, self.order_bys, count)
 
     def stream(self, transaction=None):
         if transaction is not None:
             transaction.record_read()
+        matches = []
         for doc_id, data in list(self.col_ref._docs.items()):
             match = True
             for field, op, val in self.filters:
@@ -101,7 +115,13 @@ class MockQuery:
                         match = False
                         break
             if match:
-                yield MockSnapshot(doc_id, data, exists=True, col_ref=self.col_ref)
+                matches.append((doc_id, data))
+        for field, direction in reversed(self.order_bys):
+            matches.sort(key=lambda pair: pair[1].get(field), reverse=direction == "DESCENDING")
+        if self.max_results is not None:
+            matches = matches[:self.max_results]
+        for doc_id, data in matches:
+            yield MockSnapshot(doc_id, data, exists=True, col_ref=self.col_ref)
 
 
 class MockCollectionReference:
@@ -722,6 +742,169 @@ class TestFirebaseLearningExtensions(unittest.TestCase):
             "package": pkg, "preview_hash": prev["preview_hash"], "reviewed": True
         })
         self.assertEqual(imported["author_id"], "t_alice")
+
+    def test_teacher_problem_sharing_is_scoped_reviewed_and_reversible(self):
+        problem_id = "prob_share_test"
+        self.db.collection("problems").document(problem_id).set({
+            "id": problem_id, "author_id": "t_alice", "title": "물의 상태 변화",
+            "subject": "과학", "unit": "물질의 상태", "grade_band": "3~4학년군",
+            "body": "물이 수증기로 변하는 현상을 설명하세요.", "model_answer": "물이 증발합니다.",
+            "evaluation_mode": "score", "rubrics": [{"label": "설명", "max_score": 3}],
+        })
+
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.write(self.t_alice, "problem-share-publish", {"problem_id": problem_id})
+        self.assertEqual(ctx.exception.code, "SHARE_REVIEW_REQUIRED")
+        with self.assertRaises(IdentityError):
+            self.service.read(self.s_charlie, "problem-shares", {})
+        with self.assertRaises(IdentityError):
+            self.service.write(self.t_bob, "problem-share-publish", {
+                "problem_id": problem_id, "rights_confirmed": True, "privacy_reviewed": True,
+            })
+
+        published = self.service.write(self.t_alice, "problem-share-publish", {
+            "problem_id": problem_id, "rights_confirmed": True, "privacy_reviewed": True,
+        })
+        self.assertEqual(published["status"], "published")
+        repeated = self.service.write(self.t_alice, "problem-share-publish", {
+            "problem_id": problem_id, "rights_confirmed": True, "privacy_reviewed": True,
+        })
+        self.assertTrue(repeated["already_published"])
+        snapshot = self.db.collection("problemShares").document(published["id"]).get().to_dict()
+        self.assertEqual(snapshot["reuse_terms_version"], "teacher-classroom-reuse-v1")
+        self.assertTrue(snapshot["rights_confirmed"] and snapshot["privacy_reviewed"])
+        rows = self.service.read(self.t_bob, "problem-shares", {})
+        self.assertEqual(len(rows), 1)
+        self.assertFalse(rows[0]["is_owner"])
+        self.assertNotIn("owner_id", rows[0])
+        self.assertNotIn("package", rows[0])
+
+        detail = self.service.read(self.t_bob, "problem-share-detail", {"id": [published["id"]]})
+        self.assertEqual(detail["package"]["problem"]["title"], "물의 상태 변화")
+        self.assertNotIn("owner_id", detail)
+        preview = self.service.write(self.t_bob, "package-preview", {"package": detail["package"]})
+        imported = self.service.write(self.t_bob, "package-import", {
+            "package": preview["package"], "preview_hash": preview["preview_hash"], "reviewed": True,
+            "share_id": published["id"],
+        })
+        self.assertEqual(imported["author_id"], "t_bob")
+
+        self.db.collection("problems").document(problem_id).update({"title": "게시 후 변경 시도"})
+        revised = self.service.write(self.t_alice, "problem-share-publish", {
+            "problem_id": problem_id, "rights_confirmed": True, "privacy_reviewed": True,
+        })
+        self.assertNotEqual(revised["id"], published["id"])
+        self.assertNotEqual(revised["version"], published["version"])
+        self.assertEqual(self.service.read(self.t_bob, "problem-share-detail", {"id": [published["id"]]})["title"], "물의 상태 변화")
+
+        with self.assertRaises(IdentityError):
+            self.service.write(self.t_bob, "problem-share-withdraw", {"id": published["id"]})
+        self.service.write(self.t_alice, "problem-share-withdraw", {"id": published["id"]})
+        self.service.write(self.t_alice, "problem-share-withdraw", {"id": revised["id"]})
+        stored = self.db.collection("problemShares").document(published["id"]).get().to_dict()
+        self.assertEqual(stored["status"], "withdrawn")
+        self.assertIn("package", stored)  # withdrawal is non-destructive
+        self.assertEqual(self.service.read(self.t_bob, "problem-shares", {}), [])
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.read(self.t_bob, "problem-share-detail", {"id": [published["id"]]})
+        self.assertEqual(ctx.exception.code, "SHARED_PROBLEM_NOT_FOUND")
+
+    def test_problem_share_copies_attachments_as_immutable_teacher_owned_versions(self):
+        problem_id = "prob_share_attachment"
+        attachment_id = "source_attachment_pdf"
+        content = b"%PDF-1.4 synthetic handout"
+        digest = hashlib.sha256(content).hexdigest()
+        self.materials.blobs[attachment_id] = content
+        self.db.collection("attachments").document(attachment_id).set({
+            "id": attachment_id, "owner_id": "t_alice", "problem_id": problem_id,
+            "name": "참고자료.pdf", "mime": "application/pdf", "sha256": digest,
+            "byte_size": len(content), "storage_path": f"attachments/{attachment_id}",
+        })
+        self.db.collection("problems").document(problem_id).set({
+            "id": problem_id, "author_id": "t_alice", "title": "첨부 포함 문제",
+            "subject": "과학", "unit": "물의 순환", "grade_band": "3~4학년군",
+            "body": "첨부 자료를 보고 설명하세요.", "model_answer": "합성 답안",
+            "evaluation_mode": "score", "rubrics": [{"label": "근거", "max_score": 3}],
+            "attachments": [{"id": attachment_id, "name": "참고자료.pdf", "mime": "application/pdf",
+                             "sha256": digest, "bytes": len(content)}],
+        })
+        published = self.service.write(self.t_alice, "problem-share-publish", {
+            "problem_id": problem_id, "rights_confirmed": True, "privacy_reviewed": True,
+        })
+        share_doc = self.db.collection("problemShares").document(published["id"]).get().to_dict()
+        self.assertNotIn("id", share_doc["package"]["problem"]["attachments"][0])
+        self.assertEqual(len(share_doc["attachment_source_refs"]), 1)
+        snapshot_ref = share_doc["attachment_source_refs"][0]["attachments"][0]
+        self.assertNotEqual(snapshot_ref["id"], attachment_id)
+        self.assertEqual(self.materials.blobs[snapshot_ref["id"]], content)
+
+        detail = self.service.read(self.t_bob, "problem-share-detail", {"id": [published["id"]]})
+        preview = self.service.write(self.t_bob, "package-preview", {"package": detail["package"]})
+        imported = self.service.write(self.t_bob, "package-import", {
+            "package": detail["package"], "preview_hash": preview["preview_hash"],
+            "reviewed": True, "share_id": published["id"],
+        })
+        imported_problem = self.db.collection("problems").document(imported["id"]).get().to_dict()
+        imported_ref = imported_problem["attachments"][0]
+        self.assertEqual(imported_ref["name"], "참고자료.pdf")
+        self.assertEqual(self.materials.blobs[imported_ref["id"]], content)
+        imported_meta = self.db.collection("attachments").document(imported_ref["id"]).get().to_dict()
+        self.assertEqual(imported_meta["owner_id"], "t_bob")
+        self.assertEqual(imported_meta["problem_id"], imported["id"])
+
+    def test_share_attachment_group_legacy_read_compatibility(self):
+        ref = {"id": "legacy-ref", "owner_id": "t_alice"}
+        normalize = self.service._share_attachment_groups
+        self.assertEqual(normalize({"attachment_source_refs": []}, 1), [[]])
+        self.assertEqual(normalize({"attachment_source_refs": [ref]}, 1), [[ref]])
+        self.assertEqual(normalize({"attachment_source_refs": [[ref], []]}, 2), [[ref], []])
+        self.assertEqual(normalize({"attachment_source_refs": [{"attachments": [ref]}, {"attachments": []}]}, 2), [[ref], []])
+        with self.assertRaises(IdentityError):
+            normalize({"attachment_source_refs": [{"attachments": "invalid"}]}, 1)
+
+    def test_problem_share_bundle_imports_independent_versioned_copies(self):
+        attachment_id = "bundle_a_attachment"
+        attachment_bytes = b"%PDF-1.4 synthetic bundle reference"
+        attachment_hash = hashlib.sha256(attachment_bytes).hexdigest()
+        self.materials.blobs[attachment_id] = attachment_bytes
+        self.db.collection("attachments").document(attachment_id).set({
+            "id": attachment_id, "owner_id": "t_alice", "problem_id": "bundle_a",
+            "name": "묶음 참고자료.pdf", "mime": "application/pdf",
+            "sha256": attachment_hash, "byte_size": len(attachment_bytes),
+            "storage_path": f"attachments/{attachment_id}",
+        })
+        for problem_id, title in (("bundle_a", "묶음 문항 A"), ("bundle_b", "묶음 문항 B")):
+            problem = {
+                "id": problem_id, "author_id": "t_alice", "title": title, "subject": "과학",
+                "grade_band": "3~4학년군", "body": title + " 본문", "model_answer": "예시 답안",
+                "evaluation_mode": "score", "rubrics": [{"label": "설명", "max_score": 2}],
+            }
+            if problem_id == "bundle_a":
+                problem["attachments"] = [{
+                    "id": attachment_id, "name": "묶음 참고자료.pdf", "mime": "application/pdf",
+                    "sha256": attachment_hash, "bytes": len(attachment_bytes),
+                }]
+            self.db.collection("problems").document(problem_id).set(problem)
+        published = self.service.write(self.t_alice, "problem-share-publish", {
+            "problem_ids": ["bundle_a", "bundle_b"], "title": "상태 변화 문제 묶음",
+            "rights_confirmed": True, "privacy_reviewed": True,
+        })
+        detail = self.service.read(self.t_bob, "problem-share-detail", {"id": [published["id"]]})
+        preview = self.service.write(self.t_bob, "package-preview", {"package": detail["package"]})
+        self.assertEqual(preview["question_count"], 2)
+        imported = self.service.write(self.t_bob, "package-import", {
+            "package": detail["package"], "preview_hash": preview["preview_hash"],
+            "reviewed": True, "share_id": published["id"],
+        })
+        self.assertEqual(imported["problem_count"], 2)
+        self.assertEqual([row["author_id"] for row in imported["problems"]], ["t_bob", "t_bob"])
+        self.assertEqual([row["title"] for row in imported["problems"]], ["묶음 문항 A", "묶음 문항 B"])
+        imported_attachment = imported["problems"][0]["attachments"][0]
+        self.assertNotEqual(imported_attachment["id"], attachment_id)
+        self.assertEqual(self.materials.blobs[imported_attachment["id"]], attachment_bytes)
+        imported_meta = self.db.collection("attachments").document(imported_attachment["id"]).get().to_dict()
+        self.assertEqual(imported_meta["owner_id"], "t_bob")
+        self.assertEqual(imported_meta["problem_id"], imported["problems"][0]["id"])
 
     def test_scenario_07b_matching_package_preview_integrity_with_correlated_ids(self):
         """Verifies that Cloud preview does not mutate input matching package with correlating IDs,

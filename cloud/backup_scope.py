@@ -15,11 +15,12 @@ Ownership model (derived from the phase 3-7 services, see OPENCORE_RESULT.md):
 
 Co-taught classes are intentionally *not* expanded into a second teacher's
 backup: only the grant relation itself is copied so a backup cannot silently
-contain another owner's student work. Installed game-module registry and rollback
-documents belong to their explicit owner_id. Unattributed legacy module documents
-require operator review and are excluded; ownership is never inferred. The shared
-BUILTIN_GAMES catalog lives in trusted application code, not Firestore. The shared
-curriculum ``standards`` catalog is also excluded.
+contain another owner's student work. Installed game-module registry, rollback
+documents, and published game-share snapshots belong to their explicit owner_id.
+Unattributed legacy module/share documents require operator review and are excluded;
+ownership is never inferred. The shared BUILTIN_GAMES catalog lives in trusted
+application code, not Firestore. The shared curriculum ``standards`` catalog is also
+excluded.
 """
 import ast
 from pathlib import Path
@@ -78,6 +79,8 @@ COLLECTION_RULES = (
                    note="AES-GCM ciphertext+nonce and owner AAD only; the master key stays in Secret Manager"),
     # Owner-keyed work products.
     CollectionRule("problems", ((WHERE_TEACHER, "author_id"),)),
+    CollectionRule("problemShares", ((WHERE_TEACHER, "owner_id"),),
+                   note="teacher-authored shared problem snapshots; withdrawn records are retained for owner backup and auditability"),
     CollectionRule("attachments", ((WHERE_TEACHER, "owner_id"),), storage=True,
                    note="also copies the attachments/{id} object bytes"),
     CollectionRule("aiProposals", ((WHERE_TEACHER, "owner_id"),)),
@@ -92,9 +95,15 @@ COLLECTION_RULES = (
     CollectionRule("observations", ((WHERE_TEACHER, "teacher_id"),)),
     CollectionRule("auditLogs", ((WHERE_TEACHER, "actor_id"),), privacy="audit"),
     CollectionRule("gameModules", ((WHERE_TEACHER, "owner_id"),), storage=True,
-                   note="owner-scoped metadata plus verified immutable package ZIP containing every serving file"),
+                   note="owner-scoped install metadata (install_id/source_module_id split) plus verified immutable package ZIP containing every serving file"),
     CollectionRule("gameModuleBackups", ((WHERE_TEACHER, "owner_id"),), storage=True,
-                   note="owner-scoped rollback metadata plus verified immutable package ZIP; never infer ownership"),
+                   note="owner-scoped rollback metadata and install/source identity plus verified immutable package ZIP; legacy rows fall back to document id; never infer ownership"),
+    CollectionRule("gameShares", ((WHERE_TEACHER, "owner_id"),), storage=True,
+                   note="publisher-owned immutable shared-game snapshot and verified package ZIP; withdrawn records stay in the owner's backup"),
+    CollectionRule("gameShareReports", ((WHERE_TEACHER, "owner_id"),), privacy="audit",
+                   note="teacher-submitted reports and reviewer decisions; each reporting teacher owns their report record"),
+    CollectionRule("gameSubmissions", ((WHERE_TEACHER, "owner_id"),), storage=True,
+                   note="teacher-owned original package submission, review metadata, and immutable ZIP; review state changes never delete the original"),
     # Classes owned by the teacher and everything keyed to them.
     CollectionRule("classes", ((DOC_CLASS, None),)),
     CollectionRule("classMemberships", ((WHERE_CLASS, "class_id"),)),
@@ -206,6 +215,8 @@ EXCLUDED_RULES = (
                    note="ephemeral shared rate-limit ledger"),
     CollectionRule("aiAuthoringDailyUsage", (),
                    note="ephemeral daily quota tracking ledger; resets daily and never replayed on restore"),
+    CollectionRule("gameUsageDaily", (),
+                   note="operational per-teacher daily download counters and storage-commit guards; never replayed on restore"),
     CollectionRule("standards", (),
                    note="shared reference curriculum catalog; not per-teacher data"),
 )
@@ -216,11 +227,11 @@ EXCLUDED_RULES = (
 DOCUMENT_EXCLUSIONS = tuple({
     "collection": collection,
     "predicate": "owner_id missing, empty, or invalid",
-    "reason": "unattributed legacy module metadata is excluded; ownership requires operator review",
+    "reason": "unattributed module/share metadata is excluded; ownership requires operator review",
     "status": "operator_review",
     "enumerated": False,
     "action": "preserve_source",
-} for collection in ("gameModules", "gameModuleBackups"))
+} for collection in ("gameModules", "gameModuleBackups", "gameShares", "gameSubmissions"))
 
 SHARED_DEPENDENCIES = ({
     "source": "cloud.game_service.BUILTIN_GAMES",
@@ -244,10 +255,11 @@ KNOWN_COLLECTIONS = (
     "answerVersions", "assignmentBundles", "assignmentExceptions", "assignments",
     "attachments", "auditLogs", "classes", "classMemberships", "classTeacherGrants",
     "curriculumReleases", "curriculumStandards", "gameModuleBackups", "gameModules",
-    "gameRooms", "gameScopes", "gradingResults", "lessonEntryTokens", "lessons",
+    "gameShares", "gameShareReports", "gameUsageDaily", "gameSubmissions", "gameRooms", "gameScopes", "gradingResults",
+    "lessonEntryTokens", "lessons",
     "localEvidenceRecords", "observations", "pollRetentionPolicies", "polls",
     "pollVoterHashes", "problems", "rateLimits", "retentionDeletionLogs",
-    "retentionPolicies", "schoolRecordDrafts", "selfReflections", "standards",
+    "retentionPolicies", "schoolRecordDrafts", "selfReflections", "problemShares", "standards",
     "studentLogins", "studentPortfolios", "studentProcessingPermissions", "students",
     "teacherAIAccounts", "teacherDrafts", "teacherEmails", "teacherLibraries",
     "teacherPolicies", "teacherRecovery", "teachers", "teacherSetups",
@@ -269,6 +281,8 @@ STORAGE_PREFIXES = {
     "engineStates": "engines/",
     "gameModules": "game-modules/",
     "gameModuleBackups": "game-modules/",
+    "gameShares": "game-shares/",
+    "gameSubmissions": "game-submissions/",
     "inquiryFiles": "inquiry_materials/",
 }
 

@@ -10,6 +10,7 @@ import base64
 import copy
 import difflib
 import hashlib
+import hmac
 import json
 import re
 import secrets
@@ -44,6 +45,8 @@ READ_ACTIONS: frozenset[str] = frozenset({
     "compare",
     "statistics",
     "package-export",
+    "problem-shares",
+    "problem-share-detail",
     "lesson-templates",
     "lesson-template-detail",
     "rubric-templates",
@@ -69,6 +72,8 @@ WRITE_ACTIONS: frozenset[str] = frozenset({
     "common-feedback",
     "package-preview",
     "package-import",
+    "problem-share-publish",
+    "problem-share-withdraw",
     "scaffold-view",
     "lesson-template-clone",
     "remedial-assign",
@@ -99,6 +104,7 @@ COLLECTIONS: tuple[str, ...] = (
     "voiceFeedbacks",
     "peerReviewPairs",
     "peerReviews",
+    "problemShares",
 )
 
 CLASS_ACTIONS = ("read", "assign", "grade", "publish", "export", "analyze", "game")
@@ -107,6 +113,11 @@ ALLOWED_RESPONSE_MODES = {"text", "drawing", "mixed", "voice_alternative"}
 # request may carry the base64 expansion of that payload; only the decoded size
 # is limited here.
 MAX_VOICE_MEDIA_BYTES = 8 * 1024 * 1024
+PROBLEM_SHARE_REUSE_TERMS_VERSION = "teacher-classroom-reuse-v1"
+PROBLEM_BUNDLE_FORMAT = "think-grow-problem-bundle/v1"
+PROBLEM_BUNDLE_MAX_ITEMS = 30
+PROBLEM_SHARE_MAX_SNAPSHOT_BYTES = 512 * 1024
+PROBLEM_SHARE_MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024
 FORBIDDEN_CLINICAL_TERMS = ("adhd", "자폐", "장애", "난독", "우울", "진단", "disorder", "syndrome", "deficit")
 
 LEVEL_TEMPLATES = {
@@ -250,6 +261,10 @@ class LearningExtensionsService(PeerReviewMixin):
         # C. Learning Extensions
         if action == "package-export":
             return self.export_problem_package(actor, q("problem_id"))
+        if action == "problem-shares":
+            return self.list_problem_shares(actor)
+        if action == "problem-share-detail":
+            return self.get_problem_share(actor, q("id"))
         if action == "lesson-templates":
             return self.list_lesson_templates(actor)
         if action == "lesson-template-detail":
@@ -314,6 +329,10 @@ class LearningExtensionsService(PeerReviewMixin):
             return self.preview_problem_package(actor, payload.get("package") or payload)
         if action == "package-import":
             return self.import_problem_package(actor, payload)
+        if action == "problem-share-publish":
+            return self.publish_problem_share(actor, payload)
+        if action == "problem-share-withdraw":
+            return self.withdraw_problem_share(actor, payload)
         if action == "scaffold-view":
             return self.record_scaffold_view(actor, payload)
         if action == "lesson-template-clone":
@@ -1260,7 +1279,312 @@ class LearningExtensionsService(PeerReviewMixin):
     # ==========================================================================
     # C. Learning Extensions
     # ==========================================================================
-    def export_problem_package(self, actor, problem_id):
+    def _read_problem_attachment(self, owner_id, problem_id, attachment_id):
+        attachment_id = _safe_id(attachment_id, "첨부 ID")
+        snap = self.db.collection("attachments").document(attachment_id).get()
+        meta = snap.to_dict() if snap.exists else None
+        if (not meta or meta.get("owner_id") != owner_id or meta.get("problem_id") != problem_id
+                or meta.get("storage_path") != f"attachments/{attachment_id}"):
+            raise IdentityError("문제 첨부의 소유권을 확인할 수 없습니다.", 409, "PROBLEM_ATTACHMENT_INVALID")
+        bucket = getattr(self.materials, "bucket", None)
+        if bucket is not None:
+            blob = bucket.blob(meta["storage_path"])
+            if not blob.exists():
+                raise IdentityError("문제 첨부 파일이 누락되었습니다.", 409, "PROBLEM_ATTACHMENT_MISSING")
+            content = blob.download_as_bytes()
+        else:
+            content = getattr(self.materials, "blobs", {}).get(attachment_id)
+        digest = hashlib.sha256(content or b"").hexdigest()
+        size = meta.get("byte_size", meta.get("size_bytes"))
+        if (not isinstance(content, bytes) or not content or len(content) > 2 * 1024 * 1024
+                or type(size) is not int or size != len(content)
+                or not meta.get("sha256") or not hmac.compare_digest(digest, meta["sha256"])):
+            raise IdentityError("첨부 파일의 크기 또는 무결성 확인에 실패했습니다.", 409, "PROBLEM_ATTACHMENT_INVALID")
+        return meta, content
+
+    def _write_problem_attachment(self, attachment_id, content, mime):
+        bucket = getattr(self.materials, "bucket", None)
+        if bucket is not None:
+            bucket.blob(f"attachments/{attachment_id}").upload_from_string(content, content_type=mime)
+        else:
+            getattr(self.materials, "blobs", {})[attachment_id] = content
+
+    def _snapshot_problem_attachments(self, teacher_id, problem_id, share_id, public_rows):
+        problem_snap = self.db.collection("problems").document(problem_id).get()
+        problem = problem_snap.to_dict() if problem_snap.exists else None
+        sources = problem.get("attachments", []) if problem else []
+        if (not problem or problem.get("author_id") != teacher_id or not isinstance(sources, list)
+                or len(sources) != len(public_rows) or len(sources) > 5):
+            raise IdentityError("문제 첨부 목록이 변경되었거나 올바르지 않습니다.", 409, "PROBLEM_ATTACHMENT_INVALID")
+        copied, created, total = [], [], 0
+        try:
+            for source, public in zip(sources, public_rows):
+                if not isinstance(source, dict):
+                    raise IdentityError("문제 첨부 정보를 확인할 수 없습니다.", 409, "PROBLEM_ATTACHMENT_INVALID")
+                source_meta, content = self._read_problem_attachment(teacher_id, problem_id, source.get("id"))
+                total += len(content)
+                if total > PROBLEM_SHARE_MAX_ATTACHMENT_BYTES:
+                    raise IdentityError("문제당 공유 첨부 용량은 10MB까지입니다.", 413, "SHARED_PROBLEM_TOO_LARGE")
+                if (public.get("name") != source_meta.get("name") or public.get("mime") != source_meta.get("mime")
+                        or public.get("sha256") != source_meta.get("sha256") or public.get("bytes") != len(content)):
+                    raise IdentityError("문제 첨부가 게시 중 변경되었습니다. 다시 시도해 주세요.", 409,
+                                        "PROBLEM_ATTACHMENT_CHANGED")
+                new_id = uuid.uuid4().hex
+                self._write_problem_attachment(new_id, content, source_meta["mime"])
+                created.append(new_id)
+                self.db.collection("attachments").document(new_id).set({
+                    "id": new_id, "owner_id": teacher_id, "problem_id": problem_id,
+                    "name": source_meta["name"], "mime": source_meta["mime"],
+                    "sha256": source_meta["sha256"], "byte_size": len(content),
+                    "storage_path": f"attachments/{new_id}", "shared_snapshot_id": share_id,
+                    "created_at": datetime.now(timezone.utc),
+                })
+                copied.append({"id": new_id, "name": source_meta["name"], "mime": source_meta["mime"],
+                               "sha256": source_meta["sha256"], "bytes": len(content)})
+        except Exception:
+            for attachment_id in created:
+                self.db.collection("attachments").document(attachment_id).delete()
+                bucket = getattr(self.materials, "bucket", None)
+                if bucket is not None:
+                    bucket.blob(f"attachments/{attachment_id}").delete()
+                else:
+                    getattr(self.materials, "blobs", {}).pop(attachment_id, None)
+            raise
+        return copied
+
+    def _copy_shared_attachments_to_problem(self, actor, problem_id, problem_data, source_refs, share):
+        teacher_id = self._teacher(actor)
+        public_rows = problem_data.get("attachments", [])
+        if not isinstance(public_rows, list) or len(public_rows) > 5 or len(public_rows) != len(source_refs):
+            raise IdentityError("공유 스냅샷의 첨부가 누락되었거나 올바르지 않습니다.", 409, "PROBLEM_ATTACHMENT_MISSING")
+        copied, created = [], []
+        try:
+            for public, ref in zip(public_rows, source_refs):
+                if (not isinstance(ref, dict) or ref.get("share_id") != share["id"]
+                        or ref.get("owner_id") != share.get("owner_id")):
+                    raise IdentityError("게시된 첨부의 소유권을 확인할 수 없습니다.", 409, "PROBLEM_ATTACHMENT_INVALID")
+                source_meta, content = self._read_problem_attachment(ref["owner_id"], ref["problem_id"], ref["id"])
+                if source_meta.get("shared_snapshot_id") != share["id"]:
+                    raise IdentityError("게시된 첨부 스냅샷을 확인할 수 없습니다.", 409, "PROBLEM_ATTACHMENT_INVALID")
+                if (public.get("name") != source_meta.get("name") or public.get("mime") != source_meta.get("mime")
+                        or public.get("sha256") != source_meta.get("sha256") or public.get("bytes") != len(content)):
+                    raise IdentityError("게시된 첨부의 무결성 확인에 실패했습니다.", 409, "PROBLEM_ATTACHMENT_INVALID")
+                new_id = uuid.uuid4().hex
+                self._write_problem_attachment(new_id, content, source_meta["mime"])
+                created.append(new_id)
+                self.db.collection("attachments").document(new_id).set({
+                    "id": new_id, "owner_id": teacher_id, "problem_id": problem_id,
+                    "name": source_meta["name"], "mime": source_meta["mime"],
+                    "sha256": source_meta["sha256"], "byte_size": len(content),
+                    "storage_path": f"attachments/{new_id}", "created_at": datetime.now(timezone.utc),
+                })
+                copied.append({"id": new_id, "name": source_meta["name"], "mime": source_meta["mime"],
+                               "sha256": source_meta["sha256"], "bytes": len(content)})
+            if copied:
+                self.db.collection("problems").document(problem_id).update({
+                    "attachments": copied, "updated_at": datetime.now(timezone.utc),
+                })
+        except Exception:
+            for attachment_id in created:
+                self.db.collection("attachments").document(attachment_id).delete()
+                bucket = getattr(self.materials, "bucket", None)
+                if bucket is not None:
+                    bucket.blob(f"attachments/{attachment_id}").delete()
+                else:
+                    getattr(self.materials, "blobs", {}).pop(attachment_id, None)
+            raise
+        return copied
+
+    def list_problem_shares(self, actor):
+        """Return the latest published teacher-authored problem packages."""
+        teacher_id = self._teacher(actor)
+        query = (self.db.collection("problemShares")
+                 .where("status", "==", "published")
+                 .order_by("published_at", direction="DESCENDING")
+                 .limit(100))
+        rows = []
+        for snap in query.stream():
+            share = snap.to_dict() or {}
+            rows.append({
+                "id": snap.id,
+                "title": share.get("title", ""),
+                "subject": share.get("subject", ""),
+                "unit": share.get("unit", ""),
+                "grade_band": share.get("grade_band", ""),
+                "problem_count": share.get("problem_count", 1),
+                "version": share.get("version", "1"),
+                "published_at": share.get("published_at"),
+                "is_owner": share.get("owner_id") == teacher_id,
+            })
+        return rows
+
+    def get_problem_share(self, actor, share_id):
+        teacher_id = self._teacher(actor)
+        share_id = _safe_id(share_id, "공유 자료 ID")
+        snap = self.db.collection("problemShares").document(share_id).get()
+        share = snap.to_dict() if snap.exists else None
+        if not share or share.get("status") != "published":
+            raise IdentityError("공유 중인 문제를 찾을 수 없습니다.", 404, "SHARED_PROBLEM_NOT_FOUND")
+        package = share.get("package")
+        if not isinstance(package, dict):
+            raise IdentityError("공유 자료를 확인할 수 없습니다.", 409, "SHARED_PROBLEM_INVALID")
+        return {
+            "id": share_id,
+            "title": share.get("title", ""),
+            "subject": share.get("subject", ""),
+            "unit": share.get("unit", ""),
+            "grade_band": share.get("grade_band", ""),
+            "problem_count": share.get("problem_count", 1),
+            "version": share.get("version", "1"),
+            "published_at": share.get("published_at"),
+            "is_owner": share.get("owner_id") == teacher_id,
+            "package": copy.deepcopy(package),
+        }
+
+    def publish_problem_share(self, actor, payload):
+        teacher_id = self._teacher(actor)
+        if payload.get("rights_confirmed") is not True or payload.get("privacy_reviewed") is not True:
+            raise IdentityError("공유 권리와 개인정보가 없음을 각각 확인해야 게시할 수 있습니다.", 400, "SHARE_REVIEW_REQUIRED")
+
+        raw_ids = payload.get("problem_ids")
+        if raw_ids is None:
+            raw_ids = [payload.get("problem_id")]
+        if (not isinstance(raw_ids, list) or not 1 <= len(raw_ids) <= PROBLEM_BUNDLE_MAX_ITEMS
+                or any(not isinstance(value, str) or not value for value in raw_ids)
+                or len(set(raw_ids)) != len(raw_ids)):
+            raise IdentityError("서로 다른 문제를 1~30개 선택해 주세요.", 400, "INVALID_PROBLEM_BUNDLE")
+        problem_ids = [_safe_id(value, "문제 ID") for value in raw_ids]
+        packages = [self.export_problem_package(actor, problem_id, include_attachments=True)
+                    for problem_id in problem_ids]
+        if len(packages) == 1:
+            package = packages[0]
+        else:
+            bundle_title = _text(payload.get("title") or f"문제 묶음 ({len(packages)}문항)", "묶음 제목", 200)
+            unsigned = {"format": PROBLEM_BUNDLE_FORMAT, "title": bundle_title, "problems": packages}
+            package = {**unsigned, "manifest": {
+                "sha256": hashlib.sha256(_canonical_json(unsigned).encode("utf-8")).hexdigest(),
+                "schema_version": 1,
+            }}
+        preview = self.preview_problem_package(actor, package)
+        if len(_canonical_json(package).encode("utf-8")) > PROBLEM_SHARE_MAX_SNAPSHOT_BYTES:
+            raise IdentityError("공유 문제 본문은 512KB까지입니다. 자료를 줄여 주세요.", 413, "SHARED_PROBLEM_TOO_LARGE")
+
+        content_hash = package["manifest"]["sha256"]
+        source_key = ":".join(problem_ids)
+        share_id = hashlib.sha256((teacher_id + ":" + source_key + ":" + content_hash).encode("utf-8")).hexdigest()
+        ref = self.db.collection("problemShares").document(share_id)
+        existing_snap = ref.get()
+        existing = existing_snap.to_dict() if existing_snap.exists else {}
+        if existing and existing.get("owner_id") != teacher_id:
+            raise IdentityError("공유 자료 소유자를 확인할 수 없습니다.", 409, "SHARED_PROBLEM_OWNER_MISMATCH")
+        if existing and existing.get("content_sha256") != content_hash:
+            raise IdentityError("게시된 스냅샷은 수정할 수 없습니다. 새 문제 버전으로 게시해 주세요.", 409, "SHARED_PROBLEM_IMMUTABLE")
+        if existing and existing.get("status") == "published":
+            return {"id": share_id, "status": "published", "title": existing.get("title", preview["title"]),
+                    "version": existing.get("version", "v" + content_hash[:12]), "already_published": True}
+        if existing and existing.get("status") != "withdrawn":
+            raise IdentityError("기존 공유 자료 상태를 확인할 수 없습니다.", 409, "SHARED_PROBLEM_STATE_INVALID")
+
+        problem_data = [item["problem"] for item in packages]
+        refs_by_problem = existing.get("attachment_source_refs", []) if existing else []
+        created_snapshot_ids = []
+        if not existing:
+            refs_by_problem = []
+            try:
+                for index, (problem_id, item) in enumerate(zip(problem_ids, problem_data)):
+                    refs = self._snapshot_problem_attachments(
+                        teacher_id, problem_id, share_id, item.get("attachments", []))
+                    # Firestore rejects arrays directly containing arrays,
+                    # including [[]] for a problem without attachments.
+                    refs_by_problem.append({"attachments": [
+                        {"id": row["id"], "owner_id": teacher_id,
+                         "problem_id": problem_id, "share_id": share_id} for row in refs]})
+                    created_snapshot_ids.extend(row["id"] for row in refs)
+            except Exception:
+                for attachment_id in created_snapshot_ids:
+                    self.db.collection("attachments").document(attachment_id).delete()
+                    bucket = getattr(self.materials, "bucket", None)
+                    if bucket is not None:
+                        bucket.blob(f"attachments/{attachment_id}").delete()
+                    else:
+                        getattr(self.materials, "blobs", {}).pop(attachment_id, None)
+                raise
+        elif len(refs_by_problem) != len(problem_ids):
+            refs_by_problem = [{"attachments": []} for _ in problem_ids]
+        now = datetime.now(timezone.utc)
+        first_problem = problem_data[0]
+        record = {
+            "id": share_id,
+            "owner_id": teacher_id,
+            "source_problem_id": problem_ids[0] if len(problem_ids) == 1 else None,
+            "source_problem_ids": problem_ids,
+            "problem_count": len(problem_ids),
+            "version": "v" + content_hash[:12],
+            "status": "published",
+            "title": preview["title"],
+            "subject": preview["subject"],
+            "unit": first_problem.get("unit", "") if len(problem_ids) == 1 else "",
+            "grade_band": first_problem.get("grade_band", first_problem.get("grade", "")) if len(problem_ids) == 1 else "",
+            "package": package,
+            "attachment_source_refs": refs_by_problem,
+            "content_sha256": content_hash,
+            "reuse_terms_version": PROBLEM_SHARE_REUSE_TERMS_VERSION,
+            "rights_confirmed": True,
+            "privacy_reviewed": True,
+            "rights_confirmed_at": now,
+            "privacy_reviewed_at": now,
+            "created_at": now,
+            "published_at": now,
+            "updated_at": now,
+        }
+        if existing:
+            # Re-publication only changes availability metadata; the original
+            # package snapshot and content hash remain untouched.
+            ref.update({
+                "status": "published", "rights_confirmed": True,
+                "privacy_reviewed": True, "rights_confirmed_at": now,
+                "privacy_reviewed_at": now, "reuse_terms_version": PROBLEM_SHARE_REUSE_TERMS_VERSION,
+                "published_at": now, "updated_at": now,
+            })
+        else:
+            try:
+                ref.create(record)
+            except Exception:
+                # Firestore create is atomic. If a concurrent identical publish
+                # won the race, treat it as idempotent; never overwrite its snapshot.
+                concurrent_snap = ref.get()
+                concurrent = concurrent_snap.to_dict() if concurrent_snap.exists else None
+                if (concurrent and concurrent.get("owner_id") == teacher_id
+                        and concurrent.get("content_sha256") == content_hash
+                        and concurrent.get("status") == "published"):
+                    for attachment_id in created_snapshot_ids:
+                        self.db.collection("attachments").document(attachment_id).delete()
+                        bucket = getattr(self.materials, "bucket", None)
+                        if bucket is not None:
+                            bucket.blob(f"attachments/{attachment_id}").delete()
+                        else:
+                            getattr(self.materials, "blobs", {}).pop(attachment_id, None)
+                    return {"id": share_id, "status": "published", "title": concurrent.get("title", preview["title"]), "already_published": True}
+                raise
+        self._create_audit(teacher_id, "problem_share_publish", "problem_share", share_id,
+                           {"problem_ids": problem_ids, "version": record["version"]})
+        return {"id": share_id, "status": "published", "title": preview["title"],
+                "version": record["version"], "problem_count": len(problem_ids)}
+
+    def withdraw_problem_share(self, actor, payload):
+        teacher_id = self._teacher(actor)
+        share_id = _safe_id(payload.get("id"), "공유 자료 ID")
+        ref = self.db.collection("problemShares").document(share_id)
+        snap = ref.get()
+        share = snap.to_dict() if snap.exists else None
+        if not share or share.get("owner_id") != teacher_id:
+            raise IdentityError("본인이 게시한 공유 자료만 철회할 수 있습니다.", 404, "SHARED_PROBLEM_NOT_FOUND")
+        now = datetime.now(timezone.utc)
+        ref.update({"status": "withdrawn", "withdrawn_at": now, "updated_at": now})
+        self._create_audit(teacher_id, "problem_share_withdraw", "problem_share", share_id)
+        return {"id": share_id, "status": "withdrawn"}
+
+    def export_problem_package(self, actor, problem_id, *, include_attachments=False):
         teacher_id = self._teacher(actor)
         problem_id = _safe_id(problem_id, "문제 ID")
         p_snap = self.db.collection("problems").document(problem_id).get()
@@ -1295,6 +1619,22 @@ class LearningExtensionsService(PeerReviewMixin):
             "question_type": q_type,
             "question_config": copy.deepcopy(raw_cfg) if q_type != "essay" else {},
         }
+        if include_attachments:
+            source_rows = p.get("attachments", [])
+            if not isinstance(source_rows, list) or len(source_rows) > 5:
+                raise IdentityError("문제 첨부 목록이 올바르지 않습니다.", 409, "PROBLEM_ATTACHMENT_INVALID")
+            attachment_rows = []
+            total_bytes = 0
+            for row in source_rows:
+                if not isinstance(row, dict):
+                    raise IdentityError("문제 첨부 정보를 확인할 수 없습니다.", 409, "PROBLEM_ATTACHMENT_INVALID")
+                meta, content = self._read_problem_attachment(teacher_id, problem_id, row.get("id"))
+                total_bytes += len(content)
+                if total_bytes > PROBLEM_SHARE_MAX_ATTACHMENT_BYTES:
+                    raise IdentityError("공유 첨부 전체 용량은 10MB까지입니다.", 413, "SHARED_PROBLEM_TOO_LARGE")
+                attachment_rows.append({"name": meta["name"], "mime": meta["mime"],
+                                        "sha256": meta["sha256"], "bytes": len(content)})
+            package_problem["attachments"] = attachment_rows
         package_rubrics = []
         for r in p.get("rubrics", []):
             guide = r.get("level_guide", {})
@@ -1311,9 +1651,17 @@ class LearningExtensionsService(PeerReviewMixin):
                 "student_description": r.get("student_description", ""),
             })
 
+        # Keep the same problem version byte-for-byte stable so re-publishing an
+        # unchanged share is idempotent instead of tripping the immutability guard
+        # on a fresh wall-clock timestamp.
+        exported_at = p.get("created_at") or p.get("updated_at")
+        if hasattr(exported_at, "isoformat"):
+            exported_at = exported_at.isoformat()
+        elif not isinstance(exported_at, str) or not exported_at:
+            exported_at = "1970-01-01T00:00:00+00:00"
         package = {
             "format": "think-grow-package/v1",
-            "exported_at": datetime.now(timezone.utc).isoformat(),
+            "exported_at": exported_at,
             "problem": package_problem,
             "rubrics": package_rubrics,
             "learning_spec": p.get("learning"),
@@ -1324,8 +1672,9 @@ class LearningExtensionsService(PeerReviewMixin):
 
     def preview_problem_package(self, actor, package):
         self._teacher(actor)
-        if not isinstance(package, dict) or package.get("format") != "think-grow-package/v1":
-            raise IdentityError("올바른 생각쑥쑥 문제 공유 패키지(think-grow-package/v1)가 아닙니다.", 400, "INVALID_REQUEST")
+        if (not isinstance(package, dict)
+                or package.get("format") not in {"think-grow-package/v1", PROBLEM_BUNDLE_FORMAT}):
+            raise IdentityError("올바른 생각쑥쑥 문제 공유 패키지가 아닙니다.", 400, "INVALID_REQUEST")
 
         manifest = package.get("manifest")
         if not isinstance(manifest, dict) or not manifest.get("sha256"):
@@ -1342,10 +1691,47 @@ class LearningExtensionsService(PeerReviewMixin):
         if expected_digest.lower() != str(manifest["sha256"]).lower():
             raise IdentityError("패키지 내용이 손상되었거나 위·변조되었습니다. 무결성 검증에 실패했습니다.", 400, "INVALID_REQUEST")
 
+        if package.get("format") == PROBLEM_BUNDLE_FORMAT:
+            title = _text(package.get("title"), "묶음 제목", 200)
+            items = package.get("problems")
+            if not isinstance(items, list) or not 2 <= len(items) <= PROBLEM_BUNDLE_MAX_ITEMS:
+                raise IdentityError("문제 묶음은 서로 다른 문제 2~30개여야 합니다.", 400, "INVALID_PROBLEM_BUNDLE")
+            previews = [self.preview_problem_package(actor, item) for item in items]
+            attachments_bytes = sum(
+                attachment.get("bytes", 0)
+                for item in items for attachment in item.get("problem", {}).get("attachments", [])
+            )
+            if attachments_bytes > 20 * 1024 * 1024:
+                raise IdentityError("문제 묶음의 첨부 자료는 전체 20MB까지입니다.", 413, "SHARED_PROBLEM_TOO_LARGE")
+            return {
+                "title": title, "subject": "문제 묶음", "question_count": len(items),
+                "attachment_count": sum(p.get("attachment_count", 0) for p in previews),
+                "has_learning_spec": any(p.get("has_learning_spec") for p in previews),
+                "preview_hash": hashlib.sha256((actor["id"] + _canonical_json(package)).encode("utf-8")).hexdigest(),
+                "package": package, "problems": previews,
+            }
+
         problem = package.get("problem")
         rubrics = package.get("rubrics")
         if not isinstance(problem, dict) or not isinstance(rubrics, list):
             raise IdentityError("패키지에 유효한 문제 내용과 루브릭이 포함되어야 합니다.", 400, "INVALID_REQUEST")
+        attachments = problem.get("attachments", [])
+        if not isinstance(attachments, list) or len(attachments) > 5:
+            raise IdentityError("문제 첨부 목록이 올바르지 않습니다.", 400, "PROBLEM_ATTACHMENT_INVALID")
+        attachment_total = 0
+        for attachment in attachments:
+            if (not isinstance(attachment, dict)
+                    or not isinstance(attachment.get("name"), str) or not attachment["name"].strip()
+                    or any(ch in attachment["name"] for ch in "/\\\r\n\x00")
+                    or attachment.get("mime") not in {"image/png", "image/jpeg", "application/pdf", "text/plain"}
+                    or not isinstance(attachment.get("sha256"), str)
+                    or not re.fullmatch(r"[0-9a-f]{64}", attachment["sha256"])
+                    or type(attachment.get("bytes")) is not int
+                    or not 1 <= attachment["bytes"] <= 2 * 1024 * 1024):
+                raise IdentityError("문제 첨부의 이름·형식·크기·해시를 확인해 주세요.", 400, "PROBLEM_ATTACHMENT_INVALID")
+            attachment_total += attachment["bytes"]
+        if attachment_total > PROBLEM_SHARE_MAX_ATTACHMENT_BYTES:
+            raise IdentityError("공유 첨부 전체 용량은 10MB까지입니다.", 413, "SHARED_PROBLEM_TOO_LARGE")
 
         title = _text(problem.get("title"), "문제 제목", 200)
         subject = _text(problem.get("subject"), "교과", 100)
@@ -1402,9 +1788,26 @@ class LearningExtensionsService(PeerReviewMixin):
             "max_score": max_score,
             "rubrics_count": len(rubrics),
             "has_learning_spec": bool(package.get("learning_spec")),
+            "attachment_count": len(attachments),
             "preview_hash": preview_hash,
             "package": package,
         }
+
+    @staticmethod
+    def _share_attachment_groups(share, count):
+        """Read map-wrapped groups and legacy flat/mock-array snapshots losslessly."""
+        rows = share.get("attachment_source_refs", [])
+        if not isinstance(rows, list):
+            raise IdentityError("공유 첨부 목록을 확인할 수 없습니다.", 409, "PROBLEM_ATTACHMENT_MISSING")
+        if not rows and count == 1:
+            groups = [[]]  # Original attachment-free single problem.
+        elif rows and all(isinstance(row, dict) and "attachments" not in row and "id" in row for row in rows):
+            groups = [rows]  # Original single-problem flat-reference format.
+        else:
+            groups = [row.get("attachments") if isinstance(row, dict) else row for row in rows]
+        if len(groups) != count or any(not isinstance(group, list) for group in groups):
+            raise IdentityError("공유 첨부 목록을 확인할 수 없습니다.", 409, "PROBLEM_ATTACHMENT_MISSING")
+        return groups
 
     def import_problem_package(self, actor, payload):
         teacher_id = self._teacher(actor)
@@ -1415,8 +1818,59 @@ class LearningExtensionsService(PeerReviewMixin):
             raise IdentityError("가져오기 미리보기 확인이 필요합니다.", 409, "PREVIEW_HASH_MISMATCH")
 
         pkg = preview["package"]
+        if pkg.get("format") == PROBLEM_BUNDLE_FORMAT:
+            share_id = payload.get("share_id")
+            if not isinstance(share_id, str) or not share_id:
+                raise IdentityError("문제 묶음은 자료실에서 미리 본 뒤 가져와야 합니다.", 400,
+                                    "SHARED_PROBLEM_SOURCE_REQUIRED")
+            share_snap = self.db.collection("problemShares").document(_safe_id(share_id, "공유 자료 ID")).get()
+            share = share_snap.to_dict() if share_snap.exists else None
+            if (not share or share.get("status") != "published"
+                    or _canonical_json(share.get("package")) != _canonical_json(pkg)):
+                raise IdentityError("문제 묶음이 철회되었거나 미리 본 버전과 다릅니다.", 409,
+                                    "SHARED_PROBLEM_VERSION_CHANGED")
+            imported = []
+            self._share_attachment_groups(share, len(pkg["problems"]))
+            for index, child in enumerate(pkg["problems"]):
+                child_preview = self.preview_problem_package(actor, child)
+                imported.append(self.import_problem_package(actor, {
+                    "package": child, "preview_hash": child_preview["preview_hash"], "reviewed": True,
+                    "share_id": share_id, "problem_index": index,
+                }))
+            self._create_audit(teacher_id, "problem_bundle_import", "problem_share", share_id,
+                               {"problem_count": len(imported)})
+            return {"id": share_id, "title": preview["title"], "problem_count": len(imported), "problems": imported}
+
         prob_data = pkg["problem"]
         rubrics_data = pkg["rubrics"]
+        share = None
+        attachment_refs = []
+        share_id = payload.get("share_id")
+        if prob_data.get("attachments") and (not isinstance(share_id, str) or not share_id):
+            raise IdentityError("첨부가 포함된 공유 자료는 자료실에서 가져와야 합니다.", 400,
+                                "PROBLEM_ATTACHMENT_SOURCE_REQUIRED")
+        if share_id:
+            share_snap = self.db.collection("problemShares").document(_safe_id(share_id, "공유 자료 ID")).get()
+            share = share_snap.to_dict() if share_snap.exists else None
+            share_package = share.get("package") if share else None
+            problem_index = payload.get("problem_index", 0)
+            if type(problem_index) is not int or not 0 <= problem_index < PROBLEM_BUNDLE_MAX_ITEMS:
+                raise IdentityError("묶음 문항 위치를 확인해 주세요.", 400, "INVALID_PROBLEM_BUNDLE")
+            expected_package = share_package
+            if isinstance(share_package, dict) and share_package.get("format") == PROBLEM_BUNDLE_FORMAT:
+                bundle_items = share_package.get("problems")
+                expected_package = (bundle_items[problem_index]
+                                    if isinstance(bundle_items, list) and isinstance(problem_index, int)
+                                    and 0 <= problem_index < len(bundle_items) else None)
+            if (not share or share.get("status") != "published"
+                    or _canonical_json(expected_package) != _canonical_json(pkg)):
+                raise IdentityError("공유 자료가 철회되었거나 미리 본 버전과 다릅니다.", 409,
+                                    "SHARED_PROBLEM_VERSION_CHANGED")
+            group_count = len(share_package["problems"]) if share_package.get("format") == PROBLEM_BUNDLE_FORMAT else 1
+            all_refs = self._share_attachment_groups(share, group_count)
+            if problem_index >= len(all_refs):
+                raise IdentityError("공유 첨부 목록을 확인할 수 없습니다.", 409, "PROBLEM_ATTACHMENT_MISSING")
+            attachment_refs = all_refs[problem_index]
 
         q_type = preview.get("question_type", prob_data.get("question_type", "essay")) or "essay"
         if q_type not in QUESTION_TYPES:
@@ -1452,6 +1906,15 @@ class LearningExtensionsService(PeerReviewMixin):
                 learning["scaffold"] = scaffold
             save_payload["learning"] = learning
         doc = self.assessment.save_problem(actor, save_payload)
+        try:
+            if prob_data.get("attachments"):
+                self._copy_shared_attachments_to_problem(actor, doc["id"], prob_data, attachment_refs, share)
+                doc["attachments"] = self.db.collection("problems").document(doc["id"]).get().to_dict().get("attachments", [])
+        except Exception:
+            # This problem was created by this import attempt and is safe to
+            # compensate; existing teacher work is never touched.
+            self.db.collection("problems").document(doc["id"]).delete()
+            raise
         self._create_audit(teacher_id, "problem_package_import", "problem", doc["id"], {"title": doc["title"]})
         return doc
 

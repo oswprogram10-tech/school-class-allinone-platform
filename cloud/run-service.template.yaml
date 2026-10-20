@@ -61,6 +61,17 @@ spec:
                 secretKeyRef:
                   name: thinkgrow-signup-invite
                   key: latest
+            # Comma-separated Firebase Auth UIDs of teachers allowed to review
+            # teacher-authored game submissions. Empty/absent means review is
+            # disabled. Do not put app IDs, e-mail addresses, or client flags here.
+            - name: THINKGROW_GAME_PACKAGE_REVIEWER_UIDS
+              value: ""  # Review is disabled until an operator supplies actual Auth UIDs.
+            # Per-teacher installed immutable versions, including rollback copies.
+            - name: THINKGROW_GAME_STORAGE_QUOTA_BYTES
+              value: "262144000"
+            # Daily module-content bytes served for each publisher's installations (UTC reset).
+            - name: THINKGROW_GAME_DAILY_DOWNLOAD_QUOTA_BYTES
+              value: "1073741824"
           startupProbe:
             httpGet:
               path: /health

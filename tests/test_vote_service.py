@@ -174,9 +174,12 @@ class TestVoteOperations(unittest.TestCase):
         self.assertEqual(check['latest_poll']['title'], '반장 선거')
 
     def test_cli_interface_inspect_backup_restore(self):
+        # Match the child JSON encoding explicitly, including Windows cp949
+        # hosts and test runners that already set PYTHONIOENCODING=utf-8.
+        cli_env = {**os.environ, 'PYTHONIOENCODING': 'utf-8'}
         # 1. Test CLI inspect
         cmd_inspect = [sys.executable, '-m', '서버.vote_ops', 'inspect', '--db', str(self.db_path)]
-        res_inspect = subprocess.run(cmd_inspect, cwd=str(ROOT), capture_output=True, text=True, timeout=10)
+        res_inspect = subprocess.run(cmd_inspect, cwd=str(ROOT), capture_output=True, text=True, encoding='utf-8', env=cli_env, timeout=10)
         self.assertEqual(res_inspect.returncode, 0)
         data = json.loads(res_inspect.stdout)
         self.assertTrue(data['valid'])
@@ -185,14 +188,14 @@ class TestVoteOperations(unittest.TestCase):
         # 2. Test CLI backup
         cli_backup_dest = Path(self.temp_dir.name) / 'cli_backup.sqlite3'
         cmd_backup = [sys.executable, '-m', '서버.vote_ops', 'backup', '--dest', str(cli_backup_dest), '--db', str(self.db_path)]
-        res_backup = subprocess.run(cmd_backup, cwd=str(ROOT), capture_output=True, text=True, timeout=10)
+        res_backup = subprocess.run(cmd_backup, cwd=str(ROOT), capture_output=True, text=True, encoding='utf-8', env=cli_env, timeout=10)
         self.assertEqual(res_backup.returncode, 0)
         self.assertTrue(cli_backup_dest.is_file())
 
         # 3. Test CLI restore
         cli_restore_target = Path(self.temp_dir.name) / 'cli_restored.sqlite3'
         cmd_restore = [sys.executable, '-m', '서버.vote_ops', 'restore', str(cli_backup_dest), '--target', str(cli_restore_target)]
-        res_restore = subprocess.run(cmd_restore, cwd=str(ROOT), capture_output=True, text=True, timeout=10)
+        res_restore = subprocess.run(cmd_restore, cwd=str(ROOT), capture_output=True, text=True, encoding='utf-8', env=cli_env, timeout=10)
         self.assertEqual(res_restore.returncode, 0)
         self.assertTrue(cli_restore_target.is_file())
         restored_check = vote_ops.inspect_vote(cli_restore_target)

@@ -79,7 +79,17 @@ class FirebaseLearningSecurityIntegrationTests(unittest.TestCase):
                 ref.delete()
                 self.assertFalse(ref.get().exists)
         for teacher in self.teachers:
+            for snap in self.db.collection("attachments").where("owner_id", "==", teacher["id"]).stream():
+                blob = self.materials.bucket.blob("attachments/" + snap.id)
+                if blob.exists():
+                    blob.delete()
+                self.assertFalse(blob.exists())
+                snap.reference.delete()
+                self.assertFalse(snap.reference.get().exists)
             for snap in self.db.collection("commonFeedbackReceipts").where("owner_id", "==", teacher["id"]).stream():
+                snap.reference.delete()
+                self.assertFalse(snap.reference.get().exists)
+            for snap in self.db.collection("problemShares").where("owner_id", "==", teacher["id"]).stream():
                 snap.reference.delete()
                 self.assertFalse(snap.reference.get().exists)
 
@@ -356,6 +366,70 @@ class FirebaseLearningSecurityIntegrationTests(unittest.TestCase):
         self.post(receiver, "assignment", {"problem_id": imported["id"], "class_id": room["id"]}, expected=409)
         original = self.db.collection("problems").document(source_id).get().to_dict()
         self.assertTrue(all(original["learning"]["review"].values()))
+
+    def test_problem_share_teacher_access_snapshot_import_and_withdrawal(self):
+        publisher, publisher_room = self.classroom("learning-share-publisher")
+        receiver, _ = self.classroom("learning-share-receiver")
+        student = self.create_student(publisher, publisher_room["id"])
+        source_id = self.setup_problem_and_curriculum(publisher)
+
+        self.post(publisher, "problem-share-publish", {
+            "problem_id": source_id, "rights_confirmed": True, "privacy_reviewed": True,
+        })
+        published = self.get(publisher, "problem-shares")
+        self.assertEqual(len(published), 1)
+        share_id = published[0]["id"]
+        listing = self.get(receiver, "problem-shares")
+        self.assertEqual(len(listing), 1)
+        self.assertFalse(listing[0]["is_owner"])
+        self.assertNotIn("owner_id", listing[0])
+        self.assertNotIn("package", listing[0])
+        self.get(student, "problem-shares", expected=403)
+
+        detail = self.get(receiver, "problem-share-detail?id=" + share_id)
+        preview = self.post(receiver, "package-preview", {"package": detail["package"]})
+        imported = self.post(receiver, "package-import", {
+            "package": preview["package"], "preview_hash": preview["preview_hash"], "reviewed": True,
+        })
+        self.assertEqual(imported["author_id"], receiver["id"])
+        self.assertNotEqual(imported["id"], source_id)
+        self.post(receiver, "problem-share-withdraw", {"id": share_id}, expected=404)
+        self.post(publisher, "problem-share-withdraw", {"id": share_id})
+        self.get(receiver, "problem-share-detail?id=" + share_id, expected=404)
+        self.assertEqual(self.get(receiver, "problem-shares"), [])
+
+    def test_shared_bundle_attachment_maps_roundtrip_in_real_firestore_and_storage(self):
+        from test_firebase_stage4 import TINY_PDF
+        publisher, _ = self.classroom("bundle-publisher")
+        receiver, _ = self.classroom("bundle-receiver")
+        first = self.setup_problem_and_curriculum(publisher)
+        second = self.setup_problem_and_curriculum(publisher)
+        self.post(publisher, "attachment-add", {"problem_id": first, "name": "reference.pdf",
+                  "mime": "application/pdf", "base64": base64.b64encode(TINY_PDF).decode()})
+        published = self.post(publisher, "problem-share-publish", {
+            "problem_ids": [first, second], "rights_confirmed": True, "privacy_reviewed": True})
+        share = self.db.collection("problemShares").document(published["id"]).get().to_dict()
+        self.assertEqual(len(share["attachment_source_refs"]), 2)
+        self.assertEqual(len(share["attachment_source_refs"][0]["attachments"]), 1)
+        self.assertEqual(share["attachment_source_refs"][1], {"attachments": []})
+        detail = self.get(receiver, "problem-share-detail?id=" + published["id"])
+        preview = self.post(receiver, "package-preview", {"package": detail["package"]})
+        imported = self.post(receiver, "package-import", {"package": detail["package"],
+            "preview_hash": preview["preview_hash"], "reviewed": True, "share_id": published["id"]})
+        self.assertEqual(imported["problem_count"], 2)
+        attachment = imported["problems"][0]["attachments"][0]
+        # The assessment fixture's JSON-only call helper deliberately discards
+        # binary bodies. Read the actual authenticated HTTP bytes here.
+        request = urllib.request.Request(self.base + "/api/essay/attachment?id=" + attachment["id"],
+                                         headers={"Cookie": "__session=" + receiver["cookie"]})
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        with opener.open(request, timeout=15) as response:
+            self.assertEqual(response.status, 200)
+            self.assertEqual(response.read(), TINY_PDF)
+            self.assertIn("application/pdf", response.headers["Content-Type"])
+        source = self.db.collection("problems").document(first).get().to_dict()
+        self.assertNotEqual(attachment["id"], source["attachments"][0]["id"])
+        self.assertEqual(imported["problems"][0]["author_id"], receiver["id"])
 
     def test_parallel_lesson_open_and_close_rechecks_current_owner(self):
         teacher, room = self.classroom("learning-lesson-race")

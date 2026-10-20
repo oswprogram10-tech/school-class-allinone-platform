@@ -318,6 +318,66 @@ const CloudLearningUI = (() => {
         await api('package-import',{package:result.package,preview_hash:result.preview_hash,reviewed:true}); proposed=null; preview.replaceChildren(); await refresh(); notice('문제를 가져왔습니다. 학습 연결과 비계를 다시 검토해 주세요.');
       }));
     },true));
+    const shareBox=card(parent,'교사 문제 자료실 (온라인 공유)');
+    empty(shareBox,'내 문제를 교사 로그인 사용자에게 공유하고, 다른 교사의 자료는 내용을 검토한 뒤 내 문제은행으로 복사합니다. 학생에게 직접 공개되는 기능은 아닙니다.');
+    shareBox.append(el('p','게시하면 로그인한 다른 교사에게 자신의 수업에서 이 자료를 복사·수정·사용할 수 있는 비독점적 허용을 제공합니다. 외부 재배포와 판매 권한은 포함하지 않습니다. 확인 문구는 교사 본인의 진술이며 학교나 법률기관의 승인을 뜻하지 않습니다.'));
+    const shareSelect=field(shareBox,'공유할 내 문제','shareProblemSelect','','select');
+    shareSelect.multiple=true;shareSelect.size=Math.min(8,Math.max(3,problems.length));
+    shareBox.append(el('p','한 문항은 하나만 선택하고, 문제 묶음은 Ctrl(Windows) 또는 Command(Mac)을 누른 채 여러 문항을 선택하세요. 첨부는 파일 원본과 해시를 확인해 복사합니다.'));
+    problems.forEach(problem=>option(shareSelect,problem.id,problem.title+' · '+(problem.subject||'교과 미지정')));
+    const rightsAck=field(shareBox,'내가 이 교사 수업용 복사·수정·사용을 허용할 권리가 있음을 확인합니다.','shareRightsAck','','checkbox');
+    const privacyAck=field(shareBox,'문제·예시 답안에 학생 이름, 답안, 개인정보가 없음을 확인합니다.','sharePrivacyAck','','checkbox');
+    shareBox.append(button('선택한 문제를 교사 자료실에 게시',async()=>{
+      const problemIds=shareSelect.selectedOptions?Array.from(shareSelect.selectedOptions).map(item=>item.value).filter(Boolean):[shareSelect.value].filter(Boolean);
+      if(!problemIds.length) throw new Error('공유할 문제를 선택해 주세요.');
+      if(problemIds.length>30) throw new Error('문제 묶음은 30문항까지 선택할 수 있습니다.');
+      if(!rightsAck.checked||!privacyAck.checked) throw new Error('공유 권리와 개인정보 확인을 모두 표시해 주세요.');
+      const publishPayload=problemIds.length===1?{problem_id:problemIds[0]}:{problem_ids:problemIds};
+      await api('problem-share-publish',{...publishPayload,rights_confirmed:true,privacy_reviewed:true});
+      notice(problemIds.length===1?'문제를 교사 자료실에 게시했습니다.':'문제 묶음을 교사 자료실에 게시했습니다. 로그인한 교사만 열람할 수 있습니다.');
+      await render('templates');
+    },true));
+    const catalog=card(shareBox,'공유 중인 교사 문제');
+    const search=field(catalog,'제목·교과·학년·단원 검색','problemShareSearch','','search'),itemRows=[];
+    const shared=await api('problem-shares');
+    if(!list(shared).length) empty(catalog,'현재 공유 중인 자료가 없습니다.');
+    list(shared).forEach(item=>{
+      const row=card(catalog,item.title||'제목 없는 문제');
+      itemRows.push({item,row});
+      add(row,el('p',[item.subject,item.grade_band,item.unit].filter(Boolean).join(' · ')||'교과 정보 없음'),el('p',(item.problem_count>1?item.problem_count+'문항 · ':'')+(item.version||'')+' · 게시 '+(when(item.published_at)||'날짜 정보 없음')));
+      const panel=el('div'); row.append(panel);
+      row.append(button('내용 검토 후 가져오기',async()=>{
+        panel.replaceChildren();
+        const detail=await api(query('problem-share-detail',{id:item.id}));
+        const checked=await api('package-preview',{package:detail.package});
+        add(panel,el('h3',checked.title+' · '+checked.subject),el('p',checked.question_count?checked.question_count+'문항 묶음 · 첨부 '+(checked.attachment_count||0)+'개':'문항 유형 '+checked.question_type_label+' · 평가 기준 '+checked.rubrics_count+'개 · 첨부 '+(checked.attachment_count||0)+'개 · 학습 연결 '+(checked.has_learning_spec?'있음':'없음')));
+        const reviewPackages=checked.package?.format==='think-grow-problem-bundle/v1'?checked.package.problems:[checked.package];
+        reviewPackages.forEach((item,index)=>{
+          const problem=item?.problem||{};
+          add(panel,el('h4',(reviewPackages.length>1?(index+1)+'. ':'')+(problem.title||checked.title)),el('p',problem.body||'문제 본문 없음'));
+          if(problem.model_answer) add(panel,el('p','예시 답안: '+problem.model_answer));
+          if(problem.hint) add(panel,el('p','힌트: '+problem.hint));
+          list(item?.rubrics).forEach((rubric,rubricIndex)=>add(panel,el('p',(rubricIndex+1)+'. '+(rubric.label||'평가 기준')+' · '+(rubric.max_score||0)+'점 · '+(rubric.description||''))));
+          if(problem.question_type&&problem.question_type!=='essay'&&problem.question_config) add(panel,el('pre',JSON.stringify(problem.question_config,null,2)));
+          list(problem.attachments).forEach(file=>add(panel,el('p','첨부: '+file.name+' · '+file.mime+' · '+file.bytes+'바이트 · SHA-256 '+file.sha256)));
+        });
+        const reviewed=field(panel,'문제 본문·예시 답안·평가 기준과 이용 권리를 확인했습니다.','sharedProblemReview','','checkbox');
+        panel.append(button('검토한 문제를 내 문제은행에 복사',async()=>{
+          if(!reviewed.checked) throw new Error('문제 내용과 이용 범위를 검토한 뒤 확인해 주세요.');
+          await api('package-import',{package:checked.package,preview_hash:checked.preview_hash,reviewed:true,share_id:item.id});
+          notice(checked.question_count?'문제 묶음을 내 문제은행에 복사했습니다. 각 문제의 학습 연결과 비계는 다시 검토해 주세요.':'문제를 내 문제은행에 복사했습니다. 학습 연결과 비계는 다시 검토해 주세요.');
+          await refresh(); await render('templates');
+        },true));
+      },true));
+      if(item.is_owner) row.append(button('내 공유 자료 게시 철회',async()=>{
+        if(!confirm('자료실에서 더 이상 보이지 않게 할까요? 보존과 되돌림을 위해 기록은 삭제하지 않습니다.')) return;
+        await api('problem-share-withdraw',{id:item.id}); notice('공유를 철회했습니다. 원본 문제와 백업 기록은 유지됩니다.'); await render('templates');
+      }));
+    });
+    search.oninput=()=>{
+      const term=search.value.trim().toLocaleLowerCase('ko-KR');
+      itemRows.forEach(({item,row})=>{row.hidden=!!term&&!([item.title,item.subject,item.grade_band,item.unit].join(' ').toLocaleLowerCase('ko-KR').includes(term));});
+    };
     if (classId) {
       const gBox = card(parent, '게임 연계 성찰 과제 배포 — "생각 한 스푼"');
       empty(gBox, '미니게임 활동 후 배운 개념이나 협동 경험을 기록하는 성찰 글쓰기 과제를 학급에 배포합니다.');
