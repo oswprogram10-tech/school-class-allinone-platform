@@ -1426,23 +1426,29 @@ async function studentAnswer(parent,id) {
   answer.disabled=locked||closed||future||detail.assignment.status==='ended'||(detail.assignment.status==='closed'&&!detail.assignment.deadline_extended);
   renderStudentWidget();
   async function save(submit=false) {
+    clearTimeout(timer);
     if(disposed)return;
+    const sameStructured=(left,right)=>{
+      const normalize=value=>value&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).length===0?null:(value??null);
+      return JSON.stringify(normalize(left))===JSON.stringify(normalize(right));
+    };
     chain=chain.catch(()=>{}).then(async()=>{
       if(disposed)return;
+      if(!submit&&!dirty&&!pending&&!pendingMedia.length)return;
       const body=answer.value;
       saved.textContent='저장 중…';saved.className='saved is-saving';
       try {
         async function transmit() {
           await preserve();
           const result=await api('answer',pending);
-          version=result.version;pending=null;return result;
+          version=result.version;pending=null;pendingMedia=[];return result;
         }
         if(pending){
           const previous=pending,replayed=await transmit();
           const isSameBody=(previous.body===body);
-          const isSameStructured=JSON.stringify(previous.structured_answer??null)===JSON.stringify(currentStructured??null);
+          const isSameStructured=sameStructured(previous.structured_answer,currentStructured);
           if(previous.submit||(isSameBody&&isSameStructured&&previous.submit===submit)){
-            dirty=(answer.value!==previous.body)||(JSON.stringify(previous.structured_answer??null)!==JSON.stringify(currentStructured??null));
+            dirty=(answer.value!==previous.body)||!sameStructured(previous.structured_answer,currentStructured);
             await finished(replayed,previous.submit);
             return;
           }
@@ -1456,8 +1462,9 @@ async function studentAnswer(parent,id) {
           media_ids:pendingMedia,
           request_id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2)
         };
+        const savedStructured=pending.structured_answer;
         const r=await transmit();
-        dirty=(answer.value!==body)||(JSON.stringify(currentStructured??null)!==JSON.stringify(pending?.structured_answer??null));
+        dirty=(answer.value!==body)||!sameStructured(currentStructured,savedStructured);
         await finished(r,submit);
       } catch(error) {if(error.status&&error.status<500&&error.status!==401)pending=null;dirty=true;await preserve();saved.textContent='저장 실패: '+error.message+' 기기 보관 상태를 확인하고 재시도해 주세요.';saved.className='error';if(error.status===409)conflicts.hidden=false;throw error;}
     });
