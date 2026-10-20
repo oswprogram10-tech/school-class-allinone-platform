@@ -445,6 +445,8 @@ def run():
         checks.append("account onboarding isolation, school decision withdrawal, secret preservation and maintenance guard")
         completion_results = {}
         for pattern in (
+            "test_firebase_game_sharing.py",
+            "test_firebase_game_submissions.py",
             "test_firebase_learning_extensions.py",
             "test_firebase_learning_security.py",
             "test_firebase_backup.py",

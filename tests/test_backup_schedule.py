@@ -13,7 +13,8 @@ class BackupScheduleTests(unittest.TestCase):
             iana = resolve_timezone("Asia/Seoul")
         except IdentityError:
             self.skipTest("This runtime does not provide an IANA timezone database")
-        self.assertEqual(iana.utcoffset(None).total_seconds(), 9 * 60 * 60)
+        # ZoneInfo requires a date; unlike fixed offsets utcoffset(None) is None.
+        self.assertEqual(datetime(2026, 10, 20, tzinfo=iana).utcoffset().total_seconds(), 9 * 60 * 60)
 
     def test_timezone_rejects_out_of_range_offsets(self):
         for name in ("UTC+14:01", "UTC-15:00", "not/a-timezone"):

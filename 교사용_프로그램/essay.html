@@ -14,7 +14,7 @@
     <section id="created-account" class="card" hidden><h2>계정을 만들었습니다 · 복구 코드 보관</h2><p id="created-recovery"></p><p>복구 코드는 한 번만 표시됩니다. 다른 사람에게 공유하지 말고 안전하게 보관하세요.</p><button id="dismiss-recovery" type="button">복구 코드를 보관했어요</button></section>
     <section id="auth" class="card narrow">
       <h2>교사 로그인</h2>
-      <p>처음 사용한다면 교사 PC의 localhost에서 계정을 만들어 주세요. 생성 후 기기·학교망·로그인 목표·개인정보 처리 설정을 안내합니다.</p>
+      <p>교사용 온라인 배움터입니다. 처음이라면 아래에서 계정을 만든 뒤 개인 운영 설정과 학교 확인을 완료해 주세요. 학생은 선생님이 발급한 개인 입장 QR로 로그인하고, 게임·투표는 별도 안내 QR로 참여합니다. <a href="/online-scope.html">온라인 제공 기능과 주의 사항</a></p>
       <form id="login-form" method="post"><label>로그인 ID<input name="login" autocomplete="username" required maxlength="80"></label><label>비밀번호<input name="password" type="password" autocomplete="current-password" required maxlength="200"></label><button disabled>로그인</button></form>
       <details><summary>교사 계정 만들기</summary><form id="register-form" method="post"><label>이름<input name="name" required maxlength="80"></label><label>로그인 ID<input name="login" required autocomplete="username" maxlength="80"></label><label>비밀번호 (12자 이상)<input name="password" type="password" required minlength="12" maxlength="200" autocomplete="new-password"></label><button disabled>계정 만들기</button></form></details>
       <details><summary>비밀번호를 잊었어요</summary><form id="recovery-form" method="post"><label>로그인 ID<input name="login" autocomplete="username" required></label><label>발급받은 복구 코드<input name="recovery_code" type="password" required autocomplete="off"></label><label>새 비밀번호 (12자 이상)<input name="new_password" type="password" required minlength="12" autocomplete="new-password"></label><button disabled>계정 복구</button></form></details>

@@ -157,6 +157,117 @@ class BackupEmulatorTests(unittest.TestCase):
         self.assertTrue(report["cleanup"]["verified"])
         self.assertEqual(report["cleanup"]["remaining_documents"], 0)
 
+    def test_install_id_and_shared_copy_backup_with_source_identity(self):
+        current = self.service.get_policy(self.actor)
+        if not current["schedulable"]:
+            self.service.save_policy(self.actor, {
+                "revision": current["revision"], "enabled": True,
+                "retention": {"status": "confirmed", "days": 30, "basis": "학교 보존 기준", "manual_hold": False},
+                "privacy_basis": {"status": "confirmed", "note": "개인정보 처리방침"},
+                "school_confirmation": {"status": "confirmed", "source": "교장 승인"}})
+        import io
+        import zipfile
+        import hashlib
+        from cloud.game_service import _module_storage_prefix
+        source_id = "source-" + self.suffix
+        install_id = "install-" + hashlib.sha256(("i" + self.suffix).encode()).hexdigest()[:32]
+        shared_id = "share-" + hashlib.sha256(("s" + self.suffix).encode()).hexdigest()[:32]
+        files = {"manifest.json": json.dumps({"id": source_id, "version": "1.0.0",
+                                              "runtime": {"type": "static", "entry_file": "index.html"}}),
+                 "index.html": "<h1>backup module</h1>"}
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w") as archive:
+            for name, content in files.items():
+                archive.writestr(name, content)
+        raw = buffer.getvalue()
+        package_hash = hashlib.sha256(raw).hexdigest()
+        rows = {
+            install_id: {"id": install_id, "install_id": install_id, "source_module_id": source_id,
+                         "owner_id": self.teacher_id, "version": "1.0.0", "status": "installed",
+                         "storage_layout": "versioned", "package_hash": package_hash,
+                         "entry_file": "index.html"},
+            shared_id: {"id": shared_id, "install_id": shared_id, "source_module_id": source_id,
+                        "owner_id": self.teacher_id, "version": "1.0.0", "status": "installed",
+                        "storage_layout": "versioned", "package_hash": package_hash,
+                        "entry_file": "index.html",
+                        "shared_from": {"share_id": "e" * 32, "source_module_id": source_id,
+                                        "source_version": "1.0.0", "package_hash": package_hash}},
+        }
+        for ident, row in rows.items():
+            prefix = _module_storage_prefix(ident, row)
+            bucket = self.materials.bucket
+            bucket.blob(prefix + "__package.zip").upload_from_string(raw, content_type="application/zip")
+            for name, content in files.items():
+                bucket.blob(prefix + name).upload_from_string(content.encode(), content_type="text/plain")
+            self.db.collection("gameModules").document(ident).set(row)
+        submission_id = "sub-" + hashlib.sha256(("sub" + self.suffix).encode()).hexdigest()[:32]
+        submission_prefix = f"game-submissions/{submission_id}/{package_hash}/"
+        submission = {
+            "id": submission_id, "owner_id": self.teacher_id, "source_module_id": source_id,
+            "version": "1.0.0", "status": "pending_review", "package_hash": package_hash,
+            "storage_layout": "submission-archive-v1", "storage_prefix": submission_prefix,
+            "archive_object": submission_prefix + "package.zip", "entry_file": "index.html",
+        }
+        self.materials.bucket.blob(submission["archive_object"]).upload_from_string(
+            raw, content_type="application/zip")
+        self.db.collection("gameSubmissions").document(submission_id).set(submission)
+        namespace = "shared" + self.suffix[:8]
+        report = None
+        try:
+            result = self.service.create_backup(self.actor, {"idempotency_key": "shared-" + self.suffix,
+                                                             "deadline_seconds": 55})
+            self.assertEqual(result["status"], "complete", result)
+            manifest = self.service._load_manifest(
+                self.db.collection("backupRuns").document(result["run_id"]).get().to_dict())
+            entries = {entry["id"]: entry for entry in manifest["media"]
+                       if entry["collection"] == "gameModules"}
+            self.assertEqual(entries[install_id]["module_package"]["install_id"], install_id)
+            self.assertEqual(entries[shared_id]["module_package"]["install_id"], shared_id)
+            self.assertEqual(entries[install_id]["module_package"]["module_id"], source_id)
+            self.assertEqual(entries[shared_id]["module_package"]["module_id"], source_id)
+            submission_entry = next(entry for entry in manifest["media"]
+                                    if entry["collection"] == "gameSubmissions"
+                                    and entry["id"] == submission_id)
+            self.assertEqual(submission_entry["module_package"]["submission_id"], submission_id)
+            self.assertEqual(submission_entry["module_package"]["module_id"], source_id)
+            report = self.service.rehearse_restore(self.actor, {
+                "run_id": result["run_id"], "target_namespace": namespace, "cleanup": False})
+            self.assertTrue(report["verified"], report)
+            for ident in rows:
+                restored = self.db.collection(
+                    f"reh_{namespace}__gameModules").document(ident).get().to_dict()
+                self.assertEqual(restored["backup_original_install_id"], ident)
+                self.assertEqual(restored["backup_original_module_id"], source_id)
+            restored_submission = self.db.collection(
+                f"reh_{namespace}__gameSubmissions").document(submission_id).get().to_dict()
+            self.assertEqual(restored_submission["backup_original_submission_id"], submission_id)
+            self.assertEqual(restored_submission["backup_original_module_id"], source_id)
+            self.assertEqual(self.materials.bucket.blob(
+                restored_submission["backup_package_object"]).download_as_bytes(), raw)
+        finally:
+            if report is not None:
+                created = {}
+                for collection in report["collections"]:
+                    created[collection] = {snap.id: snap.update_time for snap in
+                        self.db.collection(f"reh_{namespace}__{collection}").stream()}
+                paths = []
+                for item in list(report["media"]) + list(report.get("module_files") or []):
+                    path = item["object"]
+                    blob = self.materials.bucket.blob(path)
+                    blob.reload()
+                    paths.append((path, blob.generation))
+                self.service._cleanup_rehearsal(
+                    namespace, created, paths,
+                    self.db.collection("backupRehearsals").document(namespace))
+            for ident, row in rows.items():
+                self.db.collection("gameModules").document(ident).delete()
+                prefix = _module_storage_prefix(ident, row)
+                for blob in list(self.materials.bucket.list_blobs(prefix=prefix)):
+                    blob.delete()
+            self.db.collection("gameSubmissions").document(submission_id).delete()
+            for blob in list(self.materials.bucket.list_blobs(prefix=submission_prefix)):
+                blob.delete()
+
     def test_foreign_target_rejected(self):
         for bad in ("(default)", "teachers", "classes"):
             with self.assertRaises(IdentityError):

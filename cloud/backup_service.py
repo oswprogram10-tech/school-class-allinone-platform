@@ -64,7 +64,7 @@ LEASE_SECONDS = 120
 DEFAULT_USER_DEADLINE = 25
 DEFAULT_OPERATOR_DEADLINE = 40
 MAX_IDS_PER_SET = 5000
-MAX_TASKS = 90
+MAX_TASKS = 110
 MAX_QUERY_CHUNK = 30
 MAX_GET_CHUNK = 300
 RETENTION_STATUSES = {"undecided", "confirmed"}
@@ -674,7 +674,7 @@ class BackupService:
                 raise IdentityError("엔진 체크포인트가 백업 한도를 초과했습니다.", 413, "BACKUP_TOO_LARGE")
             engine_sources[row.id] = source
         module_tasks = []
-        for collection in ("gameModules", "gameModuleBackups"):
+        for collection in ("gameModules", "gameModuleBackups", "gameShares", "gameSubmissions"):
             sources = {row.id: self._module_package_source(collection, row.id, row.to_dict() or {})
                        for row in self._where_in(collection, "owner_id", [owner_id])}
             if sources:
@@ -920,7 +920,7 @@ class BackupService:
                 return False
             collection, media_id, checkpoint = queue[media_cursor]
             if (collection, media_id) not in media_map:
-                if collection in {"gameModules", "gameModuleBackups"}:
+                if collection in {"gameModules", "gameModuleBackups", "gameShares", "gameSubmissions"}:
                     if checkpoint is None:
                         raise IdentityError("모듈 패키지 백업 계획이 올바르지 않습니다.", 503, "BACKUP_STATE_INVALID")
                     progress = (ref.get().to_dict() or {}).get("module_verification") or {}
@@ -972,21 +972,72 @@ class BackupService:
 
     @staticmethod
     def _module_package_source(collection, ident, row):
-        """Use the runtime's immutable path contract, after strict identity checks."""
-        module_id = row.get("id")
+        """Use the runtime's immutable path contract, after strict identity checks.
+
+        ``install_id`` selects the Storage path and backup document; the ZIP's
+        internal manifest id remains ``module_id`` (the source game id). Legacy
+        rows lack the split fields, so their document id is used for both.
+        """
+        if collection not in {"gameModules", "gameModuleBackups", "gameShares", "gameSubmissions"}:
+            raise IdentityError("기존 모듈 패키지는 소유권·불변 버전 경로를 운영자가 확인해야 합니다.", 409,
+                                "BACKUP_MODULE_PACKAGE_OPERATOR_REVIEW")
         version = row.get("version")
         package_hash = row.get("package_hash")
-        if (collection not in {"gameModules", "gameModuleBackups"}
-                or not isinstance(module_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,200}", module_id)
-                or not isinstance(version, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.+_-]{0,63}", version)
-                or row.get("storage_layout") != "versioned" or row.get("is_builtin") is True
-                or not isinstance(package_hash, str) or not M.SHA256_RE.fullmatch(package_hash)
-                or ident != (module_id if collection == "gameModules" else module_id + "__" + version)):
+        row_id = row.get("id")
+        if (not isinstance(row_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,200}", row_id)
+                or not isinstance(version, str)
+                or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.+_-]{0,63}", version)
+                or row.get("is_builtin") is True
+                or not isinstance(package_hash, str) or not M.SHA256_RE.fullmatch(package_hash)):
+            raise IdentityError("기존 모듈 패키지는 소유권·불변 버전 경로를 운영자가 확인해야 합니다.", 409,
+                                "BACKUP_MODULE_PACKAGE_OPERATOR_REVIEW")
+        if collection == "gameSubmissions":
+            if (row.get("storage_layout") != "submission-archive-v1" or ident != row_id
+                    or not isinstance(row.get("source_module_id"), str)
+                    or not re.fullmatch(r"[A-Za-z0-9_-]{1,200}", row["source_module_id"])):
+                raise IdentityError("게임 제출물 패키지의 소유권·경로를 운영자가 확인해야 합니다.", 409,
+                                    "BACKUP_MODULE_PACKAGE_OPERATOR_REVIEW")
+            prefix = f"game-submissions/{ident}/{package_hash}/"
+            object_path = prefix + "package.zip"
+            if (row.get("storage_prefix") != prefix
+                    or row.get("archive_object") != object_path):
+                raise IdentityError("게임 제출물 패키지 경로가 기록과 다릅니다.", 409,
+                                    "BACKUP_MODULE_PACKAGE_OPERATOR_REVIEW")
+            return {"module_id": row["source_module_id"], "version": version, "prefix": prefix,
+                    "object": object_path, "sha256": package_hash,
+                    "entry_file": row.get("entry_file") or "index.html",
+                    "submission_id": ident, "archive_only": True, "media_id": ident}
+        if collection == "gameShares":
+            if (row.get("storage_layout") != "share-archive-v1" or ident != row_id
+                    or not isinstance(row.get("source_module_id"), str)
+                    or not re.fullmatch(r"[A-Za-z0-9_-]{1,200}", row["source_module_id"])):
+                raise IdentityError("공유 게임 스냅샷의 소유권·경로를 운영자가 확인해야 합니다.", 409,
+                                    "BACKUP_MODULE_PACKAGE_OPERATOR_REVIEW")
+            prefix = f"game-shares/{ident}/{package_hash}/"
+            object_path = prefix + "package.zip"
+            if (row.get("storage_prefix") not in (None, prefix)
+                    or row.get("archive_object") not in (None, object_path)):
+                raise IdentityError("공유 게임 스냅샷 경로가 기록과 다릅니다.", 409,
+                                    "BACKUP_MODULE_PACKAGE_OPERATOR_REVIEW")
+            return {"module_id": row["source_module_id"], "version": version, "prefix": prefix,
+                    "object": object_path, "sha256": package_hash,
+                    "entry_file": row.get("entry_file") or "index.html",
+                    "share_id": ident, "archive_only": True, "media_id": ident}
+        install_id = row.get("install_id") or row_id
+        shared_from = row.get("shared_from") if isinstance(row.get("shared_from"), dict) else {}
+        source_module_id = row.get("source_module_id") or shared_from.get("source_module_id") or row_id
+        if (not isinstance(install_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,200}", install_id)
+                or not isinstance(source_module_id, str)
+                or not re.fullmatch(r"[A-Za-z0-9_-]{1,200}", source_module_id)
+                or row.get("storage_layout") != "versioned"
+                or ident != (install_id if collection == "gameModules"
+                             else install_id + "__" + version)):
             raise IdentityError("기존 모듈 패키지는 소유권·불변 버전 경로를 운영자가 확인해야 합니다.", 409,
                                 "BACKUP_MODULE_PACKAGE_OPERATOR_REVIEW")
         from .game_service import _module_storage_prefix
-        prefix = _module_storage_prefix(module_id, row)
-        return {"module_id": module_id, "version": version, "prefix": prefix,
+        prefix = _module_storage_prefix(install_id, row)
+        return {"module_id": source_module_id, "install_id": install_id,
+                "media_id": ident, "version": version, "prefix": prefix,
                 "object": prefix + "__package.zip", "sha256": package_hash,
                 "entry_file": row.get("entry_file") or "index.html"}
 
@@ -1051,31 +1102,41 @@ class BackupService:
             index = cls._module_archive_index(raw, source)
             if type(cursor) is not int or not 0 <= cursor <= len(index["files"]):
                 raise ValueError("module package verification cursor invalid")
-            expected_names = {source["prefix"] + item["path"] for item in index["files"]} | {source["object"]}
+            if source.get("archive_only"):
+                expected_names = {source["object"]}
+            else:
+                expected_names = {source["prefix"] + item["path"] for item in index["files"]} | {source["object"]}
             actual_names = {item.name for item in bucket.list_blobs(prefix=source["prefix"],
                                                                   max_results=M.MAX_MODULE_FILES + 2)}
             if actual_names != expected_names:
                 raise ValueError("module version contains missing or untracked package files")
-            with zipfile.ZipFile(io.BytesIO(raw)) as archive:
-                for position in range(cursor, len(index["files"])):
-                    if start is not None and time.monotonic() - start >= deadline:
-                        if on_progress:
-                            on_progress(position)
-                        return None
-                    item = index["files"][position]
-                    expected = archive.read(item["zip_name"])
-                    stored = bucket.blob(source["prefix"] + item["path"])
-                    stored.reload()
-                    file_generation = int(stored.generation)
-                    if stored.size != item["bytes"] or len(expected) != item["bytes"] or file_generation < 1:
-                        raise ValueError("module serving file size mismatch")
-                    saved = stored.download_as_bytes(if_generation_match=file_generation, raw_download=True)
-                    if not hmac.compare_digest(M.sha256_hex(saved), M.sha256_hex(expected)):
-                        raise ValueError("module serving file differs from its immutable ZIP")
-                    if on_progress and (position + 1) % 20 == 0:
-                        on_progress(position + 1)
+            if not source.get("archive_only"):
+                with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+                    for position in range(cursor, len(index["files"])):
+                        if start is not None and time.monotonic() - start >= deadline:
+                            if on_progress:
+                                on_progress(position)
+                            return None
+                        item = index["files"][position]
+                        expected = archive.read(item["zip_name"])
+                        stored = bucket.blob(source["prefix"] + item["path"])
+                        stored.reload()
+                        file_generation = int(stored.generation)
+                        if stored.size != item["bytes"] or len(expected) != item["bytes"] or file_generation < 1:
+                            raise ValueError("module serving file size mismatch")
+                        saved = stored.download_as_bytes(if_generation_match=file_generation, raw_download=True)
+                        if not hmac.compare_digest(M.sha256_hex(saved), M.sha256_hex(expected)):
+                            raise ValueError("module serving file differs from its immutable ZIP")
+                        if on_progress and (position + 1) % 20 == 0:
+                            on_progress(position + 1)
             package = {key: source[key] for key in ("module_id", "version", "prefix", "entry_file")}
             package.update(files=len(index["files"]), unpacked_bytes=index["unpacked_bytes"])
+            if source.get("install_id"):
+                package["install_id"] = source["install_id"]
+            if source.get("share_id"):
+                package["share_id"] = source["share_id"]
+            if source.get("submission_id"):
+                package["submission_id"] = source["submission_id"]
             return raw, generation, package
         except IdentityError:
             raise
@@ -1482,35 +1543,69 @@ class BackupService:
                 if len(raw) != entry["bytes"] or not hmac.compare_digest(M.sha256_hex(raw), entry["sha256"]):
                     raise IdentityError("백업 미디어가 복구 중 변조되었습니다.", 503, "BACKUP_VERIFICATION_FAILED")
                 target_path = f"rehearsal/{namespace}/{entry['collection']}/{entry['id']}"
-                if entry["collection"] in {"gameModules", "gameModuleBackups"}:
+                if entry["collection"] in {"gameModules", "gameModuleBackups", "gameShares", "gameSubmissions"}:
                     package = entry["module_package"]
                     index = self._module_archive_index(raw, package)
                     if len(index["files"]) != package["files"] or index["unpacked_bytes"] != package["unpacked_bytes"]:
                         raise IdentityError("모듈 ZIP 복원 목록이 다릅니다.", 503, "BACKUP_VERIFICATION_FAILED")
-                    # The runtime path helper will resolve this isolated id to
-                    # these objects. No operational registry document is changed.
-                    isolated_id = f"reh_{namespace}__{package['module_id']}"
-                    from .game_service import _module_storage_prefix
-                    prefix = _module_storage_prefix(isolated_id, {"version": package["version"],
-                        "package_hash": entry["sha256"], "storage_layout": "versioned"})
-                    target_path = prefix + "__package.zip"
-                    if prefix not in restored_module_prefixes:
-                        if next(iter(media_bucket.list_blobs(prefix=prefix, max_results=1)), None) is not None:
-                            uncertain = True
-                            raise IdentityError("모듈 복구 파일 대상은 비어 있어야 합니다.", 409, "REHEARSAL_TARGET_IN_USE")
-                        restore_object(target_path, raw, "application/zip")
-                        with zipfile.ZipFile(io.BytesIO(raw)) as archive:
-                            for item in index["files"]:
-                                path = prefix + item["path"]
-                                payload_bytes = archive.read(item["zip_name"])
-                                generation = restore_object(path, payload_bytes,
-                                    mimetypes.guess_type(item["path"])[0] or "application/octet-stream")
-                                result["module_files"].append({"object": path, "generation": str(generation),
-                                    "bytes": len(payload_bytes), "sha256": M.sha256_hex(payload_bytes)})
-                        restored_module_prefixes.add(prefix)
-                    restored_module_media[(entry["collection"], entry["id"])] = {
-                        "id": isolated_id, "backup_original_module_id": package["module_id"],
-                        "backup_package_object": target_path}
+                    if entry["collection"] == "gameSubmissions":
+                        isolated_id = f"reh_{namespace}__{package['submission_id']}"
+                        prefix = f"game-submissions/{isolated_id}/{entry['sha256']}/"
+                        target_path = prefix + "package.zip"
+                        if prefix not in restored_module_prefixes:
+                            if next(iter(media_bucket.list_blobs(prefix=prefix, max_results=1)), None) is not None:
+                                uncertain = True
+                                raise IdentityError("게임 제출물 복구 파일 대상은 비어 있어야 합니다.", 409,
+                                                    "REHEARSAL_TARGET_IN_USE")
+                            restore_object(target_path, raw, "application/zip")
+                            restored_module_prefixes.add(prefix)
+                        restored_module_media[(entry["collection"], entry["id"])] = {
+                            "id": isolated_id,
+                            "backup_original_submission_id": package["submission_id"],
+                            "backup_original_module_id": package["module_id"],
+                            "backup_package_object": target_path}
+                    elif entry["collection"] == "gameShares":
+                        isolated_id = f"reh_{namespace}__{package['share_id']}"
+                        prefix = f"game-shares/{isolated_id}/{entry['sha256']}/"
+                        target_path = prefix + "package.zip"
+                        if prefix not in restored_module_prefixes:
+                            if next(iter(media_bucket.list_blobs(prefix=prefix, max_results=1)), None) is not None:
+                                uncertain = True
+                                raise IdentityError("공유 게임 복구 파일 대상은 비어 있어야 합니다.", 409,
+                                                    "REHEARSAL_TARGET_IN_USE")
+                            restore_object(target_path, raw, "application/zip")
+                            restored_module_prefixes.add(prefix)
+                        restored_module_media[(entry["collection"], entry["id"])] = {
+                            "id": isolated_id, "backup_original_share_id": package["share_id"],
+                            "backup_package_object": target_path}
+                    else:
+                        # The runtime path helper will resolve this isolated id to
+                        # these objects. No operational registry document is changed.
+                        original_install_id = package.get("install_id") or package["module_id"]
+                        isolated_id = f"reh_{namespace}__{original_install_id}"
+                        from .game_service import _module_storage_prefix
+                        prefix = _module_storage_prefix(isolated_id, {"version": package["version"],
+                            "package_hash": entry["sha256"], "storage_layout": "versioned"})
+                        target_path = prefix + "__package.zip"
+                        if prefix not in restored_module_prefixes:
+                            if next(iter(media_bucket.list_blobs(prefix=prefix, max_results=1)), None) is not None:
+                                uncertain = True
+                                raise IdentityError("모듈 복구 파일 대상은 비어 있어야 합니다.", 409, "REHEARSAL_TARGET_IN_USE")
+                            restore_object(target_path, raw, "application/zip")
+                            with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+                                for item in index["files"]:
+                                    path = prefix + item["path"]
+                                    payload_bytes = archive.read(item["zip_name"])
+                                    generation = restore_object(path, payload_bytes,
+                                        mimetypes.guess_type(item["path"])[0] or "application/octet-stream")
+                                    result["module_files"].append({"object": path, "generation": str(generation),
+                                        "bytes": len(payload_bytes), "sha256": M.sha256_hex(payload_bytes)})
+                            restored_module_prefixes.add(prefix)
+                        restored_module_media[(entry["collection"], entry["id"])] = {
+                            "id": isolated_id,
+                            "backup_original_install_id": original_install_id,
+                            "backup_original_module_id": package["module_id"],
+                            "backup_package_object": target_path}
                 else:
                     generation = restore_object(target_path, raw, "application/octet-stream")
                 if entry["collection"] == "engineStates":
@@ -1524,7 +1619,7 @@ class BackupService:
                 for ident, document in rows.items():
                     if collection == "engineStates":
                         document = {**document, **restored_engine_media[ident]}
-                    if collection in {"gameModules", "gameModuleBackups"}:
+                    if collection in {"gameModules", "gameModuleBackups", "gameShares", "gameSubmissions"}:
                         document = {**document, **restored_module_media[(collection, ident)]}
                     ref = self.db.collection(target).document(ident)
                     try:
@@ -1588,7 +1683,7 @@ class BackupService:
                     or entry.get("source_generation") != source["generation"]
                     or entry.get("bytes") != source["bytes"] or entry.get("sha256") != source["sha256"]):
                 return False
-        for collection in ("gameModules", "gameModuleBackups"):
+        for collection in ("gameModules", "gameModuleBackups", "gameShares", "gameSubmissions"):
             package_media = {entry["id"]: entry for entry in manifest.get("media", [])
                              if entry["collection"] == collection}
             if set(package_media) != set(records.get(collection, {})):
@@ -1599,10 +1694,19 @@ class BackupService:
                 except IdentityError:
                     return False
                 entry = package_media[ident]
-                package = entry.get("module_package") or {}
+                package = dict(entry.get("module_package") or {})
+                keys = ("module_id", "version", "prefix", "entry_file")
+                if collection == "gameShares":
+                    keys = keys + ("share_id",)
+                elif collection == "gameSubmissions":
+                    keys = keys + ("submission_id",)
+                elif source.get("install_id"):
+                    # Older manifests recorded only the source id; their
+                    # install id was implicitly the same value.
+                    package.setdefault("install_id", package.get("module_id"))
+                    keys = keys + ("install_id",)
                 if (entry.get("source_object") != source["object"] or entry.get("sha256") != source["sha256"]
-                        or any(package.get(key) != source[key]
-                               for key in ("module_id", "version", "prefix", "entry_file"))):
+                        or any(package.get(key) != source[key] for key in keys)):
                     return False
         owner = manifest.get("owner_id")
         classes = records.get("classes", {})

@@ -15,17 +15,32 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
 
     is_get = handler.command in {"GET", "HEAD"}
     is_post = handler.command == "POST"
+    share_path = len(parts) >= 3 and parts[0] == "api" and parts[1] == "games" and parts[2] == "shares"
+    submission_path = len(parts) >= 3 and parts[0] == "api" and parts[1] == "games" and parts[2] == "submissions"
+    report_path = len(parts) >= 3 and parts[0] == "api" and parts[1] == "games" and parts[2] == "reports"
 
     if is_get:
         matched = (
             norm_path in {"/api/games/status", "/api/games/participation", "/api/games/catalog"}
+            or norm_path == "/api/games/usage"
+            or norm_path == "/api/games/reports"
+            or (share_path and len(parts) in {3, 4})
+            or (submission_path and len(parts) in {3, 4})
             or (len(parts) >= 5 and parts[0] == "api" and parts[1] == "games" and parts[3] == "content")
-            or (len(parts) == 4 and parts[0] == "api" and parts[1] == "games" and parts[3] in {"state", "data", "status"})
+            or (len(parts) == 4 and parts[0] == "api" and parts[1] == "games" and parts[3] in {"state", "data", "status", "mini-session", "mini-scores"})
         )
     elif is_post:
         matched = (
             norm_path in {"/api/games/inspect", "/api/games/install"}
-            or (len(parts) == 4 and parts[0] == "api" and parts[1] == "games" and parts[3] in {"start", "stop", "release", "join", "sync", "leave", "rollback", "uninstall", "engine-ticket"})
+            or (share_path and ((len(parts) == 4 and parts[3] in {"publish", "withdraw"})
+                                or (len(parts) == 5 and parts[4] in {"install", "report"})))
+            or (report_path and len(parts) == 5 and parts[4] == "review")
+            or (submission_path and (
+                (len(parts) == 3)
+                or (len(parts) == 4 and parts[3] == "inspect")
+                or (len(parts) == 5 and parts[4] in {"approve", "reject", "revoke", "install"})
+            ))
+            or (len(parts) == 4 and parts[0] == "api" and parts[1] == "games" and parts[3] in {"start", "stop", "release", "join", "sync", "leave", "rollback", "uninstall", "engine-ticket", "mini-score"})
         )
     else:
         matched = False
@@ -43,8 +58,58 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
 
         svc = game_service_provider()
 
+        if len(parts) == 4 and parts[3] in {"mini-session", "mini-scores", "mini-score"}:
+            from .minigame_service import MiniGameService
+            mini = MiniGameService(identity_provider(), svc)
+            if is_get and parts[3] in {"mini-session", "mini-scores"}:
+                method = mini.session if parts[3] == "mini-session" else mini.scores
+                handler.send_json(200, method(actor, parts[2], query.get("class_id", [None])[0]))
+                return True
+            if handler.headers.get("Origin") != settings.public_origin:
+                handler.send_json(403, {"error": "허용된 웹 주소에서만 요청할 수 있습니다.", "code": "ORIGIN_REJECTED"})
+                return True
+            payload = handler.read_json(max_bytes=8 * 1024)
+            if payload is not None:
+                handler.send_json(200, mini.submit(actor, parts[2], payload))
+            return True
+
         if handler.command in {"GET", "HEAD"}:
-            if norm_path == "/api/games/status":
+            if norm_path == "/api/games/reports":
+                result = svc.list_game_share_reports(actor)
+                handler.send_json(200, result)
+                return True
+            if norm_path == "/api/games/usage":
+                handler.send_json(200, svc.get_game_usage(actor))
+                return True
+            if submission_path:
+                if len(parts) == 3:
+                    result = svc.list_my_submissions(actor)
+                    handler.send_json(200, result)
+                    return True
+                elif len(parts) == 4 and parts[3] == "review":
+                    result = svc.list_pending_submissions(actor)
+                    handler.send_json(200, result)
+                    return True
+                elif len(parts) == 4:
+                    result = svc.get_submission(actor, parts[3])
+                    handler.send_json(200, result)
+                    return True
+                return False
+            if share_path:
+                if len(parts) == 3:
+                    result = svc.list_game_shares(actor)
+                    handler.send_json(200, {"shares": result})
+                    return True
+                elif len(parts) == 4 and parts[3] == "mine":
+                    result = svc.list_my_game_shares(actor)
+                    handler.send_json(200, {"shares": result})
+                    return True
+                elif len(parts) == 4:
+                    result = svc.get_game_share(actor, parts[3])
+                    handler.send_json(200, result)
+                    return True
+                return False
+            elif norm_path == "/api/games/status":
                 class_id = query.get("class_id", [None])[0]
                 result = svc.get_status(actor, class_id)
                 handler.send_json(200, result)
@@ -60,7 +125,8 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
             elif len(parts) >= 5 and parts[0] == "api" and parts[1] == "games" and parts[3] == "content":
                 game_id = parts[2]
                 subpath = "/".join(parts[4:])
-                data, content_type = svc.serve_module_content(game_id, subpath)
+                data, content_type = svc.serve_module_content(
+                    game_id, subpath, record_download=handler.command != "HEAD")
                 handler.send_response(200)
                 handler.send_header("Content-Type", content_type)
                 handler.send_header("Content-Length", str(len(data)))
@@ -93,6 +159,72 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
         elif handler.command == "POST":
             if handler.headers.get("Origin", "") and handler.headers.get("Origin", "") != settings.public_origin:
                 handler.send_json(403, {"error": "허용된 웹 주소에서만 요청할 수 있습니다.", "code": "ORIGIN_REJECTED"})
+                return True
+
+            if submission_path:
+                if len(parts) == 3:
+                    payload = handler.read_json(max_bytes=70 * 1024 * 1024)
+                    if payload is None:
+                        return True
+                    result = svc.submit_game_package(actor, payload)
+                    handler.send_json(200, result)
+                    return True
+                if len(parts) == 4 and parts[3] == "inspect":
+                    payload = handler.read_json(max_bytes=70 * 1024 * 1024)
+                    if payload is None:
+                        return True
+                    result = svc.inspect_submission(actor, payload)
+                    handler.send_json(200, result)
+                    return True
+                if len(parts) == 5 and parts[4] in {"approve", "reject", "revoke", "install"}:
+                    payload = handler.read_json(max_bytes=64 * 1024)
+                    if payload is None:
+                        return True
+                    if parts[4] == "approve":
+                        result = svc.approve_submission(actor, parts[3])
+                    elif parts[4] == "reject":
+                        result = svc.reject_submission(actor, parts[3], payload)
+                    elif parts[4] == "revoke":
+                        result = svc.revoke_submission(actor, parts[3], payload)
+                    else:
+                        result = svc.install_submission(actor, parts[3], payload)
+                    handler.send_json(200, result)
+                    return True
+                return False
+
+            if share_path:
+                if len(parts) == 5 and parts[4] == "report":
+                    payload = handler.read_json(max_bytes=16 * 1024)
+                    if payload is None:
+                        return True
+                    result = svc.report_game_share(actor, parts[3], payload)
+                    handler.send_json(200, result)
+                    return True
+                if len(parts) == 5 and parts[4] == "install":
+                    payload = handler.read_json(max_bytes=16 * 1024)
+                    if payload is None:
+                        return True
+                    result = svc.install_game_share(actor, parts[3], payload)
+                    handler.send_json(200, result)
+                    return True
+                if len(parts) == 4 and parts[3] in {"publish", "withdraw"}:
+                    payload = handler.read_json(max_bytes=64 * 1024)
+                    if payload is None:
+                        return True
+                    if parts[3] == "publish":
+                        result = svc.publish_game_share(actor, payload)
+                    else:
+                        result = svc.withdraw_game_share(actor, payload)
+                    handler.send_json(200, result)
+                    return True
+                return False
+
+            if report_path and len(parts) == 5 and parts[4] == "review":
+                payload = handler.read_json(max_bytes=16 * 1024)
+                if payload is None:
+                    return True
+                result = svc.review_game_share_report(actor, parts[3], payload)
+                handler.send_json(200, result)
                 return True
 
             if norm_path == "/api/games/inspect":
