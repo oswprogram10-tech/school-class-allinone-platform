@@ -768,6 +768,7 @@
   let currentViewerFile = null;
   let currentViewerSlides = [];
   let currentSlideIndex = 1;
+  let pdfCurrentPage = 1;
   let pdfZoomLevel = 100;
 
   function bindFileViewerEvents() {

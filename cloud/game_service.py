@@ -3,10 +3,15 @@
 Adheres to Cloud Run stateless constraints:
 - Single active class per engine (scope locking in Firestore `gameScopes`).
 - Game room and participant states persisted in Firestore `gameRooms` for seamless reconnection recovery.
-- Cloud Run allows static educational modules and approved catalog installations; rejects arbitrary executables.
+- Cloud Run allows static educational modules whose stable content matches the
+  server-managed approved catalog or whose package carries a valid signature
+  from the current trusted key set; arbitrary executables are rejected.
+- Per-teacher installation IDs keep rooms, versions, backups, and rollback
+  history isolated while preserving legacy source-id rows.
 - Atomic module installation with previous-version rollback.
 """
 from datetime import datetime, timezone
+import hashlib
 import hmac
 import io
 import json
@@ -25,7 +30,12 @@ from urllib.parse import quote, unquote
 from firebase_admin import storage
 
 from .identity import IdentityError, _timestamp
-from .game_package import inspect_package as _inspect_game_package
+from .game_package import (
+    inspect_package as _inspect_game_package,
+    inspect_package_signature as _inspect_package_signature,
+    package_content_hash as _package_content_hash,
+    package_content_hash_from_files as _package_content_hash_from_files,
+)
 from .rate_limiter import check_rate_limit, record_failed_attempt, clear_failed_attempts
 
 
@@ -66,6 +76,105 @@ def _module_storage_prefix(module_id, module_doc):
         # Compatibility for packages installed before content was made immutable.
         return f"game-modules/{module_id}/versions/{version}/"
     return f"game-modules/{module_id}/content/"
+
+
+def _shared_game_storage_prefix(share_id, package_hash):
+    if not re.fullmatch(r"[0-9a-f]{32}", str(share_id or "")):
+        raise IdentityError("공유 게임 ID가 올바르지 않습니다.", 500, "SHARED_GAME_STORAGE_INVALID")
+    if not re.fullmatch(r"[0-9a-f]{64}", str(package_hash or "")):
+        raise IdentityError("공유 게임 해시가 올바르지 않습니다.", 500, "SHARED_GAME_STORAGE_INVALID")
+    return f"game-shares/{share_id}/{package_hash}/"
+
+
+def _install_id(owner_id, source_module_id):
+    """Stable per-teacher installation identity for an approved source game."""
+    return "install-" + hashlib.sha256(
+        f"{owner_id}:{source_module_id}".encode("utf-8")
+    ).hexdigest()[:32]
+
+
+def _shared_game_id(owner_id, module_id, package_hash):
+    return hashlib.sha256(
+        f"{owner_id}:{module_id}:{package_hash}".encode("utf-8")
+    ).hexdigest()[:32]
+
+
+def _shared_install_id(owner_id, publisher_id, source_module_id):
+    # Namespacing every copy by recipient, publisher, and source module keeps
+    # different publishers of the same module id isolated while letting a
+    # later version from the same publisher update this local copy and create
+    # the normal rollback backup instead of silently forking it.
+    return "share-" + hashlib.sha256(
+        f"{owner_id}:{publisher_id}:{source_module_id}".encode("utf-8")
+    ).hexdigest()[:32]
+
+
+def _share_text(value, limit, default=""):
+    if not isinstance(value, str):
+        return default
+    cleaned = "".join(
+        ch for ch in value
+        if ch in {"\n", "\t"} or ord(ch) >= 32
+    ).strip()
+    return cleaned[:limit]
+
+
+def _share_path(value, default=""):
+    candidate = _share_text(value, 300, default).replace("\\", "/").lstrip("/")
+    if not candidate:
+        return default
+    parts = candidate.split("/")
+    if any(part in {"", ".", ".."} or ":" in part for part in parts):
+        return default
+    return candidate
+
+
+SHARED_GAME_TERMS_VERSION = "teacher-classroom-game-reuse-v1"
+SHARED_GAME_MAX_PACKAGE_BYTES = 50 * 1024 * 1024
+SHARED_GAME_MAX_MANIFEST_BYTES = 256 * 1024
+SHARED_GAME_MAX_PREVIEW_FILES = 200
+SHARED_GAME_PREVIEW_BYTES = 8 * 1024
+SUBMISSION_TERMS_VERSION = "teacher-game-submission-v1"
+SUBMISSION_MAX_REASON_CHARS = 500
+SUBMISSION_MAX_REQUEST_BYTES = 70 * 1024 * 1024
+GAME_PACKAGE_REVIEWER_ENV = "THINKGROW_GAME_PACKAGE_REVIEWER_UIDS"
+GAME_STORAGE_QUOTA_ENV = "THINKGROW_GAME_STORAGE_QUOTA_BYTES"
+GAME_DAILY_DOWNLOAD_QUOTA_ENV = "THINKGROW_GAME_DAILY_DOWNLOAD_QUOTA_BYTES"
+DEFAULT_GAME_STORAGE_QUOTA_BYTES = 250 * 1024 * 1024
+DEFAULT_GAME_DAILY_DOWNLOAD_QUOTA_BYTES = 1024 * 1024 * 1024
+GAME_SHARE_REPORTS = "gameShareReports"
+GAME_USAGE_DAILY = "gameUsageDaily"
+
+
+def _share_endpoints(manifest):
+    raw = manifest.get("endpoints") if isinstance(manifest.get("endpoints"), dict) else {}
+    result = {}
+    for key in ("student", "teacher"):
+        value = _share_path(raw.get(key), "")
+        if value:
+            result[key] = value
+    return result
+
+
+def _share_transports(manifest):
+    raw = manifest.get("transports")
+    if not isinstance(raw, list):
+        return ["http"]
+    allowed = {"http", "https", "websocket", "wss"}
+    result = []
+    for value in raw[:8]:
+        if isinstance(value, str) and value.lower() in allowed and value.lower() not in result:
+            result.append(value.lower())
+    return result or ["http"]
+
+
+def _share_permissions(manifest):
+    raw = manifest.get("permissions") if isinstance(manifest.get("permissions"), dict) else {}
+    return {
+        "scope_required": bool(raw.get("scope_required")),
+        "allowed_roles": [role for role in ("teacher", "student")
+                          if role in (raw.get("allowed_roles") or [])],
+    }
 
 
 BUILTIN_GAMES = {
@@ -212,6 +321,7 @@ WINDOWS_DEVICE_NAMES = {
 
 _GAME_LOCK = threading.Lock()
 _GAME_FAILED_ATTEMPTS = {}
+_MODULE_WRITES = tuple(threading.Lock() for _ in range(64))
 
 
 def _record_game_failed_attempt(key, window_seconds=300, max_attempts=5):
@@ -240,10 +350,11 @@ def _clear_game_failed_attempts(key):
 class GameService:
     """Manages Game scopes, realtime room state synchronization, and module packages."""
 
-    def __init__(self, identity_service):
+    def __init__(self, identity_service, trusted_keys=None):
         self.identity = identity_service
         self.db = identity_service.db
         self.settings = getattr(identity_service, "settings", None)
+        self.trusted_keys = trusted_keys
         try:
             if self.settings and getattr(self.settings, "mode", None) == "emulator":
                 storage_host = os.environ.get("FIREBASE_STORAGE_EMULATOR_HOST", "127.0.0.1:9199")
@@ -269,6 +380,183 @@ class GameService:
         if not isinstance(uid, str) or not uid:
             raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
         return uid
+
+    def _reviewer_uids(self):
+        raw = os.environ.get(GAME_PACKAGE_REVIEWER_ENV, "")
+        return frozenset(part.strip() for part in raw.split(",") if part.strip())
+
+    def _reviewer_uid(self, actor):
+        uid = self._teacher_uid(actor)
+        if uid not in self._reviewer_uids():
+            raise IdentityError("게임 패키지 검토자 권한이 없습니다.", 403, "GAME_REVIEWER_REQUIRED")
+        return uid
+
+    def _is_reviewer(self, actor):
+        try:
+            self._reviewer_uid(actor)
+            return True
+        except IdentityError:
+            return False
+
+    @staticmethod
+    def _configured_nonnegative_limit(env_name, default):
+        raw = os.environ.get(env_name)
+        if raw is None or not raw.strip():
+            return default
+        try:
+            value = int(raw)
+        except (TypeError, ValueError):
+            raise IdentityError(f"서버 사용량 제한 설정을 확인해 주세요: {env_name}", 503, "GAME_QUOTA_CONFIG_INVALID")
+        if value < 0:
+            raise IdentityError(f"서버 사용량 제한 설정은 0 이상이어야 합니다: {env_name}", 503, "GAME_QUOTA_CONFIG_INVALID")
+        return value
+
+    def _game_storage_used(self, owner_id):
+        """Count immutable module versions once, including versions retained for rollback."""
+        entries = {}
+        for collection in ("gameModules", "gameModuleBackups"):
+            for snap in self.db.collection(collection).where("owner_id", "==", owner_id).stream():
+                row = snap.to_dict() or {}
+                install_id = row.get("install_id") or row.get("id") or snap.id.split("__", 1)[0]
+                version = row.get("version")
+                package_hash = row.get("package_hash")
+                if not version:
+                    continue
+                if not package_hash:
+                    package_hash = "legacy-" + snap.id
+                key = (install_id, version, package_hash)
+                size = row.get("package_bytes")
+                if type(size) is not int or size < 0:
+                    size = SHARED_GAME_MAX_PACKAGE_BYTES
+                entries[key] = max(entries.get(key, 0), size)
+        return sum(entries.values())
+
+    def _enforce_game_storage_quota(self, actor, install_id, version, package_hash, package_bytes):
+        limit = self._configured_nonnegative_limit(GAME_STORAGE_QUOTA_ENV, DEFAULT_GAME_STORAGE_QUOTA_BYTES)
+        existing = False
+        for collection in ("gameModules", "gameModuleBackups"):
+            for snap in (self.db.collection(collection).where("owner_id", "==", actor["id"]).stream()):
+                row = snap.to_dict() or {}
+                current_id = row.get("install_id") or row.get("id") or snap.id.split("__", 1)[0]
+                if (current_id == install_id and row.get("version") == version
+                        and row.get("package_hash") == package_hash):
+                    existing = True
+                    break
+            if existing:
+                break
+        used = self._game_storage_used(actor["id"])
+        if not existing and used + package_bytes > limit:
+            raise IdentityError(
+                f"게임 저장 한도를 넘습니다 (현재 {used}바이트 / 한도 {limit}바이트). 이전 버전을 정리하거나 관리자에게 한도 조정을 요청해 주세요.",
+                413, "GAME_STORAGE_QUOTA_EXCEEDED")
+
+    def _module_commit(self, actor, callback):
+        # Process-local contention reduction only; cross-process safety is
+        # provided by the Firestore reads/writes in the same transaction.
+        slot = int(hashlib.sha256(actor["id"].encode()).hexdigest()[:8], 16) % len(_MODULE_WRITES)
+        with _MODULE_WRITES[slot]:
+            return callback(self.db.transaction())
+
+    def _require_module_stopped(self, transaction, game_id):
+        scope = self.db.collection("gameScopes").document(game_id).get(transaction=transaction)
+        class_id = (scope.to_dict() or {}).get("class_id") if scope.exists else None
+        if class_id:
+            room = self.db.collection("gameRooms").document(f"{game_id}__{class_id}").get(transaction=transaction)
+            if room.exists and (room.to_dict() or {}).get("status") == "running":
+                raise IdentityError("실행 중인 게임은 버전을 바꿀 수 없습니다. 학급 방을 닫은 뒤 업데이트·복원해 주세요.",
+                                    409, "MODULE_IN_USE")
+
+    def _storage_commit_guard(self, transaction, actor, install_id, version, package_hash, package_bytes):
+        """Recheck installed-version quota atomically, including concurrent installs.
+
+        The operational guard is NOT a byte counter/source of truth and is not
+        restored. Actual module/rollback rows are always measured at commit.
+        """
+        owner_id = actor["id"]
+        guard_id = "storage-guard-" + hashlib.sha256(owner_id.encode()).hexdigest()
+        ref = self.db.collection(GAME_USAGE_DAILY).document(guard_id)
+        snap = ref.get(transaction=transaction)
+        previous = snap.to_dict() or {}
+        if previous and previous.get("owner_id") != owner_id:
+            raise IdentityError("저장 한도 잠금의 소유자를 확인할 수 없습니다.", 409, "GAME_QUOTA_OWNER_CONFLICT")
+        entries = {}
+        for collection in ("gameModules", "gameModuleBackups"):
+            query = self.db.collection(collection).where("owner_id", "==", owner_id)
+            for row_snap in query.stream(transaction=transaction):
+                row = row_snap.to_dict() or {}
+                row_version = row.get("version")
+                if not row_version:
+                    continue
+                row_id = row.get("install_id") or row.get("id") or row_snap.id.split("__", 1)[0]
+                row_hash = row.get("package_hash") or "legacy-" + row_snap.id
+                size = row.get("package_bytes")
+                if type(size) is not int or size < 0:
+                    size = SHARED_GAME_MAX_PACKAGE_BYTES
+                key = (row_id, row_version, row_hash)
+                entries[key] = max(entries.get(key, 0), size)
+        used = sum(entries.values())
+        growth = 0 if (install_id, version, package_hash) in entries else package_bytes
+        limit = self._configured_nonnegative_limit(GAME_STORAGE_QUOTA_ENV, DEFAULT_GAME_STORAGE_QUOTA_BYTES)
+        if used + growth > limit:
+            raise IdentityError("동시에 설치된 버전을 포함하면 게임 저장 한도를 넘습니다.", 413, "GAME_STORAGE_QUOTA_EXCEEDED")
+        return ref, {"owner_id": owner_id, "kind": "storage_commit_guard",
+                     "revision": int(previous.get("revision", 0)) + 1,
+                     "updated_at": datetime.now(timezone.utc).isoformat()}
+
+    def _record_game_download(self, owner_id, byte_count):
+        if type(byte_count) is not int or byte_count < 0:
+            raise IdentityError("게임 파일 크기를 확인할 수 없습니다.", 500, "GAME_CONTENT_INVALID")
+        limit = self._configured_nonnegative_limit(GAME_DAILY_DOWNLOAD_QUOTA_ENV,
+                                                   DEFAULT_GAME_DAILY_DOWNLOAD_QUOTA_BYTES)
+        today = datetime.now(timezone.utc).date().isoformat()
+        usage_id = hashlib.sha256(f"{owner_id}:{today}".encode("utf-8")).hexdigest()
+        ref = self.db.collection(GAME_USAGE_DAILY).document(usage_id)
+        from google.cloud.firestore import transactional
+
+        @transactional
+        def reserve(transaction):
+            snap = ref.get(transaction=transaction)
+            data = snap.to_dict() if snap.exists else {}
+            used = data.get("bytes_downloaded", 0)
+            if type(used) is not int or used < 0:
+                raise IdentityError("게임 다운로드 사용량 기록이 올바르지 않습니다.", 503, "GAME_USAGE_INVALID")
+            if used + byte_count > limit:
+                raise IdentityError("오늘의 게임 다운로드 한도에 도달했습니다. 내일 다시 이용해 주세요.",
+                                    429, "GAME_DAILY_DOWNLOAD_QUOTA_EXCEEDED")
+            transaction.set(ref, {
+                "owner_id": owner_id, "date": today, "bytes_downloaded": used + byte_count,
+                "request_count": int(data.get("request_count", 0)) + 1,
+                "updated_at": datetime.now(timezone.utc),
+            }, merge=True)
+            return used + byte_count
+
+        return reserve(self.db.transaction())
+
+    def get_game_usage(self, actor):
+        self._teacher_uid(actor)
+        owner_id = actor["id"]
+        storage_limit = self._configured_nonnegative_limit(GAME_STORAGE_QUOTA_ENV,
+                                                           DEFAULT_GAME_STORAGE_QUOTA_BYTES)
+        download_limit = self._configured_nonnegative_limit(GAME_DAILY_DOWNLOAD_QUOTA_ENV,
+                                                            DEFAULT_GAME_DAILY_DOWNLOAD_QUOTA_BYTES)
+        today = datetime.now(timezone.utc).date().isoformat()
+        usage_id = hashlib.sha256(f"{owner_id}:{today}".encode("utf-8")).hexdigest()
+        usage_snap = self.db.collection(GAME_USAGE_DAILY).document(usage_id).get()
+        usage = usage_snap.to_dict() if usage_snap.exists else {}
+        estimated = False
+        for collection in ("gameModules", "gameModuleBackups"):
+            for snap in self.db.collection(collection).where("owner_id", "==", owner_id).stream():
+                if type((snap.to_dict() or {}).get("package_bytes")) is not int:
+                    estimated = True
+                    break
+        return {
+            "storage_bytes": self._game_storage_used(owner_id),
+            "storage_limit_bytes": storage_limit,
+            "storage_estimated_for_legacy_installs": estimated,
+            "daily_download_bytes": int(usage.get("bytes_downloaded", 0)) if usage else 0,
+            "daily_download_limit_bytes": download_limit,
+            "date_utc": today,
+        }
 
     def _verify_class_access(self, actor, class_id, required_role="any", action="read"):
         if not isinstance(actor, dict) or not actor.get("id"):
@@ -334,6 +622,16 @@ class GameService:
             installed = installed_docs.get(key)
 
             title = spec["title"] if spec else (installed.get("name") if installed else key)
+            installed_shared = installed.get("shared_from") if installed and isinstance(
+                installed.get("shared_from"), dict) else {}
+            source_module_id = spec["id"] if spec else (
+                installed.get("source_module_id") if installed else None
+            )
+            if not source_module_id and installed_shared.get("source_module_id"):
+                source_module_id = installed_shared.get("source_module_id")
+            if not source_module_id:
+                # Legacy rows were keyed directly by the manifest/source id.
+                source_module_id = key
             if spec:
                 student_path = spec["student_path"]
                 teacher_path = spec.get("teacher_path")
@@ -365,9 +663,15 @@ class GameService:
             if previous_version and previous_version != installed.get("version"):
                 backup = self.db.collection("gameModuleBackups").document(f"{key}__{previous_version}").get()
                 has_rollback = backup.exists
+            shared_from = installed.get("shared_from") if installed else None
+            shared_share_id = shared_from.get("share_id") if isinstance(shared_from, dict) else None
 
             games_list.append({
+                # ``id`` is the installation id used by every room/rollback/
+                # uninstall API. Catalog matching must use source_module_id.
                 "id": key,
+                "install_id": key,
+                "source_module_id": source_module_id,
                 "title": title,
                 "is_builtin": bool(spec),
                 "module_status": module_status,
@@ -383,7 +687,13 @@ class GameService:
                 "studentPath": student_path,
                 "teacherPath": teacher_path,
                 "runtime_type": spec.get("runtime_type", "static") if spec else installed.get("runtime_type", "static"),
+                "source_type": installed.get("source_type") if installed else None,
+                "catalog_id": installed.get("catalog_id") if installed else None,
                 "content_mode": bool(spec and spec.get("content_mode")),
+                # The share id is a non-owner-derived snapshot id; it lets the UI
+                # mark an installed copy without exposing the publisher's id.
+                "shared": bool(shared_share_id),
+                "shared_share_id": shared_share_id,
                 "engine_configured": bool(os.environ.get("THINKGROW_ENGINE_ORIGIN") and os.environ.get("THINKGROW_ENGINE_BRIDGE_SECRET")),
             })
 
@@ -471,11 +781,18 @@ class GameService:
         room_ref = self.db.collection("gameRooms").document(f"{game_id}__{class_id}")
         now_iso = datetime.now(timezone.utc).isoformat()
         room_code = self._generate_room_code()
+        run_id = secrets.token_urlsafe(18)
 
         @transactional
         def _execute_start(transaction):
             scope_snap = scope_ref.get(transaction=transaction)
             room_snap = room_ref.get(transaction=transaction)
+            if game_id not in BUILTIN_GAMES:
+                # Serialize start with module updates/rollback; an outside
+                # preflight alone permits a stale version to start mid-update.
+                current_module = self._owned_module(actor, game_id, tx=transaction)
+                if current_module.get("status") != "installed":
+                    raise IdentityError("설치된 게임만 열 수 있습니다.", 409, "MODULE_NOT_INSTALLED")
 
             if scope_snap.exists:
                 scope_data = scope_snap.to_dict()
@@ -501,6 +818,7 @@ class GameService:
                 "class_id": class_id,
                 "teacher_id": actor["id"],
                 "room_code": room_code,
+                "run_id": run_id,
                 "status": "running",
                 "state": {},
                 "participants": participants,
@@ -602,8 +920,28 @@ class GameService:
 
         now_iso = datetime.now(timezone.utc).isoformat()
         participants = data.get("participants", {})
+        if game_id in {"fraction_blitz", "word_match"}:
+            from google.cloud.firestore import transactional
+            @transactional
+            def join_mini(tx):
+                current = room_ref.get(transaction=tx).to_dict() or {}
+                if current.get("status") != "running" or not _timing_safe_match(room_code, current.get("room_code", "")):
+                    raise IdentityError("방이 변경되었습니다. 새 QR로 입장해 주세요.", 409, "MINIGAME_RUN_CHANGED")
+                old = current.get("participants", {}).get(student_id, {})
+                player = {"name": student_name, "run_id": current.get("run_id"),
+                          "joined_at": old.get("joined_at") or now_iso, "last_seen_at": now_iso,
+                          "state": old.get("state", {}), "mini_progress": old.get("mini_progress", {})
+                          if old.get("run_id") == current.get("run_id") else {}}
+                tx.update(room_ref, {f"participants.{student_id}": player, "updated_at": now_iso})
+                return {**current.get("participants", {}), student_id: player}
+            participants = join_mini(self.db.transaction())
+            return {"success": True, "game_id": game_id, "class_id": class_id,
+                    "room_code": data["room_code"], "state": data.get("state", {}), "participants": participants}
         participants[student_id] = {
             "name": student_name,
+            "run_id": data.get("run_id"),
+            "mini_progress": (participants.get(student_id, {}).get("mini_progress", {})
+                              if participants.get(student_id, {}).get("run_id") == data.get("run_id") else {}),
             "joined_at": participants.get(student_id, {}).get("joined_at") or now_iso,
             "last_seen_at": now_iso,
             "state": participants.get(student_id, {}).get("state") or {},
@@ -667,7 +1005,10 @@ class GameService:
 
         changes = {"updated_at": now_iso}
         if role == "student":
-            changes[f"participants.{actor_id}"] = participants[actor_id]
+            # Generic state synchronization must not replace server-owned score
+            # progress or roll it back from a stale participant snapshot.
+            changes[f"participants.{actor_id}.state"] = participants[actor_id].get("state", {})
+            changes[f"participants.{actor_id}.last_seen_at"] = now_iso
         else:
             changes["state"] = state
         room_ref.update(changes)
@@ -722,6 +1063,12 @@ class GameService:
             participants = data.get("participants", {})
             student_id = actor["id"]
             if student_id in participants:
+                if game_id in {"fraction_blitz", "word_match"}:
+                    # Preserve ordered score progress across leave/rejoin. A
+                    # leave disables mini-session access until a new code join.
+                    now_iso = datetime.now(timezone.utc).isoformat()
+                    room_ref.update({f"participants.{student_id}.left_at": now_iso, "updated_at": now_iso})
+                    return {"success": True, "left": True}
                 del participants[student_id]
                 now_iso = datetime.now(timezone.utc).isoformat()
                 from google.cloud.firestore import DELETE_FIELD
@@ -760,43 +1107,71 @@ class GameService:
             windows_device_names=WINDOWS_DEVICE_NAMES,
         )
 
-    def install_module(self, actor, payload):
-        self._teacher_uid(actor)
-        inspection = self.inspect_package(payload)
+    def _approved_catalog_by_hash(self):
+        result = {}
+        for item in APPROVED_CATALOG:
+            try:
+                digest = _package_content_hash_from_files(item.get("package_files") or {})
+            except IdentityError:
+                continue
+            result.setdefault(digest, item)
+        return result
+
+    def _assess_package_source(self, source_bytes, *, catalog_id=None):
+        """Apply the current server-side source policy to an inspected archive.
+
+        Allowed sources are exactly: byte-for-byte stable content matching a
+        server-managed approved catalog entry, or a package carrying a valid
+        signature from the configured trusted key set. Client claims such as
+        ``approved``, ``signature_status``, or a bare catalog ID are never used.
+        """
+        inspection = self.inspect_package(source_bytes)
         if not inspection.get("valid"):
-            err_msg = inspection["reasons"][0] if inspection.get("reasons") else "패키지 검사 실패"
-            raise IdentityError(err_msg, 400, "PACKAGE_INSPECTION_FAILED")
-
-        manifest = inspection["manifest"]
-        module_id = _safe_id(manifest.get("id"), "모듈 ID")
-        if module_id in BUILTIN_GAMES:
-            raise IdentityError("내장 게임 ID는 교체할 수 없습니다.", 400, "BUILTIN_CANNOT_BE_REPLACED")
-        self._owned_module(actor, module_id, required=False)
-
-        # In cloud mode, only static modules are permitted
-        runtime_type = manifest.get("runtime", {}).get("type", "static")
-        if runtime_type != "static":
+            reason = inspection["reasons"][0] if inspection.get("reasons") else "패키지 검사 실패"
+            raise IdentityError(reason, 400, "PACKAGE_INSPECTION_FAILED")
+        raw_source = inspection.get("_source_bytes")
+        content_hash = _package_content_hash(raw_source)
+        signature = _inspect_package_signature(raw_source, trusted_keys=self.trusted_keys)
+        if signature["status"] == "invalid":
             raise IdentityError(
-                "클라우드 실행 환경에서는 정적 웹 모듈(static)만 설치할 수 있습니다.",
-                400,
-                "UNSUPPORTED_RUNTIME_TYPE"
-            )
+                "패키지 서명이 유효하지 않습니다: " + str(signature.get("reason") or "검증 실패"),
+                400, "PACKAGE_SIGNATURE_INVALID")
+        if signature["status"] == "unavailable":
+            raise IdentityError("서명 검증 도구를 사용할 수 없어 패키지를 신뢰할 수 없습니다.",
+                                503, "SIGNATURE_VERIFICATION_UNAVAILABLE")
+        approved = self._approved_catalog_by_hash().get(content_hash)
+        catalog_installable = bool(
+            approved is not None
+            and approved.get("can_install") is True
+            and approved.get("requires_operator_approval") is not True
+        )
+        if approved is not None and catalog_id is not None:
+            if approved.get("id") != catalog_id or not catalog_installable:
+                raise IdentityError("카탈로그 항목과 패키지 내용이 일치하지 않거나 설치 승인이 필요합니다.",
+                                    403, "PACKAGE_SOURCE_NOT_APPROVED")
+            source_type = "approved_catalog"
+        elif catalog_installable:
+            source_type = "approved_catalog"
+        elif signature["status"] == "verified":
+            approved = None
+            source_type = "trusted_signature"
+        else:
+            raise IdentityError(
+                "승인 카탈로그의 실제 내용과 일치하지 않고 신뢰된 서명도 없는 패키지입니다.",
+                403, "PACKAGE_SOURCE_NOT_APPROVED")
+        return {
+            "inspection": inspection,
+            "content_hash": content_hash,
+            "source_type": source_type,
+            "catalog_id": approved.get("id") if approved else None,
+            "signature_status": signature["status"],
+            "signature_key_id": signature.get("key_id") if signature["status"] == "verified" else None,
+        }
 
-        source_bytes = inspection.get("_source_bytes")
-        version = str(manifest.get("version", "1.0.0")).strip()
-        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.+_-]{0,63}", version):
-            raise IdentityError("모듈 버전 형식이 올바르지 않습니다.", 400, "INVALID_MODULE_VERSION")
-        package_hash = inspection["sha256"]
-        entry_file = str(manifest.get("runtime", {}).get("entry_file") or "index.html")
-        entry_file = entry_file.replace("\\", "/").lstrip("/")
-        entry_parts = entry_file.split("/")
-        if not entry_file or any(part in {"", ".", ".."} or ":" in part for part in entry_parts):
-            raise IdentityError("모듈 시작 파일 경로가 올바르지 않습니다.", 400, "INVALID_ENTRY_FILE")
-
+    def _stage_package_bytes(self, module_id, version, package_hash, source_bytes, entry_file):
+        """Stage an already inspected archive under an immutable local prefix."""
         if not self.bucket or not source_bytes:
             raise IdentityError("모듈 파일 스토리지가 준비되지 않았습니다.", 503, "STORAGE_UNAVAILABLE")
-
-        module_ref = self.db.collection("gameModules").document(module_id)
         version_prefix = f"game-modules/{module_id}/versions/{version}/{package_hash}/"
         staged_names = []
         try:
@@ -811,10 +1186,8 @@ class GameService:
                         file_bytes, content_type=content_type
                     )
                     staged_names.append(norm_path)
-
             if entry_file not in staged_names:
                 raise IdentityError("모듈 시작 파일이 패키지에 없습니다.", 400, "ENTRY_FILE_MISSING")
-
             self.bucket.blob(version_prefix + "__package.zip").upload_from_string(
                 source_bytes, content_type="application/zip"
             )
@@ -827,13 +1200,1442 @@ class GameService:
             # Partially uploaded immutable blobs are unreachable until the Firestore pointer
             # switches; keep them for safe retry/cleanup instead of touching live content.
             raise IdentityError("모듈 파일 스테이징에 실패했습니다. 기존 버전은 유지됩니다.", 503, "STORAGE_STAGING_FAILED") from exc
+        return version_prefix
 
+    # --------------------------------------------------------------------------
+    # Teacher-to-teacher sharing of verified static modules
+    # --------------------------------------------------------------------------
+    @staticmethod
+    def _share_public(actor, share_id, share):
+        return {
+            "id": share_id,
+            "title": share.get("title", ""),
+            "description": share.get("description", ""),
+            "category": share.get("category", ""),
+            "version": share.get("version", ""),
+            "published_at": share.get("published_at"),
+            "is_owner": share.get("owner_id") == actor["id"],
+            "package_hash": share.get("package_hash"),
+            "package_bytes": share.get("package_bytes"),
+            "unpacked_bytes": share.get("unpacked_bytes"),
+            "file_count": share.get("file_count"),
+            "entry_file": share.get("entry_file"),
+            "signature_status": share.get("signature_status", "not_present"),
+            "source_type": share.get("source_type"),
+            "catalog_id": share.get("catalog_id"),
+        }
+
+    @staticmethod
+    def _submission_share_binding_matches(submission_id, submission, share):
+        """Return whether a shared snapshot still matches its current approval."""
+        if (not submission or not share or share.get("status") != "published"
+                or share.get("source_type") != "approved_submission"
+                or share.get("source_submission_id") != submission_id
+                or submission.get("status") != "approved"):
+            return False
+        approval = submission.get("approval")
+        if not isinstance(approval, dict):
+            return False
+        pairs = (
+            (submission.get("package_hash"), share.get("package_hash")),
+            (submission.get("package_hash"), share.get("submission_package_hash")),
+            (submission.get("content_hash"), share.get("content_hash")),
+            (submission.get("content_hash"), share.get("submission_content_hash")),
+            (submission.get("source_module_id"), share.get("source_module_id")),
+            (submission.get("version"), share.get("version")),
+            (submission.get("entry_file"), share.get("entry_file")),
+            (submission.get("package_hash"), approval.get("package_hash")),
+            (submission.get("content_hash"), approval.get("content_hash")),
+            (submission.get("source_module_id"), approval.get("source_module_id")),
+            (submission.get("version"), approval.get("version")),
+            (submission.get("entry_file"), approval.get("entry_file")),
+            (submission.get("archive_generation"), approval.get("archive_generation")),
+            (submission.get("reviewer_uid"), approval.get("reviewer_uid")),
+            (submission.get("reviewed_at"), approval.get("approved_at")),
+        )
+        return (approval.get("submission_id") == submission_id
+                and all(left is not None and left == right for left, right in pairs))
+
+    def _share_submission_is_current(self, share):
+        """Fail closed if an approval-backed share has been revoked or changed."""
+        submission_id = share.get("source_submission_id")
+        if share.get("source_type") != "approved_submission":
+            return not submission_id
+        if not isinstance(submission_id, str) or not submission_id:
+            return False
+        try:
+            submission_id = _safe_id(submission_id, "제출 ID")
+        except IdentityError:
+            return False
+        snap = self.db.collection("gameSubmissions").document(submission_id).get()
+        submission = snap.to_dict() if snap.exists else None
+        return self._submission_share_binding_matches(submission_id, submission, share)
+
+    def list_game_shares(self, actor):
+        """Published shared-game metadata; teacher role is checked server-side."""
+        self._teacher_uid(actor)
+        query = (
+            self.db.collection("gameShares")
+            .where("status", "==", "published")
+            .order_by("published_at", direction="DESCENDING")
+            .limit(100)
+        )
+        rows = []
+        for snap in query.stream():
+            share = snap.to_dict() or {}
+            if self._share_submission_is_current(share):
+                rows.append(self._share_public(actor, snap.id, share))
+        return rows
+
+    def list_my_game_shares(self, actor):
+        """The publisher's own listings, including withdrawn snapshots."""
+        self._teacher_uid(actor)
+        rows = []
+        for snap in (self.db.collection("gameShares")
+                     .where("owner_id", "==", actor["id"]).limit(100).stream()):
+            share = snap.to_dict() or {}
+            item = self._share_public(actor, snap.id, share)
+            effective_status = share.get("status")
+            source_current = self._share_submission_is_current(share)
+            if effective_status == "published" and not source_current:
+                effective_status = "withdrawn"
+            item.update({
+                "status": effective_status,
+                "withdrawn_at": share.get("withdrawn_at"),
+                "withdrawn_reason": (share.get("withdrawn_reason")
+                                     or ("submission_approval_revoked"
+                                         if not source_current else None)),
+                "updated_at": share.get("updated_at"),
+            })
+            rows.append(item)
+        rows.sort(key=lambda item: item.get("updated_at") or "", reverse=True)
+        return rows
+
+    def get_game_share(self, actor, share_id):
+        self._teacher_uid(actor)
+        share_id = _safe_id(share_id, "공유 게임 ID")
+        snap = self.db.collection("gameShares").document(share_id).get()
+        share = snap.to_dict() if snap.exists else None
+        if (not share or share.get("status") != "published"
+                or not self._share_submission_is_current(share)):
+            raise IdentityError("공유 중인 게임을 찾을 수 없습니다.", 404, "SHARED_GAME_NOT_FOUND")
+        item = self._share_public(actor, share_id, share)
+        item["package"] = {
+            "manifest": share.get("manifest", {}),
+            "files": share.get("files", []),
+            "files_truncated": bool(share.get("files_truncated")),
+            "entry_preview": share.get("entry_preview", ""),
+            "entry_preview_truncated": bool(share.get("entry_preview_truncated")),
+            "verification": share.get("verification", {}),
+            "terms_version": share.get("terms_version"),
+        }
+        return item
+
+    def report_game_share(self, actor, share_id, payload):
+        reporter_id = actor.get("id") if isinstance(actor, dict) else None
+        self._teacher_uid(actor)
+        share_id = _safe_id(share_id, "공유 게임 ID")
+        if not isinstance(payload, dict):
+            raise IdentityError("신고 내용을 확인해 주세요.", 400, "INVALID_REQUEST")
+        reason = payload.get("reason")
+        if not isinstance(reason, str) or not reason.strip() or len(reason.strip()) > 500:
+            raise IdentityError("신고 사유는 1~500자로 입력해 주세요.", 400, "INVALID_REPORT_REASON")
+        share_ref = self.db.collection("gameShares").document(share_id)
+        report_id = hashlib.sha256(f"{reporter_id}:{share_id}".encode("utf-8")).hexdigest()
+        ref = self.db.collection(GAME_SHARE_REPORTS).document(report_id)
+        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        now = datetime.now(timezone.utc)
+        from google.cloud.firestore import transactional
+
+        @transactional
+        def submit(transaction):
+            share_snap = share_ref.get(transaction=transaction)
+            share = share_snap.to_dict() if share_snap.exists else None
+            if (not share or share.get("status") != "published"
+                    or not self._share_submission_is_current(share)):
+                raise IdentityError("신고할 수 있는 게시 중인 게임을 찾을 수 없습니다.", 404,
+                                    "SHARED_GAME_NOT_FOUND")
+            if share.get("owner_id") == reporter_id:
+                raise IdentityError("본인이 게시한 게임은 신고할 수 없습니다. 게시 철회 기능을 이용해 주세요.",
+                                    400, "CANNOT_REPORT_OWN_GAME")
+            current = ref.get(transaction=transaction)
+            existing = current.to_dict() if current.exists else None
+            if existing:
+                if existing.get("reporter_id") != reporter_id or existing.get("share_id") != share_id:
+                    raise IdentityError("기존 신고 기록의 소유권을 확인할 수 없습니다.", 409,
+                                        "GAME_REPORT_OWNER_MISMATCH")
+                return {"id": report_id, "status": existing.get("status"), "already_reported": True}
+            transaction.create(ref, {
+                "id": report_id, "owner_id": reporter_id, "reporter_id": reporter_id,
+                "reported_owner_id": share.get("owner_id"), "share_id": share_id,
+                "share_title": share.get("title", ""), "reason": reason.strip(),
+                "status": "open", "created_at": now, "updated_at": now,
+                "reviewed_at": None, "reviewer_uid": None, "review_note": None,
+            })
+            transaction.create(audit_ref, {
+                "actor_id": reporter_id, "action": "game_share_report", "target_type": "game_share",
+                "target_id": share_id, "details": {"report_id": report_id}, "created_at": now,
+            })
+            return {"id": report_id, "status": "open", "already_reported": False}
+
+        return submit(self.db.transaction())
+
+    def list_game_share_reports(self, actor):
+        self._reviewer_uid(actor)
+        rows = []
+        for snap in self.db.collection(GAME_SHARE_REPORTS).limit(200).stream():
+            row = snap.to_dict() or {}
+            row["id"] = snap.id
+            rows.append(row)
+        rows.sort(key=lambda row: str(row.get("created_at") or ""), reverse=True)
+        return {"reports": rows, "reviewer": True}
+
+    def review_game_share_report(self, actor, report_id, payload):
+        reviewer_uid = self._reviewer_uid(actor)
+        report_id = _safe_id(report_id, "신고 ID")
+        if not isinstance(payload, dict) or payload.get("decision") not in {"dismissed", "withdrawn"}:
+            raise IdentityError("검토 결과를 선택해 주세요.", 400, "INVALID_REPORT_DECISION")
+        note = payload.get("note", "")
+        if not isinstance(note, str) or len(note.strip()) > 500:
+            raise IdentityError("검토 메모는 500자 이내로 입력해 주세요.", 400, "INVALID_REPORT_NOTE")
+        ref = self.db.collection(GAME_SHARE_REPORTS).document(report_id)
+        now = datetime.now(timezone.utc)
+        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        from google.cloud.firestore import transactional
+
+        @transactional
+        def decide(transaction):
+            snap = ref.get(transaction=transaction)
+            report = snap.to_dict() if snap.exists else None
+            if not report:
+                raise IdentityError("신고 기록을 찾을 수 없습니다.", 404, "GAME_REPORT_NOT_FOUND")
+            if report.get("status") != "open":
+                raise IdentityError("이미 검토가 끝난 신고입니다.", 409, "GAME_REPORT_ALREADY_REVIEWED")
+            share_ref = self.db.collection("gameShares").document(report["share_id"])
+            if payload["decision"] == "withdrawn":
+                share_snap = share_ref.get(transaction=transaction)
+                share = share_snap.to_dict() if share_snap.exists else None
+                if not share or share.get("owner_id") != report.get("reported_owner_id"):
+                    raise IdentityError("신고 대상 공유 기록을 확인할 수 없습니다.", 409, "GAME_REPORT_TARGET_CHANGED")
+                if share.get("status") == "published":
+                    transaction.update(share_ref, {
+                        "status": "withdrawn", "withdrawn_at": now,
+                        "withdrawn_reason": "moderated_report", "updated_at": now,
+                    })
+            transaction.update(ref, {
+                "status": payload["decision"], "reviewer_uid": reviewer_uid,
+                "reviewed_at": now, "review_note": note.strip(), "updated_at": now,
+            })
+            transaction.set(audit_ref, {
+                "actor_id": actor["id"], "action": "game_share_report_review",
+                "target_type": "game_share_report", "target_id": report_id,
+                "details": {"decision": payload["decision"], "share_id": report["share_id"]},
+                "created_at": now,
+            })
+            return {"id": report_id, "status": payload["decision"], "share_id": report["share_id"]}
+
+        return decide(self.db.transaction())
+
+    @staticmethod
+    def _share_file_index(source_bytes, entry_file):
+        files = []
+        seen = set()
+        preview = ""
+        preview_truncated = False
+        with zipfile.ZipFile(io.BytesIO(source_bytes)) as archive:
+            for info in archive.infolist():
+                if info.is_dir():
+                    continue
+                path = info.filename.replace("\\", "/").lstrip("/")
+                parts = path.split("/")
+                mode = info.external_attr >> 16
+                if (not path or any(part in {"", ".", ".."} or ":" in part for part in parts)
+                        or path in seen or path == "__package.zip"
+                        or stat.S_ISLNK(mode) or info.flag_bits & 1
+                        or any(ord(ch) < 32 for ch in path)):
+                    raise IdentityError("공유 패키지에 유효하지 않은 파일 경로가 있습니다.", 409,
+                                        "SHARED_GAME_PACKAGE_INVALID")
+                seen.add(path)
+                if path == "manifest.json" and info.file_size > SHARED_GAME_MAX_MANIFEST_BYTES:
+                    raise IdentityError("공유 패키지의 매니페스트가 너무 큽니다.", 409,
+                                        "SHARED_GAME_MANIFEST_TOO_LARGE")
+                files.append({"path": path, "bytes": info.file_size})
+                if path == entry_file and info.file_size <= 32 * 1024:
+                    try:
+                        text = archive.read(info).decode("utf-8")
+                    except (UnicodeError, zipfile.BadZipFile):
+                        text = ""
+                    preview = text[:SHARED_GAME_PREVIEW_BYTES]
+                    preview_truncated = len(text) > SHARED_GAME_PREVIEW_BYTES
+        if "manifest.json" not in seen or entry_file not in seen:
+            raise IdentityError("공유 패키지의 매니페스트 또는 시작 파일이 없습니다.", 409,
+                                "SHARED_GAME_PACKAGE_INVALID")
+        files.sort(key=lambda item: item["path"])
+        return files, len(files) > SHARED_GAME_MAX_PREVIEW_FILES, preview, preview_truncated
+
+    def publish_game_share(self, actor, payload):
+        """Copy one owned, currently installed static module into a shared snapshot."""
+        self._teacher_uid(actor)
+        if payload.get("rights_confirmed") is not True or payload.get("privacy_reviewed") is not True:
+            raise IdentityError("공유 권리와 개인정보·학생자료 없음 확인이 모두 필요합니다.",
+                                400, "SHARE_REVIEW_REQUIRED")
+        module_id = _safe_id(payload.get("module_id"), "모듈 ID")
+        if module_id in BUILTIN_GAMES:
+            raise IdentityError("기본 내장 게임은 공유할 수 없습니다.", 400, "BUILTIN_CANNOT_BE_SHARED")
+        module = self._owned_module(actor, module_id)
+        if module.get("status") != "installed":
+            raise IdentityError("현재 설치된 게임만 공유할 수 있습니다.", 409, "MODULE_NOT_INSTALLED")
+        if module.get("runtime_type") != "static":
+            raise IdentityError("정적 게임 모듈만 공유할 수 있습니다.", 400, "UNSUPPORTED_RUNTIME_TYPE")
+        shared_from = module.get("shared_from") if isinstance(module.get("shared_from"), dict) else {}
+        source_module_id = module.get("source_module_id") or module_id
+        if shared_from.get("share_id"):
+            # A shared copy keeps its original manifest id; re-sharing must not
+            # pretend the recipient-scoped local document id is that manifest id.
+            source_module_id = shared_from.get("source_module_id") or source_module_id
+        source_module_id = _safe_id(source_module_id, "원본 모듈 ID")
+        if len(source_module_id) > 200:
+            raise IdentityError("모듈 ID가 공유 가능한 길이를 초과했습니다.", 400,
+                                "SHARED_GAME_INVALID")
+        version = str(module.get("version") or "").strip()
+        package_hash = str(module.get("package_hash") or "").strip()
+        if (not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.+_-]{0,63}", version)
+                or not re.fullmatch(r"[0-9a-f]{64}", package_hash)):
+            raise IdentityError("설치된 모듈의 버전·해시 정보를 확인할 수 없습니다.", 409,
+                                "SHARED_GAME_SOURCE_INVALID")
+        if not self.bucket:
+            raise IdentityError("모듈 파일 스토리지가 준비되지 않았습니다.", 503, "STORAGE_UNAVAILABLE")
+
+        source_prefix = _module_storage_prefix(module_id, module)
+        source_blob = self.bucket.blob(source_prefix + "__package.zip")
+        if not source_blob.exists():
+            raise IdentityError(
+                "현재 설치본의 검증된 ZIP 원본이 없어 공유할 수 없습니다. 같은 검증 패키지를 다시 설치한 뒤 게시해 주세요.",
+                409, "SHARED_GAME_SOURCE_UNAVAILABLE")
+        try:
+            source_blob.reload()
+            source_size = int(source_blob.size)
+            source_generation = int(source_blob.generation)
+            if source_size < 1 or source_generation < 1:
+                raise ValueError("missing source metadata")
+            if source_size > SHARED_GAME_MAX_PACKAGE_BYTES:
+                raise IdentityError("공유할 ZIP 원본이 최대 허용치(50MB)를 초과했습니다.", 413,
+                                    "SHARED_GAME_PACKAGE_TOO_LARGE")
+            source_bytes = source_blob.download_as_bytes(if_generation_match=source_generation,
+                                                         raw_download=True)
+        except IdentityError:
+            raise
+        except Exception as exc:
+            raise IdentityError("설치본 ZIP 원본을 읽지 못했습니다.", 503,
+                                "SHARED_GAME_SOURCE_UNAVAILABLE") from exc
+        if (len(source_bytes) != source_size
+                or not hmac.compare_digest(hashlib.sha256(source_bytes).hexdigest(), package_hash)):
+            raise IdentityError("설치본 ZIP 원본이 기록된 해시와 다릅니다. 다시 설치한 뒤 시도해 주세요.",
+                                409, "SHARED_GAME_SOURCE_TAMPERED")
+
+        source_submission = None
+        source_submission_id = None
+        if module.get("source_type") == "approved_submission":
+            submission_id = _safe_id(module.get("submission_id"), "제출 ID")
+            _, source_submission = self._load_submission(submission_id)
+            source_submission_id = submission_id
+            assessment = self._approved_submission_assessment(
+                submission_id, source_submission, source_bytes)
+            if (module.get("package_hash") != source_submission.get("package_hash")
+                    or module.get("content_hash") != source_submission.get("content_hash")
+                    or module.get("source_module_id") != source_submission.get("source_module_id")):
+                raise IdentityError("설치본과 승인된 제출물의 해시가 다릅니다.", 409,
+                                    "SHARED_GAME_SOURCE_APPROVAL_REQUIRED")
+        else:
+            assessment = self._assess_package_source(source_bytes)
+        inspection = assessment["inspection"]
+        manifest = inspection.get("manifest") or {}
+        runtime = manifest.get("runtime") or {}
+        entry_file = _share_path(runtime.get("entry_file") or "index.html", "index.html")
+        if (manifest.get("id") != source_module_id or str(manifest.get("version") or "") != version
+                or runtime.get("type") != "static" or entry_file != (
+                    str(module.get("entry_file") or "index.html").replace("\\", "/").lstrip("/"))):
+            raise IdentityError("설치본 ZIP의 매니페스트가 현재 모듈 정보와 다릅니다.", 409,
+                                "SHARED_GAME_SOURCE_MISMATCH")
+        files, files_truncated, entry_preview, preview_truncated = self._share_file_index(
+            source_bytes, entry_file)
+        name = _share_text(manifest.get("name"), 120, module.get("name") or module_id)
+        category = _share_text(manifest.get("category"), 60, module.get("category") or "학습 게임")
+        description = _share_text(manifest.get("description"), 1000,
+                                  module.get("description") or "")
+        storage_meta = manifest.get("storage") if isinstance(manifest.get("storage"), dict) else {}
+        permissions = manifest.get("permissions") if isinstance(manifest.get("permissions"), dict) else {}
+        allowed_roles = [role for role in ("teacher", "student")
+                         if role in (permissions.get("allowed_roles") or [])]
+        manifest_summary = {
+            "schema_version": _share_text(manifest.get("schema_version"), 16, "1.0"),
+            "name": name,
+            "version": version,
+            "category": category,
+            "description": description,
+            "runtime_type": "static",
+            "entry_file": entry_file,
+            "persists_data": bool(storage_meta.get("persists_data")),
+            "allowed_roles": allowed_roles,
+        }
+        verification = {
+            "zip_inspection": "passed",
+            "manifest_identity": "matched",
+            "entry_file": "present",
+            "sha256": "pinned",
+            "content_hash": assessment["content_hash"],
+            "source": assessment["source_type"],
+            "catalog_id": assessment["catalog_id"],
+            "signature": assessment["signature_status"],
+            "signature_key_id": assessment["signature_key_id"],
+        }
+        share_id = _shared_game_id(actor["id"], source_module_id, package_hash)
+        archive_ref = f"game-shares/{share_id}/{package_hash}/"
+        archive_path = archive_ref + "package.zip"
+        archive_blob = self.bucket.blob(archive_path)
+        archive_created_generation = None
+        if archive_blob.exists():
+            try:
+                archive_blob.reload()
+                saved_size = int(archive_blob.size)
+                saved_generation = int(archive_blob.generation)
+                if saved_size < 1 or saved_generation < 1 or saved_size > SHARED_GAME_MAX_PACKAGE_BYTES:
+                    raise ValueError("invalid saved snapshot metadata")
+                saved = archive_blob.download_as_bytes(if_generation_match=saved_generation,
+                                                       raw_download=True)
+            except Exception as exc:
+                raise IdentityError("공유 스냅샷을 확인하지 못했습니다.", 503,
+                                    "SHARED_GAME_SNAPSHOT_UNAVAILABLE") from exc
+            if (len(saved) != saved_size or len(saved) != len(source_bytes)
+                    or not hmac.compare_digest(hashlib.sha256(saved).hexdigest(), package_hash)):
+                raise IdentityError("이미 저장된 공유 스냅샷이 원본과 다릅니다.", 409,
+                                    "SHARED_GAME_SNAPSHOT_TAMPERED")
+        else:
+            try:
+                archive_blob.upload_from_string(source_bytes, content_type="application/zip",
+                                                if_generation_match=0)
+                archive_created_generation = archive_blob.generation
+            except Exception:
+                # A concurrent publish may have created the exact immutable
+                # object; accept only the identical bytes.
+                if not archive_blob.exists():
+                    raise IdentityError("공유 스냅샷 저장에 실패했습니다.", 503,
+                                        "SHARED_GAME_SNAPSHOT_UNAVAILABLE")
+                archive_blob.reload()
+                saved_size = int(archive_blob.size)
+                saved_generation = int(archive_blob.generation)
+                if saved_size < 1 or saved_generation < 1 or saved_size > SHARED_GAME_MAX_PACKAGE_BYTES:
+                    raise IdentityError("공유 스냅샷 저장 결과를 확인할 수 없습니다.", 409,
+                                        "SHARED_GAME_SNAPSHOT_TAMPERED")
+                saved = archive_blob.download_as_bytes(if_generation_match=saved_generation,
+                                                       raw_download=True)
+                if (len(saved) != saved_size or len(saved) != len(source_bytes)
+                        or not hmac.compare_digest(hashlib.sha256(saved).hexdigest(), package_hash)):
+                    raise IdentityError("공유 스냅샷 저장 결과가 원본과 다릅니다.", 409,
+                                        "SHARED_GAME_SNAPSHOT_TAMPERED")
+
+        now_iso = datetime.now(timezone.utc).isoformat()
+        ref = self.db.collection("gameShares").document(share_id)
+        record = {
+            "id": share_id,
+            "owner_id": actor["id"],
+            "source_module_id": source_module_id,
+            "status": "published",
+            "title": name,
+            "description": description,
+            "category": category,
+            "version": version,
+            "runtime_type": "static",
+            "entry_file": entry_file,
+            "package_hash": package_hash,
+            "package_bytes": len(source_bytes),
+            "unpacked_bytes": int(inspection.get("unpacked_size") or 0),
+            "file_count": int(inspection.get("file_count") or 0),
+            "files": files[:SHARED_GAME_MAX_PREVIEW_FILES],
+            "files_truncated": files_truncated,
+            "entry_preview": entry_preview,
+            "entry_preview_truncated": preview_truncated,
+            "manifest": manifest_summary,
+            "verification": verification,
+            "content_hash": assessment["content_hash"],
+            "source_type": assessment["source_type"],
+            "catalog_id": assessment["catalog_id"],
+            "source_submission_id": source_submission_id,
+            "submission_package_hash": (source_submission.get("package_hash")
+                                        if source_submission else None),
+            "submission_content_hash": (source_submission.get("content_hash")
+                                        if source_submission else None),
+            "signature_status": assessment["signature_status"],
+            "signature_key_id": assessment["signature_key_id"],
+            "storage_layout": "share-archive-v1",
+            "storage_prefix": archive_ref,
+            "archive_object": archive_path,
+            "rights_confirmed": True,
+            "privacy_reviewed": True,
+            "rights_confirmed_at": now_iso,
+            "privacy_reviewed_at": now_iso,
+            "terms_version": SHARED_GAME_TERMS_VERSION,
+            "created_at": now_iso,
+            "published_at": now_iso,
+            "updated_at": now_iso,
+            "withdrawn_at": None,
+        }
+        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+
+        from google.cloud.firestore import transactional
+
+        @transactional
+        def _commit_publish(transaction):
+            current_submission = None
+            if source_submission_id:
+                current_submission_snap = self.db.collection("gameSubmissions").document(
+                    source_submission_id).get(transaction=transaction)
+                current_submission = (current_submission_snap.to_dict()
+                                      if current_submission_snap.exists else None)
+                if not self._submission_share_binding_matches(
+                        source_submission_id, current_submission, record):
+                    raise IdentityError("승인이 철회되었거나 변경된 제출물은 공유할 수 없습니다.",
+                                        409, "SHARED_GAME_SOURCE_APPROVAL_REQUIRED")
+
+            current_snap = ref.get(transaction=transaction)
+            existing = current_snap.to_dict() if current_snap.exists else None
+            if existing and existing.get("owner_id") != actor["id"]:
+                raise IdentityError("공유 게임 소유자를 확인할 수 없습니다.", 409,
+                                    "SHARED_GAME_OWNER_MISMATCH")
+            if existing and existing.get("package_hash") != package_hash:
+                raise IdentityError("게시된 스냅샷은 수정할 수 없습니다.", 409,
+                                    "SHARED_GAME_IMMUTABLE")
+            if existing and existing.get("status") == "published":
+                return {"id": share_id, "status": "published",
+                        "title": existing.get("title", name),
+                        "version": existing.get("version", version),
+                        "source_type": existing.get("source_type"),
+                        "already_published": True}
+            if existing and existing.get("status") != "withdrawn":
+                raise IdentityError("기존 공유 게임 상태를 확인할 수 없습니다.", 409,
+                                    "SHARED_GAME_STATE_INVALID")
+            if existing:
+                transaction.update(ref, {
+                    "status": "published",
+                    "rights_confirmed": True,
+                    "privacy_reviewed": True,
+                    "rights_confirmed_at": now_iso,
+                    "privacy_reviewed_at": now_iso,
+                    "terms_version": SHARED_GAME_TERMS_VERSION,
+                    "published_at": now_iso,
+                    "updated_at": now_iso,
+                    "withdrawn_at": None,
+                    "withdrawn_reason": None,
+                })
+            else:
+                transaction.create(ref, record)
+            transaction.set(audit_ref, {
+                "actor_id": actor["id"],
+                "action": "game_share_publish",
+                "target_type": "game_share",
+                "target_id": share_id,
+                "details": {"module_id": source_module_id,
+                            "version": version, "hash": package_hash},
+                "created_at": now_iso,
+            })
+            return {"id": share_id, "status": "published", "title": name,
+                    "version": version, "source_type": assessment["source_type"]}
+
+        try:
+            return _commit_publish(self.db.transaction())
+        except IdentityError as exc:
+            if (exc.code == "SHARED_GAME_SOURCE_APPROVAL_REQUIRED"
+                    and archive_created_generation is not None):
+                try:
+                    archive_blob.delete(if_generation_match=int(archive_created_generation))
+                except Exception:
+                    pass
+            raise
+
+    def withdraw_game_share(self, actor, payload):
+        self._teacher_uid(actor)
+        share_id = _safe_id(payload.get("id"), "공유 게임 ID")
+        ref = self.db.collection("gameShares").document(share_id)
+        snap = ref.get()
+        share = snap.to_dict() if snap.exists else None
+        if not share or share.get("owner_id") != actor["id"]:
+            raise IdentityError("본인이 게시한 공유 게임만 철회할 수 있습니다.", 404,
+                                "SHARED_GAME_NOT_FOUND")
+        if share.get("status") == "withdrawn":
+            return {"id": share_id, "status": "withdrawn", "already_withdrawn": True}
+        now_iso = datetime.now(timezone.utc).isoformat()
+        ref.update({"status": "withdrawn", "withdrawn_at": now_iso, "updated_at": now_iso})
+        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+            "actor_id": actor["id"],
+            "action": "game_share_withdraw",
+            "target_type": "game_share",
+            "target_id": share_id,
+            "details": {},
+            "created_at": now_iso,
+        })
+        return {"id": share_id, "status": "withdrawn"}
+
+    def install_game_share(self, actor, share_id, payload=None):
+        """Copy one published snapshot into the receiving teacher's own module list."""
+        self._teacher_uid(actor)
+        if not isinstance(payload, dict) or payload.get("reviewed") is not True:
+            raise IdentityError("상세 내용과 검증 결과를 확인한 뒤 설치할 수 있습니다.", 400,
+                                "SHARED_GAME_REVIEW_REQUIRED")
+        share_id = _safe_id(share_id, "공유 게임 ID")
+        share_ref = self.db.collection("gameShares").document(share_id)
+        share_snap = share_ref.get()
+        share = share_snap.to_dict() if share_snap.exists else None
+        if not share:
+            raise IdentityError("공유 게임을 찾을 수 없습니다.", 404, "SHARED_GAME_NOT_FOUND")
+        if share.get("status") != "published":
+            raise IdentityError("철회된 공유 게임은 새로 설치할 수 없습니다.", 409,
+                                "SHARED_GAME_WITHDRAWN")
+        package_hash = str(share.get("package_hash") or "")
+        version = str(share.get("version") or "")
+        source_module_id = _safe_id(share.get("source_module_id"), "원본 모듈 ID")
+        if (len(source_module_id) > 200
+                or not re.fullmatch(r"[0-9a-f]{64}", package_hash)
+                or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.+_-]{0,63}", version)):
+            raise IdentityError("공유 게임의 버전·해시 정보를 확인할 수 없습니다.", 409,
+                                "SHARED_GAME_INVALID")
+        if not self.bucket:
+            raise IdentityError("모듈 파일 스토리지가 준비되지 않았습니다.", 503, "STORAGE_UNAVAILABLE")
+        archive_path = _shared_game_storage_prefix(share_id, package_hash) + "package.zip"
+        if share.get("archive_object") not in (None, archive_path):
+            raise IdentityError("공유 게임 스냅샷 경로가 기록과 다릅니다.", 409,
+                                "SHARED_GAME_SNAPSHOT_UNAVAILABLE")
+        blob = self.bucket.blob(archive_path)
+        if not blob.exists():
+            raise IdentityError("공유 게임 스냅샷을 찾을 수 없습니다.", 409,
+                                "SHARED_GAME_SNAPSHOT_UNAVAILABLE")
+        try:
+            blob.reload()
+            source_size = int(blob.size)
+            source_generation = int(blob.generation)
+            if source_size < 1 or source_generation < 1:
+                raise ValueError("missing snapshot metadata")
+            if source_size > SHARED_GAME_MAX_PACKAGE_BYTES:
+                raise IdentityError("공유 게임 스냅샷이 최대 허용치(50MB)를 초과했습니다.", 413,
+                                    "SHARED_GAME_PACKAGE_TOO_LARGE")
+            source_bytes = blob.download_as_bytes(if_generation_match=source_generation,
+                                                  raw_download=True)
+        except IdentityError:
+            raise
+        except Exception as exc:
+            raise IdentityError("공유 게임 스냅샷을 읽지 못했습니다.", 503,
+                                "SHARED_GAME_SNAPSHOT_UNAVAILABLE") from exc
+        if (len(source_bytes) != source_size
+                or not hmac.compare_digest(hashlib.sha256(source_bytes).hexdigest(), package_hash)):
+            raise IdentityError("공유 게임 스냅샷이 게시 당시 해시와 다릅니다.", 409,
+                                "SHARED_GAME_PACKAGE_TAMPERED")
+        source_submission = None
+        if share.get("source_submission_id"):
+            submission_id = _safe_id(share.get("source_submission_id"), "제출 ID")
+            _, source_submission = self._load_submission(submission_id)
+            if (share.get("package_hash") != source_submission.get("package_hash")
+                    or share.get("content_hash") != source_submission.get("content_hash")):
+                raise IdentityError("공유 스냅샷과 승인된 제출물의 해시가 다릅니다.", 409,
+                                    "SHARED_GAME_SOURCE_APPROVAL_REQUIRED")
+            assessment = self._approved_submission_assessment(
+                submission_id, source_submission, source_bytes)
+            if assessment["content_hash"] != share.get("content_hash"):
+                raise IdentityError("공유 스냅샷의 내용 해시가 승인 기록과 다릅니다.", 409,
+                                    "SHARED_GAME_SOURCE_APPROVAL_REQUIRED")
+        else:
+            assessment = self._assess_package_source(source_bytes)
+        inspection = assessment["inspection"]
+        manifest = inspection.get("manifest") or {}
+        runtime = manifest.get("runtime") or {}
+        entry_file = _share_path(runtime.get("entry_file") or "index.html", "index.html")
+        if (manifest.get("id") != source_module_id or str(manifest.get("version") or "") != version
+                or runtime.get("type") != "static"
+                or entry_file != share.get("entry_file")
+                or share.get("package_bytes") not in (None, len(source_bytes))
+                or share.get("file_count") not in (None, inspection.get("file_count"))
+                or share.get("unpacked_bytes") not in (None, inspection.get("unpacked_size"))
+                or share.get("content_hash") not in (None, assessment["content_hash"])
+                or (share.get("signature_status") == "verified"
+                    and assessment["signature_status"] != "verified")):
+            raise IdentityError("공유 게임 패키지가 게시 정보와 다릅니다.", 409,
+                                "SHARED_GAME_PACKAGE_MISMATCH")
+
+        publisher_id = _safe_id(share.get("owner_id"), "게시자 ID")
+        local_id = _shared_install_id(actor["id"], publisher_id, source_module_id)
+        if local_id in BUILTIN_GAMES:
+            raise IdentityError("공유 설치 ID가 내장 게임과 충돌합니다.", 409, "SHARED_GAME_ID_CONFLICT")
+        self._enforce_game_storage_quota(actor, local_id, version, package_hash, len(source_bytes))
+        version_prefix = self._stage_package_bytes(local_id, version, package_hash,
+                                                   source_bytes, entry_file)
+        now_iso = datetime.now(timezone.utc).isoformat()
+        doc_data = {
+            "id": local_id,
+            "install_id": local_id,
+            "source_module_id": source_module_id,
+            "owner_id": actor["id"],
+            "name": share.get("title") or manifest.get("name") or source_module_id,
+            "version": version,
+            "author": "",
+            "category": share.get("category") or "학습 게임",
+            "description": share.get("description") or "",
+            "runtime_type": "static",
+            "entry_file": entry_file,
+            "endpoints": _share_endpoints(manifest),
+            "transports": _share_transports(manifest),
+            "permissions": _share_permissions(manifest),
+            "is_builtin": False,
+            "status": "installed",
+            "package_hash": package_hash,
+            "package_bytes": len(source_bytes),
+            "content_hash": assessment["content_hash"],
+            "source_type": assessment["source_type"],
+            "catalog_id": assessment["catalog_id"],
+            "submission_id": source_submission.get("id") if source_submission else None,
+            "submission_package_hash": (source_submission.get("package_hash")
+                                        if source_submission else None),
+            "submission_content_hash": (source_submission.get("content_hash")
+                                        if source_submission else None),
+            "storage_layout": "versioned",
+            "storage_prefix": version_prefix,
+            "installed_at": now_iso,
+            "shared_from": {
+                "share_id": share_id,
+                "source_module_id": source_module_id,
+                "source_version": version,
+                "package_hash": package_hash,
+                "installed_at": now_iso,
+            },
+        }
+        local_ref = self.db.collection("gameModules").document(local_id)
+        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+
+        from google.cloud.firestore import transactional
+
+        @transactional
+        def _install_shared(transaction):
+            current_share_snap = share_ref.get(transaction=transaction)
+            current_local_snap = local_ref.get(transaction=transaction)
+            current_share = current_share_snap.to_dict() if current_share_snap.exists else None
+            if (not current_share or current_share.get("status") != "published"
+                    or current_share.get("package_hash") != package_hash):
+                raise IdentityError("철회되었거나 변경된 공유 게임은 설치할 수 없습니다.", 409,
+                                    "SHARED_GAME_WITHDRAWN")
+            if source_submission is not None:
+                submission_id = share.get("source_submission_id")
+                if (not isinstance(submission_id, str)
+                        or submission_id != source_submission.get("id")):
+                    raise IdentityError("공유 게임의 제출물 연결이 변경되었습니다.", 409,
+                                        "SHARED_GAME_SOURCE_APPROVAL_REQUIRED")
+                current_submission_snap = self.db.collection("gameSubmissions").document(
+                    submission_id).get(transaction=transaction)
+                current_submission = (current_submission_snap.to_dict()
+                                      if current_submission_snap.exists else None)
+                if not self._submission_share_binding_matches(
+                        submission_id, current_submission, current_share):
+                    raise IdentityError("승인이 철회되었거나 변경된 제출물의 공유 사본은 설치할 수 없습니다.",
+                                        409, "SHARED_GAME_SOURCE_APPROVAL_REQUIRED")
+            current_doc = current_local_snap.to_dict() if current_local_snap.exists else None
+            if current_doc:
+                if current_doc.get("owner_id") != actor["id"]:
+                    raise IdentityError("다른 계정의 설치본은 덮어쓸 수 없습니다.", 403,
+                                        "MODULE_OWNER_REQUIRED")
+                if (current_doc.get("version") == version
+                        and current_doc.get("package_hash") != package_hash):
+                    raise IdentityError("같은 모듈 버전에 다른 파일을 덮어쓸 수 없습니다.", 409,
+                                        "MODULE_VERSION_CONFLICT")
+                if (current_doc.get("status") == "installed"
+                        and current_doc.get("package_hash") == package_hash):
+                    return {"already_installed": True}
+            self._require_module_stopped(transaction, local_id)
+            quota_ref, quota_data = self._storage_commit_guard(
+                transaction, actor, local_id, version, package_hash, len(source_bytes))
+            old_version = current_doc.get("version") if current_doc else None
+            if current_doc and old_version and old_version != version:
+                old_backup_ref = self.db.collection("gameModuleBackups").document(
+                    f"{local_id}__{old_version}")
+                old_backup_snap = old_backup_ref.get(transaction=transaction)
+                if old_backup_snap.exists and (
+                        old_backup_snap.to_dict() or {}).get("package_hash") != current_doc.get("package_hash"):
+                    raise IdentityError("기존 설치 버전 기록과 충돌합니다.", 409,
+                                        "MODULE_VERSION_CONFLICT")
+                if not old_backup_snap.exists:
+                    transaction.set(old_backup_ref, {**current_doc, "backed_up_at": now_iso})
+            doc_data["previous_version"] = old_version
+            transaction.set(quota_ref, quota_data)
+            transaction.set(local_ref, doc_data)
+            transaction.set(audit_ref, {
+                "actor_id": actor["id"],
+                "action": "game_share_install",
+                "target_type": "game_module",
+                "target_id": local_id,
+                "details": {"share_id": share_id, "version": version, "hash": package_hash,
+                            "reviewed": True},
+                "created_at": now_iso,
+            })
+            return {"already_installed": False}
+
+        outcome = self._module_commit(actor, _install_shared) or {}
+        return {
+            "success": True,
+            "module_id": local_id,
+            "install_id": local_id,
+            "source_module_id": source_module_id,
+            "share_id": share_id,
+            "version": version,
+            "source_type": assessment["source_type"],
+            "submission_id": source_submission.get("id") if source_submission else None,
+            "status": "installed",
+            "already_installed": bool(outcome.get("already_installed")),
+        }
+
+    def _installed_archive_content_hash(self, install_id, module_doc):
+        """Read an existing immutable archive to compare legacy rows stably."""
+        if not self.bucket:
+            return None
+        try:
+            blob = self.bucket.blob(_module_storage_prefix(install_id, module_doc) + "__package.zip")
+            if not blob.exists():
+                return None
+            return _package_content_hash(blob.download_as_bytes())
+        except Exception:
+            return None
+
+    # --------------------------------------------------------------------------
+    # Teacher-authored package submission and independent review
+    # --------------------------------------------------------------------------
+    def _inspect_submission_bytes(self, source):
+        """Inspect a teacher submission without treating it as approved yet."""
+        inspection = self.inspect_package(source)
+        if not inspection.get("valid"):
+            reason = inspection["reasons"][0] if inspection.get("reasons") else "패키지 검사 실패"
+            raise IdentityError(reason, 400, "PACKAGE_INSPECTION_FAILED")
+        raw_source = inspection.get("_source_bytes")
+        manifest = inspection.get("manifest") or {}
+        source_module_id = _safe_id(manifest.get("id"), "모듈 ID")
+        if len(source_module_id) > 200:
+            raise IdentityError("모듈 ID가 제출 가능한 길이를 초과했습니다.", 400, "INVALID_MODULE_ID")
+        if source_module_id in BUILTIN_GAMES:
+            raise IdentityError("내장 게임 ID는 제출할 수 없습니다.", 400, "BUILTIN_CANNOT_BE_REPLACED")
+        runtime = manifest.get("runtime") or {}
+        if runtime.get("type") != "static":
+            raise IdentityError("정적 웹 모듈만 제출할 수 있습니다.", 400, "UNSUPPORTED_RUNTIME_TYPE")
+        version = str(manifest.get("version") or "1.0.0").strip()
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.+_-]{0,63}", version):
+            raise IdentityError("모듈 버전 형식이 올바르지 않습니다.", 400, "INVALID_MODULE_VERSION")
+        entry_file = _share_path(runtime.get("entry_file") or "index.html", "index.html")
+        if entry_file != str(runtime.get("entry_file") or "index.html").replace("\\", "/").lstrip("/"):
+            raise IdentityError("모듈 시작 파일 경로가 올바르지 않습니다.", 400, "INVALID_ENTRY_FILE")
+        signature = _inspect_package_signature(raw_source, trusted_keys=self.trusted_keys)
+        if signature["status"] == "invalid":
+            raise IdentityError("패키지 서명이 유효하지 않습니다: "
+                                + str(signature.get("reason") or "검증 실패"),
+                                400, "PACKAGE_SIGNATURE_INVALID")
+        if signature["status"] == "unavailable":
+            raise IdentityError("서명 검증 도구를 사용할 수 없어 제출할 수 없습니다.",
+                                503, "SIGNATURE_VERIFICATION_UNAVAILABLE")
+        content_hash = _package_content_hash(raw_source)
+        files, files_truncated, entry_preview, preview_truncated = self._share_file_index(
+            raw_source, entry_file)
+        storage_meta = manifest.get("storage") if isinstance(manifest.get("storage"), dict) else {}
+        permissions = manifest.get("permissions") if isinstance(manifest.get("permissions"), dict) else {}
+        name = _share_text(manifest.get("name"), 120, source_module_id)
+        category = _share_text(manifest.get("category"), 60, "학습 게임")
+        description = _share_text(manifest.get("description"), 1000, "")
+        manifest_summary = {
+            "schema_version": _share_text(manifest.get("schema_version"), 16, "1.0"),
+            "name": name,
+            "version": version,
+            "category": category,
+            "description": description,
+            "runtime_type": "static",
+            "entry_file": entry_file,
+            "persists_data": bool(storage_meta.get("persists_data")),
+            "allowed_roles": [role for role in ("teacher", "student")
+                              if role in (permissions.get("allowed_roles") or [])],
+        }
+        verification = {
+            "zip_inspection": "passed",
+            "manifest_identity": "matched",
+            "entry_file": "present",
+            "sha256": "pinned",
+            "content_hash": content_hash,
+            "source": "teacher_submission",
+            "signature": signature["status"],
+            "signature_key_id": signature.get("key_id") if signature["status"] == "verified" else None,
+        }
+        return {
+            "inspection": inspection,
+            "source_bytes": raw_source,
+            "package_hash": inspection["sha256"],
+            "content_hash": content_hash,
+            "source_module_id": source_module_id,
+            "version": version,
+            "entry_file": entry_file,
+            "title": name,
+            "category": category,
+            "description": description,
+            "manifest_summary": manifest_summary,
+            "files": files[:SHARED_GAME_MAX_PREVIEW_FILES],
+            "files_truncated": files_truncated,
+            "entry_preview": entry_preview,
+            "entry_preview_truncated": preview_truncated,
+            "file_count": int(inspection.get("file_count") or 0),
+            "package_bytes": len(raw_source),
+            "unpacked_bytes": int(inspection.get("unpacked_size") or 0),
+            "signature_status": signature["status"],
+            "signature_key_id": signature.get("key_id") if signature["status"] == "verified" else None,
+            "verification": verification,
+        }
+
+    @staticmethod
+    def _submission_package_view(data):
+        return {
+            "title": data["title"],
+            "version": data["version"],
+            "category": data["category"],
+            "description": data["description"],
+            "package_hash": data["package_hash"],
+            "content_hash": data["content_hash"],
+            "package_bytes": data["package_bytes"],
+            "unpacked_bytes": data["unpacked_bytes"],
+            "file_count": data["file_count"],
+            "entry_file": data["entry_file"],
+            "signature_status": data["signature_status"],
+            "signature_key_id": data["signature_key_id"],
+            "source_type": "teacher_submission",
+            "verification": data["verification"],
+            "manifest": data["manifest_summary"],
+            "files": data["files"],
+            "files_truncated": data["files_truncated"],
+            "entry_preview": data["entry_preview"],
+            "entry_preview_truncated": data["entry_preview_truncated"],
+            "terms_version": SUBMISSION_TERMS_VERSION,
+        }
+
+    def inspect_submission(self, actor, payload):
+        self._teacher_uid(actor)
+        return self._submission_package_view(self._inspect_submission_bytes(payload))
+
+    def _load_submission(self, submission_id):
+        submission_id = _safe_id(submission_id, "제출 ID")
+        snap = self.db.collection("gameSubmissions").document(submission_id).get()
+        if not snap.exists:
+            raise IdentityError("게임 제출물을 찾을 수 없습니다.", 404, "SUBMISSION_NOT_FOUND")
+        return snap, snap.to_dict() or {}
+
+    @staticmethod
+    def _submission_view(actor, submission_id, doc, *, reviewer_view=False, detail=False):
+        is_owner = doc.get("owner_id") == actor["id"]
+        status = doc.get("status")
+        item = {
+            "id": submission_id,
+            "title": doc.get("title") or doc.get("source_module_id") or submission_id,
+            "version": doc.get("version", ""),
+            "category": doc.get("category", ""),
+            "description": doc.get("description", ""),
+            "status": status,
+            "created_at": doc.get("created_at"),
+            "updated_at": doc.get("updated_at"),
+            "reviewed_at": doc.get("reviewed_at"),
+            "rejection_reason": doc.get("rejection_reason"),
+            "revoked_at": doc.get("revoked_at"),
+            "revoke_reason": doc.get("revoke_reason"),
+            "package_hash": doc.get("package_hash"),
+            "content_hash": doc.get("content_hash"),
+            "package_bytes": doc.get("package_bytes"),
+            "unpacked_bytes": doc.get("unpacked_bytes"),
+            "file_count": doc.get("file_count"),
+            "entry_file": doc.get("entry_file"),
+            "signature_status": doc.get("signature_status"),
+            "source_type": "teacher_submission",
+            "is_owner": is_owner,
+            "reviewer_view": bool(reviewer_view),
+            "installable": bool(is_owner and status == "approved" and doc.get("approval")),
+            "can_review": bool(reviewer_view and status == "pending_review" and not is_owner),
+        }
+        if detail:
+            item["package"] = {
+                "manifest": doc.get("manifest", {}),
+                "files": doc.get("files", []),
+                "files_truncated": bool(doc.get("files_truncated")),
+                "entry_preview": doc.get("entry_preview", ""),
+                "entry_preview_truncated": bool(doc.get("entry_preview_truncated")),
+                "verification": doc.get("verification", {}),
+                "terms_version": doc.get("terms_version"),
+            }
+        return item
+
+    def submit_game_package(self, actor, payload):
+        self._teacher_uid(actor)
+        if not isinstance(payload, dict) or payload.get("privacy_confirmed") is not True:
+            raise IdentityError("학생 이름·답안·성적·학급 자료가 포함되지 않았음을 확인해야 제출할 수 있습니다.",
+                                400, "SUBMISSION_PRIVACY_REQUIRED")
+        data = self._inspect_submission_bytes(payload)
+        if not self.bucket:
+            raise IdentityError("모듈 파일 스토리지가 준비되지 않았습니다.", 503, "STORAGE_UNAVAILABLE")
+        submission_id = "sub-" + uuid.uuid4().hex
+        prefix = f"game-submissions/{submission_id}/{data['package_hash']}/"
+        archive_path = prefix + "package.zip"
+        blob = self.bucket.blob(archive_path)
+        try:
+            blob.upload_from_string(data["source_bytes"], content_type="application/zip",
+                                    if_generation_match=0)
+            blob.reload()
+            generation = int(blob.generation)
+            if generation < 1:
+                raise ValueError("missing generation")
+            saved = blob.download_as_bytes(if_generation_match=generation, raw_download=True)
+        except Exception as exc:
+            raise IdentityError("제출 ZIP 저장에 실패했습니다.", 503, "SUBMISSION_STORAGE_FAILED") from exc
+        if (len(saved) != len(data["source_bytes"])
+                or not hmac.compare_digest(hashlib.sha256(saved).hexdigest(), data["package_hash"])):
+            try:
+                blob.delete(if_generation_match=generation)
+            except Exception:
+                pass
+            raise IdentityError("제출 ZIP 저장 검증에 실패했습니다.", 503, "SUBMISSION_STORAGE_FAILED")
+        now_iso = datetime.now(timezone.utc).isoformat()
+        doc = {
+            "id": submission_id,
+            "owner_id": actor["id"],
+            "status": "pending_review",
+            "source_module_id": data["source_module_id"],
+            "title": data["title"],
+            "version": data["version"],
+            "category": data["category"],
+            "description": data["description"],
+            "entry_file": data["entry_file"],
+            "manifest": data["manifest_summary"],
+            "files": data["files"],
+            "files_truncated": data["files_truncated"],
+            "entry_preview": data["entry_preview"],
+            "entry_preview_truncated": data["entry_preview_truncated"],
+            "package_hash": data["package_hash"],
+            "content_hash": data["content_hash"],
+            "package_bytes": data["package_bytes"],
+            "unpacked_bytes": data["unpacked_bytes"],
+            "file_count": data["file_count"],
+            "signature_status": data["signature_status"],
+            "signature_key_id": data["signature_key_id"],
+            "verification": data["verification"],
+            "storage_layout": "submission-archive-v1",
+            "storage_prefix": prefix,
+            "archive_object": archive_path,
+            "archive_generation": str(generation),
+            "privacy_confirmed": True,
+            "privacy_confirmed_at": now_iso,
+            "terms_version": SUBMISSION_TERMS_VERSION,
+            "approval": None,
+            "reviewer_uid": None,
+            "reviewed_at": None,
+            "rejection_reason": None,
+            "revoked_at": None,
+            "revoke_reason": None,
+            "created_at": now_iso,
+            "updated_at": now_iso,
+        }
+        try:
+            self.db.collection("gameSubmissions").document(submission_id).create(doc)
+        except Exception as exc:
+            try:
+                blob.delete(if_generation_match=generation)
+            except Exception:
+                pass
+            raise IdentityError("제출 기록을 저장하지 못했습니다.", 503, "SUBMISSION_STORAGE_FAILED") from exc
+        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+            "actor_id": actor["id"],
+            "action": "game_submission_create",
+            "target_type": "game_submission",
+            "target_id": submission_id,
+            "details": {"source_module_id": data["source_module_id"],
+                        "version": data["version"], "package_hash": data["package_hash"],
+                        "content_hash": data["content_hash"]},
+            "created_at": now_iso,
+        })
+        return self._submission_view(actor, submission_id, doc, detail=True)
+
+    def list_my_submissions(self, actor):
+        self._teacher_uid(actor)
+        rows = []
+        for snap in (self.db.collection("gameSubmissions")
+                     .where("owner_id", "==", actor["id"]).limit(100).stream()):
+            doc = snap.to_dict() or {}
+            rows.append(self._submission_view(actor, snap.id, doc))
+        rows.sort(key=lambda item: item.get("updated_at") or "", reverse=True)
+        return {"submissions": rows, "reviewer": self._is_reviewer(actor)}
+
+    def list_pending_submissions(self, actor):
+        self._reviewer_uid(actor)
+        rows = []
+        for snap in (self.db.collection("gameSubmissions")
+                     .where("status", "==", "pending_review")
+                     .order_by("created_at", direction="DESCENDING").limit(100).stream()):
+            rows.append(self._submission_view(actor, snap.id, snap.to_dict() or {},
+                                              reviewer_view=True))
+        return {"submissions": rows, "reviewer": True}
+
+    def get_submission(self, actor, submission_id):
+        self._teacher_uid(actor)
+        snap, doc = self._load_submission(submission_id)
+        owner = doc.get("owner_id") == actor["id"]
+        reviewer = self._is_reviewer(actor)
+        if not owner and not reviewer:
+            raise IdentityError("게임 제출물을 찾을 수 없습니다.", 404, "SUBMISSION_NOT_FOUND")
+        return self._submission_view(actor, snap.id, doc, reviewer_view=reviewer, detail=True)
+
+    def _read_submission_archive(self, submission_id, doc):
+        if not self.bucket:
+            raise IdentityError("모듈 파일 스토리지가 준비되지 않았습니다.", 503, "STORAGE_UNAVAILABLE")
+        package_hash = str(doc.get("package_hash") or "")
+        prefix = f"game-submissions/{submission_id}/{package_hash}/"
+        archive_path = prefix + "package.zip"
+        if (doc.get("storage_layout") != "submission-archive-v1"
+                or doc.get("storage_prefix") != prefix
+                or doc.get("archive_object") != archive_path
+                or not str(doc.get("archive_generation") or "").isdigit()
+                or not re.fullmatch(r"[0-9a-f]{64}", package_hash)):
+            raise IdentityError("제출 패키지 경로가 올바르지 않습니다.", 409,
+                                "SUBMISSION_PACKAGE_TAMPERED")
+        blob = self.bucket.blob(archive_path)
+        if not blob.exists():
+            raise IdentityError("제출 ZIP을 찾을 수 없습니다.", 409, "SUBMISSION_PACKAGE_TAMPERED")
+        try:
+            blob.reload()
+            generation = int(blob.generation)
+            recorded_generation = doc.get("archive_generation")
+            if recorded_generation is not None and str(generation) != str(recorded_generation):
+                raise IdentityError("제출 ZIP의 저장 세대가 제출 당시와 다릅니다.", 409,
+                                    "SUBMISSION_PACKAGE_TAMPERED")
+            raw = blob.download_as_bytes(if_generation_match=generation, raw_download=True)
+        except IdentityError:
+            raise
+        except Exception as exc:
+            raise IdentityError("제출 ZIP을 읽지 못했습니다.", 503,
+                                "SUBMISSION_STORAGE_UNAVAILABLE") from exc
+        if (len(raw) != self._kind_int(doc.get("package_bytes"))
+                or not hmac.compare_digest(hashlib.sha256(raw).hexdigest(), package_hash)):
+            raise IdentityError("제출 ZIP이 제출 당시 해시와 다릅니다.", 409,
+                                "SUBMISSION_PACKAGE_TAMPERED")
+        return raw
+
+    def _approved_submission_assessment(self, submission_id, doc, source_bytes):
+        approval = doc.get("approval")
+        status = doc.get("status")
+        if status != "approved" or not isinstance(approval, dict):
+            raise IdentityError("승인되지 않았거나 철회된 게임 제출물입니다.", 409,
+                                "SUBMISSION_APPROVAL_REQUIRED")
+        package_hash = str(doc.get("package_hash") or "")
+        content_hash = str(doc.get("content_hash") or "")
+        if (approval.get("submission_id") != submission_id
+                or approval.get("package_hash") != package_hash
+                or approval.get("content_hash") != content_hash
+                or approval.get("source_module_id") != doc.get("source_module_id")
+                or approval.get("version") != doc.get("version")
+                or approval.get("entry_file") != doc.get("entry_file")
+                or approval.get("archive_generation") != doc.get("archive_generation")
+                or not approval.get("reviewer_uid") or not approval.get("approved_at")):
+            raise IdentityError("제출 승인 기록과 패키지 정보가 일치하지 않습니다.", 409,
+                                "SUBMISSION_APPROVAL_INVALID")
+        data = self._inspect_submission_bytes(source_bytes)
+        if (data["source_bytes"] != source_bytes
+                or data["package_hash"] != package_hash
+                or data["content_hash"] != content_hash
+                or data["source_module_id"] != doc.get("source_module_id")
+                or data["version"] != doc.get("version")
+                or data["entry_file"] != doc.get("entry_file")):
+            raise IdentityError("승인된 제출 패키지와 실제 파일이 다릅니다.", 409,
+                                "SUBMISSION_PACKAGE_TAMPERED")
+        return {
+            "inspection": data["inspection"],
+            "content_hash": data["content_hash"],
+            "source_type": "approved_submission",
+            "catalog_id": None,
+            "signature_status": data["signature_status"],
+            "signature_key_id": data["signature_key_id"],
+        }
+
+    @staticmethod
+    def _kind_int(value):
+        return value if type(value) is int else 0
+
+    def approve_submission(self, actor, submission_id):
+        reviewer_uid = self._reviewer_uid(actor)
+        snap, doc = self._load_submission(submission_id)
+        if doc.get("owner_id") == actor["id"]:
+            raise IdentityError("본인이 제출한 게임은 승인할 수 없습니다.", 403,
+                                "SUBMISSION_SELF_REVIEW_DENIED")
+        if doc.get("status") != "pending_review":
+            raise IdentityError("검토 대기 중인 제출물만 승인할 수 있습니다.", 409,
+                                "SUBMISSION_NOT_PENDING")
+        raw = self._read_submission_archive(snap.id, doc)
+        assessment = self._approved_submission_assessment(
+            snap.id, {**doc, "status": "approved",
+                      "approval": {"submission_id": snap.id,
+                                   "package_hash": doc.get("package_hash"),
+                                   "content_hash": doc.get("content_hash"),
+                                   "source_module_id": doc.get("source_module_id"),
+                                   "version": doc.get("version"),
+                                   "entry_file": doc.get("entry_file"),
+                                   "archive_generation": doc.get("archive_generation"),
+                                   "reviewer_uid": reviewer_uid,
+                                   "approved_at": "pending"}}, raw)
+        now_iso = datetime.now(timezone.utc).isoformat()
+        approval = {
+            "submission_id": snap.id,
+            "reviewer_uid": reviewer_uid,
+            "approved_at": now_iso,
+            "package_hash": doc.get("package_hash"),
+            "content_hash": doc.get("content_hash"),
+            "source_module_id": doc.get("source_module_id"),
+            "version": doc.get("version"),
+            "entry_file": doc.get("entry_file"),
+            "archive_generation": doc.get("archive_generation"),
+        }
+        from google.cloud.firestore import transactional
+
+        @transactional
+        def _mark_approved(transaction):
+            current_snap = snap.reference.get(transaction=transaction)
+            current = current_snap.to_dict() if current_snap.exists else None
+            if not current or current.get("status") != "pending_review":
+                raise IdentityError("검토 대기 중인 제출물만 승인할 수 있습니다.", 409,
+                                    "SUBMISSION_NOT_PENDING")
+            if current.get("owner_id") == actor["id"]:
+                raise IdentityError("본인이 제출한 게임은 승인할 수 없습니다.", 403,
+                                    "SUBMISSION_SELF_REVIEW_DENIED")
+            for key in ("package_hash", "content_hash", "source_module_id", "version",
+                        "entry_file", "archive_generation"):
+                if current.get(key) != doc.get(key):
+                    raise IdentityError("검토 중 제출 패키지 정보가 바뀌었습니다.", 409,
+                                        "SUBMISSION_PACKAGE_TAMPERED")
+            transaction.update(snap.reference, {
+                "status": "approved", "reviewer_uid": reviewer_uid,
+                "reviewed_at": now_iso, "rejection_reason": None,
+                "approval": approval, "updated_at": now_iso,
+            })
+
+        _mark_approved(self.db.transaction())
+        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+            "actor_id": actor["id"], "action": "game_submission_approve",
+            "target_type": "game_submission", "target_id": snap.id,
+            "details": {"package_hash": doc.get("package_hash"),
+                        "content_hash": doc.get("content_hash")},
+            "created_at": now_iso,
+        })
+        updated = {**doc, "status": "approved", "reviewer_uid": reviewer_uid,
+                   "reviewed_at": now_iso, "approval": approval, "updated_at": now_iso,
+                   "rejection_reason": None}
+        return self._submission_view(actor, snap.id, updated, reviewer_view=True, detail=True)
+
+    def reject_submission(self, actor, submission_id, payload):
+        reviewer_uid = self._reviewer_uid(actor)
+        snap, doc = self._load_submission(submission_id)
+        if doc.get("owner_id") == actor["id"]:
+            raise IdentityError("본인이 제출한 게임은 검토할 수 없습니다.", 403,
+                                "SUBMISSION_SELF_REVIEW_DENIED")
+        if doc.get("status") != "pending_review":
+            raise IdentityError("검토 대기 중인 제출물만 거절할 수 있습니다.", 409,
+                                "SUBMISSION_NOT_PENDING")
+        reason = _share_text(payload.get("reason") if isinstance(payload, dict) else "",
+                             SUBMISSION_MAX_REASON_CHARS, "")
+        if not reason:
+            raise IdentityError("거절 사유를 입력해 주세요.", 400, "SUBMISSION_REASON_REQUIRED")
+        now_iso = datetime.now(timezone.utc).isoformat()
+        from google.cloud.firestore import transactional
+
+        @transactional
+        def _mark_rejected(transaction):
+            current_snap = snap.reference.get(transaction=transaction)
+            current = current_snap.to_dict() if current_snap.exists else None
+            if not current or current.get("status") != "pending_review":
+                raise IdentityError("검토 대기 중인 제출물만 거절할 수 있습니다.", 409,
+                                    "SUBMISSION_NOT_PENDING")
+            if current.get("owner_id") == actor["id"]:
+                raise IdentityError("본인이 제출한 게임은 검토할 수 없습니다.", 403,
+                                    "SUBMISSION_SELF_REVIEW_DENIED")
+            transaction.update(snap.reference, {
+                "status": "rejected", "reviewer_uid": reviewer_uid,
+                "reviewed_at": now_iso, "rejection_reason": reason,
+                "approval": None, "updated_at": now_iso,
+            })
+
+        _mark_rejected(self.db.transaction())
+        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+            "actor_id": actor["id"], "action": "game_submission_reject",
+            "target_type": "game_submission", "target_id": snap.id,
+            "details": {"reason": reason}, "created_at": now_iso,
+        })
+        updated = {**doc, "status": "rejected", "reviewer_uid": reviewer_uid,
+                   "reviewed_at": now_iso, "rejection_reason": reason,
+                   "approval": None, "updated_at": now_iso}
+        return self._submission_view(actor, snap.id, updated, reviewer_view=True, detail=True)
+
+    def revoke_submission(self, actor, submission_id, payload):
+        reviewer_uid = self._reviewer_uid(actor)
+        snap, doc = self._load_submission(submission_id)
+        if doc.get("owner_id") == actor["id"]:
+            raise IdentityError("본인이 제출한 게임의 승인을 직접 철회할 수 없습니다.", 403,
+                                "SUBMISSION_SELF_REVIEW_DENIED")
+        if doc.get("status") != "approved":
+            raise IdentityError("승인된 제출물만 승인 철회할 수 있습니다.", 409,
+                                "SUBMISSION_NOT_APPROVED")
+        reason = _share_text(payload.get("reason") if isinstance(payload, dict) else "",
+                             SUBMISSION_MAX_REASON_CHARS, "")
+        if not reason:
+            raise IdentityError("승인 철회 사유를 입력해 주세요.", 400, "SUBMISSION_REASON_REQUIRED")
+        now_iso = datetime.now(timezone.utc).isoformat()
+        from google.cloud.firestore import transactional
+
+        @transactional
+        def _mark_revoked(transaction):
+            current_snap = snap.reference.get(transaction=transaction)
+            current = current_snap.to_dict() if current_snap.exists else None
+            if not current or current.get("status") != "approved":
+                raise IdentityError("승인된 제출물만 승인 철회할 수 있습니다.", 409,
+                                    "SUBMISSION_NOT_APPROVED")
+            if current.get("owner_id") == actor["id"]:
+                raise IdentityError("본인이 제출한 게임의 승인을 직접 철회할 수 없습니다.", 403,
+                                    "SUBMISSION_SELF_REVIEW_DENIED")
+            transaction.update(snap.reference, {
+                "status": "revoked", "revoked_at": now_iso, "revoke_reason": reason,
+                "reviewer_uid": reviewer_uid, "updated_at": now_iso,
+            })
+
+        _mark_revoked(self.db.transaction())
+        revoked_shares = 0
+        for share in (self.db.collection("gameShares")
+                      .where("source_submission_id", "==", snap.id).stream()):
+            share_doc = share.to_dict() or {}
+            if share_doc.get("status") != "withdrawn":
+                share.reference.update({
+                    "status": "withdrawn", "withdrawn_at": now_iso,
+                    "withdrawn_reason": "submission_approval_revoked",
+                    "updated_at": now_iso,
+                })
+                revoked_shares += 1
+        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+            "actor_id": actor["id"], "action": "game_submission_revoke",
+            "target_type": "game_submission", "target_id": snap.id,
+            "details": {"reason": reason, "revoked_shares": revoked_shares},
+            "created_at": now_iso,
+        })
+        updated = {**doc, "status": "revoked", "revoked_at": now_iso,
+                   "revoke_reason": reason, "reviewer_uid": reviewer_uid,
+                   "updated_at": now_iso}
+        return self._submission_view(actor, snap.id, updated, reviewer_view=True, detail=True)
+
+    def install_submission(self, actor, submission_id, payload):
+        self._teacher_uid(actor)
+        if not isinstance(payload, dict) or payload.get("reviewed") is not True:
+            raise IdentityError("제출 내용과 검증 결과를 확인한 뒤 설치할 수 있습니다.", 400,
+                                "SUBMISSION_REVIEW_REQUIRED")
+        snap, doc = self._load_submission(submission_id)
+        if doc.get("owner_id") != actor["id"]:
+            raise IdentityError("본인이 제출한 승인 게임만 설치할 수 있습니다.", 403,
+                                "SUBMISSION_OWNER_REQUIRED")
+        raw = self._read_submission_archive(snap.id, doc)
+        assessment = self._approved_submission_assessment(snap.id, doc, raw)
+        approval = doc.get("approval") or {}
+        extra = {
+            "submission_id": snap.id,
+            "submission_package_hash": approval.get("package_hash"),
+            "submission_content_hash": approval.get("content_hash"),
+        }
+
+        def _still_approved(current):
+            approval_now = current.get("approval") or {}
+            return (current.get("status") == "approved"
+                    and current.get("package_hash") == approval.get("package_hash")
+                    and current.get("content_hash") == approval.get("content_hash")
+                    and current.get("source_module_id") == approval.get("source_module_id")
+                    and current.get("version") == approval.get("version")
+                    and current.get("entry_file") == approval.get("entry_file")
+                    and current.get("archive_generation") == approval.get("archive_generation")
+                    and approval_now.get("submission_id") == snap.id
+                    and approval_now.get("package_hash") == approval.get("package_hash")
+                    and approval_now.get("content_hash") == approval.get("content_hash")
+                    and approval_now.get("source_module_id") == approval.get("source_module_id")
+                    and approval_now.get("version") == approval.get("version")
+                    and approval_now.get("entry_file") == approval.get("entry_file")
+                    and approval_now.get("archive_generation") == approval.get("archive_generation"))
+
+        result = self.install_module(
+            actor, {}, assessment_override=assessment, extra_fields=extra,
+            guard_ref=snap.reference, guard_ok=_still_approved)
+        result["submission_id"] = snap.id
+        return result
+
+    def install_module(self, actor, payload, *, assessment_override=None, extra_fields=None,
+                       guard_ref=None, guard_ok=None):
+        self._teacher_uid(actor)
+        if assessment_override is None:
+            requested_catalog = payload.get("catalog_id") if isinstance(payload, dict) else None
+            assessment = self._assess_package_source(payload, catalog_id=requested_catalog)
+        else:
+            # Internal-only path used after a reviewer-approved submission has
+            # been re-hashed and re-inspected by install_submission().
+            assessment = assessment_override
+        inspection = assessment["inspection"]
+        manifest = inspection["manifest"]
+        source_module_id = _safe_id(manifest.get("id"), "모듈 ID")
+        if len(source_module_id) > 200:
+            raise IdentityError("모듈 ID가 설치 가능한 길이를 초과했습니다.", 400, "INVALID_MODULE_ID")
+        if source_module_id in BUILTIN_GAMES:
+            raise IdentityError("내장 게임 ID는 교체할 수 없습니다.", 400, "BUILTIN_CANNOT_BE_REPLACED")
+
+        runtime_type = manifest.get("runtime", {}).get("type", "static")
+        if runtime_type != "static":
+            raise IdentityError(
+                "클라우드 실행 환경에서는 정적 웹 모듈(static)만 설치할 수 있습니다.",
+                400,
+                "UNSUPPORTED_RUNTIME_TYPE"
+            )
+
+        source_bytes = inspection.get("_source_bytes")
+        version = str(manifest.get("version", "1.0.0")).strip()
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.+_-]{0,63}", version):
+            raise IdentityError("모듈 버전 형식이 올바르지 않습니다.", 400, "INVALID_MODULE_VERSION")
+        package_hash = inspection["sha256"]
+        content_hash = assessment["content_hash"]
+        entry_file = str(manifest.get("runtime", {}).get("entry_file") or "index.html")
+        entry_file = entry_file.replace("\\", "/").lstrip("/")
+        entry_parts = entry_file.split("/")
+        if not entry_file or any(part in {"", ".", ".."} or ":" in part for part in entry_parts):
+            raise IdentityError("모듈 시작 파일 경로가 올바르지 않습니다.", 400, "INVALID_ENTRY_FILE")
+
+        # New installations are keyed by owner + source game. A pre-existing
+        # legacy row (keyed directly by the source id) is reused only when this
+        # same teacher owns it; another teacher's row is never touched.
+        generated_id = _install_id(actor["id"], source_module_id)
+        legacy_ref = self.db.collection("gameModules").document(source_module_id)
+        legacy_snap = legacy_ref.get()
+        legacy_doc = legacy_snap.to_dict() if legacy_snap.exists else None
+        if legacy_doc and legacy_doc.get("owner_id") == actor["id"]:
+            install_id = source_module_id
+            module_ref = legacy_ref
+        else:
+            install_id = generated_id
+            module_ref = self.db.collection("gameModules").document(install_id)
+
+        initial_snap = module_ref.get()
+        initial_doc = initial_snap.to_dict() if initial_snap.exists else None
+        legacy_same_content = False
+        if (initial_doc and initial_doc.get("version") == version
+                and initial_doc.get("content_hash") is None
+                and initial_doc.get("package_hash") != package_hash):
+            legacy_same_content = (
+                self._installed_archive_content_hash(install_id, initial_doc) == content_hash)
+
+        self._enforce_game_storage_quota(actor, install_id, version, package_hash, len(source_bytes))
+        version_prefix = self._stage_package_bytes(
+            install_id, version, package_hash, source_bytes, entry_file)
         now_iso = datetime.now(timezone.utc).isoformat()
 
         doc_data = {
-            "id": module_id,
+            "id": install_id,
+            "install_id": install_id,
+            "source_module_id": source_module_id,
             "owner_id": actor["id"],
-            "name": manifest.get("name", module_id),
+            "name": manifest.get("name", source_module_id),
             "version": version,
             "author": manifest.get("author", ""),
             "category": manifest.get("category", "학습 게임"),
@@ -846,8 +2648,15 @@ class GameService:
             "is_builtin": False,
             "status": "installed",
             "package_hash": package_hash,
+            "package_bytes": len(source_bytes),
+            "content_hash": content_hash,
+            "source_type": assessment["source_type"],
+            "catalog_id": assessment["catalog_id"],
+            "signature_status": assessment["signature_status"],
             "storage_layout": "versioned",
+            "storage_prefix": version_prefix,
             "installed_at": now_iso,
+            **dict(extra_fields or {}),
         }
         audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
 
@@ -857,45 +2666,80 @@ class GameService:
         def _switch_active_version(transaction):
             current_snap = module_ref.get(transaction=transaction)
             current_doc = current_snap.to_dict() if current_snap.exists else None
+            if guard_ref is not None:
+                guard_snap = guard_ref.get(transaction=transaction)
+                guard_data = guard_snap.to_dict() if guard_snap.exists else None
+                if not guard_data or not guard_ok or not guard_ok(guard_data):
+                    raise IdentityError("승인이 철회되었거나 변경된 제출물은 설치할 수 없습니다.",
+                                        409, "SUBMISSION_APPROVAL_REVOKED")
             if current_doc and current_doc.get("owner_id") != actor["id"]:
                 raise IdentityError("다른 계정의 모듈은 교체할 수 없습니다.", 403, "MODULE_OWNER_REQUIRED")
             old_version = current_doc.get("version") if current_doc else None
             old_hash = current_doc.get("package_hash") if current_doc else None
+            old_content_hash = current_doc.get("content_hash") if current_doc else None
             old_backup_ref = None
             old_backup_snap = None
             if current_doc and old_version:
-                if old_version == version and old_hash != package_hash:
-                    raise IdentityError("같은 모듈 버전에 다른 파일을 덮어쓸 수 없습니다.", 409, "MODULE_VERSION_CONFLICT")
-                old_backup_ref = self.db.collection("gameModuleBackups").document(f"{module_id}__{old_version}")
+                same_content = (
+                    old_content_hash == content_hash
+                    or (old_content_hash is None and (
+                        old_hash == package_hash or legacy_same_content))
+                )
+                if old_version == version:
+                    if same_content and current_doc.get("status") == "installed":
+                        return {"already_installed": True}
+                    if not same_content:
+                        raise IdentityError("같은 모듈 버전에 다른 파일을 덮어쓸 수 없습니다.", 409,
+                                            "MODULE_VERSION_CONFLICT")
+                old_backup_ref = self.db.collection("gameModuleBackups").document(
+                    f"{install_id}__{old_version}")
                 old_backup_snap = old_backup_ref.get(transaction=transaction)
                 if old_backup_snap.exists:
                     backed_up_hash = (old_backup_snap.to_dict() or {}).get("package_hash")
                     if backed_up_hash != old_hash:
-                        raise IdentityError("기존 모듈 버전 기록과 충돌합니다.", 409, "MODULE_VERSION_CONFLICT")
+                        raise IdentityError("기존 모듈 버전 기록과 충돌합니다.", 409,
+                                            "MODULE_VERSION_CONFLICT")
 
+            self._require_module_stopped(transaction, install_id)
+            quota_ref, quota_data = self._storage_commit_guard(
+                transaction, actor, install_id, version, package_hash, len(source_bytes))
             if current_doc and old_version and old_version != version and not old_backup_snap.exists:
                 transaction.set(old_backup_ref, {**current_doc, "backed_up_at": now_iso})
             doc_data["previous_version"] = old_version
+            transaction.set(quota_ref, quota_data)
             transaction.set(module_ref, doc_data)
             transaction.set(audit_ref, {
                 "actor_id": actor["id"],
                 "action": "game_module_install",
                 "target_type": "game_module",
-                "target_id": module_id,
-                "details": {"version": version, "hash": package_hash},
+                "target_id": install_id,
+                "details": {"install_id": install_id, "source_module_id": source_module_id,
+                            "version": version, "hash": package_hash,
+                            "content_hash": content_hash,
+                            "source_type": assessment["source_type"],
+                            "submission_id": (extra_fields or {}).get("submission_id")},
                 "created_at": now_iso,
             })
+            return {"already_installed": False}
 
-        _switch_active_version(self.db.transaction())
-
+        outcome = self._module_commit(actor, _switch_active_version) or {}
         return {
             "success": True,
-            "module_id": module_id,
-            "version": doc_data["version"],
+            "module_id": install_id,
+            "install_id": install_id,
+            "source_module_id": source_module_id,
+            "catalog_id": assessment["catalog_id"],
+            "source_type": assessment["source_type"],
+            "signature_status": assessment["signature_status"],
+            "content_hash": content_hash,
+            "version": version,
             "status": "installed",
+            "previous_version": None if outcome.get("already_installed") else doc_data.get("previous_version"),
+            "already_installed": bool(outcome.get("already_installed")),
+            "submission_id": (extra_fields or {}).get("submission_id"),
         }
 
-    def serve_module_content(self, game_id, subpath):
+    def serve_module_content(self, game_id, subpath, *, record_download=True):
         game_id = _safe_id(game_id, "모듈 ID")
         clean_path = unquote(subpath).replace("\\", "/").lstrip("/")
         parts = clean_path.split("/")
@@ -913,6 +2757,11 @@ class GameService:
             raise IdentityError("요청한 모듈 파일을 찾을 수 없습니다.", 404, "FILE_NOT_FOUND")
 
         data = blob.download_as_bytes()
+        if record_download:
+            owner_id = module_doc.get("owner_id")
+            if not isinstance(owner_id, str) or not owner_id:
+                raise IdentityError("설치 게임의 소유자를 확인할 수 없습니다.", 503, "GAME_OWNER_UNKNOWN")
+            self._record_game_download(owner_id, len(data))
         ct = mimetypes.guess_type(clean_path)[0] or "application/octet-stream"
         if clean_path.endswith(".html"):
             ct = "text/html; charset=utf-8"
@@ -999,6 +2848,7 @@ class GameService:
         def _switch_rollback_pointer(transaction):
             current_snap = current_ref.get(transaction=transaction)
             saved_snap = backup_ref.get(transaction=transaction)
+            self._require_module_stopped(transaction, game_id)
             if not saved_snap.exists:
                 raise IdentityError("복원할 모듈 백업이 사라졌습니다.", 404, "BACKUP_NOT_FOUND")
             current_doc = current_snap.to_dict() if current_snap.exists else None
@@ -1026,7 +2876,7 @@ class GameService:
                 "created_at": now_iso,
             })
 
-        _switch_rollback_pointer(self.db.transaction())
+        self._module_commit(actor, _switch_rollback_pointer)
 
         return {
             "success": True,
@@ -1043,10 +2893,19 @@ class GameService:
             raise IdentityError("기본 내장 게임은 제거할 수 없습니다.", 400, "BUILTIN_CANNOT_BE_UNINSTALLED")
         self._owned_module(actor, game_id)
 
-        # Stop and release any scope
+        # Stop and release any scope/room belonging to this exact install id.
+        now_iso = datetime.now(timezone.utc).isoformat()
         scope_ref = self.db.collection("gameScopes").document(game_id)
         if scope_ref.get().exists:
             scope_ref.delete()
+        for room_snap in self.db.collection("gameRooms").where("game_id", "==", game_id).stream():
+            room = room_snap.to_dict() or {}
+            if room.get("status") == "running":
+                room_snap.reference.update({"status": "stopped", "updated_at": now_iso})
+            content_session_id = room.get("content_session_id")
+            if content_session_id:
+                self.db.collection("gameContentSessions").document(content_session_id).update(
+                    {"status": "stopped", "ended_at": now_iso, "updated_at": now_iso})
 
         # Delete module metadata
         module_ref = self.db.collection("gameModules").document(game_id)
@@ -1055,7 +2914,7 @@ class GameService:
 
         keep_data = bool(payload.get("keep_data", True))
         if keep_data:
-            module_ref.update({"status": "uninstalled", "uninstalled_at": datetime.now(timezone.utc).isoformat()})
+            module_ref.update({"status": "uninstalled", "uninstalled_at": now_iso})
         else:
             module_ref.delete()
             if self.bucket:

@@ -35,18 +35,21 @@ async function unusedPort() {
     }
     assert(ready, 'Cloud preview did not start');
     const page = await context.newPage();
-    await page.goto(origin);
-    await page.getByRole('heading', {name: '함께 생각하고 배움을 이어가는 온라인 배움터'}).waitFor();
-    await page.getByRole('link', {name: '교사 로그인 · 처음 설정하기'}).waitFor();
-    assert.equal(await page.getByRole('link',{name:'학생 입장'}).count(),0);
-    assert.equal(await page.getByRole('link',{name:/온라인 게임 관제실|익명 투표/}).count(),0);
-    assert.equal(await page.locator('input[type=password]').count(), 0, 'Foundation must not pretend login works');
+    const entry=await context.newPage();
+    await entry.route('**/api/essay/session',route=>route.fulfill({status:401,contentType:'application/json',body:'{"error":"login"}'}));
+    await entry.goto(origin);
+    assert.equal(new URL(entry.url()).pathname,'/','The root path itself should serve the teacher app');
+    await entry.locator('#auth').waitFor({state:'visible'});
+    assert.equal(await entry.getByRole('heading',{name:'교사 로그인'}).count(),1,'The root entry should be the teacher login screen itself');
+    assert.equal(await entry.locator('#login-form').isVisible(),true);
+    assert.equal(await entry.locator('a[href="/online-scope.html"]').count(),1,'Online scope explanation is consolidated on the login screen');
+    assert.equal(await entry.getByRole('link',{name:/온라인 게임 관제실|익명 투표/}).count(),0);
     fs.mkdirSync(output, {recursive: true});
-    await page.screenshot({path: path.join(output, 'firebase-foundation-desktop.png'), fullPage: true});
-    await page.setViewportSize({width: 390, height: 844});
-    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-    await page.screenshot({path: path.join(output, 'firebase-foundation-phone.png'), fullPage: true});
-    await page.setViewportSize({width: 1280, height: 800});
+    await entry.screenshot({path: path.join(output, 'firebase-foundation-desktop.png'), fullPage: true});
+    await entry.setViewportSize({width: 390, height: 844});
+    assert(await entry.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await entry.screenshot({path: path.join(output, 'firebase-foundation-phone.png'), fullPage: true});
+    await entry.close();
     const lockedTeacher=await context.newPage();
     await lockedTeacher.route('**/api/essay/session',route=>route.fulfill({status:401,contentType:'application/json',body:'{"error":"login"}'}));
     await lockedTeacher.goto(origin+'/교사용_프로그램/essay.html');
@@ -61,6 +64,11 @@ async function unusedPort() {
     const gameNotice=await lockedGames.locator('#notice').textContent();
     assert.equal(gameNotice,'온라인 게임 관제실은 교사 전용입니다. 교사 계정으로 로그인한 뒤 다시 열어 주세요.');
     assert.equal(await lockedGames.locator('#dashboard').isVisible(),false);
+    const dashboardLink=lockedGames.getByRole('link',{name:'교사 대시보드'});
+    assert.equal(await dashboardLink.getAttribute('href'),'/교사용_프로그램/essay.html');
+    await dashboardLink.click();
+    await lockedGames.waitForURL(url=>decodeURIComponent(new URL(url).pathname)==='/교사용_프로그램/essay.html');
+    await lockedGames.locator('#auth').waitFor({state:'visible'});
     await lockedGames.close();
     const directStudent=await context.newPage();
     await directStudent.route('**/api/essay/session',route=>route.fulfill({status:401,contentType:'application/json',body:'{"error":"login"}'}));
@@ -147,7 +155,8 @@ async function unusedPort() {
       else return route.fulfill({status:500,contentType:'application/json',body:JSON.stringify({error:'Unexpected data API before approval: '+action})});
       await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(data)});
     });
-    await page.goto(origin+'/교사용_프로그램/essay.html');
+    await page.goto(origin);
+    assert.equal(new URL(page.url()).pathname,'/','An existing teacher session should resume at the root app without an intermediate landing screen');
     await page.getByRole('heading',{name:'처음 사용하기 · 교사 개인 운영 설정'}).waitFor();
     assert.equal(await page.locator('#cloud-game-link').isVisible(),true);
     assert.equal(await page.locator('#cloud-vote-link').isVisible(),true);
@@ -171,19 +180,19 @@ async function unusedPort() {
       const url=new URL(route.request().url());const data=url.pathname.endsWith('/session')?{id:'mock-teacher',role:'teacher'}:[{id:'mock-class',name:'합성 학급'}];
       return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(data)});
     });
-    let quizInstalled=false;const activeGameRooms=new Map();
+    let quizInstalled=false;const activeGameRooms=new Map(),quizInstallId='install-quiz-1';
     const catalogItem={id:'quiz-cards',name:'플래시 퀴즈 카드',version:'1.0.0',author:'합성 카탈로그',category:'종합 퀴즈',description:'합성 시험용 정적 게임',runtime_type:'static',signature_status:'static',can_install:true,requires_operator_approval:false,persists_data:false,transports:['http'],endpoints:{student:'/index.html'}};
     const statusGames=()=>[
       {id:'drawer-sort',title:'서랍 정리',is_builtin:true,module_status:'built-in',runtime_type:'static',studentPath:'/play/drawer-sort/index.html',running:activeGameRooms.has('drawer-sort'),room_code:activeGameRooms.get('drawer-sort')||null},
       {id:'alley8',title:'8번 골목',is_builtin:true,module_status:'built-in',runtime_type:'bundled-engine',studentPath:'/play/alley8/student/',running:false,room_code:null},
-      ...(quizInstalled?[{id:'quiz-cards',title:'플래시 퀴즈 카드',is_builtin:false,module_status:'installed',version:'1.0.0',previous_version:null,has_rollback:false,runtime_type:'static',studentPath:'/api/games/quiz-cards/content/index.html',running:activeGameRooms.has('quiz-cards'),room_code:activeGameRooms.get('quiz-cards')||null}]:[])
+      ...(quizInstalled?[{id:quizInstallId,install_id:quizInstallId,source_module_id:'quiz-cards',title:'플래시 퀴즈 카드',is_builtin:false,module_status:'installed',version:'1.0.0',previous_version:null,has_rollback:false,runtime_type:'static',studentPath:'/api/games/'+quizInstallId+'/content/index.html',running:activeGameRooms.has(quizInstallId),room_code:activeGameRooms.get(quizInstallId)||null}]:[])
     ];
     await page.route('**/api/games/**',async route=>{
       const url=new URL(route.request().url()),path=url.pathname;let data={success:true};
       if(path==='/api/games/catalog')data={catalog:[catalogItem]};
       else if(path==='/api/games/status')data={games:statusGames(),scopeMode:'single-active-class-per-engine'};
-      else if(path==='/api/games/install'){quizInstalled=true;data={success:true,module_id:'quiz-cards',version:'1.0.0',status:'installed'};}
-      else if(path.endsWith('/start')){const id=path.split('/').at(-2),code=id==='quiz-cards'?'5678':'1234';activeGameRooms.set(id,code);data={success:true,room_code:code,status:'running'};}
+      else if(path==='/api/games/install'){quizInstalled=true;data={success:true,module_id:quizInstallId,install_id:quizInstallId,source_module_id:'quiz-cards',version:'1.0.0',status:'installed'};}
+      else if(path.endsWith('/start')){const id=path.split('/').at(-2),code=id===quizInstallId?'5678':'1234';activeGameRooms.set(id,code);data={success:true,room_code:code,status:'running'};}
       else if(path.endsWith('/engine-ticket'))data={launch_url:'https://engine.example/teacher',token:'synthetic-engine-ticket'};
       await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(data)});
     });
@@ -202,7 +211,7 @@ async function unusedPort() {
     await moduleCard.getByRole('button',{name:'학급 방 열기 · QR/코드 만들기'}).click();
     await moduleCard.getByText('학급 방 코드: 5678',{exact:true}).waitFor();
     assert(await page.locator('#games canvas').count()>=2,'Built-in and installed game QR codes must render');
-    const moduleLink=await moduleCard.getByRole('link',{name:'학생 참여 링크'}).getAttribute('href');assert.match(new URL(moduleLink).hash,/game=quiz-cards/);
+    const moduleLink=await moduleCard.getByRole('link',{name:'학생 참여 링크'}).getAttribute('href');assert.match(new URL(moduleLink).hash,/game=install-quiz-1/);
     const engineCard=page.locator('#games .card').filter({has:page.getByRole('heading',{name:'8번 골목',exact:true})});
     assert.equal(await engineCard.getByRole('button',{name:'교사용 게임 화면 열기'}).count(),1,'Bundled engine teacher action remains available');
     const samplePoll={id:'mock-poll',class_id:'mock-class',title:'합성 투표',description:'',join_code:'123456',
@@ -215,6 +224,7 @@ async function unusedPort() {
         body:JSON.stringify(action==='poll'&&!pollCreated?{error:'no poll'}:samplePoll)});
     });
     await page.goto(origin+'/vote.html');
+    assert.equal(await page.getByRole('link',{name:'교사 대시보드'}).getAttribute('href'),'/교사용_프로그램/essay.html');
     await page.getByLabel('투표 제목').fill('합성 투표');
     await page.getByLabel('선택지 (한 줄에 하나, 2~20개)').fill('가\n나');
     await page.getByRole('button',{name:'새 투표 열기'}).click();

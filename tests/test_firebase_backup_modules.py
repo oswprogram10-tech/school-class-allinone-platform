@@ -39,8 +39,10 @@ class ModuleBackupScopeTests(unittest.TestCase):
             for ident, row in rows.items():
                 self.db.collection(collection).document(ident).set(row)
 
-    def seed_package(self, collection, ident, row, extra_files=None):
-        files = {"manifest.json": json.dumps({"id": row["id"], "version": row["version"],
+    def seed_package(self, collection, ident, row, extra_files=None, manifest_id=None,
+                     storage_layout="versioned"):
+        manifest_id = manifest_id or row["id"]
+        files = {"manifest.json": json.dumps({"id": manifest_id, "version": row["version"],
                                               "runtime": {"type": "static", "entry_file": "index.html"}}).encode(),
                  "index.html": ("<script src='assets/game.js'></script>" + row["version"]).encode(),
                  "assets/game.js": b"window.userGame = {score: 7};"}
@@ -50,12 +52,18 @@ class ModuleBackupScopeTests(unittest.TestCase):
             for name, raw in files.items():
                 archive.writestr(name, raw)
         raw = buffer.getvalue()
-        row.update({"package_hash": M.sha256_hex(raw), "storage_layout": "versioned", "entry_file": "index.html"})
-        from cloud.game_service import _module_storage_prefix
-        prefix = _module_storage_prefix(row["id"], row)
-        self.media.put(prefix + "__package.zip", raw)
-        for name, content in files.items():
-            self.media.put(prefix + name, content)
+        row.update({"package_hash": M.sha256_hex(raw), "storage_layout": storage_layout,
+                    "entry_file": "index.html"})
+        if storage_layout == "submission-archive-v1":
+            prefix = f"game-submissions/{ident}/{row['package_hash']}/"
+            row.update({"storage_prefix": prefix, "archive_object": prefix + "package.zip"})
+            self.media.put(prefix + "package.zip", raw)
+        else:
+            from cloud.game_service import _module_storage_prefix
+            prefix = _module_storage_prefix(row.get("install_id") or row["id"], row)
+            self.media.put(prefix + "__package.zip", raw)
+            for name, content in files.items():
+                self.media.put(prefix + name, content)
         self.packages[(collection, ident)] = {"prefix": prefix, "zip": raw, "files": files}
 
     def complete(self):
@@ -73,9 +81,16 @@ class ModuleBackupScopeTests(unittest.TestCase):
 
     def test_both_collections_are_owned_not_globally_excluded(self):
         excluded = {rule.collection for rule in S.excluded_rules()}
-        for collection in ("gameModules", "gameModuleBackups"):
+        for collection in ("gameModules", "gameModuleBackups", "gameShares", "gameSubmissions"):
             self.assertEqual(S.rule_for(collection).links, ((S.WHERE_TEACHER, "owner_id"),))
             self.assertNotIn(collection, excluded)
+        self.assertTrue(S.validate_coverage())
+
+    def test_game_share_reports_are_owned_and_daily_counters_are_operational_only(self):
+        excluded = {rule.collection for rule in S.excluded_rules()}
+        self.assertEqual(S.rule_for("gameShareReports").links, ((S.WHERE_TEACHER, "owner_id"),))
+        self.assertEqual(S.rule_for("gameUsageDaily").links, ())
+        self.assertIn("gameUsageDaily", excluded)
         self.assertTrue(S.validate_coverage())
 
     def test_backup_contains_only_explicitly_owned_module_and_archive(self):
@@ -138,6 +153,166 @@ class ModuleBackupScopeTests(unittest.TestCase):
                 injected = copy.deepcopy(rows)
                 injected[collection][ident] = row
                 self.assertFalse(self.service._boundary_ok(manifest, injected))
+
+    def test_shared_game_snapshot_is_owner_scoped_and_restored(self):
+        from cloud.game_service import _shared_game_storage_prefix
+        share_id = "a" * 32
+        foreign_share_id = "b" * 32
+        files = {"manifest.json": json.dumps({
+            "id": "shared-source", "version": "1.0.0",
+            "runtime": {"type": "static", "entry_file": "index.html"},
+        }).encode(), "index.html": b"<h1>shared</h1>"}
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+            for name, raw in files.items():
+                archive.writestr(name, raw)
+        raw = buffer.getvalue()
+        package_hash = M.sha256_hex(raw)
+        prefix = _shared_game_storage_prefix(share_id, package_hash)
+        foreign_prefix = _shared_game_storage_prefix(foreign_share_id, package_hash)
+        owned = {
+            "id": share_id, "owner_id": "t1", "source_module_id": "shared-source",
+            "version": "1.0.0", "package_hash": package_hash, "entry_file": "index.html",
+            "storage_layout": "share-archive-v1", "storage_prefix": prefix,
+            "archive_object": prefix + "package.zip", "status": "published",
+        }
+        foreign = {**owned, "id": foreign_share_id, "owner_id": "t2",
+                   "storage_prefix": foreign_prefix,
+                   "archive_object": foreign_prefix + "package.zip"}
+        self.media.put(prefix + "package.zip", raw)
+        self.media.put(foreign_prefix + "package.zip", raw)
+        self.db.collection("gameShares").document(share_id).set(owned)
+        self.db.collection("gameShares").document(foreign_share_id).set(foreign)
+
+        run_id, manifest = self.complete()
+        rows = self.records(manifest)
+        self.assertEqual(rows["gameShares"], {share_id: owned})
+        entry = next(item for item in manifest["media"] if item["collection"] == "gameShares")
+        self.assertEqual(entry["id"], share_id)
+        self.assertEqual(entry["module_package"]["share_id"], share_id)
+        self.assertEqual(self.backup.store[entry["object"]][0], raw)
+        self.assertEqual(entry["sha256"], package_hash)
+
+        report = self.service.rehearse_restore(self.actor, {
+            "run_id": run_id, "target_namespace": "shared_games", "cleanup": False,
+        })
+        self.assertTrue(report["verified"], report)
+        restored = self.db.data[f"reh_shared_games__gameShares/{share_id}"]
+        self.assertEqual(restored["backup_original_share_id"], share_id)
+        self.assertEqual(restored["id"], f"reh_shared_games__{share_id}")
+        self.assertEqual(self.media.blob(restored["backup_package_object"]).download_as_bytes(), raw)
+        self.assertNotIn(f"reh_shared_games__gameShares/{foreign_share_id}", self.db.data)
+
+    def test_modern_install_ids_and_shared_copies_back_up_with_source_identity(self):
+        source_module_id = "source-game"
+        install_id = "install-" + "c" * 32
+        shared_id = "share-" + "d" * 32
+        legacy_shared_id = "share-" + "a" * 32
+        submission_id = "sub-" + "7" * 32
+        foreign_submission_id = "sub-" + "8" * 32
+        backup_id = f"{install_id}__0.9.0"
+        general = {
+            "id": install_id, "install_id": install_id, "source_module_id": source_module_id,
+            "owner_id": "t1", "version": "1.0.0", "status": "installed",
+        }
+        shared = {
+            "id": shared_id, "install_id": shared_id, "source_module_id": source_module_id,
+            "owner_id": "t1", "version": "1.0.0", "status": "installed",
+            "shared_from": {"share_id": "e" * 32, "source_module_id": source_module_id,
+                            "source_version": "1.0.0", "package_hash": "f" * 64},
+        }
+        previous = {
+            "id": install_id, "install_id": install_id, "source_module_id": source_module_id,
+            "owner_id": "t1", "version": "0.9.0", "status": "installed",
+        }
+        legacy_shared = {
+            "id": legacy_shared_id, "owner_id": "t1", "version": "1.0.0", "status": "installed",
+            "shared_from": {"share_id": "b" * 32, "source_module_id": source_module_id,
+                            "source_version": "1.0.0", "package_hash": "f" * 64},
+        }
+        submission = {
+            "id": submission_id, "owner_id": "t1", "source_module_id": source_module_id,
+            "version": "1.0.0", "status": "pending_review",
+        }
+        self.seed_package("gameModules", install_id, general, manifest_id=source_module_id)
+        self.seed_package("gameModules", shared_id, shared, manifest_id=source_module_id)
+        self.seed_package("gameModules", legacy_shared_id, legacy_shared, manifest_id=source_module_id)
+        self.seed_package("gameModuleBackups", backup_id, previous, manifest_id=source_module_id)
+        self.seed_package("gameSubmissions", submission_id, submission, manifest_id=source_module_id,
+                          storage_layout="submission-archive-v1")
+        for collection, ident, row in (("gameModules", install_id, general),
+                                       ("gameModules", shared_id, shared),
+                                       ("gameModules", legacy_shared_id, legacy_shared),
+                                       ("gameModuleBackups", backup_id, previous),
+                                       ("gameSubmissions", submission_id, submission)):
+            self.db.collection(collection).document(ident).set(row)
+        self.db.collection("gameModules").document("install-" + "9" * 32).set({
+            "id": "install-" + "9" * 32, "install_id": "install-" + "9" * 32,
+            "source_module_id": source_module_id, "owner_id": "t2", "version": "1.0.0",
+            "status": "installed", "storage_layout": "versioned",
+            "package_hash": "9" * 64, "entry_file": "index.html",
+        })
+        self.db.collection("gameSubmissions").document(foreign_submission_id).set({
+            "id": foreign_submission_id, "owner_id": "t2", "source_module_id": source_module_id,
+            "version": "1.0.0", "status": "pending_review",
+            "storage_layout": "submission-archive-v1",
+            "storage_prefix": f"game-submissions/{foreign_submission_id}/{'8' * 64}/",
+            "archive_object": f"game-submissions/{foreign_submission_id}/{'8' * 64}/package.zip",
+            "package_hash": "8" * 64, "entry_file": "index.html",
+        })
+
+        run_id, manifest = self.complete()
+        rows = self.records(manifest)
+        self.assertIn(install_id, rows["gameModules"])
+        self.assertIn(shared_id, rows["gameModules"])
+        self.assertIn(legacy_shared_id, rows["gameModules"])
+        self.assertIn(backup_id, rows["gameModuleBackups"])
+        self.assertIn(submission_id, rows["gameSubmissions"])
+        self.assertNotIn(foreign_submission_id, rows["gameSubmissions"])
+        self.assertNotIn("install-" + "9" * 32, rows["gameModules"])
+        by_id = {entry["id"]: entry for entry in manifest["media"]
+                 if entry["collection"] in {"gameModules", "gameModuleBackups", "gameSubmissions"}}
+        for ident, expected_install, expected_source in (
+                (install_id, install_id, source_module_id),
+                (shared_id, shared_id, source_module_id),
+                (legacy_shared_id, legacy_shared_id, source_module_id),
+                (backup_id, install_id, source_module_id)):
+            self.assertEqual(by_id[ident]["module_package"]["install_id"], expected_install)
+            self.assertEqual(by_id[ident]["module_package"]["module_id"], expected_source)
+        self.assertEqual(by_id[submission_id]["module_package"]["submission_id"], submission_id)
+        self.assertEqual(by_id[submission_id]["module_package"]["module_id"], source_module_id)
+
+        report = self.service.rehearse_restore(self.actor, {
+            "run_id": run_id, "target_namespace": "modern_modules", "cleanup": False,
+        })
+        self.assertTrue(report["verified"], report)
+        for ident, expected_install, expected_source in (
+                (install_id, install_id, source_module_id),
+                (shared_id, shared_id, source_module_id),
+                (legacy_shared_id, legacy_shared_id, source_module_id)):
+            restored = self.db.data[f"reh_modern_modules__gameModules/{ident}"]
+            self.assertEqual(restored["backup_original_install_id"], expected_install)
+            self.assertEqual(restored["backup_original_module_id"], expected_source)
+            self.assertEqual(self.media.blob(restored["backup_package_object"]).download_as_bytes(),
+                             self.packages[("gameModules", ident)]["zip"])
+        restored_backup = self.db.data[f"reh_modern_modules__gameModuleBackups/{backup_id}"]
+        self.assertEqual(restored_backup["backup_original_install_id"], install_id)
+        self.assertEqual(restored_backup["backup_original_module_id"], source_module_id)
+        restored_submission = self.db.data[f"reh_modern_modules__gameSubmissions/{submission_id}"]
+        self.assertEqual(restored_submission["backup_original_submission_id"], submission_id)
+        self.assertEqual(restored_submission["backup_original_module_id"], source_module_id)
+        self.assertEqual(self.media.blob(
+            restored_submission["backup_package_object"]).download_as_bytes(),
+            self.packages[("gameSubmissions", submission_id)]["zip"])
+
+    def test_legacy_manifest_without_install_id_remains_verifiable(self):
+        _, manifest = self.complete()
+        records = self.records(manifest)
+        legacy_entry = next(entry for entry in manifest["media"]
+                            if entry["collection"] == "gameModules" and entry["id"] == "owned")
+        legacy_entry["module_package"].pop("install_id", None)
+        self.assertTrue(M.validate_manifest(manifest))
+        self.assertTrue(self.service._boundary_ok(manifest, records))
 
     def test_builtin_catalog_is_code_dependency_and_packages_are_included(self):
         run_id, manifest = self.complete()

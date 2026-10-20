@@ -110,7 +110,7 @@ def require_local_loopback():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("check", "start", "test"))
+    parser.add_argument("command", choices=("check", "start", "test", "stage2", "stage2-browser"))
     args = parser.parse_args()
     env = development_environment()
     result = check(env, runtime=args.command != "check")
@@ -121,9 +121,14 @@ def main():
     require_local_loopback()
     print(json.dumps(prepare(ROOT, ROOT / "dist/firebase"), ensure_ascii=False), flush=True)
     common = ["--config", str(ROOT / "cloud/firebase.json"), "--project", "demo-think-grow", "--only", "auth,firestore,storage,hosting"]
-    if args.command == "test":
+    if args.command in {"test", "stage2", "stage2-browser"}:
         # The Firebase CLI shell executes this fixed path; Python is explicitly chosen.
-        smoke_args = [sys.executable, "-B", str(ROOT / "scripts/firebase_emulator_smoke.py")]
+        worker = "online_stage2_emulator.py" if args.command.startswith("stage2") else "firebase_emulator_smoke.py"
+        if args.command == "stage2-browser":
+            env["THINKGROW_STAGE2_BROWSER_ONLY"] = "1"
+        else:
+            env.pop("THINKGROW_STAGE2_BROWSER_ONLY", None)
+        smoke_args = [sys.executable, "-B", str(ROOT / "scripts" / worker)]
         smoke = subprocess.list2cmdline(smoke_args) if os.name == "nt" else shlex.join(smoke_args)
         return subprocess.call(firebase_cli() + ["emulators:exec", *common, "--non-interactive", smoke], cwd=ROOT, env=env)
     api_env = dict(env)

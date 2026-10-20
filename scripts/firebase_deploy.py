@@ -33,7 +33,7 @@ SOURCE_FILES = (".dockerignore", "version.json", "cloud/Dockerfile", "cloud/requ
                 "cloud/__init__.py", "cloud/config.py", "cloud/api_server.py", "cloud/identity.py", "cloud/identity_routes.py", "cloud/evaluation_materials_routes.py", "cloud/account_setup_routes.py", "cloud/assessment_routes.py", "cloud/backup_routes.py", "cloud/classroom_routes.py", "cloud/curriculum_routes.py", "cloud/teacher_tools_routes.py",
                 "cloud/account_setup.py", "cloud/teacher_tools.py", "cloud/classroom_data.py", "cloud/assessment_data.py",
                 "cloud/curriculum_data.py", "cloud/evaluation_materials.py", "cloud/vote_service.py",
-                "cloud/game_service.py", "cloud/game_package.py", "cloud/game_routes.py", "cloud/game_content.py", "cloud/game_content_routes.py", "cloud/rate_limiter.py", "cloud/learning_extensions.py", "cloud/learning_routes.py", "cloud/vote_routes.py",
+                "cloud/game_service.py", "cloud/minigame_service.py", "cloud/game_package.py", "cloud/game_routes.py", "cloud/game_content.py", "cloud/game_content_routes.py", "cloud/rate_limiter.py", "cloud/learning_extensions.py", "cloud/learning_routes.py", "cloud/vote_routes.py",
                 "cloud/backup_service.py", "cloud/backup_schedule.py", "cloud/backup_scope.py", "cloud/backup_manifest.py", "cloud/backup_snapshot.py",
                 "cloud/backup_oidc.py", "cloud/learning_common.py", "cloud/learning_peer_review.py", "cloud/engine_bridge.py", "cloud/games_runtime.js", "cloud/engine_state.js",
                 "cloud/inquiry_service.py", "cloud/inquiry_routes.py", "cloud/inquiry_file_validation.py", "cloud/inquiry_pptx.py", "cloud/jigsaw_inquiry.py", "cloud/evaluation_exports.py",
@@ -380,23 +380,14 @@ def resume_build(client):
     log("Cloud Build succeeded")
 
 
-def deploy(client, activate=False):
+def deploy(client, activate=False, runtime_policy=None):
     state = load_state()
     if not state.get("image"):
         raise RuntimeError("A successful image build is required")
-    env = [{"name": k, "value": v} for k, v in {
-        "THINKGROW_ENV": "cloud", "GCLOUD_PROJECT": PROJECT,
-        "THINKGROW_PUBLIC_ORIGIN": f"https://{PROJECT}.web.app", "THINKGROW_MEDIA_BUCKET": PROJECT + "-media",
-        "THINKGROW_RETENTION_BACKUP_BUCKET": PROJECT + "-retention-backups",
-        "THINKGROW_ENGINE_ORIGIN": state.get("cloud_run_url", ""),
-        "THINKGROW_BACKUP_AUDIENCE": state.get("cloud_run_url", ""),
-        "THINKGROW_BACKUP_SCHEDULER_EMAIL": f"think-grow-backup-scheduler@{PROJECT}.iam.gserviceaccount.com",
-        "THINKGROW_SERVICE_STATE": "active" if activate else "maintenance",
-        "THINKGROW_PRODUCTION_VERIFIED": "1" if activate else "0"}.items()]
-    for var, secret in (("THINKGROW_SECRET_MASTER_KEY", "thinkgrow-master-key"),
-                        ("THINKGROW_TEACHER_SIGNUP_INVITE", "thinkgrow-signup-invite"),
-                        ("FIREBASE_WEB_API_KEY", "thinkgrow-firebase-web-key")):
-        env.append({"name": var, "valueSource": {"secretKeyRef": {"secret": secret, "version": "latest"}}})
+    from scripts.firebase_runtime_config import merge_environment
+    base = f"/v2/projects/{PROJECT}/locations/{REGION}/services/{SERVICE}"
+    existing = client.optional("run.googleapis.com", base)
+    env = merge_environment(existing, state, PROJECT, activate, runtime_policy)
     body = {"description": "Thinkgrowing online classroom", "ingress": "INGRESS_TRAFFIC_ALL",
             "scaling": {"minInstanceCount": 0, "maxInstanceCount": 1},
             "template": {"serviceAccount": RUNTIME, "maxInstanceRequestConcurrency": 80,
@@ -404,8 +395,6 @@ def deploy(client, activate=False):
                 "containers": [{"image": state["image"], "ports": [{"containerPort": 8080}], "env": env,
                     "resources": {"limits": {"cpu": "1", "memory": "1Gi"}, "cpuIdle": True, "startupCpuBoost": False},
                     "startupProbe": {"httpGet": {"path": "/health", "port": 8080}, "periodSeconds": 3, "failureThreshold": 20}}]}}
-    base = f"/v2/projects/{PROJECT}/locations/{REGION}/services/{SERVICE}"
-    existing = client.optional("run.googleapis.com", base)
     if activate and (not state.get("live_auth_revocation_verified") or not state.get("live_hosting_verified")
                      or state.get("verified_image") != state["image"] or state.get("hosting_verified_image") != state["image"]):
         raise RuntimeError("Live Auth, direct-URL and Hosting image verification are required before activation")
@@ -643,7 +632,12 @@ def verify_app(client, hosting=False, active=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("inspect", "provision", "build", "resume-build", "deploy", "verify-auth", "verify-app", "verify-hosting", "verify-active", "activate", "configure-backups"))
+    parser.add_argument("--runtime-config", type=Path, help="Explicit reviewer/quota JSON; never a secrets file")
     args = parser.parse_args()
+    from scripts.firebase_runtime_config import read_policy
+    if args.runtime_config and args.command not in {"deploy", "activate"}:
+        parser.error("--runtime-config applies only to deploy or activate")
+    runtime_policy = read_policy(args.runtime_config)
     client = Client()
     if args.command == "inspect":
         log(json.dumps(inspect(client), ensure_ascii=False, indent=2))
@@ -664,7 +658,7 @@ def main():
     elif args.command == "configure-backups":
         configure_backup_scheduler(client)
     else:
-        deploy(client, args.command == "activate")
+        deploy(client, args.command == "activate", runtime_policy)
 
 
 if __name__ == "__main__":

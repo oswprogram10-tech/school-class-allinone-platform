@@ -7,6 +7,8 @@
 ## 사용 안내
 
 - [프로젝트 구조와 데이터 경계](docs/architecture.md)
+- [온라인 서버 업로드 파일 분류·준비](docs/online-upload-preparation.md)
+- [온라인 통합 반영 2단계 검증 결과](docs/online-stage2-results-2026-10-20.md)
 - [학생용 안내](docs/3.0/student.md)
 - [교사용 빠른 시작](docs/3.0/teacher.md)
 - [운영자 점검표](docs/3.0/operations.md)

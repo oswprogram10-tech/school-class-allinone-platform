@@ -83,7 +83,11 @@ class FirebaseFoundationTests(unittest.TestCase):
     def test_private_files_traversal_and_listing_are_not_served(self):
         for path in ("/.env", "/cloud/config.py", "/%2e%2e/version.json", "/%5c..%5cversion.json", "/api/../.env"):
             self.assertEqual(self.request(path)[0], 404, path)
-        self.assertEqual(self.request("/")[0], 200)
+        status, _, body = self.request("/")
+        self.assertEqual(status, 200)
+        self.assertIn(b'id="auth"', body)
+        self.assertIn(b'id="login-form"', body)
+        self.assertNotIn("로그인 화면으로 이동하고 있습니다".encode(), body)
 
     def test_static_game_sandbox_and_ephemeral_storage_are_preserved(self):
         status, headers, body = self.request("/play/drawer-sort/index.html")
@@ -100,6 +104,13 @@ class FirebaseFoundationTests(unittest.TestCase):
         self.assertIn("교사용_프로그램/essay-app.js", names)
         self.assertIn("game-content-teacher.html", names)
         self.assertIn("game-content-student.html", names)
+        self.assertIn("inquiry-pdf-viewer.html", names)
+        self.assertIn("vendor/pdfjs/pdf.worker.mjs", names)
+        self.assertIn("vendor/pdfjs/LICENSE.txt", names)
+        self.assertNotIn("vendor/pdfjs/PROVENANCE.json", names)
+        for folder in ("학생용_프로그램", "교사용_프로그램"):
+            source = (self.output / "hosting" / folder / "inquiry.js").read_text(encoding="utf-8")
+            self.assertIn("pdfFrame.src = `/inquiry-pdf-viewer.html?file_id=", source)
         self.assertNotIn("교사용_프로그램/game-content.html", names)
         self.assertNotIn("교사용_프로그램/game-content.js", names)
         self.assertNotIn("학생용_프로그램/game-content.html", names)

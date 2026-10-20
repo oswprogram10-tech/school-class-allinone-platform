@@ -4,9 +4,169 @@ import base64
 import hashlib
 import io
 import json
+import stat
 import zipfile
 
 from .identity import IdentityError
+
+
+# These are the same project trust anchors used by the local game installer
+# (``서버/game_crypto.py``). No new key is generated or stored here. Static
+# modules do not require a signature, but if a package ships ``package.sig`` we
+# verify it before the package can be shared or copied.
+PROJECT_SIGNING_KEY_ID = "think-grow-project-2026-10"
+PROJECT_SIGNING_PUBLIC_KEY_HEX = "03e3f10d410859bf31f53024bdb84b2a20a0a429aa6df6f7f8ddb9aefd7edd00"
+TRUSTED_PACKAGE_SIGNING_KEYS = {PROJECT_SIGNING_KEY_ID: PROJECT_SIGNING_PUBLIC_KEY_HEX}
+MAX_SIGNATURE_BYTES = 16 * 1024
+
+
+def _ed25519_verify(signature, message, public_key):
+    """Return True/False, or None when the verification dependency is absent."""
+    try:
+        from cryptography.exceptions import InvalidSignature
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+    except ImportError:
+        return None
+    try:
+        Ed25519PublicKey.from_public_bytes(public_key).verify(signature, message)
+        return True
+    except (InvalidSignature, ValueError):
+        return False
+
+
+def _content_digest(items):
+    """Canonical digest over (relative path, file bytes), excluding package.sig.
+
+    This matches ``서버.game_crypto.compute_package_digest`` so a cloud-verified
+    signature and a stable catalog-content comparison use the same identity.
+    """
+    digest = hashlib.sha256(b"think-grow-game-package-v1\0")
+    for relative, content in sorted(items, key=lambda item: item[0]):
+        digest.update(len(relative).to_bytes(4, "big"))
+        digest.update(relative)
+        digest.update(len(content).to_bytes(8, "big"))
+        digest.update(hashlib.sha256(content).digest())
+    return digest.digest()
+
+
+def _zip_content_items(archive):
+    """Yield safe, regular ZIP members except the root package.sig."""
+    seen = set()
+    for info in archive.infolist():
+        path = info.filename.replace("\\", "/").rstrip("/")
+        if not path:
+            continue
+        parts = path.split("/")
+        if any(part in {"", ".", ".."} or ":" in part for part in parts) or any(ord(ch) < 32 for ch in path):
+            raise ValueError("unsafe package path")
+        mode = info.external_attr >> 16
+        if stat.S_ISLNK(mode) or info.flag_bits & 1:
+            raise ValueError("unsupported package entry")
+        if info.is_dir():
+            continue
+        if path in seen:
+            raise ValueError("duplicate package path")
+        seen.add(path)
+        if path == "package.sig":
+            continue
+        yield path.encode("utf-8"), archive.read(info)
+
+
+def _signature_digest(archive):
+    """Match ``서버.game_crypto.compute_package_digest`` byte-for-byte."""
+    return _content_digest(list(_zip_content_items(archive)))
+
+
+def package_content_hash(source_bytes):
+    """Stable content identity, independent of ZIP timestamps/compression."""
+    try:
+        with zipfile.ZipFile(io.BytesIO(source_bytes)) as archive:
+            return _signature_digest(archive).hex()
+    except (ValueError, zipfile.BadZipFile) as exc:
+        raise IdentityError("패키지 내용 식별자를 계산할 수 없습니다.", 400,
+                            "PACKAGE_CONTENT_INVALID") from exc
+
+
+def package_content_hash_from_files(files):
+    """Stable identity for the server-managed approved catalog file map."""
+    items = []
+    seen = set()
+    for raw_path, raw_content in (files or {}).items():
+        path = str(raw_path).replace("\\", "/").rstrip("/")
+        parts = path.split("/")
+        if (not path or any(part in {"", ".", ".."} or ":" in part for part in parts)
+                or any(ord(ch) < 32 for ch in path) or path in seen or path == "package.sig"):
+            raise IdentityError("승인 카탈로그 파일 경로가 올바르지 않습니다.", 500,
+                                "CATALOG_CONTENT_INVALID")
+        seen.add(path)
+        content = raw_content.encode("utf-8") if isinstance(raw_content, str) else bytes(raw_content)
+        items.append((path.encode("utf-8"), content))
+    return _content_digest(items).hex()
+
+
+def inspect_package_signature(source_bytes, *, trusted_keys=None):
+    """Inspect an optional root ``package.sig`` without touching service state.
+
+    ``status`` is one of ``not_present``, ``verified``, ``invalid``, or
+    ``unavailable``. A static package without a signature remains valid, matching
+    the existing static-module contract; a present but invalid signature never is.
+    """
+    keys = TRUSTED_PACKAGE_SIGNING_KEYS if trusted_keys is None else trusted_keys
+    try:
+        with zipfile.ZipFile(io.BytesIO(source_bytes)) as archive:
+            signatures = [info for info in archive.infolist()
+                          if not info.is_dir()
+                          and info.filename.replace("\\", "/").rstrip("/") == "package.sig"]
+            if not signatures:
+                return {"status": "not_present", "key_id": None, "reason": None}
+            if len(signatures) != 1 or signatures[0].file_size > MAX_SIGNATURE_BYTES:
+                return {"status": "invalid", "key_id": None,
+                        "reason": "package.sig가 중복되었거나 너무 큽니다."}
+            try:
+                data = json.loads(archive.read(signatures[0]).decode("utf-8"))
+            except (UnicodeError, ValueError):
+                return {"status": "invalid", "key_id": None,
+                        "reason": "package.sig가 올바른 JSON이 아닙니다."}
+            if not isinstance(data, dict):
+                return {"status": "invalid", "key_id": None,
+                        "reason": "package.sig는 JSON 객체여야 합니다."}
+            key_id = data.get("key_id")
+            public_hex = data.get("public_key")
+            signature_hex = data.get("signature")
+            digest_hex = data.get("package_digest")
+            if not all(isinstance(value, str) and value
+                       for value in (key_id, public_hex, signature_hex, digest_hex)):
+                return {"status": "invalid", "key_id": key_id,
+                        "reason": "package.sig 필수 필드가 누락되었습니다."}
+            expected = keys.get(key_id)
+            if not isinstance(expected, str) or public_hex.lower() != expected.lower():
+                return {"status": "invalid", "key_id": key_id,
+                        "reason": "신뢰할 수 없는 서명 키 또는 공개키입니다."}
+            try:
+                public_key = bytes.fromhex(public_hex)
+                signature = bytes.fromhex(signature_hex)
+                claimed = bytes.fromhex(digest_hex)
+                computed = _signature_digest(archive)
+            except (ValueError, zipfile.BadZipFile):
+                return {"status": "invalid", "key_id": key_id,
+                        "reason": "패키지 서명 다이제스트를 계산할 수 없습니다."}
+            if len(public_key) != 32 or len(signature) != 64 or len(claimed) != 32:
+                return {"status": "invalid", "key_id": key_id,
+                        "reason": "서명 필드 길이가 올바르지 않습니다."}
+            if claimed != computed:
+                return {"status": "invalid", "key_id": key_id,
+                        "reason": "서명 이후 패키지 내용이 변경되었습니다."}
+            verified = _ed25519_verify(signature, computed, public_key)
+            if verified is None:
+                return {"status": "unavailable", "key_id": key_id,
+                        "reason": "Ed25519 검증 라이브러리를 사용할 수 없습니다."}
+            if not verified:
+                return {"status": "invalid", "key_id": key_id,
+                        "reason": "Ed25519 서명 검증에 실패했습니다."}
+            return {"status": "verified", "key_id": key_id, "reason": None}
+    except zipfile.BadZipFile:
+        return {"status": "invalid", "key_id": None,
+                "reason": "손상되었거나 유효하지 않은 ZIP 아카이브입니다."}
 
 
 def inspect_package(payload_or_bytes, *, approved_catalog, prohibited_extensions, windows_device_names):
@@ -30,7 +190,11 @@ def inspect_package(payload_or_bytes, *, approved_catalog, prohibited_extensions
             buffer = io.BytesIO()
             with zipfile.ZipFile(buffer, "w") as archive:
                 for filename, content in item["package_files"].items():
-                    archive.writestr(filename, content)
+                    # Fixed metadata keeps approved-catalog bytes stable across
+                    # installs; ZIP's default date_time is wall-clock based.
+                    info = zipfile.ZipInfo(filename, date_time=(1980, 1, 1, 0, 0, 0))
+                    info.compress_type = zipfile.ZIP_STORED
+                    archive.writestr(info, content)
             source_bytes = buffer.getvalue()
         elif "package_base64" in payload_or_bytes:
             try:
