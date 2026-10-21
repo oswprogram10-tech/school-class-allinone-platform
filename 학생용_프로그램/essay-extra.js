@@ -105,12 +105,13 @@ async function statisticsView(parent) {
 async function operationsView(parent) {
   parent.append(button('내 운영 설정 · 기기·학교망·로그인 목표·개인정보',()=>render('setup'),true));
   const settings=await api('ai-settings'),statusBox=card(parent,'AI 연결·운영 상태');
-  add(statusBox,el('p','내 OpenAI 계정 · '+(settings.configured?'키/모델 설정됨':'API 키/모델 미설정')+' · '+(settings.enabled?'사용 설정됨':'비활성화')+' · '+(settings.policy_approved?'외부 전송 확인 기록':'외부 전송 미확정')),el('p','모델: '+(settings.model||'미정')),el('p',settings.warning),el('p','내 운영 설정의 4단계에서 개인 키·모델을 설정합니다. 키는 서버에 암호화하고 원문을 다시 반환하지 않습니다.'));
+  const providerName=({openai:'OpenAI',anthropic:'Claude',gemini:'Gemini'})[settings.provider_id]||'AI';
+  add(statusBox,el('p','내 '+providerName+' 계정 · '+(settings.configured?'키/모델 설정됨':'API 키/모델 미설정')+' · '+(settings.enabled?'사용 설정됨':'비활성화')+' · '+(settings.policy_approved?'외부 전송 확인 기록':'외부 전송 미확정')),el('p','모델: '+(settings.model||'미정')),el('p',settings.warning),el('p','내 운영 설정의 4단계에서 OpenAI·Claude·Gemini 중 제공자를 선택하고 개인 키·모델을 설정합니다. 키는 서버에 암호화하고 원문을 다시 반환하지 않습니다.'));
   const policy=await api('policy'),box=card(parent,'학교 개인정보 처리 안내·승인 설정'),fields={};
-  [['purpose','수집 목적'],['items','처리 항목'],['retention','보유 기간'],['contact','열람·정정·삭제 문의 담당'],['deletion_procedure','삭제 승인·처리 절차'],['backup_retention','백업 보유 기간·삭제 절차'],['consent_procedure','필요 동의·법정대리인 확인 절차'],['ai_review','OpenAI 계약·보관·전송 범위 검토 기록']].forEach(([k,label])=>fields[k]=field(box,label,k,policy[k]||'','textarea'));
+  [['purpose','수집 목적'],['items','처리 항목'],['retention','보유 기간'],['contact','열람·정정·삭제 문의 담당'],['deletion_procedure','삭제 승인·처리 절차'],['backup_retention','백업 보유 기간·삭제 절차'],['consent_procedure','필요 동의·법정대리인 확인 절차'],['ai_review','OpenAI·Claude·Gemini 계약·보관·전송 범위 검토 기록']].forEach(([k,label])=>fields[k]=field(box,label,k,policy[k]||'','textarea'));
   fields.confirmation_note=field(box,'정책 확인 근거 (학교 안내·담당자 확인 등)','confirmation_note',policy.confirmation_note||'','textarea');
   const approved=field(box,'입력한 정책과 학교에서 필요한 확인·승인 절차를 확인했습니다.','policyApproved','','checkbox');approved.checked=policy.approved===true;
-  const ai=field(box,'학교가 실제 답안의 OpenAI 전송을 승인했습니다.','externalAI','','checkbox');ai.checked=policy.external_ai_approved===true;
+  const ai=field(box,'학교가 실제 답안의 선택한 외부 AI 제공자 전송을 승인했습니다.','externalAI','','checkbox');ai.checked=policy.external_ai_approved===true;
   box.append(button('정책 저장',async()=>{await api('policy-save',{document:{...Object.fromEntries(Object.entries(fields).map(([k,e])=>[k,e.value])),approved:approved.checked,external_ai_approved:ai.checked}});if(typeof teacherSetup!=='undefined')teacherSetup=await api('teacher-setup');notice('정책을 저장했습니다. 미승인 상태에서는 외부 전송·영구 삭제가 잠깁니다.');}));
   const phrases=await api('library?kind=phrase'),templates=await api('library?kind=rubric'),libraryBox=card(parent,'저장한 문구·평가 기준 템플릿');
   [...phrases,...templates].forEach(p=>add(libraryBox,el('p',p.title+' · '+(p.kind==='phrase'?'피드백 문구':'평가 기준')),button('자료 보관',async()=>{await api('library-archive',{id:p.id});await render('records');},true)));

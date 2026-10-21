@@ -38,6 +38,14 @@
    for(const [name,value]of Object.entries({token:ticket.token,native_query:native.toString()})){const input=document.createElement('input');input.type='hidden';input.name=name;input.value=value;form.append(input);}
    document.body.append(form);form.submit();return;
   }
+  if(selected?.runtime_type==='server'){
+   const ticketRes=await api('games/server-sessions/ticket',{game_id:id,class_id:classId,room_code:code,version:selected.version});
+   if(!ticketRes?.ticket)throw Error('게임 입장 티켓을 발급받지 못했습니다.');
+   const target=new URL('/game-server-entry.html',location.origin);
+   target.hash=new URLSearchParams({ticket:ticketRes.ticket,game_id:id,class_id:classId,room_code:code}).toString();
+   location.replace(target.pathname+target.hash);
+   return;
+  }
   const target=new URL(localModulePath(selected),location.origin);
   if(id==='fraction_blitz'||id==='word_match')target.searchParams.set('class_id',classId);
   location.replace(target.pathname+target.search);

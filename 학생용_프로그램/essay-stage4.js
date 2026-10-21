@@ -54,7 +54,7 @@ async function stage4View(parent) {
   // 2. W25: AI Virtual Deliberation (Multi-Perspective Comparison)
   // ---------------------------------------------------------------------------
   const w25Card = card(wrap, '⚖️ AI 가상 협의 및 복수 관점 피드백 비교 (W25)');
-  w25Card.append(el('p', '교과 개념 타당성과 논리적 서술 구성 등 서로 다른 관점의 초안을 비교 검토하고 교사가 직접 확정합니다. (모의 시뮬레이션 모드/실제 AI 모드가 명확히 표시됩니다.)'));
+  w25Card.append(el('p', '교과 개념 타당성과 논리적 서술 구성의 두 초안을 비교합니다. 답안 미리보기와 외부 제공자·모델을 확인한 뒤 전송하며, 생성 결과는 점수에 반영되지 않는 교사용 초안입니다.'));
 
   const asgnPicker25 = field(w25Card, '과제 선택', 'w25_assignment', '', 'select');
   option(asgnPicker25, '', '과제를 선택해 주세요');
@@ -80,6 +80,38 @@ async function stage4View(parent) {
   };
 
   const delibOutDiv = el('div', null, { style: 'margin-top: 10px;' });
+  const renderDeliberation = res => {
+      delibOutDiv.replaceChildren();
+      const box = el('div', null, { className: 'card', style: 'background: #fdfefe; border: 1px solid #d1d5db;' });
+      box.append(el('div', res.engine_notice || (res.is_simulated ? '합성 시험 모의 응답' : (res.provider_id || 'AI 제공자') + ' 초안'), {
+        className: res.is_simulated ? 'badge badge-warning' : 'badge badge-info',
+        style: 'margin-bottom: 8px; font-weight: bold; display: inline-block; padding: 4px 8px;'
+      }));
+      box.append(el('p', res.notice || '교사 검토용 초안입니다. 점수 확정·공개는 별도입니다.', { className: 'muted' }));
+      const grid = el('div', null, { className: 'grid', style: 'display: flex; gap: 12px; margin-top: 8px;' });
+      for(const [key,label,color] of [['perspective_a','관점 A','#0056b3'],['perspective_b','관점 B','#28a745']]) {
+        const p=res[key],panel=el('div',null,{className:'card',style:'flex:1;border-top:3px solid '+color});
+        panel.append(el('h4',label+': '+p.perspective_name),el('p','성취수준: '+p.level,{className:'badge'}),
+          el('p','피드백 초안: '+p.feedback,{style:'font-weight:500'}),
+          el('p','답안 일치 근거: '+(p.evidence||[]).map(e=>'"'+e+'"').join(', '),{className:'muted'}),
+          el('p','판단 근거: '+p.rationale),el('p','보완점: '+p.limitation,{style:'color:#666'}));
+        grid.append(panel);
+      }
+      box.append(grid);
+      const formBox=el('div',null,{style:'margin-top:12px;padding:10px;background:#f8fafc;border-radius:6px'});
+      formBox.append(el('strong','교사 확정 및 피드백 수정:'));
+      const choiceSelect=field(formBox,'반영할 관점 선택','delib_choice','perspective_a','select');
+      option(choiceSelect,'perspective_a','관점 A 채택 ('+res.perspective_a.perspective_name+')');
+      option(choiceSelect,'perspective_b','관점 B 채택 ('+res.perspective_b.perspective_name+')');
+      const fbText=field(formBox,'최종 피드백 (선생님 직접 편집)','final_fb',res.perspective_a.feedback,'textarea');
+      choiceSelect.onchange=()=>{fbText.value=choiceSelect.value==='perspective_a'?res.perspective_a.feedback:res.perspective_b.feedback;};
+      formBox.append(button('검토 기록 저장 (점수·공개와 별도)',async()=>{
+        const conf=await api('ai-deliberation-confirm',{deliberation_id:res.deliberation_id,choice:choiceSelect.value,custom_feedback:fbText.value.trim()});
+        notice('가상 협의 검토 기록을 저장했습니다. 채점·결과 공개는 별도로 진행해 주세요.');
+        formBox.append(el('span',' [검토 기록 저장 완료: '+conf.selected_perspective+']',{className:'badge badge-success'}));
+      }));
+      box.append(formBox);delibOutDiv.append(box);
+  };
   w25Card.append(button('가상 협의 초안 생성 (W25)', async () => {
     if (!asgnPicker25.value) {
       notice('과제를 선택해 주세요.');
@@ -90,70 +122,15 @@ async function stage4View(parent) {
       return;
     }
     try {
-      const res = await api('ai-deliberation-preview', {
-        assignment_id: asgnPicker25.value,
-        student_id: stuPicker25.value
-      });
-      delibOutDiv.replaceChildren();
-
-      const box = el('div', null, { className: 'card', style: 'background: #fdfefe; border: 1px solid #d1d5db;' });
-      box.append(el('div', res.engine_notice || (res.is_simulated ? '⚠️ 로컬 모의 시뮬레이션 분석 엔진 생성' : '🤖 AI 모델 생성'), {
-        className: res.is_simulated ? 'badge badge-warning' : 'badge badge-info',
-        style: 'margin-bottom: 8px; font-weight: bold; display: inline-block; padding: 4px 8px;'
-      }));
-      if (res.simulation_disclaimer) {
-        box.append(el('div', res.simulation_disclaimer, {
-          style: 'color: #b45309; font-size: 0.88em; margin: 4px 0 8px 0; background: #fffbeb; padding: 6px 10px; border-radius: 4px; border: 1px solid #fde68a;'
-        }));
-      }
-      box.append(el('p', res.notice, { className: 'muted' }));
-
-      // Side-by-side perspectives
-      const grid = el('div', null, { className: 'grid', style: 'display: flex; gap: 12px; margin-top: 8px;' });
-
-      const cardA = el('div', null, { className: 'card', style: 'flex: 1; border-top: 3px solid #0056b3;' });
-      cardA.append(el('h4', '관점 A: ' + res.perspective_a.perspective_name));
-      cardA.append(el('p', '성취수준: ' + res.perspective_a.level, { className: 'badge' }));
-      cardA.append(el('p', '피드백 초안: ' + res.perspective_a.feedback, { style: 'font-weight: 500;' }));
-      cardA.append(el('p', '답안 일치 근거: ' + (res.perspective_a.evidence || []).map(e => `"${e}"`).join(', '), { className: 'muted' }));
-      cardA.append(el('p', '판단 근거: ' + res.perspective_a.rationale));
-      cardA.append(el('p', '보완점: ' + res.perspective_a.limitation, { style: 'color: #666;' }));
-
-      const cardB = el('div', null, { className: 'card', style: 'flex: 1; border-top: 3px solid #28a745;' });
-      cardB.append(el('h4', '관점 B: ' + res.perspective_b.perspective_name));
-      cardB.append(el('p', '성취수준: ' + res.perspective_b.level, { className: 'badge' }));
-      cardB.append(el('p', '피드백 초안: ' + res.perspective_b.feedback, { style: 'font-weight: 500;' }));
-      cardB.append(el('p', '답안 일치 근거: ' + (res.perspective_b.evidence || []).map(e => `"${e}"`).join(', '), { className: 'muted' }));
-      cardB.append(el('p', '판단 근거: ' + res.perspective_b.rationale));
-      cardB.append(el('p', '보완점: ' + res.perspective_b.limitation, { style: 'color: #666;' }));
-
-      grid.append(cardA, cardB);
-      box.append(grid);
-
-      // Decision controls
-      const formBox = el('div', null, { style: 'margin-top: 12px; padding: 10px; background: #f8fafc; border-radius: 6px;' });
-      formBox.append(el('strong', '교사 확정 및 피드백 수정:'));
-      const choiceSelect = field(formBox, '반영할 관점 선택', 'delib_choice', 'perspective_a', 'select');
-      option(choiceSelect, 'perspective_a', '관점 A 채택 (' + res.perspective_a.perspective_name + ')');
-      option(choiceSelect, 'perspective_b', '관점 B 채택 (' + res.perspective_b.perspective_name + ')');
-
-      const fbText = field(formBox, '최종 피드백 (선생님 직접 편집)', 'final_fb', res.perspective_a.feedback, 'textarea');
-      choiceSelect.onchange = () => {
-        fbText.value = choiceSelect.value === 'perspective_a' ? res.perspective_a.feedback : res.perspective_b.feedback;
-      };
-
-      formBox.append(button('가상 협의 결과 확정 (W25)', async () => {
-        const conf = await api('ai-deliberation-confirm', {
-          deliberation_id: res.deliberation_id,
-          choice: choiceSelect.value,
-          custom_feedback: fbText.value.trim()
-        });
-        notice('가상 협의 결과가 확정되었습니다. 채점에 안전하게 반영됩니다.');
-        formBox.append(el('span', ' [교사 확정 완료: ' + conf.selected_perspective + ']', { className: 'badge badge-success' }));
-      }));
-
-      box.append(formBox);
-      delibOutDiv.append(box);
+      const review=await api('ai-preview',{assignment_id:asgnPicker25.value,student_id:stuPicker25.value,kind:'grade'});
+      const settings=await api('ai-settings'),providerName=({openai:'OpenAI',anthropic:'Claude',gemini:'Gemini'})[settings.provider_id]||settings.provider_id;
+      const previewBox=card(delibOutDiv,'외부 AI 전송 미리보기');
+      previewBox.append(el('p',providerName+' · '+settings.model+'로 아래 비식별 처리 자료를 전송합니다. 이름 제거는 완전한 익명화를 보장하지 않습니다. 학교 정책과 학생별 허용 상태가 서버에서 다시 확인됩니다.'));
+      const details=el('details');details.append(el('summary','실제로 보낼 자료 확인'),el('pre',JSON.stringify(review.data,null,2),{style:'white-space:pre-wrap;max-height:320px;overflow:auto'}));previewBox.append(details);
+      previewBox.append(button('확인 후 두 관점 초안 생성',async()=>{
+        const res=await api('ai-deliberation-preview',{assignment_id:asgnPicker25.value,student_id:stuPicker25.value,
+          reviewed:true,confirm_external:true,preview_hash:review.hash});renderDeliberation(res);
+      },true));
     } catch (err) {
       showError(err);
     }
@@ -164,10 +141,10 @@ async function stage4View(parent) {
   // 3. W26: AI Batched Proposals & Cost Observability
   // ---------------------------------------------------------------------------
   const w26Card = card(wrap, '📊 AI 일괄 제안 및 비용/토큰 관측 대시보드 (W26)');
-  w26Card.append(el('p', '외부 AI 호출 일일 한도(50건) 준수 여부와 실제 유료 호출 및 시뮬레이션 요청을 분리하여 관측하고 학급 일괄 제안을 실행합니다.'));
+  w26Card.append(el('p', '제출 답안 미리보기와 학생별 외부 처리 허용을 확인한 뒤 선택한 AI 제공자로 교사용 초안을 만듭니다. 제안은 자동 채점·공개되지 않습니다.'));
 
   const batchControlBox = el('div', null, { className: 'card', style: 'background: #fdfefe; margin-bottom: 12px;' });
-  batchControlBox.append(el('h3', '학급 답안 일괄 AI 제안 실행'));
+  batchControlBox.append(el('h3', '학급 답안 미리보기 및 AI 제안'));
   const asgnPicker26 = field(batchControlBox, '과제 선택', 'w26_assignment', '', 'select');
   option(asgnPicker26, '', '일괄 제안할 과제를 선택해 주세요');
   api('assignments').then(asgns => {
@@ -175,24 +152,41 @@ async function stage4View(parent) {
   }).catch(() => {});
 
   const batchResultDiv = el('div', null, { style: 'margin-top: 8px;' });
-  batchControlBox.append(button('학급 전체 답안 일괄 AI 제안 실행 (W26)', async () => {
+  batchControlBox.append(button('학급 답안 미리보기 불러오기', async () => {
     if (!asgnPicker26.value) {
       notice('과제를 선택해 주세요.');
       return;
     }
     try {
-      const res = await api('ai-batch-propose', {
-        assignment_id: asgnPicker26.value,
-        class_id: currentClassId,
-        kind: 'grade'
-      });
+      const submissions=await api('submissions?assignment_id='+encodeURIComponent(asgnPicker26.value));
+      const items=(submissions.students||[]).filter(s=>s.version?.id&&['submitted','resubmission_complete'].includes(s.submission_status))
+        .map(s=>({student_id:s.student_id,version_id:s.version.id}));
+      if(!items.length)throw new Error('미리보기할 제출 답안이 없습니다.');
+      const [preview,settings]=await Promise.all([api('ai-batch-preview',{assignment_id:asgnPicker26.value,items}),api('ai-settings')]);
       batchResultDiv.replaceChildren();
-      const resBox = el('div', null, { className: 'card', style: 'background: #f0fdf4; border-color: #86efac;' });
-      resBox.append(el('strong', '일괄 제안 완료: '));
-      resBox.append(el('p', `총 대상: ${res.total_eligible || 0}건 · 처리됨: ${res.processed || 0}건 · 동의 미취득 제외: ${res.skipped_consent_denied || 0}건 · 캐시 응답: ${res.cached || 0}건`));
-      resBox.append(el('p', `모델: ${res.model || '-'} (모의 시뮬레이션: ${res.is_simulated ? '예' : '아니오'}) · 비용: $${Number(res.cost_usd || 0).toFixed(5)}`, { className: 'muted' }));
-      batchResultDiv.append(resBox);
-      await loadCostMetrics();
+      const previewBox=card(batchResultDiv,'외부 AI 전송 대상 확인');
+      const providerName=({openai:'OpenAI',anthropic:'Claude',gemini:'Gemini'})[settings.provider_id]||settings.provider_id;
+      previewBox.append(el('p',`전송 가능 ${preview.eligible_count}/${preview.total_count}건 · 동의 미확인 ${preview.skipped.filter(x=>x.status==='skipped_consent_denied').length}건 · 변경/만료 답안 ${preview.skipped.filter(x=>x.status==='skipped_stale_version').length}건`),
+        el('p',`${providerName} · ${settings.model} · ${preview.warning}`));
+      const details=el('details');details.append(el('summary','각 학생에게 실제 전송될 비식별 자료 확인'),el('pre',JSON.stringify(preview.items.map(x=>({student_id:x.student_id,version_id:x.version_id,data:x.data})),null,2),{style:'white-space:pre-wrap;max-height:360px;overflow:auto'}));previewBox.append(details);
+      previewBox.append(button('확인 후 외부 AI에 전송하여 초안 생성',async()=>{
+        const res=await api('ai-batch-propose',{assignment_id:asgnPicker26.value,
+          items:items.map(item=>({student_id:item.student_id,version_id:item.version_id})),
+          reviewed:true,confirm_external:true,preview_hash:preview.preview_hash});
+        const resultsBox=card(batchResultDiv,'교사 검토 대기 초안');
+        resultsBox.append(el('p',`처리 ${res.processed}/${res.total_items}건 · 제공자 ${res.provider_id||providerName} · 모델 ${res.model||settings.model}`),
+          el('p','아래 제안은 저장된 초안입니다. 점수 확정이나 학생 공개는 이루어지지 않았습니다.'));
+        for(const result of res.results||[]) {
+          const student=(submissions.students||[]).find(s=>s.student_id===result.student_id);
+          const row=card(resultsBox,(student?`${student.number||''}번 ${student.name||''}`:'학생')+' · '+(result.status==='ready'?'검토 필요':result.status));
+          if(result.result) {
+            row.append(el('p',result.result.feedback||''));
+            (result.result.scores||[]).forEach(score=>row.append(el('p',`${score.criterion}: ${score.score}점 제안 · 근거: ${score.evidence}`)));
+            row.append(el('p','제안 ID: '+result.proposal_id+' · 점수에 반영되지 않은 초안',{className:'muted'}));
+          } else if(result.error) row.append(el('p',result.error,{className:'error'}));
+        }
+        await loadCostMetrics();
+      },true));
     } catch (err) {
       showError(err);
     }
@@ -210,7 +204,7 @@ async function stage4View(parent) {
       const meterBox = el('div', null, { className: 'card', style: 'background: #f9fbfd;' });
       meterBox.append(el('h3', '오늘의 AI 사용 및 비용 현황'));
       meterBox.append(el('p', '총 요청: ' + metrics.today_requests + ' / ' + metrics.daily_limit + '건 (일일 한도)'));
-      meterBox.append(el('p', '실제 유료 호출: ' + metrics.real_requests + '건 ($' + metrics.real_cost_usd + ') · 시뮬레이션: ' + metrics.simulated_requests + '건 ($' + metrics.simulated_cost_usd + ')'));
+      meterBox.append(el('p', '실제 외부 요청: ' + metrics.real_requests + '건 · 비용: ' + (metrics.real_cost_usd==null?'미산정':'$'+metrics.real_cost_usd) + ' · 모의 시험: ' + metrics.simulated_requests + '건'));
 
       if (metrics.metrics_by_model && metrics.metrics_by_model.length) {
         const table = el('table', null, { className: 'data-table', style: 'width: 100%; margin-top: 8px;' });
@@ -227,7 +221,7 @@ async function stage4View(parent) {
             el('td', m.is_simulated ? '모의 시뮬레이션' : '실제 API'),
             el('td', m.status),
             el('td', String(m.req_count)),
-            el('td', '$' + Number(m.total_cost_usd).toFixed(5))
+          el('td', m.total_cost_usd==null?'미산정':'$' + Number(m.total_cost_usd).toFixed(5))
           ]));
         });
         meterBox.append(table);
@@ -243,7 +237,7 @@ async function stage4View(parent) {
   // 4. W27: AI Provider Selection & Boundary Isolation
   // ---------------------------------------------------------------------------
   const w27Card = card(wrap, '🔒 AI 제공자 설정 및 어댑터 격리 (W27)');
-  w27Card.append(el('p', '학교 환경의 안전을 위해 교육청 전용망 및 온프레미스 로컬 모델은 미지원 격리 상태로 관리됩니다.'));
+  w27Card.append(el('p', '지원 제공자: OpenAI, Claude, Gemini. 각 키는 교사 계정별로 암호화 저장됩니다. 키 추가·교체·삭제는 내 운영 설정에서 할 수 있고, 학교 전송 정책과 학생별 허용을 통과한 경우에만 요청을 보냅니다.'));
   const provDiv = el('div');
   w27Card.append(provDiv);
 

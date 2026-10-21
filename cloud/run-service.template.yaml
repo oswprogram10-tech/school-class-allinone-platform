@@ -47,6 +47,30 @@ spec:
               value: REPLACE_WITH_SEPARATE_LOCKED_BACKUP_BUCKET
             - name: THINKGROW_MEDIA_BUCKET
               value: REPLACE_WITH_PRIVATE_MEDIA_BUCKET
+            # Server-game build inputs are isolated from student/media objects.
+            # Replace these values only after the dedicated resources are verified.
+            - name: THINKGROW_SERVER_GAME_BUILD_BUCKET
+              value: REPLACE_WITH_SERVER_GAME_BUILD_BUCKET
+            - name: THINKGROW_SERVER_GAME_BUILD_POOL
+              value: projects/REPLACE_WITH_PROJECT_ID/locations/us-central1/workerPools/thinkgrow-server-game-build
+            - name: THINKGROW_SERVER_GAME_BUILD_SA
+              value: tg-server-game-build@REPLACE_WITH_PROJECT_ID.iam.gserviceaccount.com
+            - name: THINKGROW_SERVER_GAME_OPERATOR_SA
+              value: tg-server-game-ops@REPLACE_WITH_PROJECT_ID.iam.gserviceaccount.com
+            - name: THINKGROW_SERVER_GAME_ARTIFACT_REPOSITORY
+              value: us-central1-docker.pkg.dev/REPLACE_WITH_PROJECT_ID/server-game-images
+            - name: THINKGROW_SERVER_GAME_NPM_REGISTRY
+              value: https://us-central1-npm.pkg.dev/REPLACE_WITH_PROJECT_ID/server-game-npm/
+            - name: THINKGROW_SERVER_GAME_PYTHON_INDEX
+              value: https://us-central1-python.pkg.dev/REPLACE_WITH_PROJECT_ID/server-game-python/simple/
+            - name: THINKGROW_SERVER_GAME_DOCKERFILE_FRONTEND_IMAGE
+              value: REPLACE_WITH_DIGEST_PINNED_DOCKERFILE_FRONTEND_IMAGE
+            - name: THINKGROW_SERVER_GAME_TOKEN_BUILDER_IMAGE
+              value: REPLACE_WITH_DIGEST_PINNED_TOKEN_BUILDER_IMAGE
+            - name: THINKGROW_SERVER_GAME_DOCKER_BUILDER_IMAGE
+              value: REPLACE_WITH_DIGEST_PINNED_DOCKER_BUILDER_IMAGE
+            - name: THINKGROW_SERVER_GAME_BASE_IMAGES
+              value: REPLACE_WITH_DIGEST_PINNED_SERVER_GAME_BASE_IMAGES_JSON
             - name: THINKGROW_SERVICE_STATE
               value: maintenance
             - name: THINKGROW_PRODUCTION_VERIFIED
@@ -66,6 +90,15 @@ spec:
             # disabled. Do not put app IDs, e-mail addresses, or client flags here.
             - name: THINKGROW_GAME_PACKAGE_REVIEWER_UIDS
               value: ""  # Review is disabled until an operator supplies actual Auth UIDs.
+            # Server games remain disabled until dedicated infrastructure and a synthetic live run are verified.
+            - name: THINKGROW_SERVER_GAMES_ENABLED
+              value: "0"
+            - name: THINKGROW_SERVER_GAME_CONTROL_PLANE_ENABLED
+              value: "0"
+            - name: THINKGROW_BUILD_ISOLATION_VERIFIED
+              value: "0"
+            - name: THINKGROW_SERVER_GAME_NETWORK_ISOLATION_VERIFIED
+              value: "0"
             # Per-teacher installed immutable versions, including rollback copies.
             - name: THINKGROW_GAME_STORAGE_QUOTA_BYTES
               value: "262144000"

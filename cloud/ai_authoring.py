@@ -12,12 +12,11 @@ import hashlib
 import json
 import os
 import re
-import urllib.error
-import urllib.request
 import uuid
 from typing import Any
 
 from .identity import IdentityError
+from .ai_provider_client import PROVIDERS, generate_json
 from .question_types import (
     QUESTION_TYPES,
     validate_question_config,
@@ -297,14 +296,14 @@ class AIAuthoringService:
             raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
         return teacher_id
 
-    def _get_teacher_ai_credentials(self, teacher_id: str) -> tuple[str, str]:
-        """Retrieve model and decrypted API key for the teacher. Never falls back to global keys."""
+    def _get_teacher_ai_credentials(self, teacher_id: str) -> tuple[str, str, str]:
+        """Retrieve provider, model and decrypted teacher key; never use a global key."""
         acc_doc = self.db.collection("teacherAIAccounts").document(teacher_id).get()
         if not acc_doc.exists:
-            raise IdentityError("개인 OpenAI 설정을 먼저 완료해 주세요.", 409, "AI_NOT_CONFIGURED")
+            raise IdentityError("개인 AI 제공자 설정을 먼저 완료해 주세요.", 409, "AI_NOT_CONFIGURED")
         acc = acc_doc.to_dict() or {}
-        if not acc.get("enabled") or not acc.get("encrypted_key"):
-            raise IdentityError("개인 OpenAI API 키를 등록하고 사용을 켜 주세요.", 409, "AI_NOT_CONFIGURED")
+        if not acc.get("enabled"):
+            raise IdentityError("개인 AI 제공자 설정에서 사용을 켜 주세요.", 409, "AI_NOT_CONFIGURED")
 
         # Verify teacher policy approval
         pol_doc = self.db.collection("teacherPolicies").document(teacher_id).get()
@@ -312,22 +311,25 @@ class AIAuthoringService:
         if not policy.get("approved") or not policy.get("external_ai_approved"):
             raise IdentityError("외부 AI 전송에 필요한 학교 개인정보 정책 및 외부 전송 승인을 완료해 주세요.", 409, "AI_POLICY_REQUIRED")
 
-        model = acc.get("model", "gpt-4o-mini")
+        provider = acc.get("provider", "openai")
+        if provider not in PROVIDERS:
+            raise IdentityError("AI 제공자 설정을 확인해 주세요.", 409, "AI_PROVIDER_UNSUPPORTED")
+        model = acc.get("model", PROVIDERS[provider]["default_model"])
         try:
             if self.materials:
-                api_key = self.materials._decrypt_secret(acc["encrypted_key"], acc["key_nonce"], teacher_id)
+                provider, model, api_key = self.materials._provider_credentials(teacher_id)
             else:
                 from .evaluation_materials import EvaluationMaterialsService
                 m = EvaluationMaterialsService(self.identity, self.assessment)
-                api_key = m._decrypt_secret(acc["encrypted_key"], acc["key_nonce"], teacher_id)
+                provider, model, api_key = m._provider_credentials(teacher_id)
         except Exception:
             if getattr(self.settings, "mode", None) == "emulator" and (
                 acc.get("encrypted_key") == "enc_dummy_key" or os.environ.get("ESSAY_AI_MOCK") == "1"
             ):
-                api_key = "sk-mock-dummy-key"
+                provider, model, api_key = "openai", "gpt-4o-mini", "sk-mock-dummy-key"
             else:
                 raise IdentityError("저장된 API 키를 복호화하지 못했습니다. 키를 다시 등록해 주세요.", 503, "KEY_DECRYPTION_FAILED")
-        return model, api_key
+        return provider, model, api_key
 
     def _verify_and_load_standards(self, teacher_id: str, standard_ids: list[Any]) -> list[dict[str, Any]]:
         """Verify that all requested standards belong to verified, unarchived releases owned by this teacher."""
@@ -509,7 +511,7 @@ class AIAuthoringService:
         q_type = data["question_type"]
         count = data["count"]
         stds = data["standards"]
-        model, api_key = self._get_teacher_ai_credentials(teacher_id)
+        provider, model, api_key = self._get_teacher_ai_credentials(teacher_id)
 
         # Legacy rows are included when initializing the atomic usage ledger.
         daily_limit = int(os.environ.get("ESSAY_AI_DAILY_AUTHORING_LIMIT", "30"))
@@ -616,6 +618,7 @@ class AIAuthoringService:
                 }
             else:
                 items, usage = self._call_openai_authoring(
+                    provider=provider,
                     model=model,
                     api_key=api_key,
                     data=data,
@@ -671,7 +674,7 @@ class AIAuthoringService:
         }
 
     def _call_openai_authoring(
-        self, model: str, api_key: str, data: dict[str, Any], preview_info: dict[str, Any]
+        self, model: str, api_key: str, data: dict[str, Any], preview_info: dict[str, Any], provider: str = "openai"
     ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
         """Call OpenAI chat completions or responses API with structured output and prompt injection defense."""
         q_type = data["question_type"]
@@ -694,73 +697,19 @@ class AIAuthoringService:
             f"5. question_config 계약: {QUESTION_CONFIG_GUIDES[q_type]}"
         )
 
-        prompt_payload = {
-            "model": model or "gpt-4o-mini",
-            "temperature": 0.3,
-            "response_format": {
-                "type": "json_schema",
-                "json_schema": {
-                    "name": "authored_questions",
-                    "strict": True,
-                    "schema": AUTHORING_JSON_SCHEMA,
-                },
-            },
-            "messages": [
-                {"role": "system", "content": system_instruction},
-                {
-                    "role": "user",
-                    "content": json.dumps({
-                        "task": "author_questions",
-                        "subject": data["subject"],
-                        "grade_band": data["grade_band"],
-                        "difficulty": data["difficulty"],
-                        "question_type": q_type,
-                        "count": count,
-                        "standards": std_codes,
-                        "requirements": data["requirements"],
-                        "source_text": data["source_text"],
-                    }, ensure_ascii=False),
-                },
-            ],
+        user_data = {
+            "task": "author_questions", "subject": data["subject"],
+            "grade_band": data["grade_band"], "difficulty": data["difficulty"],
+            "question_type": q_type, "count": count, "standards": std_codes,
+            "requirements": data["requirements"], "source_text": data["source_text"],
         }
-
-        req = urllib.request.Request(
-            "https://api.openai.com/v1/chat/completions",
-            data=json.dumps(prompt_payload, ensure_ascii=False).encode("utf-8"),
-            headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-            method="POST",
-        )
-
-        try:
-            with urllib.request.urlopen(req, timeout=45) as resp:
-                raw_bytes = resp.read(2 * 1024 * 1024 + 1)
-            if len(raw_bytes) > 2 * 1024 * 1024:
-                raise IdentityError("AI 응답이 너무 큽니다.", 502, "AI_RESPONSE_TOO_LARGE")
-            resp_json = json.loads(raw_bytes.decode("utf-8"))
-            content = resp_json["choices"][0]["message"]["content"]
-            parsed = json.loads(content)
-            raw_items = parsed.get("items", [])
-            if not isinstance(raw_items, list) or len(raw_items) != count:
-                raise IdentityError("AI가 요청된 개수의 문항을 생성하지 못했습니다.", 502, "AI_FORMAT_ERROR")
-
-            raw_usage = resp_json.get("usage", {})
-            usage = {
-                "prompt_tokens": raw_usage.get("prompt_tokens", preview_info["estimate"]["prompt_tokens"]),
-                "completion_tokens": raw_usage.get("completion_tokens", preview_info["estimate"]["completion_tokens"]),
-                "total_tokens": raw_usage.get("total_tokens", preview_info["estimate"]["total_tokens"]),
-                "is_estimate": False,
-            }
-            return raw_items, usage
-        except urllib.error.HTTPError as error:
-            raise IdentityError(
-                f"OpenAI 요청 실패 (HTTP {error.code}). 요금/모델/한도 설정을 확인해 주세요.",
-                502, "AI_PROVIDER_ERROR"
-            ) from None
-        except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as err:
-            raise IdentityError(
-                "AI 통신 또는 응답 해석에 실패했습니다. 직접 문제를 작성하거나 다시 시도해 주세요.",
-                503, "AI_UNAVAILABLE"
-            ) from None
+        parsed, raw_usage = generate_json(
+            provider, model, api_key, system_instruction, user_data, AUTHORING_JSON_SCHEMA,
+            name="authored_questions", max_tokens=5000)
+        raw_items = parsed.get("items", [])
+        if not isinstance(raw_items, list) or len(raw_items) != count:
+            raise IdentityError("AI가 요청된 개수의 문항을 생성하지 못했습니다.", 502, "AI_FORMAT_ERROR")
+        return raw_items, {**raw_usage, "is_estimate": False}
 
     def list_jobs(self, actor: dict[str, Any], limit: int = 20) -> list[dict[str, Any]]:
         """List past authoring jobs for the authenticated teacher."""

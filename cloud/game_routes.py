@@ -6,10 +6,23 @@ provided by the existing API handler and are deliberately kept unchanged.
 from urllib.parse import parse_qs, urlsplit
 
 
-def dispatch_game_route(handler, path, *, settings, identity_provider, game_service_provider, engine_provider):
+def dispatch_game_route(handler, path, *, settings, identity_provider, game_service_provider, engine_provider, server_game_service_provider=None):
     if not (path.startswith("/api/games") or path.startswith("/api/game-modules")):
         return False
     norm_path = path.replace("/api/game-modules", "/api/games")
+
+    if norm_path.startswith("/api/games/server-submissions") or norm_path.startswith("/api/games/server-sessions"):
+        from .server_game_routes import dispatch_server_game_route
+        srv_provider = server_game_service_provider or (lambda: (
+            __import__("cloud.server_game_service", fromlist=["ServerGameService"]).ServerGameService(
+                game_service_provider().db, getattr(game_service_provider(), "bucket", None)
+            )
+        ))
+        return dispatch_server_game_route(
+            handler, norm_path, settings=settings, identity_provider=identity_provider,
+            server_game_service_provider=srv_provider
+        )
+
     query = parse_qs(urlsplit(handler.path).query)
     parts = norm_path.strip("/").split("/")
 
@@ -33,7 +46,7 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
         matched = (
             norm_path in {"/api/games/inspect", "/api/games/install"}
             or (share_path and ((len(parts) == 4 and parts[3] in {"publish", "withdraw"})
-                                or (len(parts) == 5 and parts[4] in {"install", "report"})))
+                                 or (len(parts) == 5 and parts[4] in {"install", "report"})))
             or (report_path and len(parts) == 5 and parts[4] == "review")
             or (submission_path and (
                 (len(parts) == 3)
@@ -131,8 +144,6 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
                 handler.send_header("Content-Type", content_type)
                 handler.send_header("Content-Length", str(len(data)))
                 handler.send_header("Content-Security-Policy", "sandbox allow-scripts allow-forms")
-                # The active module version is selected by Firestore; avoid stale
-                # cached files after an atomic version-pointer switch.
                 handler.send_header("Cache-Control", "no-store")
                 handler.end_headers()
                 if handler.command != "HEAD":
@@ -166,12 +177,24 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
                     payload = handler.read_json(max_bytes=70 * 1024 * 1024)
                     if payload is None:
                         return True
+                    if isinstance(payload, dict) and (payload.get("package_type") == "server" or payload.get("runtime_type") == "server"):
+                        srv_svc = (server_game_service_provider() if server_game_service_provider else
+                                   __import__("cloud.server_game_service", fromlist=["ServerGameService"]).ServerGameService(svc.db, getattr(svc, "bucket", None)))
+                        result = srv_svc.submit_server_game(actor, payload)
+                        handler.send_json(200, result)
+                        return True
                     result = svc.submit_game_package(actor, payload)
                     handler.send_json(200, result)
                     return True
                 if len(parts) == 4 and parts[3] == "inspect":
                     payload = handler.read_json(max_bytes=70 * 1024 * 1024)
                     if payload is None:
+                        return True
+                    if isinstance(payload, dict) and (payload.get("package_type") == "server" or payload.get("runtime_type") == "server"):
+                        srv_svc = (server_game_service_provider() if server_game_service_provider else
+                                   __import__("cloud.server_game_service", fromlist=["ServerGameService"]).ServerGameService(svc.db, getattr(svc, "bucket", None)))
+                        result = srv_svc.inspect_server_game(actor, payload)
+                        handler.send_json(200, result)
                         return True
                     result = svc.inspect_submission(actor, payload)
                     handler.send_json(200, result)

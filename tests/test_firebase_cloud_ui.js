@@ -134,6 +134,7 @@ async function test(name,fn){await fn();checkNames.push(name);}
   });
   await test('operations: independent API failure, libraries, privacy review, audit and archive',async()=> {
     const h=harness();h.set('ai-settings',{error:'학교 정책 확인 필요',status:403});
+    h.set('ai-providers',[]);
     h.set('policy',{approved:true,purpose:'<img src=x onerror=bad()>'});
     h.set('library',({params})=>[{id:params.kind,title:'저장한 '+params.kind,kind:params.kind}]);
     h.set('privacy-requests',[{id:'r1',kind:'deletion',status:'pending',body:'삭제 문의',created_at:iso,response:''}]);
@@ -146,6 +147,30 @@ async function test(name,fn){await fn();checkNames.push(name);}
     h.set('library-archive',{status:'archived'});await h.click('자료 보관');
     h.set('class-archive',{status:'archived',records_preserved:true});await h.click('선택 학급 보관');
     assert.equal(h.nodes('img').length,0);assert.deepEqual(h.failures,[]);
+  });
+  await test('AI settings: OpenAI, Claude and Gemini can be selected and saved without exposing existing keys',async()=> {
+    const h=harness();
+    const providers=[
+      {provider_id:'openai',name:'OpenAI',default_model:'gpt-4o-mini',model:'gpt-4o-mini',has_key:true},
+      {provider_id:'anthropic',name:'Claude',default_model:'claude-sonnet-4-6',model:'claude-sonnet-4-6',has_key:false},
+      {provider_id:'gemini',name:'Gemini',default_model:'gemini-3.5-flash-lite',model:'gemini-3.5-flash-lite',has_key:true},
+    ];
+    h.set('ai-settings',{provider_id:'openai',model:'gpt-4o-mini',enabled:true,configured:true,revision:7,providers,policy_approved:false});
+    h.set('ai-providers',providers.map(p=>({...p,status:p.has_key?'configured':'key_required'})));
+    h.set('policy',{approved:false});h.set('library',[]);h.set('privacy-requests',[]);h.set('audit',[]);h.set('archived-classes',[]);
+    await h.run('operationsView(mount)');
+    const select=h.field('aiProvider');
+    assert.deepEqual(select.children.map(o=>o.value),['openai','anthropic','gemini']);
+    assert.match(h.mount.textContent,/OpenAI/);assert.match(h.mount.textContent,/Claude/);assert.match(h.mount.textContent,/Gemini/);
+    const saved=[];
+    h.set('ai-account-save',({data})=>{saved.push(data);return {status:'saved'};});
+    for(const [provider_id,model] of [['openai','gpt-4o-mini'],['anthropic','claude-sonnet-4-6'],['gemini','gemini-3.5-flash-lite']]) {
+      h.field('aiProvider').value=provider_id;h.field('aiModel').value=model;h.field('aiKey').value='synthetic-teacher-key';
+      await h.click('AI 제공자 설정 저장');
+    }
+    assert.deepEqual(saved.map(x=>[x.provider_id,x.model]),[['openai','gpt-4o-mini'],['anthropic','claude-sonnet-4-6'],['gemini','gemini-3.5-flash-lite']]);
+    assert.ok(saved.every(x=>x.key==='synthetic-teacher-key'&&x.revision===7));
+    assert.deepEqual(h.failures,[]);
   });
   await test('student privacy: request payload and empty membership disables submission',async()=> {
     const h=harness('student');h.set('policy',{approved:false,contact:'담당 선생님'});h.set('memberships',[{id:'c1',name:'학급'}]);h.set('privacy-requests',[]);
@@ -224,13 +249,12 @@ async function test(name,fn){await fn();checkNames.push(name);}
     await h.run('statisticsView(mount)');assert.match(h.mount.textContent,/3\.00점/);assert.equal(h.nodes('table').length,1);
     h.set('curriculum',{releases:[],standards:[],total:0,next_offset:null});await h.run('curriculumView(mount)');assert.match(h.mount.textContent,/교육과정 자료/);assert.deepEqual(h.failures,[]);
   });
-  await test('stage4: evidence results/excerpt and explicit simulation items; no fake feedback',async()=> {
+  await test('stage4: evidence results map without rewriting actual provider responses',async()=> {
     const h=harness();h.set('evidence-search',{results:[{title:'출처',source_type:'class_answer',excerpt:'관찰한 근거'}],status:'found'});
     const evidence=await h.run('api("evidence-search?class_id=c1&query=관찰")');assert.equal(evidence.records[0].content,'관찰한 근거');
-    h.set('submissions',{students:[{student_id:'s1',submission_status:'submitted',version:{id:'version1'}}]});
-    h.set('ai-batch-propose',({data})=>{assert.deepEqual(data.items,[{student_id:'s1',version_id:'version1'}]);return {total_items:1,processed:1,results:[{is_simulated:true,status:'simulated_success',estimated_cost_usd:0.01}]};});
-    const result=await h.run('api("ai-batch-propose",{assignment_id:"a1",kind:"grade"})');assert.equal(result.is_simulated,true);assert.match(result.model,/AI 피드백 생성 없음/);assert.equal(result.processed,1);
-    h.set('submissions',{students:[]});await assert.rejects(h.run('api("ai-batch-propose",{assignment_id:"a1"})'),/제출된 답안/);
+    const request={assignment_id:'a1',items:[{student_id:'s1',version_id:'version1'}],reviewed:true,confirm_external:true,preview_hash:'fresh-hash'};
+    h.set('ai-batch-propose',({data})=>{assert.equal(data.reviewed,true);assert.equal(data.confirm_external,true);assert.equal(data.preview_hash,'fresh-hash');return {processed:1,provider_id:'anthropic',model:'claude-sonnet-4-6',results:[{status:'ready',is_simulated:false}]};});
+    const result=await h.run('api("ai-batch-propose",'+JSON.stringify(request)+')');assert.equal(result.provider_id,'anthropic');assert.equal(result.model,'claude-sonnet-4-6');assert.equal(result.results[0].is_simulated,false);
     h.run('mount.append(el("tr",[el("td","내용"),el("td","근거")]))');assert.equal(h.nodes('td').length,2);
     h.run('mount.append(el("p","현재 정책 상태: 정책 미설정 · 보존 기간: 365일"))');assert.doesNotMatch(h.mount.textContent,/365일/);
   });
@@ -241,18 +265,21 @@ async function test(name,fn){await fn();checkNames.push(name);}
     assert.match(h.mount.textContent,/비공개 저장소로 전송/);assert.match(h.mount.textContent,/엔진이 준비되지 않았습니다/);assert.equal(h.button('사진 글자 읽기 (온라인 서버)').disabled,true);
     assert.doesNotMatch(h.mount.textContent,/외부 클라우드 전송 없음|교사 PC 로컬/);assert.deepEqual(h.failures,[]);
   });
-  await test('full stage4 renders actual tables, class scope, unconfigured retention and simulation notices',async()=> {
+  await test('full stage4 requires a reviewed preview before provider-backed batch proposal',async()=> {
     const h=harness();
-    h.set('assignments',[{id:'a1',class_id:'c1',title:'관찰'}]);h.set('ai-providers',[]);
+    h.set('assignments',[{id:'a1',class_id:'c1',title:'관찰'}]);h.set('ai-providers',[{provider_id:'gemini',name:'Gemini',status:'configured',rate_limit_rpm:30,is_active:true}]);
+    h.set('ai-settings',{provider_id:'gemini',model:'gemini-3.5-flash-lite',enabled:true,configured:true});
     h.set('ai-cost-observability',{today_requests:1,daily_limit:50,real_requests:0,simulated_requests:1,real_cost_usd:0,simulated_cost_usd:0.01,metrics_by_model:[{model:'mock',status:'simulated_success',is_simulated:true,req_count:1,total_cost_usd:0.01}]});
     h.set('retention-policy',{class_id:'c1',status:'unconfigured',retention_days:null,backup_rule:'separate_locked_bucket_required'});
     await h.run('stage4View(mount)');await tick();
-    assert.match(h.mount.textContent,/일괄 처리는 모의 요청 기록/);assert.match(h.mount.textContent,/보존 기간: 미설정/);assert.doesNotMatch(h.mount.textContent,/\[object Object\]|백업은 영구 보존됩니다|보존 기간: 365일/);
+    assert.match(h.mount.textContent,/OpenAI, Claude, Gemini/);assert.match(h.mount.textContent,/보존 기간: 미설정/);assert.doesNotMatch(h.mount.textContent,/\[object Object\]|백업은 영구 보존됩니다|보존 기간: 365일/);
     assert.equal(h.field('ret_days').value,'');assert.ok(h.nodes('td').length>0);
     h.set('evidence-search',{results:[{title:'관찰 기록',source_type:'class_answer',excerpt:'관찰한 근거'}],status:'found'});await h.click('근거 검색');assert.match(h.mount.textContent,/관찰한 근거/);
-    h.set('submissions',{students:[{student_id:'s1',submission_status:'submitted',version:{id:'version1'}}]});
-    h.set('ai-batch-propose',{total_items:1,processed:1,results:[{is_simulated:true,status:'simulated_success',estimated_cost_usd:0.01}]});
-    h.field('w26_assignment').value='a1';await h.click('학급 모의 처리 기록 생성 (실제 AI 제안 아님)');assert.match(h.mount.textContent,/AI 피드백 생성 없음/);assert.match(h.mount.textContent,/모의 시뮬레이션: 예/);
+    h.set('submissions',{students:[{student_id:'s1',number:1,name:'합성 학생',submission_status:'submitted',version:{id:'version1'}}]});
+    h.set('ai-batch-preview',({data})=>{assert.equal(data.assignment_id,'a1');assert.equal(data.items[0].version_id,'version1');return {eligible_count:1,total_count:1,skipped:[],preview_hash:'batch-hash',warning:'외부 AI 전송 확인',items:[{student_id:'s1',version_id:'version1',preview_hash:'answer-hash',data:{answers:[{text:'합성 답안'}]}}]};});
+    h.set('ai-batch-propose',({data})=>{assert.equal(data.reviewed,true);assert.equal(data.confirm_external,true);assert.equal(data.preview_hash,'batch-hash');return {total_items:1,processed:1,provider_id:'gemini',model:'gemini-3.5-flash-lite',results:[{student_id:'s1',status:'ready',is_simulated:false,proposal_id:'draft1',result:{feedback:'근거가 드러난 초안',scores:[]}}]};});
+    h.field('w26_assignment').value='a1';await h.click('학급 답안 미리보기 불러오기');assert.equal(h.calls.some(c=>c.action==='ai-batch-propose'),false);assert.match(h.mount.textContent,/합성 답안/);
+    await h.click('확인 후 외부 AI에 전송하여 초안 생성');assert.match(h.mount.textContent,/근거가 드러난 초안/);assert.ok(h.calls.some(c=>c.action==='ai-batch-propose'&&c.data.confirm_external===true));
     h.run('notice("가상 협의 결과가 확정되었습니다. 채점에 안전하게 반영됩니다.")');assert.match(h.run("$('notice').textContent"),/채점·결과 공개는 별도로/);
     assert.deepEqual(h.failures,[]);
   });

@@ -1,7 +1,7 @@
 """Firestore-backed Realtime Game Rooms, State Sync/Recovery, and Module Lifecycle Service for Phase 5.
 
 Adheres to Cloud Run stateless constraints:
-- Single active class per engine (scope locking in Firestore `gameScopes`).
+- Each class has an independent room and bundled-engine runtime lease.
 - Game room and participant states persisted in Firestore `gameRooms` for seamless reconnection recovery.
 - Cloud Run allows static educational modules whose stable content matches the
   server-managed approved catalog or whose package carries a valid signature
@@ -458,13 +458,10 @@ class GameService:
             return callback(self.db.transaction())
 
     def _require_module_stopped(self, transaction, game_id):
-        scope = self.db.collection("gameScopes").document(game_id).get(transaction=transaction)
-        class_id = (scope.to_dict() or {}).get("class_id") if scope.exists else None
-        if class_id:
-            room = self.db.collection("gameRooms").document(f"{game_id}__{class_id}").get(transaction=transaction)
-            if room.exists and (room.to_dict() or {}).get("status") == "running":
-                raise IdentityError("실행 중인 게임은 버전을 바꿀 수 없습니다. 학급 방을 닫은 뒤 업데이트·복원해 주세요.",
-                                    409, "MODULE_IN_USE")
+        rooms = self.db.collection("gameRooms").where("game_id", "==", game_id).stream(transaction=transaction)
+        if any((room.to_dict() or {}).get("status") == "running" for room in rooms):
+            raise IdentityError("한 곳 이상에서 게임을 실행 중입니다. 모든 학급 방을 닫은 뒤 업데이트·복원해 주세요.",
+                                409, "MODULE_IN_USE")
 
     def _storage_commit_guard(self, transaction, actor, install_id, version, package_hash, package_bytes):
         """Recheck installed-version quota atomically, including concurrent installs.
@@ -644,9 +641,11 @@ class GameService:
                 student_path = f"/games/{key}/index.html"
                 teacher_path = None
 
-            # Check scope
-            scope_snap = self.db.collection("gameScopes").document(key).get()
-            scope_data = scope_snap.to_dict() if scope_snap.exists else None
+            # Scope records are class-specific; a global dashboard never
+            # exposes another class's current room.
+            scope_snap = (self.db.collection("gameScopes").document(f"{key}__{class_id}").get()
+                          if class_id else None)
+            scope_data = scope_snap.to_dict() if scope_snap and scope_snap.exists else None
 
             # Check room for this class
             room_data = None
@@ -699,7 +698,7 @@ class GameService:
 
         return {
             "games": games_list,
-            "scopeMode": "single-active-class-per-engine",
+            "scopeMode": "multiple-classes-per-engine",
         }
 
     def get_participation(self, actor):
@@ -752,6 +751,7 @@ class GameService:
                 "path": path,
                 "class_id": class_id,
                 "runtime_type": runtime_type,
+                "version": (data.get("runtime_snapshot") or {}).get("version"),
                 "content_mode": bool(spec and spec.get("content_mode")),
                 "content_session_id": data.get("content_session_id") if spec and spec.get("content_mode") else None,
                 "mode": "학급 제한",
@@ -777,7 +777,7 @@ class GameService:
 
         from google.cloud.firestore import transactional
 
-        scope_ref = self.db.collection("gameScopes").document(game_id)
+        scope_ref = self.db.collection("gameScopes").document(f"{game_id}__{class_id}")
         room_ref = self.db.collection("gameRooms").document(f"{game_id}__{class_id}")
         now_iso = datetime.now(timezone.utc).isoformat()
         room_code = self._generate_room_code()
@@ -785,7 +785,7 @@ class GameService:
 
         @transactional
         def _execute_start(transaction):
-            scope_snap = scope_ref.get(transaction=transaction)
+            runtime_snapshot = None
             room_snap = room_ref.get(transaction=transaction)
             if game_id not in BUILTIN_GAMES:
                 # Serialize start with module updates/rollback; an outside
@@ -793,17 +793,17 @@ class GameService:
                 current_module = self._owned_module(actor, game_id, tx=transaction)
                 if current_module.get("status") != "installed":
                     raise IdentityError("설치된 게임만 열 수 있습니다.", 409, "MODULE_NOT_INSTALLED")
+                if current_module.get("runtime_type") == "server":
+                    runtime_snapshot = {key: current_module.get(key) for key in (
+                        "id", "runtime_type", "owner_id", "source_module_id", "submission_id", "version",
+                        "image_digest", "service_name", "cloud_run_url", "endpoints", "permissions")}
+                    source = self.db.collection("serverGameSubmissions").document(current_module["submission_id"]).get(transaction=transaction)
+                    if not source.exists or (source.to_dict() or {}).get("status") != "deployed":
+                        raise IdentityError("이 게임의 실행 승인이 철회되었습니다.", 403, "GAME_REVOKED")
 
-            if scope_snap.exists:
-                scope_data = scope_snap.to_dict()
-                if scope_data.get("class_id") != class_id:
-                    raise IdentityError(
-                        "다른 학급에서 이미 실행 중인 게임입니다.",
-                        409,
-                        "SCOPE_CONFLICT"
-                    )
-
-            participants = room_snap.to_dict().get("participants", {}) if room_snap.exists else {}
+            # A new room code/run invalidates all participants and sessions
+            # from the previous run in this classroom.
+            participants = {}
 
             # All writes must strictly follow all reads in Firestore transactions
             transaction.set(scope_ref, {
@@ -822,6 +822,7 @@ class GameService:
                 "status": "running",
                 "state": {},
                 "participants": participants,
+                "runtime_snapshot": runtime_snapshot,
                 "created_at": now_iso,
                 "updated_at": now_iso,
             })
@@ -863,13 +864,19 @@ class GameService:
         self._verify_class_access(actor, class_id, required_role="teacher", action="game")
         game_id = _safe_id(game_id, "게임 ID")
 
-        scope_ref = self.db.collection("gameScopes").document(game_id)
+        scope_ref = self.db.collection("gameScopes").document(f"{game_id}__{class_id}")
         scope_snap = scope_ref.get()
         if scope_snap.exists:
             scope_data = scope_snap.to_dict()
             if scope_data.get("teacher_id") != actor["id"]:
                 raise IdentityError("담당 교사만 학급 연결을 해제할 수 있습니다.", 403, "RELEASE_DENIED")
             scope_ref.delete()
+
+        # Remove the pre-multi-class record only when it belongs to this class.
+        legacy_scope_ref = self.db.collection("gameScopes").document(game_id)
+        legacy_scope = legacy_scope_ref.get()
+        if legacy_scope.exists and (legacy_scope.to_dict() or {}).get("class_id") == class_id:
+            legacy_scope_ref.delete()
 
         room_ref = self.db.collection("gameRooms").document(f"{game_id}__{class_id}")
         room_snap = room_ref.get()
@@ -2169,6 +2176,15 @@ class GameService:
         if not isinstance(payload, dict) or payload.get("privacy_confirmed") is not True:
             raise IdentityError("학생 이름·답안·성적·학급 자료가 포함되지 않았음을 확인해야 제출할 수 있습니다.",
                                 400, "SUBMISSION_PRIVACY_REQUIRED")
+        migration_key = payload.get("_migration_key")
+        if migration_key is not None:
+            if not isinstance(migration_key, str) or not re.fullmatch(r"[0-9a-f]{64}", migration_key):
+                raise IdentityError("이관 중복 방지 키를 확인해 주세요.", 400, "INVALID_REQUEST")
+            for existing in self.db.collection("gameSubmissions").where("_migration_key", "==", migration_key).limit(1).stream():
+                doc = existing.to_dict() or {}
+                if doc.get("owner_id") != actor["id"]:
+                    raise IdentityError("다른 계정의 이관 게임 제출과 충돌했습니다.", 409, "MIGRATION_CONFLICT")
+                return self._submission_view(actor, existing.id, doc, detail=True)
         data = self._inspect_submission_bytes(payload)
         if not self.bucket:
             raise IdentityError("모듈 파일 스토리지가 준비되지 않았습니다.", 503, "STORAGE_UNAVAILABLE")
@@ -2233,6 +2249,8 @@ class GameService:
             "created_at": now_iso,
             "updated_at": now_iso,
         }
+        if migration_key is not None:
+            doc["_migration_key"] = migration_key
         try:
             self.db.collection("gameSubmissions").document(submission_id).create(doc)
         except Exception as exc:
@@ -2895,9 +2913,11 @@ class GameService:
 
         # Stop and release any scope/room belonging to this exact install id.
         now_iso = datetime.now(timezone.utc).isoformat()
-        scope_ref = self.db.collection("gameScopes").document(game_id)
-        if scope_ref.get().exists:
-            scope_ref.delete()
+        for scope_snap in self.db.collection("gameScopes").where("game_id", "==", game_id).stream():
+            scope_snap.reference.delete()
+        legacy_scope_ref = self.db.collection("gameScopes").document(game_id)
+        if legacy_scope_ref.get().exists:
+            legacy_scope_ref.delete()
         for room_snap in self.db.collection("gameRooms").where("game_id", "==", game_id).stream():
             room = room_snap.to_dict() or {}
             if room.get("status") == "running":

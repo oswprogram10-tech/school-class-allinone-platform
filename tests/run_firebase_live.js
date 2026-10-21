@@ -21,7 +21,8 @@ const report={origin,readOnly:true,physicalDevicesTested:0,schoolWifiTested:fals
   assert.equal((await context.request.get(origin+'/cloud/deployment-state.json')).status(),404);
   const page=await context.newPage();const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(origin);await page.getByRole('link',{name:'교사 로그인 · 처음 설정하기'}).waitFor();
+  await page.goto(origin);await page.getByRole('heading',{name:'교사 로그인',exact:true}).waitFor();
+  await page.locator('#login-form').waitFor();
   assert.equal(await page.getByRole('link',{name:'학생 입장'}).count(),0);
   assert.equal(await page.getByRole('link',{name:/온라인 게임 관제실|익명 투표/}).count(),0);
   fs.mkdirSync(output,{recursive:true});
@@ -29,7 +30,6 @@ const report={origin,readOnly:true,physicalDevicesTested:0,schoolWifiTested:fals
   await page.setViewportSize({width:390,height:844});
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await page.screenshot({path:path.join(output,'firebase-live-phone.png'),fullPage:true});
-  await page.getByRole('link',{name:'교사 로그인 · 처음 설정하기'}).click();
   await page.locator('#login-form button:not([disabled])').waitFor();
   assert.equal(await page.locator('#register-form input[name=signup_invite]').count(),1);
   assert.equal(await page.locator('#login-form input[name=login]').getAttribute('type'),'email');

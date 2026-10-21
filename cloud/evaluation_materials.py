@@ -19,6 +19,7 @@ from .evaluation_common import _iso, _text
 from .evaluation_exports import EvaluationExportsMixin
 from .evaluation_ai import EvaluationAIMixin
 from .evaluation_ai_workflow import EvaluationAIWorkflowMixin
+from .evaluation_ai_live import EvaluationAILiveWorkflowMixin
 from .evaluation_media import EvaluationMediaMixin
 from .evaluation_ocr import EvaluationOCRMixin
 from .evaluation_growth import EvaluationGrowthMixin
@@ -71,7 +72,41 @@ def _game_content_record_ids(records):
     return [f"{collection}:{row['id']}" for collection, rows in records.items() for row in rows]
 
 
-class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, EvaluationAIMixin, EvaluationMediaMixin, EvaluationAIWorkflowMixin, EvaluationGrowthMixin):
+def _expired_classroom_diagnostic_records(db, class_id, cutoff_iso):
+    """Collect only closed, expired diagnosis sessions and their dependent records.
+
+    The per-class pointer is deliberately preserved: it is small routing state,
+    may have changed concurrently, and an ended session referenced as
+    ``last_session_id`` is harmless when its session document is absent.
+    """
+    result = {
+        "classroomDiagnosticSessions": [],
+        "classroomDiagnosticSubmissions": [],
+        "classroomDiagnosticEvents": [],
+    }
+    for snap in db.collection("classroomDiagnosticSessions").where("class_id", "==", class_id).stream():
+        session = snap.to_dict() or {}
+        # Never delete active sessions, and fail closed if the end timestamp is
+        # missing or malformed rather than substituting a creation timestamp.
+        if session.get("status") != "ended" or not _is_before_retention_cutoff(session.get("ended_at"), cutoff_iso):
+            continue
+        result["classroomDiagnosticSessions"].append({"id": snap.id, **session})
+        for collection in ("classroomDiagnosticSubmissions", "classroomDiagnosticEvents"):
+            for child in db.collection(collection).where("session_id", "==", snap.id).stream():
+                row = child.to_dict() or {}
+                if row.get("class_id") == class_id:
+                    # Preserve the source record's ``id`` value (event records
+                    # use a numeric sequence) while retaining its Firestore key.
+                    result[collection].append({**row, "document_id": child.id})
+    return result
+
+
+def _classroom_diagnostic_record_ids(records):
+    return [f"{collection}:{row.get('document_id') or row['id']}"
+            for collection, rows in records.items() for row in rows]
+
+
+class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, EvaluationAILiveWorkflowMixin, EvaluationAIMixin, EvaluationMediaMixin, EvaluationAIWorkflowMixin, EvaluationGrowthMixin):
     """Composes Phase 4 evaluation workflows while keeping shared data and auth state.
     """
 
@@ -666,11 +701,13 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
         ]
         expired_ai_job_ids = {snap.id for snap in expired_ai_jobs}
         expired_game_content = _expired_game_content_records(self.db, class_id, cutoff_iso)
+        expired_diagnostics = _expired_classroom_diagnostic_records(self.db, class_id, cutoff_iso)
 
         preview_hash = retention_deletion_preview_hash(
             class_id, v_ids, orphaned_answers, truly_expired_media, transcript_ids,
             grading_ids, deliberation_ids, version_media_ids, expired_ai_job_ids,
             _game_content_record_ids(expired_game_content),
+            _classroom_diagnostic_record_ids(expired_diagnostics),
         )
 
         return {
@@ -692,6 +729,9 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
             "expired_game_content_attempts_count": len(expired_game_content["gameContentAttempts"]),
             "expired_game_content_progress_count": len(expired_game_content["gameContentProgress"]),
             "expired_game_content_rooms_count": len(expired_game_content["gameRooms"]),
+            "expired_classroom_diagnostic_sessions_count": len(expired_diagnostics["classroomDiagnosticSessions"]),
+            "expired_classroom_diagnostic_submissions_count": len(expired_diagnostics["classroomDiagnosticSubmissions"]),
+            "expired_classroom_diagnostic_events_count": len(expired_diagnostics["classroomDiagnosticEvents"]),
             "expired_ai_authoring_jobs": [
                 {
                     "job_id": snap.id,
@@ -702,7 +742,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
                 for snap in expired_ai_jobs
             ],
             "details": expired_versions,
-            "notice": "학급에 연결된 AI 초안과 종료된 문항 게임 결과 및 해당 세션에 연결된 게임방 참여 정보는 확정된 보존 기간과 2인 승인 삭제 절차를 따릅니다. 재사용 문항 세트와 원본 문제, 독립 게임방, 잠금형 백업, 과제 스냅샷은 이 자동 삭제 대상에서 제외됩니다."
+            "notice": "학급에 연결된 AI 초안, 종료된 문항 게임 결과, 해당 세션의 실시간 생각 진단 답안·이벤트는 확정된 보존 기간과 2인 승인 삭제 절차를 따릅니다. 재사용 문항 세트와 원본 문제, 독립 게임방, 잠금형 백업, 과제 스냅샷 및 진단 학급 포인터는 삭제 대상에서 제외됩니다."
         }
 
     def execute_retention_deletion(self, actor, payload):
@@ -835,6 +875,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
             ai_jobs_to_delete.append(job_doc)
 
         expired_game_content = _expired_game_content_records(self.db, class_id, cutoff_iso)
+        expired_diagnostics = _expired_classroom_diagnostic_records(self.db, class_id, cutoff_iso)
 
         # Deduplicate
         tr_map = {t["id"]: t for t in transcripts_to_delete}
@@ -854,6 +895,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
             g_map.keys(), d_map.keys(), avm_map.keys(),
             (job["id"] for job in ai_jobs_to_delete),
             _game_content_record_ids(expired_game_content),
+            _classroom_diagnostic_record_ids(expired_diagnostics),
         )
 
         req_hash = payload.get("preview_hash")
@@ -865,6 +907,19 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
         deleted_game_content_counts = {collection: len(rows) for collection, rows in expired_game_content.items()}
         if sum(deleted_game_content_counts.values()) > 350:
             raise IdentityError("문항 게임 보존 대상이 한 번에 안전하게 처리할 수 있는 범위를 넘었습니다. 먼저 대상 수를 줄여 다시 검토해 주세요.", 413, "RETENTION_BATCH_TOO_LARGE")
+
+        # Firestore batches are capped at 500 operations. Keep room below the
+        # hard limit for the operation journal and audit entry, and fail before
+        # writing the protected snapshot if the full plan cannot be committed.
+        planned_deletes = (
+            len(gradings_to_delete) + len(deliberations_to_delete) + len(transcripts_to_delete)
+            + len(avm_to_delete) + len(media_docs_to_delete) + len(expired_versions)
+            + len(answers_to_delete) + len(ai_jobs_to_delete)
+            + sum(deleted_game_content_counts.values())
+            + sum(len(rows) for rows in expired_diagnostics.values())
+        )
+        if planned_deletes + 2 > 450:
+            raise IdentityError("보존 만료 대상이 한 번에 안전하게 처리할 수 있는 범위를 넘었습니다. 먼저 대상 수를 줄여 다시 검토해 주세요.", 413, "RETENTION_BATCH_TOO_LARGE")
 
         # ======================================================================
         # VERIFIED, RETENTION-PROTECTED PRE-DELETION BACKUP
@@ -905,6 +960,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
             "answers": answers_to_delete,
             "ai_authoring_jobs": ai_jobs_to_delete,
             "game_content": expired_game_content,
+            "classroom_diagnostics": expired_diagnostics,
         }
         self._store_retention_backup(backup_bucket, backup_path, backup_content)
 
@@ -938,6 +994,9 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
                 "game_content_sessions": deleted_game_content_counts["gameContentSessions"],
                 "game_content_attempts": deleted_game_content_counts["gameContentAttempts"],
                 "game_content_progress": deleted_game_content_counts["gameContentProgress"],
+                "classroom_diagnostic_sessions": len(expired_diagnostics["classroomDiagnosticSessions"]),
+                "classroom_diagnostic_submissions": len(expired_diagnostics["classroomDiagnosticSubmissions"]),
+                "classroom_diagnostic_events": len(expired_diagnostics["classroomDiagnosticEvents"]),
             },
             "cleanup_attempts": 0,
             "executed": False,
@@ -974,6 +1033,9 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
         for collection, rows in expired_game_content.items():
             for row in rows:
                 batch.delete(self.db.collection(collection).document(row["id"]))
+        for collection, rows in expired_diagnostics.items():
+            for row in rows:
+                batch.delete(self.db.collection(collection).document(row.get("document_id") or row["id"]))
         pending_doc = dict(operation_doc, status="pending_storage_cleanup", storage_cleanup_started_at=now)
         batch.set(operation_ref, pending_doc)
         batch.set(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
@@ -1030,6 +1092,9 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
                 "deleted_version_media_count": deleted_version_media_cnt,
                 "deleted_ai_authoring_jobs_count": deleted_ai_authoring_jobs_cnt,
                 "deleted_game_content_counts": deleted_game_content_counts,
+                "deleted_classroom_diagnostic_counts": {
+                    collection: len(rows) for collection, rows in expired_diagnostics.items()
+                },
                 "preserved_snapshots": True,
                 "preserved_backups": True,
                 "message": "Firestore 자료는 삭제됐지만 Storage 정리가 아직 끝나지 않았습니다. 복구 작업이 재시도되며 작업 번호를 기록해 주세요.",
@@ -1048,6 +1113,9 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
             "deleted_version_media_count": deleted_version_media_cnt,
             "deleted_ai_authoring_jobs_count": deleted_ai_authoring_jobs_cnt,
             "deleted_game_content_counts": deleted_game_content_counts,
+            "deleted_classroom_diagnostic_counts": {
+                collection: len(rows) for collection, rows in expired_diagnostics.items()
+            },
             "preserved_snapshots": True,
             "preserved_backups": True,
             "message": f"보존 기한이 지난 자료를 삭제했습니다. 복구 가능한 보호 백업은 {backup_path}에 보관되어 있습니다.",

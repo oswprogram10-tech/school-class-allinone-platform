@@ -55,6 +55,22 @@ class RetentionPreviewHashTests(unittest.TestCase):
         )
         self.assertNotEqual(before, after)
 
+    def test_hash_covers_expired_classroom_diagnostic_records(self):
+        before = retention_deletion_preview_hash(
+            "class-1", [], [], [], [], [], [], [], [], [],
+        )
+        after = retention_deletion_preview_hash(
+            "class-1", [], [], [], [], [], [], [], [], [],
+            ["classroomDiagnosticSessions:session-1", "classroomDiagnosticSubmissions:submission-1"],
+        )
+        reordered = retention_deletion_preview_hash(
+            "class-1", [], [], [], [], [], [], [], [], [],
+            ["classroomDiagnosticSubmissions:submission-1", "classroomDiagnosticSessions:session-1"],
+        )
+
+        self.assertNotEqual(before, after)
+        self.assertEqual(after, reordered)
+
 
 if __name__ == "__main__":
     unittest.main()

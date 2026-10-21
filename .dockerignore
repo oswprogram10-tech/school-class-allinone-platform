@@ -8,6 +8,7 @@
 !cloud/identity_routes.py
 !cloud/evaluation_materials_routes.py
 !cloud/account_setup_routes.py
+!cloud/network_diagnostics_routes.py
 !cloud/assessment_routes.py
 !cloud/backup_routes.py
 !cloud/classroom_routes.py
@@ -57,6 +58,17 @@
 !cloud/question_types.py
 !cloud/secret_keys.py
 !cloud/service_container.py
+!cloud/network_diagnostics.py
+!cloud/classroom_diagnostics.py
+!cloud/classroom_diagnostic_routes.py
+!cloud/ai_provider_client.py
+!cloud/evaluation_ai_live.py
+!cloud/migration.py
+!cloud/server_game_build.py
+!cloud/server_game_cloud.py
+!cloud/server_game_package.py
+!cloud/server_game_routes.py
+!cloud/server_game_service.py
 !cloud/tasks_announcements.py
 !cloud/tasks_announcements_routes.py
 !cloud/classroom_toolkit.py

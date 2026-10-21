@@ -11,9 +11,10 @@ import unittest
 import uuid
 
 from cloud.account_setup import defaults, normalize_approvals, normalize_document, normalize_policy
-from cloud.api_server import ThreadingHTTPServer, handler_for
+from cloud.api_server import ThreadingHTTPServer, handler_for, maintenance_write_blocked
 from cloud.config import Settings
 from cloud.identity import IdentityError, IdentityService, _email_key
+from cloud.network_diagnostics import NetworkDiagnosticsService
 
 
 class AccountSetupValidationTests(unittest.TestCase):
@@ -32,6 +33,9 @@ class AccountSetupValidationTests(unittest.TestCase):
                "THINKGROW_TEACHER_SIGNUP_INVITE": "synthetic"}
         settings = Settings.load(env)
         self.assertFalse(settings.status()["ready"])
+        self.assertTrue(maintenance_write_blocked(settings, "/api/essay/answer", "POST"))
+        self.assertFalse(maintenance_write_blocked(settings, "/api/essay/backup-preview", "POST"))
+        self.assertFalse(maintenance_write_blocked(settings, "/api/essay/answer", "GET"))
         with ThreadingHTTPServer(("127.0.0.1", 0), handler_for(settings)) as server:
             worker = threading.Thread(target=server.serve_forever, daemon=True)
             worker.start()
@@ -98,6 +102,7 @@ class FirebaseAccountSetupTests(unittest.TestCase):
 
     def setUp(self):
         self.accounts, self.classes, self.students, self.lessons = [], [], [], []
+        self.diagnostic_sessions = []
         self.addCleanup(self.cleanup_fixtures)
 
     def call(self, path, payload=None, cookie="", origin=None):
@@ -192,6 +197,86 @@ class FirebaseAccountSetupTests(unittest.TestCase):
         finally:
             self.identity.settings = previous
 
+    def test_classroom_diagnostic_is_live_class_scoped_private_and_idempotent(self):
+        _, teacher_cookie = self.teacher()
+        self.assertEqual(self.call("/api/essay/teacher-setup-save", self.approved_payload(), teacher_cookie)[0], 200)
+        _, room, _ = self.call("/api/essay/class", {"name": "합성 진단 학급", "grade": "4"}, teacher_cookie)
+        self.assertEqual(room.get("name"), "합성 진단 학급"); self.classes.append(room["id"])
+        _, student, _ = self.call("/api/essay/student", {
+            "class_id": room["id"], "name": "진단 합성 학생", "number": "1"}, teacher_cookie)
+        self.students.append(student)
+        _, classmate, _ = self.call("/api/essay/student", {
+            "class_id": room["id"], "name": "같은 반 합성 학생", "number": "2"}, teacher_cookie)
+        self.students.append(classmate)
+        _, other_room, _ = self.call("/api/essay/class", {"name": "다른 합성 학급", "grade": "4"}, teacher_cookie)
+        self.classes.append(other_room["id"])
+        _, outsider, _ = self.call("/api/essay/student", {
+            "class_id": other_room["id"], "name": "다른 반 합성 학생", "number": "1"}, teacher_cookie)
+        self.students.append(outsider)
+
+        def student_cookie(profile):
+            status, _, headers = self.call("/api/essay/login", {"login": profile["login"], "password": profile["code"]})
+            self.assertEqual(status, 200)
+            jar = SimpleCookie(); jar.load(headers["Set-Cookie"])
+            return jar["__session"].value
+
+        student_session = student_cookie(student)
+        classmate_session = student_cookie(classmate)
+        outsider_session = student_cookie(outsider)
+        start = {"action": "start", "class_id": room["id"], "subject_code": "math",
+                 "subject": "수학", "prompt": "분수의 곱셈을 설명해 보세요."}
+        status, created, _ = self.call("/api/essay/diagnostic-session", start, teacher_cookie)
+        self.assertEqual(status, 200, created)
+        session_id = created["session"]["id"]
+        self.diagnostic_sessions.append((session_id, room["id"]))
+        self.assertEqual(self.call("/api/essay/diagnostic-session", start, teacher_cookie)[0], 409)
+        sessions = self.call("/api/essay/diagnostic-sessions", cookie=student_session)
+        self.assertEqual(sessions[0], 200); self.assertEqual(sessions[1][0]["class_id"], room["id"])
+
+        answer = "합성 답안: 분수의 곱셈을 넓이 모형으로 설명합니다."
+        request_id = uuid.uuid4().hex
+        payload = {"class_id": room["id"], "session_id": session_id, "request_id": request_id,
+                   "answer": answer, "student_id": outsider["id"], "student_name": "위조 이름", "scores": {"axis_1": 5}}
+        status, saved, _ = self.call("/api/essay/diagnostic-submit", payload, student_session)
+        self.assertEqual(status, 200, saved); self.assertEqual(saved["revision"], 1)
+        duplicate = self.call("/api/essay/diagnostic-submit", payload, student_session)
+        self.assertEqual(duplicate[0], 200); self.assertTrue(duplicate[1]["duplicate"])
+        events = self.call(f"/api/essay/diagnostic-events?class_id={room['id']}&session_id={session_id}&since=0",
+                           cookie=teacher_cookie)
+        self.assertEqual(events[0], 200); self.assertEqual([e["type"] for e in events[1]["events"]], ["STUDENT_SUBMIT"])
+        self.assertNotIn(answer, json.dumps(events[1])); self.assertNotIn("scores", json.dumps(events[1]))
+        student_events = self.call(f"/api/essay/diagnostic-events?class_id={room['id']}&session_id={session_id}&since=0",
+                                   cookie=student_session)
+        self.assertEqual(student_events[0], 200); self.assertEqual(student_events[1]["events"], [])
+        self.assertEqual(student_events[1]["next_cursor"], 1)
+        own = self.call(f"/api/essay/diagnostic-submissions?class_id={room['id']}&session_id={session_id}",
+                        cookie=student_session)
+        self.assertEqual(own[0], 200); self.assertEqual(own[1]["submissions"][0]["answer"], answer)
+        self.assertEqual(own[1]["submissions"][0]["name"], "진단 합성 학생")
+        cross_class = self.call(f"/api/essay/diagnostic-submissions?class_id={room['id']}&session_id={session_id}",
+                                cookie=outsider_session)
+        self.assertEqual(cross_class[0], 403)
+
+        changed = {"type": "CHANGE_SUBJECT", "class_id": room["id"], "session_id": session_id,
+                   "subject_code": "science", "subject": "과학", "prompt": "관찰한 점을 설명해 보세요."}
+        self.assertEqual(self.call("/api/essay/diagnostic-message", changed, teacher_cookie)[0], 200)
+        resolved = {"type": "TEACHER_RESOLVED", "class_id": room["id"], "session_id": session_id,
+                    "student_id": student["id"], "memo": "합성 확인 알림"}
+        self.assertEqual(self.call("/api/essay/diagnostic-message", resolved, teacher_cookie)[0], 200)
+        targeted = self.call(f"/api/essay/diagnostic-events?class_id={room['id']}&session_id={session_id}&since=1",
+                             cookie=student_session)
+        self.assertEqual([e["type"] for e in targeted[1]["events"]], ["CHANGE_SUBJECT", "TEACHER_RESOLVED"])
+        self.assertEqual(targeted[1]["events"][1]["memo"], "합성 확인 알림")
+        not_targeted = self.call(f"/api/essay/diagnostic-events?class_id={room['id']}&session_id={session_id}&since=2",
+                                 cookie=classmate_session)
+        self.assertEqual(not_targeted[1]["events"], [])
+        self.assertEqual(not_targeted[1]["next_cursor"], 3)
+        status, closed, _ = self.call("/api/essay/diagnostic-session",
+            {"action": "end", "class_id": room["id"], "session_id": session_id}, teacher_cookie)
+        self.assertEqual(status, 200, closed); self.assertFalse(closed["active"])
+        denied = self.call("/api/essay/diagnostic-submit", {**payload, "request_id": uuid.uuid4().hex}, student_session)
+        self.assertEqual(denied[0], 409)
+
     def test_isolation_revision_conflict_and_draft(self):
         owner, cookie = self.teacher(); other, second = self.teacher()
         payload = self.approved_payload(); payload["owner_id"] = other
@@ -235,6 +320,77 @@ class FirebaseAccountSetupTests(unittest.TestCase):
         self.assertEqual(stored["encrypted_key"], after["encrypted_key"])
         self.assertTrue(self.call("/api/essay/ai-settings", cookie=cookie)[1]["account_enabled"])
 
+    def test_first_setup_can_register_each_teacher_selected_provider(self):
+        owner, cookie = self.teacher()
+        models = {"openai": "gpt-4o-mini", "anthropic": "claude-sonnet-4-6",
+                  "gemini": "gemini-3.5-flash-lite"}
+        setup_revision = ai_revision = 0
+        for provider, model in models.items():
+            key = "synthetic-" + provider + "-teacher-secret"
+            payload = self.approved_payload(setup_revision)
+            payload["ai_account"] = {"revision": ai_revision, "provider_id": provider,
+                                     "api_key": key, "model": model, "enabled": True}
+            status, row, _ = self.call("/api/essay/teacher-setup-save", payload, cookie)
+            self.assertEqual(status, 200, row)
+            self.assertNotIn(key, json.dumps(row))
+            setup_revision += 1; ai_revision += 1
+
+            status, settings, _ = self.call("/api/essay/ai-settings", cookie=cookie)
+            self.assertEqual(status, 200)
+            self.assertEqual(settings["provider_id"], provider)
+            self.assertNotIn(key, json.dumps(settings))
+            selected = next(item for item in settings["providers"] if item["provider_id"] == provider)
+            self.assertTrue(selected["has_key"])
+            status, tested, _ = self.call(f"/api/essay/ai-provider-test?provider_id={provider}", cookie=cookie)
+            self.assertEqual(status, 200, tested)
+            self.assertTrue(tested["available"], tested)
+
+        stored = self.identity.db.collection("teacherAIAccounts").document(owner).get().to_dict()
+        self.assertEqual(set(stored["provider_keys"]), set(models))
+        for key in ("openai", "anthropic", "gemini"):
+            self.assertNotIn("synthetic-" + key + "-teacher-secret", json.dumps(stored, default=str))
+
+    def test_teacher_network_diagnostic_invite_is_bounded_private_and_deletable(self):
+        owner, cookie = self.teacher(); other, other_cookie = self.teacher()
+        status, created, _ = self.call("/api/essay/network-test-create", {"max_devices": 2}, cookie)
+        self.assertEqual(status, 200, created)
+        self.assertEqual(created["status"], "waiting")
+        self.assertEqual(created["max_devices"], 2)
+        self.assertNotIn(owner, json.dumps(created))
+        run_id, join_token = created["run_id"], created["join_token"]
+        join = lambda device: self.call("/api/essay/network-test-join", {
+            "run_id": run_id, "join_token": join_token, "device_type": device})
+        status, _, _ = self.call("/api/essay/network-test-join", {
+            "run_id": run_id, "join_token": "x" * 43, "device_type": "pc"},
+            origin="https://unexpected.invalid")
+        self.assertEqual(status, 403)
+        first_status, first, _ = join("pc")
+        second_status, second, _ = join("phone")
+        self.assertEqual(first_status, 200, first); self.assertEqual(second_status, 200, second)
+        self.assertTrue(0 <= first["start_in_seconds"] <= 90)
+        self.assertNotIn(join_token, json.dumps(first))
+        self.assertNotIn(join_token, json.dumps(second))
+        self.assertEqual(join("tablet")[0], 409)
+        status, overview, _ = self.call("/api/essay/network-test-status?run_id=" + run_id, cookie=cookie)
+        self.assertEqual(status, 200, overview)
+        self.assertEqual(overview["participant_count"], 2)
+        self.assertEqual({row["device_type"] for row in overview["reports"]}, {"pc", "phone"})
+        self.assertEqual(self.call("/api/essay/network-test-status?run_id=" + run_id,
+                                   cookie=other_cookie)[0], 403)
+        status, deleted, _ = self.call("/api/essay/network-test-close", {"run_id": run_id}, cookie)
+        self.assertEqual(status, 200, deleted); self.assertEqual(deleted["deleted_reports"], 2)
+        self.assertFalse(self.identity.db.collection("networkDiagnosticRuns").document(run_id).get().exists)
+
+    def test_network_probe_report_schema_is_strict_and_contains_no_free_text(self):
+        valid = {key: {"count": 3, "failures": 0, "samples_ms": [10, 12, 11]}
+                 for key in ("health", "ready", "api")}
+        self.assertEqual(NetworkDiagnosticsService._clean_report(valid)["health"]["count"], 3)
+        with self.assertRaises(IdentityError):
+            NetworkDiagnosticsService._clean_report({**valid, "student_name": "합성 이름"})
+        with self.assertRaises(IdentityError):
+            NetworkDiagnosticsService._clean_report({**valid, "api": {"count": 999, "failures": 0,
+                "samples_ms": [1] * 999}})
+
     def test_problem_bank_compatibility_and_anonymous_vote_follow_school_gate(self):
         status, data, _ = self.call("/api/essay/drafts")
         self.assertEqual(status, 401, data)
@@ -263,6 +419,12 @@ class FirebaseAccountSetupTests(unittest.TestCase):
         self.assertEqual(self.call("/api/vote/verify-code", {"class_id": room["id"], "code": poll["join_code"]})[0], 409)
 
     def cleanup_fixtures(self):
+        for session_id, class_id in self.diagnostic_sessions:
+            for collection in ("classroomDiagnosticEvents", "classroomDiagnosticSubmissions"):
+                for row in self.identity.db.collection(collection).where("session_id", "==", session_id).stream():
+                    row.reference.delete()
+            self.identity.db.collection("classroomDiagnosticSessions").document(session_id).delete()
+            self.identity.db.collection("classroomDiagnosticClassState").document(class_id).delete()
         for lesson_id in self.lessons:
             for token in self.identity.db.collection("lessonEntryTokens").where("lesson_id", "==", lesson_id).stream():
                 token.reference.delete()

@@ -38,7 +38,7 @@ import uuid
 from cloud.api_server import ThreadingHTTPServer, handler_for
 from cloud.config import Settings
 from cloud.evaluation_materials import EvaluationMaterialsService
-from cloud.identity import IdentityError, _digest, _email_key
+from cloud.identity import IdentityError, IdentityService, _digest, _email_key
 
 EMULATOR_VARIABLES = ("FIREBASE_AUTH_EMULATOR_HOST", "FIRESTORE_EMULATOR_HOST", "FIREBASE_STORAGE_EMULATOR_HOST")
 
@@ -399,6 +399,14 @@ class FirebaseStage4Tests(unittest.TestCase):
 
             for cid in [c.id for c in admin.db.collection("classes").where("owner_id", "==", tid).stream()]:
                 track(admin.db.collection("classes").document(cid))
+                for collection in (
+                    "classroomDiagnosticClassState",
+                    "classroomDiagnosticSessions",
+                    "classroomDiagnosticSubmissions",
+                    "classroomDiagnosticEvents",
+                ):
+                    for diagnostic in admin.db.collection(collection).where("class_id", "==", cid).stream():
+                        track(diagnostic.reference)
                 for g in admin.db.collection("classTeacherGrants").where("class_id", "==", cid).stream():
                     track(g.reference)
                 for m in admin.db.collection("classMemberships").where("class_id", "==", cid).stream():
@@ -471,6 +479,8 @@ class FirebaseStage4Tests(unittest.TestCase):
                 track(daily_usage.reference)
             track(admin.db.collection("teacherPolicies").document(tid))
             track(admin.db.collection("retentionPolicies").document(tid))
+            for usage in admin.db.collection("aiProviderUsageDaily").where("owner_id", "==", tid).stream():
+                track(usage.reference)
             for met in admin.db.collection("aiRequestMetrics").where("actor_id", "==", tid).stream():
                 track(met.reference)
             for prop in admin.db.collection("aiProposals").where("owner_id", "==", tid).stream():
@@ -742,10 +752,10 @@ class FirebaseStage4Tests(unittest.TestCase):
         self.assertNotIn(valid_key, json.dumps(sets))
         self.assertFalse(sets.get("policy_approved", False), "External AI must NOT be reported as approved before explicit confirmation")
 
-        # 4. Deliberation without student external AI consent is denied (403)
+        # 4. Deliberation without student external AI consent is denied before any external request.
         delib_req = {"assignment_id": aid, "student_id": s1["id"]}
         status, _, _ = self.call("/api/essay/ai-deliberation-preview", "POST", delib_req, cookie=t1["cookie"])
-        self.assertEqual(status, 403)
+        self.assertEqual(status, 409)
 
         # Set up and confirm class retention policy without external AI approval
         status, s_pol, _ = self.call("/api/essay/retention-policy-save", "POST",
@@ -804,7 +814,12 @@ class FirebaseStage4Tests(unittest.TestCase):
         status, p_res, _ = self.call("/api/essay/processing-save", "POST", perm_payload, cookie=t1["cookie"])
         self.assertEqual(status, 200, p_res)
 
-        # 5. Deliberation preview now succeeds with side-by-side perspectives
+        # 5. Deliberation requires an explicit preview/hash and external-send confirmation
+        status, delib_preview, _ = self.call("/api/essay/ai-preview", "POST",
+                                            {"assignment_id": aid, "student_id": s1["id"], "kind": "grade"},
+                                            cookie=t1["cookie"])
+        self.assertEqual(status, 200, delib_preview)
+        delib_req.update(reviewed=True, confirm_external=True, preview_hash=delib_preview["hash"])
         status, delib, _ = self.call("/api/essay/ai-deliberation-preview", "POST", delib_req, cookie=t1["cookie"])
         self.assertEqual(status, 200, delib)
         self.assertIn("perspective_a", delib)
@@ -839,6 +854,45 @@ class FirebaseStage4Tests(unittest.TestCase):
         self.assertEqual(status, 200, obs)
         self.assertIn("today_requests", obs)
         self.assertIn("simulated_requests", obs)
+        self.assertGreaterEqual(obs["today_requests"], 2)
+        usage_id = hashlib.sha256(t1["id"].encode()).hexdigest()[:32] + "__" + datetime.now(timezone.utc).date().isoformat()
+        admin = IdentityService(self.settings)
+        usage = admin.db.collection("aiProviderUsageDaily").document(usage_id).get()
+        self.assertTrue(usage.exists)
+        self.assertGreaterEqual(usage.to_dict().get("count", 0), 2)
+
+    def test_teacher_ai_keys_are_provider_scoped_for_openai_claude_and_gemini(self):
+        teacher = self.register_teacher("ai-multi-provider")
+        models = {"openai": "gpt-4o-mini", "anthropic": "claude-sonnet-4-6", "gemini": "gemini-3.5-flash-lite"}
+        raw_keys = {provider: "synthetic-" + provider + "-" + secrets.token_hex(12) for provider in models}
+        for provider, model in models.items():
+            status, saved, _ = self.call("/api/essay/ai-account-save", "POST", {
+                "provider_id": provider, "key": raw_keys[provider], "model": model, "enabled": True,
+            }, cookie=teacher["cookie"])
+            self.assertEqual(status, 200, saved)
+            self.assertEqual(saved["provider_id"], provider)
+            status, test_result, _ = self.call(
+                f"/api/essay/ai-provider-test?provider_id={provider}", cookie=teacher["cookie"])
+            self.assertEqual(status, 200, test_result)
+            self.assertTrue(test_result["available"])
+
+        status, settings, _ = self.call("/api/essay/ai-settings", cookie=teacher["cookie"])
+        self.assertEqual(status, 200, settings)
+        self.assertEqual(settings["provider_id"], "gemini")
+        self.assertEqual({row["provider_id"] for row in settings["providers"]}, set(models))
+        self.assertTrue(all(row["has_key"] for row in settings["providers"]))
+        encoded_settings = json.dumps(settings)
+        for key in raw_keys.values():
+            self.assertNotIn(key, encoded_settings)
+
+        admin = IdentityService(self.settings)
+        stored = admin.db.collection("teacherAIAccounts").document(teacher["id"]).get().to_dict()
+        serialized = json.dumps(stored, default=str)
+        for key in raw_keys.values():
+            self.assertNotIn(key, serialized)
+        self.assertEqual(set(stored["provider_keys"]), set(models))
+        self.assertNotEqual(stored["provider_keys"]["openai"]["encrypted_key"],
+                            stored["provider_keys"]["anthropic"]["encrypted_key"])
 
     def test_local_evidence_search_and_revocation(self):
         t1 = self.register_teacher("ev-t1")
@@ -1042,6 +1096,49 @@ class FirebaseStage4Tests(unittest.TestCase):
         expired_date = (datetime.now(timezone.utc) - timedelta(days=400)).isoformat()
         from cloud.identity import IdentityService
         admin = IdentityService(self.settings)
+
+        # An ended live-diagnosis session and its student response/events are
+        # also class records covered by the approved retention policy.
+        status, old_diagnostic, _ = self.call(
+            "/api/essay/diagnostic-session", "POST",
+            {"action": "start", "class_id": c1["id"], "subject_code": "science",
+             "subject": "과학", "prompt": "합성 보존 진단 질문"},
+            cookie=t1["cookie"],
+        )
+        self.assertEqual(status, 200, old_diagnostic)
+        old_diagnostic_id = old_diagnostic["session"]["id"]
+        status, diagnostic_submission, _ = self.call(
+            "/api/essay/diagnostic-submit", "POST",
+            {"class_id": c1["id"], "session_id": old_diagnostic_id,
+             "request_id": secrets.token_hex(16), "answer": "합성 진단 답안"},
+            cookie=s1["cookie"],
+        )
+        self.assertEqual(status, 200, diagnostic_submission)
+        diagnostic_submission_id = f"{old_diagnostic_id}__{s1['id']}"
+        status, ended_diagnostic, _ = self.call(
+            "/api/essay/diagnostic-session", "POST",
+            {"action": "end", "class_id": c1["id"], "session_id": old_diagnostic_id},
+            cookie=t1["cookie"],
+        )
+        self.assertEqual(status, 200, ended_diagnostic)
+        old_diagnostic_ref = admin.db.collection("classroomDiagnosticSessions").document(old_diagnostic_id)
+        old_diagnostic_ref.update({"ended_at": expired_date})
+        old_diagnostic_event_refs = list(
+            admin.db.collection("classroomDiagnosticEvents").where("session_id", "==", old_diagnostic_id).stream()
+        )
+        self.assertEqual(len(old_diagnostic_event_refs), 2)
+
+        # A currently active diagnosis must never enter the expiry plan, even
+        # when another ended session in the same class is expired.
+        status, active_diagnostic, _ = self.call(
+            "/api/essay/diagnostic-session", "POST",
+            {"action": "start", "class_id": c1["id"], "subject_code": "science",
+             "subject": "과학", "prompt": "현재 수업 진단"},
+            cookie=t1["cookie"],
+        )
+        self.assertEqual(status, 200, active_diagnostic)
+        active_diagnostic_id = active_diagnostic["session"]["id"]
+
         v_snaps = list(admin.db.collection("answerVersions").where("assignment_id", "==", aid).stream())
         self.assertEqual(len(v_snaps), 1)
         v_snaps[0].reference.update({"saved_at": expired_date})
@@ -1078,6 +1175,9 @@ class FirebaseStage4Tests(unittest.TestCase):
         self.assertEqual(prev["expired_media_count"], 1)
         self.assertEqual(prev["expired_transcripts_count"], 1)
         self.assertEqual(prev["expired_ai_authoring_jobs_count"], 1)
+        self.assertEqual(prev["expired_classroom_diagnostic_sessions_count"], 1)
+        self.assertEqual(prev["expired_classroom_diagnostic_submissions_count"], 1)
+        self.assertEqual(prev["expired_classroom_diagnostic_events_count"], 2)
         preview_hash = prev.get("preview_hash")
         self.assertTrue(preview_hash)
 
@@ -1114,7 +1214,7 @@ class FirebaseStage4Tests(unittest.TestCase):
                 "/api/essay/retention-delete-execute", "POST", exec_payload, cookie=t1["cookie"]
             )
         self.assertEqual(status, 503, failed_res)
-        self.assertEqual(failed_res.get("code"), "FIRESTORE_COMMIT_FAILED")
+        self.assertEqual(failed_res.get("code"), "FIRESTORE_COMMIT_FAILED", failed_res)
         self.assertTrue(v_snaps[0].reference.get().exists, "Firestore failure must not delete source records")
         self.assertTrue(test_bucket.blob(f"media/{mid}").exists(), "Firestore failure must not delete source media")
         aborted_logs = [
@@ -1191,6 +1291,12 @@ class FirebaseStage4Tests(unittest.TestCase):
         self.assertIn("media", backup_data)
         self.assertIn("transcripts", backup_data)
         self.assertEqual(len(backup_data["ai_authoring_jobs"]), 1)
+        self.assertEqual(len(backup_data["classroom_diagnostics"]["classroomDiagnosticSessions"]), 1)
+        self.assertEqual(len(backup_data["classroom_diagnostics"]["classroomDiagnosticSubmissions"]), 1)
+        self.assertEqual(len(backup_data["classroom_diagnostics"]["classroomDiagnosticEvents"]), 2)
+        backed_up_event = backup_data["classroom_diagnostics"]["classroomDiagnosticEvents"][0]
+        self.assertIsInstance(backed_up_event["id"], int, "Backup must preserve the event sequence field")
+        self.assertIn(backed_up_event["document_id"], {event.id for event in old_diagnostic_event_refs})
         self.assertEqual(len(backup_data["media"]), 1)
         restored_media_bytes = base64.b64decode(backup_data["media"][0]["bytes_b64"])
         self.assertEqual(restored_media_bytes, TINY_PNG, "Pre-deletion backup must preserve complete media bytes for recovery")
@@ -1201,3 +1307,18 @@ class FirebaseStage4Tests(unittest.TestCase):
         self.assertFalse(admin.db.collection("answerMedia").document(mid).get().exists, "Orphaned answerMedia document must be deleted")
         self.assertFalse(admin.db.collection("answerTranscripts").document(tid).get().exists, "Orphaned transcript must be deleted")
         self.assertFalse(bucket.blob(f"media/{mid}").exists(), "Orphaned media blob in Cloud Storage must be deleted")
+        self.assertFalse(old_diagnostic_ref.get().exists, "Expired ended diagnosis session must be deleted")
+        self.assertFalse(
+            admin.db.collection("classroomDiagnosticSubmissions").document(diagnostic_submission_id).get().exists,
+            "Expired diagnosis response must be deleted with its session",
+        )
+        self.assertTrue(
+            all(not event.reference.get().exists for event in old_diagnostic_event_refs),
+            "Expired diagnosis events must be deleted with their session",
+        )
+        self.assertTrue(
+            admin.db.collection("classroomDiagnosticSessions").document(active_diagnostic_id).get().exists,
+            "Active diagnosis session must not be deleted by retention cleanup",
+        )
+        pointer = admin.db.collection("classroomDiagnosticClassState").document(c1["id"]).get().to_dict()
+        self.assertEqual(pointer.get("active_session_id"), active_diagnostic_id)

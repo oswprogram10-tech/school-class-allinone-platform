@@ -1,0 +1,153 @@
+'use strict';
+// Proxy approved remote containers only. Uploaded game code is never loaded here.
+const http = require('node:http'), https = require('node:https');
+const PREFIX = '/api/games/server-sessions/play/';
+const MAX_BODY = 16 * 1024 * 1024;
+const ALLOWED = new Set(['accept','accept-language','content-type','content-length','range','if-none-match','if-modified-since']);
+function route(value) {
+  if (!value.startsWith(PREFIX)) return null;
+  let decoded = value.split('?')[0];
+  for (let n=0;n<3;n++) {
+    decoded = decodeURIComponent(decoded);
+    if (/[\\\r\n\0]/.test(decoded) || decoded.split('/').some(p=>p==='.'||p==='..')) throw Error('Invalid game path');
+  }
+  const match = value.match(/^\/api\/games\/server-sessions\/play\/([a-f0-9]{32})\/([A-Za-z0-9_-]{32,100})(\/[^#]*)$/);
+  if (!match) throw Error('Invalid game route');
+  return {id:match[1],session:match[2],prefix:PREFIX+match[1]+'/'+match[2],path:match[3]};
+}
+function error(res, status, message) {
+  if (res.headersSent) {res.destroy();return true;}
+  res.writeHead(status, {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','Referrer-Policy':'no-referrer'});
+  res.end(JSON.stringify({error:message}));
+  return true;
+}
+function escape(value) {return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function shim(prefix, context) {
+  return `(()=>{const p=${JSON.stringify(prefix)},o=location.origin;window.ThinkgrowGame=${JSON.stringify({...context,base_path:prefix}).replace(/</g,'\\u003c')};
+  function url(v){let s=String(v);if(s.startsWith(o+'/'))s=s.slice(o.length);if(s.startsWith('/')&&!s.startsWith('//')&&!s.startsWith(p+'/'))return p+s;return s;}
+  const f=window.fetch;window.fetch=(v,i={})=>f(v instanceof Request?new Request(url(v.url),v):url(v),{...i,credentials:'omit'});
+  const x=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u,...a){this.withCredentials=false;return x.call(this,m,url(u),...a);};
+  const W=window.WebSocket;window.WebSocket=class extends W{constructor(u,...a){let s=String(u);if(s.startsWith('/'))s=o.replace(/^http/,'ws')+url(s);else if(s.startsWith(o.replace(/^http/,'ws')+'/'))s=o.replace(/^http/,'ws')+url(s.slice(o.replace(/^http/,'ws').length));super(s,...a);}};
+  const E=window.EventSource;if(E)window.EventSource=class extends E{constructor(u,i={}){super(url(u),{...i,withCredentials:false});}};
+  })();`;
+}
+function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstream=false}) {
+  const activeSockets=new Set();
+  function upstream(ctx) {
+    const target = new URL(ctx.origin);
+    if (target.username||target.password||target.pathname!=='/'||target.search||target.hash ||
+        !(target.protocol==='https:'&&target.hostname.endsWith('.run.app')&&!target.port) &&
+        !(allowLocalUpstream&&target.protocol==='http:'&&target.hostname==='127.0.0.1')) throw Error('Unapproved runtime origin');
+    return target;
+  }
+  async function authorize(req,target) {
+    if(req.headers.origin && !['null',origin].includes(req.headers.origin)) {const e=Error('허용되지 않은 게임 접속입니다.');e.status=403;throw e;}
+    return call('authorize',{session_id:target.id,session:target.session});
+  }
+  function headers(req,ctx,target,ws=false) {
+    const result={};for(const [key,value]of Object.entries(req.headers))if(ALLOWED.has(key))result[key]=value;
+    result.host=target.host;result.origin=target.origin;
+    result['x-serverless-authorization']='Bearer '+ctx.id_token;
+    result['x-thinkgrow-context']=Buffer.from(JSON.stringify(ctx.context)).toString('base64url');
+    if(ws)for(const key of ['sec-websocket-key','sec-websocket-version','sec-websocket-protocol'])if(req.headers[key])result[key]=req.headers[key];
+    return result;
+  }
+  function responseHeaders(response,target,runtimeOrigin) {
+    const result={};for(const key of ['content-type','etag','last-modified','content-range','accept-ranges'])if(response.headers[key])result[key]=response.headers[key];
+    Object.assign(result,{'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff',
+      'Content-Security-Policy':"sandbox allow-scripts allow-forms; default-src "+origin+" data: blob:; script-src "+origin+" 'unsafe-inline' blob:; style-src "+origin+" 'unsafe-inline'; connect-src "+origin+" "+origin.replace(/^http/,'ws')+"; base-uri 'none'; frame-ancestors "+origin+"; form-action "+origin,
+      'Access-Control-Allow-Origin':'null','Access-Control-Allow-Credentials':'true','Vary':'Origin'});
+    if(response.headers.location) {
+      const location=new URL(response.headers.location,runtimeOrigin+target.path);
+      if(location.origin!==runtimeOrigin) throw Error('External game redirect refused');
+      result.Location=target.prefix+location.pathname+location.search;
+    }
+    return result;
+  }
+  async function handle(req,res) {
+    if(req.url.split('?')[0]==='/server-game-launch') {
+      try {
+        if(req.method!=='POST')return error(res,405,'게임 화면에서 입장해 주세요.');
+        if(req.headers.origin!==hostingOrigin)return error(res,403,'허용되지 않은 접속 주소입니다.');
+        let raw='',size=0;for await(const chunk of req){size+=chunk.length;if(size>16384)return error(res,413,'요청이 너무 큽니다.');raw+=chunk;}
+        const result=await call('exchange',{ticket:new URLSearchParams(raw).get('ticket')});
+        if(!/^[a-f0-9]{32}$/.test(result.session_id)||!/^[A-Za-z0-9_-]{32,100}$/.test(result.session))throw Error('Invalid gateway session');
+        // Revocable game-only capability; never log this path or forward it upstream.
+        const prefix=PREFIX+result.session_id+'/'+result.session,entry=result.entry||'/';
+        if(!entry.startsWith('/')||entry.startsWith('//')||/[\\\r\n]/.test(entry))throw Error('Invalid game entry');
+        route(prefix+entry);
+        res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Referrer-Policy':'no-referrer',
+          'Content-Security-Policy':"default-src 'none'; frame-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'"});
+        res.end('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>게임 활동</title>'+
+          '<a href="'+escape(hostingOrigin)+'" rel="noreferrer">배움터로 돌아가기</a><iframe title="게임 활동" referrerpolicy="no-referrer" sandbox="allow-scripts allow-forms" style="display:block;width:100%;height:92vh;border:0" src="'+escape(prefix+entry)+'"></iframe>');
+      }catch(e){error(res,e.status||503,e.status?e.message:'게임 입장을 준비하지 못했습니다. 다시 입장해 주세요.');}
+      return true;
+    }
+    if(!req.url.startsWith(PREFIX))return false;
+    try {
+      const target=route(req.url);
+      // Browsers never attach cookies to CORS preflight. This response carries no game data.
+      if(req.method==='OPTIONS'){
+        if(!['null',origin].includes(req.headers.origin))return error(res,403,'허용되지 않은 접속입니다.');
+        res.writeHead(204,{'Access-Control-Allow-Origin':'null','Access-Control-Allow-Credentials':'true',
+          'Access-Control-Allow-Methods':'GET, HEAD, POST, PUT, PATCH, DELETE','Access-Control-Allow-Headers':'Content-Type, Range','Vary':'Origin'});res.end();return true;
+      }
+      const ctx=await authorize(req,target),destination=upstream(ctx);
+      if(!['GET','HEAD','POST','PUT','PATCH','DELETE','OPTIONS'].includes(req.method))return error(res,405,'지원하지 않는 요청입니다.');
+      if(Number(req.headers['content-length']||0)>MAX_BODY)return error(res,413,'요청이 너무 큽니다.');
+      if(target.path.split('?')[0]==='/__thinkgrow_gateway.js'){
+        res.writeHead(200,{'Content-Type':'application/javascript','Cache-Control':'no-store','Access-Control-Allow-Origin':'null','Access-Control-Allow-Credentials':'true'});
+        res.end(shim(target.prefix,ctx.context));return true;
+      }
+      const transport=destination.protocol==='https:'?https:http;
+      const proxy=transport.request(destination,{method:req.method,path:target.path,headers:headers(req,ctx,destination),timeout:300000},r=>{
+        try {
+          const h=responseHeaders(r,target,destination.origin),type=String(r.headers['content-type']||'');
+          if(r.headers['content-encoding']&&r.headers['content-encoding']!=='identity')throw Error('Unexpected encoding');
+          if(/text\/html|text\/css|javascript/.test(type)) {
+            const chunks=[];let size=0;r.on('data',chunk=>{size+=chunk.length;if(size>4*1024*1024)r.destroy(Error('Runtime page too large'));else chunks.push(chunk);});
+            r.on('end',()=>{
+              let value=Buffer.concat(chunks).toString('utf8');
+              if(type.includes('text/html')) {
+                value=value.replace(/((?:src|href|action)=["'])\/(?!\/)/gi,'$1'+target.prefix+'/');
+                value=value.replace(/<script\b([^>]*\bsrc=[^>]*)>/gi,(match,attrs)=>/\bcrossorigin\s*=/i.test(attrs)?match:'<script crossorigin="anonymous"'+attrs+'>');
+                const boot='<script>'+shim(target.prefix,ctx.context)+'</script>';
+                value=/<head(?:\s[^>]*)?>/i.test(value)?value.replace(/<head(?:\s[^>]*)?>/i,m=>m+boot):boot+value;
+              }else if(type.includes('text/css'))value=value.replace(/url\((['"]?)\/(?!\/)/g,'url($1'+target.prefix+'/').replace(/(@import\s*['"])\/(?!\/)/g,'$1'+target.prefix+'/');
+              else value=value.replace(/((?:from\s*|import\s*)['"])\/(?!\/)/g,'$1'+target.prefix+'/').replace(/(\bimport\s*\(\s*['"])\/(?!\/)/g,'$1'+target.prefix+'/');
+              res.writeHead(r.statusCode,h);res.end(value);
+            });
+          }else {let total=0;r.on('data',chunk=>{total+=chunk.length;if(total>64*1024*1024)r.destroy(Error('Runtime response too large'));});res.writeHead(r.statusCode,h);r.pipe(res);}
+          r.on('error',()=>error(res,502,'게임 응답을 받지 못했습니다.'));
+          let checking=false;const timer=setInterval(async()=>{if(checking)return;checking=true;try{await authorize(req,target);}catch{r.destroy();res.destroy();}finally{checking=false;}},5000);
+          res.on('close',()=>{clearInterval(timer);r.destroy();});
+        }catch{r.destroy();error(res,502,'게임 응답을 확인하지 못했습니다.');}
+      });
+      let sent=0;req.on('data',chunk=>{sent+=chunk.length;if(sent>MAX_BODY){proxy.destroy();error(res,413,'요청이 너무 큽니다.');}});
+      proxy.on('timeout',()=>proxy.destroy());proxy.on('error',()=>error(res,502,'게임 서버에 연결하지 못했습니다.'));
+      res.on('close',()=>proxy.destroy());req.pipe(proxy);
+    }catch(e){error(res,e.status||403,e.status?e.message:'게임 입장 경로를 확인해 주세요.');}
+    return true;
+  }
+  async function upgrade(req,socket,head) {
+    try {
+      const target=route(req.url),ctx=await authorize(req,target),destination=upstream(ctx);
+      if(!target||!['null',origin].includes(req.headers.origin))throw Error('Forbidden');
+      const h=headers(req,ctx,destination,true);h.connection='Upgrade';h.upgrade='websocket';
+      const proxy=(destination.protocol==='https:'?https:http).request(destination,{path:target.path,headers:h,timeout:10000});
+      proxy.on('upgrade',(response,peer,upstreamHead)=>{
+        activeSockets.add(socket);
+        const result=['HTTP/1.1 101 Switching Protocols','Upgrade: websocket','Connection: Upgrade'];
+        for(const key of ['sec-websocket-accept','sec-websocket-protocol'])if(response.headers[key])result.push(key+': '+response.headers[key]);
+        socket.write(result.join('\r\n')+'\r\n\r\n');
+        if(upstreamHead.length)socket.write(upstreamHead);if(head.length)peer.write(head);
+        socket.pipe(peer).pipe(socket);
+        let checking=false;const timer=setInterval(async()=>{if(checking)return;checking=true;try{await authorize(req,target);}catch{socket.destroy();}finally{checking=false;}},5000);
+        socket.on('close',()=>{activeSockets.delete(socket);clearInterval(timer);peer.destroy();});socket.on('error',()=>peer.destroy());peer.on('error',()=>socket.destroy());peer.on('close',()=>socket.destroy());
+      });
+      proxy.on('response',r=>{r.resume();socket.destroy();});proxy.on('error',()=>socket.destroy());proxy.on('timeout',()=>proxy.destroy());proxy.end();
+    }catch{socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');}
+  }
+  return {handle,upgrade,matches:value=>value.startsWith(PREFIX),close:()=>{for(const socket of activeSockets)socket.destroy();}};
+}
+module.exports={createServerGameGateway,route};

@@ -94,6 +94,10 @@ COLLECTION_RULES = (
     CollectionRule("curriculumStandards", ((WHERE_TEACHER, "owner_id"),)),
     CollectionRule("observations", ((WHERE_TEACHER, "teacher_id"),)),
     CollectionRule("auditLogs", ((WHERE_TEACHER, "actor_id"),), privacy="audit"),
+    CollectionRule("migrationImports", ((WHERE_TEACHER, "owner_id"),), privacy="audit",
+                   note="migration receipt and idempotency ledger; no source identity map retained after completion"),
+    CollectionRule("migrationRecords", ((WHERE_TEACHER, "owner_id"),), privacy="student_work",
+                   note="teacher-private, imported historical student/extension records; never activated by restore"),
     CollectionRule("gameModules", ((WHERE_TEACHER, "owner_id"),), storage=True,
                    note="owner-scoped install metadata (install_id/source_module_id split) plus verified immutable package ZIP containing every serving file"),
     CollectionRule("gameModuleBackups", ((WHERE_TEACHER, "owner_id"),), storage=True,
@@ -104,6 +108,8 @@ COLLECTION_RULES = (
                    note="teacher-submitted reports and reviewer decisions; each reporting teacher owns their report record"),
     CollectionRule("gameSubmissions", ((WHERE_TEACHER, "owner_id"),), storage=True,
                    note="teacher-owned original package submission, review metadata, and immutable ZIP; review state changes never delete the original"),
+    CollectionRule("serverGameSubmissions", ((WHERE_TEACHER, "owner_id"),), storage=True, runtime=True,
+                   note="teacher-owned server game submission, review/build metadata, and quarantined ZIP"),
     # Classes owned by the teacher and everything keyed to them.
     CollectionRule("classes", ((DOC_CLASS, None),)),
     CollectionRule("classMemberships", ((WHERE_CLASS, "class_id"),)),
@@ -130,6 +136,14 @@ COLLECTION_RULES = (
     CollectionRule("studentPortfolios", ((WHERE_CLASS, "class_id"),)),
     CollectionRule("schoolRecordDrafts", ((WHERE_CLASS, "class_id"),)),
     CollectionRule("lessons", ((WHERE_CLASS, "class_id"),)),
+    CollectionRule("classroomDiagnosticClassState", ((WHERE_CLASS, "class_id"),), runtime=True,
+                   note="class-scoped current-session pointer captured with its matching session"),
+    CollectionRule("classroomDiagnosticSessions", ((WHERE_CLASS, "class_id"),), runtime=True,
+                   note="class-scoped formative diagnosis session metadata and live cursor"),
+    CollectionRule("classroomDiagnosticEvents", ((WHERE_CLASS, "class_id"),), privacy="student_work", runtime=True,
+                   note="class-scoped subject changes, submission notices and targeted teacher feedback; event payloads exclude answer text"),
+    CollectionRule("classroomDiagnosticSubmissions", ((WHERE_CLASS, "class_id"),), privacy="student_work",
+                   note="latest student formative response per student/session; teacher-visible, not an official grade"),
     CollectionRule("polls", ((WHERE_CLASS, "class_id"),)),
     CollectionRule("pollVoterHashes", ((WHERE_CLASS, "class_id"),), privacy="pseudonymous",
                    note="one-way SHA-256 device tokens only; no identities"),
@@ -139,6 +153,8 @@ COLLECTION_RULES = (
     # Live session state; copied for completeness but never auto-activated on restore.
     CollectionRule("gameScopes", ((WHERE_CLASS, "class_id"),), runtime=True),
     CollectionRule("gameRooms", ((WHERE_CLASS, "class_id"),), runtime=True),
+    CollectionRule("serverGameSessions", ((WHERE_CLASS, "class_id"),), runtime=True,
+                   note="one-use game launch tickets and scoped gateway sessions; never reactivated on restore"),
     CollectionRule("engineStates", ((WHERE_CLASS, "class_id"),), runtime=True, storage=True,
                    note="checkpoint document plus its exact private Storage object generation and SHA-256"),
     CollectionRule("studentOfflineKeys", ((DOC_STUDENT, None),), privacy="encrypted_secret"),
@@ -209,12 +225,17 @@ EXCLUDED_RULES = (
     CollectionRule("engineEntryTokens", (), note="one-time runtime entry capabilities; never replay"),
     CollectionRule("backupRuns", (), note="backup execution ledger, not source application data"),
     CollectionRule("backupRehearsals", (), note="isolation namespace ownership ledger, never restore as source data"),
+    CollectionRule("backupRestoreLocks", (), note="active restore mutual-exclusion lock; never restore as source data"),
+    CollectionRule("backupRestoreOperations", (), note="active restore audit ledger; never restore as source data"),
+    CollectionRule("participants", (), note="temporary school-network diagnostic participants; never restore as student records"),
     CollectionRule("lessonEntryTokens", (),
                    note="one-time lesson entry capability; excluded so a backup cannot replay entry"),
     CollectionRule("rateLimits", (),
                    note="ephemeral shared rate-limit ledger"),
     CollectionRule("aiAuthoringDailyUsage", (),
                    note="ephemeral daily quota tracking ledger; resets daily and never replayed on restore"),
+    CollectionRule("aiProviderUsageDaily", (),
+                   note="atomic external AI daily request limit ledger; never replayed on restore"),
     CollectionRule("gameUsageDaily", (),
                    note="operational per-teacher daily download counters and storage-commit guards; never replayed on restore"),
     CollectionRule("standards", (),
@@ -231,7 +252,7 @@ DOCUMENT_EXCLUSIONS = tuple({
     "status": "operator_review",
     "enumerated": False,
     "action": "preserve_source",
-} for collection in ("gameModules", "gameModuleBackups", "gameShares", "gameSubmissions"))
+} for collection in ("gameModules", "gameModuleBackups", "gameShares", "gameSubmissions", "serverGameSubmissions"))
 
 SHARED_DEPENDENCIES = ({
     "source": "cloud.game_service.BUILTIN_GAMES",
@@ -240,23 +261,30 @@ SHARED_DEPENDENCIES = ({
     "included": False,
 },)
 
-EXTERNAL_DEPENDENCIES = ()
+EXTERNAL_DEPENDENCIES = ({
+    "source": "serverGameSubmissions / gameModules",
+    "kind": "approved_container_images_and_isolated_cloud_run_services",
+    "included": False,
+    "note": "metadata/quarantined sources are backed up; container registries, IAM and network resources need operator-managed preservation and are never deployed by restore",
+},)
 
 # Every collection this cloud package currently touches. A rule (included or
 # excluded) must exist for each name or validate_coverage() fails.
 KNOWN_COLLECTIONS = (
     "engineStates", "engineLeases", "engineSessions", "engineEntryTokens", "schoolDecisions",
-    "backupRuns", "backupRehearsals",
+    "backupRuns", "backupRehearsals", "backupRestoreLocks", "backupRestoreOperations", "participants",
     "studentOfflineKeys", "privacyRequests", "commonFeedbackReceipts", "scaffoldUsageLogs",
     "lessonTemplates", "classroomAiPromises", "studentAiAcknowledgments", "gameActivityLogs",
     "supportProfiles", "voiceFeedbacks", "peerReviewPairs", "peerReviews", "backupPolicies",
     "aiProposals", "aiRequestMetrics", "aiVirtualDeliberations", "answerMedia",
+    "migrationImports", "migrationRecords",
     "answerRevisions", "answers", "answerTranscripts", "answerVersionMedia",
     "answerVersions", "assignmentBundles", "assignmentExceptions", "assignments",
     "attachments", "auditLogs", "classes", "classMemberships", "classTeacherGrants",
     "curriculumReleases", "curriculumStandards", "gameModuleBackups", "gameModules",
-    "gameShares", "gameShareReports", "gameUsageDaily", "gameSubmissions", "gameRooms", "gameScopes", "gradingResults",
-    "lessonEntryTokens", "lessons",
+    "gameShares", "gameShareReports", "gameUsageDaily", "gameSubmissions", "serverGameSubmissions", "serverGameSessions", "gameRooms", "gameScopes", "gradingResults",
+    "lessonEntryTokens", "lessons", "classroomDiagnosticClassState", "classroomDiagnosticSessions",
+    "classroomDiagnosticEvents", "classroomDiagnosticSubmissions",
     "localEvidenceRecords", "observations", "pollRetentionPolicies", "polls",
     "pollVoterHashes", "problems", "rateLimits", "retentionDeletionLogs",
     "retentionPolicies", "schoolRecordDrafts", "selfReflections", "problemShares", "standards",
@@ -269,7 +297,7 @@ KNOWN_COLLECTIONS = (
     "inquiryPersonalSummaries", "inquiryProcessEvents",
     "generalTasks", "generalTaskRecords", "announcements", "announcementReads",
     "classTimers", "focusGuides", "classBoards", "classPickers",
-    "aiAuthoringJobs", "aiAuthoringDailyUsage",
+    "aiAuthoringJobs", "aiAuthoringDailyUsage", "aiProviderUsageDaily",
     "gameContentSets", "gameContentSessions", "gameContentAttempts", "gameContentProgress",
 )
 
@@ -283,6 +311,7 @@ STORAGE_PREFIXES = {
     "gameModuleBackups": "game-modules/",
     "gameShares": "game-shares/",
     "gameSubmissions": "game-submissions/",
+    "serverGameSubmissions": "server-game-quarantine/",
     "inquiryFiles": "inquiry_materials/",
 }
 

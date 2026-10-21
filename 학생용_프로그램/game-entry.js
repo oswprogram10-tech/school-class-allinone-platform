@@ -133,6 +133,39 @@ async function enterGame(game, verifiedLaunch, message) {
     }
   }
 
+  // 4b. Server game admission ticket
+  if (game.runtime_type === 'server') {
+    if (!classId) {
+      alert('서버형 게임 입장을 위한 학급 정보를 확인하지 못했습니다.');
+      return;
+    }
+    try {
+      const ticketRes = await fetch('/api/games/server-sessions/ticket', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ game_id: gameId, class_id: classId, room_code: roomCode, version: game.version }),
+      });
+      let ticketData = {};
+      try { ticketData = await ticketRes.json(); } catch (_) {}
+      if (!ticketRes.ok || !ticketData.ticket) {
+        const errMsg = ticketData.error || '서버형 게임 입장권 발급에 실패했습니다.';
+        alert(`⚠️ 입장권 발급 실패: ${errMsg}`);
+        if (message) {
+          message.textContent = `⚠️ 입장권 발급 실패: ${errMsg}`;
+          message.style.color = '#dc2626';
+        }
+        return;
+      }
+      const target = new URL('/game-server-entry.html', window.location.origin);
+      target.hash = new URLSearchParams({ticket: ticketData.ticket, game_id: gameId, class_id: classId, room_code: roomCode}).toString();
+      window.location.href = target.href;
+      return;
+    } catch (serverErr) {
+      alert(`⚠️ 서버형 게임 실행 오류: ${serverErr.message}`);
+      return;
+    }
+  }
+
   // 5. Standard navigation
   if (classId && !joinedCloud && !isLocalLanFallback) {
     const errMsg = '학급 게임 룸에 입장하지 못했습니다. 다시 시도해 주세요.';

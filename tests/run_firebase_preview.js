@@ -141,7 +141,7 @@ async function unusedPort() {
       cloud_approvals:{},cloud:{storage_location:'us-central1 (미국)',auth_location:'Firebase 관리 위치',hosting_location:'전 세계 CDN',public_endpoint:true,data_access_allowed:false},
       measurements:{count:0,p95_ms:null},school_35_device_verified:false};
     let savedPayload=null,backupPayload=null;
-    const backupPolicy={revision:0,enabled:false,schedulable:false,retention:{status:'undecided',days:null,basis:'',manual_hold:false},privacy_basis:{status:'undecided',note:''},school_confirmation:{status:'unknown',source:''}};
+    const backupPolicy={revision:0,enabled:false,backup_on_lesson_close:false,schedulable:false,retention:{status:'undecided',days:null,basis:'',manual_hold:false},privacy_basis:{status:'undecided',note:''},school_confirmation:{status:'unknown',source:''}};
     page.on('pageerror',error=>onboardingErrors.push(error.message));
     await page.route('**/api/essay/**',async route=>{
       const action=new URL(route.request().url()).pathname.split('/').at(-1);calls.push(action);
@@ -162,9 +162,10 @@ async function unusedPort() {
     assert.equal(await page.locator('#cloud-vote-link').isVisible(),true);
     await page.getByRole('heading',{name:'내 온라인 백업 설정',exact:true}).waitFor();
     assert.equal(await page.locator('input[name=cloudBackupEnabled]').isChecked(),false);
+    assert.equal(await page.locator('input[name=cloudBackupOnLessonClose]').isDisabled(),true);
     await page.getByRole('button',{name:'내 백업 정책 저장',exact:true}).click();
     await page.waitForFunction(()=>document.getElementById('notice').textContent.includes('내 백업 설정을 저장했습니다'));
-    assert.equal(backupPayload.enabled,false);assert.equal(backupPayload.retention.status,'undecided');
+    assert.equal(backupPayload.enabled,false);assert.equal(backupPayload.backup_on_lesson_close,false);assert.equal(backupPayload.retention.status,'undecided');
     await page.getByRole('button',{name:'다음 단계',exact:true}).click();
     await page.getByRole('button',{name:'다음 단계',exact:true}).click();
     await page.getByRole('heading',{name:'온라인 사용에 필요한 학교 확인'}).waitFor();
@@ -190,7 +191,7 @@ async function unusedPort() {
     await page.route('**/api/games/**',async route=>{
       const url=new URL(route.request().url()),path=url.pathname;let data={success:true};
       if(path==='/api/games/catalog')data={catalog:[catalogItem]};
-      else if(path==='/api/games/status')data={games:statusGames(),scopeMode:'single-active-class-per-engine'};
+      else if(path==='/api/games/status')data={games:statusGames(),scopeMode:'multiple-classes-per-engine'};
       else if(path==='/api/games/install'){quizInstalled=true;data={success:true,module_id:quizInstallId,install_id:quizInstallId,source_module_id:'quiz-cards',version:'1.0.0',status:'installed'};}
       else if(path.endsWith('/start')){const id=path.split('/').at(-2),code=id===quizInstallId?'5678':'1234';activeGameRooms.set(id,code);data={success:true,room_code:code,status:'running'};}
       else if(path.endsWith('/engine-ticket'))data={launch_url:'https://engine.example/teacher',token:'synthetic-engine-ticket'};

@@ -70,11 +70,13 @@ def essay_bundle(root, teacher):
                     "'설정을 저장했습니다. 학교 확인과 개인정보 정책이 완료되면 학생 자료를 이용할 수 있습니다.');")
         modules.append({"path": "/cloud-account-setup.js", "source": (root / "cloud/site/cloud-account-setup.js").read_text(encoding="utf-8")})
         modules.append({"path": "/cloud-backup-ui.js", "source": (root / "cloud/site/cloud-backup-ui.js").read_text(encoding="utf-8")})
+        modules.append({"path": "/cloud-network-diagnostics-ui.js", "source": (root / "cloud/site/cloud-network-diagnostics-ui.js").read_text(encoding="utf-8")})
     for module in modules:
         module["source"] = module["source"].replace("/api/media-download", "/api/essay/media-download")
         if module["path"].endswith("/essay-stage4.js"):
             module["source"] = module["source"].replace("window.classId", "classId").replace("window.assignments", "assignments")
     modules.append({"path": "/cloud-learning-ui.js", "source": (root / "cloud/site/cloud-learning-ui.js").read_text(encoding="utf-8")})
+    modules.append({"path": "/cloud-classroom-diagnostics-ui.js", "source": (root / "cloud/site/cloud-classroom-diagnostics-ui.js").read_text(encoding="utf-8")})
     modules.append({"path": "/cloud-ui-scope.js", "source": (root / "cloud/site/cloud-ui-scope.js").read_text(encoding="utf-8")})
     # Keep separate classic-script execution, as the existing LAN bundler does.
     return ("(function(){\nconst modules=" + json.dumps(modules, ensure_ascii=False) + ";\n"
@@ -99,7 +101,7 @@ def cloud_teacher_page(data):
                         '이메일<input name="login" type="email" autocomplete="username" required maxlength="254">')
     page = page.replace('<a href="./">기존 학급 화면</a>', '<a href="/">온라인 배움터 홈</a>')
     page = page.replace('<a href="game-hub.html">통합 게임 관제실</a>',
-                        '<a id="cloud-game-link" href="game-hub.html" hidden>통합 게임 관제실</a>')
+                        '<a id="cloud-game-link" href="/cloud-games.html" hidden>통합 게임 관제실</a>')
     page = page.replace('<a href="vote.html">익명 투표·룰렛</a>',
                         '<a id="cloud-vote-link" href="vote.html" hidden>익명 투표·룰렛</a>')
     return page.encode("utf-8")

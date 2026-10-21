@@ -34,6 +34,7 @@ def dispatch_evaluation_materials_route(self, path, *, settings, identity_provid
         "/api/essay/ai-deliberation-preview",
         "/api/essay/ai-deliberation-confirm",
         "/api/essay/ai-batch-propose",
+        "/api/essay/ai-batch-preview",
         "/api/essay/ai-preview",
         "/api/essay/ai-propose",
         "/api/essay/ai-review",
@@ -150,6 +151,8 @@ def dispatch_evaluation_materials_route(self, path, *, settings, identity_provid
                 result = svc.save_transcript_draft(actor, payload)
             elif path == "/api/essay/ai-account-save":
                 result = svc.ai_account_save(actor, payload)
+            elif path == "/api/essay/ai-batch-preview":
+                result = svc.ai_batch_preview(actor, payload)
             elif path == "/api/essay/ai-deliberation-preview":
                 result = svc.ai_deliberation_preview(actor, payload)
             elif path == "/api/essay/ai-deliberation-confirm":

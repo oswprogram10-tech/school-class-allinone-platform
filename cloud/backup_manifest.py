@@ -39,7 +39,7 @@ MAX_MODULE_PACKAGE_BYTES = 50 * 1024 * 1024
 MAX_MODULE_UNPACKED_BYTES = 200 * 1024 * 1024
 MAX_MODULE_FILES = 1000
 MAX_RUN_MEDIA_BYTES = 512 * 1024 * 1024
-MAX_COLLECTIONS = 96
+MAX_COLLECTIONS = 128  # Includes new runtime/session families while retaining a bounded restore scope.
 MAX_PLAN_BYTES = 4 * 1024 * 1024
 
 RUN_ID_RE = re.compile(r"^[0-9a-f]{32}$")
@@ -325,7 +325,7 @@ def validate_manifest(manifest):
         if entry.get("object") != expected:
             raise ManifestError("media object path does not match the run id")
         limit = (MAX_MODULE_PACKAGE_BYTES
-                 if media_collection in {"gameModules", "gameModuleBackups", "gameShares", "gameSubmissions"}
+                 if media_collection in {"gameModules", "gameModuleBackups", "gameShares", "gameSubmissions", "serverGameSubmissions"}
                  else MAX_ENGINE_STATE_BYTES if media_collection == "engineStates" else MAX_MEDIA_OBJECT_BYTES)
         if not isinstance(entry.get("bytes"), int) or not (0 <= entry["bytes"] <= limit):
             raise ManifestError("media byte size out of range", "MANIFEST_LIMIT")
@@ -381,8 +381,15 @@ def validate_manifest(manifest):
     if (sum(entry["count"] for entry in fragments if entry["collection"] == "engineStates")
             != sum(entry["collection"] == "engineStates" for entry in media)):
         raise ManifestError("engine checkpoint documents require matching object bytes")
-    for collection in ("gameModules", "gameModuleBackups", "gameShares", "gameSubmissions"):
-        if (sum(entry["count"] for entry in fragments if entry["collection"] == collection)
+    external_modules = (manifest.get("scope") or {}).get("external_module_documents", {})
+    if not isinstance(external_modules, dict) or set(external_modules) - {"gameModules", "gameModuleBackups"}:
+        raise ManifestError("external runtime metadata declaration invalid")
+    for identifiers in external_modules.values():
+        if (not isinstance(identifiers, list) or not all(isinstance(item, str) and SAFE_ID_RE.fullmatch(item) for item in identifiers)
+                or len(identifiers) != len(set(identifiers))):
+            raise ManifestError("external runtime metadata identity invalid")
+    for collection in ("gameModules", "gameModuleBackups", "gameShares", "gameSubmissions", "serverGameSubmissions"):
+        if (sum(entry["count"] for entry in fragments if entry["collection"] == collection) - len(external_modules.get(collection, []))
                 != sum(entry["collection"] == collection for entry in media)):
             raise ManifestError("owned module documents require verified package bytes")
 

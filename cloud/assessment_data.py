@@ -215,6 +215,7 @@ class AssessmentDataService:
             problem = snapshot.to_dict() or {}
             if problem.get("status") == "archived":
                 continue
+            problem.pop("_migration_key", None)
             problem["id"] = snapshot.id
             problem["created_at"] = _iso(problem.get("created_at"))
             problem["updated_at"] = _iso(problem.get("updated_at"))
@@ -227,7 +228,17 @@ class AssessmentDataService:
         profile = self.db.collection("teachers").document(teacher_id).get()
         if not profile.exists or (profile.to_dict() or {}).get("active") is not True:
             raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
-
+        migration_key = payload.get("_migration_key")
+        if migration_key is not None:
+            if not isinstance(migration_key, str) or not re.fullmatch(r"[0-9a-f]{64}", migration_key):
+                raise IdentityError("이관 중복 방지 키를 확인해 주세요.", 400, "INVALID_REQUEST")
+            existing = self.db.collection("problems").where("_migration_key", "==", migration_key).limit(1).stream()
+            for snapshot in existing:
+                document = snapshot.to_dict() or {}
+                if document.get("author_id") != teacher_id:
+                    continue
+                document["id"] = snapshot.id
+                return document
         problem = payload.get("problem", {})
         rubrics = payload.get("rubrics", [])
         if not isinstance(problem, dict) or not isinstance(rubrics, list) or len(rubrics) > 30:
@@ -367,6 +378,8 @@ class AssessmentDataService:
             "question_config": q_config,
             "response_schema_version": 1,
         }
+        if migration_key is not None:
+            document["_migration_key"] = migration_key
         transaction = self.db.transaction()
 
         @self.identity._transactional
@@ -457,6 +470,22 @@ class AssessmentDataService:
 
         self.identity.authorize_teacher_class(uid, class_id, action="assign", subject=problem.get("subject"))
 
+        migration_key = payload.get("_migration_key")
+        if migration_key is not None:
+            if not isinstance(migration_key, str) or not re.fullmatch(r"[0-9a-f]{64}", migration_key):
+                raise IdentityError("이관 중복 방지 키를 확인해 주세요.", 400, "INVALID_REQUEST")
+            existing = self.db.collection("assignments").where("_migration_key", "==", migration_key).limit(1).stream()
+            for snapshot in existing:
+                document = snapshot.to_dict() or {}
+                if (document.get("author_id") != teacher_id or document.get("class_id") != class_id
+                        or document.get("problem_id") != problem_id
+                        or document.get("student_id") != student_id
+                        or document.get("allow_late") is not (payload.get("allow_late") is True)):
+                    raise IdentityError("기존 이관 과제와 현재 요청이 달라졌습니다.", 409, "MIGRATION_CONFLICT")
+                return {"id": snapshot.id, "problem_id": problem_id, "class_id": class_id,
+                        "student_id": document.get("student_id"), "starts_at": document.get("starts_at"),
+                        "due_at": document.get("due_at"), "status": document.get("status", "draft")}
+
         if student_id:
             m_snap = self.db.collection("classMemberships").document(class_id + "__" + student_id).get()
             if not m_snap.exists or (m_snap.to_dict() or {}).get("active") is not True:
@@ -488,6 +517,8 @@ class AssessmentDataService:
             "created_at": now,
             "updated_at": now,
         }
+        if migration_key is not None:
+            doc["_migration_key"] = migration_key
 
         transaction = self.db.transaction()
 

@@ -577,6 +577,68 @@ class TestFirebaseLearningExtensions(unittest.TestCase):
             self.identity.lesson_login({"token": david_card["token"]})
         self.assertEqual(ctx.exception.status, 401)
 
+    def test_lesson_close_backup_is_opt_in_and_failure_does_not_reopen_lesson(self):
+        class BackupStub:
+            def __init__(self, enabled, result=None, error=None):
+                self.enabled = enabled
+                self.result = result or {"status": "complete", "run_id": "backup-run-1"}
+                self.error = error
+                self.calls = []
+
+            def get_policy(self, actor):
+                return {"schedulable": True, "backup_on_lesson_close": self.enabled}
+
+            def run_lesson_backup(stub, actor, lesson_id, **kwargs):
+                stub.calls.append({"idempotency_key": "lesson-close:" + lesson_id})
+                state = "saved" if stub.result["status"] == "complete" else "pending"
+                if stub.error:
+                    state = "failed"
+                result = {"backup": state, "backup_run_id": stub.result["run_id"],
+                          "backup_pending": state != "saved",
+                          "backup_error": getattr(stub.error, "code", None)}
+                self.db.collection("lessons").document(lesson_id).update({
+                    "backup_state": state, "backup_run_id": stub.result["run_id"],
+                    "backup_pending": state != "saved", "backup_error": result["backup_error"]})
+                return result
+
+        # Existing/default teacher policy does not create a backup at lesson close.
+        disabled = BackupStub(False)
+        self.service.backups = disabled
+        opened = self.service.open_lesson(self.t_alice, {"class_id": "class_1"})
+        closed = self.service.close_lesson(self.t_alice, {"id": opened["id"]})
+        self.assertEqual(closed["backup"], "not_created")
+        self.assertEqual(disabled.calls, [])
+
+        # Explicit opt-in starts a single idempotent backup and stores its state.
+        enabled = BackupStub(True)
+        self.service.backups = enabled
+        opened = self.service.open_lesson(self.t_alice, {"class_id": "class_1"})
+        closed = self.service.close_lesson(self.t_alice, {"id": opened["id"]})
+        self.assertEqual(closed["backup"], "saved")
+        self.assertEqual(closed["backup_run_id"], "backup-run-1")
+        self.assertEqual(enabled.calls, [{"idempotency_key": "lesson-close:" + opened["id"]}])
+        saved = self.db.collection("lessons").document(opened["id"]).get().to_dict()
+        self.assertEqual(saved["backup_state"], "saved")
+        self.assertEqual(saved["backup_run_id"], "backup-run-1")
+        audit_count = len(list(self.db.collection("auditLogs").stream()))
+        closed_again = self.service.close_lesson(self.t_alice, {"id": opened["id"]})
+        self.assertEqual(closed_again["backup"], "saved")
+        self.assertEqual(len(enabled.calls), 1)
+        self.assertEqual(self.db.collection("lessons").document(opened["id"]).get().to_dict()["closed_at"], saved["closed_at"])
+        self.assertEqual(len(list(self.db.collection("auditLogs").stream())), audit_count)
+
+        # A storage outage is reported without undoing closure/token invalidation.
+        failed = BackupStub(True, error=IdentityError("backup unavailable", 503, "BACKUP_BUCKET_UNAVAILABLE"))
+        self.service.backups = failed
+        opened = self.service.open_lesson(self.t_alice, {"class_id": "class_1"})
+        closed = self.service.close_lesson(self.t_alice, {"id": opened["id"]})
+        self.assertTrue(closed["closed"])
+        self.assertEqual(closed["backup"], "failed")
+        self.assertEqual(closed["backup_error"], "BACKUP_BUCKET_UNAVAILABLE")
+        saved = self.db.collection("lessons").document(opened["id"]).get().to_dict()
+        self.assertFalse(saved["active"])
+        self.assertEqual(saved["backup_state"], "failed")
+
     # --------------------------------------------------------------------------
     # Scenario 4: Privacy Requests Scoping and Deletion Safety Safeguard
     # --------------------------------------------------------------------------

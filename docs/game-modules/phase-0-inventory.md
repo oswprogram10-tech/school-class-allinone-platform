@@ -1,5 +1,7 @@
 # 생각쑥쑥 게임 모듈화 0단계 조사 보고서: 현재 구조와 기준선 전수 조사
 
+> Historical inventory: the one-class-per-engine rule documented below was the original baseline and is superseded by the per-class runtime implementation recorded in `docs/online-gap-implementation-plan-2026-10-20.md` (2026-10-21). Do not treat this snapshot as current online behavior.
+
 - **보고서 작성 일시**: 2026-10-16
 - **대상 저장소**: 이 문서를 포함하는 저장소 루트
 - **조사 목적**: 기존 게임 관제실 연결 기능, 실행 런타임, API, 게이트웨이, 데이터 저장 및 보안 구조의 기준선을 전수 조사하여, 안전하고 하위 호환성을 갖춘 게임 모듈화(1~6단계) 설계를 위한 기술적 기반을 확립한다.

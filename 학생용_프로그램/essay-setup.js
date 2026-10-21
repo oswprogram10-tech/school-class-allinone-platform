@@ -18,7 +18,11 @@ async function onboardingView(parent) {
   }
   const physical=testFields(pages[0],'실물 기기 화면·입력 확인','physical',doc.device_test);
   const network=testFields(pages[0],'학교망 접속 확인','network',doc.network);
-  const networkName=field(pages[0],'학교망 표시 이름 (예: 교실 Wi-Fi, 선택)','networkName',doc.network.name),networkCount=field(pages[0],'학교망 시험에 실제 사용한 기기 수','networkCount',doc.network.tested_devices,'number');networkCount.min=0;networkCount.max=100;networkCount.step=1;
+  const networkName=field(pages[0],'학교 Wi-Fi 표시 이름 (예: 교실 Wi-Fi)','networkName',doc.network.name),networkCount=field(pages[0],'학교망 시험에 실제 사용한 기기 수','networkCount',doc.network.tested_devices,'number');networkCount.min=0;networkCount.max=100;networkCount.step=1;
+  if(typeof cloudNetworkDiagnosticsPanel==='function')await cloudNetworkDiagnosticsPanel(pages[0],result=>{
+    network.state.value=result.status;network.day.value=result.date;network.notes.value=result.notes;
+    networkCount.value=String(result.tested_devices);dirty=true;
+  },networkName);
   empty(pages[0],'35명 동시 접속 기준은 별도입니다. PC·폰 2대로 확인한 것을 35대 시험으로 표시하지 않습니다. 주소·비밀번호·인증서 키는 입력하지 마세요.');
   pages[1].append(el('h3','2. 로그인 표시 시간 목표'));
   const target=field(pages[1],'내 로그인 목표 (초, 기본 3초)','loginTarget',doc.login_target_seconds,'number');target.min=.5;target.max=30;target.step=.5;
@@ -32,21 +36,27 @@ async function onboardingView(parent) {
   pages[2].append(el('h3','3. 내 학급 개인정보 처리 설정'));const policyFields={};setupPolicyLabels.forEach(([key,label])=>policyFields[key]=field(pages[2],label,key,savedSetup.policy[key]||'','textarea'));
   const policyApproved=field(pages[2],'입력한 정책과 학교에서 필요한 확인·승인 절차를 확인했습니다.','setupPolicyApproved','','checkbox');policyApproved.checked=savedSetup.policy.approved===true;
   policyFields.ai_review=field(pages[2],'외부 AI 계약·보관·전송 범위 확인 기록','ai_review',savedSetup.policy.ai_review||'','textarea');
-  const external=field(pages[2],'학교에서 실제 답안의 OpenAI 전송에 필요한 승인을 확인했습니다.','setupExternalAI','','checkbox');external.checked=savedSetup.policy.external_ai_approved===true;
+  const external=field(pages[2],'학교에서 실제 답안의 외부 AI 제공자 전송에 필요한 승인을 확인했습니다.','setupExternalAI','','checkbox');external.checked=savedSetup.policy.external_ai_approved===true;
   empty(pages[2],'보유 기간은 앱이 대신 정하지 않습니다. 모르는 항목은 비워 두고 미확정으로 저장할 수 있습니다. 개인 입력은 학교의 필요한 승인을 대신하지 않습니다. 미확정으로 되돌리면 외부 전송 승인도 해제됩니다. 외부 전송에는 정책 확인·검토 기록·별도 체크가 필요하며 영구 삭제는 실행하지 않습니다.');
-  pages[3].append(el('h3','4. 내 OpenAI 계정 (선택)'));const account=await api('ai-settings');
-  const keyInput=field(pages[3],'내 OpenAI API 키 (새 입력/교체, 빈칸은 기존 키 유지)','openaiKey','','password');keyInput.autocomplete='off';keyInput.spellcheck=false;keyInput.maxLength=500;
+  pages[3].append(el('h3','4. 내 AI 계정 (선택)'));const account=await api('ai-settings');
+  const providers=Array.isArray(account.providers)&&account.providers.length?account.providers:[{provider_id:'openai',name:'OpenAI',default_model:account.model||'gpt-4o-mini',model:account.model||'gpt-4o-mini',has_key:account.has_key===true}];
+  const provider=field(pages[3],'AI 제공자','aiProvider',account.provider_id||'openai','select');
+  providers.forEach(p=>option(provider,p.provider_id,p.name+(p.has_key?' · 키 등록됨':' · 키 없음')));
+  const activeProvider=()=>providers.find(p=>p.provider_id===provider.value);
+  const keyInput=field(pages[3],'선택한 제공자의 API 키 (새 입력/교체, 빈칸은 기존 키 유지)','aiProviderKey','','password');keyInput.autocomplete='new-password';keyInput.spellcheck=false;keyInput.maxLength=500;
   const safeEntry=location.protocol==='https:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname);keyInput.disabled=!safeEntry;
-  const model=field(pages[3],'내 계정에서 사용할 모델 이름','openaiModel',account.model);model.maxLength=120;
-  const aiEnabled=field(pages[3],'내 OpenAI 계정을 AI 제안에 사용','openaiEnabled','','checkbox');aiEnabled.checked=account.account_enabled;
-  const remove=field(pages[3],'저장한 API 키 제거 (사용도 끄고 저장하세요)','removeOpenaiKey','','checkbox');
-  empty(pages[3],account.has_key?'이 교사 계정에 보호된 키가 저장되어 있습니다. 기존 키 원문은 다시 표시하지 않습니다.':'아직 이 교사 계정의 API 키가 없습니다. 지금 입력하지 않고 나중에 설정할 수 있습니다.');
+  const model=field(pages[3],'내 계정에서 사용할 모델 이름','aiProviderModel',account.model||activeProvider()?.default_model||'');model.maxLength=120;
+  const aiEnabled=field(pages[3],'이 제공자를 AI 제안에 사용','aiProviderEnabled','','checkbox');aiEnabled.checked=account.account_enabled;
+  const remove=field(pages[3],'선택한 제공자의 저장 API 키 제거 (사용도 끄고 저장)','removeProviderKey','','checkbox');
+  provider.onchange=()=>{const selected=activeProvider();model.value=selected?.model||selected?.default_model||'';keyInput.value='';remove.checked=false;aiEnabled.checked=!!selected?.has_key;};
+  remove.onchange=()=>{if(remove.checked)aiEnabled.checked=false;};
+  empty(pages[3],activeProvider()?.has_key?'선택한 제공자의 키가 이 교사 계정에 암호화되어 있습니다. 기존 키 원문은 다시 표시하지 않습니다.':'선택한 제공자의 키가 없습니다. 지금 입력하지 않고 나중에 설정할 수 있습니다.');
   empty(pages[3],'키는 로그인한 교사 계정에 연결해 서버에서 암호화하고, 실제 요청은 서버가 본인 키로 수행합니다. 브라우저 저장소에 보관하지 않습니다. 빈칸은 기존 키 유지입니다. 저장 시 유료 연결 시험을 하지 않으며 키/모델의 실제 유효성은 미검증입니다.');
   if(!safeEntry)empty(pages[3],'API 키 입력은 교사 PC localhost 또는 신뢰하는 HTTPS에서만 가능합니다.');
   if(!account.server_allowed)empty(pages[3],'서버 전체 AI 차단 설정이 켜져 있습니다. 개인 키를 저장해도 실제 호출은 허용되지 않습니다.');
-  empty(pages[3],'실제 호출 비용은 입력한 키의 OpenAI 계정에 발생합니다. 키·모델·사용 체크·외부 전송 승인·매 요청 미리보기가 모두 필요합니다. 키가 없다면 AI 없이 직접 채점할 수 있습니다.');
+  empty(pages[3],'실제 호출 비용은 선택한 OpenAI·Claude·Gemini 계정에 발생합니다. 키·모델·사용 체크·외부 전송 승인·매 요청 미리보기가 모두 필요합니다. 키가 없다면 AI 없이 직접 채점할 수 있습니다.');
   const acknowledge=field(pages[3],'설정 저장과 실제 시험·학교 승인은 다르며, 미확인 사항이 남을 수 있음을 확인했습니다.','setupAcknowledged','','checkbox');acknowledge.checked=doc.acknowledged;
-  function payload(complete){return {revision:savedSetup.revision,complete,document:{school:school.value,devices:Object.fromEntries(Object.entries(devices).map(([k,v])=>[k,Number(v.value)])),device_test:{status:physical.state.value,date:physical.day.value,notes:physical.notes.value},network:{name:networkName.value,status:network.state.value,date:network.day.value,notes:network.notes.value,tested_devices:Number(networkCount.value)},login_target_seconds:Number(target.value),acknowledged:acknowledge.checked},policy:{...Object.fromEntries(Object.entries(policyFields).map(([k,v])=>[k,v.value])),approved:policyApproved.checked,external_ai_approved:external.checked},ai_account:{revision:account.revision,api_key:keyInput.value,model:model.value,enabled:aiEnabled.checked,remove_key:remove.checked}};}
+  function payload(complete){return {revision:savedSetup.revision,complete,document:{school:school.value,devices:Object.fromEntries(Object.entries(devices).map(([k,v])=>[k,Number(v.value)])),device_test:{status:physical.state.value,date:physical.day.value,notes:physical.notes.value},network:{name:networkName.value,status:network.state.value,date:network.day.value,notes:network.notes.value,tested_devices:Number(networkCount.value)},login_target_seconds:Number(target.value),acknowledged:acknowledge.checked},policy:{...Object.fromEntries(Object.entries(policyFields).map(([k,v])=>[k,v.value])),approved:policyApproved.checked,external_ai_approved:external.checked},ai_account:{revision:account.revision,provider_id:provider.value,api_key:keyInput.value,model:model.value,enabled:aiEnabled.checked,remove_key:remove.checked}};}
   async function save(complete){teacherSetup=await api('teacher-setup-save',payload(complete));keyInput.value='';beforeNavigate=async()=>{};await render('dashboard');notice(complete?'개인 운영 설정을 저장했습니다. 미시험·정책 미확정 상태는 그대로 표시됩니다.':'입력한 설정을 임시 저장했습니다. 다음 로그인에서 이어서 설정할 수 있습니다.');}
   const prev=button('이전 단계',()=>{step--;draw();},true),next=button('다음 단계',()=>{step++;draw();}),finish=button('설정 저장 후 시작',()=>save(true));
   const draft=button('임시 저장하고 나중에 설정',()=>save(false),true);add(controls,prev,next,finish,draft);box.append(controls);

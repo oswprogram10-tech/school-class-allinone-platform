@@ -10,7 +10,7 @@ import sys
 import types
 import unittest
 import copy
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
@@ -19,6 +19,7 @@ if ROOT not in sys.path:
 from cloud import backup_manifest as M  # noqa: E402
 from cloud import backup_scope as S  # noqa: E402
 from cloud.backup_oidc import verify_scheduler_request  # noqa: E402
+from cloud.backup_routes import dispatch_backup_route  # noqa: E402
 from cloud.backup_service import BackupService, validate_restore_target  # noqa: E402
 from cloud.identity import IdentityError, _email_key  # noqa: E402
 
@@ -58,6 +59,18 @@ class FakeBlob:
         entry = self._entry()
         return int(entry[1]) if entry else None
 
+    @property
+    def retention_expiration_time(self):
+        return self.bucket.retention_expirations.get(self.name)
+
+    @property
+    def temporary_hold(self):
+        return self.name in self.bucket.temporary_holds
+
+    @property
+    def event_based_hold(self):
+        return self.name in self.bucket.event_based_holds
+
     def upload_from_string(self, payload, content_type=None, if_generation_match=None):
         if if_generation_match == 0 and self.name in self.bucket.store:
             raise FakePrecondition("object exists")
@@ -76,6 +89,9 @@ class FakeBlob:
         if if_generation_match is not None and self.generation != int(if_generation_match):
             raise FakePrecondition("generation mismatch")
         self.bucket.store.pop(self.name, None)
+        self.bucket.retention_expirations.pop(self.name, None)
+        self.bucket.temporary_holds.discard(self.name)
+        self.bucket.event_based_holds.discard(self.name)
 
 
 class FakeBucket:
@@ -84,6 +100,9 @@ class FakeBucket:
         self.store = {}
         self.history = {}
         self._generation = 0
+        self.retention_expirations = {}
+        self.temporary_holds = set()
+        self.event_based_holds = set()
 
     def blob(self, name, generation=None):
         return FakeBlob(self, name, generation)
@@ -455,6 +474,7 @@ class PolicyTests(unittest.TestCase):
     def test_default_policy_is_undecided(self):
         policy = self.service.get_policy(self.actor)
         self.assertFalse(policy["schedulable"])
+        self.assertFalse(policy["backup_on_lesson_close"])
         self.assertEqual(policy["retention"]["status"], "undecided")
         self.assertIsNone(policy["retention"]["days"])
         self.assertEqual(policy["schedule"]["status"], "disabled")
@@ -473,10 +493,14 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(ctx.exception.code, "BACKUP_POLICY_INVALID")
 
     def test_full_confirmation_is_schedulable(self):
-        policy = self.service.save_policy(self.actor, dict(FULL_POLICY))
+        payload = dict(FULL_POLICY)
+        payload["backup_on_lesson_close"] = True
+        policy = self.service.save_policy(self.actor, payload)
         self.assertTrue(policy["schedulable"])
+        self.assertTrue(policy["backup_on_lesson_close"])
         self.assertEqual(policy["schedule"]["status"], "enabled")
         self.assertEqual(policy["revision"], 1)
+        self.assertTrue(self.db.data["backupPolicies/t1"]["backup_on_lesson_close"])
 
     def test_revision_conflict(self):
         self.service.save_policy(self.actor, dict(FULL_POLICY))
@@ -569,6 +593,110 @@ class TargetTests(unittest.TestCase):
         self.assertEqual(validate_restore_target("reh_drill1"), "drill1")
 
 
+class RestoreRouteTests(unittest.TestCase):
+    class Handler:
+        command = "POST"
+        path = "/api/essay/backup-restore"
+
+        def __init__(self):
+            self.headers = {"Origin": "https://school.example"}
+            self.response = None
+
+        def cookie_value(self):
+            return "teacher-session"
+
+        def read_json(self, _limit):
+            return {"run_id": "r"}
+
+        def send_json(self, status, payload):
+            self.response = (status, payload)
+
+        def identity_error(self, error):
+            raise error
+
+    def test_live_restore_route_is_closed_outside_maintenance(self):
+        handler = self.Handler()
+        settings = types.SimpleNamespace(service_state="active", public_origin="https://school.example")
+        called = []
+        handled = dispatch_backup_route(
+            handler, handler.path, settings=settings,
+            identity_provider=lambda: called.append("identity"),
+            backups_provider=lambda: called.append("backup"),
+        )
+        self.assertTrue(handled)
+        self.assertEqual(handler.response[0], 409)
+        self.assertEqual(handler.response[1]["code"], "RESTORE_REQUIRES_MAINTENANCE")
+        self.assertEqual(called, [])
+
+    def test_live_restore_route_requires_teacher_session_during_maintenance(self):
+        handler = self.Handler()
+        settings = types.SimpleNamespace(service_state="maintenance", public_origin="https://school.example")
+        class Identity:
+            def session(self, cookie):
+                return {"id": "t1", "role": "teacher", "cookie": cookie}
+        class Backup:
+            def restore_missing(self, actor, payload):
+                self.seen = (actor, payload)
+                return {"status": "complete"}
+        backup = Backup()
+        handled = dispatch_backup_route(
+            handler, handler.path, settings=settings,
+            identity_provider=Identity, backups_provider=lambda: backup,
+        )
+        self.assertTrue(handled)
+        self.assertEqual(handler.response, (200, {"status": "complete"}))
+        self.assertEqual(backup.seen[0]["id"], "t1")
+        self.assertEqual(backup.seen[1], {"run_id": "r"})
+
+    def test_expiry_review_and_approval_routes_use_teacher_session_and_origin_gate(self):
+        class Identity:
+            def session(self, cookie):
+                return {"id": "t1", "role": "teacher", "cookie": cookie}
+
+        class Backup:
+            def __init__(self):
+                self.calls = []
+
+            def retention_review(self, actor):
+                self.calls.append(("review", actor))
+                return {"items": [], "automatic_deletion": False}
+
+            def delete_expired_backup(self, actor, payload):
+                self.calls.append(("delete", actor, payload))
+                return {"status": "deleted"}
+
+        settings = types.SimpleNamespace(service_state="active", public_origin="https://school.example")
+        backup = Backup()
+        handler = self.Handler()
+        handler.command = "GET"
+        handler.path = "/api/essay/backup-expiry-review"
+        handled = dispatch_backup_route(handler, handler.path, settings=settings,
+                                       identity_provider=Identity, backups_provider=lambda: backup)
+        self.assertTrue(handled)
+        self.assertEqual(handler.response, (200, {"items": [], "automatic_deletion": False}))
+        self.assertEqual(backup.calls[0][0], "review")
+
+        handler = self.Handler()
+        handler.command = "POST"
+        handler.path = "/api/essay/backup-expiry-delete"
+        handler.read_json = lambda _limit: {"run_id": "r", "confirmed": True}
+        handled = dispatch_backup_route(handler, handler.path, settings=settings,
+                                       identity_provider=Identity, backups_provider=lambda: backup)
+        self.assertTrue(handled)
+        self.assertEqual(handler.response, (200, {"status": "deleted"}))
+        self.assertEqual(backup.calls[-1][0], "delete")
+
+        handler = self.Handler()
+        handler.command = "POST"
+        handler.path = "/api/essay/backup-expiry-delete"
+        handler.headers = {"Origin": "https://attacker.invalid"}
+        handled = dispatch_backup_route(handler, handler.path, settings=settings,
+                                       identity_provider=Identity, backups_provider=lambda: backup)
+        self.assertTrue(handled)
+        self.assertEqual(handler.response[0], 403)
+        self.assertEqual(backup.calls[-1][0], "delete")
+
+
 class EngineTests(unittest.TestCase):
     def setUp(self):
         self.service, self.db, self.backup, self.media = build_service()
@@ -580,6 +708,81 @@ class EngineTests(unittest.TestCase):
         result = self.service.create_backup(self.actor, {"idempotency_key": key, "deadline_seconds": 55})
         self.assertEqual(result["status"], "complete", result)
         return result["run_id"]
+
+    def _expired_run(self, key="expired"):
+        run_id = self._complete_run(key)
+        now = datetime.now(timezone.utc)
+        policy_ref = self.db.collection("backupPolicies").document("t1")
+        policy = policy_ref.get().to_dict()
+        policy["retention"] = {"status": "confirmed", "days": 1,
+                               "basis": "합성 시험 보존 기준", "manual_hold": False}
+        policy_ref.set(policy)
+        self.db.collection("backupRuns").document(run_id).update({
+            "created_at": now - timedelta(days=3),
+            "completed_at": now - timedelta(days=2),
+        })
+        prefix = M.OBJECT_PREFIX + run_id + "/"
+        for name in self.backup.store:
+            if name.startswith(prefix):
+                self.backup.retention_expirations[name] = now - timedelta(seconds=1)
+        return run_id
+
+    def test_expired_backup_requires_fresh_teacher_confirmation_and_deletes_only_run_objects(self):
+        run_id = self._expired_run()
+        review = self.service.retention_review(self.actor)
+        item = next(row for row in review["items"] if row["run_id"] == run_id)
+        self.assertTrue(item["ready"], item)
+        self.assertFalse(review["automatic_deletion"])
+        original_paths = {name for name in self.backup.store if name.startswith(M.OBJECT_PREFIX + run_id + "/")}
+        self.assertTrue(original_paths)
+
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.delete_expired_backup(self.actor, {
+                "run_id": run_id, "plan_sha256": "0" * 64, "confirmed": True,
+            })
+        self.assertEqual(ctx.exception.code, "BACKUP_DELETE_PREVIEW_CHANGED")
+        self.assertEqual(original_paths, {name for name in self.backup.store if name.startswith(M.OBJECT_PREFIX + run_id + "/")})
+
+        result = self.service.delete_expired_backup(self.actor, {
+            "run_id": run_id, "plan_sha256": item["plan_sha256"], "confirmed": True,
+        })
+        self.assertEqual(result["status"], "deleted")
+        self.assertTrue(all(name not in self.backup.store for name in original_paths))
+        tombstone = self.db.collection("backupRuns").document(run_id).get().to_dict()
+        self.assertEqual(tombstone["deletion_status"], "complete")
+        self.assertEqual(tombstone["deleted_by"], "t1")
+        self.assertTrue(self.db.collection("backupRuns").document(run_id).get().exists)
+
+    def test_expired_backup_is_blocked_by_object_retention_or_hold(self):
+        run_id = self._expired_run()
+        path = next(name for name in self.backup.store if name.startswith(M.OBJECT_PREFIX + run_id + "/"))
+        self.backup.retention_expirations[path] = datetime.now(timezone.utc) + timedelta(days=1)
+        item = next(row for row in self.service.retention_review(self.actor)["items"]
+                    if row["run_id"] == run_id)
+        self.assertFalse(item["ready"])
+        self.assertEqual(item["reason"], "storage_retention_active")
+
+        self.backup.retention_expirations[path] = datetime.now(timezone.utc) - timedelta(seconds=1)
+        self.backup.temporary_holds.add(path)
+        item = next(row for row in self.service.retention_review(self.actor)["items"]
+                    if row["run_id"] == run_id)
+        self.assertFalse(item["ready"])
+        self.assertEqual(item["reason"], "BACKUP_STORAGE_HOLD")
+
+    def test_expired_backup_deletion_respects_manual_hold_and_teacher_ownership(self):
+        run_id = self._expired_run()
+        policy_ref = self.db.collection("backupPolicies").document("t1")
+        policy = policy_ref.get().to_dict()
+        policy["retention"]["manual_hold"] = True
+        policy_ref.set(policy)
+        item = next(row for row in self.service.retention_review(self.actor)["items"]
+                    if row["run_id"] == run_id)
+        self.assertFalse(item["ready"])
+        self.assertEqual(item["reason"], "manual_hold")
+
+        self.db.collection("teachers").document("t2").set({"uid": "uid-t2", "active": True})
+        foreign_review = self.service.retention_review({"id": "t2", "role": "teacher"})
+        self.assertEqual(foreign_review["items"], [])
 
     def test_full_backup_preview_and_rehearsal(self):
         run_id = self._complete_run()
@@ -607,6 +810,102 @@ class EngineTests(unittest.TestCase):
         # Fixtures are gone afterwards.
         self.assertFalse(any(path.startswith("reh_drill1") for path in self.db.data))
         self.assertFalse(any(path.startswith("rehearsal/drill1/") for path in self.media.store))
+
+    def test_confirmed_active_restore_recovers_missing_only_and_preserves_protected_data(self):
+        run_id = self._complete_run("active-restore")
+        # Simulate accidental loss of one learning document and one attachment.
+        self.db.collection("problems").document("p1").delete()
+        self.db.collection("answers").document("ans1").delete()
+        self.media.blob("attachments/att1").delete()
+        preview = self.service.restore_preview(self.actor, {"run_id": run_id, "verify_hashes": True})
+        plan = preview["restore_plan"]
+        self.assertTrue(plan)
+        self.assertFalse(plan["blocked"], plan)
+        self.assertEqual(plan["overwrites"], 0)
+        self.assertEqual(plan["deletions"], 0)
+        self.assertEqual(plan["documents"]["missing"], 2)
+        self.assertEqual(plan["media"]["missing"], 1)
+
+        result = self.service.restore_missing(self.actor, {
+            "run_id": run_id, "confirm_run_id": run_id, "plan_sha256": plan["plan_sha256"],
+            "operation_id": "a" * 32,
+        })
+        self.assertEqual(result["status"], "complete", result)
+        self.assertEqual(result["restored_documents"], 2)
+        self.assertEqual(result["restored_media"], 1)
+        self.assertTrue(self.db.collection("problems").document("p1").get().exists)
+        self.assertTrue(self.db.collection("answers").document("ans1").get().exists)
+        self.assertEqual(self.media.blob("attachments/att1").download_as_bytes(), b"attach-bytes")
+        # Auth/identity records and foreign teacher data are never rewritten.
+        self.assertEqual(self.db.collection("uidMappings").document("uid-t1").get().to_dict()["role"], "teacher")
+        self.assertTrue(self.db.collection("classes").document("c2").get().exists)
+        self.assertFalse(self.db.collection("backupRestoreLocks").document("t1").get().exists)
+        operation = next(iter(self.db.collection("backupRestoreOperations").stream()))
+        self.assertEqual(operation.to_dict()["status"], "complete")
+
+    def test_active_restore_blocks_conflicts_without_overwriting(self):
+        run_id = self._complete_run("active-restore-conflict")
+        self.db.collection("problems").document("p1").update({"title": "새로운 현재 문항"})
+        preview = self.service.restore_preview(self.actor, {"run_id": run_id, "verify_hashes": True})
+        plan = preview["restore_plan"]
+        self.assertTrue(plan["blocked"])
+        self.assertIn("existing_data_conflict", plan["blockers"])
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.restore_missing(self.actor, {
+                "run_id": run_id, "confirm_run_id": run_id, "plan_sha256": plan["plan_sha256"],
+                "operation_id": "b" * 32,
+            })
+        self.assertEqual(ctx.exception.code, "RESTORE_PLAN_BLOCKED")
+        self.assertEqual(self.db.collection("problems").document("p1").get().to_dict()["title"], "새로운 현재 문항")
+
+    def test_active_restore_blocks_missing_generation_pinned_media(self):
+        media_ref = self.db.collection("answerMedia").document("m1")
+        media_ref.update({"storage_generation": str(self.media.blob("media/m1").generation)})
+        run_id = self._complete_run("active-restore-pinned-media")
+        self.media.blob("media/m1").delete()
+        preview = self.service.restore_preview(self.actor, {"run_id": run_id, "verify_hashes": True})
+        plan = preview["restore_plan"]
+        self.assertTrue(plan["blocked"])
+        self.assertIn("pinned_media_generation", plan["blockers"])
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.restore_missing(self.actor, {
+                "run_id": run_id, "confirm_run_id": run_id, "plan_sha256": plan["plan_sha256"],
+                "operation_id": "d" * 32,
+            })
+        self.assertEqual(ctx.exception.code, "RESTORE_PLAN_BLOCKED")
+        self.assertFalse(self.media.blob("media/m1").exists())
+        self.assertFalse(self.db.collection("backupRestoreLocks").document("t1").get().exists)
+
+    def test_active_restore_failure_rolls_back_created_documents_and_media(self):
+        run_id = self._complete_run("active-restore-rollback")
+        self.db.collection("problems").document("p1").delete()
+        self.db.collection("answers").document("ans1").delete()
+        self.media.blob("attachments/att1").delete()
+        preview = self.service.restore_preview(self.actor, {"run_id": run_id, "verify_hashes": True})
+        plan = preview["restore_plan"]
+        original_to_firestore = self.service._to_firestore
+
+        def fail_on_problem(value, namespace=None):
+            if isinstance(value, dict) and value.get("title") == "P":
+                raise RuntimeError("synthetic failure before problem create")
+            return original_to_firestore(value, namespace)
+
+        self.service._to_firestore = fail_on_problem
+        try:
+            with self.assertRaises(IdentityError) as ctx:
+                self.service.restore_missing(self.actor, {
+                    "run_id": run_id, "confirm_run_id": run_id, "plan_sha256": plan["plan_sha256"],
+                    "operation_id": "c" * 32,
+                })
+            self.assertEqual(ctx.exception.code, "RESTORE_ROLLED_BACK")
+        finally:
+            self.service._to_firestore = original_to_firestore
+        self.assertFalse(self.db.collection("answers").document("ans1").get().exists)
+        self.assertFalse(self.db.collection("problems").document("p1").get().exists)
+        self.assertFalse(self.media.blob("attachments/att1").exists())
+        self.assertFalse(self.db.collection("backupRestoreLocks").document("t1").get().exists)
+        operation = next(iter(self.db.collection("backupRestoreOperations").stream()))
+        self.assertEqual(operation.to_dict()["status"], "rolled_back")
 
     def test_backup_includes_owned_inquiry_work_and_uploaded_files(self):
         self.db.collection("inquiryActivities").document("ia1").set(

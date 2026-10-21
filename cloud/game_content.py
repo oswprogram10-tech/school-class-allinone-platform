@@ -197,7 +197,7 @@ class GameContentService:
         if game_id == "class-goal" and target > max(1, roster_size) * len(content_set.get("items", [])):
             raise IdentityError("목표가 가능한 총 기여 수보다 큽니다. 모든 학생이 문항별 1회씩 기여할 수 있는 범위로 설정해 주세요.", 400, "GOAL_TARGET_UNREACHABLE")
 
-        scope_ref = self.db.collection("gameScopes").document(game_id)
+        scope_ref = self.db.collection("gameScopes").document(f"{game_id}__{class_id}")
         room_ref = self.db.collection("gameRooms").document(f"{game_id}__{class_id}")
         session_id = uuid.uuid4().hex
         session_ref = self.db.collection("gameContentSessions").document(session_id)
@@ -207,14 +207,10 @@ class GameContentService:
 
         @self.identity._transactional
         def persist(tx):
-            scope_snap = scope_ref.get(transaction=tx)
             room_snap = room_ref.get(transaction=tx)
             old_session_id = (room_snap.to_dict() or {}).get("content_session_id") if room_snap.exists else None
             old_session_ref = self.db.collection("gameContentSessions").document(old_session_id) if old_session_id else None
             old_session = old_session_ref.get(transaction=tx) if old_session_ref else None
-            scope = scope_snap.to_dict() if scope_snap.exists else None
-            if scope and scope.get("class_id") != class_id:
-                raise IdentityError("이 모드는 다른 학급에서 사용 중입니다. 기존 방을 종료한 뒤 다시 시도해 주세요.", 409, "SCOPE_CONFLICT")
             if old_session_ref and old_session and old_session.exists:
                 tx.update(old_session_ref, {"status": "stopped", "ended_at": now, "updated_at": now})
             tx.set(scope_ref, {"game_id": game_id, "class_id": class_id, "teacher_id": teacher_id, "updated_at": now})
