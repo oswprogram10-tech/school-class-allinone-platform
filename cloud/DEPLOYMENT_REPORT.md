@@ -9,7 +9,7 @@
 최신 수업 종료 백업·실제 파일 무결성·격리 복원 결과: [수업 종료 백업 검증](../docs/lesson-close-backup-verification-2026-10-20.md). 이전 단계에서 미검증으로 기록했던 실제 백업·복원과 버킷 보존 상태는 이 최신 결과로 갱신한다.
 운영 자료 복원 검증: [합성 교사 백업의 실제 복원](../docs/backup-restore-live-verification-2026-10-21.md). 누락된 합성 문항 1건을 덮어쓰기 없이 복구했고 시험 계정·학급·문항·정책을 정리했다. 백업 객체 68개는 2026-10-22 04:27:18.993 KST 보존 만료 전까지 유지한다.
 
-2026-10-22 최신 배포 기록: Cloud Run 활성 리비전 `think-grow-api-00025-2x9`, 이미지 digest `sha256:16f083c298aa9438cd58095aadb3e5ca7b128561c4c015f23bad3321b4af4043`; Firebase Hosting 출시 `1792605282923000` (UTC `2026-10-21T17:54:42.923Z`, KST `2026-10-22 02:54:42`). 배포 소스는 GitHub 검증 브랜치 커밋 `00ea3080642ddb26685aaec6d788b04d5cbabc0b`와 대응하며 PR #7을 통해 반영을 추적한다.
+2026-10-22 최신 배포 기록: Cloud Run 활성 리비전 `think-grow-api-00027-q4s`, 이미지 digest `sha256:94895ce5994e69034a582a302e9f4024172a671ea5697dfc07e57b993c4b732f`; Firebase Hosting 출시 `1792609251624000` (UTC `2026-10-21T19:00:51.624Z`, KST `2026-10-22 04:00:51`). 배포 소스는 GitHub `main` 커밋 `90d3bbf`이다. 서버형 게임은 계속 비활성 상태다.
 
 ## 1. 사용자가 직접 할 일
 
@@ -25,9 +25,9 @@
 
 | 자원 | 실제 결과 |
 |---|---|
-| Firebase Hosting | 최신 출시 `1792605282923000`, UTC `2026-10-21T17:54:42.923Z`; 허용 목록 298개 파일, 10,335,306바이트; manifest SHA-256 `b7b39882b74ee17ea52ed2bc385f2c5837b1a85a06850bc085b68144e9501f20` |
-| Cloud Run | `think-grow-api`, `us-central1`, 활성 리비전 `think-grow-api-00025-2x9`, 최신 리비전 트래픽 100% |
-| 컨테이너 | Cloud Build 성공, 불변 이미지 SHA-256 `16f083c298aa9438cd58095aadb3e5ca7b128561c4c015f23bad3321b4af4043`; 소스 아카이브 SHA-256 `1cf4cb83082ad54e10952daf2b8f32863c11c2848c199167858388d2e7177319` |
+| Firebase Hosting | 최신 출시 `1792609251624000`, UTC `2026-10-21T19:00:51.624Z`; 허용 목록 298개 파일, 10,335,925바이트; manifest SHA-256 `b92dbe63eeaafd90333c03559ef38d5d72a3fb5240fe5b5c79bf35bec9b211c0` |
+| Cloud Run | `think-grow-api`, `us-central1`, 활성 리비전 `think-grow-api-00027-q4s`, 최신 리비전 트래픽 100% |
+| 컨테이너 | Cloud Build 성공, 불변 이미지 SHA-256 `94895ce5994e69034a582a302e9f4024172a671ea5697dfc07e57b993c4b732f`; 소스 아카이브 SHA-256 `b796fe57d5ef8f84cffc604779054e0df56e675ff2310291fc634c19df590575` |
 | Firestore | Native `(default)`, `us-central1`, DB 삭제 보호 활성화. 클라이언트 직접 접근 거부 규칙은 변경하지 않음. 복합 인덱스 8개(기존 5 + 신규 3) 모두 `READY` |
 | Auth | 웹 앱 등록, 이메일/비밀번호 활성화, Hosting 도메인 등록. 학생은 기존 앱 코드 로그인과 서버 발급 토큰 사용 |
 | 비공개 Storage | `schoolclassscorecheck-media`, `schoolclassscorecheck-retention-backups`, `schoolclassscorecheck-builds`, 미국 `us-central1`. 균일 권한·공개 접근 방지 적용 |
@@ -36,15 +36,17 @@
 | 비용 | 결제 연결 확인. 월 **10,000원** 예산의 50/90/100% 알림. 알림은 지출 상한·자동 차단이 아님 |
 | 실행 규모 | 최소 0대·최대 1대, 1 CPU, 1GiB, 동시 요청 80, 요청 제한 3,600초. 콜드 스타트·부하로 3초 목표를 보장하지 않음 |
 
-## 2026-10-22 최신 배포 검증
+## 2026-10-22 통합 변경 재배포 검증
 
-- Cloud Run을 점검 모드로 배포하고, 새 Hosting 출시 후 `verify-app`, `verify-hosting`, `activate`, `verify-active`를 순서대로 통과했다. 임시 합성 교사 설정은 검증 도구가 정리했고, 실학생 계정·답안은 만들거나 변경하지 않았다.
-- `node tests/run_firebase_live.js`: 공개 `/ready`, 인증 경계, 교사 진입 화면, 정적 게임 4종 표시를 읽기 전용으로 확인했다. 응답은 `production_ready=true`, `service_state=active`, `release_scope=limited_online_pilot`, `legacy_feature_parity=false`다.
+- GitHub 원격 `main`을 포함한 통합 커밋 `90d3bbf`를 일반 fast-forward로 푸시했다. 그 커밋에서 Cloud Build 이미지와 Hosting 허용 목록을 새로 만들고, Cloud Run을 점검 모드로 배포한 후 Hosting을 출시했다.
+- `verify-auth`, `verify-app`, `verify-hosting`, `verify-active`가 모두 통과했다. 합성 Auth/교사 계정과 정확히 소유 확인된 설정·연결 문서는 정리·부재 확인했다. 실제 학생 계정·답안·학급 자료는 만들거나 변경하지 않았다.
+- 최신 `node tests/run_firebase_live.js`: 공개 `/ready`, 인증 경계, 교사 진입 화면, 정적 게임 4종을 읽기 전용으로 확인했다. 네 게임 모두 표시·불투명 출처 격리가 통과했다. 응답은 `production_ready=true`, `service_state=active`, `release_scope=limited_online_pilot`, `legacy_feature_parity=false`다.
+- 최신 `python -B scripts/firebase_local.py test`: 22개 통합 점검 그룹 통과, 실패 0. 하위 Python·Firebase 에뮬레이터 시험도 통과했으며 Auth Emulator의 세션 폐기 한계 1건은 계속 미확인이다. 실제 Auth에서의 폐기 검사는 별도로 통과했다. Hosting 빌드 계약 시험 12개도 통과했다.
 - PR CI: Python **878개 중 781개 통과·97개 건너뜀**, 브라우저 UI 계약 **57/57 통과**, 35명 합성 브라우저 흐름, Firebase demo 에뮬레이터 브라우저 흐름, 격리 정적 게임 빌드·컨테이너 준비 검증이 모두 성공했다. 97개는 에뮬레이터·환경 의존 시험으로 이 CI 실행에서 skip 처리됐으며 운영 성공을 뜻하지 않는다.
 - 로컬 35명 합성 브라우저 시험도 통과했으나 보고된 로그인 p95 약 11.8초와 인증 홈 p95 약 6.8초는 3초 기준을 충족하지 않았다. 사용자 합의대로 3초는 이번 완료/배포 차단 기준에서 제외한다. 이 시험은 실제 기기 0대·학교 Wi‑Fi 미시험이다.
 - 온라인 평가의 실제 학생 흐름, PDF/PPT 업로드와 재접속까지의 운영 종단 간 시험은 완료로 간주하지 않는다. 서버형 게임의 전용 빌드 인프라는 생성됐지만 미러·격리 빌드·런타임 네트워크가 운영 검증되지 않아 관련 기능 플래그는 계속 비활성 상태다.
 
-최신 Hosting 웹 산출물은 허용 목록 298개, 합계 10,335,306바이트다. 상세 출시 ID·시간·manifest 해시는 `deployment-state.json`에 기록한다. 서버 코드·DB·환경파일·키·node_modules는 Hosting에 넣지 않았다. 소스 빌드 버킷만 7일 수명주기를 적용했으며 학생 미디어/백업의 자동 삭제 규칙은 추가하지 않았다. 백업 버킷에는 사용자가 승인한 공통 최소 1일 영구 잠금을 적용했다.
+최신 Hosting 웹 산출물은 허용 목록 298개, 합계 10,335,925바이트다. 상세 이미지·revision은 `deployment-state.json`에 기록하고, Hosting 출시 ID와 manifest SHA-256은 위 표에 기록했다. 서버 코드·DB·환경파일·키·node_modules는 Hosting에 넣지 않았다. 소스 빌드 버킷만 7일 수명주기를 적용했으며 학생 미디어/백업의 자동 삭제 규칙은 추가하지 않았다. 백업 버킷에는 사용자가 승인한 공통 최소 1일 영구 잠금을 적용했다.
 
 ## 3. 실제 확인한 것
 
