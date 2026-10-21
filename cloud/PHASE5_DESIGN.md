@@ -1,5 +1,7 @@
 # 생각쑥쑥 Firebase 전환 5단계 설계서 (Phase 5 Design Document)
 
+> Historical design baseline. The original single-active-class game scope described below was superseded by the 2026-10-21 Phase 6 local implementation, which stores runtime, room, lease, and checkpoint state per game and class. See `docs/online-gap-implementation-plan-2026-10-20.md` for current status; live deployment and concurrent-class load validation remain pending.
+
 - **작성 일시**: 2026-10-16
 - **문서 위치**: `cloud/PHASE5_DESIGN.md`
 - **목표**: 기존 교사용 로컬 프로그램의 익명 투표·확률 룰렛 및 실시간 게임 인프라와의 100% 호환성을 보장하면서, Firebase 클라우드 환경(Cloud Run, Firestore)에 적합한 영구 저장·복구 구조를 설계하고 구현 기준선을 확립한다.

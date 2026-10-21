@@ -236,11 +236,11 @@ class GameContentTests(unittest.TestCase):
 
         with self.assertRaises(IdentityError):
             GameService.release_game(games, {"id": "other-teacher", "role": "teacher"}, "question-quiz", {"class_id": "c1"})
-        self.assertTrue(self.db.collection("gameScopes").document("question-quiz").get().exists)
+        self.assertTrue(self.db.collection("gameScopes").document("question-quiz__c1").get().exists)
 
         result = GameService.release_game(games, self.teacher, "question-quiz", {"class_id": "c1"})
         self.assertTrue(result["released"])
-        self.assertFalse(self.db.collection("gameScopes").document("question-quiz").get().exists)
+        self.assertFalse(self.db.collection("gameScopes").document("question-quiz__c1").get().exists)
         self.assertEqual(self.db.collection("gameRooms").document("question-quiz__c1").get().to_dict()["status"], "stopped")
         self.assertEqual(self.db.collection("gameContentSessions").document(started["session_id"]).get().to_dict()["status"], "stopped")
 

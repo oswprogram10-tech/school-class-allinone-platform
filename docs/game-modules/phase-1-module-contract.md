@@ -1,5 +1,7 @@
 # 생각쑥쑥 게임 모듈화 1단계: 모듈 규격과 보안 설계서 (Module Contract & Security Architecture)
 
+> Historical contract snapshot. The original `single-active-class-per-engine` rule below was superseded by the 2026-10-21 per-class engine/session implementation; see `docs/online-gap-implementation-plan-2026-10-20.md` for current state and remaining live validation gates.
+
 - **문서 버전**: 1.0.0
 - **작성 일시**: 2026-10-16
 - **문서 위치**: `docs/game-modules/phase-1-module-contract.md`

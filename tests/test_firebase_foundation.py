@@ -119,6 +119,19 @@ class FirebaseFoundationTests(unittest.TestCase):
         self.assertFalse(any("node_modules" in name or name.startswith("서버/") for name in names))
         self.assertFalse(manifest["production_ready"])
 
+    def test_root_teacher_game_link_resolves_to_hosted_game_hub(self):
+        root_page = (self.output / "hosting" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="cloud-game-link" href="/cloud-games.html" hidden', root_page)
+        self.assertTrue((self.output / "hosting" / "cloud-games.html").is_file())
+        self.assertNotIn('id="cloud-game-link" href="game-hub.html"', root_page)
+
+    def test_hosted_inquiry_upload_uses_supported_json_transport(self):
+        source = (self.output / "hosting" / "학생용_프로그램" / "inquiry.js").read_text(encoding="utf-8")
+        self.assertIn("file_base64: base64", source)
+        self.assertIn("xhr.setRequestHeader('Content-Type', 'application/json')", source)
+        self.assertIn("xhr.send(payload)", source)
+        self.assertNotIn("xhr.send(file)", source)
+
     def test_public_build_rejects_unmanaged_files_in_previous_output(self):
         with tempfile.TemporaryDirectory(dir=ROOT / "dist") as temp:
             output = Path(temp) / "bundle"

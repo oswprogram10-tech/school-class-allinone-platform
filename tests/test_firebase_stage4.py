@@ -38,7 +38,7 @@ import uuid
 from cloud.api_server import ThreadingHTTPServer, handler_for
 from cloud.config import Settings
 from cloud.evaluation_materials import EvaluationMaterialsService
-from cloud.identity import IdentityError, _digest, _email_key
+from cloud.identity import IdentityError, IdentityService, _digest, _email_key
 
 EMULATOR_VARIABLES = ("FIREBASE_AUTH_EMULATOR_HOST", "FIRESTORE_EMULATOR_HOST", "FIREBASE_STORAGE_EMULATOR_HOST")
 
@@ -471,6 +471,8 @@ class FirebaseStage4Tests(unittest.TestCase):
                 track(daily_usage.reference)
             track(admin.db.collection("teacherPolicies").document(tid))
             track(admin.db.collection("retentionPolicies").document(tid))
+            for usage in admin.db.collection("aiProviderUsageDaily").where("owner_id", "==", tid).stream():
+                track(usage.reference)
             for met in admin.db.collection("aiRequestMetrics").where("actor_id", "==", tid).stream():
                 track(met.reference)
             for prop in admin.db.collection("aiProposals").where("owner_id", "==", tid).stream():
@@ -742,10 +744,10 @@ class FirebaseStage4Tests(unittest.TestCase):
         self.assertNotIn(valid_key, json.dumps(sets))
         self.assertFalse(sets.get("policy_approved", False), "External AI must NOT be reported as approved before explicit confirmation")
 
-        # 4. Deliberation without student external AI consent is denied (403)
+        # 4. Deliberation without student external AI consent is denied before any external request.
         delib_req = {"assignment_id": aid, "student_id": s1["id"]}
         status, _, _ = self.call("/api/essay/ai-deliberation-preview", "POST", delib_req, cookie=t1["cookie"])
-        self.assertEqual(status, 403)
+        self.assertEqual(status, 409)
 
         # Set up and confirm class retention policy without external AI approval
         status, s_pol, _ = self.call("/api/essay/retention-policy-save", "POST",
@@ -804,7 +806,12 @@ class FirebaseStage4Tests(unittest.TestCase):
         status, p_res, _ = self.call("/api/essay/processing-save", "POST", perm_payload, cookie=t1["cookie"])
         self.assertEqual(status, 200, p_res)
 
-        # 5. Deliberation preview now succeeds with side-by-side perspectives
+        # 5. Deliberation requires an explicit preview/hash and external-send confirmation
+        status, delib_preview, _ = self.call("/api/essay/ai-preview", "POST",
+                                            {"assignment_id": aid, "student_id": s1["id"], "kind": "grade"},
+                                            cookie=t1["cookie"])
+        self.assertEqual(status, 200, delib_preview)
+        delib_req.update(reviewed=True, confirm_external=True, preview_hash=delib_preview["hash"])
         status, delib, _ = self.call("/api/essay/ai-deliberation-preview", "POST", delib_req, cookie=t1["cookie"])
         self.assertEqual(status, 200, delib)
         self.assertIn("perspective_a", delib)
@@ -839,6 +846,45 @@ class FirebaseStage4Tests(unittest.TestCase):
         self.assertEqual(status, 200, obs)
         self.assertIn("today_requests", obs)
         self.assertIn("simulated_requests", obs)
+        self.assertGreaterEqual(obs["today_requests"], 2)
+        usage_id = hashlib.sha256(t1["id"].encode()).hexdigest()[:32] + "__" + datetime.now(timezone.utc).date().isoformat()
+        admin = IdentityService(self.settings)
+        usage = admin.db.collection("aiProviderUsageDaily").document(usage_id).get()
+        self.assertTrue(usage.exists)
+        self.assertGreaterEqual(usage.to_dict().get("count", 0), 2)
+
+    def test_teacher_ai_keys_are_provider_scoped_for_openai_claude_and_gemini(self):
+        teacher = self.register_teacher("ai-multi-provider")
+        models = {"openai": "gpt-4o-mini", "anthropic": "claude-sonnet-4-6", "gemini": "gemini-3.5-flash-lite"}
+        raw_keys = {provider: "synthetic-" + provider + "-" + secrets.token_hex(12) for provider in models}
+        for provider, model in models.items():
+            status, saved, _ = self.call("/api/essay/ai-account-save", "POST", {
+                "provider_id": provider, "key": raw_keys[provider], "model": model, "enabled": True,
+            }, cookie=teacher["cookie"])
+            self.assertEqual(status, 200, saved)
+            self.assertEqual(saved["provider_id"], provider)
+            status, test_result, _ = self.call(
+                f"/api/essay/ai-provider-test?provider_id={provider}", cookie=teacher["cookie"])
+            self.assertEqual(status, 200, test_result)
+            self.assertTrue(test_result["available"])
+
+        status, settings, _ = self.call("/api/essay/ai-settings", cookie=teacher["cookie"])
+        self.assertEqual(status, 200, settings)
+        self.assertEqual(settings["provider_id"], "gemini")
+        self.assertEqual({row["provider_id"] for row in settings["providers"]}, set(models))
+        self.assertTrue(all(row["has_key"] for row in settings["providers"]))
+        encoded_settings = json.dumps(settings)
+        for key in raw_keys.values():
+            self.assertNotIn(key, encoded_settings)
+
+        admin = IdentityService(self.settings)
+        stored = admin.db.collection("teacherAIAccounts").document(teacher["id"]).get().to_dict()
+        serialized = json.dumps(stored, default=str)
+        for key in raw_keys.values():
+            self.assertNotIn(key, serialized)
+        self.assertEqual(set(stored["provider_keys"]), set(models))
+        self.assertNotEqual(stored["provider_keys"]["openai"]["encrypted_key"],
+                            stored["provider_keys"]["anthropic"]["encrypted_key"])
 
     def test_local_evidence_search_and_revocation(self):
         t1 = self.register_teacher("ev-t1")

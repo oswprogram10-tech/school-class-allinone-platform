@@ -7,7 +7,8 @@
     {"collectionGroup": "gameModuleBackups", "queryScope": "COLLECTION", "fields": [{"fieldPath": "id", "order": "ASCENDING"}, {"fieldPath": "backed_up_at", "order": "DESCENDING"}]},
     {"collectionGroup": "problemShares", "queryScope": "COLLECTION", "fields": [{"fieldPath": "status", "order": "ASCENDING"}, {"fieldPath": "published_at", "order": "DESCENDING"}]},
     {"collectionGroup": "gameShares", "queryScope": "COLLECTION", "fields": [{"fieldPath": "status", "order": "ASCENDING"}, {"fieldPath": "published_at", "order": "DESCENDING"}]},
-    {"collectionGroup": "gameSubmissions", "queryScope": "COLLECTION", "fields": [{"fieldPath": "status", "order": "ASCENDING"}, {"fieldPath": "created_at", "order": "DESCENDING"}]}
+    {"collectionGroup": "gameSubmissions", "queryScope": "COLLECTION", "fields": [{"fieldPath": "status", "order": "ASCENDING"}, {"fieldPath": "created_at", "order": "DESCENDING"}]},
+    {"collectionGroup": "classroomDiagnosticEvents", "queryScope": "COLLECTION", "fields": [{"fieldPath": "session_id", "order": "ASCENDING"}, {"fieldPath": "sequence", "order": "ASCENDING"}]}
   ],
   "fieldOverrides": []
 }

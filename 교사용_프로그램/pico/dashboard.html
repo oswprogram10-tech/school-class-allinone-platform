@@ -264,7 +264,8 @@
   <script>
     function openMapStudio(){
       try{if(window.parent!==window&&typeof window.parent.openPicoStudio==='function'){window.parent.openPicoStudio();return;}}catch{}
-      const prefix=location.pathname.startsWith('/play/pico/')?'/play/pico':'';
+      const scoped=location.pathname.match(/^(\/play\/pico\/class\/[A-Za-z0-9_-]{1,200})\//);
+      const prefix=scoped?scoped[1]:(location.pathname.startsWith('/play/pico/')?'/play/pico':'');
       location.assign(prefix+'/studio');
     }
 function escapeHtml(value) {

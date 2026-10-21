@@ -38,13 +38,26 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
  }
  async function refreshSubmissions(){
   try{
-   const result=await call('/api/games/submissions');
-   submissions=result.submissions||[];isReviewer=result.reviewer===true;
+   const [staticRes, serverRes] = await Promise.all([
+    call('/api/games/submissions').catch(()=>({submissions:[],reviewer:false})),
+    call('/api/games/server-submissions').catch(()=>({submissions:[],reviewer:false}))
+   ]);
+   const staticSubs = staticRes.submissions || [];
+   const serverSubs = serverRes.submissions || [];
+   submissions = [...serverSubs, ...staticSubs];
+   isReviewer = staticRes.reviewer === true || serverRes.reviewer === true;
    if(reviewSection)reviewSection.hidden=!isReviewer;
    if(reportSection)reportSection.hidden=!isReviewer;
-   if(isReviewer){try{reviewSubmissions=(await call('/api/games/submissions/review')).submissions||[];}catch(e){note(e.message);reviewSubmissions=[];}
-    try{shareReports=(await call('/api/games/reports')).reports||[];}catch(e){note(e.message);shareReports=[];}}
-   else {reviewSubmissions=[];shareReports=[];}
+   if(isReviewer){
+    try{
+     const [staticRev, serverRev] = await Promise.all([
+      call('/api/games/submissions/review').catch(()=>({submissions:[]})),
+      call('/api/games/server-submissions/review').catch(()=>({submissions:[]}))
+     ]);
+     reviewSubmissions = [...(serverRev.submissions||[]), ...(staticRev.submissions||[])];
+    }catch(e){note(e.message);reviewSubmissions=[];}
+    try{shareReports=(await call('/api/games/reports')).reports||[];}catch(e){note(e.message);shareReports=[];}
+   }else {reviewSubmissions=[];shareReports=[];}
    renderSubmissions();renderReviewSubmissions();renderShareReports();
   }catch(e){note(e.message);submissions=[];reviewSubmissions=[];shareReports=[];if(reviewSection)reviewSection.hidden=true;if(reportSection)reportSection.hidden=true;renderSubmissions();renderReviewSubmissions();renderShareReports();}
  }
@@ -86,6 +99,11 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
     box.append(action(game.running?'학급 방 다시 열기 · QR 새로 만들기':'학급 방 열기 · QR/코드 만들기',async()=>{await call('/api/games/'+encodeURIComponent(game.id)+'/start',{class_id:classId});await refreshStatus();note('학급 게임 방을 열었습니다. QR 또는 참여 링크를 학생에게 안내해 주세요.');}));
     box.append(action('방 닫기',async()=>{await call('/api/games/'+encodeURIComponent(game.id)+'/stop',{class_id:classId});await refreshStatus();note('게임 방을 닫았습니다.');}));
     box.append(action('학급 연결 해제',async()=>{await call('/api/games/'+encodeURIComponent(game.id)+'/release',{class_id:classId});await refreshStatus();note('학급 연결을 해제했습니다. 다음 시작에서 다른 학급을 선택할 수 있습니다.');}));
+    if(game.runtime_type==='server')box.append(action('교사용 게임 화면 열기',async()=>{
+     const ticket=await call('/api/games/server-sessions/ticket',{game_id:game.id,class_id:classId});
+     const target=new URL('/game-server-entry.html',location.origin);
+     target.hash=new URLSearchParams({ticket:ticket.ticket,game_id:game.id,class_id:classId}).toString();location.assign(target.href);
+    }));
     if(engines.has(game.id))box.append(action('교사용 게임 화면 열기',async()=>{
      const ticket=await call('/api/games/'+encodeURIComponent(game.id)+'/engine-ticket',{class_id:classId});const target=new URL(ticket.launch_url);
      if(target.protocol!=='https:'&&!(location.hostname==='127.0.0.1'&&target.hostname==='127.0.0.1'))throw Error('안전한 게임 실행 주소가 아닙니다.');
@@ -101,7 +119,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
   for(const game of (status.games||[]).filter(g=>!g.is_builtin)){
    const box=node('section');box.className='card';box.append(node('h3',game.title||game.id));box.append(node('p','상태: '+(game.module_status||'확인 필요')+(game.version?' · 버전 '+game.version:'')));
    if(game.module_status==='installed'&&!game.is_builtin)box.append(node('p',game.shared?'공유 받은 게임입니다. 내 계정의 독립 설치본으로 저장되어 있습니다.':'내 계정에 설치된 게임입니다. 학급 방을 열어 학생에게 QR을 나눠 줄 수 있습니다.'));
-   if(game.has_rollback&&game.previous_version){box.append(action('이전 버전으로 복원 · '+game.previous_version,async()=>{if(!window.confirm('이전 버전으로 복원할까요? 현재 버전은 복구할 수 있도록 보존됩니다.'))return;await call('/api/games/'+encodeURIComponent(game.id)+'/rollback',{target_version:game.previous_version});await refreshStatus();note('이전 버전으로 복원했습니다.');}));}
+   if(game.has_rollback&&game.previous_version){box.append(action('이전 버전으로 복원 · '+game.previous_version,async()=>{if(!window.confirm('이전 버전으로 복원할까요? 현재 버전은 복구할 수 있도록 보존됩니다.'))return;const prefix=game.runtime_type==='server'?'/api/games/server-submissions/':'/api/games/';await call(prefix+encodeURIComponent(game.id)+'/rollback',{target_version:game.previous_version});await refreshStatus();note('이전 버전으로 복원했습니다.');}));}
    if(game.module_status==='installed'&&!game.is_builtin)box.append(action('내 설치본 제거',async()=>{
     if(!window.confirm(game.shared?'내 계정의 공유 사본을 설치 목록에서 제거할까요? 공유 자료와 다른 교사의 설치본은 삭제되지 않습니다.':'내 계정의 설치본을 설치 목록에서 제거할까요? 복원용 기록은 서버에 보존됩니다.'))return;
     await call('/api/games/'+encodeURIComponent(game.id)+'/uninstall',{keep_data:true});await refreshStatus();await refreshShares();note('내 설치 목록에서 제거했습니다. 공유 자료와 다른 교사의 설치본은 유지됩니다.');
@@ -231,46 +249,82 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
  function mountSubmissionForm(){
   if(!submissionForm)return;
   submissionForm.replaceChildren();
+  let packageType = 'static';
+
+  const typeContainer = node('div');
+  typeContainer.style.cssText = 'margin-bottom:12px;display:flex;gap:16px;align-items:center;font-size:14px;';
+  const lblStatic = node('label');
+  const radStatic = node('input'); radStatic.type = 'radio'; radStatic.name = 'pkgType'; radStatic.value = 'static'; radStatic.checked = true;
+  lblStatic.append(radStatic, ' 정적 웹 게임 (HTML/JS ZIP)');
+  const lblServer = node('label');
+  const radServer = node('input'); radServer.type = 'radio'; radServer.name = 'pkgType'; radServer.value = 'server';
+  lblServer.append(radServer, ' 서버형 게임 (Node/Python 컨테이너 ZIP)');
+  typeContainer.append(lblStatic, lblServer);
+  submissionForm.append(typeContainer);
+
   const fileLabel=node('label','정적 게임 ZIP 선택 ');
   const fileInput=node('input');fileInput.type='file';fileInput.accept='.zip,application/zip';fileInput.id='gameSubmissionFile';
   fileLabel.append(fileInput);submissionForm.append(fileLabel);
+
+  radStatic.onchange = () => { packageType = 'static'; fileLabel.firstChild.textContent = '정적 게임 ZIP 선택 '; submissionFile=null; submissionPreview=null; fileInput.value=''; renderInspect(); };
+  radServer.onchange = () => { packageType = 'server'; fileLabel.firstChild.textContent = '서버형 게임 ZIP 선택 (manifest.json, package-lock.json 등 포함) '; submissionFile=null; submissionPreview=null; fileInput.value=''; renderInspect(); };
+
   const preview=node('div');preview.id='submission-inspect-result';submissionForm.append(preview);
   const privacy=checkbox('submissionPrivacyAck','이 ZIP에는 학생 이름·답안·성적·학급 자료가 포함되어 있지 않습니다. 이 확인은 내용을 자동으로 증명하지 않습니다.');
   submissionForm.append(privacy.label);
+
   const submit=action('검토 요청 제출',async()=>{
    if(!submissionPreview||!submissionFile)throw Error('먼저 ZIP을 선택하고 검사를 통과해 주세요.');
    if(!privacy.input.checked)throw Error('학생 자료가 포함되지 않았다는 확인이 필요합니다.');
-   const result=await call('/api/games/submissions',{package_base64:submissionFile,privacy_confirmed:true});
+   const endpoint = packageType === 'server' ? '/api/games/server-submissions' : '/api/games/submissions';
+   const result=await call(endpoint,{package_base64:submissionFile,privacy_confirmed:true,package_type:packageType});
    submissionFile=null;submissionPreview=null;fileInput.value='';privacy.input.checked=false;preview.replaceChildren();
    await refreshSubmissions();note('검토 요청을 제출했습니다: '+(result.title||''));
   });
   submit.disabled=true;
   submissionForm.append(submit);
+
   const renderInspect=()=>{
    preview.replaceChildren();
    if(!submissionPreview){submit.disabled=true;return;}
    const item=submissionPreview,verification=item.verification||{};
-   preview.append(node('h3','검사 결과 · '+(item.title||'')));
-   preview.append(node('p',[item.category,'버전 '+(item.version||''),'파일 '+(item.file_count??'?')+'개',fmtBytes(item.package_bytes),'압축 해제 '+fmtBytes(item.unpacked_bytes)].filter(Boolean).join(' · ')));
-   preview.append(node('p','ZIP SHA-256: '+(item.package_hash||'정보 없음')));
-   preview.append(node('p','정규화 콘텐츠 해시: '+(item.content_hash||'정보 없음')));
-   preview.append(node('p','검증: ZIP 구조 '+(verification.zip_inspection==='passed'?'통과':'확인 필요')+' · 매니페스트 '+(verification.manifest_identity==='matched'?'일치':'확인 필요')+' · 시작 파일 '+(verification.entry_file==='present'?'존재':'확인 필요')));
-   preview.append(node('p','검증 출처: '+sourceText(item.source_type)+' · 서명: '+signatureText(item.signature_status)));
-   const details=node('details');details.append(node('summary','파일 목록 ('+(item.files||[]).length+(item.files_truncated?'개 이상':'개')+')'));
-   const list=node('ul');for(const file of item.files||[])list.append(node('li',file.path+' · '+fmtBytes(file.bytes)));details.append(list);preview.append(details);
-   if(item.entry_preview){preview.append(node('h4','시작 파일 내용 미리보기 (텍스트)'));const pre=node('pre');pre.textContent=item.entry_preview;preview.append(pre);}
-   preview.append(node('p','검토 전에는 설치하거나 공유할 수 없습니다.'));
-   submit.disabled=false;
+   preview.append(node('h3','검사 결과 · '+(item.title||item.manifest?.name||'')));
+   if(packageType==='server'||item.runtime_type==='server'||item.manifest?.runtime?.type==='server'){
+     const m = item.manifest || {};
+     const rt = m.runtime || {};
+     const res = m.resources || {};
+     preview.append(node('p',['서버형 컨테이너',m.category||'학습 게임','엔진: '+(rt.engine||'node:20'),'버전 '+(m.version||'1.0.0'),'파일 '+(item.file_count??'?')+'개',fmtBytes(item.package_bytes)].filter(Boolean).join(' · ')));
+     preview.append(node('p',`실행 진입점: ${rt.entrypoint||'node server.js'} (포트: ${rt.port||8080}) · 리소스 한도: CPU ${res.cpu||'1.0'}, RAM ${res.memory||'512Mi'}, 타임아웃 ${res.timeout_seconds||300}초`));
+     preview.append(node('p','ZIP SHA-256: '+(item.package_hash||'정보 없음')+' · 정규화 콘텐츠 해시: '+(item.content_hash||'정보 없음')));
+     if(item.reasons&&item.reasons.length){
+       const errList = node('ul');
+       errList.style.color = '#dc2626';
+       item.reasons.forEach(r => errList.append(node('li', r)));
+       preview.append(node('h4','검사 실패 항목'), errList);
+     } else {
+       preview.append(node('p','보안 정적 검사: 통과 (경로 순회·심볼릭 링크·비밀키 누출·실행 파일 차단 검증 완료)'));
+     }
+   } else {
+     preview.append(node('p',[item.category,'버전 '+(item.version||''),'파일 '+(item.file_count??'?')+'개',fmtBytes(item.package_bytes),'압축 해제 '+fmtBytes(item.unpacked_bytes)].filter(Boolean).join(' · ')));
+     preview.append(node('p','ZIP SHA-256: '+(item.package_hash||'정보 없음')+' · 정규화 콘텐츠 해시: '+(item.content_hash||'정보 없음')));
+     preview.append(node('p','검증: ZIP 구조 '+(verification.zip_inspection==='passed'?'통과':'확인 필요')+' · 매니페스트 '+(verification.manifest_identity==='matched'?'일치':'확인 필요')+' · 시작 파일 '+(verification.entry_file==='present'?'존재':'확인 필요')));
+     preview.append(node('p','검증 출처: '+sourceText(verification.source||item.source_type||'teacher_submission')+' · 서명: '+signatureText(item.signature_status)));
+   }
+   preview.append(node('p','검토 및 빌드 승인 전에는 설치하거나 실행할 수 없습니다.'));
+   submit.disabled=!(item.valid !== false);
   };
+
   fileInput.onchange=async()=>{
    submissionFile=null;submissionPreview=null;renderInspect();
    const file=fileInput.files?.[0];if(!file)return;
-   if(file.size>50*1024*1024){note('ZIP은 50MB 이하만 제출할 수 있습니다.');fileInput.value='';return;}
+   const limitMiB=packageType==='server'?16:50;
+   if(file.size>limitMiB*1024*1024){note('ZIP은 '+limitMiB+'MiB 이하만 제출할 수 있습니다.');fileInput.value='';return;}
    try{
-    preview.replaceChildren(node('p','ZIP을 검사하는 중입니다.'));
+    preview.replaceChildren(node('p','ZIP 패키지를 정적 검사하는 중입니다...'));
     submissionFile=await fileToBase64(file);
-    submissionPreview=await call('/api/games/submissions/inspect',{package_base64:submissionFile});
-    renderInspect();note('ZIP 검사를 통과했습니다. 미리보기와 학생자료 없음 확인 후 제출해 주세요.');
+    const inspectEndpoint = packageType === 'server' ? '/api/games/server-submissions/inspect' : '/api/games/submissions/inspect';
+    submissionPreview=await call(inspectEndpoint,{package_base64:submissionFile,package_type:packageType});
+    renderInspect();note('ZIP 검사를 완료했습니다. 미리보기와 학생자료 없음 확인 후 제출해 주세요.');
    }catch(e){submissionFile=null;submissionPreview=null;preview.replaceChildren(node('p',e.message));submit.disabled=true;}
   };
  }
@@ -278,16 +332,19 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
   if(!mySubmissionsGrid)return;
   mySubmissionsGrid.replaceChildren();
   for(const item of submissions){
-   const box=node('section');box.className='card';box.append(node('h3',item.title||'제목 없음'));
+   const box=node('section');box.className='card';box.append(node('h3',(item.runtime_type==='server'?'[서버형] ':'')+ (item.title||'제목 없음')));
    box.append(node('p',[statusText(item.status),'버전 '+(item.version||'정보 없음'),'제출 '+fmtDate(item.created_at)].filter(Boolean).join(' · ')));
    box.append(node('p','ZIP 해시: '+(item.package_hash||'정보 없음')+' · '+fmtBytes(item.package_bytes)));
    if(item.rejection_reason)box.append(node('p','거절 사유: '+item.rejection_reason));
    if(item.revoke_reason)box.append(node('p','승인 철회 사유: '+item.revoke_reason));
    box.append(action('제출 상세와 검증 결과 보기',async()=>{await openSubmissionDetail(item.id);}));
-   if(item.installable)box.append(node('p','승인되었습니다. 상세 화면에서 확인 후 내 설치 목록으로 복사할 수 있습니다.'));
-   else if(item.status==='pending_review')box.append(node('p','검토를 기다리고 있습니다. 승인 전에는 설치할 수 없습니다.'));
+   if(item.installable)box.append(node('p','배포/승인 완료되었습니다. 상세 화면에서 확인 후 내 설치 목록으로 복사할 수 있습니다.'));
+   else if(item.status==='pending_review')box.append(node('p','독립 검토를 기다리고 있습니다. 승인 전에는 설치할 수 없습니다.'));
+   else if(item.status==='pending_build')box.append(node('p','검토 통과 후 격리 샌드박스 빌드를 대기하고 있습니다.'));
+   else if(item.status==='built')box.append(node('p','빌드가 완료되어 불변 버전 최종 승인을 기다리고 있습니다.'));
+   else if(item.status==='approved')box.append(node('p','승인 완료되었습니다. 운영자 Cloud Run 배포를 기다리고 있습니다.'));
    else if(item.status==='rejected')box.append(node('p','거절된 제출은 설치할 수 없습니다. 새 패키지를 제출해 주세요.'));
-   else if(item.status==='revoked')box.append(node('p','승인이 철회되어 신규 설치할 수 없습니다. 이미 설치한 사본은 유지됩니다.'));
+   else if(item.status==='revoked')box.append(node('p','승인이 철회되어 신규 설치할 수 없습니다.'));
    mySubmissionsGrid.append(box);
   }
   if(!submissions.length)mySubmissionsGrid.append(node('p','아직 제출한 게임 패키지가 없습니다.'));
@@ -296,7 +353,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
   if(!reviewGrid)return;
   reviewGrid.replaceChildren();
   for(const item of reviewSubmissions){
-   const box=node('section');box.className='card';box.append(node('h3',item.title||'제목 없음'));
+   const box=node('section');box.className='card';box.append(node('h3',(item.runtime_type==='server'?'[서버형] ':'')+ (item.title||'제목 없음')));
    box.append(node('p',[statusText(item.status),'버전 '+(item.version||'정보 없음'),item.is_owner?'내 제출':'교사 제출'].filter(Boolean).join(' · ')));
    box.append(node('p','ZIP 해시: '+(item.package_hash||'정보 없음')+' · 파일 '+(item.file_count??'?')+'개'));
    box.append(action('검토 상세 보기',async()=>{await openSubmissionDetail(item.id);}));
@@ -324,63 +381,164 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
   }
  async function openSubmissionDetail(id){
   submissionDetailBox.replaceChildren(node('p','제출 상세를 불러오는 중입니다.'));
-  try{activeSubmission=await call('/api/games/submissions/'+encodeURIComponent(id));}catch(e){submissionDetailBox.replaceChildren(node('p',e.message));return;}
+  try{
+    if(String(id).startsWith('sub-srv-')){
+      activeSubmission=await call('/api/games/server-submissions/'+encodeURIComponent(id));
+    } else {
+      activeSubmission=await call('/api/games/submissions/'+encodeURIComponent(id));
+    }
+  }catch(e){submissionDetailBox.replaceChildren(node('p',e.message));return;}
   renderSubmissionDetail();
  }
  function renderSubmissionDetail(){
   submissionDetailBox.replaceChildren();
   const item=activeSubmission;if(!item)return;
-  const pkg=item.package||{},manifest=pkg.manifest||{},verification=pkg.verification||{};
-  const box=node('section');box.className='card';box.append(node('h3','제출 상세 · '+(item.title||'')));
-  box.append(node('p',[statusText(item.status),'버전 '+(item.version||''),'제출 '+fmtDate(item.created_at),'검토 '+fmtDate(item.reviewed_at)].filter(Boolean).join(' · ')));
+  const isServer = item.runtime_type === 'server';
+  const pkg=item.package||{},manifest=pkg.manifest||item.manifest||{},verification=pkg.verification||{};
+  const box=node('section');box.className='card';
+  box.append(node('h3','제출 상세 · '+(isServer?'[서버형 컨테이너] ':'')+(item.title||'')));
+  box.append(node('p',[statusText(item.status),'버전 '+(item.version||''),'제출 '+fmtDate(item.created_at),'검토 '+fmtDate(item.reviewed_at||item.review?.reviewed_at)].filter(Boolean).join(' · ')));
   box.append(node('p','ZIP SHA-256: '+(item.package_hash||'정보 없음')+' · 정규화 콘텐츠 해시: '+(item.content_hash||'정보 없음')));
-  box.append(node('p','패키지 '+fmtBytes(item.package_bytes)+' · 압축 해제 '+fmtBytes(item.unpacked_bytes)+' · 파일 '+(item.file_count??'?')+'개 · 시작 파일 '+(item.entry_file||'정보 없음')));
-  if(item.rejection_reason)box.append(node('p','거절 사유: '+item.rejection_reason));
-  if(item.revoke_reason)box.append(node('p','승인 철회 사유: '+item.revoke_reason));
-  box.append(node('h4','검증 결과'));
-  box.append(node('p','ZIP 구조: '+(verification.zip_inspection==='passed'?'통과':'확인 필요')+' · 매니페스트: '+(verification.manifest_identity==='matched'?'일치':'확인 필요')+' · 시작 파일: '+(verification.entry_file==='present'?'존재':'확인 필요')+' · ZIP 해시: '+(verification.sha256==='pinned'?'고정':'확인 필요')));
-  const sourceValue=item.status==='approved'?'approved_submission':(verification.source||item.source_type);
-  box.append(node('p','검증 출처: '+sourceText(sourceValue)+' · 서명: '+signatureText(item.signature_status)));
-  box.append(node('p','검토 상태: '+statusText(item.status)+'. 서명 검증과 검토자 승인은 서로 다른 출처이며, 검토 승인은 외부 기관 인증이나 코드의 무해성 보증이 아닙니다.'));
-  const details=node('details');details.append(node('summary','파일 목록 ('+(pkg.files||[]).length+(pkg.files_truncated?'개 이상':'개')+')'));
-  const list=node('ul');for(const file of pkg.files||[])list.append(node('li',file.path+' · '+fmtBytes(file.bytes)));details.append(list);box.append(details);
-  if(pkg.entry_preview){box.append(node('h4','시작 파일 내용 미리보기 (텍스트)'));const pre=node('pre');pre.textContent=pkg.entry_preview;box.append(pre);}
-  if(item.is_owner&&item.installable){
-   const ack=checkbox('submissionInstallAck','승인된 제출의 패키지 구성과 검증 결과를 확인했으며 내 계정의 설치 목록으로 복사합니다.');
-   box.append(ack.label);const install=action('승인된 제출을 내 설치 목록으로 복사',async()=>{
-    if(!ack.input.checked)throw Error('상세 내용과 검증 결과를 확인한 뒤 복사 확인을 선택해 주세요.');
-    const result=await call('/api/games/submissions/'+encodeURIComponent(item.id)+'/install',{reviewed:true});
-    await refreshStatus();await refreshSubmissions();await refreshShares();
-    note(result.already_installed?'이미 내 계정에 설치되어 있습니다.':'승인된 제출을 내 설치 목록으로 복사했습니다. 기존 게임 자료실에서 공유 게시 절차를 이용할 수 있습니다.');
-   });
-   install.disabled=!ack.input.checked;ack.input.onchange=()=>{install.disabled=!ack.input.checked;};box.append(install);
+
+  if(!isServer)box.append(node('p','서명 검증과 검토자 승인은 서로 다른 출처이며, 서명이 검토 승인을 대신하지 않습니다.'));
+  if(isServer){
+    const rt = manifest.runtime || {};
+    const res = manifest.resources || {};
+    box.append(node('p',`런타임 엔진: ${rt.engine||'node:20'} (포트: ${rt.port||8080}) · 진입점: ${rt.entrypoint||'node server.js'}`));
+    box.append(node('p',`자원 할당 한도: CPU ${res.cpu||'1.0'}, RAM ${res.memory||'512Mi'}, 요청 타임아웃 ${res.timeout_seconds||300}초, 최대 인스턴스 ${res.max_instances||2}개`));
+    box.append(node('p',`격리 스토리지: ${item.storage_path||'quarantined'}`));
+    if(item.build?.build_artifact_digest){
+      box.append(node('p',`빌드 이미지 다이제스트: ${item.build.build_artifact_digest}`));
+    }
+    if(item.deployment?.service_name){
+      box.append(node('p',`Cloud Run 서비스: ${item.deployment.service_name} (격리 경계: ${item.deployment.runtime_boundary}, 인그레스: ${item.deployment.ingress})`));
+    }
+    if(item.inspection_reasons&&item.inspection_reasons.length){
+      const errList = node('ul'); errList.style.color = '#dc2626';
+      item.inspection_reasons.forEach(r => errList.append(node('li', r)));
+      box.append(node('h4','검사 반려 사유'), errList);
+    }
+  } else {
+    box.append(node('p','패키지 '+fmtBytes(item.package_bytes)+' · 압축 해제 '+fmtBytes(item.unpacked_bytes)+' · 파일 '+(item.file_count??'?')+'개 · 시작 파일 '+(item.entry_file||'정보 없음')));
+    box.append(node('h4','검증 결과'));
+    box.append(node('p','ZIP 구조: '+(verification.zip_inspection==='passed'?'통과':'확인 필요')+' · 매니페스트: '+(verification.manifest_identity==='matched'?'일치':'확인 필요')+' · 시작 파일: '+(verification.entry_file==='present'?'존재':'확인 필요')+' · ZIP 해시: '+(verification.sha256==='pinned'?'고정':'확인 필요')));
+    const sourceValue=item.status==='approved'?'approved_submission':(verification.source||item.source_type);
+    box.append(node('p','검증 출처: '+sourceText(sourceValue)+' · 서명: '+signatureText(item.signature_status)));
   }
-  if(item.reviewer_view&&item.status==='pending_review'&&!item.is_owner){
-   box.append(node('h4','검토 결정'));
-   box.append(action('이 제출을 승인',async()=>{
-    if(!window.confirm('이 제출 패키지를 승인할까요? 승인은 현재 ZIP 해시와 콘텐츠 해시에 묶입니다.'))return;
-    await call('/api/games/submissions/'+encodeURIComponent(item.id)+'/approve',{});
-    await refreshSubmissions();await openSubmissionDetail(item.id);note('제출을 승인했습니다. 제출 교사만 설치할 수 있습니다.');
-   }));
-   const reason=node('textarea');reason.id='submissionRejectReason';reason.placeholder='거절 사유를 입력해 주세요.';reason.rows=3;box.append(reason);
-   box.append(action('이 제출을 거절',async()=>{
-    if(!String(reason.value||'').trim())throw Error('거절 사유를 입력해 주세요.');
-    await call('/api/games/submissions/'+encodeURIComponent(item.id)+'/reject',{reason:String(reason.value).trim()});
-    await refreshSubmissions();await openSubmissionDetail(item.id);note('제출을 거절했습니다.');
-   }));
-  }else if(item.reviewer_view&&item.is_owner&&item.status==='pending_review'){
-   box.append(node('p','본인이 제출한 패키지는 승인할 수 없습니다. 다른 검토자가 처리해야 합니다.'));
+
+  if(item.rejection_reason||item.review?.reason)box.append(node('p','거절 사유: '+(item.rejection_reason||item.review?.reason)));
+  if(item.revoke_reason||item.revocation?.reason)box.append(node('p','승인 철회 사유: '+(item.revoke_reason||item.revocation?.reason)));
+
+  // Actions for Server Games
+  if(isServer){
+    if(item.reviewer_view && item.status==='pending_review' && !item.is_owner){
+      box.append(node('h4','독립 검토 결정'));
+      box.append(action('이 제출의 빌드 승인',async()=>{
+        if(!window.confirm('정적 검사 및 매니페스트를 확인했습니까? 제한된 빌드 단계로 진행합니다.'))return;
+        await call('/api/games/server-submissions/'+encodeURIComponent(item.id)+'/review',{decision:'approve_for_build'});
+        await refreshSubmissions();await openSubmissionDetail(item.id);note('빌드 승인을 완료했습니다.');
+      }));
+      const reason=node('textarea');reason.placeholder='거절 사유를 입력해 주세요.';reason.rows=3;box.append(reason);
+      box.append(action('이 제출을 거절',async()=>{
+        if(!String(reason.value||'').trim())throw Error('거절 사유를 입력해 주세요.');
+        await call('/api/games/server-submissions/'+encodeURIComponent(item.id)+'/review',{decision:'reject',reason:String(reason.value).trim()});
+        await refreshSubmissions();await openSubmissionDetail(item.id);note('제출을 거절했습니다.');
+      }));
+    } else if(item.reviewer_view && item.is_owner && item.status==='pending_review'){
+      box.append(node('p','본인이 제출한 패키지는 직접 검토할 수 없습니다. 다른 검토자의 확인이 필요합니다.'));
+    }
+
+    if(item.reviewer_view && item.status==='pending_build'){
+      box.append(node('h4','격리 샌드박스 빌드'));
+      box.append(action('제한된 환경에서 컨테이너 빌드 실행',async()=>{
+        note('빌드를 시작합니다. 빌더 격리 환경을 검증 중입니다...');
+        await call('/api/games/server-submissions/'+encodeURIComponent(item.id)+'/build',{});
+        await refreshSubmissions();await openSubmissionDetail(item.id);note('격리 빌드가 성공적으로 완료되었습니다.');
+      }));
+    }
+
+    if(item.reviewer_view && item.status==='built' && !item.is_owner){
+      box.append(node('h4','불변 버전 승인'));
+      box.append(action('빌드 아티팩트 및 불변 해시 최종 승인',async()=>{
+        if(!window.confirm('빌드된 이미지 다이제스트와 매니페스트를 승인할까요?'))return;
+        await call('/api/games/server-submissions/'+encodeURIComponent(item.id)+'/approve',{});
+        await refreshSubmissions();await openSubmissionDetail(item.id);note('불변 버전을 승인했습니다.');
+      }));
+    }
+
+    if(item.reviewer_view && item.status==='approved'){
+      box.append(node('h4','운영자 격리 배포'));
+      box.append(action('격리된 Cloud Run 샌드박스에 배포',async()=>{
+        if(!window.confirm('서버형 게임 전용 Cloud Run 서비스로 배포할까요?'))return;
+        await call('/api/games/server-submissions/'+encodeURIComponent(item.id)+'/deploy',{});
+        await refreshSubmissions();await openSubmissionDetail(item.id);note('Cloud Run 배포를 완료했습니다.');
+      }));
+    }
+
+    if(item.reviewer_view && (item.status==='approved'||item.status==='deployed') && !item.is_owner){
+      box.append(node('h4','승인/배포 철회'));
+      const reason=node('textarea');reason.placeholder='철회 사유를 입력해 주세요.';reason.rows=2;box.append(reason);
+      box.append(action('이 제출의 승인/배포 철회',async()=>{
+        if(!String(reason.value||'').trim())throw Error('철회 사유를 입력해 주세요.');
+        if(!window.confirm('승인 및 배포를 철회할까요?'))return;
+        await call('/api/games/server-submissions/'+encodeURIComponent(item.id)+'/revoke',{reason:String(reason.value).trim()});
+        await refreshSubmissions();await openSubmissionDetail(item.id);note('승인/배포를 철회했습니다.');
+      }));
+    }
+
+    if(item.is_owner && item.status==='deployed'){
+      box.append(node('h4','내 계정 설치'));
+      const ack=checkbox('serverInstallAck','배포된 서버형 게임의 검증 결과를 확인했으며 내 계정의 설치 목록으로 복사합니다.');
+      box.append(ack.label);
+      const installBtn=action('배포된 게임을 내 계정에 설치',async()=>{
+        if(!ack.input.checked)throw Error('확인을 선택해 주세요.');
+        await call('/api/games/server-submissions/'+encodeURIComponent(item.id)+'/install',{});
+        await refreshStatus();await refreshSubmissions();note('내 계정에 서버형 게임을 성공적으로 설치했습니다.');
+      });
+      installBtn.disabled=!ack.input.checked;
+      ack.input.onchange=()=>{installBtn.disabled=!ack.input.checked;};
+      box.append(installBtn);
+    }
+  } else {
+    // Actions for Static Games
+    if(item.is_owner&&item.installable){
+     const ack=checkbox('submissionInstallAck','승인된 제출의 패키지 구성과 검증 결과를 확인했으며 내 계정의 설치 목록으로 복사합니다.');
+     box.append(ack.label);const install=action('승인된 제출을 내 설치 목록으로 복사',async()=>{
+      if(!ack.input.checked)throw Error('상세 내용과 검증 결과를 확인한 뒤 복사 확인을 선택해 주세요.');
+      const result=await call('/api/games/submissions/'+encodeURIComponent(item.id)+'/install',{reviewed:true});
+      await refreshStatus();await refreshSubmissions();await refreshShares();
+      note(result.already_installed?'이미 내 계정에 설치되어 있습니다.':'승인된 제출을 내 설치 목록으로 복사했습니다.');
+     });
+     install.disabled=!ack.input.checked;ack.input.onchange=()=>{install.disabled=!ack.input.checked;};box.append(install);
+    }
+    if(item.reviewer_view&&item.status==='pending_review'&&!item.is_owner){
+     box.append(node('h4','검토 결정'));
+     box.append(action('이 제출을 승인',async()=>{
+      if(!window.confirm('이 제출 패키지를 승인할까요? 승인은 현재 ZIP 해시와 콘텐츠 해시에 묶입니다.'))return;
+      await call('/api/games/submissions/'+encodeURIComponent(item.id)+'/approve',{});
+      await refreshSubmissions();await openSubmissionDetail(item.id);note('제출을 승인했습니다.');
+     }));
+     const reason=node('textarea');reason.id='submissionRejectReason';reason.placeholder='거절 사유를 입력해 주세요.';reason.rows=3;box.append(reason);
+     box.append(action('이 제출을 거절',async()=>{
+      if(!String(reason.value||'').trim())throw Error('거절 사유를 입력해 주세요.');
+      await call('/api/games/submissions/'+encodeURIComponent(item.id)+'/reject',{reason:String(reason.value).trim()});
+      await refreshSubmissions();await openSubmissionDetail(item.id);note('제출을 거절했습니다.');
+     }));
+    }else if(item.reviewer_view&&item.is_owner&&item.status==='pending_review'){
+     box.append(node('p','본인이 제출한 패키지는 승인할 수 없습니다. 다른 검토자가 처리해야 합니다.'));
+    }
+    if(item.reviewer_view&&item.status==='approved'&&!item.is_owner){
+     box.append(node('h4','승인 철회'));
+     const reason=node('textarea');reason.id='submissionRevokeReason';reason.placeholder='승인 철회 사유를 입력해 주세요.';reason.rows=2;box.append(reason);
+     box.append(action('이 제출의 승인 철회',async()=>{
+      if(!String(reason.value||'').trim())throw Error('승인 철회 사유를 입력해 주세요.');
+      if(!window.confirm('승인을 철회할까요?'))return;
+      await call('/api/games/submissions/'+encodeURIComponent(item.id)+'/revoke',{reason:String(reason.value).trim()});
+      await refreshSubmissions();await refreshShares();await openSubmissionDetail(item.id);note('승인을 철회했습니다.');
+     }));
+    }
   }
-  if(item.reviewer_view&&item.status==='approved'&&!item.is_owner){
-   box.append(node('h4','승인 철회'));
-   const reason=node('textarea');reason.id='submissionRevokeReason';reason.placeholder='승인 철회 사유를 입력해 주세요.';reason.rows=2;box.append(reason);
-   box.append(action('이 제출의 승인 철회',async()=>{
-    if(!String(reason.value||'').trim())throw Error('승인 철회 사유를 입력해 주세요.');
-    if(!window.confirm('승인을 철회할까요? 신규 설치와 이 제출에서 파생된 공유 자료의 신규 복사가 차단되며, 기존 설치본은 유지됩니다.'))return;
-    await call('/api/games/submissions/'+encodeURIComponent(item.id)+'/revoke',{reason:String(reason.value).trim()});
-    await refreshSubmissions();await refreshShares();await openSubmissionDetail(item.id);note('승인을 철회했습니다. 기존 설치본은 유지됩니다.');
-   }));
-  }
+
   submissionDetailBox.append(box);
  }
  function renderShareLists(){

@@ -1,0 +1,79 @@
+# Knative / Cloud Run Service Descriptor Template for untrusted server-type game modules.
+# Rendered dynamically by ServerGameService.render_server_game_template() at operator deploy time.
+#
+# Replacement contract:
+# - REPLACE_MODULE_ID: Cleaned, sanitized module identifier (e.g. quiz-battle-srv).
+# - REPLACE_WITH_PROJECT_ID: GCP project ID (default: schoolclassscorecheck).
+# - REPLACE_WITH_APPROVED_IMAGE_DIGEST: Built and verified immutable container digest (Artifact Registry).
+# - REPLACE_WITH_UNTRUSTED_VPC_NETWORK / SUBNET: dedicated runtime network and regional subnet.
+#
+# Production Security Invariants:
+# 1. Zero Cloud Permissions: Untrusted service account with NO IAM roles, NO Secret Manager access, NO Firestore access.
+# 2. Direct VPC egress routes all outbound traffic through a dedicated network. A deny-all
+#    egress firewall rule targeting thinkgrow-untrusted-game is required before deployment.
+# 3. Dedicated second-generation Cloud Run container; no project credentials or IAM roles.
+# 4. Strict Resource Limits: 1.0 CPU, 512Mi memory, 300s timeout, max 2 instances.
+# 5. Scope-Limited Sessions: Accepts only short-lived HMAC session tickets via Gateway; no teacher/student cookies.
+# 6. Cloud Run IAM restricts invocation to the API service account. Ingress is set to all
+#    because the existing API gateway is not attached to the runtime VPC; unauthenticated
+#    direct requests are rejected by IAM, not by a network-level ingress restriction.
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: thinkgrow-game-untrusted-REPLACE_MODULE_ID
+  labels:
+    cloud.googleapis.com/location: us-central1
+    app.kubernetes.io/managed-by: thinkgrow-operator
+    thinkgrow.school/runtime-boundary: isolated-server-game
+  annotations:
+    run.googleapis.com/ingress: all
+spec:
+  template:
+    metadata:
+      annotations:
+        # Existing API gateway is not attached to this runtime VPC. Cloud Run IAM below
+        # restricts invocation to the API service account; ingress is not network-private.
+        run.googleapis.com/ingress: all
+        # Scale to zero when idle; cap instances to mitigate abuse
+        autoscaling.knative.dev/minScale: '0'
+        autoscaling.knative.dev/maxScale: '2'
+        # Dedicated second-generation execution environment
+        run.googleapis.com/execution-environment: gen2
+        run.googleapis.com/cpu-throttling: 'true'
+        # Direct VPC egress; operator must install a deny-all egress firewall rule
+        # for the dedicated network tag before enabling server-game deployments.
+        run.googleapis.com/network-interfaces: '[{"network":"REPLACE_WITH_UNTRUSTED_VPC_NETWORK","subnetwork":"REPLACE_WITH_UNTRUSTED_VPC_SUBNET","tags":"thinkgrow-untrusted-game"}]'
+        run.googleapis.com/vpc-access-egress: all-traffic
+    spec:
+      # Dedicated unprivileged service account: NO GCP roles, NO Firebase roles
+      serviceAccountName: tg-game-runtime@REPLACE_WITH_PROJECT_ID.iam.gserviceaccount.com
+      containerConcurrency: 80
+      timeoutSeconds: 300
+      containers:
+        - image: REPLACE_WITH_APPROVED_IMAGE_DIGEST
+          ports:
+            - containerPort: 8080
+          resources:
+            limits:
+              cpu: '1.0'
+              memory: 512Mi
+          env:
+            - name: NODE_ENV
+              value: production
+            - name: PORT
+              value: '8080'
+            - name: THINKGROW_RUNTIME_ISOLATION
+              value: '1'
+            # Untrusted container must NEVER receive database credentials or master keys
+          startupProbe:
+            httpGet:
+              path: /api/health
+              port: 8080
+            initialDelaySeconds: 2
+            periodSeconds: 5
+            failureThreshold: 10
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 8080
+            periodSeconds: 15

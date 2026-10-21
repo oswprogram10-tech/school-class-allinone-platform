@@ -52,21 +52,28 @@ class MiniGameService:
             fail("학생 로그인이 필요합니다.", "AUTH_REQUIRED", 401 if not actor else 403)
         student_id = _safe_id(actor.get("id"), "학생")
         if not class_id:
-            scope = self.db.collection("gameScopes").document(game_id).get()
-            class_id = (scope.to_dict() or {}).get("class_id") if scope.exists else None
+            memberships = [
+                (snap.to_dict() or {}).get("class_id")
+                for snap in self.db.collection("classMemberships").where("student_id", "==", student_id).stream()
+                if (snap.to_dict() or {}).get("active") is True
+            ]
+            active_rooms = [cid for cid in set(memberships) if cid and
+                            (self.db.collection("gameRooms").document(f"{game_id}__{cid}").get().to_dict() or {}).get("status") == "running"]
+            if len(active_rooms) > 1:
+                fail("여러 학급에서 게임이 진행 중입니다. 학급을 선택해 주세요.", "CLASS_REQUIRED", 400)
+            class_id = active_rooms[0] if active_rooms else None
         class_id = _safe_id(class_id, "학급")
         profile = self.identity.authorize_student_class(student_id, class_id)
         return student_id, class_id, profile
 
     def room(self, game_id, class_id, student_id, tx=None):
-        scope = self.db.collection("gameScopes").document(game_id).get(transaction=tx)
         ref = self.db.collection("gameRooms").document(f"{game_id}__{class_id}")
         snap = ref.get(transaction=tx)
         member = self.db.collection("classMemberships").document(f"{class_id}__{student_id}").get(transaction=tx)
         if not member.exists or (member.to_dict() or {}).get("active") is not True:
             fail("현재 학급의 학생 계정이 아닙니다.", "CLASS_ACCESS_DENIED", 403)
         room = snap.to_dict() or {}
-        if not scope.exists or (scope.to_dict() or {}).get("class_id") != class_id or room.get("status") != "running":
+        if room.get("status") != "running":
             fail("선생님이 게임 방을 닫았습니다. 새 QR을 요청해 주세요.", "ROOM_STOPPED")
         if not room.get("run_id"):
             fail("온라인 점수 저장을 위해 선생님이 방을 다시 열어야 합니다.", "MINIGAME_RESTART_REQUIRED")

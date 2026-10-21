@@ -998,13 +998,39 @@
     if (progressSec) progressSec.hidden = false;
     if (progressBar) progressBar.style.width = '0%';
     if (progressText) progressText.textContent = '0%';
-    if (statusText) statusText.textContent = `'${file.name}' 업로드 중...`;
+    if (statusText) statusText.textContent = `'${file.name}' 업로드 준비 중...`;
+
+    let base64;
+    try {
+      base64 = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = String(reader.result || '');
+          const comma = dataUrl.indexOf(',');
+          if (comma < 0) return reject(new Error('파일을 읽지 못했습니다.'));
+          resolve(dataUrl.slice(comma + 1));
+        };
+        reader.onerror = () => reject(new Error('파일을 읽지 못했습니다.'));
+        reader.readAsDataURL(file);
+      });
+    } catch (err) {
+      if (progressSec) progressSec.hidden = true;
+      setUploadNotice(`❌ 업로드 실패: ${err.message || '파일을 읽지 못했습니다.'}`, true);
+      return;
+    }
 
     const xhr = new XMLHttpRequest();
-    const url = `/api/inquiry/file-upload?activity_id=${encodeURIComponent(currentActivityId)}&group_id=${encodeURIComponent(currentGroupId)}&filename=${encodeURIComponent(file.name)}`;
+    const url = '/api/inquiry/file-upload';
+    const payload = JSON.stringify({
+      activity_id: currentActivityId,
+      group_id: currentGroupId,
+      filename: file.name,
+      file_base64: base64,
+    });
 
     xhr.open('POST', url, true);
-    xhr.setRequestHeader('Content-Type', file.type || 'application/octet-stream');
+    xhr.setRequestHeader('Content-Type', 'application/json');
+    if (statusText) statusText.textContent = `'${file.name}' 업로드 중...`;
 
     xhr.upload.onprogress = (e) => {
       if (e.lengthComputable) {
@@ -1035,7 +1061,7 @@
       setUploadNotice('❌ 네트워크 오류로 파일을 업로드하지 못했습니다. 다시 시도해 주세요.', true);
     };
 
-    xhr.send(file);
+    xhr.send(payload);
   }
 
   async function handleDeleteFile(fileId) {

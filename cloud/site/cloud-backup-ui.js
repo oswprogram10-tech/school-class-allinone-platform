@@ -5,6 +5,11 @@ async function cloudBackupPanel(parent){
  empty(box,'학교에서 실제로 확인한 정책만 입력하세요. 미정 상태도 저장할 수 있습니다. 저장 내용은 내 계정에만 적용되며, 백업 자료의 미국 저장과 학교의 실제 승인 절차를 대신하지 않습니다. 여기서 저장하는 값은 내 선택이며 학교 승인 자체가 아닙니다.');
  const enabled=field(box,'정책 확인 후 온라인 백업 사용','cloudBackupEnabled',policy.enabled,'checkbox');
  enabled.checked=policy.enabled===true;
+ const closeBackup=field(box,'수업 종료 때 추가 백업(선택)','cloudBackupOnLessonClose',policy.backup_on_lesson_close===true,'checkbox');
+ closeBackup.checked=policy.backup_on_lesson_close===true;
+ const syncCloseBackup=()=>{closeBackup.disabled=enabled.checked!==true;};
+ enabled.addEventListener('change',syncCloseBackup);syncCloseBackup();
+ empty(box,'켜면 수업 종료 직후 내 계정 자료를 백업합니다. 백업이 길어지거나 잠시 실패하면 서버가 이어서 처리합니다. 수업·공동 운영 화면에서 수업별 상태를 확인할 수 있습니다. 정책이 미확정이면 실행하지 않습니다.');
  const schedule=policy.schedule||{};
  empty(box,'아래 자동 백업 주기·시각은 내 계정에만 적용됩니다. 서버 점검은 자주 돌아도 내가 정한 현지 시각 이후 그 기간에 한 번만 실행합니다.');
  const cadence=field(box,'자동 백업 주기','cloudBackupCadence','','select');
@@ -31,8 +36,8 @@ async function cloudBackupPanel(parent){
  retention.value=policy.retention.status;
  const days=field(box,'확정된 백업 보유 기간 (일)','cloudBackupDays',policy.retention.days||'','number');days.min=1;days.step=1;
  const basis=field(box,'보유 기간 확인 근거','cloudBackupBasis',policy.retention.basis||'','textarea');
- empty(box,'보유 기간과 근거는 내가 선언·확인하는 값입니다. 운영 백업 저장소는 전역 잠금 보존 정책을 사용하므로, 이 기간이 지나도 잠긴 백업 객체를 실제로 삭제하지 않습니다. 기간 만료를 이유로 한 실제 삭제는 학교·운영자 절차가 별도로 필요합니다.');
- const hold=field(box,'자동 삭제·만료 요청 보류(전역 잠금 정책은 변경하지 않음)','cloudBackupHold',policy.retention.manual_hold,'checkbox');
+ empty(box,'보유 기간과 근거는 내가 선언·확인하는 값입니다. 만료 백업은 검토 목록에 표시되며 자동 삭제되지 않습니다. 교사가 백업별로 내용을 확인하고 삭제를 승인해야 하며, Cloud Storage 잠금·객체별 보존 만료·보류 상태도 서버가 다시 검사합니다. 저장소의 Soft Delete가 켜져 있으면 삭제 후에도 제공자 보유 기간 동안 복구 가능 상태가 남을 수 있습니다.');
+ const hold=field(box,'만료 백업 삭제 검토 보류(전역 잠금 정책은 변경하지 않음)','cloudBackupHold',policy.retention.manual_hold,'checkbox');
  hold.checked=policy.retention.manual_hold===true;
  const privacy=field(box,'백업 개인정보 처리 근거','cloudBackupPrivacy','','select');
  [['undecided','아직 미정'],['confirmed','확인 완료']].forEach(([v,t])=>option(privacy,v,t));
@@ -45,22 +50,60 @@ async function cloudBackupPanel(parent){
  empty(box,'학교 확인 상태와 근거는 내가 임의로 승인을 만들 수 없습니다. 확인을 철회하면 자동 백업이 즉시 중단됩니다. 개인정보 처리 근거와 학교 확인이 모두 확인 상태이고 보유 기간·근거가 확정되어야 자동 백업과 백업 생성을 사용할 수 있습니다.');
  const status=()=>{const current=policy.schedule||{};state.textContent=policy.schedulable?'정책이 확인되었습니다. 자동 백업은 '+(current.cadence==='weekly'?'매주 '+current.weekday:'매일')+' '+current.time_of_day+' ('+current.timezone+') 이후 첫 점검에 한 번 실행됩니다. 실행 결과는 아래 기록에서 확인하세요.':'미확정 정책: 자동 백업과 백업 생성을 사용하지 않습니다.';};status();
  box.append(button('내 백업 정책 저장',async()=>{
-  policy=await api('backup-policy-save',{revision:policy.revision,enabled:enabled.checked,
+  policy=await api('backup-policy-save',{revision:policy.revision,enabled:enabled.checked,backup_on_lesson_close:closeBackup.checked,
    schedule:{cadence:cadence.value,timezone:timezone.value,time_of_day:timeOfDay.value,weekday:weekday.value},
    retention:{status:retention.value,days:days.value?Number(days.value):null,basis:basis.value,manual_hold:hold.checked},
    privacy_basis:{status:privacy.value,note:privacyNote.value},school_confirmation:{status:school.value,source:schoolNote.value}});
-  status();notice('내 백업 설정을 저장했습니다.');
+  status();createButton.disabled=!policy.schedulable||!teacherSetup?.cloud?.data_access_allowed;
+  if(teacherSetup?.cloud?.data_access_allowed)await refreshRuns();notice('내 백업 설정을 저장했습니다.');
  }));
- empty(box,'온라인 백업은 교사 PC의 SQLite 백업과 다릅니다. 격리 복구 시험은 별도 임시 영역에서 검증 후 정리하며 실제 학급 자료를 덮어쓰지 않습니다. 보유 기간을 입력해도 서버 전체의 영구 잠금이나 자동 삭제가 임의로 활성화되지는 않습니다.');
+ empty(box,'격리 복구 시험은 별도 임시 영역에서 확인 후 정리합니다. 실제 복구는 확인한 누락 자료만 추가하고 기존 자료를 덮어쓰거나 삭제하지 않습니다. 충돌·한도 초과가 있으면 중단되며 서비스 유지보수 중에만 실행됩니다. 계정·권한·개인정보 승인·게임 실행 상태 등은 복구하지 않습니다.');
  const runs=el('div');box.append(runs);
+ const expiryPanel=card(box,'보유 기간 만료 백업 검토'),expiryRows=el('div');expiryPanel.append(expiryRows);
+ const expiryReason={manual_hold:'교사가 삭제 검토를 보류했습니다.',storage_retention_active:'Cloud Storage의 잠금 보존 기간이 아직 끝나지 않았습니다.',
+  BACKUP_STORAGE_RETENTION_UNKNOWN:'저장소의 만료 시각을 확인할 수 없습니다.',BACKUP_STORAGE_HOLD:'저장소 객체에 별도 보류가 걸려 있습니다.',
+  BACKUP_STORAGE_CHECK_FAILED:'저장소 상태를 확인할 수 없습니다.',BACKUP_BUCKET_NOT_LOCKED:'백업 버킷 잠금 상태가 확인되지 않았습니다.',
+  BACKUP_BUCKET_UNAVAILABLE:'백업 버킷에 연결할 수 없습니다.',BACKUP_DELETE_POLICY_CHANGED:'삭제 승인 이후 보존 정책이 변경되어 다시 검토해야 합니다.',
+  BACKUP_DELETE_OBJECT_MISSING:'백업 객체가 없어 안전 검증이 중단되었습니다.',BACKUP_DELETE_GENERATION_CHANGED:'백업 객체가 바뀌어 안전 검증이 중단되었습니다.'};
+ async function refreshExpiryReview(){
+  const review=await api('backup-expiry-review');expiryRows.replaceChildren();
+  if(!review.configured){empty(expiryRows,'확인된 백업 보유 기간과 근거를 먼저 저장해야 만료 여부를 판정할 수 있습니다.');return;}
+  if(!review.items.length){empty(expiryRows,'현재 검토할 만료 백업이 없습니다. 만료된 백업도 자동으로 삭제하지 않습니다.');return;}
+  review.items.forEach(item=>{
+   const row=card(expiryRows,stamp(item.completed_at)+' · 보유 기간 '+item.retention_days+'일 경과');
+   empty(row,`실행 ${item.run_id} · 문서 ${item.documents}개 · 파일 ${item.media_objects}개 · 보관 객체 ${item.object_count}개`);
+   if(item.ready){
+    row.append(button('이 백업 삭제 승인·실행',async()=>{
+     const yes=confirm(`보유 기간이 지난 내 백업을 삭제할까요?\n\n완료: ${stamp(item.completed_at)}\n보유 기간: ${item.retention_days}일\n삭제 객체: ${item.object_count}개\n\n실행 중인 과제·학급 원본 자료는 변경하지 않습니다. Cloud Storage Soft Delete가 설정되어 있으면 제공자 보유 기간 동안 복구 가능 상태가 남을 수 있습니다.`);
+     if(!yes)return;
+     const result=await api('backup-expiry-delete',{run_id:item.run_id,plan_sha256:item.plan_sha256,confirmed:true});
+     notice(`백업 ${result.status==='deleted'?'삭제 완료':'확인 필요'} · 객체 ${result.deleted_objects||0}개. ${result.note||''}`);
+     await refreshRuns();await refreshExpiryReview();
+    },true));
+   }else row.append(el('p',expiryReason[item.reason]||'저장소 또는 보존 조건을 충족하지 않아 삭제할 수 없습니다.',{className:'muted'}),
+    ...(item.blocked_until?[el('p','저장소 보존 만료 예정: '+stamp(item.blocked_until),{className:'muted'})]:[]));
+  });
+ }
  async function refreshRuns(){
   const list=await api('backup-runs');runs.replaceChildren();
   if(!list.length){empty(runs,'백업 실행 기록이 없습니다.');return;}
   for(const run of list){const row=card(runs,stamp(run.created_at)+' · '+run.status);
-   empty(row,'문서 '+run.documents+'개 · 파일 '+run.media_objects+'개'+(run.error_code?' · '+run.error_code:''));
+   empty(row,(run.source==='lesson-close'?'수업 종료 백업 · ':'')+'문서 '+run.documents+'개 · 파일 '+run.media_objects+'개'+(run.error_code?' · '+run.error_code:''));
    if(run.status==='running')row.append(button('이 백업 이어서 진행',async()=>{activeRun=run.run_id;requestKey=run.idempotency_key;await create();},true));
-   if(run.status==='complete')row.append(button('백업 무결성 검증',async()=>{const result=await api('backup-preview',{run_id:run.run_id,verify_hashes:true});notice(result.verification.verified?'백업의 문서·파일 무결성을 확인했습니다.':'백업 검증 결과를 확인해 주세요.');},true),
-    button('격리 영역에서 복구 시험',async()=>{if(!confirm('실제 자료를 바꾸지 않고 격리 영역에서 복구 시험 후 정리할까요?'))return;const result=await api('backup-rehearse',{run_id:run.run_id,target_namespace:'drill'+crypto.randomUUID().replaceAll('-','').slice(0,12)});notice(result.verified&&result.cleanup?.verified?'격리 복구와 시험 자료 정리를 확인했습니다.':'복구 또는 정리 검증이 완료되지 않았습니다. 운영자 확인이 필요합니다.');},true));
+    if(run.status==='complete')row.append(button('백업 무결성 검증',async()=>{const result=await api('backup-preview',{run_id:run.run_id,verify_hashes:true}),plan=result.restore_plan;notice(result.verification.verified?'백업 무결성 확인 완료'+(plan?` · 복구 누락 문서 ${plan.documents.missing}개, 파일 ${plan.media.missing}개${plan.blocked?' · 복구 계획 차단':''}`:''):'백업 검증 결과를 확인해 주세요.');},true),
+     button('격리 영역에서 복구 시험',async()=>{if(!confirm('실제 자료를 바꾸지 않고 격리 영역에서 복구 시험 후 정리할까요?'))return;const result=await api('backup-rehearse',{run_id:run.run_id,target_namespace:'drill'+crypto.randomUUID().replaceAll('-','').slice(0,12)});notice(result.verified&&result.cleanup?.verified?'격리 복구와 시험 자료 정리를 확인했습니다.':'복구 또는 정리 검증이 완료되지 않았습니다. 운영자 확인이 필요합니다.');},true),
+     button('누락 자료 복구 계획 확인',async()=>{
+      const preview=await api('backup-preview',{run_id:run.run_id,verify_hashes:true}),plan=preview.restore_plan;
+      if(!preview.verification.verified||!plan){notice('백업 검증을 통과하지 못해 복구 계획을 만들지 않았습니다.');return;}
+      if(plan.blocked){notice('기존 자료 충돌 또는 복구 한도 때문에 진행할 수 없습니다. 현재 자료는 변경되지 않았습니다.');return;}
+      if(!plan.documents.missing&&!plan.media.missing){notice('복구할 누락 자료가 없습니다. 기존 자료는 변경되지 않았습니다.');return;}
+      const confirmText=`교사 자료 복구를 실행할까요?\n\n복구 문서: ${plan.documents.missing}개\n복구 파일: ${plan.media.missing}개 (${plan.media.bytes}바이트)\n덮어쓰기: 0개 · 삭제: 0개\n\n계정·권한·개인정보 승인·게임 상태 등은 복구하지 않습니다. 서비스 유지보수 모드가 아니면 실행이 거부됩니다.`;
+      if(!confirm(confirmText))return;
+      const operationId=crypto.randomUUID().replaceAll('-','');
+      const restored=await api('backup-restore',{run_id:run.run_id,confirm_run_id:run.run_id,plan_sha256:plan.plan_sha256,operation_id:operationId});
+      notice(`복구 ${restored.status==='complete'?'완료':'미실행'} · 문서 ${restored.restored_documents}개 · 파일 ${restored.restored_media}개`);
+      await refreshRuns();
+     },true));
   }
  }
  async function create(){
@@ -68,8 +111,9 @@ async function cloudBackupPanel(parent){
   activeRun=result.run_id;state.textContent=result.status==='complete'?'백업 생성·검증을 완료했습니다.':'백업을 나누어 처리 중입니다. 같은 실행을 이어서 진행해 주세요.';
   if(result.status==='complete'){requestKey=null;activeRun=null;}await refreshRuns();
  }
- box.append(button('내 자료 지금 백업 · 이어서 진행',create),button('실행 기록 새로고침',refreshRuns,true));
- if(teacherSetup?.cloud?.data_access_allowed)await refreshRuns();
+ const createButton=button('내 자료 지금 백업 · 이어서 진행',create);createButton.disabled=!policy.schedulable||!teacherSetup?.cloud?.data_access_allowed;
+ box.append(createButton,button('실행 기록 새로고침',refreshRuns,true));
+ if(teacherSetup?.cloud?.data_access_allowed){await Promise.all([refreshRuns(),refreshExpiryReview()]);}
 }
 const cloudOriginalOnboarding=onboardingView;
 onboardingView=async function(parent){await cloudOriginalOnboarding(parent);await cloudBackupPanel(parent);};

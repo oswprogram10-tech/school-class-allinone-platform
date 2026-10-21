@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>생각쑥쑥 · 학교망 기기 점검</title>
+  <link rel="stylesheet" href="/학생용_프로그램/essay.css">
+  <script defer src="/network-diagnostic.js"></script>
+</head>
+<body>
+  <main class="card narrow">
+    <h1>학교망 기기 점검</h1>
+    <p id="network-diagnostic-message" role="status" aria-live="polite">교사가 만든 임시 점검에 참여합니다. 학생 이름·ID·답안은 입력하거나 전송하지 않습니다.</p>
+    <label>이 기기의 종류
+      <select id="network-diagnostic-device">
+        <option value="pc">PC</option><option value="phone">스마트폰</option>
+        <option value="chromebook">크롬북</option><option value="tablet">태블릿</option><option value="other">기타</option>
+      </select>
+    </label>
+    <button id="network-diagnostic-join" type="button">이 기기 참여</button>
+    <p>참여하면 /health, /ready, 제한된 진단 API에 각 3회 연결합니다. 학급·문항·학생 자료에는 접근하지 않습니다. 일반 웹 요청 정보는 서비스 접속 로그에 기록될 수 있으며, 시험 결과 자료는 교사가 세션을 닫으면 삭제됩니다.</p>
+  </main>
+</body>
+</html>

@@ -1,5 +1,0 @@
-Review findings to fix:
-1) The teacher UI accepts an audio file of 8 MiB, but voice-feedback-save limits the entire JSON request to 8 MiB. Base64 expansion makes a near-limit audio file fail before decoded-media validation.
-2) The UI calls the date an individual assignment extension, but stores it on supportProfiles keyed only by class and student; it can affect every assignment for that student.
-
-Keep the decoded audio cap at 8 MiB. Use the existing assignmentExceptions and /api/essay/exception flow for a date tied to one assignment and one student. Existing support-profile preferences and existing exception permissions must be preserved.

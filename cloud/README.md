@@ -88,7 +88,7 @@ docker build -f cloud/Dockerfile -t think-grow-foundation .
 
 클라우드의 보존 삭제 기능은 학생 미디어 버킷과 **별도의 전용 백업 버킷**을 요구한다. 버킷에는 학교가 승인한 보존 기간을 설정하고, Cloud Storage Bucket Lock이 적용되어 정책이 잠겼으며 효력이 시작된 상태인지 서버가 삭제 직전에 확인한다. 버킷 이름은 `THINKGROW_RETENTION_BACKUP_BUCKET`에 지정한다. 백업은 객체 생성 전용(`if_generation_match=0`)으로 기록하고 저장 후 다시 읽어 SHA-256을 대조한다. 로컬 demo 에뮬레이터는 별도의 잠금 기능을 제공하지 않으므로 이 검사는 로컬에서 실제 Bucket Lock을 입증하지 않는다.
 
-Bucket Lock은 보존 기간을 줄이거나 잠금을 해제할 수 없고, 잠금은 되돌릴 수 없다. 기간은 학교의 개인정보·학사 보존 정책과 백업 복구 필요 기간을 승인받은 뒤 책임자가 직접 정해야 한다. 여기서는 버킷을 만들거나 잠그지 않는다. Cloud Run 서비스 계정에는 백업 버킷의 객체 생성·읽기만 허용하고 삭제/관리 권한이나 상속된 광범위 권한이 없는지 확인한다. 실제 잠금 상태가 없으면 서버는 삭제를 거부한다. [Google Cloud Bucket Lock 안내](https://cloud.google.com/storage/docs/bucket-lock).
+Bucket Lock은 보존 기간을 줄이거나 잠금을 해제할 수 없고, 잠금은 되돌릴 수 없다. 기간은 학교의 개인정보·학사 보존 정책과 백업 복구 필요 기간을 승인받은 뒤 책임자가 직접 정해야 한다. 여기서는 버킷을 만들거나 잠그지 않는다. 이 저장소의 배포 구성은 서비스 계정의 삭제 권한을 별도 역할로 분리하고, IAM 조건을 이용해 `backups/runs/` 경로에만 부여하도록 준비한다. **이 로컬 변경만으로 운영 IAM이 바뀌지는 않는다.** 만료된 백업은 자동 삭제하지 않는다. 교사가 백업별 삭제를 명시적으로 승인해야 하며 서버는 백업 소유자, 보존 만료 시각, 객체 generation, 보류 및 잠금 상태를 다시 확인한다. 관련 데이터가 아닌 다른 보존 객체에는 이 삭제 역할이 적용되지 않도록 한다. 실제 잠금 상태가 없거나 검증할 수 없으면 삭제를 거부한다. [Google Cloud Bucket Lock 안내](https://cloud.google.com/storage/docs/bucket-lock), [Cloud Storage IAM 조건](https://cloud.google.com/storage/docs/access-control/iam).
 
 삭제는 Firestore의 자료 제거와 `retentionDeletionLogs`의 `pending_storage_cleanup` 상태 기록을 같은 일괄 작업으로 반영한 뒤 Storage 객체를 정리하는 재시도형 절차다. 객체 정리에 실패하거나 프로세스가 중단되어도 작업 기록은 남고, 다음 평가 API 요청에서 만료된 작업을 재시도한다. 응답이 `202 cleanup_pending`이면 삭제가 끝난 것으로 간주하지 말고 반환된 작업 번호와 로그 상태를 확인한다. 작업 상태를 Firestore에 기록하지 못한 경우에도 오류를 숨기지 않고 `503 RETENTION_CLEANUP_JOURNAL_FAILED`를 반환하며, 기록된 작업 번호로 실제 상태를 확인해야 한다.
 

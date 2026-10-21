@@ -1,112 +1,24 @@
-**
-!cloud/
-!cloud/Dockerfile
-!cloud/__init__.py
-!cloud/config.py
-!cloud/api_server.py
-!cloud/identity.py
-!cloud/identity_routes.py
-!cloud/evaluation_materials_routes.py
-!cloud/account_setup_routes.py
-!cloud/assessment_routes.py
-!cloud/backup_routes.py
-!cloud/classroom_routes.py
-!cloud/curriculum_routes.py
-!cloud/teacher_tools_routes.py
-!cloud/account_setup.py
-!cloud/teacher_tools.py
-!cloud/classroom_data.py
-!cloud/assessment_data.py
-!cloud/curriculum_data.py
-!cloud/evaluation_materials.py
-!cloud/vote_service.py
-!cloud/game_service.py
-!cloud/minigame_service.py
-!cloud/game_package.py
-!cloud/game_routes.py
-!cloud/game_content.py
-!cloud/game_content_routes.py
-!cloud/rate_limiter.py
-!cloud/learning_extensions.py
-!cloud/learning_routes.py
-!cloud/learning_common.py
-!cloud/learning_peer_review.py
-!cloud/vote_routes.py
-!cloud/backup_service.py
-!cloud/backup_schedule.py
-!cloud/backup_scope.py
-!cloud/backup_manifest.py
-!cloud/backup_snapshot.py
-!cloud/backup_oidc.py
-!cloud/engine_bridge.py
-!cloud/games_runtime.js
-!cloud/engine_state.js
-!cloud/inquiry_service.py
-!cloud/inquiry_routes.py
-!cloud/inquiry_file_validation.py
-!cloud/inquiry_pptx.py
-!cloud/jigsaw_inquiry.py
-!cloud/evaluation_exports.py
-!cloud/evaluation_common.py
-!cloud/evaluation_ocr.py
-!cloud/evaluation_ai.py
-!cloud/evaluation_ai_workflow.py
-!cloud/evaluation_media.py
-!cloud/evaluation_growth.py
-!cloud/evaluation_retention_logic.py
-!cloud/question_types.py
-!cloud/secret_keys.py
-!cloud/service_container.py
-!cloud/tasks_announcements.py
-!cloud/tasks_announcements_routes.py
-!cloud/classroom_toolkit.py
-!cloud/classroom_toolkit_routes.py
-!cloud/growth_timeline.py
-!cloud/growth_timeline_routes.py
-!cloud/ai_authoring.py
-!cloud/ai_authoring_routes.py
-!ì„œë²„/
-!ì„œë²„/classroom_security.js
-!ê²Œì„_ì„œë²„/
-!ê²Œì„_ì„œë²„/game_gateway.js
-!êµì‚¬ìš©_í”„ë¡œê·¸ë¨/
-!êµì‚¬ìš©_í”„ë¡œê·¸ë¨/qrcode.min.js
-!êµì‚¬ìš©_í”„ë¡œê·¸ë¨/alley8/
-!êµì‚¬ìš©_í”„ë¡œê·¸ë¨/alley8/*.html
-!êµì‚¬ìš©_í”„ë¡œê·¸ë¨/alley8/server.js
-!êµì‚¬ìš©_í”„ë¡œê·¸ë¨/alley8/js/**
-!êµì‚¬ìš©_í”„ë¡œê·¸ë¨/alley8/css/**
-!êµì‚¬ìš©_í”„ë¡œê·¸ë¨/alley8/data/
-!êµì‚¬ìš©_í”„ë¡œê·¸ë¨/alley8/data/default_quizzes.json
-!êµì‚¬ìš©_í”„ë¡œê·¸ë¨/donut/
-!êµì‚¬ìš©_í”„ë¡œê·¸ë¨/donut/*.html
-!êµì‚¬ìš©_í”„ë¡œê·¸ë¨/donut/*.js
-!êµì‚¬ìš©_í”„ë¡œê·¸ë¨/pico/
-!êµì‚¬ìš©_í”„ë¡œê·¸ë¨/pico/*.html
-!êµì‚¬ìš©_í”„ë¡œê·¸ë¨/pico/server.js
-!êµì‚¬ìš©_í”„ë¡œê·¸ë¨/pico/package*.json
-!êµì‚¬ìš©_í”„ë¡œê·¸ë¨/pico/studio/**
-!êµì‚¬ìš©_í”„ë¡œê·¸ë¨/edu-runner-3d/
-!êµì‚¬ìš©_í”„ë¡œê·¸ë¨/edu-runner-3d/server.js
-!êµì‚¬ìš©_í”„ë¡œê·¸ë¨/edu-runner-3d/package*.json
-!êµì‚¬ìš©_í”„ë¡œê·¸ë¨/edu-runner-3d/prisma/**
-!êµì‚¬ìš©_í”„ë¡œê·¸ë¨/edu-runner-3d/frontend_build/**
-!êµì‚¬ìš©_í”„ë¡œê·¸ë¨/edu-runner-3d/public/**
-!í•™ìƒìš©_í”„ë¡œê·¸ë¨/
-!í•™ìƒìš©_í”„ë¡œê·¸ë¨/alley8/
-!í•™ìƒìš©_í”„ë¡œê·¸ë¨/alley8/*.html
-!í•™ìƒìš©_í”„ë¡œê·¸ë¨/alley8/js/**
-!í•™ìƒìš©_í”„ë¡œê·¸ë¨/alley8/css/**
-!í•™ìƒìš©_í”„ë¡œê·¸ë¨/alley8/data/
-!í•™ìƒìš©_í”„ë¡œê·¸ë¨/alley8/data/quiz_data.json
-!í•™ìƒìš©_í”„ë¡œê·¸ë¨/donut/
-!í•™ìƒìš©_í”„ë¡œê·¸ë¨/donut/*.html
-!í•™ìƒìš©_í”„ë¡œê·¸ë¨/pico/
-!í•™ìƒìš©_í”„ë¡œê·¸ë¨/pico/*.html
-**/node_modules/**
-**/.env*
-**/*.sqlite*
-**/*.db
-**/*.map
-!cloud/requirements.txt
-!version.json
+YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éí×_yN‹Z–‹­¦ëeŠw¬Ô¨¨(…±½Õ¼(…±½Õ½½­•É™¥±”(…±½Õ½}}¥¹¥Ñ}|¹Áä(…±½Õ½½¹™¥œ¹Áä(…±½Õ½…Á¥}Í•ÉÙ•È¹Áä(…±½Õ½¥‘•¹Ñ¥Ñä¹Áä(…±½Õ½¥‘•¹Ñ¥Ñå}É½ÕÑ•Ì¹Áä(…±½Õ½•Ù…±Õ…Ñ¥½¹}µ…Ñ•É¥…±Í}É½ÕÑ•Ì¹Áä(…±½Õ½…½Õ¹Ñ}Í•ÑÕÁ}É½ÕÑ•Ì¹Áä(…±½Õ½¹•Ñİ½É­}‘¥…¹½ÍÑ¥Í}É½ÕÑ•Ì¹Áä(…±½Õ½…ÍÍ•ÍÍµ•¹Ñ}É½ÕÑ•Ì¹Áä(…±½Õ½‰…­ÕÁ}É½ÕÑ•Ì¹Áä(…±½Õ½±…ÍÍÉ½½µ}É½ÕÑ•Ì¹Áä(…±½Õ½ÕÉÉ¥Õ±Õµ}É½ÕÑ•Ì¹Áä(…±½Õ½Ñ•…¡•É}Ñ½½±Í}É½ÕÑ•Ì¹Áä(…±½Õ½…½Õ¹Ñ}Í•ÑÕÀ¹Áä(…±½Õ½Ñ•…¡•É}Ñ½½±Ì¹Áä(…±½Õ½±…ÍÍÉ½½µ}‘…Ñ„¹Áä(…±½Õ½…ÍÍ•ÍÍµ•¹Ñ}‘…Ñ„¹Áä(…±½Õ½ÕÉÉ¥Õ±Õµ}‘…Ñ„¹Áä(…±½Õ½•Ù…±Õ…Ñ¥½¹}µ…Ñ•É¥…±Ì¹Áä(…±½Õ½Ù½Ñ•}Í•ÉÙ¥”¹Áä(…±½Õ½…µ•}Í•ÉÙ¥”¹Áä(…±½Õ½µ¥¹¥…µ•}Í•ÉÙ¥”¹Áä(…±½Õ½…µ•}Á…­…”¹Áä(…±½Õ½…µ•}É½ÕÑ•Ì¹Áä(…±½Õ½…µ•}½¹Ñ•¹Ğ¹Áä(…±½Õ½…µ•}½¹Ñ•¹Ñ}É½ÕÑ•Ì¹Áä(…±½Õ½É…Ñ•}±¥µ¥Ñ•È¹Áä(…±½Õ½±•…É¹¥¹}•áÑ•¹Í¥½¹Ì¹Áä(…±½Õ½±•…É¹¥¹}É½ÕÑ•Ì¹Áä(…±½Õ½±•…É¹¥¹}½µµ½¸¹Áä(…±½Õ½±•…É¹¥¹}Á••É}É•Ù¥•Ü¹Áä(…±½Õ½Ù½Ñ•}É½ÕÑ•Ì¹Áä(…±½Õ½‰…­ÕÁ}Í•ÉÙ¥”¹Áä(…±½Õ½‰…­ÕÁ}Í¡•‘Õ±”¹Áä(…±½Õ½‰…­ÕÁ}Í½Á”¹Áä(…±½Õ½‰…­ÕÁ}µ…¹¥™•ÍĞ¹Áä(…±½Õ½‰…­ÕÁ}Í¹…ÁÍ¡½Ğ¹Áä(…±½Õ½‰…­ÕÁ}½¥‘Œ¹Áä(…±½Õ½•¹¥¹•}‰É¥‘”¹Áä(…±½Õ½…µ•Í}ÉÕ¹Ñ¥µ”¹©Ì(…±½Õ½•¹¥¹•}ÍÑ…Ñ”¹©Ì(…±½Õ½¥¹ÅÕ¥Éå}Í•ÉÙ¥”¹Áä(…±½Õ½¥¹ÅÕ¥Éå}É½ÕÑ•Ì¹Áä(…±½Õ½¥¹ÅÕ¥Éå}™¥±•}Ù…±¥‘…Ñ¥½¸¹Áä(…±½Õ½¥¹ÅÕ¥Éå}ÁÁÑà¹Áä(…±½Õ½©¥Í…İ}¥¹ÅÕ¥Éä¹Áä(…±½Õ½•Ù…±Õ…Ñ¥½¹}•áÁ½ÉÑÌ¹Áä(…±½Õ½•Ù…±Õ…Ñ¥½¹}½µµ½¸¹Áä(…±½Õ½•Ù…±Õ…Ñ¥½¹}½È¹Áä(…±½Õ½•Ù…±Õ…Ñ¥½¹}…¤¹Áä(…±½Õ½•Ù…±Õ…Ñ¥½¹}…¥}İ½É­™±½Ü¹Áä(…±½Õ½•Ù…±Õ…Ñ¥½¹}µ•‘¥„¹Áä(…±½Õ½•Ù…±Õ…Ñ¥½¹}É½İÑ ¹Áä(…±½Õ½•Ù…±Õ…Ñ¥½¹}É•Ñ•¹Ñ¥½¹}±½¥Œ¹Áä(…±½Õ½ÅÕ•ÍÑ¥½¹}ÑåÁ•Ì¹Áä(…±½Õ½Í•É•Ñ}­•åÌ¹Áä(…±½Õ½Í•Ë_y¶‰ËkºwµçG²s®Ê¼(‡²s®Ê½±…ÍÍÉ½½µ}Í•ÕÉ¥Ñä¹©Ì(‡ªÊ3²z²s®Ê¼(‡ªÊ3²z²s®Ê½…µ•}…Ñ•İ…ä¹©Ì(‡ªÖC²
+³²j¥¶R®†sªŞã®z ¼(‡ªÖC²
+³²j¥¶R®†sªŞã®z ½ÅÉ½‘”¹µ¥¸¹©Ì(‡ªÖC²
+³²j¥¶R®†sªŞã®z ½…±±•äà¼(‡ªÖC²
+³²j¥¶R®†sªŞã®z ½…±±•äà¼¨¹¡Ñµ°(‡ªÖC²
+³²j¥¶R®†sªŞã®z ½…±±•äà½Í•ÉÙ•È¹©Ì(‡ªÖC²
+³²j¥¶R®†sªŞã®z ½…±±•äà½©Ì¼¨¨(‡ªÖC²
+³²j¥¶R®†sªŞã®z ½…±±•äà½ÍÌ¼¨¨(‡ªÖC²
+³²j¥¶R®†sªŞã®z ½…±±•äà½‘…Ñ„¼(‡ªÖC²
+³²j¥¶R®†sªŞã®z ½…±±•äà½‘…Ñ„½‘•™…Õ±Ñ}ÅÕ¥éé•Ì¹©Í½¸(‡ªÖC²
+³²j¥¶R®†sªŞã®z ½‘½¹ÕĞ¼(‡ªÖC²
+³²j¥¶R®†sªŞã®z ½‘½¹ÕĞ¼¨¹¡Ñµ°(‡ªÖC²
+³²j¥¶R®†sªŞã®z ½‘½¹ÕĞ¼¨¹©Ì(‡ªÖC²
+³²j¥¶R®†sªŞã®z ½Á¥¼¼(‡ªÖC²
+³²j¥¶R®†sªŞã®z ½Á¥¼¼¨¹¡Ñµ°(‡ªÖC²
+³²j¥¶R®†sªŞã®z ½Á¥¼½Í•ÉÙ•È¹©Ì(‡ªÖC²
+³²j¥¶R®†sªŞã®z ½Á¥¼½Á…­…”¨¹©Í½¸(‡ªÖC²
+³²j¥¶R®†sªŞã®z ½Á¥¼½ÍÑÕ‘¥¼¼¨¨(‡ªÖC²
+³²j¥¶R®†sªŞã®z ½•‘ÔµÉÕ¹¹•È´Í¼(‡ªÖC²
+³²j¥¶R®†sªŞã®z ½•‘ÔµÉÕ¹¹•È´Í½Í•ÉÙ•È¹©Ì(‡ªÖC²
+³²j¥¶R®†sªŞã®z ½•‘ÔµÉÕ¹¹•È´Í½Á…­…”¨¹©Í½¸(‡ªÖC²
+³²j¥¶R®†sªŞã®z ½•‘ÔµÉÕ¹¹•È´Í½ÁÉ¥Íµ„¼¨¨(‡ªÖC²
+³²j¥¶R®†sªŞã®z ½•‘ÔµÉÕ¹¹•È´Í½™É½¹Ñ•¹‘}‰Õ¥±¼¨¨(‡ªÖC²
+³²j¥¶R®†sªŞã®z ½•‘ÔµÉÕ¹¹•È´Í½ÁÕ‰±¥Œ¼¨¨(‡¶Vg²w²j¥¶R®†sªŞã®z ¼(‡¶Vg²w²j¥¶R®†sªŞã®z ½…±±•äà¼(‡¶Vg²w²j¥¶R®†sªŞã®z ½…±±•äà¼¨¹¡Ñµ°(‡¶Vg²w²j¥¶R®†sªŞã®z ½…±±•äà½©Ì¼¨¨(‡¶Vg²w²j¥¶R®†sªŞã®z ½…±±•äà½ÍÌ¼¨¨(‡¶Vg²w²j¥¶R®†sªŞã®z ½…±±•äà½‘…Ñ„¼(‡¶Vg²w²j¥¶R®†sªŞã®z ½…±±•äà½‘…Ñ„½ÅÕ¥é}‘…Ñ„¹©Í½¸(‡¶Vg²w²j¥¶R®†sªŞã®z ½‘½¹ÕĞ¼(‡¶Vg²w²j¥¶R®†sªŞã®z ½‘½¹ÕĞ¼¨¹¡Ñµ°(‡¶Vg²w²j¥¶R®†sªŞã®z ½Á¥¼¼(‡¶Vg²w²j¥¶R®†sªŞã®z ½Á¥¼¼¨¹¡Ñµ°(¨¨½¹½‘•}µ½‘Õ±•Ì¼¨¨(¨¨¼¹•¹Ø¨(¨¨¼¨¹ÍÅ±¥Ñ”¨(¨¨¼¨¹‘ˆ(¨¨¼¨¹µ…À(…±½Õ½É•ÅÕ¥É•µ•¹ÑÌ¹ÑáĞ(…Ù•ÉÍ¥½¸¹©Í½¸(

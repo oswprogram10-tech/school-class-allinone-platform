@@ -284,6 +284,50 @@ class GameSubmissionEmulatorTests(unittest.TestCase):
         except Exception:
             pass
 
+    def test_server_game_real_identity_transaction_snapshot_and_revocation(self):
+        from cloud.server_game_service import ServerGameService, _install_id
+        teacher = self.register_teacher("server-game-owner")
+        room_class = self.create_class(teacher)
+        student = self.create_student(teacher, room_class["id"])
+        admin = IdentityService(self.settings)
+        release_id = "synthetic-server-release-" + uuid.uuid4().hex
+        source_id = "synthetic-server-" + uuid.uuid4().hex[:8]
+        install_id = _install_id(teacher["id"], source_id)
+        image = "us-central1-docker.pkg.dev/demo-think-grow/untrusted-games/synthetic@sha256:" + "a" * 64
+        admin.db.collection("serverGameSubmissions").document(release_id).set({
+            "owner_id": teacher["id"], "status": "deployed", "approval": {"build_artifact_digest": image}})
+        self.addCleanup(lambda: admin.db.collection("serverGameSubmissions").document(release_id).delete())
+        module = {"id": install_id, "install_id": install_id, "source_module_id": source_id,
+                  "owner_id": teacher["id"], "runtime_type": "server", "status": "installed", "name": "합성 서버 게임",
+                  "version": "1.0.0", "submission_id": release_id, "image_digest": image,
+                  "cloud_run_url": "https://synthetic-game.us-central1.run.app", "endpoints": {"student": "/index.html"}}
+        admin.db.collection("gameModules").document(install_id).set(module)
+        self.modules.append(install_id)
+        self.scopes.append(install_id)
+        self.rooms.append(install_id + "__" + room_class["id"])
+        with mock.patch.dict(os.environ, {"THINKGROW_SERVER_GAMES_ENABLED": "1", "THINKGROW_GAME_SESSION_SECRET": "synthetic-secret-" * 3,
+                         "THINKGROW_ENGINE_ORIGIN": "https://synthetic-gateway.us-central1.run.app",
+                         GAME_PACKAGE_REVIEWER_ENV: self._uid(teacher)}):
+            svc = ServerGameService(admin.db, self._bucket(), identity=admin, runtime_token_provider=lambda audience: "synthetic-token")
+            self.assertEqual(svc._require_reviewer(admin.session(teacher["cookie"])), self._uid(teacher))
+            status, opened, _ = self.call(f"/api/games/{install_id}/start", "POST", {"class_id": room_class["id"]}, teacher["cookie"])
+            self.assertEqual(status, 200, opened)
+            status, joined, _ = self.call(f"/api/games/{install_id}/join", "POST", {"class_id": room_class["id"], "room_code": opened["room_code"]}, student["cookie"])
+            self.assertEqual(status, 200, joined)
+            admin.db.collection("gameModules").document(install_id).update({"version": "2.0.0", "cloud_run_url": "https://other-version.us-central1.run.app"})
+            status, ticket, _ = self.call("/api/games/server-sessions/ticket", "POST", {"class_id": room_class["id"], "game_id": install_id}, student["cookie"])
+            self.assertEqual(status, 200, ticket)
+            self.assertEqual(ticket["scope"]["version"], "1.0.0")
+            gateway = svc.exchange_gateway_ticket({"ticket": ticket["ticket"]})
+            self.addCleanup(lambda: admin.db.collection("serverGameSessions").document(gateway["session_id"]).delete())
+            authorized = svc.authorize_gateway(gateway)
+            self.assertEqual(authorized["origin"], module["cloud_run_url"])
+            self.assertEqual(authorized["context"]["actor_id"], student["id"])
+            admin.db.collection("serverGameSubmissions").document(release_id).update({"status": "revoked"})
+            with self.assertRaises(Exception) as error:
+                svc.authorize_gateway(gateway)
+            self.assertEqual(error.exception.code, "GAME_REVOKED")
+
     def test_submission_visibility_privacy_and_reviewer_role_denial(self):
         owner = self.register_teacher("submit-owner")
         other = self.register_teacher("submit-other")

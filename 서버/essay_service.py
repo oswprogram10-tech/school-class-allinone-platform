@@ -1,17 +1,103 @@
 """Authenticated essay workflows; the classroom/game bus stays independent."""
 import copy
+import base64
 import csv
 import hashlib
 import hmac
 import io
 import json
+import os
 import secrets
 import sqlite3
 import time
 import uuid
+import zipfile
 from contextlib import closing, contextmanager
 from pathlib import Path
 from datetime import datetime, timezone
+
+
+# Explicit transfer allowlist. Authentication/session/key stores are intentionally
+# absent; this is migration content, not a database clone.
+MIGRATION_RECORD_RULES = (
+    ("answers", "assignment_id", "assignment_ids"),
+    ("answer_versions", "answer_id", "answer_ids"),
+    ("grading_results", "answer_version_id", "version_ids"),
+    ("grading_scores", "grading_id", "grading_ids"),
+    ("feedback", "grading_id", "grading_ids"),
+    ("essay_exceptions", "assignment_id", "assignment_ids"),
+    ("essay_retake_options", "assignment_id", "assignment_ids"),
+    ("essay_policies", "owner_id", "teacher_ids"),
+    ("essay_privacy_requests", "class_id", "class_ids"),
+    ("retention_policies", "class_id", "class_ids"),
+    ("retention_deletion_logs", "class_id", "class_ids"),
+    ("class_teacher_grants", "class_id", "class_ids"),
+    ("student_processing_permissions", "class_id", "class_ids"),
+    ("curriculum_releases", "owner_id", "teacher_ids"),
+    ("standards", "release_id", "release_ids"),
+    ("problem_learning_specs", "problem_id", "problem_ids"),
+    ("observations", "class_id", "class_ids"),
+    ("self_reflections", "assignment_id", "assignment_ids"),
+    ("answer_revisions", "assignment_id", "assignment_ids"),
+    ("game_activity_logs", "class_id", "class_ids"),
+    ("lesson_templates", "created_by", "teacher_ids"),
+    ("classroom_ai_promises", "class_id", "class_ids"),
+    ("student_ai_acknowledgments", "class_id", "class_ids"),
+    ("scaffold_usage_logs", "assignment_id", "assignment_ids"),
+    ("student_support_profiles", "class_id", "class_ids"),
+    ("teacher_voice_feedbacks", "assignment_id", "assignment_ids"),
+    ("peer_review_pairs", "assignment_id", "assignment_ids"),
+    ("peer_reviews", "assignment_id", "assignment_ids"),
+    ("ai_virtual_deliberations", "assignment_id", "assignment_ids"),
+    ("student_portfolios", "class_id", "class_ids"),
+    ("school_record_drafts", "class_id", "class_ids"),
+    ("local_evidence_records", "class_id", "class_ids"),
+    ("general_tasks", "class_id", "class_ids"),
+    ("general_task_records", "class_id", "class_ids"),
+    ("announcements", "class_id", "class_ids"),
+    ("announcement_reads", "class_id", "class_ids"),
+    ("class_timers", "class_id", "class_ids"),
+    ("focus_guides", "class_id", "class_ids"),
+    ("class_boards", "class_id", "class_ids"),
+    ("class_pickers", "class_id", "class_ids"),
+    ("game_content_sets", "class_id", "class_ids"),
+    ("game_content_sessions", "class_id", "class_ids"),
+    ("game_content_participants", "session_id", "game_session_ids"),
+    ("game_content_progress", "session_id", "game_session_ids"),
+    ("game_content_attempts", "session_id", "game_session_ids"),
+    ("inquiry_activities", "class_id", "class_ids"),
+    ("inquiry_groups", "activity_id", "inquiry_activity_ids"),
+    ("inquiry_group_members", "activity_id", "inquiry_activity_ids"),
+    ("inquiry_shared_notes", "activity_id", "inquiry_activity_ids"),
+    ("inquiry_group_reflections", "activity_id", "inquiry_activity_ids"),
+    ("inquiry_exit_tickets", "activity_id", "inquiry_activity_ids"),
+    ("inquiry_teacher_notes", "activity_id", "inquiry_activity_ids"),
+    ("inquiry_group_history", "activity_id", "inquiry_activity_ids"),
+    ("inquiry_personal_summaries", "activity_id", "inquiry_activity_ids"),
+    ("inquiry_process_events", "activity_id", "inquiry_activity_ids"),
+    # Inquiry file metadata is included, but binary file payloads are not.
+    ("inquiry_files", "activity_id", "inquiry_activity_ids"),
+    ("essay_library", "owner_id", "teacher_ids"),
+    ("essay_ai_proposals", "owner_id", "teacher_ids"),
+    ("essay_common_receipts", "owner_id", "teacher_ids"),
+)
+
+MIGRATION_SENSITIVE_FIELDS = frozenset({
+    "password", "password_hash", "secret_hash", "encrypted_key", "api_key",
+    "token", "token_hash", "session_token", "recovery_code", "private_key",
+    "cookie", "join_code", "entry_code", "offline_key", "file_blob", "content_blob",
+    "email", "ip", "ip_address", "user_agent", "authorization", "refresh_token",
+})
+MIGRATION_SENSITIVE_FRAGMENTS = (
+    "password", "api_key", "secret", "credential", "cookie", "private_key",
+    "access_token", "refresh_token", "session_token", "recovery_code", "join_code",
+    "entry_code", "offline_key", "authorization", "email", "ip_address", "user_agent",
+)
+
+
+def _is_migration_sensitive_field(value):
+    key = str(value).lower()
+    return key in MIGRATION_SENSITIVE_FIELDS or any(fragment in key for fragment in MIGRATION_SENSITIVE_FRAGMENTS)
 
 class EssayError(Exception):
     def __init__(self, message, status=400):
@@ -457,6 +543,342 @@ class _EssayCore(EssayStore):
                 bundle=db.execute('SELECT b.id,b.title,i.position FROM essay_bundle_items i JOIN essay_bundles b ON b.id=i.bundle_id WHERE i.assignment_id=?',(a['id'],)).fetchone()
                 if bundle:a['bundle']=dict(bundle)
             return result
+
+    def _migration_record_value(self, value):
+        if isinstance(value, bytes):
+            return None
+        if isinstance(value, (str, int, float, bool)) or value is None:
+            return value
+        if isinstance(value, dict):
+            return {str(key): clean for key, item in value.items()
+                    if not _is_migration_sensitive_field(key)
+                    and (clean := self._migration_record_value(item)) is not None}
+        if isinstance(value, (list, tuple)):
+            return [clean for item in value
+                    if (clean := self._migration_record_value(item)) is not None]
+        return str(value)
+
+    def _export_migration_records(self, db, *, class_id, students, problems, assignments):
+        tables = {row[0] for row in db.execute(
+            "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").fetchall()}
+        scopes = {
+            "class_ids": {class_id},
+            "teacher_ids": {row["teacher_id"] for row in db.execute(
+                "SELECT teacher_id FROM classes WHERE id=?", (class_id,)).fetchall()},
+            "student_ids": {row["source_id"] for row in students},
+            "problem_ids": {row["source_id"] for row in problems},
+            "assignment_ids": {row["source_id"] for row in assignments},
+            "answer_ids": set(), "version_ids": set(), "grading_ids": set(),
+            "release_ids": set(), "game_session_ids": set(), "inquiry_activity_ids": set(),
+        }
+        primary_keys = {
+            "answers": "id", "answer_versions": "id", "grading_results": "id",
+            "curriculum_releases": "id", "game_content_sessions": "id",
+            "inquiry_activities": "id", "inquiry_groups": "id",
+        }
+        output = {}
+        total_rows = 0
+        ids = set().union(*scopes.values())
+        for table, field, scope_key in MIGRATION_RECORD_RULES:
+            requested = sorted(scopes.get(scope_key, set()))
+            if table not in tables or not requested:
+                continue
+            columns = {row[1] for row in db.execute(f'PRAGMA table_info("{table}")').fetchall()}
+            if field not in columns:
+                continue
+            rows = db.execute(
+                f'SELECT * FROM "{table}" WHERE "{field}" IN ({",".join("?" for _ in requested)}) LIMIT 3001',
+                requested,
+            ).fetchall()
+            if len(rows) > 3000:
+                raise EssayError('이관 자료가 3,000건을 넘습니다. 범위를 나누어 진행해 주세요.', 413)
+            clean_rows = []
+            for raw in rows:
+                item = {}
+                for key in raw.keys():
+                    if _is_migration_sensitive_field(key):
+                        continue
+                    raw_value = raw[key]
+                    if isinstance(raw_value, str) and key.lower() in {
+                            "details", "document", "rules_json", "items_json", "result_json",
+                            "input_json", "output_json", "grounding_evidence_json", "stages",
+                            "cards_json", "checklist_json", "mission_progress_json", "key_points"}:
+                        try:
+                            raw_value = json.loads(raw_value)
+                        except (TypeError, ValueError):
+                            pass
+                    clean = self._migration_record_value(raw_value)
+                    if clean is not None:
+                        item[key] = clean
+                if table == "inquiry_files":
+                    # Metadata is useful for provenance; binaries are intentionally
+                    # out of scope for this migration allowlist.
+                    item["binary_payload_transferred"] = False
+                if table == "inquiry_activities":
+                    item.pop("entry_code", None)
+                    item["status"] = "finished"
+                    item["code_active"] = 0
+                if table == "game_content_sessions":
+                    item["status"] = "stopped"
+                    item.pop("room_code", None)
+                if table == "class_timers":
+                    item["running"] = False
+                key = primary_keys.get(table)
+                source_id = str(item.get(key)) if key and item.get(key) is not None else None
+                if not source_id:
+                    canonical_row = json.dumps(item, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+                    source_id = hashlib.sha256(canonical_row.encode("utf-8")).hexdigest()
+                item["source_id"] = source_id
+                clean_rows.append(item)
+                if key and item.get(key):
+                    scopes.setdefault({
+                        "answers": "answer_ids", "answer_versions": "version_ids",
+                        "grading_results": "grading_ids", "curriculum_releases": "release_ids",
+                        "game_content_sessions": "game_session_ids", "inquiry_activities": "inquiry_activity_ids",
+                    }.get(table, ""), set()).add(str(item[key]))
+                if source_id:
+                    ids.add(source_id)
+            if clean_rows:
+                output[table] = clean_rows
+                total_rows += len(clean_rows)
+                if total_rows > 3000:
+                    raise EssayError('이관 자료가 3,000건을 넘습니다. 범위를 나누어 진행해 주세요.', 413)
+
+        # Preserve the original assignment-level resubmission policy as an
+        # archival record. Online assignments are imported as drafts and do
+        # not inherit this permission automatically.
+        resubmission_rows = [
+            {"source_id": str(row["source_id"]), "assignment_id": str(row["source_id"]),
+             "allow_resubmission": bool(row.get("allow_resubmission", False)), "scope": "assignment"}
+            for row in assignments if row.get("source_id")
+        ]
+        if resubmission_rows:
+            output["assignment_resubmission_policies"] = resubmission_rows
+            total_rows += len(resubmission_rows)
+            if total_rows > 3000:
+                raise EssayError('이관 자료가 3,000건을 넘습니다. 범위를 나누어 진행해 주세요.', 413)
+
+        # Historical audit events are kept as imported history, never replayed as
+        # trusted online audit entries. Authentication/session events are excluded.
+        if "audit_logs" in tables and ids:
+            targets = sorted(ids)
+            rows = db.execute(
+                f'SELECT * FROM audit_logs WHERE target_id IN ({",".join("?" for _ in targets)}) LIMIT 3001',
+                targets,
+            ).fetchall()
+            if len(rows) > 3000:
+                raise EssayError('보안 감사 기록이 3,000건을 넘습니다. 범위를 나누어 진행해 주세요.', 413)
+            audit_rows = []
+            for raw in rows:
+                item = {}
+                for key in raw.keys():
+                    raw_value = raw[key]
+                    if _is_migration_sensitive_field(key) or isinstance(raw_value, bytes):
+                        continue
+                    if key.lower() == "details" and isinstance(raw_value, str):
+                        try:
+                            raw_value = json.loads(raw_value)
+                        except (TypeError, ValueError):
+                            pass
+                    clean = self._migration_record_value(raw_value)
+                    if clean is not None:
+                        item[key] = clean
+                action = str(item.get("action", "")).lower()
+                if any(term in action for term in ("login", "logout", "session", "credential", "recovery")):
+                    continue
+                item["source_id"] = str(item.get("id", ""))
+                audit_rows.append(item)
+            if audit_rows:
+                output["audit_logs"] = audit_rows
+                total_rows += len(audit_rows)
+
+        # Votes live in a separate SQLite file. Read only the explicitly selected
+        # class, omit the reusable join code, and preserve only aggregate choices.
+        vote_path = Path(os.environ.get("VOTE_DB_PATH") or Path(self.path).parent / "vote.sqlite3")
+        if vote_path.is_file():
+            uri = vote_path.resolve().as_uri() + "?mode=ro"
+            with closing(sqlite3.connect(uri, uri=True, timeout=5)) as vote_db:
+                vote_db.row_factory = sqlite3.Row
+                vote_tables = {row[0] for row in vote_db.execute(
+                    "SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+                if {"polls", "poll_options"}.issubset(vote_tables):
+                    polls = vote_db.execute("SELECT * FROM polls WHERE class_id=? LIMIT 501", (class_id,)).fetchall()
+                    if len(polls) > 500:
+                        raise EssayError('투표가 500개를 넘습니다. 이관 범위를 줄여 주세요.', 413)
+                    vote_rows = []
+                    poll_ids = []
+                    for poll in polls:
+                        poll_ids.append(poll["id"])
+                        doc = {key: self._migration_record_value(poll[key]) for key in poll.keys()
+                               if key not in {"join_code", "created_by"} and not _is_migration_sensitive_field(key)}
+                        doc["source_id"] = str(poll["id"])
+                        doc["options"] = [{key: self._migration_record_value(option[key]) for key in option.keys()
+                                           if key != "poll_id"}
+                                          for option in vote_db.execute(
+                                              "SELECT * FROM poll_options WHERE poll_id=? ORDER BY display_order,id", (poll["id"],))]
+                        doc["status"] = "closed"
+                        vote_rows.append(doc)
+                    if vote_rows:
+                        output["votes"] = vote_rows
+                        total_rows += len(vote_rows)
+        if total_rows > 3000:
+            raise EssayError('이관 자료가 3,000건을 넘습니다. 범위를 나누어 진행해 주세요.', 413)
+        return output, total_rows
+
+    def _export_migration_game_packages(self):
+        """Package teacher-installed games without copying runtime state or secrets."""
+        module_root = Path(__file__).resolve().parent / "installed_modules"
+        if not module_root.is_dir():
+            return []
+        packages = []
+        total_bytes = 0
+        blocked_names = {".npmrc", ".netrc", "credentials.json", "service-account.json",
+                         "id_rsa", "id_ed25519"}
+        excluded_dirs = {".git", "__pycache__", ".cache", "data", "backups"}
+        for module_dir in sorted(module_root.iterdir(), key=lambda item: item.name.casefold()):
+            if not module_dir.is_dir() or module_dir.is_symlink():
+                continue
+            manifest_path = module_dir / "manifest.json"
+            if not manifest_path.is_file() or manifest_path.is_symlink():
+                continue
+            try:
+                manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            except (OSError, UnicodeError, ValueError) as error:
+                raise EssayError(f"게임 모듈 {module_dir.name}의 manifest.json을 읽을 수 없습니다.", 400) from error
+            runtime = manifest.get("runtime") if isinstance(manifest, dict) else None
+            if not isinstance(runtime, dict) or runtime.get("type") not in {
+                    "static", "server", "container", "node_server", "python_server"}:
+                raise EssayError(f"게임 모듈 {module_dir.name}의 실행 유형을 확인해 주세요.", 400)
+            stream = io.BytesIO()
+            with zipfile.ZipFile(stream, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
+                for path in sorted(module_dir.rglob("*"), key=lambda item: item.as_posix().casefold()):
+                    if path.is_symlink() or not path.is_file():
+                        continue
+                    relative = path.relative_to(module_dir)
+                    if any(part in excluded_dirs or part.startswith(".env") for part in relative.parts):
+                        continue
+                    if path.name.lower() in blocked_names or path.suffix.lower() in {".sqlite", ".sqlite3", ".db"}:
+                        raise EssayError(f"게임 모듈 {module_dir.name}에 비밀 설정 또는 데이터베이스 파일이 있어 내보낼 수 없습니다.", 400)
+                    info = zipfile.ZipInfo(relative.as_posix(), date_time=(2020, 1, 1, 0, 0, 0))
+                    info.compress_type = zipfile.ZIP_DEFLATED
+                    archive.writestr(info, path.read_bytes())
+            package_bytes = stream.getvalue()
+            if len(package_bytes) > 3 * 1024 * 1024:
+                raise EssayError(f"게임 모듈 {module_dir.name}의 패키지가 3MB를 넘어 이관할 수 없습니다.", 413)
+            total_bytes += len(package_bytes)
+            if total_bytes > 5 * 1024 * 1024:
+                raise EssayError("게임 모듈 패키지 전체가 5MB를 넘습니다. 모듈을 나누어 이관해 주세요.", 413)
+            packages.append({
+                "source_id": str(manifest.get("id") or module_dir.name),
+                "title": str(manifest.get("name") or module_dir.name)[:120],
+                "version": str(manifest.get("version") or "")[:64],
+                "runtime_type": str(runtime.get("type")),
+                "package_base64": base64.b64encode(package_bytes).decode("ascii"),
+            })
+            if len(packages) > 20:
+                raise EssayError("이관 가능한 게임 모듈은 한 번에 20개까지입니다.", 413)
+        return packages
+
+    def export_migration_package(self, actor, payload):
+        """Build an explicitly confirmed, allowlisted local-to-online bundle."""
+        if payload.get('confirmed') is not True:
+            raise EssayError('학생 명부가 포함될 수 있음을 확인한 뒤 내보내 주세요.', 400)
+        class_id = text(payload.get('class_id'), '학급', 128)
+        with self.connection() as db:
+            self.class_access(db, actor, class_id, 'export', roster=True)
+            room = db.execute("SELECT id,name,grade,section,created_at FROM classes WHERE id=? AND teacher_id=? AND status='active'",
+                              (class_id, actor)).fetchone()
+            if not room:
+                raise EssayError('담당 중인 활성 학급만 내보낼 수 있습니다.', 403)
+            students = [dict(row) for row in db.execute(
+                "SELECT u.id AS source_id,u.display_name AS name,m.number FROM class_members m "
+                "JOIN users u ON u.id=m.student_id WHERE m.class_id=? AND m.status='active' "
+                "AND u.role='student' AND u.status='active' ORDER BY CAST(m.number AS INTEGER),u.display_name",
+                (class_id,))]
+            assignments = [dict(row) for row in db.execute(
+                "SELECT a.id AS source_id,a.problem_id AS problem_source_id,a.student_id AS student_source_id,"
+                "a.starts_at,a.due_at,a.allow_late,a.allow_resubmission,a.status,a.created_at "
+                "FROM assignments a WHERE a.class_id=? AND a.status!='archived' ORDER BY a.created_at,a.id",
+                (class_id,))]
+            if len(students) > 200 or len(assignments) > 200:
+                raise EssayError('학급별 이관 한도를 넘었습니다. 학생 또는 과제 범위를 줄여 주세요.', 413)
+            problem_ids = {row['problem_source_id'] for row in assignments}
+            # Include the teacher's active question bank as well as items currently
+            # used by this class, so the online copy is useful immediately.
+            problem_ids.update(row['id'] for row in db.execute(
+                "SELECT id FROM problems WHERE author_id=? AND status!='archived'", (actor,)))
+            problems = []
+            omitted_problem_attachments = 0
+            for problem_id in sorted(problem_ids):
+                try:
+                    source = self.problem_data(db, problem_id)
+                except EssayError:
+                    continue
+                if source.get('author_id') != actor:
+                    continue
+                rubrics = []
+                for rubric in source.get('rubrics', []):
+                    guide = rubric.get('level_guide', {})
+                    if isinstance(guide, str):
+                        try:
+                            guide = json.loads(guide or '{}')
+                        except (TypeError, ValueError):
+                            guide = {}
+                    rubrics.append({key: (guide if key == 'level_guide' else rubric.get(key)) for key in (
+                        'label', 'description', 'max_score', 'level_guide', 'student_description')})
+                problems.append({
+                    'source_id': source['id'],
+                    'problem': {key: source.get(key) for key in (
+                        'title', 'grade', 'subject', 'unit', 'body', 'model_answer', 'hint',
+                        'evaluation_mode', 'show_hint', 'teacher_memo', 'char_limit',
+                        'question_type', 'question_config', 'response_schema_version')},
+                    'rubrics': rubrics,
+                })
+                try:
+                    omitted_problem_attachments += db.execute(
+                        'SELECT COUNT(*) FROM essay_attachments WHERE problem_id=?', (problem_id,)).fetchone()[0]
+                except sqlite3.OperationalError:
+                    pass
+            exported_problem_ids = {problem['source_id'] for problem in problems}
+            exported_student_ids = {student['source_id'] for student in students}
+            assignments = [row for row in assignments
+                           if row['problem_source_id'] in exported_problem_ids
+                           and (row['student_source_id'] is None or row['student_source_id'] in exported_student_ids)]
+            if len(problems) > 100:
+                raise EssayError('이관할 문제가 100개를 넘습니다. 문제은행을 정리한 뒤 다시 내보내 주세요.', 413)
+            records, record_count = self._export_migration_records(
+                db, class_id=class_id, students=students, problems=problems, assignments=assignments)
+        game_packages = self._export_migration_game_packages()
+
+        # This is a scoped transfer, not a database clone: allowlisted student
+        # work is explicit in records; binary attachments remain excluded.
+        return {
+            'format': 'think-grow-local-migration/v2',
+            'created_at': utc_now(),
+            'source': {'application': '생각쑥쑥', 'class': dict(room)},
+            'students': students,
+            'problems': problems,
+            'assignments': assignments,
+            'records': records,
+            'game_packages': game_packages,
+            'excluded': {
+                'accounts_credentials_sessions_recovery_codes': True,
+                'answer_and_question_attachment_files': True,
+                'ai_provider_keys_and_private_settings': True,
+                'live_access_codes_and_runtime_sessions': True,
+                'inquiry_uploaded_binary_files': True,
+                'game_runtime_data_and_credentials': True,
+                'problem_attachment_count_not_transferred': omitted_problem_attachments,
+            },
+            'record_count': record_count,
+            'import_policy': {
+                'problems': 'new_teacher_owned_drafts',
+                'assignments': 'new_private_drafts',
+                'students': 'must_be_mapped_to_existing_online_class_members',
+                'records': 'private_migration_archive_pending_online_relink_or_review',
+                'source_files_are_never_modified': True,
+            },
+        }
 
     def latest(self, db, answer):
         if not answer:

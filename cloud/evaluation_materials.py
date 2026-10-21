@@ -19,6 +19,7 @@ from .evaluation_common import _iso, _text
 from .evaluation_exports import EvaluationExportsMixin
 from .evaluation_ai import EvaluationAIMixin
 from .evaluation_ai_workflow import EvaluationAIWorkflowMixin
+from .evaluation_ai_live import EvaluationAILiveWorkflowMixin
 from .evaluation_media import EvaluationMediaMixin
 from .evaluation_ocr import EvaluationOCRMixin
 from .evaluation_growth import EvaluationGrowthMixin
@@ -71,7 +72,7 @@ def _game_content_record_ids(records):
     return [f"{collection}:{row['id']}" for collection, rows in records.items() for row in rows]
 
 
-class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, EvaluationAIMixin, EvaluationMediaMixin, EvaluationAIWorkflowMixin, EvaluationGrowthMixin):
+class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, EvaluationAILiveWorkflowMixin, EvaluationAIMixin, EvaluationMediaMixin, EvaluationAIWorkflowMixin, EvaluationGrowthMixin):
     """Composes Phase 4 evaluation workflows while keeping shared data and auth state.
     """
 

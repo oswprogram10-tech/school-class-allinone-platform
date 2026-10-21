@@ -25,8 +25,10 @@ from .learning_peer_review import DEFAULT_PEER_ALIASES, PeerReviewMixin
 
 try:
     from .question_types import QUESTION_TYPES, validate_question_config, QuestionValidationError
+    from .migration import MigrationMixin
 except ImportError:
     from question_types import QUESTION_TYPES, validate_question_config, QuestionValidationError
+    from migration import MigrationMixin
 
 try:
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -72,6 +74,8 @@ WRITE_ACTIONS: frozenset[str] = frozenset({
     "common-feedback",
     "package-preview",
     "package-import",
+    "migration-preview",
+    "migration-import",
     "problem-share-publish",
     "problem-share-withdraw",
     "scaffold-view",
@@ -105,6 +109,8 @@ COLLECTIONS: tuple[str, ...] = (
     "peerReviewPairs",
     "peerReviews",
     "problemShares",
+    "migrationImports",
+    "migrationRecords",
 )
 
 CLASS_ACTIONS = ("read", "assign", "grade", "publish", "export", "analyze", "game")
@@ -216,16 +222,20 @@ def _canonical_json(value):
     return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
 
 
-class LearningExtensionsService(PeerReviewMixin):
+class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
     """Manages Phase 4 educational extensions, classroom operations, and student feedback."""
 
-    def __init__(self, identity, assessment, materials, curriculum, classroom):
+    def __init__(self, identity, assessment, materials, curriculum, classroom, backups=None,
+                 game_service_provider=None, server_game_service_provider=None):
         self.identity = identity
         self.db = identity.db
         self.assessment = assessment
         self.materials = materials
         self.curriculum = curriculum
         self.classroom = classroom
+        self.backups = backups
+        self.game_service_provider = game_service_provider
+        self.server_game_service_provider = server_game_service_provider
         self._local_key_cache = {}
 
     # --------------------------------------------------------------------------
@@ -329,6 +339,10 @@ class LearningExtensionsService(PeerReviewMixin):
             return self.preview_problem_package(actor, payload.get("package") or payload)
         if action == "package-import":
             return self.import_problem_package(actor, payload)
+        if action == "migration-preview":
+            return self.preview_migration(actor, payload)
+        if action == "migration-import":
+            return self.import_migration(actor, payload)
         if action == "problem-share-publish":
             return self.publish_problem_share(actor, payload)
         if action == "problem-share-withdraw":
@@ -652,6 +666,10 @@ class LearningExtensionsService(PeerReviewMixin):
                 "backup_state": doc.get("backup_state", "ready"),
                 "backup_file": doc.get("backup_file"),
                 "backup_error": doc.get("backup_error"),
+                "backup_run_id": doc.get("backup_run_id"),
+                "backup_pending": doc.get("backup_pending") is True,
+                "backup_attempts": doc.get("backup_attempts", 0),
+                "backup_retry_after": _iso(doc.get("backup_retry_after")),
             })
         lessons.sort(key=lambda item: str(item.get("created_at") or ""), reverse=True)
         lessons = lessons[:10]
@@ -734,6 +752,17 @@ class LearningExtensionsService(PeerReviewMixin):
         self._teacher(actor)
         lesson_id = _safe_id(payload.get("id"), "수업 ID")
         lesson_ref = self.db.collection("lessons").document(lesson_id)
+        # The closure and durable backup request share one commit. A worker
+        # rechecks the current policy before doing any backup work.
+        requested = False
+        if self.backups:
+            try:
+                policy = self.backups.get_policy(actor)
+                requested = bool(policy.get("schedulable") and policy.get("backup_on_lesson_close") is True)
+            except Exception:
+                # Persist a request for the worker to inspect after recovery;
+                # it will not create a backup without a confirmed opt-in.
+                requested = True
 
         @self.identity._transactional
         def persist(tx):
@@ -745,6 +774,11 @@ class LearningExtensionsService(PeerReviewMixin):
                 raise IdentityError("수업을 연 교사만 종료할 수 있습니다.", 403, "LESSON_ACCESS_DENIED")
             class_id = _safe_id(lesson.get("class_id"), "학급")
             self._require_class_owner(actor, class_id, tx=tx)
+            if lesson.get("closed_at"):
+                return {"closed": True, "backup": lesson.get("backup_state", "not_created"),
+                        "backup_run_id": lesson.get("backup_run_id"),
+                        "backup_error": lesson.get("backup_error"),
+                        "backup_pending": lesson.get("backup_pending") is True}
             class_ref = self.db.collection("classes").document(class_id)
             room = class_ref.get(transaction=tx).to_dict() or {}
             tokens = [s for s in self.db.collection("lessonEntryTokens").where("lesson_id", "==", lesson_id)
@@ -752,7 +786,11 @@ class LearningExtensionsService(PeerReviewMixin):
             if len(tokens) > 497:
                 raise IdentityError("한 번에 종료할 수 있는 카드 수를 초과했습니다.", 400, "REQUEST_TOO_LARGE")
             now = datetime.now(timezone.utc)
-            tx.update(lesson_ref, {"active": False, "closed_at": now, "backup_state": "not_created", "updated_at": now})
+            tx.update(lesson_ref, {"active": False, "closed_at": now,
+                                  "backup_state": "pending" if requested else "not_created",
+                                  "backup_requested": requested, "backup_pending": requested,
+                                  "backup_attempts": 0, "backup_retry_after": None,
+                                  "updated_at": now})
             if room.get("active_lesson_id") == lesson_id:
                 tx.update(class_ref, {"active_lesson_id": None})
             for snap in tokens:
@@ -761,9 +799,19 @@ class LearningExtensionsService(PeerReviewMixin):
                 "actor_id": actor["id"], "action": "lesson_close", "target_type": "class",
                 "target_id": class_id, "details": {"lesson_id": lesson_id}, "created_at": now,
             })
-            return {"closed": True, "backup": "not_created"}
+            return {"closed": True, "backup": "pending" if requested else "not_created",
+                    "backup_pending": requested}
 
-        return self._run_contended_transaction(persist)
+        result = self._run_contended_transaction(persist)
+        if not self.backups or not result.get("backup_pending"):
+            return result
+        try:
+            result.update(self.backups.run_lesson_backup(actor, lesson_id, deadline_seconds=3))
+        except Exception:
+            # Even an unavailable ledger/status write leaves the committed
+            # request queued for the next authenticated scheduler tick.
+            result.update(backup="pending", backup_error="BACKUP_UNAVAILABLE")
+        return result
 
     def get_offline_key(self, actor):
         student_id = self._student(actor)
@@ -1891,6 +1939,8 @@ class LearningExtensionsService(PeerReviewMixin):
         problem["question_config"] = q_config
 
         save_payload = {"problem": problem, "rubrics": copy.deepcopy(rubrics_data)}
+        if isinstance(payload.get("_migration_key"), str):
+            save_payload["_migration_key"] = payload["_migration_key"]
         spec = pkg.get("learning_spec")
         if spec is not None and not isinstance(spec, dict):
             raise IdentityError("학습 연결 형식을 확인해 주세요.", 400, "INVALID_REQUEST")

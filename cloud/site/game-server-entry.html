@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>생각쑥쑥 · 서버형 게임 배움터</title>
+  <link rel="stylesheet" href="/학생용_프로그램/essay.css">
+  <script defer src="/game-server-entry.js"></script>
+</head>
+<body data-role="student">
+  <header>
+    <h1>서버형 게임 배움터</h1>
+  </header>
+  <main>
+    <section class="card">
+      <h2 id="server-game-title">게임 입장</h2>
+      <p id="notice" role="status" aria-live="polite">게임 서버와 안전한 세션을 확인하는 중입니다...</p>
+      <div id="session-badge" hidden style="margin-bottom:12px;padding:8px 12px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;font-size:14px;"></div>
+      <div id="error-actions" hidden style="margin-top:16px;">
+        <a href="/학생용_프로그램/game-entry.html" class="button" style="display:inline-block;padding:8px 16px;background:#1e6b4b;color:#fff;border-radius:6px;text-decoration:none;">게임 입장으로 돌아가기</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

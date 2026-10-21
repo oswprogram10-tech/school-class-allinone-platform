@@ -184,7 +184,10 @@ class EvaluationAIWorkflowMixin:
         metrics_stream = self.db.collection("aiRequestMetrics")\
             .where("actor_id", "==", teacher_id).stream()
         current_count = sum(1 for m in metrics_stream if str((m.to_dict() or {}).get("created_at", ""))[:10] == today)
-        daily_limit = int(os.environ.get("ESSAY_AI_DAILY_REQUESTS", "50"))
+        try:
+            daily_limit = min(5000, max(1, int(os.environ.get("ESSAY_AI_DAILY_REQUESTS", "50"))))
+        except (TypeError, ValueError):
+            daily_limit = 50
         if current_count + len(items) > daily_limit:
             raise IdentityError(f"일일 AI 처리 한도({daily_limit}건)를 초과합니다. (오늘 처리: {current_count}건)", 429, "RATE_LIMITED")
 
@@ -237,33 +240,51 @@ class EvaluationAIWorkflowMixin:
         teacher_id = self._teacher(actor)
         metrics = [m.to_dict() for m in self.db.collection("aiRequestMetrics").where("actor_id", "==", teacher_id).stream()]
 
-        daily_limit = int(os.environ.get("ESSAY_AI_DAILY_REQUESTS", "50"))
-        today = datetime.datetime.now(timezone.utc).isoformat()[:10]
-        today_count = sum(1 for r in metrics if str(r.get("created_at", ""))[:10] == today)
+        daily_limit = self._daily_limit() if hasattr(self, "_daily_limit") else min(
+            5000, max(1, int(os.environ.get("ESSAY_AI_DAILY_REQUESTS", "50"))))
+        now = datetime.datetime.now(timezone.utc)
+        today = now.date().isoformat()
+        metric_today_count = sum(1 for r in metrics if (_iso(r.get("created_at")) or "").startswith(today))
+        usage_id = hashlib.sha256(teacher_id.encode()).hexdigest()[:32] + "__" + today
+        usage_snap = self.db.collection("aiProviderUsageDaily").document(usage_id).get()
+        usage_data = usage_snap.to_dict() if usage_snap.exists else {}
+        today_count = max(metric_today_count, int(usage_data.get("count", 0) or 0))
 
         real_reqs = sum(1 for r in metrics if not r.get("is_simulated"))
         sim_reqs = sum(1 for r in metrics if r.get("is_simulated"))
-        real_cost = sum(r.get("estimated_cost_usd", 0.0) for r in metrics if not r.get("is_simulated"))
-        sim_cost = sum(r.get("estimated_cost_usd", 0.0) for r in metrics if r.get("is_simulated"))
+        real_rows = [r for r in metrics if not r.get("is_simulated")]
+        sim_rows = [r for r in metrics if r.get("is_simulated")]
+        real_cost_known = all(isinstance(r.get("estimated_cost_usd"), (int, float)) for r in real_rows)
+        real_cost = sum(r.get("estimated_cost_usd", 0.0) for r in real_rows) if real_cost_known else None
+        sim_cost = sum((r.get("estimated_cost_usd") or 0.0) for r in sim_rows)
 
         by_model = {}
         for r in metrics:
-            k = (r.get("model", ""), r.get("status", ""), r.get("is_simulated", False))
+            k = (r.get("provider_id", "openai"), r.get("model", ""), r.get("status", ""), r.get("is_simulated", False))
             if k not in by_model:
-                by_model[k] = {"model": k[0], "status": k[1], "is_simulated": k[2], "req_count": 0,
-                               "total_prompt_tokens": 0, "total_completion_tokens": 0, "total_cost_usd": 0.0}
+                by_model[k] = {"provider_id": k[0], "model": k[1], "status": k[2], "is_simulated": k[3], "req_count": 0,
+                               "total_prompt_tokens": 0, "total_completion_tokens": 0, "total_tokens": 0,
+                               "total_cost_usd": 0.0, "cost_known": True}
             by_model[k]["req_count"] += 1
             by_model[k]["total_prompt_tokens"] += r.get("prompt_tokens", 0)
             by_model[k]["total_completion_tokens"] += r.get("completion_tokens", 0)
-            by_model[k]["total_cost_usd"] += r.get("estimated_cost_usd", 0.0)
+            by_model[k]["total_tokens"] += r.get("total_tokens", 0)
+            if isinstance(r.get("estimated_cost_usd"), (int, float)):
+                by_model[k]["total_cost_usd"] += r["estimated_cost_usd"]
+            else:
+                by_model[k]["cost_known"] = False
+        for row in by_model.values():
+            if not row["cost_known"]:
+                row["total_cost_usd"] = None
 
         return {
             "today_requests": today_count,
             "daily_limit": daily_limit,
             "real_requests": real_reqs,
             "simulated_requests": sim_reqs,
-            "real_cost_usd": round(real_cost, 6),
+            "real_cost_usd": round(real_cost, 6) if real_cost is not None else None,
             "simulated_cost_usd": round(sim_cost, 6),
+            "real_cost_note": "공급자별 가격 정보를 실시간 조회하지 않아 실제 비용은 미산정입니다." if real_cost is None else None,
             "metrics_by_model": list(by_model.values()),
         }
 

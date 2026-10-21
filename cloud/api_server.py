@@ -24,11 +24,33 @@ from .vote_routes import dispatch_vote_route
 from .inquiry_routes import dispatch_inquiry_route
 from .tasks_announcements_routes import dispatch_tasks_announcements_route
 from .classroom_toolkit_routes import dispatch_classroom_toolkit_route
+from .classroom_diagnostic_routes import dispatch_classroom_diagnostic_route
 from .growth_timeline_routes import dispatch_growth_timeline_route
 from .ai_authoring_routes import dispatch_ai_authoring_route
 from .identity_routes import dispatch_identity_route
 from .evaluation_materials_routes import dispatch_evaluation_materials_route
+from .network_diagnostics_routes import dispatch_network_diagnostics_route
 from .service_container import CloudServices
+
+
+MAINTENANCE_POST_ALLOWLIST = frozenset({
+    "/api/essay/session", "/api/essay/register", "/api/essay/login", "/api/essay/recover",
+    "/api/essay/lesson-login", "/api/essay/logout", "/api/essay/account",
+    "/api/essay/teacher-setup", "/api/essay/teacher-setup-save", "/api/essay/login-measurement",
+    "/api/essay/policy", "/api/essay/policy-save", "/api/essay/ai-settings",
+    "/api/essay/backup-policy", "/api/essay/backup-policy-save",
+    "/api/essay/network-test-create", "/api/essay/network-test-status", "/api/essay/network-test-close",
+    "/api/essay/network-test-join", "/api/essay/network-test-ping", "/api/essay/network-test-report",
+    "/api/essay/backup-preview", "/api/essay/backup-restore",
+})
+
+
+def maintenance_write_blocked(settings, path, command):
+    """Whether the global maintenance gate should refuse this write request."""
+    return (settings.service_state == "maintenance"
+            and path.startswith(("/api/", "/vote/api/"))
+            and command not in {"GET", "HEAD"}
+            and path not in MAINTENANCE_POST_ALLOWLIST)
 
 
 def handler_for(settings, static_root=None, identity_service=None, inquiry_service_override=None):
@@ -148,6 +170,11 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
             return dispatch_account_setup_route(
                 self, path, settings=settings, identity_provider=identity, setup_provider=account_setup)
 
+        def network_diagnostics_route(self, path):
+            return dispatch_network_diagnostics_route(
+                self, path, settings=settings, identity_provider=identity,
+                service_provider=services.network_diagnostics)
+
         def teacher_tools_route(self, path):
             return dispatch_teacher_tools_route(
                 self, path, settings=settings, identity_provider=identity, tools_provider=teacher_tools)
@@ -188,6 +215,7 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
             return dispatch_game_route(
                 self, path, settings=settings, identity_provider=identity,
                 game_service_provider=game_service, engine_provider=engines,
+                server_game_service_provider=services.server_game,
             )
 
         def game_content_route(self, path):
@@ -209,6 +237,11 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
             return dispatch_classroom_toolkit_route(
                 self, path, settings=settings, identity_provider=identity,
                 classroom_toolkit_provider=classroom_toolkit_service)
+
+        def classroom_diagnostic_route(self, path):
+            return dispatch_classroom_diagnostic_route(
+                self, path, settings=settings, identity_provider=identity,
+                service_provider=services.classroom_diagnostics)
 
         def growth_timeline_route(self, path):
             return dispatch_growth_timeline_route(
@@ -243,6 +276,22 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                 except Exception as error:
                     self.identity_error(error)
                 return
+            if path.startswith("/internal/server-games/"):
+                try:
+                    from .engine_bridge import EngineBridge
+                    EngineBridge.require_internal(self.headers.get("Authorization", ""))
+                    action = path.removeprefix("/internal/server-games/")
+                    if self.command != "POST" or action not in {"exchange", "authorize"}:
+                        self.send_json(404, {"error": "Not found"}); return
+                    if settings.service_state != "active":
+                        self.send_json(503, {"error": "게임 서버 점검 중입니다."}); return
+                    payload = self.read_json(16384)
+                    if payload is not None:
+                        method = services.server_game().exchange_gateway_ticket if action == "exchange" else services.server_game().authorize_gateway
+                        self.send_json(200, method(payload))
+                except Exception as error:
+                    self.identity_error(error)
+                return
             if path == "/internal/backup/run-due":
                 try:
                     if self.command != "POST":
@@ -263,8 +312,10 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                            "/api/essay/login-measurement", "/api/essay/policy", "/api/essay/policy-save",
                            "/api/essay/ai-settings"}
             setup_paths |= {"/api/essay/backup-policy", "/api/essay/backup-policy-save"}
-            if (settings.service_state == "maintenance" and path.startswith(("/api/", "/vote/api/"))
-                    and self.command not in {"GET", "HEAD"} and path not in identity_paths | setup_paths):
+            setup_paths |= {"/api/essay/network-test-create", "/api/essay/network-test-status",
+                            "/api/essay/network-test-close", "/api/essay/network-test-join",
+                            "/api/essay/network-test-ping", "/api/essay/network-test-report"}
+            if maintenance_write_blocked(settings, path, self.command):
                 self.send_json(503, {"error": "서비스 점검 중입니다. 학교 설정과 로그인은 이용할 수 있습니다.",
                                      "code": "MAINTENANCE_READ_ONLY"})
                 return
@@ -278,6 +329,8 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                     self.identity_error(error)
                     return
             if self.account_setup_route(path):
+                return
+            if self.network_diagnostics_route(path):
                 return
             if self.teacher_tools_route(path):
                 return
@@ -308,6 +361,8 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                     if self.tasks_announcements_route(path):
                         return
                     if self.classroom_toolkit_route(path):
+                        return
+                    if self.classroom_diagnostic_route(path):
                         return
                     if self.ai_authoring_route(path):
                         return
@@ -350,6 +405,8 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
             elif path.startswith("/api/essay/") and self.tasks_announcements_route(path):
                 return
             elif path.startswith("/api/essay/") and self.classroom_toolkit_route(path):
+                return
+            elif self.classroom_diagnostic_route(path):
                 return
             elif path.startswith("/api/essay/") and self.growth_timeline_route(path):
                 return

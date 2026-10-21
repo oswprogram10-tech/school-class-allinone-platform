@@ -203,15 +203,15 @@ test('Teacher Pilot UI: classView renders compact roster rows and accessible cre
 });
 
 test('Teacher Pilot UI: gradeView renders split-view layout and updates accessible grading stamp',async()=>{
-  const savedPayloads=[];
+  const savedPayloads=[],publishPayloads=[];
   const h=harness(async()=>({ok:true,json:async()=>({})}));
   h.context.fetch=async(url,options)=>{
     if(url.includes('/history'))return {ok:true,json:async()=>([])};
     if(url.includes('/grade')){
       savedPayloads.push(JSON.parse(options.body));
-      return {ok:true,json:async()=>({id:'g1'})};
+      return {ok:true,json:async()=>({grading_id:'g1'})};
     }
-    if(url.includes('/publish'))return {ok:true,json:async()=>({ok:true})};
+    if(url.includes('/publish')){publishPayloads.push(JSON.parse(options.body));return {ok:true,json:async()=>({ok:true})};}
     return {ok:true,json:async()=>({})};
   };
   const report={
@@ -233,6 +233,10 @@ test('Teacher Pilot UI: gradeView renders split-view layout and updates accessib
   assert.equal(savedPayloads.at(-1).confirm,true);
   assert.equal(stamp.textContent,'채점 상태: 채점 완료 (공개 전)');
   assert.ok(stamp.className.includes('is-graded'));
+  const publishBtn=all(split).find(n=>n.tagName==='BUTTON'&&n.textContent==='결과 공개');
+  await publishBtn.onclick();
+  assert.deepEqual(publishPayloads,[{grading_id:'g1'}]);
+  assert.equal(stamp.textContent,'채점 상태: 결과 공개 완료');
 });
 
 test('Student Expansion UI: multimodal tabs preserve DOM state and auto-stop microphone on tab switch',async()=>{
