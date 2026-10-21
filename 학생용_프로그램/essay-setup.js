@@ -39,9 +39,10 @@ async function onboardingView(parent) {
   const external=field(pages[2],'학교에서 실제 답안의 외부 AI 제공자 전송에 필요한 승인을 확인했습니다.','setupExternalAI','','checkbox');external.checked=savedSetup.policy.external_ai_approved===true;
   empty(pages[2],'보유 기간은 앱이 대신 정하지 않습니다. 모르는 항목은 비워 두고 미확정으로 저장할 수 있습니다. 개인 입력은 학교의 필요한 승인을 대신하지 않습니다. 미확정으로 되돌리면 외부 전송 승인도 해제됩니다. 외부 전송에는 정책 확인·검토 기록·별도 체크가 필요하며 영구 삭제는 실행하지 않습니다.');
   pages[3].append(el('h3','4. 내 AI 계정 (선택)'));const account=await api('ai-settings');
+  const providers=Array.isArray(account.providers)&&account.providers.length?account.providers:[{provider_id:'openai',name:'OpenAI',default_model:account.model||'gpt-4o-mini',model:account.model||'gpt-4o-mini',has_key:account.has_key===true}];
   const provider=field(pages[3],'AI 제공자','aiProvider',account.provider_id||'openai','select');
-  (account.providers||[]).forEach(p=>option(provider,p.provider_id,p.name+(p.has_key?' · 키 등록됨':' · 키 없음')));
-  const activeProvider=()=>account.providers?.find(p=>p.provider_id===provider.value);
+  providers.forEach(p=>option(provider,p.provider_id,p.name+(p.has_key?' · 키 등록됨':' · 키 없음')));
+  const activeProvider=()=>providers.find(p=>p.provider_id===provider.value);
   const keyInput=field(pages[3],'선택한 제공자의 API 키 (새 입력/교체, 빈칸은 기존 키 유지)','aiProviderKey','','password');keyInput.autocomplete='new-password';keyInput.spellcheck=false;keyInput.maxLength=500;
   const safeEntry=location.protocol==='https:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname);keyInput.disabled=!safeEntry;
   const model=field(pages[3],'내 계정에서 사용할 모델 이름','aiProviderModel',account.model||activeProvider()?.default_model||'');model.maxLength=120;
