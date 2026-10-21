@@ -1,12 +1,14 @@
 # 생각쑥쑥 온라인 시범 운영 배포 결과
 
-확인일: 2026-10-20 (한국 시간)
-최신 전체 소스 배포·실사이트 검증: 2026-10-20 (한국 시간)
+확인일: 2026-10-22 (한국 시간)
+최신 전체 소스 배포·실사이트 검증: 2026-10-22 (한국 시간)
 프로젝트: `thinkgrowing` / `schoolclassscorecheck` / `633953503766`  
 접속: **https://schoolclassscorecheck.web.app**  
 판정: **온라인 시범 운영 배포 완료. 기존 로컬 버전의 모든 기능을 옮긴 정식 완전 전환판은 아님.**
 최신 실사이트·백업 점검 세부 결과: [온라인 통합 반영 7단계 결과](../docs/online-stage7-results-2026-10-20.md)
 최신 수업 종료 백업·실제 파일 무결성·격리 복원 결과: [수업 종료 백업 검증](../docs/lesson-close-backup-verification-2026-10-20.md). 이전 단계에서 미검증으로 기록했던 실제 백업·복원과 버킷 보존 상태는 이 최신 결과로 갱신한다.
+
+2026-10-22 최신 배포 기록: Cloud Run 활성 리비전 `think-grow-api-00025-2x9`, 이미지 digest `sha256:16f083c298aa9438cd58095aadb3e5ca7b128561c4c015f23bad3321b4af4043`; Firebase Hosting 출시 `1792605282923000` (UTC `2026-10-21T17:54:42.923Z`, KST `2026-10-22 02:54:42`). 배포 소스는 GitHub 검증 브랜치 커밋 `00ea3080642ddb26685aaec6d788b04d5cbabc0b`와 대응하며 PR #7을 통해 반영을 추적한다.
 
 ## 1. 사용자가 직접 할 일
 
@@ -22,9 +24,9 @@
 
 | 자원 | 실제 결과 |
 |---|---|
-| Firebase Hosting | 수업 종료 백업 화면 출시 `1792489588874000`, UTC `2026-10-20T09:46:28.874Z`; 허용 목록 292개 파일, 10,213,270바이트. 최신 안내 문구의 후속 출시 정보는 `deployment-state.json`에 기록 |
-| Cloud Run | `think-grow-api`, `us-central1`, 활성 리비전 `think-grow-api-00020-fm5`, 최신 리비전 트래픽 100% |
-| 컨테이너 | Cloud Build 성공, 불변 이미지 SHA-256 `8097d822436778e60d5172fe8c55e10037c0eeddd630dd60014b7e741d88d0bd`; 소스 아카이브 SHA-256 `a1f05ab76cfea7d60cee878669ea0e4e1d2762b50fd2cbb5ee7ce5e767976dca` |
+| Firebase Hosting | 최신 출시 `1792605282923000`, UTC `2026-10-21T17:54:42.923Z`; 허용 목록 298개 파일, 10,335,306바이트; manifest SHA-256 `b7b39882b74ee17ea52ed2bc385f2c5837b1a85a06850bc085b68144e9501f20` |
+| Cloud Run | `think-grow-api`, `us-central1`, 활성 리비전 `think-grow-api-00025-2x9`, 최신 리비전 트래픽 100% |
+| 컨테이너 | Cloud Build 성공, 불변 이미지 SHA-256 `16f083c298aa9438cd58095aadb3e5ca7b128561c4c015f23bad3321b4af4043`; 소스 아카이브 SHA-256 `1cf4cb83082ad54e10952daf2b8f32863c11c2848c199167858388d2e7177319` |
 | Firestore | Native `(default)`, `us-central1`, DB 삭제 보호 활성화. 클라이언트 직접 접근 거부 규칙은 변경하지 않음. 복합 인덱스 8개(기존 5 + 신규 3) 모두 `READY` |
 | Auth | 웹 앱 등록, 이메일/비밀번호 활성화, Hosting 도메인 등록. 학생은 기존 앱 코드 로그인과 서버 발급 토큰 사용 |
 | 비공개 Storage | `schoolclassscorecheck-media`, `schoolclassscorecheck-retention-backups`, `schoolclassscorecheck-builds`, 미국 `us-central1`. 균일 권한·공개 접근 방지 적용 |
@@ -33,7 +35,15 @@
 | 비용 | 결제 연결 확인. 월 **10,000원** 예산의 50/90/100% 알림. 알림은 지출 상한·자동 차단이 아님 |
 | 실행 규모 | 최소 0대·최대 1대, 1 CPU, 1GiB, 동시 요청 80, 요청 제한 3,600초. 콜드 스타트·부하로 3초 목표를 보장하지 않음 |
 
-수업 종료 백업 화면의 웹 산출물은 허용 목록 292개, 합계 10,213,270바이트다. 최신 안내 문구 반영 후 용량·해시는 `deployment-state.json`에 기록한다. 서버 코드·DB·환경파일·키·node_modules는 Hosting에 넣지 않았다. 소스 빌드 버킷만 7일 수명주기를 적용했으며 학생 미디어/백업의 자동 삭제 규칙은 추가하지 않았다. 백업 버킷에는 사용자가 승인한 공통 최소 1일 영구 잠금을 적용했다.
+## 2026-10-22 최신 배포 검증
+
+- Cloud Run을 점검 모드로 배포하고, 새 Hosting 출시 후 `verify-app`, `verify-hosting`, `activate`, `verify-active`를 순서대로 통과했다. 임시 합성 교사 설정은 검증 도구가 정리했고, 실학생 계정·답안은 만들거나 변경하지 않았다.
+- `node tests/run_firebase_live.js`: 공개 `/ready`, 인증 경계, 교사 진입 화면, 정적 게임 4종 표시를 읽기 전용으로 확인했다. 응답은 `production_ready=true`, `service_state=active`, `release_scope=limited_online_pilot`, `legacy_feature_parity=false`다.
+- PR CI: Python **878개 중 781개 통과·97개 건너뜀**, 브라우저 UI 계약 **57/57 통과**, 35명 합성 브라우저 흐름, Firebase demo 에뮬레이터 브라우저 흐름, 격리 정적 게임 빌드·컨테이너 준비 검증이 모두 성공했다. 97개는 에뮬레이터·환경 의존 시험으로 이 CI 실행에서 skip 처리됐으며 운영 성공을 뜻하지 않는다.
+- 로컬 35명 합성 브라우저 시험도 통과했으나 보고된 로그인 p95 약 11.8초와 인증 홈 p95 약 6.8초는 3초 기준을 충족하지 않았다. 사용자 합의대로 3초는 이번 완료/배포 차단 기준에서 제외한다. 이 시험은 실제 기기 0대·학교 Wi‑Fi 미시험이다.
+- 온라인 평가의 실제 학생 흐름, PDF/PPT 업로드와 재접속까지의 운영 종단 간 시험은 완료로 간주하지 않는다. 서버형 게임의 전용 빌드 인프라는 생성됐지만 미러·격리 빌드·런타임 네트워크가 운영 검증되지 않아 관련 기능 플래그는 계속 비활성 상태다.
+
+최신 Hosting 웹 산출물은 허용 목록 298개, 합계 10,335,306바이트다. 상세 출시 ID·시간·manifest 해시는 `deployment-state.json`에 기록한다. 서버 코드·DB·환경파일·키·node_modules는 Hosting에 넣지 않았다. 소스 빌드 버킷만 7일 수명주기를 적용했으며 학생 미디어/백업의 자동 삭제 규칙은 추가하지 않았다. 백업 버킷에는 사용자가 승인한 공통 최소 1일 영구 잠금을 적용했다.
 
 ## 3. 실제 확인한 것
 
