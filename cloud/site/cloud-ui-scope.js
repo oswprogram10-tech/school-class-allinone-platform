@@ -1,5 +1,6 @@
 'use strict';
 // Cloud only: load cloud-learning-ui.js after the LAN modules, then this file.
+window.THINK_GROW_CLOUD = true;
 operationsView=async function(parent){
  if(typeof CloudLearningUI!=='undefined')return CloudLearningUI.operationsView(parent);
  const box=card(parent,'온라인 학습 도구를 불러오지 못했습니다.');

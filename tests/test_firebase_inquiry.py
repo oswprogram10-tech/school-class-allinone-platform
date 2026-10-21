@@ -1524,6 +1524,7 @@ class FirebaseInquiryHttpApiTests(unittest.TestCase):
             "game_id": "donut",
             "class_id": self.class_id,
             "teacher_id": "teacher_http",
+            "run_id": "run_http_donut_01",
             "status": "running",
             "room_code": "5678",
             "participants": {},

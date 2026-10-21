@@ -86,6 +86,13 @@ async function qrLogin(ctx, student, lesson) {
     await pendingPage.getByRole('heading', {name: '처음 사용하기 · 교사 개인 운영 설정'}).waitFor();
     await api(pendingContext, '/api/essay/classes', undefined, 409);
     checked('real teacher password login; unconfirmed-school data gate remains closed');
+    current = 'teacher-owned roster isolation';
+    const classesA = await api(a, '/api/essay/classes'), classesB = await api(b, '/api/essay/classes');
+    assert.deepEqual(classesA.map(row => row.id), [fixture.classes.a.id]);
+    assert.deepEqual(classesB.map(row => row.id), [fixture.classes.b.id]);
+    await api(a, '/api/essay/students?class_id=' + fixture.classes.b.id, undefined, 403);
+    await api(b, '/api/essay/students?class_id=' + fixture.classes.a.id, undefined, 403);
+    checked('separate teacher accounts see only their own class and cannot read the other teacher roster');
     current = 'student QR login';
     await api(guest, '/api/essay/login', {login: fixture.students[0].login, password: fixture.students[0].code}, 403);
     const sp = await qrLogin(student, fixture.students[0], fixture.lessons[0]);
@@ -130,6 +137,31 @@ async function qrLogin(ctx, student, lesson) {
     }
     checked('all seven question widgets submitted through real UI and persisted; answers hidden; foreign class denied');
     await sp.screenshot({path: prefix + '-student-submitted.png', fullPage: true});
+    current = 'student profile sees only explicitly published result';
+    const resultAssignment = fixture.assignments[0];
+    const submissions = await api(a, '/api/essay/submissions?assignment_id=' + resultAssignment.id);
+    const ownSubmission = submissions.students.find(row => row.student_id === fixture.students[0].id);
+    assert(ownSubmission?.version?.id);
+    const feedback = '합성 교사 공개 피드백';
+    const scores = Object.fromEntries(submissions.problem.rubrics.map(rubric =>
+      [rubric.id, Math.min(4, rubric.max_score)]));
+    const expectedScore = Object.values(scores).reduce((sum, score) => sum + score, 0);
+    const grade = await api(a, '/api/essay/grade', {answer_version_id: ownSubmission.version.id,
+      scores, feedback, confirm: true});
+    const beforePublish = await api(student, '/api/essay/detail?assignment_id=' + resultAssignment.id);
+    assert.equal(beforePublish.result, null);
+    await api(a, '/api/essay/publish', {grading_id: grade.grading_id});
+    const visibleResult = await api(student, '/api/essay/detail?assignment_id=' + resultAssignment.id);
+    assert.equal(visibleResult.result.feedback, feedback);
+    assert.equal(visibleResult.result.total_score, expectedScore);
+    await api(foreign, '/api/essay/detail?assignment_id=' + resultAssignment.id, undefined, 403);
+    await api(b, '/api/essay/submissions?assignment_id=' + resultAssignment.id, undefined, 403);
+    await sp.goto(fixture.origin + '/학생용_프로그램/essay.html');
+    await sp.locator('[data-assignment-id="' + resultAssignment.id + '"]')
+      .getByRole('button', {name: '문제·답안·피드백 보기'}).click();
+    await sp.getByRole('heading', {name: resultAssignment.title, exact: true}).waitFor();
+    await sp.getByText(feedback, {exact: true}).waitFor();
+    checked('student browser profile sees own published result only; private and foreign results stay hidden');
     current = 'teacher problem bundle sharing';
     await ta.getByRole('button', {name: '수업 템플릿·약속', exact: true}).click();
     await ta.locator('[name=shareProblemSelect]').selectOption(fixture.assignments.map(row => row.problem_id));

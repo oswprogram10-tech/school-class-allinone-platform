@@ -2,6 +2,7 @@
 import concurrent.futures
 import io
 import json
+from pathlib import Path
 import tempfile
 import unittest
 from pathlib import Path
@@ -102,6 +103,42 @@ class EssayWorkflowTests(unittest.TestCase):
         self.assertTrue(exported.startswith('\ufeff'))
         self.assertIn("'=HYPERLINK",exported)
         self.assertIn('성장했어요',exported)
+
+    def test_migration_export_is_explicit_scoped_and_includes_allowlisted_student_work(self):
+        self.answer(True, body='이 답안은 이관 파일에 포함되면 안 됩니다.')
+        with self.store.connection() as db:
+            db.execute('UPDATE assignments SET allow_resubmission=1 WHERE id=?', (self.assignment,))
+            db.execute('INSERT OR REPLACE INTO essay_exceptions(assignment_id,student_id,due_at,allow_resubmission) VALUES (?,?,?,?)',
+                       (self.assignment, self.sid, None, 1))
+        with self.assertRaises(EssayError):
+            self.store.export_migration_package('t', {'class_id':self.class_id})
+        package=self.store.export_migration_package('t', {'class_id':self.class_id,'confirmed':True})
+        self.assertEqual(package['format'],'think-grow-local-migration/v2')
+        self.assertEqual(len(package['students']),1)
+        self.assertEqual(len(package['problems']),1)
+        self.assertEqual(len(package['assignments']),1)
+        self.assertTrue(package['assignments'][0]['allow_resubmission'])
+        self.assertGreaterEqual(package['record_count'],2)
+        self.assertIn('answers',package['records'])
+        self.assertIn('answer_versions',package['records'])
+        self.assertEqual(package['records']['assignment_resubmission_policies'][0]['allow_resubmission'], True)
+        self.assertEqual(package['records']['essay_exceptions'][0]['allow_resubmission'], 1)
+        self.assertEqual(package['records']['answer_versions'][0]['body'],'이 답안은 이관 파일에 포함되면 안 됩니다.')
+        self.assertIsInstance(package['game_packages'],list)
+        module_root=Path(__file__).resolve().parents[1]/'서버'/'installed_modules'
+        if module_root.is_dir() and any(module_root.iterdir()):
+            self.assertTrue(package['game_packages'])
+            self.assertTrue(all({'source_id','title','version','runtime_type','package_base64'}==set(row) for row in package['game_packages']))
+        self.assertTrue(package['excluded']['accounts_credentials_sessions_recovery_codes'])
+        serialized=json.dumps(package,ensure_ascii=False)
+        self.assertIn('이 답안은 이관 파일에 포함되면 안 됩니다.',serialized)
+        self.assertNotIn('secret_hash',serialized)
+        self.assertNotIn('api_key',serialized)
+
+    def test_migration_export_rejects_other_teachers_class(self):
+        other_class=self.store.new_class('other',{'name':'다른 반'})['id']
+        with self.assertRaises(EssayError):
+            self.store.export_migration_package('t',{'class_id':other_class,'confirmed':True})
 
     def test_AT11_conflict_is_recoverable_and_preserves_first_save(self):
         self.answer(body='먼저 저장')

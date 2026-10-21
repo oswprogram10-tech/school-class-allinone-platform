@@ -36,4 +36,3 @@ Cloud Run `/health`, `/ready`와 Hosting 경유 활성 인증 흐름을 다시 �
 ## GitHub 반영 범위
 
 후속 GitHub 변경은 공개 범위 HTML, 배포 보고서, 배포 상태 영수증, 이 결과 문서로 한정한다. 로컬에서 삭제된 `.mece/`와 `.opencode/` 파일은 이번 단계의 배포 기록과 무관하므로 함께 커밋하지 않는다. 코드 배포와 GitHub 문서 변경은 구분한다.
-

@@ -30,20 +30,25 @@ RUNTIME = f"think-grow-api-sa@{PROJECT}.iam.gserviceaccount.com"
 BUILDER = f"think-grow-build-sa@{PROJECT}.iam.gserviceaccount.com"
 STATE = ROOT / "cloud/deployment-state.json"
 SOURCE_FILES = (".dockerignore", "version.json", "cloud/Dockerfile", "cloud/requirements.txt",
-                "cloud/__init__.py", "cloud/config.py", "cloud/api_server.py", "cloud/identity.py", "cloud/identity_routes.py", "cloud/evaluation_materials_routes.py", "cloud/account_setup_routes.py", "cloud/assessment_routes.py", "cloud/backup_routes.py", "cloud/classroom_routes.py", "cloud/curriculum_routes.py", "cloud/teacher_tools_routes.py",
+                "cloud/__init__.py", "cloud/config.py", "cloud/api_server.py", "cloud/identity.py", "cloud/identity_routes.py", "cloud/evaluation_materials_routes.py", "cloud/account_setup_routes.py", "cloud/network_diagnostics_routes.py", "cloud/assessment_routes.py", "cloud/backup_routes.py", "cloud/classroom_routes.py", "cloud/curriculum_routes.py", "cloud/teacher_tools_routes.py",
                 "cloud/account_setup.py", "cloud/teacher_tools.py", "cloud/classroom_data.py", "cloud/assessment_data.py",
                 "cloud/curriculum_data.py", "cloud/evaluation_materials.py", "cloud/vote_service.py",
                 "cloud/game_service.py", "cloud/minigame_service.py", "cloud/game_package.py", "cloud/game_routes.py", "cloud/game_content.py", "cloud/game_content_routes.py", "cloud/rate_limiter.py", "cloud/learning_extensions.py", "cloud/learning_routes.py", "cloud/vote_routes.py",
                 "cloud/backup_service.py", "cloud/backup_schedule.py", "cloud/backup_scope.py", "cloud/backup_manifest.py", "cloud/backup_snapshot.py",
-                "cloud/backup_oidc.py", "cloud/learning_common.py", "cloud/learning_peer_review.py", "cloud/engine_bridge.py", "cloud/games_runtime.js", "cloud/engine_state.js",
+                "cloud/backup_oidc.py", "cloud/learning_common.py", "cloud/learning_peer_review.py", "cloud/migration.py", "cloud/engine_bridge.py", "cloud/games_runtime.js", "cloud/engine_state.js",
                 "cloud/inquiry_service.py", "cloud/inquiry_routes.py", "cloud/inquiry_file_validation.py", "cloud/inquiry_pptx.py", "cloud/jigsaw_inquiry.py", "cloud/evaluation_exports.py",
-                "cloud/evaluation_common.py", "cloud/evaluation_ocr.py", "cloud/evaluation_ai.py", "cloud/evaluation_ai_workflow.py",
+                "cloud/evaluation_common.py", "cloud/evaluation_ocr.py", "cloud/evaluation_ai.py", "cloud/evaluation_ai_workflow.py", "cloud/evaluation_ai_live.py", "cloud/ai_provider_client.py",
                 "cloud/evaluation_media.py", "cloud/evaluation_growth.py", "cloud/evaluation_retention_logic.py", "cloud/question_types.py",
-                "cloud/secret_keys.py", "cloud/service_container.py",
+                "cloud/secret_keys.py", "cloud/service_container.py", "cloud/network_diagnostics.py",
                 "cloud/tasks_announcements.py", "cloud/tasks_announcements_routes.py",
                 "cloud/classroom_toolkit.py", "cloud/classroom_toolkit_routes.py",
+                "cloud/classroom_diagnostics.py", "cloud/classroom_diagnostic_routes.py",
+                "cloud/site/cloud-classroom-diagnostics-ui.js",
                 "cloud/growth_timeline.py", "cloud/growth_timeline_routes.py",
                 "cloud/ai_authoring.py", "cloud/ai_authoring_routes.py",
+                "cloud/server_game_package.py", "cloud/server_game_service.py", "cloud/server_game_routes.py",
+                "cloud/server_game_build.py", "cloud/server_game_cloud.py", "cloud/server_game_gateway.js",
+                "cloud/run-server-game.template.yaml",
                 "서버/classroom_security.js", "게임_서버/game_gateway.js", "교사용_프로그램/qrcode.min.js")
 
 
@@ -222,8 +227,11 @@ def ensure_bucket(client, name, lifecycle_days=None):
 
 
 def bucket_role(client, bucket, role, member):
-    path = f"/storage/v1/b/{bucket}/iam"
+    # Request version 3 so a later provisioning pass preserves conditional
+    # bindings (including the prefix-scoped backup deleter role).
+    path = f"/storage/v1/b/{bucket}/iam?optionsRequestedPolicyVersion=3"
     policy = client.request("storage.googleapis.com", path)
+    policy["version"] = 3
     bindings = policy.setdefault("bindings", [])
     binding = next((b for b in bindings if b["role"] == role and "condition" not in b), None)
     if binding and member in binding.get("members", []):
@@ -232,6 +240,60 @@ def bucket_role(client, bucket, role, member):
         binding["members"].append(member)
     else:
         bindings.append({"role": role, "members": [member]})
+    client.request("storage.googleapis.com", path, "PUT", policy)
+
+
+def ensure_project_custom_role(client, role_id, title, description, permissions):
+    path = f"/v1/projects/{PROJECT}/roles/{role_id}"
+    required = set(permissions)
+    current = client.optional("iam.googleapis.com", path)
+    if current is None:
+        client.request("iam.googleapis.com", f"/v1/projects/{PROJECT}/roles", "POST", {
+            "roleId": role_id, "role": {"title": title, "description": description,
+                                             "stage": "GA", "includedPermissions": sorted(required)}})
+        return
+    existing = set(current.get("includedPermissions") or [])
+    unexpected = existing - required
+    if unexpected:
+        raise RuntimeError(f"Custom role {role_id} has unexpected permissions; review it manually: "
+                           + ", ".join(sorted(unexpected)))
+    missing = required - existing
+    if not missing and current.get("title") == title and current.get("description", "") == description:
+        return
+    body = {"name": f"projects/{PROJECT}/roles/{role_id}", "etag": current.get("etag"),
+            "title": title, "description": description, "stage": "GA",
+            "includedPermissions": sorted(existing | required)}
+    client.request("iam.googleapis.com", path + "?updateMask=title,description,stage,includedPermissions",
+                   "PATCH", body)
+
+
+def bucket_object_prefix_role(client, bucket, role, member, prefix, title):
+    bucket_info = client.request("storage.googleapis.com", f"/storage/v1/b/{bucket}")
+    uniform = ((bucket_info.get("iamConfiguration") or {}).get("uniformBucketLevelAccess") or {}).get("enabled") is True
+    if not uniform:
+        raise RuntimeError("Conditional backup-object IAM requires uniform bucket-level access: " + bucket)
+    path = f"/storage/v1/b/{bucket}/iam?optionsRequestedPolicyVersion=3"
+    policy = client.request("storage.googleapis.com", path)
+    policy["version"] = 3
+    expression = (f"resource.name.startsWith('projects/_/buckets/{bucket}/objects/{prefix}')")
+    bindings = policy.setdefault("bindings", [])
+    role_bindings = [item for item in bindings if item.get("role") == role]
+    for item in role_bindings:
+        condition = item.get("condition") or {}
+        members = item.get("members", [])
+        if condition.get("expression") != expression:
+            raise RuntimeError("Backup deleter role has an unscoped or unexpected IAM binding; review it manually")
+        if any(existing != member for existing in members):
+            raise RuntimeError("Backup deleter role is assigned to an unexpected principal; review it manually")
+        if member in members:
+            return
+    if role_bindings:
+        role_bindings[0].setdefault("members", []).append(member)
+    else:
+        bindings.append({"role": role, "members": [member],
+                         "condition": {"title": title,
+                                       "description": "Deletion applies only to expired Thinkgrowing backup-run objects.",
+                                       "expression": expression}})
     client.request("storage.googleapis.com", path, "PUT", policy)
 
 
@@ -276,14 +338,19 @@ def provision(client):
     for suffix in ("media", "retention-backups", "builds"):
         ensure_bucket(client, f"{PROJECT}-{suffix}", 7 if suffix == "builds" else None)
     bucket_role(client, PROJECT + "-media", "roles/storage.objectUser", "serviceAccount:" + RUNTIME)
-    role_path = f"/v1/projects/{PROJECT}/roles/thinkgrowBackupWriter"
-    if client.optional("iam.googleapis.com", role_path) is None:
-        client.request("iam.googleapis.com", f"/v1/projects/{PROJECT}/roles", "POST", {
-            "roleId": "thinkgrowBackupWriter", "role": {"title": "Thinkgrowing backup create/read only", "stage": "GA",
-                "includedPermissions": ["storage.buckets.get", "storage.objects.create", "storage.objects.get"]}})
+    ensure_project_custom_role(client, "thinkgrowBackupWriter", "Thinkgrowing backup create/read",
+                               "Create and read private backup objects; no deletion permission.",
+                               ["storage.buckets.get", "storage.objects.create", "storage.objects.get"])
     bucket_role(client, PROJECT + "-retention-backups", f"projects/{PROJECT}/roles/thinkgrowBackupWriter", "serviceAccount:" + RUNTIME)
-    # Retention remains unlocked: account-specific school policy must be entered first.
-    state["backup_retention_locked"] = False
+    ensure_project_custom_role(client, "thinkgrowBackupDeleter", "Thinkgrowing approved backup-run deletion",
+                               "Delete permission is further limited by a bucket IAM condition to backups/runs/ objects.",
+                               ["storage.objects.delete"])
+    bucket_object_prefix_role(client, PROJECT + "-retention-backups",
+                              f"projects/{PROJECT}/roles/thinkgrowBackupDeleter", "serviceAccount:" + RUNTIME,
+                              "backups/runs/", "thinkgrow_backup_runs_delete_only")
+    # Observe only: provisioning never locks or unlocks an existing policy.
+    backup_bucket = client.request("storage.googleapis.com", f"/storage/v1/b/{PROJECT}-retention-backups")
+    state["backup_retention_locked"] = (backup_bucket.get("retentionPolicy") or {}).get("isLocked") is True
     apps = client.request("firebase.googleapis.com", f"/v1beta1/projects/{PROJECT}/webApps").get("apps", [])
     app = next((a for a in apps if a.get("displayName") == "Thinkgrowing online classroom"), None)
     if not app:
@@ -461,8 +528,10 @@ def configure_backup_scheduler(client):
         result = client.request("cloudscheduler.googleapis.com", jobs, "POST", spec)
     if result.get("state") != "ENABLED":
         raise RuntimeError("Scheduler is not enabled; inspect its state without silently resuming a paused job")
+    backup_bucket = client.request("storage.googleapis.com", f"/storage/v1/b/{PROJECT}-retention-backups")
     state.update(backup_scheduler=name, backup_scheduler_email=email,
-                 backup_schedule="daily UTC; five-minute bounded-resume ticks", backup_retention_locked=False)
+                 backup_schedule="teacher daily/weekly + lesson-close; five-minute bounded-resume ticks",
+                 backup_retention_locked=(backup_bucket.get("retentionPolicy") or {}).get("isLocked") is True)
     save_state(state)
     log("Dedicated OIDC backup scheduler configured; undecided policies stay disabled")
 

@@ -244,6 +244,20 @@ def dispatch(handler):
             handler.end_headers()
             handler.wfile.write(b'{}')
         else:
+            if action == 'migration-export':
+                package = service.export_migration_package(actor, payload)
+                data = json.dumps(package, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+                if len(data) > 8 * 1024 * 1024:
+                    raise EssayError('이관 파일이 8MB를 넘습니다. 이관 범위나 기록 수를 나누어 진행해 주세요.', 413)
+                handler.send_response(200)
+                handler.send_header('Content-Type', 'application/json; charset=utf-8')
+                handler.send_header('Content-Disposition', 'attachment; filename="think-grow-migration.json"')
+                handler.send_header('Content-Length', str(len(data)))
+                handler.send_header('Cache-Control', 'private, no-store')
+                handler.send_header('X-Content-Type-Options', 'nosniff')
+                handler.end_headers()
+                handler.wfile.write(data)
+                return True
             writes={
                 'class':lambda:service.new_class(actor,payload),
                 'student':lambda:service.student(actor,payload),

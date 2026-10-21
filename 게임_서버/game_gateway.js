@@ -1,10 +1,11 @@
 'use strict';
-// Only injected into registered game pages served below /play/<game>/.
+// Only injected into registered game pages served below /play/<game>/class/<class>/.
 // Preserve direct-port pages, external dependencies and native constructor constants.
 (()=>{
-  const match=location.pathname.match(/^\/play\/([a-z0-9][a-z0-9_-]*)(?:\/|$)/);
+  const match=location.pathname.match(/^\/play\/([a-z0-9][a-z0-9_-]*)\/class\/([A-Za-z0-9_-]{1,200})(?:\/|$)/)
+    ||location.pathname.match(/^\/play\/([a-z0-9][a-z0-9_-]*)(?:\/|$)/);
   if(!match)return;
-  const id=match[1],prefix='/play/'+id,ports={alley8:'8080',donut:'3000',pico:'5000','edu-runner-3d':'3000'};
+  const id=match[1],classId=match[2],prefix='/play/'+id+(classId?'/class/'+classId:''),ports={alley8:'8080',donut:'3000',pico:'5000','edu-runner-3d':'3000'};
   const modPort=window.ClassroomGameModulePort?String(window.ClassroomGameModulePort):ports[id];
   function rewrite(value){
     const url=new URL(value,location.href);

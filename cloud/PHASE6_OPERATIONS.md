@@ -127,7 +127,7 @@
   - `roles/datastore.user` (Firestore 읽기/쓰기)
   - `roles/firebaseauth.admin` (Auth 토큰 검증 및 계정 관리)
   - `roles/storage.objectUser` (학생 미디어 버킷 읽기/쓰기/삭제)
-  - 백업 버킷: 객체 생성(`storage.objects.create`) 및 읽기(`storage.objects.get`)만 허용, **삭제(`storage.objects.delete`) 권한 원천 배제**
+  - 백업 버킷: 백업 생성·읽기 역할과 만료 백업 삭제 역할을 분리한다. 삭제 역할은 `storage.objects.delete`만 가지며, IAM 조건으로 `backups/runs/` 객체 경로에 한정한다. 앱은 보존 만료·객체 잠금 종료·보류 상태를 확인하고 교사의 항목별 승인을 받은 경우에만 삭제한다.
   - `roles/secretmanager.secretAccessor` (시크릿 조회)
 - [ ] **광범위 권한 배제**: `roles/owner`, `roles/editor`, `roles/storage.admin` 등 부여 금지.
 

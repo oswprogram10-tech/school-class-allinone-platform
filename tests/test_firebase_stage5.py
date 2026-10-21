@@ -9,7 +9,7 @@ Safety & Scope:
   3. Student view masking (vote counts hidden when show_results is false).
   4. Probability roulette spin and candidate filtering.
   5. Retention policy configuration, clearing voter hashes without losing poll tallies, auto-purge.
-  6. Realtime game room lifecycle and single-active-class-per-engine scope lock (`gameScopes`).
+  6. Realtime game room lifecycle and independent per-class engine scopes (`gameScopes`).
   7. Student room join with 4-digit room code, state sync, and reconnection state recovery.
   8. Game module catalog, package inspection (ZipSlip & extension defenses), atomic install, and backup/rollback.
   9. Strict class and teacher/student role isolation.
@@ -379,7 +379,7 @@ class FirebaseStage5Tests(unittest.TestCase):
         admin = IdentityService(self.settings)
         for game in ("fraction_blitz", "word_match"):
             base = "/api/games/" + game
-            self.created_scopes.append(game)
+            self.created_scopes.append(f"{game}__{cls['id']}")
             self.created_rooms.append(game + "__" + cls["id"])
             code, room, _ = self.call(base + "/start", "POST", {"class_id": cls["id"]}, cookie=teacher["cookie"])
             self.assertEqual(code, 200, room)
@@ -765,14 +765,14 @@ class FirebaseStage5Tests(unittest.TestCase):
         self.assertEqual(status, 200, purge_res)
         self.assertEqual(purge_res["purged"], 1)
 
-    def test_game_room_lifecycle_and_single_class_scope_lock(self):
-        """Single-active-class-per-engine: Game cannot be started by another class until released."""
+    def test_game_room_lifecycle_and_multiple_class_scopes(self):
+        """The same bundled engine can run isolated game rooms for two classes concurrently."""
         t1 = self.register_teacher("game-t1")
         t2 = self.register_teacher("game-t2")
         c1 = self.create_class(t1, "5학년 1반 게임실")
         c2 = self.create_class(t2, "5학년 2반 게임실")
         game_id = "alley8"
-        self.created_scopes.append(game_id)
+        self.created_scopes.extend((f"{game_id}__{c1['id']}", f"{game_id}__{c2['id']}"))
         self.created_rooms.append(f"{game_id}__{c1['id']}")
         self.created_rooms.append(f"{game_id}__{c2['id']}")
 
@@ -808,14 +808,14 @@ class FirebaseStage5Tests(unittest.TestCase):
         self.assertEqual(alley_scoped["scope"], {"class_id": c1["id"]})
         self.assertNotIn("teacher_id", alley_scoped["scope"])
 
-        # 2. Teacher 2 attempts to start alley8 in Class 2 -> 409 SCOPE_CONFLICT
+        # 2. A second class can use the same bundled engine concurrently.
         status, start2, _ = self.call(
             f"/api/games/{game_id}/start", "POST",
             {"class_id": c2["id"]},
             cookie=t2["cookie"]
         )
-        self.assertEqual(status, 409, start2)
-        self.assertEqual(start2.get("code"), "SCOPE_CONFLICT")
+        self.assertEqual(status, 200, start2)
+        self.assertNotEqual(start1["room_code"], start2["room_code"])
 
         # 3. Teacher 1 stops alley8: status is stopped, but scope remains locked
         status, stop1, _ = self.call(
@@ -825,18 +825,17 @@ class FirebaseStage5Tests(unittest.TestCase):
         )
         self.assertEqual(status, 200, stop1)
 
-        # Still locked to Class 1
-        status, start2_again, _ = self.call(
-            f"/api/games/{game_id}/start", "POST",
-            {"class_id": c2["id"]},
-            cookie=t2["cookie"]
-        )
-        self.assertEqual(status, 409, start2_again)
+        # Stopping one class leaves the other room running; Class 1 can restart.
+        status, class2_status, _ = self.call(f"/api/games/status?class_id={c2['id']}", cookie=t2["cookie"])
+        self.assertEqual(status, 200, class2_status)
+        self.assertTrue(next(g for g in class2_status["games"] if g["id"] == game_id)["running"])
+        status, start1_again, _ = self.call(f"/api/games/{game_id}/start", "POST", {"class_id": c1["id"]}, cookie=t1["cookie"])
+        self.assertEqual(status, 200, start1_again)
 
-        # 4. Teacher 2 cannot release Teacher 1's scope -> 403 RELEASE_DENIED
+        # A teacher cannot release a different classroom's scope.
         status, rel_denied, _ = self.call(
             f"/api/games/{game_id}/release", "POST",
-            {"class_id": c2["id"]},
+            {"class_id": c1["id"]},
             cookie=t2["cookie"]
         )
         self.assertEqual(status, 403, rel_denied)
@@ -850,7 +849,7 @@ class FirebaseStage5Tests(unittest.TestCase):
         self.assertEqual(status, 200, rel1)
         self.assertTrue(rel1["released"])
 
-        # 6. Now Teacher 2 can start alley8 in Class 2
+        # Class 1 release does not stop Class 2, which remains available.
         status, start2_ok, _ = self.call(
             f"/api/games/{game_id}/start", "POST",
             {"class_id": c2["id"]},
@@ -858,6 +857,9 @@ class FirebaseStage5Tests(unittest.TestCase):
         )
         self.assertEqual(status, 200, start2_ok)
         self.assertEqual(start2_ok["status"], "running")
+        status, class1_status, _ = self.call(f"/api/games/status?class_id={c1['id']}", cookie=t1["cookie"])
+        self.assertEqual(status, 200, class1_status)
+        self.assertFalse(next(g for g in class1_status["games"] if g["id"] == game_id)["running"])
 
     def test_game_room_student_join_sync_and_reconnection_recovery(self):
         """Student joins room with 4-digit PIN, syncs state, and recovers state on reconnection."""
@@ -865,7 +867,7 @@ class FirebaseStage5Tests(unittest.TestCase):
         c1 = self.create_class(t1, "5학년 5반")
         s1 = self.create_student(t1, c1["id"], "김철수", "05")
         game_id = "pico"
-        self.created_scopes.append(game_id)
+        self.created_scopes.append(f"{game_id}__{c1['id']}")
         self.created_rooms.append(f"{game_id}__{c1['id']}")
 
         # 1. Start room
@@ -1191,7 +1193,7 @@ class FirebaseStage5Tests(unittest.TestCase):
 
         # Installed static modules appear in the student's authenticated participation list.
         class_id = self.create_class(t1, "설치 모듈 참여 확인")["id"]
-        self.created_scopes.append(install_id)
+        self.created_scopes.append(f"{install_id}__{class_id}")
         self.created_rooms.append(f"{install_id}__{class_id}")
         status, opened, _ = self.call(f"/api/games/{install_id}/start", "POST", {"class_id": class_id},
                                       cookie=t1["cookie"])

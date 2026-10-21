@@ -20,7 +20,9 @@ def dispatch_learning_route(handler, path, *, settings, identity_provider, learn
             # A near-cap 8 MiB recording expands to roughly 10.7 MiB as base64, so the
             # JSON envelope must allow the encoded payload plus bounded metadata/text
             # overhead. The decoded media is still capped at 8 MiB during validation.
-            payload = handler.read_json(12 * 1024 * 1024 if action == "voice-feedback-save" else 512 * 1024)
+            payload = handler.read_json(12 * 1024 * 1024 if action == "voice-feedback-save" else
+                                        9 * 1024 * 1024 if action in {"migration-preview", "migration-import"} else
+                                        512 * 1024)
             if payload is None:
                 return True
             result = learning_provider().write(actor, action, payload)

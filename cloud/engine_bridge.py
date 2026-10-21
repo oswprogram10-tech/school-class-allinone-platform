@@ -43,10 +43,8 @@ class EngineBridge:
             raise IdentityError("허용된 내장 게임만 실행할 수 있습니다.", 404, "ENGINE_NOT_FOUND")
         class_id = _safe_id(class_id, "학급")
         self.games._verify_class_access(actor, class_id, action="game" if actor["role"] == "teacher" else "read")
-        scope = self.db.collection("gameScopes").document(game_id).get()
         room = self.db.collection("gameRooms").document(game_id + "__" + class_id).get()
-        if (not scope.exists or scope.to_dict().get("class_id") != class_id or not room.exists
-                or room.to_dict().get("status") != "running"):
+        if not room.exists or room.to_dict().get("status") != "running":
             raise IdentityError("선생님이 이 학급의 게임 방을 열어 주세요.", 409, "ENGINE_ROOM_CLOSED")
         if actor["role"] == "student":
             self.identity.authorize_student_class(actor["id"], class_id)
@@ -63,12 +61,13 @@ class EngineBridge:
             raise IdentityError("온라인 게임 실행 주소가 아직 구성되지 않았습니다.", 503, "ENGINE_NOT_CONFIGURED")
         if self.identity.settings.mode == "cloud" and parsed.scheme != "https":
             raise IdentityError("게임 실행에는 HTTPS가 필요합니다.", 503, "ENGINE_NOT_CONFIGURED")
-        self._scope(actor, game_id, payload.get("class_id"))
+        room = self._scope(actor, game_id, payload.get("class_id"))
         claims = self.identity.auth.verify_session_cookie(cookie, check_revoked=True, app=self.identity.app)
         token = secrets.token_urlsafe(32); now = datetime.now(timezone.utc)
         self.db.collection("engineEntryTokens").document(_digest(token)).create({
             "actor_id": actor["id"], "role": actor["role"], "uid": claims["uid"],
             "auth_time": claims["auth_time"], "game_id": game_id, "class_id": payload["class_id"],
+            "run_id": room["run_id"],
             "created_at": now, "expires_at": now + timedelta(seconds=60), "consumed": False})
         return {"launch_url": origin.rstrip("/") + "/engine-launch", "token": token, "expires_in": 60}
 
@@ -85,6 +84,8 @@ class EngineBridge:
             from .account_setup import AccountSetupService
             AccountSetupService(self.identity).require_access(actor)
         room = self._scope(actor, row["game_id"], row["class_id"])
+        if row.get("run_id") != room.get("run_id"):
+            raise IdentityError("새 게임 방이 열렸습니다. 새 QR로 입장해 주세요.", 401, "ENGINE_SESSION_REVOKED")
         return {**actor, "engine_room_code": room["room_code"]}
 
     def exchange(self, payload):
@@ -97,7 +98,7 @@ class EngineBridge:
             raise IdentityError("입장 정보가 만료되었거나 이미 사용되었습니다.", 401, "ENGINE_ENTRY_INVALID")
         actor = self._actor(row); session = secrets.token_urlsafe(32)
         now = datetime.now(timezone.utc)
-        session_row = {key: row[key] for key in ("actor_id", "role", "uid", "auth_time", "game_id", "class_id")}
+        session_row = {key: row[key] for key in ("actor_id", "role", "uid", "auth_time", "game_id", "class_id", "run_id")}
         session_row.update(created_at=now, expires_at=now + timedelta(hours=8))
         @self.identity._transactional
         def consume(tx):
@@ -130,7 +131,8 @@ class EngineBridge:
     def lease(self, payload):
         ctx = self.authorize(payload)
         runtime = _safe_id(payload.get("runtime_id"), "실행 ID")
-        ref = self.db.collection("engineLeases").document(ctx["game_id"])
+        lease_id = ctx["game_id"] + "__" + ctx["class_id"]
+        ref = self.db.collection("engineLeases").document(lease_id)
         now = datetime.now(timezone.utc)
         @self.identity._transactional
         def claim(tx):
@@ -161,7 +163,7 @@ class EngineBridge:
         raw = json.dumps(payload["state"], ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode()
         if len(raw) > 12 * 1024 * 1024:
             raise IdentityError("게임 상태 저장 용량을 초과했습니다.", 413, "ENGINE_CHECKPOINT_TOO_LARGE")
-        lease_ref = self.db.collection("engineLeases").document(gid)
+        lease_ref = self.db.collection("engineLeases").document(gid + "__" + cid)
         def valid(data):
             return (data.get("runtime_id") == payload.get("runtime_id") and data.get("fence") == payload.get("fence")
                     and data.get("class_id") == cid and (_timestamp(data.get("expires_at")) or 0) > time.time())

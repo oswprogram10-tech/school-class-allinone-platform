@@ -272,5 +272,81 @@ class TeacherIsolationTests(unittest.TestCase):
         self.assertEqual(len(self.runs()), 2)
 
 
+class LessonCloseQueueTests(unittest.TestCase):
+    def setUp(self):
+        self.service, self.db, self.backup, self.media = F.build_service()
+        F.seed(self.db, self.media)
+        self.actor = {"id": "t1", "role": "teacher"}
+        policy = {**F.FULL_POLICY, "backup_on_lesson_close": True,
+                  "schedule": {"cadence": "daily", "timezone": "UTC", "time_of_day": "23:30", "weekday": "mon"}}
+        self.service.save_policy(self.actor, policy)
+        self.ref = self.db.collection("lessons").document("closed1")
+        self.ref.set({"teacher_id": "t1", "class_id": "c1", "closed_at": datetime.now(timezone.utc),
+                      "active": False, "backup_state": "pending", "backup_pending": True,
+                      "backup_requested": True})
+
+    def test_scheduler_resumes_close_backup_before_daily_schedule_and_is_idempotent(self):
+        with mock.patch.object(self.service, "_due_period", return_value=(False, None)):
+            with mock.patch.object(self.service, "_advance_documents", return_value=False):
+                first = self.service.run_due()
+            self.assertEqual(first["lesson_backups"][0]["backup"], "pending")
+            run_id = first["lesson_backups"][0]["backup_run_id"]
+            second = self.service.run_due()
+            self.assertEqual(second["lesson_backups"][0]["backup"], "saved")
+            self.assertEqual(second["lesson_backups"][0]["backup_run_id"], run_id)
+            self.assertEqual(self.service.run_due()["lesson_backups"], [])
+        run = self.db.data["backupRuns/" + run_id]
+        self.assertEqual(run["source"], "lesson-close")
+        self.assertEqual(run["idempotency_key"], "lesson-close:closed1")
+        self.assertFalse(self.ref.get().to_dict()["backup_pending"])
+        self.assertEqual(len([key for key in self.db.data if key.startswith("backupRuns/")]), 1)
+
+    def test_storage_failure_retries_same_key_and_records_attempts(self):
+        with mock.patch.object(self.service, "_run_for_owner", side_effect=RuntimeError("storage outage")):
+            failed = self.service.run_lesson_backup(self.actor, "closed1")
+        self.assertEqual(failed["backup"], "failed")
+        self.assertTrue(failed["backup_pending"])
+        row = self.ref.get().to_dict()
+        self.assertEqual(row["backup_attempts"], 1)
+        self.assertGreater(row["backup_retry_after"], datetime.now(timezone.utc))
+        with mock.patch.object(self.service, "_run_for_owner") as work:
+            self.service.run_lesson_backup(self.actor, "closed1")
+            work.assert_not_called()
+        self.ref.update({"backup_retry_after": None})
+        done = self.service.run_lesson_backup(self.actor, "closed1", deadline_seconds=25)
+        self.assertEqual(done["backup"], "saved")
+        self.assertEqual(done["backup_run_id"], failed["backup_run_id"])
+        self.assertEqual(self.ref.get().to_dict()["backup_attempts"], 2)
+        self.assertIsNone(self.ref.get().to_dict()["backup_error"])
+
+    def test_opt_out_policy_withdrawal_and_foreign_owner_prevent_work(self):
+        for patch in ({"backup_on_lesson_close": False}, {"enabled": False},
+                      {"school_confirmation": {"status": "withdrawn"}},
+                      {"retention": {"status": "undecided"}}):
+            self.db.collection("backupPolicies").document("t1").set({**F.FULL_POLICY, "backup_on_lesson_close": True, **patch})
+            with mock.patch.object(self.service, "_run_for_owner") as work:
+                self.service.run_lesson_backup(self.actor, "closed1")
+                work.assert_not_called()
+        F.seed(self.db, self.media, teacher_id="t2", uid="uid-t2", email="second@example.com")
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.run_lesson_backup({"id": "t2", "role": "teacher"}, "closed1")
+        self.assertEqual(ctx.exception.code, "BACKUP_ACCESS_DENIED")
+
+    def test_concurrent_completion_does_not_regress_and_stale_is_not_retried(self):
+        def finish(*args, **kwargs):
+            self.db.collection("backupRuns").document(kwargs["run_id"]).set({"owner_id": "t1", "status": "complete"})
+            raise IdentityError("busy", 409, "BACKUP_BUSY")
+        with mock.patch.object(self.service, "_run_for_owner", side_effect=finish):
+            result = self.service.run_lesson_backup(self.actor, "closed1")
+        self.assertEqual(result["backup"], "saved")
+        self.assertFalse(result["backup_pending"])
+        self.ref.update({"backup_pending": True, "backup_state": "pending"})
+        self.db.collection("backupRuns").document(result["backup_run_id"]).delete()
+        with mock.patch.object(self.service, "_run_for_owner", side_effect=IdentityError("stale", 409, "BACKUP_STALE")):
+            stale = self.service.run_lesson_backup(self.actor, "closed1")
+        self.assertFalse(stale["backup_pending"])
+        self.assertEqual(stale["backup_error"], "BACKUP_STALE")
+
+
 if __name__ == "__main__":
     unittest.main()

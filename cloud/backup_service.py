@@ -1,9 +1,10 @@
-"""Cloud backup, restore-preview, and rehearsal service (non-destructive).
+"""Cloud backup, restore-preview, rehearsal, and approved expiry service.
 
 This service copies a single teacher's Firestore documents and Storage object
 bytes into a private backup bucket, verifies every piece by read-back, and
-records an immutable manifest. It never deletes from the backup bucket (the
-runtime IAM grants only create/get) and it never overwrites operating documents.
+records an immutable manifest. It never deletes automatically. A teacher may
+explicitly approve deletion only after their confirmed retention period and the
+locked Storage object's own retention deadline have both elapsed.
 
 Guarantees and explicit limits:
 - ``create_backup`` is chunked and resumable. Each call returns within the given
@@ -54,11 +55,15 @@ from .identity import IdentityError, _email_key, _timestamp
 POLICY_COLLECTION = "backupPolicies"
 RUN_COLLECTION = "backupRuns"
 REHEARSAL_COLLECTION = "backupRehearsals"
+RESTORE_LOCK_COLLECTION = "backupRestoreLocks"
+RESTORE_OPERATION_COLLECTION = "backupRestoreOperations"
 
 RUN_RUNNING = "running"
 RUN_COMPLETE = "complete"
 RUN_STALE = "stale"
 RUN_FAILED = "failed"
+RUN_DELETING = "deleting"
+RUN_DELETED = "deleted"
 
 LEASE_SECONDS = 120
 DEFAULT_USER_DEADLINE = 25
@@ -76,8 +81,30 @@ CONFIRMATION_STATUSES = {"unknown", "confirmed", "withdrawn"}
 NAMESPACE_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{3,31}$")
 
 OPERATIONAL_COLLECTIONS = frozenset(S.KNOWN_COLLECTIONS) | frozenset({POLICY_COLLECTION, RUN_COLLECTION,
-                                                                       REHEARSAL_COLLECTION})
+                                                                       REHEARSAL_COLLECTION,
+                                                                       RESTORE_LOCK_COLLECTION,
+                                                                       RESTORE_OPERATION_COLLECTION})
 RESERVED_TARGETS = frozenset({"(default)", "default", "*", "all", "operational", "production"})
+
+# Active restore deliberately supports only owner-scoped learning records and
+# their ordinary attachments. Identity, permissions, privacy decisions,
+# moderation/audit state and live game/session state are never replayed.
+RESTORE_COLLECTIONS = frozenset({
+    "problems", "attachments", "classes", "classMemberships", "assignments", "assignmentBundles",
+    "assignmentExceptions", "answers", "answerVersions", "answerRevisions", "answerMedia",
+    "answerTranscripts", "selfReflections", "gradingResults", "answerVersionMedia",
+    "aiVirtualDeliberations", "teacherVoiceFeedbacks", "studentPortfolios", "schoolRecordDrafts",
+    "lessons", "observations", "inquiryActivities", "inquiryGroups", "inquiryGroupMembers",
+    "inquiryGroupHistory", "inquirySharedNotes", "inquiryGroupReflections", "inquiryExitTickets",
+    "inquiryTeacherNotes", "inquiryPersonalSummaries", "inquiryProcessEvents", "inquiryFiles",
+    "generalTasks", "generalTaskRecords", "announcements", "announcementReads", "lessonTemplates",
+    "classBoards", "aiProposals", "aiAuthoringJobs", "teacherDrafts", "teacherLibraries",
+    "localEvidenceRecords", "curriculumReleases", "curriculumStandards",
+})
+MAX_ACTIVE_RESTORE_DOCUMENTS = 300
+MAX_ACTIVE_RESTORE_MEDIA_OBJECTS = 100
+MAX_ACTIVE_RESTORE_MEDIA_BYTES = 50 * 1024 * 1024
+RESTORE_OPERATION_ID_RE = re.compile(r"^[0-9a-f]{32}$")
 
 __all__ = ["BackupService", "verify_scheduler_request", "validate_restore_target"]
 
@@ -115,6 +142,7 @@ def _default_policy(owner_id):
         "owner_id": owner_id,
         "revision": 0,
         "enabled": False,
+        "backup_on_lesson_close": False,
         "retention": {"status": "undecided", "days": None, "basis": "", "manual_hold": False},
         "privacy_basis": {"status": "undecided", "note": ""},
         "school_confirmation": {"status": "unknown", "confirmed_at": None, "source": ""},
@@ -261,6 +289,7 @@ class BackupService:
         raw_schedule = raw.get("schedule") if isinstance(raw, dict) else None
         if isinstance(raw, dict):
             policy["enabled"] = raw.get("enabled") is True
+            policy["backup_on_lesson_close"] = raw.get("backup_on_lesson_close") is True
             policy["revision"] = int(raw.get("revision", 0) or 0)
             retention = raw.get("retention") if isinstance(raw.get("retention"), dict) else {}
             policy["retention"] = {
@@ -340,6 +369,8 @@ class BackupService:
             raise IdentityError("개인정보 근거 상태를 확인해 주세요.", 400, "BACKUP_POLICY_INVALID")
         if confirmation["status"] not in CONFIRMATION_STATUSES:
             raise IdentityError("학교 확인 상태를 확인해 주세요.", 400, "BACKUP_POLICY_INVALID")
+        if type(current.get("backup_on_lesson_close")) is not bool:
+            raise IdentityError("수업 종료 백업 설정을 확인해 주세요.", 400, "BACKUP_POLICY_INVALID")
         if retention["status"] == "confirmed":
             if not isinstance(retention["days"], int) or retention["days"] < 1:
                 raise IdentityError("확정 보존 기간을 1일 이상의 정수로 입력해 주세요.", 400, "BACKUP_POLICY_INVALID")
@@ -375,6 +406,7 @@ class BackupService:
             "owner_id": owner_id,
             "revision": expected + 1,
             "enabled": candidate["enabled"],
+            "backup_on_lesson_close": candidate["backup_on_lesson_close"],
             "retention": candidate["retention"],
             "privacy_basis": candidate["privacy_basis"],
             "school_confirmation": candidate["school_confirmation"],
@@ -402,6 +434,265 @@ class BackupService:
         rows.sort(key=lambda item: item.get("created_at") or "", reverse=True)
         return rows
 
+    @staticmethod
+    def _as_utc_datetime(value):
+        if isinstance(value, datetime):
+            return value.replace(tzinfo=value.tzinfo or timezone.utc).astimezone(timezone.utc)
+        if isinstance(value, str):
+            try:
+                parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+                return parsed.replace(tzinfo=parsed.tzinfo or timezone.utc).astimezone(timezone.utc)
+            except ValueError:
+                return None
+        if isinstance(value, (int, float)):
+            try:
+                return datetime.fromtimestamp(value, timezone.utc)
+            except (OverflowError, OSError, ValueError):
+                return None
+        return None
+
+    @staticmethod
+    def _deletion_plan_hash(owner_id, run_id, run, policy, objects):
+        payload = {
+            "owner_id": owner_id,
+            "run_id": run_id,
+            "manifest_sha256": run.get("manifest_sha256"),
+            "policy_revision": int(policy.get("revision", 0)),
+            "retention_days": policy.get("retention", {}).get("days"),
+            "objects": objects,
+        }
+        return M.sha256_hex(M.canonical_bytes(payload))
+
+    def _retention_object_deadline(self, blob):
+        value = getattr(blob, "retention_expiration_time", None)
+        deadline = _timestamp(value)
+        if deadline is None:
+            retention = getattr(blob, "retention", None)
+            deadline = _timestamp(getattr(retention, "retention_expiration_time", None))
+        return deadline
+
+    def _backup_expiry_objects(self, bucket, run, run_id):
+        """Validate exact manifest-owned paths and return generation-pinned objects."""
+        prefix = M.OBJECT_PREFIX + run_id + "/"
+        manifest_path = run.get("manifest_object")
+        expected_manifest = M.manifest_object_path(run_id)
+        if manifest_path != expected_manifest:
+            raise IdentityError("백업 경로가 올바르지 않아 삭제를 막았습니다.", 409, "BACKUP_DELETE_PATH_INVALID")
+
+        if run.get("deletion_status") in {"deleting", "partial"}:
+            stored = run.get("deletion_objects")
+            if not isinstance(stored, list) or not stored:
+                raise IdentityError("진행 중인 백업 삭제 기록을 확인할 수 없습니다.", 409,
+                                    "BACKUP_DELETE_STATE_INVALID")
+            entries = copy.deepcopy(stored)
+            for entry in entries:
+                if (not isinstance(entry, dict) or not isinstance(entry.get("object"), str)
+                        or not entry["object"].startswith(prefix)
+                        or not isinstance(entry.get("generation"), str)
+                        or not entry["generation"].isdigit()):
+                    raise IdentityError("백업 삭제 기록의 경로·세대를 확인할 수 없습니다.", 409,
+                                        "BACKUP_DELETE_STATE_INVALID")
+            return entries
+
+        manifest = self._load_manifest(run)
+        plan_path = run.get("plan_object")
+        if plan_path != M.plan_object_path(run_id):
+            raise IdentityError("백업 계획 경로가 올바르지 않아 삭제를 막았습니다.", 409,
+                                "BACKUP_DELETE_PATH_INVALID")
+        plan_blob = bucket.blob(plan_path)
+        if not plan_blob.exists():
+            raise IdentityError("백업 계획 객체가 없어 삭제 전 검증을 중단했습니다.", 409,
+                                "BACKUP_DELETE_OBJECT_MISSING")
+        plan_blob.reload()
+        plan_bytes = plan_blob.download_as_bytes(if_generation_match=int(plan_blob.generation))
+        if not hmac.compare_digest(M.sha256_hex(plan_bytes), run.get("plan_sha256") or ""):
+            raise IdentityError("백업 계획 검증에 실패했습니다.", 409, "BACKUP_VERIFICATION_FAILED")
+        run_generations = {}
+        for kind in ("fragments", "media"):
+            for row in run.get(kind) or []:
+                if isinstance(row, dict) and isinstance(row.get("object"), str):
+                    run_generations[row["object"]] = row.get("generation")
+
+        manifest_blob = bucket.blob(manifest_path)
+        manifest_blob.reload()
+        paths = [(plan_path, str(plan_blob.generation or "")),
+                 (manifest_path, str(manifest_blob.generation or ""))]
+        paths.extend((row.get("object"), run_generations.get(row.get("object")))
+                     for group in (manifest.get("fragments", []), manifest.get("media", []))
+                     for row in group if isinstance(row, dict))
+        unique = {}
+        for path, generation in paths:
+            if not isinstance(path, str) or not path.startswith(prefix):
+                raise IdentityError("백업 manifest가 해당 실행의 경로만 가리키지 않아 삭제를 막았습니다.",
+                                    409, "BACKUP_DELETE_PATH_INVALID")
+            if path in unique:
+                raise IdentityError("백업 manifest에 중복 객체가 있어 삭제를 막았습니다.",
+                                    409, "BACKUP_DELETE_PATH_INVALID")
+            blob = bucket.blob(path)
+            if not blob.exists():
+                if allow_missing:
+                    continue
+                raise IdentityError("백업 객체가 없어 삭제 전 검증을 중단했습니다.", 409,
+                                    "BACKUP_DELETE_OBJECT_MISSING")
+            blob.reload()
+            current_generation = str(blob.generation or "")
+            if not current_generation or (generation is not None and str(generation) != current_generation):
+                raise IdentityError("백업 객체 세대가 바뀌어 삭제를 막았습니다.", 409,
+                                    "BACKUP_DELETE_GENERATION_CHANGED")
+            deadline = self._retention_object_deadline(blob)
+            if deadline is None:
+                raise IdentityError("저장소의 객체 보존 만료 시각을 확인할 수 없어 삭제를 막았습니다.",
+                                    409, "BACKUP_STORAGE_RETENTION_UNKNOWN")
+            if getattr(blob, "temporary_hold", False) or getattr(blob, "event_based_hold", False):
+                raise IdentityError("저장소 객체 보류 상태가 있어 삭제할 수 없습니다.",
+                                    409, "BACKUP_STORAGE_HOLD")
+            unique[path] = {"object": path, "generation": current_generation,
+                            "retain_until": datetime.fromtimestamp(deadline, timezone.utc).isoformat()}
+        if not unique:
+            raise IdentityError("삭제할 백업 객체를 찾을 수 없습니다.", 409, "BACKUP_DELETE_OBJECT_MISSING")
+        return [unique[path] for path in sorted(unique)]
+
+    def retention_review(self, actor):
+        """List expired backups; this read-only operation never deletes anything."""
+        owner_id = self._teacher(actor)
+        policy_snap = self.db.collection(POLICY_COLLECTION).document(owner_id).get()
+        policy = self._normalize_policy(policy_snap.to_dict() if policy_snap.exists else {}, owner_id)
+        retention = policy.get("retention") or {}
+        days = retention.get("days") if retention.get("status") == "confirmed" else None
+        valid_days = type(days) is int and days >= 1 and bool(str(retention.get("basis") or "").strip())
+        now = _now()
+        candidates = []
+        for snap in self.db.collection(RUN_COLLECTION).where("owner_id", "==", owner_id).stream():
+            run_id = snap.id
+            run = snap.to_dict() or {}
+            if run.get("status") not in {RUN_COMPLETE, RUN_DELETING}:
+                continue
+            if run.get("deletion_status") == "complete":
+                continue
+            if not valid_days:
+                continue
+            completed_at = self._as_utc_datetime(run.get("completed_at") or run.get("created_at"))
+            if completed_at is None:
+                continue
+            expires_at = completed_at + timedelta(days=days)
+            if expires_at > now:
+                continue
+            item = {"run_id": run_id, "status": run.get("status"),
+                    "completed_at": completed_at.isoformat(), "expired_at": expires_at.isoformat(),
+                    "retention_days": days, "documents": int((run.get("counts") or {}).get("documents", 0)),
+                    "media_objects": int((run.get("counts") or {}).get("media_objects", 0)),
+                    "ready": False, "reason": None, "object_count": 0, "plan_sha256": None,
+                    "blocked_until": None}
+            if retention.get("manual_hold") is True:
+                item["reason"] = "manual_hold"
+                candidates.append(item)
+                continue
+            try:
+                bucket = self._backup_bucket()
+                objects = self._backup_expiry_objects(bucket, run, run_id)
+            except IdentityError as error:
+                item["reason"] = error.code
+                candidates.append(item)
+                continue
+            except Exception:
+                item["reason"] = "BACKUP_STORAGE_CHECK_FAILED"
+                candidates.append(item)
+                continue
+            item["object_count"] = len(objects)
+            item["blocked_until"] = max((entry["retain_until"] for entry in objects), default=None)
+            item["plan_sha256"] = self._deletion_plan_hash(owner_id, run_id, run, policy, objects)
+            if run.get("deletion_status") in {"deleting", "partial"}:
+                previous_hash = run.get("deletion_plan_sha256")
+                if (previous_hash != item["plan_sha256"]
+                        or run.get("deletion_policy_revision") != policy.get("revision", 0)):
+                    item["reason"] = "BACKUP_DELETE_POLICY_CHANGED"
+                    candidates.append(item)
+                    continue
+            if retention.get("manual_hold") is True:
+                item["reason"] = "manual_hold"
+            elif any((self._as_utc_datetime(entry["retain_until"]) or now) > now for entry in objects):
+                item["reason"] = "storage_retention_active"
+            else:
+                item["ready"] = True
+                item["reason"] = "teacher_approval_required"
+            candidates.append(item)
+        candidates.sort(key=lambda item: item["expired_at"])
+        return {"retention_status": retention.get("status", "undecided"),
+                "retention_days": days, "policy_revision": int(policy.get("revision", 0)),
+                "manual_hold": retention.get("manual_hold") is True,
+                "configured": valid_days, "items": candidates,
+                "automatic_deletion": False}
+
+    def delete_expired_backup(self, actor, payload):
+        """Delete one exact expired run after a teacher re-confirms its preview."""
+        owner_id = self._teacher(actor)
+        run_id = payload.get("run_id")
+        if not isinstance(run_id, str) or not M.RUN_ID_RE.fullmatch(run_id):
+            raise IdentityError("백업 실행 번호를 확인해 주세요.", 400, "BACKUP_REQUEST_INVALID")
+        if payload.get("confirmed") is not True:
+            raise IdentityError("백업별 삭제 확인이 필요합니다.", 400, "BACKUP_DELETE_CONFIRMATION_REQUIRED")
+        review = self.retention_review(actor)
+        candidate = next((item for item in review["items"] if item["run_id"] == run_id), None)
+        if not candidate:
+            raise IdentityError("만료된 본인 백업을 찾을 수 없습니다.", 404, "BACKUP_NOT_EXPIRED")
+        if not candidate.get("ready"):
+            raise IdentityError("현재 보존·저장소 조건에서는 이 백업을 삭제할 수 없습니다.",
+                                409, candidate.get("reason") or "BACKUP_DELETE_BLOCKED")
+        if not hmac.compare_digest(str(payload.get("plan_sha256") or ""), candidate["plan_sha256"]):
+            raise IdentityError("미리보기 후 백업 또는 보존 설정이 바뀌었습니다. 다시 확인해 주세요.",
+                                409, "BACKUP_DELETE_PREVIEW_CHANGED")
+
+        ref = self.db.collection(RUN_COLLECTION).document(run_id)
+        run = ref.get().to_dict() or {}
+        if run.get("owner_id") != owner_id:
+            raise IdentityError("본인 백업만 삭제할 수 있습니다.", 403, "BACKUP_ACCESS_DENIED")
+        objects = self._backup_expiry_objects(self._backup_bucket(), run, run_id)
+        plan_hash = self._deletion_plan_hash(owner_id, run_id, run, {
+            "revision": review["policy_revision"], "retention": {"days": review["retention_days"]}}, objects)
+        if not hmac.compare_digest(plan_hash, candidate["plan_sha256"]):
+            raise IdentityError("삭제 대상 객체가 바뀌었습니다. 다시 검토해 주세요.", 409,
+                                "BACKUP_DELETE_PREVIEW_CHANGED")
+        now = _now()
+        if run.get("deletion_status") not in {"deleting", "partial"}:
+            ref.update({"status": RUN_DELETING, "deletion_status": "deleting",
+                        "deletion_plan_sha256": plan_hash, "deletion_objects": objects,
+                        "deletion_policy_revision": review["policy_revision"],
+                        "deletion_retention_days": review["retention_days"],
+                        "deletion_approved_by": owner_id, "deletion_approved_at": now,
+                        "updated_at": now})
+        try:
+            bucket = self._backup_bucket()
+            for entry in objects:
+                blob = bucket.blob(entry["object"])
+                if not blob.exists():
+                    continue
+                blob.reload()
+                if str(blob.generation or "") != entry["generation"]:
+                    raise IdentityError("삭제 직전 백업 객체 세대가 바뀌었습니다.", 409,
+                                        "BACKUP_DELETE_GENERATION_CHANGED")
+                deadline = self._retention_object_deadline(blob)
+                if deadline is None or deadline > _now().timestamp():
+                    raise IdentityError("Cloud Storage 보존 기간이 아직 끝나지 않았습니다.", 409,
+                                        "BACKUP_STORAGE_RETENTION_ACTIVE")
+                if getattr(blob, "temporary_hold", False) or getattr(blob, "event_based_hold", False):
+                    raise IdentityError("Cloud Storage 보류 상태가 있어 삭제할 수 없습니다.", 409,
+                                        "BACKUP_STORAGE_HOLD")
+                blob.delete(if_generation_match=int(entry["generation"]))
+        except Exception as error:
+            ref.update({"status": RUN_DELETING, "deletion_status": "partial",
+                        "deletion_error_code": getattr(error, "code", "BACKUP_DELETE_FAILED"),
+                        "updated_at": _now()})
+            if isinstance(error, IdentityError):
+                raise
+            raise IdentityError("일부 백업 객체 삭제가 끝나지 않았습니다. 상태를 확인하고 다시 시도해 주세요.",
+                                503, "BACKUP_DELETE_PARTIAL") from error
+        ref.update({"status": RUN_DELETED, "phase": "deleted", "deletion_status": "complete",
+                    "deleted_by": owner_id, "deleted_at": _now(), "deletion_error_code": None,
+                    "deletion_object_count": len(objects), "updated_at": _now()})
+        return {"run_id": run_id, "status": "deleted", "deleted_objects": len(objects),
+                "retention_days": review["retention_days"],
+                "note": "Cloud Storage가 Soft Delete를 사용 중이면 제공자 보유 기간 동안 복구 가능 상태가 남을 수 있습니다."}
+
     def _run_summary(self, run, run_id):
         return {
             "run_id": run_id,
@@ -414,6 +705,10 @@ class BackupService:
             "manifest_sha256": run.get("manifest_sha256"),
             "idempotency_key": run.get("idempotency_key"),
             "error_code": run.get("error_code"),
+            "source": run.get("source"),
+            "attempts": int(run.get("attempts", 0)),
+            "deletion_status": run.get("deletion_status"),
+            "deleted_at": M._iso(run.get("deleted_at")),
         }
 
     def _idempotency_key(self, payload):
@@ -674,9 +969,13 @@ class BackupService:
                 raise IdentityError("엔진 체크포인트가 백업 한도를 초과했습니다.", 413, "BACKUP_TOO_LARGE")
             engine_sources[row.id] = source
         module_tasks = []
+        external_module_documents = {}
         for collection in ("gameModules", "gameModuleBackups", "gameShares", "gameSubmissions"):
+            owned_rows = list(self._where_in(collection, "owner_id", [owner_id]))
+            if collection in {"gameModules", "gameModuleBackups"}:
+                external_module_documents[collection] = sorted(row.id for row in owned_rows if (row.to_dict() or {}).get("runtime_type") == "server")
             sources = {row.id: self._module_package_source(collection, row.id, row.to_dict() or {})
-                       for row in self._where_in(collection, "owner_id", [owner_id])}
+                       for row in owned_rows if row.id not in external_module_documents.get(collection, [])}
             if sources:
                 module_tasks.append({"collection": collection, "ids": sorted(sources), "sources": sources})
         teacher_grants = self._where_in("classTeacherGrants", "teacher_id", [owner_id])
@@ -749,6 +1048,9 @@ class BackupService:
             raise IdentityError("백업 작업 수가 너무 많습니다.", 413, "BACKUP_TOO_LARGE")
 
         media_tasks = list(module_tasks)
+        server_submissions = sorted(self._ids("serverGameSubmissions", "owner_id", [owner_id]))
+        if server_submissions:
+            media_tasks.append({"collection": "serverGameSubmissions", "ids": server_submissions})
         if attachment_ids:
             media_tasks.append({"collection": "attachments", "ids": list(attachment_ids)})
         if media_ids:
@@ -776,6 +1078,7 @@ class BackupService:
                          + [dict(item) for item in S.DOCUMENT_EXCLUSIONS]),
             "shared_dependencies": [dict(item) for item in S.SHARED_DEPENDENCIES],
             "external_dependencies": [dict(item) for item in S.EXTERNAL_DEPENDENCIES],
+            "external_module_documents": external_module_documents,
             "runtime_collections": sorted({r.collection for r in S.included_rules() if r.runtime}),
             "storage_prefixes": dict(S.STORAGE_PREFIXES),
         }
@@ -792,6 +1095,7 @@ class BackupService:
             "storage_prefixes": plan["storage_prefixes"],
             "shared_dependencies": plan["shared_dependencies"],
             "external_dependencies": plan["external_dependencies"],
+            "external_module_documents": plan["external_module_documents"],
         }
         self._patch(ref, {"plan_object": entry["object"], "plan_sha256": entry["sha256"], "scope": scope,
                           "consistency": {"mode": SNAPSHOT_MODE, "epoch": epoch, "touched": []}})
@@ -1148,9 +1452,17 @@ class BackupService:
     def _read_referenced_media(bucket, collection, media_id, row):
         """Read required media once at a known generation; never skip a missing object."""
         try:
-            if collection not in {"attachments", "answerMedia", "inquiryFiles"}:
+            if collection not in {"attachments", "answerMedia", "inquiryFiles", "serverGameSubmissions"}:
                 raise ValueError("unknown media family")
-            path = S.STORAGE_PREFIXES[collection] + media_id
+            if collection == "serverGameSubmissions":
+                digest = row.get("package_hash", "")
+                if not M.SHA256_RE.fullmatch(digest) or not re.fullmatch(r"[A-Za-z0-9_-]{1,200}", media_id):
+                    raise ValueError("invalid quarantined archive identity")
+                path = f"server-game-quarantine/{media_id}/{digest}/package.zip"
+                row = {**row, "storage_generation": row.get("archive_generation"),
+                       "byte_size": row.get("package_bytes"), "sha256": digest}
+            else:
+                path = S.STORAGE_PREFIXES[collection] + media_id
             if row.get("storage_path") is not None and row["storage_path"] != path:
                 raise ValueError("media metadata points outside the expected object")
             recorded_generation = row.get("storage_generation", row.get("generation"))
@@ -1170,7 +1482,8 @@ class BackupService:
                 raise ValueError("media storage metadata missing")
             if recorded_generation is not None and generation != int(recorded_generation):
                 raise ValueError("media generation differs from the pinned document")
-            if size > M.MAX_MEDIA_OBJECT_BYTES:
+            limit = M.MAX_MODULE_PACKAGE_BYTES if collection == "serverGameSubmissions" else M.MAX_MEDIA_OBJECT_BYTES
+            if size > limit:
                 raise IdentityError("미디어 파일이 백업 한도를 초과했습니다.", 413, "BACKUP_TOO_LARGE")
             for field in ("byte_size", "bytes", "file_size"):
                 expected_size = row.get(field)
@@ -1271,6 +1584,66 @@ class BackupService:
                           "status": RUN_COMPLETE, "phase": "done", "completed_at": _now(), "lease_expires_at": None})
 
     # ------------------------------------------------------------- scheduling
+    def run_lesson_backup(self, actor, lesson_id, *, deadline_seconds=3):
+        """Advance a durable lesson-close request without reopening the lesson."""
+        owner_id = self._teacher(actor)
+        if not isinstance(lesson_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", lesson_id):
+            raise IdentityError("수업 ID를 확인해 주세요.", 400, "BACKUP_REQUEST_INVALID")
+        ref = self.db.collection("lessons").document(lesson_id)
+        lesson = ref.get().to_dict() or {}
+        room = self.db.collection("classes").document(str(lesson.get("class_id") or "missing")).get().to_dict() or {}
+        if lesson.get("teacher_id") != owner_id or room.get("owner_id") != owner_id:
+            raise IdentityError("본인 수업의 백업만 진행할 수 있습니다.", 403, "BACKUP_ACCESS_DENIED")
+        result = {"backup": lesson.get("backup_state", "not_created"),
+                  "backup_run_id": lesson.get("backup_run_id"),
+                  "backup_error": lesson.get("backup_error"),
+                  "backup_pending": lesson.get("backup_pending") is True}
+        if not lesson.get("closed_at") or lesson.get("backup_pending") is not True:
+            return result
+        policy = self.get_policy(actor)
+        if not policy.get("schedulable") or policy.get("backup_on_lesson_close") is not True:
+            return {**result, "backup_error": "BACKUP_POLICY_NOT_CONFIRMED"}
+        if self.settings.onboarding_required:
+            from .account_setup import AccountSetupService
+            AccountSetupService(self.identity).require_owners([owner_id])
+        if (_timestamp(lesson.get("backup_retry_after")) or 0) > time.time():
+            return result
+        key = "lesson-close:" + lesson_id
+        run_id = self._run_id_for(owner_id, key)
+        state, error_code, pending = "pending", None, True
+        try:
+            progress = self._run_for_owner(owner_id, source="lesson-close",
+                                           deadline=self._deadline(deadline_seconds, 3),
+                                           run_id=run_id, idempotency_key=key)
+            if progress.get("status") == RUN_COMPLETE:
+                state, pending = "saved", False
+            elif progress.get("status") == RUN_STALE:
+                state, pending, error_code = "failed", False, "BACKUP_STALE"
+        except IdentityError as error:
+            state, error_code = "failed", error.code
+            pending = error.status >= 500 or error.code == "BACKUP_BUSY"
+        except Exception:
+            state, error_code = "failed", "BACKUP_UNAVAILABLE"
+
+        @self.identity._transactional
+        def record(tx):
+            current = ref.get(transaction=tx).to_dict() or {}
+            run = self.db.collection(RUN_COLLECTION).document(run_id).get(transaction=tx).to_dict() or {}
+            # A concurrent worker can complete between our request and this
+            # write. The ledger wins; never regress a completed status.
+            effective_state, effective_pending, effective_error = state, pending, error_code
+            if current.get("backup_state") == "saved" or (run.get("owner_id") == owner_id and run.get("status") == RUN_COMPLETE):
+                effective_state, effective_pending, effective_error = "saved", False, None
+            attempts = int(current.get("backup_attempts", 0)) + 1
+            retry_after = (_now() + timedelta(seconds=min(900, 30 * 2 ** min(attempts - 1, 5)))) if effective_error and effective_pending else None
+            tx.update(ref, {"backup_state": effective_state, "backup_pending": effective_pending,
+                            "backup_run_id": run_id, "backup_error": effective_error,
+                            "backup_attempts": attempts, "backup_retry_after": retry_after,
+                            "backup_updated_at": _now()})
+            return {"backup": effective_state, "backup_pending": effective_pending,
+                    "backup_run_id": run_id, "backup_error": effective_error}
+        return record(self.db.transaction())
+
     def run_due(self, *, deadline_seconds=DEFAULT_OPERATOR_DEADLINE):
         """Operator-only: advance at most one run per teacher's own local period.
 
@@ -1290,6 +1663,21 @@ class BackupService:
         start = time.monotonic()
         started = []
         skipped = []
+        lesson_results = []
+        # These requests are independent of the teacher's daily/weekly clock.
+        # Only outstanding lessons are scanned; completion removes the queue flag.
+        for snap in self.db.collection("lessons").where("backup_pending", "==", True).stream():
+            remaining = int(deadline - (time.monotonic() - start))
+            if remaining < 3:
+                break
+            row = snap.to_dict() or {}
+            try:
+                result = self.run_lesson_backup({"id": row.get("teacher_id"), "role": "teacher"},
+                                                snap.id, deadline_seconds=min(remaining, 10))
+                lesson_results.append({"lesson_id": snap.id, **result})
+            except Exception as error:
+                lesson_results.append({"lesson_id": snap.id, "backup": "pending",
+                                       "backup_error": getattr(error, "code", "BACKUP_UNAVAILABLE")})
         for snap in self.db.collection(POLICY_COLLECTION).where("enabled", "==", True).stream():
             owner_id = snap.id
             if int(deadline - (time.monotonic() - start)) < 3:
@@ -1351,7 +1739,8 @@ class BackupService:
                                                    run_id=run_id, idempotency_key=idempotency_key))
             except IdentityError as error:
                 skipped.append({"owner_id": owner_id, "reason": error.code})
-        return {"started": len(started), "runs": started, "skipped": skipped}
+        return {"started": len(started), "runs": started, "skipped": skipped,
+                "lesson_backups": lesson_results}
 
     # ---------------------------------------------------------------- restore
     def _load_completed_run(self, owner_id, run_id):
@@ -1420,13 +1809,16 @@ class BackupService:
     def _activation_contract():
         return {
             "rehearsal_namespace": "격리 복구 대상. 운영 컬렉션을 수정하지 않는다.",
-            "operational_activation": {
-                "auth": "Firebase Auth 계정·비밀번호·세션은 Firestore 백업으로 복구되지 않는다. 필요 시 별도 운영자 절차.",
-                "secret_manager": "AI API 키 복호화에는 Secret Manager의 마스터 키가 별도로 필요하다.",
-                "runtime_state": "gameScopes/gameRooms 등 런타임 세션 문서는 복구 후 자동 활성화하지 않는다.",
-                "identity": "teachers/uidMappings/teacherEmails/teacherRecovery의 인증 연결만 복구하며 비밀번호는 다루지 않는다.",
-            },
-            "allowlisted": "운영자 CLI는 (default) 또는 기존 자료가 있는 대상을 거부하고, 클라우드 자원을 생성하지 않는다.",
+            "active_restore": "교사가 명시 확인한 누락 허용 자료만 create-only로 추가한다. 기존 값은 덮어쓰지 않고 지우지 않는다.",
+            "excluded_from_active_restore": [
+                "Firebase Auth 계정·비밀번호·세션 및 교사/학생 UID 연결",
+                "학교 확인·개인정보 처리 승인·보존 정책·공동 교사 권한",
+                "감사/검토/게시/철회 상태와 투표 상태",
+                "활성 게임 방·게임 엔진 상태·일회용 접속 토큰",
+            ],
+            "secret_manager": "AI API 키 복호화에는 Secret Manager의 마스터 키가 별도로 필요하다.",
+            "restore_guard": "실서비스에서는 유지보수 모드만 허용하며 충돌·한도 초과 시 전체 복구를 차단한다.",
+            "allowlisted": "격리 CLI는 (default) 또는 기존 자료가 있는 대상을 거부하고, 클라우드 자원을 생성하지 않는다.",
         }
 
     def restore_preview(self, actor, payload):
@@ -1437,6 +1829,17 @@ class BackupService:
         manifest = self._load_manifest(run)
         deep = payload.get("verify_hashes") is True
         report = self._verify_manifest_objects(manifest, deep)
+        restore_plan = None
+        if deep and report["verified"]:
+            limit_plan = self._restore_limit_plan(manifest)
+            if limit_plan:
+                restore_plan = limit_plan
+            else:
+                records = self._read_restore_records(manifest, run_id)
+                if not self._boundary_ok(manifest, records):
+                    raise IdentityError("백업 소유 경계 또는 문서 참조가 올바르지 않습니다.", 503,
+                                        "REHEARSAL_BOUNDARY_INVALID")
+                restore_plan = self._active_restore_plan(owner_id, run, manifest, records)
         return {
             "run_id": run_id,
             "owner_id": owner_id,
@@ -1451,6 +1854,7 @@ class BackupService:
             "media": [{"id": entry["id"], "collection": entry["collection"], "bytes": entry["bytes"]}
                       for entry in manifest.get("media", [])],
             "verification": report,
+            "restore_plan": restore_plan,
             "writes_performed": False,
             "activation": self._activation_contract(),
             "warnings": self._restore_warnings(),
@@ -1462,7 +1866,376 @@ class BackupService:
             "Firebase Auth 계정과 비밀번호는 Firestore 백업으로 복구되지 않습니다.",
             "AI 암호문 복호화에는 Secret Manager의 마스터 키가 별도로 필요합니다.",
             "런타임 세션 컬렉션은 복구 미리보기에만 표시되고 자동 활성화되지 않습니다.",
+            "운영 복구는 비어 있는 문서·파일만 채웁니다. 기존 자료 덮어쓰기·삭제는 지원하지 않습니다.",
+            "계정·권한·개인정보 승인·검토/게시 상태·게임 런타임 자료는 자동 복구 대상에서 제외됩니다.",
         ]
+
+    def _read_restore_records(self, manifest, run_id):
+        records_by_collection = {}
+        for entry in manifest.get("fragments", []):
+            data, _ = self._read_object(self._backup_bucket(), entry["object"])
+            if not hmac.compare_digest(M.sha256_hex(data), entry["sha256"]):
+                raise IdentityError("백업 조각 검증에 실패했습니다.", 503, "BACKUP_VERIFICATION_FAILED")
+            try:
+                fragment = json.loads(data.decode("utf-8"))
+                M.validate_fragment(fragment, run_id)
+            except (ValueError, UnicodeDecodeError, M.ManifestError) as error:
+                raise IdentityError("백업 조각 형식이 올바르지 않습니다.", 503, "BACKUP_STATE_INVALID") from error
+            if fragment["collection"] != entry["collection"] or fragment["seq"] != entry["seq"]:
+                raise IdentityError("백업 조각 목록이 일치하지 않습니다.", 503, "BACKUP_STATE_INVALID")
+            rows = records_by_collection.setdefault(fragment["collection"], {})
+            for record in fragment["records"]:
+                if record["id"] in rows and rows[record["id"]] != record["data"]:
+                    raise IdentityError("중복 백업 문서가 일치하지 않습니다.", 503, "BACKUP_STATE_INVALID")
+                rows[record["id"]] = record["data"]
+        return records_by_collection
+
+    @staticmethod
+    def _restore_limit_plan(manifest):
+        total_documents = int((manifest.get("totals") or {}).get("documents", 0))
+        eligible_media = [entry for entry in manifest.get("media", [])
+                          if entry.get("collection") in {"attachments", "answerMedia", "inquiryFiles"}]
+        media_bytes = sum(int(entry.get("bytes", 0)) for entry in eligible_media)
+        blockers = []
+        if total_documents > MAX_ACTIVE_RESTORE_DOCUMENTS:
+            blockers.append("document_limit")
+        if len(eligible_media) > MAX_ACTIVE_RESTORE_MEDIA_OBJECTS:
+            blockers.append("media_object_limit")
+        if media_bytes > MAX_ACTIVE_RESTORE_MEDIA_BYTES:
+            blockers.append("media_byte_limit")
+        if not blockers:
+            return None
+        return {
+            "plan_sha256": None,
+            "documents": {"total_in_backup": total_documents, "missing": None,
+                          "identical": None, "conflicts": None, "by_collection": {}},
+            "media": {"total_in_backup": len(eligible_media), "missing": None,
+                      "identical": None, "conflict": None, "excluded": 0, "bytes": media_bytes},
+            "overwrites": 0, "deletions": 0, "blocked": True, "blockers": blockers,
+            "confirmation_required": True, "maintenance_required": True,
+        }
+
+    def _active_restore_plan(self, owner_id, run, manifest, records):
+        """Plan a bounded create-only restore; existing data is never replaced."""
+        uid, _ = self._teacher_uid(owner_id)
+        teacher_row = records.get("teachers", {}).get(owner_id, {})
+        if teacher_row.get("uid") != uid or teacher_row.get("active") is not True:
+            raise IdentityError("현재 교사 계정과 백업의 소유 연결이 다릅니다.", 409, "RESTORE_IDENTITY_MISMATCH")
+        mapping = self.db.collection("uidMappings").document(uid).get()
+        mapping_row = mapping.to_dict() or {}
+        if (not mapping.exists or mapping_row.get("app_user_id") != owner_id
+                or mapping_row.get("role") != "teacher" or mapping_row.get("active") is not True):
+            raise IdentityError("현재 교사 인증 연결을 확인할 수 없습니다.", 409, "RESTORE_IDENTITY_MISMATCH")
+
+        document_states = {}
+        by_collection = {}
+        conflicts = []
+        missing_total = 0
+        for collection, rows in sorted(records.items()):
+            counts = {"missing": 0, "identical": 0, "conflict": 0, "excluded": 0}
+            restorable = collection in RESTORE_COLLECTIONS
+            for ident, expected in sorted(rows.items()):
+                if not restorable:
+                    counts["excluded"] += 1
+                    continue
+                ref = self.db.collection(collection).document(ident)
+                current = ref.get()
+                if not current.exists:
+                    state = "missing"
+                    counts[state] += 1
+                    missing_total += 1
+                elif M.encode_document(current.to_dict() or {}) == expected:
+                    state = "identical"
+                    counts[state] += 1
+                else:
+                    state = "conflict"
+                    counts[state] += 1
+                    conflicts.append({"collection": collection, "id": ident})
+                document_states[(collection, ident)] = state
+            by_collection[collection] = counts
+
+        media_states = {}
+        media_summary = {"missing": 0, "identical": 0, "conflict": 0, "excluded": 0, "bytes": 0}
+        pinned_generation_missing = False
+        for entry in sorted(manifest.get("media", []), key=lambda item: (item["collection"], item["id"])):
+            collection, ident = entry["collection"], entry["id"]
+            if collection not in {"attachments", "answerMedia", "inquiryFiles"}:
+                media_states[(collection, ident)] = "excluded"
+                media_summary["excluded"] += 1
+                continue
+            source, _ = self._read_object(self._backup_bucket(), entry["object"])
+            if len(source) != entry["bytes"] or not hmac.compare_digest(M.sha256_hex(source), entry["sha256"]):
+                raise IdentityError("백업 첨부 파일 검증에 실패했습니다.", 503, "BACKUP_VERIFICATION_FAILED")
+            path = S.STORAGE_PREFIXES[collection] + ident
+            blob = self._media_bucket().blob(path)
+            if not blob.exists():
+                state = "missing"
+                media_summary[state] += 1
+                media_summary["bytes"] += len(source)
+                media_doc = records.get(collection, {}).get(ident, {})
+                if media_doc.get("storage_generation", media_doc.get("generation")) is not None:
+                    pinned_generation_missing = True
+            else:
+                blob.reload()
+                current = blob.download_as_bytes(if_generation_match=blob.generation)
+                if hmac.compare_digest(M.sha256_hex(current), entry["sha256"]):
+                    state = "identical"
+                    media_summary[state] += 1
+                else:
+                    state = "conflict"
+                    media_summary[state] += 1
+                    conflicts.append({"collection": collection, "id": ident, "kind": "media"})
+            media_states[(collection, ident)] = state
+
+        blockers = []
+        if missing_total > MAX_ACTIVE_RESTORE_DOCUMENTS:
+            blockers.append("document_limit")
+        if media_summary["missing"] > MAX_ACTIVE_RESTORE_MEDIA_OBJECTS:
+            blockers.append("media_object_limit")
+        if media_summary["bytes"] > MAX_ACTIVE_RESTORE_MEDIA_BYTES:
+            blockers.append("media_byte_limit")
+        if pinned_generation_missing:
+            blockers.append("pinned_media_generation")
+        if conflicts:
+            blockers.append("existing_data_conflict")
+
+        # References to identity and protected records must still resolve in
+        # the live store; those records are intentionally never recreated.
+        reference_fields = {
+            "class_id": "classes", "student_id": "students", "assignment_id": "assignments",
+            "answer_id": "answers", "answer_version_id": "answerVersions", "version_id": "answerVersions",
+            "media_id": "answerMedia", "problem_id": "problems", "activity_id": "inquiryActivities",
+            "group_id": "inquiryGroups",
+        }
+        for collection, rows in records.items():
+            if collection not in RESTORE_COLLECTIONS:
+                continue
+            for ident, row in rows.items():
+                if document_states.get((collection, ident)) != "missing":
+                    continue
+                for field, target_collection in reference_fields.items():
+                    target_id = row.get(field)
+                    if not isinstance(target_id, str) or not target_id:
+                        continue
+                    target_state = document_states.get((target_collection, target_id))
+                    if target_state in {"missing", "identical"}:
+                        continue
+                    target = self.db.collection(target_collection).document(target_id).get()
+                    if not target.exists:
+                        blockers.append("missing_dependency")
+                        break
+
+        material = {
+            "run_id": run.get("run_id") or manifest.get("run_id"),
+            "manifest_sha256": run.get("manifest_sha256"),
+            "documents": sorted((collection, ident, state) for (collection, ident), state in document_states.items()),
+            "media": sorted((collection, ident, state) for (collection, ident), state in media_states.items()),
+        }
+        digest = M.sha256_hex(M.canonical_bytes(material))
+        return {
+            "plan_sha256": digest,
+            "eligible_collections": sorted(RESTORE_COLLECTIONS),
+            "documents": {"missing": missing_total,
+                          "identical": sum(row["identical"] for row in by_collection.values()),
+                          "conflicts": sum(row["conflict"] for row in by_collection.values()),
+                          "by_collection": by_collection},
+            "media": media_summary,
+            "overwrites": 0,
+            "deletions": 0,
+            "blocked": bool(blockers),
+            "blockers": sorted(set(blockers)),
+            "confirmation_required": True,
+            "maintenance_required": True,
+        }
+
+    def restore_missing(self, actor, payload):
+        """Restore absent allowlisted data only; conflict or failure never overwrites live data."""
+        owner_id = self._teacher(actor)
+        payload = payload if isinstance(payload, dict) else {}
+        run_id = payload.get("run_id")
+        if payload.get("confirm_run_id") != run_id:
+            raise IdentityError("백업 실행 번호를 다시 확인해야 합니다.", 400, "RESTORE_CONFIRMATION_REQUIRED")
+        expected_plan = payload.get("plan_sha256")
+        operation_id = payload.get("operation_id")
+        if (not isinstance(expected_plan, str) or not M.SHA256_RE.fullmatch(expected_plan)
+                or not isinstance(operation_id, str) or not RESTORE_OPERATION_ID_RE.fullmatch(operation_id)):
+            raise IdentityError("복구 확인 정보가 올바르지 않습니다.", 400, "RESTORE_CONFIRMATION_REQUIRED")
+        if getattr(self.settings, "mode", None) != "emulator" and getattr(self.settings, "service_state", None) != "maintenance":
+            raise IdentityError("실제 자료 복구는 서비스 유지보수 모드에서만 가능합니다.", 409,
+                                "RESTORE_REQUIRES_MAINTENANCE")
+
+        run = self._load_completed_run(owner_id, run_id)
+        manifest = self._load_manifest(run)
+        verified = self._verify_manifest_objects(manifest, True)
+        if not verified["verified"]:
+            raise IdentityError("백업 무결성 검증에 실패했습니다.", 503, "BACKUP_VERIFICATION_FAILED")
+        if self._restore_limit_plan(manifest):
+            raise IdentityError("백업 자료가 현재 안전 복구 한도를 초과합니다.", 413, "RESTORE_LIMIT_EXCEEDED")
+        records = self._read_restore_records(manifest, run_id)
+        if not self._boundary_ok(manifest, records):
+            raise IdentityError("백업 소유 경계 또는 문서 참조가 올바르지 않습니다.", 503,
+                                "REHEARSAL_BOUNDARY_INVALID")
+        plan = self._active_restore_plan(owner_id, run, manifest, records)
+        if plan["plan_sha256"] != expected_plan:
+            raise IdentityError("미리보기 이후 자료가 달라졌습니다. 복구 미리보기를 다시 확인해 주세요.", 409,
+                                "RESTORE_PLAN_STALE")
+        if plan["blocked"]:
+            raise IdentityError("기존 자료 충돌 또는 복구 한도 때문에 안전하게 진행할 수 없습니다.", 409,
+                                "RESTORE_PLAN_BLOCKED")
+        if not plan["documents"]["missing"] and not plan["media"]["missing"]:
+            return {"status": "nothing_missing", "run_id": run_id, "writes_performed": False,
+                    "restored_documents": 0, "restored_media": 0, "plan_sha256": expected_plan}
+
+        operation_key = hashlib.sha256((owner_id + "|" + operation_id).encode("utf-8")).hexdigest()
+        lock_ref = self.db.collection(RESTORE_LOCK_COLLECTION).document(owner_id)
+        operation_ref = self.db.collection(RESTORE_OPERATION_COLLECTION).document(operation_key)
+        lock_data = {"owner_id": owner_id, "operation_id": operation_id, "run_id": run_id,
+                     "plan_sha256": expected_plan, "created_at": _now(), "status": "running"}
+        try:
+            lock_ref.create(lock_data)
+        except Exception as error:
+            raise IdentityError("이미 복구 작업 중이거나 이전 작업의 잠금이 남아 있습니다. 운영자 확인이 필요합니다.",
+                                409, "RESTORE_IN_PROGRESS") from error
+        try:
+            operation_ref.create({**lock_data, "counts": plan, "restored_documents": 0,
+                                  "restored_media": 0})
+        except Exception as error:
+            try:
+                lock_ref.delete()
+            except Exception:
+                pass
+            raise IdentityError("이 복구 확인 번호는 이미 사용되었습니다.", 409, "RESTORE_OPERATION_REPLAY") from error
+
+        created_docs = []
+        created_media = []
+        rollback_ok = True
+        uncertain_write = False
+        result = {"status": "complete", "run_id": run_id, "operation_id": operation_id,
+                  "plan_sha256": expected_plan, "restored_documents": 0, "restored_media": 0,
+                  "skipped_protected_collections": sorted(set(records) - RESTORE_COLLECTIONS),
+                  "overwrites": 0, "deletions": 0, "rollback": None}
+        try:
+            # Re-check after acquiring the owner lock; no snapshot data is
+            # written if a concurrent change invalidated the teacher's review.
+            fresh_plan = self._active_restore_plan(owner_id, run, manifest, records)
+            if fresh_plan["plan_sha256"] != expected_plan or fresh_plan["blocked"]:
+                raise IdentityError("확인 이후 자료가 달라져 복구를 중단했습니다.", 409, "RESTORE_PLAN_STALE")
+
+            media_bucket = self._media_bucket()
+            for entry in manifest.get("media", []):
+                collection, ident = entry["collection"], entry["id"]
+                if collection not in {"attachments", "answerMedia", "inquiryFiles"}:
+                    continue
+                path = S.STORAGE_PREFIXES[collection] + ident
+                blob = media_bucket.blob(path)
+                if blob.exists():
+                    blob.reload()
+                    present = blob.download_as_bytes(if_generation_match=blob.generation)
+                    if hmac.compare_digest(M.sha256_hex(present), entry["sha256"]):
+                        continue
+                    raise IdentityError("복구 중 첨부 파일이 다른 내용으로 변경되어 중단했습니다.", 409,
+                                        "RESTORE_MEDIA_CONFLICT")
+                raw, _ = self._read_object(self._backup_bucket(), entry["object"])
+                if len(raw) != entry["bytes"] or not hmac.compare_digest(M.sha256_hex(raw), entry["sha256"]):
+                    raise IdentityError("복구할 첨부 파일의 해시가 일치하지 않습니다.", 503,
+                                        "BACKUP_VERIFICATION_FAILED")
+                try:
+                    blob.upload_from_string(raw, content_type="application/octet-stream", if_generation_match=0)
+                except Exception as error:
+                    uncertain_write = True
+                    raise IdentityError("첨부 파일 복구 중 저장 충돌이 발생했습니다.", 409,
+                                        "RESTORE_MEDIA_CONFLICT") from error
+                try:
+                    blob.reload()
+                    generation = int(blob.generation)
+                except Exception as error:
+                    uncertain_write = True
+                    raise IdentityError("복구 파일의 저장 세대를 확인할 수 없습니다. 운영자 확인이 필요합니다.", 503,
+                                        "RESTORE_WRITE_UNCERTAIN") from error
+                created_media.append((path, generation))
+                saved = blob.download_as_bytes(if_generation_match=generation)
+                if not hmac.compare_digest(M.sha256_hex(saved), entry["sha256"]):
+                    raise IdentityError("복구한 첨부 파일 검증에 실패했습니다.", 503, "BACKUP_VERIFICATION_FAILED")
+                result["restored_media"] += 1
+
+            for collection in sorted(RESTORE_COLLECTIONS):
+                for ident, source_doc in sorted(records.get(collection, {}).items()):
+                    ref = self.db.collection(collection).document(ident)
+                    current = ref.get()
+                    if current.exists:
+                        if M.encode_document(current.to_dict() or {}) == source_doc:
+                            continue
+                        raise IdentityError("복구 중 문서가 다른 내용으로 변경되어 중단했습니다.", 409,
+                                            "RESTORE_DOCUMENT_CONFLICT")
+                    restored_document = self._to_firestore(source_doc)
+                    try:
+                        written = ref.create(restored_document)
+                    except Exception as error:
+                        uncertain_write = True
+                        raise IdentityError("복구 중 문서 충돌이 발생했습니다. 변경 자료는 덮어쓰지 않았습니다.", 409,
+                                            "RESTORE_DOCUMENT_CONFLICT") from error
+                    update_time = getattr(written, "update_time", None)
+                    created_docs.append((collection, ident, update_time))
+                    restored = ref.get()
+                    if not restored.exists or M.encode_document(restored.to_dict() or {}) != source_doc:
+                        raise IdentityError("복구한 문서의 재검증에 실패했습니다.", 503, "RESTORE_VERIFY_FAILED")
+                    result["restored_documents"] += 1
+
+            operation_ref.update({"status": "complete", "completed_at": _now(),
+                                  "restored_documents": result["restored_documents"],
+                                  "restored_media": result["restored_media"],
+                                  "skipped_protected_collections": result["skipped_protected_collections"]})
+            lock_ref.delete()
+            return result
+        except Exception as error:
+            if uncertain_write:
+                # A timed-out create/upload can have committed even if the
+                # provider did not return its update time/generation. Keep the
+                # owner lock until an operator reconciles that exact operation.
+                rollback_ok = False
+            for collection, ident, update_time in reversed(created_docs):
+                try:
+                    if update_time is None:
+                        raise ValueError("missing document update_time")
+                    ref = self.db.collection(collection).document(ident)
+                    ref.delete(option=self.db.write_option(last_update_time=update_time))
+                    if ref.get().exists:
+                        raise ValueError("document rollback could not be verified")
+                except Exception:
+                    rollback_ok = False
+            media_bucket = self._media_bucket()
+            for path, generation in reversed(created_media):
+                try:
+                    blob = media_bucket.blob(path)
+                    if blob.exists():
+                        blob.delete(if_generation_match=generation)
+                    if blob.exists():
+                        raise ValueError("media rollback could not be verified")
+                except Exception:
+                    rollback_ok = False
+            try:
+                operation_ref.update({"status": "rolled_back" if rollback_ok else "rollback_failed",
+                                      "completed_at": _now(), "error_code": getattr(error, "code", "RESTORE_FAILED"),
+                                      "rollback_verified": rollback_ok,
+                                      "restored_documents": result["restored_documents"],
+                                      "restored_media": result["restored_media"]})
+            except Exception:
+                rollback_ok = False
+            if rollback_ok:
+                try:
+                    lock_ref.delete()
+                except Exception:
+                    rollback_ok = False
+            if isinstance(error, IdentityError):
+                if not rollback_ok:
+                    raise IdentityError("복구가 실패했고 자동 되돌림 검증도 끝나지 않았습니다. 잠금이 유지되어 운영자 조치가 필요합니다.",
+                                        503, "RESTORE_ROLLBACK_REQUIRED") from error
+                raise
+            if not rollback_ok:
+                raise IdentityError("복구가 실패했고 자동 되돌림 검증도 끝나지 않았습니다. 잠금이 유지되어 운영자 조치가 필요합니다.",
+                                    503, "RESTORE_ROLLBACK_REQUIRED") from error
+            raise IdentityError("복구를 중단하고 이번 작업에서 추가한 자료를 되돌렸습니다.", 503,
+                                "RESTORE_ROLLED_BACK") from error
 
     def rehearse_restore(self, actor, payload):
         owner_id = self._teacher(actor)
@@ -1514,6 +2287,7 @@ class BackupService:
         media_paths = []
         restored_engine_media = {}
         restored_module_media = {}
+        restored_server_generations = {}
         restored_module_prefixes = set()
         result["module_files"] = []
         uncertain = False
@@ -1608,6 +2382,8 @@ class BackupService:
                             "backup_package_object": target_path}
                 else:
                     generation = restore_object(target_path, raw, "application/octet-stream")
+                if entry["collection"] == "serverGameSubmissions":
+                    restored_server_generations[entry["id"]] = str(generation)
                 if entry["collection"] == "engineStates":
                     restored_engine_media[entry["id"]] = {"object": target_path,
                                                           "generation": int(generation)}
@@ -1619,7 +2395,19 @@ class BackupService:
                 for ident, document in rows.items():
                     if collection == "engineStates":
                         document = {**document, **restored_engine_media[ident]}
-                    if collection in {"gameModules", "gameModuleBackups", "gameShares", "gameSubmissions"}:
+                    if collection == "serverGameSubmissions":
+                        media = next((item for item in manifest.get("media", []) if item["collection"] == collection and item["id"] == ident), None)
+                        if media is None:
+                            raise IdentityError("서버 게임 원본 백업이 없습니다.", 503, "BACKUP_MEDIA_UNAVAILABLE")
+                        document = {**document, "backup_original_status": document.get("status"),
+                                    "backup_original_submission_id": ident, "status": "quarantined_restored",
+                                    "build": None, "approval": None, "deployment": None, "review": None,
+                                    "storage_path": f"rehearsal/{namespace}/{collection}/{ident}",
+                                    "archive_generation": restored_server_generations[ident]}
+                    elif collection in {"gameModules", "gameModuleBackups"} and document.get("runtime_type") == "server":
+                        document = {**document, "backup_original_status": document.get("status"),
+                                    "status": "requires_operator_deployment"}
+                    elif collection in {"gameModules", "gameModuleBackups", "gameShares", "gameSubmissions"}:
                         document = {**document, **restored_module_media[(collection, ident)]}
                     ref = self.db.collection(target).document(ident)
                     try:
@@ -1684,11 +2472,18 @@ class BackupService:
                     or entry.get("bytes") != source["bytes"] or entry.get("sha256") != source["sha256"]):
                 return False
         for collection in ("gameModules", "gameModuleBackups", "gameShares", "gameSubmissions"):
+            rows = records.get(collection, {})
+            external_ids = set(scope.get("external_module_documents", {}).get(collection, []))
+            actual_external = {ident for ident, row in rows.items() if collection in {"gameModules", "gameModuleBackups"} and row.get("runtime_type") == "server"}
+            if external_ids != actual_external:
+                return False
             package_media = {entry["id"]: entry for entry in manifest.get("media", [])
                              if entry["collection"] == collection}
-            if set(package_media) != set(records.get(collection, {})):
+            if set(package_media) != set(rows) - external_ids:
                 return False
-            for ident, row in records.get(collection, {}).items():
+            for ident, row in rows.items():
+                if ident in external_ids:
+                    continue
                 try:
                     source = BackupService._module_package_source(collection, ident, row)
                 except IdentityError:
@@ -1708,6 +2503,13 @@ class BackupService:
                 if (entry.get("source_object") != source["object"] or entry.get("sha256") != source["sha256"]
                         or any(package.get(key) != source[key] for key in keys)):
                     return False
+        server_archives = {item["id"]: item for item in manifest.get("media", []) if item["collection"] == "serverGameSubmissions"}
+        if set(server_archives) != set(records.get("serverGameSubmissions", {})):
+            return False
+        for ident, row in records.get("serverGameSubmissions", {}).items():
+            archive = server_archives[ident]
+            if archive["sha256"] != row.get("package_hash") or archive["bytes"] != row.get("package_bytes") or archive.get("source_generation") != str(row.get("archive_generation")):
+                return False
         owner = manifest.get("owner_id")
         classes = records.get("classes", {})
         students = records.get("students", {})

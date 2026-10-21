@@ -1,10 +1,12 @@
 """Account-owned first-run settings and recorded school decisions."""
 import copy
 import math
+import re
 import uuid
 from datetime import datetime, timedelta, timezone
 
 from .identity import IdentityError, _field
+from .ai_provider_client import PROVIDERS
 
 POLICY_FIELDS = ("purpose", "items", "retention", "contact", "deletion_procedure",
                  "backup_retention", "consent_procedure", "confirmation_note", "ai_review")
@@ -152,20 +154,25 @@ class AccountSetupService:
         ai_ref = self.db.collection("teacherAIAccounts").document(owner)
         account = payload.get("ai_account")
         encrypted = None
+        provider = "openai"
         if account is not None:
             if not isinstance(account, dict) or type(account.get("revision")) is not int:
                 raise IdentityError("AI 계정 설정 버전을 확인해 주세요.")
             raw_key = account.get("api_key", "")
             if not isinstance(raw_key, str) or len(raw_key) > 500:
                 raise IdentityError("API 키 형식을 확인해 주세요.")
+            provider = account.get("provider_id", "openai")
+            if provider not in PROVIDERS:
+                raise IdentityError("지원하는 AI 제공자는 OpenAI, Claude, Gemini입니다.")
             if raw_key:
-                import re
-                if not re.fullmatch(r"sk-[A-Za-z0-9_-]{12,497}", raw_key.strip()):
+                if not 12 <= len(raw_key.strip()) <= 500 or re.search(r"\s|[^\x21-\x7e]", raw_key):
                     raise IdentityError("API 키 형식을 확인해 주세요.")
-                encrypted = self.materials()._encrypt_secret(raw_key.strip(), owner)
-            model = _field(account.get("model", "gpt-4o-mini"), "AI 모델", 120)
+                encrypted = self.materials()._encrypt_secret(raw_key.strip(), owner, provider)
+            model = _field(account.get("model", PROVIDERS[provider]["default_model"]), "AI 모델", 120)
             if account.get("remove_key") is True and account.get("enabled") is True:
                 raise IdentityError("키를 제거하려면 AI 사용도 꺼 주세요.")
+            if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,119}", model):
+                raise IdentityError("AI 모델 이름을 확인해 주세요.")
         tx = self.db.transaction()
 
         @self.identity._transactional
@@ -180,13 +187,25 @@ class AccountSetupService:
                 raise IdentityError("AI 계정 설정이 변경되었습니다. 다시 열어 주세요.", 409, "REVISION_CONFLICT")
             if account is not None:
                 ai = copy.deepcopy(ai)
+                keys = ai.get("provider_keys") if isinstance(ai.get("provider_keys"), dict) else {}
+                keys = dict(keys)
                 if account.get("remove_key") is True:
-                    ai.update(encrypted_key=None, key_nonce=None)
+                    keys.pop(provider, None)
+                    if provider == "openai":
+                        ai.update(encrypted_key=None, key_nonce=None)
                 elif encrypted:
-                    ai.update(encrypted_key=encrypted[0], key_nonce=encrypted[1])
-                if account.get("enabled") is True and not ai.get("encrypted_key"):
+                    keys[provider] = {"encrypted_key": encrypted[0], "key_nonce": encrypted[1],
+                                      "model": model, "aad_version": 2, "updated_at": now}
+                    if provider == "openai":
+                        legacy = self.materials()._encrypt_secret(raw_key.strip(), owner)
+                        ai.update(encrypted_key=legacy[0], key_nonce=legacy[1])
+                has_key = bool(keys.get(provider, {}).get("encrypted_key") or
+                               (provider == "openai" and ai.get("encrypted_key")))
+                if account.get("enabled") is True and not has_key:
                     raise IdentityError("API 키를 입력하거나 AI 사용을 꺼 주세요.")
-                ai.update(owner_id=owner, model=model, enabled=account.get("enabled") is True,
+                ai.update(owner_id=owner, provider=provider, provider_keys=keys,
+                          model=model if provider == "openai" else ai.get("model", "gpt-4o-mini"),
+                          enabled=account.get("enabled") is True,
                           revision=ai.get("revision", 0) + 1, updated_at=now)
             row = {"owner_id": owner, "document": document, "cloud_approvals": approvals,
                    "revision": revision + 1, "completed_at": now if complete else None,

@@ -86,6 +86,35 @@ class ModuleBackupScopeTests(unittest.TestCase):
             self.assertNotIn(collection, excluded)
         self.assertTrue(S.validate_coverage())
 
+    def test_server_runtime_metadata_and_quarantined_source_restore_disabled(self):
+        raw = b"synthetic quarantined server source; never executed\n" * 120000  # Above the ordinary 5MiB media cap.
+        checksum = M.sha256_hex(raw)
+        source_id = "synthetic-server-release"
+        path = f"server-game-quarantine/{source_id}/{checksum}/package.zip"
+        self.media.put(path, raw)
+        blob = self.media.blob(path); blob.reload()
+        source = {"id": source_id, "owner_id": "t1", "runtime_type": "server", "status": "deployed",
+                  "package_hash": checksum, "package_bytes": len(raw), "storage_path": path,
+                  "archive_generation": str(blob.generation), "approval": {"synthetic": True}, "deployment": {"synthetic": True}}
+        self.db.collection("serverGameSubmissions").document(source_id).set(source)
+        module = {"id": "server-install-synthetic", "owner_id": "t1", "runtime_type": "server",
+                  "status": "installed", "version": "1.0.0", "submission_id": source_id,
+                  "image_digest": "synthetic-external-image"}
+        self.db.collection("gameModules").document(module["id"]).set(module)
+        run_id, manifest = self.complete()
+        archive = next(item for item in manifest["media"] if item["collection"] == "serverGameSubmissions")
+        self.assertEqual(self.backup.store[archive["object"]][0], raw)
+        self.assertIn(module["id"], manifest["scope"]["external_module_documents"]["gameModules"])
+        report = self.service.rehearse_restore(self.actor, {"run_id": run_id, "target_namespace": "server_game", "cleanup": False})
+        self.assertTrue(report["verified"], report)
+        restored = self.db.data[f"reh_server_game__serverGameSubmissions/{source_id}"]
+        self.assertEqual(restored["status"], "quarantined_restored")
+        self.assertIsNone(restored["approval"])
+        self.assertEqual(self.media.blob(restored["storage_path"]).download_as_bytes(), raw)
+        self.assertEqual(self.db.data[f"reh_server_game__gameModules/{module['id']}"]["status"], "requires_operator_deployment")
+        self.assertEqual(self.db.data[f"serverGameSubmissions/{source_id}"], source)
+        self.assertEqual(self.db.data[f"gameModules/{module['id']}"], module)
+
     def test_game_share_reports_are_owned_and_daily_counters_are_operational_only(self):
         excluded = {rule.collection for rule in S.excluded_rules()}
         self.assertEqual(S.rule_for("gameShareReports").links, ((S.WHERE_TEACHER, "owner_id"),))

@@ -66,3 +66,15 @@ test('browser relay rewrites custom module IDs and dynamic module ports',async()
   await window.fetch('/api/lab');new window.WebSocket('wss://school.test:8123/ws');new window.EventSource('/events');
   assert.deepEqual(calls,['https://school.test:8000/play/chem-lab/api/lab','wss://school.test:8000/play/chem-lab/ws','https://school.test:8000/play/chem-lab/events']);
 });
+test('browser relay retains class scope in API, SSE, WebSocket, and QR routes',async()=>{
+  const calls=[],Native=class{static OPEN=1;constructor(url){calls.push(url);}};
+  const location=new URL('https://school.test:8000/play/pico/class/class-2/dashboard');
+  const window={fetch:async url=>calls.push(url),WebSocket:Native,EventSource:Native,ClassroomGamePublicOrigin:'https://school.test:8000',
+    ClassroomGameEntryInfo:{hosting_origin:'https://school.test',class_id:'class-2',room_code:'4321'}};
+  vm.runInNewContext(fs.readFileSync(path.join(root,'게임_서버/game_gateway.js'),'utf8'),{window,location,URL,Request});
+  await window.fetch('/api/status');new window.WebSocket('wss://school.test:5000/ws/teacher');new window.EventSource('/events');
+  assert.deepEqual(calls,['https://school.test:8000/play/pico/class/class-2/api/status',
+    'wss://school.test:8000/play/pico/class/class-2/ws/teacher','https://school.test:8000/play/pico/class/class-2/events']);
+  const join=new URL(window.ClassroomGameURL('/student.html?group=1'));
+  assert.equal(join.pathname,'/game-entry.html');assert.equal(join.searchParams.get('class_id'),'class-2');
+});

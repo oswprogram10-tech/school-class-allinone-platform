@@ -133,6 +133,32 @@ class BackupEmulatorTests(unittest.TestCase):
         })
         self.assertTrue(configured["schedulable"])
 
+    def test_lesson_close_queue_uses_real_firestore_transaction_and_storage(self):
+        self.service.save_policy(self.actor, {
+            "revision": 0, "enabled": True, "backup_on_lesson_close": True,
+            "retention": {"status": "confirmed", "days": 30, "basis": "합성 시험", "manual_hold": True},
+            "privacy_basis": {"status": "confirmed", "note": "합성 시험"},
+            "school_confirmation": {"status": "confirmed", "source": "에뮬레이터 시험"},
+        })
+        lesson_id = "bl-" + self.suffix
+        ref = self.db.collection("lessons").document(lesson_id)
+        ref.create({"class_id": self.class_id, "teacher_id": self.teacher_id,
+                    "active": False, "closed_at": datetime.now(timezone.utc),
+                    "backup_pending": True, "backup_requested": True, "backup_state": "pending"})
+        try:
+            result = self.service.run_lesson_backup(self.actor, lesson_id, deadline_seconds=1)
+            for _ in range(12):
+                if result["backup"] == "saved":
+                    break
+                result = self.service.run_lesson_backup(self.actor, lesson_id, deadline_seconds=25)
+            self.assertEqual(result["backup"], "saved", result)
+            self.assertFalse(ref.get().to_dict()["backup_pending"])
+            self.assertEqual(self.service.run_lesson_backup(self.actor, lesson_id)["backup_run_id"], result["backup_run_id"])
+            preview = self.service.restore_preview(self.actor, {"run_id": result["backup_run_id"], "verify_hashes": True})
+            self.assertTrue(preview["verification"]["verified"])
+        finally:
+            ref.delete()
+
     def test_full_backup_preview_and_rehearsal(self):
         # Ensure the policy exists even if test ordering changes.
         if not self.service.get_policy(self.actor)["schedulable"]:
@@ -156,6 +182,55 @@ class BackupEmulatorTests(unittest.TestCase):
         self.assertTrue(report["verified"], report)
         self.assertTrue(report["cleanup"]["verified"])
         self.assertEqual(report["cleanup"]["remaining_documents"], 0)
+
+    def test_active_restore_creates_missing_document_and_attachment_only(self):
+        import hashlib
+        policy = self.service.get_policy(self.actor)
+        if not policy["schedulable"]:
+            self.service.save_policy(self.actor, {
+                "revision": policy["revision"], "enabled": True,
+                "retention": {"status": "confirmed", "days": 30, "basis": "합성 복구 시험", "manual_hold": True},
+                "privacy_basis": {"status": "confirmed", "note": "합성 복구 시험"},
+                "school_confirmation": {"status": "confirmed", "source": "에뮬레이터"},
+            })
+        problem_id = "restore-problem-" + self.suffix
+        attachment_id = "restore-attachment-" + self.suffix
+        object_path = f"attachments/{attachment_id}"
+        operation_id = uuid.uuid4().hex
+        operation_key = hashlib.sha256((self.teacher_id + "|" + operation_id).encode("utf-8")).hexdigest()
+        try:
+            self.db.collection("problems").document(problem_id).set({
+                "author_id": self.teacher_id, "title": "복구 합성 문항", "updated_at": datetime.now(timezone.utc)})
+            self.db.collection("attachments").document(attachment_id).set({
+                "owner_id": self.teacher_id, "problem_id": problem_id, "name": "restore.txt",
+                "storage_path": object_path, "updated_at": datetime.now(timezone.utc)})
+            self.materials.bucket.blob(object_path).upload_from_string(
+                b"synthetic restore bytes", content_type="text/plain")
+            run = self.service.create_backup(self.actor, {"idempotency_key": "restore-" + self.suffix})
+            self.assertEqual(run["status"], "complete", run)
+            self.db.collection("problems").document(problem_id).delete()
+            self.materials.bucket.blob(object_path).delete()
+
+            preview = self.service.restore_preview(self.actor, {"run_id": run["run_id"], "verify_hashes": True})
+            plan = preview["restore_plan"]
+            self.assertTrue(preview["verification"]["verified"])
+            self.assertFalse(plan["blocked"], plan)
+            result = self.service.restore_missing(self.actor, {
+                "run_id": run["run_id"], "confirm_run_id": run["run_id"],
+                "plan_sha256": plan["plan_sha256"], "operation_id": operation_id,
+            })
+            self.assertEqual(result["status"], "complete", result)
+            restored_problem = self.db.collection("problems").document(problem_id).get()
+            self.assertEqual(restored_problem.to_dict()["title"], "복구 합성 문항")
+            self.assertEqual(self.materials.bucket.blob(object_path).download_as_bytes(), b"synthetic restore bytes")
+            self.assertTrue(self.db.collection("backupRestoreOperations").document(operation_key).get().exists)
+        finally:
+            self.db.collection("problems").document(problem_id).delete()
+            self.db.collection("attachments").document(attachment_id).delete()
+            self.db.collection("backupRestoreOperations").document(operation_key).delete()
+            blob = self.materials.bucket.blob(object_path)
+            if blob.exists():
+                blob.delete()
 
     def test_install_id_and_shared_copy_backup_with_source_identity(self):
         current = self.service.get_policy(self.actor)

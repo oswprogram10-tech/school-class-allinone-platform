@@ -3,6 +3,7 @@
 HTTP routes depend on these providers instead of constructing data services
 inside the request-handler factory. Instances remain process-scoped and lazy.
 """
+import os
 import threading
 
 
@@ -27,9 +28,12 @@ class CloudServices:
         self._inquiry = inquiry_service
         self._tasks_announcements = None
         self._classroom_toolkit = None
+        self._classroom_diagnostics = None
         self._growth_timeline = None
         self._ai_authoring = None
         self._game_content = None
+        self._network_diagnostics = None
+        self._server_game = None
 
     def _get(self, attribute, factory):
         value = getattr(self, attribute)
@@ -53,6 +57,12 @@ class CloudServices:
             return AccountSetupService(self.identity(), self.evaluation_materials)
         return self._get("_account_setup", create)
 
+    def network_diagnostics(self):
+        def create():
+            from .network_diagnostics import NetworkDiagnosticsService
+            return NetworkDiagnosticsService(self.identity())
+        return self._get("_network_diagnostics", create)
+
     def teacher_tools(self):
         def create():
             from .teacher_tools import TeacherToolsService
@@ -64,7 +74,9 @@ class CloudServices:
             from .learning_extensions import LearningExtensionsService
             return LearningExtensionsService(
                 self.identity(), self.assessment_data(), self.evaluation_materials(),
-                self.curriculum_data(), self.classroom_data(),
+                self.curriculum_data(), self.classroom_data(), self.backups(),
+                game_service_provider=lambda: self.game(),
+                server_game_service_provider=lambda: self.server_game(),
             )
         return self._get("_learning", create)
 
@@ -149,6 +161,12 @@ class CloudServices:
             return ClassroomToolkitService(self.identity(), self.classroom_data())
         return self._get("_classroom_toolkit", create)
 
+    def classroom_diagnostics(self):
+        def create():
+            from .classroom_diagnostics import ClassroomDiagnosticsService
+            return ClassroomDiagnosticsService(self.identity())
+        return self._get("_classroom_diagnostics", create)
+
     def growth_timeline(self):
         def create():
             from .growth_timeline import GrowthTimelineService
@@ -162,3 +180,19 @@ class CloudServices:
                 self.identity(), self.curriculum_data(), self.assessment_data(), self.evaluation_materials()
             )
         return self._get("_ai_authoring", create)
+
+
+    def server_game(self):
+        def create():
+            from .server_game_service import ServerGameService
+            from .server_game_cloud import ServerGameCloudClient
+            source_bucket = self.game().bucket
+            build_bucket_name = os.environ.get("THINKGROW_SERVER_GAME_BUILD_BUCKET", "").strip()
+            build_bucket = None
+            if (source_bucket and build_bucket_name
+                    and build_bucket_name != getattr(source_bucket, "name", "")):
+                build_bucket = source_bucket.client.bucket(build_bucket_name)
+            return ServerGameService(self.identity().db, source_bucket, identity=self.identity(),
+                                     build_bucket=build_bucket,
+                                     cloud_client=ServerGameCloudClient.from_environment(self.settings.project_id))
+        return self._get("_server_game", create)
