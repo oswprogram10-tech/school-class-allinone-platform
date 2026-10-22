@@ -20,7 +20,10 @@ documents, and published game-share snapshots belong to their explicit owner_id.
 Unattributed legacy module/share documents require operator review and are excluded;
 ownership is never inferred. The shared BUILTIN_GAMES catalog lives in trusted
 application code, not Firestore. The shared curriculum ``standards`` catalog is also
-excluded.
+excluded. The administrator-owned ``schools`` directory and
+``schoolMemberships`` are authoritative shared registries, not teacher-owned
+backup data; restoring them from an individual teacher backup could recreate a
+school or silently reinstate/reassign a teacher, so they are explicitly excluded.
 """
 import ast
 from pathlib import Path
@@ -240,6 +243,10 @@ EXCLUDED_RULES = (
                    note="operational per-teacher daily download counters and storage-commit guards; never replayed on restore"),
     CollectionRule("standards", (),
                    note="shared reference curriculum catalog; not per-teacher data"),
+    CollectionRule("schools", (),
+                   note="administrator-owned authoritative school directory; never copied or recreated from a teacher backup"),
+    CollectionRule("schoolMemberships", (),
+                   note="administrator-owned authoritative teacher-school affiliation; never restored from a teacher backup"),
 )
 
 # These are document-level exclusions within included collections, not rules
@@ -272,6 +279,7 @@ EXTERNAL_DEPENDENCIES = ({
 # excluded) must exist for each name or validate_coverage() fails.
 KNOWN_COLLECTIONS = (
     "engineStates", "engineLeases", "engineSessions", "engineEntryTokens", "schoolDecisions",
+    "schools", "schoolMemberships",
     "backupRuns", "backupRehearsals", "backupRestoreLocks", "backupRestoreOperations", "participants",
     "studentOfflineKeys", "privacyRequests", "commonFeedbackReceipts", "scaffoldUsageLogs",
     "lessonTemplates", "classroomAiPromises", "studentAiAcknowledgments", "gameActivityLogs",

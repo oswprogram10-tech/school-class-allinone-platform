@@ -1,0 +1,26 @@
+{
+  "site": "thinkgrow-admin-schoolclassscorecheck",
+  "baseline_version": "sites/thinkgrow-admin-schoolclassscorecheck/versions/2379cd376134561b",
+  "previous_files": 6,
+  "result_files": 8,
+  "changed_paths": [
+    "/assets/index-C5oWoEqU.css",
+    "/assets/index-DmkrCfyj.js",
+    "/assets/index-DmkrCfyj.js.map",
+    "/index.html"
+  ],
+  "content_sha256": {
+    "/index.html": "6f00bc05d202fa3569a6259ca95a7a1ec317095fa86474633159615f450155cd",
+    "/assets/index-C5oWoEqU.css": "17b540ac2f30a2ee59e464b60424f04c6f53641460ddc032535782970eb71abd",
+    "/assets/index-DmkrCfyj.js": "2969e1a3cd00aa7331988cd846bf6aff143e6b8077ef0b75ae0006f08325fe37",
+    "/assets/index-DmkrCfyj.js.map": "3131cf598b8b3aa2aff62ac5b5527bbd40480a6bb49d6b3c0c5d20297bac2893"
+  },
+  "cloud_run_changed": false,
+  "database_changed": false,
+  "version": "sites/thinkgrow-admin-schoolclassscorecheck/versions/2a782be2fe9c9a30",
+  "release": "sites/thinkgrow-admin-schoolclassscorecheck/releases/1792659652443000",
+  "released_at": "2026-10-22T09:00:52.443Z",
+  "verified_files": true,
+  "public_assets_verified": true,
+  "verified_at": "2026-10-22T09:01:04.089113+00:00"
+}

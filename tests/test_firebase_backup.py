@@ -413,6 +413,8 @@ class ScopeTests(unittest.TestCase):
     def test_excluded_rules_never_link(self):
         for rule in S.excluded_rules():
             self.assertEqual(rule.links, (), rule.collection)
+        self.assertIn("administrator-owned authoritative school directory", S.rule_for("schools").note)
+        self.assertIn("never restored", S.rule_for("schoolMemberships").note)
 
     def test_unknown_collection_rejected(self):
         with self.assertRaises(S.ScopeError):

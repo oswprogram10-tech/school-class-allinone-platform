@@ -75,15 +75,18 @@ spec:
               value: maintenance
             - name: THINKGROW_PRODUCTION_VERIFIED
               value: '0'
+            - name: THINKGROW_TEACHER_SIGNUP_MODE
+              value: school_approval
+            - name: THINKGROW_ADMIN_API_URL
+              value: https://thinkgrow-admin-api-hsadavgjkq-uc.a.run.app
+            - name: THINKGROW_ADMIN_SERVICE_ACCOUNT_EMAIL
+              value: thinkgrow-admin-api-sa@schoolclassscorecheck.iam.gserviceaccount.com
+            - name: THINKGROW_SERVICE_URL
+              value: https://think-grow-api-hsadavgjkq-uc.a.run.app
             - name: FIREBASE_WEB_API_KEY
               valueFrom:
                 secretKeyRef:
                   name: thinkgrow-firebase-web-key
-                  key: latest
-            - name: THINKGROW_TEACHER_SIGNUP_INVITE
-              valueFrom:
-                secretKeyRef:
-                  name: thinkgrow-signup-invite
                   key: latest
             # Comma-separated Firebase Auth UIDs of teachers allowed to review
             # teacher-authored game submissions. Empty/absent means review is

@@ -30,7 +30,7 @@ RUNTIME = f"think-grow-api-sa@{PROJECT}.iam.gserviceaccount.com"
 BUILDER = f"think-grow-build-sa@{PROJECT}.iam.gserviceaccount.com"
 STATE = ROOT / "cloud/deployment-state.json"
 SOURCE_FILES = (".dockerignore", "version.json", "cloud/Dockerfile", "cloud/requirements.txt",
-                "cloud/__init__.py", "cloud/config.py", "cloud/api_server.py", "cloud/identity.py", "cloud/identity_routes.py", "cloud/evaluation_materials_routes.py", "cloud/account_setup_routes.py", "cloud/network_diagnostics_routes.py", "cloud/assessment_routes.py", "cloud/backup_routes.py", "cloud/classroom_routes.py", "cloud/curriculum_routes.py", "cloud/teacher_tools_routes.py",
+                "cloud/__init__.py", "cloud/config.py", "cloud/admin_application_bridge.py", "cloud/admin_directory_routes.py", "cloud/internal_service_auth.py", "cloud/school_enrollment.py", "cloud/api_server.py", "cloud/identity.py", "cloud/identity_routes.py", "cloud/evaluation_materials_routes.py", "cloud/account_setup_routes.py", "cloud/network_diagnostics_routes.py", "cloud/assessment_routes.py", "cloud/backup_routes.py", "cloud/classroom_routes.py", "cloud/curriculum_routes.py", "cloud/teacher_tools_routes.py",
                 "cloud/account_setup.py", "cloud/teacher_tools.py", "cloud/classroom_data.py", "cloud/assessment_data.py",
                 "cloud/curriculum_data.py", "cloud/evaluation_materials.py", "cloud/vote_service.py",
                 "cloud/game_service.py", "cloud/minigame_service.py", "cloud/game_package.py", "cloud/game_routes.py", "cloud/game_content.py", "cloud/game_content_routes.py", "cloud/rate_limiter.py", "cloud/learning_extensions.py", "cloud/learning_routes.py", "cloud/vote_routes.py",
@@ -592,110 +592,12 @@ def verify_auth(client):
 
 
 def verify_app(client, hosting=False, active=False):
-    import firebase_admin
-    from firebase_admin import auth, firestore
-    from http.cookies import SimpleCookie
-    state = load_state(); origin = f"https://{PROJECT}.web.app"; base = origin if hosting else state["cloud_run_url"]
-    service = client.request("run.googleapis.com", f"/v2/projects/{PROJECT}/locations/{REGION}/services/{SERVICE}")
-    revision = client.request("run.googleapis.com", "/v2/" + service["latestReadyRevision"])
-    actual_image = revision["containers"][0]["image"]
-    if service.get("reconciling") or actual_image != state["image"]:
-        raise RuntimeError("Deploy the current immutable image completely before running verify-app")
-    email = "thinkgrow-deploy-" + secrets.token_hex(10) + "@example.invalid"
-    password = secrets.token_urlsafe(24); teacher_id = None; uid = None; app = admin_app(client)
-    cookie = ""
-    def call(path, payload=None, request_origin=origin):
-        headers = {"Origin": request_origin, "Content-Type": "application/json", "Cookie": cookie}
-        req = urllib.request.Request(base + path, data=json.dumps(payload).encode() if payload is not None else None,
-                                     headers=headers, method="POST" if payload is not None else "GET")
-        try:
-            with urllib.request.urlopen(req, timeout=75) as response:
-                return response.status, json.load(response), response.headers
-        except urllib.error.HTTPError as error:
-            return error.code, json.loads(error.read()), error.headers
-    try:
-        status, _, _ = call("/health")
-        if status != 200:
-            raise RuntimeError("Cloud Run liveness failed")
-        if call("/ready")[0] != (200 if active else 503) or call("/api/essay/classes")[0] != 401:
-            raise RuntimeError("Initial readiness/authentication gate failed")
-        invite = secret_value(client, "thinkgrow-signup-invite")
-        status, row, _ = call("/api/essay/register", {"name": "배포 확인용 합성 교사", "login": email,
-                             "password": password, "signup_invite": invite})
-        if status != 201:
-            raise RuntimeError("Cloud teacher signup failed: " + row.get("code", "unknown"))
-        teacher_id = row["id"]; uid = auth.get_user_by_email(email, app=app).uid
-        status, _, headers = call("/api/essay/login", {"login": email, "password": password})
-        if status != 200:
-            raise RuntimeError("Cloud teacher login failed")
-        jar = SimpleCookie(); jar.load(headers.get("Set-Cookie", ""))
-        cookie = "__session=" + jar["__session"].value
-        if call("/api/essay/session")[0] != 200:
-            raise RuntimeError("Cloud session restoration failed")
-        status, setup, _ = call("/api/essay/teacher-setup")
-        if status != 200 or setup["cloud"]["data_access_allowed"]:
-            raise RuntimeError("Initial school setup boundary failed")
-        payload = {"revision": setup["revision"], "complete": False, "document": setup["document"],
-                   "policy": {}, "cloud_approvals": {}}
-        status, draft, _ = call("/api/essay/teacher-setup-save", payload)
-        if status != 200 or draft["cloud"]["data_access_allowed"]:
-            raise RuntimeError("Pending school policy must save without enabling student data")
-        if call("/api/essay/class", {"name": "must-not-be-created"})[0] != (409 if active else 503):
-            raise RuntimeError("School/maintenance write guard failed")
-        if call("/api/essay/login", {"login": email, "password": password}, "https://wrong.invalid")[0] != 403:
-            raise RuntimeError("Cross-origin authentication write was not blocked")
-        if call("/api/essay/classes")[0] != 409:
-            raise RuntimeError("Unapproved teacher could access student data")
-        if active:
-            time.sleep(2)
-            previous_cookie = cookie
-            if call("/api/essay/account", {"action": "revoke"})[0] != 200:
-                raise RuntimeError("Account revocation is unavailable before school setup")
-            cookie = previous_cookie
-            if call("/api/essay/session")[0] != 401:
-                raise RuntimeError("Revoked production API session did not return 401")
-    finally:
-        if not uid:
-            try:
-                uid = auth.get_user_by_email(email, app=app).uid
-            except auth.UserNotFoundError:
-                pass
-        if teacher_id:
-            db = firestore.client(app=app)
-            profile = db.collection("teachers").document(teacher_id).get()
-            if profile.exists and profile.to_dict().get("email") != email:
-                raise RuntimeError("Cleanup ownership mismatch; no existing records were deleted")
-            for name in ("teacherSetups", "teacherPolicies", "teacherAIAccounts", "teachers"):
-                ref = db.collection(name).document(teacher_id); ref.delete()
-                if ref.get().exists:
-                    raise RuntimeError("Synthetic teacher fixture cleanup failed")
-            if uid:
-                for name in ("uidMappings", "teacherRecovery"):
-                    ref = db.collection(name).document(uid); ref.delete()
-                    if ref.get().exists:
-                        raise RuntimeError("Synthetic mapping cleanup was not confirmed")
-                ref = db.collection("teacherEmails").document(hashlib.sha256(email.casefold().encode()).hexdigest())
-                ref.delete()
-                if ref.get().exists:
-                    raise RuntimeError("Synthetic email mapping cleanup was not confirmed")
-            for row in db.collection("auditLogs").where("actor_id", "==", teacher_id).stream():
-                row.reference.delete()
-        if uid:
-            auth.delete_user(uid, app=app)
-            try:
-                auth.get_user(uid, app=app)
-            except auth.UserNotFoundError:
-                pass
-            else:
-                raise RuntimeError("Synthetic Auth cleanup was not confirmed")
-        firebase_admin.delete_app(app)
-    state = load_state(); state.update(verified_image=actual_image, live_onboarding_verified=True)
-    if hosting:
-        state.update(live_hosting_verified=True, hosting_verified_image=actual_image)
-    if active:
-        state.update(live_active_verified=True, live_session_api_revocation_verified=True)
-    save_state(state)
-    log("Deployed signup/login/setup, school/write/Origin boundaries" + (" and revoked-session 401" if active else "") + " passed; exact fixtures removed")
+    # Never use the retired common invitation or synthesize an administrator decision.
+    raise RuntimeError(
+        "School approval is required. Run scripts/live_school_signup_probe.py "
+        "--base-url https://schoolclassscorecheck.web.app --school-id <synthetic-school> "
+        "--invite-code <one-seat-synthetic-invite> --verify-release --activate-after. "
+        "The probe pauses for real administrator approval and checks both endpoints.")
 
 
 def main():

@@ -1,0 +1,26 @@
+{
+  "site": "schoolclassscorecheck",
+  "baseline_version": "sites/schoolclassscorecheck/versions/0fda61965cc35c28",
+  "previous_files": 300,
+  "result_files": 303,
+  "changed_paths": [
+    "/cloud-email-verification-ui.js",
+    "/email-verification.html",
+    "/email-verification.js",
+    "/교사용_프로그램/essay-app.js"
+  ],
+  "content_sha256": {
+    "/email-verification.html": "e86411833046b47a2f49e7c69bf14519a78d422d1e5ba09b298e570721e26203",
+    "/email-verification.js": "f601a91465941b97b8f9bbcba4d13cb442fec19379f15c13394e565bd8542ba3",
+    "/cloud-email-verification-ui.js": "abb57029ea93eb34ebdeb74cb38048ef6459d06eeed6d4a71b893f8c6ed6c6e5",
+    "/교사용_프로그램/essay-app.js": "e75e4af32ed6f42c8a659d8d1008fc99dfc4bc76e3fb13dd5153190d91aae18c"
+  },
+  "cloud_run_changed": false,
+  "database_changed": false,
+  "version": "sites/schoolclassscorecheck/versions/30917df2634cbf32",
+  "release": "sites/schoolclassscorecheck/releases/1792659579225000",
+  "released_at": "2026-10-22T08:59:39.225Z",
+  "verified_files": true,
+  "public_assets_verified": true,
+  "verified_at": "2026-10-22T08:59:49.345576+00:00"
+}

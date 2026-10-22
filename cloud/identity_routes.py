@@ -7,7 +7,9 @@ def dispatch_identity_route(self, path, *, settings, identity_provider):
             self.identity_error(error)
         return True
     identity_posts = {"/api/essay/register", "/api/essay/login", "/api/essay/recover",
-                      "/api/essay/lesson-login", "/api/essay/logout", "/api/essay/account"}
+                      "/api/essay/lesson-login", "/api/essay/logout", "/api/essay/account",
+                      "/api/essay/signup-school-preview", "/api/essay/join-requests",
+                      "/api/essay/join-requests/status", "/api/essay/join-requests/withdraw"}
     if self.command != "POST" or path not in identity_posts:
         return False
     if self.headers.get("Origin", "") != settings.public_origin:
@@ -21,6 +23,7 @@ def dispatch_identity_route(self, path, *, settings, identity_provider):
         self.send_json(200, {}, (("Set-Cookie", cookie),))
         return True
     try:
+        remote_addr = self.client_address[0]
         if (path == "/api/essay/login" and settings.student_qr_login_required
                 and "@" not in str(payload.get("login", ""))):
             from .identity import IdentityError
@@ -28,7 +31,15 @@ def dispatch_identity_route(self, path, *, settings, identity_provider):
                                 403, "STUDENT_QR_REQUIRED")
         service = identity()
         if path == "/api/essay/register":
-            self.send_json(201, service.register_teacher(payload))
+            self.send_json(201, service.register_teacher(payload, remote_addr))
+        elif path == "/api/essay/signup-school-preview":
+            self.send_json(200, service.signup_school_preview(payload, remote_addr))
+        elif path == "/api/essay/join-requests":
+            self.send_json(202, service.submit_join_request(payload, remote_addr))
+        elif path == "/api/essay/join-requests/status":
+            self.send_json(200, service.public_join_request_status(payload, remote_addr))
+        elif path == "/api/essay/join-requests/withdraw":
+            self.send_json(200, service.withdraw_join_request(payload, remote_addr))
         elif path == "/api/essay/login":
             user, session = service.login(payload, self.client_address[0])
             cookie = service.cookie_header(session, settings.mode == "cloud")

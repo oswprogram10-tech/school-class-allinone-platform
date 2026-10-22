@@ -170,8 +170,38 @@ class IdentityService:
         profile = user.to_dict() if user.exists else None
         if not profile or profile.get("active") is not True or profile.get("uid") != uid:
             raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
-        return {"id": app_user_id, "role": "teacher", "name": profile["name"],
-                "login": profile["email"]}
+        result = {"id": app_user_id, "role": "teacher", "name": profile["name"],
+                  "login": profile["email"]}
+
+        # Stage 4: Authoritative school membership lookup from schoolMemberships/{teacher_id}
+        membership_ref = self.db.collection("schoolMemberships").document(app_user_id)
+        membership_snap = membership_ref.get()
+        membership = membership_snap.to_dict() if membership_snap.exists else None
+
+        if membership and membership.get("state") == "active":
+            school_id = membership.get("school_id")
+            if not isinstance(school_id, str) or not school_id.strip():
+                raise IdentityError("교사의 학교 소속 정보를 확인할 수 없습니다.", 503,
+                                    "SCHOOL_MEMBERSHIP_UNAVAILABLE")
+            school_snap = self.db.collection("schools").document(school_id).get()
+            school_data = school_snap.to_dict() if school_snap.exists else None
+            school_name = school_data.get("name") if school_data else None
+            if not isinstance(school_name, str) or not school_name.strip():
+                raise IdentityError("교사의 학교 소속 정보를 확인할 수 없습니다.", 503,
+                                    "SCHOOL_MEMBERSHIP_UNAVAILABLE")
+            result["school_id"] = school_id
+            result["school_name"] = school_name
+            result["membership_status"] = "active"
+        elif membership and membership.get("state"):
+            result["school_id"] = None
+            result["school_name"] = None
+            result["membership_status"] = membership.get("state")
+        else:
+            result["school_id"] = None
+            result["school_name"] = None
+            result["membership_status"] = "legacy_unassigned"
+
+        return result
 
     def _student_profile(self, student_id):
         student_ref = self.db.collection("students").document(student_id)
@@ -278,6 +308,9 @@ class IdentityService:
             raise IdentityError("학생 입장을 완료하지 못했습니다.", 503, "IDENTITY_UNAVAILABLE") from None
 
     def _teacher_register(self, payload):
+        if self.settings.teacher_signup_mode == "school_approval":
+            from .school_enrollment import SchoolEnrollmentService
+            return SchoolEnrollmentService(self).complete_registration(payload)
         name = _field(payload.get("name"), "이름", 80)
         email = _field(payload.get("login"), "이메일", 254).casefold()
         password = _field(payload.get("password"), "비밀번호", MAX_SECRET_LENGTH)
@@ -374,8 +407,27 @@ class IdentityService:
             return self._teacher_login(login.casefold(), secret, remote_addr)
         return self._student_login(login, secret, remote_addr)
 
-    def register_teacher(self, payload):
+    def register_teacher(self, payload, remote_addr=""):
+        if self.settings.teacher_signup_mode == "school_approval":
+            from .school_enrollment import SchoolEnrollmentService
+            return SchoolEnrollmentService(self).complete_registration(payload, remote_addr)
         return self._teacher_register(payload)
+
+    def signup_school_preview(self, payload, remote_addr=""):
+        from .school_enrollment import SchoolEnrollmentService
+        return SchoolEnrollmentService(self).preview_school(payload, remote_addr)
+
+    def submit_join_request(self, payload, remote_addr=""):
+        from .school_enrollment import SchoolEnrollmentService
+        return SchoolEnrollmentService(self).submit_request(payload, remote_addr)
+
+    def public_join_request_status(self, payload, remote_addr=""):
+        from .school_enrollment import SchoolEnrollmentService
+        return SchoolEnrollmentService(self).public_status(payload, remote_addr)
+
+    def withdraw_join_request(self, payload, remote_addr=""):
+        from .school_enrollment import SchoolEnrollmentService
+        return SchoolEnrollmentService(self).withdraw_request(payload, remote_addr)
 
     def update_account(self, actor, payload):
         if actor.get("role") != "teacher":

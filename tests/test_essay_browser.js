@@ -154,6 +154,53 @@ test('transient read failure recovers but a write is never replayed automaticall
   assert.equal(writes,1);
 });
 
+test('cloud school signup UI previews, applies without a password, resumes after approval, then completes registration',async()=>{
+  const source=fs.readFileSync(path.join(__dirname,'../cloud/site/cloud-signup-ui.js'),'utf8');
+  const ids={},requests=[],events=[];
+  const names=['cloud-signup-ui','school-code-preview-form','school-application-form',
+    'school-code-preview-result','school-application-school','school-application-receipt',
+    'school-application-request-id','school-application-key','school-application-copy',
+    'school-application-status-form','school-application-status','school-application-withdraw',
+    'school-registration-completion-form'];
+  for(const name of names){
+    ids[name]={id:name,hidden:true,textContent:'',value:'',values:{},listeners:{},
+      elements:{email:{value:''}},addEventListener(type,fn){this.listeners[type]=fn;},reset(){this.values={};}};
+  }
+  const responses={
+    '/api/essay/signup-school-preview':{school_name:'합성 초등학교',region:'합성 지역',can_signup:true},
+    '/api/essay/join-requests':{request_id:'request_synthetic_123456',applicant_key:'synthetic-private-key-abcdefghijklmnopqrstuvwxyz',status:'pending'},
+    '/api/essay/join-requests/status':{request_id:'request_synthetic_123456',status:'approved',school_name:'합성 초등학교',approval_revision:3},
+    '/api/essay/register':{success:true,id:'teacher_synthetic',name:'합성 교사',recovery_code:'one-time-recovery',school_id:'school_synthetic',school_name:'합성 초등학교'}
+  };
+  const context=vm.createContext({
+    document:{getElementById:id=>ids[id]||null},
+    FormData:class{constructor(form){this.fields=form.values||{};}get(key){return this.fields[key];}[Symbol.iterator](){return Object.entries(this.fields)[Symbol.iterator]();}},
+    fetch:async(url,options)=>{const body=JSON.parse(options.body);requests.push({url,body});return {ok:true,status:url.endsWith('/join-requests')?202:200,json:async()=>responses[url]};},
+    navigator:{clipboard:{writeText:async()=>{}}},
+    window:{confirm:()=>true,dispatchEvent:event=>{events.push(event);}},
+    CustomEvent:class{constructor(type,options){this.type=type;this.detail=options.detail;}}
+  });
+  vm.runInContext(source,context);
+  const submit=async(id)=>ids[id].listeners.submit({currentTarget:ids[id],preventDefault(){}});
+  ids['school-code-preview-form'].values={invite_code:'SGI1.synthetic-invite.abcdefghijklmnopqrstuvwxyz0123456789'};
+  await submit('school-code-preview-form');
+  assert.equal(ids['school-application-form'].hidden,false);
+  ids['school-application-form'].values={name:'합성 교사',email:'Teacher@Example.invalid'};
+  await submit('school-application-form');
+  assert.equal(ids['school-application-receipt'].hidden,false);
+  assert.equal(requests[1].body.email,'Teacher@Example.invalid');
+  assert.equal(Object.hasOwn(requests[1].body,'password'),false,'approval application must never send a password');
+  ids['school-application-status-form'].values={request_id:'request_synthetic_123456',applicant_key:'synthetic-private-key-abcdefghijklmnopqrstuvwxyz'};
+  await submit('school-application-status-form');
+  assert.equal(ids['school-registration-completion-form'].hidden,false);
+  ids['school-registration-completion-form'].values={email:'teacher@example.invalid',password:'Synthetic-Password-123'};
+  await submit('school-registration-completion-form');
+  assert.deepEqual(requests[3].body,{request_id:'request_synthetic_123456',applicant_key:'synthetic-private-key-abcdefghijklmnopqrstuvwxyz',approval_revision:3,email:'teacher@example.invalid',password:'Synthetic-Password-123'});
+  assert.equal(events[0].type,'thinkgrow:teacher-registration-complete');
+  assert.equal(events[0].detail.registration.school_id,'school_synthetic');
+  assert.equal(events[0].detail.credentials.login,'teacher@example.invalid');
+});
+
 test('Teacher Pilot UI: dashboard updates stat cards in-place without recreating DOM nodes',async()=>{
   let dashCount=0;
   const h=harness(async()=>({ok:true,json:async()=>({})}),async()=>({ok:true,json:async()=>[]}));

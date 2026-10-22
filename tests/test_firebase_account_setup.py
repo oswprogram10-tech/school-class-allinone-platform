@@ -30,8 +30,13 @@ class AccountSetupValidationTests(unittest.TestCase):
     def test_maintenance_blocks_writes_and_readiness_requires_verification(self):
         env = {"THINKGROW_ENV": "cloud", "GCLOUD_PROJECT": "synthetic-project",
                "THINKGROW_PUBLIC_ORIGIN": "https://example.invalid", "FIREBASE_WEB_API_KEY": "synthetic",
+               "THINKGROW_ADMIN_API_URL": "https://admin.example.invalid",
+               "THINKGROW_ADMIN_SERVICE_ACCOUNT_EMAIL": "admin@synthetic-project.iam.gserviceaccount.com",
+               "THINKGROW_SERVICE_URL": "https://api.example.invalid",
                "THINKGROW_TEACHER_SIGNUP_INVITE": "synthetic"}
         settings = Settings.load(env)
+        self.assertEqual(settings.teacher_signup_mode, "school_approval")
+        self.assertTrue(settings.status()["features"]["teacher_signup_approval"])
         self.assertFalse(settings.status()["ready"])
         self.assertTrue(maintenance_write_blocked(settings, "/api/essay/answer", "POST"))
         self.assertFalse(maintenance_write_blocked(settings, "/api/essay/backup-preview", "POST"))
@@ -58,9 +63,21 @@ class AccountSetupValidationTests(unittest.TestCase):
         self.assertTrue(Settings.load({**env, "THINKGROW_SERVICE_STATE": "active",
                                       "THINKGROW_PRODUCTION_VERIFIED": "1"}).status()["ready"])
 
+    def test_cloud_signup_refuses_the_legacy_shared_invite_mode(self):
+        env = {"THINKGROW_ENV": "cloud", "GCLOUD_PROJECT": "synthetic-project",
+               "THINKGROW_PUBLIC_ORIGIN": "https://example.invalid",
+               "THINKGROW_ADMIN_API_URL": "https://admin.example.invalid",
+               "THINKGROW_TEACHER_SIGNUP_MODE": "legacy_invite",
+               "THINKGROW_TEACHER_SIGNUP_INVITE": "synthetic-shared-code"}
+        with self.assertRaisesRegex(ValueError, "school_approval"):
+            Settings.load(env)
+
     def test_cloud_student_password_login_requires_teacher_qr(self):
         settings = Settings.load({"THINKGROW_ENV": "cloud", "GCLOUD_PROJECT": "synthetic-project",
-                                  "THINKGROW_PUBLIC_ORIGIN": "https://example.invalid"})
+                                  "THINKGROW_PUBLIC_ORIGIN": "https://example.invalid",
+                                  "THINKGROW_ADMIN_API_URL": "https://admin.example.invalid",
+                                  "THINKGROW_ADMIN_SERVICE_ACCOUNT_EMAIL": "admin@synthetic-project.iam.gserviceaccount.com",
+                                  "THINKGROW_SERVICE_URL": "https://api.example.invalid"})
         with ThreadingHTTPServer(("127.0.0.1", 0), handler_for(settings)) as server:
             worker = threading.Thread(target=server.serve_forever, daemon=True)
             worker.start()

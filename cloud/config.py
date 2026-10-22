@@ -25,6 +25,10 @@ class Settings:
     production_verified: bool = False
     onboarding_required: bool = False
     student_qr_login_required: bool = False
+    teacher_signup_mode: str = "legacy_invite"
+    admin_api_url: str = ""
+    admin_service_account_email: str = ""
+    service_url: str = ""
 
     @classmethod
     def load(cls, environment=None):
@@ -69,15 +73,53 @@ class Settings:
         state = env.get("THINKGROW_SERVICE_STATE", "active" if mode == "emulator" else "maintenance")
         if state not in {"active", "maintenance"}:
             raise ValueError("THINKGROW_SERVICE_STATE must be active or maintenance")
+        signup_mode = env.get("THINKGROW_TEACHER_SIGNUP_MODE",
+                              "school_approval" if mode == "cloud" else "legacy_invite")
+        if signup_mode not in {"legacy_invite", "school_approval"}:
+            raise ValueError("THINKGROW_TEACHER_SIGNUP_MODE must be legacy_invite or school_approval")
+        if mode == "cloud" and signup_mode != "school_approval":
+            raise ValueError("Cloud signup must use school_approval; the shared invite bypass is disabled")
+        admin_api_url = env.get("THINKGROW_ADMIN_API_URL", "").strip().rstrip("/")
+        admin_service_account_email = env.get("THINKGROW_ADMIN_SERVICE_ACCOUNT_EMAIL", "").strip().lower()
+        service_url = env.get("THINKGROW_SERVICE_URL", "").strip().rstrip("/")
+        if admin_api_url:
+            admin_url = urlsplit(admin_api_url)
+            if (admin_url.scheme not in ({"http", "https"}) or not admin_url.hostname
+                    or admin_url.username or admin_url.password or admin_url.query or admin_url.fragment
+                    or admin_url.path not in {"", "/"}):
+                raise ValueError("THINKGROW_ADMIN_API_URL must be an API service origin")
+        if admin_service_account_email and not re.fullmatch(
+                r"[a-z0-9-]+@[a-z0-9-]+\.iam\.gserviceaccount\.com", admin_service_account_email):
+            raise ValueError("THINKGROW_ADMIN_SERVICE_ACCOUNT_EMAIL is not a service-account email")
+        if service_url:
+            service_parsed = urlsplit(service_url)
+            if (service_parsed.scheme not in {"http", "https"} or not service_parsed.hostname
+                    or service_parsed.username or service_parsed.password or service_parsed.query
+                    or service_parsed.fragment or service_parsed.path not in {"", "/"}):
+                raise ValueError("THINKGROW_SERVICE_URL must be an API service origin")
+            if mode == "cloud" and service_parsed.scheme != "https":
+                raise ValueError("Cloud internal service audience must use HTTPS")
+        if mode == "emulator" and service_url:
+            if urlsplit(service_url).hostname not in {"127.0.0.1", "localhost", "::1"}:
+                raise ValueError("Emulator service URL must use local loopback")
+        if mode == "cloud" and admin_api_url and not admin_api_url.startswith("https://"):
+            raise ValueError("Cloud teacher signup requires THINKGROW_ADMIN_API_URL over HTTPS")
+        if mode == "emulator" and admin_api_url:
+            admin_url = urlsplit(admin_api_url)
+            if admin_url.scheme != "http" or admin_url.hostname not in {"127.0.0.1", "localhost", "::1"}:
+                raise ValueError("Emulator admin API must use local loopback HTTP")
         return cls(mode, project, port, origin.rstrip("/"),
                    env.get("FIREBASE_WEB_API_KEY", ""), env.get("THINKGROW_TEACHER_SIGNUP_INVITE", ""),
                    env.get("FIREBASE_AUTH_EMULATOR_HOST", EMULATOR_HOSTS["FIREBASE_AUTH_EMULATOR_HOST"]),
                    env.get("FIRESTORE_EMULATOR_HOST", EMULATOR_HOSTS["FIRESTORE_EMULATOR_HOST"]),
-                   state, env.get("THINKGROW_PRODUCTION_VERIFIED") == "1", mode == "cloud", mode == "cloud")
+                   state, env.get("THINKGROW_PRODUCTION_VERIFIED") == "1", mode == "cloud", mode == "cloud",
+                   signup_mode, admin_api_url, admin_service_account_email, service_url)
 
     def status(self):
         ready = (self.mode == "cloud" and self.service_state == "active" and self.production_verified
-                 and bool(self.firebase_web_api_key) and bool(self.teacher_signup_invite))
+                 and bool(self.firebase_web_api_key) and self.teacher_signup_mode == "school_approval"
+                 and bool(self.admin_api_url) and bool(self.admin_service_account_email)
+                 and bool(self.service_url))
         return {
             "stage": "phase7",
             "mode": self.mode,
@@ -86,10 +128,12 @@ class Settings:
             "service_state": self.service_state,
             "onboarding_required": self.onboarding_required,
             "student_qr_login_required": self.student_qr_login_required,
+            "teacher_signup_mode": self.teacher_signup_mode,
             "release_scope": "limited_online_pilot",
             "legacy_feature_parity": False,
             "features": {
                 "identity_api": True,
+                "teacher_signup_approval": self.teacher_signup_mode == "school_approval",
                 "authentication": ready,
                 "account_setup": True,
                 "maintenance_write_guard": True,

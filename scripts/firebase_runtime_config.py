@@ -58,21 +58,30 @@ def merge_environment(existing, state, project, activate=False, policy=None):
             raise ValueError("Policy changes require maintenance deployment and verification before activation")
         env[name] = {"name": name, "value": overrides.get(name, current)}
     defaults = {"THINKGROW_ENV": "cloud", "GCLOUD_PROJECT": project,
+                "THINKGROW_TEACHER_SIGNUP_MODE": "school_approval",
                 "THINKGROW_PUBLIC_ORIGIN": f"https://{project}.web.app",
                 "THINKGROW_MEDIA_BUCKET": project + "-media",
                 "THINKGROW_RETENTION_BACKUP_BUCKET": project + "-retention-backups",
                 "THINKGROW_ENGINE_ORIGIN": state.get("cloud_run_url", ""),
                 "THINKGROW_BACKUP_AUDIENCE": state.get("cloud_run_url", ""),
+                "THINKGROW_ADMIN_API_URL": state.get(
+                    "admin_api_url", "https://thinkgrow-admin-api-hsadavgjkq-uc.a.run.app"),
+                "THINKGROW_ADMIN_SERVICE_ACCOUNT_EMAIL": state.get(
+                    "admin_service_account_email", f"thinkgrow-admin-api-sa@{project}.iam.gserviceaccount.com"),
+                "THINKGROW_SERVICE_URL": state.get(
+                    "cloud_run_url", "https://think-grow-api-hsadavgjkq-uc.a.run.app"),
                 "THINKGROW_BACKUP_SCHEDULER_EMAIL": f"think-grow-backup-scheduler@{project}.iam.gserviceaccount.com"}
     for name, value in defaults.items():
         env.setdefault(name, {"name": name, "value": value})
     # These deployment controls must never inherit the previous revision's mode.
     for name, value in {"THINKGROW_ENV": "cloud", "GCLOUD_PROJECT": project,
+                        "THINKGROW_TEACHER_SIGNUP_MODE": "school_approval",
                         "THINKGROW_SERVICE_STATE": "active" if activate else "maintenance",
                         "THINKGROW_PRODUCTION_VERIFIED": "1" if activate else "0"}.items():
         env[name] = {"name": name, "value": value}
+    # The online shared signup code is intentionally not propagated to Cloud Run.
+    env.pop("THINKGROW_TEACHER_SIGNUP_INVITE", None)
     for name, secret in (("THINKGROW_SECRET_MASTER_KEY", "thinkgrow-master-key"),
-                         ("THINKGROW_TEACHER_SIGNUP_INVITE", "thinkgrow-signup-invite"),
                          ("FIREBASE_WEB_API_KEY", "thinkgrow-firebase-web-key")):
         env.setdefault(name, {"name": name, "valueSource": {"secretKeyRef": {"secret": secret, "version": "latest"}}})
     return list(env.values())

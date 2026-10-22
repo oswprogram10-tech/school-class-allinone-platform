@@ -77,6 +77,10 @@
 !cloud/growth_timeline_routes.py
 !cloud/ai_authoring.py
 !cloud/ai_authoring_routes.py
+!cloud/admin_application_bridge.py
+!cloud/admin_directory_routes.py
+!cloud/internal_service_auth.py
+!cloud/school_enrollment.py
 !서버/
 !서버/classroom_security.js
 !게임_서버/
