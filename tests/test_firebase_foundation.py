@@ -80,6 +80,13 @@ class FirebaseFoundationTests(unittest.TestCase):
         self.assertEqual(status, 503)
         self.assertEqual(json.loads(body)["code"], "CLOUD_DATA_MIGRATION_PENDING")
 
+    def test_public_signup_routes_require_the_expected_origin(self):
+        for path in ("/api/essay/signup-school-preview", "/api/essay/join-requests",
+                     "/api/essay/join-requests/status", "/api/essay/join-requests/withdraw"):
+            status, _, body = self.request(path, "POST", "{}", {"Origin": "https://unexpected.invalid"})
+            self.assertEqual(status, 403, path)
+            self.assertEqual(json.loads(body)["code"], "ORIGIN_REJECTED")
+
     def test_private_files_traversal_and_listing_are_not_served(self):
         for path in ("/.env", "/cloud/config.py", "/%2e%2e/version.json", "/%5c..%5cversion.json", "/api/../.env"):
             self.assertEqual(self.request(path)[0], 404, path)
@@ -102,6 +109,14 @@ class FirebaseFoundationTests(unittest.TestCase):
         names = {entry["path"] for entry in manifest["files"]}
         self.assertIn("학생용_프로그램/essay-app.js", names)
         self.assertIn("교사용_프로그램/essay-app.js", names)
+        self.assertIn("cloud-signup-ui.js", names)
+        self.assertIn("email-verification.html", names)
+        self.assertIn("email-verification.js", names)
+        self.assertIn("cloud-email-verification-ui.js", names)
+        teacher_bundle = (self.output / "hosting/교사용_프로그램/essay-app.js").read_bytes()
+        student_bundle = (self.output / "hosting/학생용_프로그램/essay-app.js").read_bytes()
+        self.assertIn(b"/cloud-email-verification-ui.js", teacher_bundle)
+        self.assertNotIn(b"/cloud-email-verification-ui.js", student_bundle)
         self.assertIn("game-content-teacher.html", names)
         self.assertIn("game-content-student.html", names)
         self.assertIn("inquiry-pdf-viewer.html", names)
@@ -124,6 +139,12 @@ class FirebaseFoundationTests(unittest.TestCase):
         self.assertIn('id="cloud-game-link" href="/cloud-games.html" hidden', root_page)
         self.assertTrue((self.output / "hosting" / "cloud-games.html").is_file())
         self.assertNotIn('id="cloud-game-link" href="game-hub.html"', root_page)
+        self.assertIn('id="cloud-signup-ui"', root_page)
+        self.assertNotIn('id="register-form"', root_page)
+        self.assertNotIn('name="signup_invite"', root_page)
+        teacher_bundle = (self.output / "hosting" / "교사용_프로그램" / "essay-app.js").read_text(encoding="utf-8")
+        for endpoint in ("signup-school-preview", "join-requests/status", "join-requests/withdraw"):
+            self.assertIn(endpoint, teacher_bundle)
 
     def test_hosted_inquiry_upload_uses_supported_json_transport(self):
         source = (self.output / "hosting" / "학생용_프로그램" / "inquiry.js").read_text(encoding="utf-8")
@@ -171,7 +192,9 @@ class FirebaseFoundationTests(unittest.TestCase):
                     {"THINKGROW_ENV": "cloud", "GCLOUD_PROJECT": "live-school-project", "THINKGROW_PUBLIC_ORIGIN": "http://example.invalid"}):
             with self.assertRaises(ValueError):
                 Settings.load(env)
-        settings = Settings.load({"THINKGROW_ENV": "cloud", "GCLOUD_PROJECT": "live-school-project", "THINKGROW_PUBLIC_ORIGIN": "https://example.invalid"})
+        settings = Settings.load({"THINKGROW_ENV": "cloud", "GCLOUD_PROJECT": "live-school-project",
+                                 "THINKGROW_PUBLIC_ORIGIN": "https://example.invalid",
+                                 "THINKGROW_ADMIN_API_URL": "https://admin.example.invalid"})
         with self.assertRaises(ValueError):
             handler_for(settings, self.output)
 

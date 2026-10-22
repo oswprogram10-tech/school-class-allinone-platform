@@ -28,6 +28,7 @@ from .classroom_diagnostic_routes import dispatch_classroom_diagnostic_route
 from .growth_timeline_routes import dispatch_growth_timeline_route
 from .ai_authoring_routes import dispatch_ai_authoring_route
 from .identity_routes import dispatch_identity_route
+from .admin_directory_routes import dispatch_admin_directory_route
 from .evaluation_materials_routes import dispatch_evaluation_materials_route
 from .network_diagnostics_routes import dispatch_network_diagnostics_route
 from .service_container import CloudServices
@@ -36,6 +37,8 @@ from .service_container import CloudServices
 MAINTENANCE_POST_ALLOWLIST = frozenset({
     "/api/essay/session", "/api/essay/register", "/api/essay/login", "/api/essay/recover",
     "/api/essay/lesson-login", "/api/essay/logout", "/api/essay/account",
+    "/api/essay/signup-school-preview", "/api/essay/join-requests",
+    "/api/essay/join-requests/status", "/api/essay/join-requests/withdraw",
     "/api/essay/teacher-setup", "/api/essay/teacher-setup-save", "/api/essay/login-measurement",
     "/api/essay/policy", "/api/essay/policy-save", "/api/essay/ai-settings",
     "/api/essay/backup-policy", "/api/essay/backup-policy-save",
@@ -159,6 +162,10 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
 
         def identity_route(self, path):
             return dispatch_identity_route(self, path, settings=settings, identity_provider=identity)
+
+        def admin_directory_route(self, path):
+            return dispatch_admin_directory_route(self, path, settings=settings,
+                                                  identity_provider=identity)
 
         def identity_error(self, error):
             status = getattr(error, "status", 503)
@@ -292,6 +299,9 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                 except Exception as error:
                     self.identity_error(error)
                 return
+            if path.startswith("/api/internal/admin/teachers/"):
+                self.admin_directory_route(path)
+                return
             if path == "/internal/backup/run-due":
                 try:
                     if self.command != "POST":
@@ -307,7 +317,9 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                 return
             identity_paths = {"/api/essay/session", "/api/essay/register", "/api/essay/login",
                               "/api/essay/recover", "/api/essay/lesson-login", "/api/essay/logout",
-                              "/api/essay/account"}
+                              "/api/essay/account", "/api/essay/signup-school-preview",
+                              "/api/essay/join-requests", "/api/essay/join-requests/status",
+                              "/api/essay/join-requests/withdraw"}
             setup_paths = {"/api/essay/teacher-setup", "/api/essay/teacher-setup-save",
                            "/api/essay/login-measurement", "/api/essay/policy", "/api/essay/policy-save",
                            "/api/essay/ai-settings"}

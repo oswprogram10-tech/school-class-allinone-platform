@@ -122,6 +122,10 @@ class AccountSetupService:
         pol = self.db.collection("teacherPolicies").document(owner).get()
         policy = pol.to_dict() if pol.exists else {"approved": False, "external_ai_approved": False}
         doc = row.get("document", defaults())
+        # Stage 4: If active school membership is confirmed, prioritize server-verified school name.
+        # For legacy_unassigned existing teachers, preserve existing user-entered display name.
+        if actor.get("membership_status") == "active" and actor.get("school_name"):
+            doc["school"] = actor["school_name"]
         samples = row.get("login_measurements", [])[-20:]
         times = sorted(s["elapsed_ms"] for s in samples)
         p95 = times[max(0, math.ceil(len(times) * .95) - 1)] if times else None
@@ -140,6 +144,9 @@ class AccountSetupService:
     def save(self, actor, payload):
         owner = self._teacher(actor)
         document = normalize_document(payload.get("document"))
+        # Stage 4: If active school membership is confirmed, ensure authoritative school name is maintained.
+        if actor.get("membership_status") == "active" and actor.get("school_name"):
+            document["school"] = actor["school_name"]
         policy = normalize_policy(payload.get("policy", {}))
         approvals = normalize_approvals(payload.get("cloud_approvals", {}))
         revision = payload.get("revision")

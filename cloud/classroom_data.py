@@ -51,7 +51,7 @@ class ClassroomDataService:
 
     def create_class(self, actor, payload):
         uid = self._teacher_uid(actor)
-        self.identity._teacher_profile(uid)
+        teacher_profile = self.identity._teacher_profile(uid)
         name = _text(payload.get("name"), "학급명", 100)
         grade = _text(payload.get("grade", ""), "학년", 30, False)
         section = _text(payload.get("section", ""), "반", 30, False)
@@ -60,6 +60,22 @@ class ClassroomDataService:
         document = {"id": class_id, "name": name, "grade": grade, "section": section,
                     "owner_id": actor["id"], "active": True, "status": "active",
                     "created_at": created}
+
+        # Stage 4: School affiliation verification
+        client_school_id = payload.get("school_id")
+        verified_school_id = teacher_profile.get("school_id")
+        has_active_membership = (teacher_profile.get("membership_status") == "active" and bool(verified_school_id))
+
+        if client_school_id is not None:
+            if not isinstance(client_school_id, str):
+                raise IdentityError("학교 ID 형식을 확인해 주세요.", 400, "INVALID_REQUEST")
+            if has_active_membership and client_school_id != verified_school_id:
+                raise IdentityError("클라이언트가 전송한 임의의 school_id는 허용되지 않습니다.", 400, "INVALID_SCHOOL_ID")
+            elif not has_active_membership and client_school_id != "":
+                raise IdentityError("소속 학교가 없는 교사는 임의의 school_id를 지정할 수 없습니다.", 403, "MEMBERSHIP_REQUIRED")
+
+        if has_active_membership:
+            document["school_id"] = verified_school_id
         batch = self.db.batch()
         batch.create(self.db.collection("classes").document(class_id), document)
         batch.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {

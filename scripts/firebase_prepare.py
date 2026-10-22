@@ -56,6 +56,13 @@ def essay_bundle(root, teacher):
                     "async function render(view=currentView) {",
                     "async function render(view=currentView) {\n"
                     "if(teacherSetup?.cloud&&!teacherSetup.cloud.data_access_allowed)view='setup';")
+                module["source"] += (
+                    "\nwindow.addEventListener('thinkgrow:teacher-registration-complete',async event=>{"
+                    "try{const detail=event.detail||{};const oldForm=$('register-form');if(oldForm)oldForm.reset();"
+                    "$('created-account').hidden=false;$('created-recovery').textContent='복구 코드: '+detail.registration.recovery_code;"
+                    "user=await api('login',{login:detail.credentials.login,password:detail.credentials.password});"
+                    "currentView='setup';await start();notice('가입을 완료했습니다. 복구 코드를 보관한 뒤 개인 운영 설정을 진행해 주세요.');"
+                    "}catch(error){showError(error);}});\n")
             elif module["path"].endswith("/essay-setup.js"):
                 module["source"] = module["source"].replace("학교 표시 이름 (선택)", "학교 표시 이름 (학생 자료 이용 시 필수)")
                 module["source"] = module["source"].replace(
@@ -71,6 +78,8 @@ def essay_bundle(root, teacher):
         modules.append({"path": "/cloud-account-setup.js", "source": (root / "cloud/site/cloud-account-setup.js").read_text(encoding="utf-8")})
         modules.append({"path": "/cloud-backup-ui.js", "source": (root / "cloud/site/cloud-backup-ui.js").read_text(encoding="utf-8")})
         modules.append({"path": "/cloud-network-diagnostics-ui.js", "source": (root / "cloud/site/cloud-network-diagnostics-ui.js").read_text(encoding="utf-8")})
+        modules.append({"path": "/cloud-email-verification-ui.js", "source": (root / "cloud/site/cloud-email-verification-ui.js").read_text(encoding="utf-8")})
+        modules.append({"path": "/cloud-signup-ui.js", "source": (root / "cloud/site/cloud-signup-ui.js").read_text(encoding="utf-8")})
     for module in modules:
         module["source"] = module["source"].replace("/api/media-download", "/api/essay/media-download")
         if module["path"].endswith("/essay-stage4.js"):
@@ -89,14 +98,14 @@ def cloud_teacher_page(data):
     """Adapt only the generated cloud copy; the local teacher app remains unchanged."""
     page = data.decode("utf-8-sig")
     page = page.replace("처음 사용한다면 교사 PC의 localhost에서 계정을 만들어 주세요. 생성 후 기기·학교망·로그인 목표·개인정보 처리 설정을 안내합니다.",
-                        "교사 이메일과 비밀번호로 로그인합니다. 신규 가입은 운영자에게 받은 초대 코드가 필요합니다. 첫 로그인에서 학교 확인 사항·개인정보 정책·기기 환경을 설정합니다.")
+                        "교사 이메일과 비밀번호로 로그인합니다. 신규 교사는 학교 초대 코드로 가입 승인을 요청하고, 승인 후 계정을 만들 수 있습니다. 첫 로그인에서 학교 확인 사항·개인정보 정책·기기 환경을 설정합니다.")
     page = page.replace('로그인 ID<input name="login" autocomplete="username" required maxlength="80">',
                         '이메일<input name="login" type="email" autocomplete="username" required maxlength="254">')
     page = page.replace('로그인 ID<input name="login" required autocomplete="username" maxlength="80">',
                         '이메일<input name="login" type="email" required autocomplete="username" maxlength="254">')
-    page = page.replace('<label>비밀번호 (12자 이상)<input name="password"',
-                        '<label>학교 초대 코드<input name="signup_invite" type="password" autocomplete="off" maxlength="200"></label>'
-                        '<label>비밀번호 (12자 이상)<input name="password"')
+    page = re.sub(r'<details><summary>교사 계정 만들기</summary><form id="register-form".*?</details>',
+                  '<details><summary>학교 코드로 가입 신청</summary><div id="cloud-signup-ui"></div></details>',
+                  page, count=1, flags=re.S)
     page = page.replace('로그인 ID<input name="login" autocomplete="username" required>',
                         '이메일<input name="login" type="email" autocomplete="username" required maxlength="254">')
     page = page.replace('<a href="./">기존 학급 화면</a>', '<a href="/">온라인 배움터 홈</a>')
