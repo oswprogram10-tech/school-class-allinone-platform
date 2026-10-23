@@ -134,15 +134,45 @@ class FirebaseFoundationTests(unittest.TestCase):
         self.assertFalse(any("node_modules" in name or name.startswith("서버/") for name in names))
         self.assertFalse(manifest["production_ready"])
 
-    def test_root_teacher_game_link_resolves_to_hosted_game_hub(self):
+    def test_login_screen_split_preserves_teacher_and_student_cloud_flows(self):
+        teacher = (self.output / "hosting" / "교사용_프로그램" / "essay.html").read_text(encoding="utf-8")
+        student = (self.output / "hosting" / "학생용_프로그램" / "essay.html").read_text(encoding="utf-8")
+        for page in (teacher, student):
+            self.assertIn('class="login-shell"', page)
+            self.assertIn('class="login-story"', page)
+            self.assertIn('class="login-panel"', page)
+            self.assertIn('id="auth-boot"', page)
+            self.assertIn('id="login-form"', page)
+        self.assertIn('id="cloud-signup-ui"', teacher)
+        self.assertIn('id="recovery-form"', teacher)
+        self.assertNotIn('id="register-form"', teacher)
+        self.assertIn("교사 이메일과 비밀번호로 로그인합니다", teacher)
+        self.assertNotIn("교사용 온라인 배움터입니다", teacher)
+        self.assertIn('name="login" type="email"', teacher)
+        self.assertIn('<form id="login-form" method="post" hidden>', student)
+        self.assertNotIn('id="register-form"', student)
+        self.assertNotIn('id="recovery-form"', student)
+        self.assertIn("개인 입장 QR", student)
+        bundle = (self.output / "hosting" / "교사용_프로그램" / "essay-app.js").read_text(encoding="utf-8")
+        self.assertIn("finishLoginView", bundle)
+        self.assertIn("auth-leaving", bundle)
+        self.assertIn("start({animateLogin:true,focusAfter:true})", bundle)
+        self.assertIn("login-panel-inner", bundle)
+        self.assertIn("email-verification-link", bundle)
+
+    def test_root_teacher_navigation_and_game_link_resolve_to_hosted_pages(self):
         root_page = (self.output / "hosting" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('id="cloud-game-link" href="/cloud-games.html" hidden', root_page)
+        self.assertIn('id="primary-nav"', root_page)
+        self.assertIn('id="brand-home"', root_page)
         self.assertTrue((self.output / "hosting" / "cloud-games.html").is_file())
         self.assertNotIn('id="cloud-game-link" href="game-hub.html"', root_page)
         self.assertIn('id="cloud-signup-ui"', root_page)
         self.assertNotIn('id="register-form"', root_page)
         self.assertNotIn('name="signup_invite"', root_page)
         teacher_bundle = (self.output / "hosting" / "교사용_프로그램" / "essay-app.js").read_text(encoding="utf-8")
+        self.assertIn("cloud-game-link", teacher_bundle)
+        self.assertIn("/cloud-games.html", teacher_bundle)
+        self.assertIn("THINK_GROW_CLOUD_GAME_LINKS=true", teacher_bundle)
         for endpoint in ("signup-school-preview", "join-requests/status", "join-requests/withdraw"):
             self.assertIn(endpoint, teacher_bundle)
 

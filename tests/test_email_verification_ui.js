@@ -108,6 +108,25 @@ test('repeated clicks while the request is pending start only one sign-in', asyn
   assert.equal(h.calls.filter(c => c.url.includes('signInWithPassword')).length, 1);
 });
 
+test('cloud entry link mounts in the split login panel when present', async () => {
+  const authEntries = [], panelEntries = [];
+  const auth = {
+    append(entry) { authEntries.push(entry); },
+    querySelector(selector) { return selector === '.login-panel-inner' ? { append(entry) { panelEntries.push(entry); } } : null; }
+  };
+  function element(tag, text, attrs) { return { tag, text, ...attrs, children: [], append(...children) { this.children.push(...children); } }; }
+  const ctx = vm.createContext({
+    document: { getElementById: id => id === 'auth' ? auth : null },
+    el: element, card: (parent, title) => { const box = element('section', title); parent.push(box); return box; },
+    recordsView: async parent => { parent.push('original-records'); },
+    onboardingView: async parent => { parent.push('original-onboarding'); }
+  });
+  vm.runInContext(fs.readFileSync(path.join(root, 'cloud/site/cloud-email-verification-ui.js'), 'utf8'), ctx);
+  assert.equal(authEntries.length, 0);
+  assert.equal(panelEntries.length, 1);
+  assert.equal(panelEntries[0].children[0].href, '/email-verification.html');
+});
+
 test('cloud entry links remain available before onboarding and preserve existing views', async () => {
   const panels = [], auth = { append(entry) { panels.push(entry); } };
   function element(tag, text, attrs) { return { tag, text, ...attrs, children: [], append(...children) { this.children.push(...children); } }; }

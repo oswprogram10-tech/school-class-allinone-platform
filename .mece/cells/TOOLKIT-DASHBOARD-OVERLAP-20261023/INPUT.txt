@@ -1,0 +1,16 @@
+User report: the common fixed `.toolkit-launcher` (수업 도구) overlays dashboard summary metrics and part of the assignment progress graph on PC/tablet/phone.
+
+Repository: C:\Users\oswtv\Documents\Codex\thinkgrow-platform-integration
+Branch: codex/integrate-remote-main-20261019
+Preserve prior uncommitted cells: UI-NAV-REFRESH-20261023, DASHBOARD-OVERVIEW-20261023, LOGIN-SCREEN-20261023.
+
+Observed source:
+- essay-toolkit.js mounts `#toolkit-launcher` as a child of `body`.
+- essay.css: `.toolkit-launcher{position:fixed;right:20px;bottom:20px;z-index:900;...}`.
+- Dashboard is rendered by essay.js into #workspace; fixed launcher overlaps its cards while scrolling/at viewport bottom.
+
+Constraints:
+- Keep the existing toolkit public open/toggle function and API behavior.
+- Do not change dashboard data aggregation, login, navigation, or auth.
+- Hide/relocate only on dashboard; other views should retain the launcher.
+- Synthetic/local verification only; no commit/push/deploy/install.

@@ -10,7 +10,7 @@ async function stage4View(parent) {
   parent.replaceChildren();
 
   const wrap = el('div', null, { className: 'stage4-container' });
-  wrap.append(el('h1', '🚀 학습 확장·관측·기록 관리 (4단계)'));
+  wrap.append(el('h1', '학습 확장·관측·기록 관리'));
   wrap.append(el('p', '교육과정 기반 근거 검색, 가상 협의 피드백, 비용/토큰 관측, 성장 포트폴리오, 2026 교육부 기재요령 연계 및 데이터 보유 정책을 종합 관리합니다.', { className: 'muted' }));
 
   const currentClassId = window.classId;
@@ -725,7 +725,7 @@ async function stage4View(parent) {
 // -----------------------------------------------------------------------------
 async function studentPortfolioView(parent) {
   parent.replaceChildren();
-  const box = card(parent, '🌱 나의 성장 포트폴리오 (W33)');
+  const box = card(parent, '나의 성장 포트폴리오');
   box.append(el('p', '내가 작성하고 고쳐 쓴 글의 발자취와 선생님의 따뜻한 격려를 모아봅니다. (비공개 교사 관찰 메모는 포함되지 않습니다.)', { className: 'muted' }));
 
   try {

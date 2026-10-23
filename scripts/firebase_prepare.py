@@ -48,7 +48,7 @@ def essay_bundle(root, teacher):
             if module["path"].endswith("/essay.js"):
                 module["source"] = module["source"].replace(
                     "$('workspace').hidden=false; await refresh();",
-                    "$('workspace').hidden=false; ['cloud-game-link','cloud-vote-link'].forEach(id=>{const link=$(id);if(link)link.hidden=false;});"
+                    "$('workspace').hidden=false;window.THINK_GROW_CLOUD_GAME_LINKS=true;"
                     "teacherSetup=await api('teacher-setup');"
                     "if(teacherSetup.cloud.data_access_allowed){await refresh();}"
                     "else{classes=[];problems=[];assignments=[];currentView='setup';}")
@@ -61,7 +61,7 @@ def essay_bundle(root, teacher):
                     "try{const detail=event.detail||{};const oldForm=$('register-form');if(oldForm)oldForm.reset();"
                     "$('created-account').hidden=false;$('created-recovery').textContent='복구 코드: '+detail.registration.recovery_code;"
                     "user=await api('login',{login:detail.credentials.login,password:detail.credentials.password});"
-                    "currentView='setup';await start();notice('가입을 완료했습니다. 복구 코드를 보관한 뒤 개인 운영 설정을 진행해 주세요.');"
+                    "currentView='setup';await start({animateLogin:true,focusAfter:true});notice('가입을 완료했습니다. 복구 코드를 보관한 뒤 개인 운영 설정을 진행해 주세요.');"
                     "}catch(error){showError(error);}});\n")
             elif module["path"].endswith("/essay-setup.js"):
                 module["source"] = module["source"].replace("학교 표시 이름 (선택)", "학교 표시 이름 (학생 자료 이용 시 필수)")
@@ -97,8 +97,9 @@ def essay_bundle(root, teacher):
 def cloud_teacher_page(data):
     """Adapt only the generated cloud copy; the local teacher app remains unchanged."""
     page = data.decode("utf-8-sig")
-    page = page.replace("처음 사용한다면 교사 PC의 localhost에서 계정을 만들어 주세요. 생성 후 기기·학교망·로그인 목표·개인정보 처리 설정을 안내합니다.",
-                        "교사 이메일과 비밀번호로 로그인합니다. 신규 교사는 학교 초대 코드로 가입 승인을 요청하고, 승인 후 계정을 만들 수 있습니다. 첫 로그인에서 학교 확인 사항·개인정보 정책·기기 환경을 설정합니다.")
+    page = page.replace(
+        "교사용 온라인 배움터입니다. 처음이라면 아래에서 계정을 만든 뒤 개인 운영 설정과 학교 확인을 완료해 주세요. 학생은 선생님이 발급한 개인 입장 QR로 로그인하고, 게임·투표는 별도 안내 QR로 참여합니다.",
+        "교사 이메일과 비밀번호로 로그인합니다. 신규 교사는 학교 초대 코드로 가입 승인을 요청하고, 승인 후 계정을 만들 수 있습니다. 첫 로그인에서 학교 확인 사항·개인정보 정책·기기 환경을 설정합니다.")
     page = page.replace('로그인 ID<input name="login" autocomplete="username" required maxlength="80">',
                         '이메일<input name="login" type="email" autocomplete="username" required maxlength="254">')
     page = page.replace('로그인 ID<input name="login" required autocomplete="username" maxlength="80">',
@@ -108,11 +109,6 @@ def cloud_teacher_page(data):
                   page, count=1, flags=re.S)
     page = page.replace('로그인 ID<input name="login" autocomplete="username" required>',
                         '이메일<input name="login" type="email" autocomplete="username" required maxlength="254">')
-    page = page.replace('<a href="./">기존 학급 화면</a>', '<a href="/">온라인 배움터 홈</a>')
-    page = page.replace('<a href="game-hub.html">통합 게임 관제실</a>',
-                        '<a id="cloud-game-link" href="/cloud-games.html" hidden>통합 게임 관제실</a>')
-    page = page.replace('<a href="vote.html">익명 투표·룰렛</a>',
-                        '<a id="cloud-vote-link" href="vote.html" hidden>익명 투표·룰렛</a>')
     return page.encode("utf-8")
 
 
@@ -120,8 +116,8 @@ def cloud_student_page(data):
     """Make online student access start from a teacher-issued, one-use QR card."""
     page = data.decode("utf-8-sig")
     page = page.replace(
-        '<p>선생님이 알려준 학생 ID와 접속 코드를 입력하세요.</p>',
-        '<p>학생은 선생님이 나눠 준 개인 입장 QR을 먼저 스캔해야 로그인할 수 있습니다.</p>')
+        '선생님이 알려준 학생 ID와 접속 코드를 입력하세요.',
+        '학생은 선생님이 나눠 준 개인 입장 QR을 먼저 스캔해야 로그인할 수 있습니다.')
     page = page.replace('<form id="login-form" method="post">',
                         '<form id="login-form" method="post" hidden>')
     page = page.replace(

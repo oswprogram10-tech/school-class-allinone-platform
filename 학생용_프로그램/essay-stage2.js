@@ -34,7 +34,7 @@ function applyViewSettings(settings) {
 
 function renderViewSettingsPanel(parent) {
   const box = el('section', null, { className: 'card settings-panel' });
-  box.append(el('h2', '👓 화면 맞춤 및 접근성 설정'));
+  box.append(el('h2', '화면 맞춤 및 접근성 설정'));
   box.append(el('p', '글자 크기, 줄 간격, 고대비 모드를 나에게 맞게 조절할 수 있습니다. 개인 설정은 이 기기에 보존됩니다.'));
 
   const current = loadViewSettings();
