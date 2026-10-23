@@ -3,7 +3,7 @@
 실제 계정·학생 기록·DB·배포 설정을 열지 않고 합성 자료와 새 임시 폴더만 사용합니다.
 
 ```powershell
-node --test --test-concurrency=1 tests/core.test.cjs tests/classroom.test.cjs tests/frontend.test.cjs tests/http.test.cjs tests/load.test.cjs tests/gateway.test.cjs
+node --test --test-concurrency=1 tests/core.test.cjs tests/map.test.cjs tests/classroom.test.cjs tests/frontend.test.cjs tests/http.test.cjs tests/load.test.cjs tests/gateway.test.cjs
 python tests/local_gateway.test.py --node "Node 실행 파일의 전체 경로"
 ```
 
@@ -23,3 +23,9 @@ python tools/check_release.py --output "검토 산출물 폴더" --node "Node �
 ```
 
 패치 생성은 기존 파일을 읽어 별도 수정안을 만들며 원본을 수정하지 않습니다. 패치 적용 가능성 확인은 저장소 루트에서 `git apply --check`로 수행합니다. 설치 준비 ZIP의 내용·매니페스트·변환된 서버 기동은 별도 검사하며, 미서명 설치 차단도 기대 결과로 확인합니다. 서명키나 실제 설치·배포 상태는 변경하지 않습니다.
+
+## 0.4.0 지형 확장 검증
+
+20×20칸·400칸 한도, 실제 외곽·도로 연결의 시드 변화, 높이 삼각형 보간, 땅/높이 편집의 저장·복원, 경사·광장·도달 가능성 거부, 회전·크기가 있는 임시 프롭, 이전 평면 수업 호환과 서버 높이 판정을 확인합니다. 지형 실험실에서 설정·붓·취소·JSON 저장/가져오기를 확인하고, 기존 두 게이트웨이·30명 검증도 재실행합니다. 실제 학교망·실물 기기 검증과 구분합니다.
+
+최대 지형 부하 검증은 `EDUWORLD_LOAD_TERRAIN=max`로 지정합니다. 20×20 직사각형·산등성이·고저차 강도 24를 사용하며, `EDUWORLD_LOAD_TICKS=300`과 함께 약 30초간 4,500건을 측정합니다.

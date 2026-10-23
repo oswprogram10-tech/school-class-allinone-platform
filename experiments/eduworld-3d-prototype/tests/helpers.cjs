@@ -17,11 +17,11 @@ class Client{
   return {first,pump,get count(){return count;},get latest(){return latest;},get bytes(){return bytes;},close:async()=>{controller.abort();try{await reader.cancel();await pump;}catch{}}};
  }
 }
-async function serverFixture(t,{count=2,subject='english',options={}}={}){
+async function serverFixture(t,{count=2,subject='english',lessonInput=null,options={}}={}){
  const app=createApplication({store:new Store(null,{memory:true}),setupToken:'synthetic-setup-code',...options});await app.listen(0);let closed=false;t.after(async()=>{if(!closed)await app.close();});const base='http://127.0.0.1:'+app.server.address().port,teacher=new Client(base);
  const registration=await teacher.post('register',{username:'teacher.one',name:'합성 교사',pass:'Synthetic-only-password-2026'},{'X-Setup-Token':'synthetic-setup-code'});if(registration.status!==200)throw Error('Setup failed '+registration.value.error);
  const row=(await teacher.post('classes',{title:'합성 학급',names:Array.from({length:count},(_,i)=>'합성 학생 '+(i+1))})).value;
- const lesson=(await teacher.post('lessons',L.defaultLesson(subject))).value;
+ const lesson=(await teacher.post('lessons',lessonInput||L.defaultLesson(subject))).value;
  const students=[];for(const entry of row.students){const client=new Client(base);const joined=await client.post('join',{classCode:row.code,studentCode:entry.code});client.student=joined.value.actor.id;await client.post('connect',{tabId:client.tabId});students.push(client);}
  const run=(await teacher.post('start',{classId:row.id,lessonId:lesson.id,practice:true})).value.run;
  return {app,base,teacher,row,lesson,students,run,close:async()=>{closed=true;await app.close();}};

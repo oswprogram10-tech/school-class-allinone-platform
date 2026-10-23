@@ -118,3 +118,8 @@ test('odd-sized classes can assign a waiting student after another pair complete
  f.model.control(f.teacher,{classId:f.row.id,runId:f.run.id,action:'assign-pair',studentId:f.students[2].id,partnerId:f.students[0].id});
  assert.equal(f.model.snapshot(f.students[2],f.row.id).run.pair.role,'navigator');assert.equal(f.model.snapshot(f.students[1],f.row.id).run.pair.role,'complete');assert.equal(Object.keys(run.results).length,2);assert.equal(f.model.snapshot(f.teacher,f.row.id).run.totalRounds,4);
 });
+
+test('server derives elevation from terrain, ignores client height, and preserves immutable terrain snapshots',()=>{
+ const f=fixture(),runner=f.students[1],run=f.model.data.runs[f.run.id];f.send(runner,'move',{x:1,z:0,y:99999});const a=run.actors[runner.id];assert.equal(a.y,L.heightAt(run.lesson,a.x,a.z));assert.notEqual(a.y,99999);assert.ok(a.y>0);
+ const draft=L.clone(f.lesson.draft);draft.map.relief='ridge';f.model.saveLesson(f.teacher,f.lesson.id,draft,1);assert.equal(run.lesson.map.relief,'hills');f.model.control(f.teacher,{classId:f.row.id,runId:f.run.id,action:'gather'});assert.equal(a.y,L.heightAt(run.lesson,0,0));
+});

@@ -2,10 +2,18 @@
 const http=require('node:http'),https=require('node:https'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto');
 const {Store}=require('./server/store.cjs'),{Classroom,Fault}=require('./server/classroom.cjs'),{verifyProxy,attachSnapshots}=require('./server/platform.cjs');
 const Lessons=require('./src/lessons.js');
-const ROOT=__dirname,VERSION='0.3.0';
-const STATIC=new Set(['home.html','index.html','teacher.html','student.html','room.html','performance.html','styles.css','classroom.css','src/core.js','src/lessons.js','src/app.js','src/api.js','src/teacher.js','src/student.js','src/room.js','src/view.js','src/performance.js','vendor/three.min.js']);
+const ROOT=__dirname,VERSION='0.4.0';
+const STATIC=new Set(['home.html','index.html','teacher.html','student.html','room.html','performance.html','map-lab.html','styles.css','classroom.css','src/core.js','src/map.js','src/map-editor.js','src/map-lab.js','src/lessons.js','src/app.js','src/api.js','src/teacher.js','src/student.js','src/room.js','src/view.js','src/performance.js','vendor/three.min.js']);
 const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8'};
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function worksheetMap(lesson){
+ const world=Lessons.worldFor(lesson),bounds=world.bounds||{minX:-42,minZ:-42,maxX:42,maxZ:42},span=Math.max(bounds.maxX-bounds.minX,bounds.maxZ-bounds.minZ),scale=380/span,px=x=>20+(x-bounds.minX)*scale,pz=z=>20+(z-bounds.minZ)*scale;let shapes='';
+ if(world.terrain){const t=world.terrain;for(let j=0;j<t.depth;j++)for(let i=0;i<t.width;i++)if(t.cells[j*t.width+i])shapes+='<rect x="'+px(bounds.minX+i*12)+'" y="'+pz(bounds.minZ+j*12)+'" width="'+(12*scale+.2)+'" height="'+(12*scale+.2)+'" fill="#dfe7d5"/>';for(const edge of world.segments)shapes+='<line x1="'+px(edge.a.x)+'" y1="'+pz(edge.a.z)+'" x2="'+px(edge.b.x)+'" y2="'+pz(edge.b.z)+'" stroke="#fffdf2" stroke-width="'+(6.4*scale)+'"/>';}
+ else for(const line of world.roads){shapes+='<path d="M '+px(line)+' 20 V 400 M 20 '+pz(line)+' H 400" stroke="#ddd" stroke-width="'+(6.4*scale)+'"/>';}
+ for(const edge of lesson.closures)shapes+='<line x1="'+px(edge.a.x)+'" y1="'+pz(edge.a.z)+'" x2="'+px(edge.b.x)+'" y2="'+pz(edge.b.z)+'" stroke="#b77b61" stroke-width="3"/>';
+ for(const p of lesson.landmarks){const x=px(p.x),z=pz(p.z),right=x>290;shapes+='<g><circle cx="'+x+'" cy="'+z+'" r="4"/><text x="'+(x+(right?-6:6))+'" y="'+(z-5)+'" text-anchor="'+(right?'end':'start')+'">'+escape(p.name)+'</text></g>';}
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420">'+shapes+'</svg>';
+}
 function createApplication(options={}){
  const proxy=options.proxy||null,store=options.store||new Store(options.dataDir||path.join(os.homedir(),'.eduworld-3d','data'));
  const model=new Classroom(store,{now:options.now,proxy:Boolean(proxy)}),setupToken=options.setupToken||crypto.randomBytes(24).toString('base64url');
@@ -92,7 +100,7 @@ function createApplication(options={}){
     if(route==='/api/worksheet'&&req.method==='GET'){
      const record=model.lessonOwner(current,url.searchParams.get('lessonId')),revisionId=url.searchParams.get('revisionId');const revision=revisionId?record.revisions.find(r=>r.id===revisionId):null;
      if(revisionId&&!revision)throw new Fault('REVISION_NOT_FOUND',404);const lesson=revision?revision.lesson:record.draft;
-     const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420">'+lesson.landmarks.map(p=>'<g><circle cx="'+(210+p.x*4)+'" cy="'+(210+p.z*4)+'" r="6"/><text x="'+(220+p.x*4)+'" y="'+(214+p.z*4)+'">'+escape(p.name)+'</text></g>').join('')+'</svg>';
+     const svg=worksheetMap(lesson);
      res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Disposition':'inline','Cache-Control':'no-store'});
      res.end('<!doctype html><html lang="ko"><meta charset="utf-8"><title>'+escape(lesson.title)+' 학습지</title><link rel="stylesheet" href="./../classroom.css"><body class="worksheet"><h1>'+escape(lesson.title)+'</h1><p>이름 __________ 짝 __________ 날짜 __________</p><p>지도 번호 '+lesson.seed+' · '+(revision?'판본 '+revision.number:'초안')+' · '+(lesson.curriculum.reviewed?'교사 검수 표시':'검수 전 연습')+'</p>'+svg+'<h2>안내자 기록</h2><p>상대에게 설명할 내용: __________________________________________</p><h2>이동자·제작자 기록</h2><p>따라 한 순서와 결과: __________________________________________</p><p>역할을 바꾼 뒤 알게 된 점: ____________________________________</p><p>성취기준: '+escape(lesson.curriculum.standardCode||'검수 전')+'</p><p>자료 출처: '+escape(lesson.curriculum.source)+'</p><p>브라우저의 인쇄 메뉴에서 출력하거나 PDF로 저장하세요.</p></body></html>');return;
     }
