@@ -18,21 +18,24 @@ from integration_patch import GAME, REPO, RUNTIME
 
 
 def check(output,node):
-    hashes=json.loads((output/'EduWorld_3D_Package_Hashes_0.3.0.json').read_text(encoding='utf-8'))
+    hashes=json.loads((output/'EduWorld_3D_Package_Hashes_0.4.0.json').read_text(encoding='utf-8'))
     for entry in hashes['files']:
         raw=(output/entry['name']).read_bytes();assert len(raw)==entry['bytes'] and hashlib.sha256(raw).hexdigest()==entry['sha256']
-    with zipfile.ZipFile(output/'EduWorld_3D_Classroom_0.3.0.zip') as archive:
+    with zipfile.ZipFile(output/'EduWorld_3D_Classroom_0.4.0.zip') as archive:
         assert archive.testzip() is None
         names=set(archive.namelist())
         assert all('eduworld-3d/'+name in names for name in RUNTIME)
         assert not any('/data/' in name or name.endswith(('.tmp','.bak','.lock')) for name in names)
-    html=(output/'EduWorld_3D_Standalone_0.3.0.html').read_text(encoding='utf-8')
+    html=(output/'EduWorld_3D_Standalone_0.4.0.html').read_text(encoding='utf-8')
     assert not re.search(r'<script\b[^>]*\bsrc=',html,re.I) and '<link rel="stylesheet"' not in html
     assert 'The MIT License' in html and 'EduWorldCore' in html
+    map_html=(output/'EduWorld_3D_Map_Lab_0.4.0.html').read_text(encoding='utf-8')
+    assert not re.search(r'<script\b[^>]*\bsrc=',map_html,re.I) and '<link rel="stylesheet"' not in map_html
+    assert 'EduMapEditor' in map_html and '20×20' in map_html
     directory=Path(tempfile.mkdtemp(prefix='eduworld-test-package-')).resolve();child=None
     try:
         module=directory/'module';module.mkdir()
-        with zipfile.ZipFile(output/'EduWorld_3D_Module_UNSIGNED_0.3.0.zip') as archive:
+        with zipfile.ZipFile(output/'EduWorld_3D_Module_UNSIGNED_0.4.0.zip') as archive:
             assert archive.testzip() is None
             for item in archive.infolist():
                 target=(module/item.filename).resolve();assert target.is_relative_to(module) and not item.is_dir()
@@ -60,7 +63,7 @@ def check(output,node):
         for _ in range(100):
             try:
                 with urllib.request.urlopen(f'http://127.0.0.1:{port}/api/health',timeout=.3) as response:health=json.load(response)
-                assert health['version']=='0.3.0';break
+                assert health['version']=='0.4.0';break
             except OSError:
                 if child.poll() is not None:raise AssertionError(child.stderr.read().decode())
                 time.sleep(.05)
@@ -68,8 +71,8 @@ def check(output,node):
         for source in RUNTIME:
             if source.endswith('.cjs') or source.endswith('.txt'):continue
             with urllib.request.urlopen(f'http://127.0.0.1:{port}/'+source,timeout=2) as response:assert response.status==200
-        report={'version':'0.3.0','hashesVerified':True,'classroomZipFiles':len(names),'moduleFiles':len(list(module.rglob('*'))),'runtimeFiles':len(RUNTIME),'staticReferencesComplete':True,'transformedJavaScriptSyntax':True,'packagedServerHealth':health,'unsignedInstallCorrectlyRejected':True,'standaloneFullyEmbedded':True,'standaloneDirectBrowserOpenVerified':False,'existingAppModified':False}
-        (output/'EduWorld_3D_Package_Verification_0.3.0.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8');print(json.dumps(report,ensure_ascii=False))
+        report={'version':'0.4.0','hashesVerified':True,'classroomZipFiles':len(names),'moduleFiles':len(list(module.rglob('*'))),'runtimeFiles':len(RUNTIME),'staticReferencesComplete':True,'transformedJavaScriptSyntax':True,'packagedServerHealth':health,'unsignedInstallCorrectlyRejected':True,'standaloneFullyEmbedded':True,'terrainLabFullyEmbedded':True,'standaloneDirectBrowserOpenVerified':False,'existingAppModified':False}
+        (output/'EduWorld_3D_Package_Verification_0.4.0.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8');print(json.dumps(report,ensure_ascii=False))
     finally:
         if child:
             child.terminate()

@@ -72,7 +72,7 @@ class Classroom{
   need(revision||(practice&&!this.proxy),'PUBLISHED_REVISION_REQUIRED',409);
   const lesson=clone(revision?revision.lesson:record.draft);need(!this.proxy||lesson.curriculum.reviewed,'CURRICULUM_REVIEW_REQUIRED',409);
   const run={id:id(),classId,ownerId:actor.id,lessonId,revisionId:revision?.id||null,practice:!revision,lesson,status:'running',frozen:false,createdAt:this.now(),pairs:[],actors:{},receipts:{},results:{}};
-  row.students.forEach(s=>{run.actors[s.id]={id:s.id,name:s.name,x:0,z:0,heading:Math.PI,lastSeq:0,help:false};});
+  row.students.forEach(s=>{run.actors[s.id]={id:s.id,name:s.name,x:0,y:Lessons.heightAt(lesson,0,0),z:0,heading:Math.PI,lastSeq:0,help:false};});
   for(let i=0;i<row.students.length;i+=2)run.pairs.push({id:id(),members:row.students.slice(i,i+2).map(s=>s.id),round:0,variants:[this.randomInt(16),this.randomInt(16)],status:'active',phase:lesson.subject==='english'?'checkpoint':lesson.subject==='social'?'guide':'work',message:'',work:[],attempts:0});
   run.worldHash=Lessons.worldFor(lesson).fingerprint;this.data.runs[run.id]=run;row.currentRun=run.id;this.save();return this.snapshot(actor,classId);
  }
@@ -83,7 +83,7 @@ class Classroom{
  finish(run,pair){
   const key=pair.id+':'+pair.round;if(run.results[key])return;
   run.results[key]={pairId:pair.id,round:pair.round,navigator:pair.members[pair.round%2],runner:pair.members[(pair.round+1)%2],subject:run.lesson.subject,completedAt:this.now(),attempts:pair.attempts};
-  if(pair.round===0){pair.round=1;pair.phase=run.lesson.subject==='english'?'checkpoint':run.lesson.subject==='social'?'guide':'work';pair.message='역할을 바꾸었어요.';pair.work=[];pair.attempts=0;for(const member of pair.members){const a=run.actors[member];a.x=0;a.z=0;a.heading=Math.PI;this.moves.delete(run.id+':'+member);}}
+  if(pair.round===0){pair.round=1;pair.phase=run.lesson.subject==='english'?'checkpoint':run.lesson.subject==='social'?'guide':'work';pair.message='역할을 바꾸었어요.';pair.work=[];pair.attempts=0;for(const member of pair.members){const a=run.actors[member];a.x=0;a.y=Lessons.heightAt(run.lesson,0,0);a.z=0;a.heading=Math.PI;this.moves.delete(run.id+':'+member);}}
   else pair.status='complete';
   this.save();
  }
@@ -112,12 +112,12 @@ class Classroom{
     const now=this.now(),key=run.id+':'+actor.id,last=this.moves.get(key)??now-100,dt=Math.min(Math.max((now-last)/1000,0),.25);this.moves.set(key,now);
     const dx=Number(input.x),dz=Number(input.z);need(Number.isFinite(dx)&&Number.isFinite(dz)&&Math.abs(dx)<=1&&Math.abs(dz)<=1,'MOVEMENT_INVALID');
     const length=Math.max(1,Math.hypot(dx,dz));let remaining=dt;
-    while(remaining>0){const step=Math.min(.025,remaining),x=a.x+dx/length*Core.SPEED*step,z=a.z+dz/length*Core.SPEED*step;if(Lessons.walkable(run.lesson,x,a.z))a.x=x;if(Lessons.walkable(run.lesson,a.x,z))a.z=z;remaining-=step;}
-    if(dx||dz)a.heading=Math.atan2(dx,dz);a.lastSeq=input.seq;this.dirty=true;
+    while(remaining>0){const step=Math.min(.025,remaining),x=a.x+dx/length*Core.SPEED*step,z=a.z+dz/length*Core.SPEED*step;if(Lessons.canStep(run.lesson,{x:a.x,z:a.z},{x,z:a.z}))a.x=x;if(Lessons.canStep(run.lesson,{x:a.x,z:a.z},{x:a.x,z}))a.z=z;remaining-=step;}
+    a.y=Lessons.heightAt(run.lesson,a.x,a.z);if(dx||dz)a.heading=Math.atan2(dx,dz);a.lastSeq=input.seq;this.dirty=true;
     if(task.kind==='route'&&pair.phase==='checkpoint'&&Math.hypot(a.x-task.checkpoint.x,a.z-task.checkpoint.z)<1.25){pair.phase='guide';this.save();}
     if(['route','facility'].includes(task.kind)&&pair.phase==='travel'&&Math.hypot(a.x-task.target.x,a.z-task.target.z)<1.25)this.finish(run,pair);
    }
-   result={ok:true,x:a.x,z:a.z,seq:a.lastSeq};
+   result={ok:true,x:a.x,y:a.y,z:a.z,seq:a.lastSeq};
   }else if(input.action==='work'){
    need(role==='runner','RUNNER_REQUIRED',403);need(['voxels','foodweb'].includes(task.kind),'WORK_NOT_SUPPORTED');
    need(Array.isArray(input.work)&&input.work.length<=27&&new Set(input.work).size===input.work.length,'WORK_INVALID');
@@ -130,7 +130,7 @@ class Classroom{
     if(JSON.stringify([...pair.work].sort())===JSON.stringify([...expected].sort()))this.finish(run,pair);else{pair.attempts++;result={ok:false,feedback:'구성한 모양이나 연결을 다시 확인해 보세요.'};this.save();}
    }else if(task.kind==='program'){
     let executed;try{executed=Lessons.program(run.lesson,input.commands);}catch(e){throw new Fault(e.message);}
-    if(Math.hypot(executed.x-task.target.x,executed.z-task.target.z)<.5){a.x=executed.x;a.z=executed.z;this.finish(run,pair);}else{pair.attempts++;this.save();result={ok:false,feedback:'프로그램의 마지막 위치가 목표와 달라요.',trail:executed.trail};}
+    if(Math.hypot(executed.x-task.target.x,executed.z-task.target.z)<.5){a.x=executed.x;a.y=executed.y;a.z=executed.z;this.finish(run,pair);}else{pair.attempts++;this.save();result={ok:false,feedback:'프로그램의 마지막 위치가 목표와 달라요.',trail:executed.trail};}
    }else throw new Fault('SUBMIT_NOT_SUPPORTED');
   }else throw new Fault('ACTION_INVALID');
   if(input.action!=='move'){run.receipts[receiptKey]=clone(result);if(Object.keys(run.receipts).length>5000)delete run.receipts[Object.keys(run.receipts)[0]];this.save();}
@@ -139,14 +139,14 @@ class Classroom{
  control(actor,{classId,runId,action,studentId,partnerId,x,z}){
   this.owner(actor,classId);const run=this.runFor(actor,classId,runId);
   if(action==='freeze')run.frozen=true;else if(action==='resume')run.frozen=false;else if(action==='end')run.status='ended';
-  else if(action==='gather'){for(const a of Object.values(run.actors)){a.x=0;a.z=0;}}
-  else if(action==='teleport'){need(run.actors[studentId]&&Number.isFinite(x)&&Number.isFinite(z)&&Lessons.walkable(run.lesson,x,z),'TELEPORT_INVALID');run.actors[studentId].x=x;run.actors[studentId].z=z;}
+  else if(action==='gather'){for(const a of Object.values(run.actors)){a.x=0;a.y=Lessons.heightAt(run.lesson,0,0);a.z=0;}}
+  else if(action==='teleport'){need(run.actors[studentId]&&Number.isFinite(x)&&Number.isFinite(z)&&Lessons.walkable(run.lesson,x,z),'TELEPORT_INVALID');run.actors[studentId].x=x;run.actors[studentId].y=Lessons.heightAt(run.lesson,x,z);run.actors[studentId].z=z;}
   else if(action==='assign-pair'){
    need(studentId!==partnerId&&run.actors[studentId]&&run.actors[partnerId],'PAIR_SELECTION_INVALID');
    for(const member of [studentId,partnerId]){const old=this.pairFor(run,member);need(old.status==='complete'||old.members.length<2,'PAIR_BUSY',409);}
    for(const p of run.pairs)p.members=p.members.filter(member=>![studentId,partnerId].includes(member));run.pairs=run.pairs.filter(p=>p.members.length);
    run.pairs.push({id:id(),members:[studentId,partnerId],round:0,variants:[this.randomInt(16),this.randomInt(16)],status:'active',phase:run.lesson.subject==='english'?'checkpoint':run.lesson.subject==='social'?'guide':'work',message:'선생님이 새 짝을 배정했어요.',work:[],attempts:0});
-   for(const member of [studentId,partnerId]){run.actors[member].x=0;run.actors[member].z=0;this.moves.delete(run.id+':'+member);}
+   for(const member of [studentId,partnerId]){run.actors[member].x=0;run.actors[member].y=Lessons.heightAt(run.lesson,0,0);run.actors[member].z=0;this.moves.delete(run.id+':'+member);}
   }
   else if(action==='ack-help'){need(run.actors[studentId],'STUDENT_NOT_FOUND');run.actors[studentId].help=false;}
   else throw new Fault('CONTROL_INVALID');this.save();return {ok:true};
@@ -154,7 +154,7 @@ class Classroom{
  snapshot(actor,classId){
   const row=this.classFor(actor,classId),run=this.data.runs[row.currentRun];
   if(!run)return {actor:{id:actor.id,name:actor.name,role:actor.role},class:{id:row.id,title:row.title},run:null};
-  const common={actor:{id:actor.id,name:actor.name,role:actor.role},class:{id:row.id,title:row.title},run:{id:run.id,status:run.status,frozen:run.frozen,practice:run.practice,lesson:clone(run.lesson),hash:run.worldHash||Lessons.worldFor(run.lesson).fingerprint,players:Object.values(run.actors).map(a=>({id:a.id,name:a.name,x:a.x,z:a.z,heading:a.heading,help:a.help,online:(this.connections.get(a.id)?.seen||0)>this.now()-15000})),completedRounds:Object.keys(run.results).length,totalRounds:Object.keys(run.results).length+run.pairs.filter(p=>p.members.length===2&&p.status==='active').reduce((sum,p)=>sum+2-p.round,0)}};
+  const common={actor:{id:actor.id,name:actor.name,role:actor.role},class:{id:row.id,title:row.title},run:{id:run.id,status:run.status,frozen:run.frozen,practice:run.practice,lesson:clone(run.lesson),hash:run.worldHash||Lessons.worldFor(run.lesson).fingerprint,players:Object.values(run.actors).map(a=>({id:a.id,name:a.name,x:a.x,y:a.y??Lessons.heightAt(run.lesson,a.x,a.z),z:a.z,heading:a.heading,help:a.help,online:(this.connections.get(a.id)?.seen||0)>this.now()-15000})),completedRounds:Object.keys(run.results).length,totalRounds:Object.keys(run.results).length+run.pairs.filter(p=>p.members.length===2&&p.status==='active').reduce((sum,p)=>sum+2-p.round,0)}};
   if(actor.role==='teacher'){common.run.pairs=run.pairs.map(p=>({...clone(p),task:this.task(run,p)}));common.run.results=Object.values(run.results).map(clone);return common;}
   common.run.lesson.curriculum.notes='';const pair=this.pairFor(run,actor.id),role=this.role(pair,actor.id),task=this.task(run,pair);
   const mine={id:pair.id,round:pair.round,status:pair.status,role,phase:pair.phase,message:pair.message,partner:pair.members.find(x=>x!==actor.id),work:clone(pair.work),seq:run.actors[actor.id].lastSeq,kind:task.kind};

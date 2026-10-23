@@ -12,5 +12,6 @@
   stream.addEventListener('blocked',event=>{stream.close();onBlocked?.(JSON.parse(event.data));});stream.onerror=()=>onError?.(Error('연결을 다시 확인하고 있어요.'));return stream;
  }
  function download(filename,value,type='application/json'){const url=URL.createObjectURL(new Blob([typeof value==='string'?value:JSON.stringify(value,null,2)],{type}));const link=document.createElement('a');link.href=url;link.download=filename;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+ window.addEventListener('pageshow',event=>{if(event.persisted&&document.body.classList.contains('room'))location.reload();});
  window.EduApi={request,events,download,tabId,student,messages};
 })();

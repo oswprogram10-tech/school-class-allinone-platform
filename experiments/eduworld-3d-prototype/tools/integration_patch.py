@@ -7,7 +7,7 @@ from pathlib import Path
 GAME = Path(__file__).resolve().parents[1]
 REPO = GAME.parents[1]
 PREFIX = "experiments/eduworld-3d-prototype/"
-RUNTIME = ["home.html", "index.html", "teacher.html", "student.html", "room.html", "performance.html", "styles.css", "classroom.css", "server.cjs", "server/store.cjs", "server/classroom.cjs", "server/platform.cjs", "server/tasks.cjs", "src/core.js", "src/lessons.js", "src/app.js", "src/api.js", "src/teacher.js", "src/student.js", "src/room.js", "src/view.js", "src/performance.js", "vendor/three.min.js", "vendor/THREE_LICENSE.txt"]
+RUNTIME = ["home.html", "index.html", "teacher.html", "student.html", "room.html", "performance.html", "map-lab.html", "styles.css", "classroom.css", "server.cjs", "server/store.cjs", "server/classroom.cjs", "server/platform.cjs", "server/tasks.cjs", "src/core.js", "src/map.js", "src/map-editor.js", "src/map-lab.js", "src/lessons.js", "src/app.js", "src/api.js", "src/teacher.js", "src/student.js", "src/room.js", "src/view.js", "src/performance.js", "vendor/three.min.js", "vendor/THREE_LICENSE.txt"]
 
 
 def replace_once(source, old, new):

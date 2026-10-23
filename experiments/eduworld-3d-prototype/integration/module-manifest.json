@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "id": "eduworld-3d",
   "name": "EduWorld 3D 학급 수업",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": "Thinkgrow 신규 게임 개발",
   "description": "안내자와 이동자·제작자가 역할을 교대하는 독립 다교과 3D 학급 수업",
   "category": "교과 협력 학습",
