@@ -4,7 +4,7 @@ Review date: 2026-10-23 (Asia/Seoul)
 
 Cell: `UI-NAV-REFRESH-20261023`
 
-Outcome: **follow-up fixes verified**. The initial review found three reproducible UI regressions; the follow-up review below confirms that all three have been corrected in the current uncommitted worktree. The four teacher categories, three student categories, adjacent logo/navigation layout, and responsive shell remain implemented.
+Outcome: **follow-up fixes verified**. The initial review found three reproducible UI regressions; the follow-up review below confirms that all three were corrected in the worktree at review time. The four teacher categories, three student categories, adjacent logo/navigation layout, and responsive shell remain implemented.
 
 ## Independent verification
 
@@ -85,6 +85,15 @@ Evidence: `tests/device-results/dashboard-overview/teacher-dashboard-desktop-ful
 - Visually reviewed updated desktop and phone captures. The fixed launcher no longer covers the summary or chart; the in-flow button is visible in the dashboard intro.
 - OpenCode's local CDP report records non-overlap and action-open/close checks at 1440, 1024, 768, and 390px, and restoration of the fixed launcher after navigating to assignments. Those reported browser checks were not independently rerun in this review.
 - Follow-up screenshots: `tests/device-results/toolkit-dashboard-overlap/teacher-dashboard-toolkit-desktop.png` and `teacher-dashboard-toolkit-phone-full.png`.
+
+## Release status — 2026-10-23
+
+- Commit `62a9b63acaefdfc5fd360ce81449ea753120b191` (`feat: refresh teacher and student learning UI`) was pushed to `codex/integrate-remote-main-20261019`; GitHub compare confirmed the remote branch matches the commit.
+- `python -B scripts/firebase_prepare.py` generated a local Hosting bundle with 302 files and 10,660,341 bytes. No production deployment was run.
+- Focused checks: Node UI suites **36 passed**; `python -B tests/test_essay_assets.py` exited successfully; `PYTHONPATH=.` Firebase foundation suite **14 passed** after allowing its local loopback server.
+- The broader Node run had **70 passed and 1 failed** because `ws` is not installed locally. The full Python discovery was stopped after sandbox loopback failures appeared; its total result is incomplete.
+- Production Hosting deployment is waiting on the repository's live school signup gate. `scripts/firebase_deploy.py` makes `verify-app` stop until a one-seat synthetic-school invitation is issued and an actual administrator approves the synthetic signup through the live probe. No invitation code or administrator decision was supplied or simulated.
+- Synthetic credential fixtures, temporary SQLite files, and local preview server logs remain outside the pushed commit.
 
 ### Limits
 
