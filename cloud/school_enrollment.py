@@ -54,6 +54,15 @@ def _parse_time(value):
         return None
 
 
+def _school_projection(school_id, school_name, local_school):
+    """Build the teacher runtime's school read model from the admin registry."""
+    if local_school and local_school.get("school_id") not in (None, school_id):
+        raise IdentityError("학교 자료가 기존 자료와 충돌합니다.", 409, "ENROLLMENT_DATA_CONFLICT")
+    # The admin registry owns school names. A teacher signup must refresh a stale
+    # local projection after an administrator renames the school.
+    return {"school_id": school_id, "name": school_name, "status": "active"}
+
+
 class SchoolEnrollmentService:
     """Implements teacher application, status, withdrawal and approved signup."""
 
@@ -889,11 +898,8 @@ class SchoolEnrollmentService:
             if membership and (membership.get("uid") != candidate_uid or membership.get("school_id") != school_id):
                 raise IdentityError("교사 학교 소속 자료가 기존 자료와 충돌합니다.", 409,
                                     "ENROLLMENT_DATA_CONFLICT")
-            if local_school and local_school.get("name") not in (None, school_name):
-                raise IdentityError("학교 자료가 기존 자료와 충돌합니다.", 409, "ENROLLMENT_DATA_CONFLICT")
-
-            transaction.set(school_ref, {"school_id": school_id, "name": school_name,
-                                         "status": "active", "updated_at": now})
+            transaction.set(school_ref, {**_school_projection(school_id, school_name, local_school),
+                                         "updated_at": now})
             transaction.set(teacher_ref, {"uid": candidate_uid, "email": email, "name": name,
                                           "active": True, "school_id": school_id,
                                           "school_name": school_name,
