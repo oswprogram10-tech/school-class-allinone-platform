@@ -12,11 +12,34 @@ import uuid
 
 from cloud.api_server import ThreadingHTTPServer, handler_for
 from cloud.config import Settings
-from cloud.identity import IdentityService
+from cloud.identity import IdentityError, IdentityService
+from cloud.school_enrollment import _school_projection
 
 
 EMULATOR = bool(os.environ.get("FIREBASE_AUTH_EMULATOR_HOST")
                 and os.environ.get("FIRESTORE_EMULATOR_HOST"))
+
+
+class SchoolProjectionTests(unittest.TestCase):
+    def test_registry_name_replaces_stale_local_school_name(self):
+        projection = _school_projection(
+            "synthetic-school", "Renamed Synthetic School",
+            {"school_id": "synthetic-school", "name": "Old Synthetic School", "status": "active"},
+        )
+        self.assertEqual(projection, {
+            "school_id": "synthetic-school",
+            "name": "Renamed Synthetic School",
+            "status": "active",
+        })
+
+    def test_projection_refuses_a_different_school_id(self):
+        with self.assertRaises(IdentityError) as raised:
+            _school_projection(
+                "requested-school", "Requested School",
+                {"school_id": "different-school", "name": "Existing School", "status": "active"},
+            )
+        self.assertEqual((raised.exception.status, raised.exception.code),
+                         (409, "ENROLLMENT_DATA_CONFLICT"))
 
 
 @unittest.skipUnless(EMULATOR, "Requires isolated demo Firebase Auth and Firestore emulators")

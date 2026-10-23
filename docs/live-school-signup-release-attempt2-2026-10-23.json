@@ -1,0 +1,17 @@
+{
+  "base_url": "https://schoolclassscorecheck.web.app",
+  "candidate_image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/api@sha256:0a8e7914549b5d24e0e2519689c947fa0d66a1a2dcbc4ed57d0ed139434ccd01",
+  "candidate_revision": "think-grow-api-00031-rd6",
+  "failure_observed_at": "2026-10-23T05:27:48.861882Z",
+  "failure": "Approved signup returned HTTP 409 after the administrator service completed claim, auth-created, and complete requests with HTTP 200.",
+  "root_cause": "The synthetic school had been renamed in the authoritative admin registry while its teacher-runtime school projection retained the former name. Signup rejected this stale projection after the admin transaction completed.",
+  "passed": false,
+  "traffic_restored_revision": "think-grow-api-00030-6rt",
+  "traffic_restored_percent": 100,
+  "cleanup_verified": true,
+  "cleanup": "Removed the approved synthetic school, its two one-seat test invites, completed test application, generated teacher Auth account, and exact school/teacher projections. Admin audit and hashed TTL rate-limit records were retained.",
+  "source_fix": "Use the authoritative registry name when refreshing the local school projection, while still rejecting a mismatched school ID.",
+  "local_projection_tests_passed": 2,
+  "emulator_integration_tests": "skipped; Firebase Auth and Firestore emulators were not running",
+  "finished_at": "2026-10-23T05:43:29Z"
+}
