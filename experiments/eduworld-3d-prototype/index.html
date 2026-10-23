@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f4f1e8">
+    <title>EduWorld · 우리 동네 길 안내</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="game-shell">
+      <canvas id="world" tabindex="0" aria-label="3D 마을 학습 공간" aria-describedby="movement-help"></canvas>
+      <div class="scene-wash" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <div class="brand" aria-label="EduWorld">
+          <span class="brand-mark">E</span>
+          <span class="brand-copy"><strong>eduworld</strong><small>우리 동네 탐험</small></span>
+        </div>
+        <div class="lesson-chip"><span class="live-dot"></span> 3–4학년 <i></i> 영어 · 길 안내</div>
+        <div class="top-actions">
+          <span class="seed-chip"><span>MAP SEED</span><b id="seed-value">—</b></span>
+          <button class="icon-button" id="toggle-view" type="button" aria-label="전체 지도 시점 전환" aria-pressed="false"><span>▦</span><b>전체 지도</b></button>
+          <button class="icon-button" id="new-map" type="button" aria-label="지도 설정"><span>⚑</span><b>지도 설정</b></button>
+          <button class="icon-button reset-button" id="reset-lesson" type="button" aria-label="같은 마을에서 다시 시작" title="같은 마을에서 다시 시작"><span>↻</span></button>
+        </div>
+      </header>
+
+      <section class="progress-card" aria-label="수업 진행 상태">
+        <div class="progress-heading"><span>오늘의 미션</span><b id="progress-label">0 / 2</b></div>
+        <div class="progress-track"><span id="progress-fill"></span></div>
+        <div class="progress-caption"><span>공원 찾기</span><span>도서관 도착</span></div>
+      </section>
+
+      <aside class="route-card" aria-label="길 안내 목표">
+        <div class="route-card-head"><span class="eyebrow">YOUR ROUTE</span><span class="route-badge">산책 코스</span></div>
+        <div class="route-row is-active" id="route-park"><span class="route-icon park-icon">✿</span><span><b>공원</b><small>광장에서 북쪽으로 걸어요</small></span><span class="route-state">다음</span></div>
+        <div class="route-line"></div>
+        <div class="route-row" id="route-library"><span class="route-icon library-icon">▤</span><span><b>도서관</b><small>공원에서 방향을 골라요</small></span><span class="route-state">대기</span></div>
+        <div class="minimap-wrap"><canvas id="minimap" width="280" height="280" aria-label="북쪽이 위인 마을 안내도. 초록색 화살표가 내 위치이고 점선이 목적지로 가는 길입니다."></canvas><span class="minimap-north">N ↑</span></div>
+        <div class="map-caption"><span>▲ 내 위치</span><span>··· 안내 경로</span></div>
+      </aside>
+
+      <section class="mission-card" aria-live="polite">
+        <div class="mission-top"><span class="mission-avatar">✦</span><span class="eyebrow">오늘의 영어</span><span class="audio-mark" aria-hidden="true">♫</span></div>
+        <h1 id="mission-title">공원까지 가 볼까요?</h1>
+        <p id="mission-copy">광장에서 북쪽 길을 따라 공원으로 걸어가요.</p>
+        <div class="phrase-strip"><span class="phrase-dot"></span><span id="phrase-en">Go straight ahead.</span><button id="speak-phrase" type="button" aria-label="영어 문장 듣기">▶</button></div>
+        <div class="mission-foot" id="movement-help"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><span class="control-copy">방향키 이동 · M 전체 지도</span><span class="walk-icon">↗</span></div>
+      </section>
+
+      <section class="question-card" id="question-card" aria-labelledby="question-title" hidden>
+        <div class="question-kicker"><span>✦</span> PARK CHECKPOINT</div>
+        <h2 id="question-title">도서관은 어느 쪽일까요?</h2>
+        <p>“공원에서 왼쪽으로 도세요.”를 골라 보세요.</p>
+        <div class="answer-list">
+          <button class="answer-choice" data-choice="right" type="button"><span class="answer-arrow">↱</span><span><b>Turn right</b><small>at the park.</small></span><span class="answer-letter">A</span></button>
+          <button class="answer-choice" data-choice="left" type="button"><span class="answer-arrow">↰</span><span><b>Turn left</b><small>at the park.</small></span><span class="answer-letter">B</span></button>
+          <button class="answer-choice" data-choice="back" type="button"><span class="answer-arrow">↓</span><span><b>Go back</b><small>to the square.</small></span><span class="answer-letter">C</span></button>
+        </div>
+        <div class="question-note" id="answer-feedback">정답을 고르면 다음 길이 열려요.</div>
+      </section>
+
+      <div class="compass" aria-label="북쪽"><span>N</span><i></i><b>↑</b></div>
+      <div class="scene-note"><span class="scene-note-dot"></span> 나만의 연습 마을 <span class="note-divider">·</span> 혼자 탐험 중</div>
+
+      <nav class="mobile-pad" aria-label="이동 버튼">
+        <div class="pad-cross">
+          <button data-move="forward" aria-label="앞으로">↑</button>
+          <button data-move="left" aria-label="왼쪽">←</button>
+          <button data-move="back" aria-label="뒤로">↓</button>
+          <button data-move="right" aria-label="오른쪽">→</button>
+        </div>
+      </nav>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="complete-overlay" id="complete-overlay" hidden>
+        <div class="complete-confetti">✦</div>
+        <span class="eyebrow">MISSION COMPLETE</span>
+        <h2>길 안내 성공!</h2>
+        <p>“Turn left at the park.”<br>영어 길 안내를 따라 도서관 입구에 도착했어요.</p>
+        <div class="complete-checks"><span>✓ 공원 찾기</span><span>✓ 방향 고르기</span><span>✓ 입구 도착</span></div>
+        <button id="replay" type="button">한 번 더 걷기 <span>↗</span></button>
+      </div>
+      <dialog class="map-dialog" id="map-dialog" aria-labelledby="map-title">
+        <form id="map-form">
+          <span class="eyebrow">YOUR OWN TOWN</span>
+          <h2 id="map-title">어떤 마을을 열까요?</h2>
+          <p>같은 지도 번호로 열면 건물 배치도 같아요.<br>이번 연습은 처음부터 다시 시작합니다.</p>
+          <label for="seed-input">지도 번호</label>
+          <div class="seed-input-row"><input id="seed-input" name="seed" inputmode="numeric" maxlength="10" autocomplete="off" required aria-describedby="seed-error"><button id="next-seed" type="button">다른 번호</button></div>
+          <p class="seed-error" id="seed-error" role="status"></p>
+          <div class="dialog-actions"><button id="cancel-map" class="secondary-button" type="button">돌아가기</button><button type="submit" class="primary-button">마을 열기 ↗</button></div>
+        </form>
+      </dialog>
+      <div class="render-error" id="render-error" role="alert" hidden><p id="render-error-message"></p><button id="reload-game" type="button">다시 열기</button></div>
+    </main>
+    <script src="./vendor/three.min.js"></script>
+    <script src="./src/core.js"></script>
+    <script src="./src/app.js"></script>
+  </body>
+</html>
