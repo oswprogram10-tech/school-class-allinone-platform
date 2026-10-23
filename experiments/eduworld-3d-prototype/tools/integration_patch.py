@@ -1,0 +1,62 @@
+"""Generate a reviewable registration patch; never modify existing platform files."""
+import argparse
+import difflib
+import json
+from pathlib import Path
+
+GAME = Path(__file__).resolve().parents[1]
+REPO = GAME.parents[1]
+PREFIX = "experiments/eduworld-3d-prototype/"
+RUNTIME = ["home.html", "index.html", "teacher.html", "student.html", "room.html", "performance.html", "styles.css", "classroom.css", "server.cjs", "server/store.cjs", "server/classroom.cjs", "server/platform.cjs", "server/tasks.cjs", "src/core.js", "src/lessons.js", "src/app.js", "src/api.js", "src/teacher.js", "src/student.js", "src/room.js", "src/view.js", "src/performance.js", "vendor/three.min.js", "vendor/THREE_LICENSE.txt"]
+
+
+def replace_once(source, old, new):
+    if source.count(old) != 1:
+        raise RuntimeError("Platform baseline changed; review the integration point: " + old[:80])
+    return source.replace(old, new, 1)
+
+
+def changes(repo=REPO):
+    result = {}
+    name = "cloud/games_runtime.js"
+    source = (repo / name).read_text(encoding="utf-8")
+    changed = replace_once(source, "'edu-runner-3d':{port:13001,file:'교사용_프로그램/edu-runner-3d/server.js'}};", "'edu-runner-3d':{port:13001,file:'교사용_프로그램/edu-runner-3d/server.js'},'eduworld-3d':{port:13866,file:'experiments/eduworld-3d-prototype/server.cjs'}};")
+    changed = replace_once(changed, "function rewriteHtml(raw,engine,origin,hostingOrigin){", "function rewriteHtml(raw,engine,origin,hostingOrigin){\n if(engine.id==='eduworld-3d')return raw; // Relative URLs and signed identity; no legacy inline bootstrap required.")
+    result[name] = (source, changed)
+    name = "cloud/engine_bridge.py"
+    source = (repo / name).read_text(encoding="utf-8")
+    result[name] = (source, replace_once(source, '    "edu-runner-3d": {"teacher": "/teacher.html", "student": "/"},', '    "edu-runner-3d": {"teacher": "/teacher.html", "student": "/"},\n    "eduworld-3d": {"teacher": "/teacher.html", "student": "/student.html"},'))
+    name = "cloud/game_service.py"
+    source = (repo / name).read_text(encoding="utf-8")
+    result[name] = (source, replace_once(source, '    "fraction_blitz": {', '    "eduworld-3d": {"id": "eduworld-3d", "title": "EduWorld 3D", "runtime_type": "bundled-engine",\n        "student_path": "/play/eduworld-3d/student.html", "teacher_path": "/play/eduworld-3d/teacher.html", "is_builtin": True},\n    "fraction_blitz": {'))
+    for name in ("cloud/site/game-entry.js", "cloud/site/cloud-games.js"):
+        source = (repo / name).read_text(encoding="utf-8")
+        result[name] = (source, replace_once(source, "new Set(['alley8','donut','pico','edu-runner-3d'])", "new Set(['alley8','donut','pico','edu-runner-3d','eduworld-3d'])"))
+    name = "scripts/firebase_deploy.py"
+    source = (repo / name).read_text(encoding="utf-8")
+    addition = "    names = set(SOURCE_FILES)\n    # EduWorld runtime only: explicit files, no tests, state, accounts or setup material.\n    names.update(" + repr(tuple(PREFIX + file for file in RUNTIME)) + ")"
+    result[name] = (source, replace_once(source, "    names = set(SOURCE_FILES)", addition))
+    name = "cloud/Dockerfile"
+    source = (repo / name).read_text(encoding="utf-8")
+    result[name] = (source, replace_once(source, "COPY version.json /app/version.json", 'COPY version.json /app/version.json\nCOPY ["experiments/eduworld-3d-prototype/", "/app/experiments/eduworld-3d-prototype/"]'))
+    name = ".dockerignore"
+    source = (repo / name).read_text(encoding="utf-8")
+    addition = "\n# EduWorld runtime; deployment source selection remains an explicit file allowlist.\n!experiments/\n!experiments/eduworld-3d-prototype/\n"
+    for directory in ("server", "src", "vendor"):
+        addition += "!" + PREFIX + directory + "/\n"
+    addition += "".join("!" + PREFIX + file + "\n" for file in RUNTIME)
+    result[name] = (source, source + addition)
+    return result
+
+
+def generate(destination):
+    patch = "".join("".join(difflib.unified_diff(before.splitlines(True), after.splitlines(True), fromfile="a/" + name, tofile="b/" + name)) for name, (before, after) in changes().items())
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(patch, encoding="utf-8", newline="\n")
+    return destination
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, default=GAME / "integration/thinkgrow-registration.patch")
+    print(generate(parser.parse_args().output))

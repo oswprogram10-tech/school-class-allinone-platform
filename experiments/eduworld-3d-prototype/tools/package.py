@@ -1,40 +1,57 @@
-"""Package only the isolated prototype; no install, network, or deployment."""
+"""Create isolated release artifacts from explicit files, without installing or deploying."""
 import argparse
+import hashlib
+import json
 from pathlib import Path
 import re
 import zipfile
+from integration_patch import RUNTIME
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.2.0"
-FILES = [
-    "index.html", "styles.css", "src/core.js", "src/app.js", "vendor/three.min.js",
-    "vendor/THREE_LICENSE.txt", "README.md", "Open game.cmd", "tests/core.test.cjs", "tools/package.py",
-]
+VERSION = '0.3.0'
+EXTRA = ['README.md','Open game.cmd','Start classroom.cmd',
+         'integration/module-manifest.json','integration/registry.js','integration/thinkgrow-registration.patch',
+         'integration/thinkgrow-local-gateway.patch','integration/RELEASE_CHECKLIST.md',
+         'tests/README.md','tests/core.test.cjs','tests/classroom.test.cjs','tests/frontend.test.cjs',
+         'tests/helpers.cjs','tests/http.test.cjs','tests/load.test.cjs','tests/gateway.test.cjs','tests/local_gateway.test.py',
+         'tools/package.py','tools/integration_patch.py','tools/local_integration_patch.py','tools/check_release.py']
 
 
 def build(output):
     output.mkdir(parents=True, exist_ok=True)
-    html = (ROOT / "index.html").read_text(encoding="utf-8")
-    css = (ROOT / "styles.css").read_text(encoding="utf-8")
-    html = html.replace('<link rel="stylesheet" href="./styles.css">', "<style>\n" + css + "\n</style>")
-    for filename in ["vendor/three.min.js", "src/core.js", "src/app.js"]:
-        source = (ROOT / filename).read_text(encoding="utf-8")
-        source = re.sub(r"</script", r"<\\/script", source, flags=re.IGNORECASE)
-        html = html.replace(f'<script src="./{filename}"></script>', "<script>\n" + source + "\n</script>")
-    license_text = (ROOT / "vendor/THREE_LICENSE.txt").read_text(encoding="utf-8")
-    html = html.replace("</head>", "<!--\n" + license_text + "\n-->\n</head>")
-    standalone = output / f"EduWorld_3D_Standalone_{VERSION}.html"
-    standalone.write_text(html, encoding="utf-8")
-    archive = output / f"EduWorld_3D_Source_{VERSION}.zip"
-    with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as bundle:
-        for name in FILES:
-            bundle.write(ROOT / name, "eduworld-3d/" + name)
-    return standalone, archive
+    html = (ROOT / 'index.html').read_text(encoding='utf-8')
+    html = html.replace('<link rel="stylesheet" href="./styles.css">', '<style>\n'+(ROOT/'styles.css').read_text(encoding='utf-8')+'\n</style>')
+    for filename in ['vendor/three.min.js','src/core.js','src/app.js']:
+        source = re.sub(r'</script',r'<\/script',(ROOT/filename).read_text(encoding='utf-8'),flags=re.IGNORECASE)
+        html = html.replace(f'<script src="./{filename}"></script>', '<script>\n'+source+'\n</script>')
+    html = html.replace('</head>', '<!--\n'+(ROOT/'vendor/THREE_LICENSE.txt').read_text(encoding='utf-8')+'\n-->\n</head>')
+    standalone = output/f'EduWorld_3D_Standalone_{VERSION}.html'
+    standalone.write_text(html,encoding='utf-8')
+    archive = output/f'EduWorld_3D_Classroom_{VERSION}.zip'
+    with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as bundle:
+        for name in sorted(set(RUNTIME+EXTRA)):
+            bundle.write(ROOT/name,'eduworld-3d/'+name)
+    module = output/f'EduWorld_3D_Module_UNSIGNED_{VERSION}.zip'
+    with zipfile.ZipFile(module,'w',zipfile.ZIP_DEFLATED) as bundle:
+        bundle.write(ROOT/'integration/module-manifest.json','manifest.json')
+        for name in RUNTIME:
+            destination = name[:-4]+'.js' if name.endswith('.cjs') else name
+            raw = (ROOT/name).read_bytes()
+            if name.endswith('.cjs'):
+                raw = raw.decode('utf-8').replace('.cjs','.js').encode('utf-8')
+            bundle.writestr(destination,raw)
+        bundle.writestr('README.md','# EduWorld 0.3.0 미서명 설치 준비본\n\n신뢰된 프로젝트 서명 전에는 기존 설치기가 차단해야 정상입니다. 기존 앱에 함께 준비한 로컬 게이트웨이 패치를 검토·반영한 뒤 설치합니다. 설치·배포 승인은 별도입니다.\n')
+    guide = output/f'EduWorld_3D_Quick_Start_{VERSION}.md'
+    guide.write_text((ROOT/'README.md').read_text(encoding='utf-8'),encoding='utf-8')
+    results = [standalone,archive,module,guide]
+    for name in ['thinkgrow-registration.patch','thinkgrow-local-gateway.patch','RELEASE_CHECKLIST.md']:
+        file=output/('EduWorld_3D_'+name)
+        file.write_bytes((ROOT/'integration'/name).read_bytes());results.append(file)
+    manifest=output/f'EduWorld_3D_Package_Hashes_{VERSION}.json'
+    manifest.write_text(json.dumps({'version':VERSION,'files':[{'name':p.name,'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in results]},ensure_ascii=False,indent=2),encoding='utf-8')
+    return results+[manifest]
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--output", type=Path, required=True)
-    args = parser.parse_args()
-    for result in build(args.output.resolve()):
-        print(result)
+if __name__=='__main__':
+    parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,required=True)
+    for result in build(parser.parse_args().output.resolve()): print(result)
