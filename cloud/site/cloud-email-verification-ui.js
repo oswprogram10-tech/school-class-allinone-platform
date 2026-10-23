@@ -11,7 +11,9 @@
   }
   const auth = document.getElementById('auth');
   if (auth && !document.getElementById('email-verification-link')) {
-    const entry = el('p'); entry.id = 'email-verification-link'; entry.append(link()); auth.append(entry);
+    const entry = el('p'); entry.id = 'email-verification-link'; entry.append(link());
+    const target = auth.querySelector?.('.login-panel-inner') || auth;
+    target.append(entry);
   }
   const previousRecords = recordsView;
   recordsView = async function(parent) { panel(parent); return previousRecords(parent); };

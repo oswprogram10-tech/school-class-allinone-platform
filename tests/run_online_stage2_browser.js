@@ -46,6 +46,7 @@ async function login(ctx, teacher) {
   await page.locator('#login-form input[name=password]').fill(teacher.password);
   await page.locator('#login-form button').click();
   await page.locator('#workspace').waitFor({state: 'visible'});
+  await page.locator('#auth').waitFor({state: 'hidden', timeout: 5000});
   return page;
 }
 async function qrLogin(ctx, student, lesson) {
@@ -71,8 +72,9 @@ async function qrLogin(ctx, student, lesson) {
     current = 'unauthenticated entry';
     const publicPage = await guest.newPage(); await publicPage.goto(fixture.origin);
     await publicPage.getByRole('heading', {name: '교사 로그인', exact: true}).waitFor();
-    assert.equal(await publicPage.locator('#cloud-game-link').isVisible(), false);
-    assert.equal(await publicPage.locator('#cloud-vote-link').isVisible(), false);
+    assert.equal(await publicPage.locator('#primary-nav').isVisible(), false);
+    assert.equal(await publicPage.locator('#cloud-game-link').count(), 0);
+    assert.equal(await publicPage.locator('#cloud-vote-link').count(), 0);
     await publicPage.setViewportSize({width: 390, height: 844});
     assert(await publicPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     fs.mkdirSync(output, {recursive: true}); await publicPage.screenshot({path: prefix + '-login-phone.png', fullPage: true});

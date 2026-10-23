@@ -53,9 +53,10 @@ async function unusedPort() {
     const lockedTeacher=await context.newPage();
     await lockedTeacher.route('**/api/essay/session',route=>route.fulfill({status:401,contentType:'application/json',body:'{"error":"login"}'}));
     await lockedTeacher.goto(origin+'/교사용_프로그램/essay.html');
-    await lockedTeacher.locator('#cloud-game-link').waitFor({state:'attached'});
-    assert.equal(await lockedTeacher.locator('#cloud-game-link').isVisible(),false);
-    assert.equal(await lockedTeacher.locator('#cloud-vote-link').isVisible(),false);
+    await lockedTeacher.locator('#primary-nav').waitFor({state:'attached'});
+    assert.equal(await lockedTeacher.locator('#primary-nav').isVisible(),false);
+    assert.equal(await lockedTeacher.locator('#cloud-game-link').count(),0);
+    assert.equal(await lockedTeacher.locator('#cloud-vote-link').count(),0);
     await lockedTeacher.close();
     const lockedGames=await context.newPage();
     await lockedGames.route('**/api/essay/session',route=>route.fulfill({status:401,contentType:'application/json',body:'{"error":"login"}'}));
@@ -158,8 +159,14 @@ async function unusedPort() {
     await page.goto(origin);
     assert.equal(new URL(page.url()).pathname,'/','An existing teacher session should resume at the root app without an intermediate landing screen');
     await page.getByRole('heading',{name:'처음 사용하기 · 교사 개인 운영 설정'}).waitFor();
+    await page.getByRole('button',{name:'수업하기',exact:true}).click();
+    assert.equal(await page.locator('.nav-item[aria-label="실시간 생각 진단"]').count(),1,
+      'Cloud teacher navigation must keep the supported diagnostics entry');
+    await page.keyboard.press('Escape');
+    await page.getByRole('button',{name:'활동·기록',exact:true}).click();
     assert.equal(await page.locator('#cloud-game-link').isVisible(),true);
     assert.equal(await page.locator('#cloud-vote-link').isVisible(),true);
+    await page.keyboard.press('Escape');
     await page.getByRole('heading',{name:'내 온라인 백업 설정',exact:true}).waitFor();
     assert.equal(await page.locator('input[name=cloudBackupEnabled]').isChecked(),false);
     assert.equal(await page.locator('input[name=cloudBackupOnLessonClose]').isDisabled(),true);

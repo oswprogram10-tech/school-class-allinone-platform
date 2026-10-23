@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "localDiagnostics": true,
+    "closedMenu": {
+      "hidden": true,
+      "inert": true,
+      "ariaHidden": true,
+      "allTabIndexesExcluded": true,
+      "focusInside": false
+    },
+    "nextMenuOpen": true,
+    "shortViewport": {
+      "scrollable": true,
+      "panelInside": true,
+      "scrollAreaInside": true,
+      "lastItemReachable": true,
+      "viewport": 300,
+      "panelBottom": 281.796875,
+      "scrollAreaBottom": 281.796875
+    }
+  },
+  "errors": [],
+  "scope": "independent local synthetic fixture",
+  "completed": true
+}

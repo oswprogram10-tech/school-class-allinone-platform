@@ -201,28 +201,107 @@ test('cloud school signup UI previews, applies without a password, resumes after
   assert.equal(events[0].detail.credentials.login,'teacher@example.invalid');
 });
 
-test('Teacher Pilot UI: dashboard updates stat cards in-place without recreating DOM nodes',async()=>{
-  let dashCount=0;
+test('Teacher Pilot UI: dashboard renders accessible program scope, assignment counts, and no fabricated stats',async()=>{
   const h=harness(async()=>({ok:true,json:async()=>({})}),async()=>({ok:true,json:async()=>[]}));
-  vm.runInContext("classId='c1';assignments=[{id:'a1',class_id:'c1',title:'증발 과제',state:'published'}];",h.context);
+  vm.runInContext("classId='c1';classes=[{id:'c1',name:'5-2',owner:true,permissions:[]}];assignments=[{id:'a1',class_id:'c1',class_name:'5-2',title:'증발 과제',state:'active',due_at:null}];problems=[];",h.context);
   h.context.fetch=async(url)=>{
-    if(url.includes('/submissions')){
-      dashCount++;
-      return {ok:true,json:async()=>({students:[{submission_status:'submitted',grading_status:'ungraded'}]})};
-    }
-    if(url.includes('/students')){
-      return {ok:true,json:async()=>Array.from({length:30+dashCount},(_,i)=>({id:'s'+i}))};
-    }
+    if(url.includes('/submissions'))return {ok:true,json:async()=>({students:Array.from({length:30},(_,i)=>({student_id:'s'+i,submission_status:i===0?'submitted':'not_started',grading_status:i===0?'ungraded':''}))})};
+    if(url.includes('/students'))return {ok:true,json:async()=>Array.from({length:30},(_,i)=>({id:'s'+i}))};
+    if(url.includes('/statistics'))return {ok:true,json:async()=>({groups:[]})};
     return {ok:true,json:async()=>([])};
   };
   await vm.runInContext("dashboard($('workspace'))",h.context);
-  const firstButtons=all(h.elements.workspace).filter(n=>n.tagName==='BUTTON'&&(n.className||'').includes('stat-card'));
-  assert.equal(firstButtons.length,5);
-  assert.equal(firstButtons[0].textContent,'31 · 학급 학생');
-  await h.intervals[h.intervals.length-1]();
-  const afterButtons=all(h.elements.workspace).filter(n=>n.tagName==='BUTTON'&&(n.className||'').includes('stat-card'));
-  assert.strictEqual(firstButtons[0],afterButtons[0]);
-  assert.equal(afterButtons[0].textContent,'32 · 학급 학생');
+  const text=all(h.elements.workspace).map(n=>n.textContent).join(' ');
+  assert.ok(text.includes('프로그램 전체 현황'));
+  assert.ok(text.includes('접근 가능한 활성 학급 전체 1개'));
+  assert.ok(text.includes('고유 학생 30명'));
+  const metrics=all(h.elements.workspace).filter(n=>(n.className||'').includes('dashboard-metric-value')).map(n=>n.textContent);
+  assert.deepEqual(metrics,['1','30','1','1','29','1']);
+  assert.ok(text.includes('제출 1 / 대상 30 · 미제출 29 · 채점 대기 1'));
+  assert.ok(text.includes('확정된 평가 기록이 없습니다.'));
+  assert.ok(!text.includes('학생 1'),'overview must not render individual student names');
+  assert.equal(h.intervals.length,0,'dashboard should not invent a polling interval');
+  assert.equal(all(h.elements.workspace).filter(n => (n.className || '').includes('dashboard-toolkit-action')).length,1,
+    'dashboard keeps an in-flow 수업 도구 action');
+});
+
+test('Teacher Pilot UI: dashboard includes accessible co-teacher classes and excludes non-analyze classes from learning results',async()=>{
+  const h=harness(async()=>({ok:true,json:async()=>({})}),async()=>({ok:true,json:async()=>[]}));
+  vm.runInContext("classId='c1';classes=[{id:'c1',name:'내 반',owner:true,permissions:[]},{id:'c2',name:'공동 반',owner:false,permissions:['read']}];assignments=[{id:'a1',class_id:'c1',class_name:'내 반',title:'과제1',state:'active'},{id:'a2',class_id:'c2',class_name:'공동 반',title:'과제2',state:'active'}];problems=[];",h.context);
+  const calls=[];
+  h.context.fetch=async(url)=>{
+    calls.push(url);
+    if(url.includes('/students'))return {ok:true,json:async()=>url.includes('class_id=c1')?[{id:'s1'},{id:'s2'}]:[{id:'s2'},{id:'s3'}]};
+    if(url.includes('/submissions'))return {ok:true,json:async()=>({students:[{submission_status:'not_started'}]})};
+    if(url.includes('/statistics'))return {ok:true,json:async()=>({groups:[{problem:'내 반 문제',mode:'score',rubrics:[],records:[{student_id:'s1',maximum:10,total:8}],sample_students:1,mean:8,criterion_means:{},levels:{}}]})};
+    return {ok:true,json:async()=>([])};
+  };
+  await vm.runInContext("dashboard($('workspace'))",h.context);
+  const text=all(h.elements.workspace).map(n=>n.textContent).join(' ');
+  const metrics=all(h.elements.workspace).filter(n=>(n.className||'').includes('dashboard-metric-value')).map(n=>n.textContent);
+  assert.deepEqual(metrics,['2','3','2','0','2','0']);
+  assert.ok(text.includes('접근 가능한 활성 학급 전체 2개'));
+  assert.ok(text.includes('학급 소속 합계 4명'));
+  assert.equal(calls.filter(u=>u.includes('/statistics')).length,1,'only analyze-permitted classes are queried');
+  assert.ok(text.includes('분석 권한이 없는 학급 1개는 학습 결과에서 제외했습니다.'));
+});
+
+test('Teacher Pilot UI: dashboard keeps score and level learning groups separate and hides student identities',async()=>{
+  const h=harness(async()=>({ok:true,json:async()=>({})}),async()=>({ok:true,json:async()=>[]}));
+  vm.runInContext("classId='c1';classes=[{id:'c1',name:'5-2',owner:true,permissions:['analyze']}];assignments=[{id:'a1',class_id:'c1',class_name:'5-2',title:'과제',state:'active'}];problems=[];",h.context);
+  h.context.fetch=async(url)=>{
+    if(url.includes('/submissions'))return {ok:true,json:async()=>({students:[{student_id:'s1',submission_status:'submitted',grading_status:'published'}]})};
+    if(url.includes('/students'))return {ok:true,json:async()=>[{id:'s1'}]};
+    if(url.includes('/statistics'))return {ok:true,json:async()=>({groups:[
+      {problem:'점수 문제',mode:'score',rubrics:[{id:'r1',label:'기준',max_score:10}],records:[{student_id:'s1',student:'학생A',maximum:10,total:8}],sample_students:1,mean:8,criterion_means:{r1:8},levels:{}},
+      {problem:'수준 문제',mode:'level',rubrics:[],records:[{student_id:'s1',student:'학생A',maximum:0,total:null}],sample_students:2,mean:null,criterion_means:{},levels:{'매우 잘함':1,'잘함':1,'보통':0,'노력 필요':0}}
+    ]})};
+    return {ok:true,json:async()=>([])};
+  };
+  await vm.runInContext("dashboard($('workspace'))",h.context);
+  const text=all(h.elements.workspace).map(n=>n.textContent).join(' ');
+  assert.ok(text.includes('점수 문제'));
+  assert.ok(text.includes('수준 문제'));
+  assert.ok(text.includes('8.00 / 10'));
+  assert.ok(text.includes('매우 잘함'));
+  assert.ok(text.includes('수준형'));
+  assert.ok(!text.includes('학생A'),'learning overview must aggregate without rendering student names');
+  assert.ok(!text.includes('혼합'),'score and level groups must not be mixed');
+});
+
+test('Teacher Pilot UI: dashboard distinguishes a real zero from missing data',async()=>{
+  const h=harness(async()=>({ok:true,json:async()=>({})}),async()=>({ok:true,json:async()=>[]}));
+  vm.runInContext("classId='c1';classes=[{id:'c1',name:'5-2',owner:true,permissions:['analyze']}];assignments=[];problems=[];",h.context);
+  h.context.fetch=async(url)=>{
+    if(url.includes('/students'))return {ok:true,json:async()=>[]};
+    if(url.includes('/statistics'))return {ok:true,json:async()=>({groups:[]})};
+    return {ok:true,json:async()=>([])};
+  };
+  await vm.runInContext("dashboard($('workspace'))",h.context);
+  const text=all(h.elements.workspace).map(n=>n.textContent).join(' ');
+  const metrics=all(h.elements.workspace).filter(n=>(n.className||'').includes('dashboard-metric-value')).map(n=>n.textContent);
+  assert.deepEqual(metrics,['1','0','0','0','0','0']);
+  assert.ok(text.includes('등록된 학생 없음'));
+  assert.ok(text.includes('현재 진행 중인 과제가 없습니다.'));
+  assert.ok(text.includes('확정된 평가 기록이 없습니다.'));
+  assert.ok(!text.includes('불러오지 못해 제출·미제출·채점 수치를 표시하지 않습니다.'));
+});
+
+test('Teacher Pilot UI: dashboard shows report error instead of inventing zero submission counts',async()=>{
+  const h=harness(async()=>({ok:true,json:async()=>({})}),async()=>({ok:true,json:async()=>[]}));
+  vm.runInContext("classId='c1';classes=[{id:'c1',name:'5-2',owner:true,permissions:[]}];assignments=[{id:'a1',class_id:'c1',class_name:'5-2',title:'과제',state:'active'}];problems=[];",h.context);
+  h.context.fetch=async(url)=>{
+    if(url.includes('/submissions'))return {ok:false,status:503,json:async()=>({error:'합성 오류'})};
+    if(url.includes('/students'))return {ok:true,json:async()=>[{id:'s1'}]};
+    if(url.includes('/statistics'))return {ok:true,json:async()=>({groups:[]})};
+    return {ok:true,json:async()=>([])};
+  };
+  await vm.runInContext("dashboard($('workspace'))",h.context);
+  const text=all(h.elements.workspace).map(n=>n.textContent).join(' ');
+  const metrics=all(h.elements.workspace).filter(n=>(n.className||'').includes('dashboard-metric-value')).map(n=>n.textContent);
+  assert.deepEqual(metrics,['1','1','1','—','—','—']);
+  assert.ok(text.includes('제출 현황을 불러오지 못해 제출·미제출·채점 수치를 표시하지 않습니다.'));
+  assert.ok(text.includes('제출 현황을 불러오지 못했습니다.'));
 });
 
 test('Teacher Pilot UI: classView renders compact roster rows and accessible credentialModal on code issue',async()=>{
@@ -321,7 +400,7 @@ test('Student Expansion UI: multimodal tabs preserve DOM state and auto-stop mic
   let prevented=false;
   await voiceTab.onkeydown({key:'ArrowRight',preventDefault(){prevented=true;}});
   assert.ok(prevented);
-  const photoTab=tabs.find(t=>t.textContent.includes('📷 사진 찍기'));
+  const photoTab=tabs.find(t=>t.textContent.includes('사진 찍기'));
   assert.equal(photoTab.ariaSelected,'true');
   assert.equal(voiceStopped,1);
   await photoTab.onkeydown({key:'ArrowLeft',preventDefault(){}});

@@ -19,6 +19,450 @@ function button(label, action, secondary = false) {
 }
 function notice(message = '', error = false) { $('notice').textContent = message; $('notice').className = error?'error':''; }
 function showError(error) { notice(error.message || String(error), true); }
+
+const LOGIN_MOTION_MS = 380;
+function loginMotionReduced() {
+  return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+function setAuthBodyClass(name, active) {
+  const classes = document.body?.classList;
+  if (classes) classes.toggle(name, active);
+}
+function hideAuthBoot() {
+  const boot = $('auth-boot');
+  if (boot) boot.hidden = true;
+}
+function focusAuthenticatedView() {
+  const workspace = $('workspace');
+  const target = workspace?.querySelector?.('h1,h2') || $('primary-nav')?.querySelector?.('button,a') || $('brand-home');
+  if (!target || typeof target.focus !== 'function') return;
+  if (!target.hasAttribute?.('tabindex')) target.setAttribute('tabindex', '-1');
+  try { target.focus({preventScroll:true}); } catch (error) { target.focus(); }
+}
+function showLoginView({animate = false} = {}) {
+  const auth = $('auth');
+  if (!auth) return;
+  hideAuthBoot();
+  setAuthBodyClass('auth-booting', false);
+  auth.hidden = false;
+  auth.classList?.remove('auth-leaving', 'auth-entering');
+  setAuthBodyClass('auth-view', true);
+  hidePrimaryNav();
+  if ($('logout')) $('logout').hidden = !user;
+  if (!auth.classList || !document.body?.classList) animate = false;
+  if (!animate || loginMotionReduced()) {
+    auth.classList?.remove('auth-entering');
+    return;
+  }
+  const start = () => {
+    if (auth.hidden) return;
+    auth.classList?.remove('auth-entering');
+    void auth.offsetWidth;
+    auth.classList?.add('auth-entering');
+    setTimeout(() => auth.classList?.remove('auth-entering'), 760);
+  };
+  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(start);
+  else setTimeout(start, 0);
+}
+function finishLoginView({animate = false, focus = false} = {}) {
+  const auth = $('auth');
+  const workspace = $('workspace');
+  hideAuthBoot();
+  setAuthBodyClass('auth-booting', false);
+  setAuthBodyClass('auth-view', false);
+  if (workspace) workspace.hidden = false;
+  if (user && $('logout')) $('logout').hidden = false;
+  if (!auth?.classList || !workspace?.classList || !document.body?.classList) animate = false;
+  const finish = () => {
+    if (auth) {
+      auth.hidden = true;
+      auth.classList?.remove('auth-leaving', 'auth-entering');
+    }
+    if (focus) focusAuthenticatedView();
+  };
+  if (!animate || !auth || auth.hidden || loginMotionReduced()) {
+    finish();
+    return;
+  }
+  auth.classList?.remove('auth-entering');
+  auth.classList?.add('auth-leaving');
+  if (workspace) {
+    workspace.classList?.remove('auth-reveal');
+    void workspace.offsetWidth;
+    workspace.classList?.add('auth-reveal');
+    setTimeout(() => workspace.classList?.remove('auth-reveal'), LOGIN_MOTION_MS + 80);
+  }
+  setTimeout(finish, LOGIN_MOTION_MS + 70);
+}
+
+let primaryNavOpen = null, navHoverCloseTimer = null;
+const navHideTimers = new WeakMap();
+let navContext = {group:'수업하기', label:'대시보드'};
+const teacherViewMeta = {
+  dashboard:['수업하기','대시보드'],
+  assignments:['수업하기','과제·제출·채점'],
+  diagnostics:['수업하기','실시간 생각 진단'],
+  foundation:['수업하기','수업·공동 운영'],
+  tasks:['수업하기','일반 과제·알림장'],
+  problems:['자료 준비','문제은행·출제'],
+  curriculum:['자료 준비','교육과정 자료'],
+  templates:['자료 준비','수업 템플릿·약속'],
+  statistics:['활동·기록','학습 분석'],
+  stage4:['활동·기록','학습 확장·관측'],
+  classes:['학급·설정','학급·학생 관리'],
+  records:['학급·설정','자료·운영 설정'],
+  setup:['학급·설정','내 운영 설정'],
+  'view-settings':['학급·설정','화면 맞춤·접근성 설정']
+};
+function isCloudMode(){ return window.THINK_GROW_CLOUD === true; }
+function setNavContext(group,label){ navContext = {group,label}; }
+function setNavContextForView(view){
+  const meta = teacherViewMeta[view] || teacherViewMeta.dashboard;
+  setNavContext(meta[0], meta[1]);
+}
+function teacherNavGroups(){
+  const groups = [
+    { id:'learn', label:'수업하기', items:[
+      {view:'dashboard', label:'대시보드', description:'학급 현황과 최근 과제'},
+      {view:'assignments', label:'과제·제출·채점', description:'과제 배포, 제출 확인, 채점'},
+      ...(typeof classroomDiagnosisView === 'function' ? [
+        {view:'diagnostics', label:'실시간 생각 진단', description:'수업 중 생각과 이해 확인'}
+      ] : []),
+      {view:'foundation', label:'수업·공동 운영', description:'공동 교사와 수업 운영'},
+      {view:'tasks', label:'일반 과제·알림장', description:'일반 과제와 학급 알림'}
+    ]},
+    { id:'prepare', label:'자료 준비', items:[
+      {view:'problems', label:'문제은행·출제', description:'문항과 평가 기준 관리'},
+      {view:'curriculum', label:'교육과정 자료', description:'성취기준과 교육과정 자료'},
+      {view:'templates', label:'수업 템플릿·약속', description:'수업 템플릿과 학급 약속'}
+    ]},
+    { id:'activities', label:'활동·기록', items:[
+      {href:'inquiry.html', label:'함께 탐구실', description:'모둠 탐구 활동'},
+      ...(!isCloudMode() || window.THINK_GROW_CLOUD_GAME_LINKS === true ? [
+        {href:isCloudMode()?'/cloud-games.html':'game-hub.html', id:'cloud-game-link', label:'통합 게임 관제실', description:'정적 게임 설치·실행'},
+        {href:'vote.html', id:'cloud-vote-link', label:'익명 투표·룰렛', description:'익명 투표와 룰렛 추첨'}
+      ] : []),
+      {view:'statistics', label:'학습 분석', description:'학습 결과와 통계'},
+      {view:'stage4', label:'학습 확장·관측', description:'확장 학습과 관측 기록'}
+    ]},
+    { id:'settings', label:'학급·설정', items:[
+      {view:'classes', label:'학급·학생 관리', description:'학급과 학생 명부'},
+      {view:'records', label:'자료·운영 설정', description:'자료와 운영 정책'},
+      {view:'setup', label:'내 운영 설정', description:'계정과 운영 환경'},
+      {utility:'settings', label:'화면 맞춤·접근성 설정', description:'글자, 고대비, 줄 간격'}
+    ]}
+  ];
+  if(!isCloudMode()){
+    groups[0].items.push({href:'./', label:'기존 학급 화면', description:'이전 학급·게임 화면'});
+  }
+  return groups;
+}
+function studentNavGroups(){
+  const groups = [
+    { id:'student-learn', label:'내 수업', items:[
+      {view:'student-home', label:'과제 목록', description:'배정된 과제와 피드백'}
+    ]},
+    { id:'student-activities', label:'함께 활동', items:[
+      {href:'inquiry.html', label:'함께 탐구실', description:'모둠 탐구 활동'},
+      {href:'game-entry.html', label:'학급 게임 참여', description:'게임 입장과 참여'}
+    ]}
+  ];
+  groups[0].items.push({href:'./', label:'기존 학급·게임 화면', description:'이전 화면으로 이동'});
+  const records = [];
+  if(typeof studentPortfolioView === 'function') records.push({utility:'portfolio', label:'내 성장 포트폴리오', description:'내 글과 피드백 기록'});
+  if(typeof studentTasksView === 'function') records.push({utility:'tasks', label:'내 할 일·알림장', description:'할 일과 알림 확인'});
+  if(typeof studentPrivacyView === 'function') records.push({utility:'privacy', label:'개인정보 안내·내 요청', description:'개인정보 안내와 요청'});
+  if(typeof renderViewSettingsPanel === 'function') records.push({utility:'settings', label:'화면 맞춤·접근성 설정', description:'글자, 고대비, 줄 간격'});
+  if(records.length) groups.push({id:'student-records', label:'내 기록·설정', items:records});
+  return groups;
+}
+function primaryNavItem(item, group, index){
+  const active = item.label === navContext.label;
+  const appendContent = element => {
+    element.append(el('span', item.label, {className:'nav-item-label'}));
+    if(item.description) {
+      const description = el('span', item.description, {className:'nav-item-description'});
+      description.id = `nav-description-${role}-${group.id}-${index}`;
+      element.append(description);
+      element.setAttribute('aria-describedby', description.id);
+      element.setAttribute('title', item.description);
+    }
+    element.setAttribute('aria-label', item.label);
+    if(active) element.setAttribute('aria-current','page');
+    return element;
+  };
+  if(item.href){
+    const link = appendContent(el('a', null, {className:'nav-item'}));
+    link.href = item.href;
+    if(item.id) link.id = item.id;
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      closePrimaryNav();
+      navigateTo(item.href);
+    });
+    link.addEventListener('keydown', event => {
+      if(event.key === ' '){ event.preventDefault(); link.click(); }
+    });
+    return link;
+  }
+  const action = appendContent(el('button', null, {type:'button', className:'nav-item'}));
+  action.addEventListener('click', async () => {
+    closePrimaryNav();
+    try {
+      if(item.view) await render(item.view);
+      else if(item.utility) await openUtilityPanel(item.utility, group.label, item.label);
+    } catch(error) {
+      showError(error);
+    }
+  });
+  return action;
+}
+function renderPrimaryNav(){
+  const nav = $('primary-nav');
+  if(!nav) return;
+  if(!user || (role !== 'teacher' && role !== 'student')){
+    hidePrimaryNav();
+    return;
+  }
+  closePrimaryNav({immediate:true});
+  nav.replaceChildren();
+  const groups = role === 'student' ? studentNavGroups() : teacherNavGroups();
+  groups.forEach((group, index) => {
+    if(!group.items.length) return;
+    const groupId = `primary-nav-${role}-${group.id}`;
+    const menuId = `${groupId}-menu`;
+    const wrap = el('div', null, {className:'nav-group', id:groupId});
+    const trigger = el('button', null, {type:'button', className:'nav-trigger'});
+    trigger.append(el('span', group.label), el('span', null, {className:'nav-chevron'}));
+    trigger.setAttribute('aria-haspopup','true');
+    trigger.setAttribute('aria-expanded','false');
+    trigger.setAttribute('aria-controls', menuId);
+    const menu = el('div', null, {className:'nav-dropdown', id:menuId});
+    menu.setAttribute('role','group');
+    menu.setAttribute('aria-label', group.label);
+    menu.hidden = true;
+    const inner = el('div', null, {className:'nav-dropdown-inner'});
+    group.items.forEach((item, index) => inner.append(primaryNavItem(item, group, index)));
+    menu.append(inner);
+    setMenuInteractive(menu, false);
+    wrap.append(trigger, menu);
+    if(group.label === navContext.group) wrap.classList.add('is-active');
+    bindPrimaryNavGroup(wrap, trigger, menu);
+    nav.append(wrap);
+  });
+  nav.hidden = false;
+  nav.setAttribute('data-role', role);
+}
+function bindPrimaryNavGroup(wrap, trigger, menu){
+  clearTimeout(navHoverCloseTimer);
+  trigger.addEventListener('click', event => {
+    event.preventDefault();
+    const same = primaryNavOpen && primaryNavOpen.wrap === wrap;
+    if(same && wrap.dataset.hoverOpened === 'true'){
+      wrap.dataset.hoverOpened = 'false';
+      return;
+    }
+    if(same) closePrimaryNav();
+    else openPrimaryNav(wrap, trigger, menu);
+  });
+  trigger.addEventListener('keydown', event => {
+    if(event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    event.preventDefault();
+    openPrimaryNav(wrap, trigger, menu, {focusFirst:event.key === 'ArrowDown', focusLast:event.key === 'ArrowUp'});
+  });
+  wrap.addEventListener('pointerenter', event => {
+    if(event.pointerType !== 'mouse') return;
+    clearTimeout(navHoverCloseTimer);
+    if(primaryNavOpen && primaryNavOpen.wrap === wrap) return;
+    openPrimaryNav(wrap, trigger, menu, {byHover:true});
+  });
+  wrap.addEventListener('pointerleave', event => {
+    if(event.pointerType !== 'mouse') return;
+    if(!primaryNavOpen || primaryNavOpen.wrap !== wrap || wrap.contains(document.activeElement)) return;
+    clearTimeout(navHoverCloseTimer);
+    navHoverCloseTimer = setTimeout(() => {
+      if(primaryNavOpen && primaryNavOpen.wrap === wrap && !wrap.contains(document.activeElement)) closePrimaryNav();
+    }, 130);
+  });
+  wrap.addEventListener('focusout', event => {
+    if(wrap.contains(event.relatedTarget)) return;
+    setTimeout(() => {
+      if(primaryNavOpen && primaryNavOpen.wrap === wrap && !wrap.contains(document.activeElement)) closePrimaryNav();
+    }, 0);
+  });
+  menu.addEventListener('keydown', event => {
+    const items = Array.from(menu.querySelectorAll('a[href], button:not([disabled])'));
+    if(!items.length) return;
+    const current = items.indexOf(document.activeElement);
+    let next = null;
+    if(event.key === 'ArrowDown') next = items[(current + 1) % items.length];
+    else if(event.key === 'ArrowUp') next = items[(current - 1 + items.length) % items.length];
+    else if(event.key === 'Home') next = items[0];
+    else if(event.key === 'End') next = items[items.length - 1];
+    if(next){ event.preventDefault(); next.focus(); }
+  });
+}
+function positionPrimaryMenu(wrap, menu){
+  const mobile = window.matchMedia && window.matchMedia('(max-width: 700px)').matches;
+  const rect = wrap.getBoundingClientRect();
+  menu.classList.toggle('nav-dropdown-mobile', !!mobile);
+  let innerStart;
+  if(mobile){
+    const top = Math.max(8, Math.round(rect.bottom + 6));
+    innerStart = top;
+    menu.style.setProperty('--nav-menu-top', top + 'px');
+    menu.style.top = top + 'px';
+    menu.style.left = '12px';
+    menu.style.right = '12px';
+    menu.style.width = 'auto';
+  } else {
+    innerStart = Math.round(rect.bottom) + 8;
+    menu.style.removeProperty('--nav-menu-top');
+    menu.style.position = 'absolute';
+    menu.style.top = '100%';
+    menu.style.left = '0';
+    menu.style.right = 'auto';
+    menu.style.width = Math.min(380, window.innerWidth - 24) + 'px';
+    if(rect.left + Math.min(380, window.innerWidth - 24) > window.innerWidth - 12){
+      menu.style.left = 'auto';
+      menu.style.right = '0';
+    }
+  }
+  menu.style.maxHeight = 'none';
+  const available = Math.max(80, Math.floor(window.innerHeight - innerStart - 14));
+  menu.style.setProperty('--nav-menu-inner-max-height', available + 'px');
+}
+function openPrimaryNav(wrap, trigger, menu, {byHover = false, focusFirst = false, focusLast = false} = {}){
+  if(primaryNavOpen && primaryNavOpen.wrap !== wrap) closePrimaryNav({immediate:true});
+  clearTimeout(navHoverCloseTimer);
+  if(primaryNavOpen && primaryNavOpen.wrap === wrap){
+    if(focusFirst || focusLast) focusNavItem(menu, focusLast ? -1 : 0);
+    return;
+  }
+  const hideTimer = navHideTimers.get(menu);
+  if(hideTimer){
+    clearTimeout(hideTimer);
+    navHideTimers.delete(menu);
+  }
+  menu.hidden = false;
+  setMenuInteractive(menu, true);
+  const menuInner = menu.querySelector('.nav-dropdown-inner');
+  if(menuInner) menuInner.scrollTop = 0;
+  menu.classList.remove('is-open');
+  positionPrimaryMenu(wrap, menu);
+  primaryNavOpen = {wrap, trigger, menu};
+  wrap.dataset.hoverOpened = byHover ? 'true' : 'false';
+  wrap.classList.add('is-open');
+  trigger.setAttribute('aria-expanded','true');
+  const schedule = (typeof window !== 'undefined' && window.requestAnimationFrame) || (callback => callback());
+  schedule(() => {
+    if(primaryNavOpen && primaryNavOpen.wrap === wrap) menu.classList.add('is-open');
+  });
+  if(focusFirst || focusLast) focusNavItem(menu, focusLast ? -1 : 0);
+}
+function focusNavItem(menu, index){
+  const items = Array.from(menu.querySelectorAll('a[href], button:not([disabled])'));
+  const item = index < 0 ? items[items.length - 1] : items[index];
+  item?.focus?.();
+}
+function setMenuInteractive(menu, interactive){
+  if(interactive){
+    menu.removeAttribute('inert');
+    menu.removeAttribute('aria-hidden');
+  } else {
+    menu.setAttribute('inert','');
+    menu.setAttribute('aria-hidden','true');
+  }
+  menu.inert = !interactive;
+  menu.querySelectorAll('a[href], button').forEach(item => {
+    if(interactive) item.removeAttribute('tabindex');
+    else item.setAttribute('tabindex','-1');
+  });
+}
+function closePrimaryNav({focus = false, immediate = false} = {}){
+  clearTimeout(navHoverCloseTimer);
+  if(!primaryNavOpen) return;
+  const previous = primaryNavOpen;
+  primaryNavOpen = null;
+  previous.wrap.classList.remove('is-open');
+  previous.wrap.dataset.hoverOpened = 'false';
+  previous.trigger.setAttribute('aria-expanded','false');
+  previous.menu.classList.remove('is-open');
+  setMenuInteractive(previous.menu, false);
+  const focusWasInside = document.activeElement && previous.menu.contains(document.activeElement);
+  if(focus || focusWasInside) previous.trigger.focus();
+  const existingTimer = navHideTimers.get(previous.menu);
+  if(existingTimer){
+    clearTimeout(existingTimer);
+    navHideTimers.delete(previous.menu);
+  }
+  if(immediate){
+    previous.menu.hidden = true;
+  } else {
+    const timer = setTimeout(() => {
+      if(!previous.menu.classList.contains('is-open')) previous.menu.hidden = true;
+      navHideTimers.delete(previous.menu);
+    }, 190);
+    navHideTimers.set(previous.menu, timer);
+  }
+}
+function hidePrimaryNav(){
+  closePrimaryNav({immediate:true});
+  const nav = $('primary-nav');
+  if(nav) nav.hidden = true;
+}
+async function navigateTo(href){
+  try {
+    await beforeNavigate();
+    beforeNavigate = async()=>{};
+    cleanup();
+    cleanup = ()=>{};
+  } catch(error) {
+    showError(error);
+    return;
+  }
+  window.location.assign(href);
+}
+async function openUtilityPanel(kind, group, label){
+  try {
+    await beforeNavigate();
+    beforeNavigate = async()=>{};
+    cleanup();
+    cleanup = ()=>{};
+  } catch(error) {
+    showError(error);
+    return;
+  }
+  setNavContext(group, label);
+  const root = $('workspace');
+  if(!root) return;
+  root.replaceChildren();
+  const context = el('div', null, {className:'page-context'});
+  context.append(el('span',navContext.group),el('span','/',{className:'context-separator'}),el('strong',navContext.label));
+  const content = el('div', null, {className:'utility-view'});
+  add(root, context, content);
+  if(kind === 'settings' && typeof renderViewSettingsPanel === 'function') renderViewSettingsPanel(content);
+  else if(kind === 'portfolio' && typeof studentPortfolioView === 'function') await studentPortfolioView(content);
+  else if(kind === 'tasks' && typeof studentTasksView === 'function') await studentTasksView(content);
+  else if(kind === 'privacy' && typeof studentPrivacyView === 'function') await studentPrivacyView(content);
+  else content.append(el('p','이 화면은 현재 버전에서 제공되지 않습니다.', {className:'muted'}));
+  renderPrimaryNav();
+}
+if(typeof document !== 'undefined' && typeof document.addEventListener === 'function'){
+  document.addEventListener('pointerdown', event => {
+    if(primaryNavOpen && !primaryNavOpen.wrap.contains(event.target)) closePrimaryNav();
+  });
+  document.addEventListener('keydown', event => {
+    if(event.key === 'Escape' && primaryNavOpen){
+      event.preventDefault();
+      closePrimaryNav({focus:true});
+    }
+  });
+}
+if(typeof window !== 'undefined' && typeof window.addEventListener === 'function'){
+  window.addEventListener('resize', () => { if(primaryNavOpen) closePrimaryNav({immediate:true}); });
+  window.addEventListener('scroll', () => { if(primaryNavOpen) closePrimaryNav({immediate:true}); }, {passive:true});
+}
 function credentialModal(title, message) {
   // One-time codes belong only in this explicitly opened dialog, never in the
   // persistent/live-region notice where they could remain after dismissal.
@@ -90,7 +534,7 @@ async function api(path, data) {
     }
   }
   const result = await response.json();
-  if (!response.ok) { const error = new Error(result.error || '요청을 처리하지 못했습니다.'); error.status = response.status;if(response.status===401&&user&&path!=='login'){resumeSession=true;$('auth').hidden=false;}throw error; }
+  if (!response.ok) { const error = new Error(result.error || '요청을 처리하지 못했습니다.'); error.status = response.status;if(response.status===401&&user&&path!=='login'){resumeSession=true;showLoginView({animate:false});}throw error; }
   return result;
 }
 function field(parent, label, name, value = '', type = 'text') {
@@ -115,9 +559,9 @@ async function refresh() {
     if(!classes.some(c=>c.id===classId)) classId = classes[0]?.id || '';
   }
 }
-async function start() {
+async function start({animateLogin = false, loginStartedAt = null, recordLogin = false, focusAfter = false} = {}) {
   if(user.role!==role) { await api('logout',{}); throw new Error('이 화면에 맞는 계정으로 로그인해 주세요.'); }
-  $('auth').hidden=true; $('logout').hidden=false; $('identity').textContent=user.name;
+  $('logout').hidden=false; $('identity').textContent=user.name;
   $('workspace').hidden=false; await refresh();
   if(role==='student'&&typeof EssayOffline!=='undefined'){
     try{const protectedKey=await api('offline-key');await EssayOffline.unlock(user.id,protectedKey.key);}
@@ -125,61 +569,435 @@ async function start() {
   }
   if(role==='teacher'&&typeof onboardingView==='function'){teacherSetup=await api('teacher-setup');if(!teacherSetup.completed)currentView='setup';}
   await render();
+  const readyAt=typeof performance==='object'&&typeof performance.now==='function'?performance.now():null;
+  if(recordLogin&&role==='teacher'&&loginStartedAt!==null&&readyAt!==null){
+    api('login-measurement',{elapsed_ms:readyAt-loginStartedAt}).catch(()=>notice('로그인은 성공했지만 시간 측정 기록은 저장하지 못했습니다.'));
+  }
+  finishLoginView({animate:animateLogin,focus:focusAfter});
 }
 async function render(view=currentView) {
   await beforeNavigate();beforeNavigate=async()=>{};
   cleanup(); cleanup=()=>{}; currentView=view;
+  if(role==='teacher') setNavContextForView(view);
+  else if(role==='student') setNavContext('내 수업','과제 목록');
+  renderPrimaryNav();
   const root=$('workspace'); root.replaceChildren();
-  if(role==='student') { studentHome(root); return; }
-  const top=el('div',null,{className:'toolbar'});
+  if(role==='student') {
+    const context=el('div',null,{className:'page-context student-context'});
+    context.append(el('span',navContext.group),el('span','/',{className:'context-separator'}),el('strong',navContext.label));
+    root.append(context);
+    studentHome(root); return;
+  }
+  const top=el('div',null,{className:'workspace-toolbar'});
+  const context=el('div',null,{className:'page-context'});
+  context.append(el('span',navContext.group),el('span','/',{className:'context-separator'}),el('strong',navContext.label));
   const select=el('select',null,{'ariaLabel':'학급 선택'});
   option(select,'','학급을 선택해 주세요'); classes.forEach(c=>option(select,c.id,c.name)); select.value=classId;
   select.onchange=async()=>{try{await beforeNavigate();classId=select.value;await render();}catch(error){select.value=classId;showError(error);}};
-  add(top,select,el('span','담당 학급의 자료만 표시됩니다.',{className:'muted'})); root.append(top);
-  const layout=el('div',null,{className:'layout'}),nav=el('aside',null,{className:'sidebar',ariaLabel:'교사 메뉴'}),content=el('div');
-  const navGroups=[
-    ['수업·진행',[['dashboard','대시보드'],['assignments','과제·제출·채점'],...(typeof classroomDiagnosisView==='function'?[['diagnostics','실시간 생각 진단']]:[]),...(typeof foundationView==='function'?[['foundation','수업·공동 운영']]:[])]],
-    ['출제·수업 자료',[['problems','문제은행·출제'],...(typeof curriculumView==='function'?[['curriculum','교육과정 자료']]:[]),...(typeof lessonTemplatesView==='function'?[['templates','수업 템플릿·약속']]:[])]],
-    ['분석·확장',[['statistics','학습 분석'],...(typeof stage4View==='function'?[['stage4','학습 확장·관측 (4단계)']]:[])]],
-    ['학급·운영 설정',[['classes','학급·학생 관리'],['tasks','일반 과제·알림장'],['records','자료·운영 설정'],['setup','내 운영 설정']]]
-  ];
-  navGroups.forEach(([groupTitle,items])=>{
-    nav.append(el('h2',groupTitle,{className:'sidebar-group-label'}));
-    items.forEach(([v,label])=>nav.append(button(label,()=>render(v),v!==view)));
-  });
-  if(typeof renderViewSettingsPanel==='function')nav.append(button('화면 맞춤 설정',()=>renderViewSettingsPanel(content),true));
-  add(layout,nav,content);root.append(layout);
+  const picker=el('label',null,{className:'class-picker'});
+  picker.append(el('span','학급',{className:'class-picker-label'}),select);
+  add(top,context,picker); root.append(top);
+  const layout=el('div',null,{className:'layout'}),content=el('div',null,{className:'workspace-content'});
+  add(layout,content);root.append(layout);
   return Promise.resolve(({dashboard:dashboard,classes:classView,problems:problemView,assignments:assignmentView,diagnostics:typeof classroomDiagnosisView==='function'?classroomDiagnosisView:recordsView,statistics:typeof statisticsView==='function'?statisticsView:recordsView,records:recordsView,setup:typeof onboardingView==='function'?onboardingView:recordsView,foundation:typeof foundationView==='function'?foundationView:recordsView,curriculum:typeof curriculumView==='function'?curriculumView:recordsView,templates:typeof lessonTemplatesView==='function'?lessonTemplatesView:recordsView,stage4:typeof stage4View==='function'?stage4View:recordsView,tasks:typeof generalTasksView==='function'?generalTasksView:recordsView}[view] || dashboard)(content)).catch(showError);
 }
 async function dashboard(parent) {
-  if(typeof setupSummary==='function')setupSummary(parent);
-  let stopped=false;const timers=[];cleanup=()=>{stopped=true;timers.forEach(clearInterval);};
-  const box=card(parent,'교사 대시보드');
-  const list=assignments.filter(a=>a.class_id===classId);
-  if(!classId) { empty(box,'학급을 생성하고 학생을 등록해 주세요.');return; }
-  const stats=el('div',null,{className:'grid stats-grid'});
-  box.append(stats);
-  const statButtons=[['학급 학생',''],['배포 과제',''],['제출 완료','submitted'],['미제출','missing'],['채점 대기','pending']].map(([label,filter])=>{
-    const btn=button('0 · '+label,()=>{reportFilter=filter;return render('assignments');},true);
-    btn.className='secondary stat-card';
-    stats.append(btn);
-    return {btn,label};
-  });
-  async function updateStats(){
-    const reports=await Promise.all(list.map(a=>api('submissions?assignment_id='+a.id)));
-    if(stopped)return;
-    let submitted=0,pending=0,total=0;
-    reports.forEach(r=>r.students.forEach(s=>{total++;if(['submitted','resubmission_complete'].includes(s.submission_status)){submitted++;if(!['graded','published'].includes(s.grading_status))pending++;}}));
-    const students=await api('students?class_id='+classId);if(stopped)return;
-    const counts=[students.length,list.length,submitted,total-submitted,pending];
-    statButtons.forEach((item,i)=>{
-      const nextText=counts[i]+' · '+item.label;
-      if(item.btn.textContent!==nextText)item.btn.textContent=nextText;
-    });
+  let stopped=false;
+  document.body?.classList?.add('dashboard-view');
+  cleanup=()=>{stopped=true;document.body?.classList?.remove('dashboard-view');};
+  const classList=(Array.isArray(classes)?classes:[]).slice();
+  const assignmentList=(Array.isArray(assignments)?assignments:[]).slice();
+  const activeAssignments=assignmentList.filter(a=>a.state==='active');
+  const scheduledCount=assignmentList.filter(a=>a.state==='scheduled').length;
+  const closedCount=assignmentList.filter(a=>a.state==='closed'||a.state==='ended').length;
+  const problemCount=Array.isArray(problems)?problems.length:null;
+  const reports=new Map(), reportErrors=[];
+  const statsByClass=new Map(), statsErrors=[];
+  let studentErrors=[];
+  let memberships=0, uniqueStudents=0;
+  const analyzeClasses=classList.filter(c=>c.owner===true||(Array.isArray(c.permissions)&&c.permissions.includes('analyze')));
+  let setup=null;
+  try{if(typeof teacherSetup!=='undefined')setup=teacherSetup;}catch(error){setup=null;}
+
+  const intro=el('section',null,{className:'dashboard-intro'});
+  intro.setAttribute('aria-labelledby','dashboard-overview-title');
+  const title=el('h2','프로그램 전체 현황',{id:'dashboard-overview-title',className:'dashboard-title'});
+  const scope=el('p','접근 가능한 학급 범위를 확인하는 중입니다.',{className:'dashboard-scope'});
+  scope.setAttribute('role','status');
+  const scopeNote=el('p','이 요약은 상단에서 선택한 학급만이 아니라 내가 접근할 수 있는 활성 학급 전체를 기준으로 합니다.',{className:'dashboard-intro-note'});
+  const introActions=el('div',null,{className:'dashboard-intro-actions'});
+  const toolkitAction=button('수업 도구',async()=>{
+    try{
+      const toolkit=window.EssayToolkit;
+      if(toolkit?.ready)await toolkit.ready;
+      if(toolkit&&!$('toolkit-panel-overlay')&&typeof toolkit._init==='function'){
+        const initialized=await toolkit._init();
+        if(!initialized){notice('수업 도구를 불러오지 못했습니다. 화면을 새로고침한 뒤 다시 시도해 주세요.',true);return;}
+      }
+      if(toolkit?.open)return toolkit.open();
+      const launcher=$('toolkit-launcher');
+      if(launcher){launcher.click();return;}
+      notice('수업 도구를 불러오지 못했습니다. 화면을 새로고침한 뒤 다시 시도해 주세요.',true);
+    }catch(error){showError(error);}
+  },true);
+  toolkitAction.className='secondary dashboard-toolkit-action';
+  toolkitAction.setAttribute('aria-label','공통 수업 도구 열기');
+  introActions.append(toolkitAction,button('현황 새로고침',async()=>{
+    await refresh();
+    if(typeof onboardingView==='function')teacherSetup=await api('teacher-setup');
+    await render('dashboard');
+  },true));
+  intro.append(el('p','교사 대시보드',{className:'eyebrow'}),title,scope,scopeNote,introActions);
+  parent.append(intro);
+
+  const summaryCard=card(parent,'핵심 요약');
+  summaryCard.append(el('p','접근 가능한 학급 전체의 현재 상태입니다. 제출·채점 수치는 진행 중 과제의 제출 대상 명부를 기준으로 계산합니다.',{className:'dashboard-section-note'}));
+  const summaryBody=el('div');summaryCard.append(summaryBody);
+
+  const assignmentCard=card(parent,'과제 진행');
+  assignmentCard.append(el('p','현재 제출 가능한 과제만 표시합니다. 제출·미제출은 과제별 대상 명부, 채점 대기는 제출 답안 중 아직 채점 완료·공개되지 않은 답안입니다.',{className:'dashboard-section-note'}));
+  const assignmentBody=el('div');assignmentCard.append(assignmentBody);
+
+  const learningCard=card(parent,'학습 결과');
+  learningCard.append(el('p','확정된 평가만 표시합니다. 서버가 같은 문제·평가 방식·루브릭으로 묶은 그룹별 결과이며, 서로 다른 그룹이나 평가 방식을 합산하지 않습니다. 개별 학생 이름과 점수는 개요에 표시하지 않습니다.',{className:'dashboard-section-note'}));
+  const learningBody=el('div');learningCard.append(learningBody);
+
+  const readinessCard=card(parent,'운영 준비 상태');
+  readinessCard.append(el('p','교사가 저장한 자가 보고와 현재 계정 설정입니다. 실제 학교망 검사·35명 동시 접속 시험·학교 승인을 대신하지 않습니다.',{className:'dashboard-section-note'}));
+  const readinessBody=el('div');readinessCard.append(readinessBody);
+
+  const featureCard=card(parent,'기능 영역');
+  featureCard.append(el('p','각 영역의 현재 자료·상태와 기존 화면으로 가는 링크입니다. 메뉴 방문이나 메뉴 존재를 사용량으로 계산하지 않습니다.',{className:'dashboard-section-note'}));
+  const featureBody=el('div');featureCard.append(featureBody);
+
+  function showLoading(host){
+    const p=el('p','불러오는 중입니다.',{className:'dashboard-loading'});
+    p.setAttribute('role','status');p.setAttribute('aria-live','polite');
+    host.replaceChildren(p);
   }
-  await updateStats();if(!stopped)timers.push(setInterval(()=>updateStats().catch(showError),8000));
-  add(box,button('새 문제 만들기',()=>render('problems')),el('p','제출 수는 선택 학급의 과제별 제출 대상 합계를 기준으로 집계합니다.',{className:'muted'}));
-  const rows=card(parent,'최근 과제');list.forEach(a=>add(rows,button(a.title,()=>openReport(parent,a.id),true),el('p',assignmentStatus(a.state)+' · 마감 '+stamp(a.due_at))));
+  function showDashboardError(host,message){
+    const p=el('p',message,{className:'dashboard-alert'});
+    p.setAttribute('role','alert');host.replaceChildren(p);
+  }
+  function showEmpty(host,message){
+    host.replaceChildren(el('p',message,{className:'dashboard-empty'}));
+  }
+  [summaryBody,assignmentBody,learningBody,readinessBody,featureBody].forEach(showLoading);
+
+  const formatNumber=value=>Number(value).toLocaleString('ko-KR');
+  const submittedStatus=s=>['submitted','resubmission_complete'].includes(s?.submission_status);
+  const reportCounts=report=>{
+    const students=Array.isArray(report?.students)?report.students:[];
+    let submitted=0,pending=0;
+    students.forEach(s=>{
+      if(submittedStatus(s)){
+        submitted++;
+        if(!['graded','published'].includes(s.grading_status))pending++;
+      }
+    });
+    return {total:students.length,submitted,missing:Math.max(0,students.length-submitted),pending};
+  };
+  function aggregateReports(){
+    const result={total:0,submitted:0,missing:0,pending:0,loaded:0,unknown:0};
+    activeAssignments.forEach(a=>{
+      const report=reports.get(a.id);
+      if(!report){result.unknown++;return;}
+      const c=reportCounts(report);
+      result.total+=c.total;result.submitted+=c.submitted;result.missing+=c.missing;result.pending+=c.pending;result.loaded++;
+    });
+    return result;
+  }
+  function openDashboardReport(a){
+    classId=a.class_id;
+    if(typeof document!=='undefined'&&document.querySelector){
+      const picker=document.querySelector('.class-picker select');
+      if(picker)picker.value=classId;
+    }
+    return openReport(parent,a.id);
+  }
+  function addBarLine(row,label,segments,total,ariaLabel){
+    const line=el('span',null,{className:'dashboard-bar-line'});
+    line.append(el('span',label,{className:'dashboard-bar-label'}));
+    const track=el('span',null,{className:'dashboard-bar-track'});
+    track.setAttribute('role','img');track.setAttribute('aria-label',ariaLabel);
+    segments.forEach(([kind,count])=>{
+      if(!count||!total)return;
+      const part=el('span','',{className:'dashboard-bar-segment dashboard-bar-'+kind});
+      part.style.width=(count/total*100)+'%';part.setAttribute('aria-hidden','true');
+      track.append(part);
+    });
+    if(!total||!segments.some(([,count])=>count>0))track.append(el('span','',{className:'dashboard-bar-empty'}));
+    line.append(track);row.append(line);
+  }
+  function resultBar(label,valueText,ratio,ariaLabel){
+    const row=el('div',null,{className:'dashboard-result-bar'});
+    row.append(el('span',label,{className:'dashboard-result-bar-label'}),el('span',valueText,{className:'dashboard-result-value'}));
+    const track=el('span',null,{className:'dashboard-result-track'});
+    track.setAttribute('role','progressbar');track.setAttribute('aria-label',ariaLabel);
+    track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax','100');
+    track.setAttribute('aria-valuenow',String(Math.round(Math.max(0,Math.min(1,ratio))*100)));
+    track.setAttribute('aria-valuetext',valueText);
+    const fill=el('span','',{className:'dashboard-result-fill'});
+    fill.style.width=(Math.max(0,Math.min(1,ratio))*100)+'%';fill.setAttribute('aria-hidden','true');
+    track.append(fill);row.append(track);return row;
+  }
+  function renderSummary(){
+    const aggregate=aggregateReports();
+    const studentKnown=classList.length-studentErrors.length;
+    const studentValue=studentKnown===0&&classList.length>0?'—':formatNumber(uniqueStudents);
+    const partialStudent=studentErrors.length>0;
+    const partialReports=reportErrors.length>0;
+    const reportValue=value=>{
+      if(activeAssignments.length===0)return '0';
+      if(partialReports&&aggregate.loaded===0)return '—';
+      return formatNumber(value);
+    };
+    const grid=el('div',null,{className:'dashboard-summary-grid'});
+    const metrics=[
+      ['접근 가능한 학급',formatNumber(classList.length),'공동 학급 포함 · 활성 학급'],
+      ['고유 학생',studentValue,(memberships?`학급 소속 합계 ${formatNumber(memberships)}명`:'등록된 학생 없음')+(partialStudent?' · 일부 학급 확인 불가':'')],
+      ['진행 중 과제',formatNumber(activeAssignments.length),scheduledCount?`배포 예정 ${formatNumber(scheduledCount)}개 별도`:'현재 제출 가능한 과제'],
+      ['제출 완료',reportValue(aggregate.submitted),aggregate.loaded?`제출 대상 ${formatNumber(aggregate.total)}건 기준`:'제출 대상 집계 없음'],
+      ['미제출',reportValue(aggregate.missing),'진행 중 과제의 제출 대상 기준'],
+      ['채점 대기',reportValue(aggregate.pending),'제출 완료 답안 중 미채점']
+    ];
+    metrics.forEach(([label,value,note])=>{
+      const item=el('div',null,{className:'dashboard-metric'});
+      item.setAttribute('aria-label',label+': '+value+'. '+note);
+      item.append(el('span',value,{className:'dashboard-metric-value'}),el('span',label,{className:'dashboard-metric-label'}),el('span',note,{className:'dashboard-metric-note'}));
+      grid.append(item);
+    });
+    summaryBody.replaceChildren(grid);
+    if(partialReports&&aggregate.loaded>0){
+      const warning=el('p','일부 진행 중 과제의 제출 현황을 불러오지 못해 합계는 확인된 과제만 포함합니다.',{className:'dashboard-warning'});
+      warning.setAttribute('role','status');summaryBody.append(warning);
+    }
+    if(partialReports&&aggregate.loaded===0){
+      const warning=el('p','진행 중 과제의 제출 현황을 불러오지 못해 제출·미제출·채점 수치를 표시하지 않습니다. 과제 화면에서 다시 확인해 주세요.',{className:'dashboard-warning'});
+      warning.setAttribute('role','status');summaryBody.append(warning);
+    }
+    if(activeAssignments.length&&aggregate.loaded===0&&!partialReports){
+      const warning=el('p','진행 중 과제의 제출 현황을 아직 불러오지 못했습니다.',{className:'dashboard-warning'});
+      warning.setAttribute('role','status');summaryBody.append(warning);
+    }
+    if(!classList.length){
+      summaryBody.append(el('p','아직 접근 가능한 활성 학급이 없습니다. 학급을 만들고 학생을 등록하면 이 화면에 현황이 표시됩니다.',{className:'dashboard-empty'}));
+    }
+  }
+  function renderAssignments(){
+    assignmentBody.replaceChildren();
+    if(!activeAssignments.length){
+      showEmpty(assignmentBody,'현재 진행 중인 과제가 없습니다. 배포 예정·마감·종료 과제는 이 그래프에서 제외됩니다.');
+      const actions=el('div',null,{className:'dashboard-inline-actions'});
+      actions.append(button('과제·채점 화면 열기',()=>render('assignments'),true));
+      assignmentBody.append(actions);return;
+    }
+    if(reportErrors.length){
+      const warning=el('p',`일부 과제의 제출 현황을 불러오지 못했습니다 (${reportErrors.length}개). 해당 과제는 아래에서 오류로 표시됩니다.`,{className:'dashboard-warning'});
+      warning.setAttribute('role','status');assignmentBody.append(warning);
+    }
+    const legend=el('div',null,{className:'dashboard-chart-legend'});
+    legend.setAttribute('aria-label','과제 진행 그래프 범례');
+    [['submitted','제출 완료'],['missing','미제출'],['pending','채점 대기 (제출 답안 중)']].forEach(([kind,label])=>{
+      const item=el('span',null,{className:'dashboard-legend-item'});
+      const swatch=el('span','',{className:'dashboard-legend-swatch dashboard-legend-'+kind});
+      swatch.setAttribute('aria-hidden','true');item.append(swatch,el('span',label));legend.append(item);
+    });
+    const list=el('div',null,{className:'dashboard-chart-list'});
+    activeAssignments.forEach(a=>{
+      const report=reports.get(a.id),counts=report?reportCounts(report):null;
+      const className=a.class_name||classList.find(c=>c.id===a.class_id)?.name||'학급';
+      const baseTitle=a.title||'제목 없는 과제';
+      const titleText=a.bundle?`${a.bundle.title||baseTitle} · ${Number(a.bundle.position)+1}번 문항`:baseTitle;
+      const row=button('',()=>openDashboardReport(a),true);
+      row.className='dashboard-chart-row';row.dataset.assignmentId=a.id;
+      const head=el('span',null,{className:'dashboard-chart-head'});
+      head.append(el('span',titleText,{className:'dashboard-chart-title'}),el('span',className+' · '+assignmentStatus(a.state)+' · 마감 '+stamp(a.due_at),{className:'dashboard-chart-meta'}));
+      row.append(head);
+      if(!counts){
+        row.setAttribute('aria-label',`${titleText}, ${className}, 제출 현황을 불러오지 못했습니다. 과제 상세 열기`);
+        row.append(el('span','제출 현황을 불러오지 못했습니다.',{className:'dashboard-chart-error'}));
+      }else{
+        const aria=`${titleText}, ${className}, 제출 완료 ${counts.submitted}명, 미제출 ${counts.missing}명, 제출 대상 ${counts.total}명, 채점 대기 ${counts.pending}명. 과제 상세 열기`;
+        row.setAttribute('aria-label',aria);
+        addBarLine(row,'제출',[['submitted',counts.submitted],['missing',counts.missing]],counts.total,`제출 완료 ${counts.submitted}명, 미제출 ${counts.missing}명, 제출 대상 ${counts.total}명`);
+        addBarLine(row,'채점',[['pending',counts.pending],['graded',Math.max(0,counts.submitted-counts.pending)]],counts.submitted,`채점 대기 ${counts.pending}명, 채점 완료·공개 ${Math.max(0,counts.submitted-counts.pending)}명, 제출 완료 ${counts.submitted}명 기준`);
+        row.append(el('span',counts.total?`제출 ${counts.submitted} / 대상 ${counts.total} · 미제출 ${counts.missing} · 채점 대기 ${counts.pending}`:'제출 대상 0명',{className:'dashboard-chart-values'}));
+      }
+      list.append(row);
+    });
+    assignmentBody.append(legend,list,el('p',`막대를 누르면 해당 과제의 기존 제출 현황·채점 화면이 열립니다. 채점 막대의 분모는 제출 완료 답안 수입니다. 배포 예정 ${formatNumber(scheduledCount)}개, 마감·종료 ${formatNumber(closedCount)}개는 제외했습니다.`,{className:'dashboard-chart-hint'}));
+  }
+  function renderLearning(){
+    learningBody.replaceChildren();
+    if(!analyzeClasses.length){
+      showEmpty(learningBody,'학습 분석 권한이 있는 학급이 없습니다. 공동 학급 권한은 학급·설정에서 확인할 수 있습니다.');
+      const actions=el('div',null,{className:'dashboard-inline-actions'});
+      actions.append(button('학급·설정 열기',()=>render('classes'),true));
+      learningBody.append(actions);return;
+    }
+    const classesWithRecords=[],classesWithoutRecords=[];
+    analyzeClasses.forEach(c=>{
+      const result=statsByClass.get(c.id);
+      if(!result){return;}
+      if(result.error){return;}
+      const groups=(Array.isArray(result.data?.groups)?result.data.groups:[]).filter(g=>Array.isArray(g.records)&&g.records.length);
+      if(groups.length)classesWithRecords.push({room:c,groups});
+      else classesWithoutRecords.push(c);
+    });
+    if(statsErrors.length){
+      const warning=el('p',`일부 학급의 학습 결과를 불러오지 못했습니다 (${statsErrors.length}개). 해당 학급은 이 그래프에서 제외했습니다.`,{className:'dashboard-warning'});
+      warning.setAttribute('role','status');learningBody.append(warning);
+    }
+    if(!classesWithRecords.length){
+      if(classesWithoutRecords.length){
+        showEmpty(learningBody,'분석 권한이 있는 학급에 아직 확정된 평가 기록이 없습니다. 확정·공개 전 채점은 학습 결과 그래프에 포함되지 않습니다.');
+      }else if(!statsErrors.length){
+        showEmpty(learningBody,'확정된 평가 기록이 없습니다.');
+      }
+      return;
+    }
+    const modeNames={score:'점수형',level:'수준형',feedback:'서술 피드백형'};
+    classesWithRecords.forEach(({room,groups})=>{
+      const classBox=el('div',null,{className:'dashboard-result-class'});
+      const classHead=el('div',null,{className:'dashboard-result-class-head'});
+      classHead.append(el('h3',room.name||'학급'),el('span',`${groups.length}개 평가 그룹`,{className:'dashboard-result-class-meta'}));
+      classBox.append(classHead);
+      groups.forEach(group=>{
+        const mode=group.mode||'score';
+        const sampledRecords=new Set((group.records||[]).map(r=>r.student_id)).size;
+        const sample=Number(group.sample_students)||sampledRecords;
+        const groupBox=el('article',null,{className:'dashboard-result-group'});
+        const head=el('div',null,{className:'dashboard-result-head'});
+        const titleBox=el('div',null,{className:'dashboard-result-title-box'});
+        titleBox.append(el('h4',group.problem||'평가 결과',{className:'dashboard-result-title'}),el('p',`${modeNames[mode]||mode} · 학생별 최신 확정 평가 ${formatNumber(sample)}명`,{className:'dashboard-result-meta'}));
+        head.append(titleBox);
+        groupBox.append(head);
+        if(mode==='score'){
+          const maximum=Number(group.records[0]?.maximum)||(group.rubrics||[]).reduce((n,r)=>n+Number(r.max_score||0),0);
+          const mean=group.mean===null||group.mean===undefined?null:Number(group.mean);
+          if(mean!==null&&Number.isFinite(mean)&&maximum>0){
+            groupBox.append(resultBar('총점 평균',`${mean.toFixed(2)} / ${maximum}`,mean/maximum,`총점 평균 ${mean.toFixed(2)}점, 만점 ${maximum}점`));
+          }else{
+            groupBox.append(el('p','확정된 점수형 집계가 없습니다.',{className:'dashboard-result-empty'}));
+          }
+          (group.rubrics||[]).forEach(rubric=>{
+            const raw=group.criterion_means?.[rubric.id];
+            const value=raw===null||raw===undefined?NaN:Number(raw);
+            const max=Number(rubric.max_score)||0;
+            if(Number.isFinite(value)&&max>0)groupBox.append(resultBar(rubric.label||'평가 기준',`${value.toFixed(2)} / ${max}`,value/max,`${rubric.label||'평가 기준'} 평균 ${value.toFixed(2)}점, 만점 ${max}점`));
+          });
+        }else if(mode==='level'){
+          ['매우 잘함','잘함','보통','노력 필요'].forEach(level=>{
+            const count=Number(group.levels?.[level])||0;
+            groupBox.append(resultBar(level,`${formatNumber(count)}명`,sample?count/sample:0,`${level} ${count}명, 최신 확정 평가 ${sample}명 기준`));
+          });
+        }else{
+          groupBox.append(el('p',`확정된 서술 피드백 ${formatNumber(sample)}명 · 점수 합산 없음`,{className:'dashboard-result-feedback'}));
+        }
+        const actions=el('div',null,{className:'dashboard-result-actions'});
+        actions.append(button('학습 분석에서 보기',async()=>{classId=room.id;const select=document.querySelector?.('.class-picker select');if(select)select.value=classId;await render('statistics');},true));
+        groupBox.append(actions);classBox.append(groupBox);
+      });
+      learningBody.append(classBox);
+    });
+    if(classesWithoutRecords.length)learningBody.append(el('p',`확정 평가 기록이 없는 분석 권한 학급 ${formatNumber(classesWithoutRecords.length)}개는 제외했습니다.`,{className:'dashboard-result-note'}));
+    const excludedAnalyze=classList.length-analyzeClasses.length;
+    if(excludedAnalyze>0)learningBody.append(el('p',`분석 권한이 없는 학급 ${formatNumber(excludedAnalyze)}개는 학습 결과에서 제외했습니다.`,{className:'dashboard-result-note'}));
+    learningBody.append(el('p','그룹별 점수·수준·피드백을 서로 합산하지 않습니다. 세부 기간과 학생별 기록은 학습 분석 화면에서 확인하세요.',{className:'dashboard-chart-hint'}));
+  }
+  function renderReadiness(){
+    if(!setup||typeof setup!=='object'||!setup.document||typeof setup.document!=='object'){
+      showDashboardError(readinessBody,'운영 설정 상태를 불러오지 못했습니다. 설정 화면에서 현재 저장 상태를 확인해 주세요.');
+      const actions=el('div',null,{className:'dashboard-inline-actions'});
+      actions.append(button('운영 설정 열기',()=>render('setup'),true));readinessBody.append(actions);return;
+    }
+    const doc=setup.document||{},policy=setup.policy||{},measure=setup.measurements||{};
+    const testLabels={not_tested:'미시험',passed:'교사 확인 기록 있음 (자가 보고)',needs_attention:'보완 필요'};
+    const device=doc.device_test||{},network=doc.network||{};
+    const items=[];
+    items.push(['개인 설정',setup.completed?'저장됨':'설정 중',setup.completed?'교사 계정에 저장된 개인 운영 설정':'아직 저장 완료되지 않은 설정','neutral']);
+    items.push(['실물 기기 확인',testLabels[device.status]||'미시험',device.status==='passed'&&device.date?`${device.date} 직접 확인 기록 · 자가 보고`:'실제 기기 시험을 자동 인증하지 않습니다',device.status==='passed'?'ok':device.status==='needs_attention'?'warn':'neutral']);
+    items.push(['학교망 확인',testLabels[network.status]||'미시험',network.status==='passed'?`${network.tested_devices||0}대 직접 확인 기록 · 자가 보고`:'학교망 승인·성능 시험을 자동 인증하지 않습니다',network.status==='passed'?'ok':network.status==='needs_attention'?'warn':'neutral']);
+    items.push(['개인정보 정책',policy.approved?'교사 확인 기록 있음':'미확정',policy.approved?'정책 확인 기록 · 학교 승인과는 별개':'보유·삭제 정책이 아직 확정되지 않았습니다',policy.approved?'ok':'warn']);
+    items.push(['로그인 측정',measure.count?`최근 ${formatNumber(measure.count)}회 · p95 ${(Number(measure.p95_ms)/1000).toFixed(2)}초`:'측정 기록 없음',measure.count?'교사 브라우저에서 측정한 기록':'로그인 후 다음 측정에서 기록됩니다','neutral']);
+    items.push(['35명 동시 접속',setup.school_35_device_verified?'검증 기록 있음':'미검증',setup.school_35_device_verified?'서버가 확인한 기록':'자가 보고와 별도로 학교·기기 시험이 필요합니다','warn']);
+    const grid=el('div',null,{className:'readiness-grid'});
+    items.forEach(([label,value,detail,tone])=>{
+      const item=el('div',null,{className:'readiness-item is-'+tone});
+      item.append(el('span',label,{className:'readiness-label'}),el('span',value,{className:'readiness-value'}),el('span',detail,{className:'readiness-detail'}));
+      grid.append(item);
+    });
+    readinessBody.replaceChildren(grid);
+    const actions=el('div',null,{className:'dashboard-inline-actions'});
+    actions.append(button('운영 설정 열기',()=>render('setup'),true));readinessBody.append(actions);
+    readinessBody.append(el('p','표시된 확인 기록은 교사가 입력한 자가 보고입니다. 실제 시스템 검사·학교 승인 완료로 해석하지 마세요. API 키와 비밀값은 표시하지 않습니다.',{className:'dashboard-chart-hint'}));
+  }
+  function renderFeatures(){
+    const aggregate=aggregateReports();
+    const reportPartial=reportErrors.length>0;
+    const featureGrid=el('div',null,{className:'dashboard-feature-grid'});
+    const addFeature=(title,description,metric,note,actionLabel,action)=>{
+      const box=el('article',null,{className:'dashboard-feature'});
+      box.append(el('h3',title),el('p',description,{className:'dashboard-feature-description'}),el('p',metric,{className:'dashboard-feature-metric'}),el('p',note,{className:'dashboard-feature-note'}));
+      const actions=el('div',null,{className:'dashboard-feature-actions'});
+      actions.append(button(actionLabel,action,true));box.append(actions);featureGrid.append(box);
+    };
+    addFeature('수업하기','과제 배포·제출·채점으로 이어지는 영역',`${formatNumber(activeAssignments.length)}개 진행 중${aggregate.loaded?` · ${formatNumber(aggregate.pending)}건 채점 대기`:''}`,reportPartial?'일부 과제 제출 현황 확인 불가':'현재 제출 가능한 과제 기준','과제·채점 열기',()=>render('assignments'));
+    addFeature('자료 준비','문제은행·교육과정·수업 템플릿 영역',problemCount===null?'자료 수 확인 불가':`${formatNumber(problemCount)}개 문제은행 자료`,'내 문제은행의 보관 제외 자료 수 · 사용량 아님','문제은행 열기',()=>render('problems'));
+    addFeature('활동·기록','탐구·게임·투표·학습 분석 영역','사용량 집계 데이터 없음','메뉴 방문·사용 이벤트 API가 없어 임의 수치를 만들지 않습니다','학습 분석 열기',()=>render('statistics'));
+    addFeature('학급·설정','학급·학생·공동 운영·개인정보 설정 영역',`${formatNumber(classList.length)}개 학급 접근`,'공동 학급 포함 · 활성 학급 기준','학급 관리 열기',()=>render('classes'));
+    featureBody.replaceChildren(featureGrid);
+    featureBody.append(el('p','영역별 실제 자료 수와 현재 상태만 표시합니다. 메뉴가 있다는 사실이나 방문 횟수를 기능 사용량으로 간주하지 않습니다.',{className:'dashboard-chart-hint'}));
+  }
+
+  try{
+    const [studentResults,reportResults,statsResults]=await Promise.all([
+      Promise.allSettled(classList.map(c=>api('students?class_id='+encodeURIComponent(c.id)))),
+      Promise.allSettled(activeAssignments.map(a=>api('submissions?assignment_id='+encodeURIComponent(a.id)))),
+      Promise.allSettled(analyzeClasses.map(c=>api('statistics?class_id='+encodeURIComponent(c.id))))
+    ]);
+    if(stopped)return;
+    const studentSet=new Set();
+    studentResults.forEach((result,index)=>{
+      const room=classList[index];
+      if(result.status==='fulfilled'&&Array.isArray(result.value)){
+        memberships+=result.value.length;
+        result.value.forEach(s=>{if(s&&s.id)studentSet.add(s.id);});
+      }else studentErrors.push(room?.id||index);
+    });
+    uniqueStudents=studentSet.size;
+    if(classList.length===0)studentErrors=[];
+    reportResults.forEach((result,index)=>{
+      const a=activeAssignments[index];
+      if(result.status==='fulfilled'&&result.value&&Array.isArray(result.value.students))reports.set(a.id,result.value);
+      else reportErrors.push(a);
+    });
+    statsResults.forEach((result,index)=>{
+      const room=analyzeClasses[index];
+      if(result.status==='fulfilled'&&result.value&&Array.isArray(result.value.groups))statsByClass.set(room.id,{data:result.value});
+      else statsErrors.push(room);
+    });
+    const aggregate=aggregateReports();
+    const warningParts=[];
+    if(studentErrors.length)warningParts.push(`학생 수 ${studentErrors.length}개 학급 확인 불가`);
+    if(reportErrors.length)warningParts.push(`제출 현황 ${reportErrors.length}개 과제 확인 불가`);
+    if(statsErrors.length)warningParts.push(`학습 결과 ${statsErrors.length}개 학급 확인 불가`);
+    if(classList.length){
+      scope.textContent=`데이터 범위: 접근 가능한 활성 학급 전체 ${formatNumber(classList.length)}개 · 고유 학생 ${studentErrors.length&&uniqueStudents===0?'확인 불가':formatNumber(uniqueStudents)}명 · 진행 중 과제 ${formatNumber(activeAssignments.length)}개`;
+      scopeNote.textContent='상단의 학급 선택은 상세 화면 이동에 사용됩니다. 이 요약은 공동 학급을 포함해 내가 접근할 수 있는 학급 전체를 집계합니다.';
+    }else{
+      scope.textContent='데이터 범위: 접근 가능한 활성 학급이 없습니다.';
+      scopeNote.textContent='학급을 만들고 학생을 등록하면 프로그램 현황이 표시됩니다. 상단의 학급 선택은 상세 화면 이동에 사용됩니다.';
+    }
+    if(warningParts.length)scopeNote.textContent+=' '+warningParts.join(' · ')+'.';
+    renderSummary();renderAssignments();renderLearning();renderReadiness();renderFeatures();
+  }catch(error){
+    if(stopped)return;
+    scope.textContent='데이터 범위를 확인하지 못했습니다.';
+    scopeNote.textContent='대시보드 데이터를 불러오는 중 오류가 발생했습니다. 현황 새로고침을 눌러 다시 시도해 주세요.';
+    [summaryBody,assignmentBody,learningBody,readinessBody,featureBody].forEach(host=>showDashboardError(host,error.message||'현황을 불러오지 못했습니다.'));
+  }
 }
 async function classView(parent) {
   const form=card(parent,'학급 만들기');
@@ -1114,16 +1932,21 @@ function studentHome(parent) {
       button('문제·답안·피드백 보기',()=>studentAnswer(parent,a.id)));
   });}group.value='all';group.onchange=draw;draw();
   box.append(button('과제 새로고침',async()=>{await refresh();render();},true));
-  if(typeof studentPrivacyView==='function')box.append(button('개인정보 안내·내 요청',()=>studentPrivacyView(parent),true));
-  if(typeof studentTasksView==='function')box.append(button('내 할 일·알림장 확인',()=>studentTasksView(parent),true));
-  if(typeof studentPortfolioView==='function')box.append(button('내 성장 포트폴리오 (W33)',()=>studentPortfolioView(parent),true));
-  if(typeof renderViewSettingsPanel==='function')box.append(button('화면 맞춤·접근성 설정',()=>renderViewSettingsPanel(parent),true));
+  if(typeof studentPrivacyView==='function')box.append(button('개인정보 안내·내 요청',()=>openUtilityPanel('privacy','내 기록·설정','개인정보 안내·내 요청'),true));
+  if(typeof studentTasksView==='function')box.append(button('내 할 일·알림장 확인',()=>openUtilityPanel('tasks','내 기록·설정','내 할 일·알림장'),true));
+  if(typeof studentPortfolioView==='function')box.append(button('내 성장 포트폴리오',()=>openUtilityPanel('portfolio','내 기록·설정','내 성장 포트폴리오'),true));
+  if(typeof renderViewSettingsPanel==='function')box.append(button('화면 맞춤·접근성 설정',()=>openUtilityPanel('settings','내 기록·설정','화면 맞춤·접근성 설정'),true));
   if(typeof classroomDiagnosticStudentHome==='function')classroomDiagnosticStudentHome(parent);
 }
 async function studentAnswer(parent,id) {
   await beforeNavigate();beforeNavigate=async()=>{};
   cleanup();
   const detail=await api('detail?assignment_id='+id);parent.replaceChildren();
+  setNavContext('내 수업','과제 풀기');
+  renderPrimaryNav();
+  const context=el('div',null,{className:'page-context student-context'});
+  context.append(el('span',navContext.group),el('span','/',{className:'context-separator'}),el('strong',navContext.label));
+  parent.append(context);
   const box=card(parent,detail.problem.title);
   const stepBar=el('div',null,{className:'student-step-bar',role:'list',ariaLabel:'학습 진행 단계'});
   const stepNodes=['1. 문제 읽기','2. 내 생각 쓰기','3. 제출 완료','4. 피드백·성찰'].map(label=>{
@@ -1160,10 +1983,10 @@ async function studentAnswer(parent,id) {
   let selectTab=()=>{};
   if(hasMultimodal){
     const tabBar=el('div',null,{className:'expression-tabs',role:'tablist',ariaLabel:'답안 표현 도구 선택'});
-    const tabItems=[['write','✏️ 글로 쓰기',writePane]];
-    if(typeof renderTouchCanvas==='function')tabItems.push(['draw','🎨 그림·손글씨',drawPane]);
-    if(typeof renderVoiceInputComponent==='function')tabItems.push(['voice','🎤 말로 쓰기',voicePane]);
-    if(typeof renderOcrPhotoComponent==='function')tabItems.push(['ocr','📷 사진 찍기',ocrPane]);
+    const tabItems=[['write','글로 쓰기',writePane]];
+    if(typeof renderTouchCanvas==='function')tabItems.push(['draw','그림·손글씨',drawPane]);
+    if(typeof renderVoiceInputComponent==='function')tabItems.push(['voice','말로 쓰기',voicePane]);
+    if(typeof renderOcrPhotoComponent==='function')tabItems.push(['ocr','사진 찍기',ocrPane]);
     const tabButtons=tabItems.map(([key,label,pane])=>{
       const btn=button(label,()=>selectTab(key),key!=='write');
       btn.id='answer-tab-'+key;btn.role='tab';btn.ariaSelected=String(key==='write');btn.ariaControls='answer-panel-'+key;btn.tabIndex=key==='write'?0:-1;
@@ -1565,11 +2388,12 @@ async function studentAnswer(parent,id) {
   const reconnect=()=>{if(dirty&&!answer.disabled)save().catch(()=>{});};window.addEventListener('online',reconnect);
   cleanup=()=>{disposed=true;voiceCard?.stopVoiceListening?.();clearTimeout(timer);clearInterval(interval);window.removeEventListener('beforeunload',leave);window.removeEventListener('online',reconnect);};
 }
-$('login-form').onsubmit=async e=>{e.preventDefault();const begun=typeof performance!=='undefined'?performance.now():null;try{const previous=user;const authenticated=await api('login',Object.fromEntries(new FormData(e.target)));if(resumeSession&&previous&&previous.id!==authenticated.id){await api('logout',{});throw new Error('작성 중인 답안을 보존하려면 같은 계정으로 로그인해 주세요.');}user=authenticated;e.target.reset();notice();if(resumeSession){resumeSession=false;$('auth').hidden=true;notice('다시 로그인했습니다. 저장 재시도 버튼을 눌러 주세요.');}else {await start();if(role==='teacher'&&begun!==null)api('login-measurement',{elapsed_ms:performance.now()-begun}).catch(()=>notice('로그인은 성공했지만 시간 측정 기록은 저장하지 못했습니다.'));}}catch(error){showError(error);}};
-if($('register-form'))$('register-form').onsubmit=async e=>{e.preventDefault();try{const credentials=Object.fromEntries(new FormData(e.target));const r=await api('register',credentials);e.target.reset();$('created-account').hidden=false;$('created-recovery').textContent='복구 코드: '+r.recovery_code;user=await api('login',{login:credentials.login,password:credentials.password});currentView='setup';await start();notice('계정을 만들었습니다. 복구 코드를 보관한 뒤 개인 운영 설정을 진행해 주세요.');}catch(error){showError(error);}};
+$('login-form').onsubmit=async e=>{e.preventDefault();const begun=typeof performance!=='undefined'?performance.now():null;try{const previous=user;const authenticated=await api('login',Object.fromEntries(new FormData(e.target)));if(resumeSession&&previous&&previous.id!==authenticated.id){await api('logout',{});throw new Error('작성 중인 답안을 보존하려면 같은 계정으로 로그인해 주세요.');}user=authenticated;e.target.reset();notice();if(resumeSession){resumeSession=false;renderPrimaryNav();finishLoginView({animate:true,focus:true});notice('다시 로그인했습니다. 저장 재시도 버튼을 눌러 주세요.');}else {await start({animateLogin:true,loginStartedAt:begun,recordLogin:role==='teacher',focusAfter:true});}}catch(error){showError(error);}};
+if($('register-form'))$('register-form').onsubmit=async e=>{e.preventDefault();try{const credentials=Object.fromEntries(new FormData(e.target));const r=await api('register',credentials);e.target.reset();$('created-account').hidden=false;$('created-recovery').textContent='복구 코드: '+r.recovery_code;user=await api('login',{login:credentials.login,password:credentials.password});currentView='setup';await start({animateLogin:true,focusAfter:true});notice('계정을 만들었습니다. 복구 코드를 보관한 뒤 개인 운영 설정을 진행해 주세요.');}catch(error){showError(error);}};
 if($('dismiss-recovery'))$('dismiss-recovery').onclick=()=>{$('created-account').hidden=true;$('created-recovery').textContent='';};
+if($('brand-home'))$('brand-home').onclick=async event=>{event.preventDefault();if(!user)return;try{closePrimaryNav();await render(role==='teacher'?'dashboard':'student-home');}catch(error){showError(error);}};
 if($('recovery-form'))$('recovery-form').onsubmit=async e=>{e.preventDefault();try{const r=await api('recover',Object.fromEntries(new FormData(e.target)));e.target.reset();notice('비밀번호를 복구했습니다. 로그인해 주세요.\n새 복구 코드: '+r.recovery_code);}catch(error){showError(error);}};
 $('logout').onclick=async()=>{try{if(!confirm('현재 입력을 저장하고 로그아웃할까요?'))return;await beforeNavigate();await api('logout',{});if(typeof EssayOffline!=='undefined'){if(role==='student'&&EssayOffline.ready()&&confirm('공동 기기를 위해 내 기기 보관본도 모두 지울까요?'))await EssayOffline.clear();EssayOffline.lock();}cleanup();location.reload();}catch(error){showError(error);}};
 // Never allow the browser's default credential form navigation before handlers exist.
 for(const id of ['login-form','register-form','recovery-form'])if($(id)?.querySelector)$(id).querySelector('button').disabled=false;
-api('session').then(async r=>{user=r;await start();}).catch(e=>{if(e.status!==401)showError(e);});
+api('session').then(async r=>{user=r;await start();}).catch(e=>{if(e.status!==401)showError(e);showLoginView({animate:true});});
