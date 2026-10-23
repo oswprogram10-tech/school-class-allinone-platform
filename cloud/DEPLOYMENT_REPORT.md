@@ -11,6 +11,13 @@
 
 2026-10-22 최신 배포 기록: Cloud Run 활성 리비전 `think-grow-api-00027-q4s`, 이미지 digest `sha256:94895ce5994e69034a582a302e9f4024172a671ea5697dfc07e57b993c4b732f`; Firebase Hosting 출시 `1792609251624000` (UTC `2026-10-21T19:00:51.624Z`, KST `2026-10-22 04:00:51`). 배포 소스는 GitHub `main` 커밋 `90d3bbf`이다. 서버형 게임은 계속 비활성 상태다.
 
+## 2026-10-23 교사·학생 UI 변경 출시 상태
+
+- UI 변경 커밋 `62a9b63acaefdfc5fd360ce81449ea753120b191`을 원격 작업 브랜치 `codex/integrate-remote-main-20261019`에 푸시했다.
+- `python -B scripts/firebase_prepare.py`로 Hosting 산출물 302개(10,660,341바이트)를 생성했다. 이번 변경은 운영 사이트에 아직 배포하지 않았다.
+- 배포 스크립트의 `verify-app`은 실제 합성학교 1석 초대 발급과 실제 관리자 승인 후 `scripts/live_school_signup_probe.py --verify-release --activate-after` 검증을 요구한다. 그 승인 입력 없이 Hosting만 직접 출시하지 않았다.
+- 점검 결과: UI Node 테스트 36/36 통과, `test_essay_assets.py` 통과, Firebase foundation 14/14 통과(로컬 루프백 허용 후). 전체 Node 묶음은 로컬 `ws` 모듈 부재로 1건 실패했고, 전체 Python discovery는 샌드박스 루프백 차단 오류가 확인되어 완료하지 않았다.
+
 ## 1. 사용자가 직접 할 일
 
 1. 프로젝트 소유자는 [Secret Manager 초대 코드](https://console.cloud.google.com/security/secret-manager/secret/thinkgrow-signup-invite/versions?project=schoolclassscorecheck)에서 활성 버전 값을 확인한다. 이를 교사에게만 비공개로 전달한다. 키·코드를 Git이나 채팅에 올리지 않는다.

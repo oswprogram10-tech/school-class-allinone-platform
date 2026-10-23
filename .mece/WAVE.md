@@ -1,10 +1,10 @@
 # Teacher and student navigation refresh
 
-Active cell: `TOOLKIT-DASHBOARD-OVERLAP-20261023` in `.mece/cells/TOOLKIT-DASHBOARD-OVERLAP-20261023/`.
+Active cell: `TOOLKIT-DASHBOARD-OVERLAP-20261023` in `.mece/cells/TOOLKIT-DASHBOARD-OVERLAP-20261023/` (implementation and review complete).
 
-Completed prior cells: `UI-NAV-REFRESH-20261023`, `DASHBOARD-OVERVIEW-20261023`, and `LOGIN-SCREEN-20261023` (preserved; not committed or deployed).
+Completed prior cells: `UI-NAV-REFRESH-20261023`, `DASHBOARD-OVERVIEW-20261023`, and `LOGIN-SCREEN-20261023`.
 
-Status: dashboard toolkit-overlap fix complete for local/synthetic verification at 1440, 1024, 768, and 390px. Cloud bundle generated and statically inspected; Playwright and physical-device checks were not executed. Not committed or deployed. All prior navigation, dashboard, and login changes remain part of the uncommitted worktree and are preserved.
+Status: dashboard toolkit-overlap fix complete for local/synthetic verification at 1440, 1024, 768, and 390px. Commit `62a9b63` was pushed to `codex/integrate-remote-main-20261019`. A 302-file Cloud Hosting bundle was generated locally. Production deployment is waiting for the required live synthetic-school signup and actual administrator approval; Playwright and physical-device checks were not executed.
 
 Scope: local UI-shell changes for the teacher and student `essay.html` applications, the shared `essay.css` / `essay.js`, and only the online-build conversion needed to keep the new shell working. Preserve authentication, class permissions, student QR entry, autosave/submission, grading publication, and `beforeNavigate` / `cleanup` behavior.
 
