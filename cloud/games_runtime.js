@@ -5,7 +5,7 @@ const {spawn,fork}=require('node:child_process');
 const {createServerGameGateway}=require('./server_game_gateway');
 const ROOT=path.resolve(__dirname,'..');
 const SPECS={alley8:{port:13080,file:'교사용_프로그램/alley8/server.js'},donut:{port:13000,file:'교사용_프로그램/donut/server.js'},
- pico:{port:13500,file:'교사용_프로그램/pico/server.js'},'edu-runner-3d':{port:13001,file:'교사용_프로그램/edu-runner-3d/server.js'}};
+ pico:{port:13500,file:'교사용_프로그램/pico/server.js'},'edu-runner-3d':{port:13001,file:'교사용_프로그램/edu-runner-3d/server.js'},'eduworld-3d':{port:13866,file:'experiments/eduworld-3d-prototype/server.cjs'}};
 const HOP=new Set(['connection','keep-alive','proxy-authenticate','proxy-authorization','te','trailer','transfer-encoding','upgrade']);
 function route(value){
  if(typeof value!=='string'||/[\\\r\n\0]/.test(value))throw Error('Invalid path');
@@ -43,6 +43,7 @@ function childHeaders(req,engine,ctx,upstream){
  headers['x-classroom-proxy']=encoded+'.'+crypto.createHmac('sha256',engine.secret).update(encoded).digest('hex');return headers;
 }
 function rewriteHtml(raw,engine,origin,hostingOrigin){
+ if(engine.id==='eduworld-3d')return raw; // Relative URLs and signed identity; no legacy inline bootstrap required.
  const prefix='/play/'+engine.id+'/class/'+engine.scope.class_id;
  const boot='<script>window.ClassroomGamePublicOrigin='+JSON.stringify(origin).replace(/</g,'\\u003c')+';window.ClassroomGameModulePort='+engine.port+';window.ClassroomGameEntryInfo='+JSON.stringify({hosting_origin:hostingOrigin,class_id:engine.scope.class_id,room_code:engine.roomCode}).replace(/</g,'\\u003c')+';</script><script src="/game-gateway.js"></script>';
  return raw.replace(/((?:src|href)=["'])\/(?!\/)([^"']*)/g,(_m,lead,asset)=>lead+(asset==='교사용_프로그램/qrcode.min.js'?'/game-qrcode.js':prefix+'/'+asset)).replace(/<head(?:\s[^>]*)?>/i,m=>m+boot);
