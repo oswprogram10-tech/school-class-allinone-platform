@@ -1,0 +1,4 @@
+(() => {'use strict';const $=s=>document.querySelector(s),api=window.EduApi;
+ $('#student-form').addEventListener('submit',async event=>{event.preventDefault();try{const result=await api.request('join',{method:'POST',data:{classCode:$('#class-code').value.trim(),studentCode:$('#student-code').value.trim()}});location.href='room.html?'+new URLSearchParams({class:result.actor.classId,student:result.actor.id});}catch(error){$('#entry-error').textContent=error.message;}});
+ api.request('bootstrap').then(async value=>{if(value.proxy){$('#student-form').hidden=true;$('#entry-note').textContent='Thinkgrow 입장 정보를 확인하고 있어요.';const result=await api.request('me');location.href='room.html?'+new URLSearchParams({class:result.actor.classId});}}).catch(error=>{$('#entry-error').textContent=error.message;});
+})();

@@ -1,5 +1,5 @@
 'use strict';
-const engines=new Set(['alley8','donut','pico','edu-runner-3d']);
+const engines=new Set(['alley8','donut','pico','edu-runner-3d','eduworld-3d']);
 const node=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
 const note=text=>document.getElementById('notice').textContent=text;
 async function call(path,body){const r=await fetch(path,body===undefined?{cache:'no-store'}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});let d;try{d=await r.json();}catch{d={};}if(!r.ok)throw Error(d.error||'요청을 완료하지 못했습니다.');return d;}

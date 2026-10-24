@@ -21,6 +21,7 @@ ENGINES = {
     "pico": {"teacher": "/dashboard", "student": "/student.html"},
     "donut": {"teacher": "/teacher.html", "student": "/student.html"},
     "edu-runner-3d": {"teacher": "/teacher.html", "student": "/"},
+    "eduworld-3d": {"teacher": "/teacher.html", "student": "/student.html"},
 }
 
 

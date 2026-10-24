@@ -17,6 +17,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY cloud/ /app/cloud/
 RUN pip install --no-cache-dir --disable-pip-version-check -r /app/cloud/requirements.txt
 COPY version.json /app/version.json
+COPY ["experiments/eduworld-3d-prototype/", "/app/experiments/eduworld-3d-prototype/"]
 COPY --from=games /usr/local/bin/node /usr/local/bin/node
 COPY --from=games /app/ /app/
 COPY ["교사용_프로그램/alley8/", "/app/교사용_프로그램/alley8/"]

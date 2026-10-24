@@ -1,8 +1,17 @@
 """Deployment archive privacy checks; no network/cloud mutations."""
 import unittest
+import tempfile
+import importlib.util
+from unittest.mock import patch
 from pathlib import Path
 from scripts.firebase_deploy import ROOT, SOURCE_FILES, build_source_files
 from scripts.firebase_prepare import essay_bundle
+
+_PATCH_SPEC = importlib.util.spec_from_file_location(
+    "eduworld_integration_patch", ROOT / "experiments/eduworld-3d-prototype/tools/integration_patch.py")
+_PATCH_MODULE = importlib.util.module_from_spec(_PATCH_SPEC)
+_PATCH_SPEC.loader.exec_module(_PATCH_MODULE)
+EDUWORLD_RUNTIME_BASE = _PATCH_MODULE.RUNTIME_BASE
 
 
 class RuntimeSourceTests(unittest.TestCase):
@@ -28,6 +37,36 @@ class RuntimeSourceTests(unittest.TestCase):
 
     def test_source_selection_is_deterministic(self):
         self.assertEqual(build_source_files(),build_source_files())
+
+    def test_future_nested_eduworld_glbs_are_included_but_other_assets_are_not(self):
+        with tempfile.TemporaryDirectory(prefix="thinkgrow-build-fixture-", dir=ROOT) as temp:
+            root = Path(temp)
+            (root / ".dockerignore").write_text("**\n", encoding="utf-8")
+            for name in EDUWORLD_RUNTIME_BASE:
+                runtime_file = root / "experiments/eduworld-3d-prototype" / name
+                runtime_file.parent.mkdir(parents=True, exist_ok=True)
+                runtime_file.write_bytes(b"synthetic runtime placeholder")
+            for name in (
+                "교사용_프로그램/alley8/server.js", "교사용_프로그램/donut/server.js",
+                "교사용_프로그램/pico/server.js", "교사용_프로그램/edu-runner-3d/server.js",
+                "교사용_프로그램/pico/package.json", "교사용_프로그램/pico/package-lock.json",
+                "교사용_프로그램/edu-runner-3d/package.json", "교사용_프로그램/edu-runner-3d/package-lock.json",
+                "교사용_프로그램/alley8/data/default_quizzes.json", "학생용_프로그램/alley8/data/quiz_data.json",
+            ):
+                required_file = root / name
+                required_file.parent.mkdir(parents=True, exist_ok=True)
+                required_file.write_bytes(b"synthetic existing-runtime placeholder")
+            assets = root / "experiments/eduworld-3d-prototype/assets/future/library"
+            assets.mkdir(parents=True)
+            (assets / "new-library.glb").write_bytes(b"glTF synthetic fixture")
+            (assets / "notes.txt").write_text("not a runtime asset", encoding="utf-8")
+            (root / "experiments/eduworld-3d-prototype/tests").mkdir()
+            (root / "experiments/eduworld-3d-prototype/tests/case.js").write_text("test", encoding="utf-8")
+            with patch("scripts.firebase_deploy.ROOT", root), patch("scripts.firebase_deploy.SOURCE_FILES", (".dockerignore",)):
+                files = set(build_source_files())
+        self.assertIn("experiments/eduworld-3d-prototype/assets/future/library/new-library.glb", files)
+        self.assertNotIn("experiments/eduworld-3d-prototype/assets/future/library/notes.txt", files)
+        self.assertNotIn("experiments/eduworld-3d-prototype/tests/case.js", files)
 
     def test_first_run_setup_includes_teacher_selected_ai_providers(self):
         source = essay_bundle(ROOT, True).decode("utf-8")

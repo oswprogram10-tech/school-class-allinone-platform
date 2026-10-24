@@ -220,6 +220,8 @@ BUILTIN_GAMES = {
         "id": "edu-runner-3d", "title": "에듀런 3D", "runtime_type": "bundled-engine",
         "student_path": "/play/edu-runner-3d/", "teacher_path": "/play/edu-runner-3d/teacher.html", "is_builtin": True,
     },
+    "eduworld-3d": {"id": "eduworld-3d", "title": "EduWorld 3D", "runtime_type": "bundled-engine",
+        "student_path": "/play/eduworld-3d/student.html", "teacher_path": "/play/eduworld-3d/teacher.html", "is_builtin": True},
     "fraction_blitz": {
         "id": "fraction_blitz",
         "title": "분수 연산 스피드 챌린지",

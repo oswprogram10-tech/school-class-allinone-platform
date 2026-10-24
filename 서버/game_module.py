@@ -185,7 +185,7 @@ class ProcessGameModule(BaseGameModule):
             return None
         health_path = self.descriptor.health or "/api/health"
         try:
-            url = f"{self.protocol_getter()}://127.0.0.1:{self.port}{health_path}"
+            url = f"{'http' if self.id == 'eduworld-3d' else self.protocol_getter()}://127.0.0.1:{self.port}{health_path}"
             headers = {}
             if self.instance_token:
                 headers["X-Classroom-Internal-Token"] = self.instance_token

@@ -283,7 +283,7 @@ class GameRuntime:
             headers = {"X-Classroom-Proxy": self.ticket(key, "health", "GET", health_path)}
             if state.get("instance_token"):
                 headers["X-Classroom-Internal-Token"] = state["instance_token"]
-            req = urllib.request.Request(f"{self.protocol()}://127.0.0.1:{port}{health_path}",
+            req = urllib.request.Request(f"{'http' if key == 'eduworld-3d' else self.protocol()}://127.0.0.1:{port}{health_path}",
                 headers=headers)
             with urllib.request.urlopen(req, timeout=.6, context=self.client_context()) as response:
                 data = json.loads(response.read(65536))
