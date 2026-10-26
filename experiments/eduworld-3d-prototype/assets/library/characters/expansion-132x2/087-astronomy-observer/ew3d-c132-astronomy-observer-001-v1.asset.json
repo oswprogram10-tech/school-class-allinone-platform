@@ -1,0 +1,168 @@
+{
+  "number": 87,
+  "groupNumber": 15,
+  "group": "과학·디지털",
+  "name": "천문 관측 연구원",
+  "slug": "astronomy-observer",
+  "kind": "character",
+  "identifyingFeatures": "야외 관측복·별자리 도표·관측 장비 소품",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "천문 관측 연구원",
+  "scientificName": "astronomy observer",
+  "form": "astronomy-observer",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-astronomy-observer-001-v1",
+  "glb": "087-astronomy-observer/ew3d-c132-astronomy-observer-001-v1.glb",
+  "preview": "087-astronomy-observer/ew3d-c132-astronomy-observer-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6183,
+    "depth": 0.5697,
+    "height": 1.7654
+  },
+  "nominalBodyHeightGameUnits": 1.714,
+  "triangles": 1514,
+  "bytes": 201612,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.16813618003462205,
+        1.0236526255049048,
+        0.2195660703981535
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.16813618003462205,
+        1.0236526255049048,
+        0.2195660703981535
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.05340796306982112,
+        1.5241050201961914,
+        0.08406809001731101
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.05340796306982112,
+        1.5241050201961914,
+        0.08406809001731101
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.50333525678015,
+        -0.08703519907674552
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.05241892671667627
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11373918061165608,
+        0.0,
+        -0.05241892671667627
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11373918061165608,
+        0.0,
+        -0.05241892671667627
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0088170802077323,
+        0.48660588574725905
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.28484246970571264
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "rain 역할 의상",
+    "both 정적 자세",
+    "cap 머리 장비",
+    "glasses 착용 소품",
+    "넓은 정보 도판",
+    "chart 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "rain",
+    "headgear": "cap",
+    "primary": "chart",
+    "secondary": "glasses",
+    "pose": "both"
+  },
+  "visualSignature": "둥근 곱슬 머리 · rain 역할 의상 · both 정적 자세 · cap 머리 장비 · glasses 착용 소품 · 넓은 정보 도판 · chart 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "0d8b16fdcf24e15e3b55bb3fb695b0acb9cb9b08c9e500af96f7846b3dd8d38e",
+  "fileSHA256": "662218420c08870ea9a6381a7ed2d313c3763b306cc027629719c8e8c6928019",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

@@ -1,0 +1,77 @@
+{
+  "number": 118,
+  "localIndex": 7,
+  "groupNumber": 12,
+  "group": "사무·공공시설 가구",
+  "koreanName": "이동식 파일 캐비닛",
+  "scientificName": "rolling file cabinet",
+  "slug": "rolling-file-cabinet",
+  "form": "rolling-file-cabinet",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "1열·2단 수납 · 캐스터 네 바퀴 · 기본 균형형",
+  "designFeatures": [
+    "1열·2단 수납",
+    "캐스터 네 바퀴",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-rolling-file-cabinet-001-v1",
+  "glb": "118-rolling-file-cabinet/ew3d-interior-200-rolling-file-cabinet-001-v1.glb",
+  "preview": "118-rolling-file-cabinet/ew3d-interior-200-rolling-file-cabinet-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.52,
+    "depth": 0.568,
+    "height": 0.6478
+  },
+  "triangles": 460,
+  "bytes": 64940,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.1767975432332819,
+        -0.03400000000000003
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.41429754323328194,
+        -0.03400000000000003
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-02": {
+      "position": [
+        -0.2475,
+        0.3877975432332819,
+        0.22799999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "4b736f6de229a3019a59b83c51bc66c874dbf888ec0d9390a511c488d0409a3a",
+  "fileSHA256": "20d3b7d271cd43b95ca47a8bd8003dbd1734b64b611f7fa5d288440a328b546e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

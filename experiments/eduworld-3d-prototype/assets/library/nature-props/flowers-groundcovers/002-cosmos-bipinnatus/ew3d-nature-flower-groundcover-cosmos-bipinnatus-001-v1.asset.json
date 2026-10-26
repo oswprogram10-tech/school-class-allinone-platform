@@ -1,0 +1,62 @@
+{
+  "number": 2,
+  "koreanName": "코스모스",
+  "scientificName": "Cosmos bipinnatus",
+  "modeledTaxon": "Cosmos bipinnatus",
+  "slug": "cosmos-bipinnatus",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "코스모스"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-cosmos-bipinnatus-001-v1",
+  "glb": "002-cosmos-bipinnatus/ew3d-nature-flower-groundcover-cosmos-bipinnatus-001-v1.glb",
+  "preview": "002-cosmos-bipinnatus/ew3d-nature-flower-groundcover-cosmos-bipinnatus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.522,
+    "depth": 0.591,
+    "height": 0.5974
+  },
+  "triangles": 5162,
+  "bytes": 657180,
+  "habit": "clump",
+  "floralArchitecture": "daisy",
+  "leafType": "thread",
+  "signature": "clump / daisy / thread 잎 / 8갈래 기본 화피",
+  "petalColor": "E7B3C8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.01845128896938565,
+        0.0023939668975234943,
+        0.033514724069973384
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.01845128896938565,
+        0.0023939668975234943,
+        0.033514724069973384
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "95271ef686bbe77cfad189ac53e91ac878911c5b173d1d76ed11c74395a2cb4d",
+  "fileSHA256": "11a0107a5da410189c43009be7ba4794e3bfff896c8d099ecdbb4df8c4aef5b0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "number": 42,
+  "koreanName": "팽나무",
+  "scientificName": "Celtis sinensis",
+  "slug": "celtis-sinensis",
+  "groupNumber": 9,
+  "group": "느티·팽나무 계열",
+  "architecture": "shade",
+  "leafType": "toothed",
+  "signature": "넓게 퍼지는 수관·회색 줄기",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-celtis-sinensis-002-v1",
+  "glb": "042-celtis-sinensis/ew3d-nature-broadleaf-celtis-sinensis-002-v1.glb",
+  "preview": "042-celtis-sinensis/ew3d-nature-broadleaf-celtis-sinensis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 9.021,
+    "depth": 8.8651,
+    "height": 6.7503
+  },
+  "triangles": 4396,
+  "bytes": 560908,
+  "geometrySHA256": "743e22863aa2048aaeda0ba9aa0f2ebc0395e994f62332e14f6eddd2717e4229",
+  "fileSHA256": "a1c057b605e0f9c2bfa56a3601b32954f31c67d1c87006b77a4379aa9234467c",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.00029507395846728457,
+        0.01459411592883631,
+        -0.10946434409558581
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.07101791579436481,
+        1.7505941159288365,
+        -0.06816073159339098
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.09222766829155814,
+        5.430914115928837,
+        -0.08147647093001066
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.45497088,
+      "height": 1.7360000000000002,
+      "center": [
+        0.00029507395846728457,
+        0.8825941159288364,
+        -0.10946434409558581
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

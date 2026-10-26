@@ -1,0 +1,80 @@
+{
+  "number": 85,
+  "koreanName": "비파나무",
+  "scientificName": "Eriobotrya japonica",
+  "slug": "eriobotrya-japonica",
+  "groupNumber": 17,
+  "group": "과수 B",
+  "architecture": "orchard",
+  "leafType": "large-oval",
+  "signature": "긴 두꺼운 잎·노란 열매송이",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-eriobotrya-japonica-003-v1",
+  "glb": "085-eriobotrya-japonica/ew3d-nature-broadleaf-eriobotrya-japonica-003-v1.glb",
+  "preview": "085-eriobotrya-japonica/ew3d-nature-broadleaf-eriobotrya-japonica-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.3508,
+    "depth": 5.4389,
+    "height": 4.0009
+  },
+  "triangles": 3768,
+  "bytes": 482804,
+  "geometrySHA256": "4559520ac723a56673a88642fd1594f1acc58c2e9a2911a8e164224201b49e84",
+  "fileSHA256": "fd2a5c277af8bcbaa5138560b0e9065f7251e57afc0908e9446063c84f7c3479",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.009949959494882865,
+        0.008410485079117968,
+        0.015597939899355318
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.014826324198048347,
+        1.3255304850791179,
+        0.000505587738600051
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.39219156648200854,
+        3.218890485079118,
+        -0.4033244059367318
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.20744639999999995,
+      "height": 1.3171199999999998,
+      "center": [
+        0.009949959494882865,
+        0.6669704850791179,
+        0.015597939899355318
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

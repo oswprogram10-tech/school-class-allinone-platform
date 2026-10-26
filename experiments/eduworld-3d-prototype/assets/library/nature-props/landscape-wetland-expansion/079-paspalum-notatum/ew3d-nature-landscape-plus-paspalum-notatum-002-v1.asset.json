@@ -1,0 +1,81 @@
+{
+  "number": 79,
+  "koreanName": "바히아그라스",
+  "scientificName": "Paspalum notatum",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "fork-spike",
+  "height": 0.22,
+  "seed": 1947661142,
+  "variantCount": 2,
+  "slug": "paspalum-notatum",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "두 갈래 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-paspalum-notatum-002-v1",
+  "glb": "079-paspalum-notatum/ew3d-nature-landscape-plus-paspalum-notatum-002-v1.glb",
+  "preview": "079-paspalum-notatum/ew3d-nature-landscape-plus-paspalum-notatum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4305,
+    "depth": 0.4246,
+    "height": 0.2208
+  },
+  "triangles": 3792,
+  "bytes": 485212,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.13039187501302912,
+        0.00020974207662913973,
+        0.018644479234709604
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.11978892927204352,
+        0.00020974207662913973,
+        0.11591542454406234
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.0010197472282916127,
+        0.00020974207662913973,
+        -0.12480423196690693
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.013608124986970865,
+        0.00020974207662913973,
+        0.018644479234709604
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "68ebdb2aa621da65ac56a28c9792e45baf25ef5dd7e285b301fe2d8f110b79d6",
+  "fileSHA256": "e8b65422f74a8a6205c44a3933e4827f1ad7baf97091580c6ceefac8de1f0607",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

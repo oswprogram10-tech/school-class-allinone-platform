@@ -443,6 +443,14 @@ class ServerGameService:
             "created_at": doc.get("created_at"),
             "updated_at": doc.get("updated_at"),
             "installable": doc.get("status") == "deployed",
+            "marketplace_share": {
+                "status": (doc.get("marketplace_share") or {}).get("status"),
+                "description": (doc.get("marketplace_share") or {}).get("description", ""),
+                "tags": (doc.get("marketplace_share") or {}).get("tags", []),
+                "subject": (doc.get("marketplace_share") or {}).get("subject", ""),
+                "grade_band": (doc.get("marketplace_share") or {}).get("grade_band", ""),
+                "published_at": (doc.get("marketplace_share") or {}).get("published_at"),
+            },
         }
         if detail:
             view.update({
@@ -474,6 +482,195 @@ class ServerGameService:
         if not is_owner and not is_rev:
             raise IdentityError("제출물에 접근할 권한이 없습니다.", 404, "SUBMISSION_NOT_FOUND")
         return self._submission_view(actor, snap.id, doc, reviewer_view=is_rev, detail=True)
+
+    @staticmethod
+    def _approval_deployment_is_current(doc: Dict[str, Any]) -> bool:
+        approval = doc.get("approval") or {}
+        deployment = doc.get("deployment") or {}
+        if not isinstance(approval, dict) or not isinstance(deployment, dict):
+            return False
+        digest = approval.get("build_artifact_digest")
+        return bool(
+            doc.get("status") == "deployed"
+            and approval.get("submission_id") == doc.get("id")
+            and approval.get("package_hash") == doc.get("package_hash")
+            and approval.get("content_hash") == doc.get("content_hash")
+            and approval.get("version") == doc.get("version")
+            and approval.get("source_module_id") == doc.get("source_module_id")
+            and isinstance(digest, str) and digest
+            and deployment.get("runtime_boundary") == "isolated-cloud-run"
+            and deployment.get("image_digest") == digest
+        )
+
+    @classmethod
+    def _marketplace_share_is_current(cls, doc: Dict[str, Any]) -> bool:
+        share = doc.get("marketplace_share") or {}
+        if not isinstance(share, dict):
+            return False
+        return bool(
+            doc.get("marketplace_shared") is True
+            and share.get("status") == "published"
+            and share.get("package_hash") == doc.get("package_hash")
+            and share.get("content_hash") == doc.get("content_hash")
+            and share.get("version") == doc.get("version")
+            and cls._approval_deployment_is_current(doc)
+        )
+
+    def publish_marketplace_share(self, actor, submission_id, payload):
+        teacher_id = self._require_teacher(actor)
+        snap, doc = self._load_submission(submission_id)
+        if doc.get("owner_id") != teacher_id:
+            raise IdentityError("본인이 제출한 서버형 게임만 공유할 수 있습니다.", 404,
+                                "SUBMISSION_NOT_FOUND")
+        if doc.get("status") != "deployed":
+            raise IdentityError("격리 검토와 운영 배포가 완료된 서버형 게임만 파일 공유할 수 있습니다.",
+                                409, "SERVER_GAME_NOT_DEPLOYED")
+        if not isinstance(payload, dict) or payload.get("rights_confirmed") is not True \
+                or payload.get("privacy_reviewed") is not True:
+            raise IdentityError("공유 권리와 개인정보 검토를 모두 확인해야 합니다.", 400,
+                                "SERVER_SHARE_CONFIRMATION_REQUIRED")
+        # Approval/deployment linkage is required even before the first share.
+        if not self._approval_deployment_is_current({**doc, "id": snap.id}):
+            raise IdentityError("승인·배포 해시 연결을 확인할 수 없습니다.", 409,
+                                "SERVER_GAME_APPROVAL_INVALID")
+        previous = doc.get("marketplace_share") or {}
+        if previous.get("status") == "published" and self._marketplace_share_is_current(doc):
+            return {"id": snap.id, "status": "published", "already_published": True}
+
+        description = payload.get("description", doc.get("description", ""))
+        if not isinstance(description, str) or len(description.strip()) > 1000:
+            raise IdentityError("설명은 1000자 이내로 입력해 주세요.", 400, "INVALID_REQUEST")
+        tags = payload.get("tags", [])
+        if (not isinstance(tags, list) or len(tags) > 10
+                or any(not isinstance(tag, str) or not tag.strip() or len(tag.strip()) > 30
+                       for tag in tags)):
+            raise IdentityError("태그는 30자 이하 문자열 10개까지 입력할 수 있습니다.",
+                                400, "INVALID_REQUEST")
+        subject = payload.get("subject", "")
+        grade_band = payload.get("grade_band", "")
+        if (not isinstance(subject, str) or len(subject.strip()) > 100
+                or not isinstance(grade_band, str) or len(grade_band.strip()) > 40):
+            raise IdentityError("교과 또는 학년 정보의 길이를 확인해 주세요.", 400,
+                                "INVALID_REQUEST")
+        now = _now_iso()
+        from .marketplace import search_blob_from_fields
+        share = {
+            "status": "published", "description": description.strip(),
+            "tags": [tag.strip() for tag in tags], "subject": subject.strip(),
+            "grade_band": grade_band.strip(), "version": doc.get("version"),
+            "package_hash": doc.get("package_hash"), "content_hash": doc.get("content_hash"),
+            "published_at": now, "terms_version": "teacher-server-game-source-share-v1",
+            "search_blob": search_blob_from_fields(
+                doc.get("title", ""), description.strip(), subject.strip(), grade_band.strip(),
+                category=doc.get("category", ""), tags=tags),
+        }
+        snap.reference.update({"marketplace_share": share, "marketplace_shared": True,
+                               "marketplace_published_at": now, "updated_at": now})
+        self._record_audit(teacher_id, "server_game_marketplace_publish", snap.id, {
+            "version": doc.get("version"), "package_hash": doc.get("package_hash")})
+        return {"id": snap.id, "status": "published", "already_published": False}
+
+    def withdraw_marketplace_share(self, actor, submission_id):
+        teacher_id = self._require_teacher(actor)
+        snap, doc = self._load_submission(submission_id)
+        if doc.get("owner_id") != teacher_id:
+            raise IdentityError("본인이 게시한 서버형 게임만 철회할 수 있습니다.", 404,
+                                "SUBMISSION_NOT_FOUND")
+        share = doc.get("marketplace_share") or {}
+        if share.get("status") != "published":
+            raise IdentityError("게시 중인 서버형 공유 자료를 찾을 수 없습니다.", 404,
+                                "SERVER_GAME_SHARE_NOT_FOUND")
+        now = _now_iso()
+        snap.reference.update({"marketplace_share": {**share, "status": "withdrawn",
+                                                       "withdrawn_at": now},
+                               "marketplace_shared": False, "updated_at": now})
+        self._record_audit(teacher_id, "server_game_marketplace_withdraw", snap.id, {
+            "version": doc.get("version"), "package_hash": doc.get("package_hash")})
+        return {"id": snap.id, "status": "withdrawn"}
+
+    def marketplace_share_record(self, actor, submission_id):
+        self._require_teacher(actor)
+        snap, doc = self._load_submission(submission_id)
+        if not self._marketplace_share_is_current(doc):
+            raise IdentityError("공유 중인 서버형 게임을 찾을 수 없습니다.", 404,
+                                "SERVER_GAME_SHARE_NOT_FOUND")
+        return {"id": snap.id, "submission": doc, "share": doc["marketplace_share"]}
+
+    def marketplace_install_source(self, actor, submission_id):
+        """Resolve a marketplace server game that may be installed into a class.
+
+        This is stricter than a marketplace file download: the share must still
+        be published, the independent approval must still match the deployed
+        immutable image, and the deployment must expose the Cloud Run URL that
+        the existing room/launch path uses. Revoked, unapproved, changed or
+        unrunnable sources are reported with distinct codes instead of being
+        silently installed.
+        """
+        teacher_id = self._require_teacher(actor)
+        snap, doc = self._load_submission(submission_id)
+        share = doc.get("marketplace_share") or {}
+        if not isinstance(share, dict) or share.get("status") != "published":
+            raise IdentityError("공유 중인 서버형 게임을 찾을 수 없습니다.", 404,
+                                "SERVER_GAME_SHARE_NOT_FOUND")
+        status = doc.get("status")
+        if status == "revoked" or (doc.get("revocation") or {}).get("revoked_at"):
+            raise IdentityError("승인이 철회된 서버형 게임은 설치·배정할 수 없습니다.", 409,
+                                "SERVER_GAME_APPROVAL_REVOKED")
+        if status != "deployed":
+            raise IdentityError("운영 배포가 완료되지 않은 서버형 게임은 설치·배정할 수 없습니다.",
+                                409, "SERVER_GAME_NOT_APPROVED")
+        if not self._approval_deployment_is_current({**doc, "id": snap.id}):
+            raise IdentityError("승인·배포 해시 연결을 확인할 수 없어 설치·배정할 수 없습니다.",
+                                409, "SERVER_GAME_APPROVAL_INVALID")
+        deployment = doc.get("deployment") or {}
+        url = deployment.get("cloud_run_url")
+        if not isinstance(url, str) or not url.startswith("https://") or "REPLACE_" in url:
+            raise IdentityError("실행 가능한 운영 배포 주소를 확인할 수 없습니다.", 409,
+                                "SERVER_GAME_NOT_RUNNABLE")
+        return {"id": snap.id, "submission": doc, "share": share,
+                "owner_id": doc.get("owner_id"), "installer_id": teacher_id}
+
+    def read_marketplace_archive(self, submission_id, doc):
+        package_hash = str(doc.get("package_hash") or "")
+        expected_path = f"server-game-quarantine/{submission_id}/{package_hash}/package.zip"
+        generation_text = str(doc.get("archive_generation") or "")
+        if (doc.get("storage_path") != expected_path
+                or not re.fullmatch(r"[0-9a-f]{64}", package_hash)
+                or not re.fullmatch(r"[0-9]{1,20}", generation_text)):
+            raise IdentityError("서버형 게임 파일 연결을 확인할 수 없습니다.", 409,
+                                "SERVER_GAME_ARCHIVE_INVALID")
+        expected_generation = int(generation_text)
+        if expected_generation < 1:
+            raise IdentityError("서버형 게임 파일 연결을 확인할 수 없습니다.", 409,
+                                "SERVER_GAME_ARCHIVE_INVALID")
+        if self.bucket is None:
+            raise IdentityError("서버형 게임 원본 저장소를 사용할 수 없습니다.", 503,
+                                "SERVER_GAME_ARCHIVE_UNAVAILABLE")
+        try:
+            blob = self.bucket.blob(expected_path)
+            blob.reload()
+            generation = int(blob.generation or 0)
+            if not generation or generation != expected_generation:
+                raise IdentityError("서버형 게임 파일 버전이 게시 기록과 다릅니다.", 409,
+                                    "SERVER_GAME_ARCHIVE_CHANGED")
+            size = int(blob.size or 0)
+            if size < 1 or size > 16 * 1024 * 1024:
+                raise IdentityError("서버형 게임 파일 크기를 확인할 수 없습니다.", 409,
+                                    "SERVER_GAME_ARCHIVE_INVALID")
+            data = blob.download_as_bytes(if_generation_match=generation, raw_download=True)
+        except IdentityError:
+            raise
+        except Exception as exc:
+            raise IdentityError("서버형 게임 원본을 읽지 못했습니다.", 503,
+                                "SERVER_GAME_ARCHIVE_UNAVAILABLE") from exc
+        from .server_game_package import inspect_server_package
+        inspected = inspect_server_package(data)
+        if (len(data) != size or inspected.get("valid") is not True
+                or inspected.get("package_hash") != package_hash
+                or inspected.get("content_hash") != doc.get("content_hash")):
+            raise IdentityError("서버형 게임 파일의 해시 또는 안전 검사 결과가 게시 기록과 다릅니다.",
+                                409, "SERVER_GAME_ARCHIVE_TAMPERED")
+        return data
 
     def list_my_submissions(self, actor: Dict[str, Any]) -> Dict[str, Any]:
         teacher_id = self._require_teacher(actor)

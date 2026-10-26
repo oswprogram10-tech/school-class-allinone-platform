@@ -1,0 +1,113 @@
+{
+  "number": 196,
+  "koreanName": "갈풀",
+  "scientificName": "Phalaris arundinacea",
+  "group": "갈대·정수식물",
+  "groupNumber": 4,
+  "kind": "plant",
+  "form": "reed",
+  "height": 0.8,
+  "seed": 314560681,
+  "variantCount": 2,
+  "slug": "phalaris-arundinacea",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "마디 줄기·긴 잎·원추 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-phalaris-arundinacea-002-v1",
+  "glb": "196-phalaris-arundinacea/ew3d-nature-landscape-plus-phalaris-arundinacea-002-v1.glb",
+  "preview": "196-phalaris-arundinacea/ew3d-nature-landscape-plus-phalaris-arundinacea-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9042,
+    "depth": 0.8735,
+    "height": 1.0384
+  },
+  "triangles": 7532,
+  "bytes": 957896,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.14707071760571708,
+        0.0003961316747076192,
+        0.007096644794907625
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.09755051325079843,
+        0.0003961316747076192,
+        0.10220601354183033
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.018579353636425676,
+        0.0003961316747076192,
+        -0.13316431726889524
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.09193999188733169,
+        0.0003961316747076192,
+        0.118834800516494
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        -0.1323772579491628,
+        0.0003961316747076192,
+        -0.01742638263918863
+      ],
+      "kind": "planting-point"
+    },
+    "root-05": {
+      "position": [
+        0.12507024272568912,
+        0.0003961316747076192,
+        -0.06847658347588373
+      ],
+      "kind": "planting-point"
+    },
+    "root-06": {
+      "position": [
+        -0.03027893358833813,
+        0.0003961316747076192,
+        0.1430700355652819
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        0.006270717605717069,
+        0.0003961316747076192,
+        0.007096644794907625
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "5eb61840394855d9249fd56bd5ffec73ef36e121a982204a2f63fa0746da2838",
+  "fileSHA256": "0c73cbfc94f1c38f0900b7c43155d46aaadbb5fcc03db8c9cd47049efa83ae02",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

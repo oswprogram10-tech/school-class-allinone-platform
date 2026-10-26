@@ -1,0 +1,73 @@
+{
+  "number": 19,
+  "koreanName": "데샴프시아 세스피토사",
+  "scientificName": "Deschampsia cespitosa",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "airy",
+  "height": 0.8,
+  "seed": 2038812508,
+  "variantCount": 2,
+  "slug": "deschampsia-cespitosa",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가지 친 성긴 꽃차례",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-deschampsia-cespitosa-001-v1",
+  "glb": "019-deschampsia-cespitosa/ew3d-nature-landscape-plus-deschampsia-cespitosa-001-v1.glb",
+  "preview": "019-deschampsia-cespitosa/ew3d-nature-landscape-plus-deschampsia-cespitosa-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8488,
+    "depth": 0.6899,
+    "height": 0.8585
+  },
+  "triangles": 3240,
+  "bytes": 415352,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.13214798742060513,
+        0.0007010007796273297,
+        -0.031526666012988314
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.17362855115003925,
+        0.0007010007796273297,
+        0.08736004492066506
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.04385201257939489,
+        0.0007010007796273297,
+        -0.031526666012988314
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "fa9a4e476d9f1b614faaa2b3d221f66fc2462f22f00e7e1dfcef1a16737a4a38",
+  "fileSHA256": "ef81725a39c50682f7327009d0d2bf739bf74d37030f70732b9f21667d2445bb",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

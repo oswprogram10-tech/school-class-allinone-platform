@@ -1,0 +1,147 @@
+{
+  "number": 85,
+  "groupNumber": 11,
+  "group": "물가·바다 조류",
+  "koreanName": "청둥오리",
+  "slug": "mallard",
+  "silhouetteCue": "야생 오리 체형·날개 색면·물갈퀴",
+  "habitat": "습지·하천·해안",
+  "placement": "ground",
+  "scaleClass": "소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/085-mallard/ew3d-a160-mallard-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "mallard",
+  "form": "mallard",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-mallard-001-v1",
+  "glb": "085-mallard/ew3d-a160-mallard-001-v1.glb",
+  "preview": "085-mallard/ew3d-a160-mallard-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2568,
+    "depth": 0.6578,
+    "height": 0.503
+  },
+  "triangles": 1068,
+  "bytes": 144696,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.0625020680248796,
+        0.4370868619206202,
+        0.2141469010177624
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.0625020680248796,
+        0.4370868619206202,
+        0.2141469010177624
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.0731,
+        0.0,
+        0.04001526829268297
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.0731,
+        0.0,
+        0.04001526829268297
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.27008781428476825,
+        0.018515268292682963
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.42555281428476827,
+        0.16471526829268296
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.2514764071423841,
+        0.32889526829268295
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "수컷 대표형 녹색 머리·넓은 부리·물갈퀴"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 3,
+    "rearToesPerFoot": 1,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "a9cbe6a84f1264380fb585eb2c106fb1db3f5a3b09ed0ae9b657f847c5ceb206",
+  "fileSHA256": "f737546445d621ace720a9ef7cbb4bde5b3a25e29bcee9d4aec65d4d4d1c84ad",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

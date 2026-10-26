@@ -1,0 +1,65 @@
+{
+  "number": 336,
+  "koreanName": "아누비아스 바르테리",
+  "scientificName": "Anubias barteri",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "anubias",
+  "height": 0.22,
+  "seed": 1631146359,
+  "variantCount": 2,
+  "slug": "anubias-barteri",
+  "source": {
+    "title": "Tropica aquatic plant profiles",
+    "url": "https://tropica.com/en/plants/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "굵은 뿌리줄기·두꺼운 타원 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-anubias-barteri-001-v1",
+  "glb": "336-anubias-barteri/ew3d-nature-landscape-plus-anubias-barteri-001-v1.glb",
+  "preview": "336-anubias-barteri/ew3d-nature-landscape-plus-anubias-barteri-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2281,
+    "depth": 0.1657,
+    "height": 0.1754
+  },
+  "triangles": 776,
+  "bytes": 103868,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.00037572332164650946,
+        0.004562260424776982,
+        -0.007174683346115943
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.00037572332164650946,
+        0.279562260424777,
+        -0.007174683346115943
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "f0382e75d9e28438e5c816f4e6fe11755817e1ba16cc96a194560f27a8083728",
+  "fileSHA256": "bfca44371bfbe8621a99ba4f8a96b9185a73918cb7ca703af382e7894a9538bd",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,62 @@
+{
+  "number": 114,
+  "koreanName": "메도스위트",
+  "scientificName": "Filipendula ulmaria",
+  "modeledTaxon": "Filipendula ulmaria",
+  "slug": "filipendula-ulmaria",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "터리풀"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-filipendula-ulmaria-002-v1",
+  "glb": "114-filipendula-ulmaria/ew3d-nature-flower-groundcover-filipendula-ulmaria-002-v1.glb",
+  "preview": "114-filipendula-ulmaria/ew3d-nature-flower-groundcover-filipendula-ulmaria-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6175,
+    "depth": 0.6648,
+    "height": 0.9918
+  },
+  "triangles": 4428,
+  "bytes": 564752,
+  "habit": "clump",
+  "floralArchitecture": "plume",
+  "leafType": "pinnate",
+  "signature": "clump / plume / pinnate 잎 / 5갈래 기본 화피",
+  "petalColor": "E0D5C5",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.004722501813774899,
+        0.0022914047866845707,
+        -0.015280593826277028
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.004722501813774899,
+        0.0022914047866845707,
+        -0.015280593826277028
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "78d989451f19b0b9b46ad9d355106e61e98e2e5081c2405ef01a43a79db9790c",
+  "fileSHA256": "264df6fabc98c3a27197c24aa9d3828b274d3d4a7ef14e4cb75aa9069d5f2f90",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

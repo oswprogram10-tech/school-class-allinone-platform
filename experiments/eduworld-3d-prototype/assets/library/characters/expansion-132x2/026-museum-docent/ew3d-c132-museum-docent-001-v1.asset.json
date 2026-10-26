@@ -1,0 +1,166 @@
+{
+  "number": 26,
+  "groupNumber": 5,
+  "group": "공공 안내·행정",
+  "name": "박물관 해설사",
+  "slug": "museum-docent",
+  "kind": "character",
+  "identifyingFeatures": "해설 자료철·포인터·전시 안내 배지",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "박물관 해설사",
+  "scientificName": "museum docent",
+  "form": "museum-docent",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-museum-docent-001-v1",
+  "glb": "026-museum-docent/ew3d-c132-museum-docent-001-v1.glb",
+  "preview": "026-museum-docent/ew3d-c132-museum-docent-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6118,
+    "depth": 0.5466,
+    "height": 1.696
+  },
+  "nominalBodyHeightGameUnits": 1.696,
+  "triangles": 990,
+  "bytes": 134768,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.16637045585689555,
+        1.0129024812463934,
+        0.2121223312175418
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.16637045585689555,
+        1.0129024812463934,
+        0.2121223312175418
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.0528470859780727,
+        1.5080992498557413,
+        0.07804731679169066
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.0528470859780727,
+        1.5080992498557413,
+        0.07804731679169066
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.487547605308713,
+        -0.0912590882862089
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.057006347374495114
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11254472013848817,
+        0.0,
+        -0.057006347374495114
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11254472013848817,
+        0.0,
+        -0.057006347374495114
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        0.9982227351413733,
+        0.4763577611079053
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.27328793998845935
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "suit 역할 의상",
+    "both 정적 자세",
+    "pouch 착용 소품",
+    "board 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "suit",
+    "headgear": "none",
+    "primary": "board",
+    "secondary": "pouch",
+    "pose": "both"
+  },
+  "visualSignature": "턱선 길이 머리 · suit 역할 의상 · both 정적 자세 · pouch 착용 소품 · board 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "f13e216369b32818eda6c31cda4866d6fff45f16597a8d3667f3420d6804b8ed",
+  "fileSHA256": "9053cbccbe2f13f29f694e8dbd825731a4a465e3eafd40f53f9aa5e30c238a70",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

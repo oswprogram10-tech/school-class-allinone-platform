@@ -1,0 +1,62 @@
+{
+  "number": 10,
+  "koreanName": "비올라",
+  "scientificName": "Viola cornuta",
+  "modeledTaxon": "Viola cornuta",
+  "slug": "viola-cornuta",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "비올라"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-viola-cornuta-001-v1",
+  "glb": "010-viola-cornuta/ew3d-nature-flower-groundcover-viola-cornuta-001-v1.glb",
+  "preview": "010-viola-cornuta/ew3d-nature-flower-groundcover-viola-cornuta-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.171,
+    "depth": 0.1681,
+    "height": 0.1477
+  },
+  "triangles": 1220,
+  "bytes": 160344,
+  "habit": "clump",
+  "floralArchitecture": "pansy",
+  "leafType": "heart",
+  "signature": "clump / pansy / heart 잎 / 5갈래 기본 화피",
+  "petalColor": "D2C1E1",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.012681435062249419,
+        0.0006103242564572356,
+        0.005066309431970686
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.012681435062249419,
+        0.0006103242564572356,
+        0.005066309431970686
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "b22e468c302ecca1efadba6ee167d84278fbe6b1a490f7c14ca216c19c66b882",
+  "fileSHA256": "9a715407622f3c16d5a0e3b349164838815e0deecbc81e9b2088ac89c038a492",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "number": 47,
+  "koreanName": "네메시아",
+  "scientificName": "Nemesia strumosa",
+  "modeledTaxon": "Nemesia strumosa",
+  "slug": "nemesia-strumosa",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "네메시아"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-nemesia-strumosa-002-v1",
+  "glb": "047-nemesia-strumosa/ew3d-nature-flower-groundcover-nemesia-strumosa-002-v1.glb",
+  "preview": "047-nemesia-strumosa/ew3d-nature-flower-groundcover-nemesia-strumosa-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.264,
+    "depth": 0.2523,
+    "height": 0.3551
+  },
+  "triangles": 1938,
+  "bytes": 250960,
+  "habit": "clump",
+  "floralArchitecture": "snap",
+  "leafType": "oval",
+  "signature": "clump / snap / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "C2B2DC",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.011324293918874503,
+        0.0011056858868520832,
+        -0.012962420068678857
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.011324293918874503,
+        0.0011056858868520832,
+        -0.012962420068678857
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "f31d265467a64171d052f6f9361a2742675aa4c7513e1c20f6079d1859b9007e",
+  "fileSHA256": "c5733a3d6e1b244a3698d9f9f8a961abdee7d68c713192f0958aebb3df47f4ec",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

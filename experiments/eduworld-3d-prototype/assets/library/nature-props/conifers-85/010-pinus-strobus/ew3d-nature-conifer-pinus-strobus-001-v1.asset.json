@@ -1,0 +1,77 @@
+{
+  "number": 10,
+  "koreanName": "스트로브잣나무",
+  "scientificName": "Pinus strobus",
+  "slug": "pinus-strobus",
+  "groupNumber": 2,
+  "group": "도입 소나무류",
+  "architecture": "softpine",
+  "signature": "부드러운 5엽 다발·층진 가지·긴 구과",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-pinus-strobus-001-v1",
+  "glb": "010-pinus-strobus/ew3d-nature-conifer-pinus-strobus-001-v1.glb",
+  "preview": "010-pinus-strobus/ew3d-nature-conifer-pinus-strobus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.9062,
+    "depth": 4.5737,
+    "height": 7.0702
+  },
+  "triangles": 8498,
+  "bytes": 1078260,
+  "geometrySHA256": "634c47368c7a5515dc370d24dfec5ad1054cdead5f7bc136efb1dff7a273ea01",
+  "fileSHA256": "a3e38c575551021de4e3b6e72eb347905fa5988b0d89643bee490d6f4c16f809",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.2752586788603668,
+        0.0075406440755185315,
+        0.07781290532369378
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.24381186924681134,
+        1.5025406440755187,
+        0.09524242372359035
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.4357317770733833,
+        6.475040644075519,
+        -0.006189581337948821
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.292175,
+      "height": 1.495,
+      "center": [
+        -0.2752586788603668,
+        0.7550406440755186,
+        0.07781290532369378
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

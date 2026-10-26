@@ -1,0 +1,65 @@
+{
+  "number": 329,
+  "koreanName": "매화마름류",
+  "scientificName": "Ranunculus aquatilis",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "water-crowfoot",
+  "height": 0.25,
+  "seed": 1379454713,
+  "variantCount": 2,
+  "slug": "ranunculus-aquatilis",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "갈라진 수중 잎·흰 꽃",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-ranunculus-aquatilis-001-v1",
+  "glb": "329-ranunculus-aquatilis/ew3d-nature-landscape-plus-ranunculus-aquatilis-001-v1.glb",
+  "preview": "329-ranunculus-aquatilis/ew3d-nature-landscape-plus-ranunculus-aquatilis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2088,
+    "depth": 0.2294,
+    "height": 0.2431
+  },
+  "triangles": 5120,
+  "bytes": 651924,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.007785201498856573,
+        0.00023039110589048048,
+        0.006728442039940469
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.007785201498856573,
+        0.31273039110589046,
+        0.006728442039940469
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "cd216d64ecd7f58117138d1e44f0196ec7f51bb0319b78782451e1f8487c192c",
+  "fileSHA256": "f2704ad7862aa158d173673398efb38d405b4bc5621f78963014a451d16ffe6f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

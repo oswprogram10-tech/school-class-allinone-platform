@@ -1,0 +1,147 @@
+{
+  "number": 79,
+  "groupNumber": 10,
+  "group": "숲·도심의 작은 조류",
+  "koreanName": "꾀꼬리",
+  "slug": "oriole",
+  "silhouetteCue": "노란 몸 색면·검은 날개·긴 부리",
+  "habitat": "숲·정원·도시 녹지",
+  "placement": "ground",
+  "scaleClass": "소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/079-oriole/ew3d-a160-oriole-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "oriole",
+  "form": "oriole",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-oriole-001-v1",
+  "glb": "079-oriole/ew3d-a160-oriole-001-v1.glb",
+  "preview": "079-oriole/ew3d-a160-oriole-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1439,
+    "depth": 0.356,
+    "height": 0.281
+  },
+  "triangles": 1052,
+  "bytes": 142648,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.03488487517667699,
+        0.24422170959793882,
+        0.1253670167904017
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.03488487517667699,
+        0.24422170959793882,
+        0.1253670167904017
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.0408,
+        0.0,
+        0.02817726829268293
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.0408,
+        0.0,
+        0.02817726829268293
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.16566410161513778,
+        0.016177268292682928
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.23778410161513777,
+        0.09777726829268293
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.14049205080756888,
+        0.1780172682926829
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "노란 몸·어두운 날개·긴 부리"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 3,
+    "rearToesPerFoot": 1,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "3a16a43d03ab2c178d6beb3ca2f00993a18f48b3945d008573120dc136309fe1",
+  "fileSHA256": "d4dbe8d24abb0c4959a3887f9ea5cd535ad32aa24ec989e8bcb788085a43d711",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

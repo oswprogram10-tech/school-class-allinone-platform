@@ -1,0 +1,86 @@
+{
+  "number": 339,
+  "koreanName": "물망초류",
+  "scientificName": "Myosotis scorpioides",
+  "modeledTaxon": "Myosotis scorpioides",
+  "slug": "myosotis-scorpioides",
+  "groupNumber": 10,
+  "group": "습지·물가",
+  "groups": [
+    "습지·물가"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "물망초류"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-myosotis-scorpioides-002-v1",
+  "glb": "339-myosotis-scorpioides/ew3d-nature-flower-groundcover-myosotis-scorpioides-002-v1.glb",
+  "preview": "339-myosotis-scorpioides/ew3d-nature-flower-groundcover-myosotis-scorpioides-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4624,
+    "depth": 0.5663,
+    "height": 0.1832
+  },
+  "triangles": 5848,
+  "bytes": 744652,
+  "habit": "mat",
+  "floralArchitecture": "star",
+  "leafType": "oval",
+  "signature": "mat / star / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "AFCBDF",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.002380678560224503,
+        0.004587777265696764,
+        -0.03155497978844271
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04338601727610306,
+        0.004587777265696764,
+        -0.017397681741408783
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.10846805103932142,
+        0.004587777265696764,
+        0.018600644174241628
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.0576634647425491,
+        0.004587777265696764,
+        -0.17866009781116213
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.06406503862128655,
+        0.004587777265696764,
+        0.148181714407579
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "0d23d1649dccb86c059b7aeca3d4ac1d94c47fda76f3138dae21cb972d0a3529",
+  "fileSHA256": "2002a6fc2ac0a94b24b71f71f9cb6b84a7033783605624337e89cb62439f23a0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "number": 267,
+  "koreanName": "검은맥문동",
+  "scientificName": "Ophiopogon planiscapus",
+  "modeledTaxon": "Ophiopogon planiscapus",
+  "slug": "ophiopogon-planiscapus",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "검은맥문동"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-ophiopogon-planiscapus-001-v1",
+  "glb": "267-ophiopogon-planiscapus/ew3d-nature-flower-groundcover-ophiopogon-planiscapus-001-v1.glb",
+  "preview": "267-ophiopogon-planiscapus/ew3d-nature-flower-groundcover-ophiopogon-planiscapus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3116,
+    "depth": 0.3949,
+    "height": 0.3129
+  },
+  "triangles": 1788,
+  "bytes": 232544,
+  "habit": "grass",
+  "floralArchitecture": "grass-flower",
+  "leafType": "blade",
+  "signature": "grass / grass-flower / blade 잎 / 5갈래 기본 화피",
+  "petalColor": "BDB4D1",
+  "foliageColor": "718579",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.023275755064247824,
+        0.0,
+        0.021540721566315035
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.0611970918616737,
+        0.0,
+        0.021540721566315035
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.045216707712590884,
+        0.0,
+        0.08428583492015478
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.034270553097391285,
+        0.0,
+        -0.103748623733883
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "f5229f860b83959d756a38d2db4154f51ccd5794f399e7050ad8e7b9bba26051",
+  "fileSHA256": "25f31490bec8e49a6f1562f770c6a5168bb18ef537e43d751a769d16b645d8a1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

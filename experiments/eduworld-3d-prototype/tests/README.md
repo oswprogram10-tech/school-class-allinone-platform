@@ -48,3 +48,14 @@ python tools/check_release.py --output "검토 산출물 폴더" --node "Node �
   - 레거시 임시 에셋(`builtin:tree`, `builtin:building`, `builtin:sign`) 100% 하위 호환.
   - 새 블록아웃 모델 2종(`blockout:community_center` 마을 회관, `blockout:clock_tower` 마을 시계탑) 등록, 편집기 선택, 0~360° 회전 및 0.4~2.5 크기 조절, 2D 심볼 및 3D 합성 모델 렌더링.
   - 미등록 에셋 ID 및 외부 CDN 주소 안전 거부, 오프라인 패키지 구성 확인.
+
+
+## 건물 출입 1차 구현 (2026-10-26 사용자 승인)
+
+후속 일괄 적용 검증은 사용자가 합성 검증 추가·실행을 명시적으로 승인했다. `node --test tests/bulk_building_entry.test.cjs tests/building_entry.test.cjs tests/roads_and_assets.test.cjs tests/frontend.test.cjs`로 전체 건물 유형 배정·62종 입구 좌표·12종 실내의 30명 시작 위치와 출구 경로·175종 실제 연결·실패 보고·재실행·입구 수정·서버 공간 분리를 확인한다. `node tests/bulk_building_entry_browser.cjs`는 메모리 서버의 실제 브라우저에서 자동·일괄 연결·되돌리기·입구 조정·진입·이동·복귀와 생성된 12종 오프라인 미리보기를 확인한다. 로그는 `.mece/runs/EW-BULK-ENTRY-20261026/`에 저장한다. 미리보기는 먼저 `python tools/package_entry_preview.py --templates --output C:/Users/oswtv/Documents/Codex/2026-10-26/eduworld-building-entry`로 생성한다.
+
+`node --test tests/building_entry.test.cjs`는 합성 교사·최대 30명 학생과 메모리 저장소만 사용합니다. 실제 위치 변환, 접근 통로, 단층 충돌, 출입 준비·확정·취소·만료, 세대 번호·중복 요청, 같은·다른 건물·학급, 교사 제어와 재접속, GLB 문 구멍, 기존 데이터 보존을 확인합니다. 기존 위의 회귀 검증 명령도 함께 실행합니다.
+
+`node tests/building_entry_browser.cjs`는 번들 Playwright가 있는 경우 메모리상의 별도 개발 서버와 합성 브라우저 문맥으로 편집기 체험, 이동·출입·복귀, 취소·실패, 교사/학생 화면, 좁은 화면과 자원 반복을 확인합니다. 새 패키지를 설치하지 않으며 실제 운영 서버·학생 기록을 사용하지 않습니다. 로그와 화면은 `.mece/cells/EW-BUILDING-ENTRY-20261026/` 또는 `.mece/runs/`에 기록합니다.
+
+`python tools/package_entry_preview.py --output <검토 폴더>`는 3개 시범 건물에 필요한 에셋만 내장한 독립 출입 체험 미리보기를 만듭니다. 전체 정식 배포 ZIP 생성·서명·설치·온라인 배포와 구분합니다. 새 런타임의 기본 패키징 목록과 편집기 단일 HTML 포함은 합성 패키지 검사로 확인합니다.

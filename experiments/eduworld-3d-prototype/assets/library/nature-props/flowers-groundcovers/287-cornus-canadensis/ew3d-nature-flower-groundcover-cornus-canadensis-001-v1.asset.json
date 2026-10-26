@@ -1,0 +1,78 @@
+{
+  "number": 287,
+  "koreanName": "풀산딸나무",
+  "scientificName": "Cornus canadensis",
+  "modeledTaxon": "Cornus canadensis",
+  "slug": "cornus-canadensis",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "산수유층층나무"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-cornus-canadensis-001-v1",
+  "glb": "287-cornus-canadensis/ew3d-nature-flower-groundcover-cornus-canadensis-001-v1.glb",
+  "preview": "287-cornus-canadensis/ew3d-nature-flower-groundcover-cornus-canadensis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3049,
+    "depth": 0.3717,
+    "height": 0.1551
+  },
+  "triangles": 5730,
+  "bytes": 729432,
+  "habit": "mat",
+  "floralArchitecture": "dogwood",
+  "leafType": "whorled",
+  "signature": "mat / dogwood / whorled 잎 / 4갈래 기본 화피",
+  "petalColor": "F1ECDB",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.025004306356694997,
+        0.003309427160734858,
+        0.03790415829413571
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.05345114121203869,
+        0.003309427160734858,
+        0.03790415829413571
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.026375574786650258,
+        0.003309427160734858,
+        0.08497264343460839
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.03325209586863859,
+        0.003309427160734858,
+        -0.0560821200358729
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "564f61f00d5b70fefea8f0a17d772f5114191e865ff6621d3d4bfff9fe0ba36e",
+  "fileSHA256": "c3095ead694e9f0167e00e915b0ffb65a349408fb3726da8b3e034e7ee8d2e20",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

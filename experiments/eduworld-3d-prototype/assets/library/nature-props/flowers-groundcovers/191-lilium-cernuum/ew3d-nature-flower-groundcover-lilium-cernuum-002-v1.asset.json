@@ -1,0 +1,62 @@
+{
+  "number": 191,
+  "koreanName": "솔나리",
+  "scientificName": "Lilium cernuum",
+  "modeledTaxon": "Lilium cernuum",
+  "slug": "lilium-cernuum",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "솔나리"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-lilium-cernuum-002-v1",
+  "glb": "191-lilium-cernuum/ew3d-nature-flower-groundcover-lilium-cernuum-002-v1.glb",
+  "preview": "191-lilium-cernuum/ew3d-nature-flower-groundcover-lilium-cernuum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4186,
+    "depth": 0.4112,
+    "height": 0.5469
+  },
+  "triangles": 2288,
+  "bytes": 295084,
+  "habit": "clump",
+  "floralArchitecture": "lily",
+  "leafType": "whorled",
+  "signature": "clump / lily / whorled 잎 / 6갈래 기본 화피 / 아래로 향한 꽃",
+  "petalColor": "DABED8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.014227205422999448,
+        0.0016305635847373707,
+        0.009855937030605055
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.014227205422999448,
+        0.0016305635847373707,
+        0.009855937030605055
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "570c77d3ca768946519155d7a1132c06b5c71aa20fd2b02542f9a87677125ecc",
+  "fileSHA256": "9514d14bca27cf0dafcc71ea206fa08ab7f7c33e540fd115113010e1611892b1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

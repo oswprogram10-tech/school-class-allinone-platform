@@ -1,0 +1,79 @@
+{
+  "number": 48,
+  "koreanName": "쇠물푸레나무",
+  "scientificName": "Fraxinus sieboldiana",
+  "slug": "fraxinus-sieboldiana",
+  "groupNumber": 10,
+  "group": "물푸레나무",
+  "architecture": "ash",
+  "leafType": "compound",
+  "signature": "작은 겹잎·가벼운 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-fraxinus-sieboldiana-002-v1",
+  "glb": "048-fraxinus-sieboldiana/ew3d-nature-broadleaf-fraxinus-sieboldiana-002-v1.glb",
+  "preview": "048-fraxinus-sieboldiana/ew3d-nature-broadleaf-fraxinus-sieboldiana-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.4772,
+    "depth": 5.569,
+    "height": 4.3514
+  },
+  "triangles": 4628,
+  "bytes": 590144,
+  "geometrySHA256": "c174a2e47c1fc3577a03f7b171b41938d2510c54c4246e487b870337cf70810e",
+  "fileSHA256": "169d99298b6ffbd88318092db968df1a01227f46b8aca273fe6f6955b70c9f90",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.06443788032534714,
+        0.005825636866290299,
+        -0.22725101454964847
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.047491216879234535,
+        1.4394256368662905,
+        -0.18792990405279375
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.20223909063260978,
+        3.5002256368662907,
+        -0.20919432218476128
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.225792,
+      "height": 1.4336000000000002,
+      "center": [
+        -0.06443788032534714,
+        0.7226256368662904,
+        -0.22725101454964847
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

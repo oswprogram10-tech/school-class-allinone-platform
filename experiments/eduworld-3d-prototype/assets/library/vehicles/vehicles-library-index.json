@@ -1,0 +1,19 @@
+{
+  "assetCount": 312,
+  "collections": [
+    {
+      "name": "기존 이동 수단 24개",
+      "assetCount": 24,
+      "frontAxis": "+Z",
+      "manifest": "vehicles-manifest.json"
+    },
+    {
+      "name": "이동 수단 96유형 × 3변형 · 288 GLB",
+      "assetCount": 288,
+      "typeCount": 96,
+      "frontAxis": "-Z",
+      "manifest": "expansion-96x3/manifest.json",
+      "gallery": "expansion-96x3/gallery.html"
+    }
+  ]
+}

@@ -7,7 +7,7 @@ from pathlib import Path
 GAME = Path(__file__).resolve().parents[1]
 REPO = GAME.parents[1]
 PREFIX = "experiments/eduworld-3d-prototype/"
-RUNTIME_BASE = ["home.html", "index.html", "teacher.html", "student.html", "room.html", "performance.html", "map-lab.html", "styles.css", "classroom.css", "server.cjs", "server/store.cjs", "server/classroom.cjs", "server/platform.cjs", "server/tasks.cjs", "src/core.js", "src/terrain.js", "src/process.js", "src/map.js", "src/map-editor.js", "src/map-lab.js", "src/assets.js", "src/lessons.js", "src/app.js", "src/api.js", "src/teacher.js", "src/student.js", "src/room.js", "src/glb-loader.js", "src/view.js", "src/performance.js", "vendor/three.min.js", "vendor/THREE_LICENSE.txt"]
+RUNTIME_BASE = ["home.html", "index.html", "teacher.html", "student.html", "room.html", "performance.html", "map-lab.html", "styles.css", "classroom.css", "assets/asset-catalog.json", "server.cjs", "server/store.cjs", "server/classroom.cjs","server/spaces.cjs", "server/platform.cjs", "server/tasks.cjs", "src/core.js", "src/terrain.js", "src/process.js", "src/map.js", "src/map-editor.js", "src/map-lab.js", "src/assets.js","src/spaces.js","src/interior-view.js","src/entry-controls.js","src/entry-editor.js", "src/lessons.js", "src/app.js", "src/api.js", "src/teacher.js", "src/student.js", "src/room.js", "src/glb-loader.js", "src/view.js", "src/performance.js", "vendor/three.min.js", "vendor/THREE_LICENSE.txt"]
 
 
 def glb_assets(root=GAME):

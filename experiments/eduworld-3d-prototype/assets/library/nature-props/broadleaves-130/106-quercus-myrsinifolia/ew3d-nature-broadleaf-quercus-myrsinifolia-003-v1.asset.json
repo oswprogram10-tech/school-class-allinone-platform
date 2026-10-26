@@ -1,0 +1,80 @@
+{
+  "number": 106,
+  "koreanName": "가시나무",
+  "scientificName": "Quercus myrsinifolia",
+  "slug": "quercus-myrsinifolia",
+  "groupNumber": 22,
+  "group": "상록 참나무·밤나무 계열",
+  "architecture": "evergreen",
+  "leafType": "lance",
+  "signature": "좁고 두꺼운 상록 잎·치밀한 수관",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-quercus-myrsinifolia-003-v1",
+  "glb": "106-quercus-myrsinifolia/ew3d-nature-broadleaf-quercus-myrsinifolia-003-v1.glb",
+  "preview": "106-quercus-myrsinifolia/ew3d-nature-broadleaf-quercus-myrsinifolia-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.1023,
+    "depth": 6.5346,
+    "height": 5.6197
+  },
+  "triangles": 3368,
+  "bytes": 432360,
+  "geometrySHA256": "4823e1f67bae7e0b6bcf113be6e42cfde088cf0a13cc4cba5de932aba1522d0d",
+  "fileSHA256": "3faef0f36bc26db834463083bd48f2a2ff0a909230f6c128b042f07a615df2a1",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.05953248629872809,
+        0.011141363902435647,
+        -0.1557221301383691
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.04507766266499389,
+        1.8613813639024357,
+        0.009826687726670974
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.4821662130098253,
+        4.521101363902436,
+        0.39704159047256005
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.29141279999999997,
+      "height": 1.85024,
+      "center": [
+        0.05953248629872809,
+        0.9362613639024358,
+        -0.1557221301383691
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

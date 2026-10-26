@@ -1,0 +1,62 @@
+{
+  "number": 93,
+  "koreanName": "복숭아잎초롱꽃",
+  "scientificName": "Campanula persicifolia",
+  "modeledTaxon": "Campanula persicifolia",
+  "slug": "campanula-persicifolia",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "초롱꽃"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-campanula-persicifolia-002-v1",
+  "glb": "093-campanula-persicifolia/ew3d-nature-flower-groundcover-campanula-persicifolia-002-v1.glb",
+  "preview": "093-campanula-persicifolia/ew3d-nature-flower-groundcover-campanula-persicifolia-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3451,
+    "depth": 0.3742,
+    "height": 0.4211
+  },
+  "triangles": 1390,
+  "bytes": 181980,
+  "habit": "clump",
+  "floralArchitecture": "bell",
+  "leafType": "lance",
+  "signature": "clump / bell / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "B9B6DC",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.007543960240460265,
+        0.0015991307950738612,
+        -0.013400393512479389
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.007543960240460265,
+        0.0015991307950738612,
+        -0.013400393512479389
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "55ac276882d0aae89f4a60245ad2b7ab5fa6d46811601fe20d0a3cf787bf3e6d",
+  "fileSHA256": "a42e146e6e549b731cdfdb72e94ca31aafcd4aa58d2a5d87c81e5c259b51536a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

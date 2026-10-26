@@ -1,0 +1,79 @@
+{
+  "number": 120,
+  "koreanName": "감탕나무",
+  "scientificName": "Ilex integra",
+  "slug": "ilex-integra",
+  "groupNumber": 24,
+  "group": "상록 관상수",
+  "architecture": "ornamental",
+  "leafType": "oval",
+  "signature": "두꺼운 상록 잎·붉은 열매",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-ilex-integra-001-v1",
+  "glb": "120-ilex-integra/ew3d-nature-broadleaf-ilex-integra-001-v1.glb",
+  "preview": "120-ilex-integra/ew3d-nature-broadleaf-ilex-integra-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.2108,
+    "depth": 4.7964,
+    "height": 4.5622
+  },
+  "triangles": 3104,
+  "bytes": 398760,
+  "geometrySHA256": "f9ff2b779f4d8759190d6a20722db2ccb4fa206bbd1e90cce1ad822c8d9b2b1e",
+  "fileSHA256": "dcdfef5845958e5033feafbced3547807e9e1c912585fe1cbd925815c482bf89",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.03884947062186339,
+        0.0032224842811315684,
+        -0.054764443166925414
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.07642312751615607,
+        1.5072224842811315,
+        -0.0318466332295225
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.06366895410483392,
+        3.669222484281132,
+        -0.04424032931338253
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.23687999999999998,
+      "height": 1.504,
+      "center": [
+        0.03884947062186339,
+        0.7552224842811316,
+        -0.054764443166925414
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

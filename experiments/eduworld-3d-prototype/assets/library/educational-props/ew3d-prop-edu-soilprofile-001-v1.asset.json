@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 36,
+  "slug": "soilprofile",
+  "variant": 1,
+  "koreanName": "투명 토양층 관찰 기둥",
+  "variationName": "토양층·뿌리 절개형",
+  "assetId": "ew3d-prop-edu-soilprofile-001",
+  "glb": "ew3d-prop-edu-soilprofile-001-v1.glb",
+  "preview": "ew3d-prop-edu-soilprofile-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9208,
+    "depth": 0.65,
+    "height": 0.9431
+  },
+  "triangles": 1116,
+  "bytes": 147720,
+  "meshSHA256": "75c581db8e0b0c6dfca7161155d68bbc413549cbac66def0c1563be264127c10",
+  "features": [
+    "four soil horizons and branching roots"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

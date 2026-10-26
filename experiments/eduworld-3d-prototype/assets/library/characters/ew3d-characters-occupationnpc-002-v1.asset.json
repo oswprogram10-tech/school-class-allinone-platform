@@ -1,0 +1,64 @@
+{
+  "number": 27,
+  "slug": "occupationnpc",
+  "koreanName": "직업 NPC",
+  "variant": 2,
+  "variantName": "정원사",
+  "group": "인물",
+  "folder": "characters",
+  "assetId": "ew3d-characters-occupationnpc-002",
+  "glb": "characters/ew3d-characters-occupationnpc-002-v1.glb",
+  "preview": "characters/ew3d-characters-occupationnpc-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1031,
+    "depth": 0.4903,
+    "height": 1.7434
+  },
+  "triangles": 674,
+  "bytes": 92080,
+  "geometrySHA256": "ceefa4eca93714ef7026a5beec0210281ec10d3d94f55fbde112d9f9f144b789",
+  "fileSHA256": "49b5a9777e25ab0bbb2019df1215830354686203103b0f9d07499e24292a81ba",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.49563499999999994,
+        0.8092,
+        0.18921
+      ]
+    },
+    "grip.right": {
+      "position": [
+        0.456365,
+        1.3328,
+        0.14161
+      ]
+    },
+    "interaction": {
+      "position": [
+        -0.12673499999999996,
+        1.071,
+        0.5964100000000001
+      ]
+    },
+    "feet": {
+      "position": [
+        -0.12673499999999996,
+        0.0,
+        0.04641000000000001
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Static posed character; no skeleton, skinning or walk cycle is included."
+  ],
+  "rule": "높이1.6~1.8. 공통 신체를 재사용하고 직업 도구·모자·가방으로 역할을 표현합니다. 공공 시설의 입구를 가리지 않게 둡니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

@@ -1,0 +1,80 @@
+{
+  "number": 121,
+  "koreanName": "계수나무",
+  "scientificName": "Cercidiphyllum japonicum",
+  "slug": "cercidiphyllum-japonicum",
+  "groupNumber": 25,
+  "group": "개성 있는 낙엽수",
+  "architecture": "specimen",
+  "leafType": "heart",
+  "signature": "심장형 잎·여러 개의 곧은 줄기",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-cercidiphyllum-japonicum-003-v1",
+  "glb": "121-cercidiphyllum-japonicum/ew3d-nature-broadleaf-cercidiphyllum-japonicum-003-v1.glb",
+  "preview": "121-cercidiphyllum-japonicum/ew3d-nature-broadleaf-cercidiphyllum-japonicum-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.0128,
+    "depth": 6.2266,
+    "height": 5.5305
+  },
+  "triangles": 2640,
+  "bytes": 339888,
+  "geometrySHA256": "5fddaebcfe20acac0380fdc4876a08e8c93ff9d34ffbb3229c7ce68d84dc64f0",
+  "fileSHA256": "86540651981f8fa2fdd67ed93e5d2e41eecd3be66959259b581c6a98928e630f",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.2861425220868352,
+        0.0170343200142361,
+        0.015526734066138248
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.13762310352425897,
+        1.835914320014236,
+        0.17794755755022668
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.1617687584188456,
+        4.450554320014237,
+        0.5569532978614189
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.2864736,
+      "height": 1.81888,
+      "center": [
+        -0.2861425220868352,
+        0.9264743200142361,
+        0.015526734066138248
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

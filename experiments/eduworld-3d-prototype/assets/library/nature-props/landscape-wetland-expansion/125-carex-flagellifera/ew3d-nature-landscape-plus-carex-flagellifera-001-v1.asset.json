@@ -1,0 +1,73 @@
+{
+  "number": 125,
+  "koreanName": "위핑브라운세지",
+  "scientificName": "Carex flagellifera",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "hair-sedge",
+  "height": 0.35,
+  "seed": 3017584038,
+  "variantCount": 2,
+  "slug": "carex-flagellifera",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가는 갈색·녹색 사초 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-flagellifera-001-v1",
+  "glb": "125-carex-flagellifera/ew3d-nature-landscape-plus-carex-flagellifera-001-v1.glb",
+  "preview": "125-carex-flagellifera/ew3d-nature-landscape-plus-carex-flagellifera-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5637,
+    "depth": 0.4788,
+    "height": 0.3729
+  },
+  "triangles": 3192,
+  "bytes": 409268,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.12140817850984617,
+        0.0003173817172343248,
+        -0.041557789925651414
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.0870758250610477,
+        0.0003173817172343248,
+        0.03950133116547587
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        0.0014081785098461752,
+        0.0003173817172343248,
+        -0.041557789925651414
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "39cbdccb745b0975d8da102a60908c7ed3c94452a0b78a6438944f9ebf02ee6e",
+  "fileSHA256": "1307ddbe536dccf03e7e95eaf23d7b2fe9414c83d63ed938abd2de2d16da19ba",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

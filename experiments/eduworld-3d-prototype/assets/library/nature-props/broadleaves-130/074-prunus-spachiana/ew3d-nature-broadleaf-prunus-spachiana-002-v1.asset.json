@@ -1,0 +1,79 @@
+{
+  "number": 74,
+  "koreanName": "올벚나무",
+  "scientificName": "Prunus spachiana",
+  "slug": "prunus-spachiana",
+  "groupNumber": 15,
+  "group": "벚나무",
+  "architecture": "cherry",
+  "leafType": "toothed",
+  "signature": "작은 옅은 꽃·섬세한 가지",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-prunus-spachiana-002-v1",
+  "glb": "074-prunus-spachiana/ew3d-nature-broadleaf-prunus-spachiana-002-v1.glb",
+  "preview": "074-prunus-spachiana/ew3d-nature-broadleaf-prunus-spachiana-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.6443,
+    "depth": 6.8314,
+    "height": 5.1137
+  },
+  "triangles": 9036,
+  "bytes": 1146308,
+  "geometrySHA256": "46154fbb71119a9596d39f125ac6315e8665be03223674ec3b38e311fdeb06a8",
+  "fileSHA256": "994d5242f5fdfbd782cf99046a52ee7af6c8f9dd030d6ce0b618303dd0906181",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.13894887523111343,
+        0.007656318335029039,
+        0.047223440179103404
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.06485810558015527,
+        1.6921363183350295,
+        0.09342574501290768
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.13452716270196127,
+        4.1135763183350305,
+        0.06844005370784585
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.26530560000000003,
+      "height": 1.6844800000000004,
+      "center": [
+        -0.13894887523111343,
+        0.8498963183350292,
+        0.047223440179103404
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

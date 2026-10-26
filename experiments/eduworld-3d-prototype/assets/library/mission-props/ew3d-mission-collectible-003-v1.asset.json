@@ -1,0 +1,48 @@
+{
+  "number": 43,
+  "slug": "collectible",
+  "koreanName": "수집·전달 아이템",
+  "variant": 3,
+  "variantName": "표본 상자",
+  "group": "미션 소품",
+  "folder": "mission-props",
+  "assetId": "ew3d-mission-collectible-003",
+  "glb": "mission-props/ew3d-mission-collectible-003-v1.glb",
+  "preview": "mission-props/ew3d-mission-collectible-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.425,
+    "depth": 0.325,
+    "height": 0.26
+  },
+  "triangles": 256,
+  "bytes": 37320,
+  "geometrySHA256": "f38536b3fd9d710080f3056990b465bbb789926eba09a6e4f697a0dd487efc29",
+  "fileSHA256": "6f27e148a04ba73acc90d1d7820d26cd3cbdbef43163ba3c768692fb452a0d59",
+  "anchors": {
+    "grip": {
+      "position": [
+        0.0,
+        0.25,
+        0.0
+      ]
+    },
+    "pickup": {
+      "position": [
+        0.0,
+        0.15,
+        0.0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "폭0.15~0.5. 가방·손·지면에서 같은 형태로 읽히게 만들고 획득 중심점과 손잡이점을 기록합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

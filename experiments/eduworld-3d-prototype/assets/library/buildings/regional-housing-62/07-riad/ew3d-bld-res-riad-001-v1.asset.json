@@ -1,0 +1,168 @@
+{
+  "number": 24,
+  "family": "riad",
+  "group": "북아프리카 리아드",
+  "region": "북아프리카",
+  "variant": 1,
+  "slug": "small",
+  "name": "소형 리아드",
+  "features": "밝은 회벽·작은 분수 중정",
+  "assetId": "glb:regional-riad-001",
+  "glb": "07-riad/ew3d-bld-res-riad-001-v1.glb",
+  "preview": "07-riad/ew3d-bld-res-riad-001-v1-preview.png",
+  "rearPreview": "07-riad/ew3d-bld-res-riad-001-v1-rear.png",
+  "dimensions": {
+    "width": 5.6,
+    "depth": 5.6,
+    "height": 4.03
+  },
+  "bounds": {
+    "min": [
+      -2.8,
+      0.0,
+      -2.8
+    ],
+    "max": [
+      2.8,
+      4.03,
+      2.8
+    ]
+  },
+  "triangles": 2328,
+  "bytes": 298964,
+  "geometrySHA256": "76f50c0680f414aee89f4b547d2b442537b40636e3a55e4122631923e454cfdf",
+  "fileSHA256": "6c87ec9e98c028d74bfd26ed66dc2428c37081d58d35f8544496b08474074004",
+  "entrance": {
+    "x": 0.0,
+    "y": 0.15,
+    "z": 2.69
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "ground",
+  "requiresPlacementSupport": true,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.95,
+        -1.85
+      ],
+      "size": [
+        5.1,
+        3.6,
+        1.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -1.85,
+        1.95,
+        0.7
+      ],
+      "size": [
+        1.4,
+        3.6,
+        3.6999999999999997
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        1.85,
+        1.95,
+        0.7
+      ],
+      "size": [
+        1.4,
+        3.6,
+        3.6999999999999997
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -1.545,
+        1.95,
+        1.85
+      ],
+      "size": [
+        2.01,
+        3.6,
+        1.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        1.545,
+        1.95,
+        1.85
+      ],
+      "size": [
+        2.01,
+        3.6,
+        1.4
+      ],
+      "rotation": 0
+    }
+  ],
+  "registrySpec": {
+    "id": "glb:regional-riad-001",
+    "name": "소형 리아드",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 5.6,
+      "depth": 5.6,
+      "height": 4.03
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 5.6,
+      "depth": 5.6,
+      "height": 4.03
+    },
+    "entrance": {
+      "x": 0.0,
+      "z": 2.69
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/07-riad/ew3d-bld-res-riad-001-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/07-riad/ew3d-bld-res-riad-001-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

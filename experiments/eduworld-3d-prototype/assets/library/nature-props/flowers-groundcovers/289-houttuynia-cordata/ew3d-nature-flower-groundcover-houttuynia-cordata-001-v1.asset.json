@@ -1,0 +1,78 @@
+{
+  "number": 289,
+  "koreanName": "약모밀·어성초",
+  "scientificName": "Houttuynia cordata",
+  "modeledTaxon": "Houttuynia cordata",
+  "slug": "houttuynia-cordata",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "후투티꽃·호우투이니아"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-houttuynia-cordata-001-v1",
+  "glb": "289-houttuynia-cordata/ew3d-nature-flower-groundcover-houttuynia-cordata-001-v1.glb",
+  "preview": "289-houttuynia-cordata/ew3d-nature-flower-groundcover-houttuynia-cordata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4304,
+    "depth": 0.4618,
+    "height": 0.194
+  },
+  "triangles": 3264,
+  "bytes": 418732,
+  "habit": "mat",
+  "floralArchitecture": "flat",
+  "leafType": "heart",
+  "signature": "mat / flat / heart 잎 / 4갈래 기본 화피",
+  "petalColor": "F0ECDD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.011659980933239736,
+        0.004632269674465068,
+        0.04594985773156901
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.052084004129921556,
+        0.004632269674465068,
+        0.04594985773156901
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.061352764342046506,
+        0.004632269674465068,
+        0.11283594698637138
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.023380400313729316,
+        0.004632269674465068,
+        -0.08760818184302949
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "7f5ebf4f6ff99ff93905edd040f04d0495fb40cea2d11e0ce62dfeda44db9a70",
+  "fileSHA256": "edc11a4e5f04e13697273a3a447b87cab8c2ea4800bd09be5996f1a8e0c8967f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

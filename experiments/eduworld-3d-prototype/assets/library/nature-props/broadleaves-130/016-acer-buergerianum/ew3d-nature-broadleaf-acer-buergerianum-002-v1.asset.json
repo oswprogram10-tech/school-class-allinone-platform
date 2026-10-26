@@ -1,0 +1,79 @@
+{
+  "number": 16,
+  "koreanName": "중국단풍",
+  "scientificName": "Acer buergerianum",
+  "slug": "acer-buergerianum",
+  "groupNumber": 4,
+  "group": "단풍나무 B",
+  "architecture": "maple",
+  "leafType": "trident",
+  "signature": "세 갈래의 단정한 잎·둥근 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-acer-buergerianum-002-v1",
+  "glb": "016-acer-buergerianum/ew3d-nature-broadleaf-acer-buergerianum-002-v1.glb",
+  "preview": "016-acer-buergerianum/ew3d-nature-broadleaf-acer-buergerianum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.6512,
+    "depth": 6.0541,
+    "height": 5.7669
+  },
+  "triangles": 3468,
+  "bytes": 444028,
+  "geometrySHA256": "e04ee21442e78a0b82be783b49f021d80e1f2c29d0fff8a92079d8219a6835ea",
+  "fileSHA256": "fa5c1a0b1c6e184ec442de0b186f2969d7b2e719969dcf92643fd4ff107506a1",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.13906737640953448,
+        0.00894022193809481,
+        -0.13082517304132368
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.0959259983404149,
+        1.9084602219380948,
+        -0.07872470163299122
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.2892492237764366,
+        4.639020221938095,
+        -0.10690005565784816
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.29917439999999995,
+      "height": 1.89952,
+      "center": [
+        -0.13906737640953448,
+        0.9587002219380949,
+        -0.13082517304132368
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

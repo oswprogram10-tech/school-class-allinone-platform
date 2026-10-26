@@ -1,0 +1,62 @@
+{
+  "number": 144,
+  "koreanName": "콜키쿰",
+  "scientificName": "Colchicum autumnale",
+  "modeledTaxon": "Colchicum autumnale",
+  "slug": "colchicum-autumnale",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "콜키쿰"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-colchicum-autumnale-001-v1",
+  "glb": "144-colchicum-autumnale/ew3d-nature-flower-groundcover-colchicum-autumnale-001-v1.glb",
+  "preview": "144-colchicum-autumnale/ew3d-nature-flower-groundcover-colchicum-autumnale-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2769,
+    "depth": 0.3321,
+    "height": 0.2336
+  },
+  "triangles": 1252,
+  "bytes": 164436,
+  "habit": "clump",
+  "floralArchitecture": "crocus",
+  "leafType": "none",
+  "signature": "clump / crocus / none 잎 / 6갈래 기본 화피",
+  "petalColor": "CDB5D6",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.004369835609242451,
+        0.0007628300684793227,
+        -0.017350938437656754
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.004369835609242451,
+        0.0007628300684793227,
+        -0.017350938437656754
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "88fb63a54fd5ff1d9aaacfc223434aa9840b5af58f1a6fc198f0b2f7412f583d",
+  "fileSHA256": "6c7d1ca3105f4da12271802a3310389b44bbcb85dd2a1a95b803dfe91a99c2b6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "number": 41,
+  "koreanName": "느티나무",
+  "scientificName": "Zelkova serrata",
+  "slug": "zelkova-serrata",
+  "groupNumber": 9,
+  "group": "느티·팽나무 계열",
+  "architecture": "shade",
+  "leafType": "toothed",
+  "signature": "낮게 갈라지는 굵은 가지·아주 넓은 그늘",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-zelkova-serrata-003-v1",
+  "glb": "041-zelkova-serrata/ew3d-nature-broadleaf-zelkova-serrata-003-v1.glb",
+  "preview": "041-zelkova-serrata/ew3d-nature-broadleaf-zelkova-serrata-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 8.3147,
+    "depth": 8.9165,
+    "height": 6.295
+  },
+  "triangles": 3096,
+  "bytes": 397332,
+  "geometrySHA256": "a90372bcc7ecbbe3f4cd75af9006d083660cce6cf48b727ae10084378358e00d",
+  "fileSHA256": "07e32090cda070888872014b874935d8ff6c680dde2859459202da246ac741a6",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.009586468473475218,
+        0.02102365370552886,
+        0.1001428267383142
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.06704266193175905,
+        1.6380236537055288,
+        0.18817621974763848
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.3384600412570664,
+        5.0660636537055295,
+        0.8699901685660566
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.42378335999999994,
+      "height": 1.617,
+      "center": [
+        -0.009586468473475218,
+        0.8295236537055288,
+        0.1001428267383142
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

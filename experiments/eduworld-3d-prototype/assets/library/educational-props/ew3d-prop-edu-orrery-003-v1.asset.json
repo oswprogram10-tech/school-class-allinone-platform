@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 47,
+  "slug": "orrery",
+  "variant": 3,
+  "koreanName": "행성 궤도 태양계 모형",
+  "variationName": "다단 행성 궤도형",
+  "assetId": "ew3d-prop-edu-orrery-003",
+  "glb": "ew3d-prop-edu-orrery-003-v1.glb",
+  "preview": "ew3d-prop-edu-orrery-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1765,
+    "depth": 1.0,
+    "height": 0.8365
+  },
+  "triangles": 7170,
+  "bytes": 909652,
+  "meshSHA256": "3b4051c3ce3ae466d51f5af2c1ea8db6ac014d30c7d0f07eb869111c977c3900",
+  "features": [
+    "tiered orbits and raised outer planets"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "number": 269,
+  "koreanName": "빅토리아 크루지아나",
+  "scientificName": "Victoria cruziana",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "victoria",
+  "height": 0.17,
+  "seed": 2814467175,
+  "variantCount": 2,
+  "slug": "victoria-cruziana",
+  "source": {
+    "title": "NC State Extension Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "가장자리가 솟은 큰 뜬잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-victoria-cruziana-001-v1",
+  "glb": "269-victoria-cruziana/ew3d-nature-landscape-plus-victoria-cruziana-001-v1.glb",
+  "preview": "269-victoria-cruziana/ew3d-nature-landscape-plus-victoria-cruziana-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.8717,
+    "depth": 2.3712,
+    "height": 0.2469
+  },
+  "triangles": 2800,
+  "bytes": 359520,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        -0.06813348093877192,
+        0.12517490835148481,
+        0.011780939284327219
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        -0.06813348093877192,
+        -0.014825091648515198,
+        0.011780939284327219
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "59a3a6d3aac738c9398d9c3cf6d46543211c359ddd834f683be2aa50a544d710",
+  "fileSHA256": "f55cbe7b42501465ef26eae91d5f4577042d2f382ec001306144448601dfc89c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

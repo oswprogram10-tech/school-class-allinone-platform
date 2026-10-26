@@ -1,0 +1,62 @@
+{
+  "number": 179,
+  "koreanName": "뚝갈",
+  "scientificName": "Patrinia villosa",
+  "modeledTaxon": "Patrinia villosa",
+  "slug": "patrinia-villosa",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "뚝갈"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-patrinia-villosa-002-v1",
+  "glb": "179-patrinia-villosa/ew3d-nature-flower-groundcover-patrinia-villosa-002-v1.glb",
+  "preview": "179-patrinia-villosa/ew3d-nature-flower-groundcover-patrinia-villosa-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5664,
+    "depth": 0.5928,
+    "height": 0.6677
+  },
+  "triangles": 7370,
+  "bytes": 935388,
+  "habit": "clump",
+  "floralArchitecture": "umbel",
+  "leafType": "pinnate",
+  "signature": "clump / umbel / pinnate 잎 / 5갈래 기본 화피",
+  "petalColor": "EFEBDD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.00990299826780175,
+        0.0023584086071537407,
+        -0.01278484714417838
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.00990299826780175,
+        0.0023584086071537407,
+        -0.01278484714417838
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "20bd2f19b03884805bea9eabba87b0d7f3ace8ba2fb7f9593e9c27e3db7d89f7",
+  "fileSHA256": "be8841c0734cf3dfac57551d2c4e60ab19f134678d14071238b604d0b9b1493e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

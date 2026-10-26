@@ -1,0 +1,95 @@
+{
+  "number": 42,
+  "localIndex": 1,
+  "groupNumber": 5,
+  "group": "책장·선반",
+  "koreanName": "양면 책장",
+  "scientificName": "double sided bookshelf",
+  "slug": "double-sided-bookshelf",
+  "form": "double-sided-bookshelf",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "1열·3단 수납 · 보강·분할형",
+  "designFeatures": [
+    "1열·3단 수납",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-double-sided-bookshelf-002-v1",
+  "glb": "042-double-sided-bookshelf/ew3d-interior-200-double-sided-bookshelf-002-v1.glb",
+  "preview": "042-double-sided-bookshelf/ew3d-interior-200-double-sided-bookshelf-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.152,
+    "depth": 0.6825,
+    "height": 1.57
+  },
+  "triangles": 148,
+  "bytes": 25456,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.049,
+        -0.1995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.049,
+        0.1995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        0.5573333333333332,
+        -0.1995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.0,
+        0.5573333333333332,
+        0.1995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        0.0,
+        1.0656666666666665,
+        -0.1995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        0.0,
+        1.0656666666666665,
+        0.1995
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "3cc0df25b24bacba4e78da8979b5c4b35814c015254fae29d1410f768778623a",
+  "fileSHA256": "c3a46ff205f38159dc7095f0660e04f2255d2f683f25edaf4a0e2d0266f6fbaf",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

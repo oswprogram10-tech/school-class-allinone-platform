@@ -1,0 +1,161 @@
+{
+  "number": 34,
+  "groupNumber": 6,
+  "group": "화물차",
+  "name": "대형 냉장 화물차",
+  "slug": "refrigerated-truck",
+  "identifyingStructure": "긴 냉장 적재함·앞 냉각기",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "대형 냉장 화물차",
+  "scientificName": "refrigerated truck",
+  "form": "refrigerated-truck",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "보강 프레임·확장형",
+  "visualSignature": "3축 바퀴 · 분리 운전석 · 3단 패널 보강 · 분리 냉각 장치 · 적재부·축 구성 2",
+  "designFeatures": [
+    "3축 바퀴",
+    "분리 운전석",
+    "3단 패널 보강",
+    "분리 냉각 장치",
+    "적재부·축 구성 2"
+  ],
+  "assetId": "ew3d-v96-refrigerated-truck-002-v1",
+  "glb": "034-refrigerated-truck/ew3d-v96-refrigerated-truck-002-v1.glb",
+  "preview": "034-refrigerated-truck/ew3d-v96-refrigerated-truck-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3965,
+    "depth": 4.105,
+    "height": 1.7487
+  },
+  "triangles": 2188,
+  "bytes": 285300,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.575,
+        0.2632305362890924,
+        1.3498
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.575,
+        0.2632305362890924,
+        1.3498
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.575,
+        0.2632305362890924,
+        0.7145999999999999
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.575,
+        0.2632305362890924,
+        0.7145999999999999
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-4": {
+      "position": [
+        0.575,
+        0.2632305362890924,
+        -1.3101
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-5": {
+      "position": [
+        -0.575,
+        0.2632305362890924,
+        -1.3101
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "cab-6": {
+      "position": [
+        -0.0,
+        0.8787305362890923,
+        -1.3895
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -2.0525
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "b91154fb0aff3f9df1d35d22f54414b64bdd9b949531081073e548c5363dedc2",
+  "fileSHA256": "c208dd42d7fa750f737d51c86801865e1f0eaf218497d9154ce4b358c9792515",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

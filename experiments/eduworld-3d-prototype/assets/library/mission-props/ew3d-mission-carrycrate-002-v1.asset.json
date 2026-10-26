@@ -1,0 +1,48 @@
+{
+  "number": 45,
+  "slug": "carrycrate",
+  "koreanName": "운반 상자·꾸러미",
+  "variant": 2,
+  "variantName": "밀폐 꾸러미",
+  "group": "미션 소품",
+  "folder": "mission-props",
+  "assetId": "ew3d-mission-carrycrate-002",
+  "glb": "mission-props/ew3d-mission-carrycrate-002-v1.glb",
+  "preview": "mission-props/ew3d-mission-carrycrate-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.68,
+    "depth": 0.51,
+    "height": 0.445
+  },
+  "triangles": 216,
+  "bytes": 32264,
+  "geometrySHA256": "2314b60f2c09d172c2673169c998e66fbf7ecbf635a677cb4933d955259d5889",
+  "fileSHA256": "f29cfad2eee6a25809cc7c79448bf968c7929cab227010e2b3b4fd316a0409a7",
+  "anchors": {
+    "grip": {
+      "position": [
+        0.0,
+        0.4,
+        0.0
+      ]
+    },
+    "content": {
+      "position": [
+        0.0,
+        0.08,
+        0.0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "폭0.4~0.9. 운반 가능한 크기로 맞추고 내용물 삽입 공간과 들어 올리는 위치를 비워 둡니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

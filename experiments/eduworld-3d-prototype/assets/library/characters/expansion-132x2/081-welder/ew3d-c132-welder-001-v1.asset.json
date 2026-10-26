@@ -1,0 +1,167 @@
+{
+  "number": 81,
+  "groupNumber": 14,
+  "group": "제조·정비·물류",
+  "name": "용접 작업자",
+  "slug": "welder",
+  "kind": "character",
+  "identifyingFeatures": "용접 보호면 실루엣·장갑·작업 앞치마",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "용접 작업자",
+  "scientificName": "welder",
+  "form": "welder",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-welder-001-v1",
+  "glb": "081-welder/ew3d-c132-welder-001-v1.glb",
+  "preview": "081-welder/ew3d-c132-welder-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7843,
+    "depth": 0.4744,
+    "height": 1.8888
+  },
+  "nominalBodyHeightGameUnits": 1.696,
+  "triangles": 1164,
+  "bytes": 157624,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2854895350534767,
+        0.9101442585112521,
+        0.12295238653808852
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.27234081693729073,
+        0.9101442585112521,
+        0.1767781222564959
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.07410119114118585,
+        1.5080992498557413,
+        0.2286465584942339
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.031592980814959544,
+        1.5080992498557413,
+        0.2286465584942339
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.021254105163113157,
+        1.487547605308713,
+        0.059340153416334335
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.021254105163113157,
+        0.0,
+        0.09359289432804813
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.1337988253016013,
+        0.0,
+        0.09359289432804813
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.09129061497537501,
+        0.0,
+        0.09359289432804813
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.021254105163113157,
+        0.9982227351413733,
+        0.6269570028104485
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.021254105163113157,
+        0.05,
+        0.2371907179050736
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "craft 역할 의상",
+    "single 정적 자세",
+    "welder 머리 장비",
+    "toolbelt 착용 소품",
+    "weldtorch 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "craft",
+    "headgear": "welder",
+    "primary": "weldtorch",
+    "secondary": "toolbelt",
+    "pose": "single"
+  },
+  "visualSignature": "뒤로 묶은 머리 · craft 역할 의상 · single 정적 자세 · welder 머리 장비 · toolbelt 착용 소품 · weldtorch 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "db4192c1fc2667eb686a1416e21b4ba7485101636c646d019098d16f00cd088b",
+  "fileSHA256": "8d7dbc36dd3a94cead8075b7dd507200e13e14e325cbb29a2558b87a1e8ff3cb",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

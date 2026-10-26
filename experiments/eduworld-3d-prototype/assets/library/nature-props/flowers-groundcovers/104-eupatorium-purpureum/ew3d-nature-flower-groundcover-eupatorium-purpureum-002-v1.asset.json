@@ -1,0 +1,62 @@
+{
+  "number": 104,
+  "koreanName": "자주등골나물",
+  "scientificName": "Eupatorium purpureum",
+  "modeledTaxon": "Eupatorium purpureum",
+  "slug": "eupatorium-purpureum",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "자주등골나물"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-eupatorium-purpureum-002-v1",
+  "glb": "104-eupatorium-purpureum/ew3d-nature-flower-groundcover-eupatorium-purpureum-002-v1.glb",
+  "preview": "104-eupatorium-purpureum/ew3d-nature-flower-groundcover-eupatorium-purpureum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6633,
+    "depth": 0.7226,
+    "height": 0.7785
+  },
+  "triangles": 6668,
+  "bytes": 847016,
+  "habit": "clump",
+  "floralArchitecture": "umbel",
+  "leafType": "whorled",
+  "signature": "clump / umbel / whorled 잎 / 5갈래 기본 화피",
+  "petalColor": "D5B8CC",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.014794898820292307,
+        0.00240521018086546,
+        -0.026145628504286755
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.014794898820292307,
+        0.00240521018086546,
+        -0.026145628504286755
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "2ab9a5b5a4bc67f2c1f9d208b30e30a17c050345600de0819905d0e27299dc68",
+  "fileSHA256": "fc5ab4397d4c42e9572cd19edeb5e4e0e3d5f99abc10d6f4f9301e25b27f5b1d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

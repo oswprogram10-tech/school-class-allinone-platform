@@ -1,0 +1,61 @@
+{
+  "number": 173,
+  "localIndex": 2,
+  "groupNumber": 18,
+  "group": "유아·놀이 가구",
+  "koreanName": "요람",
+  "scientificName": "cradle",
+  "slug": "cradle",
+  "form": "cradle",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "측면·뒤 보강대 · legs 침상 하부 · 보강·분할형",
+  "designFeatures": [
+    "측면·뒤 보강대",
+    "legs 침상 하부",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-cradle-002-v1",
+  "glb": "173-cradle/ew3d-interior-200-cradle-002-v1.glb",
+  "preview": "173-cradle/ew3d-interior-200-cradle-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7104,
+    "depth": 1.5848,
+    "height": 0.8673
+  },
+  "triangles": 1036,
+  "bytes": 136668,
+  "anchors": {
+    "lie-down-00": {
+      "position": [
+        0.0,
+        0.41500000000000004,
+        0.0
+      ],
+      "kind": "lie-down",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "7e307cf2c84d08034ba6ec41cfc15d164c28b2b33e5634ac15ad36e86b8d9e8e",
+  "fileSHA256": "7c218a351270535fd183f49d48108ad9e762a34fd0b21afb591134bebb758f7b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

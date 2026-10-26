@@ -1,0 +1,57 @@
+{
+  "number": 239,
+  "koreanName": "물망초",
+  "scientificName": "Myosotis scorpioides",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "blue-stars",
+  "height": 0.22,
+  "seed": 9206739,
+  "variantCount": 2,
+  "slug": "myosotis-scorpioides",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "작은 파란 꽃",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-myosotis-scorpioides-001-v1",
+  "glb": "239-myosotis-scorpioides/ew3d-nature-landscape-plus-myosotis-scorpioides-001-v1.glb",
+  "preview": "239-myosotis-scorpioides/ew3d-nature-landscape-plus-myosotis-scorpioides-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2259,
+    "depth": 0.2199,
+    "height": 0.1854
+  },
+  "triangles": 684,
+  "bytes": 92476,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.016314340505194008,
+        0.0002446629468784512,
+        0.01881850645589462
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "38c47cb450ad3810a546f61f6db6a0e5eb0804fdab554f9a1461270bbc94ea0e",
+  "fileSHA256": "eb9abc23589c5aef04f065f5ed8c0be668a3adfe9fa383ab6cf43dab4f08dad3",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

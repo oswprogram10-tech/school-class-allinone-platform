@@ -1,0 +1,95 @@
+{
+  "number": 111,
+  "localIndex": 0,
+  "groupNumber": 12,
+  "group": "사무·공공시설 가구",
+  "koreanName": "일자 안내 데스크",
+  "scientificName": "straight reception",
+  "slug": "straight-reception",
+  "form": "straight-reception",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "3열·2단 수납 · 3분할 전면 · 다단·모듈형",
+  "designFeatures": [
+    "3열·2단 수납",
+    "3분할 전면",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-straight-reception-003-v1",
+  "glb": "111-straight-reception/ew3d-interior-200-straight-reception-003-v1.glb",
+  "preview": "111-straight-reception/ew3d-interior-200-straight-reception-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.2472,
+    "depth": 0.7256,
+    "height": 0.98
+  },
+  "triangles": 424,
+  "bytes": 61032,
+  "anchors": {
+    "static-hinge-reference-00": {
+      "position": [
+        -1.0785500000000001,
+        0.46499999999999997,
+        0.30845999999999996
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-01": {
+      "position": [
+        -0.35068333333333335,
+        0.46499999999999997,
+        0.30845999999999996
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-02": {
+      "position": [
+        0.3771833333333335,
+        0.46499999999999997,
+        0.30845999999999996
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "display-surface-03": {
+      "position": [
+        0.0,
+        0.984,
+        -0.01843000000000003
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "d3f9e941dc373d3fd3033f824b3bc0199a49169d49390891b78180f3db672783",
+  "fileSHA256": "44aa00a1d089ba75bd7281ca2e00d5b345b59820b99b1154e9b7056d1c5d377c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

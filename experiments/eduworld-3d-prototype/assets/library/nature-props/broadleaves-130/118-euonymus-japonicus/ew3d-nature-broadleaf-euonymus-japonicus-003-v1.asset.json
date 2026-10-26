@@ -1,0 +1,80 @@
+{
+  "number": 118,
+  "koreanName": "사철나무",
+  "scientificName": "Euonymus japonicus",
+  "slug": "euonymus-japonicus",
+  "groupNumber": 24,
+  "group": "상록 관상수",
+  "architecture": "shrub",
+  "leafType": "oval",
+  "signature": "작은 상록 잎·조밀한 여러 줄기",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-euonymus-japonicus-003-v1",
+  "glb": "118-euonymus-japonicus/ew3d-nature-broadleaf-euonymus-japonicus-003-v1.glb",
+  "preview": "118-euonymus-japonicus/ew3d-nature-broadleaf-euonymus-japonicus-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.214,
+    "depth": 3.9707,
+    "height": 2.4767
+  },
+  "triangles": 2928,
+  "bytes": 376168,
+  "geometrySHA256": "22862af6366c679ce1f6b0edc70815ee86542cb2f389733a53738779541381db",
+  "fileSHA256": "9021bbdd9cdc10bcdc91037c9b387421e213afb8ac0997690f02ed9d964b7f62",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.10627165979946884,
+        0.005113562426345665,
+        0.031269750217071124
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.08530582224568621,
+        0.5147135624263457,
+        0.06505794139515092
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.3056018464909836,
+        1.9925535624263457,
+        0.40064552522700225
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.11058319999999999,
+      "height": 0.5096,
+      "center": [
+        -0.10627165979946884,
+        0.25991356242634567,
+        0.031269750217071124
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

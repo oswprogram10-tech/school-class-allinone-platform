@@ -42,11 +42,16 @@ function childHeaders(req,engine,ctx,upstream){
  const encoded=Buffer.from(JSON.stringify(claim)).toString('base64url');
  headers['x-classroom-proxy']=encoded+'.'+crypto.createHmac('sha256',engine.secret).update(encoded).digest('hex');return headers;
 }
-function rewriteHtml(raw,engine,origin,hostingOrigin){
- if(engine.id==='eduworld-3d')return raw; // Relative URLs and signed identity; no legacy inline bootstrap required.
+function teacherExitLink(engine,hostingOrigin){
+ const href=hostingOrigin.replace(/\/$/,'')+'/cloud-games.html?class_id='+encodeURIComponent(engine.scope.class_id);
+ return '<style id="thinkgrow-teacher-exit-style">#thinkgrow-teacher-exit{position:fixed;z-index:2147483647;top:12px;left:12px;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 15px;border:1px solid rgba(255,255,255,.25);border-radius:12px;background:#172033;color:#fff;font:600 14px/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.24)}#thinkgrow-teacher-exit:hover{background:#263650}#thinkgrow-teacher-exit:focus-visible{outline:3px solid #f5c451;outline-offset:3px}@media(max-width:600px){#thinkgrow-teacher-exit{top:8px;left:8px;min-height:40px;padding:0 12px;font-size:13px}}</style><a id="thinkgrow-teacher-exit" href="'+href+'" aria-label="게임 방은 유지하고 게임 관제실로 돌아가기">← 게임 관제실</a>';
+}
+function rewriteHtml(raw,engine,origin,hostingOrigin,ctx){
+ const exitLink=ctx.role==='teacher'?teacherExitLink(engine,hostingOrigin):'';
+ if(engine.id==='eduworld-3d')return exitLink?raw.replace(/<body(?:\s[^>]*)?>/i,match=>match+exitLink):raw; // Keep relative asset URLs and signed identity intact.
  const prefix='/play/'+engine.id+'/class/'+engine.scope.class_id;
  const boot='<script>window.ClassroomGamePublicOrigin='+JSON.stringify(origin).replace(/</g,'\\u003c')+';window.ClassroomGameModulePort='+engine.port+';window.ClassroomGameEntryInfo='+JSON.stringify({hosting_origin:hostingOrigin,class_id:engine.scope.class_id,room_code:engine.roomCode}).replace(/</g,'\\u003c')+';</script><script src="/game-gateway.js"></script>';
- return raw.replace(/((?:src|href)=["'])\/(?!\/)([^"']*)/g,(_m,lead,asset)=>lead+(asset==='교사용_프로그램/qrcode.min.js'?'/game-qrcode.js':prefix+'/'+asset)).replace(/<head(?:\s[^>]*)?>/i,m=>m+boot);
+ return raw.replace(/((?:src|href)=["'])\/(?!\/)([^"']*)/g,(_m,lead,asset)=>lead+(asset==='교사용_프로그램/qrcode.min.js'?'/game-qrcode.js':prefix+'/'+asset)).replace(/<head(?:\s[^>]*)?>/i,m=>m+boot).replace(/<body(?:\s[^>]*)?>/i,match=>match+exitLink);
 }
 function createGateway(options){
  const {backendPort,secret,origin,hostingOrigin}=options,engines=new Map(),starting=new Map();
@@ -137,7 +142,7 @@ function createGateway(options){
    const upstream=http.request({host:'127.0.0.1',port:engine.port,path:target.upstream,method:req.method,headers:childHeaders(req,engine,ctx,target.upstream)},r=>{
     const headers={};for(const [k,v]of Object.entries(r.headers))if(!HOP.has(k)&&!['set-cookie','access-control-allow-origin','content-length'].includes(k))headers[k]=v;
     headers['cache-control']='no-store';headers['referrer-policy']='no-referrer';
-    if((r.headers['content-type']||'').includes('text/html')){let chunks=[],length=0;r.on('data',c=>{length+=c.length;if(length>4*1024*1024)r.destroy();else chunks.push(c);});r.on('end',()=>{const html=rewriteHtml(Buffer.concat(chunks).toString('utf8'),engine,origin,hostingOrigin);res.writeHead(r.statusCode,headers);res.end(html);});}
+    if((r.headers['content-type']||'').includes('text/html')){let chunks=[],length=0;r.on('data',c=>{length+=c.length;if(length>4*1024*1024)r.destroy();else chunks.push(c);});r.on('end',()=>{const html=rewriteHtml(Buffer.concat(chunks).toString('utf8'),engine,origin,hostingOrigin,ctx);res.writeHead(r.statusCode,headers);res.end(html);});}
     else {
      res.writeHead(r.statusCode,headers);r.pipe(res);r.on('error',()=>res.destroy());
      if((r.headers['content-type']||'').includes('text/event-stream')){

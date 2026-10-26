@@ -1,0 +1,81 @@
+{
+  "number": 85,
+  "koreanName": "이탈리안라이그라스",
+  "scientificName": "Lolium multiflorum",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "grain-spike",
+  "height": 0.4,
+  "seed": 3478087985,
+  "variantCount": 2,
+  "slug": "lolium-multiflorum",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "축을 따라 달린 낟알",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-lolium-multiflorum-002-v1",
+  "glb": "085-lolium-multiflorum/ew3d-nature-landscape-plus-lolium-multiflorum-002-v1.glb",
+  "preview": "085-lolium-multiflorum/ew3d-nature-landscape-plus-lolium-multiflorum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5761,
+    "depth": 0.5037,
+    "height": 0.4627
+  },
+  "triangles": 4176,
+  "bytes": 533636,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.11268023774950747,
+        0.0003964876015163711,
+        0.030310937507823446
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.13750056653556517,
+        0.0003964876015163711,
+        0.1275818828171762
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.018731384491813264,
+        0.0003964876015163711,
+        -0.11313777369379309
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.03131976225049252,
+        0.0003964876015163711,
+        0.030310937507823446
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "c42f15cd078cf59d42121853b82f6f263483cdb5e0e38982f229c14a7a714683",
+  "fileSHA256": "5f2c9ec274e0cd87485d42e1604b689fe50059e0544e941efd3f2b6e54235041",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

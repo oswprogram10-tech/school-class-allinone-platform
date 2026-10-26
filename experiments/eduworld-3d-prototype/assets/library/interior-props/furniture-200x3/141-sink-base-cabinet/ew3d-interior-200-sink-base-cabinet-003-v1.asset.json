@@ -1,0 +1,55 @@
+{
+  "number": 141,
+  "localIndex": 0,
+  "groupNumber": 15,
+  "group": "주방 가구",
+  "koreanName": "싱크 하부장",
+  "scientificName": "sink base cabinet",
+  "slug": "sink-base-cabinet",
+  "form": "sink-base-cabinet",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "뚫린 싱크 개구부 · 다단·모듈형",
+  "designFeatures": [
+    "뚫린 싱크 개구부",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-sink-base-cabinet-003-v1",
+  "glb": "141-sink-base-cabinet/ew3d-interior-200-sink-base-cabinet-003-v1.glb",
+  "preview": "141-sink-base-cabinet/ew3d-interior-200-sink-base-cabinet-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.484,
+    "depth": 0.7003,
+    "height": 1.0647
+  },
+  "triangles": 600,
+  "bytes": 81752,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        -0.48972,
+        0.824,
+        -0.03492000000000001
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "e8ad029d644e2c0ea3ecc4a46d65ac26818d178417b19df1ec5044a35eadc2e8",
+  "fileSHA256": "9d0115153d85df50a369aad42c095b1f381a8a0ce565bf8d141e187925ca5087",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

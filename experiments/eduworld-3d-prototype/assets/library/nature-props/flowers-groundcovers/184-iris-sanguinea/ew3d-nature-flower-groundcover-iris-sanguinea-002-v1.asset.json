@@ -1,0 +1,62 @@
+{
+  "number": 184,
+  "koreanName": "붓꽃",
+  "scientificName": "Iris sanguinea",
+  "modeledTaxon": "Iris sanguinea",
+  "slug": "iris-sanguinea",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "붓꽃"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-iris-sanguinea-002-v1",
+  "glb": "184-iris-sanguinea/ew3d-nature-flower-groundcover-iris-sanguinea-002-v1.glb",
+  "preview": "184-iris-sanguinea/ew3d-nature-flower-groundcover-iris-sanguinea-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7592,
+    "depth": 0.7598,
+    "height": 0.5399
+  },
+  "triangles": 972,
+  "bytes": 129196,
+  "habit": "clump",
+  "floralArchitecture": "iris",
+  "leafType": "sword",
+  "signature": "clump / iris / sword 잎 / 6갈래 기본 화피",
+  "petalColor": "A5B4D9",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.008612750758714455,
+        0.001341927920068145,
+        -0.030839660253092815
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.008612750758714455,
+        0.001341927920068145,
+        -0.030839660253092815
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "50c36d8bc9b29185cb7f2573ee77d21f6c74f09447305bb30f320d8aaadd1975",
+  "fileSHA256": "7c71e1ba92651d881aad823f7355990f0a6f1b3de2f1cc4da1ae7f9978e091d1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

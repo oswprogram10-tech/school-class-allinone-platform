@@ -1,0 +1,79 @@
+{
+  "number": 123,
+  "koreanName": "칠엽수",
+  "scientificName": "Aesculus turbinata",
+  "slug": "aesculus-turbinata",
+  "groupNumber": 25,
+  "group": "개성 있는 낙엽수",
+  "architecture": "specimen",
+  "leafType": "palmate-compound",
+  "signature": "손바닥형 겹잎·위로 선 흰 꽃차례",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-aesculus-turbinata-002-v1",
+  "glb": "123-aesculus-turbinata/ew3d-nature-broadleaf-aesculus-turbinata-002-v1.glb",
+  "preview": "123-aesculus-turbinata/ew3d-nature-broadleaf-aesculus-turbinata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.4299,
+    "depth": 7.7345,
+    "height": 6.6035
+  },
+  "triangles": 10196,
+  "bytes": 1292468,
+  "geometrySHA256": "c9908f750f205cdc46e69ddbdeec1edfcab9eb1faed9c3333a99a8f67b2fbd50",
+  "fileSHA256": "f6e3e17733a91f5676f0c9a2b7e414061b91e914760a3f2b03a02141c9480cec",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        0.16183198484017414,
+        0.007388012927834961,
+        0.011196947299526583
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.06625958226303233,
+        2.1577880129278353,
+        0.07017861304480863
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.07125057648066738,
+        5.2489880129278355,
+        0.038281985846857366
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.338688,
+      "height": 2.1504000000000003,
+      "center": [
+        0.16183198484017414,
+        1.0825880129278351,
+        0.011196947299526583
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

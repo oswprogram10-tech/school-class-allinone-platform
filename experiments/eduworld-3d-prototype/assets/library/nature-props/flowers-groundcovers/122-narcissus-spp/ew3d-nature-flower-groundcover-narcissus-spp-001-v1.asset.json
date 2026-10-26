@@ -1,0 +1,62 @@
+{
+  "number": 122,
+  "koreanName": "수선화류 대표형",
+  "scientificName": "Narcissus spp.",
+  "modeledTaxon": "Narcissus pseudonarcissus",
+  "slug": "narcissus-spp",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "representative-group",
+  "scopeNote": "원 목록의 포괄 항목을 대표 형태로 제작",
+  "sourceLabels": [
+    "수선화"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-narcissus-spp-001-v1",
+  "glb": "122-narcissus-spp/ew3d-nature-flower-groundcover-narcissus-spp-001-v1.glb",
+  "preview": "122-narcissus-spp/ew3d-nature-flower-groundcover-narcissus-spp-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5148,
+    "depth": 0.4766,
+    "height": 0.3866
+  },
+  "triangles": 986,
+  "bytes": 131124,
+  "habit": "clump",
+  "floralArchitecture": "daffodil",
+  "leafType": "blade",
+  "signature": "clump / daffodil / blade 잎 / 6갈래 기본 화피",
+  "petalColor": "EFDEA3",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.009809958625971851,
+        0.001267070960735297,
+        0.04724231432288263
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.009809958625971851,
+        0.001267070960735297,
+        0.04724231432288263
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "cce3ad4751fd3a5d4101f59da214aa6ac8c7cf36c60d2c8c8282ee00ebdf489f",
+  "fileSHA256": "69cde92ad4cd213f37ea045d19e23052242e1f9bd653e2934935df9b9ba33ef0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

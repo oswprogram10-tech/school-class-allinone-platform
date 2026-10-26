@@ -1,0 +1,78 @@
+{
+  "number": 296,
+  "koreanName": "왜성코토네아스터",
+  "scientificName": "Cotoneaster microphyllus",
+  "modeledTaxon": "Cotoneaster microphyllus",
+  "slug": "cotoneaster-microphyllus",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "왜성코토네아스터"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-cotoneaster-microphyllus-001-v1",
+  "glb": "296-cotoneaster-microphyllus/ew3d-nature-flower-groundcover-cotoneaster-microphyllus-001-v1.glb",
+  "preview": "296-cotoneaster-microphyllus/ew3d-nature-flower-groundcover-cotoneaster-microphyllus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6327,
+    "depth": 0.7314,
+    "height": 0.1818
+  },
+  "triangles": 7638,
+  "bytes": 969952,
+  "habit": "woody-mat",
+  "floralArchitecture": "berry",
+  "leafType": "tiny",
+  "signature": "woody-mat / berry / tiny 잎 / 5갈래 기본 화피",
+  "petalColor": "EDDACD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.01998424850561828,
+        0.0029653191494043857,
+        0.0031278945318318208
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.0662178479760778,
+        0.0029653191494043857,
+        0.0031278945318318208
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.06352159169421014,
+        0.0029653191494043857,
+        0.07962658061525398
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.03338907891121349,
+        0.0029653191494043857,
+        -0.1496245635228288
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "94a9d95697d653fc50f83adca891a02121ec99505cebaadba91afc89ad3295cf",
+  "fileSHA256": "955d6515c9f8d64f9aa877faab81a1618d86ce12879cf61d64bce3aeed08a696",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

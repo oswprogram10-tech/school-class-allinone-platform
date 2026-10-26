@@ -1,0 +1,81 @@
+{
+  "number": 30,
+  "koreanName": "사이드오츠그라마",
+  "scientificName": "Bouteloua curtipendula",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "side-oats",
+  "height": 0.55,
+  "seed": 531368804,
+  "variantCount": 2,
+  "slug": "bouteloua-curtipendula",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "한쪽으로 늘어선 낟알",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-bouteloua-curtipendula-002-v1",
+  "glb": "030-bouteloua-curtipendula/ew3d-nature-landscape-plus-bouteloua-curtipendula-002-v1.glb",
+  "preview": "030-bouteloua-curtipendula/ew3d-nature-landscape-plus-bouteloua-curtipendula-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6842,
+    "depth": 0.664,
+    "height": 0.5884
+  },
+  "triangles": 6096,
+  "bytes": 775544,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.13983548104703827,
+        0.0005466941549418272,
+        0.02554568253604589
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.13513407126261373,
+        0.0005466941549418272,
+        0.13245455734313372
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.00459684276469338,
+        0.0005466941549418272,
+        -0.13211640513379755
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.018432518952961774,
+        0.0005466941549418272,
+        0.02554568253604589
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "1a400f8abc461a48d08def0abbed4b8600e933fd6485e6053836d8007e94ed74",
+  "fileSHA256": "82a76b7bfc167807ad61e09b8968bb631625f314667122f184e6f7cf6551b0da",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

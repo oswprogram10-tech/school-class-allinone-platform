@@ -1,0 +1,62 @@
+{
+  "number": 40,
+  "koreanName": "가자니아",
+  "scientificName": "Gazania rigens",
+  "modeledTaxon": "Gazania rigens",
+  "slug": "gazania-rigens",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "가자니아"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-gazania-rigens-001-v1",
+  "glb": "040-gazania-rigens/ew3d-nature-flower-groundcover-gazania-rigens-001-v1.glb",
+  "preview": "040-gazania-rigens/ew3d-nature-flower-groundcover-gazania-rigens-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2898,
+    "depth": 0.3352,
+    "height": 0.3324
+  },
+  "triangles": 1788,
+  "bytes": 232004,
+  "habit": "clump",
+  "floralArchitecture": "daisy",
+  "leafType": "lance",
+  "signature": "clump / daisy / lance 잎 / 14갈래 기본 화피",
+  "petalColor": "EBCE82",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.00648665288807436,
+        0.0012548133066323374,
+        0.010971722077251111
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.00648665288807436,
+        0.0012548133066323374,
+        0.010971722077251111
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "96c5fb6f8fe5b1a105a6ff62601d9d758dc442d8eb250923084bdd551bffc1a6",
+  "fileSHA256": "38e6a4a43baaf48bb9fea913b38346557bb482b4b38d696c8be78cf295ff7ff5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

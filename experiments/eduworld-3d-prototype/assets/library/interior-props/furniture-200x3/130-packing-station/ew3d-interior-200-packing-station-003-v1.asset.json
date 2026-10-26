@@ -1,0 +1,141 @@
+{
+  "number": 130,
+  "localIndex": 9,
+  "groupNumber": 13,
+  "group": "상점·판매 가구",
+  "koreanName": "수납형 포장 작업대",
+  "scientificName": "packing station",
+  "slug": "packing-station",
+  "form": "packing-station",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "측판 지지대 · 직선 상판 · 1열·4단 수납 · 다단·모듈형",
+  "designFeatures": [
+    "측판 지지대",
+    "직선 상판",
+    "1열·4단 수납",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-packing-station-003-v1",
+  "glb": "130-packing-station/ew3d-interior-200-packing-station-003-v1.glb",
+  "preview": "130-packing-station/ew3d-interior-200-packing-station-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.908,
+    "depth": 0.7566,
+    "height": 1.2673
+  },
+  "triangles": 648,
+  "bytes": 90696,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.804,
+        0.0
+      ],
+      "kind": "work-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        -0.6148,
+        0.049,
+        -0.0388
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        -0.6148,
+        0.18775,
+        -0.0388
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        -0.6148,
+        0.32650000000000007,
+        -0.0388
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        -0.6148,
+        0.46525000000000005,
+        -0.0388
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-05": {
+      "position": [
+        -0.8400500000000001,
+        0.075,
+        0.23959000000000003
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-06": {
+      "position": [
+        -0.8400500000000001,
+        0.22499999999999998,
+        0.23959000000000003
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-07": {
+      "position": [
+        -0.8400500000000001,
+        0.375,
+        0.23959000000000003
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-08": {
+      "position": [
+        -0.8400500000000001,
+        0.525,
+        0.23959000000000003
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "9c23493ec6b07bcb07ba719d9996bf394634edbfe283c26c129e9cece2ef65cd",
+  "fileSHA256": "ddfd4cccf775ee38af56fc42a3142e21e2bab00638005b4bd8d3e946ed9e1e33",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "number": 55,
+  "localIndex": 4,
+  "groupNumber": 6,
+  "group": "수납장·장식장",
+  "koreanName": "낮은 사이드보드",
+  "scientificName": "sideboard",
+  "slug": "sideboard",
+  "form": "sideboard",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "2열·2단 수납 · 기본 균형형",
+  "designFeatures": [
+    "2열·2단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-sideboard-001-v1",
+  "glb": "055-sideboard/ew3d-interior-200-sideboard-001-v1.glb",
+  "preview": "055-sideboard/ew3d-interior-200-sideboard-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.6,
+    "depth": 0.518,
+    "height": 0.85
+  },
+  "triangles": 300,
+  "bytes": 45684,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.4,
+        0.049,
+        -0.034000000000000016
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.40000000000000013,
+        0.049,
+        -0.034000000000000016
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        -0.4,
+        0.45150000000000007,
+        -0.034000000000000016
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.40000000000000013,
+        0.45150000000000007,
+        -0.034000000000000016
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-04": {
+      "position": [
+        -0.7875000000000001,
+        0.425,
+        0.203
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-05": {
+      "position": [
+        0.012500000000000122,
+        0.425,
+        0.203
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "8d53c79dfbc2d1272b6b99c83b3529013044176305c643b167f14a4b7b722d94",
+  "fileSHA256": "56543a83828741dbba45dd892d6fb46fab54d35c96ccd579ba957589a9cd8356",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

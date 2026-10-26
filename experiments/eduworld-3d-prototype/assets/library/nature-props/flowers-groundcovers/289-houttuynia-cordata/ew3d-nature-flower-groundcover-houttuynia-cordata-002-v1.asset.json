@@ -1,0 +1,86 @@
+{
+  "number": 289,
+  "koreanName": "약모밀·어성초",
+  "scientificName": "Houttuynia cordata",
+  "modeledTaxon": "Houttuynia cordata",
+  "slug": "houttuynia-cordata",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "후투티꽃·호우투이니아"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-houttuynia-cordata-002-v1",
+  "glb": "289-houttuynia-cordata/ew3d-nature-flower-groundcover-houttuynia-cordata-002-v1.glb",
+  "preview": "289-houttuynia-cordata/ew3d-nature-flower-groundcover-houttuynia-cordata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4749,
+    "depth": 0.5796,
+    "height": 0.1816
+  },
+  "triangles": 5064,
+  "bytes": 645956,
+  "habit": "mat",
+  "floralArchitecture": "flat",
+  "leafType": "heart",
+  "signature": "mat / flat / heart 잎 / 4갈래 기본 화피",
+  "petalColor": "F0ECDD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.00474208778855939,
+        0.004535999930312359,
+        -0.0262405625372773
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.0507284684829654,
+        0.004535999930312359,
+        -0.012015308000149364
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.1018545150149274,
+        0.004535999930312359,
+        0.024155813590944243
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.06507444916910476,
+        0.004535999930312359,
+        -0.1740518002914933
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.07150675126239497,
+        0.004535999930312359,
+        0.1543588863198445
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "1293d1a4669d401b91b626400d4958f69b510960272ed2bb3c0b032f8ea01e53",
+  "fileSHA256": "d436cb52f896deee303334ded62d337f4d69aed030c3ecf6884c63b46c90cace",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

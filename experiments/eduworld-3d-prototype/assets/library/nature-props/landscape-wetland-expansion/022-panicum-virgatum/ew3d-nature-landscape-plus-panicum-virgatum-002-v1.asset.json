@@ -1,0 +1,81 @@
+{
+  "number": 22,
+  "koreanName": "스위치그라스",
+  "scientificName": "Panicum virgatum",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "airy",
+  "height": 1.0,
+  "seed": 2815603450,
+  "variantCount": 2,
+  "slug": "panicum-virgatum",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가지 친 성긴 꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-panicum-virgatum-002-v1",
+  "glb": "022-panicum-virgatum/ew3d-nature-landscape-plus-panicum-virgatum-002-v1.glb",
+  "preview": "022-panicum-virgatum/ew3d-nature-landscape-plus-panicum-virgatum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3052,
+    "depth": 1.2594,
+    "height": 1.1584
+  },
+  "triangles": 6192,
+  "bytes": 787548,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.2529645038998253,
+        0.0009837812677367,
+        0.06405414352785399
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.24698013666317828,
+        0.0009837812677367,
+        0.25843391590437725
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.009639721212414028,
+        0.0009837812677367,
+        -0.22260419769004308
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.03479549610017474,
+        0.0009837812677367,
+        0.06405414352785399
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "63fec90e68b44b5710e67e95fee3c25e15ad5ab7217860fa6acc31f696a5cac1",
+  "fileSHA256": "09199070430d9d5451127a3a105bf64cccca40c690621dae7b232a61bf75dde1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

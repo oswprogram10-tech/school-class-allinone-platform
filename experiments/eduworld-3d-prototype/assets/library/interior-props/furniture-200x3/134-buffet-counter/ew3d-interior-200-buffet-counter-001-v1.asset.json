@@ -1,0 +1,69 @@
+{
+  "number": 134,
+  "localIndex": 3,
+  "groupNumber": 14,
+  "group": "카페·식당 가구",
+  "koreanName": "뷔페 배식대",
+  "scientificName": "buffet counter",
+  "slug": "buffet-counter",
+  "form": "buffet-counter",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "1열·2단 수납 · 1분할 전면 · 기본 균형형",
+  "designFeatures": [
+    "1열·2단 수납",
+    "1분할 전면",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-buffet-counter-001-v1",
+  "glb": "134-buffet-counter/ew3d-interior-200-buffet-counter-001-v1.glb",
+  "preview": "134-buffet-counter/ew3d-interior-200-buffet-counter-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.86,
+    "depth": 0.758,
+    "height": 1.3275
+  },
+  "triangles": 292,
+  "bytes": 44172,
+  "anchors": {
+    "static-hinge-reference-00": {
+      "position": [
+        -0.8875000000000001,
+        0.41,
+        0.32299999999999995
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "display-surface-01": {
+      "position": [
+        0.0,
+        0.874,
+        -0.019000000000000045
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "24ed6dbf507e200272d3c243be8debe2e020e6df87773374dcd19ea6e85cbc64",
+  "fileSHA256": "e46584bcc7f97ec9431f8341ff0ba4c3256def5d7f0858e6c54f210db43431cb",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

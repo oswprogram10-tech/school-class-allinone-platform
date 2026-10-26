@@ -1,0 +1,1651 @@
+{
+  "title": "EduWorld 이동 수단 유형 확장안",
+  "groupCount": 16,
+  "typeCount": 96,
+  "existingReferenceCount": 24,
+  "newProposedTypeCount": 72,
+  "scope": "Design catalogue only; no new GLB geometry or runtime registry changes.",
+  "frontAxis": "New 288-model expansion: -Z. Original 24 models: +Z.",
+  "assets": [
+    {
+      "number": 1,
+      "groupNumber": 1,
+      "group": "자전거",
+      "name": "바구니 시티 자전거",
+      "slug": "city-bicycle",
+      "identifyingStructure": "낮은 프레임·앞바구니",
+      "status": "existing-reference",
+      "existingGLB": "ew3d-vehicle-bicycle-001-v1.glb",
+      "existingVariationName": "바구니 시티 자전거",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/001-city-bicycle/ew3d-v96-city-bicycle-001-v1.glb",
+        "expansion-96x3/001-city-bicycle/ew3d-v96-city-bicycle-002-v1.glb",
+        "expansion-96x3/001-city-bicycle/ew3d-v96-city-bicycle-003-v1.glb"
+      ]
+    },
+    {
+      "number": 2,
+      "groupNumber": 1,
+      "group": "자전거",
+      "name": "롱테일 화물 자전거",
+      "slug": "longtail-cargo-bicycle",
+      "identifyingStructure": "길어진 뒤 프레임·적재대",
+      "status": "existing-reference",
+      "existingGLB": "ew3d-vehicle-bicycle-002-v1.glb",
+      "existingVariationName": "롱테일 화물 자전거",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/002-longtail-cargo-bicycle/ew3d-v96-longtail-cargo-bicycle-001-v1.glb",
+        "expansion-96x3/002-longtail-cargo-bicycle/ew3d-v96-longtail-cargo-bicycle-002-v1.glb",
+        "expansion-96x3/002-longtail-cargo-bicycle/ew3d-v96-longtail-cargo-bicycle-003-v1.glb"
+      ]
+    },
+    {
+      "number": 3,
+      "groupNumber": 1,
+      "group": "자전거",
+      "name": "보조바퀴 어린이 자전거",
+      "slug": "child-bicycle",
+      "identifyingStructure": "작은 프레임·보조바퀴",
+      "status": "existing-reference",
+      "existingGLB": "ew3d-vehicle-bicycle-003-v1.glb",
+      "existingVariationName": "보조바퀴 어린이 자전거",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/003-child-bicycle/ew3d-v96-child-bicycle-001-v1.glb",
+        "expansion-96x3/003-child-bicycle/ew3d-v96-child-bicycle-002-v1.glb",
+        "expansion-96x3/003-child-bicycle/ew3d-v96-child-bicycle-003-v1.glb"
+      ]
+    },
+    {
+      "number": 4,
+      "groupNumber": 1,
+      "group": "자전거",
+      "name": "로드 자전거",
+      "slug": "road-bicycle",
+      "identifyingStructure": "드롭 핸들·얇은 타이어",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/004-road-bicycle/ew3d-v96-road-bicycle-001-v1.glb",
+        "expansion-96x3/004-road-bicycle/ew3d-v96-road-bicycle-002-v1.glb",
+        "expansion-96x3/004-road-bicycle/ew3d-v96-road-bicycle-003-v1.glb"
+      ]
+    },
+    {
+      "number": 5,
+      "groupNumber": 1,
+      "group": "자전거",
+      "name": "산악 자전거",
+      "slug": "mountain-bicycle",
+      "identifyingStructure": "굵은 타이어·앞 서스펜션",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/005-mountain-bicycle/ew3d-v96-mountain-bicycle-001-v1.glb",
+        "expansion-96x3/005-mountain-bicycle/ew3d-v96-mountain-bicycle-002-v1.glb",
+        "expansion-96x3/005-mountain-bicycle/ew3d-v96-mountain-bicycle-003-v1.glb"
+      ]
+    },
+    {
+      "number": 6,
+      "groupNumber": 1,
+      "group": "자전거",
+      "name": "앞 적재함 삼륜 자전거",
+      "slug": "front-box-cargo-tricycle",
+      "identifyingStructure": "앞바퀴 두 개·넓은 적재함",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/006-front-box-cargo-tricycle/ew3d-v96-front-box-cargo-tricycle-001-v1.glb",
+        "expansion-96x3/006-front-box-cargo-tricycle/ew3d-v96-front-box-cargo-tricycle-002-v1.glb",
+        "expansion-96x3/006-front-box-cargo-tricycle/ew3d-v96-front-box-cargo-tricycle-003-v1.glb"
+      ]
+    },
+    {
+      "number": 7,
+      "groupNumber": 2,
+      "group": "스쿠터·오토바이",
+      "name": "스탠딩 킥스쿠터",
+      "slug": "standing-kick-scooter",
+      "identifyingStructure": "낮은 발판·수직 핸들",
+      "status": "existing-reference",
+      "existingGLB": "ew3d-vehicle-scooter-001-v1.glb",
+      "existingVariationName": "스탠딩 킥스쿠터",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/007-standing-kick-scooter/ew3d-v96-standing-kick-scooter-001-v1.glb",
+        "expansion-96x3/007-standing-kick-scooter/ew3d-v96-standing-kick-scooter-002-v1.glb",
+        "expansion-96x3/007-standing-kick-scooter/ew3d-v96-standing-kick-scooter-003-v1.glb"
+      ]
+    },
+    {
+      "number": 8,
+      "groupNumber": 2,
+      "group": "스쿠터·오토바이",
+      "name": "좌석형 전동 스쿠터",
+      "slug": "seated-electric-scooter",
+      "identifyingStructure": "안장·발판·배터리 몸체",
+      "status": "existing-reference",
+      "existingGLB": "ew3d-vehicle-scooter-002-v1.glb",
+      "existingVariationName": "좌석형 전동 스쿠터",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/008-seated-electric-scooter/ew3d-v96-seated-electric-scooter-001-v1.glb",
+        "expansion-96x3/008-seated-electric-scooter/ew3d-v96-seated-electric-scooter-002-v1.glb",
+        "expansion-96x3/008-seated-electric-scooter/ew3d-v96-seated-electric-scooter-003-v1.glb"
+      ]
+    },
+    {
+      "number": 9,
+      "groupNumber": 2,
+      "group": "스쿠터·오토바이",
+      "name": "배달 박스 스쿠터",
+      "slug": "delivery-box-scooter",
+      "identifyingStructure": "차체 뒤 큰 배달함",
+      "status": "existing-reference",
+      "existingGLB": "ew3d-vehicle-scooter-003-v1.glb",
+      "existingVariationName": "배달 박스 스쿠터",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/009-delivery-box-scooter/ew3d-v96-delivery-box-scooter-001-v1.glb",
+        "expansion-96x3/009-delivery-box-scooter/ew3d-v96-delivery-box-scooter-002-v1.glb",
+        "expansion-96x3/009-delivery-box-scooter/ew3d-v96-delivery-box-scooter-003-v1.glb"
+      ]
+    },
+    {
+      "number": 10,
+      "groupNumber": 2,
+      "group": "스쿠터·오토바이",
+      "name": "스텝스루 오토바이",
+      "slug": "stepthrough-motorcycle",
+      "identifyingStructure": "낮은 중앙 차체·넓은 다리 공간",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/010-stepthrough-motorcycle/ew3d-v96-stepthrough-motorcycle-001-v1.glb",
+        "expansion-96x3/010-stepthrough-motorcycle/ew3d-v96-stepthrough-motorcycle-002-v1.glb",
+        "expansion-96x3/010-stepthrough-motorcycle/ew3d-v96-stepthrough-motorcycle-003-v1.glb"
+      ]
+    },
+    {
+      "number": 11,
+      "groupNumber": 2,
+      "group": "스쿠터·오토바이",
+      "name": "투어링 오토바이",
+      "slug": "touring-motorcycle",
+      "identifyingStructure": "큰 앞 유리·양옆 수납함",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/011-touring-motorcycle/ew3d-v96-touring-motorcycle-001-v1.glb",
+        "expansion-96x3/011-touring-motorcycle/ew3d-v96-touring-motorcycle-002-v1.glb",
+        "expansion-96x3/011-touring-motorcycle/ew3d-v96-touring-motorcycle-003-v1.glb"
+      ]
+    },
+    {
+      "number": 12,
+      "groupNumber": 2,
+      "group": "스쿠터·오토바이",
+      "name": "삼륜 화물 오토바이",
+      "slug": "cargo-motor-tricycle",
+      "identifyingStructure": "뒤바퀴 두 개·화물 적재함",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/012-cargo-motor-tricycle/ew3d-v96-cargo-motor-tricycle-001-v1.glb",
+        "expansion-96x3/012-cargo-motor-tricycle/ew3d-v96-cargo-motor-tricycle-002-v1.glb",
+        "expansion-96x3/012-cargo-motor-tricycle/ew3d-v96-cargo-motor-tricycle-003-v1.glb"
+      ]
+    },
+    {
+      "number": 13,
+      "groupNumber": 3,
+      "group": "승용차",
+      "name": "컴팩트 해치백",
+      "slug": "compact-hatchback",
+      "identifyingStructure": "짧은 후미·큰 뒷문",
+      "status": "existing-reference",
+      "existingGLB": "ew3d-vehicle-car-001-v1.glb",
+      "existingVariationName": "컴팩트 해치백",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/013-compact-hatchback/ew3d-v96-compact-hatchback-001-v1.glb",
+        "expansion-96x3/013-compact-hatchback/ew3d-v96-compact-hatchback-002-v1.glb",
+        "expansion-96x3/013-compact-hatchback/ew3d-v96-compact-hatchback-003-v1.glb"
+      ]
+    },
+    {
+      "number": 14,
+      "groupNumber": 3,
+      "group": "승용차",
+      "name": "3박스 세단",
+      "slug": "three-box-sedan",
+      "identifyingStructure": "보닛·객실·트렁크 분리",
+      "status": "existing-reference",
+      "existingGLB": "ew3d-vehicle-car-002-v1.glb",
+      "existingVariationName": "3박스 세단",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/014-three-box-sedan/ew3d-v96-three-box-sedan-001-v1.glb",
+        "expansion-96x3/014-three-box-sedan/ew3d-v96-three-box-sedan-002-v1.glb",
+        "expansion-96x3/014-three-box-sedan/ew3d-v96-three-box-sedan-003-v1.glb"
+      ]
+    },
+    {
+      "number": 15,
+      "groupNumber": 3,
+      "group": "승용차",
+      "name": "루프랙 왜건",
+      "slug": "roofrack-wagon",
+      "identifyingStructure": "긴 지붕·루프랙",
+      "status": "existing-reference",
+      "existingGLB": "ew3d-vehicle-car-003-v1.glb",
+      "existingVariationName": "루프랙 왜건",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/015-roofrack-wagon/ew3d-v96-roofrack-wagon-001-v1.glb",
+        "expansion-96x3/015-roofrack-wagon/ew3d-v96-roofrack-wagon-002-v1.glb",
+        "expansion-96x3/015-roofrack-wagon/ew3d-v96-roofrack-wagon-003-v1.glb"
+      ]
+    },
+    {
+      "number": 16,
+      "groupNumber": 3,
+      "group": "승용차",
+      "name": "스포츠유틸리티차",
+      "slug": "suv",
+      "identifyingStructure": "높은 차체·큰 휠 아치",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/016-suv/ew3d-v96-suv-001-v1.glb",
+        "expansion-96x3/016-suv/ew3d-v96-suv-002-v1.glb",
+        "expansion-96x3/016-suv/ew3d-v96-suv-003-v1.glb"
+      ]
+    },
+    {
+      "number": 17,
+      "groupNumber": 3,
+      "group": "승용차",
+      "name": "다인승 미니밴",
+      "slug": "passenger-minivan",
+      "identifyingStructure": "높은 객실·옆 미닫이문",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/017-passenger-minivan/ew3d-v96-passenger-minivan-001-v1.glb",
+        "expansion-96x3/017-passenger-minivan/ew3d-v96-passenger-minivan-002-v1.glb",
+        "expansion-96x3/017-passenger-minivan/ew3d-v96-passenger-minivan-003-v1.glb"
+      ]
+    },
+    {
+      "number": 18,
+      "groupNumber": 3,
+      "group": "승용차",
+      "name": "컨버터블",
+      "slug": "convertible-car",
+      "identifyingStructure": "열린 지붕·낮은 객실",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/018-convertible-car/ew3d-v96-convertible-car-001-v1.glb",
+        "expansion-96x3/018-convertible-car/ew3d-v96-convertible-car-002-v1.glb",
+        "expansion-96x3/018-convertible-car/ew3d-v96-convertible-car-003-v1.glb"
+      ]
+    },
+    {
+      "number": 19,
+      "groupNumber": 4,
+      "group": "버스",
+      "name": "보닛형 스쿨버스",
+      "slug": "bonnet-school-bus",
+      "identifyingStructure": "돌출된 보닛·반복 창문",
+      "status": "existing-reference",
+      "existingGLB": "ew3d-vehicle-bus-001-v1.glb",
+      "existingVariationName": "보닛형 스쿨버스",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/019-bonnet-school-bus/ew3d-v96-bonnet-school-bus-001-v1.glb",
+        "expansion-96x3/019-bonnet-school-bus/ew3d-v96-bonnet-school-bus-002-v1.glb",
+        "expansion-96x3/019-bonnet-school-bus/ew3d-v96-bonnet-school-bus-003-v1.glb"
+      ]
+    },
+    {
+      "number": 20,
+      "groupNumber": 4,
+      "group": "버스",
+      "name": "플랫프런트 시내버스",
+      "slug": "flatfront-city-bus",
+      "identifyingStructure": "평평한 전면·여러 승강문",
+      "status": "existing-reference",
+      "existingGLB": "ew3d-vehicle-bus-002-v1.glb",
+      "existingVariationName": "플랫프런트 시내버스",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/020-flatfront-city-bus/ew3d-v96-flatfront-city-bus-001-v1.glb",
+        "expansion-96x3/020-flatfront-city-bus/ew3d-v96-flatfront-city-bus-002-v1.glb",
+        "expansion-96x3/020-flatfront-city-bus/ew3d-v96-flatfront-city-bus-003-v1.glb"
+      ]
+    },
+    {
+      "number": 21,
+      "groupNumber": 4,
+      "group": "버스",
+      "name": "수하물함 관광버스",
+      "slug": "luggage-coach",
+      "identifyingStructure": "높은 객실·아래 짐칸",
+      "status": "existing-reference",
+      "existingGLB": "ew3d-vehicle-bus-003-v1.glb",
+      "existingVariationName": "수하물함 관광버스",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/021-luggage-coach/ew3d-v96-luggage-coach-001-v1.glb",
+        "expansion-96x3/021-luggage-coach/ew3d-v96-luggage-coach-002-v1.glb",
+        "expansion-96x3/021-luggage-coach/ew3d-v96-luggage-coach-003-v1.glb"
+      ]
+    },
+    {
+      "number": 22,
+      "groupNumber": 4,
+      "group": "버스",
+      "name": "마을 미니버스",
+      "slug": "community-minibus",
+      "identifyingStructure": "짧은 차체·작은 회전 반경 표현",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/022-community-minibus/ew3d-v96-community-minibus-001-v1.glb",
+        "expansion-96x3/022-community-minibus/ew3d-v96-community-minibus-002-v1.glb",
+        "expansion-96x3/022-community-minibus/ew3d-v96-community-minibus-003-v1.glb"
+      ]
+    },
+    {
+      "number": 23,
+      "groupNumber": 4,
+      "group": "버스",
+      "name": "굴절버스",
+      "slug": "articulated-bus",
+      "identifyingStructure": "앞뒤 객실·주름 연결부",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/023-articulated-bus/ew3d-v96-articulated-bus-001-v1.glb",
+        "expansion-96x3/023-articulated-bus/ew3d-v96-articulated-bus-002-v1.glb",
+        "expansion-96x3/023-articulated-bus/ew3d-v96-articulated-bus-003-v1.glb"
+      ]
+    },
+    {
+      "number": 24,
+      "groupNumber": 4,
+      "group": "버스",
+      "name": "이층버스",
+      "slug": "doubledecker-bus",
+      "identifyingStructure": "두 층 창문·높은 차체",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/024-doubledecker-bus/ew3d-v96-doubledecker-bus-001-v1.glb",
+        "expansion-96x3/024-doubledecker-bus/ew3d-v96-doubledecker-bus-002-v1.glb",
+        "expansion-96x3/024-doubledecker-bus/ew3d-v96-doubledecker-bus-003-v1.glb"
+      ]
+    },
+    {
+      "number": 25,
+      "groupNumber": 5,
+      "group": "배송·서비스 밴",
+      "name": "소형 택배 밴",
+      "slug": "parcel-van",
+      "identifyingStructure": "닫힌 화물칸·큰 뒤 출입문",
+      "status": "existing-reference",
+      "existingGLB": "ew3d-vehicle-delivery-van-001-v1.glb",
+      "existingVariationName": "소형 택배 밴",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/025-parcel-van/ew3d-v96-parcel-van-001-v1.glb",
+        "expansion-96x3/025-parcel-van/ew3d-v96-parcel-van-002-v1.glb",
+        "expansion-96x3/025-parcel-van/ew3d-v96-parcel-van-003-v1.glb"
+      ]
+    },
+    {
+      "number": 26,
+      "groupNumber": 5,
+      "group": "배송·서비스 밴",
+      "name": "하이루프 냉장 밴",
+      "slug": "highroof-refrigerated-van",
+      "identifyingStructure": "높은 화물칸·냉각 장치",
+      "status": "existing-reference",
+      "existingGLB": "ew3d-vehicle-delivery-van-002-v1.glb",
+      "existingVariationName": "하이루프 냉장 밴",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/026-highroof-refrigerated-van/ew3d-v96-highroof-refrigerated-van-001-v1.glb",
+        "expansion-96x3/026-highroof-refrigerated-van/ew3d-v96-highroof-refrigerated-van-002-v1.glb",
+        "expansion-96x3/026-highroof-refrigerated-van/ew3d-v96-highroof-refrigerated-van-003-v1.glb"
+      ]
+    },
+    {
+      "number": 27,
+      "groupNumber": 5,
+      "group": "배송·서비스 밴",
+      "name": "사다리랙 작업 밴",
+      "slug": "ladderrack-service-van",
+      "identifyingStructure": "지붕 사다리·공구 수납",
+      "status": "existing-reference",
+      "existingGLB": "ew3d-vehicle-delivery-van-003-v1.glb",
+      "existingVariationName": "사다리랙 작업 밴",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/027-ladderrack-service-van/ew3d-v96-ladderrack-service-van-001-v1.glb",
+        "expansion-96x3/027-ladderrack-service-van/ew3d-v96-ladderrack-service-van-002-v1.glb",
+        "expansion-96x3/027-ladderrack-service-van/ew3d-v96-ladderrack-service-van-003-v1.glb"
+      ]
+    },
+    {
+      "number": 28,
+      "groupNumber": 5,
+      "group": "배송·서비스 밴",
+      "name": "이동 음식 판매 밴",
+      "slug": "food-service-van",
+      "identifyingStructure": "옆 판매창·접이식 차양",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/028-food-service-van/ew3d-v96-food-service-van-001-v1.glb",
+        "expansion-96x3/028-food-service-van/ew3d-v96-food-service-van-002-v1.glb",
+        "expansion-96x3/028-food-service-van/ew3d-v96-food-service-van-003-v1.glb"
+      ]
+    },
+    {
+      "number": 29,
+      "groupNumber": 5,
+      "group": "배송·서비스 밴",
+      "name": "캠핑 밴",
+      "slug": "camper-van",
+      "identifyingStructure": "주거 창문·외부 차양",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/029-camper-van/ew3d-v96-camper-van-001-v1.glb",
+        "expansion-96x3/029-camper-van/ew3d-v96-camper-van-002-v1.glb",
+        "expansion-96x3/029-camper-van/ew3d-v96-camper-van-003-v1.glb"
+      ]
+    },
+    {
+      "number": 30,
+      "groupNumber": 5,
+      "group": "배송·서비스 밴",
+      "name": "방송 중계 밴",
+      "slug": "broadcast-van",
+      "identifyingStructure": "지붕 안테나·접힌 위성 접시",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/030-broadcast-van/ew3d-v96-broadcast-van-001-v1.glb",
+        "expansion-96x3/030-broadcast-van/ew3d-v96-broadcast-van-002-v1.glb",
+        "expansion-96x3/030-broadcast-van/ew3d-v96-broadcast-van-003-v1.glb"
+      ]
+    },
+    {
+      "number": 31,
+      "groupNumber": 6,
+      "group": "화물차",
+      "name": "소형 평판 화물차",
+      "slug": "small-flatbed-truck",
+      "identifyingStructure": "노출된 적재 바닥·낮은 옆판",
+      "status": "existing-reference",
+      "existingGLB": "ew3d-vehicle-truck-001-v1.glb",
+      "existingVariationName": "적재함 상자 화물차",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/031-small-flatbed-truck/ew3d-v96-small-flatbed-truck-001-v1.glb",
+        "expansion-96x3/031-small-flatbed-truck/ew3d-v96-small-flatbed-truck-002-v1.glb",
+        "expansion-96x3/031-small-flatbed-truck/ew3d-v96-small-flatbed-truck-003-v1.glb"
+      ]
+    },
+    {
+      "number": 32,
+      "groupNumber": 6,
+      "group": "화물차",
+      "name": "밀폐 박스 화물차",
+      "slug": "box-truck",
+      "identifyingStructure": "운전석 뒤 직육면체 화물칸",
+      "status": "existing-reference",
+      "existingGLB": "ew3d-vehicle-truck-002-v1.glb",
+      "existingVariationName": "밀폐 박스 화물차",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/032-box-truck/ew3d-v96-box-truck-001-v1.glb",
+        "expansion-96x3/032-box-truck/ew3d-v96-box-truck-002-v1.glb",
+        "expansion-96x3/032-box-truck/ew3d-v96-box-truck-003-v1.glb"
+      ]
+    },
+    {
+      "number": 33,
+      "groupNumber": 6,
+      "group": "화물차",
+      "name": "보강 리브 덤프트럭",
+      "slug": "ribbed-dump-truck",
+      "identifyingStructure": "높은 적재함·세로 보강대",
+      "status": "existing-reference",
+      "existingGLB": "ew3d-vehicle-truck-003-v1.glb",
+      "existingVariationName": "보강 리브 덤프트럭",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/033-ribbed-dump-truck/ew3d-v96-ribbed-dump-truck-001-v1.glb",
+        "expansion-96x3/033-ribbed-dump-truck/ew3d-v96-ribbed-dump-truck-002-v1.glb",
+        "expansion-96x3/033-ribbed-dump-truck/ew3d-v96-ribbed-dump-truck-003-v1.glb"
+      ]
+    },
+    {
+      "number": 34,
+      "groupNumber": 6,
+      "group": "화물차",
+      "name": "대형 냉장 화물차",
+      "slug": "refrigerated-truck",
+      "identifyingStructure": "긴 냉장 적재함·앞 냉각기",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/034-refrigerated-truck/ew3d-v96-refrigerated-truck-001-v1.glb",
+        "expansion-96x3/034-refrigerated-truck/ew3d-v96-refrigerated-truck-002-v1.glb",
+        "expansion-96x3/034-refrigerated-truck/ew3d-v96-refrigerated-truck-003-v1.glb"
+      ]
+    },
+    {
+      "number": 35,
+      "groupNumber": 6,
+      "group": "화물차",
+      "name": "견인 트랙터와 세미트레일러",
+      "slug": "tractor-semitrailer",
+      "identifyingStructure": "짧은 견인차·분리된 긴 트레일러",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/035-tractor-semitrailer/ew3d-v96-tractor-semitrailer-001-v1.glb",
+        "expansion-96x3/035-tractor-semitrailer/ew3d-v96-tractor-semitrailer-002-v1.glb",
+        "expansion-96x3/035-tractor-semitrailer/ew3d-v96-tractor-semitrailer-003-v1.glb"
+      ]
+    },
+    {
+      "number": 36,
+      "groupNumber": 6,
+      "group": "화물차",
+      "name": "탱크로리",
+      "slug": "tanker-truck",
+      "identifyingStructure": "원통형 탱크·상부 점검구",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/036-tanker-truck/ew3d-v96-tanker-truck-001-v1.glb",
+        "expansion-96x3/036-tanker-truck/ew3d-v96-tanker-truck-002-v1.glb",
+        "expansion-96x3/036-tanker-truck/ew3d-v96-tanker-truck-003-v1.glb"
+      ]
+    },
+    {
+      "number": 37,
+      "groupNumber": 7,
+      "group": "의료·구조 차량",
+      "name": "통합형 구급 밴",
+      "slug": "ambulance-van",
+      "identifyingStructure": "밴형 차체·경광등",
+      "status": "existing-reference",
+      "existingGLB": "ew3d-vehicle-ambulance-001-v1.glb",
+      "existingVariationName": "통합형 구급 밴",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/037-ambulance-van/ew3d-v96-ambulance-van-001-v1.glb",
+        "expansion-96x3/037-ambulance-van/ew3d-v96-ambulance-van-002-v1.glb",
+        "expansion-96x3/037-ambulance-van/ew3d-v96-ambulance-van-003-v1.glb"
+      ]
+    },
+    {
+      "number": 38,
+      "groupNumber": 7,
+      "group": "의료·구조 차량",
+      "name": "박스형 구급차",
+      "slug": "box-ambulance",
+      "identifyingStructure": "운전석 뒤 높은 의료실",
+      "status": "existing-reference",
+      "existingGLB": "ew3d-vehicle-ambulance-002-v1.glb",
+      "existingVariationName": "박스형 구급차",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/038-box-ambulance/ew3d-v96-box-ambulance-001-v1.glb",
+        "expansion-96x3/038-box-ambulance/ew3d-v96-box-ambulance-002-v1.glb",
+        "expansion-96x3/038-box-ambulance/ew3d-v96-box-ambulance-003-v1.glb"
+      ]
+    },
+    {
+      "number": 39,
+      "groupNumber": 7,
+      "group": "의료·구조 차량",
+      "name": "산악 구조 트럭",
+      "slug": "mountain-rescue-truck",
+      "identifyingStructure": "높은 지상고·구조 장비함",
+      "status": "existing-reference",
+      "existingGLB": "ew3d-vehicle-ambulance-003-v1.glb",
+      "existingVariationName": "산악 구조 트럭",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/039-mountain-rescue-truck/ew3d-v96-mountain-rescue-truck-001-v1.glb",
+        "expansion-96x3/039-mountain-rescue-truck/ew3d-v96-mountain-rescue-truck-002-v1.glb",
+        "expansion-96x3/039-mountain-rescue-truck/ew3d-v96-mountain-rescue-truck-003-v1.glb"
+      ]
+    },
+    {
+      "number": 40,
+      "groupNumber": 7,
+      "group": "의료·구조 차량",
+      "name": "환자 이송 차량",
+      "slug": "patient-transfer-vehicle",
+      "identifyingStructure": "승하차 손잡이·환자 공간",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/040-patient-transfer-vehicle/ew3d-v96-patient-transfer-vehicle-001-v1.glb",
+        "expansion-96x3/040-patient-transfer-vehicle/ew3d-v96-patient-transfer-vehicle-002-v1.glb",
+        "expansion-96x3/040-patient-transfer-vehicle/ew3d-v96-patient-transfer-vehicle-003-v1.glb"
+      ]
+    },
+    {
+      "number": 41,
+      "groupNumber": 7,
+      "group": "의료·구조 차량",
+      "name": "이동 진료 버스",
+      "slug": "mobile-clinic-bus",
+      "identifyingStructure": "긴 진료실·옆 출입 계단",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/041-mobile-clinic-bus/ew3d-v96-mobile-clinic-bus-001-v1.glb",
+        "expansion-96x3/041-mobile-clinic-bus/ew3d-v96-mobile-clinic-bus-002-v1.glb",
+        "expansion-96x3/041-mobile-clinic-bus/ew3d-v96-mobile-clinic-bus-003-v1.glb"
+      ]
+    },
+    {
+      "number": 42,
+      "groupNumber": 7,
+      "group": "의료·구조 차량",
+      "name": "야전 의료 트레일러",
+      "slug": "field-medical-trailer",
+      "identifyingStructure": "견인봉·지지 다리·의료실",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/042-field-medical-trailer/ew3d-v96-field-medical-trailer-001-v1.glb",
+        "expansion-96x3/042-field-medical-trailer/ew3d-v96-field-medical-trailer-002-v1.glb",
+        "expansion-96x3/042-field-medical-trailer/ew3d-v96-field-medical-trailer-003-v1.glb"
+      ]
+    },
+    {
+      "number": 43,
+      "groupNumber": 8,
+      "group": "소방 차량",
+      "name": "호스릴 펌프차",
+      "slug": "hose-reel-pumper",
+      "identifyingStructure": "옆 펌프 패널·호스릴",
+      "status": "existing-reference",
+      "existingGLB": "ew3d-vehicle-fire-engine-001-v1.glb",
+      "existingVariationName": "호스릴 펌프차",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/043-hose-reel-pumper/ew3d-v96-hose-reel-pumper-001-v1.glb",
+        "expansion-96x3/043-hose-reel-pumper/ew3d-v96-hose-reel-pumper-002-v1.glb",
+        "expansion-96x3/043-hose-reel-pumper/ew3d-v96-hose-reel-pumper-003-v1.glb"
+      ]
+    },
+    {
+      "number": 44,
+      "groupNumber": 8,
+      "group": "소방 차량",
+      "name": "3축 사다리차",
+      "slug": "three-axle-ladder-truck",
+      "identifyingStructure": "회전 받침·접힌 긴 사다리",
+      "status": "existing-reference",
+      "existingGLB": "ew3d-vehicle-fire-engine-002-v1.glb",
+      "existingVariationName": "3축 사다리차",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/044-three-axle-ladder-truck/ew3d-v96-three-axle-ladder-truck-001-v1.glb",
+        "expansion-96x3/044-three-axle-ladder-truck/ew3d-v96-three-axle-ladder-truck-002-v1.glb",
+        "expansion-96x3/044-three-axle-ladder-truck/ew3d-v96-three-axle-ladder-truck-003-v1.glb"
+      ]
+    },
+    {
+      "number": 45,
+      "groupNumber": 8,
+      "group": "소방 차량",
+      "name": "물탱크 소방차",
+      "slug": "water-tender",
+      "identifyingStructure": "큰 물탱크·뒤 호스함",
+      "status": "existing-reference",
+      "existingGLB": "ew3d-vehicle-fire-engine-003-v1.glb",
+      "existingVariationName": "물탱크 소방차",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/045-water-tender/ew3d-v96-water-tender-001-v1.glb",
+        "expansion-96x3/045-water-tender/ew3d-v96-water-tender-002-v1.glb",
+        "expansion-96x3/045-water-tender/ew3d-v96-water-tender-003-v1.glb"
+      ]
+    },
+    {
+      "number": 46,
+      "groupNumber": 8,
+      "group": "소방 차량",
+      "name": "고가 굴절 소방차",
+      "slug": "articulated-aerial-fire-truck",
+      "identifyingStructure": "관절 붐·끝 작업 바구니",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/046-articulated-aerial-fire-truck/ew3d-v96-articulated-aerial-fire-truck-001-v1.glb",
+        "expansion-96x3/046-articulated-aerial-fire-truck/ew3d-v96-articulated-aerial-fire-truck-002-v1.glb",
+        "expansion-96x3/046-articulated-aerial-fire-truck/ew3d-v96-articulated-aerial-fire-truck-003-v1.glb"
+      ]
+    },
+    {
+      "number": 47,
+      "groupNumber": 8,
+      "group": "소방 차량",
+      "name": "공항 구조 소방차",
+      "slug": "airport-crash-tender",
+      "identifyingStructure": "넓고 낮은 차체·지붕 방수포",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/047-airport-crash-tender/ew3d-v96-airport-crash-tender-001-v1.glb",
+        "expansion-96x3/047-airport-crash-tender/ew3d-v96-airport-crash-tender-002-v1.glb",
+        "expansion-96x3/047-airport-crash-tender/ew3d-v96-airport-crash-tender-003-v1.glb"
+      ]
+    },
+    {
+      "number": 48,
+      "groupNumber": 8,
+      "group": "소방 차량",
+      "name": "산불 진화 소형차",
+      "slug": "wildland-fire-vehicle",
+      "identifyingStructure": "짧은 험로 차체·소형 탱크",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/048-wildland-fire-vehicle/ew3d-v96-wildland-fire-vehicle-001-v1.glb",
+        "expansion-96x3/048-wildland-fire-vehicle/ew3d-v96-wildland-fire-vehicle-002-v1.glb",
+        "expansion-96x3/048-wildland-fire-vehicle/ew3d-v96-wildland-fire-vehicle-003-v1.glb"
+      ]
+    },
+    {
+      "number": 49,
+      "groupNumber": 9,
+      "group": "공공·생활 서비스 차량",
+      "name": "경찰 순찰차",
+      "slug": "police-patrol-car",
+      "identifyingStructure": "승용 차체·지붕 경광등",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/049-police-patrol-car/ew3d-v96-police-patrol-car-001-v1.glb",
+        "expansion-96x3/049-police-patrol-car/ew3d-v96-police-patrol-car-002-v1.glb",
+        "expansion-96x3/049-police-patrol-car/ew3d-v96-police-patrol-car-003-v1.glb"
+      ]
+    },
+    {
+      "number": 50,
+      "groupNumber": 9,
+      "group": "공공·생활 서비스 차량",
+      "name": "경찰 수송 밴",
+      "slug": "police-transport-van",
+      "identifyingStructure": "긴 승객칸·분할 창문",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/050-police-transport-van/ew3d-v96-police-transport-van-001-v1.glb",
+        "expansion-96x3/050-police-transport-van/ew3d-v96-police-transport-van-002-v1.glb",
+        "expansion-96x3/050-police-transport-van/ew3d-v96-police-transport-van-003-v1.glb"
+      ]
+    },
+    {
+      "number": 51,
+      "groupNumber": 9,
+      "group": "공공·생활 서비스 차량",
+      "name": "도로 청소차",
+      "slug": "street-sweeper",
+      "identifyingStructure": "하부 회전 브러시·집진함",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/051-street-sweeper/ew3d-v96-street-sweeper-001-v1.glb",
+        "expansion-96x3/051-street-sweeper/ew3d-v96-street-sweeper-002-v1.glb",
+        "expansion-96x3/051-street-sweeper/ew3d-v96-street-sweeper-003-v1.glb"
+      ]
+    },
+    {
+      "number": 52,
+      "groupNumber": 9,
+      "group": "공공·생활 서비스 차량",
+      "name": "쓰레기 수거차",
+      "slug": "refuse-collection-truck",
+      "identifyingStructure": "큰 압축함·뒤 투입구",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/052-refuse-collection-truck/ew3d-v96-refuse-collection-truck-001-v1.glb",
+        "expansion-96x3/052-refuse-collection-truck/ew3d-v96-refuse-collection-truck-002-v1.glb",
+        "expansion-96x3/052-refuse-collection-truck/ew3d-v96-refuse-collection-truck-003-v1.glb"
+      ]
+    },
+    {
+      "number": 53,
+      "groupNumber": 9,
+      "group": "공공·생활 서비스 차량",
+      "name": "도로 보수 차량",
+      "slug": "road-maintenance-truck",
+      "identifyingStructure": "장비 적재함·뒤 화살표판",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/053-road-maintenance-truck/ew3d-v96-road-maintenance-truck-001-v1.glb",
+        "expansion-96x3/053-road-maintenance-truck/ew3d-v96-road-maintenance-truck-002-v1.glb",
+        "expansion-96x3/053-road-maintenance-truck/ew3d-v96-road-maintenance-truck-003-v1.glb"
+      ]
+    },
+    {
+      "number": 54,
+      "groupNumber": 9,
+      "group": "공공·생활 서비스 차량",
+      "name": "견인차",
+      "slug": "tow-truck",
+      "identifyingStructure": "견인 붐 또는 경사진 운반대",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/054-tow-truck/ew3d-v96-tow-truck-001-v1.glb",
+        "expansion-96x3/054-tow-truck/ew3d-v96-tow-truck-002-v1.glb",
+        "expansion-96x3/054-tow-truck/ew3d-v96-tow-truck-003-v1.glb"
+      ]
+    },
+    {
+      "number": 55,
+      "groupNumber": 10,
+      "group": "건설 장비",
+      "name": "궤도형 굴착기",
+      "slug": "tracked-excavator",
+      "identifyingStructure": "무한궤도·회전 상부·버킷 붐",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/055-tracked-excavator/ew3d-v96-tracked-excavator-001-v1.glb",
+        "expansion-96x3/055-tracked-excavator/ew3d-v96-tracked-excavator-002-v1.glb",
+        "expansion-96x3/055-tracked-excavator/ew3d-v96-tracked-excavator-003-v1.glb"
+      ]
+    },
+    {
+      "number": 56,
+      "groupNumber": 10,
+      "group": "건설 장비",
+      "name": "바퀴형 굴착기",
+      "slug": "wheeled-excavator",
+      "identifyingStructure": "네 바퀴·지지 다리·굴착 붐",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/056-wheeled-excavator/ew3d-v96-wheeled-excavator-001-v1.glb",
+        "expansion-96x3/056-wheeled-excavator/ew3d-v96-wheeled-excavator-002-v1.glb",
+        "expansion-96x3/056-wheeled-excavator/ew3d-v96-wheeled-excavator-003-v1.glb"
+      ]
+    },
+    {
+      "number": 57,
+      "groupNumber": 10,
+      "group": "건설 장비",
+      "name": "휠로더",
+      "slug": "wheel-loader",
+      "identifyingStructure": "큰 네 바퀴·앞 적재 버킷",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/057-wheel-loader/ew3d-v96-wheel-loader-001-v1.glb",
+        "expansion-96x3/057-wheel-loader/ew3d-v96-wheel-loader-002-v1.glb",
+        "expansion-96x3/057-wheel-loader/ew3d-v96-wheel-loader-003-v1.glb"
+      ]
+    },
+    {
+      "number": 58,
+      "groupNumber": 10,
+      "group": "건설 장비",
+      "name": "불도저",
+      "slug": "bulldozer",
+      "identifyingStructure": "무한궤도·넓은 앞 블레이드",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/058-bulldozer/ew3d-v96-bulldozer-001-v1.glb",
+        "expansion-96x3/058-bulldozer/ew3d-v96-bulldozer-002-v1.glb",
+        "expansion-96x3/058-bulldozer/ew3d-v96-bulldozer-003-v1.glb"
+      ]
+    },
+    {
+      "number": 59,
+      "groupNumber": 10,
+      "group": "건설 장비",
+      "name": "콘크리트 믹서차",
+      "slug": "concrete-mixer",
+      "identifyingStructure": "경사진 회전 드럼",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/059-concrete-mixer/ew3d-v96-concrete-mixer-001-v1.glb",
+        "expansion-96x3/059-concrete-mixer/ew3d-v96-concrete-mixer-002-v1.glb",
+        "expansion-96x3/059-concrete-mixer/ew3d-v96-concrete-mixer-003-v1.glb"
+      ]
+    },
+    {
+      "number": 60,
+      "groupNumber": 10,
+      "group": "건설 장비",
+      "name": "이동식 크레인",
+      "slug": "mobile-crane",
+      "identifyingStructure": "긴 신축 붐·아웃리거",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/060-mobile-crane/ew3d-v96-mobile-crane-001-v1.glb",
+        "expansion-96x3/060-mobile-crane/ew3d-v96-mobile-crane-002-v1.glb",
+        "expansion-96x3/060-mobile-crane/ew3d-v96-mobile-crane-003-v1.glb"
+      ]
+    },
+    {
+      "number": 61,
+      "groupNumber": 11,
+      "group": "농업·농촌 이동 수단",
+      "name": "농업용 트랙터",
+      "slug": "farm-tractor",
+      "identifyingStructure": "큰 뒤바퀴·작은 앞바퀴",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/061-farm-tractor/ew3d-v96-farm-tractor-001-v1.glb",
+        "expansion-96x3/061-farm-tractor/ew3d-v96-farm-tractor-002-v1.glb",
+        "expansion-96x3/061-farm-tractor/ew3d-v96-farm-tractor-003-v1.glb"
+      ]
+    },
+    {
+      "number": 62,
+      "groupNumber": 11,
+      "group": "농업·농촌 이동 수단",
+      "name": "콤바인",
+      "slug": "combine-harvester",
+      "identifyingStructure": "넓은 수확 헤더·배출 파이프",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/062-combine-harvester/ew3d-v96-combine-harvester-001-v1.glb",
+        "expansion-96x3/062-combine-harvester/ew3d-v96-combine-harvester-002-v1.glb",
+        "expansion-96x3/062-combine-harvester/ew3d-v96-combine-harvester-003-v1.glb"
+      ]
+    },
+    {
+      "number": 63,
+      "groupNumber": 11,
+      "group": "농업·농촌 이동 수단",
+      "name": "승용 이앙기",
+      "slug": "rice-transplanter",
+      "identifyingStructure": "가느다란 바퀴·뒤 모판 받침",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/063-rice-transplanter/ew3d-v96-rice-transplanter-001-v1.glb",
+        "expansion-96x3/063-rice-transplanter/ew3d-v96-rice-transplanter-002-v1.glb",
+        "expansion-96x3/063-rice-transplanter/ew3d-v96-rice-transplanter-003-v1.glb"
+      ]
+    },
+    {
+      "number": 64,
+      "groupNumber": 11,
+      "group": "농업·농촌 이동 수단",
+      "name": "과수원 방제차",
+      "slug": "orchard-sprayer",
+      "identifyingStructure": "원통형 약액 탱크·뒤 송풍기",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/064-orchard-sprayer/ew3d-v96-orchard-sprayer-001-v1.glb",
+        "expansion-96x3/064-orchard-sprayer/ew3d-v96-orchard-sprayer-002-v1.glb",
+        "expansion-96x3/064-orchard-sprayer/ew3d-v96-orchard-sprayer-003-v1.glb"
+      ]
+    },
+    {
+      "number": 65,
+      "groupNumber": 11,
+      "group": "농업·농촌 이동 수단",
+      "name": "농업용 운반차",
+      "slug": "farm-utility-carrier",
+      "identifyingStructure": "작은 운전석·낮은 적재함",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/065-farm-utility-carrier/ew3d-v96-farm-utility-carrier-001-v1.glb",
+        "expansion-96x3/065-farm-utility-carrier/ew3d-v96-farm-utility-carrier-002-v1.glb",
+        "expansion-96x3/065-farm-utility-carrier/ew3d-v96-farm-utility-carrier-003-v1.glb"
+      ]
+    },
+    {
+      "number": 66,
+      "groupNumber": 11,
+      "group": "농업·농촌 이동 수단",
+      "name": "곡물 운반 트레일러",
+      "slug": "grain-trailer",
+      "identifyingStructure": "견인봉·높은 곡물 적재함",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/066-grain-trailer/ew3d-v96-grain-trailer-001-v1.glb",
+        "expansion-96x3/066-grain-trailer/ew3d-v96-grain-trailer-002-v1.glb",
+        "expansion-96x3/066-grain-trailer/ew3d-v96-grain-trailer-003-v1.glb"
+      ]
+    },
+    {
+      "number": 67,
+      "groupNumber": 12,
+      "group": "철도 차량",
+      "name": "도시철도 전동차",
+      "slug": "metro-car",
+      "identifyingStructure": "반복 승강문·옆 창문·대차",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/067-metro-car/ew3d-v96-metro-car-001-v1.glb",
+        "expansion-96x3/067-metro-car/ew3d-v96-metro-car-002-v1.glb",
+        "expansion-96x3/067-metro-car/ew3d-v96-metro-car-003-v1.glb"
+      ]
+    },
+    {
+      "number": 68,
+      "groupNumber": 12,
+      "group": "철도 차량",
+      "name": "고속열차 선두차",
+      "slug": "highspeed-leading-car",
+      "identifyingStructure": "긴 유선형 코·객실",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/068-highspeed-leading-car/ew3d-v96-highspeed-leading-car-001-v1.glb",
+        "expansion-96x3/068-highspeed-leading-car/ew3d-v96-highspeed-leading-car-002-v1.glb",
+        "expansion-96x3/068-highspeed-leading-car/ew3d-v96-highspeed-leading-car-003-v1.glb"
+      ]
+    },
+    {
+      "number": 69,
+      "groupNumber": 12,
+      "group": "철도 차량",
+      "name": "디젤 기관차",
+      "slug": "diesel-locomotive",
+      "identifyingStructure": "엔진 보닛·옆 보행 통로",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/069-diesel-locomotive/ew3d-v96-diesel-locomotive-001-v1.glb",
+        "expansion-96x3/069-diesel-locomotive/ew3d-v96-diesel-locomotive-002-v1.glb",
+        "expansion-96x3/069-diesel-locomotive/ew3d-v96-diesel-locomotive-003-v1.glb"
+      ]
+    },
+    {
+      "number": 70,
+      "groupNumber": 12,
+      "group": "철도 차량",
+      "name": "화물 철도 차량",
+      "slug": "freight-rail-wagon",
+      "identifyingStructure": "객실 없는 적재 차체·연결기",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/070-freight-rail-wagon/ew3d-v96-freight-rail-wagon-001-v1.glb",
+        "expansion-96x3/070-freight-rail-wagon/ew3d-v96-freight-rail-wagon-002-v1.glb",
+        "expansion-96x3/070-freight-rail-wagon/ew3d-v96-freight-rail-wagon-003-v1.glb"
+      ]
+    },
+    {
+      "number": 71,
+      "groupNumber": 12,
+      "group": "철도 차량",
+      "name": "저상 트램",
+      "slug": "lowfloor-tram",
+      "identifyingStructure": "낮은 바닥·넓은 문·팬터그래프",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/071-lowfloor-tram/ew3d-v96-lowfloor-tram-001-v1.glb",
+        "expansion-96x3/071-lowfloor-tram/ew3d-v96-lowfloor-tram-002-v1.glb",
+        "expansion-96x3/071-lowfloor-tram/ew3d-v96-lowfloor-tram-003-v1.glb"
+      ]
+    },
+    {
+      "number": 72,
+      "groupNumber": 12,
+      "group": "철도 차량",
+      "name": "모노레일 차량",
+      "slug": "monorail-car",
+      "identifyingStructure": "궤도 빔을 감싸는 하부",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/072-monorail-car/ew3d-v96-monorail-car-001-v1.glb",
+        "expansion-96x3/072-monorail-car/ew3d-v96-monorail-car-002-v1.glb",
+        "expansion-96x3/072-monorail-car/ew3d-v96-monorail-car-003-v1.glb"
+      ]
+    },
+    {
+      "number": 73,
+      "groupNumber": 13,
+      "group": "수상 이동 수단",
+      "name": "노 젓는 보트",
+      "slug": "rowing-boat",
+      "identifyingStructure": "열린 선체·좌판·노",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/073-rowing-boat/ew3d-v96-rowing-boat-001-v1.glb",
+        "expansion-96x3/073-rowing-boat/ew3d-v96-rowing-boat-002-v1.glb",
+        "expansion-96x3/073-rowing-boat/ew3d-v96-rowing-boat-003-v1.glb"
+      ]
+    },
+    {
+      "number": 74,
+      "groupNumber": 13,
+      "group": "수상 이동 수단",
+      "name": "돛단배",
+      "slug": "sailboat",
+      "identifyingStructure": "돛대·돛·낮은 갑판",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/074-sailboat/ew3d-v96-sailboat-001-v1.glb",
+        "expansion-96x3/074-sailboat/ew3d-v96-sailboat-002-v1.glb",
+        "expansion-96x3/074-sailboat/ew3d-v96-sailboat-003-v1.glb"
+      ]
+    },
+    {
+      "number": 75,
+      "groupNumber": 13,
+      "group": "수상 이동 수단",
+      "name": "소형 모터보트",
+      "slug": "motorboat",
+      "identifyingStructure": "조종석·선외기",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/075-motorboat/ew3d-v96-motorboat-001-v1.glb",
+        "expansion-96x3/075-motorboat/ew3d-v96-motorboat-002-v1.glb",
+        "expansion-96x3/075-motorboat/ew3d-v96-motorboat-003-v1.glb"
+      ]
+    },
+    {
+      "number": 76,
+      "groupNumber": 13,
+      "group": "수상 이동 수단",
+      "name": "여객 페리",
+      "slug": "passenger-ferry",
+      "identifyingStructure": "층별 객실·난간·승선 구역",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/076-passenger-ferry/ew3d-v96-passenger-ferry-001-v1.glb",
+        "expansion-96x3/076-passenger-ferry/ew3d-v96-passenger-ferry-002-v1.glb",
+        "expansion-96x3/076-passenger-ferry/ew3d-v96-passenger-ferry-003-v1.glb"
+      ]
+    },
+    {
+      "number": 77,
+      "groupNumber": 13,
+      "group": "수상 이동 수단",
+      "name": "소형 어선",
+      "slug": "small-fishing-boat",
+      "identifyingStructure": "조타실·작업 갑판·어구",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/077-small-fishing-boat/ew3d-v96-small-fishing-boat-001-v1.glb",
+        "expansion-96x3/077-small-fishing-boat/ew3d-v96-small-fishing-boat-002-v1.glb",
+        "expansion-96x3/077-small-fishing-boat/ew3d-v96-small-fishing-boat-003-v1.glb"
+      ]
+    },
+    {
+      "number": 78,
+      "groupNumber": 13,
+      "group": "수상 이동 수단",
+      "name": "수상 구조정",
+      "slug": "rescue-boat",
+      "identifyingStructure": "짧은 기동 선체·구조 손잡이",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/078-rescue-boat/ew3d-v96-rescue-boat-001-v1.glb",
+        "expansion-96x3/078-rescue-boat/ew3d-v96-rescue-boat-002-v1.glb",
+        "expansion-96x3/078-rescue-boat/ew3d-v96-rescue-boat-003-v1.glb"
+      ]
+    },
+    {
+      "number": 79,
+      "groupNumber": 14,
+      "group": "항공 이동 수단",
+      "name": "소형 프로펠러 비행기",
+      "slug": "propeller-airplane",
+      "identifyingStructure": "주익·프로펠러·착륙 장치",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/079-propeller-airplane/ew3d-v96-propeller-airplane-001-v1.glb",
+        "expansion-96x3/079-propeller-airplane/ew3d-v96-propeller-airplane-002-v1.glb",
+        "expansion-96x3/079-propeller-airplane/ew3d-v96-propeller-airplane-003-v1.glb"
+      ]
+    },
+    {
+      "number": 80,
+      "groupNumber": 14,
+      "group": "항공 이동 수단",
+      "name": "제트 여객기",
+      "slug": "jet-airliner",
+      "identifyingStructure": "긴 동체·후퇴익·제트 엔진",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/080-jet-airliner/ew3d-v96-jet-airliner-001-v1.glb",
+        "expansion-96x3/080-jet-airliner/ew3d-v96-jet-airliner-002-v1.glb",
+        "expansion-96x3/080-jet-airliner/ew3d-v96-jet-airliner-003-v1.glb"
+      ]
+    },
+    {
+      "number": 81,
+      "groupNumber": 14,
+      "group": "항공 이동 수단",
+      "name": "헬리콥터",
+      "slug": "helicopter",
+      "identifyingStructure": "주 회전익·꼬리 회전익",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/081-helicopter/ew3d-v96-helicopter-001-v1.glb",
+        "expansion-96x3/081-helicopter/ew3d-v96-helicopter-002-v1.glb",
+        "expansion-96x3/081-helicopter/ew3d-v96-helicopter-003-v1.glb"
+      ]
+    },
+    {
+      "number": 82,
+      "groupNumber": 14,
+      "group": "항공 이동 수단",
+      "name": "열기구",
+      "slug": "hotair-balloon",
+      "identifyingStructure": "큰 기낭·매달린 바구니",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/082-hotair-balloon/ew3d-v96-hotair-balloon-001-v1.glb",
+        "expansion-96x3/082-hotair-balloon/ew3d-v96-hotair-balloon-002-v1.glb",
+        "expansion-96x3/082-hotair-balloon/ew3d-v96-hotair-balloon-003-v1.glb"
+      ]
+    },
+    {
+      "number": 83,
+      "groupNumber": 14,
+      "group": "항공 이동 수단",
+      "name": "글라이더",
+      "slug": "glider",
+      "identifyingStructure": "긴 주익·엔진 없는 가는 동체",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/083-glider/ew3d-v96-glider-001-v1.glb",
+        "expansion-96x3/083-glider/ew3d-v96-glider-002-v1.glb",
+        "expansion-96x3/083-glider/ew3d-v96-glider-003-v1.glb"
+      ]
+    },
+    {
+      "number": 84,
+      "groupNumber": 14,
+      "group": "항공 이동 수단",
+      "name": "쿼드콥터 드론",
+      "slug": "quadcopter-drone",
+      "identifyingStructure": "네 모터 암·네 회전익",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/084-quadcopter-drone/ew3d-v96-quadcopter-drone-001-v1.glb",
+        "expansion-96x3/084-quadcopter-drone/ew3d-v96-quadcopter-drone-002-v1.glb",
+        "expansion-96x3/084-quadcopter-drone/ew3d-v96-quadcopter-drone-003-v1.glb"
+      ]
+    },
+    {
+      "number": 85,
+      "groupNumber": 15,
+      "group": "접근성·돌봄 이동 수단",
+      "name": "수동 휠체어",
+      "slug": "manual-wheelchair",
+      "identifyingStructure": "큰 구동 바퀴·작은 앞 캐스터",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/085-manual-wheelchair/ew3d-v96-manual-wheelchair-001-v1.glb",
+        "expansion-96x3/085-manual-wheelchair/ew3d-v96-manual-wheelchair-002-v1.glb",
+        "expansion-96x3/085-manual-wheelchair/ew3d-v96-manual-wheelchair-003-v1.glb"
+      ]
+    },
+    {
+      "number": 86,
+      "groupNumber": 15,
+      "group": "접근성·돌봄 이동 수단",
+      "name": "전동 휠체어",
+      "slug": "powered-wheelchair",
+      "identifyingStructure": "하부 배터리·조이스틱",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/086-powered-wheelchair/ew3d-v96-powered-wheelchair-001-v1.glb",
+        "expansion-96x3/086-powered-wheelchair/ew3d-v96-powered-wheelchair-002-v1.glb",
+        "expansion-96x3/086-powered-wheelchair/ew3d-v96-powered-wheelchair-003-v1.glb"
+      ]
+    },
+    {
+      "number": 87,
+      "groupNumber": 15,
+      "group": "접근성·돌봄 이동 수단",
+      "name": "사륜 보행 보조 스쿠터",
+      "slug": "fourwheel-mobility-scooter",
+      "identifyingStructure": "안장·조향 핸들·네 바퀴",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/087-fourwheel-mobility-scooter/ew3d-v96-fourwheel-mobility-scooter-001-v1.glb",
+        "expansion-96x3/087-fourwheel-mobility-scooter/ew3d-v96-fourwheel-mobility-scooter-002-v1.glb",
+        "expansion-96x3/087-fourwheel-mobility-scooter/ew3d-v96-fourwheel-mobility-scooter-003-v1.glb"
+      ]
+    },
+    {
+      "number": 88,
+      "groupNumber": 15,
+      "group": "접근성·돌봄 이동 수단",
+      "name": "유모차",
+      "slug": "baby-stroller",
+      "identifyingStructure": "아기 좌석·접이식 차양",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/088-baby-stroller/ew3d-v96-baby-stroller-001-v1.glb",
+        "expansion-96x3/088-baby-stroller/ew3d-v96-baby-stroller-002-v1.glb",
+        "expansion-96x3/088-baby-stroller/ew3d-v96-baby-stroller-003-v1.glb"
+      ]
+    },
+    {
+      "number": 89,
+      "groupNumber": 15,
+      "group": "접근성·돌봄 이동 수단",
+      "name": "어린이 탑승 웨건",
+      "slug": "child-passenger-wagon",
+      "identifyingStructure": "낮은 탑승함·견인 손잡이",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/089-child-passenger-wagon/ew3d-v96-child-passenger-wagon-001-v1.glb",
+        "expansion-96x3/089-child-passenger-wagon/ew3d-v96-child-passenger-wagon-002-v1.glb",
+        "expansion-96x3/089-child-passenger-wagon/ew3d-v96-child-passenger-wagon-003-v1.glb"
+      ]
+    },
+    {
+      "number": 90,
+      "groupNumber": 15,
+      "group": "접근성·돌봄 이동 수단",
+      "name": "이동식 환자 들것",
+      "slug": "wheeled-patient-stretcher",
+      "identifyingStructure": "환자 받침·접이 다리·캐스터",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/090-wheeled-patient-stretcher/ew3d-v96-wheeled-patient-stretcher-001-v1.glb",
+        "expansion-96x3/090-wheeled-patient-stretcher/ew3d-v96-wheeled-patient-stretcher-002-v1.glb",
+        "expansion-96x3/090-wheeled-patient-stretcher/ew3d-v96-wheeled-patient-stretcher-003-v1.glb"
+      ]
+    },
+    {
+      "number": 91,
+      "groupNumber": 16,
+      "group": "산업·시설 내 운반 수단",
+      "name": "지게차",
+      "slug": "forklift",
+      "identifyingStructure": "앞 포크·수직 마스트·운전석",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/091-forklift/ew3d-v96-forklift-001-v1.glb",
+        "expansion-96x3/091-forklift/ew3d-v96-forklift-002-v1.glb",
+        "expansion-96x3/091-forklift/ew3d-v96-forklift-003-v1.glb"
+      ]
+    },
+    {
+      "number": 92,
+      "groupNumber": 16,
+      "group": "산업·시설 내 운반 수단",
+      "name": "핸드 팔레트 트럭",
+      "slug": "manual-pallet-truck",
+      "identifyingStructure": "낮은 두 포크·조작 손잡이",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/092-manual-pallet-truck/ew3d-v96-manual-pallet-truck-001-v1.glb",
+        "expansion-96x3/092-manual-pallet-truck/ew3d-v96-manual-pallet-truck-002-v1.glb",
+        "expansion-96x3/092-manual-pallet-truck/ew3d-v96-manual-pallet-truck-003-v1.glb"
+      ]
+    },
+    {
+      "number": 93,
+      "groupNumber": 16,
+      "group": "산업·시설 내 운반 수단",
+      "name": "이륜 운반 카트",
+      "slug": "two-wheel-hand-truck",
+      "identifyingStructure": "세운 프레임·작은 받침판",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/093-two-wheel-hand-truck/ew3d-v96-two-wheel-hand-truck-001-v1.glb",
+        "expansion-96x3/093-two-wheel-hand-truck/ew3d-v96-two-wheel-hand-truck-002-v1.glb",
+        "expansion-96x3/093-two-wheel-hand-truck/ew3d-v96-two-wheel-hand-truck-003-v1.glb"
+      ]
+    },
+    {
+      "number": 94,
+      "groupNumber": 16,
+      "group": "산업·시설 내 운반 수단",
+      "name": "공항 수하물 견인차",
+      "slug": "airport-baggage-tug",
+      "identifyingStructure": "짧고 낮은 견인 차체",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/094-airport-baggage-tug/ew3d-v96-airport-baggage-tug-001-v1.glb",
+        "expansion-96x3/094-airport-baggage-tug/ew3d-v96-airport-baggage-tug-002-v1.glb",
+        "expansion-96x3/094-airport-baggage-tug/ew3d-v96-airport-baggage-tug-003-v1.glb"
+      ]
+    },
+    {
+      "number": 95,
+      "groupNumber": 16,
+      "group": "산업·시설 내 운반 수단",
+      "name": "수하물 운반 트레일러",
+      "slug": "baggage-trailer",
+      "identifyingStructure": "객실 없는 낮은 적재대·견인봉",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/095-baggage-trailer/ew3d-v96-baggage-trailer-001-v1.glb",
+        "expansion-96x3/095-baggage-trailer/ew3d-v96-baggage-trailer-002-v1.glb",
+        "expansion-96x3/095-baggage-trailer/ew3d-v96-baggage-trailer-003-v1.glb"
+      ]
+    },
+    {
+      "number": 96,
+      "groupNumber": 16,
+      "group": "산업·시설 내 운반 수단",
+      "name": "컨테이너 운반차",
+      "slug": "container-straddle-carrier",
+      "identifyingStructure": "컨테이너를 감싸는 높은 다리 프레임",
+      "status": "proposed",
+      "existingGLB": "",
+      "existingVariationName": "",
+      "newGLBCreated": true,
+      "createdGLBs": [
+        "expansion-96x3/096-container-straddle-carrier/ew3d-v96-container-straddle-carrier-001-v1.glb",
+        "expansion-96x3/096-container-straddle-carrier/ew3d-v96-container-straddle-carrier-002-v1.glb",
+        "expansion-96x3/096-container-straddle-carrier/ew3d-v96-container-straddle-carrier-003-v1.glb"
+      ]
+    }
+  ],
+  "production": {
+    "status": "created",
+    "modelCount": 288,
+    "variantsPerType": 3,
+    "frontAxis": "-Z",
+    "gallery": "expansion-96x3/gallery.html",
+    "manifest": "expansion-96x3/manifest.json"
+  }
+}

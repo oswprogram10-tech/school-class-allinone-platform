@@ -1,0 +1,69 @@
+{
+  "number": 5,
+  "slug": "teachingboard",
+  "koreanName": "칠판·게시판",
+  "scientificName": "original furniture design",
+  "group": "칠판·게시판",
+  "form": "teachingboard",
+  "placement": "floor-or-wall-anchor",
+  "kind": "furniture",
+  "variantCount": 6,
+  "designNames": [
+    "벽걸이 녹색 칠판",
+    "벽걸이 화이트보드",
+    "이동식 회전판 형태",
+    "코르크 게시판",
+    "세 폭 접이식 칠판",
+    "이젤형 학습 게시판"
+  ],
+  "existingRule": "폭1.2~2.2. 벽걸이 장착점을 기록하고 글·학습 내용은 교체할 수 있도록 넓은 빈 표시 면을 확보합니다.",
+  "variant": 5,
+  "variantName": "세 폭 접이식 칠판",
+  "assetId": "ew3d-interior-plus-teachingboard-005-v1",
+  "glb": "005-teachingboard/ew3d-interior-plus-teachingboard-005-v1.glb",
+  "preview": "005-teachingboard/ew3d-interior-plus-teachingboard-005-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.3038,
+    "depth": 0.2959,
+    "height": 1.0
+  },
+  "triangles": 60,
+  "bytes": 13112,
+  "anchors": {
+    "display-0": {
+      "position": [
+        0.0,
+        0.5,
+        -0.05545462779489592
+      ],
+      "kind": "blank-display",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "wall-mount": {
+      "position": [
+        0.0,
+        0.5,
+        -0.14845462779489593
+      ],
+      "kind": "wall-mount"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Static furniture; host supplies sitting, storage, interactive displays, wheel movement and door animations.",
+    "Open shelves, knee space and sink openings are actual geometric spaces. Surface, seating, shelf and approach anchors are embedded GLB nodes."
+  ],
+  "geometrySHA256": "bc316ef9cedbc0aadb609203eac659f4ce9caefb404c7646f2d1588508bf57cc",
+  "fileSHA256": "b80f58af184e722d1614bbd4728b19d4f99d3ad6bc004585125ed3e96729a339",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

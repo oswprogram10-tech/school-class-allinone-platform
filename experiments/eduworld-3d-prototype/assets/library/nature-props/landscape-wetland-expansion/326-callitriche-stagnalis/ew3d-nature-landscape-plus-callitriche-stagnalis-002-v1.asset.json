@@ -1,0 +1,65 @@
+{
+  "number": 326,
+  "koreanName": "물별이끼",
+  "scientificName": "Callitriche stagnalis",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "starwort",
+  "height": 0.25,
+  "seed": 3646944276,
+  "variantCount": 2,
+  "slug": "callitriche-stagnalis",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "별 모양 잎 배열",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-callitriche-stagnalis-002-v1",
+  "glb": "326-callitriche-stagnalis/ew3d-nature-landscape-plus-callitriche-stagnalis-002-v1.glb",
+  "preview": "326-callitriche-stagnalis/ew3d-nature-landscape-plus-callitriche-stagnalis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2407,
+    "depth": 0.252,
+    "height": 0.2514
+  },
+  "triangles": 1248,
+  "bytes": 163360,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0004983761968330794,
+        0.0002504682357180343,
+        0.007401286243934518
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.0004983761968330794,
+        0.31275046823571806,
+        0.007401286243934518
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "bb8afceaceca1ce560c5cf1e08cd24457c90b2bf94c7316c2cb692aa647480d7",
+  "fileSHA256": "55938541a7fa8dd946a5e7994b3124964278bfc2001dc87aa8210a06e08173ea",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

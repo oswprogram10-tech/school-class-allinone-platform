@@ -1,0 +1,166 @@
+{
+  "number": 95,
+  "groupNumber": 16,
+  "group": "미술·공예",
+  "name": "섬유 공예가",
+  "slug": "textile-craftsperson",
+  "kind": "character",
+  "identifyingFeatures": "실 타래·뜨개 도구 또는 작은 직조틀",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "섬유 공예가",
+  "scientificName": "textile craftsperson",
+  "form": "textile-craftsperson",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-textile-craftsperson-002-v1",
+  "glb": "095-textile-craftsperson/ew3d-c132-textile-craftsperson-002-v1.glb",
+  "preview": "095-textile-craftsperson/ew3d-c132-textile-craftsperson-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0118,
+    "depth": 0.5414,
+    "height": 1.712
+  },
+  "nominalBodyHeightGameUnits": 1.712,
+  "triangles": 1286,
+  "bytes": 172944,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.3379747482617872,
+        1.205216387766878,
+        0.1471944604731679
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.38317931982823,
+        0.9187305251009809,
+        0.1471944604731679
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        0.03346899091882442,
+        1.5223266012694747,
+        0.19955222158107325
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.14016027770474476,
+        1.5223266012694747,
+        0.19955222158107325
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0868146343117846,
+        1.5015810732833235,
+        0.028648586266589726
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0868146343117846,
+        0.0,
+        0.06322446624350836
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.04457370960050622,
+        0.0,
+        0.008890940565493367
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.21820297822407542,
+        0.0,
+        0.11755799192152336
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0868146343117846,
+        1.0076399307559145,
+        0.6016203115983842
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0868146343117846,
+        0.05,
+        0.27067974610502016
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "apron 역할 의상",
+    "single 정적 자세",
+    "pouch 착용 소품",
+    "knitting 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "apron",
+    "headgear": "none",
+    "primary": "knitting",
+    "secondary": "pouch",
+    "pose": "single"
+  },
+  "visualSignature": "뒤로 묶은 머리 · apron 역할 의상 · single 정적 자세 · pouch 착용 소품 · knitting 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "b76a7b379bd97f0f515455b3761af304ed67a2af6b333ff0773d4315201bf40f",
+  "fileSHA256": "5f8de820d1f4fb392e90fcb92f9213ea181563cf04988ada221c188c236178bf",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

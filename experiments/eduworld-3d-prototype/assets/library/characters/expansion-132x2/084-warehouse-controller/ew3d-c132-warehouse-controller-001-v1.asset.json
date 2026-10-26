@@ -1,0 +1,167 @@
+{
+  "number": 84,
+  "groupNumber": 14,
+  "group": "제조·정비·물류",
+  "name": "창고 관리원",
+  "slug": "warehouse-controller",
+  "kind": "character",
+  "identifyingFeatures": "작업 조끼·재고 기록판·분류 표찰",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "창고 관리원",
+  "scientificName": "warehouse controller",
+  "form": "warehouse-controller",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-warehouse-controller-001-v1",
+  "glb": "084-warehouse-controller/ew3d-c132-warehouse-controller-001-v1.glb",
+  "preview": "084-warehouse-controller/ew3d-c132-warehouse-controller-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6313,
+    "depth": 0.6135,
+    "height": 1.8025
+  },
+  "nominalBodyHeightGameUnits": 1.75,
+  "triangles": 1146,
+  "bytes": 155188,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.17166762839007502,
+        1.0451529140219271,
+        0.24361656087709174
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.17166762839007502,
+        1.0451529140219271,
+        0.24361656087709174
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.05452971725331794,
+        1.5561165608770915,
+        0.10527264858626656
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.05452971725331794,
+        1.5561165608770915,
+        0.10527264858626656
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.5349105597230237,
+        -0.06942440854010387
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.03408107328332372
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11612810155799193,
+        0.0,
+        -0.03408107328332372
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11612810155799193,
+        0.0,
+        -0.03408107328332372
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0300057703404502,
+        0.5162651471436813
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.3067296595499135
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "vest 역할 의상",
+    "both 정적 자세",
+    "helmet 머리 장비",
+    "keys 착용 소품",
+    "inventory 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "helmet",
+    "primary": "inventory",
+    "secondary": "keys",
+    "pose": "both"
+  },
+  "visualSignature": "짧은 머리 · vest 역할 의상 · both 정적 자세 · helmet 머리 장비 · keys 착용 소품 · inventory 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "d1bb6853b971b59fc85e5395e97ad9f5176e7aa750813df746f1ff6a73d2bcc7",
+  "fileSHA256": "65aa1e792ee314d281acf57d509cb1a884139b1147651ee4fb520dece80b6c5b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

@@ -1,0 +1,147 @@
+{
+  "number": 66,
+  "groupNumber": 9,
+  "group": "농장·생활권 조류",
+  "koreanName": "집오리",
+  "slug": "domestic-duck",
+  "silhouetteCue": "넓은 납작 부리·물갈퀴·둥근 몸통",
+  "habitat": "농장·주거·도시",
+  "placement": "ground",
+  "scaleClass": "소형–중형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "ew3d-animals-bird-002-v1.glb",
+  "existingReferenceLabel": "오리",
+  "existingReferenceMatch": "partial-category",
+  "createdGLB": "expansion-160/066-domestic-duck/ew3d-a160-domestic-duck-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "domestic duck",
+  "form": "domestic-duck",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-domestic-duck-001-v1",
+  "glb": "066-domestic-duck/ew3d-a160-domestic-duck-001-v1.glb",
+  "preview": "066-domestic-duck/ew3d-a160-domestic-duck-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2807,
+    "depth": 0.7187,
+    "height": 0.5029
+  },
+  "triangles": 1068,
+  "bytes": 144704,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.0683162138876591,
+        0.4309106316084923,
+        0.23415319243404886
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.0683162138876591,
+        0.4309106316084923,
+        0.23415319243404886
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.0799,
+        0.0,
+        0.04382326829268294
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.0799,
+        0.0,
+        0.04382326829268294
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.2958186493088402,
+        0.02032326829268294
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.41830364930884023,
+        0.18012326829268294
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.2514518246544201,
+        0.3593432682926829
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "종별 목·부리·접은 날개·발 비율"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 3,
+    "rearToesPerFoot": 1,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "d5b3f72040434afc87ad652c2e108fef1d1219316c3694a12336b01c34464e19",
+  "fileSHA256": "54c1dd946e155ce887ff072ad29957b10f583d6951cbd034a12d09c3562e0cc7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

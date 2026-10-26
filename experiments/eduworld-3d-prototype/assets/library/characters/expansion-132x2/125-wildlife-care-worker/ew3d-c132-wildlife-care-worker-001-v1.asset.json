@@ -1,0 +1,168 @@
+{
+  "number": 125,
+  "groupNumber": 21,
+  "group": "환경·공공 관리",
+  "name": "야생동물 보호 관리원",
+  "slug": "wildlife-care-worker",
+  "kind": "character",
+  "identifyingFeatures": "야외 작업복·보호 장갑·운반 상자",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "야생동물 보호 관리원",
+  "scientificName": "wildlife care worker",
+  "form": "wildlife-care-worker",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-wildlife-care-worker-001-v1",
+  "glb": "125-wildlife-care-worker/ew3d-c132-wildlife-care-worker-001-v1.glb",
+  "preview": "125-wildlife-care-worker/ew3d-c132-wildlife-care-worker-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6053,
+    "depth": 0.7194,
+    "height": 1.7283
+  },
+  "nominalBodyHeightGameUnits": 1.678,
+  "triangles": 1186,
+  "bytes": 160344,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.16460473167916906,
+        1.002152336987882,
+        0.2338355452971725
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.16460473167916906,
+        1.002152336987882,
+        0.2338355452971725
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.052286208886324285,
+        1.4920934795152911,
+        0.10118349682631272
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.052286208886324285,
+        1.4920934795152911,
+        0.10118349682631272
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.4717599538372763,
+        -0.06632602423542988
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.03243681477207155
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11135025966532025,
+        0.0,
+        -0.03243681477207155
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11135025966532025,
+        0.0,
+        -0.03243681477207155
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        0.9876283900750144,
+        0.4952665897287939
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.3597097518753606
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "vest 역할 의상",
+    "both 정적 자세",
+    "cap 머리 장비",
+    "등에 붙은 fieldpack",
+    "fieldpack 착용 소품",
+    "animalcarrier 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "cap",
+    "primary": "animalcarrier",
+    "secondary": "fieldpack",
+    "pose": "both"
+  },
+  "visualSignature": "뒤로 묶은 머리 · vest 역할 의상 · both 정적 자세 · cap 머리 장비 · 등에 붙은 fieldpack · fieldpack 착용 소품 · animalcarrier 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "fe5221991a165515fd12fc0c617efc3f78dd4fe6ab58ab9178f23425c81a22c8",
+  "fileSHA256": "d4a8269130315d5e0bc201449a0f6fa809bd700ad3a184dd118f61b79786788a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

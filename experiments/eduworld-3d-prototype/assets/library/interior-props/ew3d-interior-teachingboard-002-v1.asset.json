@@ -1,0 +1,41 @@
+{
+  "number": 37,
+  "slug": "teachingboard",
+  "koreanName": "칠판·게시판",
+  "variant": 2,
+  "variantName": "이동 화이트보드",
+  "group": "실내 가구",
+  "folder": "interior-props",
+  "assetId": "ew3d-interior-teachingboard-002",
+  "glb": "interior-props/ew3d-interior-teachingboard-002-v1.glb",
+  "preview": "interior-props/ew3d-interior-teachingboard-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.5,
+    "depth": 0.365,
+    "height": 1.52
+  },
+  "triangles": 136,
+  "bytes": 22796,
+  "geometrySHA256": "bbf9efaa2da7009affd32c916a5245c23108a6f40ebbab9a19999a214ff7be35",
+  "fileSHA256": "f29081dab73a74a3b46d6d08fe5dff97563715eb2d8f1283d0925204beb79b83",
+  "anchors": {
+    "display": {
+      "position": [
+        0.0,
+        1.08,
+        0.037500000000000006
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "폭1.2~2.2. 벽걸이 장착점을 기록하고 글·학습 내용은 교체할 수 있도록 넓은 빈 표시 면을 확보합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

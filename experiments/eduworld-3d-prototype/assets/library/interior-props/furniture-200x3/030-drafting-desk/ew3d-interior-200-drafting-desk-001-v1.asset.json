@@ -1,0 +1,64 @@
+{
+  "number": 30,
+  "localIndex": 9,
+  "groupNumber": 3,
+  "group": "책상",
+  "koreanName": "제도 책상",
+  "scientificName": "drafting desk",
+  "slug": "drafting-desk",
+  "form": "drafting-desk",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · 직선 상판 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "직선 상판",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-drafting-desk-001-v1",
+  "glb": "030-drafting-desk/ew3d-interior-200-drafting-desk-001-v1.glb",
+  "preview": "030-drafting-desk/ew3d-interior-200-drafting-desk-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3,
+    "depth": 0.7509,
+    "height": 0.8308
+  },
+  "triangles": 112,
+  "bytes": 20384,
+  "anchors": {
+    "tilted-work-surface-00": {
+      "position": [
+        0.0,
+        0.785,
+        0.0
+      ],
+      "kind": "tilted-work-surface"
+    },
+    "approach-01": {
+      "position": [
+        0.0,
+        0.0,
+        0.85
+      ],
+      "kind": "approach"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "6313f175f9889c460fea9567db552fde5f459d62e57171012d0b0efc7931d8f1",
+  "fileSHA256": "70adbc2f4e2d4d84cc5ad8186e8e8826fef67efa755ce5093538ea0ff43a1c10",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

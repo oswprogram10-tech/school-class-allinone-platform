@@ -1,0 +1,91 @@
+{
+  "number": 23,
+  "localIndex": 2,
+  "groupNumber": 3,
+  "group": "책상",
+  "koreanName": "양쪽 서랍 책상",
+  "scientificName": "double pedestal desk",
+  "slug": "double-pedestal-desk",
+  "form": "double-pedestal-desk",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · 직선 상판 · 1열·1단 수납 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "직선 상판",
+    "1열·1단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-double-pedestal-desk-001-v1",
+  "glb": "023-double-pedestal-desk/ew3d-interior-200-double-pedestal-desk-001-v1.glb",
+  "preview": "023-double-pedestal-desk/ew3d-interior-200-double-pedestal-desk-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.5,
+    "depth": 0.75,
+    "height": 0.74
+  },
+  "triangles": 428,
+  "bytes": 61056,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.744,
+        0.0
+      ],
+      "kind": "work-surface"
+    },
+    "static-hinge-reference-01": {
+      "position": [
+        -0.6675,
+        0.4,
+        0.20700000000000002
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-02": {
+      "position": [
+        0.41250000000000003,
+        0.4,
+        0.20700000000000002
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "approach-03": {
+      "position": [
+        0.0,
+        0.0,
+        0.85
+      ],
+      "kind": "approach"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "309276f5c869835135ecb9e93907d7e5601bcfeacb655d6f7d8e805bc2004bc9",
+  "fileSHA256": "c729316c47bb333bc74bb436d7b231d1f80207f202837917c495c06587b12dc4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

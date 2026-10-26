@@ -1,0 +1,62 @@
+{
+  "number": 52,
+  "koreanName": "자주천인국",
+  "scientificName": "Echinacea purpurea",
+  "modeledTaxon": "Echinacea purpurea",
+  "slug": "echinacea-purpurea",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "자주천인국"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-echinacea-purpurea-002-v1",
+  "glb": "052-echinacea-purpurea/ew3d-nature-flower-groundcover-echinacea-purpurea-002-v1.glb",
+  "preview": "052-echinacea-purpurea/ew3d-nature-flower-groundcover-echinacea-purpurea-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5899,
+    "depth": 0.6427,
+    "height": 0.7443
+  },
+  "triangles": 2220,
+  "bytes": 286520,
+  "habit": "clump",
+  "floralArchitecture": "cone",
+  "leafType": "lance",
+  "signature": "clump / cone / lance 잎 / 13갈래 기본 화피",
+  "petalColor": "D2ABC6",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.01315874885345783,
+        0.0023413140066972267,
+        -0.023254215069847983
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.01315874885345783,
+        0.0023413140066972267,
+        -0.023254215069847983
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "e1dab26c02b644368f80a57553a6f2b65b9c408b8788ac836434db67173e4ce7",
+  "fileSHA256": "78ef1645517a59ae78040fcc923491ef7b4300f862c01a152f55710de4277667",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "number": 123,
+  "koreanName": "오렌지세지",
+  "scientificName": "Carex testacea",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "hair-sedge",
+  "height": 0.35,
+  "seed": 1627337091,
+  "variantCount": 2,
+  "slug": "carex-testacea",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가는 갈색·녹색 사초 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-testacea-001-v1",
+  "glb": "123-carex-testacea/ew3d-nature-landscape-plus-carex-testacea-001-v1.glb",
+  "preview": "123-carex-testacea/ew3d-nature-landscape-plus-carex-testacea-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5931,
+    "depth": 0.4978,
+    "height": 0.3762
+  },
+  "triangles": 3192,
+  "bytes": 409232,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.11769941791283986,
+        0.0003052577715036231,
+        -0.04552247858611276
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.09078458565805402,
+        0.0003052577715036231,
+        0.035536642505014523
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.0023005820871601357,
+        0.0003052577715036231,
+        -0.04552247858611276
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "51c2a2e424da24e85d37f86db0a54bfd325304016a82925aa50ab94ae7866667",
+  "fileSHA256": "1e0756f2c6e42232011c11320783cc28dbf21ccf6e88aebcf22d6532e5e1345d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

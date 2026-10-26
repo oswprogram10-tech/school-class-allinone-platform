@@ -1,0 +1,168 @@
+{
+  "number": 77,
+  "groupNumber": 13,
+  "group": "건설·설비",
+  "name": "도장 작업자",
+  "slug": "painting-worker",
+  "kind": "character",
+  "identifyingFeatures": "작업용 덧옷·롤러·작은 도료 통",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "도장 작업자",
+  "scientificName": "painting worker",
+  "form": "painting-worker",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-painting-worker-002-v1",
+  "glb": "077-painting-worker/ew3d-c132-painting-worker-002-v1.glb",
+  "preview": "077-painting-worker/ew3d-c132-painting-worker-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0127,
+    "depth": 0.4589,
+    "height": 1.8005
+  },
+  "nominalBodyHeightGameUnits": 1.748,
+  "triangles": 1198,
+  "bytes": 161964,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.4518776687824582,
+        1.2305597230236585,
+        0.09330063473744953
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.28444085401038655,
+        0.9380496249278708,
+        0.09330063473744953
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.07262319676860939,
+        1.554338141950375,
+        0.1467593768032314
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.03631159838430463,
+        1.554338141950375,
+        0.1467593768032314
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.018155799192152378,
+        1.5331563762261973,
+        -0.027738026543566052
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.018155799192152378,
+        0.0,
+        0.007564916330063495
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.15230698211194466,
+        0.0,
+        -0.047911136757068644
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.1159953837276399,
+        0.0,
+        0.06304096941719563
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.018155799192152378,
+        1.0288286208886324,
+        0.5572821696480093
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.018155799192152378,
+        0.05,
+        0.22946912867859204
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "coverall 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "pouch 착용 소품",
+    "roller 손 도구",
+    "roller 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "coverall",
+    "headgear": "cap",
+    "primary": "roller",
+    "secondary": "pouch",
+    "pose": "single"
+  },
+  "visualSignature": "둥근 곱슬 머리 · coverall 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · roller 손 도구 · roller 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "154c9b480ce7768fd9be91057762a9e8fd835ed95a130d781c79ee3ae59df4ae",
+  "fileSHA256": "23d9749c44f9832c2e7d735204f19f95676c92ed8991f8f03bb99147222f857f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

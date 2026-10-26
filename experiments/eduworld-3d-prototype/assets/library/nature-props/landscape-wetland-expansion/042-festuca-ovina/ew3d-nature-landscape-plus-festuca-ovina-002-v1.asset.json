@@ -1,0 +1,81 @@
+{
+  "number": 42,
+  "koreanName": "양김의털",
+  "scientificName": "Festuca ovina",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "tuft",
+  "height": 0.25,
+  "seed": 3438859553,
+  "variantCount": 2,
+  "slug": "festuca-ovina",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "낮은 잎 다발",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-festuca-ovina-002-v1",
+  "glb": "042-festuca-ovina/ew3d-nature-landscape-plus-festuca-ovina-002-v1.glb",
+  "preview": "042-festuca-ovina/ew3d-nature-landscape-plus-festuca-ovina-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4533,
+    "depth": 0.429,
+    "height": 0.2348
+  },
+  "triangles": 2256,
+  "bytes": 290924,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.12199121761018329,
+        0.0002482498089041019,
+        0.028988187505070664
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.12818958667488933,
+        0.0002482498089041019,
+        0.1262591328144234
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.009420404631137445,
+        0.0002482498089041019,
+        -0.11446052369654587
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.022008782389816697,
+        0.0002482498089041019,
+        0.028988187505070664
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "6911c4ee3857e8183aa83a804a83b993f11c06cb2426682a5602995ad297aec7",
+  "fileSHA256": "71e8ec74354db1e296138feaebf6e999805d7bd54fc1dc3ee7e5acedffb4709b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,210 @@
+{
+  "number": 112,
+  "groupNumber": 14,
+  "group": "양서류",
+  "koreanName": "아홀로틀",
+  "slug": "axolotl",
+  "silhouetteCue": "머리 양옆 외부 아가미·네 다리·꼬리지느러미",
+  "habitat": "연못·습지·숲·관찰 수조",
+  "placement": "ground",
+  "scaleClass": "미소형–소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/112-axolotl/ew3d-a160-axolotl-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "axolotl",
+  "form": "axolotl",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-axolotl-001-v1",
+  "glb": "112-axolotl/ew3d-a160-axolotl-001-v1.glb",
+  "preview": "112-axolotl/ew3d-a160-axolotl-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1804,
+    "depth": 0.2635,
+    "height": 0.0948
+  },
+  "triangles": 1952,
+  "bytes": 259152,
+  "frontAxis": "+Z",
+  "anchors": {
+    "hind.-1.root": {
+      "position": [
+        -0.021466666666666665,
+        0.051750000000000004,
+        0.0087090774620779
+      ],
+      "kind": "limb-root"
+    },
+    "hind.-1.tip": {
+      "position": [
+        -0.08433333333333334,
+        0.003986666666666667,
+        -0.018124255871255435
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.-1.contact": {
+      "position": [
+        -0.08433333333333334,
+        0.0,
+        -0.018124255871255435
+      ],
+      "kind": "ground-contact"
+    },
+    "front.-1.root": {
+      "position": [
+        -0.021466666666666665,
+        0.051750000000000004,
+        0.0777090774620779
+      ],
+      "kind": "limb-root"
+    },
+    "front.-1.tip": {
+      "position": [
+        -0.05941666666666667,
+        0.003986666666666667,
+        0.10454241079541124
+      ],
+      "kind": "limb-tip"
+    },
+    "front.-1.contact": {
+      "position": [
+        -0.05941666666666667,
+        0.0,
+        0.10454241079541124
+      ],
+      "kind": "ground-contact"
+    },
+    "hind.1.root": {
+      "position": [
+        0.021466666666666665,
+        0.051750000000000004,
+        0.0087090774620779
+      ],
+      "kind": "limb-root"
+    },
+    "hind.1.tip": {
+      "position": [
+        0.08433333333333334,
+        0.003986666666666667,
+        -0.018124255871255435
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.1.contact": {
+      "position": [
+        0.08433333333333334,
+        0.0,
+        -0.018124255871255435
+      ],
+      "kind": "ground-contact"
+    },
+    "front.1.root": {
+      "position": [
+        0.021466666666666665,
+        0.051750000000000004,
+        0.0777090774620779
+      ],
+      "kind": "limb-root"
+    },
+    "front.1.tip": {
+      "position": [
+        0.05941666666666667,
+        0.003986666666666667,
+        0.10454241079541124
+      ],
+      "kind": "limb-tip"
+    },
+    "front.1.contact": {
+      "position": [
+        0.05941666666666667,
+        0.0,
+        0.10454241079541124
+      ],
+      "kind": "ground-contact"
+    },
+    "eye.left": {
+      "position": [
+        -0.0277391818241023,
+        0.06592194845052697,
+        0.12187458318083891
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.0277391818241023,
+        0.06592194845052697,
+        0.12187458318083891
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.04738851438172748,
+        0.13173159523465505
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "외부 깃털형 아가미 세 쌍·납작한 꼬리·네 다리"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "legCount": 4,
+    "frontDigitsPerFoot": 4,
+    "hindDigitsPerFoot": 5,
+    "externalGillPairs": 3,
+    "bodyPlan": "salamander"
+  },
+  "recommendedDisplayScale": 1.1386789914204198,
+  "appliedScale": 1.0,
+  "geometrySHA256": "dd9ec3cea61f86464ee93b4b39144ec15969ecaad1e507c1d4c6f45d185ec392",
+  "fileSHA256": "cc5fa1e2f4cd2c259755c3e72f638cf970a1c122828a4d54be998fdb85b2d5e8",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

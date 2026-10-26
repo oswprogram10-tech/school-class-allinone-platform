@@ -1,0 +1,62 @@
+{
+  "number": 24,
+  "koreanName": "수레국화",
+  "scientificName": "Centaurea cyanus",
+  "modeledTaxon": "Centaurea cyanus",
+  "slug": "centaurea-cyanus",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "수레국화"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-centaurea-cyanus-001-v1",
+  "glb": "024-centaurea-cyanus/ew3d-nature-flower-groundcover-centaurea-cyanus-001-v1.glb",
+  "preview": "024-centaurea-cyanus/ew3d-nature-flower-groundcover-centaurea-cyanus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3823,
+    "depth": 0.432,
+    "height": 0.4737
+  },
+  "triangles": 1548,
+  "bytes": 201708,
+  "habit": "clump",
+  "floralArchitecture": "thistle",
+  "leafType": "lance",
+  "signature": "clump / thistle / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "9CB7DD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.015694107514459266,
+        0.00150899758608545,
+        0.02136789319086861
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.015694107514459266,
+        0.00150899758608545,
+        0.02136789319086861
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "97db0de75dcbe3b775afe427989f692c42d9c8959087caf714ceeb8cfb09626f",
+  "fileSHA256": "f2c36daf031f41f4018328d3d7451b9643b9b5185c1fe9eae82cecf6f10c4f0a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

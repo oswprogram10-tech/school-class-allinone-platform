@@ -1,0 +1,9 @@
+{
+  "changed_baseline_files": [
+    "scripts/firebase_prepare.py",
+    "tests/test_firebase_foundation.py",
+    "학생용_프로그램/essay.js",
+    ".mece/SYNTHESIS.md"
+  ],
+  "common_popup_only_capability_guard_added": true
+}

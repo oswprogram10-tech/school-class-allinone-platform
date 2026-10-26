@@ -1,0 +1,65 @@
+{
+  "number": 271,
+  "koreanName": "노랑어리연꽃",
+  "scientificName": "Nymphoides peltata",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "fringed-water",
+  "height": 0.08,
+  "seed": 3745333928,
+  "variantCount": 2,
+  "slug": "nymphoides-peltata",
+  "source": {
+    "title": "NC State Extension Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "작은 뜬잎·갈라진 꽃 가장자리",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-nymphoides-peltata-002-v1",
+  "glb": "271-nymphoides-peltata/ew3d-nature-landscape-plus-nymphoides-peltata-002-v1.glb",
+  "preview": "271-nymphoides-peltata/ew3d-nature-landscape-plus-nymphoides-peltata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.077,
+    "depth": 0.9184,
+    "height": 0.1757
+  },
+  "triangles": 1704,
+  "bytes": 221432,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        0.005683282756947683,
+        0.12772375464898555,
+        0.0034793114666231695
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        0.005683282756947683,
+        -0.012276245351014459,
+        0.0034793114666231695
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "d7b0a4bca5c1b068e9142f10430919f68da66f1dca6aff91536c537491c54f48",
+  "fileSHA256": "b87dde7239bdc76f48f98cf7f8e09071d2db2d377e51fad5a478bce3dcc7c513",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

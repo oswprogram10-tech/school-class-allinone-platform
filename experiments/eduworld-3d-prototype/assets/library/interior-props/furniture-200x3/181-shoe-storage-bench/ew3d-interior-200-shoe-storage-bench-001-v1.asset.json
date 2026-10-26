@@ -1,0 +1,79 @@
+{
+  "number": 181,
+  "localIndex": 0,
+  "groupNumber": 19,
+  "group": "현관·욕실·생활 가구",
+  "koreanName": "신발 수납형 현관 벤치",
+  "scientificName": "shoe storage bench",
+  "slug": "shoe-storage-bench",
+  "form": "shoe-storage-bench",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "3열·1단 수납 · 기본 균형형",
+  "designFeatures": [
+    "3열·1단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-shoe-storage-bench-001-v1",
+  "glb": "181-shoe-storage-bench/ew3d-interior-200-shoe-storage-bench-001-v1.glb",
+  "preview": "181-shoe-storage-bench/ew3d-interior-200-shoe-storage-bench-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.18,
+    "depth": 0.46,
+    "height": 0.46
+  },
+  "triangles": 144,
+  "bytes": 24284,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.3833333333333333,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.3833333333333334,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "seat-03": {
+      "position": [
+        0.0,
+        0.464,
+        0.0
+      ],
+      "kind": "seat"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "e092c112a6833fdc4a318438388f7a8a422dc10fbe9ab5a76e99545eb99b68f1",
+  "fileSHA256": "c4591ae80d9d13e8aefbcf633b3e02d63d1cf68348210bbd4ee96de780f78443",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

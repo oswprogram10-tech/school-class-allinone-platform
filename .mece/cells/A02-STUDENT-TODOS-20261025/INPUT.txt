@@ -1,0 +1,30 @@
+User request (2026-10-25): implement A02 only, student 'now do' integrated home.
+
+Repository: C:\Users\oswtv\Documents\Codex\thinkgrow-platform-integration
+Branch: codex/integrate-remote-main-20261019
+Preserve all uncommitted prior work; do not modify A01 or teacher dashboard.
+
+Required activities:
+- evaluation assignments
+- assigned general tasks
+- currently assigned/available inquiry activities
+- actually available/assigned game activities
+
+Constraints:
+- improve existing studentHome; no new top-level menus.
+- status/next action/due/button to existing screens.
+- elementary-friendly labels.
+- no fake completion, no fake due/urgency.
+- completed separate; exempted/cancelled general tasks not current.
+- preserve announcements flow; do not count announcements as tasks.
+- use existing APIs; don't fetch broad student/answer data.
+- if no safe inquiry/game assignment path, do not guess; report unimplemented.
+- no API/auth/DB changes; stop if required.
+- no tests added/executed; static review and manual checklist.
+- no commit, push, deployment, production data.
+
+Existing observations:
+- studentHome in essay.js: existing assignment list with all/today/progress/complete select.
+- studentTasksView in essay-extra.js: general tasks and announcements; complete/verify flow.
+- `/api/games/participation` returns running games available to the authenticated student/class; use game-entry.html.
+- inquiry has join-by-code and workspace endpoints but no student-specific activity listing; report as unimplemented.

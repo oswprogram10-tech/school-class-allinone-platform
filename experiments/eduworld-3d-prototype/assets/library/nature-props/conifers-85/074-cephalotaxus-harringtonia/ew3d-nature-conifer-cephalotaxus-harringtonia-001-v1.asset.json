@@ -1,0 +1,77 @@
+{
+  "number": 74,
+  "koreanName": "개비자나무",
+  "scientificName": "Cephalotaxus harringtonia",
+  "slug": "cephalotaxus-harringtonia",
+  "groupNumber": 15,
+  "group": "주목·비자·나한송류",
+  "architecture": "cephalotaxus",
+  "signature": "두 줄로 배열된 긴 잎·낮은 수관",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-cephalotaxus-harringtonia-001-v1",
+  "glb": "074-cephalotaxus-harringtonia/ew3d-nature-conifer-cephalotaxus-harringtonia-001-v1.glb",
+  "preview": "074-cephalotaxus-harringtonia/ew3d-nature-conifer-cephalotaxus-harringtonia-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.2283,
+    "depth": 3.2456,
+    "height": 2.9599
+  },
+  "triangles": 13676,
+  "bytes": 1730784,
+  "geometrySHA256": "2a9ea17b750d05554f2b9d5b5ed2a8b43102c1d3cffa67844cd172f1050f6b7f",
+  "fileSHA256": "ad0bf004fcd262011377cf2789c3d2ce900390de19a9ddfd152da89e081577f3",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.06821976980388389,
+        0.001886967433266532,
+        0.007920885222028162
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.0748891255958558,
+        0.37888696743326655,
+        0.010726925662560532
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.039297325729649446,
+        2.8873869674332666,
+        -0.029557147288550835
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.130355,
+      "height": 0.377,
+      "center": [
+        -0.06821976980388389,
+        0.19038696743326652,
+        0.007920885222028162
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

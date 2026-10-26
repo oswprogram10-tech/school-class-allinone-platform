@@ -1,0 +1,65 @@
+{
+  "number": 324,
+  "koreanName": "뿔말",
+  "scientificName": "Zannichellia palustris",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "fine-pondweed",
+  "height": 0.3,
+  "seed": 3461968115,
+  "variantCount": 2,
+  "slug": "zannichellia-palustris",
+  "source": {
+    "title": "UF/IFAS indexed submerged-plant research",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/342922/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "매우 가는 수중 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-zannichellia-palustris-001-v1",
+  "glb": "324-zannichellia-palustris/ew3d-nature-landscape-plus-zannichellia-palustris-001-v1.glb",
+  "preview": "324-zannichellia-palustris/ew3d-nature-landscape-plus-zannichellia-palustris-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.245,
+    "depth": 0.2749,
+    "height": 0.2523
+  },
+  "triangles": 448,
+  "bytes": 62544,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.009342241798627887,
+        0.0003187127583793103,
+        0.008074130447928582
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.009342241798627887,
+        0.3753187127583793,
+        0.008074130447928582
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "785620bdea96bb5bae144347b7aae2e4049cd8a96068c5e38f7c85ac75b634eb",
+  "fileSHA256": "f63706ca696420b2ea9a20b94350f96f7cf94b0fab00d34421917d3d6cdc913d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,86 @@
+{
+  "number": 236,
+  "koreanName": "세덤류 대표형",
+  "scientificName": "Sedum spp.",
+  "modeledTaxon": "Sedum sexangulare",
+  "slug": "sedum-spp",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "representative-group",
+  "scopeNote": "원 목록의 포괄 항목을 대표 형태로 제작",
+  "sourceLabels": [
+    "바위솔·세덤류"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-sedum-spp-002-v1",
+  "glb": "236-sedum-spp/ew3d-nature-flower-groundcover-sedum-spp-002-v1.glb",
+  "preview": "236-sedum-spp/ew3d-nature-flower-groundcover-sedum-spp-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.405,
+    "depth": 0.693,
+    "height": 0.168
+  },
+  "triangles": 5280,
+  "bytes": 673000,
+  "habit": "succulent",
+  "floralArchitecture": "sedum-flower",
+  "leafType": "succulent",
+  "signature": "succulent / sedum-flower / succulent 잎 / 5갈래 기본 화피",
+  "petalColor": "E7D479",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        7.568859489978652e-06,
+        0.0,
+        -0.022325198149211467
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.031057825359937355,
+        0.0,
+        -0.012720228253946251
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.07196704208281446,
+        0.0,
+        0.011702711458918519
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.04074431021325127,
+        0.0,
+        -0.12212815669070232
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.04508743587065533,
+        0.0,
+        0.09961654038676339
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "c6e58e015f3e382c12755c17ac28e2b426af6f685802805a3b2a2e20b71f2f21",
+  "fileSHA256": "77373e7d8dbd40c5d5cc067b53df5a17a8b3c2c9461250dfb412cce99044988b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

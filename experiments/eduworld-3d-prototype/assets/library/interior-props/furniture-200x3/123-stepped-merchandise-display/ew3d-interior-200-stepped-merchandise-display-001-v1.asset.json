@@ -1,0 +1,70 @@
+{
+  "number": 123,
+  "localIndex": 2,
+  "groupNumber": 13,
+  "group": "상점·판매 가구",
+  "koreanName": "계단 상품 진열대",
+  "scientificName": "stepped merchandise display",
+  "slug": "stepped-merchandise-display",
+  "form": "stepped-merchandise-display",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "기본 균형형",
+  "designFeatures": [
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-stepped-merchandise-display-001-v1",
+  "glb": "123-stepped-merchandise-display/ew3d-interior-200-stepped-merchandise-display-001-v1.glb",
+  "preview": "123-stepped-merchandise-display/ew3d-interior-200-stepped-merchandise-display-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.43,
+    "depth": 0.95,
+    "height": 0.72
+  },
+  "triangles": 120,
+  "bytes": 21220,
+  "anchors": {
+    "display-surface-00": {
+      "position": [
+        0.0,
+        0.324,
+        0.29999999999999993
+      ],
+      "kind": "display-surface"
+    },
+    "display-surface-01": {
+      "position": [
+        0.0,
+        0.524,
+        -5.551115123125783e-17
+      ],
+      "kind": "display-surface"
+    },
+    "display-surface-02": {
+      "position": [
+        0.0,
+        0.7240000000000001,
+        -0.30000000000000004
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "e91e23555b2a2c541aadcf5a67e59a57efefb862d6afd3e8f151dac02e377e16",
+  "fileSHA256": "ad3608b1d915baa2dc80d70dc4a1f510c488181ec82e184c408e654bfd507673",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

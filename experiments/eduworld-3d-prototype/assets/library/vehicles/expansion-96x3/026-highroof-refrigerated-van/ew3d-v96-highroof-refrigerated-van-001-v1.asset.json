@@ -1,0 +1,135 @@
+{
+  "number": 26,
+  "groupNumber": 5,
+  "group": "배송·서비스 밴",
+  "name": "하이루프 냉장 밴",
+  "slug": "highroof-refrigerated-van",
+  "identifyingStructure": "높은 화물칸·냉각 장치",
+  "status": "generated",
+  "existingGLB": "ew3d-vehicle-delivery-van-002-v1.glb",
+  "existingVariationName": "하이루프 냉장 밴",
+  "newGLBCreated": true,
+  "koreanName": "하이루프 냉장 밴",
+  "scientificName": "highroof refrigerated van",
+  "form": "highroof-refrigerated-van",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "2축 바퀴 · 2단 패널 보강 · 운전석·높은 화물 객실 · 하이루프·냉각 장치 · 화물칸·부속 설계 1",
+  "designFeatures": [
+    "2축 바퀴",
+    "2단 패널 보강",
+    "운전석·높은 화물 객실",
+    "하이루프·냉각 장치",
+    "화물칸·부속 설계 1"
+  ],
+  "assetId": "ew3d-v96-highroof-refrigerated-van-001-v1",
+  "glb": "026-highroof-refrigerated-van/ew3d-v96-highroof-refrigerated-van-001-v1.glb",
+  "preview": "026-highroof-refrigerated-van/ew3d-v96-highroof-refrigerated-van-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3146,
+    "depth": 2.985,
+    "height": 2.0339
+  },
+  "triangles": 1432,
+  "bytes": 189332,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.53,
+        0.2388573384845468,
+        0.912
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.53,
+        0.2388573384845468,
+        0.912
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.53,
+        0.2388573384845468,
+        -0.912
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.53,
+        0.2388573384845468,
+        -0.912
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "cab-4": {
+      "position": [
+        -0.0,
+        0.9338573384845468,
+        -0.855
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.4925
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "b6e5361630b440367ff56e49c8e29c2239cd474375487cb214c0715a48fc0ca2",
+  "fileSHA256": "a4d8025b085f88acd8c41ddbdfa94839d6c0ef27f87844d12bd2ddc387248eaf",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

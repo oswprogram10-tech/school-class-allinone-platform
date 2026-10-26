@@ -1,0 +1,77 @@
+{
+  "number": 20,
+  "koreanName": "무고소나무",
+  "scientificName": "Pinus mugo",
+  "slug": "pinus-mugo",
+  "groupNumber": 4,
+  "group": "개성 있는 소나무류",
+  "architecture": "shrubpine",
+  "signature": "낮게 퍼지는 여러 줄기·짧은 2엽 다발",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-pinus-mugo-002-v1",
+  "glb": "020-pinus-mugo/ew3d-nature-conifer-pinus-mugo-002-v1.glb",
+  "preview": "020-pinus-mugo/ew3d-nature-conifer-pinus-mugo-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.4753,
+    "depth": 5.1925,
+    "height": 2.7827
+  },
+  "triangles": 9410,
+  "bytes": 1193228,
+  "geometrySHA256": "388f4245f37e0ccaa52569bfe2c6130e597af6169bbcd47206c3cc05bd31cfde",
+  "fileSHA256": "b589c4adecfcb825349e7258a1c13b0cce4c1b5eaa8280da56cffc467bfa4575",
+  "anchors": {
+    "root": {
+      "position": [
+        0.1148301626982029,
+        0.007770349723359094,
+        -0.028324668315812485
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.10071869184097407,
+        0.22323034972335906,
+        -0.02512494872690608
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.2518497998874744,
+        2.389800349723359,
+        -0.1149532019450929
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.1180242,
+      "height": 0.21545999999999996,
+      "center": [
+        0.1148301626982029,
+        0.11550034972335907,
+        -0.028324668315812485
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

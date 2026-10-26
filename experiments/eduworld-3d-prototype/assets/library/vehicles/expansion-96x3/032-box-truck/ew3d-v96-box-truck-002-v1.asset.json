@@ -1,0 +1,135 @@
+{
+  "number": 32,
+  "groupNumber": 6,
+  "group": "화물차",
+  "name": "밀폐 박스 화물차",
+  "slug": "box-truck",
+  "identifyingStructure": "운전석 뒤 직육면체 화물칸",
+  "status": "generated",
+  "existingGLB": "ew3d-vehicle-truck-002-v1.glb",
+  "existingVariationName": "밀폐 박스 화물차",
+  "newGLBCreated": true,
+  "koreanName": "밀폐 박스 화물차",
+  "scientificName": "box truck",
+  "form": "box-truck",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "보강 프레임·확장형",
+  "visualSignature": "2축 바퀴 · 분리 운전석 · 3단 패널 보강 · 큰 박스 화물칸 · 적재부·축 구성 2",
+  "designFeatures": [
+    "2축 바퀴",
+    "분리 운전석",
+    "3단 패널 보강",
+    "큰 박스 화물칸",
+    "적재부·축 구성 2"
+  ],
+  "assetId": "ew3d-v96-box-truck-002-v1",
+  "glb": "032-box-truck/ew3d-v96-box-truck-002-v1.glb",
+  "preview": "032-box-truck/ew3d-v96-box-truck-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3965,
+    "depth": 3.505,
+    "height": 1.6787
+  },
+  "triangles": 1600,
+  "bytes": 210412,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.575,
+        0.2632305362890924,
+        1.0784
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.575,
+        0.2632305362890924,
+        1.0784
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.575,
+        0.2632305362890924,
+        -1.0784
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.575,
+        0.2632305362890924,
+        -1.0784
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "cab-4": {
+      "position": [
+        -0.0,
+        0.8787305362890923,
+        -1.1795
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.7525
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "dd52bd44d4d138cafd05ea99ef350751fa07377715787ad2c95eec2d4e97fc04",
+  "fileSHA256": "7ca7f4fa4d0f8b664a8ff91b14b9c7f6516b3e858077454fdfd9b856030c1b41",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

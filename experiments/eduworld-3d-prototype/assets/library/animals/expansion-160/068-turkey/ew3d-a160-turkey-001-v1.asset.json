@@ -1,0 +1,148 @@
+{
+  "number": 68,
+  "groupNumber": 9,
+  "group": "농장·생활권 조류",
+  "koreanName": "칠면조",
+  "slug": "turkey",
+  "silhouetteCue": "부채 꼬리·큰 둥근 몸통·목 주변 피부",
+  "habitat": "농장·주거·도시",
+  "placement": "ground",
+  "scaleClass": "소형–중형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/068-turkey/ew3d-a160-turkey-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "turkey",
+  "form": "turkey",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-turkey-001-v1",
+  "glb": "068-turkey/ew3d-a160-turkey-001-v1.glb",
+  "preview": "068-turkey/ew3d-a160-turkey-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1716,
+    "depth": 0.9916,
+    "height": 1.1676
+  },
+  "triangles": 1340,
+  "bytes": 178980,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.1017475525986412,
+        0.744999883411231,
+        0.38809412417525685
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.1017475525986412,
+        0.744999883411231,
+        0.38809412417525685
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.119,
+        0.0,
+        0.10462402439024379
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.119,
+        0.0,
+        0.10462402439024379
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.513373526794728,
+        0.06962402439024379
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.726223526794728,
+        0.3076240243902438
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.583811763397364,
+        0.4958240243902438
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "부채 꼬리·노출된 목과 턱살"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "sexRepresentation": "adult-male-display",
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 3,
+    "rearToesPerFoot": 1,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "bb68b5ec9e8803a3b8da63b0649c2fcdd7a690fd009d618377ea3b8c38a6fbb4",
+  "fileSHA256": "f83514e20a474540f4ac1633694b355e1d003550af4cfa025b4e1aba18ada5f2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

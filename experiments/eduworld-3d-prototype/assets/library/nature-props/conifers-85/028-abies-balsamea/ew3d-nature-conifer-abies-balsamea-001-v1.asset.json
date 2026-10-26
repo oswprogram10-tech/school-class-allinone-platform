@@ -1,0 +1,77 @@
+{
+  "number": 28,
+  "koreanName": "발삼전나무",
+  "scientificName": "Abies balsamea",
+  "slug": "abies-balsamea",
+  "groupNumber": 6,
+  "group": "해외 전나무류",
+  "architecture": "fir",
+  "signature": "가늘고 뾰족한 수관·수평 잎 배열",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-abies-balsamea-001-v1",
+  "glb": "028-abies-balsamea/ew3d-nature-conifer-abies-balsamea-001-v1.glb",
+  "preview": "028-abies-balsamea/ew3d-nature-conifer-abies-balsamea-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.4822,
+    "depth": 3.1239,
+    "height": 5.8594
+  },
+  "triangles": 11510,
+  "bytes": 1457736,
+  "geometrySHA256": "a1c5f6176a2cfe9618d9a647afd26f23839d296095f80480cc113846e5e96f43",
+  "fileSHA256": "b75397f3dfd4aecf3de13bbb0289efa8e17a7cfb31f8f678f1bbfc4fe1272ed7",
+  "anchors": {
+    "root": {
+      "position": [
+        0.0997038499040116,
+        0.0019483359449816522,
+        0.09283721615107865
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.09859759206646114,
+        0.7429483359449818,
+        0.09835253701695262
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.15924171994088876,
+        5.673448335944982,
+        0.019173497078561294
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.25621499999999997,
+      "height": 0.7410000000000001,
+      "center": [
+        0.0997038499040116,
+        0.3724483359449817,
+        0.09283721615107865
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

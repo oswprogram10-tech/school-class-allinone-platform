@@ -1,0 +1,111 @@
+{
+  "number": 125,
+  "localIndex": 4,
+  "groupNumber": 13,
+  "group": "상점·판매 가구",
+  "koreanName": "곤돌라 진열대",
+  "scientificName": "gondola shelf",
+  "slug": "gondola-shelf",
+  "form": "gondola-shelf",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "1열·4단 수납 · 보강·분할형",
+  "designFeatures": [
+    "1열·4단 수납",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-gondola-shelf-002-v1",
+  "glb": "125-gondola-shelf/ew3d-interior-200-gondola-shelf-002-v1.glb",
+  "preview": "125-gondola-shelf/ew3d-interior-200-gondola-shelf-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.344,
+    "depth": 0.735,
+    "height": 1.55
+  },
+  "triangles": 176,
+  "bytes": 29692,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.049,
+        -0.21000000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.049,
+        0.21000000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        0.4252500000000001,
+        -0.21000000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.0,
+        0.4252500000000001,
+        0.21000000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        0.0,
+        0.8015,
+        -0.21000000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        0.0,
+        0.8015,
+        0.21000000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-06": {
+      "position": [
+        0.0,
+        1.17775,
+        -0.21000000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-07": {
+      "position": [
+        0.0,
+        1.17775,
+        0.21000000000000002
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "1f4562ff78878434a07c45d280bdf15d32c42208495792d712bc1150ce024d6a",
+  "fileSHA256": "2b47d6dabc7c7530c1937af15e2285e40660f62181928ca4389258eca7d15b53",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

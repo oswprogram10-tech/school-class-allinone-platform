@@ -1,0 +1,62 @@
+{
+  "number": 145,
+  "koreanName": "시클라멘",
+  "scientificName": "Cyclamen coum",
+  "modeledTaxon": "Cyclamen coum",
+  "slug": "cyclamen-coum",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "시클라멘"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-cyclamen-coum-001-v1",
+  "glb": "145-cyclamen-coum/ew3d-nature-flower-groundcover-cyclamen-coum-001-v1.glb",
+  "preview": "145-cyclamen-coum/ew3d-nature-flower-groundcover-cyclamen-coum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1725,
+    "depth": 0.1964,
+    "height": 0.1839
+  },
+  "triangles": 1960,
+  "bytes": 253656,
+  "habit": "clump",
+  "floralArchitecture": "cyclamen",
+  "leafType": "heart",
+  "signature": "clump / cyclamen / heart 잎 / 5갈래 기본 화피 / 특징적 반점",
+  "petalColor": "DCB2CA",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.011335366087320574,
+        0.0007988743858393564,
+        0.014821219012977623
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.011335366087320574,
+        0.0007988743858393564,
+        0.014821219012977623
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "053dd0bd2e5a9a03cc341924a76553da009eb2fb4014a65c5ea8ef844d63c90d",
+  "fileSHA256": "fc757daedadeafbf89b183849072d6e16f26fe5f717512339bb040d9f4575762",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

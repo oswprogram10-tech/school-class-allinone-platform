@@ -1,0 +1,78 @@
+{
+  "number": 21,
+  "localIndex": 0,
+  "groupNumber": 3,
+  "group": "책상",
+  "koreanName": "학생 책상",
+  "scientificName": "student desk",
+  "slug": "student-desk",
+  "form": "student-desk",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · 직선 상판 · 1열·1단 수납 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "직선 상판",
+    "1열·1단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-student-desk-001-v1",
+  "glb": "021-student-desk/ew3d-interior-200-student-desk-001-v1.glb",
+  "preview": "021-student-desk/ew3d-interior-200-student-desk-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.65,
+    "height": 0.74
+  },
+  "triangles": 252,
+  "bytes": 38428,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.744,
+        0.0
+      ],
+      "kind": "work-surface"
+    },
+    "static-hinge-reference-01": {
+      "position": [
+        0.21250000000000008,
+        0.4,
+        0.20700000000000002
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "approach-02": {
+      "position": [
+        0.0,
+        0.0,
+        0.85
+      ],
+      "kind": "approach"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "23536457fbdbfd7354714322fbb746c553597400a0b056a82c203d1da4282a95",
+  "fileSHA256": "4d4fa9b1d9e397ab23007ce393d53a0eacdc3261a8aa5cb17c5eb21f595bc7a2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

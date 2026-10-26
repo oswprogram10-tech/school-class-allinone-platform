@@ -1,0 +1,147 @@
+{
+  "number": 70,
+  "groupNumber": 9,
+  "group": "농장·생활권 조류",
+  "koreanName": "비둘기",
+  "slug": "pigeon",
+  "silhouetteCue": "둥근 가슴·작은 머리·짧은 부리",
+  "habitat": "농장·주거·도시",
+  "placement": "ground",
+  "scaleClass": "소형–중형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/070-pigeon/ew3d-a160-pigeon-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "pigeon",
+  "form": "pigeon",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-pigeon-001-v1",
+  "glb": "070-pigeon/ew3d-a160-pigeon-001-v1.glb",
+  "preview": "070-pigeon/ew3d-a160-pigeon-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1911,
+    "depth": 0.4528,
+    "height": 0.3806
+  },
+  "triangles": 1052,
+  "bytes": 142752,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.04651316690223599,
+        0.33157044059744467,
+        0.17787959962297464
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.04651316690223599,
+        0.33157044059744467,
+        0.17787959962297464
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.054400000000000004,
+        0.0,
+        0.04829326829268292
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.054400000000000004,
+        0.0,
+        0.04829326829268292
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.21682696328704332,
+        0.03229326829268292
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.3229869632870433,
+        0.14109326829268293
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.19029348164352164,
+        0.22641326829268293
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "종별 목·부리·접은 날개·발 비율"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 3,
+    "rearToesPerFoot": 1,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "0f0429c7207434a38949f271d832eb113ca03127c6dca8160343172494c37b71",
+  "fileSHA256": "b493a763a6c9cc5627e40b01c701724d5d453b6718479f3932ceb63e4ccb85f7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

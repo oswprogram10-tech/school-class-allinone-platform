@@ -1,0 +1,166 @@
+{
+  "number": 43,
+  "groupNumber": 8,
+  "group": "의료·돌봄",
+  "name": "의사",
+  "slug": "doctor",
+  "kind": "character",
+  "identifyingFeatures": "진료 가운·청진기·진료 기록판",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "의사",
+  "scientificName": "doctor",
+  "form": "doctor",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-doctor-001-v1",
+  "glb": "043-doctor/ew3d-c132-doctor-001-v1.glb",
+  "preview": "043-doctor/ew3d-c132-doctor-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6248,
+    "depth": 0.5515,
+    "height": 1.732
+  },
+  "nominalBodyHeightGameUnits": 1.732,
+  "triangles": 1252,
+  "bytes": 168416,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.16990190421234852,
+        1.034402769763416,
+        0.21330202921208313
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.16990190421234852,
+        1.034402769763416,
+        0.21330202921208313
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.053968840161569526,
+        1.5401107905366413,
+        0.0763810828762493
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.053968840161569526,
+        1.5401107905366413,
+        0.0763810828762493
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.5191229082515867,
+        -0.09651909023396417
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.06153928642553947
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.114933641084824,
+        0.0,
+        -0.06153928642553947
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.114933641084824,
+        0.0,
+        -0.06153928642553947
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0194114252740911,
+        0.4831462300199307
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.27576596458427016
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "coat 역할 의상",
+    "both 정적 자세",
+    "stethoscope 착용 소품",
+    "board 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "coat",
+    "headgear": "none",
+    "primary": "board",
+    "secondary": "stethoscope",
+    "pose": "both"
+  },
+  "visualSignature": "둥근 곱슬 머리 · coat 역할 의상 · both 정적 자세 · stethoscope 착용 소품 · board 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "7100bf3026e9e928db523dc0250a5f3b68a328216a5786d017fa5273101090b2",
+  "fileSHA256": "7378030c72c30ab2174f9d02030a4ebda36fcf9096cd1ebb791c5463645b73d9",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

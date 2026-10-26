@@ -1,0 +1,86 @@
+{
+  "number": 261,
+  "koreanName": "디콘드라",
+  "scientificName": "Dichondra repens",
+  "modeledTaxon": "Dichondra repens",
+  "slug": "dichondra-repens",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "디콘드라"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-dichondra-repens-002-v1",
+  "glb": "261-dichondra-repens/ew3d-nature-flower-groundcover-dichondra-repens-002-v1.glb",
+  "preview": "261-dichondra-repens/ew3d-nature-flower-groundcover-dichondra-repens-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2443,
+    "depth": 0.3525,
+    "height": 0.0499
+  },
+  "triangles": 5760,
+  "bytes": 732792,
+  "habit": "mat",
+  "floralArchitecture": "foliage",
+  "leafType": "kidney",
+  "signature": "mat / foliage / kidney 잎",
+  "petalColor": "D0D9AD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.016723550824914585,
+        0.0013492447671171253,
+        -0.01111543550737809
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04995775494971557,
+        0.0013492447671171253,
+        -0.0008348914446514831
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.06031345889592993,
+        0.0013492447671171253,
+        0.025305857625597304
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.060325547398135095,
+        0.0013492447671171253,
+        -0.11793812460107904
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.06497415069182277,
+        0.0013492447671171253,
+        0.11940318451688187
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "e4681de7ffec309c1e70bcadbac76a901f41d0038764166a3b26399c13bc3683",
+  "fileSHA256": "4017d380cc4724d2bbcb3463f5b6e2d6fb16ce53c352dc72553b289259529776",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

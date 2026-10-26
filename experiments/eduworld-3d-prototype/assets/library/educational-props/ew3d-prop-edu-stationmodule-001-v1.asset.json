@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 54,
+  "slug": "stationmodule",
+  "variant": 1,
+  "koreanName": "우주정거장 연구 모듈",
+  "variationName": "십자형 연구 모듈",
+  "assetId": "ew3d-prop-edu-stationmodule-001",
+  "glb": "ew3d-prop-edu-stationmodule-001-v1.glb",
+  "preview": "ew3d-prop-edu-stationmodule-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4,
+    "depth": 0.875,
+    "height": 0.8477
+  },
+  "triangles": 644,
+  "bytes": 87396,
+  "meshSHA256": "fa47d8d012f4f3bf0018540138821572d275978dc9f886e85fdd0199d34d962f",
+  "features": [
+    "crossed research modules and solar wings"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "number": 78,
+  "koreanName": "세인트오거스틴그라스",
+  "scientificName": "Stenotaphrum secundatum",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "wide-lawn",
+  "height": 0.12,
+  "seed": 2496043246,
+  "variantCount": 2,
+  "slug": "stenotaphrum-secundatum",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "넓은 잎과 옆으로 뻗는 줄기",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-stenotaphrum-secundatum-001-v1",
+  "glb": "078-stenotaphrum-secundatum/ew3d-nature-landscape-plus-stenotaphrum-secundatum-001-v1.glb",
+  "preview": "078-stenotaphrum-secundatum/ew3d-nature-landscape-plus-stenotaphrum-secundatum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3013,
+    "depth": 0.3088,
+    "height": 0.0992
+  },
+  "triangles": 2304,
+  "bytes": 297168,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.10422405612983572,
+        0.0,
+        0.014255502183751864
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.10425994744105815,
+        0.0,
+        0.09531462327487915
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.005285629071264897,
+        0.0,
+        -0.10528509048426193
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.05723764216530272,
+        0.0,
+        0.10948688490101298
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.015775943870164275,
+        0.0,
+        0.014255502183751864
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "c48a8187395bf27201ebf9e92ff68260fb993be7564cd114f0037a873ad2f9a3",
+  "fileSHA256": "565296eb1d2bde0adf9be05406db5d8fea1f35c519dbb0cf9fb323252e961402",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

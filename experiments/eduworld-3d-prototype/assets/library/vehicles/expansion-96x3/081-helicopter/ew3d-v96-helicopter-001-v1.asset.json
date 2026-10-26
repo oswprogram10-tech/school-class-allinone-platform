@@ -1,0 +1,75 @@
+{
+  "number": 81,
+  "groupNumber": 14,
+  "group": "항공 이동 수단",
+  "name": "헬리콥터",
+  "slug": "helicopter",
+  "identifyingStructure": "주 회전익·꼬리 회전익",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "헬리콥터",
+  "scientificName": "helicopter",
+  "form": "helicopter",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "flight-or-landing",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "주 회전익·꼬리 회전익 · 익면·운반부 설계 1",
+  "designFeatures": [
+    "주 회전익·꼬리 회전익",
+    "익면·운반부 설계 1"
+  ],
+  "assetId": "ew3d-v96-helicopter-001-v1",
+  "glb": "081-helicopter/ew3d-v96-helicopter-001-v1.glb",
+  "preview": "081-helicopter/ew3d-v96-helicopter-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.3,
+    "depth": 3.3401,
+    "height": 1.758
+  },
+  "triangles": 716,
+  "bytes": 97580,
+  "frontAxis": "-Z",
+  "anchors": {
+    "flight-origin": {
+      "position": [
+        -0.0,
+        0.9579676275057865,
+        -0.5976229507919738
+      ],
+      "kind": "flight-reference"
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.6700436541919799
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "6df00d3c30e0cf4ad3bc40ff0b02b02e9bc2c260a7667231dbb5e6baafcb987a",
+  "fileSHA256": "a7db01270d6e6c02d84ec65532129afd83ddfc33ffb4505dfac52c31b9513b14",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

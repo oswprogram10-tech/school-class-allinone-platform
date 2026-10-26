@@ -1,0 +1,78 @@
+{
+  "number": 258,
+  "koreanName": "별꽃잔디",
+  "scientificName": "Isotoma fluviatilis",
+  "modeledTaxon": "Isotoma fluviatilis",
+  "slug": "isotoma-fluviatilis",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "별꽃잔디"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-isotoma-fluviatilis-001-v1",
+  "glb": "258-isotoma-fluviatilis/ew3d-nature-flower-groundcover-isotoma-fluviatilis-001-v1.glb",
+  "preview": "258-isotoma-fluviatilis/ew3d-nature-flower-groundcover-isotoma-fluviatilis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1899,
+    "depth": 0.247,
+    "height": 0.0636
+  },
+  "triangles": 4386,
+  "bytes": 560024,
+  "habit": "mat",
+  "floralArchitecture": "star",
+  "leafType": "tiny",
+  "signature": "mat / star / tiny 잎 / 5갈래 기본 화피",
+  "petalColor": "BDD1E0",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.01004277990771029,
+        0.0012449331285886277,
+        0.0204920870030309
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.03814210943379428,
+        0.0012449331285886277,
+        0.0204920870030309
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.04070944678462707,
+        0.0012449331285886277,
+        0.06698558552338676
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.018189814772446643,
+        0.0012449331285886277,
+        -0.07234605893323165
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "ded53f01efed64230c1bba80a00ef81b6d6768a27886fe8d4c7eabb4318500b5",
+  "fileSHA256": "a896af529be0c8b87a3efafe80c69be568bd6b7e37a60e95a84ebb030111b11b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

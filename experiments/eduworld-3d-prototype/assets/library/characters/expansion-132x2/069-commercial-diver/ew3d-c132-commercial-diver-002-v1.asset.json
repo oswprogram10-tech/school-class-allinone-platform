@@ -1,0 +1,168 @@
+{
+  "number": 69,
+  "groupNumber": 12,
+  "group": "어업·해양",
+  "name": "잠수 작업자",
+  "slug": "commercial-diver",
+  "kind": "character",
+  "identifyingFeatures": "잠수복·마스크·공기 공급 장비 실루엣",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "잠수 작업자",
+  "scientificName": "commercial diver",
+  "form": "commercial-diver",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-commercial-diver-002-v1",
+  "glb": "069-commercial-diver/ew3d-c132-commercial-diver-002-v1.glb",
+  "preview": "069-commercial-diver/ew3d-c132-commercial-diver-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9055,
+    "depth": 0.4967,
+    "height": 1.8118
+  },
+  "nominalBodyHeightGameUnits": 1.784,
+  "triangles": 1434,
+  "bytes": 191704,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.39716843713837846,
+        1.2559030582804382,
+        0.1531275245239469
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.3543145403572936,
+        0.9573687247547604,
+        0.1531275245239469
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.010103232291292598,
+        1.5863496826312748,
+        0.20768724754760526
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.10107507122861506,
+        1.5863496826312748,
+        0.20768724754760526
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.045485919468661234,
+        1.5647316791690709,
+        0.029596076168493954
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.045485919468661234,
+        0.0,
+        0.0656260819388344
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.09142810245863248,
+        0.0,
+        0.009007501442585133
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.18239994139595495,
+        0.0,
+        0.12224466243508367
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.045485919468661234,
+        1.0500173110213502,
+        0.6266647432198498
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.045485919468661234,
+        0.05,
+        0.24834968263127521
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "coverall 역할 의상",
+    "single 정적 자세",
+    "diver 머리 장비",
+    "oxygen 착용 소품",
+    "torch 손 도구",
+    "torch 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "coverall",
+    "headgear": "diver",
+    "primary": "torch",
+    "secondary": "oxygen",
+    "pose": "single"
+  },
+  "visualSignature": "둥근 곱슬 머리 · coverall 역할 의상 · single 정적 자세 · diver 머리 장비 · oxygen 착용 소품 · torch 손 도구 · torch 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "0ad9da2cfe46bb5b45a1230c1019092644a9d5ad40b5ba1ba67dd8e8042b2b96",
+  "fileSHA256": "c52e9e8b1f7b787f87d954f8367900e0cdfd2b4911bd670e118320a73887ac0b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

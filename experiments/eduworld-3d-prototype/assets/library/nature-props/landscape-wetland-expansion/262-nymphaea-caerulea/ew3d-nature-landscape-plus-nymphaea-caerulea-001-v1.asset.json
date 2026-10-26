@@ -1,0 +1,65 @@
+{
+  "number": 262,
+  "koreanName": "청수련",
+  "scientificName": "Nymphaea caerulea",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "waterlily",
+  "height": 0.18,
+  "seed": 3777011301,
+  "variantCount": 2,
+  "slug": "nymphaea-caerulea",
+  "source": {
+    "title": "NC State Extension Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "갈라진 뜬잎·여러 겹 꽃",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-nymphaea-caerulea-001-v1",
+  "glb": "262-nymphaea-caerulea/ew3d-nature-landscape-plus-nymphaea-caerulea-001-v1.glb",
+  "preview": "262-nymphaea-caerulea/ew3d-nature-landscape-plus-nymphaea-caerulea-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8035,
+    "depth": 1.0268,
+    "height": 0.2204
+  },
+  "triangles": 1776,
+  "bytes": 230464,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        -0.022885218131066254,
+        0.12464397284130173,
+        0.0047479145179227245
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        -0.022885218131066254,
+        -0.015356027158698285,
+        0.0047479145179227245
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "4b8b9ef5773d67a34417ad9f902c5ddff770aea8bbad1674c16748482e582868",
+  "fileSHA256": "46cf856bb8188419183f5606ee15a3ba0fc0128a633692239e29e6f678e4022a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

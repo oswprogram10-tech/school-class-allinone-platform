@@ -1,0 +1,161 @@
+﻿number,koreanName,scientificName,group,form,variant,variantName,placement,width,depth,height,triangles,glb,preview
+1,양,sheep,농장 가축,sheep,1,단일 대표형,ground,0.56,1.4777,1.1636,1872,001-sheep/ew3d-a160-sheep-001-v1.glb,001-sheep/ew3d-a160-sheep-001-v1-preview.png
+2,염소,goat,농장 가축,goat,1,단일 대표형,ground,0.4,1.7747,1.3544,1092,002-goat/ew3d-a160-goat-001-v1.glb,002-goat/ew3d-a160-goat-001-v1-preview.png
+3,소,cattle,농장 가축,cattle,1,단일 대표형,ground,0.8041,3.0536,1.9157,1792,003-cattle/ew3d-a160-cattle-001-v1.glb,003-cattle/ew3d-a160-cattle-001-v1-preview.png
+4,돼지,pig,농장 가축,pig,1,단일 대표형,ground,0.66,2.111,0.8763,1284,004-pig/ew3d-a160-pig-001-v1.glb,004-pig/ew3d-a160-pig-001-v1-preview.png
+5,말,horse,농장 가축,horse,1,단일 대표형,ground,0.57,3.0914,2.0157,1044,005-horse/ew3d-a160-horse-001-v1.glb,005-horse/ew3d-a160-horse-001-v1-preview.png
+6,당나귀,donkey,농장 가축,donkey,1,단일 대표형,ground,0.48,2.3568,1.9137,1044,006-donkey/ew3d-a160-donkey-001-v1.glb,006-donkey/ew3d-a160-donkey-001-v1-preview.png
+7,알파카,alpaca,농장 가축,alpaca,1,단일 대표형,ground,0.5,1.4774,2.138,932,007-alpaca/ew3d-a160-alpaca-001-v1.glb,007-alpaca/ew3d-a160-alpaca-001-v1-preview.png
+8,라마,llama,농장 가축,llama,1,단일 대표형,ground,0.48,1.7973,2.3455,932,008-llama/ew3d-a160-llama-001-v1.glb,008-llama/ew3d-a160-llama-001-v1-preview.png
+9,개,dog,반려·소형 포유동물,dog,1,단일 대표형,ground,0.31,1.2725,0.8634,1072,009-dog/ew3d-a160-dog-001-v1.glb,009-dog/ew3d-a160-dog-001-v1-preview.png
+10,고양이,cat,반려·소형 포유동물,cat,1,단일 대표형,ground,0.24,1.0702,0.5681,996,010-cat/ew3d-a160-cat-001-v1.glb,010-cat/ew3d-a160-cat-001-v1-preview.png
+11,토끼,rabbit,반려·소형 포유동물,rabbit,1,단일 대표형,ground,0.3051,0.517,0.4545,1172,011-rabbit/ew3d-a160-rabbit-001-v1.glb,011-rabbit/ew3d-a160-rabbit-001-v1-preview.png
+12,햄스터,hamster,반려·소형 포유동물,hamster,1,단일 대표형,ground,0.1388,0.2455,0.1474,1072,012-hamster/ew3d-a160-hamster-001-v1.glb,012-hamster/ew3d-a160-hamster-001-v1-preview.png
+13,기니피그,guinea pig,반려·소형 포유동물,guinea-pig,1,단일 대표형,ground,0.1815,0.3252,0.1965,1008,013-guinea-pig/ew3d-a160-guinea-pig-001-v1.glb,013-guinea-pig/ew3d-a160-guinea-pig-001-v1-preview.png
+14,친칠라,chinchilla,반려·소형 포유동물,chinchilla,1,단일 대표형,ground,0.223,0.5387,0.2873,1232,014-chinchilla/ew3d-a160-chinchilla-001-v1.glb,014-chinchilla/ew3d-a160-chinchilla-001-v1-preview.png
+15,페럿,ferret,반려·소형 포유동물,ferret,1,단일 대표형,ground,0.15,0.9695,0.2498,1072,015-ferret/ew3d-a160-ferret-001-v1.glb,015-ferret/ew3d-a160-ferret-001-v1-preview.png
+16,집쥐,house mouse,반려·소형 포유동물,house-mouse,1,단일 대표형,ground,0.0801,0.3178,0.1044,1072,016-house-mouse/ew3d-a160-house-mouse-001-v1.glb,016-house-mouse/ew3d-a160-house-mouse-001-v1-preview.png
+17,다람쥐,chipmunk,숲·강가의 소형 포유동물,chipmunk,1,단일 대표형,ground,0.12,0.4268,0.2248,1228,017-chipmunk/ew3d-a160-chipmunk-001-v1.glb,017-chipmunk/ew3d-a160-chipmunk-001-v1-preview.png
+18,청설모,tree squirrel,숲·강가의 소형 포유동물,tree-squirrel,1,단일 대표형,ground,0.16,0.5439,0.5284,1184,018-tree-squirrel/ew3d-a160-tree-squirrel-001-v1.glb,018-tree-squirrel/ew3d-a160-tree-squirrel-001-v1-preview.png
+19,고슴도치,hedgehog,숲·강가의 소형 포유동물,hedgehog,1,단일 대표형,ground,0.2505,0.3545,0.2088,2416,019-hedgehog/ew3d-a160-hedgehog-001-v1.glb,019-hedgehog/ew3d-a160-hedgehog-001-v1-preview.png
+20,두더지,mole,숲·강가의 소형 포유동물,mole,1,단일 대표형,ground,0.258,0.2861,0.132,1124,020-mole/ew3d-a160-mole-001-v1.glb,020-mole/ew3d-a160-mole-001-v1-preview.png
+21,너구리,raccoon dog,숲·강가의 소형 포유동물,raccoon-dog,1,단일 대표형,ground,0.33,1.3351,0.5745,1232,021-raccoon-dog/ew3d-a160-raccoon-dog-001-v1.glb,021-raccoon-dog/ew3d-a160-raccoon-dog-001-v1-preview.png
+22,오소리,badger,숲·강가의 소형 포유동물,badger,1,단일 대표형,ground,0.35,0.9955,0.5371,1232,022-badger/ew3d-a160-badger-001-v1.glb,022-badger/ew3d-a160-badger-001-v1-preview.png
+23,수달,otter,숲·강가의 소형 포유동물,otter,1,단일 대표형,ground,0.26,1.341,0.4372,1072,023-otter/ew3d-a160-otter-001-v1.glb,023-otter/ew3d-a160-otter-001-v1-preview.png
+24,비버,beaver,숲·강가의 소형 포유동물,beaver,1,단일 대표형,ground,0.39,1.2629,0.5704,1024,024-beaver/ew3d-a160-beaver-001-v1.glb,024-beaver/ew3d-a160-beaver-001-v1-preview.png
+25,사슴,deer,숲·초원의 발굽동물,deer,1,단일 대표형,ground,0.5347,1.9254,2.2927,1252,025-deer/ew3d-a160-deer-001-v1.glb,025-deer/ew3d-a160-deer-001-v1-preview.png
+26,노루,roe deer,숲·초원의 발굽동물,roe-deer,1,단일 대표형,ground,0.4038,1.3097,1.7386,1252,026-roe-deer/ew3d-a160-roe-deer-001-v1.glb,026-roe-deer/ew3d-a160-roe-deer-001-v1-preview.png
+27,고라니,water deer,숲·초원의 발굽동물,water-deer,1,단일 대표형,ground,0.39,1.1842,1.2635,932,027-water-deer/ew3d-a160-water-deer-001-v1.glb,027-water-deer/ew3d-a160-water-deer-001-v1-preview.png
+28,순록,reindeer,숲·초원의 발굽동물,reindeer,1,단일 대표형,ground,0.9814,2.1181,2.4995,1276,028-reindeer/ew3d-a160-reindeer-001-v1.glb,028-reindeer/ew3d-a160-reindeer-001-v1-preview.png
+29,무스,moose,숲·초원의 발굽동물,moose,1,단일 대표형,ground,1.2416,2.8239,3.6121,1276,029-moose/ew3d-a160-moose-001-v1.glb,029-moose/ew3d-a160-moose-001-v1-preview.png
+30,멧돼지,wild boar,숲·초원의 발굽동물,wild-boar,1,단일 대표형,ground,0.61,2.3108,1.1504,1108,030-wild-boar/ew3d-a160-wild-boar-001-v1.glb,030-wild-boar/ew3d-a160-wild-boar-001-v1-preview.png
+31,들소,bison,숲·초원의 발굽동물,bison,1,단일 대표형,ground,0.9713,3.7138,2.1569,1264,031-bison/ew3d-a160-bison-001-v1.glb,031-bison/ew3d-a160-bison-001-v1-preview.png
+32,산양,goral,숲·초원의 발굽동물,goral,1,단일 대표형,ground,0.36,1.3607,1.338,1092,032-goral/ew3d-a160-goral-001-v1.glb,032-goral/ew3d-a160-goral-001-v1-preview.png
+33,여우,fox,육식 포유동물,fox,1,단일 대표형,ground,0.26,1.4582,0.6816,1044,033-fox/ew3d-a160-fox-001-v1.glb,033-fox/ew3d-a160-fox-001-v1-preview.png
+34,늑대,wolf,육식 포유동물,wolf,1,단일 대표형,ground,0.4,2.2607,1.2351,996,034-wolf/ew3d-a160-wolf-001-v1.glb,034-wolf/ew3d-a160-wolf-001-v1-preview.png
+35,불곰,brown bear,육식 포유동물,brown-bear,1,단일 대표형,ground,0.84,2.2341,1.265,1072,035-brown-bear/ew3d-a160-brown-bear-001-v1.glb,035-brown-bear/ew3d-a160-brown-bear-001-v1-preview.png
+36,북극곰,polar bear,육식 포유동물,polar-bear,1,단일 대표형,ground,0.81,2.6471,1.426,1072,036-polar-bear/ew3d-a160-polar-bear-001-v1.glb,036-polar-bear/ew3d-a160-polar-bear-001-v1-preview.png
+37,호랑이,tiger,육식 포유동물,tiger,1,단일 대표형,ground,0.5,3.3529,1.2771,1896,037-tiger/ew3d-a160-tiger-001-v1.glb,037-tiger/ew3d-a160-tiger-001-v1-preview.png
+38,사자,lion,육식 포유동물,lion,1,단일 대표형,ground,0.59,3.3532,1.3339,1744,038-lion/ew3d-a160-lion-001-v1.glb,038-lion/ew3d-a160-lion-001-v1-preview.png
+39,표범,leopard,육식 포유동물,leopard,1,단일 대표형,ground,0.39,2.3836,0.9791,4640,039-leopard/ew3d-a160-leopard-001-v1.glb,039-leopard/ew3d-a160-leopard-001-v1-preview.png
+40,치타,cheetah,육식 포유동물,cheetah,1,단일 대표형,ground,0.35,2.4844,1.1068,1906,040-cheetah/ew3d-a160-cheetah-001-v1.glb,040-cheetah/ew3d-a160-cheetah-001-v1-preview.png
+41,코끼리,elephant,초원·사막·고산의 대형 포유동물,elephant,1,단일 대표형,ground,1.9276,7.2491,3.2125,1424,041-elephant/ew3d-a160-elephant-001-v1.glb,041-elephant/ew3d-a160-elephant-001-v1-preview.png
+42,기린,giraffe,초원·사막·고산의 대형 포유동물,giraffe,1,단일 대표형,ground,0.73,3.0041,4.8884,1712,042-giraffe/ew3d-a160-giraffe-001-v1.glb,042-giraffe/ew3d-a160-giraffe-001-v1-preview.png
+43,얼룩말,zebra,초원·사막·고산의 대형 포유동물,zebra,1,단일 대표형,ground,0.59,3.0384,1.9732,1868,043-zebra/ew3d-a160-zebra-001-v1.glb,043-zebra/ew3d-a160-zebra-001-v1-preview.png
+44,코뿔소,rhinoceros,초원·사막·고산의 대형 포유동물,rhinoceros,1,단일 대표형,ground,1.09,3.4227,1.716,1028,044-rhinoceros/ew3d-a160-rhinoceros-001-v1.glb,044-rhinoceros/ew3d-a160-rhinoceros-001-v1-preview.png
+45,하마,hippopotamus,초원·사막·고산의 대형 포유동물,hippopotamus,1,단일 대표형,ground,1.22,3.0766,1.2305,1072,045-hippopotamus/ew3d-a160-hippopotamus-001-v1.glb,045-hippopotamus/ew3d-a160-hippopotamus-001-v1-preview.png
+46,단봉낙타,dromedary,초원·사막·고산의 대형 포유동물,dromedary,1,단일 대표형,ground,0.77,3.5983,3.0599,1136,046-dromedary/ew3d-a160-dromedary-001-v1.glb,046-dromedary/ew3d-a160-dromedary-001-v1-preview.png
+47,쌍봉낙타,bactrian camel,초원·사막·고산의 대형 포유동물,bactrian-camel,1,단일 대표형,ground,0.88,3.6313,2.9887,1216,047-bactrian-camel/ew3d-a160-bactrian-camel-001-v1.glb,047-bactrian-camel/ew3d-a160-bactrian-camel-001-v1-preview.png
+48,야크,yak,초원·사막·고산의 대형 포유동물,yak,1,단일 대표형,ground,1.0153,3.2021,1.8447,1424,048-yak/ew3d-a160-yak-001-v1.glb,048-yak/ew3d-a160-yak-001-v1-preview.png
+49,캥거루,kangaroo,특징적 몸 구조의 포유동물,kangaroo,1,단일 대표형,ground,0.6653,1.3481,1.5248,840,049-kangaroo/ew3d-a160-kangaroo-001-v1.glb,049-kangaroo/ew3d-a160-kangaroo-001-v1-preview.png
+50,코알라,koala,특징적 몸 구조의 포유동물,koala,1,단일 대표형,ground,0.6139,0.5592,1.004,932,050-koala/ew3d-a160-koala-001-v1.glb,050-koala/ew3d-a160-koala-001-v1-preview.png
+51,나무늘보,sloth,특징적 몸 구조의 포유동물,sloth,1,단일 대표형,hanging,0.681,0.7302,0.8336,1396,051-sloth/ew3d-a160-sloth-001-v1.glb,051-sloth/ew3d-a160-sloth-001-v1-preview.png
+52,아르마딜로,armadillo,특징적 몸 구조의 포유동물,armadillo,1,단일 대표형,ground,0.3614,1.5374,0.4115,1704,052-armadillo/ew3d-a160-armadillo-001-v1.glb,052-armadillo/ew3d-a160-armadillo-001-v1-preview.png
+53,개미핥기,anteater,특징적 몸 구조의 포유동물,anteater,1,단일 대표형,ground,0.4375,2.4347,0.7663,1216,053-anteater/ew3d-a160-anteater-001-v1.glb,053-anteater/ew3d-a160-anteater-001-v1-preview.png
+54,호저,porcupine,특징적 몸 구조의 포유동물,porcupine,1,단일 대표형,ground,0.8046,1.4352,0.6818,2864,054-porcupine/ew3d-a160-porcupine-001-v1.glb,054-porcupine/ew3d-a160-porcupine-001-v1-preview.png
+55,박쥐,bat,특징적 몸 구조의 포유동물,bat,1,단일 대표형,flight,1.0474,0.3453,0.5127,792,055-bat/ew3d-a160-bat-001-v1.glb,055-bat/ew3d-a160-bat-001-v1-preview.png
+56,원숭이,monkey,특징적 몸 구조의 포유동물,monkey,1,단일 대표형,ground,0.6139,0.9004,1.0312,948,056-monkey/ew3d-a160-monkey-001-v1.glb,056-monkey/ew3d-a160-monkey-001-v1-preview.png
+57,큰돌고래,bottlenose dolphin,해양 포유동물,bottlenose-dolphin,1,단일 대표형,underwater,1.0392,2.4012,0.7133,528,057-bottlenose-dolphin/ew3d-a160-bottlenose-dolphin-001-v1.glb,057-bottlenose-dolphin/ew3d-a160-bottlenose-dolphin-001-v1-preview.png
+58,범고래,orca,해양 포유동물,orca,1,단일 대표형,underwater,2.494,5.5067,2.0783,768,058-orca/ew3d-a160-orca-001-v1.glb,058-orca/ew3d-a160-orca-001-v1-preview.png
+59,흰고래,beluga,해양 포유동물,beluga,1,단일 대표형,underwater,1.6627,3.5032,1.0344,520,059-beluga/ew3d-a160-beluga-001-v1.glb,059-beluga/ew3d-a160-beluga-001-v1-preview.png
+60,혹등고래,humpback whale,해양 포유동물,humpback-whale,1,단일 대표형,underwater,7.2438,11.0133,3.4256,688,060-humpback-whale/ew3d-a160-humpback-whale-001-v1.glb,060-humpback-whale/ew3d-a160-humpback-whale-001-v1-preview.png
+61,대왕고래,blue whale,해양 포유동물,blue-whale,1,단일 대표형,underwater,9.1446,20.1911,6.2768,688,061-blue-whale/ew3d-a160-blue-whale-001-v1.glb,061-blue-whale/ew3d-a160-blue-whale-001-v1-preview.png
+62,바다표범,seal,해양 포유동물,seal,1,단일 대표형,ground,1.1839,1.5882,0.7687,408,062-seal/ew3d-a160-seal-001-v1.glb,062-seal/ew3d-a160-seal-001-v1-preview.png
+63,바다사자,sea lion,해양 포유동물,sea-lion,1,단일 대표형,ground,1.1838,2.014,1.069,440,063-sea-lion/ew3d-a160-sea-lion-001-v1.glb,063-sea-lion/ew3d-a160-sea-lion-001-v1-preview.png
+64,해달,sea otter,해양 포유동물,sea-otter,1,단일 대표형,water-surface,0.5884,1.3586,0.4476,564,064-sea-otter/ew3d-a160-sea-otter-001-v1.glb,064-sea-otter/ew3d-a160-sea-otter-001-v1-preview.png
+65,닭,chicken,농장·생활권 조류,chicken,1,단일 대표형,ground,0.2389,0.5796,0.5339,1244,065-chicken/ew3d-a160-chicken-001-v1.glb,065-chicken/ew3d-a160-chicken-001-v1-preview.png
+66,집오리,domestic duck,농장·생활권 조류,domestic-duck,1,단일 대표형,ground,0.2807,0.7187,0.5029,1068,066-domestic-duck/ew3d-a160-domestic-duck-001-v1.glb,066-domestic-duck/ew3d-a160-domestic-duck-001-v1-preview.png
+67,거위,goose,농장·생활권 조류,goose,1,단일 대표형,ground,0.4001,0.9934,1.0503,1068,067-goose/ew3d-a160-goose-001-v1.glb,067-goose/ew3d-a160-goose-001-v1-preview.png
+68,칠면조,turkey,농장·생활권 조류,turkey,1,단일 대표형,ground,1.1716,0.9916,1.1676,1340,068-turkey/ew3d-a160-turkey-001-v1.glb,068-turkey/ew3d-a160-turkey-001-v1-preview.png
+69,공작,peafowl,농장·생활권 조류,peafowl,1,단일 대표형,ground,1.8836,0.908,1.5732,3340,069-peafowl/ew3d-a160-peafowl-001-v1.glb,069-peafowl/ew3d-a160-peafowl-001-v1-preview.png
+70,비둘기,pigeon,농장·생활권 조류,pigeon,1,단일 대표형,ground,0.1911,0.4528,0.3806,1052,070-pigeon/ew3d-a160-pigeon-001-v1.glb,070-pigeon/ew3d-a160-pigeon-001-v1-preview.png
+71,참새,sparrow,농장·생활권 조류,sparrow,1,단일 대표형,ground,0.0868,0.2138,0.1524,1212,071-sparrow/ew3d-a160-sparrow-001-v1.glb,071-sparrow/ew3d-a160-sparrow-001-v1-preview.png
+72,까치,magpie,농장·생활권 조류,magpie,1,단일 대표형,ground,0.2449,0.8892,0.478,1052,072-magpie/ew3d-a160-magpie-001-v1.glb,072-magpie/ew3d-a160-magpie-001-v1-preview.png
+73,직박구리,brown eared bulbul,숲·도심의 작은 조류,brown-eared-bulbul,1,단일 대표형,ground,0.1553,0.3815,0.3145,1228,073-brown-eared-bulbul/ew3d-a160-brown-eared-bulbul-001-v1.glb,073-brown-eared-bulbul/ew3d-a160-brown-eared-bulbul-001-v1-preview.png
+74,박새,great tit,숲·도심의 작은 조류,great-tit,1,단일 대표형,ground,0.0925,0.2235,0.1648,1132,074-great-tit/ew3d-a160-great-tit-001-v1.glb,074-great-tit/ew3d-a160-great-tit-001-v1-preview.png
+75,동박새,white eye,숲·도심의 작은 조류,white-eye,1,단일 대표형,ground,0.0753,0.1793,0.1327,1364,075-white-eye/ew3d-a160-white-eye-001-v1.glb,075-white-eye/ew3d-a160-white-eye-001-v1-preview.png
+76,딱따구리,woodpecker,숲·도심의 작은 조류,woodpecker,1,단일 대표형,ground,0.137,0.396,0.279,1132,076-woodpecker/ew3d-a160-woodpecker-001-v1.glb,076-woodpecker/ew3d-a160-woodpecker-001-v1-preview.png
+77,뻐꾸기,cuckoo,숲·도심의 작은 조류,cuckoo,1,단일 대표형,ground,0.1655,0.4247,0.3031,1684,077-cuckoo/ew3d-a160-cuckoo-001-v1.glb,077-cuckoo/ew3d-a160-cuckoo-001-v1-preview.png
+78,찌르레기,starling,숲·도심의 작은 조류,starling,1,단일 대표형,ground,0.1325,0.3256,0.2563,1660,078-starling/ew3d-a160-starling-001-v1.glb,078-starling/ew3d-a160-starling-001-v1-preview.png
+79,꾀꼬리,oriole,숲·도심의 작은 조류,oriole,1,단일 대표형,ground,0.1439,0.356,0.281,1052,079-oriole/ew3d-a160-oriole-001-v1.glb,079-oriole/ew3d-a160-oriole-001-v1-preview.png
+80,까마귀,crow,숲·도심의 작은 조류,crow,1,단일 대표형,ground,0.2568,0.6378,0.503,1052,080-crow/ew3d-a160-crow-001-v1.glb,080-crow/ew3d-a160-crow-001-v1-preview.png
+81,왜가리,grey heron,물가·바다 조류,grey-heron,1,단일 대표형,ground,0.3583,1.0243,1.569,1052,081-grey-heron/ew3d-a160-grey-heron-001-v1.glb,081-grey-heron/ew3d-a160-grey-heron-001-v1-preview.png
+82,백로,egret,물가·바다 조류,egret,1,단일 대표형,ground,0.3046,0.8696,1.3729,1052,082-egret/ew3d-a160-egret-001-v1.glb,082-egret/ew3d-a160-egret-001-v1-preview.png
+83,황새,stork,물가·바다 조류,stork,1,단일 대표형,ground,0.3942,1.1307,1.6236,1132,083-stork/ew3d-a160-stork-001-v1.glb,083-stork/ew3d-a160-stork-001-v1-preview.png
+84,두루미,crane,물가·바다 조류,crane,1,단일 대표형,ground,0.4181,1.1316,1.8136,1132,084-crane/ew3d-a160-crane-001-v1.glb,084-crane/ew3d-a160-crane-001-v1-preview.png
+85,청둥오리,mallard,물가·바다 조류,mallard,1,단일 대표형,ground,0.2568,0.6578,0.503,1068,085-mallard/ew3d-a160-mallard-001-v1.glb,085-mallard/ew3d-a160-mallard-001-v1-preview.png
+86,큰고니,whooper swan,물가·바다 조류,whooper-swan,1,단일 대표형,ground,0.5435,1.3191,1.5164,1068,086-whooper-swan/ew3d-a160-whooper-swan-001-v1.glb,086-whooper-swan/ew3d-a160-whooper-swan-001-v1-preview.png
+87,갈매기,gull,물가·바다 조류,gull,1,단일 대표형,ground,0.2628,0.6605,0.5404,1068,087-gull/ew3d-a160-gull-001-v1.glb,087-gull/ew3d-a160-gull-001-v1-preview.png
+88,도요새,shorebird,물가·바다 조류,shorebird,1,단일 대표형,ground,0.1325,0.4606,0.3363,1052,088-shorebird/ew3d-a160-shorebird-001-v1.glb,088-shorebird/ew3d-a160-shorebird-001-v1-preview.png
+89,타조,ostrich,맹금·열대·특수 조류,ostrich,1,단일 대표형,ground,0.5993,1.379,2.4654,956,089-ostrich/ew3d-a160-ostrich-001-v1.glb,089-ostrich/ew3d-a160-ostrich-001-v1-preview.png
+90,펭귄,penguin,맹금·열대·특수 조류,penguin,1,단일 대표형,ground,0.3285,0.6873,0.7247,1148,090-penguin/ew3d-a160-penguin-001-v1.glb,090-penguin/ew3d-a160-penguin-001-v1-preview.png
+91,수리,eagle,맹금·열대·특수 조류,eagle,1,단일 대표형,ground,0.4479,1.0917,0.8488,1108,091-eagle/ew3d-a160-eagle-001-v1.glb,091-eagle/ew3d-a160-eagle-001-v1-preview.png
+92,매,falcon,맹금·열대·특수 조류,falcon,1,단일 대표형,ground,0.2269,0.5496,0.4555,1108,092-falcon/ew3d-a160-falcon-001-v1.glb,092-falcon/ew3d-a160-falcon-001-v1-preview.png
+93,올빼미,owl,맹금·열대·특수 조류,owl,1,단일 대표형,ground,0.2389,0.4809,0.5201,1316,093-owl/ew3d-a160-owl-001-v1.glb,093-owl/ew3d-a160-owl-001-v1-preview.png
+94,앵무새,parrot,맹금·열대·특수 조류,parrot,1,단일 대표형,ground,0.1884,0.7413,0.3681,1108,094-parrot/ew3d-a160-parrot-001-v1.glb,094-parrot/ew3d-a160-parrot-001-v1-preview.png
+95,큰부리새,toucan,맹금·열대·특수 조류,toucan,1,단일 대표형,ground,0.2807,0.8887,0.6029,1052,095-toucan/ew3d-a160-toucan-001-v1.glb,095-toucan/ew3d-a160-toucan-001-v1-preview.png
+96,홍학,flamingo,맹금·열대·특수 조류,flamingo,1,단일 대표형,ground,0.3464,0.8868,1.6744,1188,096-flamingo/ew3d-a160-flamingo-001-v1.glb,096-flamingo/ew3d-a160-flamingo-001-v1-preview.png
+97,바다거북,sea turtle,파충류,sea-turtle,1,단일 대표형,underwater,1.5846,1.456,0.4863,876,097-sea-turtle/ew3d-a160-sea-turtle-001-v1.glb,097-sea-turtle/ew3d-a160-sea-turtle-001-v1-preview.png
+98,민물거북,freshwater turtle,파충류,freshwater-turtle,1,단일 대표형,ground,0.2905,0.4299,0.1697,1484,098-freshwater-turtle/ew3d-a160-freshwater-turtle-001-v1.glb,098-freshwater-turtle/ew3d-a160-freshwater-turtle-001-v1-preview.png
+99,육지거북,tortoise,파충류,tortoise,1,단일 대표형,ground,0.403,0.5963,0.2897,1484,099-tortoise/ew3d-a160-tortoise-001-v1.glb,099-tortoise/ew3d-a160-tortoise-001-v1-preview.png
+100,악어,crocodile,파충류,crocodile,1,단일 대표형,ground,0.8629,3.2648,0.4496,1320,100-crocodile/ew3d-a160-crocodile-001-v1.glb,100-crocodile/ew3d-a160-crocodile-001-v1-preview.png
+101,이구아나,iguana,파충류,iguana,1,단일 대표형,ground,0.4013,1.0104,0.3091,1328,101-iguana/ew3d-a160-iguana-001-v1.glb,101-iguana/ew3d-a160-iguana-001-v1-preview.png
+102,카멜레온,chameleon,파충류,chameleon,1,단일 대표형,ground,0.2609,0.3354,0.2783,1944,102-chameleon/ew3d-a160-chameleon-001-v1.glb,102-chameleon/ew3d-a160-chameleon-001-v1-preview.png
+103,도마뱀붙이,gecko,파충류,gecko,1,단일 대표형,ground,0.1529,0.2248,0.0705,1480,103-gecko/ew3d-a160-gecko-001-v1.glb,103-gecko/ew3d-a160-gecko-001-v1-preview.png
+104,코브라,cobra,파충류,cobra,1,단일 대표형,ground,0.6238,0.6147,0.91,1288,104-cobra/ew3d-a160-cobra-001-v1.glb,104-cobra/ew3d-a160-cobra-001-v1-preview.png
+105,청개구리,tree frog,양서류,tree-frog,1,단일 대표형,ground,0.0845,0.0718,0.0445,1864,105-tree-frog/ew3d-a160-tree-frog-001-v1.glb,105-tree-frog/ew3d-a160-tree-frog-001-v1-preview.png
+106,참개구리,pond frog,양서류,pond-frog,1,단일 대표형,ground,0.116,0.0995,0.0616,1978,106-pond-frog/ew3d-a160-pond-frog-001-v1.glb,106-pond-frog/ew3d-a160-pond-frog-001-v1-preview.png
+107,황소개구리,bullfrog,양서류,bullfrog,1,단일 대표형,ground,0.2191,0.1879,0.1163,1432,107-bullfrog/ew3d-a160-bullfrog-001-v1.glb,107-bullfrog/ew3d-a160-bullfrog-001-v1-preview.png
+108,두꺼비,toad,양서류,toad,1,단일 대표형,ground,0.1546,0.1326,0.0821,2214,108-toad/ew3d-a160-toad-001-v1.glb,108-toad/ew3d-a160-toad-001-v1-preview.png
+109,맹꽁이,narrow mouthed toad,양서류,narrow-mouthed-toad,1,단일 대표형,ground,0.0709,0.0608,0.0376,2214,109-narrow-mouthed-toad/ew3d-a160-narrow-mouthed-toad-001-v1.glb,109-narrow-mouthed-toad/ew3d-a160-narrow-mouthed-toad-001-v1-preview.png
+110,도롱뇽,salamander,양서류,salamander,1,단일 대표형,ground,0.1569,0.2291,0.08,1184,110-salamander/ew3d-a160-salamander-001-v1.glb,110-salamander/ew3d-a160-salamander-001-v1-preview.png
+111,영원,newt,양서류,newt,1,단일 대표형,ground,0.1098,0.1604,0.056,1196,111-newt/ew3d-a160-newt-001-v1.glb,111-newt/ew3d-a160-newt-001-v1-preview.png
+112,아홀로틀,axolotl,양서류,axolotl,1,단일 대표형,ground,0.1804,0.2635,0.0948,1952,112-axolotl/ew3d-a160-axolotl-001-v1.glb,112-axolotl/ew3d-a160-axolotl-001-v1-preview.png
+113,붕어,crucian carp,민물 어류,crucian-carp,1,단일 대표형,underwater,0.1442,0.2548,0.1102,468,113-crucian-carp/ew3d-a160-crucian-carp-001-v1.glb,113-crucian-carp/ew3d-a160-crucian-carp-001-v1-preview.png
+114,잉어,common carp,민물 어류,common-carp,1,단일 대표형,underwater,0.3049,0.5798,0.2817,596,114-common-carp/ew3d-a160-common-carp-001-v1.glb,114-common-carp/ew3d-a160-common-carp-001-v1-preview.png
+115,금붕어,goldfish,민물 어류,goldfish,1,단일 대표형,underwater,0.0966,0.1719,0.0783,484,115-goldfish/ew3d-a160-goldfish-001-v1.glb,115-goldfish/ew3d-a160-goldfish-001-v1-preview.png
+116,메기,catfish,민물 어류,catfish,1,단일 대표형,underwater,0.3556,0.6675,0.1696,628,116-catfish/ew3d-a160-catfish-001-v1.glb,116-catfish/ew3d-a160-catfish-001-v1-preview.png
+117,미꾸라지,loach,민물 어류,loach,1,단일 대표형,underwater,0.0702,0.1547,0.0318,436,117-loach/ew3d-a160-loach-001-v1.glb,117-loach/ew3d-a160-loach-001-v1-preview.png
+118,송어,trout,민물 어류,trout,1,단일 대표형,underwater,0.2368,0.4368,0.1655,1464,118-trout/ew3d-a160-trout-001-v1.glb,118-trout/ew3d-a160-trout-001-v1-preview.png
+119,철갑상어,sturgeon,민물 어류,sturgeon,1,단일 대표형,underwater,0.5921,1.319,0.3396,732,119-sturgeon/ew3d-a160-sturgeon-001-v1.glb,119-sturgeon/ew3d-a160-sturgeon-001-v1-preview.png
+120,피라미,pale chub,민물 어류,pale-chub,1,단일 대표형,underwater,0.0572,0.1183,0.0343,436,120-pale-chub/ew3d-a160-pale-chub-001-v1.glb,120-pale-chub/ew3d-a160-pale-chub-001-v1-preview.png
+121,흰동가리,clownfish,바다 어류,clownfish,1,단일 대표형,underwater,0.0602,0.1001,0.0406,732,121-clownfish/ew3d-a160-clownfish-001-v1.glb,121-clownfish/ew3d-a160-clownfish-001-v1-preview.png
+122,나비고기,butterflyfish,바다 어류,butterflyfish,1,단일 대표형,underwater,0.0791,0.1638,0.0954,1052,122-butterflyfish/ew3d-a160-butterflyfish-001-v1.glb,122-butterflyfish/ew3d-a160-butterflyfish-001-v1-preview.png
+123,복어,pufferfish,바다 어류,pufferfish,1,단일 대표형,underwater,0.1648,0.1457,0.0949,1464,123-pufferfish/ew3d-a160-pufferfish-001-v1.glb,123-pufferfish/ew3d-a160-pufferfish-001-v1-preview.png
+124,쥐치,filefish,바다 어류,filefish,1,단일 대표형,underwater,0.1036,0.2093,0.1287,468,124-filefish/ew3d-a160-filefish-001-v1.glb,124-filefish/ew3d-a160-filefish-001-v1-preview.png
+125,만타가오리,manta ray,바다 어류,manta-ray,1,단일 대표형,underwater,3.4008,2.9776,0.2519,456,125-manta-ray/ew3d-a160-manta-ray-001-v1.glb,125-manta-ray/ew3d-a160-manta-ray-001-v1-preview.png
+126,백상아리,great white shark,바다 어류,great-white-shark,1,단일 대표형,underwater,2.1437,3.5543,1.606,836,126-great-white-shark/ew3d-a160-great-white-shark-001-v1.glb,126-great-white-shark/ew3d-a160-great-white-shark-001-v1-preview.png
+127,참치,tuna,바다 어류,tuna,1,단일 대표형,underwater,1.0235,1.6381,0.9148,676,127-tuna/ew3d-a160-tuna-001-v1.glb,127-tuna/ew3d-a160-tuna-001-v1-preview.png
+128,해마,seahorse,바다 어류,seahorse,1,단일 대표형,underwater,0.0403,0.1154,0.16,1708,128-seahorse/ew3d-a160-seahorse-001-v1.glb,128-seahorse/ew3d-a160-seahorse-001-v1-preview.png
+129,게,crab,갑각류·연체동물,crab,1,단일 대표형,underwater,0.2171,0.0839,0.0609,1160,129-crab/ew3d-a160-crab-001-v1.glb,129-crab/ew3d-a160-crab-001-v1-preview.png
+130,바닷가재,lobster,갑각류·연체동물,lobster,1,단일 대표형,underwater,0.2587,0.3484,0.0948,1864,130-lobster/ew3d-a160-lobster-001-v1.glb,130-lobster/ew3d-a160-lobster-001-v1-preview.png
+131,새우,shrimp,갑각류·연체동물,shrimp,1,단일 대표형,underwater,0.0625,0.1435,0.0362,1544,131-shrimp/ew3d-a160-shrimp-001-v1.glb,131-shrimp/ew3d-a160-shrimp-001-v1-preview.png
+132,따개비,barnacle,갑각류·연체동물,barnacle,1,단일 대표형,substrate,0.0449,0.0394,0.0296,96,132-barnacle/ew3d-a160-barnacle-001-v1.glb,132-barnacle/ew3d-a160-barnacle-001-v1-preview.png
+133,문어,octopus,갑각류·연체동물,octopus,1,단일 대표형,underwater,0.6175,0.6175,0.4266,1520,133-octopus/ew3d-a160-octopus-001-v1.glb,133-octopus/ew3d-a160-octopus-001-v1-preview.png
+134,오징어,squid,갑각류·연체동물,squid,1,단일 대표형,underwater,0.4769,0.4709,0.7284,1744,134-squid/ew3d-a160-squid-001-v1.glb,134-squid/ew3d-a160-squid-001-v1-preview.png
+135,달팽이,snail,갑각류·연체동물,snail,1,단일 대표형,ground,0.0647,0.1013,0.0756,1392,135-snail/ew3d-a160-snail-001-v1.glb,135-snail/ew3d-a160-snail-001-v1-preview.png
+136,조개,bivalve,갑각류·연체동물,bivalve,1,단일 대표형,underwater,0.111,0.1292,0.0672,608,136-bivalve/ew3d-a160-bivalve-001-v1.glb,136-bivalve/ew3d-a160-bivalve-001-v1-preview.png
+137,해파리,jellyfish,그 밖의 수중 무척추동물,jellyfish,1,단일 대표형,underwater,0.448,0.4368,0.5448,1164,137-jellyfish/ew3d-a160-jellyfish-001-v1.glb,137-jellyfish/ew3d-a160-jellyfish-001-v1-preview.png
+138,불가사리,sea star,그 밖의 수중 무척추동물,sea-star,1,단일 대표형,underwater,0.2442,0.2568,0.0302,516,138-sea-star/ew3d-a160-sea-star-001-v1.glb,138-sea-star/ew3d-a160-sea-star-001-v1-preview.png
+139,성게,sea urchin,그 밖의 수중 무척추동물,sea-urchin,1,단일 대표형,underwater,0.2821,0.278,0.18,2000,139-sea-urchin/ew3d-a160-sea-urchin-001-v1.glb,139-sea-urchin/ew3d-a160-sea-urchin-001-v1-preview.png
+140,해삼,sea cucumber,그 밖의 수중 무척추동물,sea-cucumber,1,단일 대표형,underwater,0.0872,0.2686,0.0863,680,140-sea-cucumber/ew3d-a160-sea-cucumber-001-v1.glb,140-sea-cucumber/ew3d-a160-sea-cucumber-001-v1-preview.png
+141,말미잘,sea anemone,그 밖의 수중 무척추동물,sea-anemone,1,단일 대표형,substrate,0.191,0.1881,0.1652,1200,141-sea-anemone/ew3d-a160-sea-anemone-001-v1.glb,141-sea-anemone/ew3d-a160-sea-anemone-001-v1-preview.png
+142,산호,coral,그 밖의 수중 무척추동물,coral,1,단일 대표형,substrate,0.3836,0.3797,0.4535,928,142-coral/ew3d-a160-coral-001-v1.glb,142-coral/ew3d-a160-coral-001-v1-preview.png
+143,해면동물,sponge,그 밖의 수중 무척추동물,sponge,1,단일 대표형,substrate,0.2085,0.1826,0.219,900,143-sponge/ew3d-a160-sponge-001-v1.glb,143-sponge/ew3d-a160-sponge-001-v1-preview.png
+144,갯지렁이,bristle worm,그 밖의 수중 무척추동물,bristle-worm,1,단일 대표형,substrate,0.0578,0.165,0.0125,2688,144-bristle-worm/ew3d-a160-bristle-worm-001-v1.glb,144-bristle-worm/ew3d-a160-bristle-worm-001-v1-preview.png
+145,꿀벌,honeybee,날개·꽃 주변 관찰 곤충,honeybee,1,단일 대표형,ground,0.0234,0.0282,0.0125,1512,145-honeybee/ew3d-a160-honeybee-001-v1.glb,145-honeybee/ew3d-a160-honeybee-001-v1-preview.png
+146,호박벌,bumblebee,날개·꽃 주변 관찰 곤충,bumblebee,1,단일 대표형,ground,0.0295,0.0359,0.0157,1512,146-bumblebee/ew3d-a160-bumblebee-001-v1.glb,146-bumblebee/ew3d-a160-bumblebee-001-v1-preview.png
+147,나비,butterfly,날개·꽃 주변 관찰 곤충,butterfly,1,단일 대표형,ground,0.0837,0.0616,0.0254,1128,147-butterfly/ew3d-a160-butterfly-001-v1.glb,147-butterfly/ew3d-a160-butterfly-001-v1-preview.png
+148,나방,moth,날개·꽃 주변 관찰 곤충,moth,1,단일 대표형,ground,0.064,0.0471,0.0194,1128,148-moth/ew3d-a160-moth-001-v1.glb,148-moth/ew3d-a160-moth-001-v1-preview.png
+149,무당벌레,ladybird,날개·꽃 주변 관찰 곤충,ladybird,1,단일 대표형,ground,0.008,0.0114,0.0048,1183,149-ladybird/ew3d-a160-ladybird-001-v1.glb,149-ladybird/ew3d-a160-ladybird-001-v1-preview.png
+150,사슴벌레,stag beetle,날개·꽃 주변 관찰 곤충,stag-beetle,1,단일 대표형,ground,0.047,0.0878,0.0281,1336,150-stag-beetle/ew3d-a160-stag-beetle-001-v1.glb,150-stag-beetle/ew3d-a160-stag-beetle-001-v1-preview.png
+151,잠자리,dragonfly,날개·꽃 주변 관찰 곤충,dragonfly,1,단일 대표형,ground,0.0839,0.0721,0.0239,1792,151-dragonfly/ew3d-a160-dragonfly-001-v1.glb,151-dragonfly/ew3d-a160-dragonfly-001-v1-preview.png
+152,사마귀,praying mantis,날개·꽃 주변 관찰 곤충,praying-mantis,1,단일 대표형,ground,0.0542,0.0976,0.0342,1224,152-praying-mantis/ew3d-a160-praying-mantis-001-v1.glb,152-praying-mantis/ew3d-a160-praying-mantis-001-v1-preview.png
+153,개미,ant,지상·습지의 소형 관찰 생물,ant,1,단일 대표형,ground,0.0072,0.0105,0.0043,968,153-ant/ew3d-a160-ant-001-v1.glb,153-ant/ew3d-a160-ant-001-v1-preview.png
+154,메뚜기,grasshopper,지상·습지의 소형 관찰 생물,grasshopper,1,단일 대표형,ground,0.0447,0.0624,0.0238,1080,154-grasshopper/ew3d-a160-grasshopper-001-v1.glb,154-grasshopper/ew3d-a160-grasshopper-001-v1-preview.png
+155,귀뚜라미,cricket,지상·습지의 소형 관찰 생물,cricket,1,단일 대표형,ground,0.0284,0.0433,0.0151,1144,155-cricket/ew3d-a160-cricket-001-v1.glb,155-cricket/ew3d-a160-cricket-001-v1-preview.png
+156,장수풍뎅이,rhinoceros beetle,지상·습지의 소형 관찰 생물,rhinoceros-beetle,1,단일 대표형,ground,0.0542,0.084,0.0485,1176,156-rhinoceros-beetle/ew3d-a160-rhinoceros-beetle-001-v1.glb,156-rhinoceros-beetle/ew3d-a160-rhinoceros-beetle-001-v1-preview.png
+157,거미,spider,지상·습지의 소형 관찰 생물,spider,1,단일 대표형,ground,0.157,0.1235,0.0529,928,157-spider/ew3d-a160-spider-001-v1.glb,157-spider/ew3d-a160-spider-001-v1-preview.png
+158,전갈,scorpion,지상·습지의 소형 관찰 생물,scorpion,1,단일 대표형,ground,0.1308,0.1781,0.0992,1216,158-scorpion/ew3d-a160-scorpion-001-v1.glb,158-scorpion/ew3d-a160-scorpion-001-v1-preview.png
+159,지렁이,earthworm,지상·습지의 소형 관찰 생물,earthworm,1,단일 대표형,ground,0.0314,0.1579,0.0144,1392,159-earthworm/ew3d-a160-earthworm-001-v1.glb,159-earthworm/ew3d-a160-earthworm-001-v1-preview.png
+160,노래기,millipede,지상·습지의 소형 관찰 생물,millipede,1,단일 대표형,ground,0.027,0.0801,0.0105,3264,160-millipede/ew3d-a160-millipede-001-v1.glb,160-millipede/ew3d-a160-millipede-001-v1-preview.png

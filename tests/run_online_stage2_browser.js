@@ -165,11 +165,13 @@ async function qrLogin(ctx, student, lesson) {
     await sp.getByText(feedback, {exact: true}).waitFor();
     checked('student browser profile sees own published result only; private and foreign results stay hidden');
     current = 'teacher problem bundle sharing';
+    await ta.getByRole('button', {name: '자료 준비', exact: true}).click();
     await ta.getByRole('button', {name: '수업 템플릿·약속', exact: true}).click();
     await ta.locator('[name=shareProblemSelect]').selectOption(fixture.assignments.map(row => row.problem_id));
     await ta.locator('[name=shareRightsAck]').check(); await ta.locator('[name=sharePrivacyAck]').check();
     await ta.getByRole('button', {name: '선택한 문제를 교사 자료실에 게시'}).click();
     await ta.getByText('문제 묶음을 교사 자료실에 게시했습니다. 로그인한 교사만 열람할 수 있습니다.', {exact: true}).waitFor();
+    await tb.getByRole('button', {name: '자료 준비', exact: true}).click();
     await tb.getByRole('button', {name: '수업 템플릿·약속', exact: true}).click();
     await tb.getByRole('button', {name: '내용 검토 후 가져오기', exact: true}).click();
     await tb.locator('[name=sharedProblemReview]').check();
@@ -261,6 +263,7 @@ async function qrLogin(ctx, student, lesson) {
       const scores = await api(a, '/api/games/' + game + '/mini-scores?class_id=' + fixture.classes.a.id);
       assert.equal(scores.scores[0].status, 'finished'); assert.equal(scores.official_grade, false);
       await api(b, '/api/games/' + game + '/mini-scores?class_id=' + fixture.classes.a.id, undefined, 403);
+      await play.screenshot({path: prefix + '-' + game + '-finished.png', fullPage: true});
       await play.close(); await api(a, '/api/games/' + game + '/release', {class_id: fixture.classes.a.id});
     }
     checked('both mini-games played/finished in Chromium; actual offline retry; online scores stored and teacher-isolated');
@@ -278,7 +281,7 @@ async function qrLogin(ctx, student, lesson) {
     await ta.getByText(/^룰렛 결과:/).waitFor();
     checked('actual anonymous QR voting and teacher roulette');
     current = 'game upload review and installation';
-    await ta.goto(fixture.origin + '/cloud-games.html');
+    await ta.goto(fixture.origin + '/cloud-games.html#manage');
     await ta.locator('#gameSubmissionFile').setInputFiles({name: 'stage2-game.zip', mimeType: 'application/zip', buffer: Buffer.from(fixture.files.game, 'base64')});
     await ta.locator('#submissionPrivacyAck').check();
     await ta.getByRole('button', {name: '검토 요청 제출', exact: true}).click();
@@ -286,10 +289,12 @@ async function qrLogin(ctx, student, lesson) {
     const submission = (await api(a, '/api/games/submissions')).submissions[0];
     await api(a, '/api/games/submissions/' + submission.id + '/install', {reviewed: true}, 409);
     const reviewerContext = await context(), reviewerPage = await login(reviewerContext, fixture.teachers.reviewer);
-    await reviewerPage.goto(fixture.origin + '/cloud-games.html');
+    await reviewerPage.goto(fixture.origin + '/cloud-games.html#manage');
     await reviewerPage.locator('#review-submissions').getByRole('button', {name: '검토 상세 보기'}).click();
     await reviewerPage.getByRole('button', {name: '이 제출을 승인', exact: true}).click();
-    await reviewerPage.getByText('제출을 승인했습니다. 제출 교사만 설치할 수 있습니다.', {exact: true}).waitFor();
+    await reviewerPage.getByText('제출을 승인했습니다.', {exact: true}).waitFor();
+    const approved = (await api(a, '/api/games/submissions')).submissions.find(item => item.id === submission.id);
+    assert.equal(approved?.status, 'approved');
     await ta.reload(); await ta.locator('#my-submissions').getByRole('button', {name: '제출 상세와 검증 결과 보기'}).click();
     await ta.locator('#submission-detail input[type=checkbox]').check();
     await ta.locator('#submission-detail').getByRole('button', {name: /내 설치 목록으로 복사/}).click();

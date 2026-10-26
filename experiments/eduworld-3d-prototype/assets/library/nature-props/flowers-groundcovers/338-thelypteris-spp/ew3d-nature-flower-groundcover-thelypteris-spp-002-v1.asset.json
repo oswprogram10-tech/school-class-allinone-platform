@@ -1,0 +1,86 @@
+{
+  "number": 338,
+  "koreanName": "처녀고사리류 대표형",
+  "scientificName": "Thelypteris spp.",
+  "modeledTaxon": "Thelypteris palustris",
+  "slug": "thelypteris-spp",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "representative-group",
+  "scopeNote": "원 목록의 포괄 항목을 대표 형태로 제작",
+  "sourceLabels": [
+    "처녀고사리류"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-thelypteris-spp-002-v1",
+  "glb": "338-thelypteris-spp/ew3d-nature-flower-groundcover-thelypteris-spp-002-v1.glb",
+  "preview": "338-thelypteris-spp/ew3d-nature-flower-groundcover-thelypteris-spp-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7973,
+    "depth": 1.1481,
+    "height": 0.3667
+  },
+  "triangles": 13392,
+  "bytes": 1694608,
+  "habit": "fern",
+  "floralArchitecture": "fern",
+  "leafType": "fern",
+  "signature": "fern / fern / fern 잎",
+  "petalColor": "C5D7AD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.03046079485931233,
+        0.001453280955109836,
+        -0.03301639050133515
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.12779851112955332,
+        0.001453280955109836,
+        -0.0029063064047331923
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.19516839627030272,
+        0.001453280955109836,
+        0.07365580432120496
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.1581641319190071,
+        0.001453280955109836,
+        -0.34588311549287565
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.17177915416400238,
+        0.001453280955109836,
+        0.3492519603879278
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "542a11c6ba7433bb4db8230d296fc5792997f56127f720bbaae2fc790db8ec35",
+  "fileSHA256": "c14b15eda7d054f69fa44cb03dac772c857af92501332a864a87958b1e863f0f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

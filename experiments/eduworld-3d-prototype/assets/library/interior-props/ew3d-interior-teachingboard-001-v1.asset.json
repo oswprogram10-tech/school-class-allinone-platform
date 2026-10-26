@@ -1,0 +1,53 @@
+{
+  "number": 37,
+  "slug": "teachingboard",
+  "koreanName": "칠판·게시판",
+  "variant": 1,
+  "variantName": "벽 칠판",
+  "group": "실내 가구",
+  "folder": "interior-props",
+  "assetId": "ew3d-interior-teachingboard-001",
+  "glb": "interior-props/ew3d-interior-teachingboard-001-v1.glb",
+  "preview": "interior-props/ew3d-interior-teachingboard-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.8,
+    "depth": 0.2,
+    "height": 1.1
+  },
+  "triangles": 36,
+  "bytes": 10336,
+  "geometrySHA256": "5ab9d7fe409a5e3fd56e73befb0c47c5eb5748f02bcc5175080a025673154ca0",
+  "fileSHA256": "8157cdc219aa34e9fc6370122d4a05893cb97e6d1f97c281b8a3f894ea300055",
+  "anchors": {
+    "mount": {
+      "position": [
+        0.0,
+        0.55,
+        -0.09999999999999999
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "display": {
+      "position": [
+        0.0,
+        0.55,
+        -0.01999999999999999
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "폭1.2~2.2. 벽걸이 장착점을 기록하고 글·학습 내용은 교체할 수 있도록 넓은 빈 표시 면을 확보합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

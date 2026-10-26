@@ -1,0 +1,103 @@
+{
+  "number": 135,
+  "localIndex": 4,
+  "groupNumber": 14,
+  "group": "카페·식당 가구",
+  "koreanName": "식판 반납대",
+  "scientificName": "tray return",
+  "slug": "tray-return",
+  "form": "tray-return",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "2열·3단 수납 · 보강·분할형",
+  "designFeatures": [
+    "2열·3단 수납",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-tray-return-002-v1",
+  "glb": "135-tray-return/ew3d-interior-200-tray-return-002-v1.glb",
+  "preview": "135-tray-return/ew3d-interior-200-tray-return-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2,
+    "depth": 0.6825,
+    "height": 1.21
+  },
+  "triangles": 188,
+  "bytes": 30916,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.27599999999999997,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.27599999999999997,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        -0.27599999999999997,
+        0.4173333333333334,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.27599999999999997,
+        0.4173333333333334,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        -0.27599999999999997,
+        0.7856666666666666,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        0.27599999999999997,
+        0.7856666666666666,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "display-surface-06": {
+      "position": [
+        0.0,
+        1.214,
+        0.0
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "0fe8f24854de9e20e99e21a2f8664c69a03dbeac10c0fe4b5a07e3741f85113b",
+  "fileSHA256": "b29f74e502b9f0ef5a8759afcefb039675a439d5bccab5c545c1ef14ab14119d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

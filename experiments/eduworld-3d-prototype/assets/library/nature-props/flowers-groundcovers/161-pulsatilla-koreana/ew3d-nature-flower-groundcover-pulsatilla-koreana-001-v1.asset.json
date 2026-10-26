@@ -1,0 +1,62 @@
+{
+  "number": 161,
+  "koreanName": "할미꽃",
+  "scientificName": "Pulsatilla koreana",
+  "modeledTaxon": "Pulsatilla koreana",
+  "slug": "pulsatilla-koreana",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "할미꽃"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-pulsatilla-koreana-001-v1",
+  "glb": "161-pulsatilla-koreana/ew3d-nature-flower-groundcover-pulsatilla-koreana-001-v1.glb",
+  "preview": "161-pulsatilla-koreana/ew3d-nature-flower-groundcover-pulsatilla-koreana-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1816,
+    "depth": 0.2131,
+    "height": 0.1648
+  },
+  "triangles": 5408,
+  "bytes": 688160,
+  "habit": "clump",
+  "floralArchitecture": "nod-cup",
+  "leafType": "thread",
+  "signature": "clump / nod-cup / thread 잎 / 6갈래 기본 화피",
+  "petalColor": "B8A7BE",
+  "foliageColor": "B6C4A7",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.003398006133218265,
+        0.0007809482142342449,
+        -5.217195439770339e-05
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.003398006133218265,
+        0.0007809482142342449,
+        -5.217195439770339e-05
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "73fdcdb10f4091afc29afc98e5f6545f9f3100dc3957bfa36c065cee7b061fbe",
+  "fileSHA256": "a162700432e1c904d702b1c8b6fe7ddeb9911a80f1a4ff0db3b0afa0adcf6488",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 63,
+  "slug": "binarylogic",
+  "variant": 3,
+  "koreanName": "이진수·논리 회로 전시판",
+  "variationName": "이진수 회전 드럼",
+  "assetId": "ew3d-prop-edu-binarylogic-003",
+  "glb": "ew3d-prop-edu-binarylogic-003-v1.glb",
+  "preview": "ew3d-prop-edu-binarylogic-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.65,
+    "height": 0.585
+  },
+  "triangles": 1128,
+  "bytes": 148348,
+  "meshSHA256": "e980c77cf705190f67ef8572125dcde374410cabd04ba1713f9e2676078ceeb1",
+  "features": [
+    "four rotating binary digit drums"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

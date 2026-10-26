@@ -1,0 +1,62 @@
+{
+  "number": 227,
+  "koreanName": "명자나무",
+  "scientificName": "Chaenomeles speciosa",
+  "modeledTaxon": "Chaenomeles speciosa",
+  "slug": "chaenomeles-speciosa",
+  "groupNumber": 5,
+  "group": "꽃 관목",
+  "groups": [
+    "꽃 관목"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "명자나무"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-chaenomeles-speciosa-002-v1",
+  "glb": "227-chaenomeles-speciosa/ew3d-nature-flower-groundcover-chaenomeles-speciosa-002-v1.glb",
+  "preview": "227-chaenomeles-speciosa/ew3d-nature-flower-groundcover-chaenomeles-speciosa-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0759,
+    "depth": 1.0355,
+    "height": 0.7122
+  },
+  "triangles": 3384,
+  "bytes": 433036,
+  "habit": "shrub",
+  "floralArchitecture": "flat",
+  "leafType": "oval",
+  "signature": "shrub / flat / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "DDA7AD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.01518946972968993,
+        0.0,
+        -0.042487414114294686
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.01518946972968993,
+        0.0,
+        -0.042487414114294686
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "b772757527d7117ac65de8d24b57ffd4de37ddb74c114c27356e1424b3a4d121",
+  "fileSHA256": "33de7c745e725b8a24e22c02475a81d38b2edb8504c9f397997b9a956c985ba6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

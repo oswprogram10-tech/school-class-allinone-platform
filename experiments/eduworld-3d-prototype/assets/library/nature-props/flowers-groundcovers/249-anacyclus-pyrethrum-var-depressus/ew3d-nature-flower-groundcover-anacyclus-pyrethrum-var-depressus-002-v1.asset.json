@@ -1,0 +1,86 @@
+{
+  "number": 249,
+  "koreanName": "아나사이클루스",
+  "scientificName": "Anacyclus pyrethrum var depressus",
+  "modeledTaxon": "Anacyclus pyrethrum var depressus",
+  "slug": "anacyclus-pyrethrum-var-depressus",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "아나사이클루스"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-anacyclus-pyrethrum-var-depressus-002-v1",
+  "glb": "249-anacyclus-pyrethrum-var-depressus/ew3d-nature-flower-groundcover-anacyclus-pyrethrum-var-depressus-002-v1.glb",
+  "preview": "249-anacyclus-pyrethrum-var-depressus/ew3d-nature-flower-groundcover-anacyclus-pyrethrum-var-depressus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3859,
+    "depth": 0.3422,
+    "height": 0.1573
+  },
+  "triangles": 14560,
+  "bytes": 1842556,
+  "habit": "mat",
+  "floralArchitecture": "daisy",
+  "leafType": "thread",
+  "signature": "mat / daisy / thread 잎 / 12갈래 기본 화피",
+  "petalColor": "F1E9DF",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0375066349290917,
+        0.0037135797559771705,
+        -0.033411180032472884
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.07034988981057343,
+        0.0037135797559771705,
+        -0.02325157074246238
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.03862415298048735,
+        0.0037135797559771705,
+        0.002581672661923745
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.08059572114334895,
+        0.0037135797559771705,
+        -0.13897726465586108
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.0851896407763919,
+        0.0037135797559771705,
+        0.09557208937692217
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "f725eb25c4a42f136fd6a77f63c3ea89d3464a828591838a5a3190c824bab541",
+  "fileSHA256": "74990a1bed676c7bcab2103fcd12da8ffb6770ea4623eb5e534a7d8d9fae3c5d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

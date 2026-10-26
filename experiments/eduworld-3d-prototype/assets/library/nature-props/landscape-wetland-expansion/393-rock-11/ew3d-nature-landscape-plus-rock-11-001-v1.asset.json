@@ -1,0 +1,54 @@
+{
+  "number": 393,
+  "koreanName": "선반형 바위",
+  "scientificName": "designed landscape asset",
+  "group": "바위",
+  "groupNumber": 13,
+  "kind": "extra",
+  "form": "rock",
+  "designIndex": 10,
+  "variantCount": 1,
+  "seed": 11296,
+  "height": 1.0,
+  "slug": "rock-11",
+  "placement": "ground-root",
+  "sourceScope": "게임용 독자 조형",
+  "visualSignature": "선반형 바위",
+  "variant": 1,
+  "variantName": "선반형 바위",
+  "assetId": "ew3d-nature-landscape-plus-rock-11-001-v1",
+  "glb": "393-rock-11/ew3d-nature-landscape-plus-rock-11-001-v1.glb",
+  "preview": "393-rock-11/ew3d-nature-landscape-plus-rock-11-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.8642,
+    "depth": 1.326,
+    "height": 0.55
+  },
+  "triangles": 204,
+  "bytes": 31216,
+  "anchors": {
+    "placement": {
+      "position": [
+        -0.04100439162729458,
+        0.0,
+        0.010805390615080845
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "496309638560f7f2571ef8405ab52bc6aebb70ccb53d1996c4f7e129b0a075e5",
+  "fileSHA256": "5cd7a66a708482fcbc9678998bccdf083bbdaa729788008248abc636046439fe",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

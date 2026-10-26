@@ -1,0 +1,193 @@
+﻿number,koreanName,variant,variantName,folder,glb,preview,width,depth,height,triangles,bytes
+1,독립 활엽수,1,둥근 수관,nature-props,nature-props/ew3d-nature-broadleaf-001-v1.glb,nature-props/ew3d-nature-broadleaf-001-v1-preview.png,3.0378,2.3867,3.706,400,55176
+1,독립 활엽수,2,넓은 그늘,nature-props,nature-props/ew3d-nature-broadleaf-002-v1.glb,nature-props/ew3d-nature-broadleaf-002-v1-preview.png,4.2348,2.843,4.4145,400,55180
+1,독립 활엽수,3,갈라진 줄기,nature-props,nature-props/ew3d-nature-broadleaf-003-v1.glb,nature-props/ew3d-nature-broadleaf-003-v1-preview.png,4.1993,3.2993,5.123,492,66780
+2,침엽수,1,어린 소나무,nature-props,nature-props/ew3d-nature-conifer-001-v1.glb,nature-props/ew3d-nature-conifer-001-v1-preview.png,1.9302,1.9009,3.36,140,22384
+2,침엽수,2,층진 전나무,nature-props,nature-props/ew3d-nature-conifer-002-v1.glb,nature-props/ew3d-nature-conifer-002-v1-preview.png,2.2335,2.1996,4.05,176,26920
+2,침엽수,3,비대칭 소나무,nature-props,nature-props/ew3d-nature-conifer-003-v1.glb,nature-props/ew3d-nature-conifer-003-v1-preview.png,2.5331,2.4983,4.4165,176,26944
+3,지역형 식생,1,대나무 묶음,nature-props,nature-props/ew3d-nature-regionalvegetation-001-v1.glb,nature-props/ew3d-nature-regionalvegetation-001-v1-preview.png,1.95,0.9407,4.3,1312,170144
+3,지역형 식생,2,야자수,nature-props,nature-props/ew3d-nature-regionalvegetation-002-v1.glb,nature-props/ew3d-nature-regionalvegetation-002-v1-preview.png,2.9465,3.0223,4.0439,120,19936
+3,지역형 식생,3,버드나무,nature-props,nature-props/ew3d-nature-regionalvegetation-003-v1.glb,nature-props/ew3d-nature-regionalvegetation-003-v1-preview.png,4.7054,3.1589,4.905,700,93036
+4,관목·생울타리,1,둥근 덤불,nature-props,nature-props/ew3d-nature-shrub-001-v1.glb,nature-props/ew3d-nature-shrub-001-v1-preview.png,1.2208,0.8751,0.64,240,34984
+4,관목·생울타리,2,긴 울타리,nature-props,nature-props/ew3d-nature-shrub-002-v1.glb,nature-props/ew3d-nature-shrub-002-v1-preview.png,2.0,0.6164,0.7951,240,35376
+4,관목·생울타리,3,꽃관목,nature-props,nature-props/ew3d-nature-shrub-003-v1.glb,nature-props/ew3d-nature-shrub-003-v1-preview.png,1.2208,0.9069,0.64,1464,189208
+5,꽃·지피식물 군락,1,들꽃,nature-props,nature-props/ew3d-nature-flowers-001-v1.glb,nature-props/ew3d-nature-flowers-001-v1-preview.png,0.8151,0.5924,0.441,1020,133212
+5,꽃·지피식물 군락,2,튤립,nature-props,nature-props/ew3d-nature-flowers-002-v1.glb,nature-props/ew3d-nature-flowers-002-v1-preview.png,0.7327,0.5193,0.49,1210,157148
+5,꽃·지피식물 군락,3,낮은 덩굴,nature-props,nature-props/ew3d-nature-flowers-003-v1.glb,nature-props/ew3d-nature-flowers-003-v1-preview.png,1.195,0.502,0.1191,80,14780
+6,풀·갈대·수생식물,1,잔디 군락,nature-props,nature-props/ew3d-nature-reeds-001-v1.glb,nature-props/ew3d-nature-reeds-001-v1-preview.png,0.4931,0.5269,0.45,80,14764
+6,풀·갈대·수생식물,2,갈대,nature-props,nature-props/ew3d-nature-reeds-002-v1.glb,nature-props/ew3d-nature-reeds-002-v1-preview.png,0.5785,0.4819,1.4423,364,50544
+6,풀·갈대·수생식물,3,부들,nature-props,nature-props/ew3d-nature-reeds-003-v1.glb,nature-props/ew3d-nature-reeds-003-v1-preview.png,0.5895,0.481,1.44,490,66408
+7,바위·암석 군집,1,둥근 돌,nature-props,nature-props/ew3d-nature-rocks-001-v1.glb,nature-props/ew3d-nature-rocks-001-v1-preview.png,1.3186,1.0079,0.65,52,11276
+7,바위·암석 군집,2,층진 바위,nature-props,nature-props/ew3d-nature-rocks-002-v1.glb,nature-props/ew3d-nature-rocks-002-v1-preview.png,1.6156,0.9762,0.86,156,24396
+7,바위·암석 군집,3,갈라진 돌,nature-props,nature-props/ew3d-nature-rocks-003-v1.glb,nature-props/ew3d-nature-rocks-003-v1-preview.png,1.4622,1.0525,0.9,104,17840
+8,그루터기·고목,1,낮은 그루터기,nature-props,nature-props/ew3d-nature-deadwood-001-v1.glb,nature-props/ew3d-nature-deadwood-001-v1-preview.png,1.0213,1.053,0.7141,624,84096
+8,그루터기·고목,2,쓰러진 통나무,nature-props,nature-props/ew3d-nature-deadwood-002-v1.glb,nature-props/ew3d-nature-deadwood-002-v1-preview.png,1.926,0.54,0.8104,132,21404
+8,그루터기·고목,3,갈라진 고목,nature-props,nature-props/ew3d-nature-deadwood-003-v1.glb,nature-props/ew3d-nature-deadwood-003-v1-preview.png,1.1248,0.6978,1.8364,68,13352
+9,작은 언덕·둔덕,1,완만한 언덕,terrain-features,terrain-features/ew3d-terrain-hill-001-v1.glb,terrain-features/ew3d-terrain-hill-001-v1-preview.png,6.0,4.5,1.2,350,48816
+9,작은 언덕·둔덕,2,두 봉우리,terrain-features,terrain-features/ew3d-terrain-hill-002-v1.glb,terrain-features/ew3d-terrain-hill-002-v1-preview.png,6.0,4.5,1.4077,350,48820
+9,작은 언덕·둔덕,3,평평한 정상,terrain-features,terrain-features/ew3d-terrain-hill-003-v1.glb,terrain-features/ew3d-terrain-hill-003-v1-preview.png,6.0,4.5,1.38,350,48824
+10,절벽·암벽 경계,1,직선 암벽,terrain-features,terrain-features/ew3d-terrain-cliff-001-v1.glb,terrain-features/ew3d-terrain-cliff-001-v1-preview.png,3.0,1.2689,2.4,204,30816
+10,절벽·암벽 경계,2,바깥 모서리,terrain-features,terrain-features/ew3d-terrain-cliff-002-v1.glb,terrain-features/ew3d-terrain-cliff-002-v1-preview.png,3.0,2.05,2.4,108,18636
+10,절벽·암벽 경계,3,안쪽 모서리,terrain-features,terrain-features/ew3d-terrain-cliff-003-v1.glb,terrain-features/ew3d-terrain-cliff-003-v1-preview.png,3.0,3.0,2.4,212,31708
+11,해안 암초·시스택,1,낮은 암초,terrain-features,terrain-features/ew3d-terrain-reef-001-v1.glb,terrain-features/ew3d-terrain-reef-001-v1-preview.png,2.2327,1.5526,0.65,156,24812
+11,해안 암초·시스택,2,고립 기둥,terrain-features,terrain-features/ew3d-terrain-reef-002-v1.glb,terrain-features/ew3d-terrain-reef-002-v1-preview.png,1.3792,1.1581,2.8,104,18256
+11,해안 암초·시스택,3,층진 바위섬,terrain-features,terrain-features/ew3d-terrain-reef-003-v1.glb,terrain-features/ew3d-terrain-reef-003-v1-preview.png,2.1679,1.1362,1.3,156,24820
+12,해변·모래 언덕,1,완만한 모래턱,terrain-features,terrain-features/ew3d-terrain-sandbank-001-v1.glb,terrain-features/ew3d-terrain-sandbank-001-v1-preview.png,3.0,2.0,0.34,166,25664
+12,해변·모래 언덕,2,능선 사구,terrain-features,terrain-features/ew3d-terrain-sandbank-002-v1.glb,terrain-features/ew3d-terrain-sandbank-002-v1-preview.png,6.0,3.0,1.2297,292,41532
+12,해변·모래 언덕,3,자갈 해변,terrain-features,terrain-features/ew3d-terrain-sandbank-003-v1.glb,terrain-features/ew3d-terrain-sandbank-003-v1-preview.png,3.0,2.0,0.23,634,84620
+13,강둑·하천 경계,1,직선 둑,terrain-features,terrain-features/ew3d-terrain-riverbank-001-v1.glb,terrain-features/ew3d-terrain-riverbank-001-v1-preview.png,3.0,1.5,0.55,166,26064
+13,강둑·하천 경계,2,굽은 둑,terrain-features,terrain-features/ew3d-terrain-riverbank-002-v1.glb,terrain-features/ew3d-terrain-riverbank-002-v1-preview.png,3.0,3.0,0.53,166,26060
+13,강둑·하천 경계,3,합류 둑,terrain-features,terrain-features/ew3d-terrain-riverbank-003-v1.glb,terrain-features/ew3d-terrain-riverbank-003-v1-preview.png,3.0,3.0,0.58,408,56560
+14,연못·습지 가장자리,1,둥근 연못,terrain-features,terrain-features/ew3d-terrain-pond-001-v1.glb,terrain-features/ew3d-terrain-pond-001-v1-preview.png,3.4135,2.7173,0.17,1144,149164
+14,연못·습지 가장자리,2,길쭉한 연못,terrain-features,terrain-features/ew3d-terrain-pond-002-v1.glb,terrain-features/ew3d-terrain-pond-002-v1-preview.png,4.6135,2.1264,0.17,1144,149176
+14,연못·습지 가장자리,3,습지 가장자리,terrain-features,terrain-features/ew3d-terrain-pond-003-v1.glb,terrain-features/ew3d-terrain-pond-003-v1-preview.png,3.8135,3.0127,0.728,1634,210936
+15,폭포·계류,1,한 단 폭포,terrain-features,terrain-features/ew3d-terrain-waterfall-001-v1.glb,terrain-features/ew3d-terrain-waterfall-001-v1-preview.png,2.2997,1.8899,2.2,188,29604
+15,폭포·계류,2,두 단 폭포,terrain-features,terrain-features/ew3d-terrain-waterfall-002-v1.glb,terrain-features/ew3d-terrain-waterfall-002-v1-preview.png,2.3007,1.8,2.8,252,37592
+15,폭포·계류,3,좁은 계류,terrain-features,terrain-features/ew3d-terrain-waterfall-003-v1.glb,terrain-features/ew3d-terrain-waterfall-003-v1-preview.png,2.298,1.8,1.6,344,49180
+16,동굴 입구,1,둥근 동굴,terrain-features,terrain-features/ew3d-terrain-cave-001-v1.glb,terrain-features/ew3d-terrain-cave-001-v1-preview.png,4.2,1.1,2.92,216,32860
+16,동굴 입구,2,층리 동굴,terrain-features,terrain-features/ew3d-terrain-cave-002-v1.glb,terrain-features/ew3d-terrain-cave-002-v1-preview.png,4.2,1.1425,2.92,264,39048
+16,동굴 입구,3,얼음 동굴,terrain-features,terrain-features/ew3d-terrain-cave-003-v1.glb,terrain-features/ew3d-terrain-cave-003-v1-preview.png,4.2,1.18,2.92,264,39036
+17,도로 외형 모듈,1,직선,path-modules,path-modules/ew3d-path-road-001-v1.glb,path-modules/ew3d-path-road-001-v1-preview.png,6.4,12.0,0.108,60,13444
+17,도로 외형 모듈,2,곡선,path-modules,path-modules/ew3d-path-road-002-v1.glb,path-modules/ew3d-path-road-002-v1-preview.png,9.6,9.6,0.1,144,23480
+17,도로 외형 모듈,3,교차 연결,path-modules,path-modules/ew3d-path-road-003-v1.glb,path-modules/ew3d-path-road-003-v1-preview.png,12.0,12.0,0.1,36,9952
+18,보도·광장 포장,1,사각 보도,path-modules,path-modules/ew3d-path-paving-001-v1.glb,path-modules/ew3d-path-paving-001-v1-preview.png,3.0,3.0,0.089,108,19396
+18,보도·광장 포장,2,부채꼴 코너,path-modules,path-modules/ew3d-path-paving-002-v1.glb,path-modules/ew3d-path-paving-002-v1-preview.png,3.0004,3.0004,0.0926,578,79116
+18,보도·광장 포장,3,광장 조각,path-modules,path-modules/ew3d-path-paving-003-v1.glb,path-modules/ew3d-path-paving-003-v1-preview.png,3.0,3.0,0.094,72,14864
+19,연석·배수 경계,1,직선,path-modules,path-modules/ew3d-path-curb-001-v1.glb,path-modules/ew3d-path-curb-001-v1-preview.png,3.0,0.2,0.12,12,6412
+19,연석·배수 경계,2,곡선,path-modules,path-modules/ew3d-path-curb-002-v1.glb,path-modules/ew3d-path-curb-002-v1-preview.png,1.6,1.6,0.12,144,23064
+19,연석·배수 경계,3,낮아지는 턱,path-modules,path-modules/ew3d-path-curb-003-v1.glb,path-modules/ew3d-path-curb-003-v1-preview.png,3.0,0.2,0.12,16,6960
+20,횡단보도 표면,1,일반 줄무늬,path-modules,path-modules/ew3d-path-crosswalk-001-v1.glb,path-modules/ew3d-path-crosswalk-001-v1-preview.png,6.4,2.2,0.036,132,22196
+20,횡단보도 표면,2,넓은 횡단보도,path-modules,path-modules/ew3d-path-crosswalk-002-v1.glb,path-modules/ew3d-path-crosswalk-002-v1-preview.png,6.4,3.2,0.036,132,22208
+20,횡단보도 표면,3,유도 블록 결합,path-modules,path-modules/ew3d-path-crosswalk-003-v1.glb,path-modules/ew3d-path-crosswalk-003-v1-preview.png,6.4,2.8,0.062,588,79692
+21,계단,1,직선,path-modules,path-modules/ew3d-path-stairs-001-v1.glb,path-modules/ew3d-path-stairs-001-v1-preview.png,1.8,1.6,0.9,60,12668
+21,계단,2,넓은 계단,path-modules,path-modules/ew3d-path-stairs-002-v1.glb,path-modules/ew3d-path-stairs-002-v1-preview.png,2.5,1.6,0.9,60,12704
+21,계단,3,중간참,path-modules,path-modules/ew3d-path-stairs-003-v1.glb,path-modules/ew3d-path-stairs-003-v1-preview.png,1.8,3.04,1.26,96,17240
+22,보행 경사로,1,짧은 경사,path-modules,path-modules/ew3d-path-ramp-001-v1.glb,path-modules/ew3d-path-ramp-001-v1-preview.png,3.0,1.8,0.35,16,7128
+22,보행 경사로,2,긴 경사,path-modules,path-modules/ew3d-path-ramp-002-v1.glb,path-modules/ew3d-path-ramp-002-v1-preview.png,6.0,1.8,0.55,16,7116
+22,보행 경사로,3,꺾인 경사,path-modules,path-modules/ew3d-path-ramp-003-v1.glb,path-modules/ew3d-path-ramp-003-v1-preview.png,4.8,3.9,0.75,36,9808
+23,소형 교량,1,목교,path-modules,path-modules/ew3d-path-bridge-001-v1.glb,path-modules/ew3d-path-bridge-001-v1-preview.png,2.1,3.0,1.5225,204,31816
+23,소형 교량,2,돌다리,path-modules,path-modules/ew3d-path-bridge-002-v1.glb,path-modules/ew3d-path-bridge-002-v1-preview.png,2.1,6.0,1.5225,264,40804
+23,소형 교량,3,금속 난간 다리,path-modules,path-modules/ew3d-path-bridge-003-v1.glb,path-modules/ew3d-path-bridge-003-v1-preview.png,2.105,6.0,1.7225,288,43400
+24,나무 데크·수변 산책로,1,직선 데크,path-modules,path-modules/ew3d-path-boardwalk-001-v1.glb,path-modules/ew3d-path-boardwalk-001-v1-preview.png,2.0,3.0,1.2825,192,29200
+24,나무 데크·수변 산책로,2,모서리,path-modules,path-modules/ew3d-path-boardwalk-002-v1.glb,path-modules/ew3d-path-boardwalk-002-v1-preview.png,3.995,3.0,1.2825,348,48968
+24,나무 데크·수변 산책로,3,끝 전망대,path-modules,path-modules/ew3d-path-boardwalk-003-v1.glb,path-modules/ew3d-path-boardwalk-003-v1-preview.png,3.0,3.0325,1.2825,204,30828
+25,학생 캐릭터,1,서 있기,characters,characters/ew3d-characters-student-001-v1.glb,characters/ew3d-characters-student-001-v1-preview.png,0.654,0.401,1.465,538,73964
+25,학생 캐릭터,2,가리키기,characters,characters/ew3d-characters-student-002-v1.glb,characters/ew3d-characters-student-002-v1-preview.png,0.894,0.412,1.465,586,80272
+25,학생 캐릭터,3,물건 들기,characters,characters/ew3d-characters-student-003-v1.glb,characters/ew3d-characters-student-003-v1-preview.png,0.635,0.612,1.465,658,89128
+26,교사·안내 성인,1,설명,characters,characters/ew3d-characters-teacher-001-v1.glb,characters/ew3d-characters-teacher-001-v1-preview.png,1.0639,0.4903,1.7434,550,75628
+26,교사·안내 성인,2,지도 들기,characters,characters/ew3d-characters-teacher-002-v1.glb,characters/ew3d-characters-teacher-002-v1-preview.png,0.7556,0.7283,1.7434,674,91336
+26,교사·안내 성인,3,손인사,characters,characters/ew3d-characters-teacher-003-v1.glb,characters/ew3d-characters-teacher-003-v1-preview.png,0.8777,0.4903,1.8088,646,87968
+27,직업 NPC,1,사서,characters,characters/ew3d-characters-occupationnpc-001-v1.glb,characters/ew3d-characters-occupationnpc-001-v1-preview.png,0.8294,0.4772,1.7434,574,78844
+27,직업 NPC,2,정원사,characters,characters/ew3d-characters-occupationnpc-002-v1.glb,characters/ew3d-characters-occupationnpc-002-v1-preview.png,1.1031,0.4903,1.7434,674,92080
+27,직업 NPC,3,정비사,characters,characters/ew3d-characters-occupationnpc-003-v1.glb,characters/ew3d-characters-occupationnpc-003-v1-preview.png,0.7783,0.4772,1.7434,694,94496
+28,안내 마스코트,1,작은 로봇,characters,characters/ew3d-characters-mascot-001-v1.glb,characters/ew3d-characters-mascot-001-v1-preview.png,0.8078,0.3776,1.095,304,44580
+28,안내 마스코트,2,동물형 안내자,characters,characters/ew3d-characters-mascot-002-v1.glb,characters/ew3d-characters-mascot-002-v1-preview.png,0.3424,0.8979,0.92,764,102052
+28,안내 마스코트,3,탐험 도우미,characters,characters/ew3d-characters-mascot-003-v1.glb,characters/ew3d-characters-mascot-003-v1-preview.png,0.74,0.74,1.11,432,59984
+29,농장 동물,1,양,animals,animals/ew3d-animals-farmanimal-001-v1.glb,animals/ew3d-animals-farmanimal-001-v1-preview.png,0.8176,1.6252,1.1,1220,159496
+29,농장 동물,2,염소,animals,animals/ew3d-animals-farmanimal-002-v1.glb,animals/ew3d-animals-farmanimal-002-v1-preview.png,0.5883,1.6252,1.3393,684,91932
+29,농장 동물,3,소,animals,animals/ew3d-animals-farmanimal-003-v1.glb,animals/ew3d-animals-farmanimal-003-v1-preview.png,0.5883,1.6252,1.1,900,119124
+30,숲의 동물,1,토끼,animals,animals/ew3d-animals-forestanimal-001-v1.glb,animals/ew3d-animals-forestanimal-001-v1-preview.png,0.3424,0.8979,0.92,712,95468
+30,숲의 동물,2,여우,animals,animals/ew3d-animals-forestanimal-002-v1.glb,animals/ew3d-animals-forestanimal-002-v1-preview.png,0.5883,2.031,1.2,836,111088
+30,숲의 동물,3,사슴,animals,animals/ew3d-animals-forestanimal-003-v1.glb,animals/ew3d-animals-forestanimal-003-v1-preview.png,0.6514,1.6252,1.3393,708,94972
+31,새,1,참새,animals,animals/ew3d-animals-bird-001-v1.glb,animals/ew3d-animals-bird-001-v1-preview.png,0.2971,0.6109,0.4264,514,70048
+31,새,2,오리,animals,animals/ew3d-animals-bird-002-v1.glb,animals/ew3d-animals-bird-002-v1-preview.png,0.4501,0.7285,0.4264,514,70044
+31,새,3,왜가리,animals,animals/ew3d-animals-bird-003-v1.glb,animals/ew3d-animals-bird-003-v1-preview.png,0.4501,0.8085,1.1264,514,70056
+32,수중 생물,1,민물고기,animals,animals/ew3d-animals-aquaticlife-001-v1.glb,animals/ew3d-animals-aquaticlife-001-v1-preview.png,0.4,0.7966,0.49,268,39264
+32,수중 생물,2,바다거북,animals,animals/ew3d-animals-aquaticlife-002-v1.glb,animals/ew3d-animals-aquaticlife-002-v1-preview.png,0.8253,0.8423,0.34,640,86000
+32,수중 생물,3,게,animals,animals/ew3d-animals-aquaticlife-003-v1.glb,animals/ew3d-animals-aquaticlife-003-v1-preview.png,1.0112,0.6578,0.3696,616,82952
+33,책상·작업 책상,1,학생용,interior-props,interior-props/ew3d-interior-desk-001-v1.glb,interior-props/ew3d-interior-desk-001-v1-preview.png,0.85,0.6,0.765,120,20480
+33,책상·작업 책상,2,2인용,interior-props,interior-props/ew3d-interior-desk-002-v1.glb,interior-props/ew3d-interior-desk-002-v1-preview.png,1.5,0.6,0.765,120,20464
+33,책상·작업 책상,3,교사용,interior-props,interior-props/ew3d-interior-desk-003-v1.glb,interior-props/ew3d-interior-desk-003-v1-preview.png,1.25,0.6,0.765,180,28040
+34,의자·스툴,1,교실 의자,interior-props,interior-props/ew3d-interior-chair-001-v1.glb,interior-props/ew3d-interior-chair-001-v1-preview.png,0.42,0.43,0.85,96,17632
+34,의자·스툴,2,등받이 의자,interior-props,interior-props/ew3d-interior-chair-002-v1.glb,interior-props/ew3d-interior-chair-002-v1-preview.png,0.55,0.43,0.85,168,26736
+34,의자·스툴,3,실험 스툴,interior-props,interior-props/ew3d-interior-chair-003-v1.glb,interior-props/ew3d-interior-chair-003-v1-preview.png,0.42,0.43,0.4325,344,48900
+35,책장·전시 선반,1,낮은 책장,interior-props,interior-props/ew3d-interior-bookshelf-001-v1.glb,interior-props/ew3d-interior-bookshelf-001-v1-preview.png,1.255,0.3675,1.0,84,16192
+35,책장·전시 선반,2,양면 서가,interior-props,interior-props/ew3d-interior-bookshelf-002-v1.glb,interior-props/ew3d-interior-bookshelf-002-v1-preview.png,1.255,0.6,1.8,72,14408
+35,책장·전시 선반,3,계단형 선반,interior-props,interior-props/ew3d-interior-bookshelf-003-v1.glb,interior-props/ew3d-interior-bookshelf-003-v1-preview.png,1.275,0.3575,1.29,288,42360
+36,수납장·사물함,1,낮은 수납,interior-props,interior-props/ew3d-interior-cabinet-001-v1.glb,interior-props/ew3d-interior-cabinet-001-v1-preview.png,1.1,0.4785,0.9,60,13432
+36,수납장·사물함,2,개인 사물함,interior-props,interior-props/ew3d-interior-cabinet-002-v1.glb,interior-props/ew3d-interior-cabinet-002-v1-preview.png,1.1,0.4785,1.65,228,36856
+36,수납장·사물함,3,도구장,interior-props,interior-props/ew3d-interior-cabinet-003-v1.glb,interior-props/ew3d-interior-cabinet-003-v1-preview.png,1.1,0.4785,1.4,96,17948
+37,칠판·게시판,1,벽 칠판,interior-props,interior-props/ew3d-interior-teachingboard-001-v1.glb,interior-props/ew3d-interior-teachingboard-001-v1-preview.png,1.8,0.2,1.1,36,10336
+37,칠판·게시판,2,이동 화이트보드,interior-props,interior-props/ew3d-interior-teachingboard-002-v1.glb,interior-props/ew3d-interior-teachingboard-002-v1-preview.png,1.5,0.365,1.52,136,22796
+37,칠판·게시판,3,코르크 게시판,interior-props,interior-props/ew3d-interior-teachingboard-003-v1.glb,interior-props/ew3d-interior-teachingboard-003-v1-preview.png,1.5,0.32,1.39,168,27456
+38,실험·공작 작업대,1,과학대,interior-props,interior-props/ew3d-interior-workbench-001-v1.glb,interior-props/ew3d-interior-workbench-001-v1-preview.png,2.1,0.8,1.0875,186,29116
+38,실험·공작 작업대,2,미술대,interior-props,interior-props/ew3d-interior-workbench-002-v1.glb,interior-props/ew3d-interior-workbench-002-v1-preview.png,2.1,0.8,0.851,156,25332
+38,실험·공작 작업대,3,목공대,interior-props,interior-props/ew3d-interior-workbench-003-v1.glb,interior-props/ew3d-interior-workbench-003-v1-preview.png,2.1,1.05,0.92,176,27876
+39,카운터·진열대,1,안내 카운터,interior-props,interior-props/ew3d-interior-counter-001-v1.glb,interior-props/ew3d-interior-counter-001-v1-preview.png,1.73,0.72,1.165,48,11856
+39,카운터·진열대,2,상점 진열,interior-props,interior-props/ew3d-interior-counter-002-v1.glb,interior-props/ew3d-interior-counter-002-v1-preview.png,1.88,0.79,0.92,120,20328
+39,카운터·진열대,3,판매 매대,interior-props,interior-props/ew3d-interior-counter-003-v1.glb,interior-props/ew3d-interior-counter-003-v1-preview.png,1.65,0.85,1.84,60,12712
+40,돌봄·휴식 가구,1,진료 침대,interior-props,interior-props/ew3d-interior-carefurniture-001-v1.glb,interior-props/ew3d-interior-carefurniture-001-v1-preview.png,0.8,1.8,0.92,96,17688
+40,돌봄·휴식 가구,2,대기 소파,interior-props,interior-props/ew3d-interior-carefurniture-002-v1.glb,interior-props/ew3d-interior-carefurniture-002-v1-preview.png,1.76,0.725,1.005,72,14148
+40,돌봄·휴식 가구,3,간이 침상,interior-props,interior-props/ew3d-interior-carefurniture-003-v1.glb,interior-props/ew3d-interior-carefurniture-003-v1-preview.png,0.7951,1.8,0.8367,356,50492
+41,미션 시작 표식,1,책 심볼,mission-props,mission-props/ew3d-mission-missionmarker-001-v1.glb,mission-props/ew3d-mission-missionmarker-001-v1-preview.png,0.61,0.54,0.98,140,24096
+41,미션 시작 표식,2,탐험 나침반,mission-props,mission-props/ew3d-mission-missionmarker-002-v1.glb,mission-props/ew3d-mission-missionmarker-002-v1-preview.png,0.54,0.54,1.04,192,30676
+41,미션 시작 표식,3,협동 심볼,mission-props,mission-props/ew3d-mission-missionmarker-003-v1.glb,mission-props/ew3d-mission-missionmarker-003-v1-preview.png,0.62,0.54,1.12,528,73136
+42,경유지·집결 표식,1,원형 바닥표,mission-props,mission-props/ew3d-mission-checkpoint-001-v1.glb,mission-props/ew3d-mission-checkpoint-001-v1-preview.png,1.0237,1.024,0.0672,344,49112
+42,경유지·집결 표식,2,짝 활동 지점,mission-props,mission-props/ew3d-mission-checkpoint-002-v1.glb,mission-props/ew3d-mission-checkpoint-002-v1-preview.png,1.4795,0.6303,0.052,480,66316
+42,경유지·집결 표식,3,집결 깃발,mission-props,mission-props/ew3d-mission-checkpoint-003-v1.glb,mission-props/ew3d-mission-checkpoint-003-v1-preview.png,0.675,0.35,1.2,56,12016
+43,수집·전달 아이템,1,열쇠,mission-props,mission-props/ew3d-mission-collectible-001-v1.glb,mission-props/ew3d-mission-collectible-001-v1-preview.png,0.3047,0.052,0.4602,264,38420
+43,수집·전달 아이템,2,지도 꾸러미,mission-props,mission-props/ew3d-mission-collectible-002-v1.glb,mission-props/ew3d-mission-collectible-002-v1-preview.png,0.49,0.29,0.1073,104,18908
+43,수집·전달 아이템,3,표본 상자,mission-props,mission-props/ew3d-mission-collectible-003-v1.glb,mission-props/ew3d-mission-collectible-003-v1-preview.png,0.425,0.325,0.26,256,37320
+44,손에 드는 탐구 도구,1,돋보기,mission-props,mission-props/ew3d-mission-handtool-001-v1.glb,mission-props/ew3d-mission-handtool-001-v1-preview.png,0.363,0.055,0.6317,264,38880
+44,손에 드는 탐구 도구,2,작은 삽,mission-props,mission-props/ew3d-mission-handtool-002-v1.glb,mission-props/ew3d-mission-handtool-002-v1-preview.png,0.18,0.05,0.7509,232,34768
+44,손에 드는 탐구 도구,3,채집망,mission-props,mission-props/ew3d-mission-handtool-003-v1.glb,mission-props/ew3d-mission-handtool-003-v1-preview.png,0.431,0.036,0.9556,444,62220
+45,운반 상자·꾸러미,1,열린 상자,mission-props,mission-props/ew3d-mission-carrycrate-001-v1.glb,mission-props/ew3d-mission-carrycrate-001-v1-preview.png,0.675,0.505,0.42,204,30756
+45,운반 상자·꾸러미,2,밀폐 꾸러미,mission-props,mission-props/ew3d-mission-carrycrate-002-v1.glb,mission-props/ew3d-mission-carrycrate-002-v1-preview.png,0.68,0.51,0.445,216,32264
+45,운반 상자·꾸러미,3,손잡이 바구니,mission-props,mission-props/ew3d-mission-carrycrate-003-v1.glb,mission-props/ew3d-mission-carrycrate-003-v1-preview.png,0.675,0.505,0.6175,288,42044
+46,배치 슬롯·작업 영역,1,물건 놓기,mission-props,mission-props/ew3d-mission-placementslot-001-v1.glb,mission-props/ew3d-mission-placementslot-001-v1-preview.png,0.84,0.84,0.044,332,47520
+46,배치 슬롯·작업 영역,2,분류 칸,mission-props,mission-props/ew3d-mission-placementslot-002-v1.glb,mission-props/ew3d-mission-placementslot-002-v1-preview.png,1.65,0.65,0.062,48,12004
+46,배치 슬롯·작업 영역,3,조립 자리,mission-props,mission-props/ew3d-mission-placementslot-003-v1.glb,mission-props/ew3d-mission-placementslot-003-v1-preview.png,1.1,1.1,0.105,60,13160
+47,협동 작업 장치,1,양손 회전판,mission-props,mission-props/ew3d-mission-cooperativestation-001-v1.glb,mission-props/ew3d-mission-cooperativestation-001-v1-preview.png,1.283,0.65,1.088,628,85596
+47,협동 작업 장치,2,짝 맞추기 패널,mission-props,mission-props/ew3d-mission-cooperativestation-002-v1.glb,mission-props/ew3d-mission-cooperativestation-002-v1-preview.png,1.4,0.32,1.26,164,27820
+47,협동 작업 장치,3,2인 운반틀,mission-props,mission-props/ew3d-mission-cooperativestation-003-v1.glb,mission-props/ew3d-mission-cooperativestation-003-v1-preview.png,1.4087,0.49,0.4235,196,31044
+48,스위치·누름판,1,큰 버튼,mission-props,mission-props/ew3d-mission-switch-001-v1.glb,mission-props/ew3d-mission-switch-001-v1-preview.png,0.4,0.36,0.13,76,14512
+48,스위치·누름판,2,회전 손잡이,mission-props,mission-props/ew3d-mission-switch-002-v1.glb,mission-props/ew3d-mission-switch-002-v1-preview.png,0.4,0.36,0.215,72,14048
+48,스위치·누름판,3,발판,mission-props,mission-props/ew3d-mission-switch-003-v1.glb,mission-props/ew3d-mission-switch-003-v1-preview.png,0.4,0.36,0.14,60,13124
+49,작물·텃밭 단위,1,어린 싹,theme-props,theme-props/ew3d-theme-crops-001-v1.glb,theme-props/ew3d-theme-crops-001-v1-preview.png,0.8,0.65,0.18,228,33428
+49,작물·텃밭 단위,2,잎채소,theme-props,theme-props/ew3d-theme-crops-002-v1.glb,theme-props/ew3d-theme-crops-002-v1-preview.png,0.8,0.65,0.35,372,51576
+49,작물·텃밭 단위,3,이삭 작물,theme-props,theme-props/ew3d-theme-crops-003-v1.glb,theme-props/ew3d-theme-crops-003-v1-preview.png,0.81,0.65,0.78,468,63700
+50,과일·수확물,1,사과 묶음,theme-props,theme-props/ew3d-theme-harvest-001-v1.glb,theme-props/ew3d-theme-harvest-001-v1-preview.png,0.3512,0.2847,0.213,324,45588
+50,과일·수확물,2,호박,theme-props,theme-props/ew3d-theme-harvest-002-v1.glb,theme-props/ew3d-theme-harvest-002-v1-preview.png,0.3783,0.3671,0.3657,668,88920
+50,과일·수확물,3,뿌리채소,theme-props,theme-props/ew3d-theme-harvest-003-v1.glb,theme-props/ew3d-theme-harvest-003-v1-preview.png,0.2936,0.2433,0.39,156,24408
+51,음식·요리 재료,1,빵,theme-props,theme-props/ew3d-theme-food-001-v1.glb,theme-props/ew3d-theme-food-001-v1-preview.png,0.4755,0.2352,0.26,116,19976
+51,음식·요리 재료,2,도시락,theme-props,theme-props/ew3d-theme-food-002-v1.glb,theme-props/ew3d-theme-food-002-v1-preview.png,0.49,0.36,0.125,312,44020
+51,음식·요리 재료,3,재료 트레이,theme-props,theme-props/ew3d-theme-food-003-v1.glb,theme-props/ew3d-theme-food-003-v1-preview.png,0.5,0.32,0.13,252,36472
+52,식기·생활 도구,1,컵·접시,theme-props,theme-props/ew3d-theme-tableware-001-v1.glb,theme-props/ew3d-theme-tableware-001-v1-preview.png,0.3721,0.36,0.21,240,35164
+52,식기·생활 도구,2,냄비,theme-props,theme-props/ew3d-theme-tableware-002-v1.glb,theme-props/ew3d-theme-tableware-002-v1-preview.png,0.5926,0.3,0.13,264,38832
+52,식기·생활 도구,3,주전자,theme-props,theme-props/ew3d-theme-tableware-003-v1.glb,theme-props/ew3d-theme-tableware-003-v1-preview.png,0.5449,0.29,0.265,288,41220
+53,공예·제작 재료,1,나무 블록,theme-props,theme-props/ew3d-theme-craftmaterial-001-v1.glb,theme-props/ew3d-theme-craftmaterial-001-v1-preview.png,0.425,0.21,0.24,36,9312
+53,공예·제작 재료,2,점토,theme-props,theme-props/ew3d-theme-craftmaterial-002-v1.glb,theme-props/ew3d-theme-craftmaterial-002-v1-preview.png,0.4931,0.22,0.21,200,29952
+53,공예·제작 재료,3,천·실 묶음,theme-props,theme-props/ew3d-theme-craftmaterial-003-v1.glb,theme-props/ew3d-theme-craftmaterial-003-v1-preview.png,0.525,0.24,0.22,180,27464
+54,상점 상품·포장,1,종이 상자,theme-props,theme-props/ew3d-theme-merchandise-001-v1.glb,theme-props/ew3d-theme-merchandise-001-v1-preview.png,0.28,0.2525,0.307,76,14996
+54,상점 상품·포장,2,병 상품,theme-props,theme-props/ew3d-theme-merchandise-002-v1.glb,theme-props/ew3d-theme-merchandise-002-v1-preview.png,0.15,0.156,0.32,140,23044
+54,상점 상품·포장,3,천 포장,theme-props,theme-props/ew3d-theme-merchandise-003-v1.glb,theme-props/ew3d-theme-merchandise-003-v1-preview.png,0.4037,0.3259,0.325,648,87108
+55,문화·역사 유물,1,토기,theme-props,theme-props/ew3d-theme-culturalreplica-001-v1.glb,theme-props/ew3d-theme-culturalreplica-001-v1-preview.png,0.4199,0.4136,0.35,804,107052
+55,문화·역사 유물,2,청동 도구,theme-props,theme-props/ew3d-theme-culturalreplica-002-v1.glb,theme-props/ew3d-theme-culturalreplica-002-v1-preview.png,0.31,0.07,0.62,88,16812
+55,문화·역사 유물,3,옛 생활용품,theme-props,theme-props/ew3d-theme-culturalreplica-003-v1.glb,theme-props/ew3d-theme-culturalreplica-003-v1-preview.png,0.4151,0.41,0.485,584,79368
+56,악기,1,작은 북,theme-props,theme-props/ew3d-theme-instrument-001-v1.glb,theme-props/ew3d-theme-instrument-001-v1-preview.png,0.4771,0.4763,0.315,328,46928
+56,악기,2,현악기,theme-props,theme-props/ew3d-theme-instrument-002-v1.glb,theme-props/ew3d-theme-instrument-002-v1-preview.png,0.4185,0.1343,1.115,280,40872
+56,악기,3,건반 악기,theme-props,theme-props/ew3d-theme-instrument-003-v1.glb,theme-props/ew3d-theme-instrument-003-v1-preview.png,0.8,0.3,0.2175,252,37256
+57,트로피·기념 조형물,1,탐험,seasonal-reward-props,seasonal-reward-props/ew3d-seasonal-reward-trophy-001-v1.glb,seasonal-reward-props/ew3d-seasonal-reward-trophy-001-v1-preview.png,0.4,0.32,0.62,92,17632
+57,트로피·기념 조형물,2,협력,seasonal-reward-props,seasonal-reward-props/ew3d-seasonal-reward-trophy-002-v1.glb,seasonal-reward-props/ew3d-seasonal-reward-trophy-002-v1-preview.png,0.4429,0.32,0.5717,460,63388
+57,트로피·기념 조형물,3,만들기,seasonal-reward-props,seasonal-reward-props/ew3d-seasonal-reward-trophy-003-v1.glb,seasonal-reward-props/ew3d-seasonal-reward-trophy-003-v1-preview.png,0.4826,0.32,0.47,268,39192
+58,메달·배지,1,책,seasonal-reward-props,seasonal-reward-props/ew3d-seasonal-reward-badge-001-v1.glb,seasonal-reward-props/ew3d-seasonal-reward-badge-001-v1-preview.png,0.28,0.07,0.4857,216,33380
+58,메달·배지,2,나침반,seasonal-reward-props,seasonal-reward-props/ew3d-seasonal-reward-badge-002-v1.glb,seasonal-reward-props/ew3d-seasonal-reward-badge-002-v1-preview.png,0.28,0.0805,0.4857,208,32432
+58,메달·배지,3,연결 고리,seasonal-reward-props,seasonal-reward-props/ew3d-seasonal-reward-badge-003-v1.glb,seasonal-reward-props/ew3d-seasonal-reward-badge-003-v1-preview.png,0.28,0.068,0.4857,480,66032
+59,수집 전시대,1,표본 진열,seasonal-reward-props,seasonal-reward-props/ew3d-seasonal-reward-collectiondisplay-001-v1.glb,seasonal-reward-props/ew3d-seasonal-reward-collectiondisplay-001-v1-preview.png,1.4,0.6,0.79,264,39148
+59,수집 전시대,2,탐험 기념,seasonal-reward-props,seasonal-reward-props/ew3d-seasonal-reward-collectiondisplay-002-v1.glb,seasonal-reward-props/ew3d-seasonal-reward-collectiondisplay-002-v1-preview.png,1.8,0.82,0.51,36,10788
+59,수집 전시대,3,학급 공동 전시,seasonal-reward-props,seasonal-reward-props/ew3d-seasonal-reward-collectiondisplay-003-v1.glb,seasonal-reward-props/ew3d-seasonal-reward-collectiondisplay-003-v1-preview.png,1.97,0.57,1.02,72,14380
+60,축제 가랜드·현수 장식,1,삼각 깃발,seasonal-reward-props,seasonal-reward-props/ew3d-seasonal-reward-garland-001-v1.glb,seasonal-reward-props/ew3d-seasonal-reward-garland-001-v1-preview.png,3.0139,0.03,0.7433,360,50704
+60,축제 가랜드·현수 장식,2,꽃 장식,seasonal-reward-props,seasonal-reward-props/ew3d-seasonal-reward-garland-002-v1.glb,seasonal-reward-props/ew3d-seasonal-reward-garland-002-v1-preview.png,3.0139,0.1924,0.6333,1896,244248
+60,축제 가랜드·현수 장식,3,종이 띠,seasonal-reward-props,seasonal-reward-props/ew3d-seasonal-reward-garland-003-v1.glb,seasonal-reward-props/ew3d-seasonal-reward-garland-003-v1-preview.png,3.0139,0.03,0.7033,360,50692
+61,풍선·등 장식,1,줄 달린 풍선,seasonal-reward-props,seasonal-reward-props/ew3d-seasonal-reward-hangingdecor-001-v1.glb,seasonal-reward-props/ew3d-seasonal-reward-hangingdecor-001-v1-preview.png,0.4185,0.398,1.2413,146,24020
+61,풍선·등 장식,2,종이등,seasonal-reward-props,seasonal-reward-props/ew3d-seasonal-reward-hangingdecor-002-v1.glb,seasonal-reward-props/ew3d-seasonal-reward-hangingdecor-002-v1-preview.png,0.44,0.44,0.875,200,30704
+61,풍선·등 장식,3,매단 별,seasonal-reward-props,seasonal-reward-props/ew3d-seasonal-reward-hangingdecor-003-v1.glb,seasonal-reward-props/ew3d-seasonal-reward-hangingdecor-003-v1-preview.png,0.4375,0.07,0.8861,60,12532
+62,눈·얼음 덩어리,1,낮은 눈더미,seasonal-reward-props,seasonal-reward-props/ew3d-seasonal-reward-snowice-001-v1.glb,seasonal-reward-props/ew3d-seasonal-reward-snowice-001-v1-preview.png,1.6753,0.9832,0.41,156,24472
+62,눈·얼음 덩어리,2,매단 고드름,seasonal-reward-props,seasonal-reward-props/ew3d-seasonal-reward-snowice-002-v1.glb,seasonal-reward-props/ew3d-seasonal-reward-snowice-002-v1-preview.png,0.9,0.14,0.51,60,12468
+62,눈·얼음 덩어리,3,얼음 조각,seasonal-reward-props,seasonal-reward-props/ew3d-seasonal-reward-snowice-003-v1.glb,seasonal-reward-props/ew3d-seasonal-reward-snowice-003-v1-preview.png,0.6853,0.4914,0.9,60,12352
+63,계절 식생 교체형,1,새싹,seasonal-reward-props,seasonal-reward-props/ew3d-seasonal-reward-seasonalvegetation-001-v1.glb,seasonal-reward-props/ew3d-seasonal-reward-seasonalvegetation-001-v1-preview.png,3.0378,2.4604,3.791,1420,184024
+63,계절 식생 교체형,2,단풍,seasonal-reward-props,seasonal-reward-props/ew3d-seasonal-reward-seasonalvegetation-002-v1.glb,seasonal-reward-props/ew3d-seasonal-reward-seasonalvegetation-002-v1-preview.png,2.7217,1.4759,3.95,332,46872
+63,계절 식생 교체형,3,낙엽 진 수형,seasonal-reward-props,seasonal-reward-props/ew3d-seasonal-reward-seasonalvegetation-003-v1.glb,seasonal-reward-props/ew3d-seasonal-reward-seasonalvegetation-003-v1-preview.png,2.0956,0.3295,3.4,176,27248
+64,먼 배경 실루엣,1,먼 산,seasonal-reward-props,seasonal-reward-props/ew3d-seasonal-reward-backdrop-001-v1.glb,seasonal-reward-props/ew3d-seasonal-reward-backdrop-001-v1-preview.png,14.0,4.0,4.0693,213,31676
+64,먼 배경 실루엣,2,먼 숲,seasonal-reward-props,seasonal-reward-props/ew3d-seasonal-reward-backdrop-002-v1.glb,seasonal-reward-props/ew3d-seasonal-reward-backdrop-002-v1-preview.png,11.1442,2.1295,3.7,1088,141972
+64,먼 배경 실루엣,3,먼 섬,seasonal-reward-props,seasonal-reward-props/ew3d-seasonal-reward-backdrop-003-v1.glb,seasonal-reward-props/ew3d-seasonal-reward-backdrop-003-v1-preview.png,11.7933,4.6094,3.216,1332,172728

@@ -1,0 +1,33 @@
+{
+  "number": 3,
+  "slug": "regionalvegetation",
+  "koreanName": "지역형 식생",
+  "variant": 2,
+  "variantName": "야자수",
+  "group": "자연물",
+  "folder": "nature-props",
+  "assetId": "ew3d-nature-regionalvegetation-002",
+  "glb": "nature-props/ew3d-nature-regionalvegetation-002-v1.glb",
+  "preview": "nature-props/ew3d-nature-regionalvegetation-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.9465,
+    "depth": 3.0223,
+    "height": 4.0439
+  },
+  "triangles": 120,
+  "bytes": 19936,
+  "geometrySHA256": "fbc01b489167f427731ffeaabd2b1aa20d5d35ebd50dd0a292efa14a31780008",
+  "fileSHA256": "b21d3c72ed83c3eeea2705fef1daf6a6f20a321a1063cbcc190271df32dff659",
+  "anchors": {},
+  "regions": [],
+  "notes": [],
+  "rule": "높이2.5~6. 줄기·잎의 대표 구조를 살리고 가는 잎은 넓은 불투명 면으로 단순화합니다. 변형별 식생 이름을 구별합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

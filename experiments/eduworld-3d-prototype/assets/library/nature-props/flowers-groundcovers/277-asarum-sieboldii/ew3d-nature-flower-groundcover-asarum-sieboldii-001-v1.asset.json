@@ -1,0 +1,78 @@
+{
+  "number": 277,
+  "koreanName": "족도리풀",
+  "scientificName": "Asarum sieboldii",
+  "modeledTaxon": "Asarum sieboldii",
+  "slug": "asarum-sieboldii",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "족도리풀"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-asarum-sieboldii-001-v1",
+  "glb": "277-asarum-sieboldii/ew3d-nature-flower-groundcover-asarum-sieboldii-001-v1.glb",
+  "preview": "277-asarum-sieboldii/ew3d-nature-flower-groundcover-asarum-sieboldii-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3478,
+    "depth": 0.3857,
+    "height": 0.094
+  },
+  "triangles": 2256,
+  "bytes": 290872,
+  "habit": "mat",
+  "floralArchitecture": "foliage",
+  "leafType": "heart",
+  "signature": "mat / foliage / heart 잎",
+  "petalColor": "9DAF98",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.03069675887468931,
+        0.002562981360530852,
+        0.03339609809169264
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.060747464480462435,
+        0.002562981360530852,
+        0.03339609809169264
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.02357998896561543,
+        0.002562981360530852,
+        0.08311836763270453
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.039409569835281696,
+        0.002562981360530852,
+        -0.06588925282483618
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "cac7da1dc584d064323ab2c6ad81f56fdd94d577092dc73d2393b73dab6b57d3",
+  "fileSHA256": "a1b0e5e0bd3a2c6fb1f4f2d58a331ff41b1ab8167052c1a0c4be11fce59b5add",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

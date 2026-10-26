@@ -1,0 +1,62 @@
+{
+  "number": 202,
+  "koreanName": "제비동자꽃",
+  "scientificName": "Lychnis wilfordii",
+  "modeledTaxon": "Lychnis wilfordii",
+  "slug": "lychnis-wilfordii",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "제비동자꽃"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-lychnis-wilfordii-001-v1",
+  "glb": "202-lychnis-wilfordii/ew3d-nature-flower-groundcover-lychnis-wilfordii-001-v1.glb",
+  "preview": "202-lychnis-wilfordii/ew3d-nature-flower-groundcover-lychnis-wilfordii-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3473,
+    "depth": 0.3925,
+    "height": 0.4802
+  },
+  "triangles": 1452,
+  "bytes": 189736,
+  "habit": "clump",
+  "floralArchitecture": "fringed",
+  "leafType": "lance",
+  "signature": "clump / fringed / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "E2B0B8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.014257657085786385,
+        0.0013055594874916189,
+        0.01941213245037539
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.014257657085786385,
+        0.0013055594874916189,
+        0.01941213245037539
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "4734b5cb6673de18b61ccaf70cebc8da0498a10372e2a0e02c61ac6897a741bc",
+  "fileSHA256": "74c3078d5a9836f2be94ffb08cbbcd4c90e395ea2e63ff056a8299e152458374",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

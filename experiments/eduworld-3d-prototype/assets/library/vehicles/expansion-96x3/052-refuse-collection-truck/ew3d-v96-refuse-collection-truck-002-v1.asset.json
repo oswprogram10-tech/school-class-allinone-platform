@@ -1,0 +1,135 @@
+{
+  "number": 52,
+  "groupNumber": 9,
+  "group": "공공·생활 서비스 차량",
+  "name": "쓰레기 수거차",
+  "slug": "refuse-collection-truck",
+  "identifyingStructure": "큰 압축함·뒤 투입구",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "쓰레기 수거차",
+  "scientificName": "refuse collection truck",
+  "form": "refuse-collection-truck",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "보강 프레임·확장형",
+  "visualSignature": "2축 바퀴 · 분리 운전석 · 3단 패널 보강 · 뒤 투입구·압축 적재실 · 서비스 장비 구성 2",
+  "designFeatures": [
+    "2축 바퀴",
+    "분리 운전석",
+    "3단 패널 보강",
+    "뒤 투입구·압축 적재실",
+    "서비스 장비 구성 2"
+  ],
+  "assetId": "ew3d-v96-refuse-collection-truck-002-v1",
+  "glb": "052-refuse-collection-truck/ew3d-v96-refuse-collection-truck-002-v1.glb",
+  "preview": "052-refuse-collection-truck/ew3d-v96-refuse-collection-truck-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4147,
+    "depth": 3.9028,
+    "height": 1.6587
+  },
+  "triangles": 1940,
+  "bytes": 253564,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.585,
+        0.2632305362890924,
+        1.0435055602998289
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.585,
+        0.2632305362890924,
+        1.0435055602998289
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.585,
+        0.2632305362890924,
+        -1.2412944397001713
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.585,
+        0.2632305362890924,
+        -1.2412944397001713
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "cab-4": {
+      "position": [
+        -0.0,
+        0.8787305362890923,
+        -1.3483944397001708
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.951394439700171
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "88d3c3420eed6c40abd2bbb97a0ff858db622c257507ecc54146367d07e419a2",
+  "fileSHA256": "d04914884ac940bd3735103f07342cf352ce1f9f3d209135cfab16dc436c4250",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "number": 64,
+  "groupNumber": 11,
+  "group": "농업·농촌 이동 수단",
+  "name": "과수원 방제차",
+  "slug": "orchard-sprayer",
+  "identifyingStructure": "원통형 약액 탱크·뒤 송풍기",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "과수원 방제차",
+  "scientificName": "orchard sprayer",
+  "form": "orchard-sprayer",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "2축 바퀴 · 분리 운전석 · 약액 탱크·뒤 송풍기 · 농작업 부속 구성 1",
+  "designFeatures": [
+    "2축 바퀴",
+    "분리 운전석",
+    "약액 탱크·뒤 송풍기",
+    "농작업 부속 구성 1"
+  ],
+  "assetId": "ew3d-v96-orchard-sprayer-001-v1",
+  "glb": "064-orchard-sprayer/ew3d-v96-orchard-sprayer-001-v1.glb",
+  "preview": "064-orchard-sprayer/ew3d-v96-orchard-sprayer-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3055,
+    "depth": 2.535,
+    "height": 1.4054
+  },
+  "triangles": 1516,
+  "bytes": 199832,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.525,
+        0.2827290945327288,
+        0.768
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.525,
+        0.2827290945327288,
+        0.768
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.525,
+        0.2827290945327288,
+        -0.768
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.525,
+        0.2827290945327288,
+        -0.768
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "cab-4": {
+      "position": [
+        -0.0,
+        0.9112290945327287,
+        -0.84
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.2674999999999998
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "ce12a20e4041213f980b71980660ec0f83c250b01753caae292d5c7a04fe3d27",
+  "fileSHA256": "8391b9f9c60b1d56d8452f99fd94d30d3ad8522cfa971877dcf74eb169e15536",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

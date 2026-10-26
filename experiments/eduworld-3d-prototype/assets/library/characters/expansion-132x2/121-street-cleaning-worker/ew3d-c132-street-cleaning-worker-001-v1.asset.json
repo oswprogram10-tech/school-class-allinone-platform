@@ -1,0 +1,168 @@
+{
+  "number": 121,
+  "groupNumber": 21,
+  "group": "환경·공공 관리",
+  "name": "환경 미화원",
+  "slug": "street-cleaning-worker",
+  "kind": "character",
+  "identifyingFeatures": "작업 조끼·빗자루·수거 봉투",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "환경 미화원",
+  "scientificName": "street cleaning worker",
+  "form": "street-cleaning-worker",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-street-cleaning-worker-001-v1",
+  "glb": "121-street-cleaning-worker/ew3d-c132-street-cleaning-worker-001-v1.glb",
+  "preview": "121-street-cleaning-worker/ew3d-c132-street-cleaning-worker-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7623,
+    "depth": 0.5461,
+    "height": 1.7469
+  },
+  "nominalBodyHeightGameUnits": 1.696,
+  "triangles": 1054,
+  "bytes": 143188,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.27452662363180846,
+        0.9101442585112521,
+        0.08709982688978649
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.28330372835895895,
+        0.9101442585112521,
+        0.14092556260819386
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.06313827971951763,
+        1.5080992498557413,
+        0.19279399884593187
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.042555892236627764,
+        1.5080992498557413,
+        0.19279399884593187
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.010291193741444937,
+        1.487547605308713,
+        0.023487593768032305
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.010291193741444937,
+        0.0,
+        0.0577403346797461
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.1228359138799331,
+        0.0,
+        0.0577403346797461
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.10225352639704323,
+        0.0,
+        0.0577403346797461
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.010291193741444937,
+        0.9982227351413733,
+        0.5911044431621465
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.010291193741444937,
+        0.05,
+        0.27304327755337565
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "coverall 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "utility 착용 소품",
+    "broom 손 도구",
+    "broom 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "coverall",
+    "headgear": "cap",
+    "primary": "broom",
+    "secondary": "utility",
+    "pose": "single"
+  },
+  "visualSignature": "뒤로 묶은 머리 · coverall 역할 의상 · single 정적 자세 · cap 머리 장비 · utility 착용 소품 · broom 손 도구 · broom 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "d9921b6a9e2dc28971eb9592ebfeb0f1f29f72313f7b3f592d784dd5889d7a36",
+  "fileSHA256": "8bf56a474ae7af913bbffe3f35fa81d71104d1988cc81c95b8eabe78bd4a7147",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

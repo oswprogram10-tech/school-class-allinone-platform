@@ -1,0 +1,80 @@
+{
+  "number": 12,
+  "koreanName": "당단풍나무",
+  "scientificName": "Acer pseudosieboldianum",
+  "slug": "acer-pseudosieboldianum",
+  "groupNumber": 3,
+  "group": "단풍나무 A",
+  "architecture": "maple",
+  "leafType": "palmate",
+  "signature": "여러 갈래 잎·갈라지는 줄기",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-acer-pseudosieboldianum-003-v1",
+  "glb": "012-acer-pseudosieboldianum/ew3d-nature-broadleaf-acer-pseudosieboldianum-003-v1.glb",
+  "preview": "012-acer-pseudosieboldianum/ew3d-nature-broadleaf-acer-pseudosieboldianum-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.8412,
+    "depth": 6.3698,
+    "height": 4.4797
+  },
+  "triangles": 2792,
+  "bytes": 359080,
+  "geometrySHA256": "873ecc7b9f3be3ed80aa927c31a7a674a1ab7663af92200e612dda01277d84d6",
+  "fileSHA256": "c710300f12edc353c7007fef34379eed1cb0a00181c1b47f27cc09d53ac16ed1",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.057490788252061664,
+        0.011888304580399774,
+        -0.20078864148060216
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.1143370519793572,
+        1.4858083045803996,
+        -0.04638361039527375
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.13605063673095943,
+        3.6045683045804,
+        0.377214532736319
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.23214239999999997,
+      "height": 1.47392,
+      "center": [
+        0.057490788252061664,
+        0.7488483045803997,
+        -0.20078864148060216
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "number": 86,
+  "groupNumber": 11,
+  "group": "물가·바다 조류",
+  "koreanName": "큰고니",
+  "slug": "whooper-swan",
+  "silhouetteCue": "큰 몸통·아주 긴 목·넓은 발",
+  "habitat": "습지·하천·해안",
+  "placement": "ground",
+  "scaleClass": "소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/086-whooper-swan/ew3d-a160-whooper-swan-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "whooper swan",
+  "form": "whooper-swan",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-whooper-swan-001-v1",
+  "glb": "086-whooper-swan/ew3d-a160-whooper-swan-001-v1.glb",
+  "preview": "086-whooper-swan/ew3d-a160-whooper-swan-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5435,
+    "depth": 1.3191,
+    "height": 1.5164
+  },
+  "triangles": 1068,
+  "bytes": 144676,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.1322718183782336,
+        1.3769719069066744,
+        0.48952236142783406
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.1322718183782336,
+        1.3769719069066744,
+        0.48952236142783406
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.1547,
+        0.0,
+        0.12101123170731706
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.1547,
+        0.0,
+        0.12101123170731706
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.6428576433052204,
+        0.07551123170731705
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.3525626433052205,
+        0.38491123170731706
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.7581813216526102,
+        0.659571231707317
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "굽은 긴 목·큰 흰 몸·물갈퀴"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 3,
+    "rearToesPerFoot": 1,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "e18db55c9272dd1d23a60e71b21f3b1de7fb6c5ac6b24ae290f4334c094aa5c2",
+  "fileSHA256": "e29129b1bdb11dbfaf0ba7d62f32692dae30dc5709ab2725b389e71638342644",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

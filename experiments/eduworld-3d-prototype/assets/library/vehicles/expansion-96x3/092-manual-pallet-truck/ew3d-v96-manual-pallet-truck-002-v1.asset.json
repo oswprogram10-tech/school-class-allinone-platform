@@ -1,0 +1,106 @@
+{
+  "number": 92,
+  "groupNumber": 16,
+  "group": "산업·시설 내 운반 수단",
+  "name": "핸드 팔레트 트럭",
+  "slug": "manual-pallet-truck",
+  "identifyingStructure": "낮은 두 포크·조작 손잡이",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "핸드 팔레트 트럭",
+  "scientificName": "manual pallet truck",
+  "form": "manual-pallet-truck",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "보강 프레임·확장형",
+  "visualSignature": "낮은 팔레트 포크·조작 핸들 · 운반·지지 구조 2",
+  "designFeatures": [
+    "낮은 팔레트 포크·조작 핸들",
+    "운반·지지 구조 2"
+  ],
+  "assetId": "ew3d-v96-manual-pallet-truck-002-v1",
+  "glb": "092-manual-pallet-truck/ew3d-v96-manual-pallet-truck-002-v1.glb",
+  "preview": "092-manual-pallet-truck/ew3d-v96-manual-pallet-truck-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.66,
+    "depth": 1.6379,
+    "height": 1.2804
+  },
+  "triangles": 1088,
+  "bytes": 145332,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.23,
+        0.08774351209636412,
+        -0.643939888795058
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.23,
+        0.08774351209636412,
+        -0.643939888795058
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        -0.0,
+        0.09774351209636413,
+        0.5760601112049419
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -0.8189398887950581
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "f4c0be2bfb908e377171df886cb74650c783d0dd2cb4232d5a680d96ca37512a",
+  "fileSHA256": "eb174691a9edbebff2891f6328cdfe9f6b2baad99add6b4a73be6f1dc322a9a3",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "number": 156,
+  "groupNumber": 20,
+  "group": "지상·습지의 소형 관찰 생물",
+  "koreanName": "장수풍뎅이",
+  "slug": "rhinoceros-beetle",
+  "silhouetteCue": "머리 뿔·둥근 딱지날개·굵은 다리",
+  "habitat": "흙·낙엽·풀밭·습지",
+  "placement": "ground",
+  "scaleClass": "미소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/156-rhinoceros-beetle/ew3d-a160-rhinoceros-beetle-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "rhinoceros beetle",
+  "form": "rhinoceros-beetle",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-rhinoceros-beetle-001-v1",
+  "glb": "156-rhinoceros-beetle/ew3d-a160-rhinoceros-beetle-001-v1.glb",
+  "preview": "156-rhinoceros-beetle/ew3d-a160-rhinoceros-beetle-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0542,
+    "depth": 0.084,
+    "height": 0.0485
+  },
+  "triangles": 1176,
+  "bytes": 157736,
+  "frontAxis": "+Z",
+  "anchors": {
+    "leg.-1.0": {
+      "position": [
+        -0.026666666666666665,
+        0.0002321079318112271,
+        0.01799360182484076
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.1": {
+      "position": [
+        -0.026666666666666665,
+        0.0002321079318112271,
+        0.0004936018248407588
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.2": {
+      "position": [
+        -0.026666666666666665,
+        0.0002321079318112271,
+        -0.01700639817515924
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.0": {
+      "position": [
+        0.026666666666666665,
+        0.0002321079318112271,
+        0.01799360182484076
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.1": {
+      "position": [
+        0.026666666666666665,
+        0.0002321079318112271,
+        0.0004936018248407588
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.2": {
+      "position": [
+        0.026666666666666665,
+        0.0002321079318112271,
+        -0.01700639817515924
+      ],
+      "kind": "limb-tip"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "ground-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "ground-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.02424825191295975,
+        0.042006398175159235
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "수컷 대표형 머리뿔·가슴뿔·둥근 딱지날개"
+  ],
+  "anatomy": {
+    "bodyPlan": "adult-insect",
+    "legCount": 6,
+    "antennaCount": 2,
+    "visibleBodyRegions": 3,
+    "wingCountRepresented": 0
+  },
+  "recommendedDisplayScale": 3.5708845917835323,
+  "appliedScale": 1.0,
+  "geometrySHA256": "e6a3a47f3e306780111ad6e59ff42b886a24f3281da3b6edf169b01af636f2e7",
+  "fileSHA256": "39236593a4463540d3d72e204a05c31e0362d772a04bdc7ec5891211815fc998",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

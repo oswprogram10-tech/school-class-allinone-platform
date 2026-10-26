@@ -1,0 +1,113 @@
+{
+  "number": 188,
+  "koreanName": "남방갈대",
+  "scientificName": "Phragmites karka",
+  "group": "갈대·정수식물",
+  "groupNumber": 4,
+  "kind": "plant",
+  "form": "reed",
+  "height": 1.5,
+  "seed": 3788439971,
+  "variantCount": 2,
+  "slug": "phragmites-karka",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "마디 줄기·긴 잎·원추 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-phragmites-karka-002-v1",
+  "glb": "188-phragmites-karka/ew3d-nature-landscape-plus-phragmites-karka-002-v1.glb",
+  "preview": "188-phragmites-karka/ew3d-nature-landscape-plus-phragmites-karka-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.6955,
+    "depth": 1.6378,
+    "height": 1.9608
+  },
+  "triangles": 7532,
+  "bytes": 957808,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.2757575955107195,
+        0.0007063134696217,
+        0.013306208990451707
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.18290721234524707,
+        0.0007063134696217,
+        0.19163627539093175
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.03483628806829811,
+        0.0007063134696217,
+        -0.24968309487917867
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.17238748478874685,
+        0.0007063134696217,
+        0.22281525096842617
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        -0.2482073586546803,
+        0.0007063134696217,
+        -0.032674467448478774
+      ],
+      "kind": "planting-point"
+    },
+    "root-05": {
+      "position": [
+        0.23450670511066704,
+        0.0007063134696217,
+        -0.1283935940172821
+      ],
+      "kind": "planting-point"
+    },
+    "root-06": {
+      "position": [
+        -0.05677300047813402,
+        0.0007063134696217,
+        0.26825631668490346
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        0.011757595510719476,
+        0.0007063134696217,
+        0.013306208990451707
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "8032389acdf8166b166683ff90c93f68a96302f991b818da8b3b9740ba825062",
+  "fileSHA256": "4b9eb25ff61a0d6b613990e46a5936a19eee980c12aacb7830401623dae57d3e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,79 @@
+{
+  "number": 54,
+  "koreanName": "능수버들",
+  "scientificName": "Salix pseudolasiogyne",
+  "slug": "salix-pseudolasiogyne",
+  "groupNumber": 11,
+  "group": "버드나무",
+  "architecture": "weeping",
+  "leafType": "lance",
+  "signature": "아래로 늘어지는 가는 가지·좁은 잎",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-salix-pseudolasiogyne-001-v1",
+  "glb": "054-salix-pseudolasiogyne/ew3d-nature-broadleaf-salix-pseudolasiogyne-001-v1.glb",
+  "preview": "054-salix-pseudolasiogyne/ew3d-nature-broadleaf-salix-pseudolasiogyne-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.9099,
+    "depth": 6.5146,
+    "height": 5.5316
+  },
+  "triangles": 4610,
+  "bytes": 587932,
+  "geometrySHA256": "ef7a2de94b44eb3ed6e1fb9bea29c068b50b2c10b4e26e669949900bfe50c768",
+  "fileSHA256": "9be138d6e405b572b513e142f1b197bea0eb320b06a3f627a030eac99d0d62b6",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.15777583323271216,
+        0.0026082066721464948,
+        -0.09543868943586165
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.11179981596705202,
+        1.9406082066721466,
+        -0.06516219724784911
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.09357951702633978,
+        4.448608206672147,
+        -0.0826754024219905
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.28728,
+      "height": 1.9380000000000002,
+      "center": [
+        -0.15777583323271216,
+        0.9716082066721465,
+        -0.09543868943586165
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

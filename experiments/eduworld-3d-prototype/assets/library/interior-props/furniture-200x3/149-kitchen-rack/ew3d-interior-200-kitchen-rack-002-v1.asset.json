@@ -1,0 +1,111 @@
+{
+  "number": 149,
+  "localIndex": 8,
+  "groupNumber": 15,
+  "group": "주방 가구",
+  "koreanName": "오픈 주방 랙",
+  "scientificName": "kitchen rack",
+  "slug": "kitchen-rack",
+  "form": "kitchen-rack",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "2열·4단 수납 · 보강·분할형",
+  "designFeatures": [
+    "2열·4단 수납",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-kitchen-rack-002-v1",
+  "glb": "149-kitchen-rack/ew3d-interior-200-kitchen-rack-002-v1.glb",
+  "preview": "149-kitchen-rack/ew3d-interior-200-kitchen-rack-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.056,
+    "depth": 0.4725,
+    "height": 1.5
+  },
+  "triangles": 176,
+  "bytes": 29352,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.264,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.264,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        -0.264,
+        0.41275000000000006,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.264,
+        0.41275000000000006,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        -0.264,
+        0.7765,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        0.264,
+        0.7765,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-06": {
+      "position": [
+        -0.264,
+        1.14025,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-07": {
+      "position": [
+        0.264,
+        1.14025,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "027483001e1c69306272645f3b4069ec129585caa7947b003547286186218c6d",
+  "fileSHA256": "75b862bc04af25c1bbab1f104ed00f9eade1c10cfb0e22de73e13df75b47a4d6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

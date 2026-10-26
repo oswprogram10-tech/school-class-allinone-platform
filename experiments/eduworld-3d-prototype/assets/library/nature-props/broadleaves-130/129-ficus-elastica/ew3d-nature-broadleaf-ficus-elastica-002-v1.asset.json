@@ -1,0 +1,79 @@
+{
+  "number": 129,
+  "koreanName": "인도고무나무",
+  "scientificName": "Ficus elastica",
+  "slug": "ficus-elastica",
+  "groupNumber": 26,
+  "group": "열대·아열대 나무",
+  "architecture": "rubber",
+  "leafType": "large-oval",
+  "signature": "크고 두꺼운 잎·굵은 줄기·일부 공중뿌리",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-ficus-elastica-002-v1",
+  "glb": "129-ficus-elastica/ew3d-nature-broadleaf-ficus-elastica-002-v1.glb",
+  "preview": "129-ficus-elastica/ew3d-nature-broadleaf-ficus-elastica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.9471,
+    "depth": 8.4019,
+    "height": 6.4198
+  },
+  "triangles": 3468,
+  "bytes": 444044,
+  "geometrySHA256": "6aa96b15a87324b176074e63c0a29af9c8b3082fbd68c82092bf18bac6e67e73",
+  "fileSHA256": "f5afdd25c96bff7cc9ae4104136bfe79740f93bc51f32849f988a1ca95593917",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.10652804204190303,
+        0.010017991200511363,
+        -0.21474032370778917
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.015891862645805943,
+        2.124577991200512,
+        -0.15674168572492847
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.12335869274067109,
+        5.164257991200513,
+        -0.18810670246958056
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.33304320000000004,
+      "height": 2.1145600000000004,
+      "center": [
+        0.10652804204190303,
+        1.0672979912005116,
+        -0.21474032370778917
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "number": 109,
+  "localIndex": 8,
+  "groupNumber": 11,
+  "group": "미술·음악 가구",
+  "koreanName": "피아노 벤치",
+  "scientificName": "piano bench",
+  "slug": "piano-bench",
+  "form": "piano-bench",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · 직선 상판 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "직선 상판",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-piano-bench-001-v1",
+  "glb": "109-piano-bench/ew3d-interior-200-piano-bench-001-v1.glb",
+  "preview": "109-piano-bench/ew3d-interior-200-piano-bench-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.85,
+    "depth": 0.38,
+    "height": 0.5075
+  },
+  "triangles": 104,
+  "bytes": 19084,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.512,
+        0.0
+      ],
+      "kind": "seat"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "4f07b0d279ef3380147290e5208dc8097752126c24355dde108db6b30b7f35e5",
+  "fileSHA256": "adf9e0817b0497dd2a1e967a5f097da026e22429d00ac549506705aed691511e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

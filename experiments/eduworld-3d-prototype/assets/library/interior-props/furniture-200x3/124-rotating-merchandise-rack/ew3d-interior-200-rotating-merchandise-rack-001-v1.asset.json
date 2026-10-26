@@ -1,0 +1,62 @@
+{
+  "number": 124,
+  "localIndex": 3,
+  "groupNumber": 13,
+  "group": "상점·판매 가구",
+  "koreanName": "회전 상품 진열대",
+  "scientificName": "rotating merchandise rack",
+  "slug": "rotating-merchandise-rack",
+  "form": "rotating-merchandise-rack",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "기본 균형형",
+  "designFeatures": [
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-rotating-merchandise-rack-001-v1",
+  "glb": "124-rotating-merchandise-rack/ew3d-interior-200-rotating-merchandise-rack-001-v1.glb",
+  "preview": "124-rotating-merchandise-rack/ew3d-interior-200-rotating-merchandise-rack-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9,
+    "depth": 0.9,
+    "height": 1.5
+  },
+  "triangles": 300,
+  "bytes": 44128,
+  "anchors": {
+    "display-surface-00": {
+      "position": [
+        0.22,
+        0.506,
+        0.0
+      ],
+      "kind": "display-surface"
+    },
+    "display-surface-01": {
+      "position": [
+        0.22,
+        0.8260000000000001,
+        0.0
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "d4449b87ba0cd11741b82cf2a2ff58d0f2c03703f13df2d333aebe2dcf80c082",
+  "fileSHA256": "0f69fe7bd639da6ae54ecfd9f3d1bd8b5e58cc5fc596b15872f03ba7cce612f8",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

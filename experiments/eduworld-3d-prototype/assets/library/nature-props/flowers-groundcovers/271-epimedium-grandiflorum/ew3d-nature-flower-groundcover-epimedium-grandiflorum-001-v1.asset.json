@@ -1,0 +1,78 @@
+{
+  "number": 271,
+  "koreanName": "에피메디움",
+  "scientificName": "Epimedium grandiflorum",
+  "modeledTaxon": "Epimedium grandiflorum",
+  "slug": "epimedium-grandiflorum",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "에피메디움"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-epimedium-grandiflorum-001-v1",
+  "glb": "271-epimedium-grandiflorum/ew3d-nature-flower-groundcover-epimedium-grandiflorum-001-v1.glb",
+  "preview": "271-epimedium-grandiflorum/ew3d-nature-flower-groundcover-epimedium-grandiflorum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4382,
+    "depth": 0.5421,
+    "height": 0.2146
+  },
+  "triangles": 7590,
+  "bytes": 963900,
+  "habit": "mat",
+  "floralArchitecture": "epimedium",
+  "leafType": "trifoliate",
+  "signature": "mat / epimedium / trifoliate 잎 / 5갈래 기본 화피",
+  "petalColor": "E9D7B7",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.05056958560429728,
+        0.005438177381598579,
+        0.05481378201729761
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.09644239515948341,
+        0.005438177381598579,
+        0.05481378201729761
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.032284605895114074,
+        0.005438177381598579,
+        0.1307155006401136
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.06386980966987826,
+        0.005438177381598579,
+        -0.09674665233532456
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "ffa603aab58ba1f189989baa8e7bfd8cfe15e8d9010c4f71c1dcff55ae379bb6",
+  "fileSHA256": "52d1080092b7883de8e39eb3e4fe9434be0de03a882c85947c71c9805f60aca0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

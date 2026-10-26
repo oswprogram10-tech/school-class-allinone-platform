@@ -1,0 +1,60 @@
+{
+  "number": 3,
+  "localIndex": 2,
+  "groupNumber": 1,
+  "group": "의자·스툴",
+  "koreanName": "썰매 프레임 의자",
+  "scientificName": "sled chair",
+  "slug": "sled-chair",
+  "form": "sled-chair",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "sled 좌석 프레임 · 기본 균형형",
+  "designFeatures": [
+    "sled 좌석 프레임",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-sled-chair-001-v1",
+  "glb": "003-sled-chair/ew3d-interior-200-sled-chair-001-v1.glb",
+  "preview": "003-sled-chair/ew3d-interior-200-sled-chair-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.46,
+    "depth": 0.46,
+    "height": 0.7411
+  },
+  "triangles": 176,
+  "bytes": 28240,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        0.0,
+        0.41455257323279093,
+        0.0
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "f8d8e99e77ad4d966d3306d2ddbd5099818b8e10df9067260c234b3694acd1bd",
+  "fileSHA256": "15654ea9ad36ba8c7a8b6c824f0264a7d23a9d6c4c98cb210f79630327cd98e4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

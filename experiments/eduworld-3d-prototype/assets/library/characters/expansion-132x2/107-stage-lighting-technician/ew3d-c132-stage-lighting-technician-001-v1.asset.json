@@ -1,0 +1,167 @@
+{
+  "number": 107,
+  "groupNumber": 18,
+  "group": "미디어·기록",
+  "name": "무대 조명 기술자",
+  "slug": "stage-lighting-technician",
+  "kind": "character",
+  "identifyingFeatures": "작업 조끼·도구 벨트·조명 제어기",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "무대 조명 기술자",
+  "scientificName": "stage lighting technician",
+  "form": "stage-lighting-technician",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-stage-lighting-technician-001-v1",
+  "glb": "107-stage-lighting-technician/ew3d-c132-stage-lighting-technician-001-v1.glb",
+  "preview": "107-stage-lighting-technician/ew3d-c132-stage-lighting-technician-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6183,
+    "depth": 0.6191,
+    "height": 1.7654
+  },
+  "nominalBodyHeightGameUnits": 1.714,
+  "triangles": 1342,
+  "bytes": 179320,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.16813618003462205,
+        1.0236526255049048,
+        0.22945643392960186
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.16813618003462205,
+        1.0236526255049048,
+        0.22945643392960186
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.05340796306982112,
+        1.5241050201961914,
+        0.09395845354875935
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.05340796306982112,
+        1.5241050201961914,
+        0.09395845354875935
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.50333525678015,
+        -0.07714483554529718
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.04252856318522793
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11373918061165608,
+        0.0,
+        -0.04252856318522793
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11373918061165608,
+        0.0,
+        -0.04252856318522793
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0088170802077323,
+        0.4964962492787074
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.30956837853433355
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "coverall 역할 의상",
+    "both 정적 자세",
+    "helmet 머리 장비",
+    "toolbelt 착용 소품",
+    "lightcontroller 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "coverall",
+    "headgear": "helmet",
+    "primary": "lightcontroller",
+    "secondary": "toolbelt",
+    "pose": "both"
+  },
+  "visualSignature": "둥근 곱슬 머리 · coverall 역할 의상 · both 정적 자세 · helmet 머리 장비 · toolbelt 착용 소품 · lightcontroller 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "d460b0141e08ddd39b0ee45879549f296f4a303c18c0fe5baf44c6386c9f8280",
+  "fileSHA256": "9b3817ff1a36e3299cb7eed102410ddfce2808d072b6aee6dadefb4a10f6f57a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

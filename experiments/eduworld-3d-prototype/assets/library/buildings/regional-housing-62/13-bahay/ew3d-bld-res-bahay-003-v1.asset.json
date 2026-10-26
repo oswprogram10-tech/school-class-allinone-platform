@@ -1,0 +1,116 @@
+{
+  "number": 49,
+  "family": "bahay",
+  "group": "필리핀 바하이 쿠보",
+  "region": "필리핀",
+  "variant": 3,
+  "slug": "flood",
+  "name": "높은 기둥 바하이 쿠보",
+  "features": "긴 기둥·가새·긴 계단",
+  "assetId": "glb:regional-bahay-003",
+  "glb": "13-bahay/ew3d-bld-res-bahay-003-v1.glb",
+  "preview": "13-bahay/ew3d-bld-res-bahay-003-v1-preview.png",
+  "rearPreview": "13-bahay/ew3d-bld-res-bahay-003-v1-rear.png",
+  "dimensions": {
+    "width": 3.7,
+    "depth": 4.625,
+    "height": 4.45
+  },
+  "bounds": {
+    "min": [
+      -1.85,
+      0.0,
+      -2.3125
+    ],
+    "max": [
+      1.85,
+      4.45,
+      2.3125
+    ]
+  },
+  "triangles": 854,
+  "bytes": 112612,
+  "geometrySHA256": "3a876d1e1fd09649bf90320de152851e5720f8399981ce8fb33a33232a5f5b06",
+  "fileSHA256": "b2c6aebb2b8c1686a13e3262f6504254606ecc04cb9d2856ff63b4d7ffa1ea06",
+  "entrance": {
+    "x": 0.0,
+    "y": 1.7,
+    "z": 0.6875
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "raised-ground",
+  "requiresPlacementSupport": true,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        2.375,
+        -0.7625
+      ],
+      "size": [
+        3.2,
+        1.35,
+        2.6
+      ],
+      "rotation": 0
+    }
+  ],
+  "registrySpec": {
+    "id": "glb:regional-bahay-003",
+    "name": "높은 기둥 바하이 쿠보",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 3.7,
+      "depth": 4.625,
+      "height": 4.45
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 3.7,
+      "depth": 4.625,
+      "height": 4.45
+    },
+    "entrance": {
+      "x": 0.0,
+      "z": 0.6875
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/13-bahay/ew3d-bld-res-bahay-003-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/13-bahay/ew3d-bld-res-bahay-003-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

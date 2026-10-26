@@ -11,11 +11,13 @@ import sqlite3
 import tempfile
 import time
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from 서버 import essay_api
 from 서버.essay_service import EssayService, EssayError
 from 서버.essay_stage2 import STAGE2_SCHEMA_VERSION, BUILTIN_W32_TEMPLATE
+from 서버.inquiry_service import InquiryService
 import 서버.start_server as start_server
 
 
@@ -444,6 +446,309 @@ class EssayStage2Tests(unittest.TestCase):
         student_p = self.service.get_ai_promise(self.students[0]['id'], self.cls['id'])
         self.assertTrue(student_p['acknowledged'])
 
+    def test_a17_co_teacher_lesson_workspace_conflict_history_and_restore(self):
+        self.service.create_user('t-colleague', 'teacher', '동료 교사')
+        self.service.create_user('t-outsider', 'teacher', '외부 교사')
+        with self.service.connection() as db:
+            self.service.credential(db, 't-colleague', 'colleague-login', 'colleague-password-1')
+        template = self.service.clone_lesson_template(
+            self.teacher['id'], BUILTIN_W32_TEMPLATE['id'])
+        template_id = template['id']
+        detail = self.service.get_lesson_template(self.teacher['id'], template_id)
+        self.assertEqual(detail['revision'], 1)
+        self.assertEqual(detail['role'], 'owner')
+        self.assertEqual([t for t in self.service.list_lesson_templates('t-colleague')
+                          if not t['is_builtin']], [])
+
+        shared = self.service.share_lesson_template(self.teacher['id'], {
+            'id': template_id, 'teacher_ids': ['t-colleague']})
+        self.assertEqual([e['id'] for e in shared['editors']], ['t-colleague'])
+        shared_by_login = self.service.share_lesson_template(self.teacher['id'], {
+            'id': template_id, 'teacher_logins': ['colleague-login']})
+        self.assertEqual([e['id'] for e in shared_by_login['editors']], ['t-colleague'])
+        with self.assertRaises(EssayError):
+            self.service.share_lesson_template(self.teacher['id'], {
+                'id': template_id, 'teacher_logins': ['missing-login']})
+        colleague_list = [t for t in self.service.list_lesson_templates('t-colleague')
+                          if not t['is_builtin']]
+        self.assertEqual(colleague_list[0]['role'], 'editor')
+        self.assertEqual(colleague_list[0]['owner_name'], self.teacher['name'])
+
+        saved = self.service.save_lesson_template('t-colleague', {
+            'id': template_id, 'expected_revision': 1,
+            'title': '동료가 함께 고친 수업',
+            'overview': '공동 편집으로 수정한 개요',
+            'sessions': detail['sessions'],
+            'ai_promise': detail['ai_promise']})
+        self.assertEqual(saved['template']['revision'], 2)
+        self.assertEqual(saved['template']['title'], '동료가 함께 고친 수업')
+        with self.assertRaises(EssayError) as conflict:
+            self.service.save_lesson_template(self.teacher['id'], {
+                'id': template_id, 'expected_revision': 1, 'title': '오래된 편집'})
+        self.assertEqual(conflict.exception.status, 409)
+        with self.assertRaises(EssayError):
+            self.service.save_lesson_template('t-outsider', {
+                'id': template_id, 'expected_revision': 2, 'title': '권한 없는 편집'})
+        with self.assertRaises(EssayError):
+            self.service.share_lesson_template('t-colleague', {
+                'id': template_id, 'teacher_ids': ['t-outsider']})
+        with self.assertRaises(EssayError):
+            self.service.share_lesson_template(self.teacher['id'], {
+                'id': template_id, 'teacher_ids': ['missing-teacher']})
+
+        # A co-editor may save a flow that references material owned by the template owner.
+        problem = self.service.problem(self.teacher['id'], {
+            'problem': {'title': '공동 편집 흐름 문제', 'subject': '과학', 'body': '설명하세요.'},
+            'rubrics': [{'label': '설명', 'max_score': 2}]})
+        colleague_problem = self.service.problem('t-colleague', {
+            'problem': {'title': '동료 자신의 문제', 'subject': '과학', 'body': '동료 자료'},
+            'rubrics': [{'label': '설명', 'max_score': 2}]})
+        outsider_problem = self.service.problem('t-outsider', {
+            'problem': {'title': '외부 교사 문제', 'subject': '과학', 'body': '제3자 자료'},
+            'rubrics': [{'label': '설명', 'max_score': 2}]})
+        materials = self.service.lesson_template_materials('t-colleague', template_id)
+        material_ids = {item['id'] for item in materials['problems']}
+        self.assertIn(problem['id'], material_ids)
+        self.assertIn(colleague_problem['id'], material_ids)
+        self.assertNotIn(outsider_problem['id'], material_ids)
+        owner_flags = {item['id']: item['owner_material'] for item in materials['problems']}
+        self.assertTrue(owner_flags[problem['id']])
+        self.assertFalse(owner_flags[colleague_problem['id']])
+        with self.assertRaises(EssayError) as denied_material:
+            self.service.save_lesson_flow('t-colleague', {
+                'id': template_id,
+                'flow': {'version': 1, 'steps': [
+                    {'kind': 'assignment', 'problem_id': outsider_problem['id']}]}})
+        self.assertEqual(denied_material.exception.status, 403)
+
+        flow = self.service.save_lesson_flow('t-colleague', {
+            'id': template_id,
+            'flow': {'version': 1, 'steps': [
+                {'kind': 'assignment', 'problem_id': problem['id'], 'label': '도입'},
+                {'kind': 'assignment', 'problem_id': colleague_problem['id'], 'label': '동료 자료'}]}})
+        self.assertEqual(flow['revision'], 3)
+
+        revisions = self.service.lesson_template_revisions(self.teacher['id'], template_id)
+        self.assertEqual([item['revision'] for item in revisions['items']], [3, 2, 1])
+        self.assertEqual(revisions['current_revision'], 3)
+        self.assertEqual(revisions['items'][0]['editor_name'], '동료 교사')
+        old = next(item for item in revisions['items'] if item['revision'] == 1)
+        restored = self.service.restore_lesson_template(self.teacher['id'], {
+            'id': template_id, 'revision_id': old['id'], 'expected_revision': 3})
+        self.assertEqual(restored['revision'], 4)
+        self.assertEqual(self.service.get_lesson_template(
+            self.teacher['id'], template_id)['title'], BUILTIN_W32_TEMPLATE['title'] + ' (복사본)')
+        with self.assertRaises(EssayError):
+            self.service.restore_lesson_template('t-outsider', {
+                'id': template_id, 'revision_id': old['id'], 'expected_revision': 4})
+
+        # Revoking the owner grant removes the co-editor's access to the template
+        # and to the owner's materials.
+        self.service.share_lesson_template(self.teacher['id'], {
+            'id': template_id, 'teacher_ids': []})
+        with self.assertRaises(EssayError) as revoked:
+            self.service.lesson_template_materials('t-colleague', template_id)
+        self.assertEqual(revoked.exception.status, 403)
+        with self.assertRaises(EssayError):
+            self.service.get_lesson_template('t-colleague', template_id)
+
+    # --------------------------------------------------------------------------
+    # A04 Multi-Activity Lesson Flow
+    # --------------------------------------------------------------------------
+    def test_a04_lesson_flow_save_and_rerun_across_classes(self):
+        target = self.service.new_class(self.teacher['id'], {'name': '4학년 3반'})
+        intro = self.service.problem(self.teacher['id'], {
+            'problem': {'title': '도입 질문', 'subject': '과학', 'body': '어제의 물웅덩이는 어디로 갔을까요?'},
+            'rubrics': [{'label': '관찰 근거', 'max_score': 2}]
+        })
+        closing = self.service.problem(self.teacher['id'], {
+            'problem': {'title': '마무리 성찰', 'subject': '과학', 'body': '오늘 알게 된 점과 더 궁금한 점을 쓰세요.'},
+            'rubrics': [{'label': '성찰', 'max_score': 2}]
+        })
+        inquiry = InquiryService(self.db_path)
+        source_activity = inquiry.create_activity(self.teacher['id'], {
+            'class_id': self.cls['id'], 'title': '물의 이동 탐구', 'learning_goal': '증발을 설명한다.'
+        })
+        template = self.service.clone_lesson_template(
+            self.teacher['id'], BUILTIN_W32_TEMPLATE['id'])
+
+        flow = {'version': 1, 'steps': [
+            {'kind': 'assignment', 'problem_id': intro['id'], 'label': '도입'},
+            {'kind': 'inquiry', 'activity_id': source_activity['id'], 'label': '탐구'},
+            {'kind': 'game', 'game_id': 'fraction_blitz',
+             'reflection_problem_id': closing['id'], 'label': '마무리 성찰'},
+        ]}
+        saved = self.service.save_lesson_flow(self.teacher['id'], {
+            'id': template['id'], 'flow': flow})
+        self.assertEqual(saved['status'], 'saved')
+        detail = self.service.get_lesson_template(self.teacher['id'], template['id'])
+        self.assertEqual(len(detail['flow']['steps']), 3)
+        listed = self.service.list_lesson_templates(self.teacher['id'])
+        self.assertTrue(any(t['id'] == template['id'] and t['has_flow'] for t in listed))
+
+        before = len([a for a in self.service.assignments(self.teacher['id'])
+                      if a['class_id'] == target['id']])
+        run = self.service.run_lesson_flow(self.teacher['id'], {
+            'id': template['id'], 'class_id': target['id'],
+            'run_key': 'a04-run-1', 'draft': True,
+        })
+        self.assertEqual(run['status'], 'completed', run)
+        self.assertEqual([step['status'] for step in run['steps']], ['created'] * 3)
+        after = [a for a in self.service.assignments(self.teacher['id'])
+                 if a['class_id'] == target['id']]
+        self.assertEqual(len(after), before + 2)
+        self.assertTrue(all(a['status'] == 'draft' for a in after))
+
+        cloned = inquiry.get_activity(self.teacher['id'], run['steps'][1]['activity_id'])
+        self.assertEqual(cloned['class_id'], target['id'])
+        self.assertEqual(cloned['status'], 'waiting')
+        self.assertEqual(cloned['groups'], [])
+        self.assertNotEqual(cloned['id'], source_activity['id'])
+        source = inquiry.get_activity(self.teacher['id'], source_activity['id'])
+        self.assertEqual(source['class_id'], self.cls['id'])
+        self.assertEqual(source['title'], '물의 이동 탐구')
+
+        replay = self.service.run_lesson_flow(self.teacher['id'], {
+            'id': template['id'], 'class_id': target['id'],
+            'run_key': 'a04-run-1', 'draft': True,
+        })
+        self.assertTrue(replay['replayed'])
+        self.assertEqual(len([a for a in self.service.assignments(self.teacher['id'])
+                              if a['class_id'] == target['id']]), len(after))
+        runs = self.service.list_lesson_flow_runs(self.teacher['id'], template['id'])['runs']
+        self.assertEqual(runs[0]['status'], 'completed')
+
+        # A deleted source is reported as a failed step, not hidden or retried.
+        inquiry.delete_activity(self.teacher['id'], source_activity['id'])
+        partial = self.service.run_lesson_flow(self.teacher['id'], {
+            'id': template['id'], 'class_id': target['id'],
+            'run_key': 'a04-run-2', 'draft': True,
+        })
+        self.assertEqual(partial['status'], 'partial')
+        self.assertEqual(partial['steps'][1]['status'], 'failed')
+        self.assertTrue(partial['steps'][1]['error'])
+
+        with self.assertRaises(EssayError) as ctx:
+            self.service.save_lesson_flow(self.teacher['id'], {
+                'id': BUILTIN_W32_TEMPLATE['id'], 'flow': flow})
+        self.assertEqual(ctx.exception.status, 403)
+
+        other_teacher = self.service.register_teacher({
+            'login': 'a04-other', 'name': '다른 교사', 'password': 'a04-other-password'
+        })
+        other_problem = self.service.problem(other_teacher['id'], {
+            'problem': {'title': '다른 교사 문제', 'subject': '과학', 'body': '비공개'},
+            'rubrics': [{'label': '기준', 'max_score': 1}]
+        })
+        with self.assertRaises(EssayError) as ctx:
+            self.service.save_lesson_flow(self.teacher['id'], {
+                'id': template['id'],
+                'flow': {'steps': [{'kind': 'assignment', 'problem_id': other_problem['id']}]}
+            })
+        self.assertEqual(ctx.exception.status, 403)
+
+    def test_a04_lesson_flow_resume_interrupted_and_local_launch_blocked(self):
+        target = self.service.new_class(self.teacher['id'], {'name': '4학년 5반'})
+        first_problem = self.service.problem(self.teacher['id'], {
+            'problem': {'title': '첫 단계', 'subject': '과학', 'body': '설명하세요.'},
+            'rubrics': [{'label': '설명', 'max_score': 2}],
+        })
+        second_problem = self.service.problem(self.teacher['id'], {
+            'problem': {'title': '둘째 단계', 'subject': '과학', 'body': '정리하세요.'},
+            'rubrics': [{'label': '정리', 'max_score': 2}],
+        })
+        template = self.service.clone_lesson_template(
+            self.teacher['id'], BUILTIN_W32_TEMPLATE['id'])
+        self.service.save_lesson_flow(self.teacher['id'], {
+            'id': template['id'],
+            'flow': {'version': 1, 'steps': [
+                {'kind': 'assignment', 'problem_id': first_problem['id'], 'label': '도입'},
+                {'kind': 'assignment', 'problem_id': second_problem['id'], 'label': '정리'},
+            ]},
+        })
+
+        real_step = self.service._run_lesson_flow_step
+        calls = {'count': 0}
+
+        def flaky_step(*args, **kwargs):
+            calls['count'] += 1
+            if calls['count'] == 2:
+                raise EssayError('합성 일시 오류', 503)
+            return real_step(*args, **kwargs)
+
+        self.service._run_lesson_flow_step = flaky_step
+        try:
+            first = self.service.run_lesson_flow(self.teacher['id'], {
+                'id': template['id'], 'class_id': target['id'],
+                'run_key': 'a04-resume-1', 'draft': True,
+            })
+        finally:
+            self.service._run_lesson_flow_step = real_step
+        self.assertEqual(first['status'], 'partial', first)
+        self.assertEqual([step['status'] for step in first['steps']],
+                         ['created', 'failed'])
+        kept_id = first['steps'][0]['assignment_id']
+        count = lambda: len([a for a in self.service.assignments(self.teacher['id'])
+                             if a['class_id'] == target['id']])
+        self.assertEqual(count(), 1)
+
+        resumed = self.service.resume_lesson_flow(self.teacher['id'], {
+            'run_id': first['run_id']})
+        self.assertEqual(resumed['status'], 'completed', resumed)
+        self.assertEqual([step['status'] for step in resumed['steps']],
+                         ['created', 'created'])
+        self.assertEqual(resumed['steps'][0]['assignment_id'], kept_id)
+        self.assertEqual(count(), 2)
+
+        conn = sqlite3.connect(self.db_path)
+        conn.execute("UPDATE lesson_flow_runs SET status='running',updated_at=? WHERE id=?",
+                     (datetime.now(timezone.utc).isoformat(), first['run_id']))
+        conn.commit()
+        conn.close()
+        busy = self.service.resume_lesson_flow(self.teacher['id'], {
+            'run_id': first['run_id']})
+        self.assertEqual(busy['status'], 'running')
+        self.assertTrue(busy['in_progress'])
+        self.assertFalse(busy['can_resume'])
+        self.assertEqual(count(), 2)
+
+        stale_at = (datetime.now(timezone.utc) - timedelta(minutes=30)).isoformat()
+        conn = sqlite3.connect(self.db_path)
+        conn.execute("UPDATE lesson_flow_runs SET status='running',updated_at=? WHERE id=?",
+                     (stale_at, first['run_id']))
+        conn.commit()
+        conn.close()
+        runs = self.service.list_lesson_flow_runs(
+            self.teacher['id'], template['id'])['runs']
+        self.assertEqual(runs[0]['status'], 'interrupted')
+        self.assertTrue(runs[0]['can_resume'])
+        recovered = self.service.resume_lesson_flow(self.teacher['id'], {
+            'run_id': first['run_id']})
+        self.assertEqual(recovered['status'], 'completed', recovered)
+        self.assertEqual(count(), 2)
+
+        # Local builds have no approved room contract: the step is blocked, and no
+        # assignment or partial game artifact is created for it.
+        reflection = self.service.problem(self.teacher['id'], {
+            'problem': {'title': '게임 성찰', 'subject': '과학', 'body': '배운 점을 쓰세요.'},
+            'rubrics': [{'label': '성찰', 'max_score': 2}],
+        })
+        self.service.save_lesson_flow(self.teacher['id'], {
+            'id': template['id'],
+            'flow': {'version': 1, 'steps': [
+                {'kind': 'game', 'game_id': 'fraction_blitz',
+                 'reflection_problem_id': reflection['id'], 'launch_room': True},
+            ]},
+        })
+        before = count()
+        blocked = self.service.run_lesson_flow(self.teacher['id'], {
+            'id': template['id'], 'class_id': target['id'],
+            'run_key': 'a04-launch-local', 'draft': True,
+        })
+        self.assertEqual(blocked['steps'][0]['status'], 'blocked')
+        self.assertIn('게임 방', blocked['steps'][0]['error'])
+        self.assertEqual(count(), before)
+
     # --------------------------------------------------------------------------
     # R01~R12 Hardening & Negative Scenario Regression Tests
     # --------------------------------------------------------------------------
@@ -697,6 +1002,148 @@ class EssayStage2Tests(unittest.TestCase):
 
         analysis = self.service.learning_analysis(self.teacher['id'], self.cls['id'])
         self.assertFalse(any(s['code'] == 'OTHER-STD-999' for s in analysis.get('standards_progress', [])))
+
+    def test_learning_analysis_standard_evidence_aggregation(self):
+        reviewed = {'alignment': True, 'language': True, 'evidence': True, 'fairness': True}
+        pkg = create_test_package()
+        prev = self.service.curriculum_preview(self.teacher['id'], {'package': pkg})
+        imported = self.service.curriculum_import(self.teacher['id'], {
+            'package': prev['package'],
+            'preview_hash': prev['preview_hash'],
+            'reviewed': True
+        })
+        std = self.service.curriculum_search(self.teacher['id'], release_id=imported['id'])['standards'][0]
+
+        prob = self.service.problem(self.teacher['id'], {
+            'problem': {'title': '증발 성취기준 과제', 'subject': '과학', 'body': '증발을 설명하세요.'},
+            'rubrics': [{'label': '설명', 'max_score': 2, 'student_description': '근거를 썼는지'}],
+            'learning': {'standard_ids': [std['id']], 'review': reviewed}
+        })
+        assign = self.service.assignment(self.teacher['id'], {
+            'class_id': self.cls['id'], 'problem_id': prob['id']
+        })
+        # Draft assignment linked to the same standard must not count as evidence.
+        self.service.assignment(self.teacher['id'], {
+            'class_id': self.cls['id'], 'problem_id': prob['id'], 'draft': True
+        })
+
+        s0, s1 = self.students[0]['id'], self.students[1]['id']
+        self.service.save(s0, {'assignment_id': assign['id'], 'body': 's0 제출 답안', 'expected_version': 0, 'submit': True})
+        self.service.save(s1, {'assignment_id': assign['id'], 'body': 's1 제출 답안', 'expected_version': 0, 'submit': True})
+
+        analysis = self.service.learning_analysis(self.teacher['id'], self.cls['id'])
+        row = next(s for s in analysis['standards_progress'] if s['id'] == std['id'])
+        self.assertEqual(row['assignment_count'], 1)  # draft assignment not counted
+        self.assertEqual(row['submitted_count'], 2)
+        self.assertEqual(row['evaluated_count'], 0)
+        self.assertEqual(row['published_count'], 0)
+        self.assertEqual(row['status'], 'pending_review')
+        self.assertTrue(row['latest_submitted_at'])
+        self.assertIsNone(row['latest_evaluated_at'])
+        # No legacy 'assessed' flag or fabricated fields; no answer text leaked.
+        self.assertNotIn('assessed', row)
+        self.assertNotIn('s0 제출 답안', json.dumps(analysis['standards_progress'], ensure_ascii=False))
+        # Per-student evidence is a separate list, links to the assignment, and
+        # starts at the submitted state before any teacher confirmation.
+        self.assertIn('student_evidence_scope_note', analysis)
+        people = analysis['student_evidence']
+        self.assertEqual({p['student_id'] for p in people}, {s0, s1})
+        first = next(p for p in people if p['student_id'] == s0)
+        self.assertEqual(first['student_name'], '학생1')
+        self.assertEqual(first['student_number'], '1')
+        self.assertEqual(first['standard_id'], std['id'])
+        self.assertEqual(first['assignment_id'], assign['id'])
+        self.assertEqual(first['assignment_title'], '증발 성취기준 과제')
+        self.assertEqual(first['answer_version'], 1)
+        self.assertEqual(first['status'], 'submitted')
+        self.assertIsNone(first['teacher_confirmed_at'])
+        self.assertIsNone(first['published_at'])
+        people_blob = json.dumps(people, ensure_ascii=False)
+        self.assertNotIn('s0 제출 답안', people_blob)
+        self.assertNotIn('s1 제출 답안', people_blob)
+
+        # Confirmed grading for s0 only -> one evaluated student, nothing published yet.
+        v0 = self.service.detail(s0, assign['id'])['version']
+        graded = self.service.grade(self.teacher['id'], {
+            'answer_version_id': v0['id'],
+            'scores': {prob['rubrics'][0]['id']: 2},
+            'feedback': '근거를 잘 썼어요.',
+            'confirm': True
+        })
+        analysis = self.service.learning_analysis(self.teacher['id'], self.cls['id'])
+        row = next(s for s in analysis['standards_progress'] if s['id'] == std['id'])
+        self.assertEqual(row['evaluated_count'], 1)
+        self.assertEqual(row['published_count'], 0)
+        self.assertEqual(row['status'], 'evaluated')
+        self.assertTrue(row['latest_evaluated_at'])
+        graded_person = next(p for p in analysis['student_evidence'] if p['student_id'] == s0)
+        self.assertEqual(graded_person['status'], 'teacher_confirmed')
+        self.assertTrue(graded_person['teacher_confirmed_at'])
+        self.assertIsNone(graded_person['published_at'])
+        other = next(p for p in analysis['student_evidence'] if p['student_id'] == s1)
+        self.assertEqual(other['status'], 'submitted')
+
+        # Publishing s0's result adds one published student.
+        self.service.publish(self.teacher['id'], {'grading_id': graded['id']})
+        analysis = self.service.learning_analysis(self.teacher['id'], self.cls['id'])
+        row = next(s for s in analysis['standards_progress'] if s['id'] == std['id'])
+        self.assertEqual(row['published_count'], 1)
+        published_person = next(p for p in analysis['student_evidence'] if p['student_id'] == s0)
+        self.assertEqual(published_person['status'], 'published')
+        self.assertTrue(published_person['published_at'])
+        self.assertEqual(published_person['published_at'], published_person['teacher_confirmed_at'])
+
+        # revision_allowed must not count as evaluation-complete or as submitted evidence.
+        self.service.save_revision_guidance(self.teacher['id'], {
+            'assignment_id': assign['id'], 'student_id': s0,
+            'revision_points': ['관찰 근거 보강'], 'next_action': '수정 답안 작성'
+        })
+        analysis = self.service.learning_analysis(self.teacher['id'], self.cls['id'])
+        row = next(s for s in analysis['standards_progress'] if s['id'] == std['id'])
+        self.assertEqual(row['submitted_count'], 1)
+        self.assertEqual(row['evaluated_count'], 0)
+        self.assertEqual(row['published_count'], 0)
+        self.assertEqual(row['status'], 'pending_review')
+        self.assertEqual([p['student_id'] for p in analysis['student_evidence']], [s1])
+
+        # Another teacher's standard linked into this class must never be counted.
+        other_teacher = self.service.register_teacher({
+            'login': 't-evidence-other', 'name': '최선생', 'password': 'test-secure-pass-123'
+        })
+        foreign_pkg = copy.deepcopy(create_test_package())
+        foreign_pkg['release']['edition'] = 'FOREIGN-EDITION'
+        foreign_pkg['release']['source_file_sha256'] = 'b' * 64
+        foreign_pkg['standards'][0]['code'] = 'OTHER-STD-999'
+        foreign_prev = self.service.curriculum_preview(other_teacher['id'], {'package': foreign_pkg})
+        foreign_import = self.service.curriculum_import(other_teacher['id'], {
+            'package': foreign_prev['package'],
+            'preview_hash': foreign_prev['preview_hash'],
+            'reviewed': True
+        })
+        foreign_std = self.service.curriculum_search(other_teacher['id'], release_id=foreign_import['id'])['standards'][0]
+        foreign_prob = self.service.problem(other_teacher['id'], {
+            'problem': {'title': '타교사 기준 문제', 'subject': '과학', 'body': '본문'},
+            'rubrics': [{'label': '기준', 'max_score': 2, 'student_description': '설명'}],
+            'learning': {'standard_ids': [foreign_std['id']], 'review': reviewed}
+        })
+        # Simulate a co-taught assignment in this teacher's class whose snapshot links the foreign standard.
+        with self.service.connection() as db:
+            injected_id = 'foreign-link-assignment'
+            problem_doc = self.service.problem_data(db, foreign_prob['id'])
+            db.execute(
+                'INSERT INTO assignments(id,problem_id,class_id,student_id,starts_at,due_at,allow_late,created_at) '
+                'VALUES (?,?,?,?,?,?,?,?)',
+                (injected_id, foreign_prob['id'], self.cls['id'], None, None, None, 0, '2026-10-25T00:00:00+00:00')
+            )
+            db.execute('INSERT INTO essay_snapshots VALUES (?,?)',
+                       (injected_id, json.dumps(problem_doc, ensure_ascii=False)))
+        analysis = self.service.learning_analysis(self.teacher['id'], self.cls['id'])
+        self.assertFalse(any(s['id'] == foreign_std['id'] for s in analysis['standards_progress']))
+        self.assertFalse(any(s['code'] == 'OTHER-STD-999' for s in analysis['standards_progress']))
+
+        # A standard only referenced by the injected foreign assignment leaves the own standard's counts unchanged.
+        row = next(s for s in analysis['standards_progress'] if s['id'] == std['id'])
+        self.assertEqual(row['assignment_count'], 1)
 
     def test_w15_scaffold_save_reopen_and_approval_states(self):
         # 1. Setup curriculum release & standards

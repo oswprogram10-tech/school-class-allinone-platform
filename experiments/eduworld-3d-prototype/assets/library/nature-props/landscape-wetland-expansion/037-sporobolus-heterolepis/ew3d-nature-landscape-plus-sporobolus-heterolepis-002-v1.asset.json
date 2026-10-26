@@ -1,0 +1,81 @@
+{
+  "number": 37,
+  "koreanName": "프레리드롭시드",
+  "scientificName": "Sporobolus heterolepis",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "airy",
+  "height": 0.55,
+  "seed": 2745125714,
+  "variantCount": 2,
+  "slug": "sporobolus-heterolepis",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가지 친 성긴 꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-sporobolus-heterolepis-002-v1",
+  "glb": "037-sporobolus-heterolepis/ew3d-nature-landscape-plus-sporobolus-heterolepis-002-v1.glb",
+  "preview": "037-sporobolus-heterolepis/ew3d-nature-landscape-plus-sporobolus-heterolepis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6855,
+    "depth": 0.7243,
+    "height": 0.6445
+  },
+  "triangles": 6192,
+  "bytes": 787628,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.13388532451589824,
+        0.0005395472638619468,
+        0.02519442814261727
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.1410842277937538,
+        0.0005395472638619468,
+        0.13210330294970507
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.010546999295833413,
+        0.0005395472638619468,
+        -0.13246765952722617
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.024382675484101807,
+        0.0005395472638619468,
+        0.02519442814261727
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "f54e37cb150c228f287a88f93fd92535d654bade8457e6b757ddedc16cc3c961",
+  "fileSHA256": "d939de7776e6fe8d49438344b97100320757b2b81d2100a51ac31370122ed4de",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

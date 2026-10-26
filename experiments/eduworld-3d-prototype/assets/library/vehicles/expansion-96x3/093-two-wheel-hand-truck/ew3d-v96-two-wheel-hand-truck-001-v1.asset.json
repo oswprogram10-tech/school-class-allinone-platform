@@ -1,0 +1,101 @@
+{
+  "number": 93,
+  "groupNumber": 16,
+  "group": "산업·시설 내 운반 수단",
+  "name": "이륜 운반 카트",
+  "slug": "two-wheel-hand-truck",
+  "identifyingStructure": "세운 프레임·작은 받침판",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "이륜 운반 카트",
+  "scientificName": "two wheel hand truck",
+  "form": "two-wheel-hand-truck",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "세운 프레임·받침판 · 운반·지지 구조 1",
+  "designFeatures": [
+    "세운 프레임·받침판",
+    "운반·지지 구조 1"
+  ],
+  "assetId": "ew3d-v96-two-wheel-hand-truck-001-v1",
+  "glb": "093-two-wheel-hand-truck/ew3d-v96-two-wheel-hand-truck-001-v1.glb",
+  "preview": "093-two-wheel-hand-truck/ew3d-v96-two-wheel-hand-truck-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.76,
+    "depth": 0.6,
+    "height": 1.3172
+  },
+  "triangles": 652,
+  "bytes": 90136,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.28,
+        0.19498558243636474,
+        0.1
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.28,
+        0.19498558243636474,
+        0.1
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "cargo-floor": {
+      "position": [
+        -0.0,
+        0.14898558243636473,
+        -0.1
+      ],
+      "kind": "cargo-reference"
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -0.30000000000000004
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "008b4c45f198eea77e4f255c31d7e1b042f9f6d2693b80717f8ab3389b39864d",
+  "fileSHA256": "1ee5e968653f521febdca6add163235705c1620c944a06eaf2f2eb682de7ca74",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

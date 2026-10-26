@@ -1,0 +1,79 @@
+{
+  "number": 89,
+  "koreanName": "굴피나무",
+  "scientificName": "Platycarya strobilacea",
+  "slug": "platycarya-strobilacea",
+  "groupNumber": 18,
+  "group": "견과·열매 나무",
+  "architecture": "nut",
+  "leafType": "compound",
+  "signature": "깃꼴겹잎·솔방울 같은 열매차례",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-platycarya-strobilacea-002-v1",
+  "glb": "089-platycarya-strobilacea/ew3d-nature-broadleaf-platycarya-strobilacea-002-v1.glb",
+  "preview": "089-platycarya-strobilacea/ew3d-nature-broadleaf-platycarya-strobilacea-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.5638,
+    "depth": 6.3059,
+    "height": 5.3286
+  },
+  "triangles": 5948,
+  "bytes": 757236,
+  "geometrySHA256": "7f0669f9889820a36e5a03e151d42c765844f5a43cca1269f560455fcfae58d5",
+  "fileSHA256": "254a8106868ceb8e4dbfe54f11f975770703648e0c075187370f1f62e62c2ff8",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.12063401364631066,
+        0.00527496716443212,
+        -0.29456257821474674
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.11814614940663529,
+        1.7614349671644325,
+        -0.24639421785609972
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.06794916342885052,
+        4.285914967164433,
+        -0.27244313006775994
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.2765952,
+      "height": 1.7561600000000004,
+      "center": [
+        -0.12063401364631066,
+        0.8833549671644323,
+        -0.29456257821474674
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

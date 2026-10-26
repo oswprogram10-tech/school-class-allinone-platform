@@ -1,0 +1,166 @@
+{
+  "number": 17,
+  "groupNumber": 3,
+  "group": "학교 운영·지원",
+  "name": "학교 급식 조리원",
+  "slug": "school-kitchen-worker",
+  "kind": "character",
+  "identifyingFeatures": "조리 모자·앞치마·식판",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "학교 급식 조리원",
+  "scientificName": "school kitchen worker",
+  "form": "school-kitchen-worker",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-school-kitchen-worker-001-v1",
+  "glb": "017-school-kitchen-worker/ew3d-c132-school-kitchen-worker-001-v1.glb",
+  "preview": "017-school-kitchen-worker/ew3d-c132-school-kitchen-worker-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6988,
+    "depth": 0.7695,
+    "height": 1.7605
+  },
+  "nominalBodyHeightGameUnits": 1.714,
+  "triangles": 1310,
+  "bytes": 175188,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2423139065204847,
+        1.0088170802077323,
+        0.22154414310444318
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2423139065204847,
+        1.0088170802077323,
+        0.22154414310444318
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.05340796306982112,
+        1.5241050201961914,
+        0.08604616272360069
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.05340796306982112,
+        1.5241050201961914,
+        0.08604616272360069
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.50333525678015,
+        -0.08505712637045584
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.050440854010386595
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11373918061165608,
+        0.0,
+        -0.050440854010386595
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11373918061165608,
+        0.0,
+        -0.050440854010386595
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0088170802077323,
+        0.48858395845354874
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.38473514137334097
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "chef 역할 의상",
+    "tray 정적 자세",
+    "hairnet 머리 장비",
+    "servingtray 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "chef",
+    "headgear": "hairnet",
+    "primary": "servingtray",
+    "secondary": "none",
+    "pose": "tray"
+  },
+  "visualSignature": "뒤로 묶은 머리 · chef 역할 의상 · tray 정적 자세 · hairnet 머리 장비 · servingtray 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "bf2aae2e9b08462968d061237ee9fbd9b45bb10cd272d804abf9532332ece13f",
+  "fileSHA256": "7c0873f988040355c391f8376c347fe4e6dd508becb70a2e1b06a2c18bab5b0f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

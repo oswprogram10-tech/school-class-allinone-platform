@@ -1,0 +1,65 @@
+{
+  "number": 318,
+  "koreanName": "편평줄기가래",
+  "scientificName": "Potamogeton zosteriformis",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "fine-pondweed",
+  "height": 0.5,
+  "seed": 2219813838,
+  "variantCount": 2,
+  "slug": "potamogeton-zosteriformis",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "매우 가는 수중 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-potamogeton-zosteriformis-001-v1",
+  "glb": "318-potamogeton-zosteriformis/ew3d-nature-landscape-plus-potamogeton-zosteriformis-001-v1.glb",
+  "preview": "318-potamogeton-zosteriformis/ew3d-nature-landscape-plus-potamogeton-zosteriformis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4083,
+    "depth": 0.4582,
+    "height": 0.4754
+  },
+  "triangles": 448,
+  "bytes": 62588,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.015570402997713145,
+        0.0004584963498347288,
+        0.013456884079880951
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.015570402997713145,
+        0.6254584963498347,
+        0.013456884079880951
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "bd197d4298e33d5b11e681434225a74174de0f1b276072d113f2f34987e9458b",
+  "fileSHA256": "bb104343dc1f04c40ffd5ddd15893e2a63fd81ac9550aca39cb71caa72df848c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

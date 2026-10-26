@@ -1,0 +1,79 @@
+{
+  "number": 19,
+  "koreanName": "노르웨이단풍",
+  "scientificName": "Acer platanoides",
+  "slug": "acer-platanoides",
+  "groupNumber": 4,
+  "group": "단풍나무 B",
+  "architecture": "maple",
+  "leafType": "palmate",
+  "signature": "큰 뾰족한 잎·치밀한 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-acer-platanoides-002-v1",
+  "glb": "019-acer-platanoides/ew3d-nature-broadleaf-acer-platanoides-002-v1.glb",
+  "preview": "019-acer-platanoides/ew3d-nature-broadleaf-acer-platanoides-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.6642,
+    "depth": 7.8343,
+    "height": 7.0732
+  },
+  "triangles": 3932,
+  "bytes": 502460,
+  "geometrySHA256": "01a3e49cdfa75a890337c6ac8ae59bfb82b4b8ecfa7a966b4a89b700324aedad",
+  "fileSHA256": "fab0ff91dd5ff1b9214009ecafe76f63ab5ef84fdd103232ef115ed11a683f24",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.0771938389246214,
+        0.011620408591768529,
+        -0.05486945967923518
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.006618314697736938,
+        2.341220408591769,
+        0.009027344878153709
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.22051227581147487,
+        5.690020408591769,
+        -0.025527334586293485
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.366912,
+      "height": 2.3296000000000006,
+      "center": [
+        -0.0771938389246214,
+        1.1764204085917689,
+        -0.05486945967923518
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

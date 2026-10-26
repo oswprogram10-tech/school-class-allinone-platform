@@ -1,0 +1,62 @@
+{
+  "number": 174,
+  "koreanName": "쑥부쟁이",
+  "scientificName": "Aster yomena",
+  "modeledTaxon": "Aster yomena",
+  "slug": "aster-yomena",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "쑥부쟁이"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-aster-yomena-002-v1",
+  "glb": "174-aster-yomena/ew3d-nature-flower-groundcover-aster-yomena-002-v1.glb",
+  "preview": "174-aster-yomena/ew3d-nature-flower-groundcover-aster-yomena-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5093,
+    "depth": 0.484,
+    "height": 0.5943
+  },
+  "triangles": 2672,
+  "bytes": 343412,
+  "habit": "clump",
+  "floralArchitecture": "daisy",
+  "leafType": "oval",
+  "signature": "clump / daisy / oval 잎 / 14갈래 기본 화피",
+  "petalColor": "C8B9D9",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.020287701557951635,
+        0.001862307717176103,
+        -0.016548183130973282
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.020287701557951635,
+        0.001862307717176103,
+        -0.016548183130973282
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "feb629b29743fe2e3b2239354f18a722b81502ab64d27f65752dd4b1127cad7a",
+  "fileSHA256": "583a0bb45a2b59ece7b58285a4ab6622a7db09fd7fef404a72b1613b8bc96a47",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

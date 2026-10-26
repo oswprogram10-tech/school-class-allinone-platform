@@ -1,0 +1,166 @@
+{
+  "number": 35,
+  "groupNumber": 6,
+  "group": "소매·생활 서비스",
+  "name": "재봉사",
+  "slug": "tailor",
+  "kind": "character",
+  "identifyingFeatures": "목줄자·천 조각·봉제 도구",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "재봉사",
+  "scientificName": "tailor",
+  "form": "tailor",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-tailor-002-v1",
+  "glb": "035-tailor/ew3d-c132-tailor-002-v1.glb",
+  "preview": "035-tailor/ew3d-c132-tailor-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8782,
+    "depth": 0.5093,
+    "height": 1.712
+  },
+  "nominalBodyHeightGameUnits": 1.712,
+  "triangles": 1010,
+  "bytes": 137424,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.38576803231390644,
+        1.205216387766878,
+        0.16324754760530868
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.3353860357761107,
+        0.9187305251009809,
+        0.16324754760530868
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.01432429313329485,
+        1.5223266012694747,
+        0.21560530871321404
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.0923669936526255,
+        1.5223266012694747,
+        0.21560530871321404
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.03902135025966533,
+        1.5015810732833235,
+        0.04470167339873052
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.03902135025966533,
+        0.0,
+        0.07927755337564915
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.09236699365262549,
+        0.0,
+        0.02494402769763416
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.17040969417195614,
+        0.0,
+        0.13361107905366415
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.03902135025966533,
+        1.0076399307559145,
+        0.6176733987305251
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.03902135025966533,
+        0.05,
+        0.2546266589728794
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "craft 역할 의상",
+    "single 정적 자세",
+    "toolbelt 착용 소품",
+    "cloth 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "craft",
+    "headgear": "none",
+    "primary": "cloth",
+    "secondary": "toolbelt",
+    "pose": "single"
+  },
+  "visualSignature": "뒤로 묶은 머리 · craft 역할 의상 · single 정적 자세 · toolbelt 착용 소품 · cloth 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "f4dc039f8ccb0a8923576c7e9d64ec9444accda5c7d126ba7886abd4b6397b13",
+  "fileSHA256": "83dd182e4d62a70db59e76d85ff903209fd7c46b50e8fb474743c8e9ed5d0de1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

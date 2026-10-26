@@ -1,0 +1,106 @@
+{
+  "number": 12,
+  "groupNumber": 2,
+  "group": "스쿠터·오토바이",
+  "name": "삼륜 화물 오토바이",
+  "slug": "cargo-motor-tricycle",
+  "identifyingStructure": "뒤바퀴 두 개·화물 적재함",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "삼륜 화물 오토바이",
+  "scientificName": "cargo motor tricycle",
+  "form": "cargo-motor-tricycle",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "후방 화물 삼륜 · 차체 보강·수납 설계 1",
+  "designFeatures": [
+    "후방 화물 삼륜",
+    "차체 보강·수납 설계 1"
+  ],
+  "assetId": "ew3d-v96-cargo-motor-tricycle-001-v1",
+  "glb": "012-cargo-motor-tricycle/ew3d-v96-cargo-motor-tricycle-001-v1.glb",
+  "preview": "012-cargo-motor-tricycle/ew3d-v96-cargo-motor-tricycle-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.92,
+    "depth": 1.7944,
+    "height": 0.9504
+  },
+  "triangles": 1314,
+  "bytes": 173760,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.36,
+        0.19939826989236378,
+        0.48219913494618183
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.36,
+        0.19939826989236378,
+        0.48219913494618183
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "rider-seat": {
+      "position": [
+        -0.0,
+        0.7443982698923638,
+        0.15219913494618187
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -0.897199134946182
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "35c87868e26ef30905b4fae260009bae07fd107590699268a992e0b5ee4c1576",
+  "fileSHA256": "bae761ac7233625eba47fe7878141fffc5100f215288335ec5481c4b96850e8f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

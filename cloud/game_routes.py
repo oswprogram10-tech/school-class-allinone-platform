@@ -34,7 +34,7 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
 
     if is_get:
         matched = (
-            norm_path in {"/api/games/status", "/api/games/participation", "/api/games/catalog"}
+            norm_path in {"/api/games/status", "/api/games/participation", "/api/games/catalog", "/api/games/report"}
             or norm_path == "/api/games/usage"
             or norm_path == "/api/games/reports"
             or (share_path and len(parts) in {3, 4})
@@ -129,6 +129,11 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
                 return True
             elif norm_path == "/api/games/participation":
                 result = svc.get_participation(actor)
+                handler.send_json(200, result)
+                return True
+            elif norm_path == "/api/games/report":
+                class_id = query.get("class_id", [None])[0]
+                result = svc.get_class_game_report(actor, class_id)
                 handler.send_json(200, result)
                 return True
             elif norm_path == "/api/games/catalog":

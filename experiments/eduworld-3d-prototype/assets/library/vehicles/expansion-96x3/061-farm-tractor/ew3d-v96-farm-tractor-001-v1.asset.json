@@ -1,0 +1,132 @@
+{
+  "number": 61,
+  "groupNumber": 11,
+  "group": "농업·농촌 이동 수단",
+  "name": "농업용 트랙터",
+  "slug": "farm-tractor",
+  "identifyingStructure": "큰 뒤바퀴·작은 앞바퀴",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "농업용 트랙터",
+  "scientificName": "farm tractor",
+  "form": "farm-tractor",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "큰 뒤바퀴 트랙터 · 농작업 부속 구성 1",
+  "designFeatures": [
+    "큰 뒤바퀴 트랙터",
+    "농작업 부속 구성 1"
+  ],
+  "assetId": "ew3d-v96-farm-tractor-001-v1",
+  "glb": "061-farm-tractor/ew3d-v96-farm-tractor-001-v1.glb",
+  "preview": "061-farm-tractor/ew3d-v96-farm-tractor-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.24,
+    "depth": 2.1401,
+    "height": 1.5335
+  },
+  "triangles": 1168,
+  "bytes": 156072,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.52,
+        0.41348125716727413,
+        0.5399688470506255
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        0.43,
+        0.25348125716727415,
+        -0.8100311529493744
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        -0.52,
+        0.41348125716727413,
+        0.5399688470506255
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.43,
+        0.25348125716727415,
+        -0.8100311529493744
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "cab-4": {
+      "position": [
+        -0.0,
+        1.123481257167274,
+        0.35996884705062554
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.0700311529493745
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "fc6fb5e0980524b5fb24072e114b3f29edeb32d2051ffc1e5c7580fd942d4eb5",
+  "fileSHA256": "24307ae8a1ac8e2f6d8f7c04bb4e72692f6f28a0697b98a88458b7884c6bb846",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

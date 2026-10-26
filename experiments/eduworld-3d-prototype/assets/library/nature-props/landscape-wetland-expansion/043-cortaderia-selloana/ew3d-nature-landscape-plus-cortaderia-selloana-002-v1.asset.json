@@ -1,0 +1,81 @@
+{
+  "number": 43,
+  "koreanName": "팜파스그라스",
+  "scientificName": "Cortaderia selloana",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "pampas",
+  "height": 1.6,
+  "seed": 717507278,
+  "variantCount": 2,
+  "slug": "cortaderia-selloana",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "큰 흰색·분홍색 깃털 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-cortaderia-selloana-002-v1",
+  "glb": "043-cortaderia-selloana/ew3d-nature-landscape-plus-cortaderia-selloana-002-v1.glb",
+  "preview": "043-cortaderia-selloana/ew3d-nature-landscape-plus-cortaderia-selloana-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.0324,
+    "depth": 2.0381,
+    "height": 2.1342
+  },
+  "triangles": 6792,
+  "bytes": 863224,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.4133887098295344,
+        0.001552296091975482,
+        0.07982329931443255
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.38652271507127134,
+        0.001552296091975482,
+        0.3908309351168698
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.006778050350048505,
+        0.001552296091975482,
+        -0.37883004663420283
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.04702729017046564,
+        0.001552296091975482,
+        0.07982329931443255
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "4c2a0f7b17ce467310ade7f76eb5f2f8ebe57fc8f9775254f5d61877ad899099",
+  "fileSHA256": "f91579549688525ee18cb32acb8b2a41fb54fca508fd7e2ef044a22e37a32202",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

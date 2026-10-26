@@ -1,0 +1,62 @@
+{
+  "number": 215,
+  "koreanName": "병꽃나무",
+  "scientificName": "Weigela florida",
+  "modeledTaxon": "Weigela florida",
+  "slug": "weigela-florida",
+  "groupNumber": 5,
+  "group": "꽃 관목",
+  "groups": [
+    "꽃 관목"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "병꽃나무"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-weigela-florida-002-v1",
+  "glb": "215-weigela-florida/ew3d-nature-flower-groundcover-weigela-florida-002-v1.glb",
+  "preview": "215-weigela-florida/ew3d-nature-flower-groundcover-weigela-florida-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4891,
+    "depth": 1.4332,
+    "height": 1.0262
+  },
+  "triangles": 3014,
+  "bytes": 386424,
+  "habit": "shrub",
+  "floralArchitecture": "funnel",
+  "leafType": "oval",
+  "signature": "shrub / funnel / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "DEAFC3",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.021023276687198722,
+        0.0,
+        -0.05880551978075166
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.021023276687198722,
+        0.0,
+        -0.05880551978075166
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "3ea27044b8bcc9dc0d0a272b18c294133fe0b95b9ed11b80675f046a61c5242c",
+  "fileSHA256": "1432ee668678abe82fc6741f125b86c31d21ca4e9c8f4842ea659e4f1a2bdf78",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

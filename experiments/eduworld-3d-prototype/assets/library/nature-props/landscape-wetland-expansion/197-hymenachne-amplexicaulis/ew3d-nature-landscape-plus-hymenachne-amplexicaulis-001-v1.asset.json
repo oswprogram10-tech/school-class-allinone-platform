@@ -1,0 +1,97 @@
+{
+  "number": 197,
+  "koreanName": "히메나크네 암플렉시카울리스",
+  "scientificName": "Hymenachne amplexicaulis",
+  "group": "갈대·정수식물",
+  "groupNumber": 4,
+  "kind": "plant",
+  "form": "reed",
+  "height": 0.9,
+  "seed": 2523481072,
+  "variantCount": 2,
+  "slug": "hymenachne-amplexicaulis",
+  "source": {
+    "title": "UF/IFAS Lake Okeechobee aquatic plant guide bibliography",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/357394/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "마디 줄기·긴 잎·원추 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-hymenachne-amplexicaulis-001-v1",
+  "glb": "197-hymenachne-amplexicaulis/ew3d-nature-landscape-plus-hymenachne-amplexicaulis-001-v1.glb",
+  "preview": "197-hymenachne-amplexicaulis/ew3d-nature-landscape-plus-hymenachne-amplexicaulis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9248,
+    "depth": 0.8199,
+    "height": 1.056
+  },
+  "triangles": 5380,
+  "bytes": 686076,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.1504132339149379,
+        0.0003579771492604743,
+        0.043969068411452705
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.09976757037013477,
+        0.0003579771492604743,
+        0.14124001372080547
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.01900161167361715,
+        0.0003579771492604743,
+        -0.09947964279016386
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.09402953715749829,
+        0.0003579771492604743,
+        0.15824672767216605
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        -0.13538583199346196,
+        0.0003579771492604743,
+        0.018888699444763356
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        0.006413233914937894,
+        0.0003579771492604743,
+        0.043969068411452705
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "97e0be3784e58094a43b07236c57b09507a3fadb6ada2498730df843d6e5c9b4",
+  "fileSHA256": "2c52d90f2785245831578178d1c71c49cb92a98d219faab5b824ebff673481ab",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

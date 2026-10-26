@@ -1,0 +1,61 @@
+{
+  "number": 1,
+  "localIndex": 0,
+  "groupNumber": 1,
+  "group": "의자·스툴",
+  "koreanName": "목재 학생 의자",
+  "scientificName": "wood student chair",
+  "slug": "wood-student-chair",
+  "form": "wood-student-chair",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · four 좌석 프레임 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "four 좌석 프레임",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-wood-student-chair-001-v1",
+  "glb": "001-wood-student-chair/ew3d-interior-200-wood-student-chair-001-v1.glb",
+  "preview": "001-wood-student-chair/ew3d-interior-200-wood-student-chair-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.46,
+    "depth": 0.46,
+    "height": 0.7515
+  },
+  "triangles": 124,
+  "bytes": 21036,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        0.0,
+        0.425,
+        0.0
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "9bac50c0bb05bd5aa7204505f7eb55853f7a168c760b08b3106f3972b83ff109",
+  "fileSHA256": "afc0ff672e48d2dd5364f828c1ae3d067b4af5cd819906fc405fd8d559201330",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

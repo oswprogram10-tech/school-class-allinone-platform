@@ -1,0 +1,79 @@
+{
+  "number": 194,
+  "koreanName": "바위취",
+  "scientificName": "Saxifraga stolonifera",
+  "modeledTaxon": "Saxifraga stolonifera",
+  "slug": "saxifraga-stolonifera",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화",
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "바위취"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-saxifraga-stolonifera-001-v1",
+  "glb": "194-saxifraga-stolonifera/ew3d-nature-flower-groundcover-saxifraga-stolonifera-001-v1.glb",
+  "preview": "194-saxifraga-stolonifera/ew3d-nature-flower-groundcover-saxifraga-stolonifera-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4374,
+    "depth": 0.6361,
+    "height": 0.2291
+  },
+  "triangles": 3508,
+  "bytes": 449476,
+  "habit": "mat",
+  "floralArchitecture": "saxifrage",
+  "leafType": "round",
+  "signature": "mat / saxifrage / round 잎 / 5갈래 기본 화피 / 특징적 반점",
+  "petalColor": "F0E8DF",
+  "foliageColor": "A5B59C",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0008681517134436628,
+        0.005758141484563048,
+        0.03935879086588512
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04952255113641171,
+        0.005758141484563048,
+        0.03935879086588512
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.09188243630155295,
+        0.005758141484563048,
+        0.12273587166828062
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.013741976709558418,
+        0.005758141484563048,
+        -0.12712843512515015
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "170a2b2800d25fda1e5f5d7412a3e2a9b0820f9475a790d6605f215417e61944",
+  "fileSHA256": "c9f47502f8d19b27e7f91d913263388dc90c8a9010a0661d81c44c80c3cf059d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

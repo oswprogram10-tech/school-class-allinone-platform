@@ -1,0 +1,101 @@
+{
+  "number": 58,
+  "groupNumber": 8,
+  "group": "해양 포유동물",
+  "koreanName": "범고래",
+  "slug": "orca",
+  "silhouetteCue": "높은 등지느러미·뚜렷한 흑백 큰 색면",
+  "habitat": "바다·해안",
+  "placement": "underwater",
+  "scaleClass": "대형–초대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/058-orca/ew3d-a160-orca-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "orca",
+  "form": "orca",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-orca-001-v1",
+  "glb": "058-orca/ew3d-a160-orca-001-v1.glb",
+  "preview": "058-orca/ew3d-a160-orca-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.494,
+    "depth": 5.5067,
+    "height": 2.0783
+  },
+  "triangles": 768,
+  "bytes": 104628,
+  "frontAxis": "+Z",
+  "anchors": {
+    "swim-centre": {
+      "position": [
+        -1.1102230246251565e-16,
+        0.818727718930615,
+        0.380520705767583
+      ],
+      "kind": "swim-centre"
+    },
+    "blowhole": {
+      "position": [
+        -1.1102230246251565e-16,
+        1.3225445128237447,
+        1.6400626905004074
+      ],
+      "kind": "anatomical-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        1.0391348518317198,
+        2.7533309140810225
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "수평 꼬리지느러미·한 쌍 가슴지느러미·종별 머리와 등지느러미"
+  ],
+  "anatomy": {
+    "pectoralFinCount": 2,
+    "tailFlukePlane": "horizontal-XZ",
+    "dorsalFinCount": 1
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "fbadd5299c3924fa5eee75f42b4a8efe72d6f636242d2378c16413d9de44f992",
+  "fileSHA256": "310eab27652c324caa3509a0f27254d37c4066e4ae357d1ec7b9b6d1e081fa41",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

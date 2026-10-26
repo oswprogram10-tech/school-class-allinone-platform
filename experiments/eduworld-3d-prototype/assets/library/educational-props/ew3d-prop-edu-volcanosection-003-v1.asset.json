@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 32,
+  "slug": "volcanosection",
+  "variant": 3,
+  "koreanName": "화산 단면 전시물",
+  "variationName": "칼데라·용암호",
+  "assetId": "ew3d-prop-edu-volcanosection-003",
+  "glb": "ew3d-prop-edu-volcanosection-003-v1.glb",
+  "preview": "ew3d-prop-edu-volcanosection-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0988,
+    "depth": 0.9,
+    "height": 0.6227
+  },
+  "triangles": 1352,
+  "bytes": 175904,
+  "meshSHA256": "64b0d487986b1ae5da9d7eda15bcb9ab0a02c129329b18d64764dd69659c1ec6",
+  "features": [
+    "caldera rim and lava lake section"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

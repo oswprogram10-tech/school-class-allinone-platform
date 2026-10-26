@@ -1,0 +1,65 @@
+{
+  "number": 295,
+  "koreanName": "붕어마름",
+  "scientificName": "Ceratophyllum demersum",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "hornwort",
+  "height": 0.65,
+  "seed": 4133223429,
+  "variantCount": 2,
+  "slug": "ceratophyllum-demersum",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "갈라지는 가는 돌려난 잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-ceratophyllum-demersum-002-v1",
+  "glb": "295-ceratophyllum-demersum/ew3d-nature-landscape-plus-ceratophyllum-demersum-002-v1.glb",
+  "preview": "295-ceratophyllum-demersum/ew3d-nature-landscape-plus-ceratophyllum-demersum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7979,
+    "depth": 0.7877,
+    "height": 0.6804
+  },
+  "triangles": 5856,
+  "bytes": 744020,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0026068819087800565,
+        0.000682763637432382,
+        0.012084267841535629
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        0.0026068819087800565,
+        0.8131827636374324,
+        0.012084267841535629
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "f603d7b9658086b09dfdb21c0515f208104a59dea098c4b0969e29208dd204ee",
+  "fileSHA256": "5c7aecf5611550cd308a3ff35f0bb3168e45f18b4fe0a0afa6bb97a51f140ce6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

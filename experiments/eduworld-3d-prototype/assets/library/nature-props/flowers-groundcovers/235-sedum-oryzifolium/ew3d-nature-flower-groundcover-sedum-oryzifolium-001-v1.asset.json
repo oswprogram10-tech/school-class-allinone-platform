@@ -1,0 +1,78 @@
+{
+  "number": 235,
+  "koreanName": "땅채송화",
+  "scientificName": "Sedum oryzifolium",
+  "modeledTaxon": "Sedum oryzifolium",
+  "slug": "sedum-oryzifolium",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "땅채송화"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-sedum-oryzifolium-001-v1",
+  "glb": "235-sedum-oryzifolium/ew3d-nature-flower-groundcover-sedum-oryzifolium-001-v1.glb",
+  "preview": "235-sedum-oryzifolium/ew3d-nature-flower-groundcover-sedum-oryzifolium-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2318,
+    "depth": 0.3756,
+    "height": 0.1158
+  },
+  "triangles": 3864,
+  "bytes": 494112,
+  "habit": "succulent",
+  "floralArchitecture": "sedum-flower",
+  "leafType": "succulent",
+  "signature": "succulent / sedum-flower / succulent 잎 / 5갈래 기본 화피",
+  "petalColor": "E7D479",
+  "foliageColor": "AEC49D",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.005023670423452371,
+        0.0,
+        0.012826235337365655
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.035341687820963724,
+        0.0,
+        0.012826235337365655
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.04973588853301229,
+        0.0,
+        0.06299080227846741
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.013813984958819553,
+        0.0,
+        -0.08734229434358319
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "41a8bae1a0c2d053bd1f4ccf0d0cedfae268242e489fb3ec89cc0754f6a6ef87",
+  "fileSHA256": "7d3bc8bd1f58ad245fc27c062e88e79655b1ea6539bb7f5f2eb86f97e0b7ad35",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

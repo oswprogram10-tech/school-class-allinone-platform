@@ -1,0 +1,86 @@
+{
+  "number": 345,
+  "koreanName": "습지사초 대표형",
+  "scientificName": "Carex wetland species",
+  "modeledTaxon": "Carex elata",
+  "slug": "carex-wetland-species",
+  "groupNumber": 10,
+  "group": "습지·물가",
+  "groups": [
+    "습지·물가"
+  ],
+  "taxonRank": "representative-group",
+  "scopeNote": "원 목록의 포괄 항목을 대표 형태로 제작",
+  "sourceLabels": [
+    "습지사초"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-carex-wetland-species-002-v1",
+  "glb": "345-carex-wetland-species/ew3d-nature-flower-groundcover-carex-wetland-species-002-v1.glb",
+  "preview": "345-carex-wetland-species/ew3d-nature-flower-groundcover-carex-wetland-species-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4388,
+    "depth": 1.84,
+    "height": 0.6924
+  },
+  "triangles": 2928,
+  "bytes": 376808,
+  "habit": "grass",
+  "floralArchitecture": "grass",
+  "leafType": "blade",
+  "signature": "grass / grass / blade 잎",
+  "petalColor": "D1C6A5",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.03654946902447875,
+        0.0010147613473184924,
+        -0.046680277558516
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.17876592672985442,
+        0.0010147613473184924,
+        -0.0026875718991694955
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.2931088129542748,
+        0.0010147613473184924,
+        0.10917443389989784
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.22313198739138979,
+        0.0010147613473184924,
+        -0.5037980225305355
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.2430243817217373,
+        0.0010147613473184924,
+        0.511837559509
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "f54b8d67034864c96a65a43e886bcb5f7a523e736f39ca05218f43c3c2af424c",
+  "fileSHA256": "f304cd89b0e79e0027d74a9c17c25bb62ee52748d5a587b71a608508bbe83bdb",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

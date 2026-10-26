@@ -1,0 +1,79 @@
+{
+  "number": 6,
+  "koreanName": "화이트오크",
+  "scientificName": "Quercus alba",
+  "slug": "quercus-alba",
+  "groupNumber": 2,
+  "group": "해외 참나무",
+  "architecture": "oak",
+  "leafType": "oak-rounded",
+  "signature": "둥근 잎 갈래·넓고 묵직한 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-quercus-alba-002-v1",
+  "glb": "006-quercus-alba/ew3d-nature-broadleaf-quercus-alba-002-v1.glb",
+  "preview": "006-quercus-alba/ew3d-nature-broadleaf-quercus-alba-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 8.5293,
+    "depth": 7.9626,
+    "height": 7.1804
+  },
+  "triangles": 5716,
+  "bytes": 727888,
+  "geometrySHA256": "6d301a413aec4d4511f165da7aa8601f5a3ab829a30c4a42b69c4c993601bc4a",
+  "fileSHA256": "44849bc69102e835219d17861789ecd731f3d3b9b5380bd8a648ab72d0038ef2",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.1645531316444222,
+        0.010187075751478973,
+        0.22011852159696543
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.08171602175794748,
+        1.8581870757514791,
+        0.26408688329285024
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.13299121681479054,
+        5.775947075751479,
+        0.2499120639990293
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3725568,
+      "height": 1.848,
+      "center": [
+        -0.1645531316444222,
+        0.934187075751479,
+        0.22011852159696543
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

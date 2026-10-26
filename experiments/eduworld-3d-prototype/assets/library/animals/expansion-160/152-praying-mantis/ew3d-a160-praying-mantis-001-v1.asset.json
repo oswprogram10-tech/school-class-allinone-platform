@@ -1,0 +1,143 @@
+{
+  "number": 152,
+  "groupNumber": 19,
+  "group": "날개·꽃 주변 관찰 곤충",
+  "koreanName": "사마귀",
+  "slug": "praying-mantis",
+  "silhouetteCue": "접힌 앞다리·긴 앞가슴·삼각 머리",
+  "habitat": "풀밭·정원·숲",
+  "placement": "ground",
+  "scaleClass": "미소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/152-praying-mantis/ew3d-a160-praying-mantis-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "praying mantis",
+  "form": "praying-mantis",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-praying-mantis-001-v1",
+  "glb": "152-praying-mantis/ew3d-a160-praying-mantis-001-v1.glb",
+  "preview": "152-praying-mantis/ew3d-a160-praying-mantis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0542,
+    "depth": 0.0976,
+    "height": 0.0342
+  },
+  "triangles": 1224,
+  "bytes": 163780,
+  "frontAxis": "+Z",
+  "anchors": {
+    "leg.-1.0": {
+      "position": [
+        -0.010833333333333334,
+        0.0260477389612906,
+        0.03784986352766338
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.1": {
+      "position": [
+        -0.026666666666666665,
+        0.00021440562795726256,
+        0.012849863527663381
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.2": {
+      "position": [
+        -0.026666666666666665,
+        0.00021440562795726256,
+        -0.004650136472336615
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.0": {
+      "position": [
+        0.010833333333333334,
+        0.0260477389612906,
+        0.03784986352766338
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.1": {
+      "position": [
+        0.026666666666666665,
+        0.00021440562795726256,
+        0.012849863527663381
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.2": {
+      "position": [
+        0.026666666666666665,
+        0.00021440562795726256,
+        -0.004650136472336615
+      ],
+      "kind": "limb-tip"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "ground-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "ground-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.017123566661661073,
+        0.04881680313900328
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "길게 선 앞가슴·접힌 낫 앞다리·네 보행 다리·긴 배"
+  ],
+  "anatomy": {
+    "bodyPlan": "adult-insect",
+    "legCount": 6,
+    "antennaCount": 2,
+    "visibleBodyRegions": 3,
+    "wingCountRepresented": 0
+  },
+  "recommendedDisplayScale": 3.072712475105813,
+  "appliedScale": 1.0,
+  "geometrySHA256": "148cbe72158aa6993baf81dfdf85313c7f780de7295cd2bf7da04918006d80f6",
+  "fileSHA256": "4846e2496242f64355152cbcf7ade5ada22bc679b610e2780da3a24165b34eb5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

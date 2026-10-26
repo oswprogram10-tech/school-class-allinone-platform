@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 23,
+  "slug": "skeleton",
+  "variant": 1,
+  "koreanName": "인체 골격 모형",
+  "variationName": "직립 전신 골격",
+  "assetId": "ew3d-prop-edu-skeleton-001",
+  "glb": "ew3d-prop-edu-skeleton-001-v1.glb",
+  "preview": "ew3d-prop-edu-skeleton-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7148,
+    "depth": 0.5718,
+    "height": 1.6
+  },
+  "triangles": 4386,
+  "bytes": 558856,
+  "meshSHA256": "41fccb56736a74acdf8045ef4e729002e3af353aa8128d2c0a8e28a280a3a5f2",
+  "features": [
+    "full standing skeleton with ribcage"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

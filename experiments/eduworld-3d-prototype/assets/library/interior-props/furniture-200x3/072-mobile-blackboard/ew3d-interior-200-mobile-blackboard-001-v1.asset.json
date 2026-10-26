@@ -1,0 +1,59 @@
+{
+  "number": 72,
+  "localIndex": 1,
+  "groupNumber": 8,
+  "group": "교실·학습 가구",
+  "koreanName": "이동식 양면 칠판",
+  "scientificName": "mobile blackboard",
+  "slug": "mobile-blackboard",
+  "form": "mobile-blackboard",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "기본 균형형",
+  "designFeatures": [
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-mobile-blackboard-001-v1",
+  "glb": "072-mobile-blackboard/ew3d-interior-200-mobile-blackboard-001-v1.glb",
+  "preview": "072-mobile-blackboard/ew3d-interior-200-mobile-blackboard-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.67,
+    "depth": 0.65,
+    "height": 1.585
+  },
+  "triangles": 368,
+  "bytes": 52432,
+  "anchors": {
+    "blank-display-00": {
+      "position": [
+        0.0,
+        1.12,
+        0.043
+      ],
+      "kind": "blank-display",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "c6017fbbc56f4bb226e4ba7c2cbc537a04ad7419619925d61a9e4dc7cb06366f",
+  "fileSHA256": "18a744ad7b1b3d8ee90fa335622059916d7ce874d5f840972c7ed1d9d39eeff9",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "number": 218,
+  "koreanName": "분꽃나무",
+  "scientificName": "Viburnum carlesii",
+  "modeledTaxon": "Viburnum carlesii",
+  "slug": "viburnum-carlesii",
+  "groupNumber": 5,
+  "group": "꽃 관목",
+  "groups": [
+    "꽃 관목"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "산수국류 비버넘"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-viburnum-carlesii-001-v1",
+  "glb": "218-viburnum-carlesii/ew3d-nature-flower-groundcover-viburnum-carlesii-001-v1.glb",
+  "preview": "218-viburnum-carlesii/ew3d-nature-flower-groundcover-viburnum-carlesii-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3846,
+    "depth": 1.3557,
+    "height": 0.9624
+  },
+  "triangles": 15200,
+  "bytes": 1921836,
+  "habit": "shrub",
+  "floralArchitecture": "hydrangea",
+  "leafType": "oval",
+  "signature": "shrub / hydrangea / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "E8D6DA",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0016747959676733926,
+        0.0,
+        -0.04460194446788002
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.0016747959676733926,
+        0.0,
+        -0.04460194446788002
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "37f87be643443d119246fdec8b34ba2ade5411a39b1d62381d067d0b09cb1621",
+  "fileSHA256": "9d77e5ec877c54a628fcba1469d0a643efa13565752765b8240c0bd0cc9cce6b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

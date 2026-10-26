@@ -1,0 +1,14 @@
+{
+  "scope": "isolated packaging fixture: full runtime + six pilot GLBs",
+  "runtimeFiles": 43,
+  "models": [
+    "assets/interiors/pilot-library-v1.glb",
+    "assets/buildings/ew3d-bld-civ-library-neighborhood-001-v1.glb",
+    "assets/interiors/pilot-home-v1.glb",
+    "assets/buildings/ew3d-bld-res-cottage-001-v1.glb",
+    "assets/interiors/pilot-courtyard-v1.glb",
+    "assets/library/buildings/regional-housing-62/01-hanok/ew3d-bld-res-hanok-004-v1.glb"
+  ],
+  "allLibraryPackaged": false,
+  "deployed": false
+}

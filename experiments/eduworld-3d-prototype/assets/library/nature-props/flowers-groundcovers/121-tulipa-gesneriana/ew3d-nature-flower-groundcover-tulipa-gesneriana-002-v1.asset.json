@@ -1,0 +1,62 @@
+{
+  "number": 121,
+  "koreanName": "튤립",
+  "scientificName": "Tulipa gesneriana",
+  "modeledTaxon": "Tulipa gesneriana",
+  "slug": "tulipa-gesneriana",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "튤립"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-tulipa-gesneriana-002-v1",
+  "glb": "121-tulipa-gesneriana/ew3d-nature-flower-groundcover-tulipa-gesneriana-002-v1.glb",
+  "preview": "121-tulipa-gesneriana/ew3d-nature-flower-groundcover-tulipa-gesneriana-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6369,
+    "depth": 0.6405,
+    "height": 0.5192
+  },
+  "triangles": 1508,
+  "bytes": 196764,
+  "habit": "clump",
+  "floralArchitecture": "tulip",
+  "leafType": "blade",
+  "signature": "clump / tulip / blade 잎 / 6갈래 기본 화피",
+  "petalColor": "E4B6C6",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.007984828958240847,
+        0.0013617919007374076,
+        -0.02622723642635183
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.007984828958240847,
+        0.0013617919007374076,
+        -0.02622723642635183
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "20636c494fa850394ef68836ad37dd48acd6770841ac8a56d969185dcaab1dbc",
+  "fileSHA256": "87d92a7753da93fc0e737b6757a7288370b54401ca80bc3da943ddc8e9c382e7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

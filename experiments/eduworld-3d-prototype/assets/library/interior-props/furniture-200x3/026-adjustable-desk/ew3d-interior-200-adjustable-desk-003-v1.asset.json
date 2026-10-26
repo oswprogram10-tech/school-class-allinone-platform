@@ -1,0 +1,62 @@
+{
+  "number": 26,
+  "localIndex": 5,
+  "groupNumber": 3,
+  "group": "책상",
+  "koreanName": "높이 조절 책상",
+  "scientificName": "adjustable desk",
+  "slug": "adjustable-desk",
+  "form": "adjustable-desk",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "다단·모듈형",
+  "designFeatures": [
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-adjustable-desk-003-v1",
+  "glb": "026-adjustable-desk/ew3d-interior-200-adjustable-desk-003-v1.glb",
+  "preview": "026-adjustable-desk/ew3d-interior-200-adjustable-desk-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.325,
+    "depth": 0.679,
+    "height": 0.74
+  },
+  "triangles": 136,
+  "bytes": 22688,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.744,
+        0.0
+      ],
+      "kind": "work-surface"
+    },
+    "approach-01": {
+      "position": [
+        0.0,
+        0.0,
+        0.8245
+      ],
+      "kind": "approach"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "e8b291dbfd22bd70d89936d4d8defb255bc4951e492ed458e76eeac484678664",
+  "fileSHA256": "9a60819d2781797234b45ae38695dd48f12321c7f515fb623cc1766550975388",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "number": 131,
+  "groupNumber": 17,
+  "group": "갑각류·연체동물",
+  "koreanName": "새우",
+  "slug": "shrimp",
+  "silhouetteCue": "굽은 마디 몸·긴 더듬이·부채 꼬리",
+  "habitat": "해안·바다·민물·육상",
+  "placement": "underwater",
+  "scaleClass": "미소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/131-shrimp/ew3d-a160-shrimp-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "shrimp",
+  "form": "shrimp",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-shrimp-001-v1",
+  "glb": "131-shrimp/ew3d-a160-shrimp-001-v1.glb",
+  "preview": "131-shrimp/ew3d-a160-shrimp-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0625,
+    "depth": 0.1435,
+    "height": 0.0362
+  },
+  "triangles": 1544,
+  "bytes": 201972,
+  "frontAxis": "+Z",
+  "anchors": {
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "swim-centre": {
+      "position": [
+        0.0,
+        0.018089229214315862,
+        0.0
+      ],
+      "kind": "swim-centre"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.018089229214315862,
+        0.07172500445207858
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "분절된 꼬리·긴 더듬이·가느다란 다리"
+  ],
+  "anatomy": {
+    "bodyPlan": "decapod",
+    "legPairsRepresented": 5,
+    "clawPairsRepresented": 0,
+    "antennaPairsRepresented": 2
+  },
+  "recommendedDisplayScale": 2.091320887964797,
+  "appliedScale": 1.0,
+  "geometrySHA256": "2c71b2ffc6f50d291e5ec166bde813ef37710cec937e10d117126e9fb8575c03",
+  "fileSHA256": "8b54b8af64822a97b4d79c20e1dd2823a9557b481a62106617f83dfe3cbb78e6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "number": 54,
+  "koreanName": "능수버들",
+  "scientificName": "Salix pseudolasiogyne",
+  "slug": "salix-pseudolasiogyne",
+  "groupNumber": 11,
+  "group": "버드나무",
+  "architecture": "weeping",
+  "leafType": "lance",
+  "signature": "아래로 늘어지는 가는 가지·좁은 잎",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-salix-pseudolasiogyne-003-v1",
+  "glb": "054-salix-pseudolasiogyne/ew3d-nature-broadleaf-salix-pseudolasiogyne-003-v1.glb",
+  "preview": "054-salix-pseudolasiogyne/ew3d-nature-broadleaf-salix-pseudolasiogyne-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.7578,
+    "depth": 7.5138,
+    "height": 5.4348
+  },
+  "triangles": 5524,
+  "bytes": 703372,
+  "geometrySHA256": "d711d67b2087f3ceba24e7d155b3b2021cfc22a295a291287bd7e6689a5f7519",
+  "fileSHA256": "4a4ae51b391e360ad026519b681e902779c8872e79f925582f89b967dc1ea7e2",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.13807172883614682,
+        0.016378285660992562,
+        -0.20390590824849197
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.11245983191661735,
+        1.915618285660993,
+        -0.18628308992908624
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.5370405951856437,
+        4.373458285660993,
+        -0.5070305731407463
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.28153439999999996,
+      "height": 1.8992400000000003,
+      "center": [
+        0.13807172883614682,
+        0.9659982856609927,
+        -0.20390590824849197
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

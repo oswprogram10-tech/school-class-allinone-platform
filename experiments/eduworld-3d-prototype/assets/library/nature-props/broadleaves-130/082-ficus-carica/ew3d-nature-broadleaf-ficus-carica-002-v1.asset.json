@@ -1,0 +1,79 @@
+{
+  "number": 82,
+  "koreanName": "무화과나무",
+  "scientificName": "Ficus carica",
+  "slug": "ficus-carica",
+  "groupNumber": 17,
+  "group": "과수 B",
+  "architecture": "orchard",
+  "leafType": "fig-lobed",
+  "signature": "크고 갈라진 잎·작은 무화과",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-ficus-carica-002-v1",
+  "glb": "082-ficus-carica/ew3d-nature-broadleaf-ficus-carica-002-v1.glb",
+  "preview": "082-ficus-carica/ew3d-nature-broadleaf-ficus-carica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.3902,
+    "depth": 6.4492,
+    "height": 3.4792
+  },
+  "triangles": 5402,
+  "bytes": 688400,
+  "geometrySHA256": "5db34f4276d43a40ea8b8a51fc32f0344b5a5bd5c87d6bd10145342d88109b59",
+  "fileSHA256": "4dbb9caa97cd8b5681b4ee12c1f3832b1895ba325b9a2774b6fe856ab0958cbb",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.24457913365394535,
+        0.002723718682972092,
+        0.030025754696869633
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.2340641098221874,
+        1.1496037186829722,
+        0.06148264309435339
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.11884360911607561,
+        2.798243718682973,
+        0.04447110858877939
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.18063359999999998,
+      "height": 1.1468800000000001,
+      "center": [
+        -0.24457913365394535,
+        0.5761637186829721,
+        0.030025754696869633
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

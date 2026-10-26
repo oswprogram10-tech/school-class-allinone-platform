@@ -1,0 +1,80 @@
+{
+  "number": 73,
+  "koreanName": "왕벚나무",
+  "scientificName": "Prunus x yedoensis",
+  "slug": "prunus-x-yedoensis",
+  "groupNumber": 15,
+  "group": "벚나무",
+  "architecture": "cherry",
+  "leafType": "toothed",
+  "signature": "넓게 퍼진 가지·풍성한 연분홍 꽃",
+  "deciduous": true,
+  "taxonRank": "hybrid",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-prunus-x-yedoensis-003-v1",
+  "glb": "073-prunus-x-yedoensis/ew3d-nature-broadleaf-prunus-x-yedoensis-003-v1.glb",
+  "preview": "073-prunus-x-yedoensis/ew3d-nature-broadleaf-prunus-x-yedoensis-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.542,
+    "depth": 7.9481,
+    "height": 5.1463
+  },
+  "triangles": 6136,
+  "bytes": 781136,
+  "geometrySHA256": "ca1690a48133411122c4e5098d6ca556d58d2a0c52cdaf0ff0835a646a6ec40c",
+  "fileSHA256": "8664cab9f081179ce2aa1520d54c4dc05b535af4f39351208a476f43c857e897",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        0.017085903272478387,
+        0.013047082986045991,
+        -0.006799771295397328
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.029960749765041456,
+        1.7064870829860461,
+        -0.043886318657515036
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.31631495031658136,
+        4.140807082986046,
+        -0.6534714606218184
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.2667168,
+      "height": 1.69344,
+      "center": [
+        0.017085903272478387,
+        0.859767082986046,
+        -0.006799771295397328
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

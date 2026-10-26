@@ -1,0 +1,116 @@
+{
+  "number": 8,
+  "family": "minka",
+  "group": "일본 농가 민가",
+  "region": "일본",
+  "variant": 2,
+  "slug": "long",
+  "name": "긴 초가 농가",
+  "features": "넓은 몸체·완만한 합각지붕",
+  "assetId": "glb:regional-minka-002",
+  "glb": "02-minka/ew3d-bld-res-minka-002-v1.glb",
+  "preview": "02-minka/ew3d-bld-res-minka-002-v1-preview.png",
+  "rearPreview": "02-minka/ew3d-bld-res-minka-002-v1-rear.png",
+  "dimensions": {
+    "width": 5.9,
+    "depth": 3.6,
+    "height": 4.03
+  },
+  "bounds": {
+    "min": [
+      -2.95,
+      0.0,
+      -1.8
+    ],
+    "max": [
+      2.95,
+      4.03,
+      1.8
+    ]
+  },
+  "triangles": 1850,
+  "bytes": 238728,
+  "geometrySHA256": "497fb7f0a50ea44ca44748b4a5f0fd51e85b2aca0d8abe3f68a2ed8abfc7ade9",
+  "fileSHA256": "6f7169e692d4064824c02144439908c2e67370ac8bf7b6c499d56825575301bc",
+  "entrance": {
+    "x": 0.0,
+    "y": 0.15,
+    "z": 1.9
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "ground",
+  "requiresPlacementSupport": false,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.205,
+        -0.25
+      ],
+      "size": [
+        5.4,
+        2.05,
+        2.6
+      ],
+      "rotation": 0
+    }
+  ],
+  "registrySpec": {
+    "id": "glb:regional-minka-002",
+    "name": "긴 초가 농가",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 5.9,
+      "depth": 3.6,
+      "height": 4.03
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 5.9,
+      "depth": 3.6,
+      "height": 4.03
+    },
+    "entrance": {
+      "x": 0.0,
+      "z": 1.9
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/02-minka/ew3d-bld-res-minka-002-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/02-minka/ew3d-bld-res-minka-002-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "number": 33,
+  "koreanName": "독일가문비나무",
+  "scientificName": "Picea abies",
+  "slug": "picea-abies",
+  "groupNumber": 7,
+  "group": "가문비나무류 A",
+  "architecture": "weepspruce",
+  "signature": "아래로 늘어진 잔가지·긴 매달린 구과",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-picea-abies-001-v1",
+  "glb": "033-picea-abies/ew3d-nature-conifer-picea-abies-001-v1.glb",
+  "preview": "033-picea-abies/ew3d-nature-conifer-picea-abies-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.0849,
+    "depth": 4.4546,
+    "height": 7.0405
+  },
+  "triangles": 12830,
+  "bytes": 1624060,
+  "geometrySHA256": "c56ab605f657fdacf4eb1011e9fb06579946ed8a3fcac8f99de97f9ca399aea6",
+  "fileSHA256": "59cefac3ce5a419bd6ca7399098a1c304990a45fd79c738b2bc441c3b509c9ce",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.2934594381089062,
+        0.002469877107616337,
+        -0.23130588505866678
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.2847910488113481,
+        0.8304698771076163,
+        -0.22557004558393814
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.3089696920109806,
+        6.867969877107616,
+        -0.320477755514872
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.310155,
+      "height": 0.828,
+      "center": [
+        -0.2934594381089062,
+        0.4164698771076163,
+        -0.23130588505866678
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

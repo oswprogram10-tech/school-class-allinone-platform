@@ -1,0 +1,158 @@
+{
+  "number": 158,
+  "groupNumber": 20,
+  "group": "지상·습지의 소형 관찰 생물",
+  "koreanName": "전갈",
+  "slug": "scorpion",
+  "silhouetteCue": "집게 다리·마디 배·위로 굽은 꼬리",
+  "habitat": "흙·낙엽·풀밭·습지",
+  "placement": "ground",
+  "scaleClass": "미소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/158-scorpion/ew3d-a160-scorpion-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "scorpion",
+  "form": "scorpion",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-scorpion-001-v1",
+  "glb": "158-scorpion/ew3d-a160-scorpion-001-v1.glb",
+  "preview": "158-scorpion/ew3d-a160-scorpion-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1308,
+    "depth": 0.1781,
+    "height": 0.0992
+  },
+  "triangles": 1216,
+  "bytes": 163204,
+  "frontAxis": "+Z",
+  "anchors": {
+    "walking-leg.-1.0": {
+      "position": [
+        -0.0645,
+        0.000563498804212199,
+        0.05563488485212212
+      ],
+      "kind": "limb-tip"
+    },
+    "walking-leg.-1.1": {
+      "position": [
+        -0.0645,
+        0.000563498804212199,
+        0.02413488485212212
+      ],
+      "kind": "limb-tip"
+    },
+    "walking-leg.-1.2": {
+      "position": [
+        -0.0645,
+        0.000563498804212199,
+        -0.007365115147877878
+      ],
+      "kind": "limb-tip"
+    },
+    "walking-leg.-1.3": {
+      "position": [
+        -0.0645,
+        0.000563498804212199,
+        -0.03886511514787788
+      ],
+      "kind": "limb-tip"
+    },
+    "walking-leg.1.0": {
+      "position": [
+        0.0645,
+        0.000563498804212199,
+        0.05563488485212212
+      ],
+      "kind": "limb-tip"
+    },
+    "walking-leg.1.1": {
+      "position": [
+        0.0645,
+        0.000563498804212199,
+        0.02413488485212212
+      ],
+      "kind": "limb-tip"
+    },
+    "walking-leg.1.2": {
+      "position": [
+        0.0645,
+        0.000563498804212199,
+        -0.007365115147877878
+      ],
+      "kind": "limb-tip"
+    },
+    "walking-leg.1.3": {
+      "position": [
+        0.0645,
+        0.000563498804212199,
+        -0.03886511514787788
+      ],
+      "kind": "limb-tip"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "ground-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "ground-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.0496155329432048,
+        0.08903737708807209
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "여덟 보행 다리·집게 한 쌍·등으로 굽은 분절 꼬리"
+  ],
+  "anatomy": {
+    "bodyPlan": "scorpion",
+    "walkingLegCount": 8,
+    "pedipalpPairCount": 1,
+    "antennaCount": 0
+  },
+  "recommendedDisplayScale": 1.6846857455338806,
+  "appliedScale": 1.0,
+  "geometrySHA256": "dae36da8ab87f027eff236833a9c7dd9dfe6726c46f871938bd43968ee01bfbd",
+  "fileSHA256": "c4dafc6a253bbab751bdc9f04f88fcf87260e94e0625a14c0793d857759a024c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

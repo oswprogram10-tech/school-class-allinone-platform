@@ -1,0 +1,78 @@
+{
+  "number": 48,
+  "localIndex": 7,
+  "groupNumber": 5,
+  "group": "책장·선반",
+  "koreanName": "천장 매달림 선반",
+  "scientificName": "suspended shelf",
+  "slug": "suspended-shelf",
+  "form": "suspended-shelf",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "보강·분할형",
+  "designFeatures": [
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-suspended-shelf-002-v1",
+  "glb": "048-suspended-shelf/ew3d-interior-200-suspended-shelf-002-v1.glb",
+  "preview": "048-suspended-shelf/ew3d-interior-200-suspended-shelf-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.008,
+    "depth": 0.315,
+    "height": 1.18
+  },
+  "triangles": 132,
+  "bytes": 23388,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.054,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.414,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        0.774,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "ceiling-mount-03": {
+      "position": [
+        0.0,
+        1.1800000000000002,
+        0.0
+      ],
+      "kind": "ceiling-mount"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "bf91072cc2d7283b9fde3b220dfa9340fd529d65001886eabe9bb4c770c5c778",
+  "fileSHA256": "ff1c5697ee969c2047ec36a046786eb98df824d149b9cee4c2ef8ab0aeed77db",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

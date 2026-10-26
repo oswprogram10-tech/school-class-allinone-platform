@@ -1,0 +1,120 @@
+{
+  "number": 113,
+  "groupNumber": 15,
+  "group": "민물 어류",
+  "koreanName": "붕어",
+  "slug": "crucian-carp",
+  "silhouetteCue": "옆으로 높은 몸통·짧은 머리·등지느러미",
+  "habitat": "하천·연못·호수·수조",
+  "placement": "underwater",
+  "scaleClass": "미소형–중형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "ew3d-animals-aquaticlife-001-v1.glb",
+  "existingReferenceLabel": "민물고기",
+  "existingReferenceMatch": "partial-category",
+  "createdGLB": "expansion-160/113-crucian-carp/ew3d-a160-crucian-carp-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "crucian carp",
+  "form": "crucian-carp",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-crucian-carp-001-v1",
+  "glb": "113-crucian-carp/ew3d-a160-crucian-carp-001-v1.glb",
+  "preview": "113-crucian-carp/ew3d-a160-crucian-carp-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1442,
+    "depth": 0.2548,
+    "height": 0.1102
+  },
+  "triangles": 468,
+  "bytes": 68220,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.014535364656948747,
+        0.05819784301419105,
+        0.11846037630700512
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.014535364656948747,
+        0.05819784301419105,
+        0.11846037630700512
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "swim-centre": {
+      "position": [
+        0.0,
+        0.05481160191320826,
+        0.02797466037793673
+      ],
+      "kind": "swim-centre"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05509810864891182,
+        0.12740995500667868
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "높은 등·작은 입·부채 꼬리"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "bodyPlan": "fish",
+    "pectoralFinCount": 2,
+    "tailFinPlane": "vertical-YZ"
+  },
+  "recommendedDisplayScale": 1.1773020404264107,
+  "appliedScale": 1.0,
+  "geometrySHA256": "de23ff41602a5a2ad925e6bf2b91640570366876021d9631a023a5de25d1d0be",
+  "fileSHA256": "af88e3471cfcb76ea2d35c408b6283568859f5a70c81330fd5f145abd68eb9d1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

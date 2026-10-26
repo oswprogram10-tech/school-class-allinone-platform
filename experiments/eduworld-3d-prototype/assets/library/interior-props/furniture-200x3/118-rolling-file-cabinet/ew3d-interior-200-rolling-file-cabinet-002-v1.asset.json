@@ -1,0 +1,85 @@
+{
+  "number": 118,
+  "localIndex": 7,
+  "groupNumber": 12,
+  "group": "사무·공공시설 가구",
+  "koreanName": "이동식 파일 캐비닛",
+  "scientificName": "rolling file cabinet",
+  "slug": "rolling-file-cabinet",
+  "form": "rolling-file-cabinet",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "1열·3단 수납 · 캐스터 네 바퀴 · 보강·분할형",
+  "designFeatures": [
+    "1열·3단 수납",
+    "캐스터 네 바퀴",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-rolling-file-cabinet-002-v1",
+  "glb": "118-rolling-file-cabinet/ew3d-interior-200-rolling-file-cabinet-002-v1.glb",
+  "preview": "118-rolling-file-cabinet/ew3d-interior-200-rolling-file-cabinet-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4992,
+    "depth": 0.5964,
+    "height": 0.6478
+  },
+  "triangles": 488,
+  "bytes": 68864,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.1767975432332819,
+        -0.03570000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.3351308765666152,
+        -0.03570000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        0.4934642098999486,
+        -0.03570000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-03": {
+      "position": [
+        -0.23759999999999998,
+        0.3877975432332819,
+        0.23939999999999997
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "a13af7b78cfce91219b65ea5e30cb2e001df48b8edfab81cf99913d673b14b99",
+  "fileSHA256": "d3cb0dcc6ad4956f022c7676f243a4ed5f7a904c31ce33c4505c02629eeaf40f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

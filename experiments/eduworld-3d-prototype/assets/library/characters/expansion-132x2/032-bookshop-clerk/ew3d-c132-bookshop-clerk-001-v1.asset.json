@@ -1,0 +1,166 @@
+{
+  "number": 32,
+  "groupNumber": 6,
+  "group": "소매·생활 서비스",
+  "name": "서점 점원",
+  "slug": "bookshop-clerk",
+  "kind": "character",
+  "identifyingFeatures": "책 묶음·책갈피·점포 명찰",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "서점 점원",
+  "scientificName": "bookshop clerk",
+  "form": "bookshop-clerk",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-bookshop-clerk-001-v1",
+  "glb": "032-bookshop-clerk/ew3d-c132-bookshop-clerk-001-v1.glb",
+  "preview": "032-bookshop-clerk/ew3d-c132-bookshop-clerk-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6183,
+    "depth": 0.5552,
+    "height": 1.714
+  },
+  "nominalBodyHeightGameUnits": 1.714,
+  "triangles": 890,
+  "bytes": 122132,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.16813618003462205,
+        1.0236526255049048,
+        0.2063873417968753
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.16813618003462205,
+        1.0236526255049048,
+        0.2063873417968753
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.05340796306982112,
+        1.5241050201961914,
+        0.0708893614160328
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.05340796306982112,
+        1.5241050201961914,
+        0.0708893614160328
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.50333525678015,
+        -0.10021392767802373
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.06559765531795447
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11373918061165608,
+        0.0,
+        -0.06559765531795447
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11373918061165608,
+        0.0,
+        -0.06559765531795447
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0088170802077323,
+        0.4734271571459808
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.27759795922330344
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "apron 역할 의상",
+    "both 정적 자세",
+    "pouch 착용 소품",
+    "book 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "apron",
+    "headgear": "none",
+    "primary": "book",
+    "secondary": "pouch",
+    "pose": "both"
+  },
+  "visualSignature": "짧은 머리 · apron 역할 의상 · both 정적 자세 · pouch 착용 소품 · book 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "db9b7c4d09c7e30223d92aa99ef354c4e695b9abf631e7b4a1f82845cab075be",
+  "fileSHA256": "a1dc9ce5236ea0f31882f0edfc9681b063baee976520b3aeb3b2d6c2fe7210dc",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

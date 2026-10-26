@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 32,
+  "slug": "volcanosection",
+  "variant": 1,
+  "koreanName": "화산 단면 전시물",
+  "variationName": "급경사 성층 화산",
+  "assetId": "ew3d-prop-edu-volcanosection-001",
+  "glb": "ew3d-prop-edu-volcanosection-001-v1.glb",
+  "preview": "ew3d-prop-edu-volcanosection-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.05,
+    "depth": 0.9,
+    "height": 0.756
+  },
+  "triangles": 1272,
+  "bytes": 165808,
+  "meshSHA256": "1d5df27cd8641a6bcf2d917ab9d73b4a741ede34d4b7076b1e4aad35e420bcb5",
+  "features": [
+    "steep layered stratovolcano cutaway"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

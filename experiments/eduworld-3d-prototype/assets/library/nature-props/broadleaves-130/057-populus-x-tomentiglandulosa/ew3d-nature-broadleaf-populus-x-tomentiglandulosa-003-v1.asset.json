@@ -1,0 +1,80 @@
+{
+  "number": 57,
+  "koreanName": "은사시나무",
+  "scientificName": "Populus x tomentiglandulosa",
+  "slug": "populus-x-tomentiglandulosa",
+  "groupNumber": 12,
+  "group": "포플러·사시나무",
+  "architecture": "poplar",
+  "leafType": "triangle",
+  "signature": "밝은 잎 뒷면·회백색 줄기",
+  "deciduous": true,
+  "taxonRank": "hybrid",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-populus-x-tomentiglandulosa-003-v1",
+  "glb": "057-populus-x-tomentiglandulosa/ew3d-nature-broadleaf-populus-x-tomentiglandulosa-003-v1.glb",
+  "preview": "057-populus-x-tomentiglandulosa/ew3d-nature-broadleaf-populus-x-tomentiglandulosa-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.365,
+    "depth": 5.0325,
+    "height": 6.3796
+  },
+  "triangles": 2336,
+  "bytes": 301624,
+  "geometrySHA256": "43a7edbdcb1736536aec640981c230e56d2c8558b659a37f20684dc14b7739f1",
+  "fileSHA256": "3457f836f9818d06214e279613fd7e96537b2ed9bf7f35152fd32efa03907dfa",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.17103829859413056,
+        0.010539149535516492,
+        -0.15746663398536853
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.13193730285666636,
+        2.1116591495355164,
+        -0.004172305649434188
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.44899226182674334,
+        5.132019149535517,
+        0.2581816242930204
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.33092639999999995,
+      "height": 2.10112,
+      "center": [
+        0.17103829859413056,
+        1.0610991495355164,
+        -0.15746663398536853
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

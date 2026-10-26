@@ -13,5 +13,6 @@
  }
  function download(filename,value,type='application/json'){const url=URL.createObjectURL(new Blob([typeof value==='string'?value:JSON.stringify(value,null,2)],{type}));const link=document.createElement('a');link.href=url;link.download=filename;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
  window.addEventListener('pageshow',event=>{if(event.persisted&&document.body.classList.contains('room'))location.reload();});
+ Object.assign(messages,{INTERIORS_INVALID:'건물 출입 설정을 확인해 주세요.',INTERIORS_VERSION_INVALID:'지원하지 않는 건물 출입 버전입니다.',INTERIOR_ASSET_MISMATCH:'선택한 건물에 맞는 실내가 없습니다.',INTERIOR_ACCESS_INVALID:'접근 통로의 시작은 길 위, 마지막은 문 앞이어야 합니다.',INTERIOR_ACCESS_BLOCKED:'문까지의 통로가 물·경사·건물에 막혀 있습니다.',INTERIOR_NOT_READY:'출입 가능한 건물을 먼저 연결해 주세요.',SPACE_STALE:'위치가 바뀌었어요. 다시 시도해 주세요.',ENTRANCE_TOO_FAR:'문 앞으로 이동해 주세요.',ENTRY_EXPIRED:'진입 준비 시간이 지났어요. 다시 시도해 주세요.',EXIT_TOO_FAR:'출구 가까이로 이동해 주세요.',PROCESS_ACTIVE:'관찰 과정을 마친 뒤 이동해 주세요.',RUN_MODE_INVALID:'수업 진행 방식을 확인해 주세요.'});
  window.EduApi={request,events,download,tabId,student,messages};
 })();

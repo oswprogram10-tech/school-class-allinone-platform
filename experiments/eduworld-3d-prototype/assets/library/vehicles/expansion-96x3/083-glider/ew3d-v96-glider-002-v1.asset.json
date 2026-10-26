@@ -1,0 +1,128 @@
+{
+  "number": 83,
+  "groupNumber": 14,
+  "group": "항공 이동 수단",
+  "name": "글라이더",
+  "slug": "glider",
+  "identifyingStructure": "긴 주익·엔진 없는 가는 동체",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "글라이더",
+  "scientificName": "glider",
+  "form": "glider",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "flight-or-landing",
+  "variant": 2,
+  "variantName": "보강 프레임·확장형",
+  "visualSignature": "높은 T자 꼬리날개 · 긴 주익·가는 동체 · 익면·운반부 설계 2",
+  "designFeatures": [
+    "높은 T자 꼬리날개",
+    "긴 주익·가는 동체",
+    "익면·운반부 설계 2"
+  ],
+  "assetId": "ew3d-v96-glider-002-v1",
+  "glb": "083-glider/ew3d-v96-glider-002-v1.glb",
+  "preview": "083-glider/ew3d-v96-glider-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.42,
+    "depth": 3.422,
+    "height": 1.397
+  },
+  "triangles": 1580,
+  "bytes": 207952,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.37,
+        0.11699134946181883,
+        0.8073000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.37,
+        0.11699134946181883,
+        0.8073000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.37,
+        0.11699134946181883,
+        -0.9477000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.37,
+        0.11699134946181883,
+        -0.9477000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "flight-origin": {
+      "position": [
+        -0.0,
+        0.9969913494618188,
+        -0.0
+      ],
+      "kind": "flight-reference"
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.7109984858791005
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "a65f29a23981f7395d9a0b75b81d931853e7bb191cf27a46fcd108dfaa97286d",
+  "fileSHA256": "a8c4c69bc3591d325a2b791bf2810b56a757afd9ad490aec7fa862208a2208ee",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

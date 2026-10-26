@@ -1,0 +1,62 @@
+{
+  "number": 12,
+  "koreanName": "아프리칸봉선화",
+  "scientificName": "Impatiens walleriana",
+  "modeledTaxon": "Impatiens walleriana",
+  "slug": "impatiens-walleriana",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "아프리칸봉선화"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-impatiens-walleriana-001-v1",
+  "glb": "012-impatiens-walleriana/ew3d-nature-flower-groundcover-impatiens-walleriana-001-v1.glb",
+  "preview": "012-impatiens-walleriana/ew3d-nature-flower-groundcover-impatiens-walleriana-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2771,
+    "depth": 0.2673,
+    "height": 0.3097
+  },
+  "triangles": 1210,
+  "bytes": 159216,
+  "habit": "clump",
+  "floralArchitecture": "flat",
+  "leafType": "oval",
+  "signature": "clump / flat / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "ECAEBE",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.01803911765575137,
+        0.0011996948792709241,
+        0.007394095743820259
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.01803911765575137,
+        0.0011996948792709241,
+        0.007394095743820259
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "6f2592f05bec875a42277869e5345829211645d0d31b56548f3573c8838cfa2b",
+  "fileSHA256": "3c85097fe276aae67d8c95dfdcf12544b354c4fd8ee05f2d7c752aa30874292d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

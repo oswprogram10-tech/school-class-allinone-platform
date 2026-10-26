@@ -1,0 +1,62 @@
+{
+  "number": 51,
+  "koreanName": "국화",
+  "scientificName": "Chrysanthemum morifolium",
+  "modeledTaxon": "Chrysanthemum morifolium",
+  "slug": "chrysanthemum-morifolium",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "국화"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-chrysanthemum-morifolium-001-v1",
+  "glb": "051-chrysanthemum-morifolium/ew3d-nature-flower-groundcover-chrysanthemum-morifolium-001-v1.glb",
+  "preview": "051-chrysanthemum-morifolium/ew3d-nature-flower-groundcover-chrysanthemum-morifolium-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2791,
+    "depth": 0.3257,
+    "height": 0.3863
+  },
+  "triangles": 3260,
+  "bytes": 417480,
+  "habit": "clump",
+  "floralArchitecture": "double",
+  "leafType": "lobed",
+  "signature": "clump / double / lobed 잎 / 12갈래 기본 화피",
+  "petalColor": "E7D39A",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.007220544144109928,
+        0.0011711087872736008,
+        0.0079079466819722
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.007220544144109928,
+        0.0011711087872736008,
+        0.0079079466819722
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "fe0891bc43f01d96f9bf44870449c3addcdd2ce81d0cba1a6a3944f0110b1aea",
+  "fileSHA256": "73a2894f4afb0fc793e1b46b2e13a646352cbaf273560ced37eb4f9dd7b23b58",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "number": 336,
+  "koreanName": "일본개고사리",
+  "scientificName": "Athyrium niponicum",
+  "modeledTaxon": "Athyrium niponicum",
+  "slug": "athyrium-niponicum",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "십자고사리"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-athyrium-niponicum-002-v1",
+  "glb": "336-athyrium-niponicum/ew3d-nature-flower-groundcover-athyrium-niponicum-002-v1.glb",
+  "preview": "336-athyrium-niponicum/ew3d-nature-flower-groundcover-athyrium-niponicum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5806,
+    "depth": 0.8431,
+    "height": 0.2697
+  },
+  "triangles": 10576,
+  "bytes": 1339712,
+  "habit": "fern",
+  "floralArchitecture": "fern",
+  "leafType": "fern",
+  "signature": "fern / fern / fern 잎",
+  "petalColor": "C5D7AD",
+  "foliageColor": "B7C7C0",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.019243408502573195,
+        0.0010688762381841008,
+        -0.027189218469263754
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.09162883204190835,
+        0.0010688762381841008,
+        -0.004797783025201681
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.1485462745572916,
+        0.0010688762381841008,
+        0.052137812182067964
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.11421029795361119,
+        0.0010688762381841008,
+        -0.25985330046808497
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.12433514153392805,
+        0.0010688762381841008,
+        0.25708554721333954
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "d4a4992ae15eddb319b3baf5c7380d7d122e37266163645408d7b6c6d4561f8f",
+  "fileSHA256": "a3118c1a20f92ff4fc6d2827a4e22b8091d45a9b6592fd029c4d6a500175635d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

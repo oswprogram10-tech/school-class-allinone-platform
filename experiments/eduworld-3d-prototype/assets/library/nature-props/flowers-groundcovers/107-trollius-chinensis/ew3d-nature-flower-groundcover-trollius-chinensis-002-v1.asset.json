@@ -1,0 +1,62 @@
+{
+  "number": 107,
+  "koreanName": "트롤리우스",
+  "scientificName": "Trollius chinensis",
+  "modeledTaxon": "Trollius chinensis",
+  "slug": "trollius-chinensis",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "트롤리우스"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-trollius-chinensis-002-v1",
+  "glb": "107-trollius-chinensis/ew3d-nature-flower-groundcover-trollius-chinensis-002-v1.glb",
+  "preview": "107-trollius-chinensis/ew3d-nature-flower-groundcover-trollius-chinensis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3424,
+    "depth": 0.3731,
+    "height": 0.4655
+  },
+  "triangles": 1924,
+  "bytes": 249228,
+  "habit": "clump",
+  "floralArchitecture": "cup",
+  "leafType": "lobed",
+  "signature": "clump / cup / lobed 잎 / 9갈래 기본 화피",
+  "petalColor": "E7C87B",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.007638230348859826,
+        0.0014134459567712863,
+        -0.013498323682859192
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.007638230348859826,
+        0.0014134459567712863,
+        -0.013498323682859192
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "11d9d7628cea71c644064c5a757cda498147cb42941b0f36fcb364704cabbf7a",
+  "fileSHA256": "bd027a08a437a20507760570f06023e691b23fff483d238fcc730efd93764c13",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

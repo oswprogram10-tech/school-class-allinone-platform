@@ -1,0 +1,233 @@
+{
+  "number": 177,
+  "localIndex": 6,
+  "groupNumber": 18,
+  "group": "유아·놀이 가구",
+  "koreanName": "장난감 정리함",
+  "scientificName": "toy organizer",
+  "slug": "toy-organizer",
+  "form": "toy-organizer",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "5열·4단 수납 · 손잡이 달린 장난감 분류함 · 다단·모듈형",
+  "designFeatures": [
+    "5열·4단 수납",
+    "손잡이 달린 장난감 분류함",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-toy-organizer-003-v1",
+  "glb": "177-toy-organizer/ew3d-interior-200-toy-organizer-003-v1.glb",
+  "preview": "177-toy-organizer/ew3d-interior-200-toy-organizer-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.166,
+    "depth": 0.4346,
+    "height": 0.9
+  },
+  "triangles": 1064,
+  "bytes": 147188,
+  "anchors": {
+    "shelf-surface-05": {
+      "position": [
+        -0.4664000000000001,
+        0.26275000000000004,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-06": {
+      "position": [
+        -0.23320000000000005,
+        0.26275000000000004,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-07": {
+      "position": [
+        0.0,
+        0.26275000000000004,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-08": {
+      "position": [
+        0.2332000000000001,
+        0.26275000000000004,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-09": {
+      "position": [
+        0.4664,
+        0.26275000000000004,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-10": {
+      "position": [
+        -0.4664000000000001,
+        0.4765000000000001,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-11": {
+      "position": [
+        -0.23320000000000005,
+        0.4765000000000001,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-12": {
+      "position": [
+        0.0,
+        0.4765000000000001,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-13": {
+      "position": [
+        0.2332000000000001,
+        0.4765000000000001,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-14": {
+      "position": [
+        0.4664,
+        0.4765000000000001,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-15": {
+      "position": [
+        -0.4664000000000001,
+        0.69025,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-16": {
+      "position": [
+        -0.23320000000000005,
+        0.69025,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-17": {
+      "position": [
+        0.0,
+        0.69025,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-18": {
+      "position": [
+        0.2332000000000001,
+        0.69025,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-19": {
+      "position": [
+        0.4664,
+        0.69025,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-20": {
+      "position": [
+        -0.5697500000000001,
+        0.45,
+        0.16296
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-21": {
+      "position": [
+        -0.33655000000000007,
+        0.45,
+        0.16296
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-22": {
+      "position": [
+        -0.10335000000000003,
+        0.45,
+        0.16296
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-23": {
+      "position": [
+        0.12985000000000008,
+        0.45,
+        0.16296
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-24": {
+      "position": [
+        0.36304999999999993,
+        0.45,
+        0.16296
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "fa11ea15e497de3581be240804178c9a3cfe32c6e176b8b8ed05fc50c6f85618",
+  "fileSHA256": "89857fa352619e83673195f4d7ad3959f83b6239ffdb92a3b7a501153ef75bba",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "number": 97,
+  "groupNumber": 13,
+  "group": "파충류",
+  "koreanName": "바다거북",
+  "slug": "sea-turtle",
+  "silhouetteCue": "납작한 등딱지·긴 앞지느러미",
+  "habitat": "육지·하천·바다·전시 구역",
+  "placement": "underwater",
+  "scaleClass": "소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "ew3d-animals-aquaticlife-002-v1.glb",
+  "existingReferenceLabel": "바다거북",
+  "existingReferenceMatch": "same-label",
+  "createdGLB": "expansion-160/097-sea-turtle/ew3d-a160-sea-turtle-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "sea turtle",
+  "form": "sea-turtle",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-sea-turtle-001-v1",
+  "glb": "097-sea-turtle/ew3d-a160-sea-turtle-001-v1.glb",
+  "preview": "097-sea-turtle/ew3d-a160-sea-turtle-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.5846,
+    "depth": 1.456,
+    "height": 0.4863
+  },
+  "triangles": 876,
+  "bytes": 120204,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.12215955097217562,
+        0.2630033926121189,
+        0.6690701849431406
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.12215955097217562,
+        0.2630033926121189,
+        0.6690701849431406
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "swim-centre": {
+      "position": [
+        0.0,
+        0.24315789473684213,
+        0.0
+      ],
+      "kind": "swim-centre"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.24315789473684213,
+        0.727992129255705
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "편평한 유선형 등갑·노형 지느러미"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "limbCount": 4,
+    "shellCount": 1,
+    "bodyPlan": "turtle-flippers"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "841adc457697c8eaa4479dfd1712e5cf36b4b02e364f7fcd8f220da815d08294",
+  "fileSHA256": "e562ef30375a0974ffe4e9156f4fe969080f9c5fe9c59ba60b7920f222cd19fb",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

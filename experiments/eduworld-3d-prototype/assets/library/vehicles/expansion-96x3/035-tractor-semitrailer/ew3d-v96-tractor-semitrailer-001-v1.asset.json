@@ -1,0 +1,186 @@
+{
+  "number": 35,
+  "groupNumber": 6,
+  "group": "화물차",
+  "name": "견인 트랙터와 세미트레일러",
+  "slug": "tractor-semitrailer",
+  "identifyingStructure": "짧은 견인차·분리된 긴 트레일러",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "견인 트랙터와 세미트레일러",
+  "scientificName": "tractor semitrailer",
+  "form": "tractor-semitrailer",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "2축 바퀴 · 2단 패널 보강 · 견인차·세미트레일러 · 적재부·축 구성 1",
+  "designFeatures": [
+    "2축 바퀴",
+    "2단 패널 보강",
+    "견인차·세미트레일러",
+    "적재부·축 구성 1"
+  ],
+  "assetId": "ew3d-v96-tractor-semitrailer-001-v1",
+  "glb": "035-tractor-semitrailer/ew3d-v96-tractor-semitrailer-001-v1.glb",
+  "preview": "035-tractor-semitrailer/ew3d-v96-tractor-semitrailer-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3965,
+    "depth": 5.635,
+    "height": 1.8035
+  },
+  "triangles": 2400,
+  "bytes": 312876,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.575,
+        0.26348125716727416,
+        -0.9999999999999999
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.575,
+        0.26348125716727416,
+        -0.9999999999999999
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.575,
+        0.26348125716727416,
+        -2.3
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.575,
+        0.26348125716727416,
+        -2.3
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "cab-4": {
+      "position": [
+        -0.0,
+        0.8934812571672741,
+        -2.145
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "wheel-5": {
+      "position": [
+        0.5519999999999999,
+        0.25348125716727415,
+        1.87
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-6": {
+      "position": [
+        -0.5519999999999999,
+        0.25348125716727415,
+        1.87
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-7": {
+      "position": [
+        0.5519999999999999,
+        0.25348125716727415,
+        1.21
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-8": {
+      "position": [
+        -0.5519999999999999,
+        0.25348125716727415,
+        1.21
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -2.8175000000000003
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "2e835867158811d1bcc0900ee711b939837ca2b529b49d87d4f09a8b3a27c7d8",
+  "fileSHA256": "00982865506f2ecf96ddbc020ea1c74b7166d411c157aadaf2f140c941df7ea6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "number": 45,
+  "koreanName": "리시안셔스",
+  "scientificName": "Eustoma grandiflorum",
+  "modeledTaxon": "Eustoma grandiflorum",
+  "slug": "eustoma-grandiflorum",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "리시안셔스"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-eustoma-grandiflorum-002-v1",
+  "glb": "045-eustoma-grandiflorum/ew3d-nature-flower-groundcover-eustoma-grandiflorum-002-v1.glb",
+  "preview": "045-eustoma-grandiflorum/ew3d-nature-flower-groundcover-eustoma-grandiflorum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4415,
+    "depth": 0.4811,
+    "height": 0.5762
+  },
+  "triangles": 1772,
+  "bytes": 230092,
+  "habit": "clump",
+  "floralArchitecture": "rose",
+  "leafType": "oval",
+  "signature": "clump / rose / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "D9B7D8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.009849271872140797,
+        0.0015675797904702313,
+        -0.017405688713025377
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.009849271872140797,
+        0.0015675797904702313,
+        -0.017405688713025377
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "6a22f531d7857aff8f93c8a8b031dcd760cc4cdd35196848d91c38b12cc04d1b",
+  "fileSHA256": "b721376b9151b9ed290ae7646a1a12bc363cbb752f4b42d74b3573903e358eb6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

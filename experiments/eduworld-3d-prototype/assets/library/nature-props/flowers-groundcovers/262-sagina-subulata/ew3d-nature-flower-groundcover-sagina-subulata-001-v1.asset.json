@@ -1,0 +1,78 @@
+{
+  "number": 262,
+  "koreanName": "사기나",
+  "scientificName": "Sagina subulata",
+  "modeledTaxon": "Sagina subulata",
+  "slug": "sagina-subulata",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "사기나"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-sagina-subulata-001-v1",
+  "glb": "262-sagina-subulata/ew3d-nature-flower-groundcover-sagina-subulata-001-v1.glb",
+  "preview": "262-sagina-subulata/ew3d-nature-flower-groundcover-sagina-subulata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2894,
+    "depth": 0.3468,
+    "height": 0.0463
+  },
+  "triangles": 3036,
+  "bytes": 389896,
+  "habit": "moss",
+  "floralArchitecture": "star",
+  "leafType": "tiny",
+  "signature": "moss / star / tiny 잎 / 5갈래 기본 화피",
+  "petalColor": "F2ECDE",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.008712125264333279,
+        0.0014889669441633406,
+        0.020098626850054827
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04004592747044994,
+        0.0014889669441633406,
+        0.020098626850054827
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.04788211593353907,
+        0.0014889669441633406,
+        0.07194392391149809
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.017796953383844696,
+        0.0014889669441633406,
+        -0.08342598213569018
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "a3c88eb46e01c8fe8cb93c56a26b5c8afc6b71fef996073d2fa3f7dcf71d69d5",
+  "fileSHA256": "80ddf247fade54ad3972eda31a503176279139776c6a3e8677784e595644872f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

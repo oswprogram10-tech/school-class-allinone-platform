@@ -1,0 +1,78 @@
+{
+  "number": 327,
+  "koreanName": "들잔디",
+  "scientificName": "Zoysia japonica",
+  "modeledTaxon": "Zoysia japonica",
+  "slug": "zoysia-japonica",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "들잔디"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-zoysia-japonica-001-v1",
+  "glb": "327-zoysia-japonica/ew3d-nature-flower-groundcover-zoysia-japonica-001-v1.glb",
+  "preview": "327-zoysia-japonica/ew3d-nature-flower-groundcover-zoysia-japonica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1721,
+    "depth": 0.2388,
+    "height": 0.0786
+  },
+  "triangles": 1500,
+  "bytes": 195396,
+  "habit": "grass",
+  "floralArchitecture": "grass",
+  "leafType": "blade",
+  "signature": "grass / grass / blade 잎",
+  "petalColor": "C1CB9B",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.010535206493253277,
+        0.0,
+        0.027619576640890833
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.03935627785703051,
+        0.0,
+        0.027619576640890833
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.04152061021271586,
+        0.0,
+        0.07530727814148933
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.018891501009881587,
+        0.0,
+        -0.06760315195930582
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "1453a01524f83b02b9c03404de2c1f43ccb90c8169ee4d2e6e18e928c2844880",
+  "fileSHA256": "3fdc53ba5365edbf53106d28cf781bab4c392a95cfb5557b651987fe42ee9262",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

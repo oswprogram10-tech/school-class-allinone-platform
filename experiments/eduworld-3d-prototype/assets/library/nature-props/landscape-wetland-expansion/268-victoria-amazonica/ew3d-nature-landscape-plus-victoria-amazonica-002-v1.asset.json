@@ -1,0 +1,65 @@
+{
+  "number": 268,
+  "koreanName": "빅토리아수련",
+  "scientificName": "Victoria amazonica",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "victoria",
+  "height": 0.17,
+  "seed": 720038871,
+  "variantCount": 2,
+  "slug": "victoria-amazonica",
+  "source": {
+    "title": "NC State Extension Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "가장자리가 솟은 큰 뜬잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-victoria-amazonica-002-v1",
+  "glb": "268-victoria-amazonica/ew3d-nature-landscape-plus-victoria-amazonica-002-v1.glb",
+  "preview": "268-victoria-amazonica/ew3d-nature-landscape-plus-victoria-amazonica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.4926,
+    "depth": 2.1138,
+    "height": 0.2457
+  },
+  "triangles": 4200,
+  "bytes": 535916,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        0.013996769908469542,
+        0.12057660201924024,
+        0.00876800703749081
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        0.013996769908469542,
+        -0.019423397980759774,
+        0.00876800703749081
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "65a27de00d056206a1a9412f2252390f9c0f0338a12631a3c54c704ee69f8a0e",
+  "fileSHA256": "5530abb3605d08cf698d28e18dc82f4021e9aea4502c1400457935e5d2be00b2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

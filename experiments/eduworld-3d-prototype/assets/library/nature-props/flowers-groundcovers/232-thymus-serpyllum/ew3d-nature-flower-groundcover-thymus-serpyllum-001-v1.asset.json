@@ -1,0 +1,78 @@
+{
+  "number": 232,
+  "koreanName": "백리향",
+  "scientificName": "Thymus serpyllum",
+  "modeledTaxon": "Thymus serpyllum",
+  "slug": "thymus-serpyllum",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "백리향"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-thymus-serpyllum-001-v1",
+  "glb": "232-thymus-serpyllum/ew3d-nature-flower-groundcover-thymus-serpyllum-001-v1.glb",
+  "preview": "232-thymus-serpyllum/ew3d-nature-flower-groundcover-thymus-serpyllum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.278,
+    "depth": 0.3004,
+    "height": 0.1215
+  },
+  "triangles": 7536,
+  "bytes": 956908,
+  "habit": "mat",
+  "floralArchitecture": "thyme",
+  "leafType": "tiny",
+  "signature": "mat / thyme / tiny 잎 / 5갈래 기본 화피",
+  "petalColor": "D0B5D1",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0074401034195901855,
+        0.0021033679046400604,
+        0.00754793466443604
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.03823928204223037,
+        0.0021033679046400604,
+        0.00754793466443604
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.048188515545962325,
+        0.0021033679046400604,
+        0.05850863692569956
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.016369924389552006,
+        0.0021033679046400604,
+        -0.09421031679246887
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "891e9115b1ca1abf66417a95c9a059021955571056a43eda8c542733f4b3ba5f",
+  "fileSHA256": "94cf991208a0c706acdd17b1e1073f3c9793efe2262832badf662b25ebdaa722",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

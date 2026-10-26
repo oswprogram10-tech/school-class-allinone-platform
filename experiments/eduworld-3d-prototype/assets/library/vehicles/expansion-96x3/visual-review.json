@@ -1,0 +1,25 @@
+{
+  "coverage": "One rendered variant of each of all 96 types; additional three-variant comparisons for representative types",
+  "threeVariantTypes": [
+    3,
+    6,
+    23,
+    46,
+    55,
+    65,
+    70,
+    73,
+    80,
+    85,
+    88,
+    96
+  ],
+  "corrections": [
+    "Removed isolated bicycle trim and added supported child-bike carriers",
+    "Aligned school-bus windshield with the cab rather than bonnet",
+    "Connected farm canopy posts to vehicle frame",
+    "Differentiated mobility seats, headrests, bassinets and transport structures",
+    "Added supported winglets and carrier side bracing"
+  ],
+  "limits": "Representative visual inspection, all-model GLB/geometry verification; no runtime driving or physics validation."
+}

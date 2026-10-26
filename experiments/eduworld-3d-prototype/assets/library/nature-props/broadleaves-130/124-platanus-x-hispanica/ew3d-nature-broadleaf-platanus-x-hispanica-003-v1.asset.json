@@ -1,0 +1,80 @@
+{
+  "number": 124,
+  "koreanName": "양버즘나무",
+  "scientificName": "Platanus x hispanica",
+  "slug": "platanus-x-hispanica",
+  "groupNumber": 25,
+  "group": "개성 있는 낙엽수",
+  "architecture": "specimen",
+  "leafType": "palmate",
+  "signature": "큰 갈래 잎·얼룩 수피·둥근 열매",
+  "deciduous": true,
+  "taxonRank": "hybrid",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-platanus-x-hispanica-003-v1",
+  "glb": "124-platanus-x-hispanica/ew3d-nature-broadleaf-platanus-x-hispanica-003-v1.glb",
+  "preview": "124-platanus-x-hispanica/ew3d-nature-broadleaf-platanus-x-hispanica-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.3287,
+    "depth": 7.739,
+    "height": 6.6718
+  },
+  "triangles": 3960,
+  "bytes": 506960,
+  "geometrySHA256": "8e067a660b63767bcdbe2d9609fc227eaf3e5ee87b1f783331b7e37de6754a04",
+  "fileSHA256": "269a3a8854d46d304d64850c20fd5adf962bd2a4f6716da15e7404b3ac3698b0",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.009999964321545596,
+        0.01758885203053741,
+        -0.07962764876118889
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.07238243988589033,
+        2.2127888520305374,
+        0.1287968519055051
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.3056331366780113,
+        5.368388852030537,
+        0.6495921250013403
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.34574399999999994,
+      "height": 2.1952,
+      "center": [
+        -0.009999964321545596,
+        1.1151888520305373,
+        -0.07962764876118889
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

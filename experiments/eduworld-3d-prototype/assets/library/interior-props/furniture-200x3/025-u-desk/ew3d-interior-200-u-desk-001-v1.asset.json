@@ -1,0 +1,64 @@
+{
+  "number": 25,
+  "localIndex": 4,
+  "groupNumber": 3,
+  "group": "책상",
+  "koreanName": "ㄷ자 책상",
+  "scientificName": "u desk",
+  "slug": "u-desk",
+  "form": "u-desk",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · ㄷ자 상판 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "ㄷ자 상판",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-u-desk-001-v1",
+  "glb": "025-u-desk/ew3d-interior-200-u-desk-001-v1.glb",
+  "preview": "025-u-desk/ew3d-interior-200-u-desk-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.1,
+    "depth": 1.3,
+    "height": 0.74
+  },
+  "triangles": 76,
+  "bytes": 15088,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.744,
+        -0.403
+      ],
+      "kind": "work-surface"
+    },
+    "approach-01": {
+      "position": [
+        0.0,
+        0.0,
+        0.85
+      ],
+      "kind": "approach"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "29bb9030401b836e7f8e3211df0eb8bb3760ac0b834529e09c7781575c45f813",
+  "fileSHA256": "c410dbbad1d9ec6739015e94d1e2ec6173378c17cd777cefb7f4751b311c3a3b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 23,
+  "slug": "skeleton",
+  "variant": 3,
+  "koreanName": "인체 골격 모형",
+  "variationName": "몸통·무릎 관절 비교",
+  "assetId": "ew3d-prop-edu-skeleton-003",
+  "glb": "ew3d-prop-edu-skeleton-003-v1.glb",
+  "preview": "ew3d-prop-edu-skeleton-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8564,
+    "depth": 0.5718,
+    "height": 1.6
+  },
+  "triangles": 3230,
+  "bytes": 413228,
+  "meshSHA256": "ca46badbde07052c12bc4abe5e5beab4803dbea3525f38a2f800316101a65037",
+  "features": [
+    "torso stand and enlarged knee joint"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

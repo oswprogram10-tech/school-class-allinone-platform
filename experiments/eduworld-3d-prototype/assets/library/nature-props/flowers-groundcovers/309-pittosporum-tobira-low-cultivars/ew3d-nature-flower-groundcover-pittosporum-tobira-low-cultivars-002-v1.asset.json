@@ -1,0 +1,86 @@
+{
+  "number": 309,
+  "koreanName": "포복피토스포룸",
+  "scientificName": "Pittosporum tobira low cultivars",
+  "modeledTaxon": "Pittosporum tobira low cultivars",
+  "slug": "pittosporum-tobira-low-cultivars",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "horticultural-form",
+  "scopeNote": "난쟁이 돈나무 원예형",
+  "sourceLabels": [
+    "포복피토스포룸"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-pittosporum-tobira-low-cultivars-002-v1",
+  "glb": "309-pittosporum-tobira-low-cultivars/ew3d-nature-flower-groundcover-pittosporum-tobira-low-cultivars-002-v1.glb",
+  "preview": "309-pittosporum-tobira-low-cultivars/ew3d-nature-flower-groundcover-pittosporum-tobira-low-cultivars-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4348,
+    "depth": 1.4687,
+    "height": 0.3941
+  },
+  "triangles": 16664,
+  "bytes": 2107796,
+  "habit": "woody-mat",
+  "floralArchitecture": "corymb",
+  "leafType": "whorled",
+  "signature": "woody-mat / corymb / whorled 잎 / 5갈래 기본 화피",
+  "petalColor": "E5D9B7",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.027182899777597636,
+        0.0060519297632064374,
+        0.0431580456981549
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.1172094597391376,
+        0.0060519297632064374,
+        0.07100652412191354
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.1814990036267276,
+        0.0060519297632064374,
+        0.1418179599780269
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.14529428117856272,
+        0.0060519297632064374,
+        -0.24620887245742157
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.1578866622563537,
+        0.0060519297632064374,
+        0.39671374775701546
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "0b267e76bac1d982fa7fe9b9ea1443ade6ae073fc3badb9e7609969ea404dfda",
+  "fileSHA256": "09379fb7cc7b7c1ecee81918eb0ee663deeed89d20b5456c70ffcbfa3f7c0abe",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

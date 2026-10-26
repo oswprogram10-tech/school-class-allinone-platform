@@ -1,0 +1,141 @@
+{
+  "number": 127,
+  "groupNumber": 22,
+  "group": "창작 마스코트",
+  "name": "작은 안내 로봇",
+  "slug": "small-guide-robot",
+  "kind": "character",
+  "identifyingFeatures": "상자형 몸통·큰 눈·안테나",
+  "existingReferences": [
+    "ew3d-characters-mascot-001-v1.glb"
+  ],
+  "referenceNotes": "기존 단순형을 기본 실루엣 참고로 연결",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "작은 안내 로봇",
+  "scientificName": "small guide robot",
+  "form": "small-guide-robot",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-small-guide-robot-002-v1",
+  "glb": "127-small-guide-robot/ew3d-c132-small-guide-robot-002-v1.glb",
+  "preview": "127-small-guide-robot/ew3d-c132-small-guide-robot-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.814,
+    "depth": 0.3965,
+    "height": 1.265
+  },
+  "nominalBodyHeightGameUnits": null,
+  "triangles": 746,
+  "bytes": 103488,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.08499999999999999,
+        0.9,
+        0.20074999999999998
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.04500000000000001,
+        0.9,
+        0.20074999999999998
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "feet": {
+      "position": [
+        -0.01999999999999999,
+        0.0,
+        -0.008250000000000007
+      ],
+      "kind": "ground-contact"
+    },
+    "grip.left": {
+      "position": [
+        -0.36,
+        0.54,
+        0.06175
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.36,
+        0.79,
+        0.05174999999999999
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "interaction": {
+      "position": [
+        -0.01999999999999999,
+        0.68,
+        0.59175
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.01999999999999999,
+        0.05,
+        0.19825
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "바퀴형 둥근 로봇",
+    "독자 창작 정적 마스코트"
+  ],
+  "roleConfiguration": {
+    "wear": "fictional-mascot",
+    "headgear": "integrated",
+    "primary": "integrated",
+    "secondary": "integrated",
+    "pose": "role-pose"
+  },
+  "visualSignature": "바퀴형 둥근 로봇 · 독자 창작 정적 마스코트",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "e151727a63ff258fa44ba7ccede12abfd3b4006ff421ae704fc66956ab216813",
+  "fileSHA256": "27b84e9c44cc16768984634d084c63922e6f36d47b88acc0089f924bb782a4a0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "fictional-mascot"
+}

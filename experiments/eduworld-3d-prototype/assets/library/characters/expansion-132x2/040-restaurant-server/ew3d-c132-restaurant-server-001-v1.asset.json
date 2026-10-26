@@ -1,0 +1,166 @@
+{
+  "number": 40,
+  "groupNumber": 7,
+  "group": "식음료·조리",
+  "name": "식당 서빙 직원",
+  "slug": "restaurant-server",
+  "kind": "character",
+  "identifyingFeatures": "서빙 앞치마·쟁반·주문 수첩",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "식당 서빙 직원",
+  "scientificName": "restaurant server",
+  "form": "restaurant-server",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-restaurant-server-001-v1",
+  "glb": "040-restaurant-server/ew3d-c132-restaurant-server-001-v1.glb",
+  "preview": "040-restaurant-server/ew3d-c132-restaurant-server-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6841,
+    "depth": 0.6336,
+    "height": 1.678
+  },
+  "nominalBodyHeightGameUnits": 1.678,
+  "triangles": 1034,
+  "bytes": 140372,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.23722446624350832,
+        0.9876283900750144,
+        0.15702824971314155
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.23722446624350832,
+        0.9876283900750144,
+        0.15702824971314155
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.052286208886324285,
+        1.4920934795152911,
+        0.024376201242281792
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.052286208886324285,
+        1.4920934795152911,
+        0.024376201242281792
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.4717599538372763,
+        -0.1431333198194608
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.10924411035610249
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11135025966532025,
+        0.0,
+        -0.10924411035610249
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11135025966532025,
+        0.0,
+        -0.10924411035610249
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        0.9876283900750144,
+        0.41845929414476296
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.316791665754688
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "apron 역할 의상",
+    "tray 정적 자세",
+    "bowtie 착용 소품",
+    "servingtray 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "apron",
+    "headgear": "none",
+    "primary": "servingtray",
+    "secondary": "bowtie",
+    "pose": "tray"
+  },
+  "visualSignature": "짧은 머리 · apron 역할 의상 · tray 정적 자세 · bowtie 착용 소품 · servingtray 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "947e5d99e6139c5e01200b9ffecffe215fceaa752241e792cf1ee7f3a035e6d0",
+  "fileSHA256": "a63fba88a8ab3d9eb481c06de4b42bef7c455e98db2d0e4bf117e3c0795a868d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

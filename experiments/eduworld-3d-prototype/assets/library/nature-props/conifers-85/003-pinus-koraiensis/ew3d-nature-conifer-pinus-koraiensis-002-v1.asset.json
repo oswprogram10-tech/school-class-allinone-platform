@@ -1,0 +1,77 @@
+{
+  "number": 3,
+  "koreanName": "잣나무",
+  "scientificName": "Pinus koraiensis",
+  "slug": "pinus-koraiensis",
+  "groupNumber": 1,
+  "group": "익숙한 소나무류",
+  "architecture": "softpine",
+  "signature": "5엽 다발·긴 원뿔형 수관·큰 구과",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-pinus-koraiensis-002-v1",
+  "glb": "003-pinus-koraiensis/ew3d-nature-conifer-pinus-koraiensis-002-v1.glb",
+  "preview": "003-pinus-koraiensis/ew3d-nature-conifer-pinus-koraiensis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.1983,
+    "depth": 5.5719,
+    "height": 7.9153
+  },
+  "triangles": 12926,
+  "bytes": 1636240,
+  "geometrySHA256": "34b58e5f7267fed92628229965565d3e653da3531b145489d2f32b431cc15099",
+  "fileSHA256": "d04f5b43653bbb8fdeb437efed4ff1c0ec17ee59dd1d4e42c239905dcff68238",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.062177476888762406,
+        0.012237249469602496,
+        0.20073798573720536
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.15707727948122377,
+        1.5922772494696025,
+        0.25084817760924594
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.11862641058114767,
+        7.158327249469601,
+        -0.059147615150635824
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3228309,
+      "height": 1.58004,
+      "center": [
+        -0.062177476888762406,
+        0.8022572494696024,
+        0.20073798573720536
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

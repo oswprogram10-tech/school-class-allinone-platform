@@ -1,0 +1,167 @@
+{
+  "number": 124,
+  "groupNumber": 21,
+  "group": "환경·공공 관리",
+  "name": "수질 검사원",
+  "slug": "water-quality-technician",
+  "kind": "character",
+  "identifyingFeatures": "시료 병·냉장 시료 가방·검사 기록판",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "수질 검사원",
+  "scientificName": "water quality technician",
+  "form": "water-quality-technician",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-water-quality-technician-001-v1",
+  "glb": "124-water-quality-technician/ew3d-c132-water-quality-technician-001-v1.glb",
+  "preview": "124-water-quality-technician/ew3d-c132-water-quality-technician-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8231,
+    "depth": 0.4595,
+    "height": 1.8025
+  },
+  "nominalBodyHeightGameUnits": 1.75,
+  "triangles": 1070,
+  "bytes": 145164,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.30152882435181017,
+        0.9391229082515868,
+        0.03786785920369301
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2740626355443237,
+        0.9391229082515868,
+        0.0934073860357761
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.08340995533853839,
+        1.5561165608770915,
+        0.14692729371032887
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.025649479168097497,
+        1.5561165608770915,
+        0.14692729371032887
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.028880238085220444,
+        1.5349105597230237,
+        -0.02776976341604155
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.028880238085220444,
+        0.0,
+        0.007573571840738598
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.14500833964321236,
+        0.0,
+        0.007573571840738598
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.08724786347277148,
+        0.0,
+        0.007573571840738598
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.028880238085220444,
+        1.0300057703404502,
+        0.5579197922677437
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.028880238085220444,
+        0.05,
+        0.229731679169071
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "coat 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "pouch 착용 소품",
+    "testkit 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "coat",
+    "headgear": "cap",
+    "primary": "testkit",
+    "secondary": "pouch",
+    "pose": "single"
+  },
+  "visualSignature": "짧은 머리 · coat 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · testkit 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "9c2ec77f1e17d6612d7231124e33df8498cd6498bc11d1f7f3fcbda6cf4b5420",
+  "fileSHA256": "5a32da0a05de8ffa06a0423378922f565c70da3ab713fc39d483391adc17d8b4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

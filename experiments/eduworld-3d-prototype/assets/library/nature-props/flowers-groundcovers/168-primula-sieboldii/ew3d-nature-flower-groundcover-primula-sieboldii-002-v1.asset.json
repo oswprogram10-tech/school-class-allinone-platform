@@ -1,0 +1,62 @@
+{
+  "number": 168,
+  "koreanName": "앵초",
+  "scientificName": "Primula sieboldii",
+  "modeledTaxon": "Primula sieboldii",
+  "slug": "primula-sieboldii",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "앵초"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-primula-sieboldii-002-v1",
+  "glb": "168-primula-sieboldii/ew3d-nature-flower-groundcover-primula-sieboldii-002-v1.glb",
+  "preview": "168-primula-sieboldii/ew3d-nature-flower-groundcover-primula-sieboldii-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2126,
+    "depth": 0.2239,
+    "height": 0.2659
+  },
+  "triangles": 1210,
+  "bytes": 159236,
+  "habit": "clump",
+  "floralArchitecture": "primrose",
+  "leafType": "oval",
+  "signature": "clump / primrose / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "E3B4C8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.010098838062869507,
+        0.0009667653229734262,
+        -0.005844097834982076
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.010098838062869507,
+        0.0009667653229734262,
+        -0.005844097834982076
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "a4e3b33e25efb2306ed583e28a5de3421b88b9f7db718d4b3be3eadc68a4b4f0",
+  "fileSHA256": "63d564a87fa7aa4caf809141cbb49ad85578c22acd22d9619db0bdff06a2aaf0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

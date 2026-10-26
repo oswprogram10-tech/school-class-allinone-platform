@@ -1,0 +1,57 @@
+{
+  "number": 234,
+  "koreanName": "물칸나",
+  "scientificName": "Thalia dealbata",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "thalia",
+  "height": 0.95,
+  "seed": 3295220303,
+  "variantCount": 2,
+  "slug": "thalia-dealbata",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "긴 잎자루와 큰 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-thalia-dealbata-001-v1",
+  "glb": "234-thalia-dealbata/ew3d-nature-landscape-plus-thalia-dealbata-001-v1.glb",
+  "preview": "234-thalia-dealbata/ew3d-nature-landscape-plus-thalia-dealbata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1927,
+    "depth": 1.1876,
+    "height": 0.8908
+  },
+  "triangles": 2832,
+  "bytes": 363136,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.08675180703846896,
+        0.001056499088793312,
+        0.08668532071764595
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "bf0893b6eaf17213f9930977e2f25205819b825f761335f366131821afb112bc",
+  "fileSHA256": "40f47f15e96ee8e130d6fd44d9be48fad79e4acc0d8677016e5221cfadbf36cc",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

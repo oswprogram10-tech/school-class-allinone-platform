@@ -1,0 +1,94 @@
+{
+  "number": 66,
+  "groupNumber": 11,
+  "group": "농업·농촌 이동 수단",
+  "name": "곡물 운반 트레일러",
+  "slug": "grain-trailer",
+  "identifyingStructure": "견인봉·높은 곡물 적재함",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "곡물 운반 트레일러",
+  "scientificName": "grain trailer",
+  "form": "grain-trailer",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "1축 바퀴 · 견인봉·높은 곡물함 · 농작업 부속 구성 1",
+  "designFeatures": [
+    "1축 바퀴",
+    "견인봉·높은 곡물함",
+    "농작업 부속 구성 1"
+  ],
+  "assetId": "ew3d-v96-grain-trailer-001-v1",
+  "glb": "066-grain-trailer/ew3d-v96-grain-trailer-001-v1.glb",
+  "preview": "066-grain-trailer/ew3d-v96-grain-trailer-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.42,
+    "depth": 3.261,
+    "height": 1.53
+  },
+  "triangles": 672,
+  "bytes": 92404,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.61,
+        0.32,
+        0.8505101299584448
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.61,
+        0.32,
+        0.8505101299584448
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.6305101299584448
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "6ea6f80db05276304458711dcc089637c6269f82191f858a2e6bed0066c24952",
+  "fileSHA256": "db478bf2f25174f69c6a66cb26b22752ff95ed7a1bfc70725a86afa35f2fba5c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

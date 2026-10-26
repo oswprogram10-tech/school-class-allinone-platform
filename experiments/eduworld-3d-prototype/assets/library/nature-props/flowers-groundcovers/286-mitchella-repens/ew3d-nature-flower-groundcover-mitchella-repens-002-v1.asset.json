@@ -1,0 +1,86 @@
+{
+  "number": 286,
+  "koreanName": "미첼라",
+  "scientificName": "Mitchella repens",
+  "modeledTaxon": "Mitchella repens",
+  "slug": "mitchella-repens",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "미첼라"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-mitchella-repens-002-v1",
+  "glb": "286-mitchella-repens/ew3d-nature-flower-groundcover-mitchella-repens-002-v1.glb",
+  "preview": "286-mitchella-repens/ew3d-nature-flower-groundcover-mitchella-repens-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2777,
+    "depth": 0.3872,
+    "height": 0.0834
+  },
+  "triangles": 7952,
+  "bytes": 1009740,
+  "habit": "mat",
+  "floralArchitecture": "berry",
+  "leafType": "oval",
+  "signature": "mat / berry / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "F2EADD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.00607936777219803,
+        0.0019489035973956294,
+        -0.0006274968776594642
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.02745893032561421,
+        0.0019489035973956294,
+        0.009747114474207333
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.08382126846220633,
+        0.0019489035973956294,
+        0.03612705218915516
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.0379215883885421,
+        0.0019489035973956294,
+        -0.10842761680774406
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.04261272654297814,
+        0.0019489035973956294,
+        0.1310853724677541
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "c3f291e954b54941568a85aa78e67e0b46fd752fce9ce6e32541c8f92ea09498",
+  "fileSHA256": "358deefd9add99f29a0f8cd155a5660dac18add1ed3f121d1bb81ffa8f6f6d0d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

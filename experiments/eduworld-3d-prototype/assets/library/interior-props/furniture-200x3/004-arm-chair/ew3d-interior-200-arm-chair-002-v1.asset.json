@@ -1,0 +1,60 @@
+{
+  "number": 4,
+  "localIndex": 3,
+  "groupNumber": 1,
+  "group": "의자·스툴",
+  "koreanName": "팔걸이 의자",
+  "scientificName": "arm chair",
+  "slug": "arm-chair",
+  "form": "arm-chair",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "sled 좌석 프레임 · 보강·분할형",
+  "designFeatures": [
+    "sled 좌석 프레임",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-arm-chair-002-v1",
+  "glb": "004-arm-chair/ew3d-interior-200-arm-chair-002-v1.glb",
+  "preview": "004-arm-chair/ew3d-interior-200-arm-chair-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5808,
+    "depth": 0.483,
+    "height": 0.8776
+  },
+  "triangles": 248,
+  "bytes": 37328,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        0.0,
+        0.41455257323279093,
+        0.0
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "e250006f34d93b4dd1df9ca44f01c7c1f83be0e7100e970aadedb52aaba9da32",
+  "fileSHA256": "77e04c220f05fc649bf80f602a2dfdb4aef8b26683e817d9c990acd6aaef1ba8",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

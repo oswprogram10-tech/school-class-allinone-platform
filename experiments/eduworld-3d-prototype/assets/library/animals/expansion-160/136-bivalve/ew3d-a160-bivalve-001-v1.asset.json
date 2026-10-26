@@ -1,0 +1,92 @@
+{
+  "number": 136,
+  "groupNumber": 17,
+  "group": "갑각류·연체동물",
+  "koreanName": "조개",
+  "slug": "bivalve",
+  "silhouetteCue": "맞물린 두 껍데기·힌지·방사형 결",
+  "habitat": "해안·바다·민물·육상",
+  "placement": "underwater",
+  "scaleClass": "미소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/136-bivalve/ew3d-a160-bivalve-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "bivalve",
+  "form": "bivalve",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-bivalve-001-v1",
+  "glb": "136-bivalve/ew3d-a160-bivalve-001-v1.glb",
+  "preview": "136-bivalve/ew3d-a160-bivalve-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.111,
+    "depth": 0.1292,
+    "height": 0.0672
+  },
+  "triangles": 608,
+  "bytes": 83820,
+  "frontAxis": "+Z",
+  "anchors": {
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "swim-centre": {
+      "position": [
+        0.0,
+        0.0336,
+        0.0
+      ],
+      "kind": "swim-centre"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.0336,
+        0.06458190669918563
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "경첩으로 닫힌 두 패각·방사 늑선"
+  ],
+  "anatomy": {
+    "bodyPlan": "bivalve",
+    "shellValveCount": 2
+  },
+  "recommendedDisplayScale": 2.3226319516808487,
+  "appliedScale": 1.0,
+  "geometrySHA256": "fc6cc8e901aacfbde78be83d65030513b348e989f0ddeb94adf1fdc2926dca5e",
+  "fileSHA256": "2786508d5f03c7d07b0d1a9d2cd9806d06bd95d33dd6a5663e9624767082a68b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "number": 57,
+  "koreanName": "실금계국",
+  "scientificName": "Coreopsis verticillata",
+  "modeledTaxon": "Coreopsis verticillata",
+  "slug": "coreopsis-verticillata",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "실금계국"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-coreopsis-verticillata-002-v1",
+  "glb": "057-coreopsis-verticillata/ew3d-nature-flower-groundcover-coreopsis-verticillata-002-v1.glb",
+  "preview": "057-coreopsis-verticillata/ew3d-nature-flower-groundcover-coreopsis-verticillata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2876,
+    "depth": 0.2768,
+    "height": 0.3437
+  },
+  "triangles": 10304,
+  "bytes": 1305164,
+  "habit": "clump",
+  "floralArchitecture": "daisy",
+  "leafType": "thread",
+  "signature": "clump / daisy / thread 잎 / 8갈래 기본 화피",
+  "petalColor": "EBD271",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.007161318295032054,
+        0.001073937690315876,
+        -0.005404368577561949
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.007161318295032054,
+        0.001073937690315876,
+        -0.005404368577561949
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "7bba38815a8372ad856eec5f1cb90930c7b26cd6a32b3c696c6b0fa3d0e1e424",
+  "fileSHA256": "8aa502a2c8b73cae51116ce59b7ebdc0ac858443254e2a7e89e253c6d5beed32",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

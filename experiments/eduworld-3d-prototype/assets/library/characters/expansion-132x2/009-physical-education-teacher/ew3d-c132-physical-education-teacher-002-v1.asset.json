@@ -1,0 +1,171 @@
+{
+  "number": 9,
+  "groupNumber": 2,
+  "group": "교사·교육 지도자",
+  "name": "체육 교사",
+  "slug": "physical-education-teacher",
+  "kind": "character",
+  "identifyingFeatures": "운동복·호루라기·경기 기록판",
+  "existingReferences": [
+    "ew3d-characters-teacher-001-v1.glb",
+    "ew3d-characters-teacher-002-v1.glb",
+    "ew3d-characters-teacher-003-v1.glb"
+  ],
+  "referenceNotes": "공통 신체·포즈 참고이며 해당 세부 유형의 제작 완료를 뜻하지 않음",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "체육 교사",
+  "scientificName": "physical education teacher",
+  "form": "physical-education-teacher",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-physical-education-teacher-002-v1",
+  "glb": "009-physical-education-teacher/ew3d-c132-physical-education-teacher-002-v1.glb",
+  "preview": "009-physical-education-teacher/ew3d-c132-physical-education-teacher-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9439,
+    "depth": 0.4869,
+    "height": 1.8375
+  },
+  "nominalBodyHeightGameUnits": 1.784,
+  "triangles": 1810,
+  "bytes": 239092,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.416354473370224,
+        1.2559030582804382,
+        0.08595729948066934
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.33512850412544803,
+        0.9573687247547604,
+        0.08595729948066934
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.029289268523138158,
+        1.5863496826312748,
+        0.1405170225043277
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.0818890349967695,
+        1.5863496826312748,
+        0.1405170225043277
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.026299883236815674,
+        1.5647316791690709,
+        -0.03757414887478361
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.026299883236815674,
+        0.0,
+        -0.0015441431044431603
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11061413869047804,
+        0.0,
+        -0.058162723600692426
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.16321390516410939,
+        0.0,
+        0.055074437391806105
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.026299883236815674,
+        1.0500173110213502,
+        0.5594945181765723
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.026299883236815674,
+        0.05,
+        0.24345989613387187
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "sport 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "pouch 착용 소품",
+    "football 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "sport",
+    "headgear": "cap",
+    "primary": "football",
+    "secondary": "pouch",
+    "pose": "single"
+  },
+  "visualSignature": "둥근 곱슬 머리 · sport 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · football 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "8b9a86b161a336f313bb76c4f2c515cdcfc9f02863ec040f649e6c188bb0218a",
+  "fileSHA256": "43169098bbd4b3935057b18eb1f71c4e64fd80082a4cb084524b46f12d84a690",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

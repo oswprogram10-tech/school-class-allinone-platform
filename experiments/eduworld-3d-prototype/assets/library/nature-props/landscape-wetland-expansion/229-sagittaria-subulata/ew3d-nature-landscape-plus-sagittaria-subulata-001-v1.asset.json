@@ -1,0 +1,57 @@
+{
+  "number": 229,
+  "koreanName": "실잎사기타리아",
+  "scientificName": "Sagittaria subulata",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "ribbon",
+  "height": 0.2,
+  "seed": 1609682470,
+  "variantCount": 2,
+  "slug": "sagittaria-subulata",
+  "source": {
+    "title": "Tropica aquatic plant profiles",
+    "url": "https://tropica.com/en/plants/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "휘고 비틀리는 띠 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-sagittaria-subulata-001-v1",
+  "glb": "229-sagittaria-subulata/ew3d-nature-landscape-plus-sagittaria-subulata-001-v1.glb",
+  "preview": "229-sagittaria-subulata/ew3d-nature-landscape-plus-sagittaria-subulata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1897,
+    "depth": 0.137,
+    "height": 0.1705
+  },
+  "triangles": 888,
+  "bytes": 117528,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.008355400037783095,
+        0.004147509477069984,
+        -0.0007720066204316561
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "678388fcc84abbe2448b2c7bae72debccb891577d226f44c6409b48c01a8b352",
+  "fileSHA256": "70689229737b428588b815064e56d44b141898016a1bb83bd4011c4bf74f577d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

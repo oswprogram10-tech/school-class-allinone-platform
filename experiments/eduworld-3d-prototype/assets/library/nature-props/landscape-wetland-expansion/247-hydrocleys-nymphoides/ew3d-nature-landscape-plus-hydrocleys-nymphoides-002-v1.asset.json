@@ -1,0 +1,65 @@
+{
+  "number": 247,
+  "koreanName": "물양귀비",
+  "scientificName": "Hydrocleys nymphoides",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "water-poppy",
+  "height": 0.12,
+  "seed": 3540403530,
+  "variantCount": 2,
+  "slug": "hydrocleys-nymphoides",
+  "source": {
+    "title": "NC State Extension Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "둥근 뜬잎·세 장 노란 꽃잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-hydrocleys-nymphoides-002-v1",
+  "glb": "247-hydrocleys-nymphoides/ew3d-nature-landscape-plus-hydrocleys-nymphoides-002-v1.glb",
+  "preview": "247-hydrocleys-nymphoides/ew3d-nature-landscape-plus-hydrocleys-nymphoides-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.077,
+    "depth": 0.9184,
+    "height": 0.1822
+  },
+  "triangles": 1224,
+  "bytes": 160952,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        0.005683282756947683,
+        0.12830061284641456,
+        0.0034793114666231695
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        0.005683282756947683,
+        -0.011699387153585455,
+        0.0034793114666231695
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "704e5cea6992d3a10c0118b3aea19aadbe1ee5c697bb1e915e8d8aa8a85d2c90",
+  "fileSHA256": "5c670eef0b336eb4019c43b09292b8841ffe6f5476a1ce901068fdd197d9b8c7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

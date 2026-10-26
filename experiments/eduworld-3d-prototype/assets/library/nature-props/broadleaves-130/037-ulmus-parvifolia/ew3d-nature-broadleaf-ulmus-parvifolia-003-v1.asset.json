@@ -1,0 +1,80 @@
+{
+  "number": 37,
+  "koreanName": "참느릅나무",
+  "scientificName": "Ulmus parvifolia",
+  "slug": "ulmus-parvifolia",
+  "groupNumber": 8,
+  "group": "느릅나무",
+  "architecture": "vase",
+  "leafType": "toothed",
+  "signature": "작은 잎·얼룩지며 벗겨지는 수피",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-ulmus-parvifolia-003-v1",
+  "glb": "037-ulmus-parvifolia/ew3d-nature-broadleaf-ulmus-parvifolia-003-v1.glb",
+  "preview": "037-ulmus-parvifolia/ew3d-nature-broadleaf-ulmus-parvifolia-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.0953,
+    "depth": 6.2517,
+    "height": 5.4269
+  },
+  "triangles": 3384,
+  "bytes": 433628,
+  "geometrySHA256": "cd46efd044374d41d77d51a5dfe40593a5445b20e9557862592ee34f18c89f00",
+  "fileSHA256": "e7bed8a79ab79f0550c60460b54118100ec137e9ed57d41789d1b1a062dc8887",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.09506470641079923,
+        0.008529277746554494,
+        -0.11542668539293355
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.044969374214351855,
+        1.4050292777465545,
+        -0.05348192607824573
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.7501950536390072,
+        4.365609277746556,
+        0.1621292706407617
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.28153439999999996,
+      "height": 1.3965,
+      "center": [
+        0.09506470641079923,
+        0.7067792777465546,
+        -0.11542668539293355
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

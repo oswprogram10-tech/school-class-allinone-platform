@@ -1,0 +1,142 @@
+{
+  "number": 29,
+  "family": "patio",
+  "group": "이베리아 파티오 주택",
+  "region": "스페인",
+  "variant": 3,
+  "slug": "gallery",
+  "name": "회랑형 코랄라",
+  "features": "긴 중정·개방 목재 회랑",
+  "assetId": "glb:regional-patio-003",
+  "glb": "08-patio/ew3d-bld-res-patio-003-v1.glb",
+  "preview": "08-patio/ew3d-bld-res-patio-003-v1-preview.png",
+  "rearPreview": "08-patio/ew3d-bld-res-patio-003-v1-rear.png",
+  "dimensions": {
+    "width": 7.9,
+    "depth": 5.89,
+    "height": 4.6683
+  },
+  "bounds": {
+    "min": [
+      -3.95,
+      0.0,
+      -2.945
+    ],
+    "max": [
+      3.95,
+      4.6683,
+      2.945
+    ]
+  },
+  "triangles": 3604,
+  "bytes": 459788,
+  "geometrySHA256": "1ed0256296b2f5156c90397195d818b973072e572f4cf05602d8483eeb581ada",
+  "fileSHA256": "f87a594f7ac534b617bc1c62ef98535883c6546d55dd37681a59c7899a755942",
+  "entrance": {
+    "x": 0.0,
+    "y": 0.1,
+    "z": 2.7
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "ground",
+  "requiresPlacementSupport": true,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        2.05,
+        -2.0
+      ],
+      "size": [
+        7.5,
+        3.8,
+        1.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -3.05,
+        2.05,
+        0.7
+      ],
+      "size": [
+        1.4,
+        3.8,
+        4.0
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        3.05,
+        2.05,
+        0.7
+      ],
+      "size": [
+        1.4,
+        3.8,
+        4.0
+      ],
+      "rotation": 0
+    }
+  ],
+  "registrySpec": {
+    "id": "glb:regional-patio-003",
+    "name": "회랑형 코랄라",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 7.9,
+      "depth": 5.89,
+      "height": 4.6683
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 7.9,
+      "depth": 5.89,
+      "height": 4.6683
+    },
+    "entrance": {
+      "x": 0.0,
+      "z": 2.7
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/08-patio/ew3d-bld-res-patio-003-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/08-patio/ew3d-bld-res-patio-003-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

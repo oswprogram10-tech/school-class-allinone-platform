@@ -1,0 +1,86 @@
+{
+  "number": 247,
+  "koreanName": "세라스티움 토멘토숨",
+  "scientificName": "Cerastium tomentosum",
+  "modeledTaxon": "Cerastium tomentosum",
+  "slug": "cerastium-tomentosum",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "비단세덤"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-cerastium-tomentosum-002-v1",
+  "glb": "247-cerastium-tomentosum/ew3d-nature-flower-groundcover-cerastium-tomentosum-002-v1.glb",
+  "preview": "247-cerastium-tomentosum/ew3d-nature-flower-groundcover-cerastium-tomentosum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3349,
+    "depth": 0.4494,
+    "height": 0.1381
+  },
+  "triangles": 6672,
+  "bytes": 848508,
+  "habit": "mat",
+  "floralArchitecture": "star",
+  "leafType": "lance",
+  "signature": "mat / star / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "F2EDE2",
+  "foliageColor": "BFCAB7",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.003719644052496307,
+        0.0031461452928033215,
+        0.013695540994405883
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.03382997372727252,
+        0.0031461452928033215,
+        0.023009757450510503
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.06607621298512001,
+        0.0031461452928033215,
+        0.04669338680703279
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.04322323759028781,
+        0.0031461452928033215,
+        -0.08308626768917177
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.04743489185992424,
+        0.0031461452928033215,
+        0.13194596344681503
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "38cde91ed856f49b095eb9cb392110784b0603620bb471ca1d07c8206f131676",
+  "fileSHA256": "4594318fb5b326dabe9c2ba5ddfe5778248c6760bccc3aa1f8cac9cd92e71974",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

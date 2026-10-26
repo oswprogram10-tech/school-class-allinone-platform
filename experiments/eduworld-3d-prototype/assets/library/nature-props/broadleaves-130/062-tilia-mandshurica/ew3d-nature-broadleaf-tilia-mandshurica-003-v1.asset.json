@@ -1,0 +1,80 @@
+{
+  "number": 62,
+  "koreanName": "찰피나무",
+  "scientificName": "Tilia mandshurica",
+  "slug": "tilia-mandshurica",
+  "groupNumber": 13,
+  "group": "피나무",
+  "architecture": "linden",
+  "leafType": "heart",
+  "signature": "큰 심장형 잎·밝은 잎 뒷면",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-tilia-mandshurica-003-v1",
+  "glb": "062-tilia-mandshurica/ew3d-nature-broadleaf-tilia-mandshurica-003-v1.glb",
+  "preview": "062-tilia-mandshurica/ew3d-nature-broadleaf-tilia-mandshurica-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.6151,
+    "depth": 6.2117,
+    "height": 5.9123
+  },
+  "triangles": 2640,
+  "bytes": 339916,
+  "geometrySHA256": "b0e240544054ee910d1d8a77f8daa33013a42e0f23c78ccee8cfd3c26a41f83a",
+  "fileSHA256": "6672a710e90532426eb6d1686acb62b98298540a99176e4ae01d7b3a9e072f67",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.2883439152049647,
+        0.018560898232024163,
+        -0.34871238996238074
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.10864274014857556,
+        1.962880898232024,
+        -0.1839143368125294
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.033167699573380005,
+        4.757840898232024,
+        0.176128230851893
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3062303999999999,
+      "height": 1.9443199999999998,
+      "center": [
+        -0.2883439152049647,
+        0.990720898232024,
+        -0.34871238996238074
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

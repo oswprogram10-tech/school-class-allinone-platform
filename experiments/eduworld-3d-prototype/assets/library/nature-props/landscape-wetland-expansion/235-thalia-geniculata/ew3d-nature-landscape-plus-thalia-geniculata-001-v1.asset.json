@@ -1,0 +1,57 @@
+{
+  "number": 235,
+  "koreanName": "탈리아 게니쿨라타",
+  "scientificName": "Thalia geniculata",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "thalia",
+  "height": 1.15,
+  "seed": 1245263875,
+  "variantCount": 2,
+  "slug": "thalia-geniculata",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "긴 잎자루와 큰 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-thalia-geniculata-001-v1",
+  "glb": "235-thalia-geniculata/ew3d-nature-landscape-plus-thalia-geniculata-001-v1.glb",
+  "preview": "235-thalia-geniculata/ew3d-nature-landscape-plus-thalia-geniculata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4438,
+    "depth": 1.4376,
+    "height": 1.0784
+  },
+  "triangles": 2832,
+  "bytes": 363184,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.10501534536235707,
+        0.0012789199495919043,
+        0.10493486192136081
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "c67892fe1d045be988d499ccd735c273702e81a567deaea53528051b7d77082b",
+  "fileSHA256": "abcd75aebdc9d79d516a260b40060b5a01b376d0b5e93eff63281cd79e59ae9f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

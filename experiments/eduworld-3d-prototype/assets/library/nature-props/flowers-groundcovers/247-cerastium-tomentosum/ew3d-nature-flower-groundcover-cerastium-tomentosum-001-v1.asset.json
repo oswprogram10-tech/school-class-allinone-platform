@@ -1,0 +1,78 @@
+{
+  "number": 247,
+  "koreanName": "세라스티움 토멘토숨",
+  "scientificName": "Cerastium tomentosum",
+  "modeledTaxon": "Cerastium tomentosum",
+  "slug": "cerastium-tomentosum",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "비단세덤"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-cerastium-tomentosum-001-v1",
+  "glb": "247-cerastium-tomentosum/ew3d-nature-flower-groundcover-cerastium-tomentosum-001-v1.glb",
+  "preview": "247-cerastium-tomentosum/ew3d-nature-flower-groundcover-cerastium-tomentosum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2763,
+    "depth": 0.3346,
+    "height": 0.1062
+  },
+  "triangles": 4386,
+  "bytes": 560080,
+  "habit": "mat",
+  "floralArchitecture": "star",
+  "leafType": "lance",
+  "signature": "mat / star / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "F2EDE2",
+  "foliageColor": "BFCAB7",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.013184362329793108,
+        0.002345886554684446,
+        0.013170311132875478
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.042299476664482395,
+        0.002345886554684446,
+        0.013170311132875478
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.03940254660395194,
+        0.002345886554684446,
+        0.061344539773572834
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.021625910778673693,
+        0.002345886554684446,
+        -0.0830239141081832
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "0ae1c4d6896051f44e1ac9e220b91ff5f4fc39fe130350bea2d53b3039c23d6e",
+  "fileSHA256": "0354bee5979ef549da778dd5632a4a226bb507b865d2e740363bb086a8b97802",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

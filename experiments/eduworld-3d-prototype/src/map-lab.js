@@ -1,5 +1,5 @@
 (() => {
- 'use strict';const $=s=>document.querySelector(s),L=window.EduLessons;let lesson=L.defaultLesson();
+ 'use strict';const $=s=>document.querySelector(s),L=window.EduLessons;let lesson=window.EduEntryLesson?L.validate(window.EduEntryLesson):window.EduEntryPilot?window.EduSpaces.pilot(L.defaultLesson(),L.validate):L.defaultLesson();
  const notice=(text,error=false)=>{$('#lab-status').textContent=text;$('#lab-status').classList.toggle('error',error);};
  function details(){const world=L.worldFor(lesson);$('#lab-seed').value=lesson.seed;$('#lab-details').textContent=JSON.stringify({version:'0.4.0',schema:lesson.schema,seed:lesson.seed,map:lesson.map||null,hash:world.fingerprint,bounds:world.bounds||{minX:-42,maxX:42,minZ:-42,maxZ:42},landCells:world.terrain?.cells.filter(Boolean).length||null,roadSegments:world.segments?.length||null,minimumHeight:world.terrain?Math.min(...world.terrain.heights):0,maximumHeight:world.terrain?Math.max(...world.terrain.heights):0,props:lesson.assets.length,terrainFeatures:(lesson.features||[]).length,generatedRiver:world.generatedRiver?'yes':'no'},null,2);}
  const editor=new window.EduMapEditor($('#lab-editor'),{lesson,onChange:value=>{lesson=value;details();},onNotice:notice});details();

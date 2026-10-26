@@ -1,0 +1,168 @@
+{
+  "number": 24,
+  "groupNumber": 4,
+  "group": "주민·가족·생활 인물",
+  "name": "가족 나들이 방문객",
+  "slug": "family-outing-visitor",
+  "kind": "character",
+  "identifyingFeatures": "피크닉 가방·물병·길 안내 지도",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "가족 나들이 방문객",
+  "scientificName": "family outing visitor",
+  "form": "family-outing-visitor",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-family-outing-visitor-002-v1",
+  "glb": "024-family-outing-visitor/ew3d-c132-family-outing-visitor-002-v1.glb",
+  "preview": "024-family-outing-visitor/ew3d-c132-family-outing-visitor-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9796,
+    "depth": 0.5672,
+    "height": 1.8375
+  },
+  "nominalBodyHeightGameUnits": 1.784,
+  "triangles": 1358,
+  "bytes": 182180,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.4342292015635686,
+        1.2559030582804382,
+        0.1446347374495095
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.31725377593210347,
+        0.9573687247547604,
+        0.1446347374495095
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.04716399671648273,
+        1.5863496826312748,
+        0.19919446047316786
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.06401430680342493,
+        1.5863496826312748,
+        0.19919446047316786
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.008425155043471105,
+        1.5647316791690709,
+        0.021103289094056538
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.008425155043471105,
+        0.0,
+        0.057133294864396986
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.1284888668838226,
+        0.0,
+        0.0005147143681477166
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.14533917697076482,
+        0.0,
+        0.11375187536064625
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.008425155043471105,
+        1.0500173110213502,
+        0.6181719561454124
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.008425155043471105,
+        0.05,
+        0.28360761684939406
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "shirt 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "등에 붙은 pack",
+    "pack 착용 소품",
+    "fruitbasket 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "shirt",
+    "headgear": "cap",
+    "primary": "fruitbasket",
+    "secondary": "pack",
+    "pose": "single"
+  },
+  "visualSignature": "턱선 길이 머리 · shirt 역할 의상 · single 정적 자세 · cap 머리 장비 · 등에 붙은 pack · pack 착용 소품 · fruitbasket 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "cb8de0215f3ed5ea342cb5e58adcefbad31fed238f68f06fac9e4003b253542d",
+  "fileSHA256": "815a07dd1c172126286f18eba46ea66ba6af52e53f3de4a757f7005092549fea",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

@@ -1,0 +1,168 @@
+{
+  "number": 22,
+  "family": "persian",
+  "group": "페르시아·이란 사막 주택",
+  "region": "이란",
+  "variant": 3,
+  "slug": "vaulted",
+  "name": "돔과 볼트 주택",
+  "features": "연속 둥근 지붕·아치 현관",
+  "assetId": "glb:regional-persian-003",
+  "glb": "06-persian/ew3d-bld-res-persian-003-v1.glb",
+  "preview": "06-persian/ew3d-bld-res-persian-003-v1-preview.png",
+  "rearPreview": "06-persian/ew3d-bld-res-persian-003-v1-rear.png",
+  "dimensions": {
+    "width": 7.1,
+    "depth": 6.0,
+    "height": 3.8
+  },
+  "bounds": {
+    "min": [
+      -3.55,
+      0.0,
+      -3.0
+    ],
+    "max": [
+      3.55,
+      3.8,
+      3.0
+    ]
+  },
+  "triangles": 2100,
+  "bytes": 270248,
+  "geometrySHA256": "face1b0848e29140e78c5021638534b51631da444b5591b3113084d024871c25",
+  "fileSHA256": "5daa1b92b919011c3c6a557be37f3eb6940e0927187e317e71babd058b5e981d",
+  "entrance": {
+    "x": 0.0,
+    "y": 0.15,
+    "z": 2.89
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "ground",
+  "requiresPlacementSupport": true,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.55,
+        -2.05
+      ],
+      "size": [
+        6.6,
+        2.8,
+        1.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -2.6,
+        1.55,
+        0.7
+      ],
+      "size": [
+        1.4,
+        2.8,
+        4.1
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        2.6,
+        1.55,
+        0.7
+      ],
+      "size": [
+        1.4,
+        2.8,
+        4.1
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -1.92,
+        1.55,
+        2.05
+      ],
+      "size": [
+        2.76,
+        2.8,
+        1.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        1.92,
+        1.55,
+        2.05
+      ],
+      "size": [
+        2.76,
+        2.8,
+        1.4
+      ],
+      "rotation": 0
+    }
+  ],
+  "registrySpec": {
+    "id": "glb:regional-persian-003",
+    "name": "돔과 볼트 주택",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 7.1,
+      "depth": 6.0,
+      "height": 3.8
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 7.1,
+      "depth": 6.0,
+      "height": 3.8
+    },
+    "entrance": {
+      "x": 0.0,
+      "z": 2.89
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/06-persian/ew3d-bld-res-persian-003-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/06-persian/ew3d-bld-res-persian-003-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

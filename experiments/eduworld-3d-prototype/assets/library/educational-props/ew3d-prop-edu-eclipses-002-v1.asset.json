@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 49,
+  "slug": "eclipses",
+  "variant": 2,
+  "koreanName": "일식·월식 정렬 모형",
+  "variationName": "월식·지구 그림자",
+  "assetId": "ew3d-prop-edu-eclipses-002",
+  "glb": "ew3d-prop-edu-eclipses-002-v1.glb",
+  "preview": "ew3d-prop-edu-eclipses-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.15,
+    "depth": 0.65,
+    "height": 0.62
+  },
+  "triangles": 1112,
+  "bytes": 147156,
+  "meshSHA256": "094afdf555333f0dd60eb2151436b46d1337e72b36a6a92990dc91ef8aa91785",
+  "features": [
+    "lunar-eclipse alignment and Earth shadow"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

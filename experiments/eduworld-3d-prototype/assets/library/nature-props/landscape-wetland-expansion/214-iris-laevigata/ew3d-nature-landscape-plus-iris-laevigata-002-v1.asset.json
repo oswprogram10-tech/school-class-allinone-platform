@@ -1,0 +1,57 @@
+{
+  "number": 214,
+  "koreanName": "제비붓꽃",
+  "scientificName": "Iris laevigata",
+  "group": "갈대·정수식물",
+  "groupNumber": 4,
+  "kind": "plant",
+  "form": "water-iris",
+  "height": 0.55,
+  "seed": 2628842760,
+  "variantCount": 2,
+  "slug": "iris-laevigata",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "칼날 잎과 처진 세 갈래 꽃",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-iris-laevigata-002-v1",
+  "glb": "214-iris-laevigata/ew3d-nature-landscape-plus-iris-laevigata-002-v1.glb",
+  "preview": "214-iris-laevigata/ew3d-nature-landscape-plus-iris-laevigata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3779,
+    "depth": 0.3666,
+    "height": 0.5815
+  },
+  "triangles": 1136,
+  "bytes": 149424,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.017228883498870723,
+        0.0009865868373382628,
+        6.047347845916651e-05
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "3282eada258dfafcad1c71a357f3244fad4238e164f24fb0c237551507c51cf2",
+  "fileSHA256": "b24fdf96df79b25efbfbd48a75fcf5e6c12046f7a1e580c49f9beb7a4655326b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,166 @@
+{
+  "number": 16,
+  "groupNumber": 3,
+  "group": "학교 운영·지원",
+  "name": "학교 상담사",
+  "slug": "school-counsellor",
+  "kind": "character",
+  "identifyingFeatures": "기록 수첩·대화 카드·경청 자세",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "학교 상담사",
+  "scientificName": "school counsellor",
+  "form": "school-counsellor",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-school-counsellor-002-v1",
+  "glb": "016-school-counsellor/ew3d-c132-school-counsellor-002-v1.glb",
+  "preview": "016-school-counsellor/ew3d-c132-school-counsellor-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7217,
+    "depth": 0.599,
+    "height": 1.73
+  },
+  "nominalBodyHeightGameUnits": 1.73,
+  "triangles": 1338,
+  "bytes": 179540,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2181359547974014,
+        1.0481823427582226,
+        0.2156260819388344
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.19115429332723793,
+        1.118061165608771,
+        0.2355914598961338
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.10233676264506439,
+        1.5383323716099249,
+        0.05889786497403343
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.005476278324352796,
+        1.5383323716099249,
+        0.05889786497403343
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.048430242160355796,
+        1.5173687247547605,
+        -0.11380265435660705
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.048430242160355796,
+        0.0,
+        -0.07886324293133296
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.18120000557639734,
+        0.0,
+        -0.13376803231390652
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.08433952125568575,
+        0.0,
+        -0.023958453548759404
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.048430242160355796,
+        1.0182342758222735,
+        0.46519330640507783
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.048430242160355796,
+        0.05,
+        0.29948066935949225
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "shirt 역할 의상",
+    "work 정적 자세",
+    "glasses 착용 소품",
+    "schedule 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "shirt",
+    "headgear": "none",
+    "primary": "schedule",
+    "secondary": "glasses",
+    "pose": "work"
+  },
+  "visualSignature": "턱선 길이 머리 · shirt 역할 의상 · work 정적 자세 · glasses 착용 소품 · schedule 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "b50b672e68c038e655ee6183c20240560792d6d689bc3447fd67b65ea3a98a23",
+  "fileSHA256": "f50e3b9365620ec5648184e9c64186d97849372bd76b37ea20e4dada9e62b58b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

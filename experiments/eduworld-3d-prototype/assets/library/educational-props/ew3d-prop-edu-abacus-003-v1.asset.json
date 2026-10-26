@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 58,
+  "slug": "abacus",
+  "variant": 3,
+  "koreanName": "주판·수 세기 프레임",
+  "variationName": "세로 자릿값 막대",
+  "assetId": "ew3d-prop-edu-abacus-003",
+  "glb": "ew3d-prop-edu-abacus-003-v1.glb",
+  "preview": "ew3d-prop-edu-abacus-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.95,
+    "depth": 0.4694,
+    "height": 1.0087
+  },
+  "triangles": 1968,
+  "bytes": 254184,
+  "meshSHA256": "69ccf3014a53e49cafe0b5ce03cb8faeb5419f423340dc98ac0ef30edbd68036",
+  "features": [
+    "five vertical place-value rods"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

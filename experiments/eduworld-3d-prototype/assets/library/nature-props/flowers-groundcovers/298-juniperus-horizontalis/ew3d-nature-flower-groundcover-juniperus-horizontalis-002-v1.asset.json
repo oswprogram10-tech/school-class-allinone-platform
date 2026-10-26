@@ -1,0 +1,86 @@
+{
+  "number": 298,
+  "koreanName": "융니페루스 호리존탈리스",
+  "scientificName": "Juniperus horizontalis",
+  "modeledTaxon": "Juniperus horizontalis",
+  "slug": "juniperus-horizontalis",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "눈향나무"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-juniperus-horizontalis-002-v1",
+  "glb": "298-juniperus-horizontalis/ew3d-nature-flower-groundcover-juniperus-horizontalis-002-v1.glb",
+  "preview": "298-juniperus-horizontalis/ew3d-nature-flower-groundcover-juniperus-horizontalis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9491,
+    "depth": 1.138,
+    "height": 0.2776
+  },
+  "triangles": 10960,
+  "bytes": 1388176,
+  "habit": "conifer-mat",
+  "floralArchitecture": "foliage",
+  "leafType": "scale",
+  "signature": "conifer-mat / foliage / scale 잎",
+  "petalColor": "97B7A6",
+  "foliageColor": "9AB8A3",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.026365776890572623,
+        0.006518752206739896,
+        -0.0013428875225890424
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.08768107401603237,
+        0.006518752206739896,
+        0.017624156533900384
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.11576331165184173,
+        0.006518752206739896,
+        0.06585241529723516
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.1068090865937594,
+        0.006518752206739896,
+        -0.19842493278309378
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.11538550657061533,
+        0.006518752206739896,
+        0.2394568601452183
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "61f086c5586b5c135ba7a38f04003422f5e945c3fc5ab80e30016275a93d31f5",
+  "fileSHA256": "bac94ca0ca76186cafcd3b5be2d74c9cd9b66dc4feaf81f27926bc7fc95a5438",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

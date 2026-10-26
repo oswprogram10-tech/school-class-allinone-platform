@@ -1,0 +1,73 @@
+{
+  "number": 143,
+  "koreanName": "애팔래치안세지",
+  "scientificName": "Carex appalachica",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "hair-sedge",
+  "height": 0.25,
+  "seed": 559892967,
+  "variantCount": 2,
+  "slug": "carex-appalachica",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가는 갈색·녹색 사초 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-appalachica-001-v1",
+  "glb": "143-carex-appalachica/ew3d-nature-landscape-plus-carex-appalachica-001-v1.glb",
+  "preview": "143-carex-appalachica/ew3d-nature-landscape-plus-carex-appalachica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.495,
+    "depth": 0.3662,
+    "height": 0.2626
+  },
+  "triangles": 3192,
+  "bytes": 409220,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.11222745263104948,
+        0.0002185390357453232,
+        -0.0347617092333576
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.09625655093984439,
+        0.0002185390357453232,
+        0.046297411857769685
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.007772547368950514,
+        0.0002185390357453232,
+        -0.0347617092333576
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "0804413c0802300c8d0c24d7314ef07dbb94d93135926266ed83817d68fac26e",
+  "fileSHA256": "e2506a9ea609739e6aa0ee0489b8caae7a8c57dc14eb40db331dfe90f313d2c6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

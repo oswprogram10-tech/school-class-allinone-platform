@@ -1,0 +1,171 @@
+{
+  "number": 143,
+  "localIndex": 2,
+  "groupNumber": 15,
+  "group": "주방 가구",
+  "koreanName": "주방 상부장",
+  "scientificName": "kitchen wall cabinet",
+  "slug": "kitchen-wall-cabinet",
+  "form": "kitchen-wall-cabinet",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "4열·2단 수납 · 다단·모듈형",
+  "designFeatures": [
+    "4열·2단 수납",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-kitchen-wall-cabinet-003-v1",
+  "glb": "143-kitchen-wall-cabinet/ew3d-interior-200-kitchen-wall-cabinet-003-v1.glb",
+  "preview": "143-kitchen-wall-cabinet/ew3d-interior-200-kitchen-wall-cabinet-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.325,
+    "depth": 0.3764,
+    "height": 0.78
+  },
+  "triangles": 492,
+  "bytes": 72492,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.496875,
+        0.049,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        -0.16562500000000002,
+        0.049,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.16562500000000002,
+        0.049,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.496875,
+        0.049,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        -0.496875,
+        0.4165000000000001,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        -0.16562500000000002,
+        0.4165000000000001,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-06": {
+      "position": [
+        0.16562500000000002,
+        0.4165000000000001,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-07": {
+      "position": [
+        0.496875,
+        0.4165000000000001,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-08": {
+      "position": [
+        -0.6492500000000001,
+        0.39,
+        0.13386000000000003
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-09": {
+      "position": [
+        -0.318,
+        0.39,
+        0.13386000000000003
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-10": {
+      "position": [
+        0.013250000000000012,
+        0.39,
+        0.13386000000000003
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-11": {
+      "position": [
+        0.34450000000000003,
+        0.39,
+        0.13386000000000003
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "wall-mount-12": {
+      "position": [
+        0.0,
+        0.4,
+        -0.20758
+      ],
+      "kind": "wall-mount"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "7bb76e5bfcd8327ae9c7db49b05801167c02a821fd05fa10eaa826a4a17ad917",
+  "fileSHA256": "4bb9412db19a55ce89ae5e24bfab8b65165b7a8436c7b59784e2f7d93bedacb0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

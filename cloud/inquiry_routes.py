@@ -75,6 +75,9 @@ def dispatch_inquiry_route(self, path, *, settings, identity_provider, inquiry_s
         svc = inquiry_service()
 
         if is_get:
+            if action == "student-activities":
+                self.send_json(200, {"activities": svc.list_student_activities(actor)})
+                return True
             if action == "classes":
                 result = svc.list_teacher_classes(actor)
             elif action == "class-students":

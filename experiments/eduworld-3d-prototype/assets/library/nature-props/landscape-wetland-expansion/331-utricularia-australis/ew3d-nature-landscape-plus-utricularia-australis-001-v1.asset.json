@@ -1,0 +1,65 @@
+{
+  "number": 331,
+  "koreanName": "남방통발형",
+  "scientificName": "Utricularia australis",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "bladderwort",
+  "height": 0.4,
+  "seed": 2048759930,
+  "variantCount": 2,
+  "slug": "utricularia-australis",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "가는 가지·작은 포충낭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-utricularia-australis-001-v1",
+  "glb": "331-utricularia-australis/ew3d-nature-landscape-plus-utricularia-australis-001-v1.glb",
+  "preview": "331-utricularia-australis/ew3d-nature-landscape-plus-utricularia-australis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3872,
+    "depth": 0.4327,
+    "height": 0.3567
+  },
+  "triangles": 2080,
+  "bytes": 268212,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.01245632239817053,
+        0.0003746336728752826,
+        0.010765507263904767
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.01245632239817053,
+        0.5003746336728753,
+        0.010765507263904767
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "de66fdc6178c9fe8dc051a8a57ca5efc8c843a97b60efe7b82ee009481d3aa26",
+  "fileSHA256": "27f97a5e08e8e91534f7aa617bc55158ee11176b76010abff007af8ecb08af17",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

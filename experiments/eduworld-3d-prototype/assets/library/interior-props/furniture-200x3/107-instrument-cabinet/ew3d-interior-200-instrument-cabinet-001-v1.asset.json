@@ -1,0 +1,110 @@
+{
+  "number": 107,
+  "localIndex": 6,
+  "groupNumber": 11,
+  "group": "미술·음악 가구",
+  "koreanName": "악기 보관장",
+  "scientificName": "instrument cabinet",
+  "slug": "instrument-cabinet",
+  "form": "instrument-cabinet",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "3열·1단 수납 · 기본 균형형",
+  "designFeatures": [
+    "3열·1단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-instrument-cabinet-001-v1",
+  "glb": "107-instrument-cabinet/ew3d-interior-200-instrument-cabinet-001-v1.glb",
+  "preview": "107-instrument-cabinet/ew3d-interior-200-instrument-cabinet-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.5,
+    "depth": 0.668,
+    "height": 1.8
+  },
+  "triangles": 368,
+  "bytes": 54192,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.5,
+        0.049,
+        -0.03400000000000003
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.049,
+        -0.03400000000000003
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.5,
+        0.049,
+        -0.03400000000000003
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-03": {
+      "position": [
+        -0.7375,
+        0.9,
+        0.27799999999999997
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-04": {
+      "position": [
+        -0.2375,
+        0.9,
+        0.27799999999999997
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-05": {
+      "position": [
+        0.2625,
+        0.9,
+        0.27799999999999997
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "991a347e2548cac357559ac026a62a5b3e9d71bb40a1c09e6db2fa3caec032a2",
+  "fileSHA256": "fb637dc855548bfd8a4b87d3aa184537f79f731ac7cda991761af1fe2b0e5825",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

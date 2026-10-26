@@ -1,0 +1,80 @@
+{
+  "number": 63,
+  "koreanName": "보리자나무",
+  "scientificName": "Tilia miqueliana",
+  "slug": "tilia-miqueliana",
+  "groupNumber": 13,
+  "group": "피나무",
+  "architecture": "linden",
+  "leafType": "heart",
+  "signature": "심장형 잎·늘어진 꽃과 포엽",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-tilia-miqueliana-003-v1",
+  "glb": "063-tilia-miqueliana/ew3d-nature-broadleaf-tilia-miqueliana-003-v1.glb",
+  "preview": "063-tilia-miqueliana/ew3d-nature-broadleaf-tilia-miqueliana-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.4346,
+    "depth": 6.0546,
+    "height": 5.4341
+  },
+  "triangles": 2640,
+  "bytes": 339916,
+  "geometrySHA256": "afb983c3f06999abe5bf3f3b73e775e66141b77e8187eb166340a7df15b390a5",
+  "fileSHA256": "62384f93cfc4bb882aba97809f9a77faf9f9163a3a8e7186e7664c76bbb04371",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.19086415256744882,
+        0.015655216134797305,
+        -0.14425201737391635
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.08610895916092501,
+        1.8031752161347976,
+        -0.1508710415091053
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.2729064132383048,
+        4.372735216134798,
+        -0.6280683801840524
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.28153439999999996,
+      "height": 1.7875200000000002,
+      "center": [
+        0.19086415256744882,
+        0.9094152161347974,
+        -0.14425201737391635
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

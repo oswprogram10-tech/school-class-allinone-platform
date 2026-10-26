@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 39,
+  "slug": "bathymetry",
+  "variant": 1,
+  "koreanName": "해저 지형 측량 테이블",
+  "variationName": "수심 측정봉·격자",
+  "assetId": "ew3d-prop-edu-bathymetry-001",
+  "glb": "ew3d-prop-edu-bathymetry-001-v1.glb",
+  "preview": "ew3d-prop-edu-bathymetry-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3,
+    "depth": 0.8667,
+    "height": 0.5552
+  },
+  "triangles": 1222,
+  "bytes": 161056,
+  "meshSHA256": "59f9393257d13a98f2629987f270a31cdb99775186943d4b86df83b9e1dcb24e",
+  "features": [
+    "depth sounding rods and survey grid"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

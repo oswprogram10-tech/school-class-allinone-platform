@@ -1,0 +1,79 @@
+{
+  "number": 10,
+  "koreanName": "코르크참나무",
+  "scientificName": "Quercus suber",
+  "slug": "quercus-suber",
+  "groupNumber": 2,
+  "group": "해외 참나무",
+  "architecture": "oak",
+  "leafType": "toothed",
+  "signature": "두껍고 갈라진 수피·작고 두꺼운 잎",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-quercus-suber-002-v1",
+  "glb": "010-quercus-suber/ew3d-nature-broadleaf-quercus-suber-002-v1.glb",
+  "preview": "010-quercus-suber/ew3d-nature-broadleaf-quercus-suber-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.8648,
+    "depth": 7.4229,
+    "height": 6.0916
+  },
+  "triangles": 5916,
+  "bytes": 753088,
+  "geometrySHA256": "6de5d3fdc6598ba29df149eeb07c1384a2bf9c84304e7960d7cc252ca0ee40e6",
+  "fileSHA256": "2db4ebc3d9c1a7e51bbcd5c3e9edf39ca845256aa4b4ea1d7a6291c54e5cb70f",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.10544873535492716,
+        0.007809338700008732,
+        -0.3169425619387203
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.036736088030020264,
+        1.5758093387000087,
+        -0.2796360732270604
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.04818812044849108,
+        4.899969338700009,
+        -0.2916631926278782
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.31610879999999997,
+      "height": 1.568,
+      "center": [
+        0.10544873535492716,
+        0.7918093387000088,
+        -0.3169425619387203
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

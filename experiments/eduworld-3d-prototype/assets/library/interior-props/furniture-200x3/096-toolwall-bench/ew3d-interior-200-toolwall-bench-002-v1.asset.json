@@ -1,0 +1,69 @@
+{
+  "number": 96,
+  "localIndex": 5,
+  "groupNumber": 10,
+  "group": "과학·공작 가구",
+  "koreanName": "공구 벽 결합 작업대",
+  "scientificName": "toolwall bench",
+  "slug": "toolwall-bench",
+  "form": "toolwall-bench",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "측면·뒤 보강대 · 직선 상판 · 보강·분할형",
+  "designFeatures": [
+    "측면·뒤 보강대",
+    "직선 상판",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-toolwall-bench-002-v1",
+  "glb": "096-toolwall-bench/ew3d-interior-200-toolwall-bench-002-v1.glb",
+  "preview": "096-toolwall-bench/ew3d-interior-200-toolwall-bench-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.728,
+    "depth": 0.7875,
+    "height": 1.405
+  },
+  "triangles": 392,
+  "bytes": 55836,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.794,
+        0.0
+      ],
+      "kind": "work-surface"
+    },
+    "blank-display-01": {
+      "position": [
+        0.0,
+        1.14,
+        -0.24885000000000004
+      ],
+      "kind": "blank-display",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "552f5a7d493d4e544b92439712d70a81ec1e8f8599dd346216e7975023656142",
+  "fileSHA256": "b5300786a32276b89bed40c22cea62161efac180170cf484f1846a3eb10bd1dd",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

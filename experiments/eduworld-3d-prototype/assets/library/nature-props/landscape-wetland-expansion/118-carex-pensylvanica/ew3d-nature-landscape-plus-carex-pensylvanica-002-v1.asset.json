@@ -1,0 +1,81 @@
+{
+  "number": 118,
+  "koreanName": "펜실베이니아사초",
+  "scientificName": "Carex pensylvanica",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "sedge",
+  "height": 0.18,
+  "seed": 1671209529,
+  "variantCount": 2,
+  "slug": "carex-pensylvanica",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "사초형 잎과 작은 갈색 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-pensylvanica-002-v1",
+  "glb": "118-carex-pensylvanica/ew3d-nature-landscape-plus-carex-pensylvanica-002-v1.glb",
+  "preview": "118-carex-pensylvanica/ew3d-nature-landscape-plus-carex-pensylvanica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3956,
+    "depth": 0.3782,
+    "height": 0.2105
+  },
+  "triangles": 4656,
+  "bytes": 594044,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.12118877447851566,
+        0.000178327069980895,
+        0.0174596697746892
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.128992029806557,
+        0.000178327069980895,
+        0.11473061508404193
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.01022284776280508,
+        0.000178327069980895,
+        -0.12598904142692735
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.022811225521484332,
+        0.000178327069980895,
+        0.0174596697746892
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "e92c3c3ad8b921df192ce1f2c04b8603b490b9c90382b67cd91e4320481236fe",
+  "fileSHA256": "b4dfa9b70c6e47ed791f0dfc3a2d109403d8f5315731be7cff6d956eebaa1388",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

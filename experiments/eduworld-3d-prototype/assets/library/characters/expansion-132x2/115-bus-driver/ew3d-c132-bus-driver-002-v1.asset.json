@@ -1,0 +1,167 @@
+{
+  "number": 115,
+  "groupNumber": 20,
+  "group": "여행·교통",
+  "name": "버스 운전기사",
+  "slug": "bus-driver",
+  "kind": "character",
+  "identifyingFeatures": "일반화한 운전 제복·명찰·운행 기록판",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "버스 운전기사",
+  "scientificName": "bus driver",
+  "form": "bus-driver",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-bus-driver-002-v1",
+  "glb": "115-bus-driver/ew3d-c132-bus-driver-002-v1.glb",
+  "preview": "115-bus-driver/ew3d-c132-bus-driver-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7142,
+    "depth": 0.7068,
+    "height": 1.7634
+  },
+  "nominalBodyHeightGameUnits": 1.712,
+  "triangles": 1062,
+  "bytes": 144064,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.21586633214633014,
+        1.037276399307559,
+        0.2719145989613387
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.1891654047261453,
+        1.1064281592613965,
+        0.291672244662435
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.10127198707997122,
+        1.5223266012694747,
+        0.11681708020773221
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.005419299705949135,
+        1.5223266012694747,
+        0.11681708020773221
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.04792634368701104,
+        1.5015810732833235,
+        -0.05408655510675131
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.04792634368701104,
+        0.0,
+        -0.01951067512983267
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.17931468759930186,
+        0.0,
+        -0.07384420080784768
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.08346200022527978,
+        0.0,
+        0.03482285054818232
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.04792634368701104,
+        1.0076399307559145,
+        0.5188851702250432
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.04792634368701104,
+        0.05,
+        0.3534148874783612
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "suit 역할 의상",
+    "work 정적 자세",
+    "cap 머리 장비",
+    "badge 착용 소품",
+    "tickets 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "suit",
+    "headgear": "cap",
+    "primary": "tickets",
+    "secondary": "badge",
+    "pose": "work"
+  },
+  "visualSignature": "뒤로 묶은 머리 · suit 역할 의상 · work 정적 자세 · cap 머리 장비 · badge 착용 소품 · tickets 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "6c187ce93cc29a1c9278828b259b89d66c81b544f9cb36d981cf27990f531e39",
+  "fileSHA256": "a93b2d81799bd903166052daed0cee02f560ba65a9dd76a4478cb0b11146ab94",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

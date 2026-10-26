@@ -1,0 +1,57 @@
+{
+  "number": 225,
+  "koreanName": "벗풀",
+  "scientificName": "Sagittaria sagittifolia",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "arrowhead",
+  "height": 0.65,
+  "seed": 3081717155,
+  "variantCount": 2,
+  "slug": "sagittaria-sagittifolia",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "화살촉 잎·세 장 꽃잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-sagittaria-sagittifolia-001-v1",
+  "glb": "225-sagittaria-sagittifolia/ew3d-nature-landscape-plus-sagittaria-sagittifolia-001-v1.glb",
+  "preview": "225-sagittaria-sagittifolia/ew3d-nature-landscape-plus-sagittaria-sagittifolia-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6636,
+    "depth": 0.6498,
+    "height": 0.5466
+  },
+  "triangles": 708,
+  "bytes": 95556,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.05015783663071782,
+        0.0007228677975954241,
+        0.055600132710597716
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "3df4bf8fc11a64471a45c78789bff9e60a6ad9f8ffb1d9e43a6b2cca817a4c47",
+  "fileSHA256": "a7e27303c4dc555fc248eaca44ed6b7948cd73ca28e692728912b68eccba1e1f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

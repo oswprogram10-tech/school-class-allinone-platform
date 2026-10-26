@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 24,
+  "slug": "circulation",
+  "variant": 2,
+  "koreanName": "심장·혈액순환 펌프 모형",
+  "variationName": "폐·전신 순환 비교형",
+  "assetId": "ew3d-prop-edu-circulation-002",
+  "glb": "ew3d-prop-edu-circulation-002-v1.glb",
+  "preview": "ew3d-prop-edu-circulation-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0,
+    "depth": 0.65,
+    "height": 1.045
+  },
+  "triangles": 1096,
+  "bytes": 144340,
+  "meshSHA256": "05b7786af5fae311edd0f91a4980eeb2eda3c47218d05fe3ff94c984911cd7e6",
+  "features": [
+    "pulmonary and systemic schematic loops"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

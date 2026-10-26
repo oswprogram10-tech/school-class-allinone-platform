@@ -1,0 +1,116 @@
+{
+  "number": 53,
+  "family": "turf",
+  "group": "아이슬란드 터프 하우스",
+  "region": "아이슬란드",
+  "variant": 1,
+  "slug": "single",
+  "name": "작은 터프 하우스",
+  "features": "두꺼운 흙벽·잔디지붕·목재 정면",
+  "assetId": "glb:regional-turf-001",
+  "glb": "15-turf/ew3d-bld-res-turf-001-v1.glb",
+  "preview": "15-turf/ew3d-bld-res-turf-001-v1-preview.png",
+  "rearPreview": "15-turf/ew3d-bld-res-turf-001-v1-rear.png",
+  "dimensions": {
+    "width": 2.06,
+    "depth": 3.785,
+    "height": 2.9783
+  },
+  "bounds": {
+    "min": [
+      -1.03,
+      0.0,
+      -1.8925
+    ],
+    "max": [
+      1.03,
+      2.9783,
+      1.8925
+    ]
+  },
+  "triangles": 333,
+  "bytes": 47648,
+  "geometrySHA256": "c5ef8ec9ee4d561cdf88749185f884bd30c177c1ba1fad6db895f04439636fb8",
+  "fileSHA256": "8aca23c898c498fa52127c41508aad9d01c5c2e605c79fbf5f205eb82d293ea3",
+  "entrance": {
+    "x": 0.0,
+    "y": 0.13,
+    "z": 1.9925
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "ground",
+  "requiresPlacementSupport": true,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        0.985,
+        -0.0425
+      ],
+      "size": [
+        1.75,
+        1.65,
+        3.3
+      ],
+      "rotation": 0
+    }
+  ],
+  "registrySpec": {
+    "id": "glb:regional-turf-001",
+    "name": "작은 터프 하우스",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 2.06,
+      "depth": 3.785,
+      "height": 2.9783
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 2.06,
+      "depth": 3.785,
+      "height": 2.9783
+    },
+    "entrance": {
+      "x": 0.0,
+      "z": 1.9925
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/15-turf/ew3d-bld-res-turf-001-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/15-turf/ew3d-bld-res-turf-001-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

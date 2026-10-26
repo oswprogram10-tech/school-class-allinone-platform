@@ -1,0 +1,143 @@
+{
+  "number": 153,
+  "groupNumber": 20,
+  "group": "지상·습지의 소형 관찰 생물",
+  "koreanName": "개미",
+  "slug": "ant",
+  "silhouetteCue": "잘록한 허리·굽은 더듬이·세 부분 몸통",
+  "habitat": "흙·낙엽·풀밭·습지",
+  "placement": "ground",
+  "scaleClass": "미소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/153-ant/ew3d-a160-ant-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "ant",
+  "form": "ant",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-ant-001-v1",
+  "glb": "153-ant/ew3d-a160-ant-001-v1.glb",
+  "preview": "153-ant/ew3d-a160-ant-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0072,
+    "depth": 0.0105,
+    "height": 0.0043
+  },
+  "triangles": 968,
+  "bytes": 131520,
+  "frontAxis": "+Z",
+  "anchors": {
+    "leg.-1.0": {
+      "position": [
+        -0.0035555555555555557,
+        3.0947724241496934e-05,
+        0.00276887069257734
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.1": {
+      "position": [
+        -0.0035555555555555557,
+        3.0947724241496934e-05,
+        0.00043553735924400656
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.2": {
+      "position": [
+        -0.0035555555555555557,
+        3.0947724241496934e-05,
+        -0.0018977959740893266
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.0": {
+      "position": [
+        0.0035555555555555557,
+        3.0947724241496934e-05,
+        0.00276887069257734
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.1": {
+      "position": [
+        0.0035555555555555557,
+        3.0947724241496934e-05,
+        0.00043553735924400656
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.2": {
+      "position": [
+        0.0035555555555555557,
+        3.0947724241496934e-05,
+        -0.0018977959740893266
+      ],
+      "kind": "limb-tip"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "ground-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "ground-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.0021599183065651928,
+        0.00523112930742266
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "뚜렷한 잘록허리·둥근 배·꺾인 더듬이·여섯 다리"
+  ],
+  "anatomy": {
+    "bodyPlan": "adult-insect",
+    "legCount": 6,
+    "antennaCount": 2,
+    "visibleBodyRegions": 3,
+    "wingCountRepresented": 0
+  },
+  "recommendedDisplayScale": 28.674496687963522,
+  "appliedScale": 1.0,
+  "geometrySHA256": "d714997eaaa71c6ed740d16a357d86e5093fe360075a3fcb42799887080f41ea",
+  "fileSHA256": "a4be5d787926afe3b41c590d70cac1520cf1b2d9d0c33b0f09b56879911ef85e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

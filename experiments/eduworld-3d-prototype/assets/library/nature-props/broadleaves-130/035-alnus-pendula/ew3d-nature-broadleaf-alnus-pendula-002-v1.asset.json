@@ -1,0 +1,80 @@
+{
+  "number": 35,
+  "koreanName": "좀사방오리나무",
+  "scientificName": "Alnus pendula",
+  "slug": "alnus-pendula",
+  "groupNumber": 7,
+  "group": "오리나무",
+  "architecture": "shrub",
+  "leafType": "oval",
+  "signature": "가는 가지·매달린 작은 열매차례",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-alnus-pendula-002-v1",
+  "glb": "035-alnus-pendula/ew3d-nature-broadleaf-alnus-pendula-002-v1.glb",
+  "preview": "035-alnus-pendula/ew3d-nature-broadleaf-alnus-pendula-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.0758,
+    "depth": 5.8031,
+    "height": 4.1344
+  },
+  "triangles": 5568,
+  "bytes": 709456,
+  "geometrySHA256": "3cb5236ccc58db5837aea4381f7efe522bc5fbafac4bae99b4188b2359c2e337",
+  "fileSHA256": "cc66b6d68b00768a0e132510bc2b6d2a113cf84263ad87ec1b1691d94eb29dee",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.20498962754394245,
+        0.006107814638887627,
+        0.07102790295105743
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.1701092769055322,
+        0.8573078146388877,
+        0.0628091238655267
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.26049836613610233,
+        3.325787814638888,
+        -0.42770072233437534
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.1847104,
+      "height": 0.8512000000000001,
+      "center": [
+        0.20498962754394245,
+        0.4317078146388877,
+        0.07102790295105743
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "number": 58,
+  "groupNumber": 10,
+  "group": "치안·교통·안전",
+  "name": "공사 현장 교통 유도원",
+  "slug": "construction-traffic-marshal",
+  "kind": "character",
+  "identifyingFeatures": "안전모·반사 조끼·유도봉",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "공사 현장 교통 유도원",
+  "scientificName": "construction traffic marshal",
+  "form": "construction-traffic-marshal",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-construction-traffic-marshal-002-v1",
+  "glb": "058-construction-traffic-marshal/ew3d-c132-construction-traffic-marshal-002-v1.glb",
+  "preview": "058-construction-traffic-marshal/ew3d-c132-construction-traffic-marshal-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0588,
+    "depth": 0.4586,
+    "height": 1.819
+  },
+  "nominalBodyHeightGameUnits": 1.766,
+  "triangles": 970,
+  "bytes": 132628,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.4743641084824004,
+        1.2432313906520482,
+        0.13247547605308713
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2695366416618581,
+        0.9477091748413157,
+        0.13247547605308713
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.09120427005193302,
+        1.570343912290825,
+        0.18648470859780725
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.018852279284477823,
+        1.570343912290825,
+        0.18648470859780725
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.036175995383727594,
+        1.548944027697634,
+        0.010190421234852864
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.036175995383727594,
+        0.0,
+        0.04585689555683786
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.17170859780727057,
+        0.0,
+        -0.010190421234852844
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.09935660703981539,
+        0.0,
+        0.10190421234852856
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.036175995383727594,
+        1.0394229659549914,
+        0.6012348528563185
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.036175995383727594,
+        0.05,
+        0.22928447778418926
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "vest 역할 의상",
+    "single 정적 자세",
+    "helmet 머리 장비",
+    "utility 착용 소품",
+    "flag 손 도구",
+    "flag 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "helmet",
+    "primary": "flag",
+    "secondary": "utility",
+    "pose": "single"
+  },
+  "visualSignature": "짧은 머리 · vest 역할 의상 · single 정적 자세 · helmet 머리 장비 · utility 착용 소품 · flag 손 도구 · flag 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "6eccd804c622f4a65fdbe3b7fc771ed17298f87f34e027c20024cffba1f6bb02",
+  "fileSHA256": "3d69fd100ffb24d52a93255588ec6f8af4749fc47545a1d80071f8196eac0af4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

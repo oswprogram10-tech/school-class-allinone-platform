@@ -6,6 +6,9 @@
   let recoveryTimer, recoveryDelay = 500, recovering = false, disposed = false;
   const keys = new Set(), pointers = new Map(), vectors = { KeyW: [0, -1], ArrowUp: [0, -1], KeyS: [0, 1], ArrowDown: [0, 1], KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0] };
 
+  let entryControls=null;
+  if(window.EduEntryControls){const panel=document.createElement('section');panel.id='building-entry';document.body.append(panel);entryControls=new window.EduEntryControls(panel,{getState:()=>state,getView:()=>view,send:(action,data)=>command(action,data),refresh:()=>refresh(),onTransition:()=>clear(),onError:text=>notice(text)});}
+
   function notice(text) {
     clearTimeout(noticeTimer);
     $('#room-notice').textContent = text;
@@ -83,6 +86,14 @@
       return;
     }
 
+    if(run.mode==='explore'){
+      target.append(node('p','자유 탐험'+' · 준비된 건물 문 앞에서 E 또는 들어가기를 누르세요.'));
+      if(state.actor.role==='teacher'){
+        const actions=node('div','','row wrap');for(const [label,action]of [['잠시 멈추기','freeze'],['다시 시작','resume'],['모두 광장으로','gather'],['이번 탐험 종료','end']])actions.append(button(label,()=>classroomControl(action)));target.append(actions);
+        for(const player of run.players){const tile=node('div','','student-tile');tile.append(node('strong',player.name),node('span',player.locationName+' · '+(player.online?'온라인':'재접속 대기'),'fineprint'),button('이 학생 광장 이동',()=>classroomControl('teleport',{studentId:player.id,x:0,z:0})));target.append(tile);}
+      }else target.append(node('p','방향키·WASD 또는 화면 이동 버튼을 사용합니다. 출구 가까이에서 나가기를 누르면 같은 건물 밖으로 돌아옵니다.','fineprint'));
+      return;
+    }
     if (state.actor.role === 'teacher') {
       const onlineCount = run.players.filter(player => player.online).length;
       const helpCount = run.players.filter(player => player.help).length;
@@ -380,11 +391,11 @@
     updateCaveControls();
     $('#room-name').textContent = state.actor.name;
     const pair = state.run?.pair;
-    $('#role-badge').textContent = state.actor.role === 'teacher' ? '교사 관찰실' : pair?.role === 'navigator' ? '안내자' : pair?.role === 'runner' ? '이동자·제작자' : pair?.role === 'complete' ? '완료' : '대기';
+    $('#role-badge').textContent = state.actor.role === 'teacher' ? '교사 관찰실' : state.run?.mode==='explore'?'자유 탐험':pair?.role === 'navigator' ? '안내자' : pair?.role === 'runner' ? '이동자·제작자' : pair?.role === 'complete' ? '완료' : '대기';
     $('#teacher-link').hidden = state.actor.role !== 'teacher';
     $('#help').hidden = state.actor.role === 'teacher';
-    $('#pair-message').textContent = pair?.message ? translate(pair.message) : '짝이 보낸 안내가 여기에 표시됩니다.';
-    $('#round-label').textContent = pair ? '역할 교대 ' + Math.min(pair.round + 1, 2) + ' / 2 · ' + (state.run.practice ? '검수 전 연습 수업' : '검수 판본') : '';
+    $('#pair-message').textContent = state.run?.mode==='explore'?'준비된 건물의 문 앞에서 출입할 수 있어요.':pair?.message ? translate(pair.message) : '짝이 보낸 안내가 여기에 표시됩니다.';
+    $('#round-label').textContent = state.run?.mode==='explore'?'건물 출입 체험 · 1층':pair ? '역할 교대 ' + Math.min(pair.round + 1, 2) + ' / 2 · ' + (state.run.practice ? '검수 전 연습 수업' : '검수 판본') : '';
     const next = JSON.stringify([
       state.run?.id,
       state.run?.status,
@@ -392,6 +403,7 @@
       pair,
       state.actor.role,
       state.run?.completedRounds,
+      state.run?.mode==='explore'?state.run.players.map(p=>[p.id,p.spaceId,p.spaceEpoch,p.online,p.help]):null,
       state.run?.process,
       state.run?.myProcessResponse,
       state.run?.processResponses?.length,
@@ -405,6 +417,8 @@
       renderTask();
     }
     if (pair) seq = Math.max(seq, pair.seq);
+    if(state.run?.mode==='explore'){seq=Math.max(seq,state.run.selfSequence||0);const mine=state.run.players.find(p=>p.id===state.actor.id),before=old?.run?.players?.find(p=>p.id===state.actor.id);if(mine?.spaceEpoch!==before?.spaceEpoch)clear();}
+    entryControls?.update();
     const frozen = state.run?.frozen && state.actor.role === 'student';
     $('#pause-banner').hidden = !frozen && !blocked;
     if (frozen) clear();
@@ -492,7 +506,7 @@
 
   setInterval(async () => {
     const pair = state?.run?.pair;
-    if (busy || blocked || document.hidden || Date.now() - lastState > 3000 || state?.run?.status !== 'running' || state.run.frozen || state.run?.process || pair?.role !== 'runner' || pair.kind === 'program') return;
+    if (busy || blocked || document.hidden || Date.now() - lastState > 3000 || state?.run?.status !== 'running' || state.run.frozen || state.run?.process || entryControls?.busy || (state.run.mode!=='explore'&&(pair?.role !== 'runner' || pair.kind === 'program'))) return;
     let x = 0, z = 0;
     keys.forEach(key => { x += vectors[key][0]; z += vectors[key][1]; });
     pointers.forEach(v => { x += v[0]; z += v[1]; });
@@ -500,7 +514,7 @@
     const norm = Math.max(1, Math.hypot(x, z));
     busy = true;
     try {
-      await command('move', { x: x / norm, z: z / norm, seq: ++seq });
+      await command('move', { x: x / norm, z: z / norm, seq: ++seq,...(state.run.mode==='explore'?{spaceEpoch:state.run.players.find(p=>p.id===state.actor.id)?.spaceEpoch||0}:{}) });
     } catch (error) {
       if (['TAB_REPLACED', 'SESSION_EXPIRED'].includes(error.code)) block({ error: error.code });
       else if (!['ROUND_STALE', 'CLASS_FROZEN'].includes(error.code)) notice(error.message);
@@ -523,10 +537,11 @@
     notice(low ? '가벼운 화면으로 바꿨어요.' : '기본 화질로 바꿨어요.');
   });
   $('#reconnect').addEventListener('click', () => location.reload());
-  window.addEventListener('pagehide', () => { disposed = true; if (recoveryTimer) clearTimeout(recoveryTimer); stream?.close(); view?.dispose(); });
+  window.addEventListener('pagehide', () => { disposed = true; if (recoveryTimer) clearTimeout(recoveryTimer); stream?.close(); entryControls?.dispose();view?.dispose(); });
 
   (async () => {
     if (!classId) throw Error('학급 입장 화면에서 다시 들어와 주세요.');
+    await window.EduAssets.loadLibrary();
     await api.request('connect', { method: 'POST', data: { tabId: api.tabId } });
     await refresh();
     subscribe();

@@ -1,0 +1,78 @@
+{
+  "number": 285,
+  "koreanName": "오리건괭이밥",
+  "scientificName": "Oxalis oregana",
+  "modeledTaxon": "Oxalis oregana",
+  "slug": "oxalis-oregana",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "오리건괭이밥"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-oxalis-oregana-001-v1",
+  "glb": "285-oxalis-oregana/ew3d-nature-flower-groundcover-oxalis-oregana-001-v1.glb",
+  "preview": "285-oxalis-oregana/ew3d-nature-flower-groundcover-oxalis-oregana-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2852,
+    "depth": 0.3244,
+    "height": 0.0981
+  },
+  "triangles": 6144,
+  "bytes": 781564,
+  "habit": "mat",
+  "floralArchitecture": "flat",
+  "leafType": "clover",
+  "signature": "mat / flat / clover 잎 / 5갈래 기본 화피",
+  "petalColor": "E7D7E0",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.018753237392599306,
+        0.002237025542912954,
+        0.028331337233850992
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.053374974637096284,
+        0.002237025542912954,
+        0.028331337233850992
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.043779580534040005,
+        0.002237025542912954,
+        0.08561689231639963
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.02879135948184075,
+        0.002237025542912954,
+        -0.08605637055426045
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "db1fa0f2efb3cc2232911b380891ee2e9aaac4c83e1d848a79abc2fbee5d1082",
+  "fileSHA256": "e631ba0885deeee3ce12102824e4ed9d97e6c78debe9724305aae6b5d566ed4f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

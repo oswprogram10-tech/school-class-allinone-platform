@@ -1,0 +1,54 @@
+{
+  "number": 150,
+  "localIndex": 9,
+  "groupNumber": 15,
+  "group": "주방 가구",
+  "koreanName": "냄비 걸이 랙",
+  "scientificName": "pot rack",
+  "slug": "pot-rack",
+  "form": "pot-rack",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "기본 균형형",
+  "designFeatures": [
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-pot-rack-001-v1",
+  "glb": "150-pot-rack/ew3d-interior-200-pot-rack-001-v1.glb",
+  "preview": "150-pot-rack/ew3d-interior-200-pot-rack-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1387,
+    "depth": 0.636,
+    "height": 0.6656
+  },
+  "triangles": 336,
+  "bytes": 47756,
+  "anchors": {
+    "ceiling-mount-00": {
+      "position": [
+        -0.0013402949356753902,
+        0.6655884572681199,
+        0.0
+      ],
+      "kind": "ceiling-mount"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "1dbe1e099ee9e18de5f27a29b34bc967045cefd185040845e6d575bea9bf4fa9",
+  "fileSHA256": "55f66de95b1e2791d78980810cf3594991c158fd98eeaf7d3c89f2581159a759",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

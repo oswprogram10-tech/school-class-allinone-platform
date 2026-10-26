@@ -1,0 +1,86 @@
+{
+  "number": 254,
+  "koreanName": "달마티아쥐손이풀",
+  "scientificName": "Geranium dalmaticum",
+  "modeledTaxon": "Geranium dalmaticum",
+  "slug": "geranium-dalmaticum",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "달마티아쥐손이풀"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-geranium-dalmaticum-002-v1",
+  "glb": "254-geranium-dalmaticum/ew3d-nature-flower-groundcover-geranium-dalmaticum-002-v1.glb",
+  "preview": "254-geranium-dalmaticum/ew3d-nature-flower-groundcover-geranium-dalmaticum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3531,
+    "depth": 0.4812,
+    "height": 0.163
+  },
+  "triangles": 7720,
+  "bytes": 980592,
+  "habit": "mat",
+  "floralArchitecture": "star",
+  "leafType": "palmate",
+  "signature": "mat / star / palmate 잎 / 5갈래 기본 화피",
+  "petalColor": "E2C6D2",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.03438035577881349,
+        0.0037264807498691476,
+        -0.020494461276032203
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.06600318018194334,
+        0.0037264807498691476,
+        -0.01071237537310434
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.03892146970785482,
+        0.0037264807498691476,
+        0.014160924270556305
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.07586828418182526,
+        0.0037264807498691476,
+        -0.12213779014273388
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.08029149724039815,
+        0.0037264807498691476,
+        0.10369588752446632
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "a745db3133653fd3ef53b354c9f3faea6ac7462e90a99e8e8fdefda427af6831",
+  "fileSHA256": "be9d69f298a8ee6c317a582d3da9717554d10e4ab0109ff32eac36c54a05646f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

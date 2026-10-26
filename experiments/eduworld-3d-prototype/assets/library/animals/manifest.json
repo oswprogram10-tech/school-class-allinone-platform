@@ -1,0 +1,469 @@
+{
+  "assetCount": 12,
+  "assets": [
+    {
+      "number": 29,
+      "slug": "farmanimal",
+      "koreanName": "농장 동물",
+      "variant": 1,
+      "variantName": "양",
+      "group": "동물",
+      "folder": "animals",
+      "assetId": "ew3d-animals-farmanimal-001",
+      "glb": "animals/ew3d-animals-farmanimal-001-v1.glb",
+      "preview": "animals/ew3d-animals-farmanimal-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.8176,
+        "depth": 1.6252,
+        "height": 1.1
+      },
+      "triangles": 1220,
+      "bytes": 159496,
+      "geometrySHA256": "1b24f17c90776ba23df507eb8b3d745c2b4ed854a552246f9b3f2d5a5a9302c6",
+      "fileSHA256": "af2e573ecb32d7d43072cf7d4ab0ca3ea16df0c00a699ee7c10d03e03edd31ce",
+      "anchors": {
+        "interaction": {
+          "position": [
+            -0.01237889151219762,
+            0.65,
+            0.7881923549512562
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Static species silhouette; no gait, feeding or AI behavior included."
+      ],
+      "rule": "어깨 높이0.5~1.2. 종마다 몸통·머리·뿔·꼬리 실루엣을 구별하고 네 발이 땅에 닿는 기본 자세를 만듭니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 29,
+      "slug": "farmanimal",
+      "koreanName": "농장 동물",
+      "variant": 2,
+      "variantName": "염소",
+      "group": "동물",
+      "folder": "animals",
+      "assetId": "ew3d-animals-farmanimal-002",
+      "glb": "animals/ew3d-animals-farmanimal-002-v1.glb",
+      "preview": "animals/ew3d-animals-farmanimal-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.5883,
+        "depth": 1.6252,
+        "height": 1.3393
+      },
+      "triangles": 684,
+      "bytes": 91932,
+      "geometrySHA256": "74744924204c551b356f3e44a4c1b8023a0df7722961e29e3ebaf27d57713aad",
+      "fileSHA256": "018917416bd3152179b78f2d8446e8ab6b42c9d14327163e2f3be302b1e21244",
+      "anchors": {
+        "interaction": {
+          "position": [
+            0.0,
+            0.65,
+            0.7881923549512562
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Static species silhouette; no gait, feeding or AI behavior included."
+      ],
+      "rule": "어깨 높이0.5~1.2. 종마다 몸통·머리·뿔·꼬리 실루엣을 구별하고 네 발이 땅에 닿는 기본 자세를 만듭니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 29,
+      "slug": "farmanimal",
+      "koreanName": "농장 동물",
+      "variant": 3,
+      "variantName": "소",
+      "group": "동물",
+      "folder": "animals",
+      "assetId": "ew3d-animals-farmanimal-003",
+      "glb": "animals/ew3d-animals-farmanimal-003-v1.glb",
+      "preview": "animals/ew3d-animals-farmanimal-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.5883,
+        "depth": 1.6252,
+        "height": 1.1
+      },
+      "triangles": 900,
+      "bytes": 119124,
+      "geometrySHA256": "87233e85ff9987e2ad2bc2ba9b3f83e4a2f518496581886099111e6305800585",
+      "fileSHA256": "9550b7d002d1bcb48b9bfcc2e0abe85e20bc19cd2b3e0f3c8bb53b84ebce32ef",
+      "anchors": {
+        "interaction": {
+          "position": [
+            0.0,
+            0.65,
+            0.7881923549512562
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Static species silhouette; no gait, feeding or AI behavior included."
+      ],
+      "rule": "어깨 높이0.5~1.2. 종마다 몸통·머리·뿔·꼬리 실루엣을 구별하고 네 발이 땅에 닿는 기본 자세를 만듭니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 30,
+      "slug": "forestanimal",
+      "koreanName": "숲의 동물",
+      "variant": 1,
+      "variantName": "토끼",
+      "group": "동물",
+      "folder": "animals",
+      "assetId": "ew3d-animals-forestanimal-001",
+      "glb": "animals/ew3d-animals-forestanimal-001-v1.glb",
+      "preview": "animals/ew3d-animals-forestanimal-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.3424,
+        "depth": 0.8979,
+        "height": 0.92
+      },
+      "triangles": 712,
+      "bytes": 95468,
+      "geometrySHA256": "4b64372d70f6e26f292e761e33191c57c3929b67e085d62a4f1b2ba97db514c0",
+      "fileSHA256": "7f985c4328fb3f7237f6abaab7f8396b969a16838f67ca493e13c24145f17df9",
+      "anchors": {
+        "interaction": {
+          "position": [
+            0.0,
+            0.22,
+            0.6715225424859375
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Static species silhouette; no gait, feeding or AI behavior included."
+      ],
+      "rule": "몸길이0.4~1.8. 귀·꼬리·뿔을 단순하지만 명확하게 만들고 식생 사이에 배치해도 알아볼 수 있는 색 대비를 둡니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 30,
+      "slug": "forestanimal",
+      "koreanName": "숲의 동물",
+      "variant": 2,
+      "variantName": "여우",
+      "group": "동물",
+      "folder": "animals",
+      "assetId": "ew3d-animals-forestanimal-002",
+      "glb": "animals/ew3d-animals-forestanimal-002-v1.glb",
+      "preview": "animals/ew3d-animals-forestanimal-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.5883,
+        "depth": 2.031,
+        "height": 1.2
+      },
+      "triangles": 836,
+      "bytes": 111088,
+      "geometrySHA256": "762a71987b22e4e7460f3e08b1705be9f1d0c5d0f40b760a64cf6ca301627065",
+      "fileSHA256": "55367f367c97b5444081bf1788596462ae493619fc27340b97d53a5cb563ca83",
+      "anchors": {
+        "interaction": {
+          "position": [
+            0.0,
+            0.65,
+            0.9911127124296868
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Static species silhouette; no gait, feeding or AI behavior included."
+      ],
+      "rule": "몸길이0.4~1.8. 귀·꼬리·뿔을 단순하지만 명확하게 만들고 식생 사이에 배치해도 알아볼 수 있는 색 대비를 둡니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 30,
+      "slug": "forestanimal",
+      "koreanName": "숲의 동물",
+      "variant": 3,
+      "variantName": "사슴",
+      "group": "동물",
+      "folder": "animals",
+      "assetId": "ew3d-animals-forestanimal-003",
+      "glb": "animals/ew3d-animals-forestanimal-003-v1.glb",
+      "preview": "animals/ew3d-animals-forestanimal-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.6514,
+        "depth": 1.6252,
+        "height": 1.3393
+      },
+      "triangles": 708,
+      "bytes": 94972,
+      "geometrySHA256": "212790a24730582ddb8e209dd5656fa0e84458f112f7ceba6a594065b7f7a2c4",
+      "fileSHA256": "972ae64ef63a0b8687fa1db989585f91305fa9ffb8ccf4c9d224a66d5589e6a0",
+      "anchors": {
+        "interaction": {
+          "position": [
+            0.0,
+            0.65,
+            0.7881923549512562
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Static species silhouette; no gait, feeding or AI behavior included."
+      ],
+      "rule": "몸길이0.4~1.8. 귀·꼬리·뿔을 단순하지만 명확하게 만들고 식생 사이에 배치해도 알아볼 수 있는 색 대비를 둡니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 31,
+      "slug": "bird",
+      "koreanName": "새",
+      "variant": 1,
+      "variantName": "참새",
+      "group": "동물",
+      "folder": "animals",
+      "assetId": "ew3d-animals-bird-001",
+      "glb": "animals/ew3d-animals-bird-001-v1.glb",
+      "preview": "animals/ew3d-animals-bird-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.2971,
+        "depth": 0.6109,
+        "height": 0.4264
+      },
+      "triangles": 514,
+      "bytes": 70048,
+      "geometrySHA256": "d17cd9d242cac4220e1130a163cbb41899d324ba342e48ddd687fde2da874291",
+      "fileSHA256": "daa9e2fbe5ca41b0f3759876cbb90f32c91a3e3da1d52c63317c873b6a992e03",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "몸길이0.15~0.8. 서 있는 형과 나는 형의 기준점을 구별하고 수변·육지·공중 배치 높이를 기록합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "non-blocking decoration",
+      "animation": "static; none"
+    },
+    {
+      "number": 31,
+      "slug": "bird",
+      "koreanName": "새",
+      "variant": 2,
+      "variantName": "오리",
+      "group": "동물",
+      "folder": "animals",
+      "assetId": "ew3d-animals-bird-002",
+      "glb": "animals/ew3d-animals-bird-002-v1.glb",
+      "preview": "animals/ew3d-animals-bird-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.4501,
+        "depth": 0.7285,
+        "height": 0.4264
+      },
+      "triangles": 514,
+      "bytes": 70044,
+      "geometrySHA256": "b78f6d6b4ef0a85ef749fcd7032316b43a1d9928b08703d74ffb10801087e356",
+      "fileSHA256": "3df701755bed631eb8d95382954be1781b5d02353e2bd32bd0833ef70aef2c71",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "몸길이0.15~0.8. 서 있는 형과 나는 형의 기준점을 구별하고 수변·육지·공중 배치 높이를 기록합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "non-blocking decoration",
+      "animation": "static; none"
+    },
+    {
+      "number": 31,
+      "slug": "bird",
+      "koreanName": "새",
+      "variant": 3,
+      "variantName": "왜가리",
+      "group": "동물",
+      "folder": "animals",
+      "assetId": "ew3d-animals-bird-003",
+      "glb": "animals/ew3d-animals-bird-003-v1.glb",
+      "preview": "animals/ew3d-animals-bird-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.4501,
+        "depth": 0.8085,
+        "height": 1.1264
+      },
+      "triangles": 514,
+      "bytes": 70056,
+      "geometrySHA256": "75d707d25b9c1ce551124710e0e37bc331d6f70f78e6e7b509bfc1378bd39e68",
+      "fileSHA256": "2fa74f5bc1f9e344920879de04e11c37bb07315a7430383693410665af828d3f",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "몸길이0.15~0.8. 서 있는 형과 나는 형의 기준점을 구별하고 수변·육지·공중 배치 높이를 기록합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "non-blocking decoration",
+      "animation": "static; none"
+    },
+    {
+      "number": 32,
+      "slug": "aquaticlife",
+      "koreanName": "수중 생물",
+      "variant": 1,
+      "variantName": "민물고기",
+      "group": "동물",
+      "folder": "animals",
+      "assetId": "ew3d-animals-aquaticlife-001",
+      "glb": "animals/ew3d-animals-aquaticlife-001-v1.glb",
+      "preview": "animals/ew3d-animals-aquaticlife-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.4,
+        "depth": 0.7966,
+        "height": 0.49
+      },
+      "triangles": 268,
+      "bytes": 39264,
+      "geometrySHA256": "2adeeaeda74a976499752e870c349992cf1f7c800458fc3008454a465c4d553f",
+      "fileSHA256": "747f2410a33ae40f2f53c3bba923451eef1dfc4dd8bbd2ec5d9cb578f71ab0f5",
+      "anchors": {
+        "swim": {
+          "position": [
+            0.0,
+            0.18,
+            0.08171101299219208
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "몸길이0.2~1.2. 지느러미·등딱지·집게의 종별 특징을 살리고 물속 기준점과 바닥 접지형을 구별합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "non-blocking decoration",
+      "animation": "static; none"
+    },
+    {
+      "number": 32,
+      "slug": "aquaticlife",
+      "koreanName": "수중 생물",
+      "variant": 2,
+      "variantName": "바다거북",
+      "group": "동물",
+      "folder": "animals",
+      "assetId": "ew3d-animals-aquaticlife-002",
+      "glb": "animals/ew3d-animals-aquaticlife-002-v1.glb",
+      "preview": "animals/ew3d-animals-aquaticlife-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.8253,
+        "depth": 0.8423,
+        "height": 0.34
+      },
+      "triangles": 640,
+      "bytes": 86000,
+      "geometrySHA256": "778ad32544c2f2e26ce5a634f47d3a9de4a2100773208652a01653d2df8b5f1a",
+      "fileSHA256": "7202a8f4fcbc8875a86e33809f6257abff2996b2261abdb97f6c0a40da75c848",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "몸길이0.2~1.2. 지느러미·등딱지·집게의 종별 특징을 살리고 물속 기준점과 바닥 접지형을 구별합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "non-blocking decoration",
+      "animation": "static; none"
+    },
+    {
+      "number": 32,
+      "slug": "aquaticlife",
+      "koreanName": "수중 생물",
+      "variant": 3,
+      "variantName": "게",
+      "group": "동물",
+      "folder": "animals",
+      "assetId": "ew3d-animals-aquaticlife-003",
+      "glb": "animals/ew3d-animals-aquaticlife-003-v1.glb",
+      "preview": "animals/ew3d-animals-aquaticlife-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.0112,
+        "depth": 0.6578,
+        "height": 0.3696
+      },
+      "triangles": 616,
+      "bytes": 82952,
+      "geometrySHA256": "12898a4da8ad9196eb30ef478471454b9474b65d4d869dbd8d5c24d34a7643c2",
+      "fileSHA256": "89e6dafbeadb82743e61120b9e11436725aa57081ece06fd5e50cd176f2847c4",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "몸길이0.2~1.2. 지느러미·등딱지·집게의 종별 특징을 살리고 물속 기준점과 바닥 접지형을 구별합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "non-blocking decoration",
+      "animation": "static; none"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "number": 270,
+  "koreanName": "일본수호초",
+  "scientificName": "Pachysandra terminalis",
+  "modeledTaxon": "Pachysandra terminalis",
+  "slug": "pachysandra-terminalis",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "일본수호초"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-pachysandra-terminalis-002-v1",
+  "glb": "270-pachysandra-terminalis/ew3d-nature-flower-groundcover-pachysandra-terminalis-002-v1.glb",
+  "preview": "270-pachysandra-terminalis/ew3d-nature-flower-groundcover-pachysandra-terminalis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4285,
+    "depth": 0.5572,
+    "height": 0.3969
+  },
+  "triangles": 19112,
+  "bytes": 2416040,
+  "habit": "mat",
+  "floralArchitecture": "spike",
+  "leafType": "whorled",
+  "signature": "mat / spike / whorled 잎 / 5갈래 기본 화피",
+  "petalColor": "EBE7D8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.029846656214551223,
+        0.005318968947381706,
+        0.024776800224988044
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.07242718441123111,
+        0.005318968947381706,
+        0.037948501123745815
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.06885516773430092,
+        0.005318968947381706,
+        0.07144070989421017
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.08571067021487666,
+        0.005318968947381706,
+        -0.11208721216173073
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.09166658186778534,
+        0.005318968947381706,
+        0.19200065668518934
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "5a4de5fa57005af1efa19e7a60600aa88824bed886b4b710e74e49fa8ac95efd",
+  "fileSHA256": "0af6c9545076df867b1ed44a49f84f0208e70f9c17e05116876bd1b2788b598c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

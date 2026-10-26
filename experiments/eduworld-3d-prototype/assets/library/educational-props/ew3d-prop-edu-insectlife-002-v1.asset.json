@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 27,
+  "slug": "insectlife",
+  "variant": 2,
+  "koreanName": "곤충 한살이 전시대",
+  "variationName": "딱정벌레 순환 배치",
+  "assetId": "ew3d-prop-edu-insectlife-002",
+  "glb": "ew3d-prop-edu-insectlife-002-v1.glb",
+  "preview": "ew3d-prop-edu-insectlife-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.7,
+    "height": 0.49
+  },
+  "triangles": 1234,
+  "bytes": 161680,
+  "meshSHA256": "6532cf19d6337423697e63b79041df39a107690073c7d6862d25f2d26e6c19a4",
+  "features": [
+    "beetle circular metamorphosis display"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

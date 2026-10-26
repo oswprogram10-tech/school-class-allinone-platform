@@ -1,0 +1,69 @@
+{
+  "number": 2,
+  "slug": "chair",
+  "koreanName": "의자·스툴",
+  "scientificName": "original furniture design",
+  "group": "의자·스툴",
+  "form": "chair",
+  "placement": "floor-or-wall-anchor",
+  "kind": "furniture",
+  "variantCount": 6,
+  "designNames": [
+    "목재 학생 의자",
+    "썰매 프레임 의자",
+    "쿠션 팔걸이 의자",
+    "다섯발 회전 의자",
+    "교차 다리 접이 의자",
+    "원형 세발 스툴"
+  ],
+  "existingRule": "좌면 높이0.35~0.45. 네 발·등받이·좌면을 연결하고 앉기 접속점의 높이·정면을 기록합니다.",
+  "variant": 6,
+  "variantName": "원형 세발 스툴",
+  "assetId": "ew3d-interior-plus-chair-006-v1",
+  "glb": "002-chair/ew3d-interior-plus-chair-006-v1.glb",
+  "preview": "002-chair/ew3d-interior-plus-chair-006-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.52,
+    "depth": 0.52,
+    "height": 0.3913
+  },
+  "triangles": 328,
+  "bytes": 47432,
+  "anchors": {
+    "sit": {
+      "position": [
+        0.0,
+        0.40630197757890296,
+        0.015
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "approach": {
+      "position": [
+        0.0,
+        -0.018698022421097013,
+        0.65
+      ],
+      "kind": "approach"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Static furniture; host supplies sitting, storage, interactive displays, wheel movement and door animations.",
+    "Open shelves, knee space and sink openings are actual geometric spaces. Surface, seating, shelf and approach anchors are embedded GLB nodes."
+  ],
+  "geometrySHA256": "9d96cd19a25c2d60c3caaea8604032274082d29c548fced13b119e869508558c",
+  "fileSHA256": "dc11611f2e04d3895c85aee7e9266ba5ed2fc48229bd8f5f312b4fb49a0d5665",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

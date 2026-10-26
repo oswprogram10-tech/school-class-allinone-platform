@@ -1,0 +1,62 @@
+{
+  "number": 36,
+  "koreanName": "드럼몬드플록스",
+  "scientificName": "Phlox drummondii",
+  "modeledTaxon": "Phlox drummondii",
+  "slug": "phlox-drummondii",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "드럼몬드플록스"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-phlox-drummondii-002-v1",
+  "glb": "036-phlox-drummondii/ew3d-nature-flower-groundcover-phlox-drummondii-002-v1.glb",
+  "preview": "036-phlox-drummondii/ew3d-nature-flower-groundcover-phlox-drummondii-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4472,
+    "depth": 0.4866,
+    "height": 0.5786
+  },
+  "triangles": 6410,
+  "bytes": 814492,
+  "habit": "clump",
+  "floralArchitecture": "corymb",
+  "leafType": "lance",
+  "signature": "clump / corymb / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "DAB5D8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.013137331566932461,
+        0.0019524412628362938,
+        -0.013191443649902324
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.013137331566932461,
+        0.0019524412628362938,
+        -0.013191443649902324
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "c71d3ceb764db11cf009b2d5276c0eea3fd364e10fd4fcc77b7941d81c6133b1",
+  "fileSHA256": "b0c744ea8d36c6fb28c1b0c26b2abc5147db040234ca8b24211b98caa56e1902",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "number": 69,
+  "koreanName": "카네이션",
+  "scientificName": "Dianthus caryophyllus",
+  "modeledTaxon": "Dianthus caryophyllus",
+  "slug": "dianthus-caryophyllus",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "카네이션"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-dianthus-caryophyllus-001-v1",
+  "glb": "069-dianthus-caryophyllus/ew3d-nature-flower-groundcover-dianthus-caryophyllus-001-v1.glb",
+  "preview": "069-dianthus-caryophyllus/ew3d-nature-flower-groundcover-dianthus-caryophyllus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3637,
+    "depth": 0.3427,
+    "height": 0.4437
+  },
+  "triangles": 3410,
+  "bytes": 436464,
+  "habit": "clump",
+  "floralArchitecture": "double",
+  "leafType": "lance",
+  "signature": "clump / double / lance 잎 / 10갈래 기본 화피",
+  "petalColor": "DDB0CA",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.01764779956020167,
+        0.0016237766979042877,
+        0.015010893799703773
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.01764779956020167,
+        0.0016237766979042877,
+        0.015010893799703773
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "3b9ed81bd38f335d05b9efd58fa6addfcab22fb8d2c767dc3d30fa9979c52391",
+  "fileSHA256": "d1254dd649a13f623216dc406d83a34721fd125ffc2f42c37b79ef6be1312f84",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

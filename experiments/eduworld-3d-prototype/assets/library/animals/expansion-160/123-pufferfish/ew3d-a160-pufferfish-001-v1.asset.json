@@ -1,0 +1,120 @@
+{
+  "number": 123,
+  "groupNumber": 16,
+  "group": "바다 어류",
+  "koreanName": "복어",
+  "slug": "pufferfish",
+  "silhouetteCue": "둥근 몸·작은 지느러미·부풀림 상태 선택",
+  "habitat": "바다·해양 관찰 수조",
+  "placement": "underwater",
+  "scaleClass": "소형–초대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/123-pufferfish/ew3d-a160-pufferfish-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "pufferfish",
+  "form": "pufferfish",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-pufferfish-001-v1",
+  "glb": "123-pufferfish/ew3d-a160-pufferfish-001-v1.glb",
+  "preview": "123-pufferfish/ew3d-a160-pufferfish-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1648,
+    "depth": 0.1457,
+    "height": 0.0949
+  },
+  "triangles": 1464,
+  "bytes": 193784,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.024098010534784536,
+        0.04886034274016604,
+        0.06674526540838097
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.024098010534784522,
+        0.04886034274016604,
+        0.06674526540838097
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "swim-centre": {
+      "position": [
+        -6.938893903907228e-18,
+        0.04483516483516484,
+        0.01814429475865415
+      ],
+      "kind": "swim-centre"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.047472527472527476,
+        0.07284471623035682
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "둥근 몸·잔 반점·작은 지느러미"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "bodyPlan": "fish",
+    "pectoralFinCount": 2,
+    "tailFinPlane": "vertical-YZ"
+  },
+  "recommendedDisplayScale": 1.8199051378346043,
+  "appliedScale": 1.0,
+  "geometrySHA256": "bb7b242098244702eceb09cc1e67c915f9a966b6ccdc3de039e06f09b8688f6f",
+  "fileSHA256": "22e92f6f78bd3e7f728f296bef57ad7a6cb476faf724fae1e173dc7a4d6d0f13",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

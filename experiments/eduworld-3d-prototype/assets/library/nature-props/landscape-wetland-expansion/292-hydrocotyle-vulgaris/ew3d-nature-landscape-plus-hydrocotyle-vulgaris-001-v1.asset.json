@@ -1,0 +1,65 @@
+{
+  "number": 292,
+  "koreanName": "유럽피막이풀",
+  "scientificName": "Hydrocotyle vulgaris",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "pennywort",
+  "height": 0.12,
+  "seed": 275929986,
+  "variantCount": 2,
+  "slug": "hydrocotyle-vulgaris",
+  "source": {
+    "title": "NC State Extension Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "둥근 방패형 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-hydrocotyle-vulgaris-001-v1",
+  "glb": "292-hydrocotyle-vulgaris/ew3d-nature-landscape-plus-hydrocotyle-vulgaris-001-v1.glb",
+  "preview": "292-hydrocotyle-vulgaris/ew3d-nature-landscape-plus-hydrocotyle-vulgaris-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8155,
+    "depth": 1.0268,
+    "height": 0.1264
+  },
+  "triangles": 640,
+  "bytes": 86684,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        -0.028897875494522496,
+        0.12162665526998642,
+        0.0047479145179227245
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        -0.028897875494522496,
+        -0.01837334473001359,
+        0.0047479145179227245
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "23be2e3ca232f4e5ff7bf139d9ba70666885529227ee7461a7d29af8a8c7a313",
+  "fileSHA256": "1094162d8d502e216b580a27b0e868f99d684a158239ce3b69e3732797517a40",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

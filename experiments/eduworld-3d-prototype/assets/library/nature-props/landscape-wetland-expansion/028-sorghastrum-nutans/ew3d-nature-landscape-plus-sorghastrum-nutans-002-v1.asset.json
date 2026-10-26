@@ -1,0 +1,81 @@
+{
+  "number": 28,
+  "koreanName": "인디언그라스",
+  "scientificName": "Sorghastrum nutans",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "plume",
+  "height": 1.1,
+  "seed": 2075346917,
+  "variantCount": 2,
+  "slug": "sorghastrum-nutans",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가는 잎 위의 깃털 꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-sorghastrum-nutans-002-v1",
+  "glb": "028-sorghastrum-nutans/ew3d-nature-landscape-plus-sorghastrum-nutans-002-v1.glb",
+  "preview": "028-sorghastrum-nutans/ew3d-nature-landscape-plus-sorghastrum-nutans-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3801,
+    "depth": 1.3843,
+    "height": 1.3635
+  },
+  "triangles": 11520,
+  "bytes": 1458944,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.2554057424033365,
+        0.0010735123599838984,
+        0.026867434204932816
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.2945333622159675,
+        0.0010735123599838984,
+        0.24068518381910844
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.03345890522012679,
+        0.0010735123599838984,
+        -0.28845674113475406
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.06113025759666357,
+        0.0010735123599838984,
+        0.026867434204932816
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "06d05d3f10c5d48db198a05c7049a104cb9f4292716d4c4508f99443cde7ae18",
+  "fileSHA256": "3ff8f196f5ee0fe9a376b8cbcd3c4ec684979af04a9f252aa0ccd6d6a454eebb",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,86 @@
+{
+  "number": 329,
+  "koreanName": "왜성대나무",
+  "scientificName": "Pleioblastus pygmaeus",
+  "modeledTaxon": "Pleioblastus pygmaeus",
+  "slug": "pleioblastus-pygmaeus",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "왜성대나무"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-pleioblastus-pygmaeus-002-v1",
+  "glb": "329-pleioblastus-pygmaeus/ew3d-nature-flower-groundcover-pleioblastus-pygmaeus-002-v1.glb",
+  "preview": "329-pleioblastus-pygmaeus/ew3d-nature-flower-groundcover-pleioblastus-pygmaeus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.752,
+    "depth": 1.0636,
+    "height": 0.4638
+  },
+  "triangles": 6096,
+  "bytes": 775256,
+  "habit": "bamboo",
+  "floralArchitecture": "bamboo",
+  "leafType": "lance",
+  "signature": "bamboo / bamboo / lance 잎",
+  "petalColor": "C5D1AE",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.002917899903516624,
+        0.0011608750186495593,
+        -0.021452712097692894
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.08808176077165937,
+        0.0011608750186495593,
+        0.006696781651314359
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.213855454409166,
+        0.0011608750186495593,
+        0.07827362117046463
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.11647015217751128,
+        0.0011608750186495593,
+        -0.3139474089296971
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.12919864480969698,
+        0.0011608750186495593,
+        0.33592458778885914
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "de39104602c9ac5c90888356f9abdeef0cf392aa269b562b239aa2d4f273df3f",
+  "fileSHA256": "de1708828d1e8d84062ad6d1e42b8950157296fd31d40c7270532ba563a5792b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

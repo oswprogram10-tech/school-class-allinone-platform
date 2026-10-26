@@ -1,0 +1,62 @@
+{
+  "number": 64,
+  "koreanName": "알프스아스터",
+  "scientificName": "Aster alpinus",
+  "modeledTaxon": "Aster alpinus",
+  "slug": "aster-alpinus",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "알프스아스터"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-aster-alpinus-002-v1",
+  "glb": "064-aster-alpinus/ew3d-nature-flower-groundcover-aster-alpinus-002-v1.glb",
+  "preview": "064-aster-alpinus/ew3d-nature-flower-groundcover-aster-alpinus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2218,
+    "depth": 0.1917,
+    "height": 0.2303
+  },
+  "triangles": 2384,
+  "bytes": 307172,
+  "habit": "clump",
+  "floralArchitecture": "daisy",
+  "leafType": "oval",
+  "signature": "clump / daisy / oval 잎 / 14갈래 기본 화피",
+  "petalColor": "C8B9D9",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.009140319129074446,
+        0.0007679024017804471,
+        -0.0014036042184728537
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.009140319129074446,
+        0.0007679024017804471,
+        -0.0014036042184728537
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "b3ca4e29a68262d3e39e546519856fd1381a5569ad5f89a67025d474d7e352f9",
+  "fileSHA256": "b4c0a47c2a14359833d2d3b44d48db9c192c29c061da944a66a7e149d2881b76",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

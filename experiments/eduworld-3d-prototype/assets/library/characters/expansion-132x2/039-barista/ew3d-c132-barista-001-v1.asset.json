@@ -1,0 +1,166 @@
+{
+  "number": 39,
+  "groupNumber": 7,
+  "group": "식음료·조리",
+  "name": "바리스타",
+  "slug": "barista",
+  "kind": "character",
+  "identifyingFeatures": "긴 앞치마·우유 피처·컵",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "바리스타",
+  "scientificName": "barista",
+  "form": "barista",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-barista-001-v1",
+  "glb": "039-barista/ew3d-c132-barista-001-v1.glb",
+  "preview": "039-barista/ew3d-c132-barista-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8623,
+    "depth": 0.378,
+    "height": 1.75
+  },
+  "nominalBodyHeightGameUnits": 1.75,
+  "triangles": 1214,
+  "bytes": 163840,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.32113530693698594,
+        0.9391229082515868,
+        0.05773604726779884
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2544561529591479,
+        0.9391229082515868,
+        0.11327557409988193
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.10301643792371416,
+        1.5561165608770915,
+        0.1667954817744347
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.00604299658292172,
+        1.5561165608770915,
+        0.1667954817744347
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.04848672067039622,
+        1.5349105597230237,
+        -0.007901575351935725
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.04848672067039622,
+        0.0,
+        0.027441759904844425
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.16461482222838814,
+        0.0,
+        0.027441759904844425
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.0676413808875957,
+        0.0,
+        0.027441759904844425
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.04848672067039622,
+        1.0300057703404502,
+        0.5777879803318495
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.04848672067039622,
+        0.05,
+        0.18901129250726798
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "apron 역할 의상",
+    "single 정적 자세",
+    "pouch 착용 소품",
+    "pitcher 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "apron",
+    "headgear": "none",
+    "primary": "pitcher",
+    "secondary": "pouch",
+    "pose": "single"
+  },
+  "visualSignature": "둥근 곱슬 머리 · apron 역할 의상 · single 정적 자세 · pouch 착용 소품 · pitcher 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "346ccffe826f1af47c9357c416b52504b177d79cdfafa9d4ecbc1010ce6e647e",
+  "fileSHA256": "b9152aa71b62e63556bf0c130e8051276b8ceb4a59a5c38afba09f99c0c55fa8",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

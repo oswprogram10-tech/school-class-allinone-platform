@@ -1,0 +1,91 @@
+{
+  "number": 144,
+  "groupNumber": 18,
+  "group": "그 밖의 수중 무척추동물",
+  "koreanName": "갯지렁이",
+  "slug": "bristle-worm",
+  "silhouetteCue": "많은 마디·옆의 반복 돌기",
+  "habitat": "바다·갯벌·해양 관찰 수조",
+  "placement": "substrate",
+  "scaleClass": "미소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/144-bristle-worm/ew3d-a160-bristle-worm-001-v1.glb",
+  "actualPlacement": "substrate",
+  "scientificName": "bristle worm",
+  "form": "bristle-worm",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-bristle-worm-001-v1",
+  "glb": "144-bristle-worm/ew3d-a160-bristle-worm-001-v1.glb",
+  "preview": "144-bristle-worm/ew3d-a160-bristle-worm-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0578,
+    "depth": 0.165,
+    "height": 0.0125
+  },
+  "triangles": 2688,
+  "bytes": 345972,
+  "frontAxis": "+Z",
+  "anchors": {
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "substrate-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "substrate-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.00625,
+        0.08247964607176052
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "연결된 분절 몸·좌우 강모 다발·다리와 구별"
+  ],
+  "anatomy": {
+    "bodyPlan": "bristle-worm"
+  },
+  "recommendedDisplayScale": 1.8186305002993604,
+  "appliedScale": 1.0,
+  "geometrySHA256": "6ce67374e3228f73cbe1bfcfe43870c3687e333606b4c1eb9b330c1d24570159",
+  "fileSHA256": "e12d04e1b20f59b1e34869ab945bc349709f4dc07347eb169e8e73e2b2ee5609",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

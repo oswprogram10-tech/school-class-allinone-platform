@@ -1,0 +1,78 @@
+{
+  "number": 249,
+  "koreanName": "아나사이클루스",
+  "scientificName": "Anacyclus pyrethrum var depressus",
+  "modeledTaxon": "Anacyclus pyrethrum var depressus",
+  "slug": "anacyclus-pyrethrum-var-depressus",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "아나사이클루스"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-anacyclus-pyrethrum-var-depressus-001-v1",
+  "glb": "249-anacyclus-pyrethrum-var-depressus/ew3d-nature-flower-groundcover-anacyclus-pyrethrum-var-depressus-001-v1.glb",
+  "preview": "249-anacyclus-pyrethrum-var-depressus/ew3d-nature-flower-groundcover-anacyclus-pyrethrum-var-depressus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2161,
+    "depth": 0.2538,
+    "height": 0.1408
+  },
+  "triangles": 5490,
+  "bytes": 699368,
+  "habit": "mat",
+  "floralArchitecture": "daisy",
+  "leafType": "thread",
+  "signature": "mat / daisy / thread 잎 / 12갈래 기본 화피",
+  "petalColor": "F1E9DF",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.047531284938251595,
+        0.0032563894974992147,
+        0.024485868982256707
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.01659845041974229,
+        0.0032563894974992147,
+        0.024485868982256707
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.10340130946188407,
+        0.0032563894974992147,
+        0.07566771994356516
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        -0.038562712180902375,
+        0.0032563894974992147,
+        -0.07771397185685822
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "abf09703e2c7e35ad626b9db323ba8b49ec289a0c99d01e221a2458fc2555c89",
+  "fileSHA256": "3b03450f55c86a8d11aae18cb6f850e6f39e194919356a8fc7c2154aedba5fab",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

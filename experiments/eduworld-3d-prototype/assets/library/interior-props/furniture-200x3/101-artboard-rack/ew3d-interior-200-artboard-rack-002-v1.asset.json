@@ -1,0 +1,95 @@
+{
+  "number": 101,
+  "localIndex": 0,
+  "groupNumber": 11,
+  "group": "미술·음악 가구",
+  "koreanName": "화판 보관장",
+  "scientificName": "artboard rack",
+  "slug": "artboard-rack",
+  "form": "artboard-rack",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "6열·1단 수납 · 보강·분할형",
+  "designFeatures": [
+    "6열·1단 수납",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-artboard-rack-002-v1",
+  "glb": "101-artboard-rack/ew3d-interior-200-artboard-rack-002-v1.glb",
+  "preview": "101-artboard-rack/ew3d-interior-200-artboard-rack-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.056,
+    "depth": 0.5775,
+    "height": 1.25
+  },
+  "triangles": 152,
+  "bytes": 25868,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.44,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        -0.264,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        -0.08800000000000005,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.08800000000000001,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        0.264,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        0.4400000000000001,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "67937b8f747b2c0be64a09b0a0c5e25b027d04c2d228e5c3db189429a3b21f74",
+  "fileSHA256": "20960be00d72d2f7301e8e7310c4168e08e542b1fe2e1fc23f56293c1c85da86",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

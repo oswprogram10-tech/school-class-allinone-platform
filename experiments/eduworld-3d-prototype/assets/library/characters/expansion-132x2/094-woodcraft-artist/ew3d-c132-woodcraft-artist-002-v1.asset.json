@@ -1,0 +1,166 @@
+{
+  "number": 94,
+  "groupNumber": 16,
+  "group": "미술·공예",
+  "name": "목공 공예가",
+  "slug": "woodcraft-artist",
+  "kind": "character",
+  "identifyingFeatures": "가죽 앞치마·조각칼 소품·목재 작품",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "목공 공예가",
+  "scientificName": "woodcraft artist",
+  "form": "woodcraft-artist",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-woodcraft-artist-002-v1",
+  "glb": "094-woodcraft-artist/ew3d-c132-woodcraft-artist-002-v1.glb",
+  "preview": "094-woodcraft-artist/ew3d-c132-woodcraft-artist-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6464,
+    "depth": 0.6479,
+    "height": 1.784
+  },
+  "nominalBodyHeightGameUnits": 1.784,
+  "triangles": 950,
+  "bytes": 129740,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.17500288517022503,
+        1.1323716099249852,
+        0.20555137110824506
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.17500288517022503,
+        1.1323716099249852,
+        0.20555137110824506
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.05558915175995383,
+        1.5863496826312748,
+        0.0387839158283835
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.05558915175995383,
+        1.5863496826312748,
+        0.0387839158283835
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.5647316791690709,
+        -0.13930725555072782
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.10327724978038737
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.1369140219272937,
+        0.0,
+        -0.15989583027663665
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.1369140219272937,
+        0.0,
+        -0.0466586692841381
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0500173110213502,
+        0.45776141150062805
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.32393567578222077
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "craft 역할 의상",
+    "both 정적 자세",
+    "toolbelt 착용 소품",
+    "woodcraft 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "craft",
+    "headgear": "none",
+    "primary": "woodcraft",
+    "secondary": "toolbelt",
+    "pose": "both"
+  },
+  "visualSignature": "짧은 머리 · craft 역할 의상 · both 정적 자세 · toolbelt 착용 소품 · woodcraft 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "b96269d242a67f609360857cdceb5dbe7b4d7a8213d692187ccccd4fd5294a3a",
+  "fileSHA256": "5c0544801dfbb27e032a5e8ab0bb5c080b4244bb2e51d1326745e76b20344d59",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

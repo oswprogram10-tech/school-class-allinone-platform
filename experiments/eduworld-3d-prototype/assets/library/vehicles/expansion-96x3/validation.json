@@ -1,0 +1,2318 @@
+{
+  "allPassed": true,
+  "typeCount": 96,
+  "assetCount": 288,
+  "uniqueGeometryCount": 288,
+  "scope": "GLB buffers/indices, finite geometry, normals/winding, opaque colors, bounded centered grounding, raw game units, anchor nodes, hashes, expected distinct variant counts, PNG dimensions/content",
+  "limitations": "Representative visual inspection. No runtime game, physics, steering, rig, animation, real vehicle engineering or flight/buoyancy validation.",
+  "checks": [
+    {
+      "number": 1,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 1,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 1,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 2,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 2,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 2,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 3,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 3,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 3,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 4,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 4,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 4,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 5,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 5,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 5,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 6,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 6,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 6,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 7,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 7,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 7,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 8,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 8,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 8,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 9,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 9,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 9,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 10,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 10,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 10,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 11,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 11,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 11,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 12,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 12,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 12,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 13,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 13,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 13,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 14,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 14,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 14,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 15,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 15,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 15,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 16,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 16,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 16,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 17,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 17,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 17,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 18,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 18,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 18,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 19,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 19,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 19,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 20,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 20,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 20,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 21,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 21,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 21,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 22,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 22,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 22,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 23,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 23,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 23,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 24,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 24,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 24,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 25,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 25,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 25,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 26,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 26,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 26,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 27,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 27,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 27,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 28,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 28,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 28,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 29,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 29,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 29,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 30,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 30,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 30,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 31,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 31,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 31,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 32,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 32,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 32,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 33,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 33,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 33,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 34,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 34,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 34,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 35,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 35,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 35,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 36,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 36,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 36,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 37,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 37,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 37,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 38,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 38,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 38,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 39,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 39,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 39,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 40,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 40,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 40,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 41,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 41,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 41,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 42,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 42,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 42,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 43,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 43,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 43,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 44,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 44,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 44,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 45,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 45,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 45,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 46,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 46,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 46,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 47,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 47,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 47,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 48,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 48,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 48,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 49,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 49,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 49,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 50,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 50,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 50,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 51,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 51,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 51,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 52,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 52,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 52,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 53,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 53,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 53,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 54,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 54,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 54,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 55,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 55,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 55,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 56,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 56,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 56,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 57,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 57,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 57,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 58,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 58,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 58,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 59,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 59,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 59,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 60,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 60,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 60,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 61,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 61,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 61,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 62,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 62,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 62,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 63,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 63,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 63,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 64,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 64,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 64,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 65,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 65,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 65,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 66,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 66,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 66,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 67,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 67,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 67,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 68,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 68,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 68,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 69,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 69,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 69,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 70,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 70,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 70,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 71,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 71,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 71,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 72,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 72,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 72,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 73,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 73,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 73,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 74,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 74,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 74,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 75,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 75,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 75,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 76,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 76,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 76,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 77,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 77,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 77,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 78,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 78,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 78,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 79,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 79,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 79,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 80,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 80,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 80,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 81,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 81,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 81,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 82,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 82,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 82,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 83,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 83,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 83,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 84,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 84,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 84,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 85,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 85,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 85,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 86,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 86,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 86,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 87,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 87,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 87,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 88,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 88,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 88,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 89,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 89,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 89,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 90,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 90,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 90,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 91,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 91,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 91,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 92,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 92,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 92,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 93,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 93,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 93,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 94,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 94,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 94,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 95,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 95,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 95,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 96,
+      "variant": 1,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 96,
+      "variant": 2,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    },
+    {
+      "number": 96,
+      "variant": 3,
+      "binary": "pass",
+      "hashes": "pass",
+      "anchors": "pass",
+      "preview": "pass"
+    }
+  ],
+  "frontAxis": "-Z",
+  "groupCount": 16,
+  "perType": 3,
+  "semanticChecks": "All 96 requested IDs, 16 groups, exactly 3 distinct meshes per type, 288 distinct geometry hashes, -Z nose reference, raw units/no fit scaling, waterline anchors on 18 boats"
+}

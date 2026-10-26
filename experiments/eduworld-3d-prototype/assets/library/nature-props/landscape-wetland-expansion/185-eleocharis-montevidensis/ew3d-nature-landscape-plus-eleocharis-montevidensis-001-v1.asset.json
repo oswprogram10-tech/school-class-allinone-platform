@@ -1,0 +1,73 @@
+{
+  "number": 185,
+  "koreanName": "몬테비데오스파이크러시",
+  "scientificName": "Eleocharis montevidensis",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "spikerush",
+  "height": 0.45,
+  "seed": 4285460189,
+  "variantCount": 2,
+  "slug": "eleocharis-montevidensis",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "원통형 줄기 끝의 작은 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-eleocharis-montevidensis-001-v1",
+  "glb": "185-eleocharis-montevidensis/ew3d-nature-landscape-plus-eleocharis-montevidensis-001-v1.glb",
+  "preview": "185-eleocharis-montevidensis/ew3d-nature-landscape-plus-eleocharis-montevidensis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3415,
+    "depth": 0.2041,
+    "height": 0.482
+  },
+  "triangles": 2040,
+  "bytes": 264132,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.0972476340987437,
+        0.0004006868693637843,
+        -0.0379291836452234
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.11123636947215018,
+        0.0004006868693637843,
+        0.04312993744590388
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.022752365901256302,
+        0.0004006868693637843,
+        -0.0379291836452234
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "1586c6e7109cbf1193ac73ffadc166fb955848305ccfc46bbc51db95a6ddb6b2",
+  "fileSHA256": "1f3edede44357775cb90cfa343a50f3f55c05143a56f0c2392b11cbd019d75be",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

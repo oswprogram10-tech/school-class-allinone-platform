@@ -1,0 +1,168 @@
+{
+  "number": 123,
+  "groupNumber": 21,
+  "group": "환경·공공 관리",
+  "name": "공원 관리원",
+  "slug": "park-keeper",
+  "kind": "character",
+  "identifyingFeatures": "야외 조끼·쓰레기 집게·관리 가방",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "공원 관리원",
+  "scientificName": "park keeper",
+  "form": "park-keeper",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-park-keeper-002-v1",
+  "glb": "123-park-keeper/ew3d-c132-park-keeper-002-v1.glb",
+  "preview": "123-park-keeper/ew3d-c132-park-keeper-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9008,
+    "depth": 0.5686,
+    "height": 1.819
+  },
+  "nominalBodyHeightGameUnits": 1.766,
+  "triangles": 1310,
+  "bytes": 175992,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.39538834391229083,
+        1.2432313906520482,
+        0.1467420657818811
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.34851240623196766,
+        0.9477091748413157,
+        0.1467420657818811
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.012228505481823436,
+        1.570343912290825,
+        0.2007512983266012
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.0978280438545874,
+        1.570343912290825,
+        0.2007512983266012
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.04279976918638198,
+        1.548944027697634,
+        0.02445701096364683
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.04279976918638198,
+        0.0,
+        0.06012348528563183
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.092732833237161,
+        0.0,
+        0.004076168493941122
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.17833237160992496,
+        0.0,
+        0.11617080207732253
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.04279976918638198,
+        1.0394229659549914,
+        0.6155014425851124
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.04279976918638198,
+        0.05,
+        0.2843127524523947
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "vest 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "keys 착용 소품",
+    "picker 손 도구",
+    "picker 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "cap",
+    "primary": "picker",
+    "secondary": "keys",
+    "pose": "single"
+  },
+  "visualSignature": "뒤로 묶은 머리 · vest 역할 의상 · single 정적 자세 · cap 머리 장비 · keys 착용 소품 · picker 손 도구 · picker 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "ca4defcdc403bd77d6b05517a775bd2943a1708ccaa052d22de152639a1ec4f6",
+  "fileSHA256": "ce27ab1fb26081505daaf8f6db68e6d543aaa0ce6be1e6afaf05429c4eb224f1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

@@ -1,0 +1,169 @@
+{
+  "number": 50,
+  "groupNumber": 9,
+  "group": "소방·구조",
+  "name": "산불 진화 대원",
+  "slug": "wildland-firefighter",
+  "kind": "character",
+  "identifyingFeatures": "가벼운 작업복·헬멧·등짐 장비",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "산불 진화 대원",
+  "scientificName": "wildland firefighter",
+  "form": "wildland-firefighter",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-wildland-firefighter-002-v1",
+  "glb": "050-wildland-firefighter/ew3d-c132-wildland-firefighter-002-v1.glb",
+  "preview": "050-wildland-firefighter/ew3d-c132-wildland-firefighter-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.869,
+    "depth": 0.5048,
+    "height": 1.7634
+  },
+  "nominalBodyHeightGameUnits": 1.712,
+  "triangles": 1106,
+  "bytes": 150452,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.38113921770230047,
+        1.205216387766878,
+        0.1585551067512983
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.3400148503877167,
+        0.9187305251009809,
+        0.1585551067512983
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.009695478521688852,
+        1.5223266012694747,
+        0.21091286785920366
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.0969958082642315,
+        1.5223266012694747,
+        0.21091286785920366
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.043650164871271324,
+        1.5015810732833235,
+        0.040009232544720136
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.043650164871271324,
+        0.0,
+        0.07458511252163877
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.08773817904101949,
+        0.0,
+        0.020251586843623777
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.17503850878356214,
+        0.0,
+        0.12891863819965377
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.043650164871271324,
+        1.0076399307559145,
+        0.6129809578765146
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.043650164871271324,
+        0.05,
+        0.252403923831506
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "coverall 역할 의상",
+    "single 정적 자세",
+    "helmet 머리 장비",
+    "등에 붙은 fieldpack",
+    "fieldpack 착용 소품",
+    "shovel 손 도구",
+    "shovel 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "coverall",
+    "headgear": "helmet",
+    "primary": "shovel",
+    "secondary": "fieldpack",
+    "pose": "single"
+  },
+  "visualSignature": "짧은 머리 · coverall 역할 의상 · single 정적 자세 · helmet 머리 장비 · 등에 붙은 fieldpack · fieldpack 착용 소품 · shovel 손 도구 · shovel 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "545b77a1f91b8b4f9b27c1d3a157757780aabc030e425ce243b5fada2a2af806",
+  "fileSHA256": "c9eeee4e94ae2ad65f81216b8ac43d6775e00c6d020910528a097fe7d2648f80",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

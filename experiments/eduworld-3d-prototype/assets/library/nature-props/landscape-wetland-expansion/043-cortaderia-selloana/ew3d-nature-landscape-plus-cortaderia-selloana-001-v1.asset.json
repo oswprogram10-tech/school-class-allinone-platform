@@ -1,0 +1,73 @@
+{
+  "number": 43,
+  "koreanName": "팜파스그라스",
+  "scientificName": "Cortaderia selloana",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "pampas",
+  "height": 1.6,
+  "seed": 717507278,
+  "variantCount": 2,
+  "slug": "cortaderia-selloana",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "큰 흰색·분홍색 깃털 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-cortaderia-selloana-001-v1",
+  "glb": "043-cortaderia-selloana/ew3d-nature-landscape-plus-cortaderia-selloana-001-v1.glb",
+  "preview": "043-cortaderia-selloana/ew3d-nature-landscape-plus-cortaderia-selloana-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.8006,
+    "depth": 1.3254,
+    "height": 1.9407
+  },
+  "triangles": 3540,
+  "bytes": 453104,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.32360183595964365,
+        0.0014261861133172476,
+        -0.15450882538657024
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.2879512411816451,
+        0.0014261861133172476,
+        0.0832645964807365
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.02839816404035639,
+        0.0014261861133172476,
+        -0.15450882538657024
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "929874f1eddbf2285816059c4d3dbdd1a50254a4292e56424206e3d297b0e631",
+  "fileSHA256": "9c5a68c1f06496fac3f98df95ef0c1acd3a9fdd28aab52afc6667c93998e78ba",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

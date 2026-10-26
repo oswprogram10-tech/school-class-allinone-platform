@@ -1,0 +1,86 @@
+{
+  "number": 272,
+  "koreanName": "노란에피메디움",
+  "scientificName": "Epimedium x perralchicum",
+  "modeledTaxon": "Epimedium x perralchicum",
+  "slug": "epimedium-x-perralchicum",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "노란에피메디움"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-epimedium-x-perralchicum-002-v1",
+  "glb": "272-epimedium-x-perralchicum/ew3d-nature-flower-groundcover-epimedium-x-perralchicum-002-v1.glb",
+  "preview": "272-epimedium-x-perralchicum/ew3d-nature-flower-groundcover-epimedium-x-perralchicum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5898,
+    "depth": 0.7112,
+    "height": 0.2269
+  },
+  "triangles": 12128,
+  "bytes": 1536132,
+  "habit": "mat",
+  "floralArchitecture": "epimedium",
+  "leafType": "trifoliate",
+  "signature": "mat / epimedium / trifoliate 잎 / 5갈래 기본 화피",
+  "petalColor": "E9D7B7",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.002435829091446573,
+        0.005483916544140911,
+        -0.03548771038894591
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.05324617325882396,
+        0.005483916544140911,
+        -0.018263248611158994
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.13150691923176344,
+        0.005483916544140911,
+        0.025534076749829833
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.07061681470136129,
+        0.005483916544140911,
+        -0.21446299750102424
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.07840528282752987,
+        0.005483916544140911,
+        0.18318874955135755
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "3413073d55835671cad68d8060499a980e2ee9b6a159df9820e9abe8158d8206",
+  "fileSHA256": "090ee135e9255d61b3816dcd3c78fd3569f01dce1d0a84e8323e3a4d72d802dc",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

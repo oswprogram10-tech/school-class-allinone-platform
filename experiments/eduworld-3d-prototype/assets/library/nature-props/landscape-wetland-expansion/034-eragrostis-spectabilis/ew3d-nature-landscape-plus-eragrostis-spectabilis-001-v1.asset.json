@@ -1,0 +1,73 @@
+{
+  "number": 34,
+  "koreanName": "퍼플러브그라스",
+  "scientificName": "Eragrostis spectabilis",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "pink-cloud",
+  "height": 0.45,
+  "seed": 3691298600,
+  "variantCount": 2,
+  "slug": "eragrostis-spectabilis",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "분홍빛 가는 꽃차례 구름",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-eragrostis-spectabilis-001-v1",
+  "glb": "034-eragrostis-spectabilis/ew3d-nature-landscape-plus-eragrostis-spectabilis-001-v1.glb",
+  "preview": "034-eragrostis-spectabilis/ew3d-nature-landscape-plus-eragrostis-spectabilis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5582,
+    "depth": 0.399,
+    "height": 0.5109
+  },
+  "triangles": 7032,
+  "bytes": 893124,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.10586916971094856,
+        0.00038795442533940436,
+        -0.028319884191116418
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.10261483385994531,
+        0.00038795442533940436,
+        0.052739236900010866
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.014130830289051433,
+        0.00038795442533940436,
+        -0.028319884191116418
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "02984b39a90b0fff41731ad02fa990d0aa5f7817186d5dca5ad584a1b4093fcf",
+  "fileSHA256": "027d33ba8253c8a4eeed93dfaa7da38598fe5526daa2acb950026e3bb6543c19",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

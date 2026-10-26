@@ -1,0 +1,73 @@
+{
+  "number": 147,
+  "koreanName": "골풀",
+  "scientificName": "Juncus effusus",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "rush",
+  "height": 0.5,
+  "seed": 507242156,
+  "variantCount": 2,
+  "slug": "juncus-effusus",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "원통 줄기와 옆 꽃차례",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-juncus-effusus-001-v1",
+  "glb": "147-juncus-effusus/ew3d-nature-landscape-plus-juncus-effusus-001-v1.glb",
+  "preview": "147-juncus-effusus/ew3d-nature-landscape-plus-juncus-effusus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.361,
+    "depth": 0.2308,
+    "height": 0.4433
+  },
+  "triangles": 1572,
+  "bytes": 205044,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.09551364571878897,
+        0.00044804429142919266,
+        -0.03108888224372576
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.11297035785210491,
+        0.00044804429142919266,
+        0.049970238847401524
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.02448635428121103,
+        0.00044804429142919266,
+        -0.03108888224372576
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "7405108a07ec13edd2de9bbe78c04508cf6c72ac8f290293cd6815396aa0ea9c",
+  "fileSHA256": "6daa20d8dd19e883170afb7cde84380e65bcf2685e001a3d2dd15d956da80c23",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

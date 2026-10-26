@@ -1,0 +1,78 @@
+{
+  "number": 234,
+  "koreanName": "사포나리아",
+  "scientificName": "Saponaria ocymoides",
+  "modeledTaxon": "Saponaria ocymoides",
+  "slug": "saponaria-ocymoides",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "사포나리아"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-saponaria-ocymoides-001-v1",
+  "glb": "234-saponaria-ocymoides/ew3d-nature-flower-groundcover-saponaria-ocymoides-001-v1.glb",
+  "preview": "234-saponaria-ocymoides/ew3d-nature-flower-groundcover-saponaria-ocymoides-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.318,
+    "depth": 0.3414,
+    "height": 0.1331
+  },
+  "triangles": 3768,
+  "bytes": 482172,
+  "habit": "mat",
+  "floralArchitecture": "star",
+  "leafType": "oval",
+  "signature": "mat / star / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "DEB8D0",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.021089136664495398,
+        0.003038180863186764,
+        0.023883106526261924
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.05025771335753233,
+        0.003038180863186764,
+        0.023883106526261924
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.031594334492481634,
+        0.003038180863186764,
+        0.07214579464697726
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.029546185828330948,
+        0.003038180863186764,
+        -0.07248775446768077
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "055437f940c9fd9901511b5970c3a05081d0ca51e811dce04404fa9e2e4ee704",
+  "fileSHA256": "bdabe59cc5425be7a23ccefce12a0d0867d9ec2fb84062c2f9f3d423b1679291",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

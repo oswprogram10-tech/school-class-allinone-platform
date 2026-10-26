@@ -1,0 +1,21 @@
+{
+  "version": "0.4.0",
+  "hashesVerified": true,
+  "classroomZipFiles": 85,
+  "moduleFiles": 55,
+  "runtimeFiles": 43,
+  "staticReferencesComplete": true,
+  "transformedJavaScriptSyntax": true,
+  "packagedServerHealth": {
+    "ok": true,
+    "gameId": "eduworld-3d",
+    "instance": null,
+    "accessMode": "standalone",
+    "version": "0.4.0"
+  },
+  "unsignedInstallCorrectlyRejected": true,
+  "standaloneFullyEmbedded": true,
+  "terrainLabFullyEmbedded": true,
+  "standaloneDirectBrowserOpenVerified": false,
+  "existingAppModified": false
+}

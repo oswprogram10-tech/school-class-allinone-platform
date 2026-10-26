@@ -1,0 +1,168 @@
+{
+  "number": 117,
+  "groupNumber": 20,
+  "group": "여행·교통",
+  "name": "항공기 조종사",
+  "slug": "aircraft-pilot",
+  "kind": "character",
+  "identifyingFeatures": "일반화한 조종사 복장·비행 자료철",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "항공기 조종사",
+  "scientificName": "aircraft pilot",
+  "form": "aircraft-pilot",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-aircraft-pilot-002-v1",
+  "glb": "117-aircraft-pilot/ew3d-c132-aircraft-pilot-002-v1.glb",
+  "preview": "117-aircraft-pilot/ew3d-c132-aircraft-pilot-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6333,
+    "depth": 0.6123,
+    "height": 1.8005
+  },
+  "nominalBodyHeightGameUnits": 1.748,
+  "triangles": 1162,
+  "bytes": 156556,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.1714714368147721,
+        1.1095210617426428,
+        0.23350375072129254
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.1714714368147721,
+        1.1095210617426428,
+        0.23350375072129254
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.05446739757645701,
+        1.554338141950375,
+        0.0701015579919215
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.05446739757645701,
+        1.554338141950375,
+        0.0701015579919215
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.5331563762261973,
+        -0.10439584535487595
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.0690929024812464
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.13415118291979228,
+        0.0,
+        -0.12456895556837855
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.13415118291979228,
+        0.0,
+        -0.01361684939411427
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0288286208886324,
+        0.48062435083669935
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.30612694748990193
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "suit 역할 의상",
+    "both 정적 자세",
+    "pilot 머리 장비",
+    "badge 착용 소품",
+    "넓은 정보 도판",
+    "flightfolder 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "suit",
+    "headgear": "pilot",
+    "primary": "flightfolder",
+    "secondary": "badge",
+    "pose": "both"
+  },
+  "visualSignature": "둥근 곱슬 머리 · suit 역할 의상 · both 정적 자세 · pilot 머리 장비 · badge 착용 소품 · 넓은 정보 도판 · flightfolder 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "3a42a2bf61c3dfadfc1644f57b6fa35a4bc96e745cc5e97832f7ad9856bdb50a",
+  "fileSHA256": "df8db89afdb0071b118b0db8276e5302ff1e8c255fcf9949f863241826d27f3f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

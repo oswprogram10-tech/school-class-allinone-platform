@@ -1,0 +1,43 @@
+{
+  "number": 30,
+  "slug": "forestanimal",
+  "koreanName": "숲의 동물",
+  "variant": 2,
+  "variantName": "여우",
+  "group": "동물",
+  "folder": "animals",
+  "assetId": "ew3d-animals-forestanimal-002",
+  "glb": "animals/ew3d-animals-forestanimal-002-v1.glb",
+  "preview": "animals/ew3d-animals-forestanimal-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5883,
+    "depth": 2.031,
+    "height": 1.2
+  },
+  "triangles": 836,
+  "bytes": 111088,
+  "geometrySHA256": "762a71987b22e4e7460f3e08b1705be9f1d0c5d0f40b760a64cf6ca301627065",
+  "fileSHA256": "55367f367c97b5444081bf1788596462ae493619fc27340b97d53a5cb563ca83",
+  "anchors": {
+    "interaction": {
+      "position": [
+        0.0,
+        0.65,
+        0.9911127124296868
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Static species silhouette; no gait, feeding or AI behavior included."
+  ],
+  "rule": "몸길이0.4~1.8. 귀·꼬리·뿔을 단순하지만 명확하게 만들고 식생 사이에 배치해도 알아볼 수 있는 색 대비를 둡니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

@@ -1,0 +1,73 @@
+{
+  "number": 54,
+  "koreanName": "큰조아재비",
+  "scientificName": "Phleum pratense",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "cylinder-spike",
+  "height": 0.65,
+  "seed": 2881903106,
+  "variantCount": 2,
+  "slug": "phleum-pratense",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "긴 원통형 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-phleum-pratense-001-v1",
+  "glb": "054-phleum-pratense/ew3d-nature-landscape-plus-phleum-pratense-001-v1.glb",
+  "preview": "054-phleum-pratense/ew3d-nature-landscape-plus-phleum-pratense-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7126,
+    "depth": 0.5989,
+    "height": 0.6933
+  },
+  "triangles": 2520,
+  "bytes": 324568,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.11085649436063413,
+        0.0005855529592587534,
+        -0.0584377497622751
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.13758694322801443,
+        0.0005855529592587534,
+        0.03815770287131827
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.03214350563936588,
+        0.0005855529592587534,
+        -0.0584377497622751
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "3d3da6ba4dcf31a70d0773924d3d5dd25aa9cb2aee6b75aec53fba201b144315",
+  "fileSHA256": "a0739303620342fe40ac9c6855caf002d6392b4caa141a570c56674884ba72e5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

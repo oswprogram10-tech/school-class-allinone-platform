@@ -1,0 +1,78 @@
+{
+  "number": 254,
+  "koreanName": "달마티아쥐손이풀",
+  "scientificName": "Geranium dalmaticum",
+  "modeledTaxon": "Geranium dalmaticum",
+  "slug": "geranium-dalmaticum",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "달마티아쥐손이풀"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-geranium-dalmaticum-001-v1",
+  "glb": "254-geranium-dalmaticum/ew3d-nature-flower-groundcover-geranium-dalmaticum-001-v1.glb",
+  "preview": "254-geranium-dalmaticum/ew3d-nature-flower-groundcover-geranium-dalmaticum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3156,
+    "depth": 0.4158,
+    "height": 0.1642
+  },
+  "triangles": 4644,
+  "bytes": 592636,
+  "habit": "mat",
+  "floralArchitecture": "star",
+  "leafType": "palmate",
+  "signature": "mat / star / palmate 잎 / 5갈래 기본 화피",
+  "petalColor": "E2C6D2",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0019472961238265751,
+        0.003337187873770282,
+        0.027226910718014335
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.03173068993786146,
+        0.003337187873770282,
+        0.027226910718014335
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.05184664060031827,
+        0.003337187873770282,
+        0.07650688285893636
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.010582603509644161,
+        0.003337187873770282,
+        -0.07117526143409446
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "545911a84f5239704a054d30f380dfa7987a1231b20db8348b207dd83d514bee",
+  "fileSHA256": "c7b70d3c8b8e7a55c4588e7fb5e50ffbd13e955689c156b6e9d1d42edee35d2e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "number": 14,
+  "slug": "pond",
+  "koreanName": "연못·습지 가장자리",
+  "variant": 3,
+  "variantName": "습지 가장자리",
+  "group": "지형·수변",
+  "folder": "terrain-features",
+  "assetId": "ew3d-terrain-pond-003",
+  "glb": "terrain-features/ew3d-terrain-pond-003-v1.glb",
+  "preview": "terrain-features/ew3d-terrain-pond-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.8135,
+    "depth": 3.0127,
+    "height": 0.728
+  },
+  "triangles": 1634,
+  "bytes": 210936,
+  "geometrySHA256": "9839552ff7cc4fe8a4951523e5582de34338f15bf7b9c66bcf4d6b242d6f363d",
+  "fileSHA256": "ada29e414defa379454d1fc4c3497d364cc5860eb4a8051d8d6fe2a8a0e23221",
+  "anchors": {
+    "waterline": {
+      "position": [
+        -0.012199819492822672,
+        0.08,
+        -0.01069677004166969
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "폭2~6. 수면은 단순한 별도 면으로 두고 구멍 뚫기·지형 낮추기는 배치 기능에 맡깁니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

@@ -1,0 +1,65 @@
+{
+  "number": 335,
+  "koreanName": "자바펀",
+  "scientificName": "Microsorum pteropus",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "java-fern",
+  "height": 0.25,
+  "seed": 2254361082,
+  "variantCount": 2,
+  "slug": "microsorum-pteropus",
+  "source": {
+    "title": "Tropica aquatic plant profiles",
+    "url": "https://tropica.com/en/plants/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "뿌리줄기에서 솟은 긴 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-microsorum-pteropus-001-v1",
+  "glb": "335-microsorum-pteropus/ew3d-nature-landscape-plus-microsorum-pteropus-001-v1.glb",
+  "preview": "335-microsorum-pteropus/ew3d-nature-landscape-plus-microsorum-pteropus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2397,
+    "depth": 0.1931,
+    "height": 0.2177
+  },
+  "triangles": 888,
+  "bytes": 117960,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.014923700399118243,
+        0.005184386846337479,
+        0.008259082188083168
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.014923700399118243,
+        0.3176843868463375,
+        0.008259082188083168
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "a2d913f8467b47edd0c7c477ee3f797f5c450d6c8bee02142d95cba765554d66",
+  "fileSHA256": "882443f6c9ed1ecaa9dcc347740e6104bf20ca0e3dcbbeebe77de0ada8c1b7a0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

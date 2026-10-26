@@ -1,0 +1,62 @@
+{
+  "number": 172,
+  "koreanName": "섬초롱꽃",
+  "scientificName": "Campanula takesimana",
+  "modeledTaxon": "Campanula takesimana",
+  "slug": "campanula-takesimana",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "섬초롱꽃"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-campanula-takesimana-002-v1",
+  "glb": "172-campanula-takesimana/ew3d-nature-flower-groundcover-campanula-takesimana-002-v1.glb",
+  "preview": "172-campanula-takesimana/ew3d-nature-flower-groundcover-campanula-takesimana-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2668,
+    "depth": 0.2912,
+    "height": 0.3114
+  },
+  "triangles": 1690,
+  "bytes": 219780,
+  "habit": "clump",
+  "floralArchitecture": "bell",
+  "leafType": "heart",
+  "signature": "clump / bell / heart 잎 / 5갈래 기본 화피 / 특징적 반점",
+  "petalColor": "D8C5D2",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0149927898585802,
+        0.0010845439032083715,
+        -0.027989064936278465
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.0149927898585802,
+        0.0010845439032083715,
+        -0.027989064936278465
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "011b141005f5a88b8699d574e99e9dc68ef26a5c6534d8c730c59a36c8a520f1",
+  "fileSHA256": "84935f0d19e8cca30fc4486b20c2cdd9f4d79aa8ae7c1b3060ac4a87f60c7ca0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

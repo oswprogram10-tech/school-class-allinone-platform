@@ -1,0 +1,79 @@
+{
+  "number": 107,
+  "koreanName": "참가시나무",
+  "scientificName": "Quercus salicina",
+  "slug": "quercus-salicina",
+  "groupNumber": 22,
+  "group": "상록 참나무·밤나무 계열",
+  "architecture": "evergreen",
+  "leafType": "lance",
+  "signature": "긴 상록 잎·높은 수관",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-quercus-salicina-002-v1",
+  "glb": "107-quercus-salicina/ew3d-nature-broadleaf-quercus-salicina-002-v1.glb",
+  "preview": "107-quercus-salicina/ew3d-nature-broadleaf-quercus-salicina-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.8242,
+    "depth": 6.9259,
+    "height": 6.5208
+  },
+  "triangles": 4788,
+  "bytes": 610956,
+  "geometrySHA256": "0c002f42f442d32a29d7ee624a62669d0bbd9a9689826af7b48b3a4fd799c6cf",
+  "fileSHA256": "d59bcc3b41c0e3629f16c41c293ec0bc868e33f39c3160fa0865fb5f23e61929",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.15609577454184942,
+        0.002373031284865987,
+        -0.07631099962393084
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.09746072472736042,
+        2.152773031284866,
+        -0.017329333878648795
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.05983592015999012,
+        5.243973031284867,
+        -0.04922596107660006
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.338688,
+      "height": 2.1504000000000003,
+      "center": [
+        0.15609577454184942,
+        1.0775730312848661,
+        -0.07631099962393084
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "number": 95,
+  "groupNumber": 12,
+  "group": "맹금·열대·특수 조류",
+  "koreanName": "큰부리새",
+  "slug": "toucan",
+  "silhouetteCue": "몸에 비해 매우 큰 부리·짧은 목",
+  "habitat": "숲·초원·열대·극지",
+  "placement": "ground",
+  "scaleClass": "다양",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/095-toucan/ew3d-a160-toucan-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "toucan",
+  "form": "toucan",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-toucan-001-v1",
+  "glb": "095-toucan/ew3d-a160-toucan-001-v1.glb",
+  "preview": "095-toucan/ew3d-a160-toucan-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2807,
+    "depth": 0.8887,
+    "height": 0.6029
+  },
+  "triangles": 1052,
+  "bytes": 142700,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.0683162138876591,
+        0.5309106316084923,
+        0.14915319243404884
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.0683162138876591,
+        0.5309106316084923,
+        0.14915319243404884
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.0799,
+        0.0,
+        -0.04117673170731708
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.0799,
+        0.0,
+        -0.04117673170731708
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.34581864930884026,
+        -0.06467673170731708
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.5183036493088402,
+        0.09512326829268292
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.30145182465442016,
+        0.44434326829268295
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "큰 부리·짧은 목·넓은 발·큰부리새 대표형"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 3,
+    "rearToesPerFoot": 1,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "9c615fe021ae1d24dbc3f2a8ed69600b629a204ac8d34d73f6cc490a01f472ab",
+  "fileSHA256": "b4247e12b8c8052deb856b442720b5c79f8981347bdfb3ebcc75277605667b8e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

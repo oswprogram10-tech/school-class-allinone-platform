@@ -1,0 +1,62 @@
+{
+  "number": 102,
+  "koreanName": "인디고",
+  "scientificName": "Baptisia australis",
+  "modeledTaxon": "Baptisia australis",
+  "slug": "baptisia-australis",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "인디고"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-baptisia-australis-001-v1",
+  "glb": "102-baptisia-australis/ew3d-nature-flower-groundcover-baptisia-australis-001-v1.glb",
+  "preview": "102-baptisia-australis/ew3d-nature-flower-groundcover-baptisia-australis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4442,
+    "depth": 0.5007,
+    "height": 0.9721
+  },
+  "triangles": 5212,
+  "bytes": 663528,
+  "habit": "clump",
+  "floralArchitecture": "pea-spike",
+  "leafType": "trifoliate",
+  "signature": "clump / pea-spike / trifoliate 잎 / 5갈래 기본 화피",
+  "petalColor": "A8B8D6",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.006529958885368961,
+        0.0019888257741532984,
+        0.008285890665353929
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.006529958885368961,
+        0.0019888257741532984,
+        0.008285890665353929
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "7004e340ba39bce3453fb237dc0fe2893036be9a5dd85ed27cef9d13a3766531",
+  "fileSHA256": "bb3add525f1c91b2bc7142619d5e82208787d32f97f9199825dae8c1c4c63ecc",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

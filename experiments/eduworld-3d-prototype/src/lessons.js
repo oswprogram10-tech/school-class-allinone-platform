@@ -1,4 +1,4 @@
-(function(root,factory){const api=factory(typeof module==='object'&&module.exports?require('./core.js'):root.EduWorldCore,typeof module==='object'&&module.exports?require('./map.js'):root.EduMap,typeof module==='object'&&module.exports?require('./terrain.js'):root.EduTerrain,typeof module==='object'&&module.exports?require('./assets.js'):root.EduAssets);if(typeof module==='object'&&module.exports)module.exports=api;else root.EduLessons=api;})(typeof globalThis!=='undefined'?globalThis:this,function(Core,MapGen,Terrain,Assets){
+(function(root,factory){const api=factory(typeof module==='object'&&module.exports?require('./core.js'):root.EduWorldCore,typeof module==='object'&&module.exports?require('./map.js'):root.EduMap,typeof module==='object'&&module.exports?require('./terrain.js'):root.EduTerrain,typeof module==='object'&&module.exports?require('./assets.js'):root.EduAssets,typeof module==='object'&&module.exports?require('./spaces.js'):root.EduSpaces);if(typeof module==='object'&&module.exports)module.exports=api;else root.EduLessons=api;})(typeof globalThis!=='undefined'?globalThis:this,function(Core,MapGen,Terrain,Assets,Spaces){
   'use strict';
   const SUBJECTS={english:'영어 길 안내',social:'사회 · 우리 동네',math:'수학 · 쌓기나무',science:'과학 · 먹이 관계',safety:'안전 통합 주제 · 경로 코딩'};
   const POIS=[{id:'park',name:'공원',x:0,z:-12},{id:'library',name:'도서관',x:-18,z:-14.4},{id:'museum',name:'박물관',x:18,z:-14.4},{id:'pond',name:'연못',x:18,z:12},{id:'shelter',name:'집결지',x:0,z:24}];
@@ -103,7 +103,7 @@
         const u=-size[0]/2+size[0]*ix/stepsX,v=-size[1]/2+size[1]*iz/stepsZ,x=item.x+u*c-v*s,z=item.z+u*s+v*c;
         if(!MapGen.onLand(baseWorld,x,z)||MapGen.walkable(baseWorld,x,z))fail('ASSET_PLACEMENT');
       }
-      for(const placed of lesson.assets){const placedSpec=Assets.get(placed.assetId);if(placedSpec&&boxesOverlap(candidate,collisionBox(placed,placedSpec)))fail('ASSET_OVERLAP');}
+      for(const placed of lesson.assets){const placedSpec=Assets.get(placed.assetId);if(spec.collision.blocking!==false&&placedSpec?.collision?.blocking!==false&&placedSpec&&boxesOverlap(candidate,collisionBox(placed,placedSpec)))fail('ASSET_OVERLAP');}
       lesson.assets.push({id,type:spec.legacyType||item.type||'building',assetId,x:Math.round(item.x*100)/100,z:Math.round(item.z*100)/100,rotation:((rotation%360)+360)%360,scale});
     }
     const edges=new Set(),validEdges=baseWorld?new Set(baseWorld.segments.flatMap(edge=>[edge.id,MapGen.edgeKey(edge.a,edge.b)])):null;
@@ -281,6 +281,7 @@
     const c=value.curriculum;
     if(!c||!Array.isArray(c.grades)||!c.grades.length||c.grades.some(n=>!Number.isInteger(n)||n<3||n>6)||typeof c.source!=='string'||c.source.length>400||!/^https:\/\//.test(c.source)||typeof c.standardCode!=='string'||c.standardCode.length>100||typeof c.notes!=='string'||c.notes.length>1000)fail('CURRICULUM_INVALID');
     lesson.curriculum={grades:[...new Set(c.grades)].sort(),source:c.source,standardCode:c.standardCode,reviewed:c.reviewed===true,notes:c.notes};
+    if(value.interiors!==undefined||value.interiorsVersion!==undefined){lesson.interiors=Spaces.normalize(lesson,value.interiors===undefined?{bindings:[]}:value.interiors,value.interiorsVersion??1,worldFor(lesson));lesson.interiorsVersion=1;}
     return lesson;
   }
   const worlds=new Map();
@@ -301,7 +302,7 @@
    }
    MapGen.attachWater(world,{rivers,lakes});
   }
-  world.fingerprint=lesson.schema===2?Core.fingerprint({generator:MapGen.VERSION,terrain:world.terrainHash,landmarks:lesson.landmarks,assets:lesson.assets,closures:lesson.closures,...(lesson.features?.length?{features:lesson.features}:{}),...(lesson.seafloor?.spots?.length?{seafloor:lesson.seafloor}:{}),...(lesson.map?.roadMode==='manual'?{roadMode:'manual',roadGraph:lesson.map.roadGraph}:{})}):Core.fingerprint({generator:world.generatorVersion,lesson,buildings:world.buildings,trees:world.trees});
+  world.fingerprint=lesson.schema===2?Core.fingerprint({generator:MapGen.VERSION,terrain:world.terrainHash,landmarks:lesson.landmarks,assets:lesson.assets,closures:lesson.closures,...(lesson.features?.length?{features:lesson.features}:{}),...(lesson.seafloor?.spots?.length?{seafloor:lesson.seafloor}:{}),...(lesson.map?.roadMode==='manual'?{roadMode:'manual',roadGraph:lesson.map.roadGraph}:{}),...(lesson.interiors?.bindings?.length?{interiorsVersion:1,interiors:lesson.interiors}:{})}):Core.fingerprint({generator:world.generatorVersion,lesson,buildings:world.buildings,trees:world.trees});
   if(worlds.size>=24)worlds.delete(worlds.keys().next().value);worlds.set(cacheKey,world);return world;
  }
   function heightAt(lesson,x,z){return lesson.schema===2?MapGen.heightAt(worldFor(lesson),x,z):0;}

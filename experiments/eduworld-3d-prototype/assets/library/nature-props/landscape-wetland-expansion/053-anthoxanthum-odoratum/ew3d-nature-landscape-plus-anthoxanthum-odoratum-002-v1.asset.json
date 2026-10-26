@@ -1,0 +1,81 @@
+{
+  "number": 53,
+  "koreanName": "향기풀",
+  "scientificName": "Anthoxanthum odoratum",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "grain-spike",
+  "height": 0.4,
+  "seed": 3956860217,
+  "variantCount": 2,
+  "slug": "anthoxanthum-odoratum",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "축을 따라 달린 낟알",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-anthoxanthum-odoratum-002-v1",
+  "glb": "053-anthoxanthum-odoratum/ew3d-nature-landscape-plus-anthoxanthum-odoratum-002-v1.glb",
+  "preview": "053-anthoxanthum-odoratum/ew3d-nature-landscape-plus-anthoxanthum-odoratum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5599,
+    "depth": 0.5672,
+    "height": 0.4662
+  },
+  "triangles": 4176,
+  "bytes": 533612,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.11149641800139574,
+        0.0003908884114212109,
+        0.011352774552268269
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.1386843862836769,
+        0.0003908884114212109,
+        0.108623719861621
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.019915204239924992,
+        0.0003908884114212109,
+        -0.13209593664934827
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.032503581998604245,
+        0.0003908884114212109,
+        0.011352774552268269
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "2b76d425cfdcec2c35db3439cb80cfeb71a3bdc995022114d74748d4788acda1",
+  "fileSHA256": "7af829df52cbb55b629c3233a0c29caf2c801f45320db62ca5d1694a8dceb308",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,167 @@
+{
+  "number": 42,
+  "groupNumber": 7,
+  "group": "식음료·조리",
+  "name": "식품 검수원",
+  "slug": "food-inspection-worker",
+  "kind": "character",
+  "identifyingFeatures": "위생 모자·검수판·시료 상자",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "식품 검수원",
+  "scientificName": "food inspection worker",
+  "form": "food-inspection-worker",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-food-inspection-worker-001-v1",
+  "glb": "042-food-inspection-worker/ew3d-c132-food-inspection-worker-001-v1.glb",
+  "preview": "042-food-inspection-worker/ew3d-c132-food-inspection-worker-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6988,
+    "depth": 0.6607,
+    "height": 1.7605
+  },
+  "nominalBodyHeightGameUnits": 1.714,
+  "triangles": 1386,
+  "bytes": 184772,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2423139065204847,
+        1.0088170802077323,
+        0.1671471436814772
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2423139065204847,
+        1.0088170802077323,
+        0.1671471436814772
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.05340796306982112,
+        1.5241050201961914,
+        0.03164916330063472
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.05340796306982112,
+        1.5241050201961914,
+        0.03164916330063472
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.50333525678015,
+        -0.1394541257934218
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.10483785343335256
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11373918061165608,
+        0.0,
+        -0.10483785343335256
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11373918061165608,
+        0.0,
+        -0.10483785343335256
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0088170802077323,
+        0.43418695903058274
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.33033814195037503
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "coat 역할 의상",
+    "tray 정적 자세",
+    "hairnet 머리 장비",
+    "badge 착용 소품",
+    "testrack 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "coat",
+    "headgear": "hairnet",
+    "primary": "testrack",
+    "secondary": "badge",
+    "pose": "tray"
+  },
+  "visualSignature": "턱선 길이 머리 · coat 역할 의상 · tray 정적 자세 · hairnet 머리 장비 · badge 착용 소품 · testrack 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "c7c92186644787b36a92fb452152b4fe6e82ed4055826646b00df81f3272c261",
+  "fileSHA256": "3dcb0fbdbc99fb175d7897476c1be39406c9dc1c20a140b148d1650ad5df8ad4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

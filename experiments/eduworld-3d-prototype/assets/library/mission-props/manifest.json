@@ -1,0 +1,1195 @@
+{
+  "assetCount": 24,
+  "assets": [
+    {
+      "number": 41,
+      "slug": "missionmarker",
+      "koreanName": "미션 시작 표식",
+      "variant": 1,
+      "variantName": "책 심볼",
+      "group": "미션 소품",
+      "folder": "mission-props",
+      "assetId": "ew3d-mission-missionmarker-001",
+      "glb": "mission-props/ew3d-mission-missionmarker-001-v1.glb",
+      "preview": "mission-props/ew3d-mission-missionmarker-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.61,
+        "depth": 0.54,
+        "height": 0.98
+      },
+      "triangles": 140,
+      "bytes": 24096,
+      "geometrySHA256": "64fbe173f2acc736d090685791a8406154916de915ba0c3e77189719ba997dd6",
+      "fileSHA256": "18bc32e05c6ececb413ac144193b0218cccef035416c1b0647b1df38a8f58dd6",
+      "anchors": {
+        "interaction": {
+          "position": [
+            0.0,
+            0.55,
+            0.6
+          ]
+        },
+        "stand": {
+          "position": [
+            0.0,
+            0.0,
+            0.8
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Symbol types book / compass / cooperation; quest status is external state metadata."
+      ],
+      "rule": "높이0.6~1.2. 기존 안내판과 구별되는 단순한 심볼을 쓰고 시작·진행·완료를 형상으로 구분합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "non-blocking decoration",
+      "animation": "static; none"
+    },
+    {
+      "number": 41,
+      "slug": "missionmarker",
+      "koreanName": "미션 시작 표식",
+      "variant": 2,
+      "variantName": "탐험 나침반",
+      "group": "미션 소품",
+      "folder": "mission-props",
+      "assetId": "ew3d-mission-missionmarker-002",
+      "glb": "mission-props/ew3d-mission-missionmarker-002-v1.glb",
+      "preview": "mission-props/ew3d-mission-missionmarker-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.54,
+        "depth": 0.54,
+        "height": 1.04
+      },
+      "triangles": 192,
+      "bytes": 30676,
+      "geometrySHA256": "801a284f1f90ca786e5c7cdbd54509e49419397e1f99701e71a57729972cb967",
+      "fileSHA256": "9a4b3692f13a3d5acc343f3dbc3114ed6c160c094338cf52d99426641a96b140",
+      "anchors": {
+        "interaction": {
+          "position": [
+            0.0,
+            0.55,
+            0.6
+          ]
+        },
+        "stand": {
+          "position": [
+            0.0,
+            0.0,
+            0.8
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Symbol types book / compass / cooperation; quest status is external state metadata."
+      ],
+      "rule": "높이0.6~1.2. 기존 안내판과 구별되는 단순한 심볼을 쓰고 시작·진행·완료를 형상으로 구분합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "non-blocking decoration",
+      "animation": "static; none"
+    },
+    {
+      "number": 41,
+      "slug": "missionmarker",
+      "koreanName": "미션 시작 표식",
+      "variant": 3,
+      "variantName": "협동 심볼",
+      "group": "미션 소품",
+      "folder": "mission-props",
+      "assetId": "ew3d-mission-missionmarker-003",
+      "glb": "mission-props/ew3d-mission-missionmarker-003-v1.glb",
+      "preview": "mission-props/ew3d-mission-missionmarker-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.62,
+        "depth": 0.54,
+        "height": 1.12
+      },
+      "triangles": 528,
+      "bytes": 73136,
+      "geometrySHA256": "8fdaec64a27da006499057aecdb71b65b536a212cd30092573a02bd6f32ac796",
+      "fileSHA256": "25bde5ef51d19643d874eaf4b62b18f831160ea7cc0c8db28c4f8e7a7ee6e7a7",
+      "anchors": {
+        "interaction": {
+          "position": [
+            0.00029120761770443093,
+            0.55,
+            0.6
+          ]
+        },
+        "stand": {
+          "position": [
+            0.00029120761770443093,
+            0.0,
+            0.8
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Symbol types book / compass / cooperation; quest status is external state metadata."
+      ],
+      "rule": "높이0.6~1.2. 기존 안내판과 구별되는 단순한 심볼을 쓰고 시작·진행·완료를 형상으로 구분합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "non-blocking decoration",
+      "animation": "static; none"
+    },
+    {
+      "number": 42,
+      "slug": "checkpoint",
+      "koreanName": "경유지·집결 표식",
+      "variant": 1,
+      "variantName": "원형 바닥표",
+      "group": "미션 소품",
+      "folder": "mission-props",
+      "assetId": "ew3d-mission-checkpoint-001",
+      "glb": "mission-props/ew3d-mission-checkpoint-001-v1.glb",
+      "preview": "mission-props/ew3d-mission-checkpoint-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.0237,
+        "depth": 1.024,
+        "height": 0.0672
+      },
+      "triangles": 344,
+      "bytes": 49112,
+      "geometrySHA256": "6610242c7984762f2f1e0ca99a2af4866f966e088d01073560f2d6249f3574ac",
+      "fileSHA256": "19544b3f83be60ec85b4eb8c9ba19f1af5bc3fb8be1fdf624e6d06afd947e89a",
+      "anchors": {
+        "target": {
+          "position": [
+            0.0001368822180190521,
+            -0.006400000000000003,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Non-blocking visual target; quest/path logic is not embedded."
+      ],
+      "rule": "폭0.6~2. 학생 발을 가리는 높이를 줄이고 이동 지점은 메타데이터로 기록합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "non-blocking decoration",
+      "animation": "static; none"
+    },
+    {
+      "number": 42,
+      "slug": "checkpoint",
+      "koreanName": "경유지·집결 표식",
+      "variant": 2,
+      "variantName": "짝 활동 지점",
+      "group": "미션 소품",
+      "folder": "mission-props",
+      "assetId": "ew3d-mission-checkpoint-002",
+      "glb": "mission-props/ew3d-mission-checkpoint-002-v1.glb",
+      "preview": "mission-props/ew3d-mission-checkpoint-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.4795,
+        "depth": 0.6303,
+        "height": 0.052
+      },
+      "triangles": 480,
+      "bytes": 66316,
+      "geometrySHA256": "46d29159388d54a262dbf194fbd56d707a024339b8549eb2930e7bf753232020",
+      "fileSHA256": "0bd4213a6227c81ca0dee27357fb139992f003c6e63ffc1f5c90b3f33252176c",
+      "anchors": {
+        "target": {
+          "position": [
+            0.00022788370481691134,
+            -0.009019237886466844,
+            2.7755575615628914e-17
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Non-blocking visual target; quest/path logic is not embedded."
+      ],
+      "rule": "폭0.6~2. 학생 발을 가리는 높이를 줄이고 이동 지점은 메타데이터로 기록합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "non-blocking decoration",
+      "animation": "static; none"
+    },
+    {
+      "number": 42,
+      "slug": "checkpoint",
+      "koreanName": "경유지·집결 표식",
+      "variant": 3,
+      "variantName": "집결 깃발",
+      "group": "미션 소품",
+      "folder": "mission-props",
+      "assetId": "ew3d-mission-checkpoint-003",
+      "glb": "mission-props/ew3d-mission-checkpoint-003-v1.glb",
+      "preview": "mission-props/ew3d-mission-checkpoint-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.675,
+        "depth": 0.35,
+        "height": 1.2
+      },
+      "triangles": 56,
+      "bytes": 12016,
+      "geometrySHA256": "09a6f10286922578d6b7f2e8128534c6b91cb4a30931a7dfcd2f76fc18237af8",
+      "fileSHA256": "819de71d9bba3be691bcf468510e2d054d16889f71fe560c5f551acf96474d59",
+      "anchors": {
+        "target": {
+          "position": [
+            -0.1625,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Non-blocking visual target; quest/path logic is not embedded."
+      ],
+      "rule": "폭0.6~2. 학생 발을 가리는 높이를 줄이고 이동 지점은 메타데이터로 기록합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "non-blocking decoration",
+      "animation": "static; none"
+    },
+    {
+      "number": 43,
+      "slug": "collectible",
+      "koreanName": "수집·전달 아이템",
+      "variant": 1,
+      "variantName": "열쇠",
+      "group": "미션 소품",
+      "folder": "mission-props",
+      "assetId": "ew3d-mission-collectible-001",
+      "glb": "mission-props/ew3d-mission-collectible-001-v1.glb",
+      "preview": "mission-props/ew3d-mission-collectible-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.3047,
+        "depth": 0.052,
+        "height": 0.4602
+      },
+      "triangles": 264,
+      "bytes": 38420,
+      "geometrySHA256": "952d6ab38619f567d88c8e50924d4c7689632e66b37675ead11cf8126e50bc5f",
+      "fileSHA256": "95693ef70f1496e0f9a06c1fc4e31e108e1567e02eebf2b5db4e4cd259685290",
+      "anchors": {
+        "grip": {
+          "position": [
+            0.00017103933381594494,
+            0.3,
+            0.0
+          ]
+        },
+        "pickup": {
+          "position": [
+            0.00017103933381594494,
+            0.15,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "폭0.15~0.5. 가방·손·지면에서 같은 형태로 읽히게 만들고 획득 중심점과 손잡이점을 기록합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 43,
+      "slug": "collectible",
+      "koreanName": "수집·전달 아이템",
+      "variant": 2,
+      "variantName": "지도 꾸러미",
+      "group": "미션 소품",
+      "folder": "mission-props",
+      "assetId": "ew3d-mission-collectible-002",
+      "glb": "mission-props/ew3d-mission-collectible-002-v1.glb",
+      "preview": "mission-props/ew3d-mission-collectible-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.49,
+        "depth": 0.29,
+        "height": 0.1073
+      },
+      "triangles": 104,
+      "bytes": 18908,
+      "geometrySHA256": "87f7efb74ade89d9ff522c1af7c5bb467b8d4580dc10e3dd5772ecbe52cf925d",
+      "fileSHA256": "66980dda72c9115492c6690b01fbc5fdd923f3a91a5f0379a8167803f3f073df",
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.09279754323328192,
+            0.0
+          ]
+        },
+        "pickup": {
+          "position": [
+            0.0,
+            0.1927975432332819,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "폭0.15~0.5. 가방·손·지면에서 같은 형태로 읽히게 만들고 획득 중심점과 손잡이점을 기록합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 43,
+      "slug": "collectible",
+      "koreanName": "수집·전달 아이템",
+      "variant": 3,
+      "variantName": "표본 상자",
+      "group": "미션 소품",
+      "folder": "mission-props",
+      "assetId": "ew3d-mission-collectible-003",
+      "glb": "mission-props/ew3d-mission-collectible-003-v1.glb",
+      "preview": "mission-props/ew3d-mission-collectible-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.425,
+        "depth": 0.325,
+        "height": 0.26
+      },
+      "triangles": 256,
+      "bytes": 37320,
+      "geometrySHA256": "f38536b3fd9d710080f3056990b465bbb789926eba09a6e4f697a0dd487efc29",
+      "fileSHA256": "6f27e148a04ba73acc90d1d7820d26cd3cbdbef43163ba3c768692fb452a0d59",
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.25,
+            0.0
+          ]
+        },
+        "pickup": {
+          "position": [
+            0.0,
+            0.15,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "폭0.15~0.5. 가방·손·지면에서 같은 형태로 읽히게 만들고 획득 중심점과 손잡이점을 기록합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 44,
+      "slug": "handtool",
+      "koreanName": "손에 드는 탐구 도구",
+      "variant": 1,
+      "variantName": "돋보기",
+      "group": "미션 소품",
+      "folder": "mission-props",
+      "assetId": "ew3d-mission-handtool-001",
+      "glb": "mission-props/ew3d-mission-handtool-001-v1.glb",
+      "preview": "mission-props/ew3d-mission-handtool-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.363,
+        "depth": 0.055,
+        "height": 0.6317
+      },
+      "triangles": 264,
+      "bytes": 38880,
+      "geometrySHA256": "3199dac976a549dd5317dfcf54a0a27d0406cea54021b48b62e363b13c6bd4ef",
+      "fileSHA256": "f19a632a685c99a7b15eb9ef63bfaebc048327c321e40c6dd161d29199187bf6",
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0001332776225918958,
+            0.12,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "길이0.3~0.8. 잡는 부분과 기능 부분의 굵기를 구별하고 손 그립 축과 회전 방향을 기록합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 44,
+      "slug": "handtool",
+      "koreanName": "손에 드는 탐구 도구",
+      "variant": 2,
+      "variantName": "작은 삽",
+      "group": "미션 소품",
+      "folder": "mission-props",
+      "assetId": "ew3d-mission-handtool-002",
+      "glb": "mission-props/ew3d-mission-handtool-002-v1.glb",
+      "preview": "mission-props/ew3d-mission-handtool-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.18,
+        "depth": 0.05,
+        "height": 0.7509
+      },
+      "triangles": 232,
+      "bytes": 34768,
+      "geometrySHA256": "51a9a6507546f5c809a419b010c7a828d202212c105da4832c874979023936bb",
+      "fileSHA256": "342d52d998b6f01e9beb2055a22e2461f5b6e4492ccbbd464b5732e7eb754ad3",
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.5,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "길이0.3~0.8. 잡는 부분과 기능 부분의 굵기를 구별하고 손 그립 축과 회전 방향을 기록합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 44,
+      "slug": "handtool",
+      "koreanName": "손에 드는 탐구 도구",
+      "variant": 3,
+      "variantName": "채집망",
+      "group": "미션 소품",
+      "folder": "mission-props",
+      "assetId": "ew3d-mission-handtool-003",
+      "glb": "mission-props/ew3d-mission-handtool-003-v1.glb",
+      "preview": "mission-props/ew3d-mission-handtool-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.431,
+        "depth": 0.036,
+        "height": 0.9556
+      },
+      "triangles": 444,
+      "bytes": 62220,
+      "geometrySHA256": "ed7a0b7ff1867385856c1ed9afa8aa2c64c6e59de22f8a602a3aa468d06fe13e",
+      "fileSHA256": "0b1ebe62d0f2aeb3e233738f28cad888992a4bf49786e0598d82088373be84a1",
+      "anchors": {
+        "grip": {
+          "position": [
+            9.595988826616164e-05,
+            0.18,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "길이0.3~0.8. 잡는 부분과 기능 부분의 굵기를 구별하고 손 그립 축과 회전 방향을 기록합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 45,
+      "slug": "carrycrate",
+      "koreanName": "운반 상자·꾸러미",
+      "variant": 1,
+      "variantName": "열린 상자",
+      "group": "미션 소품",
+      "folder": "mission-props",
+      "assetId": "ew3d-mission-carrycrate-001",
+      "glb": "mission-props/ew3d-mission-carrycrate-001-v1.glb",
+      "preview": "mission-props/ew3d-mission-carrycrate-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.675,
+        "depth": 0.505,
+        "height": 0.42
+      },
+      "triangles": 204,
+      "bytes": 30756,
+      "geometrySHA256": "4b59d78759bc26fac6eeece9507e77281c4c7f36fb23901ead14b3e6f7888b10",
+      "fileSHA256": "bb67c8d47bf5e2136eaec7ae534a89731c6f9aee73010e618e589d3e49288df7",
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.4,
+            0.0
+          ]
+        },
+        "content": {
+          "position": [
+            0.0,
+            0.08,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "폭0.4~0.9. 운반 가능한 크기로 맞추고 내용물 삽입 공간과 들어 올리는 위치를 비워 둡니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 45,
+      "slug": "carrycrate",
+      "koreanName": "운반 상자·꾸러미",
+      "variant": 2,
+      "variantName": "밀폐 꾸러미",
+      "group": "미션 소품",
+      "folder": "mission-props",
+      "assetId": "ew3d-mission-carrycrate-002",
+      "glb": "mission-props/ew3d-mission-carrycrate-002-v1.glb",
+      "preview": "mission-props/ew3d-mission-carrycrate-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.68,
+        "depth": 0.51,
+        "height": 0.445
+      },
+      "triangles": 216,
+      "bytes": 32264,
+      "geometrySHA256": "2314b60f2c09d172c2673169c998e66fbf7ecbf635a677cb4933d955259d5889",
+      "fileSHA256": "f29cfad2eee6a25809cc7c79448bf968c7929cab227010e2b3b4fd316a0409a7",
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.4,
+            0.0
+          ]
+        },
+        "content": {
+          "position": [
+            0.0,
+            0.08,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "폭0.4~0.9. 운반 가능한 크기로 맞추고 내용물 삽입 공간과 들어 올리는 위치를 비워 둡니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 45,
+      "slug": "carrycrate",
+      "koreanName": "운반 상자·꾸러미",
+      "variant": 3,
+      "variantName": "손잡이 바구니",
+      "group": "미션 소품",
+      "folder": "mission-props",
+      "assetId": "ew3d-mission-carrycrate-003",
+      "glb": "mission-props/ew3d-mission-carrycrate-003-v1.glb",
+      "preview": "mission-props/ew3d-mission-carrycrate-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.675,
+        "depth": 0.505,
+        "height": 0.6175
+      },
+      "triangles": 288,
+      "bytes": 42044,
+      "geometrySHA256": "70af13d58f00e0eee896240053d7637c5623fc21a94d71d1eab92608f19f6589",
+      "fileSHA256": "5b2261cf3e784d7a013496d0495a747ae28ab530f0498c3cf6ac34b1fb399066",
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.49,
+            0.0
+          ]
+        },
+        "content": {
+          "position": [
+            0.0,
+            0.08,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "폭0.4~0.9. 운반 가능한 크기로 맞추고 내용물 삽입 공간과 들어 올리는 위치를 비워 둡니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 46,
+      "slug": "placementslot",
+      "koreanName": "배치 슬롯·작업 영역",
+      "variant": 1,
+      "variantName": "물건 놓기",
+      "group": "미션 소품",
+      "folder": "mission-props",
+      "assetId": "ew3d-mission-placementslot-001",
+      "glb": "mission-props/ew3d-mission-placementslot-001-v1.glb",
+      "preview": "mission-props/ew3d-mission-placementslot-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.84,
+        "depth": 0.84,
+        "height": 0.044
+      },
+      "triangles": 332,
+      "bytes": 47520,
+      "geometrySHA256": "fb4b33a768ae9e07e9a63e4017efba7e749a887d3f5620aaccafa9a38a939f75",
+      "fileSHA256": "0e41c342a87183f42e2ee7d098ab9eab3432c13f5d694a3ba31c3a8bcf196ba8",
+      "anchors": {
+        "slot.0": {
+          "position": [
+            0.0,
+            0.03,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Suggested slot IDs only; snapping, validity and sorting are implemented by the game."
+      ],
+      "rule": "폭0.5~2. 바닥 표시를 얇게 만들고 스냅 위치·허용 방향·슬롯 ID는 JSON으로 분리합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "non-blocking decoration",
+      "animation": "static; none"
+    },
+    {
+      "number": 46,
+      "slug": "placementslot",
+      "koreanName": "배치 슬롯·작업 영역",
+      "variant": 2,
+      "variantName": "분류 칸",
+      "group": "미션 소품",
+      "folder": "mission-props",
+      "assetId": "ew3d-mission-placementslot-002",
+      "glb": "mission-props/ew3d-mission-placementslot-002-v1.glb",
+      "preview": "mission-props/ew3d-mission-placementslot-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.65,
+        "depth": 0.65,
+        "height": 0.062
+      },
+      "triangles": 48,
+      "bytes": 12004,
+      "geometrySHA256": "ddbea5013ccce396914efa591c8940a8a62bfc8599867f05a46c347dcb235763",
+      "fileSHA256": "2c507693f3f1b92b2f19435fa2635a523181f453665a32e421a250a9173cd50b",
+      "anchors": {
+        "slot.-0.55": {
+          "position": [
+            -0.55,
+            0.07,
+            0.0
+          ]
+        },
+        "slot.0": {
+          "position": [
+            0.0,
+            0.07,
+            0.0
+          ]
+        },
+        "slot.0.55": {
+          "position": [
+            0.55,
+            0.07,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Suggested slot IDs only; snapping, validity and sorting are implemented by the game."
+      ],
+      "rule": "폭0.5~2. 바닥 표시를 얇게 만들고 스냅 위치·허용 방향·슬롯 ID는 JSON으로 분리합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "non-blocking decoration",
+      "animation": "static; none"
+    },
+    {
+      "number": 46,
+      "slug": "placementslot",
+      "koreanName": "배치 슬롯·작업 영역",
+      "variant": 3,
+      "variantName": "조립 자리",
+      "group": "미션 소품",
+      "folder": "mission-props",
+      "assetId": "ew3d-mission-placementslot-003",
+      "glb": "mission-props/ew3d-mission-placementslot-003-v1.glb",
+      "preview": "mission-props/ew3d-mission-placementslot-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.1,
+        "depth": 1.1,
+        "height": 0.105
+      },
+      "triangles": 60,
+      "bytes": 13160,
+      "geometrySHA256": "b7287b4592c576323997590c0a592a3540c4a940accbf0cea85017385c4b52b9",
+      "fileSHA256": "3ec6c63decd659201f131ddfb20c6e0b4450a903fa22af3cf943a4e52c2b8ebc",
+      "anchors": {
+        "slot.(-0.25, -0.25)": {
+          "position": [
+            -0.25,
+            0.11,
+            -0.25
+          ]
+        },
+        "slot.(0.25, -0.25)": {
+          "position": [
+            0.25,
+            0.11,
+            -0.25
+          ]
+        },
+        "slot.(-0.25, 0.25)": {
+          "position": [
+            -0.25,
+            0.11,
+            0.25
+          ]
+        },
+        "slot.(0.25, 0.25)": {
+          "position": [
+            0.25,
+            0.11,
+            0.25
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Suggested slot IDs only; snapping, validity and sorting are implemented by the game."
+      ],
+      "rule": "폭0.5~2. 바닥 표시를 얇게 만들고 스냅 위치·허용 방향·슬롯 ID는 JSON으로 분리합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "non-blocking decoration",
+      "animation": "static; none"
+    },
+    {
+      "number": 47,
+      "slug": "cooperativestation",
+      "koreanName": "협동 작업 장치",
+      "variant": 1,
+      "variantName": "양손 회전판",
+      "group": "미션 소품",
+      "folder": "mission-props",
+      "assetId": "ew3d-mission-cooperativestation-001",
+      "glb": "mission-props/ew3d-mission-cooperativestation-001-v1.glb",
+      "preview": "mission-props/ew3d-mission-cooperativestation-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.283,
+        "depth": 0.65,
+        "height": 1.088
+      },
+      "triangles": 628,
+      "bytes": 85596,
+      "geometrySHA256": "05422c914974c18f428242787db5ccc2ef8aa0a32cb49d16e6cc90531f3cec24",
+      "fileSHA256": "aa72b36a598fa9d6ba60d47aa07bf473cac292faf94af67816592fe7082d8b79",
+      "anchors": {
+        "interaction.-0.4": {
+          "position": [
+            -0.39983553910210007,
+            0.85,
+            0.32
+          ]
+        },
+        "stand.-0.4": {
+          "position": [
+            -0.39983553910210007,
+            0.0,
+            0.7
+          ]
+        },
+        "interaction.0.4": {
+          "position": [
+            0.4001644608979,
+            0.85,
+            0.32
+          ]
+        },
+        "stand.0.4": {
+          "position": [
+            0.4001644608979,
+            0.0,
+            0.7
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Two-player work locations are metadata; coordination and task completion need game logic."
+      ],
+      "rule": "폭1~2. 두 학생의 서는 자리와 조작 위치가 겹치지 않게 하고 각 접속점 ID를 구별합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 47,
+      "slug": "cooperativestation",
+      "koreanName": "협동 작업 장치",
+      "variant": 2,
+      "variantName": "짝 맞추기 패널",
+      "group": "미션 소품",
+      "folder": "mission-props",
+      "assetId": "ew3d-mission-cooperativestation-002",
+      "glb": "mission-props/ew3d-mission-cooperativestation-002-v1.glb",
+      "preview": "mission-props/ew3d-mission-cooperativestation-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.4,
+        "depth": 0.32,
+        "height": 1.26
+      },
+      "triangles": 164,
+      "bytes": 27820,
+      "geometrySHA256": "3215126790cc708938fd1440c69989cca59d8f921df0f7b663f4cf725b435ada",
+      "fileSHA256": "384162b659909d36e15a14c49c32cea9df19693e7b1534ae5c2a8e1a42b00343",
+      "anchors": {
+        "interaction.-0.38": {
+          "position": [
+            -0.38,
+            0.915,
+            0.08000000000000002
+          ]
+        },
+        "stand.-0.38": {
+          "position": [
+            -0.38,
+            0.03500000000000002,
+            0.63
+          ]
+        },
+        "interaction.0.38": {
+          "position": [
+            0.38,
+            0.915,
+            0.08000000000000002
+          ]
+        },
+        "stand.0.38": {
+          "position": [
+            0.38,
+            0.03500000000000002,
+            0.63
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Two-player work locations are metadata; coordination and task completion need game logic."
+      ],
+      "rule": "폭1~2. 두 학생의 서는 자리와 조작 위치가 겹치지 않게 하고 각 접속점 ID를 구별합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 47,
+      "slug": "cooperativestation",
+      "koreanName": "협동 작업 장치",
+      "variant": 3,
+      "variantName": "2인 운반틀",
+      "group": "미션 소품",
+      "folder": "mission-props",
+      "assetId": "ew3d-mission-cooperativestation-003",
+      "glb": "mission-props/ew3d-mission-cooperativestation-003-v1.glb",
+      "preview": "mission-props/ew3d-mission-cooperativestation-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.4087,
+        "depth": 0.49,
+        "height": 0.4235
+      },
+      "triangles": 196,
+      "bytes": 31044,
+      "geometrySHA256": "48819c34052f46345cdb1055eff0909695b19c096e81539fb68651f30dfdee42",
+      "fileSHA256": "2b88631d564caf0440fb14eca59f63821a74f593dc379506c7f1310f78ec42d2",
+      "anchors": {
+        "grip.-0.68": {
+          "position": [
+            -0.68,
+            0.4,
+            0.0
+          ]
+        },
+        "stand.-0.68": {
+          "position": [
+            -1.1560000000000001,
+            0.0,
+            0.0
+          ]
+        },
+        "grip.0.68": {
+          "position": [
+            0.68,
+            0.4,
+            0.0
+          ]
+        },
+        "stand.0.68": {
+          "position": [
+            1.1560000000000001,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Two-player work locations are metadata; coordination and task completion need game logic."
+      ],
+      "rule": "폭1~2. 두 학생의 서는 자리와 조작 위치가 겹치지 않게 하고 각 접속점 ID를 구별합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 48,
+      "slug": "switch",
+      "koreanName": "스위치·누름판",
+      "variant": 1,
+      "variantName": "큰 버튼",
+      "group": "미션 소품",
+      "folder": "mission-props",
+      "assetId": "ew3d-mission-switch-001",
+      "glb": "mission-props/ew3d-mission-switch-001-v1.glb",
+      "preview": "mission-props/ew3d-mission-switch-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.4,
+        "depth": 0.36,
+        "height": 0.13
+      },
+      "triangles": 76,
+      "bytes": 14512,
+      "geometrySHA256": "f6cd62c9fc704ecd781f59eff8a627812239afe9ac83436f3dbd7b9a001c366a",
+      "fileSHA256": "bcff415fdb6ec4e81aa1b9d6dc0b011a6d8b99b25937170c450e7408d14dbc28",
+      "anchors": {
+        "interaction": {
+          "position": [
+            0.0,
+            0.14,
+            0.0
+          ],
+          "axis": [
+            0,
+            -1,
+            0
+          ],
+          "travel": 0.035
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "폭0.2~0.8. 누를 면·움직이는 부품·고정부를 구분하고 이동 축·행정·기본 상태를 기록합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 48,
+      "slug": "switch",
+      "koreanName": "스위치·누름판",
+      "variant": 2,
+      "variantName": "회전 손잡이",
+      "group": "미션 소품",
+      "folder": "mission-props",
+      "assetId": "ew3d-mission-switch-002",
+      "glb": "mission-props/ew3d-mission-switch-002-v1.glb",
+      "preview": "mission-props/ew3d-mission-switch-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.4,
+        "depth": 0.36,
+        "height": 0.215
+      },
+      "triangles": 72,
+      "bytes": 14048,
+      "geometrySHA256": "6981d20bda48535365ed83bb71e021e70b47f361d4d67ffbb9b815a0b22abf7e",
+      "fileSHA256": "fff8771efab22ae203fbce5ccdbe1e150c593f0cd8910ca1650f38c0ad11d95e",
+      "anchors": {
+        "interaction": {
+          "position": [
+            0.0,
+            0.15,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "angleRange": [
+            0,
+            90
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "폭0.2~0.8. 누를 면·움직이는 부품·고정부를 구분하고 이동 축·행정·기본 상태를 기록합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 48,
+      "slug": "switch",
+      "koreanName": "스위치·누름판",
+      "variant": 3,
+      "variantName": "발판",
+      "group": "미션 소품",
+      "folder": "mission-props",
+      "assetId": "ew3d-mission-switch-003",
+      "glb": "mission-props/ew3d-mission-switch-003-v1.glb",
+      "preview": "mission-props/ew3d-mission-switch-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.4,
+        "depth": 0.36,
+        "height": 0.14
+      },
+      "triangles": 60,
+      "bytes": 13124,
+      "geometrySHA256": "e427e3fa9a9baffe95a40918916c4090cd3c3944dd7dfc2ecdc9244fdb7b6bc5",
+      "fileSHA256": "05b30fea0fd7429c38cadb622f872b0438d027171db0f5949219bca436fa2610",
+      "anchors": {
+        "interaction": {
+          "position": [
+            0.0,
+            0.13,
+            0.0
+          ],
+          "axis": [
+            0,
+            -1,
+            0
+          ],
+          "travel": 0.025
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "폭0.2~0.8. 누를 면·움직이는 부품·고정부를 구분하고 이동 축·행정·기본 상태를 기록합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 41,
+  "slug": "erosiontray",
+  "variant": 3,
+  "koreanName": "침식·빙하 지형 실험 트레이",
+  "variationName": "파식 해안·낙석",
+  "assetId": "ew3d-prop-edu-erosiontray-003",
+  "glb": "ew3d-prop-edu-erosiontray-003-v1.glb",
+  "preview": "ew3d-prop-edu-erosiontray-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4,
+    "depth": 0.9154,
+    "height": 0.4523
+  },
+  "triangles": 3012,
+  "bytes": 385116,
+  "meshSHA256": "07c0b2b80a57aec01fc8fc1f9179c53a64143f8312231072d342c99798669835",
+  "features": [
+    "wave-cut coastline and fallen rock fragments"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "number": 344,
+  "koreanName": "물이끼류 대표형",
+  "scientificName": "Sphagnum spp.",
+  "modeledTaxon": "Sphagnum palustre",
+  "slug": "sphagnum-spp",
+  "groupNumber": 10,
+  "group": "습지·물가",
+  "groups": [
+    "습지·물가"
+  ],
+  "taxonRank": "representative-group",
+  "scopeNote": "원 목록의 포괄 항목을 대표 형태로 제작",
+  "sourceLabels": [
+    "물이끼 위에 퍼지는 이끼류"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-sphagnum-spp-001-v1",
+  "glb": "344-sphagnum-spp/ew3d-nature-flower-groundcover-sphagnum-spp-001-v1.glb",
+  "preview": "344-sphagnum-spp/ew3d-nature-flower-groundcover-sphagnum-spp-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2839,
+    "depth": 0.3342,
+    "height": 0.0489
+  },
+  "triangles": 2700,
+  "bytes": 347012,
+  "habit": "moss",
+  "floralArchitecture": "foliage",
+  "leafType": "needle",
+  "signature": "moss / foliage / needle 잎",
+  "petalColor": "D2CBA4",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.007178583201126937,
+        0.0016687990390817148,
+        0.017590424595417584
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.035358106264732396,
+        0.0016687990390817148,
+        0.017590424595417584
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.0437184868260584,
+        0.0016687990390817148,
+        0.0642166123358004
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.01534886913829573,
+        0.0016687990390817148,
+        -0.07551267497017099
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "509c862dad33410101a13f6e24e14011f5a285935d600c33b1386181fdf9356f",
+  "fileSHA256": "855e1fd2d583c5d52de763f3c243451033882d5ff7fd6486d058da56f750daa3",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

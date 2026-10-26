@@ -1,0 +1,86 @@
+{
+  "number": 233,
+  "koreanName": "크리핑타임",
+  "scientificName": "Thymus praecox",
+  "modeledTaxon": "Thymus praecox",
+  "slug": "thymus-praecox",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "크리핑타임"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-thymus-praecox-002-v1",
+  "glb": "233-thymus-praecox/ew3d-nature-flower-groundcover-thymus-praecox-002-v1.glb",
+  "preview": "233-thymus-praecox/ew3d-nature-flower-groundcover-thymus-praecox-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3059,
+    "depth": 0.4051,
+    "height": 0.1311
+  },
+  "triangles": 15032,
+  "bytes": 1901812,
+  "habit": "mat",
+  "floralArchitecture": "thyme",
+  "leafType": "tiny",
+  "signature": "mat / thyme / tiny 잎 / 5갈래 기본 화피",
+  "petalColor": "D0B5D1",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.012500917714152335,
+        0.002383853861840513,
+        0.015590201021933842
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04327472514822584,
+        0.002383853861840513,
+        0.02510965519979888
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.058832883256185006,
+        0.002383853861840513,
+        0.04931515069020998
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.05287496853380486,
+        0.002383853861840513,
+        -0.08332418403193548
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.057179426135983154,
+        0.002383853861840513,
+        0.13644625835685997
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "0a2109ef7300782d756e86e640744159710246aacad60afec84c866ca91c3ebe",
+  "fileSHA256": "cf4e5d241037c72faad23d49a96f7057721dafc3551a20652a7cdf53b31e45ea",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

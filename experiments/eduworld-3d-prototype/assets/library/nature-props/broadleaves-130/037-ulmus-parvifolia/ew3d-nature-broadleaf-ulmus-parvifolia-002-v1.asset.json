@@ -1,0 +1,79 @@
+{
+  "number": 37,
+  "koreanName": "참느릅나무",
+  "scientificName": "Ulmus parvifolia",
+  "slug": "ulmus-parvifolia",
+  "groupNumber": 8,
+  "group": "느릅나무",
+  "architecture": "vase",
+  "leafType": "toothed",
+  "signature": "작은 잎·얼룩지며 벗겨지는 수피",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-ulmus-parvifolia-002-v1",
+  "glb": "037-ulmus-parvifolia/ew3d-nature-broadleaf-ulmus-parvifolia-002-v1.glb",
+  "preview": "037-ulmus-parvifolia/ew3d-nature-broadleaf-ulmus-parvifolia-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.8284,
+    "depth": 7.2965,
+    "height": 6.2084
+  },
+  "triangles": 4636,
+  "bytes": 591212,
+  "geometrySHA256": "7b41940ee8e4982ada1b7b81f95d0ce083835879056dedd1d342465b0529cda4",
+  "fileSHA256": "cd39b0ab8774912300aea880ad5ec69dc1e3f26bd0090ab146dda46bf7035342",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.06172754049604312,
+        0.01596000000000003,
+        0.004078118868295455
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.0131901630577895,
+        1.6119600000000003,
+        0.0420507948783778
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.22167697040760306,
+        4.995480000000001,
+        0.02980890548825971
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.32175360000000003,
+      "height": 1.5960000000000003,
+      "center": [
+        0.06172754049604312,
+        0.8139600000000002,
+        0.004078118868295455
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

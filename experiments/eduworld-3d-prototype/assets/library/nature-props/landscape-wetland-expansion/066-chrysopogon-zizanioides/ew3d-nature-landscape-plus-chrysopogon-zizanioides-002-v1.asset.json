@@ -1,0 +1,81 @@
+{
+  "number": 66,
+  "koreanName": "베티베르",
+  "scientificName": "Chrysopogon zizanioides",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "upright-panicle",
+  "height": 1.0,
+  "seed": 1168424309,
+  "variantCount": 2,
+  "slug": "chrysopogon-zizanioides",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "곧게 선 원추꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-chrysopogon-zizanioides-002-v1",
+  "glb": "066-chrysopogon-zizanioides/ew3d-nature-landscape-plus-chrysopogon-zizanioides-002-v1.glb",
+  "preview": "066-chrysopogon-zizanioides/ew3d-nature-landscape-plus-chrysopogon-zizanioides-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3692,
+    "depth": 1.2315,
+    "height": 1.1477
+  },
+  "triangles": 6192,
+  "bytes": 787644,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.24072981213945094,
+        0.0009821909625733804,
+        0.04292797283238492
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.2592148284235526,
+        0.0009821909625733804,
+        0.23730774520890818
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.021874412972788367,
+        0.0009821909625733804,
+        -0.24373036838551215
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.04703018786054908,
+        0.0009821909625733804,
+        0.04292797283238492
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "693b978c885cfe5c6a63e59ff27d52ea7048ed2b13b00595d7bdc1d5438b4ecf",
+  "fileSHA256": "bcd8406505dbaf0c225099105f233272dc0c98ede1a66ad166ff53f75fb9fd4a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

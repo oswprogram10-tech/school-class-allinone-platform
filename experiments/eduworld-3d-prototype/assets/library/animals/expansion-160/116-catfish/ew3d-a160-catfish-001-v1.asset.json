@@ -1,0 +1,120 @@
+{
+  "number": 116,
+  "groupNumber": 15,
+  "group": "민물 어류",
+  "koreanName": "메기",
+  "slug": "catfish",
+  "silhouetteCue": "넓은 머리·긴 수염·길게 이어지는 몸",
+  "habitat": "하천·연못·호수·수조",
+  "placement": "underwater",
+  "scaleClass": "미소형–중형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/116-catfish/ew3d-a160-catfish-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "catfish",
+  "form": "catfish",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-catfish-001-v1",
+  "glb": "116-catfish/ew3d-a160-catfish-001-v1.glb",
+  "preview": "116-catfish/ew3d-a160-catfish-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3556,
+    "depth": 0.6675,
+    "height": 0.1696
+  },
+  "triangles": 628,
+  "bytes": 88392,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.039338864180010306,
+        0.0909134564055909,
+        0.2370571891283448
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.039338864180010334,
+        0.0909134564055909,
+        0.2370571891283448
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "swim-centre": {
+      "position": [
+        1.3877787807814457e-17,
+        0.08482142857142858,
+        0.026942236564683558
+      ],
+      "kind": "swim-centre"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.08482142857142858,
+        0.3337720491496021
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "납작한 넓은 머리·세 쌍 수염·긴 몸"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "bodyPlan": "fish",
+    "pectoralFinCount": 2,
+    "tailFinPlane": "vertical-YZ"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "66760165ffbd7756cc265dfd2b6c206a4ec557daac7a7d5e40a701d9d2348d97",
+  "fileSHA256": "4e4826c6a4452efd75d252b86d58780682347f3701848db50f9087141de23924",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

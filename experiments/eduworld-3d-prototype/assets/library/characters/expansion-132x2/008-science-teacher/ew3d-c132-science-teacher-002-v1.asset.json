@@ -1,0 +1,170 @@
+{
+  "number": 8,
+  "groupNumber": 2,
+  "group": "교사·교육 지도자",
+  "name": "과학 교사",
+  "slug": "science-teacher",
+  "kind": "character",
+  "identifyingFeatures": "실험 가운·보안경 소품·관찰 기록판",
+  "existingReferences": [
+    "ew3d-characters-teacher-001-v1.glb",
+    "ew3d-characters-teacher-002-v1.glb",
+    "ew3d-characters-teacher-003-v1.glb"
+  ],
+  "referenceNotes": "공통 신체·포즈 참고이며 해당 세부 유형의 제작 완료를 뜻하지 않음",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "과학 교사",
+  "scientificName": "science teacher",
+  "form": "science-teacher",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-science-teacher-002-v1",
+  "glb": "008-science-teacher/ew3d-c132-science-teacher-002-v1.glb",
+  "preview": "008-science-teacher/ew3d-c132-science-teacher-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7245,
+    "depth": 0.6991,
+    "height": 1.766
+  },
+  "nominalBodyHeightGameUnits": 1.766,
+  "triangles": 1750,
+  "bytes": 231224,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.24966532025389496,
+        1.1056607039815347,
+        0.18138949798038087
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.24966532025389496,
+        1.1056607039815347,
+        0.18138949798038087
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.05502827466820542,
+        1.570343912290825,
+        0.016304673975764544
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.05502827466820542,
+        1.570343912290825,
+        0.016304673975764544
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.548944027697634,
+        -0.15998961338718984
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.12432313906520484
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.13553260242354298,
+        0.0,
+        -0.18037045585689554
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.13553260242354298,
+        0.0,
+        -0.06827582227351414
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0394229659549914,
+        0.4310548182342757
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.3495314483554529
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "coat 역할 의상",
+    "tray 정적 자세",
+    "goggles 착용 소품",
+    "seedtray 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "coat",
+    "headgear": "none",
+    "primary": "seedtray",
+    "secondary": "goggles",
+    "pose": "tray"
+  },
+  "visualSignature": "턱선 길이 머리 · coat 역할 의상 · tray 정적 자세 · goggles 착용 소품 · seedtray 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "f1778dde2deb140d8610ad3ff61eeae58a523ab939f5e501214dd6287fd1bb70",
+  "fileSHA256": "ead80c22f54e22d5df82547af52ea7eedb4d28929f5f0c10906a0f51c1b6b686",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>활동지 주석</title>
+  <style>
+    :root { color-scheme: light; --ink:#17221c; --muted:#5b6b62; --line:#d8e3dc; --accent:#1f6b4d; --paper:#f6faf7; --teacher:#1f6b4d; --student:#315e9b; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"Pretendard","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--paper); }
+    header { padding:1.2rem clamp(1rem,3vw,2rem) .9rem; border-bottom:1px solid var(--line); background:#fff; }
+    h1 { margin:0 0 .35rem; font-size:clamp(1.2rem,2.4vw,1.8rem); }
+    .meta { margin:0; color:var(--muted); font-size:.92rem; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin-top:.7rem; }
+    main { display:grid; gap:1rem; padding:1rem clamp(1rem,3vw,2rem) 3rem; grid-template-columns:minmax(0,1fr) minmax(17rem,22rem); align-items:start; }
+    @media (max-width: 900px) { main { grid-template-columns:1fr; } }
+    .card { background:#fff; border:1px solid var(--line); border-radius:.85rem; padding:.9rem 1rem; }
+    .card h2 { margin:0 0 .6rem; font-size:1.05rem; }
+    .card h3 { margin:.8rem 0 .4rem; font-size:.98rem; }
+    .viewer { overflow:auto; background:#e9efe9; border:1px solid var(--line); border-radius:.7rem; padding:.7rem; min-height:20rem; }
+    .page-wrap { position:relative; width:max-content; margin:0 auto; background:#fff; box-shadow:0 4px 18px rgba(23,34,28,.12); }
+    .page-wrap canvas, .page-wrap img { display:block; max-width:none; }
+    .overlay { position:absolute; inset:0; cursor:crosshair; touch-action:none; }
+    .marker { position:absolute; transform:translate(-50%,-50%); min-width:1.5rem; height:1.5rem; padding:0 .35rem; border-radius:999px; border:2px solid #fff; background:var(--teacher); color:#fff; font-size:.78rem; font-weight:700; display:grid; place-items:center; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+    .marker.student { background:var(--student); }
+    .marker.private { background:#7a5b1f; }
+    .marker.feedback { background:#9b3d2c; }
+    .marker.region { min-width:0; height:auto; padding:0; border-radius:.25rem; background:rgba(31,107,77,.18); border:2px solid var(--teacher); transform:none; box-shadow:none; }
+    .marker.region.student { border-color:var(--student); background:rgba(49,94,155,.16); }
+    .marker.region.private { border-color:#7a5b1f; background:rgba(122,91,31,.14); }
+    .marker.region.feedback { border-color:#9b3d2c; background:rgba(155,61,44,.14); }
+    .marker.region span { color:var(--ink); font-size:.72rem; background:#fff; padding:.05rem .3rem; border-radius:.2rem; position:absolute; left:.15rem; top:.15rem; }
+    .draft { position:absolute; border:2px dashed var(--accent); background:rgba(31,107,77,.12); pointer-events:none; }
+    button { font:inherit; padding:.45rem .85rem; border-radius:.5rem; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; }
+    button:hover { border-color:var(--accent); }
+    button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    button.danger { color:#9b2c2c; border-color:#e2bcbc; }
+    button:disabled { opacity:.55; cursor:default; }
+    input, select, textarea { font:inherit; padding:.45rem .5rem; border:1px solid var(--line); border-radius:.45rem; background:#fff; width:100%; }
+    textarea { min-height:4.5rem; }
+    label { display:block; margin:.5rem 0 0; font-size:.9rem; color:var(--muted); }
+    label input, label select, label textarea { margin-top:.25rem; color:var(--ink); }
+    .row { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin-top:.6rem; }
+    .status { margin:0 0 .6rem; color:var(--muted); }
+    .status[data-tone="error"] { color:#9b2c2c; font-weight:600; }
+    .ann { border-top:1px solid var(--line); padding:.6rem 0; }
+    .ann:first-child { border-top:0; }
+    .ann p { margin:.15rem 0; }
+    .ann .snippet { white-space:pre-wrap; overflow-wrap:anywhere; }
+    .tag { display:inline-block; font-size:.75rem; padding:.1rem .4rem; border-radius:.3rem; background:#edf4ef; color:var(--accent); margin-right:.3rem; }
+    .tag.student { background:#eaf0fa; color:var(--student); }
+    .tag.private { background:#f7f1e3; color:#7a5b1f; }
+    .muted { color:var(--muted); font-size:.88rem; }
+    .who { font-size:.8rem; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="title">활동지 주석</h1>
+    <p class="meta" id="meta">활동지를 불러오는 중입니다.</p>
+    <div class="toolbar">
+      <button type="button" id="prev" disabled>이전 쪽</button>
+      <span class="muted" id="page-label">1쪽</span>
+      <button type="button" id="next" disabled>다음 쪽</button>
+      <button type="button" id="zoom-out" aria-label="축소" aria-keyshortcuts="-">축소 (−)</button>
+      <span class="muted" id="zoom-label">100%</span>
+      <button type="button" id="zoom-in" aria-label="확대" aria-keyshortcuts="+">확대 (+)</button>
+      <button type="button" id="zoom-reset" aria-label="화면 맞춤" aria-keyshortcuts="0">화면 맞춤 (0)</button>
+      <button type="button" id="mode-text">메모 위치 찍기</button>
+      <button type="button" id="mode-region">영역 표시</button>
+    </div>
+  </header>
+  <main>
+    <section class="card">
+      <p class="status" id="status" role="status" aria-live="polite">활동지를 불러오는 중입니다.</p>
+      <div class="viewer" id="viewer">
+        <div class="page-wrap" id="page-wrap">
+          <canvas id="page-canvas" hidden></canvas>
+          <img id="page-image" alt="" hidden>
+          <div class="overlay" id="overlay" tabindex="0" role="application" aria-label="주석을 놓을 활동지 영역" aria-keyshortcuts="ArrowLeft ArrowRight + - 0"></div>
+        </div>
+      </div>
+      <p class="muted">메모 위치 찍기를 누른 뒤 활동지를 클릭하거나 손가락으로 탭하면 그 위치에 메모가 붙습니다. 영역 표시는 끌어서 사각형을 그립니다. 좌표는 페이지 기준 0~1 비율로 저장되어 화면 크기나 확대 배율이 달라도 같은 위치에 표시됩니다.</p>
+      <p class="muted">여러 쪽 PDF는 이전 쪽·다음 쪽 또는 ←/→ 키로 넘기고, 확대·축소 버튼, +/− 키, 두 손가락으로 벌리기로 배율을 바꿀 수 있습니다. PDF는 이 기기 안에서만 그려지며 OCR·손글씨 인식·외부 업로드를 하지 않습니다.</p>
+    </section>
+    <section class="card">
+      <h2>주석</h2>
+      <p class="muted" id="role-note"></p>
+      <form id="form" hidden>
+        <label>종류
+          <select id="kind">
+            <option value="text">메모</option>
+            <option value="drawing">영역 표시</option>
+            <option value="teacher_feedback">교사 피드백</option>
+          </select>
+        </label>
+        <label>공개 범위
+          <select id="visibility">
+            <option value="student">학생에게 공개</option>
+            <option value="teacher">교사만 보기</option>
+          </select>
+        </label>
+        <label>내용
+          <textarea id="body" maxlength="2000" required></textarea>
+        </label>
+        <div class="row">
+          <button type="submit" class="primary" id="save">저장</button>
+          <button type="button" id="cancel">취소</button>
+          <button type="button" class="danger" id="delete" hidden>삭제</button>
+        </div>
+        <p class="muted" id="form-note"></p>
+      </form>
+      <h3>이 쪽 주석</h3>
+      <div id="annotations"><p class="muted">주석을 불러오는 중입니다.</p></div>
+    </section>
+  </main>
+  <script src="worksheet.js" defer></script>
+</body>
+</html>

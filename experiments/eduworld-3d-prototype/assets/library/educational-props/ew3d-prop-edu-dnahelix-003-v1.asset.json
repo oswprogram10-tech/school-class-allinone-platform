@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 22,
+  "slug": "dnahelix",
+  "variant": 3,
+  "koreanName": "DNA 이중 나선 조형물",
+  "variationName": "나선 풀림 분기형",
+  "assetId": "ew3d-prop-edu-dnahelix-003",
+  "glb": "ew3d-prop-edu-dnahelix-003-v1.glb",
+  "preview": "ew3d-prop-edu-dnahelix-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6662,
+    "depth": 0.7,
+    "height": 1.3798
+  },
+  "triangles": 4260,
+  "bytes": 542996,
+  "meshSHA256": "b11b9034ac8d77fbc0d4adfb31e433079b352fa299d7058e2ff4fe6f6caa4607",
+  "features": [
+    "unwinding fork with separated backbones"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

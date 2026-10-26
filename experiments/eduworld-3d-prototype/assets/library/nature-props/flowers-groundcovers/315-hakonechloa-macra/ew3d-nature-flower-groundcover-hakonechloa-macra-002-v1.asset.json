@@ -1,0 +1,86 @@
+{
+  "number": 315,
+  "koreanName": "하코네풀",
+  "scientificName": "Hakonechloa macra",
+  "modeledTaxon": "Hakonechloa macra",
+  "slug": "hakonechloa-macra",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "하코네풀"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-hakonechloa-macra-002-v1",
+  "glb": "315-hakonechloa-macra/ew3d-nature-flower-groundcover-hakonechloa-macra-002-v1.glb",
+  "preview": "315-hakonechloa-macra/ew3d-nature-flower-groundcover-hakonechloa-macra-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.806,
+    "depth": 1.0736,
+    "height": 0.3922
+  },
+  "triangles": 2928,
+  "bytes": 376688,
+  "habit": "grass",
+  "floralArchitecture": "grass",
+  "leafType": "blade",
+  "signature": "grass / grass / blade 잎",
+  "petalColor": "D4CFAE",
+  "foliageColor": "C6CE8E",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.051559360560429396,
+        0.0005777621020467558,
+        -0.014591730602612818
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.13486857680783937,
+        0.0005777621020467558,
+        0.011178829909278074
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.14155171493839128,
+        0.0005777621020467558,
+        0.07670666108539712
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.16085784556993038,
+        0.0005777621020467558,
+        -0.2823674977736363
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.172510644463142,
+        0.0005777621020467558,
+        0.3125833658456979
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "d40515fd981b632a50a49056b4496f342591830b14dd810838489bd67137e17a",
+  "fileSHA256": "c9944da36487fcc160f04ff69e97018a3df572424c8256f5d476ffe6309efc4d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

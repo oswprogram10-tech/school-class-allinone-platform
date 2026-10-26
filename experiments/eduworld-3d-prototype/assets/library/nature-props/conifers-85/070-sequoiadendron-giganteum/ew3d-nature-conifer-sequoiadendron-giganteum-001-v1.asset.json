@@ -1,0 +1,77 @@
+{
+  "number": 70,
+  "koreanName": "자이언트세쿼이아",
+  "scientificName": "Sequoiadendron giganteum",
+  "slug": "sequoiadendron-giganteum",
+  "groupNumber": 14,
+  "group": "거대목·습지 침엽수",
+  "architecture": "giant",
+  "signature": "매우 굵고 넓은 밑동·뾰족한 수관",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-sequoiadendron-giganteum-001-v1",
+  "glb": "070-sequoiadendron-giganteum/ew3d-nature-conifer-sequoiadendron-giganteum-001-v1.glb",
+  "preview": "070-sequoiadendron-giganteum/ew3d-nature-conifer-sequoiadendron-giganteum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.1817,
+    "depth": 5.973,
+    "height": 10.7112
+  },
+  "triangles": 16882,
+  "bytes": 2134776,
+  "geometrySHA256": "bbcf985dea14edfae5a0e9a4cf877b43b0f406d2c2abbfd507e6a14ad8acc65a",
+  "fileSHA256": "7d5e2a46f6ea99743322bd456b6952dbd03ab522dffda6fad7246a5b8d4b6fa3",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.26739243194484463,
+        0.0011580943105769525,
+        0.009649751950133734
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.2710812522819442,
+        1.786158094310577,
+        0.014324077858969508
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.2820579866839591,
+        10.448658094310577,
+        -0.028345218939901544
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.9591749999999999,
+      "height": 1.7850000000000001,
+      "center": [
+        -0.26739243194484463,
+        0.8936580943105771,
+        0.009649751950133734
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

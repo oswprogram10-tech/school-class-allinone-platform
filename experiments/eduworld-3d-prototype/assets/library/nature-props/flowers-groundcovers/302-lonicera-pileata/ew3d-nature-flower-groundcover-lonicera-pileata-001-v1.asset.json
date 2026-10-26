@@ -1,0 +1,78 @@
+{
+  "number": 302,
+  "koreanName": "왜성인동",
+  "scientificName": "Lonicera pileata",
+  "modeledTaxon": "Lonicera pileata",
+  "slug": "lonicera-pileata",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "왜성인동"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-lonicera-pileata-001-v1",
+  "glb": "302-lonicera-pileata/ew3d-nature-flower-groundcover-lonicera-pileata-001-v1.glb",
+  "preview": "302-lonicera-pileata/ew3d-nature-flower-groundcover-lonicera-pileata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8207,
+    "depth": 0.9025,
+    "height": 0.2393
+  },
+  "triangles": 5970,
+  "bytes": 759628,
+  "habit": "woody-mat",
+  "floralArchitecture": "berry",
+  "leafType": "tiny",
+  "signature": "woody-mat / berry / tiny 잎 / 5갈래 기본 화피",
+  "petalColor": "E7DDC0",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0003077782395379258,
+        0.003739036631096069,
+        0.010375207008066184
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.05525662283405115,
+        0.003739036631096069,
+        0.010375207008066184
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.10066665252132413,
+        0.003739036631096069,
+        0.10231275294492831
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.01580239664433276,
+        0.003739036631096069,
+        -0.17320554252342596
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "a080098b8b7af1bbe2ffbf4608617a9e3897441b14b653342a4c6708744c1ffd",
+  "fileSHA256": "ba976c61734452abdd6bd0520da8b807664a48e4bee58c45383024091e514723",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

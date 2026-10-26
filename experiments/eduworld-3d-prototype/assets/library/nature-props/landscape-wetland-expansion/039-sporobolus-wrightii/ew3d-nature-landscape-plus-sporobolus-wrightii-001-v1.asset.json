@@ -1,0 +1,73 @@
+{
+  "number": 39,
+  "koreanName": "자이언트사카톤",
+  "scientificName": "Sporobolus wrightii",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "plume",
+  "height": 1.4,
+  "seed": 2516044805,
+  "variantCount": 2,
+  "slug": "sporobolus-wrightii",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가는 잎 위의 깃털 꽃차례",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-sporobolus-wrightii-001-v1",
+  "glb": "039-sporobolus-wrightii/ew3d-nature-landscape-plus-sporobolus-wrightii-001-v1.glb",
+  "preview": "039-sporobolus-wrightii/ew3d-nature-landscape-plus-sporobolus-wrightii-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4118,
+    "depth": 1.249,
+    "height": 1.5734
+  },
+  "triangles": 5904,
+  "bytes": 750976,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.25170364896275205,
+        0.001247047746404293,
+        -0.14240985429050743
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.28340529353587557,
+        0.001247047746404293,
+        0.06564188984338595
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.05629635103724795,
+        0.001247047746404293,
+        -0.14240985429050743
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "48e8f145451790fca16eded01dacaffeadb3a6fbca849d2aade88668919a8671",
+  "fileSHA256": "a01796efee12d367a0e875ab70a4a5efd1211765591c4c2bbbc8624f769f5e74",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

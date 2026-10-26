@@ -1,0 +1,116 @@
+{
+  "number": 42,
+  "family": "nordic",
+  "group": "북유럽 목조주택",
+  "region": "북유럽",
+  "variant": 3,
+  "slug": "lake",
+  "name": "호숫가 목조주택",
+  "features": "긴 베란다·난간·큰 창",
+  "assetId": "glb:regional-nordic-003",
+  "glb": "11-nordic/ew3d-bld-res-nordic-003-v1.glb",
+  "preview": "11-nordic/ew3d-bld-res-nordic-003-v1-preview.png",
+  "rearPreview": "11-nordic/ew3d-bld-res-nordic-003-v1-rear.png",
+  "dimensions": {
+    "width": 4.3,
+    "depth": 4.57,
+    "height": 3.3983
+  },
+  "bounds": {
+    "min": [
+      -2.15,
+      0.0,
+      -2.285
+    ],
+    "max": [
+      2.15,
+      3.3983,
+      2.285
+    ]
+  },
+  "triangles": 1160,
+  "bytes": 151832,
+  "geometrySHA256": "d221a5fe164907ffcfc566fae33e4dadd510009db2c7467d3181751b8090282d",
+  "fileSHA256": "673650610faebd5f3209da513e25a21ef9752f2003a2731daa1025ebeed3c04d",
+  "entrance": {
+    "x": 0.0,
+    "y": 0.15,
+    "z": 2.385
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "ground",
+  "requiresPlacementSupport": false,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.255,
+        -0.44
+      ],
+      "size": [
+        3.6,
+        2.15,
+        3.2
+      ],
+      "rotation": 0
+    }
+  ],
+  "registrySpec": {
+    "id": "glb:regional-nordic-003",
+    "name": "호숫가 목조주택",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 4.3,
+      "depth": 4.57,
+      "height": 3.3983
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 4.3,
+      "depth": 4.57,
+      "height": 3.3983
+    },
+    "entrance": {
+      "x": 0.0,
+      "z": 2.385
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/11-nordic/ew3d-bld-res-nordic-003-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/11-nordic/ew3d-bld-res-nordic-003-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

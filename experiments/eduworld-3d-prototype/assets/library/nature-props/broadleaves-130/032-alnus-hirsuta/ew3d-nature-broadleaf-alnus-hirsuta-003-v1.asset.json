@@ -1,0 +1,80 @@
+{
+  "number": 32,
+  "koreanName": "물오리나무",
+  "scientificName": "Alnus hirsuta",
+  "slug": "alnus-hirsuta",
+  "groupNumber": 7,
+  "group": "오리나무",
+  "architecture": "alder",
+  "leafType": "oval",
+  "signature": "둥근 잎·물가의 열린 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-alnus-hirsuta-003-v1",
+  "glb": "032-alnus-hirsuta/ew3d-nature-broadleaf-alnus-hirsuta-003-v1.glb",
+  "preview": "032-alnus-hirsuta/ew3d-nature-broadleaf-alnus-hirsuta-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.5668,
+    "depth": 5.2537,
+    "height": 5.5217
+  },
+  "triangles": 3368,
+  "bytes": 432272,
+  "geometrySHA256": "fd45c62ab979df3d9934a07f4de2d605140b1d23669a39a6a5157eab3c5b3823",
+  "fileSHA256": "0681e97f10892a1954131b714bbc212833db57d379700a1709f25dfc241cb137",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.17318982160677554,
+        0.008220170839016386,
+        -0.26466872824778465
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.07165159662259599,
+        1.8271001708390164,
+        -0.23462882808311528
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.5462935852890699,
+        4.441740170839017,
+        -0.5322366958489538
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.2864736,
+      "height": 1.81888,
+      "center": [
+        -0.17318982160677554,
+        0.9176601708390164,
+        -0.26466872824778465
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

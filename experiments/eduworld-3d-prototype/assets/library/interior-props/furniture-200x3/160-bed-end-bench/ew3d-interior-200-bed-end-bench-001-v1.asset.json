@@ -1,0 +1,74 @@
+{
+  "number": 160,
+  "localIndex": 9,
+  "groupNumber": 16,
+  "group": "침실 가구",
+  "koreanName": "침대 발치 벤치",
+  "scientificName": "bed end bench",
+  "slug": "bed-end-bench",
+  "form": "bed-end-bench",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · 2개 분할 쿠션 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "2개 분할 쿠션",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-bed-end-bench-001-v1",
+  "glb": "160-bed-end-bench/ew3d-interior-200-bed-end-bench-001-v1.glb",
+  "preview": "160-bed-end-bench/ew3d-interior-200-bed-end-bench-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.15,
+    "depth": 0.4,
+    "height": 0.45
+  },
+  "triangles": 132,
+  "bytes": 22924,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        -0.2875,
+        0.454,
+        0.02
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-01": {
+      "position": [
+        0.2875,
+        0.454,
+        0.02
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "458ba1b5cf378759e1262599c58a290186d2268fba8038cc605722c62d85c0a2",
+  "fileSHA256": "76410682194322c200181a02a8b33d7681c4878a98678f782753c11c0128e711",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

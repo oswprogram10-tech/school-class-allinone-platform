@@ -1,0 +1,65 @@
+{
+  "number": 266,
+  "koreanName": "노랑개연꽃",
+  "scientificName": "Nuphar lutea",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "spatterdock",
+  "height": 0.16,
+  "seed": 2761034440,
+  "variantCount": 2,
+  "slug": "nuphar-lutea",
+  "source": {
+    "title": "UF/IFAS aquatic plant identification cards bibliography",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/349426/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "뜬잎·작은 노란 잔 모양 꽃",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-nuphar-lutea-002-v1",
+  "glb": "266-nuphar-lutea/ew3d-nature-landscape-plus-nuphar-lutea-002-v1.glb",
+  "preview": "266-nuphar-lutea/ew3d-nature-landscape-plus-nuphar-lutea-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0649,
+    "depth": 0.9184,
+    "height": 0.1981
+  },
+  "triangles": 1782,
+  "bytes": 231208,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        0.011695940120403925,
+        0.11990037013739469,
+        0.0034793114666231695
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        0.011695940120403925,
+        -0.02009962986260532,
+        0.0034793114666231695
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "c8702fc129e889380721bb84b022e1b92acf25ef5f950217363f03add68afbed",
+  "fileSHA256": "f80cbd3555b37f344fd2de40242980c45166f004168702e252cf92e8be86e1cf",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

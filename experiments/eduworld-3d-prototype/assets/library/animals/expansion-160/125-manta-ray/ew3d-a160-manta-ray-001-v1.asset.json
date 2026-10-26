@@ -1,0 +1,93 @@
+{
+  "number": 125,
+  "groupNumber": 16,
+  "group": "바다 어류",
+  "koreanName": "만타가오리",
+  "slug": "manta-ray",
+  "silhouetteCue": "넓은 삼각 가슴지느러미·납작한 몸",
+  "habitat": "바다·해양 관찰 수조",
+  "placement": "underwater",
+  "scaleClass": "소형–초대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/125-manta-ray/ew3d-a160-manta-ray-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "manta ray",
+  "form": "manta-ray",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-manta-ray-001-v1",
+  "glb": "125-manta-ray/ew3d-a160-manta-ray-001-v1.glb",
+  "preview": "125-manta-ray/ew3d-a160-manta-ray-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.4008,
+    "depth": 2.9776,
+    "height": 0.2519
+  },
+  "triangles": 456,
+  "bytes": 64916,
+  "frontAxis": "+Z",
+  "anchors": {
+    "swim-centre": {
+      "position": [
+        0.0,
+        0.12592592592592589,
+        0.5264488879838406
+      ],
+      "kind": "swim-centre"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.12592592592592589,
+        1.4887853160221485
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "넓은 마름모 가슴지느러미·머리 지느러미 두 개·가는 꼬리"
+  ],
+  "anatomy": {
+    "bodyPlan": "ray",
+    "pectoralFinCount": 2,
+    "tailFinPlane": "no-caudal-fin"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "6abde90f9fe7ef07ed6c9897336388ead9d6d54217f7e78bfd6580f75cd953b0",
+  "fileSHA256": "48ea8d5166dcb9bb84efb785861e736d2671d955ff6c8baa6e6166a1b5350036",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "id": "shared-workshop",
+  "name": "작업장·창고 실내",
+  "assetId": null,
+  "version": 1,
+  "width": 11,
+  "depth": 10,
+  "height": 3,
+  "spawn": {
+    "x": 0,
+    "y": 0,
+    "z": 4.1
+  },
+  "exit": {
+    "x": 0,
+    "z": 4.52
+  },
+  "exitRadius": 0.95,
+  "glb": "assets/interiors/shared-workshop-v1.glb",
+  "courtyard": false,
+  "boxes": [
+    {
+      "name": "floor",
+      "x": 0,
+      "y": -0.12,
+      "z": 0,
+      "width": 11,
+      "height": 0.12,
+      "depth": 10,
+      "color": "#CAC8B6",
+      "solid": false
+    },
+    {
+      "name": "wall-north",
+      "x": 0,
+      "y": 0,
+      "z": -5,
+      "width": 11,
+      "height": 3,
+      "depth": 0.15,
+      "color": "#EEE4CF",
+      "solid": true
+    },
+    {
+      "name": "wall-west",
+      "x": -5.5,
+      "y": 0,
+      "z": 0,
+      "width": 0.15,
+      "height": 3,
+      "depth": 10,
+      "color": "#EEE4CF",
+      "solid": true
+    },
+    {
+      "name": "wall-east",
+      "x": 5.5,
+      "y": 0,
+      "z": 0,
+      "width": 0.15,
+      "height": 3,
+      "depth": 10,
+      "color": "#EEE4CF",
+      "solid": true
+    },
+    {
+      "name": "wall-south-left",
+      "x": -3.05,
+      "y": 0,
+      "z": 5,
+      "width": 4.9,
+      "height": 3,
+      "depth": 0.15,
+      "color": "#EEE4CF",
+      "solid": true
+    },
+    {
+      "name": "wall-south-right",
+      "x": 3.05,
+      "y": 0,
+      "z": 5,
+      "width": 4.9,
+      "height": 3,
+      "depth": 0.15,
+      "color": "#EEE4CF",
+      "solid": true
+    },
+    {
+      "name": "door-lintel",
+      "x": 0,
+      "y": 2.7,
+      "z": 5,
+      "width": 1.2,
+      "height": 0.3,
+      "depth": 0.15,
+      "color": "#CCB894",
+      "solid": false
+    },
+    {
+      "name": "workbench-left-top",
+      "y": 0.72,
+      "height": 0.12,
+      "color": "#B39A79",
+      "solid": true,
+      "x": -3.6,
+      "z": -0.4,
+      "width": 2,
+      "depth": 1.2
+    },
+    {
+      "name": "workbench-left-leg--1--1",
+      "y": 0,
+      "height": 0.72,
+      "color": "#967E5F",
+      "solid": false,
+      "x": -4.48,
+      "z": -0.88,
+      "width": 0.12,
+      "depth": 0.12
+    },
+    {
+      "name": "workbench-left-leg--1-1",
+      "y": 0,
+      "height": 0.72,
+      "color": "#967E5F",
+      "solid": false,
+      "x": -4.48,
+      "z": 0.07999999999999996,
+      "width": 0.12,
+      "depth": 0.12
+    },
+    {
+      "name": "workbench-left-leg-1--1",
+      "y": 0,
+      "height": 0.72,
+      "color": "#967E5F",
+      "solid": false,
+      "x": -2.72,
+      "z": -0.88,
+      "width": 0.12,
+      "depth": 0.12
+    },
+    {
+      "name": "workbench-left-leg-1-1",
+      "y": 0,
+      "height": 0.72,
+      "color": "#967E5F",
+      "solid": false,
+      "x": -2.72,
+      "z": 0.07999999999999996,
+      "width": 0.12,
+      "depth": 0.12
+    },
+    {
+      "name": "workbench-right-top",
+      "y": 0.72,
+      "height": 0.12,
+      "color": "#B39A79",
+      "solid": true,
+      "x": 3.6,
+      "z": -0.4,
+      "width": 2,
+      "depth": 1.2
+    },
+    {
+      "name": "workbench-right-leg--1--1",
+      "y": 0,
+      "height": 0.72,
+      "color": "#967E5F",
+      "solid": false,
+      "x": 2.72,
+      "z": -0.88,
+      "width": 0.12,
+      "depth": 0.12
+    },
+    {
+      "name": "workbench-right-leg--1-1",
+      "y": 0,
+      "height": 0.72,
+      "color": "#967E5F",
+      "solid": false,
+      "x": 2.72,
+      "z": 0.07999999999999996,
+      "width": 0.12,
+      "depth": 0.12
+    },
+    {
+      "name": "workbench-right-leg-1--1",
+      "y": 0,
+      "height": 0.72,
+      "color": "#967E5F",
+      "solid": false,
+      "x": 4.48,
+      "z": -0.88,
+      "width": 0.12,
+      "depth": 0.12
+    },
+    {
+      "name": "workbench-right-leg-1-1",
+      "y": 0,
+      "height": 0.72,
+      "color": "#967E5F",
+      "solid": false,
+      "x": 4.48,
+      "z": 0.07999999999999996,
+      "width": 0.12,
+      "depth": 0.12
+    },
+    {
+      "name": "equipment",
+      "y": 0,
+      "height": 1.4,
+      "color": "#8FA7A5",
+      "solid": true,
+      "x": -3.5,
+      "z": -3.6,
+      "width": 1.9,
+      "depth": 1.2
+    },
+    {
+      "name": "crate-a",
+      "y": 0,
+      "height": 0.95,
+      "color": "#C0AA83",
+      "solid": true,
+      "x": 3.8,
+      "z": -3.7,
+      "width": 1.2,
+      "depth": 1.2
+    },
+    {
+      "name": "crate-b",
+      "y": 0,
+      "height": 0.75,
+      "color": "#C8B58E",
+      "solid": true,
+      "x": 3.8,
+      "z": 2.4,
+      "width": 1.2,
+      "depth": 1.2
+    }
+  ],
+  "templateType": "workshop"
+}

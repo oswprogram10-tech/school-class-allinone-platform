@@ -1,0 +1,62 @@
+{
+  "number": 152,
+  "koreanName": "카마시아",
+  "scientificName": "Camassia quamash",
+  "modeledTaxon": "Camassia quamash",
+  "slug": "camassia-quamash",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "카마시아"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-camassia-quamash-002-v1",
+  "glb": "152-camassia-quamash/ew3d-nature-flower-groundcover-camassia-quamash-002-v1.glb",
+  "preview": "152-camassia-quamash/ew3d-nature-flower-groundcover-camassia-quamash-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9538,
+    "depth": 0.9505,
+    "height": 0.9464
+  },
+  "triangles": 6396,
+  "bytes": 812704,
+  "habit": "clump",
+  "floralArchitecture": "star-spike",
+  "leafType": "blade",
+  "signature": "clump / star-spike / blade 잎 / 6갈래 기본 화피",
+  "petalColor": "B2B8DE",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.009819349855400977,
+        0.0018894794469460385,
+        -0.03827329053754924
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.009819349855400977,
+        0.0018894794469460385,
+        -0.03827329053754924
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "45b2c126cafd84d0be460c47da894ac7fc721718faf6e326ec0d6626323f712d",
+  "fileSHA256": "f20a9a7620321cb8add8ac37d0fccc61fd7dbe8c52cb2923a198eb21ee39cfe4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

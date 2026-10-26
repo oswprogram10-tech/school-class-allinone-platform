@@ -1,0 +1,86 @@
+{
+  "number": 264,
+  "koreanName": "스클레란투스 비플로루스",
+  "scientificName": "Scleranthus biflorus",
+  "modeledTaxon": "Scleranthus biflorus",
+  "slug": "scleranthus-biflorus",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "실난초"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-scleranthus-biflorus-002-v1",
+  "glb": "264-scleranthus-biflorus/ew3d-nature-flower-groundcover-scleranthus-biflorus-002-v1.glb",
+  "preview": "264-scleranthus-biflorus/ew3d-nature-flower-groundcover-scleranthus-biflorus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3588,
+    "depth": 0.4836,
+    "height": 0.0663
+  },
+  "triangles": 4720,
+  "bytes": 601808,
+  "habit": "moss",
+  "floralArchitecture": "foliage",
+  "leafType": "needle",
+  "signature": "moss / foliage / needle 잎",
+  "petalColor": "B4C78E",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0164968509606776,
+        0.0022546236603529853,
+        -0.0118889622123661
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.05174913327000786,
+        0.0022546236603529853,
+        -0.0009841534126182102
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.06521807155552672,
+        0.0022546236603529853,
+        0.02674393848154239
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.06274648843289207,
+        0.0022546236603529853,
+        -0.1251982377657042
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.06767736852972789,
+        0.0022546236603529853,
+        0.12655513057954967
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "a823bb3dbed4f85a196b473552ee7523735c80d24da73cba4e660cd820513eaf",
+  "fileSHA256": "aa4841f3c1c89d5402389e9ddcbe40cc4a6da1df70ae42ac11f63248c0233350",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

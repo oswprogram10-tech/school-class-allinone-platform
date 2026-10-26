@@ -1,0 +1,77 @@
+{
+  "number": 35,
+  "koreanName": "시트카가문비나무",
+  "scientificName": "Picea sitchensis",
+  "slug": "picea-sitchensis",
+  "groupNumber": 7,
+  "group": "가문비나무류 A",
+  "architecture": "spruce",
+  "signature": "높은 줄기·넓은 하부 가지·회청빛 잎",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-picea-sitchensis-002-v1",
+  "glb": "035-picea-sitchensis/ew3d-nature-conifer-picea-sitchensis-002-v1.glb",
+  "preview": "035-picea-sitchensis/ew3d-nature-conifer-picea-sitchensis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.3585,
+    "depth": 5.6724,
+    "height": 8.732
+  },
+  "triangles": 15122,
+  "bytes": 1912960,
+  "geometrySHA256": "8dd4983eceaf38cd733077e8faed9af041328f17d52794e824acd0542584a898",
+  "fileSHA256": "f20a2509aa18686ccf947662ef1a1750ca5a555418828a0e1bc531272aacacd4",
+  "anchors": {
+    "root": {
+      "position": [
+        0.1758423830757152,
+        0.01097638448783583,
+        -0.2278505766265464
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.170061527786927,
+        1.8064763844878355,
+        -0.17268614924959452
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.1522919652275102,
+        8.518226384487836,
+        -0.5372381967311193
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3843224999999999,
+      "height": 1.7954999999999997,
+      "center": [
+        0.1758423830757152,
+        0.9087263844878356,
+        -0.2278505766265464
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

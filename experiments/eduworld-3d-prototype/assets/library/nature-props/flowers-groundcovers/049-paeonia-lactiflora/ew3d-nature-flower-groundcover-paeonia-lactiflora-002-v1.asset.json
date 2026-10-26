@@ -1,0 +1,62 @@
+{
+  "number": 49,
+  "koreanName": "작약",
+  "scientificName": "Paeonia lactiflora",
+  "modeledTaxon": "Paeonia lactiflora",
+  "slug": "paeonia-lactiflora",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "작약"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-paeonia-lactiflora-002-v1",
+  "glb": "049-paeonia-lactiflora/ew3d-nature-flower-groundcover-paeonia-lactiflora-002-v1.glb",
+  "preview": "049-paeonia-lactiflora/ew3d-nature-flower-groundcover-paeonia-lactiflora-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4969,
+    "depth": 0.5781,
+    "height": 0.6378
+  },
+  "triangles": 3500,
+  "bytes": 447788,
+  "habit": "clump",
+  "floralArchitecture": "double",
+  "leafType": "pinnate",
+  "signature": "clump / double / pinnate 잎 / 10갈래 기본 화피",
+  "petalColor": "ECC3CF",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.012360294358326668,
+        0.0017501276260711044,
+        -0.015369796679007175
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.012360294358326668,
+        0.0017501276260711044,
+        -0.015369796679007175
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "81d94eae5ce9e14e63ef62fecb2ab8ab37c4ed3cdc0c825afa260136b5709d84",
+  "fileSHA256": "f4848aec6269e741c7176eefc427b3b1cb596879f33fc462500706839c824ec3",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

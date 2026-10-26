@@ -1,0 +1,86 @@
+{
+  "number": 349,
+  "koreanName": "습지미나리아재비",
+  "scientificName": "Ranunculus repens",
+  "modeledTaxon": "Ranunculus repens",
+  "slug": "ranunculus-repens",
+  "groupNumber": 10,
+  "group": "습지·물가",
+  "groups": [
+    "습지·물가"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "습지미나리아재비"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-ranunculus-repens-002-v1",
+  "glb": "349-ranunculus-repens/ew3d-nature-flower-groundcover-ranunculus-repens-002-v1.glb",
+  "preview": "349-ranunculus-repens/ew3d-nature-flower-groundcover-ranunculus-repens-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.292,
+    "depth": 0.4449,
+    "height": 0.1329
+  },
+  "triangles": 3568,
+  "bytes": 457368,
+  "habit": "mat",
+  "floralArchitecture": "flat",
+  "leafType": "lobed",
+  "signature": "mat / flat / lobed 잎 / 5갈래 기본 화피",
+  "petalColor": "E6D174",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.025116688290808972,
+        0.003166719950112142,
+        -0.021304042785244615
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.05683042255055364,
+        0.003166719950112142,
+        -0.011493835168218976
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.04839586658421649,
+        0.003166719950112142,
+        0.01345097067853461
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.06672388692643129,
+        0.003166719950112142,
+        -0.12323957769702713
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.07115981591637721,
+        0.003166719950112142,
+        0.10324333063324723
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "be5e2da991b211d92b6e9000fcfea20c3b9c0f4cf8a9ed131ed006fd35c9222c",
+  "fileSHA256": "1834e6d731911e7e013eaf556664846d0d0bc0ad508f3e4f50bae4b20d7ecb31",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

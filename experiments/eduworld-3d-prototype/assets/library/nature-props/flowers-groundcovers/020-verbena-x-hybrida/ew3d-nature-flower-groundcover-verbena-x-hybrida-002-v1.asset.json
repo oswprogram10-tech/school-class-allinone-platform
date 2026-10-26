@@ -1,0 +1,62 @@
+{
+  "number": 20,
+  "koreanName": "버베나",
+  "scientificName": "Verbena x hybrida",
+  "modeledTaxon": "Verbena x hybrida",
+  "slug": "verbena-x-hybrida",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "horticultural-form",
+  "scopeNote": "",
+  "sourceLabels": [
+    "버베나"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-verbena-x-hybrida-002-v1",
+  "glb": "020-verbena-x-hybrida/ew3d-nature-flower-groundcover-verbena-x-hybrida-002-v1.glb",
+  "preview": "020-verbena-x-hybrida/ew3d-nature-flower-groundcover-verbena-x-hybrida-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3522,
+    "depth": 0.3757,
+    "height": 0.3646
+  },
+  "triangles": 6410,
+  "bytes": 814460,
+  "habit": "clump",
+  "floralArchitecture": "corymb",
+  "leafType": "oval",
+  "signature": "clump / corymb / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "C6A9D8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.004228450685808016,
+        0.0012285007043026837,
+        -0.007167515703900534
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.004228450685808016,
+        0.0012285007043026837,
+        -0.007167515703900534
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "f357bc1e32e3bde26ed71a8769d83ff3dd12cbb7a5eef5b8cf15dfd23c6352e4",
+  "fileSHA256": "1698deeaa5819b7ffc779461f68ce52a5fe52fdf97ef1b3685ad89dc8e952629",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

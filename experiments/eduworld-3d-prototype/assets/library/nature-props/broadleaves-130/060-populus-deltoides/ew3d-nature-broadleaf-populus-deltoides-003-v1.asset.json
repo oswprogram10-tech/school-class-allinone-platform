@@ -1,0 +1,80 @@
+{
+  "number": 60,
+  "koreanName": "미루나무",
+  "scientificName": "Populus deltoides",
+  "slug": "populus-deltoides",
+  "groupNumber": 12,
+  "group": "포플러·사시나무",
+  "architecture": "poplar",
+  "leafType": "triangle",
+  "signature": "삼각형 잎·높고 넓은 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-populus-deltoides-003-v1",
+  "glb": "060-populus-deltoides/ew3d-nature-broadleaf-populus-deltoides-003-v1.glb",
+  "preview": "060-populus-deltoides/ew3d-nature-broadleaf-populus-deltoides-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.0106,
+    "depth": 6.2213,
+    "height": 6.6685
+  },
+  "triangles": 2336,
+  "bytes": 301612,
+  "geometrySHA256": "4eff0f6619f26e585234c60a27d993f63b9fef3673a8628df25ff2f6c516d049",
+  "fileSHA256": "5a4cb95924440390b5591c717379c10dcbef26204c3774f77bd3c2ab1b0aa94c",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.22661421426959438,
+        0.014319620659217614,
+        -0.013344496031069353
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.019552744770974878,
+        2.2095196206592176,
+        0.07175403979318738
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.6650048590523222,
+        5.365119620659217,
+        -0.037783396305656705
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.34574399999999994,
+      "height": 2.1952,
+      "center": [
+        -0.22661421426959438,
+        1.1119196206592175,
+        -0.013344496031069353
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

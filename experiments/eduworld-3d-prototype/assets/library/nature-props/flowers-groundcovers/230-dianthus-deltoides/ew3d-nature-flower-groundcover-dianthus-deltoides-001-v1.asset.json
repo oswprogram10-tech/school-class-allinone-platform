@@ -1,0 +1,78 @@
+{
+  "number": 230,
+  "koreanName": "애기패랭이꽃",
+  "scientificName": "Dianthus deltoides",
+  "modeledTaxon": "Dianthus deltoides",
+  "slug": "dianthus-deltoides",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "애기패랭이꽃"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-dianthus-deltoides-001-v1",
+  "glb": "230-dianthus-deltoides/ew3d-nature-flower-groundcover-dianthus-deltoides-001-v1.glb",
+  "preview": "230-dianthus-deltoides/ew3d-nature-flower-groundcover-dianthus-deltoides-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2561,
+    "depth": 0.3731,
+    "height": 0.1222
+  },
+  "triangles": 3972,
+  "bytes": 507884,
+  "habit": "mat",
+  "floralArchitecture": "fringed",
+  "leafType": "lance",
+  "signature": "mat / fringed / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "DDB0CA",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.007266886695546863,
+        0.002763796421477535,
+        0.03193300403868783
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.03908185012679235,
+        0.002763796421477535,
+        0.03193300403868783
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.05019641451141332,
+        0.002763796421477535,
+        0.08457443642029285
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.01649122124965292,
+        0.002763796421477535,
+        -0.07318132672301322
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "61bbf49ce8bf809220f3a6466d8314d56a170012d193089cf7a3ee9d8afc0857",
+  "fileSHA256": "a633c2290971bcc8b23d592a471a5b9b495ee7f898d02ea24ea38659dc80f562",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

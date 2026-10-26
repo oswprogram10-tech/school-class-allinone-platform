@@ -1,0 +1,80 @@
+{
+  "number": 10,
+  "groupNumber": 2,
+  "group": "스쿠터·오토바이",
+  "name": "스텝스루 오토바이",
+  "slug": "stepthrough-motorcycle",
+  "identifyingStructure": "낮은 중앙 차체·넓은 다리 공간",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "스텝스루 오토바이",
+  "scientificName": "stepthrough motorcycle",
+  "form": "stepthrough-motorcycle",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "스텝스루 모터 프레임 · 차체 보강·수납 설계 1",
+  "designFeatures": [
+    "스텝스루 모터 프레임",
+    "차체 보강·수납 설계 1"
+  ],
+  "assetId": "ew3d-v96-stepthrough-motorcycle-001-v1",
+  "glb": "010-stepthrough-motorcycle/ew3d-v96-stepthrough-motorcycle-001-v1.glb",
+  "preview": "010-stepthrough-motorcycle/ew3d-v96-stepthrough-motorcycle-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.46,
+    "depth": 1.5988,
+    "height": 0.9504
+  },
+  "triangles": 1352,
+  "bytes": 177764,
+  "frontAxis": "-Z",
+  "anchors": {
+    "rider-seat": {
+      "position": [
+        -0.0,
+        0.7443982698923638,
+        0.25
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -0.7993982698923638
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "ed5ef3171a55e8b2362d193ebf677f61bba9260b06975034f4435d28fc4d5f62",
+  "fileSHA256": "241f961d271c1669474fcfea721488e1af8294907fe5bdefd83f8fa616f57740",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

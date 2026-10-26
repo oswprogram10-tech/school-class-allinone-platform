@@ -1,0 +1,62 @@
+{
+  "number": 48,
+  "koreanName": "디아시아",
+  "scientificName": "Diascia barberae",
+  "modeledTaxon": "Diascia barberae",
+  "slug": "diascia-barberae",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "오색마삭풀·디아시아"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-diascia-barberae-002-v1",
+  "glb": "048-diascia-barberae/ew3d-nature-flower-groundcover-diascia-barberae-002-v1.glb",
+  "preview": "048-diascia-barberae/ew3d-nature-flower-groundcover-diascia-barberae-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2512,
+    "depth": 0.2344,
+    "height": 0.3391
+  },
+  "triangles": 1938,
+  "bytes": 251000,
+  "habit": "clump",
+  "floralArchitecture": "snap",
+  "leafType": "oval",
+  "signature": "clump / snap / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "C2B2DC",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.010280672353891698,
+        0.0010556130372754748,
+        -0.016034366931531527
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.010280672353891698,
+        0.0010556130372754748,
+        -0.016034366931531527
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "c1fa0c877c6cc03d2b666efc8fb8266c1af10a015a254d4252166387c4f76021",
+  "fileSHA256": "3a31db53aa001d1b8873074c10cea90a42f94079b90793abcb64bf0c023ca02f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "number": 118,
+  "koreanName": "사철나무",
+  "scientificName": "Euonymus japonicus",
+  "slug": "euonymus-japonicus",
+  "groupNumber": 24,
+  "group": "상록 관상수",
+  "architecture": "shrub",
+  "leafType": "oval",
+  "signature": "작은 상록 잎·조밀한 여러 줄기",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-euonymus-japonicus-001-v1",
+  "glb": "118-euonymus-japonicus/ew3d-nature-broadleaf-euonymus-japonicus-001-v1.glb",
+  "preview": "118-euonymus-japonicus/ew3d-nature-broadleaf-euonymus-japonicus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.6143,
+    "depth": 3.5491,
+    "height": 2.524
+  },
+  "triangles": 2584,
+  "bytes": 332736,
+  "geometrySHA256": "f265007d78d0400d5b378228d1a967fcd870472adb663227816a59cfad3791ae",
+  "fileSHA256": "b2c6542488c0d2f86ae3aace969499f144993270906a6a46762886a98a045e56",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.029703266084277757,
+        0.00200341377726989,
+        -0.06634945260508063
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.03976187744268765,
+        0.5220034137772699,
+        -0.04369556395671788
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.015479422539680023,
+        2.03000341377727,
+        0.28173328050107094
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.11284,
+      "height": 0.52,
+      "center": [
+        0.029703266084277757,
+        0.2620034137772699,
+        -0.06634945260508063
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

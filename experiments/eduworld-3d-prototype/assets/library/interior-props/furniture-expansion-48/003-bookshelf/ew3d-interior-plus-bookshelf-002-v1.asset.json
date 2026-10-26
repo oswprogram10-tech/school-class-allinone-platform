@@ -1,0 +1,96 @@
+{
+  "number": 3,
+  "slug": "bookshelf",
+  "koreanName": "책장·전시 선반",
+  "scientificName": "original furniture design",
+  "group": "책장·전시 선반",
+  "form": "bookshelf",
+  "placement": "floor-or-wall-anchor",
+  "kind": "furniture",
+  "variantCount": 6,
+  "designNames": [
+    "낮은 어린이 책장",
+    "높은 도서관 책장",
+    "계단형 전시 선반",
+    "아홉 칸 큐브 선반",
+    "양면 이동식 선반",
+    "ㄱ자 모서리 책장"
+  ],
+  "existingRule": "높이1~2. 진열 공간을 실제로 비우고 책·상자를 분리 배치할 수 있는 기본 빈 선반도 제공합니다.",
+  "variant": 2,
+  "variantName": "높은 도서관 책장",
+  "assetId": "ew3d-interior-plus-bookshelf-002-v1",
+  "glb": "003-bookshelf/ew3d-interior-plus-bookshelf-002-v1.glb",
+  "preview": "003-bookshelf/ew3d-interior-plus-bookshelf-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.32,
+    "depth": 0.41,
+    "height": 1.9
+  },
+  "triangles": 120,
+  "bytes": 21352,
+  "anchors": {
+    "slot-0": {
+      "position": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "slot-1": {
+      "position": [
+        0.0,
+        0.43099999999999994,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "slot-2": {
+      "position": [
+        0.0,
+        0.792,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "slot-3": {
+      "position": [
+        0.0,
+        1.153,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "slot-4": {
+      "position": [
+        0.0,
+        1.514,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "approach": {
+      "position": [
+        0.0,
+        0.0,
+        0.65
+      ],
+      "kind": "shelf-approach"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Static furniture; host supplies sitting, storage, interactive displays, wheel movement and door animations.",
+    "Open shelves, knee space and sink openings are actual geometric spaces. Surface, seating, shelf and approach anchors are embedded GLB nodes."
+  ],
+  "geometrySHA256": "bf8c27e073e230a9c09cfd56cdfd18995ead6186056cc3bf7d79f898af661e61",
+  "fileSHA256": "e244ec4563ebcdcc22bda0b273d3342ea222d4c7be5411dbf6d5a80bfce29f74",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

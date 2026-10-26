@@ -1,0 +1,136 @@
+{
+  "number": 29,
+  "groupNumber": 5,
+  "group": "배송·서비스 밴",
+  "name": "캠핑 밴",
+  "slug": "camper-van",
+  "identifyingStructure": "주거 창문·외부 차양",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "캠핑 밴",
+  "scientificName": "camper van",
+  "form": "camper-van",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "2축 바퀴 · 2단 패널 보강 · 운전석·높은 화물 객실 · 3줄 적재대 · 주거 창문·짐받이 · 화물칸·부속 설계 1",
+  "designFeatures": [
+    "2축 바퀴",
+    "2단 패널 보강",
+    "운전석·높은 화물 객실",
+    "3줄 적재대",
+    "주거 창문·짐받이",
+    "화물칸·부속 설계 1"
+  ],
+  "assetId": "ew3d-v96-camper-van-001-v1",
+  "glb": "029-camper-van/ew3d-v96-camper-van-001-v1.glb",
+  "preview": "029-camper-van/ew3d-v96-camper-van-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3146,
+    "depth": 2.985,
+    "height": 1.9509
+  },
+  "triangles": 1756,
+  "bytes": 230088,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.53,
+        0.2388573384845468,
+        0.912
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.53,
+        0.2388573384845468,
+        0.912
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.53,
+        0.2388573384845468,
+        -0.912
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.53,
+        0.2388573384845468,
+        -0.912
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "cab-4": {
+      "position": [
+        -0.0,
+        0.9338573384845468,
+        -0.855
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.4925
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "698b25b07ee0c11d01b25dd0350d6924927d21abeed1f53cdeb0d3d106596e66",
+  "fileSHA256": "c9f0892b5ea5bde2459789ba790291604c58d3b3a90273b65d40ed79edead7eb",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

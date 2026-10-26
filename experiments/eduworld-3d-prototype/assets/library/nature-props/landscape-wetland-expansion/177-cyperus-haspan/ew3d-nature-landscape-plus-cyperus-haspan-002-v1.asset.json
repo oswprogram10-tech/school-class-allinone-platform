@@ -1,0 +1,81 @@
+{
+  "number": 177,
+  "koreanName": "드워프파피루스",
+  "scientificName": "Cyperus haspan",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "papyrus",
+  "height": 0.4,
+  "seed": 3585561358,
+  "variantCount": 2,
+  "slug": "cyperus-haspan",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "방사형의 가는 꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-cyperus-haspan-002-v1",
+  "glb": "177-cyperus-haspan/ew3d-nature-landscape-plus-cyperus-haspan-002-v1.glb",
+  "preview": "177-cyperus-haspan/ew3d-nature-landscape-plus-cyperus-haspan-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5523,
+    "depth": 0.5446,
+    "height": 0.374
+  },
+  "triangles": 4056,
+  "bytes": 518480,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.11787179576948809,
+        0.00039560569760064917,
+        0.028386197794983678
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.13230900851558455,
+        0.00039560569760064917,
+        0.1256571431043364
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.01353982647183265,
+        0.00039560569760064917,
+        -0.11506251340663286
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.026128204230511903,
+        0.00039560569760064917,
+        0.028386197794983678
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "bbe0af9156c92f25372fa61fb56ad4dd88fcb37935577a18cd3c030d3cfdee0e",
+  "fileSHA256": "8132307fa20da3692bb3fc25b73f84f7f7f91516cdf80f7cc75129d6f0afb8d6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

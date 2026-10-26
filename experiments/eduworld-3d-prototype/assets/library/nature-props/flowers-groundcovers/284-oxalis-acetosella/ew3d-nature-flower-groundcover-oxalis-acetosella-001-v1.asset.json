@@ -1,0 +1,78 @@
+{
+  "number": 284,
+  "koreanName": "괭이밥류",
+  "scientificName": "Oxalis acetosella",
+  "modeledTaxon": "Oxalis acetosella",
+  "slug": "oxalis-acetosella",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "괭이밥류"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-oxalis-acetosella-001-v1",
+  "glb": "284-oxalis-acetosella/ew3d-nature-flower-groundcover-oxalis-acetosella-001-v1.glb",
+  "preview": "284-oxalis-acetosella/ew3d-nature-flower-groundcover-oxalis-acetosella-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2662,
+    "depth": 0.3016,
+    "height": 0.0941
+  },
+  "triangles": 6144,
+  "bytes": 781564,
+  "habit": "mat",
+  "floralArchitecture": "flat",
+  "leafType": "clover",
+  "signature": "mat / flat / clover 잎 / 5갈래 기본 화피",
+  "petalColor": "E7D7E0",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.015668824271413313,
+        0.002064560345038401,
+        0.027324238345139792
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.046280884639836734,
+        0.002064560345038401,
+        0.027324238345139792
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.03962182691282726,
+        0.002064560345038401,
+        0.07797533242634042
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.024544392739032778,
+        0.002064560345038401,
+        -0.0738157879766711
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "add926042cc322753b110b5b46d88a003b79774bd04338b9e0450799b184ce20",
+  "fileSHA256": "1a5b0ec51ee94ce19bbacb8d938096821586401a828747dff81b1a0edf1eda09",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

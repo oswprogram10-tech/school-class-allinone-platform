@@ -1,0 +1,62 @@
+{
+  "number": 68,
+  "koreanName": "수염패랭이꽃",
+  "scientificName": "Dianthus barbatus",
+  "modeledTaxon": "Dianthus barbatus",
+  "slug": "dianthus-barbatus",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "수염패랭이꽃"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-dianthus-barbatus-002-v1",
+  "glb": "068-dianthus-barbatus/ew3d-nature-flower-groundcover-dianthus-barbatus-002-v1.glb",
+  "preview": "068-dianthus-barbatus/ew3d-nature-flower-groundcover-dianthus-barbatus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3498,
+    "depth": 0.317,
+    "height": 0.3667
+  },
+  "triangles": 7688,
+  "bytes": 975512,
+  "habit": "clump",
+  "floralArchitecture": "corymb",
+  "leafType": "lance",
+  "signature": "clump / corymb / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "DDB0CA",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.02191453926293331,
+        0.0013282993453904745,
+        -0.007053852996264695
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.02191453926293331,
+        0.0013282993453904745,
+        -0.007053852996264695
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "0135c55475d3c4964b91ea1e558b3fd50bd6d2cfd7245aa9422ec1a3e5c7e0d9",
+  "fileSHA256": "d05ab2d4ec3d36581922efcf7d279e3a8619a166f90c3e785da195f9119ef1e6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

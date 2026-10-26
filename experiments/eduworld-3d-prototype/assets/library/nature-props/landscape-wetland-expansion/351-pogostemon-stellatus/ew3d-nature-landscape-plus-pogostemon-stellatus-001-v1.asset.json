@@ -1,0 +1,65 @@
+{
+  "number": 351,
+  "koreanName": "포고스테몬 스텔라투스",
+  "scientificName": "Pogostemon stellatus",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "needle-whorl",
+  "height": 0.45,
+  "seed": 4001026910,
+  "variantCount": 2,
+  "slug": "pogostemon-stellatus",
+  "source": {
+    "title": "Tropica aquatic plant profiles",
+    "url": "https://tropica.com/en/plants/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "바늘형 잎의 돌려나기",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-pogostemon-stellatus-001-v1",
+  "glb": "351-pogostemon-stellatus/ew3d-nature-landscape-plus-pogostemon-stellatus-001-v1.glb",
+  "preview": "351-pogostemon-stellatus/ew3d-nature-landscape-plus-pogostemon-stellatus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4004,
+    "depth": 0.4206,
+    "height": 0.4222
+  },
+  "triangles": 1024,
+  "bytes": 135160,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.013843268166699327,
+        0.0004921569014592071,
+        0.007999125139947327
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.013843268166699327,
+        0.5629921569014592,
+        0.007999125139947327
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "9182fa94b6aa3ea6adab87cb0929003a9adf282a8aa95ce92a70570db19587d6",
+  "fileSHA256": "88de21ca60a48594bca3454f6311047f4c85e591abd8f341a45489f6d0d74e26",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

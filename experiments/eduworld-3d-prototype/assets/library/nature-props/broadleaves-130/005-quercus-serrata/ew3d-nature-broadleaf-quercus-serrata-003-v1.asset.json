@@ -1,0 +1,80 @@
+{
+  "number": 5,
+  "koreanName": "졸참나무",
+  "scientificName": "Quercus serrata",
+  "slug": "quercus-serrata",
+  "groupNumber": 1,
+  "group": "국내 참나무",
+  "architecture": "oak",
+  "leafType": "toothed",
+  "signature": "작은 톱니 잎·둥근 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-quercus-serrata-003-v1",
+  "glb": "005-quercus-serrata/ew3d-nature-broadleaf-quercus-serrata-003-v1.glb",
+  "preview": "005-quercus-serrata/ew3d-nature-broadleaf-quercus-serrata-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.0817,
+    "depth": 5.8002,
+    "height": 5.7216
+  },
+  "triangles": 3976,
+  "bytes": 508856,
+  "geometrySHA256": "362a2efa09fd8fbbcbc9f1ef39693d891b72131de5071ecab4f299df5a8d069b",
+  "fileSHA256": "8b4a1c9b5e7bbc7e1c518071077a39dbd07d6c71cd63d6096944888c27ac8c97",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.23943362373071309,
+        0.018024460543286557,
+        0.040161965425144386
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.12056595395739556,
+        1.4880244605432866,
+        0.11122690937202047
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.12594677722470993,
+        4.604424460543287,
+        0.49347431857453183
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.29635199999999995,
+      "height": 1.47,
+      "center": [
+        -0.23943362373071309,
+        0.7530244605432865,
+        0.040161965425144386
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

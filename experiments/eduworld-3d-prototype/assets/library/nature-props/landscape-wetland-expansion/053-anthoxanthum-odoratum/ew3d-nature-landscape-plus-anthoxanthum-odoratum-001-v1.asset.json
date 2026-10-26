@@ -1,0 +1,73 @@
+{
+  "number": 53,
+  "koreanName": "향기풀",
+  "scientificName": "Anthoxanthum odoratum",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "grain-spike",
+  "height": 0.4,
+  "seed": 3956860217,
+  "variantCount": 2,
+  "slug": "anthoxanthum-odoratum",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "축을 따라 달린 낟알",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-anthoxanthum-odoratum-001-v1",
+  "glb": "053-anthoxanthum-odoratum/ew3d-nature-landscape-plus-anthoxanthum-odoratum-001-v1.glb",
+  "preview": "053-anthoxanthum-odoratum/ew3d-nature-landscape-plus-anthoxanthum-odoratum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5272,
+    "depth": 0.3678,
+    "height": 0.4288
+  },
+  "triangles": 2232,
+  "bytes": 288308,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.10494442573312718,
+        0.00034160007627791395,
+        -0.04534583138709164
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.1035395778377667,
+        0.00034160007627791395,
+        0.035713289704035645
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.015055574266872818,
+        0.00034160007627791395,
+        -0.04534583138709164
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "aaa04d6197f46a81410af47c2957a9792ae047923f74595c84a5c6ad736c21bd",
+  "fileSHA256": "625a33ce9fa3d7caf42e7b67ff9d735df3a5f4aabf34f231b77eeb933475cc1d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

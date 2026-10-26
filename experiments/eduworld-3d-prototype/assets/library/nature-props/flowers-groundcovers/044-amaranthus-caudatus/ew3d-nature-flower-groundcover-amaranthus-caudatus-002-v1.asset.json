@@ -1,0 +1,62 @@
+{
+  "number": 44,
+  "koreanName": "꼬리맨드라미",
+  "scientificName": "Amaranthus caudatus",
+  "modeledTaxon": "Amaranthus caudatus",
+  "slug": "amaranthus-caudatus",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "꼬리맨드라미"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-amaranthus-caudatus-002-v1",
+  "glb": "044-amaranthus-caudatus/ew3d-nature-flower-groundcover-amaranthus-caudatus-002-v1.glb",
+  "preview": "044-amaranthus-caudatus/ew3d-nature-flower-groundcover-amaranthus-caudatus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9062,
+    "depth": 0.7713,
+    "height": 0.8577
+  },
+  "triangles": 12876,
+  "bytes": 1629180,
+  "habit": "clump",
+  "floralArchitecture": "tail",
+  "leafType": "large-oval",
+  "signature": "clump / tail / large-oval 잎 / 5갈래 기본 화피",
+  "petalColor": "C29C9C",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.06642874008076619,
+        0.0021923304963751412,
+        -0.03045710781740496
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.06642874008076619,
+        0.0021923304963751412,
+        -0.03045710781740496
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "98b938480c0e5d8fde2c256083bdb50561c98195fbf2a4065946f101f1388347",
+  "fileSHA256": "7b8907f6531447049d62decf3f61557d0a7524d3179de8f263463876312eb09c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

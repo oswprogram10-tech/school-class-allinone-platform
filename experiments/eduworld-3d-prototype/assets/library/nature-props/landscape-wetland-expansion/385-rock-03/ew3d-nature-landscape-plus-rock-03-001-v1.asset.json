@@ -1,0 +1,54 @@
+{
+  "number": 385,
+  "koreanName": "층리 사암",
+  "scientificName": "designed landscape asset",
+  "group": "바위",
+  "groupNumber": 13,
+  "kind": "extra",
+  "form": "rock",
+  "designIndex": 2,
+  "variantCount": 1,
+  "seed": 10712,
+  "height": 1.0,
+  "slug": "rock-03",
+  "placement": "ground-root",
+  "sourceScope": "게임용 독자 조형",
+  "visualSignature": "층리 사암",
+  "variant": 1,
+  "variantName": "층리 사암",
+  "assetId": "ew3d-nature-landscape-plus-rock-03-001-v1",
+  "glb": "385-rock-03/ew3d-nature-landscape-plus-rock-03-001-v1.glb",
+  "preview": "385-rock-03/ew3d-nature-landscape-plus-rock-03-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.8094,
+    "depth": 1.3294,
+    "height": 0.55
+  },
+  "triangles": 204,
+  "bytes": 31208,
+  "anchors": {
+    "placement": {
+      "position": [
+        0.0019814670976733284,
+        0.0,
+        0.02134700616873364
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "fa66d30b94b92fedce2233d354333d5ad6b132f9a57a63d7e88a92e41dc01ff7",
+  "fileSHA256": "e5001994aefe3004d49d9651b2a48f6a88d2d458aab96706413383827a16863e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

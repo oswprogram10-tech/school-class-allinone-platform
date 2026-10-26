@@ -1,0 +1,166 @@
+{
+  "number": 93,
+  "groupNumber": 16,
+  "group": "미술·공예",
+  "name": "도예가",
+  "slug": "ceramic-artist",
+  "kind": "character",
+  "identifyingFeatures": "흙 묻은 앞치마 표현·점토 작품·도예 도구",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "도예가",
+  "scientificName": "ceramic artist",
+  "form": "ceramic-artist",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-ceramic-artist-002-v1",
+  "glb": "093-ceramic-artist/ew3d-c132-ceramic-artist-002-v1.glb",
+  "preview": "093-ceramic-artist/ew3d-c132-ceramic-artist-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6992,
+    "depth": 0.6639,
+    "height": 1.8139
+  },
+  "nominalBodyHeightGameUnits": 1.766,
+  "triangles": 1178,
+  "bytes": 158648,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.20389828523768974,
+        1.06999422965955,
+        0.20098515847548487
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.21390898539127734,
+        1.14132717830352,
+        0.22136600094519054
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.08568939891339661,
+        1.570343912290825,
+        0.040995545088295005
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.024367150423014232,
+        1.570343912290825,
+        0.040995545088295005
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.030661124245191185,
+        1.548944027697634,
+        -0.13529874227465938
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.030661124245191185,
+        0.0,
+        -0.09963226795267438
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.16619372666873417,
+        0.0,
+        -0.15567958474436508
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.1048714781783518,
+        0.0,
+        -0.04358495116098368
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.030661124245191185,
+        1.0394229659549914,
+        0.4557456893468062
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.030661124245191185,
+        0.05,
+        0.3319738721073195
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "apron 역할 의상",
+    "work 정적 자세",
+    "hairnet 머리 장비",
+    "clay 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "apron",
+    "headgear": "hairnet",
+    "primary": "clay",
+    "secondary": "none",
+    "pose": "work"
+  },
+  "visualSignature": "둥근 곱슬 머리 · apron 역할 의상 · work 정적 자세 · hairnet 머리 장비 · clay 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "7cabe69a592fab1aaea16802ee6c356b2bdb2b8d8febfc733c82350cef929a56",
+  "fileSHA256": "c1bbe2309b482f59afd2cd3d359023fb8895dd68c5ada3cbeec5a0013a771ce5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

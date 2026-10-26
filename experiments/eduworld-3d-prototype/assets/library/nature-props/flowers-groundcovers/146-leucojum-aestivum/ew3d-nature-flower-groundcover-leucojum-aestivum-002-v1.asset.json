@@ -1,0 +1,62 @@
+{
+  "number": 146,
+  "koreanName": "여름눈꽃",
+  "scientificName": "Leucojum aestivum",
+  "modeledTaxon": "Leucojum aestivum",
+  "slug": "leucojum-aestivum",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "여름눈꽃"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-leucojum-aestivum-002-v1",
+  "glb": "146-leucojum-aestivum/ew3d-nature-flower-groundcover-leucojum-aestivum-002-v1.glb",
+  "preview": "146-leucojum-aestivum/ew3d-nature-flower-groundcover-leucojum-aestivum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5424,
+    "depth": 0.5378,
+    "height": 0.2999
+  },
+  "triangles": 1230,
+  "bytes": 161772,
+  "habit": "clump",
+  "floralArchitecture": "snowflake",
+  "leafType": "blade",
+  "signature": "clump / snowflake / blade 잎 / 6갈래 기본 화피",
+  "petalColor": "F0EBDF",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.004899151007066643,
+        0.001394711236950981,
+        -0.02144375199105751
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.004899151007066643,
+        0.001394711236950981,
+        -0.02144375199105751
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "d9d37f6263e1a6fabae54a809649d9c65439bd97b23964f55cf39fba7d6c215c",
+  "fileSHA256": "5de29bc47bdaa9ae6b7cf022ccffa1d7a2115ae1f02ffde53b8d5384a7a21a17",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

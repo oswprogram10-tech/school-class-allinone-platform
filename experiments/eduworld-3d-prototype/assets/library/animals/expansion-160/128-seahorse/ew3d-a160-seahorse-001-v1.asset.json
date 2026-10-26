@@ -1,0 +1,118 @@
+{
+  "number": 128,
+  "groupNumber": 16,
+  "group": "바다 어류",
+  "koreanName": "해마",
+  "slug": "seahorse",
+  "silhouetteCue": "말 모양 머리·세운 몸통·말린 꼬리",
+  "habitat": "바다·해양 관찰 수조",
+  "placement": "underwater",
+  "scaleClass": "소형–초대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/128-seahorse/ew3d-a160-seahorse-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "seahorse",
+  "form": "seahorse",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-seahorse-001-v1",
+  "glb": "128-seahorse/ew3d-a160-seahorse-001-v1.glb",
+  "preview": "128-seahorse/ew3d-a160-seahorse-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0403,
+    "depth": 0.1154,
+    "height": 0.16
+  },
+  "triangles": 1708,
+  "bytes": 225156,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.014587266655355018,
+        0.14409266428919862,
+        0.021735487102218388
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.014632883882885746,
+        0.14409266428919862,
+        0.021735487102218388
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "swim-centre": {
+      "position": [
+        2.2808613765364083e-05,
+        0.08229139961102969,
+        -0.00786284604865102
+      ],
+      "kind": "swim-centre"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.07998065126182552,
+        0.05771629809257166
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "곧게 선 몸·말 모양 머리·가는 주둥이·말린 꼬리"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "bodyPlan": "seahorse"
+  },
+  "recommendedDisplayScale": 1.8754535957572835,
+  "appliedScale": 1.0,
+  "geometrySHA256": "1c977cc2dd96d0454b38be2f1b9764f7edfde5934fa90d2928c4d483be0872a7",
+  "fileSHA256": "2c42401b3c07056be85161d9d3c8905a447722fd5d248419d4c53eb8ea1be49d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

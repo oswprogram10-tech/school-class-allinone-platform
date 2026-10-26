@@ -1,0 +1,62 @@
+{
+  "number": 141,
+  "koreanName": "아마릴리스",
+  "scientificName": "Amaryllis belladonna",
+  "modeledTaxon": "Amaryllis belladonna",
+  "slug": "amaryllis-belladonna",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "아마릴리스"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-amaryllis-belladonna-001-v1",
+  "glb": "141-amaryllis-belladonna/ew3d-nature-flower-groundcover-amaryllis-belladonna-001-v1.glb",
+  "preview": "141-amaryllis-belladonna/ew3d-nature-flower-groundcover-amaryllis-belladonna-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7943,
+    "depth": 0.73,
+    "height": 0.5444
+  },
+  "triangles": 1076,
+  "bytes": 142364,
+  "habit": "clump",
+  "floralArchitecture": "lily",
+  "leafType": "blade",
+  "signature": "clump / lily / blade 잎 / 5갈래 기본 화피",
+  "petalColor": "DDA7B8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.013946877877665825,
+        0.0017259703939544197,
+        0.07196962300739174
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.013946877877665825,
+        0.0017259703939544197,
+        0.07196962300739174
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "c86503e128ace192d370e8ea24350da7666b328ce86219a56ba659861da7bc73",
+  "fileSHA256": "7c19442938467408660edfdfa8c2ba3dd7f001bdff3a983cd98e578b1cace2b6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

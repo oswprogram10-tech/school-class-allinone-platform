@@ -1,0 +1,26 @@
+[
+  {
+    "suite": "test_firebase_foundation.py",
+    "returncode": 0,
+    "summary": [
+      "Ran 14 tests in 8.467s",
+      "OK"
+    ]
+  },
+  {
+    "suite": "test_firebase_build_source.py",
+    "returncode": 0,
+    "summary": [
+      "Ran 3 tests in 0.750s",
+      "OK"
+    ]
+  },
+  {
+    "suite": "test_essay_assets.py",
+    "returncode": 0,
+    "summary": [
+      "Ran 5 tests in 0.305s",
+      "OK"
+    ]
+  }
+]

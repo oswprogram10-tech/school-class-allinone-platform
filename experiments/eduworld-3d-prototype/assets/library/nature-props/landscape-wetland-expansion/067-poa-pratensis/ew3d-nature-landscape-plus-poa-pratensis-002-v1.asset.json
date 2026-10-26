@@ -1,0 +1,97 @@
+{
+  "number": 67,
+  "koreanName": "켄터키블루그라스",
+  "scientificName": "Poa pratensis",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "lawn-panicle",
+  "height": 0.14,
+  "seed": 3542191901,
+  "variantCount": 2,
+  "slug": "poa-pratensis",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "낮은 잔디와 작은 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-poa-pratensis-002-v1",
+  "glb": "067-poa-pratensis/ew3d-nature-landscape-plus-poa-pratensis-002-v1.glb",
+  "preview": "067-poa-pratensis/ew3d-nature-landscape-plus-poa-pratensis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3977,
+    "depth": 0.3705,
+    "height": 0.1633
+  },
+  "triangles": 10320,
+  "bytes": 1308464,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.13737992460582232,
+        0.00013872742716557513,
+        0.010459137892936302
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.1128008796792503,
+        0.00013872742716557513,
+        0.10773008320228904
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.005968302364501601,
+        0.00013872742716557513,
+        -0.13298957330868022
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.08099622784838273,
+        0.00013872742716557513,
+        0.12473679715364963
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        -0.1484191413025775,
+        0.00013872742716557513,
+        -0.014621231073753047
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.006620075394177652,
+        0.00013872742716557513,
+        0.010459137892936302
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "3cf05538e2b840ae888f5d5a8271b523c8725a2012d9d20fa597b69285d4d94e",
+  "fileSHA256": "3b59a7673234c41591adbf2ceb476a6842864d0995f39888e5caac4dc809a7af",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -533,6 +533,84 @@ class TestTogetherInquiryWorkflow(unittest.TestCase):
         self.assertEqual(g_summary["reflection"]["evidence_used"], "온도계 눈금 관찰 자료")
         self.assertEqual(g_summary["reflection"]["next_improvements"], "시간을 더 아껴 쓰겠습니다.")
 
+    # 14. Student Home: only activity-assigned students see minimal cards
+    def test_14_student_assigned_activity_listing_and_authorization(self):
+        def create(title, status=None):
+            act = self.inquiry_service.create_activity("t1", {
+                "class_id": "c1", "title": title, "learning_goal": "목표",
+            })
+            if status:
+                self.inquiry_service.set_activity_status("t1", act["id"], status)
+            return act
+
+        def assign(act_id, student_ids):
+            return self.inquiry_service.manual_assign_groups(
+                "t1",
+                act_id,
+                [{"name": "1모둠", "members": [{"student_id": s} for s in student_ids]}],
+            )[0]["id"]
+
+        main = create("진행 중 탐구", "in_progress")
+        assign(main["id"], ["s1", "s2"])
+        other = create("다른 학생 탐구", "in_progress")
+        assign(other["id"], ["s3", "s4"])
+        paused = create("일시 정지 탐구", "paused")
+        assign(paused["id"], ["s1"])
+        finished = create("끝난 탐구", "finished")
+        assign(finished["id"], ["s1"])
+        inactive_group_act = create("비활성 모둠 탐구", "in_progress")
+        inactive_group = assign(inactive_group_act["id"], ["s1"])
+        with self.inquiry_service.connection() as db:
+            db.execute("UPDATE inquiry_groups SET status='inactive' WHERE id=?", (inactive_group,))
+        deleted = create("삭제된 탐구", "in_progress")
+        assign(deleted["id"], ["s1"])
+        self.inquiry_service.delete_activity("t1", deleted["id"])
+        create("모둠 미배정 탐구", "in_progress")
+
+        # Inactive membership and inactive account are excluded.
+        inactive_membership_act = create("비활성 멤버십 탐구", "in_progress")
+        assign(inactive_membership_act["id"], ["s5"])
+        with self.inquiry_service.connection() as db:
+            db.execute("UPDATE class_members SET status='inactive' WHERE class_id='c1' AND student_id='s5'")
+        inactive_user_act = create("비활성 계정 탐구", "in_progress")
+        assign(inactive_user_act["id"], ["s6"])
+        with self.inquiry_service.connection() as db:
+            db.execute("UPDATE users SET status='inactive' WHERE id='s6'")
+
+        cards = self.inquiry_service.list_student_activities("s1")
+        self.assertEqual(
+            [card["title"] for card in cards],
+            ["진행 중 탐구", "일시 정지 탐구", "끝난 탐구"],
+        )
+        self.assertEqual([card["status"] for card in cards], ["in_progress", "paused", "finished"])
+        self.assertEqual(len({card["id"] for card in cards}), 3)
+        for card in cards:
+            self.assertEqual(set(card.keys()), {"id", "class_id", "title", "status"})
+            self.assertEqual(card["class_id"], "c1")
+            self.assertNotIn("entry_code", card)
+            self.assertNotIn("learning_goal", card)
+            self.assertNotIn("groups", card)
+
+        # The card state is activity state, never per-student completion.
+        self.assertNotIn("finished", [card["status"] for card in self.inquiry_service.list_student_activities("s2")])
+        self.assertEqual([card["id"] for card in self.inquiry_service.list_student_activities("s2")], [main["id"]])
+        self.assertEqual([card["id"] for card in self.inquiry_service.list_student_activities("s3")], [other["id"]])
+        self.assertEqual(self.inquiry_service.list_student_activities("s5"), [])
+
+        # Teacher role, unknown session, and inactive account are rejected.
+        for actor in ("t1", "t2", "missing_user"):
+            with self.assertRaises(InquiryError) as ctx:
+                self.inquiry_service.list_student_activities(actor)
+            self.assertIn(ctx.exception.status, (401, 403))
+        with self.assertRaises(InquiryError) as ctx:
+            self.inquiry_service.list_student_activities("s6")
+        self.assertEqual(ctx.exception.status, 401)
+
+        # Inactive class hides all assigned cards.
+        with self.inquiry_service.connection() as db:
+            db.execute("UPDATE classes SET status='inactive' WHERE id='c1'")
+        self.assertEqual(self.inquiry_service.list_student_activities("s1"), [])
+
 
 class MockHandler:
     def __init__(self, path, method="GET", cookie=None, body=None, content_type=None):
@@ -982,6 +1060,77 @@ class TestInquiryApiDispatcher(unittest.TestCase):
         )
         self.assertTrue(inquiry_api.dispatch(h_foreign_student))
         self.assertEqual(h_foreign_student.status, 403)
+
+    def test_api_student_activities_listing_and_tampered_entry(self):
+        from 서버 import inquiry_api
+
+        act_main = self.inquiry_service.create_activity(self.t_user["id"], {
+            "class_id": self.class_obj["id"], "title": "내 탐구", "learning_goal": "목표",
+        })
+        self.inquiry_service.set_activity_status(self.t_user["id"], act_main["id"], "in_progress")
+        main_groups = self.inquiry_service.auto_assign_groups(self.t_user["id"], act_main["id"], group_size=2)
+        own_group = next(
+            g["id"] for g in main_groups
+            if any(m["student_id"] == self.s1["id"] for m in g["members"])
+        )
+
+        act_other = self.inquiry_service.create_activity(self.t_user["id"], {
+            "class_id": self.class_obj["id"], "title": "다른 학생 탐구", "learning_goal": "목표",
+        })
+        other_group = self.inquiry_service.manual_assign_groups(
+            self.t_user["id"], act_other["id"],
+            [{"name": "2모둠", "members": [{"student_id": self.s2["id"]}]}],
+        )[0]["id"]
+
+        h_list = MockHandler(
+            path="/api/inquiry/student-activities",
+            method="GET",
+            cookie=f"essay_session={self.s1_token}",
+        )
+        self.assertTrue(inquiry_api.dispatch(h_list))
+        self.assertEqual(h_list.status, 200)
+        self.assertEqual([a["id"] for a in h_list.response_payload["activities"]], [act_main["id"]])
+        card = h_list.response_payload["activities"][0]
+        self.assertEqual(set(card.keys()), {"id", "class_id", "title", "status"})
+        self.assertNotIn("entry_code", card)
+
+        h_teacher = MockHandler(
+            path="/api/inquiry/student-activities",
+            method="GET",
+            cookie=f"essay_session={self.t_token}",
+        )
+        self.assertTrue(inquiry_api.dispatch(h_teacher))
+        self.assertEqual(h_teacher.status, 403)
+
+        h_anon = MockHandler(path="/api/inquiry/student-activities", method="GET")
+        self.assertTrue(inquiry_api.dispatch(h_anon))
+        self.assertEqual(h_anon.status, 401)
+
+        # A tampered activity_id cannot reach another student's workspace.
+        h_tamper = MockHandler(
+            path=f"/api/inquiry/workspace?activity_id={act_other['id']}",
+            method="GET",
+            cookie=f"essay_session={self.s1_token}",
+        )
+        self.assertTrue(inquiry_api.dispatch(h_tamper))
+        self.assertEqual(h_tamper.status, 403)
+
+        # Nor can a foreign group_id on an assigned activity.
+        h_group = MockHandler(
+            path=f"/api/inquiry/workspace?activity_id={act_main['id']}&group_id={other_group}",
+            method="GET",
+            cookie=f"essay_session={self.s1_token}",
+        )
+        self.assertTrue(inquiry_api.dispatch(h_group))
+        self.assertEqual(h_group.status, 403)
+
+        h_own = MockHandler(
+            path=f"/api/inquiry/workspace?activity_id={act_main['id']}&group_id={own_group}",
+            method="GET",
+            cookie=f"essay_session={self.s1_token}",
+        )
+        self.assertTrue(inquiry_api.dispatch(h_own))
+        self.assertEqual(h_own.status, 200)
 
     def test_api_game_launch_verification_and_fallback(self):
         from 서버 import inquiry_api

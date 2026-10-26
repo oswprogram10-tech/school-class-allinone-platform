@@ -1,0 +1,33 @@
+{
+  "number": 1,
+  "slug": "broadleaf",
+  "koreanName": "독립 활엽수",
+  "variant": 2,
+  "variantName": "넓은 그늘",
+  "group": "자연물",
+  "folder": "nature-props",
+  "assetId": "ew3d-nature-broadleaf-002",
+  "glb": "nature-props/ew3d-nature-broadleaf-002-v1.glb",
+  "preview": "nature-props/ew3d-nature-broadleaf-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.2348,
+    "depth": 2.843,
+    "height": 4.4145
+  },
+  "triangles": 400,
+  "bytes": 55180,
+  "geometrySHA256": "708d0adb73f2e889dd0d31d1e1f621404e503a6335e55c564fb7e89d66e04038",
+  "fileSHA256": "2e629d989863991bb4e315534dea8bcdf5168eb3001a17351fa5d8b2dd1f122f",
+  "anchors": {},
+  "regions": [],
+  "notes": [],
+  "rule": "높이3~6. 수관3~6덩이와 연결된 줄기로 만들고 가지가 수관에 닿게 합니다. 아래 가지로 길·입구를 가리지 않습니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

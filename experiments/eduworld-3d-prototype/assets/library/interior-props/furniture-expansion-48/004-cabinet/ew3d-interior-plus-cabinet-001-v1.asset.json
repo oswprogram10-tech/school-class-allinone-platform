@@ -1,0 +1,90 @@
+{
+  "number": 4,
+  "slug": "cabinet",
+  "koreanName": "수납장·사물함",
+  "scientificName": "original furniture design",
+  "group": "수납장·사물함",
+  "form": "cabinet",
+  "placement": "floor-or-wall-anchor",
+  "kind": "furniture",
+  "variantCount": 6,
+  "designNames": [
+    "낮은 양문 수납장",
+    "세 칸 키높은 사물함",
+    "네 단 서랍장",
+    "여섯 칸 개방·문 혼합장",
+    "중앙 전시형 수납장",
+    "미닫이 전면 수납장"
+  ],
+  "existingRule": "높이0.8~1.8. 문과 손잡이 위치를 명확히 하고 개폐용이 필요하면 문을 독립 부품으로 설계합니다.",
+  "variant": 1,
+  "variantName": "낮은 양문 수납장",
+  "assetId": "ew3d-interior-plus-cabinet-001-v1",
+  "glb": "004-cabinet/ew3d-interior-plus-cabinet-001-v1.glb",
+  "preview": "004-cabinet/ew3d-interior-plus-cabinet-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.255,
+    "depth": 0.542,
+    "height": 0.92
+  },
+  "triangles": 168,
+  "bytes": 28036,
+  "anchors": {
+    "slot-0": {
+      "position": [
+        0.0,
+        0.15,
+        -0.03349999999999999
+      ],
+      "kind": "shelf-surface"
+    },
+    "slot-1": {
+      "position": [
+        0.0,
+        0.5325,
+        -0.03349999999999999
+      ],
+      "kind": "shelf-surface"
+    },
+    "hinge-2": {
+      "position": [
+        -0.5874999999999999,
+        0.5,
+        0.21650000000000003
+      ],
+      "kind": "static-door-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "hinge-3": {
+      "position": [
+        0.012499999999999956,
+        0.5,
+        0.21650000000000003
+      ],
+      "kind": "static-door-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Static furniture; host supplies sitting, storage, interactive displays, wheel movement and door animations.",
+    "Open shelves, knee space and sink openings are actual geometric spaces. Surface, seating, shelf and approach anchors are embedded GLB nodes."
+  ],
+  "geometrySHA256": "9ff148d23e26e6420040cad46b7277d01c4ad62ddebdc535a2e863124e067313",
+  "fileSHA256": "402ef9422ca2e7bafb4fa7fd50ba5e9b3d6dfc73806e39e44c3394db1da65b26",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

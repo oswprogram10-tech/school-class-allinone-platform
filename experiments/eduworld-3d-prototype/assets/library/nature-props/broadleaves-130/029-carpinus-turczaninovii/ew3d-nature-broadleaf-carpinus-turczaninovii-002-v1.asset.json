@@ -1,0 +1,79 @@
+{
+  "number": 29,
+  "koreanName": "소사나무",
+  "scientificName": "Carpinus turczaninovii",
+  "slug": "carpinus-turczaninovii",
+  "groupNumber": 6,
+  "group": "서어나무",
+  "architecture": "hornbeam",
+  "leafType": "toothed",
+  "signature": "작은 잎·낮게 갈라지는 섬 수형",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-carpinus-turczaninovii-002-v1",
+  "glb": "029-carpinus-turczaninovii/ew3d-nature-broadleaf-carpinus-turczaninovii-002-v1.glb",
+  "preview": "029-carpinus-turczaninovii/ew3d-nature-broadleaf-carpinus-turczaninovii-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.073,
+    "depth": 5.8512,
+    "height": 4.244
+  },
+  "triangles": 4596,
+  "bytes": 586148,
+  "geometrySHA256": "bc204b32be4e76b8b3e25aa95a4b29c8899dc6dcf5ef3b7e15cb4451224f2036",
+  "fileSHA256": "fe7b81e1adaa876c7deed1582fec7fe3ec68aa44e08ef21066b19fc40b38d451",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.2227749993590582,
+        0.007060005316040127,
+        -0.06809874104397662
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.17530407089592856,
+        1.4048200053160402,
+        -0.029760658309543282
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.2934077341585499,
+        3.4141000053160404,
+        -0.050493465988211604
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.2201472,
+      "height": 1.3977600000000001,
+      "center": [
+        0.2227749993590582,
+        0.7059400053160402,
+        -0.06809874104397662
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

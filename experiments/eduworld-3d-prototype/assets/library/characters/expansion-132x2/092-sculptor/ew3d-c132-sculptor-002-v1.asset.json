@@ -1,0 +1,166 @@
+{
+  "number": 92,
+  "groupNumber": 16,
+  "group": "미술·공예",
+  "name": "조각가",
+  "slug": "sculptor",
+  "kind": "character",
+  "identifyingFeatures": "작업 앞치마·조각 도구·작은 모형",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "조각가",
+  "scientificName": "sculptor",
+  "form": "sculptor",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-sculptor-002-v1",
+  "glb": "092-sculptor/ew3d-c132-sculptor-002-v1.glb",
+  "preview": "092-sculptor/ew3d-c132-sculptor-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6333,
+    "depth": 0.635,
+    "height": 1.748
+  },
+  "nominalBodyHeightGameUnits": 1.748,
+  "triangles": 1114,
+  "bytes": 150336,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.1714714368147721,
+        1.1095210617426428,
+        0.20801451172243374
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.1714714368147721,
+        1.1095210617426428,
+        0.20801451172243374
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.05446739757645701,
+        1.554338141950375,
+        0.0446123189930627
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.05446739757645701,
+        1.554338141950375,
+        0.0446123189930627
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.5331563762261973,
+        -0.12988508435373475
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.0945821414801052
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.13415118291979228,
+        0.0,
+        -0.15005819456723735
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.13415118291979228,
+        0.0,
+        -0.03910608839297307
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0288286208886324,
+        0.45513511183784056
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.31749500933930885
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "craft 역할 의상",
+    "both 정적 자세",
+    "toolbelt 착용 소품",
+    "clay 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "craft",
+    "headgear": "none",
+    "primary": "clay",
+    "secondary": "toolbelt",
+    "pose": "both"
+  },
+  "visualSignature": "턱선 길이 머리 · craft 역할 의상 · both 정적 자세 · toolbelt 착용 소품 · clay 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "0e9c104c0e5eae877a8e472cb10bf2b00c6183e428f9289e0d08d253d5f9b64a",
+  "fileSHA256": "4c6b71c956fdc6973ce1c7d68373accaae228feaa4608abbbd2824dcd32f4d9b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

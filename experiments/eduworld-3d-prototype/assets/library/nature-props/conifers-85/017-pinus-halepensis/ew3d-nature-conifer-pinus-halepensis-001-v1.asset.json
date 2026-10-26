@@ -1,0 +1,77 @@
+{
+  "number": 17,
+  "koreanName": "알레포소나무",
+  "scientificName": "Pinus halepensis",
+  "slug": "pinus-halepensis",
+  "groupNumber": 4,
+  "group": "개성 있는 소나무류",
+  "architecture": "pine",
+  "signature": "성긴 밝은 수관·가느다란 2엽 다발",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-pinus-halepensis-001-v1",
+  "glb": "017-pinus-halepensis/ew3d-nature-conifer-pinus-halepensis-001-v1.glb",
+  "preview": "017-pinus-halepensis/ew3d-nature-conifer-pinus-halepensis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.266,
+    "depth": 4.2982,
+    "height": 5.5196
+  },
+  "triangles": 6194,
+  "bytes": 787992,
+  "geometrySHA256": "d6e95ecb0892e3bcc775529c5c7b43c789e147716f12edc976c511875768a1bb",
+  "fileSHA256": "3d653f0d8ba56b41033bfd86b3b40c8c3859c1f86aa9432ccb50ea83f647969f",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.14061289196341287,
+        0.005127432079227121,
+        0.004168679028023314
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.0630951043048447,
+        1.9431274320792271,
+        0.046586522456168476
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.21771757182911503,
+        5.079627432079227,
+        -0.10128675038105417
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.22924499999999998,
+      "height": 1.938,
+      "center": [
+        -0.14061289196341287,
+        0.9741274320792271,
+        0.004168679028023314
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

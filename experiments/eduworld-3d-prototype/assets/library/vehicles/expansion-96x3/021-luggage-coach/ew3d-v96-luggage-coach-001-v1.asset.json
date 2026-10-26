@@ -1,0 +1,128 @@
+{
+  "number": 21,
+  "groupNumber": 4,
+  "group": "버스",
+  "name": "수하물함 관광버스",
+  "slug": "luggage-coach",
+  "identifyingStructure": "높은 객실·아래 짐칸",
+  "status": "generated",
+  "existingGLB": "ew3d-vehicle-bus-003-v1.glb",
+  "existingVariationName": "수하물함 관광버스",
+  "newGLBCreated": true,
+  "koreanName": "수하물함 관광버스",
+  "scientificName": "luggage coach",
+  "form": "luggage-coach",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "2축 바퀴 · 높은 객실·짐칸 · 창문·지붕 모듈 1",
+  "designFeatures": [
+    "2축 바퀴",
+    "높은 객실·짐칸",
+    "창문·지붕 모듈 1"
+  ],
+  "assetId": "ew3d-v96-luggage-coach-001-v1",
+  "glb": "021-luggage-coach/ew3d-v96-luggage-coach-001-v1.glb",
+  "preview": "021-luggage-coach/ew3d-v96-luggage-coach-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.42,
+    "depth": 4.935,
+    "height": 2.003
+  },
+  "triangles": 1312,
+  "bytes": 174188,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.61,
+        0.27297981541091065,
+        1.6320000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.61,
+        0.27297981541091065,
+        1.6320000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.61,
+        0.27297981541091065,
+        -1.6320000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.61,
+        0.27297981541091065,
+        -1.6320000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "passenger-door": {
+      "position": [
+        -0.671,
+        0.09297981541091063,
+        -1.344
+      ],
+      "kind": "entry-reference"
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -2.4675000000000002
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "7b3b651e98e237edaf24bf1e63561b3f078dc9804e4260156d94902429a48dca",
+  "fileSHA256": "b77d2be67548f8bbd18418da167c2bd267b34942eb55c9179abed7815d2ea7fb",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

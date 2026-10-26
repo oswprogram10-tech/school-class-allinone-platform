@@ -1,0 +1,78 @@
+{
+  "number": 256,
+  "koreanName": "포복꼬리풀",
+  "scientificName": "Veronica prostrata",
+  "modeledTaxon": "Veronica prostrata",
+  "slug": "veronica-prostrata",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "포복꼬리풀"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-veronica-prostrata-001-v1",
+  "glb": "256-veronica-prostrata/ew3d-nature-flower-groundcover-veronica-prostrata-001-v1.glb",
+  "preview": "256-veronica-prostrata/ew3d-nature-flower-groundcover-veronica-prostrata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1842,
+    "depth": 0.2087,
+    "height": 0.231
+  },
+  "triangles": 8424,
+  "bytes": 1068868,
+  "habit": "mat",
+  "floralArchitecture": "spike",
+  "leafType": "lance",
+  "signature": "mat / spike / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "A4B5D9",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.015574944351024656,
+        0.002038606886589307,
+        0.003983607677730467
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.040134247676534215,
+        0.002038606886589307,
+        0.003983607677730467
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.028783385573719414,
+        0.002038606886589307,
+        0.04461973501897528
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.022695594694685947,
+        0.002038606886589307,
+        -0.07715854854738811
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 0.784465059167427,
+  "geometrySHA256": "48780bef58a4aac7d6872d108f6dbb3876f87a7ff724d962707e1488cbbd8da8",
+  "fileSHA256": "3843454823659a5b03ea8a394da35b3abc854a920a79f4b6a14a45a8beecb0fd",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

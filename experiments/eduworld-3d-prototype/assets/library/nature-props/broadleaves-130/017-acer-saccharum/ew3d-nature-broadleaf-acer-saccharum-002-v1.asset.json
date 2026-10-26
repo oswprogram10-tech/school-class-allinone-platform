@@ -1,0 +1,79 @@
+{
+  "number": 17,
+  "koreanName": "설탕단풍",
+  "scientificName": "Acer saccharum",
+  "slug": "acer-saccharum",
+  "groupNumber": 4,
+  "group": "단풍나무 B",
+  "architecture": "maple",
+  "leafType": "palmate",
+  "signature": "넓은 5갈래 잎·높은 둥근 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-acer-saccharum-002-v1",
+  "glb": "017-acer-saccharum/ew3d-nature-broadleaf-acer-saccharum-002-v1.glb",
+  "preview": "017-acer-saccharum/ew3d-nature-broadleaf-acer-saccharum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.6692,
+    "depth": 7.6111,
+    "height": 7.0642
+  },
+  "triangles": 3932,
+  "bytes": 502436,
+  "geometrySHA256": "7c9a3901a28ef2cd8df366b75ac487cb4759c01f96aed93b5c3b09e5680a5f6d",
+  "fileSHA256": "321740a13b350c682cc18c626d502355aa575550435c5919bd6fb75ecd54d62c",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.2371068648009258,
+        0.0025707838919381523,
+        -0.12966561057689585
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.16648038551584587,
+        2.3321707838919385,
+        -0.06576880601950696
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.013157417896787843,
+        5.680970783891939,
+        -0.10032348548395416
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.366912,
+      "height": 2.3296000000000006,
+      "center": [
+        0.2371068648009258,
+        1.1673707838919385,
+        -0.12966561057689585
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

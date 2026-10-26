@@ -1,0 +1,939 @@
+'use strict';
+/* Unified teacher marketplace: search, detail, copy-to-account, verified file download.
+   Server re-verifies role, publish state, approval binding and version on every request;
+   the UI never treats hidden buttons as an access control. */
+
+const $ = id => document.getElementById(id);
+const sessionState = $('session-state'), statusLine = $('market-status'), grid = $('result-grid'),
+  moreButton = $('more-button'), detailDialog = $('detail-dialog'), detailBody = $('detail-body'),
+  shareDialog = $('share-dialog'), mineDialog = $('mine-dialog'), mineBody = $('mine-body'),
+  reportDialog = $('report-dialog'), reportBody = $('report-body'),
+  collectionsDialog = $('collections-dialog'), collectionList = $('collection-list'),
+  collectionDetail = $('collection-detail'), collectionItems = $('collection-items'),
+  copyDialog = $('copy-dialog'), copyResult = $('copy-result');
+
+let actor = null;
+let handledHash = '';
+let state = { tab: 'all', q: '', subject: '', grade: '', bundle: '', qtype: '', category: '',
+  runtime: '', ready: '', standard: '', duration: '', device: '', material: '', review: '',
+  cursor: null, nextCursor: null, items: [], detail: '', detailType: '',
+  collections: [], openCollection: '', copyItem: null };
+
+async function call(path, body) {
+  const options = body === undefined ? { cache: 'no-store' }
+    : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
+  const response = await fetch(path, options);
+  if (response.status === 401) {
+    sessionState.textContent = '세션 만료';
+    throw Object.assign(Error('세션이 만료되었습니다. 다시 로그인해 주세요.'), { expired: true });
+  }
+  let data = {};
+  try { data = await response.json(); } catch { data = {}; }
+  if (!response.ok) throw Error(data.error || '요청을 완료하지 못했습니다.');
+  return data;
+}
+
+function popup(message, isError = false) {
+  statusLine.textContent = message;
+  statusLine.classList.toggle('error', isError);
+  if (isError) window.alert(message);
+}
+
+function fmtDate(value) {
+  if (!value) return '';
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleDateString('ko-KR');
+}
+function fmtBytes(value) {
+  const n = Number(value);
+  if (!Number.isFinite(n) || n < 0) return '';
+  if (n < 1024) return n + ' B';
+  if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+  return (n / 1024 / 1024).toFixed(1) + ' MB';
+}
+
+/* URL state: everything lives in the hash so refresh/back/login-return keep it. */
+function readHash() {
+  const params = new URLSearchParams(location.hash.replace(/^#/, ''));
+  state.tab = ['all', 'problem', 'game'].includes(params.get('tab')) ? params.get('tab') : 'all';
+  state.q = params.get('q') || '';
+  state.subject = params.get('subject') || '';
+  state.grade = params.get('grade') || '';
+  state.bundle = params.get('bundle') || '';
+  state.qtype = params.get('qtype') || '';
+  state.category = params.get('category') || '';
+  state.runtime = params.get('runtime') || '';
+  state.ready = params.get('ready') || '';
+  state.standard = params.get('standard') || '';
+  state.duration = params.get('duration') || '';
+  state.device = params.get('device') || '';
+  state.material = params.get('material') || '';
+  state.review = params.get('review') || '';
+  state.detail = params.get('id') || '';
+  state.detailType = ['problem', 'game'].includes(params.get('type')) ? params.get('type') : '';
+  // Type-specific filters only make sense on their own tab.
+  if (state.tab === 'problem') { state.ready = ''; state.runtime = ''; state.category = ''; }
+  if (state.tab === 'game') { state.qtype = ''; state.bundle = ''; }
+}
+function writeHash() {
+  const params = new URLSearchParams();
+  if (state.tab !== 'all') params.set('tab', state.tab);
+  if (state.q) params.set('q', state.q);
+  if (state.subject) params.set('subject', state.subject);
+  if (state.grade) params.set('grade', state.grade);
+  if (state.bundle) params.set('bundle', state.bundle);
+  if (state.qtype) params.set('qtype', state.qtype);
+  if (state.category) params.set('category', state.category);
+  if (state.runtime) params.set('runtime', state.runtime);
+  if (state.ready) params.set('ready', state.ready);
+  if (state.standard) params.set('standard', state.standard);
+  if (state.duration) params.set('duration', state.duration);
+  if (state.device) params.set('device', state.device);
+  if (state.material) params.set('material', state.material);
+  if (state.review) params.set('review', state.review);
+  if (state.detail) { params.set('id', state.detail); params.set('type', state.detailType); }
+  const next = '#' + params.toString();
+  if (location.hash !== next) history.pushState(null, '', location.pathname + location.search + next);
+  handledHash = next;
+}
+
+/* Safe login redirect: only the same-site marketplace path is accepted as a return target. */
+function gotoLogin() {
+  const target = '/marketplace.html' + location.hash;
+  const url = new URL('/교사용_프로그램/essay.html', location.origin);
+  url.searchParams.set('next', target);
+  location.assign(url.href);
+}
+
+async function boot() {
+  readHash();
+  handledHash = location.hash;
+  syncControls();
+  try {
+    actor = await call('/api/essay/session');
+  } catch {
+    actor = null;
+  }
+  if (actor?.role !== 'teacher') {
+    sessionState.textContent = '교사 로그인 필요';
+    popup('조회·공유·다운로드는 교사 로그인이 필요합니다. 로그인 화면으로 이동합니다.');
+    gotoLogin();
+    return;
+  }
+  sessionState.textContent = (actor.name || '교사') + ' · 로그인됨';
+  try {
+    const reportAccess = await call('/api/marketplace/reports');
+    $('open-reports').hidden = reportAccess.reviewer !== true;
+  } catch { $('open-reports').hidden = true; }
+  await search(true);
+  if (state.detail) openDetail(state.detail, state.detailType, { writeUrl: false });
+  const syncFromLocation = async () => {
+    const currentHash = location.hash;
+    if (currentHash === handledHash) return;
+    handledHash = currentHash;
+    readHash(); syncControls();
+    if (!state.detail && detailDialog.open) detailDialog.close();
+    await search(true);
+    if (state.detail) openDetail(state.detail, state.detailType, { writeUrl: false });
+  };
+  window.addEventListener('hashchange', syncFromLocation);
+  window.addEventListener('popstate', syncFromLocation);
+}
+
+function syncControls() {
+  for (const tab of document.querySelectorAll('.tab')) tab.setAttribute('aria-selected', String(tab.dataset.tab === state.tab));
+  $('search-input').value = state.q;
+  $('filter-subject').value = state.subject;
+  $('filter-grade').value = state.grade;
+  $('filter-bundle').value = state.bundle;
+  $('filter-qtype').value = state.qtype;
+  $('filter-category').value = state.category;
+  $('filter-runtime').value = state.runtime;
+  $('filter-ready').value = state.ready;
+  $('filter-standard').value = state.standard;
+  $('filter-duration').value = state.duration;
+  $('filter-device').value = state.device;
+  $('filter-material').value = state.material;
+  $('filter-review').value = state.review;
+  applyFilterVisibility();
+}
+function applyFilterVisibility() {
+  for (const label of document.querySelectorAll('[data-filter]'))
+    label.hidden = state.tab !== 'all' && label.dataset.filter !== state.tab;
+}
+
+function searchParams(reset) {
+  const params = new URLSearchParams({ type: state.tab === 'all' ? 'all' : state.tab });
+  if (state.q) params.set('q', state.q);
+  if (state.subject) params.set('subject', state.subject);
+  if (state.grade) params.set('grade', state.grade);
+  if (state.bundle) params.set('bundle', state.bundle);
+  if (state.qtype) params.set('qtype', state.qtype);
+  if (state.category) params.set('category', state.category);
+  if (state.runtime) params.set('runtime', state.runtime);
+  if (state.ready) params.set('ready', state.ready);
+  if (state.standard) params.set('standard', state.standard);
+  if (state.duration) params.set('duration', state.duration);
+  if (state.device) params.set('device', state.device);
+  if (state.material) params.set('material', state.material);
+  if (state.review) params.set('review', state.review);
+  params.set('sort', 'newest');
+  params.set('page_size', '20');
+  if (!reset && state.nextCursor) params.set('cursor', state.nextCursor);
+  return params;
+}
+
+async function search(reset) {
+  if (reset) { state.items = []; state.nextCursor = null; grid.replaceChildren(); moreButton.hidden = true; }
+  statusLine.textContent = '자료를 불러오는 중입니다…';
+  statusLine.classList.remove('error');
+  try {
+    const data = await call('/api/marketplace/search?' + searchParams(!state.items.length));
+    state.items = state.items.concat(data.items);
+    state.nextCursor = data.next_cursor;
+    renderResults(data.items.length === 0 && reset);
+    statusLine.textContent = state.items.length
+      ? `${state.items.length}개 자료를 표시합니다.` + (data.next_cursor ? ' 다음 페이지를 이어서 볼 수 있습니다.' : '')
+      : '검색 조건에 맞는 게시 자료가 없습니다. 검색어나 필터를 바꿔 보세요.';
+    moreButton.hidden = !data.next_cursor;
+  } catch (error) {
+    if (error.expired) { popup(error.message, true); return; }
+    grid.replaceChildren();
+    popup(error.message || '자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.', true);
+  }
+}
+
+function renderResults(empty) {
+  if (empty) { grid.replaceChildren(); return; }
+  grid.replaceChildren();
+  for (const item of state.items) grid.append(card(item));
+}
+
+function fitChips(item) {
+  const fit = item.fit || {};
+  const duration = { under20: '20분 이하', '20to40': '21~40분', over40: '40분 초과' };
+  const review = { reviewed: '검토 완료', approved: '승인됨', partial: '검토 일부',
+    unreviewed: '검토 안 됨', rejected: '반려', revoked: '철회', unknown: '검토 확인 불가' };
+  const chips = [];
+  if (fit.duration_bucket) chips.push(fit.duration_bucket === 'unknown'
+    ? '소요 시간 미기록' : duration[fit.duration_bucket] || fit.duration_bucket);
+  if ((fit.standards || []).length) chips.push('성취기준 ' + fit.standards.length + '개');
+  chips.push(review[(fit.review || {}).status] || '검토 확인 불가');
+  if (fit.devices_recorded === false) chips.push('기기 미기록');
+  else if ((fit.required_devices || []).length) chips.push('기기: ' + fit.required_devices.slice(0, 2).join('·'));
+  if (fit.materials_recorded === false) chips.push('준비물 미기록');
+  else if ((fit.required_materials || []).length) chips.push('준비물: ' + fit.required_materials.slice(0, 2).join('·'));
+  return chips;
+}
+
+function card(item) {
+  const box = document.createElement('article');
+  box.className = 'market-card';
+  const badge = document.createElement('span');
+  badge.className = 'badge ' + (item.type === 'problem' ? 'badge-problem' : 'badge-game');
+  badge.textContent = item.type === 'problem' ? (item.bundle ? '문항 묶음' : '문항') : '게임';
+  const title = document.createElement('h3');
+  const link = document.createElement('a');
+  link.href = '#'; link.textContent = item.title || '(제목 없음)';
+  link.addEventListener('click', event => { event.preventDefault(); openDetail(item.id, item.type); });
+  title.append(link);
+  const desc = document.createElement('p'); desc.className = 'desc';
+  desc.textContent = item.description || '공유 설명이 없습니다.';
+  const meta = document.createElement('div'); meta.className = 'market-meta';
+  const chips = [];
+  if (item.subject) chips.push(item.subject);
+  if (item.grade_band) chips.push(item.grade_band);
+  if (item.unit) chips.push(item.unit);
+  if (item.category) chips.push(item.category);
+  for (const tag of (item.tags || []).slice(0, 4)) chips.push('#' + tag);
+  for (const text of chips) { const chip = document.createElement('span'); chip.className = 'chip'; chip.textContent = text; meta.append(chip); }
+  if (item.type === 'game') {
+    const ready = document.createElement('span');
+    ready.className = 'chip';
+    ready.textContent = item.runtime === 'server'
+      ? '서버형 승인 소스 · 파일만 제공'
+      : item.ready_to_run ? '온라인 실행 준비됨' : '소스 패키지만 제공';
+    meta.append(ready);
+  }
+  for (const text of fitChips(item)) {
+    const chip = document.createElement('span'); chip.className = 'chip fit-chip'; chip.textContent = text; meta.append(chip);
+  }
+  const foot = document.createElement('div'); foot.className = 'card-foot';
+  const when = document.createElement('span'); when.className = 'when';
+  when.textContent = `v${item.version || '?'} · ${fmtDate(item.published_at)}` + (item.type === 'problem' && item.problem_count > 1 ? ` · ${item.problem_count}문항` : '');
+  const open = document.createElement('button'); open.type = 'button'; open.className = 'pill pill-ghost';
+  open.textContent = '상세 보기';
+  open.addEventListener('click', () => openDetail(item.id, item.type));
+  foot.append(when, open);
+  if (item.is_owner) { const mine = document.createElement('span'); mine.className = 'mine-tag'; mine.textContent = '내 게시물'; foot.append(mine); }
+  box.append(badge, title, desc, meta, foot);
+  return box;
+}
+
+async function openDetail(id, type, { writeUrl = true } = {}) {
+  if (!type) {
+    const found = state.items.find(item => item.id === id);
+    type = found ? found.type : '';
+  }
+  if (!type) { popup('자료 유형을 확인할 수 없습니다. 목록에서 다시 열어 주세요.', true); return; }
+  statusLine.textContent = '상세 정보를 불러오는 중입니다…';
+  try {
+    const detail = await call('/api/marketplace/item?type=' + encodeURIComponent(type) + '&id=' + encodeURIComponent(id));
+    renderDetail(detail);
+    state.detail = id;
+    state.detailType = type;
+    if (writeUrl) writeHash();
+    detailDialog.showModal();
+    statusLine.textContent = '';
+  } catch (error) {
+    popup(error.message, error.expired);
+  }
+}
+
+function actionButton(label, primary, fn) {
+  const button = document.createElement('button');
+  button.type = 'button'; button.className = 'pill ' + (primary ? 'pill-solid' : 'pill-ghost');
+  button.textContent = label;
+  button.addEventListener('click', async () => {
+    if (button.disabled) return;
+    button.disabled = true;
+    try { await fn(); } catch (error) { popup(error.message, true); } finally { button.disabled = false; }
+  });
+  return button;
+}
+
+function download(kind, id, version) {
+  const params = new URLSearchParams({ type: kind, id });
+  if (version) params.set('version', version);
+  // Authenticated download: the browser session cookie authorizes the response and
+  // the server re-verifies publish state, approval binding and version.
+  window.location.assign('/api/marketplace/download?' + params.toString());
+}
+
+const REVIEW_LABELS = { reviewed: '검토 완료', approved: '승인됨', partial: '검토 일부 완료',
+  unreviewed: '검토 기록 없음', rejected: '검토 반려', revoked: '검토 철회', unknown: '검토 확인 불가' };
+
+function metadataOrigin(fit, field) {
+  const source = (fit.metadata_provenance || {})[field];
+  return source === 'reviewer' ? ' · 검토자 확인'
+    : source === 'author' ? ' · 게시자 입력' : '';
+}
+
+function fitRows(detail) {
+  const fit = detail.fit || {};
+  const standards = fit.standards || [];
+  const rows = [];
+  rows.push(['성취기준', standards.length
+    ? standards.map(row => row.id ? row.id + (row.code ? ` (${row.code})` : '') : row.code).join(', ')
+      + metadataOrigin(fit, 'standard_ids')
+    : '미기록 (게시자가 성취기준을 연결하지 않았습니다)']);
+  rows.push(['소요 시간', fit.minutes_recorded === false ? '미기록'
+    : fit.estimated_minutes ? `${fit.estimated_minutes}분` + metadataOrigin(fit, 'estimated_minutes')
+    : '미기록 (값을 해석할 수 없음)']);
+  rows.push(['필요 기기', fit.devices_recorded === false ? '미기록'
+    : (fit.required_devices || []).length
+      ? fit.required_devices.join(', ') + metadataOrigin(fit, 'required_devices')
+      : '기록상 필요 없음' + metadataOrigin(fit, 'required_devices')]);
+  rows.push(['준비물', fit.materials_recorded === false ? '미기록'
+    : (fit.required_materials || []).length
+      ? fit.required_materials.join(', ') + metadataOrigin(fit, 'required_materials')
+      : '기록상 필요 없음' + metadataOrigin(fit, 'required_materials')]);
+  rows.push(['자료 정보 출처', fit.metadata_source === 'reviewer' ? '검토자 확인 (필드별 출처는 위에 표시)'
+    : fit.metadata_source === 'author' ? '게시자 입력 (검토자 확인 아님)' : '미기록']);
+  const review = fit.review || {};
+  rows.push(['검토 상태', (REVIEW_LABELS[review.status] || '검토 확인 불가')
+    + (review.basis ? ` (${review.basis})` : '')]);
+  if (review.last_reviewed_at) rows.push(['최근 검토', fmtDate(review.last_reviewed_at)]);
+  return rows;
+}
+
+function renderFit(detail) {
+  const heading = document.createElement('h3'); heading.textContent = '수업 적합 정보';
+  const meta = document.createElement('dl');
+  for (const [key, value] of fitRows(detail)) {
+    const dt = document.createElement('dt'); dt.textContent = key;
+    const dd = document.createElement('dd'); dd.textContent = value;
+    meta.append(dt, dd);
+  }
+  detailBody.append(heading, meta);
+  const review = (detail.fit || {}).review || {};
+  if ((review.history || []).length) {
+    const list = document.createElement('ul'); list.className = 'file-list';
+    for (const entry of review.history.slice(0, 8)) {
+      const li = document.createElement('li');
+      li.textContent = `${entry.action || entry.decision || '검토 기록'} · ${fmtDate(entry.at)}`;
+      list.append(li);
+    }
+    detailBody.append(list);
+  }
+  const note = document.createElement('p');
+  note.className = 'collection-note';
+  note.textContent = review.status === 'reviewed' || review.status === 'approved'
+    ? '게시 시점에 기록된 검토 근거입니다. 그래도 수업에 쓰기 전 내용과 학생 수준 적합성을 직접 확인해 주세요.'
+    : '검토가 끝났다는 기록이 없거나 일부만 확인되었습니다. 복사·배정 시 초안으로 처리될 수 있습니다.';
+  detailBody.append(note);
+}
+
+function reviewLabel(detail) {
+  return REVIEW_LABELS[((detail.fit || {}).review || {}).status] || '검토 확인 불가';
+}
+
+function renderDetail(detail) {
+  detailBody.replaceChildren();
+  const isProblem = detail.type === 'problem';
+  const head = document.createElement('p');
+  head.textContent = (isProblem ? (detail.problem_count > 1 ? '문항 묶음' : '문항') : '게임') +
+    ' · 버전 ' + (detail.version || '?') + ' · 게시일 ' + fmtDate(detail.published_at);
+  detailBody.append(head);
+
+  const meta = document.createElement('dl');
+  const rows = [['제목', detail.title], ['설명', detail.description || '공유 설명이 없습니다.'],
+    ['교과', detail.subject], ['학년', detail.grade_band], ['단원', detail.unit],
+    ['태그', (detail.tags || []).join(', ')]];
+  if (isProblem) {
+    rows.push(['문항 수', String(detail.problem_count || 1)]);
+    rows.push(['내용 해시(SHA-256)', detail.package?.manifest?.sha256 || detail.content_sha256 || '']);
+    rows.push(['이용 범위', '생각쑥쑥 교사 간 재사용(게시 시점 스냅샷). 권리·개인정보 확인은 게시자가 완료했습니다.']);
+  } else {
+    rows.push(['분류', detail.category]);
+    rows.push(['실행 방식', detail.runtime === 'server' ? '서버형 게임(승인된 격리 실행 환경)' : '정적 게임(브라우저 실행)']);
+    rows.push(['검증·승인 출처', detail.source_type === 'approved_server_submission' ? '서버 게임 검토·불변 버전 승인 및 격리 배포 완료'
+      : detail.source_type === 'approved_submission' ? '서버 검토자 승인 제출 패키지'
+      : detail.source_type === 'approved_catalog' ? '승인 카탈로그와 일치'
+      : detail.source_type === 'trusted_signature' ? '프로젝트 서명 검증' : '검증 출처 정보 없음']);
+    rows.push(['설치·실행 준비', detail.runtime === 'server'
+      ? '승인·배포 해시가 일치할 때만 내 계정에 실행본을 설치할 수 있습니다. 수업 실행은 설치 후 게임 관제실의 학급 방에서 시작합니다.'
+      : detail.ready_to_run
+      ? '준비됨 — 설치 후 바로 온라인 실행할 수 있습니다.'
+      : '소스 패키지만 제공 — 파일 수령과 온라인 실행은 별도이며 실행에는 승인된 실행 환경이 필요합니다.']);
+    rows.push(['패키지', `${fmtBytes(detail.package_bytes)} · 파일 ${detail.file_count ?? '?'}개 · 해시 ${(detail.package_hash || '').slice(0, 16)}…`]);
+  }
+  for (const [key, value] of rows) {
+    if (!value) continue;
+    const dt = document.createElement('dt'); dt.textContent = key;
+    const dd = document.createElement('dd'); dd.textContent = value;
+    meta.append(dt, dd);
+  }
+  detailBody.append(meta);
+  renderFit(detail);
+
+  if (isProblem && detail.package) {
+    const heading = document.createElement('h3'); heading.textContent = '문항 본문·정답·평가 기준';
+    detailBody.append(heading);
+    const problems = detail.package.problems || [detail.package];
+    for (const [index, item] of problems.entries()) {
+      const block = document.createElement('pre');
+      const problem = item.problem || {};
+      const lines = [`[${problems.length > 1 ? (index + 1) + '번' : '본문'}] ${problem.title || ''}`, problem.body || '',
+        problem.model_answer ? '예시 답안: ' + problem.model_answer : '',
+        (item.rubrics || []).map(r => `평가 기준 · ${r.label} (최대 ${r.max_score}점): ${r.description}`).join('\n')].filter(Boolean);
+      block.textContent = lines.join('\n');
+      detailBody.append(block);
+      const files = (problem.attachments || []);
+      if (files.length) {
+        const listTitle = document.createElement('h3'); listTitle.textContent = '첨부 파일';
+        const list = document.createElement('ul'); list.className = 'file-list';
+        for (const file of files) { const li = document.createElement('li'); li.textContent = `${file.name} · ${file.mime} · ${fmtBytes(file.bytes)} · sha256 ${String(file.sha256).slice(0, 16)}…`; list.append(li); }
+        detailBody.append(listTitle, list);
+      }
+    }
+  } else if (!isProblem && detail.package) {
+    const heading = document.createElement('h3'); heading.textContent = '게임 패키지 파일 목록';
+    detailBody.append(heading);
+    const list = document.createElement('ul'); list.className = 'file-list';
+    for (const file of (detail.package.files || []).slice(0, 60)) {
+      const li = document.createElement('li');
+      li.textContent = `${file.path || file.name} · ${fmtBytes(file.size)}`;
+      list.append(li);
+    }
+    if (detail.package.files_truncated) detailBody.append(Object.assign(document.createElement('p'), { textContent: '파일 목록이 잘려 표시됩니다. 전체 구성은 다운로드한 ZIP에서 확인하세요.' }));
+    detailBody.append(list);
+    const terms = document.createElement('p');
+    terms.textContent = '이용 범위: 게시 버전 스냅샷의 교사 간 재사용. 다른 교사가 받은 사본은 새 버전의 영향을 받지 않습니다.';
+    detailBody.append(terms);
+  }
+
+  const actions = document.createElement('div'); actions.className = 'dialog-actions';
+  const kind = isProblem ? 'problem' : 'game';
+  if (isProblem) {
+    actions.append(actionButton('내 문제은행에 담기', true, async () => {
+      const confirmed = window.confirm('이 자료를 내 문제은행에 독립 사본으로 가져올까요? 상세 내용을 확인했습니다.');
+      if (!confirmed) return;
+      const preview = await call('/api/essay/problem-share-detail?id=' + encodeURIComponent(detail.id));
+      await call('/api/essay/package-import', {
+        package: preview.package, preview_hash: preview.package.manifest.sha256, reviewed: true,
+        share_id: detail.id,
+      });
+      popup('내 문제은행에 사본을 만들었습니다. 교사 화면에서 확인하세요.');
+    }));
+  } else if (detail.runtime === 'server') {
+    const note = document.createElement('p');
+    note.textContent = '승인·배포 해시가 일치하는 서버형 게임만 내 계정에 설치됩니다. 아래 “설치 후 바로 배정”은 기존 승인·설치 계약으로 실행본을 설치하고 성찰 활동을 배정하며, 수업 시작은 게임 관제실의 학급 방에서 이 설치 ID로 진행합니다.';
+    actions.append(note);
+    actions.append(actionButton('설치 후 바로 배정', true, async () => {
+      const confirmed = window.confirm('승인된 서버형 실행본을 내 계정에 설치하고 선택한 학급에 성찰 활동을 배정할까요? 철회·미승인·실행 불가 상태이면 설치되지 않습니다.');
+      if (!confirmed) return;
+      openCopy(detail);
+    }));
+  } else {
+    actions.append(actionButton('내 게임에 추가(설치)', true, async () => {
+      const confirmed = window.confirm('이 게임을 내 계정의 설치 목록으로 복사할까요? 상세 내용과 검증 결과를 확인했습니다.');
+      if (!confirmed) return;
+      await call('/api/games/shares/' + encodeURIComponent(detail.id) + '/install', { reviewed: true });
+      popup('내 게임 목록에 설치했습니다. 게임 관제실에서 확인하세요.');
+    }));
+  }
+  if (!(kind === 'game' && detail.runtime === 'server')) {
+    actions.append(actionButton('복사 후 바로 배정', true, async () => openCopy(detail)));
+  }
+  actions.append(collectionControl(detail));
+  actions.append(actionButton('파일 다운로드', false, async () => {
+    const confirmed = window.confirm('게시 버전의 파일을 내려받을까요? 파일명·형식·크기·SHA-256은 서버가 검증합니다.');
+    if (!confirmed) return;
+    download(kind, detail.id, detail.version);
+    popup('다운로드를 시작했습니다. 브라우저 저장 위치를 확인하세요.');
+  }));
+  if (!detail.is_owner) {
+    const reason = document.createElement('textarea');
+    reason.rows = 2; reason.maxLength = 500; reason.placeholder = '신고 사유 (1~500자)';
+    reason.setAttribute('aria-label', '자료 신고 사유');
+    actions.append(reason, actionButton(isProblem ? '문항 신고' : '게임 신고', false, async () => {
+      if (!reason.value.trim()) throw Error('신고 사유를 입력해 주세요.');
+      if (!window.confirm('이 게시 자료를 검토 요청할까요? 신고 내용은 교사 검토자에게 전달됩니다.')) return;
+      const response = isProblem
+        ? await call('/api/marketplace/problem/' + encodeURIComponent(detail.id) + '/report', { reason: reason.value.trim() })
+        : await call('/api/marketplace/game/' + encodeURIComponent(detail.id) + '/report', { reason: reason.value.trim() });
+      popup(response.already_reported ? '이미 신고를 접수했습니다.' : '신고를 접수했습니다. 교사 검토자에게 전달됩니다.');
+    }));
+  }
+  detailBody.append(actions);
+}
+
+/* --------------------------------------------------------- A14 collections */
+function collectionMessage(text) {
+  return Object.assign(document.createElement('p'), { className: 'collection-note', textContent: text });
+}
+
+async function ensureCollections() {
+  if (state.collections.length) return state.collections;
+  const data = await call('/api/marketplace/collections');
+  state.collections = data.collections || [];
+  return state.collections;
+}
+
+function collectionControl(detail) {
+  const wrap = document.createElement('span');
+  wrap.className = 'inline-control';
+  const select = document.createElement('select');
+  select.setAttribute('aria-label', '담을 컬렉션');
+  const button = document.createElement('button');
+  button.type = 'button'; button.className = 'pill pill-ghost';
+  button.textContent = '컬렉션에 담기'; button.disabled = true;
+  wrap.append(select, button);
+  ensureCollections().then(rows => {
+    select.replaceChildren();
+    if (!rows.length) {
+      select.append(Object.assign(document.createElement('option'), { value: '', textContent: '아직 컬렉션이 없습니다' }));
+      button.textContent = '컬렉션 만들기'; button.disabled = false;
+      button.addEventListener('click', () => { detailDialog.close(); openCollections(); });
+      return;
+    }
+    for (const row of rows)
+      select.append(Object.assign(document.createElement('option'), {
+        value: row.id, textContent: `${row.name} (${row.item_count}개)` }));
+    button.disabled = false;
+    button.addEventListener('click', async () => {
+      if (!select.value) return;
+      button.disabled = true;
+      try {
+        const result = await call('/api/marketplace/collections/' + encodeURIComponent(select.value) + '/items',
+          { type: detail.type, id: detail.id });
+        popup(result.already_added ? '이미 이 컬렉션에 담긴 자료입니다.' : '내 컬렉션에 담았습니다.');
+        const row = state.collections.find(item => item.id === select.value);
+        if (row && !result.already_added) row.item_count += 1;
+      } finally { button.disabled = false; }
+    });
+  }).catch(error => { button.textContent = '컬렉션 불러오기 실패'; popup(error.message, true); });
+  return wrap;
+}
+
+async function openCollections() {
+  if (!collectionsDialog.open) collectionsDialog.showModal();
+  collectionDetail.hidden = true;
+  state.openCollection = '';
+  await loadCollections();
+}
+
+async function loadCollections() {
+  collectionList.replaceChildren(collectionMessage('컬렉션을 불러오는 중입니다…'));
+  try {
+    const data = await call('/api/marketplace/collections');
+    state.collections = data.collections || [];
+    renderCollections();
+  } catch (error) {
+    collectionList.replaceChildren(collectionMessage(error.message));
+  }
+}
+
+function renderCollections() {
+  collectionList.replaceChildren();
+  if (!state.collections.length) {
+    collectionList.append(collectionMessage('아직 만든 컬렉션이 없습니다. 위에서 이름을 입력해 첫 컬렉션을 만들어 보세요.'));
+    return;
+  }
+  const kindLabel = { lesson: '수업 묶음', folder: '폴더', favorites: '즐겨찾기' };
+  for (const row of state.collections) {
+    const item = document.createElement('div'); item.className = 'collection-row';
+    const info = document.createElement('span');
+    info.textContent = `${row.name} · ${kindLabel[row.kind] || row.kind} · 문항 ${row.problem_count} · 게임 ${row.game_count}`;
+    const open = document.createElement('button'); open.type = 'button'; open.className = 'pill pill-ghost';
+    open.textContent = '열기'; open.addEventListener('click', () => openCollection(row.id));
+    const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'pill pill-ghost';
+    remove.textContent = '삭제';
+    remove.addEventListener('click', async () => {
+      if (!window.confirm(`‘${row.name}’ 컬렉션을 삭제할까요? 담긴 참조 목록만 삭제되며 원본 자료는 유지됩니다.`)) return;
+      await call('/api/marketplace/collections/' + encodeURIComponent(row.id) + '/delete', {});
+      if (state.openCollection === row.id) { state.openCollection = ''; collectionDetail.hidden = true; }
+      await loadCollections();
+    });
+    item.append(info, open, remove);
+    collectionList.append(item);
+  }
+}
+
+async function openCollection(id) {
+  state.openCollection = id;
+  collectionDetail.hidden = false;
+  collectionItems.replaceChildren(Object.assign(document.createElement('li'), { textContent: '컬렉션 항목을 불러오는 중입니다…' }));
+  try {
+    const detail = await call('/api/marketplace/collection?id=' + encodeURIComponent(id));
+    state.collectionData = detail;
+    $('collection-detail-title').textContent = detail.name;
+    $('collection-detail-meta').textContent =
+      `${detail.item_count}개 · 이 목록은 나만 볼 수 있습니다. ${detail.source_policy || ''}`;
+    renderCollectionItems(detail);
+  } catch (error) {
+    collectionItems.replaceChildren(Object.assign(document.createElement('li'), { textContent: error.message }));
+  }
+}
+
+const AVAILABILITY_LABELS = { available: '사용 가능', withdrawn: '철회됨',
+  approval_revoked: '승인 취소·변경', not_found: '삭제·접근 불가' };
+
+function renderCollectionItems(detail) {
+  collectionItems.replaceChildren();
+  const items = detail.items || [];
+  if (!items.length) {
+    collectionItems.append(Object.assign(document.createElement('li'),
+      { textContent: '컬렉션이 비어 있습니다. 자료 상세에서 ‘컬렉션에 담기’를 눌러 추가하세요.' }));
+    return;
+  }
+  for (const [index, item] of items.entries()) {
+    const li = document.createElement('li'); li.className = 'collection-item';
+    const head = document.createElement('div'); head.className = 'collection-item-head';
+    const name = document.createElement('strong');
+    name.textContent = `${item.title || '(제목 없음)'} · v${item.version || '?'}`;
+    const status = document.createElement('span');
+    status.className = 'status status-' + (item.available ? 'published' : 'withdrawn');
+    status.textContent = (AVAILABILITY_LABELS[(item.availability || {}).status] || '사용 불가')
+      + (item.version_changed ? ' · 새 버전 있음' : '');
+    head.append(name, status);
+    const meta = document.createElement('p'); meta.className = 'collection-item-meta';
+    meta.textContent = fitChips(item).join(' · ');
+    const buttons = document.createElement('div'); buttons.className = 'collection-item-actions';
+    if (item.available) {
+      buttons.append(actionButton('상세 보기', false, async () => {
+        collectionsDialog.close();
+        await openDetail(item.share_id, item.type, { writeUrl: false });
+      }));
+    }
+    const up = actionButton('위로', false, () => moveCollectionItem(detail, index, -1));
+    const down = actionButton('아래로', false, () => moveCollectionItem(detail, index, 1));
+    up.disabled = index === 0;
+    down.disabled = index === items.length - 1;
+    const remove = actionButton('빼기', false, async () => {
+      if (!window.confirm('이 자료를 컬렉션에서 뺄까요? 원본 게시 자료는 삭제되지 않습니다.')) return;
+      await call('/api/marketplace/collections/' + encodeURIComponent(detail.id) + '/items/remove',
+        { item_id: item.id });
+      await openCollection(detail.id); await loadCollections();
+    });
+    buttons.append(up, down, remove);
+    li.append(head, meta, buttons);
+    collectionItems.append(li);
+  }
+}
+
+async function moveCollectionItem(detail, index, delta) {
+  const ids = (detail.items || []).map(item => item.id);
+  const to = index + delta;
+  if (to < 0 || to >= ids.length) return;
+  [ids[index], ids[to]] = [ids[to], ids[index]];
+  await call('/api/marketplace/collections/' + encodeURIComponent(detail.id) + '/items/reorder',
+    { item_ids: ids });
+  await openCollection(detail.id);
+}
+
+/* ------------------------------------------------------ A16 copy + assign */
+function newIdempotencyKey() {
+  if (globalThis.crypto && typeof globalThis.crypto.randomUUID === 'function')
+    return globalThis.crypto.randomUUID();
+  return 'copy-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14);
+}
+
+async function openCopy(detail) {
+  state.copyItem = detail;
+  $('copy-form').reset();
+  copyResult.replaceChildren();
+  $('copy-source').textContent = `${detail.title || '(제목 없음)'} · v${detail.version || '?'} · `
+    + `${detail.type === 'problem' ? '문항' : '게임'} · ${reviewLabel(detail)}`
+    + (detail.type === 'game' && detail.runtime === 'server'
+      ? ' · 승인된 서버형 실행본을 설치한 뒤 배정합니다(철회·미승인·실행 불가 시 차단).' : '');
+  const select = $('copy-class');
+  select.replaceChildren(Object.assign(document.createElement('option'), { value: '', textContent: '학급을 불러오는 중…' }));
+  copyDialog.showModal();
+  try {
+    const rows = await call('/api/essay/classes');
+    select.replaceChildren();
+    if (!rows.length) {
+      select.append(Object.assign(document.createElement('option'), { value: '', textContent: '배정할 학급이 없습니다' }));
+      copyResult.textContent = '교사 화면에서 학급을 먼저 만들어 주세요.';
+      return;
+    }
+    for (const row of rows)
+      select.append(Object.assign(document.createElement('option'), {
+        value: row.id, textContent: `${row.name || row.id}${row.owner === false ? ' (공동 담당)' : ''}` }));
+  } catch (error) { copyResult.textContent = error.message; }
+}
+
+async function submitCopy(event) {
+  event.preventDefault();
+  const detail = state.copyItem;
+  if (!detail) return;
+  const classId = $('copy-class').value;
+  if (!classId) { copyResult.textContent = '배정할 학급을 선택해 주세요.'; return; }
+  if (!$('copy-reviewed').checked) { copyResult.textContent = '내용·출처·검토 상태 확인에 체크해 주세요.'; return; }
+  const body = {
+    type: detail.type, id: detail.id, reviewed: true, class_id: classId,
+    idempotency_key: newIdempotencyKey(), source_version: detail.version,
+    draft: $('copy-draft').checked,
+  };
+  if ($('copy-start').value) body.starts_at = $('copy-start').value;
+  if ($('copy-due').value) body.due_at = $('copy-due').value;
+  copyResult.textContent = '원본을 확인하고 사본을 만든 뒤 배정하는 중입니다…';
+  try {
+    const result = await call('/api/marketplace/copy-and-assign', body);
+    copyResult.replaceChildren();
+    const lines = [];
+    if (result.duplicate) lines.push('이미 처리된 요청입니다. 기존 결과를 표시합니다.');
+    if (result.review?.message) lines.push(result.review.message);
+    if (result.copy?.problem_count) lines.push(`가져온 문항: ${result.copy.problem_count}개`);
+    if (result.copy?.module_id) lines.push('설치된 게임 모듈: ' + result.copy.module_id
+      + (result.copy.runnable ? ' (승인된 실행 준비됨)' : ' (온라인 실행 가능 여부 미보장)'));
+    if (result.copy?.install_contract === 'install_server_game')
+      lines.push('서버형 게임은 승인된 실행본을 내 계정에 설치했습니다. 수업 시작은 게임 관제실에서 이 설치 ID로 학급 방을 열어 진행하세요.');
+    const assignment = result.assignment || {};
+    const published = result.visible_to_students === true;
+    lines.push('배정 상태: ' + (published ? '학생에게 공개됨' : '초안 — 학생에게 아직 비공개'));
+    lines.push(published ? '학생 화면에서 확인할 수 있습니다.'
+      : '검수를 마친 뒤 교사 화면에서 공개해 주세요.');
+    if (assignment.assignment_ids) lines.push(`묶음 배정: ${assignment.assignment_ids.length}개 학급 항목`);
+    for (const line of lines) copyResult.append(Object.assign(document.createElement('p'), { textContent: line }));
+  } catch (error) {
+    copyResult.textContent = error.message;
+  }
+}
+
+
+$('open-share').addEventListener('click', () => shareDialog.showModal());
+$('share-close').addEventListener('click', () => shareDialog.close());
+
+$('open-mine').addEventListener('click', async () => {
+  mineBody.replaceChildren(Object.assign(document.createElement('p'), { textContent: '내 게시 자료를 불러오는 중입니다…' }));
+  mineDialog.showModal();
+  mineBody.replaceChildren();
+  const section = (title, rows, emptyText) => {
+    const box = document.createElement('section'); box.className = 'mine-section';
+    box.append(Object.assign(document.createElement('h3'), { textContent: title }));
+    if (!rows.length) box.append(Object.assign(document.createElement('p'), { textContent: emptyText }));
+    for (const item of rows) {
+      const row = document.createElement('div'); row.className = 'mine-row';
+      const name = document.createElement('span');
+      name.textContent = `${item.title || '(제목 없음)'} · v${item.version || '?'} · ${fmtDate(item.published_at || item.updated_at)}` + (item.count > 1 ? ` · ${item.count}문항` : '');
+      const status = document.createElement('span');
+      status.className = 'status status-' + (item.status || 'published');
+      status.textContent = { published: '게시 중', withdrawn: '철회됨', pending_review: '검토 대기',
+        pending_build: '격리 빌드 대기', built: '최종 승인 대기', approved: '운영 배포 대기',
+        deployed: '배포 완료·미게시', rejected: '거절', revoked: '승인 철회' }[item.status || 'published'] || item.status;
+      row.append(name, status);
+      box.append(row);
+    }
+    return box;
+  };
+  try {
+    // The problem endpoint currently returns up to 200 of the publisher's own
+    // snapshots, including withdrawn ones (server-checked ownership).
+    const [myProblems, games, serverGames] = await Promise.all([
+      call('/api/essay/my-problem-shares'),
+      call('/api/games/shares/mine').catch(() => ({ shares: [] })),
+      call('/api/games/server-submissions').catch(() => ({ submissions: [] })),
+    ]);
+    const problemRows = (myProblems.shares || myProblems || []).map(item => ({
+      title: item.title, version: item.version,
+      published_at: item.published_at, updated_at: item.updated_at,
+      status: item.status === 'published' ? 'published' : 'withdrawn',
+      count: item.problem_count,
+    }));
+    mineBody.append(section('문항 게시 이력 (최근 200건)', problemRows,
+      '게시한 문항이 없습니다. 자료 공유하기에서 게시할 수 있습니다.'));
+    const withdrawNote = document.createElement('p');
+    withdrawNote.textContent = '철회한 문항은 같은 내용 해시로 다시 게시할 수 있으며, 다시 게시하면 설명·태그도 새로 저장됩니다.';
+    mineBody.append(withdrawNote);
+    mineBody.append(section('게임 게시·검토 상태', games.shares || [], '게시·제출한 게임이 없습니다. 게임 관제실에서 관리합니다.'));
+    const serverRows = (serverGames.submissions || []).map(item => {
+      const share = item.marketplace_share || {};
+      return { title: item.title, version: item.version,
+        published_at: share.published_at || item.updated_at || item.created_at,
+        status: share.status === 'published' ? 'published'
+          : share.status === 'withdrawn' ? 'withdrawn' : item.status,
+        count: null };
+    });
+    mineBody.append(section('서버형 게임 공유·승인 상태', serverRows,
+      '내 서버형 게임 제출이나 게시 자료가 없습니다. 배포가 완료된 제출 상세에서 파일 공유를 시작할 수 있습니다.'));
+    const note = document.createElement('p');
+    note.textContent = '철회된 자료의 새 조회·다운로드·가져오기는 서버에서 차단됩니다. 이미 받은 교사의 독립 사본은 기존 정책대로 유지됩니다.';
+    mineBody.append(note);
+  } catch (error) {
+    mineBody.replaceChildren(Object.assign(document.createElement('p'), { textContent: error.message }));
+  }
+});
+
+/* ------------------------------------------------------------------- controls */
+$('search-form').addEventListener('submit', event => {
+  event.preventDefault();
+  if (detailDialog.open) detailDialog.close();
+  state.q = $('search-input').value.trim();
+  state.subject = $('filter-subject').value;
+  state.grade = $('filter-grade').value;
+  state.bundle = $('filter-bundle').value;
+  state.qtype = $('filter-qtype').value;
+  state.category = $('filter-category').value.trim();
+  state.runtime = $('filter-runtime').value;
+  state.ready = $('filter-ready').value;
+  state.standard = $('filter-standard').value.trim();
+  state.duration = $('filter-duration').value;
+  state.device = $('filter-device').value.trim();
+  state.material = $('filter-material').value.trim();
+  state.review = $('filter-review').value;
+  state.detail = '';
+  state.detailType = '';
+  writeHash();
+  search(true);
+});
+for (const tab of document.querySelectorAll('.tab')) tab.addEventListener('click', () => {
+  if (detailDialog.open) detailDialog.close();
+  state.tab = tab.dataset.tab; state.detail = ''; state.detailType = '';
+  if (state.tab === 'problem') { state.ready = ''; state.runtime = ''; state.category = ''; }
+  if (state.tab === 'game') { state.qtype = ''; state.bundle = ''; }
+  writeHash(); syncControls(); search(true);
+});
+for (const id of ['filter-subject', 'filter-grade', 'filter-bundle', 'filter-qtype', 'filter-runtime', 'filter-ready',
+  'filter-standard', 'filter-duration', 'filter-device', 'filter-material', 'filter-review'])
+  $(id).addEventListener('change', () => {
+    state.subject = $('filter-subject').value; state.grade = $('filter-grade').value;
+    state.bundle = $('filter-bundle').value; state.qtype = $('filter-qtype').value; state.runtime = $('filter-runtime').value;
+    state.ready = $('filter-ready').value;
+    state.standard = $('filter-standard').value.trim(); state.duration = $('filter-duration').value;
+    state.device = $('filter-device').value.trim(); state.material = $('filter-material').value.trim();
+    state.review = $('filter-review').value;
+    writeHash(); search(true);
+  });
+$('filter-category').addEventListener('change', () => {
+  state.category = $('filter-category').value.trim(); writeHash(); search(true);
+});
+$('reset-filters').addEventListener('click', () => {
+  state = { ...state, q: '', subject: '', grade: '', bundle: '', qtype: '', category: '', runtime: '', ready: '',
+    standard: '', duration: '', device: '', material: '', review: '', detail: '', detailType: '' };
+  writeHash(); syncControls(); search(true);
+});
+moreButton.addEventListener('click', () => search(false));
+$('detail-close').addEventListener('click', () => detailDialog.close());
+detailDialog.addEventListener('close', () => {
+  if (!state.detail) return;
+  state.detail = ''; state.detailType = '';
+  const params = new URLSearchParams(location.hash.replace(/^#/, ''));
+  params.delete('id'); params.delete('type');
+  const hash = params.toString();
+  history.replaceState(null, '', location.pathname + location.search + (hash ? '#' + hash : ''));
+  handledHash = hash ? '#' + hash : '';
+});
+$('mine-close').addEventListener('click', () => mineDialog.close());
+$('open-collections').addEventListener('click', openCollections);
+$('collections-close').addEventListener('click', () => collectionsDialog.close());
+$('collection-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const name = $('collection-name').value.trim();
+  if (!name) return;
+  try {
+    await call('/api/marketplace/collections', {
+      name, kind: $('collection-kind').value, description: $('collection-description').value.trim(),
+    });
+    $('collection-form').reset();
+    await loadCollections();
+    popup('컬렉션을 만들었습니다.');
+  } catch (error) { popup(error.message, true); }
+});
+$('collection-delete').addEventListener('click', async () => {
+  if (!state.openCollection) return;
+  if (!window.confirm('이 컬렉션을 삭제할까요? 담긴 참조 목록만 삭제되며 원본 자료는 유지됩니다.')) return;
+  try {
+    await call('/api/marketplace/collections/' + encodeURIComponent(state.openCollection) + '/delete', {});
+    state.openCollection = ''; collectionDetail.hidden = true;
+    await loadCollections();
+  } catch (error) { popup(error.message, true); }
+});
+$('copy-close').addEventListener('click', () => copyDialog.close());
+$('copy-form').addEventListener('submit', submitCopy);
+
+$('open-reports').addEventListener('click', async () => {
+  if (!reportDialog.open) reportDialog.showModal();
+  reportBody.replaceChildren(Object.assign(document.createElement('p'), { textContent: '신고를 불러오는 중입니다…' }));
+  try {
+    const result = await call('/api/marketplace/reports');
+    if (result.reviewer !== true) throw Error('문항 신고 검토 권한이 없습니다.');
+    reportBody.replaceChildren();
+    for (const item of result.reports || []) {
+      const box = document.createElement('section'); box.className = 'mine-section';
+      const typeName = ({ problem: '문항', game: '정적 게임', server_game: '서버형 게임' })[item.report_type] || '자료';
+      const title = document.createElement('h3'); title.textContent = `${typeName} · ${item.share_title || '제목 없음'}`;
+      const info = document.createElement('p'); info.textContent = `상태: ${item.status} · 신고자: ${item.reporter_id} · ${fmtDate(item.created_at)}`;
+      const reason = document.createElement('p'); reason.textContent = '신고 사유: ' + (item.reason || '');
+      box.append(title, info, reason);
+      if (item.status === 'open') {
+        const note = document.createElement('textarea'); note.rows = 2; note.maxLength = 500;
+        note.placeholder = '검토 메모 (선택, 최대 500자)'; box.append(note);
+        box.append(actionButton('게시를 유지하고 검토 완료', false, async () => {
+          await call('/api/marketplace/reports/' + encodeURIComponent(item.id) + '/review',
+            { decision: 'dismissed', note: note.value.trim() });
+          popup('신고 검토를 완료했습니다.'); $('open-reports').click();
+        }));
+        box.append(actionButton('게시 중단으로 처리', true, async () => {
+          if (!window.confirm(`해당 ${typeName}의 신규 조회와 다운로드를 막을까요?`)) return;
+          await call('/api/marketplace/reports/' + encodeURIComponent(item.id) + '/review',
+            { decision: 'withdrawn', note: note.value.trim() });
+          popup(`신고 검토와 ${typeName} 게시 중단을 기록했습니다.`); $('open-reports').click();
+        }));
+      } else {
+        const review = document.createElement('p');
+        review.textContent = `검토: ${item.status} · ${item.review_note || ''}`; box.append(review);
+      }
+      reportBody.append(box);
+    }
+    if (!(result.reports || []).length)
+      reportBody.append(Object.assign(document.createElement('p'), { textContent: '접수된 자료 신고가 없습니다.' }));
+  } catch (error) {
+    reportBody.replaceChildren(Object.assign(document.createElement('p'), { textContent: error.message }));
+  }
+});
+$('report-close').addEventListener('click', () => reportDialog.close());
+
+boot();

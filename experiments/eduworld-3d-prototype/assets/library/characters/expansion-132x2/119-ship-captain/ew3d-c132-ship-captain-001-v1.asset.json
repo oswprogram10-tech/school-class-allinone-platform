@@ -1,0 +1,168 @@
+{
+  "number": 119,
+  "groupNumber": 20,
+  "group": "여행·교통",
+  "name": "선박 선장",
+  "slug": "ship-captain",
+  "kind": "character",
+  "identifyingFeatures": "선박 지휘 복장·무전기·해도",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "선박 선장",
+  "scientificName": "ship captain",
+  "form": "ship-captain",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-ship-captain-001-v1",
+  "glb": "119-ship-captain/ew3d-c132-ship-captain-001-v1.glb",
+  "preview": "119-ship-captain/ew3d-c132-ship-captain-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6313,
+    "depth": 0.5817,
+    "height": 1.8025
+  },
+  "nominalBodyHeightGameUnits": 1.75,
+  "triangles": 1178,
+  "bytes": 158532,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.17166762839007502,
+        1.0451529140219271,
+        0.22417772648586265
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.17166762839007502,
+        1.0451529140219271,
+        0.22417772648586265
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.05452971725331794,
+        1.5561165608770915,
+        0.08583381419503748
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.05452971725331794,
+        1.5561165608770915,
+        0.08583381419503748
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.5349105597230237,
+        -0.08886324293133295
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.0535199076745528
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11612810155799193,
+        0.0,
+        -0.0535199076745528
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11612810155799193,
+        0.0,
+        -0.0535199076745528
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0300057703404502,
+        0.49682631275245226
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.2908251586843624
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "suit 역할 의상",
+    "both 정적 자세",
+    "cap 머리 장비",
+    "badge 착용 소품",
+    "넓은 정보 도판",
+    "chart 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "suit",
+    "headgear": "cap",
+    "primary": "chart",
+    "secondary": "badge",
+    "pose": "both"
+  },
+  "visualSignature": "둥근 곱슬 머리 · suit 역할 의상 · both 정적 자세 · cap 머리 장비 · badge 착용 소품 · 넓은 정보 도판 · chart 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "a91f376d9cd83eb91ca151b38a1395e996999488b55cf0bbc20f879f9b6a3dae",
+  "fileSHA256": "b5a0949808e391e479320889adaa4bd1ccd31d164c3ce6c4eea9e25547270bd9",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

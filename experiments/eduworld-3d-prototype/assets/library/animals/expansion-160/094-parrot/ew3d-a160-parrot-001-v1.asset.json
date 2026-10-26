@@ -1,0 +1,147 @@
+{
+  "number": 94,
+  "groupNumber": 12,
+  "group": "맹금·열대·특수 조류",
+  "koreanName": "앵무새",
+  "slug": "parrot",
+  "silhouetteCue": "굵게 굽은 부리·잡는 발·긴 꼬리 선택",
+  "habitat": "숲·초원·열대·극지",
+  "placement": "ground",
+  "scaleClass": "다양",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/094-parrot/ew3d-a160-parrot-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "parrot",
+  "form": "parrot",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-parrot-001-v1",
+  "glb": "094-parrot/ew3d-a160-parrot-001-v1.glb",
+  "preview": "094-parrot/ew3d-a160-parrot-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1884,
+    "depth": 0.7413,
+    "height": 0.3681
+  },
+  "triangles": 1108,
+  "bytes": 149940,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.048663253597853624,
+        0.3175205288775358,
+        0.28909115709338945
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.04727015313800809,
+        0.3175205288775358,
+        0.28909115709338945
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.05679655022992277,
+        0.0,
+        0.15545525290902612
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.05540344977007724,
+        0.0,
+        0.15545525290902612
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        -0.0006965502299227655,
+        0.22075381790118437,
+        0.13895525290902613
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        -0.0006965502299227655,
+        0.30866881790118433,
+        0.2511552529090261
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.1840344089505922,
+        0.3706608880000032
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "굵게 굽은 부리·긴 꼬리·발로 딛은 열대 조류"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 2,
+    "rearToesPerFoot": 2,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "05f7270018f7fe8a289793d00098578010bec17bce08a2295c86976dd0658686",
+  "fileSHA256": "d7b2db6a6b3935f25527f05b7eb9e70a7f35ed4e8a6fd701d7244af387c6f4eb",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

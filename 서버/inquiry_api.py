@@ -122,6 +122,12 @@ def dispatch(handler) -> bool:
         actor = user["id"]
         role = user.get("role")
 
+        # --- Student Home: only activities assigned to this student ---
+        if action == "student-activities" and handler.command == "GET":
+            activities = service.list_student_activities(actor)
+            handler.json_response(200, {"activities": activities})
+            return True
+
         # --- Teacher Activity Management ---
         if action == "classes" and handler.command == "GET":
             # List teacher's classes with student counts

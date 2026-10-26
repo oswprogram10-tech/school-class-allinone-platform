@@ -1,0 +1,116 @@
+{
+  "number": 31,
+  "family": "terrace",
+  "group": "조지안·빅토리아 연립주택",
+  "region": "영국",
+  "variant": 1,
+  "slug": "georgian",
+  "name": "조지안 연립주택",
+  "features": "대칭 창·벽돌벽·단정한 처마",
+  "assetId": "glb:regional-terrace-001",
+  "glb": "09-terrace/ew3d-bld-res-terrace-001-v1.glb",
+  "preview": "09-terrace/ew3d-bld-res-terrace-001-v1-preview.png",
+  "rearPreview": "09-terrace/ew3d-bld-res-terrace-001-v1-rear.png",
+  "dimensions": {
+    "width": 3.6,
+    "depth": 4.19,
+    "height": 5.2
+  },
+  "bounds": {
+    "min": [
+      -1.8,
+      0.0,
+      -2.095
+    ],
+    "max": [
+      1.8,
+      5.2,
+      2.095
+    ]
+  },
+  "triangles": 1484,
+  "bytes": 192668,
+  "geometrySHA256": "c596620e09cb0d4f32a1a867cc6be4ac3eaca4a39677dc717e343029ece7fa4f",
+  "fileSHA256": "a2481f3fac5a88af94784e0f68a34e743c20d32cbc4646adab2a9a40eba3460f",
+  "entrance": {
+    "x": 0.0,
+    "y": 0.15,
+    "z": 2.195
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "ground",
+  "requiresPlacementSupport": false,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        2.33,
+        -0.095
+      ],
+      "size": [
+        3.1,
+        4.3,
+        3.5
+      ],
+      "rotation": 0
+    }
+  ],
+  "registrySpec": {
+    "id": "glb:regional-terrace-001",
+    "name": "조지안 연립주택",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 3.6,
+      "depth": 4.19,
+      "height": 5.2
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 3.6,
+      "depth": 4.19,
+      "height": 5.2
+    },
+    "entrance": {
+      "x": 0.0,
+      "z": 2.195
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/09-terrace/ew3d-bld-res-terrace-001-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/09-terrace/ew3d-bld-res-terrace-001-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

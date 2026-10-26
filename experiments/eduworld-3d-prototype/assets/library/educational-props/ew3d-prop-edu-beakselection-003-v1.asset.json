@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 31,
+  "slug": "beakselection",
+  "variant": 3,
+  "koreanName": "새 부리 먹이 선택 게임대",
+  "variationName": "레버 작동 먹이 선택",
+  "assetId": "ew3d-prop-edu-beakselection-003",
+  "glb": "ew3d-prop-edu-beakselection-003-v1.glb",
+  "preview": "ew3d-prop-edu-beakselection-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.15,
+    "depth": 0.7,
+    "height": 0.74
+  },
+  "triangles": 1384,
+  "bytes": 180652,
+  "meshSHA256": "ca25e3d3356c4cee5407e7992894d029acd5fe8734e92a1093ce01b5657ca57f",
+  "features": [
+    "lever-operated beak selection station"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

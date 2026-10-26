@@ -1,0 +1,1280 @@
+{
+  "assetCount": 24,
+  "assets": [
+    {
+      "number": 33,
+      "slug": "desk",
+      "koreanName": "책상·작업 책상",
+      "variant": 1,
+      "variantName": "학생용",
+      "group": "실내 가구",
+      "folder": "interior-props",
+      "assetId": "ew3d-interior-desk-001",
+      "glb": "interior-props/ew3d-interior-desk-001-v1.glb",
+      "preview": "interior-props/ew3d-interior-desk-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.85,
+        "depth": 0.6,
+        "height": 0.765
+      },
+      "triangles": 120,
+      "bytes": 20480,
+      "geometrySHA256": "cda66f5c5c14441911781f565cc3b92d11c947d7f865d2ccfc3a99ae201432ae",
+      "fileSHA256": "90b288e077cf45c50ce2b4707517a14e13b417e7f8f6fb8d06540023a2850757",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "상판 높이0.65~0.8. 의자·학생과 같은 기준 높이를 쓰고 다리와 상판 사이에 틈이 없게 합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 33,
+      "slug": "desk",
+      "koreanName": "책상·작업 책상",
+      "variant": 2,
+      "variantName": "2인용",
+      "group": "실내 가구",
+      "folder": "interior-props",
+      "assetId": "ew3d-interior-desk-002",
+      "glb": "interior-props/ew3d-interior-desk-002-v1.glb",
+      "preview": "interior-props/ew3d-interior-desk-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.5,
+        "depth": 0.6,
+        "height": 0.765
+      },
+      "triangles": 120,
+      "bytes": 20464,
+      "geometrySHA256": "5db05bc9093cc2bc27135c8990c5124118e29fad75d46ab6c4c8707c76d12fe9",
+      "fileSHA256": "54c8ab1e58825f2fd5af93d0b25fad8e8506b4104a795020ef14654e46bd7d72",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "상판 높이0.65~0.8. 의자·학생과 같은 기준 높이를 쓰고 다리와 상판 사이에 틈이 없게 합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 33,
+      "slug": "desk",
+      "koreanName": "책상·작업 책상",
+      "variant": 3,
+      "variantName": "교사용",
+      "group": "실내 가구",
+      "folder": "interior-props",
+      "assetId": "ew3d-interior-desk-003",
+      "glb": "interior-props/ew3d-interior-desk-003-v1.glb",
+      "preview": "interior-props/ew3d-interior-desk-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.25,
+        "depth": 0.6,
+        "height": 0.765
+      },
+      "triangles": 180,
+      "bytes": 28040,
+      "geometrySHA256": "230c925c6df0bc0b9bd6872feed80d35a1f78b0fabfadba0a2ed5cbc40b1f5f9",
+      "fileSHA256": "e4d90a1a15de2914b5bbdd5f99ac3033a0f78e50ba664c0e4ba1dc921e4888b0",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "상판 높이0.65~0.8. 의자·학생과 같은 기준 높이를 쓰고 다리와 상판 사이에 틈이 없게 합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 34,
+      "slug": "chair",
+      "koreanName": "의자·스툴",
+      "variant": 1,
+      "variantName": "교실 의자",
+      "group": "실내 가구",
+      "folder": "interior-props",
+      "assetId": "ew3d-interior-chair-001",
+      "glb": "interior-props/ew3d-interior-chair-001-v1.glb",
+      "preview": "interior-props/ew3d-interior-chair-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.42,
+        "depth": 0.43,
+        "height": 0.85
+      },
+      "triangles": 96,
+      "bytes": 17632,
+      "geometrySHA256": "d772d9f3f98829cb8773ae8b046a6e020f285309567684728c920eb4411efec7",
+      "fileSHA256": "decda53be566b5b70a7e3e93ce882bb18dc492ca09a1cd9b865f59ed95589b65",
+      "anchors": {
+        "sit": {
+          "position": [
+            0.0,
+            0.433,
+            0.0
+          ],
+          "forward": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "좌면 높이0.35~0.45. 네 발·등받이·좌면을 연결하고 앉기 접속점의 높이·정면을 기록합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 34,
+      "slug": "chair",
+      "koreanName": "의자·스툴",
+      "variant": 2,
+      "variantName": "등받이 의자",
+      "group": "실내 가구",
+      "folder": "interior-props",
+      "assetId": "ew3d-interior-chair-002",
+      "glb": "interior-props/ew3d-interior-chair-002-v1.glb",
+      "preview": "interior-props/ew3d-interior-chair-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.55,
+        "depth": 0.43,
+        "height": 0.85
+      },
+      "triangles": 168,
+      "bytes": 26736,
+      "geometrySHA256": "e5a36ba7cc43c458c6c8c91b9fe4a6bc4125e70155faf9aac03c4ab58c8a7c68",
+      "fileSHA256": "5f526f02bc2f999df958a035b8c364169c51551dd1ece1e868af100d7a306431",
+      "anchors": {
+        "sit": {
+          "position": [
+            0.0,
+            0.433,
+            0.0
+          ],
+          "forward": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "좌면 높이0.35~0.45. 네 발·등받이·좌면을 연결하고 앉기 접속점의 높이·정면을 기록합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 34,
+      "slug": "chair",
+      "koreanName": "의자·스툴",
+      "variant": 3,
+      "variantName": "실험 스툴",
+      "group": "실내 가구",
+      "folder": "interior-props",
+      "assetId": "ew3d-interior-chair-003",
+      "glb": "interior-props/ew3d-interior-chair-003-v1.glb",
+      "preview": "interior-props/ew3d-interior-chair-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.42,
+        "depth": 0.43,
+        "height": 0.4325
+      },
+      "triangles": 344,
+      "bytes": 48900,
+      "geometrySHA256": "7170aea14abe2b7797146d9119fb8b9ec31350be8dad0e70af013949a53cbdbc",
+      "fileSHA256": "2ab974b39f211f129939f96f0c1e615a83631e703ee31461dc15eb25e61177df",
+      "anchors": {
+        "sit": {
+          "position": [
+            0.0,
+            0.433,
+            0.0
+          ],
+          "forward": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "좌면 높이0.35~0.45. 네 발·등받이·좌면을 연결하고 앉기 접속점의 높이·정면을 기록합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 35,
+      "slug": "bookshelf",
+      "koreanName": "책장·전시 선반",
+      "variant": 1,
+      "variantName": "낮은 책장",
+      "group": "실내 가구",
+      "folder": "interior-props",
+      "assetId": "ew3d-interior-bookshelf-001",
+      "glb": "interior-props/ew3d-interior-bookshelf-001-v1.glb",
+      "preview": "interior-props/ew3d-interior-bookshelf-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.255,
+        "depth": 0.3675,
+        "height": 1.0
+      },
+      "triangles": 84,
+      "bytes": 16192,
+      "geometrySHA256": "fdd9d5aa328521c443ed2eff1fe42e6850d381ff88ced808902703362e283d6f",
+      "fileSHA256": "2e7c380e98e16502168919921be732daaec56a84dfb89d11b78b28e7791440fd",
+      "anchors": {
+        "slot.0": {
+          "position": [
+            0.0,
+            0.085,
+            0.008750000000000008
+          ]
+        },
+        "slot.1": {
+          "position": [
+            0.0,
+            0.38833333333333336,
+            0.008750000000000008
+          ]
+        },
+        "slot.2": {
+          "position": [
+            0.0,
+            0.6916666666666667,
+            0.008750000000000008
+          ]
+        },
+        "slot.3": {
+          "position": [
+            0.0,
+            0.995,
+            0.008750000000000008
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "높이1~2. 진열 공간을 실제로 비우고 책·상자를 분리 배치할 수 있는 기본 빈 선반도 제공합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 35,
+      "slug": "bookshelf",
+      "koreanName": "책장·전시 선반",
+      "variant": 2,
+      "variantName": "양면 서가",
+      "group": "실내 가구",
+      "folder": "interior-props",
+      "assetId": "ew3d-interior-bookshelf-002",
+      "glb": "interior-props/ew3d-interior-bookshelf-002-v1.glb",
+      "preview": "interior-props/ew3d-interior-bookshelf-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.255,
+        "depth": 0.6,
+        "height": 1.8
+      },
+      "triangles": 72,
+      "bytes": 14408,
+      "geometrySHA256": "f5955b28432b71855cbd1ba2e35825a03706f456c45cbf0c04eb7e7ef2a4f100",
+      "fileSHA256": "58b735b9e4b14b8e94daa22ae1c7ca087cd23a03188f2dae2c2cf2e91d094172",
+      "anchors": {
+        "slot.0": {
+          "position": [
+            0.0,
+            0.085,
+            0.0
+          ]
+        },
+        "slot.1": {
+          "position": [
+            0.0,
+            0.655,
+            0.0
+          ]
+        },
+        "slot.2": {
+          "position": [
+            0.0,
+            1.225,
+            0.0
+          ]
+        },
+        "slot.3": {
+          "position": [
+            0.0,
+            1.7950000000000002,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "높이1~2. 진열 공간을 실제로 비우고 책·상자를 분리 배치할 수 있는 기본 빈 선반도 제공합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 35,
+      "slug": "bookshelf",
+      "koreanName": "책장·전시 선반",
+      "variant": 3,
+      "variantName": "계단형 선반",
+      "group": "실내 가구",
+      "folder": "interior-props",
+      "assetId": "ew3d-interior-bookshelf-003",
+      "glb": "interior-props/ew3d-interior-bookshelf-003-v1.glb",
+      "preview": "interior-props/ew3d-interior-bookshelf-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.275,
+        "depth": 0.3575,
+        "height": 1.29
+      },
+      "triangles": 288,
+      "bytes": 42360,
+      "geometrySHA256": "7293fe5b71825715d5f78d3ff3aefdea336c3a5d31ae578fbc18e5de518b4019",
+      "fileSHA256": "e63e4dace09c7b4a10d86b893426747732ca5b716d8bbd7fb32dcd5b78b03001",
+      "anchors": {
+        "slot.0": {
+          "position": [
+            -0.42,
+            0.35000000000000003,
+            0.003750000000000017
+          ]
+        },
+        "slot.1": {
+          "position": [
+            0.0,
+            0.51,
+            0.003750000000000017
+          ]
+        },
+        "slot.2": {
+          "position": [
+            0.42,
+            0.67,
+            0.003750000000000017
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "높이1~2. 진열 공간을 실제로 비우고 책·상자를 분리 배치할 수 있는 기본 빈 선반도 제공합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 36,
+      "slug": "cabinet",
+      "koreanName": "수납장·사물함",
+      "variant": 1,
+      "variantName": "낮은 수납",
+      "group": "실내 가구",
+      "folder": "interior-props",
+      "assetId": "ew3d-interior-cabinet-001",
+      "glb": "interior-props/ew3d-interior-cabinet-001-v1.glb",
+      "preview": "interior-props/ew3d-interior-cabinet-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.1,
+        "depth": 0.4785,
+        "height": 0.9
+      },
+      "triangles": 60,
+      "bytes": 13432,
+      "geometrySHA256": "966d8c1f44db049fdde592ca0a5a04ea7c32a7461b1b1e76686750bb9e76e4c0",
+      "fileSHA256": "9135bafa5e0dba72b96ab56ee2c73c4eb87dbdaf178a9e1231ed4d3e9a77504f",
+      "anchors": {
+        "hinge.0.0": {
+          "position": [
+            -0.54,
+            0.45,
+            0.19074999999999998
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ]
+        },
+        "hinge.1.0": {
+          "position": [
+            0.01,
+            0.45,
+            0.19074999999999998
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "높이0.8~1.8. 문과 손잡이 위치를 명확히 하고 개폐용이 필요하면 문을 독립 부품으로 설계합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 36,
+      "slug": "cabinet",
+      "koreanName": "수납장·사물함",
+      "variant": 2,
+      "variantName": "개인 사물함",
+      "group": "실내 가구",
+      "folder": "interior-props",
+      "assetId": "ew3d-interior-cabinet-002",
+      "glb": "interior-props/ew3d-interior-cabinet-002-v1.glb",
+      "preview": "interior-props/ew3d-interior-cabinet-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.1,
+        "depth": 0.4785,
+        "height": 1.65
+      },
+      "triangles": 228,
+      "bytes": 36856,
+      "geometrySHA256": "af57a2737c90c7d2f11e37edbd0246cc4100e68df75226e0d0a37a39a17ba003",
+      "fileSHA256": "535be2ee3809316123bfc89df89558be24251556a69a244ea535bcb3c4656c81",
+      "anchors": {
+        "hinge.0.0": {
+          "position": [
+            -0.54,
+            0.27499999999999997,
+            0.19074999999999998
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ]
+        },
+        "hinge.0.1": {
+          "position": [
+            -0.54,
+            0.8249999999999998,
+            0.19074999999999998
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ]
+        },
+        "hinge.0.2": {
+          "position": [
+            -0.54,
+            1.375,
+            0.19074999999999998
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ]
+        },
+        "hinge.1.0": {
+          "position": [
+            -0.17333333333333334,
+            0.27499999999999997,
+            0.19074999999999998
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ]
+        },
+        "hinge.1.1": {
+          "position": [
+            -0.17333333333333334,
+            0.8249999999999998,
+            0.19074999999999998
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ]
+        },
+        "hinge.1.2": {
+          "position": [
+            -0.17333333333333334,
+            1.375,
+            0.19074999999999998
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ]
+        },
+        "hinge.2.0": {
+          "position": [
+            0.19333333333333325,
+            0.27499999999999997,
+            0.19074999999999998
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ]
+        },
+        "hinge.2.1": {
+          "position": [
+            0.19333333333333325,
+            0.8249999999999998,
+            0.19074999999999998
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ]
+        },
+        "hinge.2.2": {
+          "position": [
+            0.19333333333333325,
+            1.375,
+            0.19074999999999998
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "높이0.8~1.8. 문과 손잡이 위치를 명확히 하고 개폐용이 필요하면 문을 독립 부품으로 설계합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 36,
+      "slug": "cabinet",
+      "koreanName": "수납장·사물함",
+      "variant": 3,
+      "variantName": "도구장",
+      "group": "실내 가구",
+      "folder": "interior-props",
+      "assetId": "ew3d-interior-cabinet-003",
+      "glb": "interior-props/ew3d-interior-cabinet-003-v1.glb",
+      "preview": "interior-props/ew3d-interior-cabinet-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.1,
+        "depth": 0.4785,
+        "height": 1.4
+      },
+      "triangles": 96,
+      "bytes": 17948,
+      "geometrySHA256": "50171f1c271c3196883b82756b13d5d345c028fa7d25bc06994ffe73b02e88a5",
+      "fileSHA256": "a62387aaab86a6d1594a4beac31e52f79a0eb4569391d921cbd7c91b145f8193",
+      "anchors": {
+        "hinge.0.0": {
+          "position": [
+            -0.54,
+            0.7,
+            0.19074999999999998
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ]
+        },
+        "hinge.1.0": {
+          "position": [
+            0.01,
+            0.7,
+            0.19074999999999998
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "높이0.8~1.8. 문과 손잡이 위치를 명확히 하고 개폐용이 필요하면 문을 독립 부품으로 설계합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 37,
+      "slug": "teachingboard",
+      "koreanName": "칠판·게시판",
+      "variant": 1,
+      "variantName": "벽 칠판",
+      "group": "실내 가구",
+      "folder": "interior-props",
+      "assetId": "ew3d-interior-teachingboard-001",
+      "glb": "interior-props/ew3d-interior-teachingboard-001-v1.glb",
+      "preview": "interior-props/ew3d-interior-teachingboard-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.8,
+        "depth": 0.2,
+        "height": 1.1
+      },
+      "triangles": 36,
+      "bytes": 10336,
+      "geometrySHA256": "5ab9d7fe409a5e3fd56e73befb0c47c5eb5748f02bcc5175080a025673154ca0",
+      "fileSHA256": "8157cdc219aa34e9fc6370122d4a05893cb97e6d1f97c281b8a3f894ea300055",
+      "anchors": {
+        "mount": {
+          "position": [
+            0.0,
+            0.55,
+            -0.09999999999999999
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        "display": {
+          "position": [
+            0.0,
+            0.55,
+            -0.01999999999999999
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "폭1.2~2.2. 벽걸이 장착점을 기록하고 글·학습 내용은 교체할 수 있도록 넓은 빈 표시 면을 확보합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 37,
+      "slug": "teachingboard",
+      "koreanName": "칠판·게시판",
+      "variant": 2,
+      "variantName": "이동 화이트보드",
+      "group": "실내 가구",
+      "folder": "interior-props",
+      "assetId": "ew3d-interior-teachingboard-002",
+      "glb": "interior-props/ew3d-interior-teachingboard-002-v1.glb",
+      "preview": "interior-props/ew3d-interior-teachingboard-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.5,
+        "depth": 0.365,
+        "height": 1.52
+      },
+      "triangles": 136,
+      "bytes": 22796,
+      "geometrySHA256": "bbf9efaa2da7009affd32c916a5245c23108a6f40ebbab9a19999a214ff7be35",
+      "fileSHA256": "f29081dab73a74a3b46d6d08fe5dff97563715eb2d8f1283d0925204beb79b83",
+      "anchors": {
+        "display": {
+          "position": [
+            0.0,
+            1.08,
+            0.037500000000000006
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "폭1.2~2.2. 벽걸이 장착점을 기록하고 글·학습 내용은 교체할 수 있도록 넓은 빈 표시 면을 확보합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 37,
+      "slug": "teachingboard",
+      "koreanName": "칠판·게시판",
+      "variant": 3,
+      "variantName": "코르크 게시판",
+      "group": "실내 가구",
+      "folder": "interior-props",
+      "assetId": "ew3d-interior-teachingboard-003",
+      "glb": "interior-props/ew3d-interior-teachingboard-003-v1.glb",
+      "preview": "interior-props/ew3d-interior-teachingboard-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.5,
+        "depth": 0.32,
+        "height": 1.39
+      },
+      "triangles": 168,
+      "bytes": 27456,
+      "geometrySHA256": "3535899224608bd6230a5dcb89dfeeee6529b9a68da95e10f2dda466e8389cff",
+      "fileSHA256": "357dd4c17fd9a77222c31d0466d48bb646d2c2c4027cb8ccd16a73143fbc0fdd",
+      "anchors": {
+        "display": {
+          "position": [
+            0.0,
+            0.95,
+            0.015000000000000013
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "폭1.2~2.2. 벽걸이 장착점을 기록하고 글·학습 내용은 교체할 수 있도록 넓은 빈 표시 면을 확보합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 38,
+      "slug": "workbench",
+      "koreanName": "실험·공작 작업대",
+      "variant": 1,
+      "variantName": "과학대",
+      "group": "실내 가구",
+      "folder": "interior-props",
+      "assetId": "ew3d-interior-workbench-001",
+      "glb": "interior-props/ew3d-interior-workbench-001-v1.glb",
+      "preview": "interior-props/ew3d-interior-workbench-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 2.1,
+        "depth": 0.8,
+        "height": 1.0875
+      },
+      "triangles": 186,
+      "bytes": 29116,
+      "geometrySHA256": "af9040716edf13795ecdb8c7432fe5d68cdd53cc88c9d1f8731519820ca6cb38",
+      "fileSHA256": "db7fe4dab2fae23615c239579124b00252edb6d2b091b7ad7d81eb5110db7154",
+      "anchors": {
+        "work.0": {
+          "position": [
+            -0.55,
+            0.825,
+            0.0
+          ]
+        },
+        "work.1": {
+          "position": [
+            0.25,
+            0.825,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "상판 높이0.7~0.85. 기존 교육용 교구를 올릴 수 있는 폭1.5~2.5의 작업 면을 확보하고 도구를 일체화하지 않습니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 38,
+      "slug": "workbench",
+      "koreanName": "실험·공작 작업대",
+      "variant": 2,
+      "variantName": "미술대",
+      "group": "실내 가구",
+      "folder": "interior-props",
+      "assetId": "ew3d-interior-workbench-002",
+      "glb": "interior-props/ew3d-interior-workbench-002-v1.glb",
+      "preview": "interior-props/ew3d-interior-workbench-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 2.1,
+        "depth": 0.8,
+        "height": 0.851
+      },
+      "triangles": 156,
+      "bytes": 25332,
+      "geometrySHA256": "b32ee0b3c213501d1f59f4d648f2de2a6052ede13abd1612246c175a7f25cae5",
+      "fileSHA256": "48d33df47ec464dca4c16668be3be4972aa7435f13d3adfd2bc317f6d0d1aed1",
+      "anchors": {
+        "work.0": {
+          "position": [
+            -0.55,
+            0.825,
+            0.0
+          ]
+        },
+        "work.1": {
+          "position": [
+            0.25,
+            0.825,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "상판 높이0.7~0.85. 기존 교육용 교구를 올릴 수 있는 폭1.5~2.5의 작업 면을 확보하고 도구를 일체화하지 않습니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 38,
+      "slug": "workbench",
+      "koreanName": "실험·공작 작업대",
+      "variant": 3,
+      "variantName": "목공대",
+      "group": "실내 가구",
+      "folder": "interior-props",
+      "assetId": "ew3d-interior-workbench-003",
+      "glb": "interior-props/ew3d-interior-workbench-003-v1.glb",
+      "preview": "interior-props/ew3d-interior-workbench-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 2.1,
+        "depth": 1.05,
+        "height": 0.92
+      },
+      "triangles": 176,
+      "bytes": 27876,
+      "geometrySHA256": "a3f90c293b488029db3a13641151764f0e379a991070f538ce0daff7aea126fd",
+      "fileSHA256": "934cfe438af3c57e1424caf1df1b274012df73702096cd720fde1a34efdfb0c5",
+      "anchors": {
+        "work.0": {
+          "position": [
+            -0.55,
+            0.825,
+            -0.125
+          ]
+        },
+        "work.1": {
+          "position": [
+            0.25,
+            0.825,
+            -0.125
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "상판 높이0.7~0.85. 기존 교육용 교구를 올릴 수 있는 폭1.5~2.5의 작업 면을 확보하고 도구를 일체화하지 않습니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 39,
+      "slug": "counter",
+      "koreanName": "카운터·진열대",
+      "variant": 1,
+      "variantName": "안내 카운터",
+      "group": "실내 가구",
+      "folder": "interior-props",
+      "assetId": "ew3d-interior-counter-001",
+      "glb": "interior-props/ew3d-interior-counter-001-v1.glb",
+      "preview": "interior-props/ew3d-interior-counter-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.73,
+        "depth": 0.72,
+        "height": 1.165
+      },
+      "triangles": 48,
+      "bytes": 11856,
+      "geometrySHA256": "d19e1ae3ec9f6d030bfa4d95f9e66dfa15a0436d0581df33a7024dd024d5007c",
+      "fileSHA256": "7ab4ccab237520787557fcc3d04102e53d32bd9a35d9e0fd7945718e2b434e0d",
+      "anchors": {
+        "customer": {
+          "position": [
+            0.0,
+            0.0,
+            0.7
+          ]
+        },
+        "worker": {
+          "position": [
+            0.0,
+            0.0,
+            -0.65
+          ]
+        },
+        "display": {
+          "position": [
+            0.0,
+            0.925,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "높이0.75~1.1. 응대 방향과 작업자 공간을 기록하고 물건을 올리는 평평한 상판을 둡니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 39,
+      "slug": "counter",
+      "koreanName": "카운터·진열대",
+      "variant": 2,
+      "variantName": "상점 진열",
+      "group": "실내 가구",
+      "folder": "interior-props",
+      "assetId": "ew3d-interior-counter-002",
+      "glb": "interior-props/ew3d-interior-counter-002-v1.glb",
+      "preview": "interior-props/ew3d-interior-counter-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.88,
+        "depth": 0.79,
+        "height": 0.92
+      },
+      "triangles": 120,
+      "bytes": 20328,
+      "geometrySHA256": "a63cdde8c8f5155e9079ad41bfba4732868025d67853cf1820ac9db047f6f057",
+      "fileSHA256": "a811a3280e078c63240ecafdf9e8c44761261d7074e6354c273e30cb462e4236",
+      "anchors": {
+        "customer": {
+          "position": [
+            0.0,
+            0.0,
+            0.6649999999999999
+          ]
+        },
+        "worker": {
+          "position": [
+            0.0,
+            0.0,
+            -0.685
+          ]
+        },
+        "display": {
+          "position": [
+            0.0,
+            0.925,
+            -0.035
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "높이0.75~1.1. 응대 방향과 작업자 공간을 기록하고 물건을 올리는 평평한 상판을 둡니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 39,
+      "slug": "counter",
+      "koreanName": "카운터·진열대",
+      "variant": 3,
+      "variantName": "판매 매대",
+      "group": "실내 가구",
+      "folder": "interior-props",
+      "assetId": "ew3d-interior-counter-003",
+      "glb": "interior-props/ew3d-interior-counter-003-v1.glb",
+      "preview": "interior-props/ew3d-interior-counter-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.65,
+        "depth": 0.85,
+        "height": 1.84
+      },
+      "triangles": 60,
+      "bytes": 12712,
+      "geometrySHA256": "beb2d397f86aac997b93f3024cb8e584d4f51ce636c8e1b086ecd0521dc5e69c",
+      "fileSHA256": "a16a23164609de5c55454fb9321b1c76849945fe5043676e83cbef8afd684d95",
+      "anchors": {
+        "customer": {
+          "position": [
+            0.0,
+            0.0,
+            0.7
+          ]
+        },
+        "worker": {
+          "position": [
+            0.0,
+            0.0,
+            -0.65
+          ]
+        },
+        "display": {
+          "position": [
+            0.0,
+            0.925,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "높이0.75~1.1. 응대 방향과 작업자 공간을 기록하고 물건을 올리는 평평한 상판을 둡니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 40,
+      "slug": "carefurniture",
+      "koreanName": "돌봄·휴식 가구",
+      "variant": 1,
+      "variantName": "진료 침대",
+      "group": "실내 가구",
+      "folder": "interior-props",
+      "assetId": "ew3d-interior-carefurniture-001",
+      "glb": "interior-props/ew3d-interior-carefurniture-001-v1.glb",
+      "preview": "interior-props/ew3d-interior-carefurniture-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.8,
+        "depth": 1.8,
+        "height": 0.92
+      },
+      "triangles": 96,
+      "bytes": 17688,
+      "geometrySHA256": "905267f96247ac3f0083d91d582736ad761e41db369c80ffb2609847c7940526",
+      "fileSHA256": "377d6493153f7c0c945e0e0f546bccc6890ae58b64874a92d5ffebe783143fc3",
+      "anchors": {
+        "lie": {
+          "position": [
+            0.0,
+            0.64,
+            0.0
+          ],
+          "forward": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "길이1.5~2, 좌·누움 높이0.4~0.6. 사람 비례를 지키고 눕기·앉기 접속점 및 주변 접근 공간을 기록합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 40,
+      "slug": "carefurniture",
+      "koreanName": "돌봄·휴식 가구",
+      "variant": 2,
+      "variantName": "대기 소파",
+      "group": "실내 가구",
+      "folder": "interior-props",
+      "assetId": "ew3d-interior-carefurniture-002",
+      "glb": "interior-props/ew3d-interior-carefurniture-002-v1.glb",
+      "preview": "interior-props/ew3d-interior-carefurniture-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.76,
+        "depth": 0.725,
+        "height": 1.005
+      },
+      "triangles": 72,
+      "bytes": 14148,
+      "geometrySHA256": "f1afee30daaafe73c2e96ef08f7c499e1c6b1cb5b020e1139f5b32afa4929841",
+      "fileSHA256": "6256f15a7a0136591d75f22f46b045844a031000321841210a8d818fa1c943b3",
+      "anchors": {
+        "sit.0": {
+          "position": [
+            -0.4,
+            0.53,
+            0.0625
+          ]
+        },
+        "sit.1": {
+          "position": [
+            0.4,
+            0.53,
+            0.0625
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "길이1.5~2, 좌·누움 높이0.4~0.6. 사람 비례를 지키고 눕기·앉기 접속점 및 주변 접근 공간을 기록합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 40,
+      "slug": "carefurniture",
+      "koreanName": "돌봄·휴식 가구",
+      "variant": 3,
+      "variantName": "간이 침상",
+      "group": "실내 가구",
+      "folder": "interior-props",
+      "assetId": "ew3d-interior-carefurniture-003",
+      "glb": "interior-props/ew3d-interior-carefurniture-003-v1.glb",
+      "preview": "interior-props/ew3d-interior-carefurniture-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.7951,
+        "depth": 1.8,
+        "height": 0.8367
+      },
+      "triangles": 356,
+      "bytes": 50492,
+      "geometrySHA256": "1e7ec5a32ffc0aacb538c784d293d151beff11b73d3136c901c46de960e67ebd",
+      "fileSHA256": "4b1b18746237782bd11a50c7ad08b4b54108e8926fb74fed9e877e63ed85c7fa",
+      "anchors": {
+        "lie": {
+          "position": [
+            0.0,
+            0.64,
+            0.0
+          ],
+          "forward": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "길이1.5~2, 좌·누움 높이0.4~0.6. 사람 비례를 지키고 눕기·앉기 접속점 및 주변 접근 공간을 기록합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    }
+  ],
+  "additionalCollections": [
+    {
+      "id": "furniture-expansion-48",
+      "name": "실내 가구 8유형 × 추가 6개 · 48 GLB",
+      "assetCount": 48,
+      "manifest": "furniture-expansion-48/manifest.json",
+      "gallery": "furniture-expansion-48/gallery.html"
+    },
+    {
+      "id": "furniture-200x3",
+      "name": "실내 가구 200유형 · 구조 변형 600개",
+      "assetCount": 600,
+      "manifest": "furniture-200x3/manifest.json",
+      "gallery": "furniture-200x3/gallery.html"
+    }
+  ],
+  "assetCountIncludingAdditionalCollections": 672
+}

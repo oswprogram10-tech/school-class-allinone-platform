@@ -1,0 +1,65 @@
+{
+  "number": 327,
+  "koreanName": "가을물별이끼형",
+  "scientificName": "Callitriche hermaphroditica",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "starwort",
+  "height": 0.3,
+  "seed": 203249952,
+  "variantCount": 2,
+  "slug": "callitriche-hermaphroditica",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "별 모양 잎 배열",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-callitriche-hermaphroditica-001-v1",
+  "glb": "327-callitriche-hermaphroditica/ew3d-nature-landscape-plus-callitriche-hermaphroditica-001-v1.glb",
+  "preview": "327-callitriche-hermaphroditica/ew3d-nature-landscape-plus-callitriche-hermaphroditica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.245,
+    "depth": 0.2749,
+    "height": 0.2822
+  },
+  "triangles": 832,
+  "bytes": 110984,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.009342241798627887,
+        0.0002768944417073339,
+        0.008074130447928582
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.009342241798627887,
+        0.3752768944417073,
+        0.008074130447928582
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "cfb49d9c8b98458823f8fe8f4d96a425dae12c411dc69a285fa234a6c6dce1b8",
+  "fileSHA256": "5811e23210315c9651f09bc88bb8ddd7e163cc617d356c70468c3e0ee32b4557",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

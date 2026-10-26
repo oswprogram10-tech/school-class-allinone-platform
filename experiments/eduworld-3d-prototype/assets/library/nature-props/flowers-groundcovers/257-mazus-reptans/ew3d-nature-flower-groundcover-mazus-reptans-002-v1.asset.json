@@ -1,0 +1,86 @@
+{
+  "number": 257,
+  "koreanName": "마주스",
+  "scientificName": "Mazus reptans",
+  "modeledTaxon": "Mazus reptans",
+  "slug": "mazus-reptans",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "마주스"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-mazus-reptans-002-v1",
+  "glb": "257-mazus-reptans/ew3d-nature-flower-groundcover-mazus-reptans-002-v1.glb",
+  "preview": "257-mazus-reptans/ew3d-nature-flower-groundcover-mazus-reptans-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2645,
+    "depth": 0.3728,
+    "height": 0.1082
+  },
+  "triangles": 7824,
+  "bytes": 993572,
+  "habit": "mat",
+  "floralArchitecture": "snap",
+  "leafType": "tiny",
+  "signature": "mat / snap / tiny 잎 / 5갈래 기본 화피",
+  "petalColor": "BFB4D8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.003401953376525102,
+        0.0018012567561278515,
+        -0.004023839447707678
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.03251706641235537,
+        0.0018012567561278515,
+        0.004982520425756308
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.06408698776200966,
+        0.0018012567561278515,
+        0.02788335058144538
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.04159986099152507,
+        0.0018012567561278515,
+        -0.09760678357584784
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.04567231026234871,
+        0.0018012567561278515,
+        0.110318130680926
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "81d0420be45c1c4d8d6b3b3b0262157548ba03755f8ba8ac656e095fb227ee5c",
+  "fileSHA256": "952071a7e3ec443bfbb322cf447481eb7159d2a1f5395bd16c96ff444672e0bc",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

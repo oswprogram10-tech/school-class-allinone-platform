@@ -1,0 +1,81 @@
+{
+  "number": 136,
+  "koreanName": "그레이터폰드세지",
+  "scientificName": "Carex riparia",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "sedge",
+  "height": 0.7,
+  "seed": 1182056138,
+  "variantCount": 2,
+  "slug": "carex-riparia",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "사초형 잎과 작은 갈색 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-riparia-002-v1",
+  "glb": "136-carex-riparia/ew3d-nature-landscape-plus-carex-riparia-002-v1.glb",
+  "preview": "136-carex-riparia/ew3d-nature-landscape-plus-carex-riparia-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9237,
+    "depth": 0.9304,
+    "height": 0.8201
+  },
+  "triangles": 4656,
+  "bytes": 594084,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.18001191392568353,
+        0.0006916918933852409,
+        0.040239062520883384
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.16994933446841895,
+        0.0006916918933852409,
+        0.17630490318444966
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.0038110436528839796,
+        0.0006916918933852409,
+        -0.16042177633164456
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.021420086074316474,
+        0.0006916918933852409,
+        0.040239062520883384
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "bc94d10e8b385fdf7bbf8500ed4e1ffae8840bd56bd69399d9b14b176cfaa50a",
+  "fileSHA256": "9a87b6258e656479dc47eca3b70534142ae371b8f50f36de7be401b915c50920",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

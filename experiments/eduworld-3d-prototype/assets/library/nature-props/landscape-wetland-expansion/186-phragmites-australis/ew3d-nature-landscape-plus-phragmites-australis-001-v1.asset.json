@@ -1,0 +1,97 @@
+{
+  "number": 186,
+  "koreanName": "갈대",
+  "scientificName": "Phragmites australis",
+  "group": "갈대·정수식물",
+  "groupNumber": 4,
+  "kind": "plant",
+  "form": "reed",
+  "height": 1.35,
+  "seed": 3282057267,
+  "variantCount": 2,
+  "slug": "phragmites-australis",
+  "source": {
+    "title": "UF/IFAS aquatic plant identification cards bibliography",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/349426/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "마디 줄기·긴 잎·원추 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-phragmites-australis-001-v1",
+  "glb": "186-phragmites-australis/ew3d-nature-landscape-plus-phragmites-australis-001-v1.glb",
+  "preview": "186-phragmites-australis/ew3d-nature-landscape-plus-phragmites-australis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3872,
+    "depth": 1.2298,
+    "height": 1.6001
+  },
+  "triangles": 5380,
+  "bytes": 685972,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.22561985087240677,
+        0.000532958813967971,
+        0.06595360261717903
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.14965135555520226,
+        0.000532958813967971,
+        0.21186002058120817
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.028502417510425627,
+        0.000532958813967971,
+        -0.14921946418524581
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.14104430573624732,
+        0.000532958813967971,
+        0.23737009150824906
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        -0.20307874799019304,
+        0.000532958813967971,
+        0.028333049167145005
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        0.009619850872406743,
+        0.000532958813967971,
+        0.06595360261717903
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "991da579fe80703501cf9f180aff2a1b0940af9e9e3b47cb06224859a6d777b6",
+  "fileSHA256": "f10049a8c8d43ec52833d50160ce02d69930eff5e1319167d82c5c604114e35b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

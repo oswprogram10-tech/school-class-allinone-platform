@@ -1,0 +1,62 @@
+{
+  "number": 111,
+  "koreanName": "칠레뱀무",
+  "scientificName": "Geum chiloense",
+  "modeledTaxon": "Geum chiloense",
+  "slug": "geum-chiloense",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "큰뿌리큰금계국"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-geum-chiloense-002-v1",
+  "glb": "111-geum-chiloense/ew3d-nature-flower-groundcover-geum-chiloense-002-v1.glb",
+  "preview": "111-geum-chiloense/ew3d-nature-flower-groundcover-geum-chiloense-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3155,
+    "depth": 0.3302,
+    "height": 0.4157
+  },
+  "triangles": 2170,
+  "bytes": 280204,
+  "habit": "clump",
+  "floralArchitecture": "flat",
+  "leafType": "pinnate",
+  "signature": "clump / flat / pinnate 잎 / 5갈래 기본 화피",
+  "petalColor": "E7B68F",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.005516673073810721,
+        0.0014001838959609766,
+        -0.007122067487620648
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.005516673073810721,
+        0.0014001838959609766,
+        -0.007122067487620648
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "c43f8a46aac2712753695df74fcffa997a37a054e407cc2b90a4f1cb7ceb0fe7",
+  "fileSHA256": "995fb0e8032ee2a31ccf6c1bfca066be2dda1a1db73d87f4694c03b34545493c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

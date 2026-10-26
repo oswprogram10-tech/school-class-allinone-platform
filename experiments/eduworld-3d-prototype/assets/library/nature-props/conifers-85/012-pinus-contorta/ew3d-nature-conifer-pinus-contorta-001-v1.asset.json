@@ -1,0 +1,77 @@
+{
+  "number": 12,
+  "koreanName": "로지폴소나무",
+  "scientificName": "Pinus contorta",
+  "slug": "pinus-contorta",
+  "groupNumber": 3,
+  "group": "북미 소나무류",
+  "architecture": "narrowpine",
+  "signature": "가늘고 곧은 줄기·좁은 수관·2엽 다발",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-pinus-contorta-001-v1",
+  "glb": "012-pinus-contorta/ew3d-nature-conifer-pinus-contorta-001-v1.glb",
+  "preview": "012-pinus-contorta/ew3d-nature-conifer-pinus-contorta-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.1245,
+    "depth": 3.374,
+    "height": 7.4163
+  },
+  "triangles": 6194,
+  "bytes": 787896,
+  "geometrySHA256": "f335ef5d9939eace25e38c7593fb7dff52e900b12d4f5f96fd7cb0b7fe88aa77",
+  "fileSHA256": "1b60126f53543514733669d45babe392c5e76650de5889fd3fe8c130ff82958d",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.07827545922459711,
+        0.007901725833829814,
+        0.02075079824460735
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.04223007609521443,
+        2.45590172583383,
+        0.054407864195757646
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.2450273484699984,
+        6.77390172583383,
+        -0.06712872626295723
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.30566,
+      "height": 2.448,
+      "center": [
+        -0.07827545922459711,
+        1.2319017258338298,
+        0.02075079824460735
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

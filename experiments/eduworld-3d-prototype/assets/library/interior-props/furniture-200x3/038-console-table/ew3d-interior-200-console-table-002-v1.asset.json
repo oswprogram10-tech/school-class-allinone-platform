@@ -1,0 +1,56 @@
+{
+  "number": 38,
+  "localIndex": 7,
+  "groupNumber": 4,
+  "group": "테이블",
+  "koreanName": "콘솔 테이블",
+  "scientificName": "console table",
+  "slug": "console-table",
+  "form": "console-table",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "측면·뒤 보강대 · 직선 상판 · 보강·분할형",
+  "designFeatures": [
+    "측면·뒤 보강대",
+    "직선 상판",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-console-table-002-v1",
+  "glb": "038-console-table/ew3d-interior-200-console-table-002-v1.glb",
+  "preview": "038-console-table/ew3d-interior-200-console-table-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2576,
+    "depth": 0.3465,
+    "height": 0.78
+  },
+  "triangles": 140,
+  "bytes": 23052,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.784,
+        0.0
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "fa4532d0644c20b7f82f36b9b1288240f5893e1574b315e767814eae1c1c1733",
+  "fileSHA256": "5e6a9ce8ad671a0dfdcb3e30d9c2df220e39986d02d4bf3b4f3b28aab8016cc7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

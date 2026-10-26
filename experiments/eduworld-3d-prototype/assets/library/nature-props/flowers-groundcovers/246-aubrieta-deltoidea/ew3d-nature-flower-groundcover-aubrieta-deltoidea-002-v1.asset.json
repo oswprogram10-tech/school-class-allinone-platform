@@ -1,0 +1,86 @@
+{
+  "number": 246,
+  "koreanName": "아우브리에타",
+  "scientificName": "Aubrieta deltoidea",
+  "modeledTaxon": "Aubrieta deltoidea",
+  "slug": "aubrieta-deltoidea",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "아우브리에타"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-aubrieta-deltoidea-002-v1",
+  "glb": "246-aubrieta-deltoidea/ew3d-nature-flower-groundcover-aubrieta-deltoidea-002-v1.glb",
+  "preview": "246-aubrieta-deltoidea/ew3d-nature-flower-groundcover-aubrieta-deltoidea-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3379,
+    "depth": 0.446,
+    "height": 0.1443
+  },
+  "triangles": 6032,
+  "bytes": 767836,
+  "habit": "mat",
+  "floralArchitecture": "flat",
+  "leafType": "tiny",
+  "signature": "mat / flat / tiny 잎 / 4갈래 기본 화피",
+  "petalColor": "C9B4D7",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.010538178797881437,
+        0.003391209297910961,
+        0.005580749194354098
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04167137001824098,
+        0.003391209297910961,
+        0.015211373804839367
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.061628675136013125,
+        0.003391209297910961,
+        0.039699546784440244
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.051383727311875356,
+        0.003391209297910961,
+        -0.0944887813934232
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.05573845338584715,
+        0.003391209297910961,
+        0.12784819209064358
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "08e13538df91648290075614f75e5c7badec210db5912a37169b3961d6d597a8",
+  "fileSHA256": "6d6c0b6d0fd3d22baa6209c459f76ca85ce95cda86c165de60830ee0724bb89b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

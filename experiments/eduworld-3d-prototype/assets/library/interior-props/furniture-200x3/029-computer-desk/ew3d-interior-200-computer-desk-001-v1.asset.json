@@ -1,0 +1,72 @@
+{
+  "number": 29,
+  "localIndex": 8,
+  "groupNumber": 3,
+  "group": "책상",
+  "koreanName": "컴퓨터 책상",
+  "scientificName": "computer desk",
+  "slug": "computer-desk",
+  "form": "computer-desk",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · 직선 상판 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "직선 상판",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-computer-desk-001-v1",
+  "glb": "029-computer-desk/ew3d-interior-200-computer-desk-001-v1.glb",
+  "preview": "029-computer-desk/ew3d-interior-200-computer-desk-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.655,
+    "height": 0.74
+  },
+  "triangles": 128,
+  "bytes": 22704,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.744,
+        -0.0025000000000000022
+      ],
+      "kind": "work-surface"
+    },
+    "keyboard-surface-01": {
+      "position": [
+        0.0,
+        0.63,
+        0.1975
+      ],
+      "kind": "keyboard-surface"
+    },
+    "approach-02": {
+      "position": [
+        0.0,
+        0.0,
+        0.8474999999999999
+      ],
+      "kind": "approach"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "2126e3f37cfdc10688990c69b00a48681f5951d4cf21d3ef7a3274792b23c6a8",
+  "fileSHA256": "73b785b19ae7d16e57ea4719968a6b69a750febbc01eea01369a48376d9262e0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

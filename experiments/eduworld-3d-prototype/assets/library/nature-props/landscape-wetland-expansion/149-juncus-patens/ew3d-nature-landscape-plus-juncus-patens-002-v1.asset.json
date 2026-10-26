@@ -1,0 +1,81 @@
+{
+  "number": 149,
+  "koreanName": "캘리포니아그레이러시",
+  "scientificName": "Juncus patens",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "rush",
+  "height": 0.45,
+  "seed": 3373698655,
+  "variantCount": 2,
+  "slug": "juncus-patens",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "원통 줄기와 옆 꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-juncus-patens-002-v1",
+  "glb": "149-juncus-patens/ew3d-nature-landscape-plus-juncus-patens-002-v1.glb",
+  "preview": "149-juncus-patens/ew3d-nature-landscape-plus-juncus-patens-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3998,
+    "depth": 0.3908,
+    "height": 0.4434
+  },
+  "triangles": 2964,
+  "bytes": 380868,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.11652788484114486,
+        0.00044776383389458967,
+        0.030786543585869602
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.13365291944392776,
+        0.00044776383389458967,
+        0.12805748889522234
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.014883737400175876,
+        0.00044776383389458967,
+        -0.11266216761574693
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.02747211515885513,
+        0.00044776383389458967,
+        0.030786543585869602
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "3b67e0c9ff8ec98ff6735e4e266dbbd8223defdcd92943b19a7562d9c6dcf871",
+  "fileSHA256": "e1b2c6c67017fec2a3799b72b3ba5652d70a25add31a448d1dd6d46e4d106d80",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

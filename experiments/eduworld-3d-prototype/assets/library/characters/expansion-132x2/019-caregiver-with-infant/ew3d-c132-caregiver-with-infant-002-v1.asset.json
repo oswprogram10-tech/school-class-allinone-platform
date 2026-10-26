@@ -1,0 +1,167 @@
+{
+  "number": 19,
+  "groupNumber": 4,
+  "group": "주민·가족·생활 인물",
+  "name": "영유아 동반 보호자",
+  "slug": "caregiver-with-infant",
+  "kind": "character",
+  "identifyingFeatures": "아기띠 또는 작은 돌봄 가방·보호 자세",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "영유아 동반 보호자",
+  "scientificName": "caregiver with infant",
+  "form": "caregiver-with-infant",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-caregiver-with-infant-002-v1",
+  "glb": "019-caregiver-with-infant/ew3d-c132-caregiver-with-infant-002-v1.glb",
+  "preview": "019-caregiver-with-infant/ew3d-c132-caregiver-with-infant-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6464,
+    "depth": 0.7052,
+    "height": 1.784
+  },
+  "nominalBodyHeightGameUnits": 1.784,
+  "triangles": 1218,
+  "bytes": 164284,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.17500288517022503,
+        1.1323716099249852,
+        0.3041961915753029
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.17500288517022503,
+        1.1323716099249852,
+        0.3041961915753029
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.05558915175995383,
+        1.5863496826312748,
+        0.13742873629544136
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.05558915175995383,
+        1.5863496826312748,
+        0.13742873629544136
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.5647316791690709,
+        -0.04066243508366996
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.004632429313329509
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.1369140219272937,
+        0.0,
+        -0.061251009809578774
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.1369140219272937,
+        0.0,
+        0.05198615118291976
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0500173110213502,
+        0.5564062319676859
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.35257934218118864
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "shirt 역할 의상",
+    "both 정적 자세",
+    "등에 붙은 pack",
+    "pack 착용 소품",
+    "babycarrier 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "shirt",
+    "headgear": "none",
+    "primary": "babycarrier",
+    "secondary": "pack",
+    "pose": "both"
+  },
+  "visualSignature": "뒤로 묶은 머리 · shirt 역할 의상 · both 정적 자세 · 등에 붙은 pack · pack 착용 소품 · babycarrier 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "4591252c2543c0aebe92b069f16ea522d14ffea75ce6ba5dd71165d6c9ec1d5c",
+  "fileSHA256": "486174ce5ebf670d69d41fc92c47e92c82f439391eb3d3d8305f19bb340f1eca",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

@@ -1,0 +1,49 @@
+A17 co-teacher lesson-material workspace — input record
+Date: 2026-10-25
+Repository: C:\Users\oswtv\Documents\Codex\thinkgrow-platform-integration
+Branch recorded in the worktree: codex/integrate-remote-main-20261019
+Cell: A17-CO-TEACHER-LESSON-WORKSPACE-20261025
+Status: implementation and synthetic verification complete; not committed or deployed.
+
+Instructions and scope read before implementation
+- AGENTS.md
+- .mece/WAVE.md
+- .mece/SYNTHESIS.md
+- docs/research/thinkgrow-feature-gap-triage-2026-10-25.md (A17 공동 교사 수업자료 작업공간)
+- .mece/cells/A04-MULTI-ACTIVITY-LESSON-FLOW-20261025/REPORT.md
+  (lesson templates, flow normalization, run ledger)
+- .mece/cells/A10-ANONYMOUS-COMPARISON-20261025/REPORT.md
+  (teacher ownership and student-work isolation)
+
+Existing implementation inspected
+- 서버/essay_stage2.py (lesson_templates schema, built-in template, clone,
+  lesson-flow save/run, audit, additive schema helpers)
+- 서버/essay_features.py (credential lookup and teacher/class helpers)
+- 서버/essay_api.py (lesson-template actions)
+- cloud/learning_extensions.py (lesson template list/detail/clone, flow, teacher
+  authorization, audit, MockQuery constraints)
+- cloud/backup_scope.py, cloud/backup_service.py
+- 학생용_프로그램/essay-stage2.js (lessonTemplatesView, lessonFlowEditor)
+- 학생용_프로그램/essay-foundation.js (existing class co-teacher grant login
+  pattern)
+- tests/test_essay_stage2.py, tests/test_firebase_learning_extensions.py,
+  tests/test_stage6_ui_assets.js
+
+Constraints identified before implementation
+- Reuse `lesson_templates`; add editor grants and immutable revision snapshots
+  rather than creating a parallel lesson-material store.
+- The owner is always an editor and the only role allowed to change sharing.
+  A co-editor may read and edit content, but cannot re-share, delete, or transfer
+  ownership.
+- Editing must be optimistic: save/restore carries `expected_revision`; a stale
+  revision returns 409 with guidance to reload, never a silent overwrite.
+- Every successful save/restore writes a snapshot and an audit entry. Restore
+  creates a new revision; it never deletes history.
+- A co-editor may reference the owner's lesson materials in a saved flow, but
+  referencing another teacher's private material is rejected.
+- No public feed, class feed, student messaging, chat, comments, or notification
+  to students. This is a teacher-to-teacher material workspace only.
+- Cloud queries cannot use `array_contains`; use separate editor documents. Do
+  not change the project-wide schema version.
+- No package install, production data, real account, commit, push, merge, deploy,
+  or schema version bump.

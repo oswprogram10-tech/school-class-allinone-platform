@@ -1,0 +1,81 @@
+{
+  "number": 89,
+  "koreanName": "라임그라스",
+  "scientificName": "Leymus arenarius",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "wide-tuft",
+  "height": 0.65,
+  "seed": 2476263574,
+  "variantCount": 2,
+  "slug": "leymus-arenarius",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "넓은 띠 잎 다발",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-leymus-arenarius-002-v1",
+  "glb": "089-leymus-arenarius/ew3d-nature-landscape-plus-leymus-arenarius-002-v1.glb",
+  "preview": "089-leymus-arenarius/ew3d-nature-landscape-plus-leymus-arenarius-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8284,
+    "depth": 0.8343,
+    "height": 0.6062
+  },
+  "triangles": 2256,
+  "bytes": 291000,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.17967660531443425,
+        0.0006303670839801039,
+        0.033318697473698256
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.14528741105151813,
+        0.0006303670839801039,
+        0.1596655495184384
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.008983858991478667,
+        0.0006303670839801039,
+        -0.1530092243179349
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.007367394685565798,
+        0.0006303670839801039,
+        0.033318697473698256
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "7e3fb7db5291f5a9f5f48d83af32e80df45f1ed5e1752980c1fe7905917a9050",
+  "fileSHA256": "2ff2be02a2fd7d5db5ba487a5f801c71e2f20d712cd4b1a034360d810d109b9d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

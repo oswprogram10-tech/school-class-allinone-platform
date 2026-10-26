@@ -106,6 +106,16 @@ def _classroom_diagnostic_record_ids(records):
             for collection, rows in records.items() for row in rows]
 
 
+def _expired_guardian_reports(db, class_id, cutoff_iso):
+    """Collect class-scoped parent summaries past the approved retention cutoff."""
+    rows = []
+    for snap in db.collection("guardianReports").where("class_id", "==", class_id).stream():
+        report = snap.to_dict() or {}
+        if _is_before_retention_cutoff(report.get("created_at"), cutoff_iso):
+            rows.append({"id": snap.id, **report})
+    return rows
+
+
 class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, EvaluationAILiveWorkflowMixin, EvaluationAIMixin, EvaluationMediaMixin, EvaluationAIWorkflowMixin, EvaluationGrowthMixin):
     """Composes Phase 4 evaluation workflows while keeping shared data and auth state.
     """
@@ -702,12 +712,14 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
         expired_ai_job_ids = {snap.id for snap in expired_ai_jobs}
         expired_game_content = _expired_game_content_records(self.db, class_id, cutoff_iso)
         expired_diagnostics = _expired_classroom_diagnostic_records(self.db, class_id, cutoff_iso)
+        expired_guardian_reports = _expired_guardian_reports(self.db, class_id, cutoff_iso)
 
         preview_hash = retention_deletion_preview_hash(
             class_id, v_ids, orphaned_answers, truly_expired_media, transcript_ids,
             grading_ids, deliberation_ids, version_media_ids, expired_ai_job_ids,
             _game_content_record_ids(expired_game_content),
             _classroom_diagnostic_record_ids(expired_diagnostics),
+            [row["id"] for row in expired_guardian_reports],
         )
 
         return {
@@ -732,6 +744,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
             "expired_classroom_diagnostic_sessions_count": len(expired_diagnostics["classroomDiagnosticSessions"]),
             "expired_classroom_diagnostic_submissions_count": len(expired_diagnostics["classroomDiagnosticSubmissions"]),
             "expired_classroom_diagnostic_events_count": len(expired_diagnostics["classroomDiagnosticEvents"]),
+            "expired_guardian_reports_count": len(expired_guardian_reports),
             "expired_ai_authoring_jobs": [
                 {
                     "job_id": snap.id,
@@ -742,7 +755,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
                 for snap in expired_ai_jobs
             ],
             "details": expired_versions,
-            "notice": "학급에 연결된 AI 초안, 종료된 문항 게임 결과, 해당 세션의 실시간 생각 진단 답안·이벤트는 확정된 보존 기간과 2인 승인 삭제 절차를 따릅니다. 재사용 문항 세트와 원본 문제, 독립 게임방, 잠금형 백업, 과제 스냅샷 및 진단 학급 포인터는 삭제 대상에서 제외됩니다."
+            "notice": "학급에 연결된 AI 초안, 종료된 문항 게임 결과, 보호자 주간 요약, 해당 세션의 실시간 생각 진단 답안·이벤트는 확정된 보존 기간과 2인 승인 삭제 절차를 따릅니다. 재사용 문항 세트와 원본 문제, 독립 게임방, 잠금형 백업, 과제 스냅샷 및 진단 학급 포인터는 삭제 대상에서 제외됩니다."
         }
 
     def execute_retention_deletion(self, actor, payload):
@@ -876,6 +889,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
 
         expired_game_content = _expired_game_content_records(self.db, class_id, cutoff_iso)
         expired_diagnostics = _expired_classroom_diagnostic_records(self.db, class_id, cutoff_iso)
+        expired_guardian_reports = _expired_guardian_reports(self.db, class_id, cutoff_iso)
 
         # Deduplicate
         tr_map = {t["id"]: t for t in transcripts_to_delete}
@@ -896,6 +910,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
             (job["id"] for job in ai_jobs_to_delete),
             _game_content_record_ids(expired_game_content),
             _classroom_diagnostic_record_ids(expired_diagnostics),
+            [row["id"] for row in expired_guardian_reports],
         )
 
         req_hash = payload.get("preview_hash")
@@ -917,6 +932,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
             + len(answers_to_delete) + len(ai_jobs_to_delete)
             + sum(deleted_game_content_counts.values())
             + sum(len(rows) for rows in expired_diagnostics.values())
+            + len(expired_guardian_reports)
         )
         if planned_deletes + 2 > 450:
             raise IdentityError("보존 만료 대상이 한 번에 안전하게 처리할 수 있는 범위를 넘었습니다. 먼저 대상 수를 줄여 다시 검토해 주세요.", 413, "RETENTION_BATCH_TOO_LARGE")
@@ -961,6 +977,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
             "ai_authoring_jobs": ai_jobs_to_delete,
             "game_content": expired_game_content,
             "classroom_diagnostics": expired_diagnostics,
+            "guardian_reports": expired_guardian_reports,
         }
         self._store_retention_backup(backup_bucket, backup_path, backup_content)
 
@@ -997,6 +1014,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
                 "classroom_diagnostic_sessions": len(expired_diagnostics["classroomDiagnosticSessions"]),
                 "classroom_diagnostic_submissions": len(expired_diagnostics["classroomDiagnosticSubmissions"]),
                 "classroom_diagnostic_events": len(expired_diagnostics["classroomDiagnosticEvents"]),
+                "guardian_reports": len(expired_guardian_reports),
             },
             "cleanup_attempts": 0,
             "executed": False,
@@ -1036,6 +1054,8 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
         for collection, rows in expired_diagnostics.items():
             for row in rows:
                 batch.delete(self.db.collection(collection).document(row.get("document_id") or row["id"]))
+        for report in expired_guardian_reports:
+            batch.delete(self.db.collection("guardianReports").document(report["id"]))
         pending_doc = dict(operation_doc, status="pending_storage_cleanup", storage_cleanup_started_at=now)
         batch.set(operation_ref, pending_doc)
         batch.set(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
@@ -1091,6 +1111,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
                 "deleted_deliberations_count": deleted_deliberations_cnt,
                 "deleted_version_media_count": deleted_version_media_cnt,
                 "deleted_ai_authoring_jobs_count": deleted_ai_authoring_jobs_cnt,
+                "deleted_guardian_reports_count": len(expired_guardian_reports),
                 "deleted_game_content_counts": deleted_game_content_counts,
                 "deleted_classroom_diagnostic_counts": {
                     collection: len(rows) for collection, rows in expired_diagnostics.items()
@@ -1112,6 +1133,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
             "deleted_deliberations_count": deleted_deliberations_cnt,
             "deleted_version_media_count": deleted_version_media_cnt,
             "deleted_ai_authoring_jobs_count": deleted_ai_authoring_jobs_cnt,
+            "deleted_guardian_reports_count": len(expired_guardian_reports),
             "deleted_game_content_counts": deleted_game_content_counts,
             "deleted_classroom_diagnostic_counts": {
                 collection: len(rows) for collection, rows in expired_diagnostics.items()

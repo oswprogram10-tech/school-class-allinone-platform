@@ -1,0 +1,81 @@
+{
+  "number": 176,
+  "koreanName": "우산방동사니",
+  "scientificName": "Cyperus involucratus",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "umbrella",
+  "height": 0.85,
+  "seed": 1773101507,
+  "variantCount": 2,
+  "slug": "cyperus-involucratus",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "우산형 방사 잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-cyperus-involucratus-002-v1",
+  "glb": "176-cyperus-involucratus/ew3d-nature-landscape-plus-cyperus-involucratus-002-v1.glb",
+  "preview": "176-cyperus-involucratus/ew3d-nature-landscape-plus-cyperus-involucratus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.037,
+    "depth": 1.0322,
+    "height": 0.7884
+  },
+  "triangles": 1680,
+  "bytes": 218432,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.19423907561357176,
+        0.0008405866480509288,
+        0.052772713439634494
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.23071386886498124,
+        0.0008405866480509288,
+        0.21799551995967925
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.028974515731831643,
+        0.0008405866480509288,
+        -0.19088687659557804
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.05035692438642825,
+        0.0008405866480509288,
+        0.052772713439634494
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "338ae231e12374bd6b8eb4f21731fa5c839e64d1b9242c0ee1abc365af6593ed",
+  "fileSHA256": "0181046e665086693c03684a0cc4143c484e2eb19aef6625bca4759f02dd12ce",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

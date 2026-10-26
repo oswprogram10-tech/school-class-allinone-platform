@@ -1,9 +1,10 @@
 (function(root, factory) {
   'use strict';
-  const api = factory();
+  const catalog = typeof module === 'object' && module.exports ? require('../assets/asset-catalog.json') : null;
+  const api = factory(root,catalog);
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.EduAssets = api;
-})(typeof globalThis !== 'undefined' ? globalThis : this, function() {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function(root,bundledCatalog) {
   'use strict';
 
   const REGISTRY = new Map();
@@ -190,6 +191,60 @@
     glb: { url: 'assets/terrain/ew3d-ter-coa-sea-arch-001-v1-1.glb', unitSystem: 'EduWorld game units', metersPerGameUnit: null }
   });
 
+  // Courtyard exterior used by the approved three-building entry pilot.
+  register({
+    "id": "glb:regional-hanok-004",
+    "name": "도시형 한옥 · 출입 체험",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 5.3,
+      "depth": 5.49,
+      "height": 2.7883
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 5.3,
+      "depth": 5.49,
+      "height": 2.7883
+    },
+    "entrance": {
+      "x": 0,
+      "z": 2.64
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/01-hanok/ew3d-bld-res-hanok-004-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/01-hanok/ew3d-bld-res-hanok-004-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  });
+
   function get(id) {
     return REGISTRY.get(id) || null;
   }
@@ -209,6 +264,42 @@
       categories[cat].push(item);
     }
     return categories;
+  }
+
+  let libraryPromise=null,libraryLoaded=Boolean(Array.isArray(bundledCatalog?.assets));
+  function registerLibrary(value){
+    if(!value||value.schemaVersion!==1||!Array.isArray(value.assets)||value.assets.length>10000)throw Error('ASSET_CATALOG_INVALID');
+    let registered=0;
+    const fields=value.fields||[],items=value.assets.map(row=>Array.isArray(row)?Object.fromEntries(fields.map((field,index)=>[field,row[index]])):row);
+    for(const item of items){
+      if(!item||typeof item.id!=='string'||typeof item.name!=='string'||typeof (item.package?.path||item.path)!=='string')throw Error('ASSET_CATALOG_INVALID');
+      if(REGISTRY.has(item.id))continue;
+      register({id:item.id,name:item.name,version:1,category:item.category,legacyType:item.legacyType,
+        libraryGroup:item.libraryGroup,subcategory:item.subcategory,englishName:item.englishName,sourceAssetId:item.assetId||item.sourceAssetId,interiorType:item.interiorType,
+        dimensions:item.dimensions||{width:item.width,depth:item.depth,height:item.height},anchor:item.anchor||{x:0,y:0,z:0},rotationAxis:'y',
+        collision:item.collision||{type:'box',width:item.collisionWidth||item.width,depth:item.collisionDepth||item.depth,height:item.height,blocking:item.blocking!==false},
+        entrance:item.entrance||(Number.isFinite(item.entranceX)&&Number.isFinite(item.entranceZ)?{x:item.entranceX,z:item.entranceZ,normalX:item.entranceNormalX??0,normalZ:item.entranceNormalZ??1,source:item.entranceSource}:null),
+        materials:item.materials||{source:'glb-pbr-vertex-color',license:item.license||'internal project use',textures:[]},
+        package:item.package||{path:item.path,format:'glb',unitSystem:'EduWorld game units',metersPerGameUnit:null},
+        license:item.license&&typeof item.license==='object'?item.license:{author:item.author||'EduWorld Project',license:item.license||'internal project use',notes:'기존 GLB 및 동봉 메타데이터 기준'},
+        preview:item.preview||{color:'#84927d',icon:item.category},
+        glb:{...(item.glb||{url:item.path,unitSystem:'EduWorld game units',metersPerGameUnit:null}),modelScale:item.modelScale||1},modelScale:item.modelScale||1,
+        collisionRecommendation:item.collisionRecommendation,searchText:[item.name,item.englishName,item.assetId,item.sourceAssetId,item.id,item.path,item.package?.path].filter(Boolean).join(' ')});
+      registered++;
+    }
+    libraryLoaded=true;
+    return{assetCount:value.assetCount||value.assets.length,registered,families:value.families||{}};
+  }
+  if(libraryLoaded)registerLibrary(bundledCatalog);
+  else if(Array.isArray(root.EduWorldEmbeddedCatalog?.assets))registerLibrary(root.EduWorldEmbeddedCatalog);
+  function loadLibrary(){
+    if(libraryLoaded)return Promise.resolve({assetCount:bundledCatalog?.assetCount||REGISTRY.size,registered:0,families:bundledCatalog?.families||{}});
+    if(libraryPromise)return libraryPromise;
+    if(Array.isArray(root.EduWorldEmbeddedCatalog?.assets)){
+      try{return Promise.resolve(registerLibrary(root.EduWorldEmbeddedCatalog));}catch(error){return Promise.reject(error);}
+    }
+    libraryPromise=fetch('assets/asset-catalog.json',{credentials:'same-origin',cache:'no-cache'}).then(response=>{if(!response.ok)throw Error('ASSET_CATALOG_HTTP_'+response.status);return response.json();}).then(registerLibrary).catch(error=>{libraryPromise=null;throw error;});
+    return libraryPromise;
   }
 
   function validate(asset) {
@@ -239,6 +330,8 @@
     list,
     catalog,
     register,
+    loadLibrary,
+    libraryLoaded:()=>libraryLoaded,
     validate
   });
 });

@@ -1,0 +1,147 @@
+{
+  "number": 80,
+  "groupNumber": 10,
+  "group": "숲·도심의 작은 조류",
+  "koreanName": "까마귀",
+  "slug": "crow",
+  "silhouetteCue": "굵은 부리·검은 큰 색면·긴 날개",
+  "habitat": "숲·정원·도시 녹지",
+  "placement": "ground",
+  "scaleClass": "소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/080-crow/ew3d-a160-crow-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "crow",
+  "form": "crow",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-crow-001-v1",
+  "glb": "080-crow/ew3d-a160-crow-001-v1.glb",
+  "preview": "080-crow/ew3d-a160-crow-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2568,
+    "depth": 0.6378,
+    "height": 0.503
+  },
+  "triangles": 1052,
+  "bytes": 142644,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.0625020680248796,
+        0.4370868619206202,
+        0.2241469010177624
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.0625020680248796,
+        0.4370868619206202,
+        0.2241469010177624
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.0731,
+        0.0,
+        0.05001526829268298
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.0731,
+        0.0,
+        0.05001526829268298
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.3100878142847683,
+        0.02851526829268297
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.42555281428476827,
+        0.17471526829268297
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.2514764071423841,
+        0.31889526829268294
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "큰 검은 부리·넓은 몸·짧은 부채 꼬리"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 3,
+    "rearToesPerFoot": 1,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "5506752616dd18cde4733b80b1b618d4cb831cc8b6e6df2d68f20397f8a48b2e",
+  "fileSHA256": "9b58cdb8f4b8f97e32c418170ba4c3fb6f6dd5f5697baf297575f5b258103959",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

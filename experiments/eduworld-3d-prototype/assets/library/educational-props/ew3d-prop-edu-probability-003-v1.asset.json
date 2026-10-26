@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 61,
+  "slug": "probability",
+  "variant": 3,
+  "koreanName": "확률 회전판·주사위대",
+  "variationName": "다른 비율 쌍둥이 회전판",
+  "assetId": "ew3d-prop-edu-probability-003",
+  "glb": "ew3d-prop-edu-probability-003-v1.glb",
+  "preview": "ew3d-prop-edu-probability-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.6368,
+    "height": 0.9379
+  },
+  "triangles": 760,
+  "bytes": 102048,
+  "meshSHA256": "fe7efb3816b0f755d132fc6a615d11bf2c099ed759110e0d9ea73f03ca73412b",
+  "features": [
+    "equal versus unequal spinner sectors"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

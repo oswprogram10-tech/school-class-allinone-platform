@@ -1,0 +1,62 @@
+{
+  "number": 147,
+  "koreanName": "익시아",
+  "scientificName": "Ixia maculata",
+  "modeledTaxon": "Ixia maculata",
+  "slug": "ixia-maculata",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "익시아"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-ixia-maculata-001-v1",
+  "glb": "147-ixia-maculata/ew3d-nature-flower-groundcover-ixia-maculata-001-v1.glb",
+  "preview": "147-ixia-maculata/ew3d-nature-flower-groundcover-ixia-maculata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4656,
+    "depth": 0.4541,
+    "height": 0.3031
+  },
+  "triangles": 924,
+  "bytes": 123104,
+  "habit": "clump",
+  "floralArchitecture": "star",
+  "leafType": "sword",
+  "signature": "clump / star / sword 잎 / 6갈래 기본 화피",
+  "petalColor": "E5BEA5",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.006676531619788928,
+        0.000771447004931285,
+        0.024501322769210784
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.006676531619788928,
+        0.000771447004931285,
+        0.024501322769210784
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "63f1b5613c7ae1616c2a74d7bc968dcb53f64eee897e9b9a78213a1ba2f8b9ce",
+  "fileSHA256": "68a65204ed87eaa1eed49db1a8b519efff66fb76119399d5fe161161c3a66ef1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "number": 51,
+  "koreanName": "버드나무",
+  "scientificName": "Salix koreensis",
+  "slug": "salix-koreensis",
+  "groupNumber": 11,
+  "group": "버드나무",
+  "architecture": "willow",
+  "leafType": "lance",
+  "signature": "좁은 잎·물가의 열린 가지",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-salix-koreensis-002-v1",
+  "glb": "051-salix-koreensis/ew3d-nature-broadleaf-salix-koreensis-002-v1.glb",
+  "preview": "051-salix-koreensis/ew3d-nature-broadleaf-salix-koreensis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.6,
+    "depth": 7.3897,
+    "height": 5.9849
+  },
+  "triangles": 3468,
+  "bytes": 443912,
+  "geometrySHA256": "2daa2805e12e2af810df5fa06dd326b4d1edd7293c99d3c17a0be452704d3770",
+  "fileSHA256": "6b006198d4e42a807aace4c6030281918f38761b6ed74c3c67d367eace9d55f4",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.09822524303273394,
+        0.009651951562441198,
+        -0.22125401289766256
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.017022426019775244,
+        1.9808519515624412,
+        -0.16718748596448735
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.1363833446405946,
+        4.814451951562441,
+        -0.19642606089594267
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.31046399999999996,
+      "height": 1.9712,
+      "center": [
+        0.09822524303273394,
+        0.9952519515624413,
+        -0.22125401289766256
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

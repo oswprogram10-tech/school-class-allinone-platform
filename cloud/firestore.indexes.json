@@ -6,11 +6,18 @@
     {"collectionGroup": "answerVersions", "queryScope": "COLLECTION", "fields": [{"fieldPath": "answer_id", "order": "ASCENDING"}, {"fieldPath": "version", "order": "DESCENDING"}]},
     {"collectionGroup": "gameModuleBackups", "queryScope": "COLLECTION", "fields": [{"fieldPath": "id", "order": "ASCENDING"}, {"fieldPath": "backed_up_at", "order": "DESCENDING"}]},
     {"collectionGroup": "problemShares", "queryScope": "COLLECTION", "fields": [{"fieldPath": "status", "order": "ASCENDING"}, {"fieldPath": "published_at", "order": "DESCENDING"}]},
+    {"collectionGroup": "problemShares", "queryScope": "COLLECTION", "fields": [{"fieldPath": "owner_id", "order": "ASCENDING"}, {"fieldPath": "published_at", "order": "DESCENDING"}]},
     {"collectionGroup": "gameShares", "queryScope": "COLLECTION", "fields": [{"fieldPath": "status", "order": "ASCENDING"}, {"fieldPath": "published_at", "order": "DESCENDING"}]},
     {"collectionGroup": "gameSubmissions", "queryScope": "COLLECTION", "fields": [{"fieldPath": "status", "order": "ASCENDING"}, {"fieldPath": "created_at", "order": "DESCENDING"}]},
-    {"collectionGroup": "classroomDiagnosticEvents", "queryScope": "COLLECTION", "fields": [{"fieldPath": "session_id", "order": "ASCENDING"}, {"fieldPath": "sequence", "order": "ASCENDING"}]}
+    {"collectionGroup": "serverGameSubmissions", "queryScope": "COLLECTION", "fields": [{"fieldPath": "marketplace_shared", "order": "ASCENDING"}, {"fieldPath": "marketplace_published_at", "order": "DESCENDING"}]},
+    {"collectionGroup": "classroomDiagnosticEvents", "queryScope": "COLLECTION", "fields": [{"fieldPath": "session_id", "order": "ASCENDING"}, {"fieldPath": "sequence", "order": "ASCENDING"}]},
+    {"collectionGroup": "guardianInvites", "queryScope": "COLLECTION", "fields": [{"fieldPath": "class_id", "order": "ASCENDING"}, {"fieldPath": "student_id", "order": "ASCENDING"}, {"fieldPath": "email_hash", "order": "ASCENDING"}]},
+    {"collectionGroup": "guardianLinks", "queryScope": "COLLECTION", "fields": [{"fieldPath": "class_id", "order": "ASCENDING"}, {"fieldPath": "student_id", "order": "ASCENDING"}]},
+    {"collectionGroup": "guardianLinks", "queryScope": "COLLECTION", "fields": [{"fieldPath": "class_id", "order": "ASCENDING"}, {"fieldPath": "teacher_id", "order": "ASCENDING"}]},
+    {"collectionGroup": "guardianReports", "queryScope": "COLLECTION", "fields": [{"fieldPath": "class_id", "order": "ASCENDING"}, {"fieldPath": "teacher_id", "order": "ASCENDING"}]}
   ],
   "fieldOverrides": [
-    {"collectionGroup": "publicSignupRateLimits", "fieldPath": "delete_after", "ttl": true, "indexes": []}
+    {"collectionGroup": "publicSignupRateLimits", "fieldPath": "delete_after", "ttl": true, "indexes": []},
+    {"collectionGroup": "rateLimits", "fieldPath": "delete_after", "ttl": true, "indexes": []}
   ]
 }

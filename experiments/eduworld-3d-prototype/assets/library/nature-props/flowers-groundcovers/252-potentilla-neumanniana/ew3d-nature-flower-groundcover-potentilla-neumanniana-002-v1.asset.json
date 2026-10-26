@@ -1,0 +1,86 @@
+{
+  "number": 252,
+  "koreanName": "크리핑포텐틸라",
+  "scientificName": "Potentilla neumanniana",
+  "modeledTaxon": "Potentilla neumanniana",
+  "slug": "potentilla-neumanniana",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "크리핑포텐틸라"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-potentilla-neumanniana-002-v1",
+  "glb": "252-potentilla-neumanniana/ew3d-nature-flower-groundcover-potentilla-neumanniana-002-v1.glb",
+  "preview": "252-potentilla-neumanniana/ew3d-nature-flower-groundcover-potentilla-neumanniana-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3573,
+    "depth": 0.4206,
+    "height": 0.1347
+  },
+  "triangles": 8536,
+  "bytes": 1083424,
+  "habit": "mat",
+  "floralArchitecture": "flat",
+  "leafType": "trifoliate",
+  "signature": "mat / flat / trifoliate 잎 / 5갈래 기본 화피",
+  "petalColor": "E6D181",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.003030191300819482,
+        0.0030526317733795844,
+        -0.024487426136530308
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.03631968523889524,
+        0.0030526317733795844,
+        -0.014189778930323665
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.07413498041441846,
+        0.0030526317733795844,
+        0.01199445898441586
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.04670472598086174,
+        0.0030526317733795844,
+        -0.13148782992775554
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.051361062885594576,
+        0.0030526317733795844,
+        0.1062483301279394
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "a9217d2be537e1bd5bc6f0ce4f85ac16fb044dd9ccb8f379a7034755ca9a0909",
+  "fileSHA256": "e7caa29de49a3fa9d7bb0bd476b922a2221092c707ba8ae98d133911b4c77752",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

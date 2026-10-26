@@ -1,0 +1,65 @@
+{
+  "number": 287,
+  "koreanName": "워터레터스",
+  "scientificName": "Pistia stratiotes",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "water-lettuce",
+  "height": 0.14,
+  "seed": 2179908664,
+  "variantCount": 2,
+  "slug": "pistia-stratiotes",
+  "source": {
+    "title": "UF/IFAS Lake Okeechobee aquatic plant guide bibliography",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/357394/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "두꺼운 로제트 잎·매달린 뿌리",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-pistia-stratiotes-002-v1",
+  "glb": "287-pistia-stratiotes/ew3d-nature-landscape-plus-pistia-stratiotes-002-v1.glb",
+  "preview": "287-pistia-stratiotes/ew3d-nature-landscape-plus-pistia-stratiotes-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4533,
+    "depth": 1.3054,
+    "height": 0.2111
+  },
+  "triangles": 2208,
+  "bytes": 284208,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        -0.012782105090726026,
+        0.133,
+        0.005644636264420799
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        -0.012782105090726026,
+        -0.007000000000000006,
+        0.005644636264420799
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "a232b1c3aa7b121f04be886b03e42aef26cd303094cc3715eaa29c5050905fdd",
+  "fileSHA256": "f49971da32a0539f344dca3af544392a311429aeb67aea1d4b733e46da19cb29",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

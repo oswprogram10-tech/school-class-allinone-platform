@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 48,
+  "slug": "moonphases",
+  "variant": 1,
+  "koreanName": "달의 위상 회전 모형",
+  "variationName": "달 위상 원형 배열",
+  "assetId": "ew3d-prop-edu-moonphases-001",
+  "glb": "ew3d-prop-edu-moonphases-001-v1.glb",
+  "preview": "ew3d-prop-edu-moonphases-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0364,
+    "depth": 0.4309,
+    "height": 1.2
+  },
+  "triangles": 3858,
+  "bytes": 492400,
+  "meshSHA256": "08e61135eebc9ebb5362728c8b96b45ab4960eb77eb3ae4da98ca5020a55b3f3",
+  "features": [
+    "eight Earth-observed phases around a central Earth"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

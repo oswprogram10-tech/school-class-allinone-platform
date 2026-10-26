@@ -1,0 +1,80 @@
+{
+  "number": 94,
+  "koreanName": "쪽동백나무",
+  "scientificName": "Styrax obassia",
+  "slug": "styrax-obassia",
+  "groupNumber": 19,
+  "group": "꽃이 돋보이는 나무",
+  "architecture": "flowering",
+  "leafType": "oval",
+  "signature": "큰 둥근 잎·늘어진 흰 꽃차례",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-styrax-obassia-003-v1",
+  "glb": "094-styrax-obassia/ew3d-nature-broadleaf-styrax-obassia-003-v1.glb",
+  "preview": "094-styrax-obassia/ew3d-nature-broadleaf-styrax-obassia-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.3409,
+    "depth": 5.435,
+    "height": 4.6704
+  },
+  "triangles": 6440,
+  "bytes": 819424,
+  "geometrySHA256": "91b7266fdfc19fbd502d588ac80e6c71ed614c414e3e4d402b8918a458f6bb4c",
+  "fileSHA256": "20d880dc939dd92d2e16556bc788e0e205a2638771e64353deff87887e97a420",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.31014226305089165,
+        0.012468364623138176,
+        -0.10418620904591824
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.12920532746383873,
+        1.5491083646231385,
+        -0.01958648302965002
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.34914396856834184,
+        3.7580283646231387,
+        0.0316722609464114
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.24202079999999998,
+      "height": 1.5366400000000002,
+      "center": [
+        -0.31014226305089165,
+        0.7807883646231383,
+        -0.10418620904591824
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

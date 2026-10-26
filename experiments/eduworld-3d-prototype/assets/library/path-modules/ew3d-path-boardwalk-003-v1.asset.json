@@ -1,0 +1,48 @@
+{
+  "number": 24,
+  "slug": "boardwalk",
+  "koreanName": "나무 데크·수변 산책로",
+  "variant": 3,
+  "variantName": "끝 전망대",
+  "group": "길·높이 연결",
+  "folder": "path-modules",
+  "assetId": "ew3d-path-boardwalk-003",
+  "glb": "path-modules/ew3d-path-boardwalk-003-v1.glb",
+  "preview": "path-modules/ew3d-path-boardwalk-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.0,
+    "depth": 3.0325,
+    "height": 1.2825
+  },
+  "triangles": 204,
+  "bytes": 30828,
+  "geometrySHA256": "2b0e526ee41fe466bbdd52f17b783f832dad4c616665faa66c34928d4063572d",
+  "fileSHA256": "507f840d4a1bfb3bfc71fa8ca305e70175c3afdaea66342c1ec6f5a0e548d2cb",
+  "anchors": {
+    "entry": {
+      "position": [
+        0.0,
+        0.55,
+        -1.5162499999999999
+      ]
+    },
+    "exit": {
+      "position": [
+        0.0,
+        0.55,
+        1.4837500000000001
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "길이3·6. 판재 간격을 과장하지 않고 기둥이 데크와 지면에 연결되게 만듭니다. 연속 배치 시 난간을 중복시키지 않습니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

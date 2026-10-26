@@ -1,0 +1,91 @@
+{
+  "number": 137,
+  "groupNumber": 18,
+  "group": "그 밖의 수중 무척추동물",
+  "koreanName": "해파리",
+  "slug": "jellyfish",
+  "silhouetteCue": "우산 모양 몸·매달린 촉수",
+  "habitat": "바다·갯벌·해양 관찰 수조",
+  "placement": "underwater",
+  "scaleClass": "미소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/137-jellyfish/ew3d-a160-jellyfish-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "jellyfish",
+  "form": "jellyfish",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-jellyfish-001-v1",
+  "glb": "137-jellyfish/ew3d-a160-jellyfish-001-v1.glb",
+  "preview": "137-jellyfish/ew3d-a160-jellyfish-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.448,
+    "depth": 0.4368,
+    "height": 0.5448
+  },
+  "triangles": 1164,
+  "bytes": 153920,
+  "frontAxis": "+Z",
+  "anchors": {
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "swim-centre": {
+      "position": [
+        0.0,
+        0.2724038750354352,
+        0.0
+      ],
+      "kind": "swim-centre"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.2724038750354352,
+        0.21838385232872856
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "불투명 밝은 우산·열두 가는 촉수·네 구완"
+  ],
+  "anatomy": {
+    "bodyPlan": "jellyfish"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "80a1da2195ce07756d48ebe39bbff985d85512b65a8fe6c9aaee33d67ab1a343",
+  "fileSHA256": "fb5990174554e7d63a96ceba7f60690345695f0943425df9ed51345c704197e3",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

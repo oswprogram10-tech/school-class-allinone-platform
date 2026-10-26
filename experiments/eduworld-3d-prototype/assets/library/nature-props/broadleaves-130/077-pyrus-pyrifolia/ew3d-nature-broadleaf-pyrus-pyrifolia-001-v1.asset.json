@@ -1,0 +1,79 @@
+{
+  "number": 77,
+  "koreanName": "배나무",
+  "scientificName": "Pyrus pyrifolia",
+  "slug": "pyrus-pyrifolia",
+  "groupNumber": 16,
+  "group": "과수 A",
+  "architecture": "orchard",
+  "leafType": "oval",
+  "signature": "넓은 가지·둥근 황갈색 배",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-pyrus-pyrifolia-001-v1",
+  "glb": "077-pyrus-pyrifolia/ew3d-nature-broadleaf-pyrus-pyrifolia-001-v1.glb",
+  "preview": "077-pyrus-pyrifolia/ew3d-nature-broadleaf-pyrus-pyrifolia-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.3631,
+    "depth": 4.7578,
+    "height": 3.5918
+  },
+  "triangles": 2672,
+  "bytes": 344344,
+  "geometrySHA256": "8c31deb6deba0fc43cfd0bb785247300744ae77bb2ec2cc2b3810295adc1c29e",
+  "fileSHA256": "b70b01abf0ca809e2253657352cd0a97caa7d7e0e10cfc4e14b4c5d642176cd8",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.04743936520609404,
+        0.0028154373084118296,
+        0.0194147707483443
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.01799948771277939,
+        1.186815437308412,
+        0.037456450911831696
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.037890665230262986,
+        2.888815437308412,
+        0.02769971144155891
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.18647999999999998,
+      "height": 1.1840000000000002,
+      "center": [
+        0.04743936520609404,
+        0.5948154373084119,
+        0.0194147707483443
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

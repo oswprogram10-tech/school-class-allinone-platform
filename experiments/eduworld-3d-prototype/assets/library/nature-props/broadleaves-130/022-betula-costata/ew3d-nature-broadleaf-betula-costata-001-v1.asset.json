@@ -1,0 +1,79 @@
+{
+  "number": 22,
+  "koreanName": "거제수나무",
+  "scientificName": "Betula costata",
+  "slug": "betula-costata",
+  "groupNumber": 5,
+  "group": "자작나무",
+  "architecture": "birch",
+  "leafType": "toothed",
+  "signature": "밝은 황갈색 수피·가로로 벗겨지는 껍질",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-betula-costata-001-v1",
+  "glb": "022-betula-costata/ew3d-nature-broadleaf-betula-costata-001-v1.glb",
+  "preview": "022-betula-costata/ew3d-nature-broadleaf-betula-costata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.8782,
+    "depth": 4.9501,
+    "height": 6.601
+  },
+  "triangles": 2832,
+  "bytes": 363768,
+  "geometrySHA256": "fe4cf6a5e86f0244862220bccb1f74dfdbb3d8859d853971ae6f724116da0610",
+  "fileSHA256": "f4aa9831e5b8eca21232d9e16be2f14b602d88baddd817a32196986114017fdd",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.094675860148693,
+        0.004997853304363908,
+        -0.08897619553964686
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.059425004078191124,
+        2.180997853304364,
+        -0.055818513077021376
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.1726949240423989,
+        5.308997853304364,
+        -0.0737498180494146
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.28559999999999997,
+      "height": 2.176,
+      "center": [
+        0.094675860148693,
+        1.092997853304364,
+        -0.08897619553964686
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

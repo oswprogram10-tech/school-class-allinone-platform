@@ -1,0 +1,97 @@
+{
+  "number": 77,
+  "koreanName": "센티피드그라스",
+  "scientificName": "Eremochloa ophiuroides",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "lawn",
+  "height": 0.09,
+  "seed": 1931529379,
+  "variantCount": 2,
+  "slug": "eremochloa-ophiuroides",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "아주 낮게 퍼지는 잔디",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-eremochloa-ophiuroides-002-v1",
+  "glb": "077-eremochloa-ophiuroides/ew3d-nature-landscape-plus-eremochloa-ophiuroides-002-v1.glb",
+  "preview": "077-eremochloa-ophiuroides/ew3d-nature-landscape-plus-eremochloa-ophiuroides-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3636,
+    "depth": 0.3318,
+    "height": 0.0836
+  },
+  "triangles": 3760,
+  "bytes": 481240,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.1439695717366688,
+        8.863254427031994e-05,
+        0.011738015608338648
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.10621123254840384,
+        8.863254427031994e-05,
+        0.10900896091769138
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.012557949495348063,
+        8.863254427031994e-05,
+        -0.1317106955932779
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.08758587497922919,
+        8.863254427031994e-05,
+        0.12601567486905196
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        -0.14182949417173105,
+        8.863254427031994e-05,
+        -0.013342353358350701
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -3.0428263331189198e-05,
+        8.863254427031994e-05,
+        0.011738015608338648
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "e8d3e3f8823328468514aaefcba9df54763abab1c420b901e160158c4e4d349c",
+  "fileSHA256": "bec4907a8aa51ea67ea9bef79f68b6d75ec30aa215c075794631ff81b66f254e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

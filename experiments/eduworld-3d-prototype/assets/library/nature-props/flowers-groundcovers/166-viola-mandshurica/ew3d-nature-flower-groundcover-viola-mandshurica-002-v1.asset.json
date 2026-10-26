@@ -1,0 +1,62 @@
+{
+  "number": 166,
+  "koreanName": "제비꽃",
+  "scientificName": "Viola mandshurica",
+  "modeledTaxon": "Viola mandshurica",
+  "slug": "viola-mandshurica",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "제비꽃"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-viola-mandshurica-002-v1",
+  "glb": "166-viola-mandshurica/ew3d-nature-flower-groundcover-viola-mandshurica-002-v1.glb",
+  "preview": "166-viola-mandshurica/ew3d-nature-flower-groundcover-viola-mandshurica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1526,
+    "depth": 0.135,
+    "height": 0.1444
+  },
+  "triangles": 1460,
+  "bytes": 190688,
+  "habit": "clump",
+  "floralArchitecture": "pansy",
+  "leafType": "heart",
+  "signature": "clump / pansy / heart 잎 / 5갈래 기본 화피",
+  "petalColor": "BAAFD2",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.004224859630996489,
+        0.0006004194922033398,
+        -0.0008962023112018339
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.004224859630996489,
+        0.0006004194922033398,
+        -0.0008962023112018339
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "1026b578eec10b534b9c1ae1e2b9a4d9d6510a70c1dfa63609db8b413ba0aa84",
+  "fileSHA256": "739d7913527db1cc1165050e77f29e35d8e0b1fc128ce1762c7603835fe5e859",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

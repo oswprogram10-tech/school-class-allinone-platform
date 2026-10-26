@@ -1,0 +1,50 @@
+{
+  "number": 41,
+  "slug": "missionmarker",
+  "koreanName": "미션 시작 표식",
+  "variant": 1,
+  "variantName": "책 심볼",
+  "group": "미션 소품",
+  "folder": "mission-props",
+  "assetId": "ew3d-mission-missionmarker-001",
+  "glb": "mission-props/ew3d-mission-missionmarker-001-v1.glb",
+  "preview": "mission-props/ew3d-mission-missionmarker-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.61,
+    "depth": 0.54,
+    "height": 0.98
+  },
+  "triangles": 140,
+  "bytes": 24096,
+  "geometrySHA256": "64fbe173f2acc736d090685791a8406154916de915ba0c3e77189719ba997dd6",
+  "fileSHA256": "18bc32e05c6ececb413ac144193b0218cccef035416c1b0647b1df38a8f58dd6",
+  "anchors": {
+    "interaction": {
+      "position": [
+        0.0,
+        0.55,
+        0.6
+      ]
+    },
+    "stand": {
+      "position": [
+        0.0,
+        0.0,
+        0.8
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Symbol types book / compass / cooperation; quest status is external state metadata."
+  ],
+  "rule": "높이0.6~1.2. 기존 안내판과 구별되는 단순한 심볼을 쓰고 시작·진행·완료를 형상으로 구분합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "non-blocking decoration",
+  "animation": "static; none"
+}

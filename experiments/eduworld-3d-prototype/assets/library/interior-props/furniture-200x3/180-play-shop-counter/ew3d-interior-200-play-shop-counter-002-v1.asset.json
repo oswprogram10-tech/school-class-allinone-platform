@@ -1,0 +1,82 @@
+{
+  "number": 180,
+  "localIndex": 9,
+  "groupNumber": 18,
+  "group": "유아·놀이 가구",
+  "koreanName": "역할놀이 가게 카운터",
+  "scientificName": "play shop counter",
+  "slug": "play-shop-counter",
+  "form": "play-shop-counter",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "2열·2단 수납 · 2분할 전면 · 보강·분할형",
+  "designFeatures": [
+    "2열·2단 수납",
+    "2분할 전면",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-play-shop-counter-002-v1",
+  "glb": "180-play-shop-counter/ew3d-interior-200-play-shop-counter-002-v1.glb",
+  "preview": "180-play-shop-counter/ew3d-interior-200-play-shop-counter-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0176,
+    "depth": 0.7067,
+    "height": 1.2975
+  },
+  "triangles": 380,
+  "bytes": 55032,
+  "anchors": {
+    "static-hinge-reference-00": {
+      "position": [
+        -0.46799999999999997,
+        0.26499999999999996,
+        0.29452500000000004
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-01": {
+      "position": [
+        0.01200000000000001,
+        0.26499999999999996,
+        0.29452500000000004
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "display-surface-02": {
+      "position": [
+        0.0,
+        0.584,
+        0.019424999999999998
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "66a208c4225686e6ff20924a6fa298a474fa5524e8165b24222c7bfbecbbf5d0",
+  "fileSHA256": "def097b5048a051070a0ebdf941cd5966d0e9713e8ca46ae110584a39a425d90",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

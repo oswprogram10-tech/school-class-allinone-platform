@@ -1,0 +1,62 @@
+{
+  "number": 223,
+  "koreanName": "치자나무",
+  "scientificName": "Gardenia jasminoides",
+  "modeledTaxon": "Gardenia jasminoides",
+  "slug": "gardenia-jasminoides",
+  "groupNumber": 5,
+  "group": "꽃 관목",
+  "groups": [
+    "꽃 관목"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "치자나무"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-gardenia-jasminoides-001-v1",
+  "glb": "223-gardenia-jasminoides/ew3d-nature-flower-groundcover-gardenia-jasminoides-001-v1.glb",
+  "preview": "223-gardenia-jasminoides/ew3d-nature-flower-groundcover-gardenia-jasminoides-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4365,
+    "depth": 1.4064,
+    "height": 1.0375
+  },
+  "triangles": 4328,
+  "bytes": 552016,
+  "habit": "shrub",
+  "floralArchitecture": "rose",
+  "leafType": "oval",
+  "signature": "shrub / rose / oval 잎 / 9갈래 기본 화피",
+  "petalColor": "F0E6DA",
+  "foliageColor": "82A784",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0017374878822518647,
+        0.0,
+        -0.04627150980394917
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.0017374878822518647,
+        0.0,
+        -0.04627150980394917
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "b30f28ff9bbe0db7efb15593bbaf62e87f34a252a1118805150cde9ac8a259ce",
+  "fileSHA256": "4d6f07afb5a77a53f01e7328072713bb8bf07c0010e189bbc306d4680261ad85",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

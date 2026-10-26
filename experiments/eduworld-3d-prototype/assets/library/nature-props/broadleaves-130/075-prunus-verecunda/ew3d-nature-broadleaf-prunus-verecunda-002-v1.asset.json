@@ -1,0 +1,79 @@
+{
+  "number": 75,
+  "koreanName": "개벚나무",
+  "scientificName": "Prunus verecunda",
+  "slug": "prunus-verecunda",
+  "groupNumber": 15,
+  "group": "벚나무",
+  "architecture": "cherry",
+  "leafType": "toothed",
+  "signature": "흰 꽃·넓은 잎·갈라진 가지",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-prunus-verecunda-002-v1",
+  "glb": "075-prunus-verecunda/ew3d-nature-broadleaf-prunus-verecunda-002-v1.glb",
+  "preview": "075-prunus-verecunda/ew3d-nature-broadleaf-prunus-verecunda-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.2986,
+    "depth": 6.4404,
+    "height": 5.8748
+  },
+  "triangles": 9036,
+  "bytes": 1146216,
+  "geometrySHA256": "9a23de46835ca02c6644b2bbe85ec9bac0ea4168989083673d7ab9661ad82f6c",
+  "fileSHA256": "51ccf72fba7b6fe60b4835f2b1fe21cae7bc0112191e05e2c6859ea9febaf622",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        0.17985736204284497,
+        0.008209754125862702,
+        -0.05142104027580974
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.15182518588333768,
+        1.9435697541258632,
+        0.0016624588949440966
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.3592072812304056,
+        4.725649754125864,
+        -0.02704450558321203
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3048192,
+      "height": 1.9353600000000004,
+      "center": [
+        0.17985736204284497,
+        0.9758897541258629,
+        -0.05142104027580974
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

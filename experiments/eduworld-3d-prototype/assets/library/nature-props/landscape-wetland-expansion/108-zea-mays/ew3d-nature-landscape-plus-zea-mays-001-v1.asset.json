@@ -1,0 +1,97 @@
+{
+  "number": 108,
+  "koreanName": "옥수수",
+  "scientificName": "Zea mays",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "maize",
+  "height": 1.2,
+  "seed": 2642862031,
+  "variantCount": 2,
+  "slug": "zea-mays",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "넓은 잎·수꽃 술·이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-zea-mays-001-v1",
+  "glb": "108-zea-mays/ew3d-nature-landscape-plus-zea-mays-001-v1.glb",
+  "preview": "108-zea-mays/ew3d-nature-landscape-plus-zea-mays-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2336,
+    "depth": 1.0951,
+    "height": 1.3562
+  },
+  "triangles": 3540,
+  "bytes": 454060,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.20078468351404738,
+        0.0011822394038619641,
+        0.05796570783388508
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.13278972219938284,
+        0.0011822394038619641,
+        0.18766030157968874
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.02556918719228638,
+        0.0011822394038619641,
+        -0.13329924043493702
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.12560642117079457,
+        0.0011822394038619641,
+        0.21033592018150285
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        -0.18028073769715242,
+        0.0011822394038619641,
+        0.024525215878299284
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        0.008784683514047376,
+        0.0011822394038619641,
+        0.05796570783388508
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "caba8b230dbbb43b22acb86df0c9e7dac65f6bab1700e0042cd29d14c54d83a2",
+  "fileSHA256": "1e1b5bee2f7aa1805671852fee8a1c3616c85b3f280283c248cc708bb754d173",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,291 @@
+{
+  "number": 100,
+  "localIndex": 9,
+  "groupNumber": 10,
+  "group": "과학·공작 가구",
+  "koreanName": "표본 수납장",
+  "scientificName": "specimen cabinet",
+  "slug": "specimen-cabinet",
+  "form": "specimen-cabinet",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "4열·6단 수납 · 다단·모듈형",
+  "designFeatures": [
+    "4열·6단 수납",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-specimen-cabinet-003-v1",
+  "glb": "100-specimen-cabinet/ew3d-interior-200-specimen-cabinet-003-v1.glb",
+  "preview": "100-specimen-cabinet/ew3d-interior-200-specimen-cabinet-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.219,
+    "depth": 0.551,
+    "height": 1.7
+  },
+  "triangles": 796,
+  "bytes": 117332,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.457125,
+        0.049,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        -0.15237499999999998,
+        0.049,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.15237500000000007,
+        0.049,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.45712499999999995,
+        0.049,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        -0.457125,
+        0.32483333333333336,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        -0.15237499999999998,
+        0.32483333333333336,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-06": {
+      "position": [
+        0.15237500000000007,
+        0.32483333333333336,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-07": {
+      "position": [
+        0.45712499999999995,
+        0.32483333333333336,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-08": {
+      "position": [
+        -0.457125,
+        0.6006666666666666,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-09": {
+      "position": [
+        -0.15237499999999998,
+        0.6006666666666666,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-10": {
+      "position": [
+        0.15237500000000007,
+        0.6006666666666666,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-11": {
+      "position": [
+        0.45712499999999995,
+        0.6006666666666666,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-12": {
+      "position": [
+        -0.457125,
+        0.8764999999999998,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-13": {
+      "position": [
+        -0.15237499999999998,
+        0.8764999999999998,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-14": {
+      "position": [
+        0.15237500000000007,
+        0.8764999999999998,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-15": {
+      "position": [
+        0.45712499999999995,
+        0.8764999999999998,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-16": {
+      "position": [
+        -0.457125,
+        1.1523333333333332,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-17": {
+      "position": [
+        -0.15237499999999998,
+        1.1523333333333332,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-18": {
+      "position": [
+        0.15237500000000007,
+        1.1523333333333332,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-19": {
+      "position": [
+        0.45712499999999995,
+        1.1523333333333332,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-20": {
+      "position": [
+        -0.457125,
+        1.4281666666666666,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-21": {
+      "position": [
+        -0.15237499999999998,
+        1.4281666666666666,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-22": {
+      "position": [
+        0.15237500000000007,
+        1.4281666666666666,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-23": {
+      "position": [
+        0.45712499999999995,
+        1.4281666666666666,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-24": {
+      "position": [
+        -0.5962500000000001,
+        0.85,
+        0.22115999999999994
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-25": {
+      "position": [
+        -0.2915,
+        0.85,
+        0.22115999999999994
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-26": {
+      "position": [
+        0.01325000000000007,
+        0.85,
+        0.22115999999999994
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-27": {
+      "position": [
+        0.31799999999999995,
+        0.85,
+        0.22115999999999994
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "446acc41972e3b5fae59ac0041f352ee69ca2b65c78e5320f9fb6fa75c9ee08d",
+  "fileSHA256": "8273e4dc478d070ce229e410ed5c664e5c2343d709fa89358f6a4868827f5cb3",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

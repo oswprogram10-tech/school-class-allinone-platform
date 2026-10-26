@@ -1,0 +1,144 @@
+{
+  "number": 51,
+  "groupNumber": 7,
+  "group": "특징적 몸 구조의 포유동물",
+  "koreanName": "나무늘보",
+  "slug": "sloth",
+  "silhouetteCue": "긴 팔다리·갈고리 모양 발톱·매달림 자세",
+  "habitat": "숲·초원·특수 전시 구역",
+  "placement": "hanging",
+  "scaleClass": "다양",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/051-sloth/ew3d-a160-sloth-001-v1.glb",
+  "actualPlacement": "hanging",
+  "scientificName": "sloth",
+  "form": "sloth",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-sloth-001-v1",
+  "glb": "051-sloth/ew3d-a160-sloth-001-v1.glb",
+  "preview": "051-sloth/ew3d-a160-sloth-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.681,
+    "depth": 0.7302,
+    "height": 0.8336
+  },
+  "triangles": 1396,
+  "bytes": 185864,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.060436136767379904,
+        0.18208722735347604,
+        0.3575769202177747
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.4000062001441537,
+        0.08000124002883074,
+        0.9130141518290309
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.060436136767379904,
+        0.18208722735347604,
+        0.3575769202177747
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.4000062001441537,
+        0.08000124002883074,
+        0.9130141518290309
+      ]
+    },
+    "grip.-1.0.15": {
+      "position": [
+        -0.18,
+        0.82,
+        0.21963143804623006
+      ],
+      "kind": "hanging-grip"
+    },
+    "grip.-1.-0.4": {
+      "position": [
+        -0.18,
+        0.82,
+        -0.33036856195376996
+      ],
+      "kind": "hanging-grip"
+    },
+    "grip.1.0.15": {
+      "position": [
+        0.18,
+        0.82,
+        0.21963143804623006
+      ],
+      "kind": "hanging-grip"
+    },
+    "grip.1.-0.4": {
+      "position": [
+        0.18,
+        0.82,
+        -0.33036856195376996
+      ],
+      "kind": "hanging-grip"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.4167888994543604,
+        0.3650844202177747
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "매달린 네 팔다리·갈고리 발톱·짧은 목"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "forelimbCount": 2,
+    "hindLegCount": 2,
+    "bodyPlan": "hanging"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "6a4cf3e3f55ac7a799e043fa2f2d9c7a8f7e04c1c50279cf585cfce27b7b67d4",
+  "fileSHA256": "c59a654a1e277f9e3e9dddcc3b986bde5b4922dc28e29dbafe5de5ea47ec2994",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

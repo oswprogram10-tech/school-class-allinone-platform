@@ -1,0 +1,19 @@
+{
+  "operations": [
+    {
+      "collection_group": "problemShares",
+      "operation": "projects/schoolclassscorecheck/databases/(default)/operations/S0FKMkhpSmdBQ0lDDCoDIGU1ZDY2ODFmMzg3Ni1iOGY4LTUzMzQtMDQ1YS0zOGQ4OTRiZCQac2VuaWxlcGlwCQpBEg",
+      "done": false
+    },
+    {
+      "collection_group": "serverGameSubmissions",
+      "operation": "projects/schoolclassscorecheck/databases/(default)/operations/S0VJNlRpTGdBQ0lDDCoDIGY3OTVkYmVmNDNjMS00OWRiLWIwNDQtZTE1YS0xN2ZhODQ4NiQac2VuaWxlcGlwCQpBEg",
+      "done": false
+    },
+    {
+      "collection_group": "classroomDiagnosticEvents",
+      "operation": "projects/schoolclassscorecheck/databases/(default)/operations/S2tJOTNpT2dBQ0lDDCoDIDkzN2MwMGY1ZjA2MS03YzNiLTlhNTQtNzA3NC1kZjc5N2NmYSQac2VuaWxlcGlwCQpBEg",
+      "done": false
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "scope": "24 GLBs and all 24 previews through two contact sheets; revised kiosk/mailbox/fountain full size previews",
+  "fileValidation": "24/24 pass; actual GLB binary parsing",
+  "visualReview": "reviewed and corrected",
+  "corrections": [
+    "Reversed inner wall normals in open basins/planters to face the cavity.",
+    "Replaced full cylinder mailbox roof with semicircle to remove coplanar facade overlap.",
+    "Moved information emblem into clear header and in front of map to keep pale details visible."
+  ],
+  "independentModels": 24,
+  "trianglesTotal": 17076,
+  "triangleRange": [
+    84,
+    2088
+  ],
+  "filesPresent": true,
+  "limits": [
+    "Static models without behavior, collision meshes or animation.",
+    "Sapling guard includes the small tree.",
+    "Drain/grate models do not excavate terrain."
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "number": 332,
+  "koreanName": "홍지네고사리",
+  "scientificName": "Dryopteris erythrosora",
+  "modeledTaxon": "Dryopteris erythrosora",
+  "slug": "dryopteris-erythrosora",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "홍지네고사리"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-dryopteris-erythrosora-002-v1",
+  "glb": "332-dryopteris-erythrosora/ew3d-nature-flower-groundcover-dryopteris-erythrosora-002-v1.glb",
+  "preview": "332-dryopteris-erythrosora/ew3d-nature-flower-groundcover-dryopteris-erythrosora-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7598,
+    "depth": 1.039,
+    "height": 0.3684
+  },
+  "triangles": 12880,
+  "bytes": 1630040,
+  "habit": "fern",
+  "floralArchitecture": "fern",
+  "leafType": "fern",
+  "signature": "fern / fern / fern 잎",
+  "petalColor": "C5D7AD",
+  "foliageColor": "C5B59A",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.03658799350781633,
+        0.0014598210752163076,
+        -0.012911523265659697
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.12288359686957447,
+        0.0014598210752163076,
+        0.01378283503606616
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.16344553851484092,
+        0.0014598210752163076,
+        0.08165964366594475
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.14980450346044957,
+        0.0014598210752163076,
+        -0.290286253632296
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.16187502046491345,
+        0.0014598210752163076,
+        0.3259918253038469
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "7b525a9bbef7adb873ffb768231560c3793f368609f0f7b1de087db19d0f9120",
+  "fileSHA256": "2676d77e42d7e3083562eb5f831a3fcd8255718df31fcdc2631b83cba96ad644",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

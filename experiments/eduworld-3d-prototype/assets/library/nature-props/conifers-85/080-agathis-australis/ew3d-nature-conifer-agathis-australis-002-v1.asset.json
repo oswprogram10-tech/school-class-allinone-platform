@@ -1,0 +1,77 @@
+{
+  "number": 80,
+  "koreanName": "카우리",
+  "scientificName": "Agathis australis",
+  "slug": "agathis-australis",
+  "groupNumber": 16,
+  "group": "남반구 침엽수",
+  "architecture": "kauri",
+  "signature": "곧고 굵은 밝은 줄기·성목의 둥근 수관",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-agathis-australis-002-v1",
+  "glb": "080-agathis-australis/ew3d-nature-conifer-agathis-australis-002-v1.glb",
+  "preview": "080-agathis-australis/ew3d-nature-conifer-agathis-australis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.4988,
+    "depth": 7.7699,
+    "height": 7.7768
+  },
+  "triangles": 12630,
+  "bytes": 1598904,
+  "geometrySHA256": "7442ba859d37cee8d7f54b566c44db18bd8c2b840a334d978d19380afd223517",
+  "fileSHA256": "04c94e08aba793890a49a65d48f797f8b060a51030f28c729fdeef772d7827d3",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.004112435050124041,
+        0.006493090450392333,
+        0.0324752910288435
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.05950454582982494,
+        4.165213090450392,
+        0.07089945870464383
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.1230137640967203,
+        6.764413090450392,
+        0.011615128970883324
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.7914564,
+      "height": 4.15872,
+      "center": [
+        -0.004112435050124041,
+        2.0858530904503922,
+        0.0324752910288435
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

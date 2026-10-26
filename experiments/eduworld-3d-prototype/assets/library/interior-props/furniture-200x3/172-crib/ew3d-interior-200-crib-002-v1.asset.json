@@ -1,0 +1,61 @@
+{
+  "number": 172,
+  "localIndex": 1,
+  "groupNumber": 18,
+  "group": "유아·놀이 가구",
+  "koreanName": "아기 침대",
+  "scientificName": "crib",
+  "slug": "crib",
+  "form": "crib",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "측면·뒤 보강대 · legs 침상 하부 · 보강·분할형",
+  "designFeatures": [
+    "측면·뒤 보강대",
+    "legs 침상 하부",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-crib-002-v1",
+  "glb": "172-crib/ew3d-interior-200-crib-002-v1.glb",
+  "preview": "172-crib/ew3d-interior-200-crib-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7104,
+    "depth": 1.302,
+    "height": 0.8673
+  },
+  "triangles": 672,
+  "bytes": 90788,
+  "anchors": {
+    "lie-down-00": {
+      "position": [
+        0.0,
+        0.41500000000000004,
+        0.0
+      ],
+      "kind": "lie-down",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "3a337bd323b925076238dc39515606424b71459ecb305447ae745dab55482fe3",
+  "fileSHA256": "aa8c796ffd26d27a8fb73eef62d5c8c1931c9893becafbcb2562cd13e53c0fd1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

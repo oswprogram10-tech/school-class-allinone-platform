@@ -1,0 +1,89 @@
+{
+  "number": 76,
+  "koreanName": "버펄로그라스",
+  "scientificName": "Bouteloua dactyloides",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "lawn",
+  "height": 0.1,
+  "seed": 1606872794,
+  "variantCount": 2,
+  "slug": "bouteloua-dactyloides",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "아주 낮게 퍼지는 잔디",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-bouteloua-dactyloides-001-v1",
+  "glb": "076-bouteloua-dactyloides/ew3d-nature-landscape-plus-bouteloua-dactyloides-001-v1.glb",
+  "preview": "076-bouteloua-dactyloides/ew3d-nature-landscape-plus-bouteloua-dactyloides-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2737,
+    "depth": 0.2877,
+    "height": 0.0826
+  },
+  "triangles": 2304,
+  "bytes": 297112,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.10159510826523367,
+        0.0,
+        0.011457483068643318
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.1068888953056602,
+        0.0,
+        0.0925166041597706
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.007914576935866946,
+        0.0,
+        -0.10808310959937048
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.05460869430070067,
+        0.0,
+        0.10668886578590443
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.018404891734766324,
+        0.0,
+        0.011457483068643318
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "0f9f354ff971d06ec01dcb6e21d3153fefb5dddab279cbcb3ef58fa33579f257",
+  "fileSHA256": "56cb0ce84e489a1b2ae76aa3657c0cbe7125731844abcc5ca50122d9e1398ed4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

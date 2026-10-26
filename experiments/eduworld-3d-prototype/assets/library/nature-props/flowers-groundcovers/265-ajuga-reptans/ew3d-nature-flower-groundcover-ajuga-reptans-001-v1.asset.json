@@ -1,0 +1,78 @@
+{
+  "number": 265,
+  "koreanName": "아주가",
+  "scientificName": "Ajuga reptans",
+  "modeledTaxon": "Ajuga reptans",
+  "slug": "ajuga-reptans",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "아주가"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-ajuga-reptans-001-v1",
+  "glb": "265-ajuga-reptans/ew3d-nature-flower-groundcover-ajuga-reptans-001-v1.glb",
+  "preview": "265-ajuga-reptans/ew3d-nature-flower-groundcover-ajuga-reptans-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2389,
+    "depth": 0.2883,
+    "height": 0.3213
+  },
+  "triangles": 5322,
+  "bytes": 677932,
+  "habit": "mat",
+  "floralArchitecture": "tube-spike",
+  "leafType": "oval",
+  "signature": "mat / tube-spike / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "AAB9D7",
+  "foliageColor": "98AF9B",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.049244980069987204,
+        0.003710686888582586,
+        0.02963150289621716
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.013313091031679845,
+        0.003710686888582586,
+        0.02963150289621716
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.11414415769140546,
+        0.003710686888582586,
+        0.08908485135726686
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        -0.03882699652062225,
+        0.003710686888582586,
+        -0.08908485135726689
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "cf08b341f2267ac707fef8f3ba32d5369950a771693a89ffb79d3de55c8c1abd",
+  "fileSHA256": "be8d75ce45882b0d9bc42ecfccb7093eb0936146e80a7186242ec89ee4234815",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

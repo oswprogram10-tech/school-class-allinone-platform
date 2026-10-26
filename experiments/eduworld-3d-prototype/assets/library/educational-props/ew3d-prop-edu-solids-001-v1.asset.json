@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 57,
+  "slug": "solids",
+  "variant": 1,
+  "koreanName": "기하 입체도형 진열대",
+  "variationName": "여섯 입체도형 선반",
+  "assetId": "ew3d-prop-edu-solids-001",
+  "glb": "ew3d-prop-edu-solids-001-v1.glb",
+  "preview": "ew3d-prop-edu-solids-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.5875,
+    "height": 1.25
+  },
+  "triangles": 340,
+  "bytes": 49028,
+  "meshSHA256": "bad498447df9b7bc806a27862b5bb507acf409e5799ee7dbb70d1c418fe413e5",
+  "features": [
+    "six solid geometries on a two-level rack"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

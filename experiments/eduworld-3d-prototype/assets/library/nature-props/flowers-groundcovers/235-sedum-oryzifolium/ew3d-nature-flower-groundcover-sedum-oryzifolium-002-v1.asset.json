@@ -1,0 +1,86 @@
+{
+  "number": 235,
+  "koreanName": "땅채송화",
+  "scientificName": "Sedum oryzifolium",
+  "modeledTaxon": "Sedum oryzifolium",
+  "slug": "sedum-oryzifolium",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "땅채송화"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-sedum-oryzifolium-002-v1",
+  "glb": "235-sedum-oryzifolium/ew3d-nature-flower-groundcover-sedum-oryzifolium-002-v1.glb",
+  "preview": "235-sedum-oryzifolium/ew3d-nature-flower-groundcover-sedum-oryzifolium-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2771,
+    "depth": 0.5167,
+    "height": 0.1207
+  },
+  "triangles": 5280,
+  "bytes": 672860,
+  "habit": "succulent",
+  "floralArchitecture": "sedum-flower",
+  "leafType": "succulent",
+  "signature": "succulent / sedum-flower / succulent 잎 / 5갈래 기본 화피",
+  "petalColor": "E7D479",
+  "foliageColor": "AEC49D",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0034070270966173877,
+        0.0,
+        -0.005316051982737491
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.034761377570076024,
+        0.0,
+        0.004382985201667919
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.06927247481485087,
+        0.0,
+        0.029045113559231735
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.04454272803789831,
+        0.0,
+        -0.10609644136061201
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.04892838855605073,
+        0.0,
+        0.11781993587439099
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "7bf3a24b9d82213dd4c68d02b38075c9c3d9829bdcfa959b90d751cf466a4494",
+  "fileSHA256": "62670c436f48f4f4ca214f0294930d25ab5273a411b1df4b2eb0ebd95c6806a1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

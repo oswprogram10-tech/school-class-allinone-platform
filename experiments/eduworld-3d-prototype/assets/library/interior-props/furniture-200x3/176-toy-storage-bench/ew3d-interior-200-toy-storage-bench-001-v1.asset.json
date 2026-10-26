@@ -1,0 +1,97 @@
+{
+  "number": 176,
+  "localIndex": 5,
+  "groupNumber": 18,
+  "group": "유아·놀이 가구",
+  "koreanName": "장난감 수납 벤치",
+  "scientificName": "toy storage bench",
+  "slug": "toy-storage-bench",
+  "form": "toy-storage-bench",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "2열·1단 수납 · 기본 균형형",
+  "designFeatures": [
+    "2열·1단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-toy-storage-bench-001-v1",
+  "glb": "176-toy-storage-bench/ew3d-interior-200-toy-storage-bench-001-v1.glb",
+  "preview": "176-toy-storage-bench/ew3d-interior-200-toy-storage-bench-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.14,
+    "depth": 0.533,
+    "height": 0.38
+  },
+  "triangles": 300,
+  "bytes": 45224,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.275,
+        0.049,
+        -0.026500000000000024
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.275,
+        0.049,
+        -0.026500000000000024
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-02": {
+      "position": [
+        -0.5375000000000001,
+        0.16,
+        0.2105
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-03": {
+      "position": [
+        0.012500000000000011,
+        0.16,
+        0.2105
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "seat-04": {
+      "position": [
+        0.0,
+        0.384,
+        -0.026500000000000024
+      ],
+      "kind": "seat"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "152ebd1511c31de0c2750f267bf8aeb2d62c94d7a35bf77e6cf7a748126173d1",
+  "fileSHA256": "cef034ecfe695ecf6c2be23c4d95e5221902a9d5fa0cf61ea2defb7fcfa34b2a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

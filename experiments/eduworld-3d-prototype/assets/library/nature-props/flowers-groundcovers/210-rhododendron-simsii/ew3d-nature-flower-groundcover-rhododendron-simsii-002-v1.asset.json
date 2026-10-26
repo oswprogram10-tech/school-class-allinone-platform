@@ -1,0 +1,62 @@
+{
+  "number": 210,
+  "koreanName": "영산홍류",
+  "scientificName": "Rhododendron simsii",
+  "modeledTaxon": "Rhododendron simsii",
+  "slug": "rhododendron-simsii",
+  "groupNumber": 5,
+  "group": "꽃 관목",
+  "groups": [
+    "꽃 관목"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "영산홍류"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-rhododendron-simsii-002-v1",
+  "glb": "210-rhododendron-simsii/ew3d-nature-flower-groundcover-rhododendron-simsii-002-v1.glb",
+  "preview": "210-rhododendron-simsii/ew3d-nature-flower-groundcover-rhododendron-simsii-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8937,
+    "depth": 0.8601,
+    "height": 0.687
+  },
+  "triangles": 3014,
+  "bytes": 386460,
+  "habit": "shrub",
+  "floralArchitecture": "funnel",
+  "leafType": "oval",
+  "signature": "shrub / funnel / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "DAA9BD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.012617261975137961,
+        0.0,
+        -0.03529253121182996
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.012617261975137961,
+        0.0,
+        -0.03529253121182996
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "bb9bb06c7eb55a5553f556d2b01a883fe02fed67e33a6bec5c5b9b610873701e",
+  "fileSHA256": "64b26f028deefd3d647b30e1b13f04d538ba94a469b07b1b1e179b1a083d176c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "number": 108,
+  "koreanName": "붉가시나무",
+  "scientificName": "Quercus acuta",
+  "slug": "quercus-acuta",
+  "groupNumber": 22,
+  "group": "상록 참나무·밤나무 계열",
+  "architecture": "evergreen",
+  "leafType": "lance",
+  "signature": "두꺼운 상록 잎·둥근 수관",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-quercus-acuta-003-v1",
+  "glb": "108-quercus-acuta/ew3d-nature-broadleaf-quercus-acuta-003-v1.glb",
+  "preview": "108-quercus-acuta/ew3d-nature-broadleaf-quercus-acuta-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.889,
+    "depth": 6.7101,
+    "height": 5.8096
+  },
+  "triangles": 3368,
+  "bytes": 432300,
+  "geometrySHA256": "ef8753218c1a7c174d57340a01b4b9a22a324ba97d77acf0541e6e393020e60c",
+  "fileSHA256": "7757358970c69fcc1a706b613fc42e33fec73c594091511485fe4afd360e870a",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.5109404800709414,
+        0.01095632180598953,
+        -0.009067952169893756
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.3353151044698194,
+        1.9239163218059896,
+        0.05078692446449689
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.34640720830362937,
+        4.673796321805989,
+        -0.11776837899326807
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3012912,
+      "height": 1.91296,
+      "center": [
+        -0.5109404800709414,
+        0.9674363218059895,
+        -0.009067952169893756
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "number": 59,
+  "koreanName": "서양측백나무",
+  "scientificName": "Thuja occidentalis",
+  "slug": "thuja-occidentalis",
+  "groupNumber": 12,
+  "group": "편백·측백류",
+  "architecture": "fan",
+  "signature": "촘촘한 부채형 잔가지·좁은 수관",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-thuja-occidentalis-002-v1",
+  "glb": "059-thuja-occidentalis/ew3d-nature-conifer-thuja-occidentalis-002-v1.glb",
+  "preview": "059-thuja-occidentalis/ew3d-nature-conifer-thuja-occidentalis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.0005,
+    "depth": 4.3757,
+    "height": 5.8187
+  },
+  "triangles": 12470,
+  "bytes": 1578856,
+  "geometrySHA256": "e4c4152ef2622d3c2f60557f6051e1e072150f618fdf0cc07e320954d7c8f169",
+  "fileSHA256": "4f85a3ed7c34cb3e07776640592b6b968c57013f7e229479fb9b01dac6679221",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.06047282611884908,
+        0.004741605970923276,
+        -0.07121178386904825
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.05526150425886483,
+        0.46074160597092323,
+        -0.06515889876847948
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.20684068319907545,
+        5.676241605970922,
+        -0.2774701972720969
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.25621499999999997,
+      "height": 0.45599999999999996,
+      "center": [
+        -0.06047282611884908,
+        0.23274160597092325,
+        -0.07121178386904825
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

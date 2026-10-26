@@ -1,0 +1,70 @@
+{
+  "number": 124,
+  "localIndex": 3,
+  "groupNumber": 13,
+  "group": "상점·판매 가구",
+  "koreanName": "회전 상품 진열대",
+  "scientificName": "rotating merchandise rack",
+  "slug": "rotating-merchandise-rack",
+  "form": "rotating-merchandise-rack",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "보강·분할형",
+  "designFeatures": [
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-rotating-merchandise-rack-002-v1",
+  "glb": "124-rotating-merchandise-rack/ew3d-interior-200-rotating-merchandise-rack-002-v1.glb",
+  "preview": "124-rotating-merchandise-rack/ew3d-interior-200-rotating-merchandise-rack-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.864,
+    "depth": 0.945,
+    "height": 1.5
+  },
+  "triangles": 392,
+  "bytes": 56068,
+  "anchors": {
+    "display-surface-00": {
+      "position": [
+        0.2112,
+        0.506,
+        0.0
+      ],
+      "kind": "display-surface"
+    },
+    "display-surface-01": {
+      "position": [
+        0.2112,
+        0.8260000000000001,
+        0.0
+      ],
+      "kind": "display-surface"
+    },
+    "display-surface-02": {
+      "position": [
+        0.2112,
+        1.1460000000000001,
+        0.0
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "4fc0bac4c5fc50cb17494b0f7ef139cb64f88d7964c1e33ca3e277e16af955fa",
+  "fileSHA256": "aaa123cc0989fab738abd0fa6a76e441bb17cf2cf01b2a9e2aaafa254a2578dc",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

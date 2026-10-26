@@ -1,0 +1,167 @@
+{
+  "number": 71,
+  "groupNumber": 12,
+  "group": "어업·해양",
+  "name": "항만 작업자",
+  "slug": "port-worker",
+  "kind": "character",
+  "identifyingFeatures": "안전모·조끼·화물 작업 소품",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "항만 작업자",
+  "scientificName": "port worker",
+  "form": "port-worker",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-port-worker-002-v1",
+  "glb": "071-port-worker/ew3d-c132-port-worker-002-v1.glb",
+  "preview": "071-port-worker/ew3d-c132-port-worker-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8854,
+    "depth": 0.5171,
+    "height": 1.7819
+  },
+  "nominalBodyHeightGameUnits": 1.73,
+  "triangles": 1122,
+  "bytes": 152296,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.38879675775287936,
+        1.2178880553952682,
+        0.16371609924985572
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.3399395376885517,
+        0.9283900750144258,
+        0.16371609924985572
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.013447652155649137,
+        1.5383323716099249,
+        0.21662435083669934
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.09436538881376805,
+        1.5383323716099249,
+        0.21662435083669934
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.040458868329059455,
+        1.5173687247547605,
+        0.04392383150605886
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.040458868329059455,
+        0.0,
+        0.07886324293133296
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.09231089508698209,
+        0.0,
+        0.023958453548759383
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.173228631745101,
+        0.0,
+        0.1337680323139065
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.040458868329059455,
+        1.0182342758222735,
+        0.6229197922677437
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.040458868329059455,
+        0.05,
+        0.2585516445470283
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "vest 역할 의상",
+    "single 정적 자세",
+    "helmet 머리 장비",
+    "radio 착용 소품",
+    "hook 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "helmet",
+    "primary": "hook",
+    "secondary": "radio",
+    "pose": "single"
+  },
+  "visualSignature": "뒤로 묶은 머리 · vest 역할 의상 · single 정적 자세 · helmet 머리 장비 · radio 착용 소품 · hook 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "1bc40e98da5bb3716bf105ca860043f27648da3630c116a25c8a6b78abfdeeb7",
+  "fileSHA256": "168d015acbcd2c1e30a4cf4a470642895a4135a8c3152fbcfd1182c20bb48287",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

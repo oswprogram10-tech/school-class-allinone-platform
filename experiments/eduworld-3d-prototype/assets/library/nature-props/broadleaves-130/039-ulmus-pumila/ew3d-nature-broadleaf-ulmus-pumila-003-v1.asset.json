@@ -1,0 +1,80 @@
+{
+  "number": 39,
+  "koreanName": "비술나무",
+  "scientificName": "Ulmus pumila",
+  "slug": "ulmus-pumila",
+  "groupNumber": 8,
+  "group": "느릅나무",
+  "architecture": "vase",
+  "leafType": "toothed",
+  "signature": "작은 잎·불규칙한 넓은 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-ulmus-pumila-003-v1",
+  "glb": "039-ulmus-pumila/ew3d-nature-broadleaf-ulmus-pumila-003-v1.glb",
+  "preview": "039-ulmus-pumila/ew3d-nature-broadleaf-ulmus-pumila-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.76,
+    "depth": 5.9201,
+    "height": 5.7153
+  },
+  "triangles": 3096,
+  "bytes": 397292,
+  "geometrySHA256": "afafe01c2980d095dca836c87c97be2a2ee2e57c9182cf1ea70735ba7b78f5e2",
+  "fileSHA256": "8ba48ff24da07bbbb12d29f2abdc97c811d0d74d5dc64bd1c549a42e9ca3fe91",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.19766351556644102,
+        0.01172983203618192,
+        -0.1848612289939906
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.12164868292679387,
+        1.4817298320361818,
+        -0.1253322867357823
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.6522120587273966,
+        4.598129832036182,
+        -0.04878892228296755
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.29635199999999995,
+      "height": 1.47,
+      "center": [
+        0.19766351556644102,
+        0.7467298320361819,
+        -0.1848612289939906
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "number": 74,
+  "koreanName": "비단잔디형",
+  "scientificName": "Zoysia pacifica",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "lawn",
+  "height": 0.045,
+  "seed": 3389844439,
+  "variantCount": 2,
+  "slug": "zoysia-pacifica",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "아주 낮게 퍼지는 잔디",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-zoysia-pacifica-001-v1",
+  "glb": "074-zoysia-pacifica/ew3d-nature-landscape-plus-zoysia-pacifica-001-v1.glb",
+  "preview": "074-zoysia-pacifica/ew3d-nature-landscape-plus-zoysia-pacifica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2396,
+    "depth": 0.2482,
+    "height": 0.0372
+  },
+  "triangles": 2304,
+  "bytes": 297072,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.10496889444030733,
+        0.0,
+        0.010367427509890753
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.10351510913058654,
+        0.0,
+        0.09142654860101804
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.004540790760793285,
+        0.0,
+        -0.10917316515812305
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.05798248047577433,
+        0.0,
+        0.10559881022715187
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.015031105559692663,
+        0.0,
+        0.010367427509890753
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "5e0cdee725094350eb0bd202d5f58e7fce1195300d9348aab908805d7f6de575",
+  "fileSHA256": "0403096e8c4d78f22bbcd8f9e9f47da066fa3ee5628dff31ba24464bd7698155",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

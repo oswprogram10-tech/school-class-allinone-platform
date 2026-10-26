@@ -1,0 +1,79 @@
+{
+  "number": 110,
+  "koreanName": "구실잣밤나무",
+  "scientificName": "Castanopsis sieboldii",
+  "slug": "castanopsis-sieboldii",
+  "groupNumber": 22,
+  "group": "상록 참나무·밤나무 계열",
+  "architecture": "evergreen",
+  "leafType": "lance",
+  "signature": "큰 상록 수관·작은 견과",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-castanopsis-sieboldii-002-v1",
+  "glb": "110-castanopsis-sieboldii/ew3d-nature-broadleaf-castanopsis-sieboldii-002-v1.glb",
+  "preview": "110-castanopsis-sieboldii/ew3d-nature-broadleaf-castanopsis-sieboldii-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 8.2039,
+    "depth": 8.2013,
+    "height": 6.5286
+  },
+  "triangles": 4788,
+  "bytes": 611028,
+  "geometrySHA256": "a7819c4b4fba9bed89d2e87f5f719c2b7c37e37005e69f98ccd80e95cec695ca",
+  "fileSHA256": "5045875db55740207af74c5ef2a6397d7abe3e269197e2337ceedae56f7e3c58",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.2209779013553601,
+        0.010242886108871266,
+        -0.2462461601496475
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.12925152008822563,
+        2.160642886108872,
+        -0.18726449440436546
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.24157211659560543,
+        5.251842886108872,
+        -0.2191611216023167
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.338688,
+      "height": 2.1504000000000003,
+      "center": [
+        0.2209779013553601,
+        1.0854428861088714,
+        -0.2462461601496475
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "number": 56,
+  "groupNumber": 10,
+  "group": "건설 장비",
+  "name": "바퀴형 굴착기",
+  "slug": "wheeled-excavator",
+  "identifyingStructure": "네 바퀴·지지 다리·굴착 붐",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "바퀴형 굴착기",
+  "scientificName": "wheeled excavator",
+  "form": "wheeled-excavator",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 3,
+  "variantName": "다단 장비·운반형",
+  "visualSignature": "2축 바퀴 · 바퀴형 굴착 상부 · 붐 길이·보강부 설계 3",
+  "designFeatures": [
+    "2축 바퀴",
+    "바퀴형 굴착 상부",
+    "붐 길이·보강부 설계 3"
+  ],
+  "assetId": "ew3d-v96-wheeled-excavator-003-v1",
+  "glb": "056-wheeled-excavator/ew3d-v96-wheeled-excavator-003-v1.glb",
+  "preview": "056-wheeled-excavator/ew3d-v96-wheeled-excavator-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.38,
+    "depth": 3.215,
+    "height": 2.2868
+  },
+  "triangles": 1744,
+  "bytes": 228596,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.59,
+        0.3217262110200018,
+        1.2774999999999999
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.59,
+        0.3217262110200018,
+        1.2774999999999999
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.59,
+        0.3217262110200018,
+        -0.2025
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.59,
+        0.3217262110200018,
+        -0.2025
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "cab-4": {
+      "position": [
+        -0.0,
+        0.9117262110200017,
+        0.8574999999999999
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.6075
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "6f52424a82015bf183ebd5349da72dc42b30998fd25e8901873ae5955c882593",
+  "fileSHA256": "917885afe4db9c96c63183639850bef5b35c7ee1ad759c09133150182faf1746",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

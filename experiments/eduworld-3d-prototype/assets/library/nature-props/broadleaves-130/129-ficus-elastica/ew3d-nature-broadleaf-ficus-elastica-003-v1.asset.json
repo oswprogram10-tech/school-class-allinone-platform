@@ -1,0 +1,80 @@
+{
+  "number": 129,
+  "koreanName": "인도고무나무",
+  "scientificName": "Ficus elastica",
+  "slug": "ficus-elastica",
+  "groupNumber": 26,
+  "group": "열대·아열대 나무",
+  "architecture": "rubber",
+  "leafType": "large-oval",
+  "signature": "크고 두꺼운 잎·굵은 줄기·일부 공중뿌리",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-ficus-elastica-003-v1",
+  "glb": "129-ficus-elastica/ew3d-nature-broadleaf-ficus-elastica-003-v1.glb",
+  "preview": "129-ficus-elastica/ew3d-nature-broadleaf-ficus-elastica-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.5718,
+    "depth": 6.5663,
+    "height": 5.6169
+  },
+  "triangles": 2560,
+  "bytes": 329860,
+  "geometrySHA256": "ca81e62e4056c0a6201847c61a9f6a062c5bc79c297bf4d1c9f7ee075aa4a4ca",
+  "fileSHA256": "748cda3970b40ecf5d4a2da1933afde72e99dce04b4f850f827f66e77fafe9ea",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.10090231832641461,
+        0.008361897922447703,
+        -0.253866591495185
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.17575373828381383,
+        1.858601897922448,
+        -0.09608469981666004
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.8234902563352032,
+        4.518321897922448,
+        0.2514325801981516
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.29141279999999997,
+      "height": 1.85024,
+      "center": [
+        -0.10090231832641461,
+        0.9334818979224477,
+        -0.253866591495185
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "number": 114,
+  "localIndex": 3,
+  "groupNumber": 12,
+  "group": "사무·공공시설 가구",
+  "koreanName": "가림판 상담 데스크",
+  "scientificName": "consultation desk",
+  "slug": "consultation-desk",
+  "form": "consultation-desk",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · 직선 상판 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "직선 상판",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-consultation-desk-001-v1",
+  "glb": "114-consultation-desk/ew3d-interior-200-consultation-desk-001-v1.glb",
+  "preview": "114-consultation-desk/ew3d-interior-200-consultation-desk-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.35,
+    "depth": 0.72,
+    "height": 1.205
+  },
+  "triangles": 100,
+  "bytes": 18004,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.744,
+        0.2
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "53047c4f298e2a1a944d02f82da3e0621668f5d13d3cc814426678f1db1581ee",
+  "fileSHA256": "eaae99e40a56e40b9cc6da5417d99430658f6a4991d15653dca4fcea2e231e58",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

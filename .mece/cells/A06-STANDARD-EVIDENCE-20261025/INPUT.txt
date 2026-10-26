@@ -1,0 +1,57 @@
+User request (2026-10-25): implement A06 only, aggregate achievement-standard (성취기준)
+evaluation evidence and growth guidance for teachers in the existing learning-analysis screen.
+
+Repository: C:\Users\oswtv\Documents\Codex\thinkgrow-platform-integration
+Branch: codex/integrate-remote-main-20261019
+Preserve all uncommitted prior work (A01, A02, marketplace). Do not reset/initialize files,
+do not revert A01/A02, do not clean the worktree.
+
+Problem:
+- The teacher learning-analysis screen returned placeholder standards data fabricated from the
+  curriculum release list: every release standard was emitted with `assessed: True` and
+  `assignment_count: 1`, with no connection to real assignments, submissions, or grading.
+
+Required:
+- Aggregate only standards actually linked by real class assignments, using the assignment's
+  saved standard snapshot (not live-catalog guessing).
+- Never mix the `standards` and `curriculumStandards` collections.
+- Count only the analyzing teacher's own, non-archived standards (release owned and non-archived).
+- Draft/archived assignments are not evidence; revision_allowed / previous-version grading are
+  not "evaluation complete".
+- Only show fields derivable from real data. Never fabricate counts/dates. No answer bodies,
+  student names, or reflection notes in class-level aggregates.
+- Do not imply achievement from linkage alone; do not state learning level from scores/counts.
+- Keep the existing class `analyze` permission boundary and all existing answer/grading flows.
+- Extend the existing learning-analysis screen (`statisticsView()` in `학생용_프로그램/essay-extra.js`);
+  no new top-level menu. State whether date/student filters apply to the new aggregation.
+- Show loading, error, and legitimate empty states distinctly.
+- Link to existing assignment/answer screens only if a safe path exists; otherwise add no button
+  and record why in the report.
+- Align cloud (`cloud/learning_extensions.py`) and local (`서버/essay_stage2.py`) behavior.
+- Add/modify synthetic unit tests; run only related verification for the changed scope.
+
+Constraints:
+- No DB schema migration, production data access/change, external service calls, package installs,
+  deploy, push, commit, or merge.
+- Final report must list changed files, aggregation rules, permission boundaries, verification
+  results, and unresolved items.
+
+Existing observations:
+- Cloud answer doc id = `f"{assignment_id}__{student_id}"`; fields `current_version`,
+  `submission_status` in {draft, submitted, resubmission_complete, revision_allowed},
+  `grading_status` in {ungraded, grading, graded, published}.
+- `answerVersions.version` must equal `answers.current_version` for the current version;
+  `gradingResults` = answer_version_id, confirmed, public, total_score, created_at;
+  auto-graded results have confirmed=False.
+- Local schema: `answers`(submission_status default 'not_started', grading_status, submitted_at,
+  current_version), `answer_versions`, `grading_results`(answer_version_id, confirmed, created_at),
+  `feedback`(grading_id, public). Local `publish` requires the latest grading on the current
+  version and submission_status in {submitted, resubmission_complete}; `save_revision_guidance`
+  sets submission_status='revision_allowed'.
+- Local teacher-owned standards = `standards s JOIN curriculum_releases r WHERE r.owner_id=?
+  AND r.archived=0`; assignments link via `problem_learning_specs.document` JSON, whose
+  `standards` list entries carry the exact `id`. The old query used a fragile
+  `document LIKE '%' || s.id || '%'` match.
+- `get_learning_analysis` is a GET read action `learning-analysis`; only `class_id` is passed.
+- Cloud gate: `authorize_teacher_class(uid, class_id, action="analyze", roster=True)`.
+  Local gate: `class_access(db, actor, class_id, 'analyze')`.

@@ -1,0 +1,172 @@
+{
+  "number": 9,
+  "groupNumber": 2,
+  "group": "교사·교육 지도자",
+  "name": "체육 교사",
+  "slug": "physical-education-teacher",
+  "kind": "character",
+  "identifyingFeatures": "운동복·호루라기·경기 기록판",
+  "existingReferences": [
+    "ew3d-characters-teacher-001-v1.glb",
+    "ew3d-characters-teacher-002-v1.glb",
+    "ew3d-characters-teacher-003-v1.glb"
+  ],
+  "referenceNotes": "공통 신체·포즈 참고이며 해당 세부 유형의 제작 완료를 뜻하지 않음",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "체육 교사",
+  "scientificName": "physical education teacher",
+  "form": "physical-education-teacher",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-physical-education-teacher-001-v1",
+  "glb": "009-physical-education-teacher/ew3d-c132-physical-education-teacher-001-v1.glb",
+  "preview": "009-physical-education-teacher/ew3d-c132-physical-education-teacher-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7822,
+    "depth": 0.5635,
+    "height": 1.8025
+  },
+  "nominalBodyHeightGameUnits": 1.75,
+  "triangles": 1124,
+  "bytes": 152684,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.281060414688202,
+        0.9391229082515868,
+        0.08987305251009807
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2945310452079319,
+        0.9391229082515868,
+        0.14541257934218116
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.0629415456749302,
+        1.5561165608770915,
+        0.19893248701673394
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.046117888831705686,
+        1.5561165608770915,
+        0.19893248701673394
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.008411828421612255,
+        1.5349105597230237,
+        0.024235429890363508
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.008411828421612255,
+        0.0,
+        0.05957876514714366
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.12453992997960418,
+        0.0,
+        0.05957876514714366
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.10771627313637967,
+        0.0,
+        0.05957876514714366
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.008411828421612255,
+        1.0300057703404502,
+        0.6099249855741488
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.008411828421612255,
+        0.05,
+        0.2817368724754761
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "sport 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "pouch 착용 소품",
+    "baton 손 도구",
+    "whistle 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "sport",
+    "headgear": "cap",
+    "primary": "whistle",
+    "secondary": "pouch",
+    "pose": "single"
+  },
+  "visualSignature": "뒤로 묶은 머리 · sport 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · baton 손 도구 · whistle 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "59f425042cd5a6583b08278f6aec697a66b480a295456057623669a3b159cb69",
+  "fileSHA256": "14bdc384d65c7092eb612b00482c0747b9a320d8cffcb2ca122489064f2b1434",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

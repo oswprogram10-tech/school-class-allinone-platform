@@ -1,0 +1,80 @@
+{
+  "number": 47,
+  "koreanName": "들메나무",
+  "scientificName": "Fraxinus mandshurica",
+  "slug": "fraxinus-mandshurica",
+  "groupNumber": 10,
+  "group": "물푸레나무",
+  "architecture": "ash",
+  "leafType": "compound",
+  "signature": "많은 작은 잎·곧고 큰 줄기",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-fraxinus-mandshurica-003-v1",
+  "glb": "047-fraxinus-mandshurica/ew3d-nature-broadleaf-fraxinus-mandshurica-003-v1.glb",
+  "preview": "047-fraxinus-mandshurica/ew3d-nature-broadleaf-fraxinus-mandshurica-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.3679,
+    "depth": 6.9385,
+    "height": 6.5726
+  },
+  "triangles": 3248,
+  "bytes": 416460,
+  "geometrySHA256": "da9e39b61a04bc2f52bd128c7d6b22569f98a93ccf7685d982dbd4fc6e14ea36",
+  "fileSHA256": "8536f6cac7b03355238fb4931f71f66d1a12a297efc2bf9b86c7fb68a7ea37f1",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.1991965206234263,
+        0.013462130665977842,
+        -0.05238050357354629
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.2024144186896227,
+        2.1773021306659777,
+        0.1317264191458507
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.7759408146497373,
+        5.287822130665979,
+        0.5360102138012242
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3408048,
+      "height": 2.16384,
+      "center": [
+        -0.1991965206234263,
+        1.095382130665978,
+        -0.05238050357354629
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

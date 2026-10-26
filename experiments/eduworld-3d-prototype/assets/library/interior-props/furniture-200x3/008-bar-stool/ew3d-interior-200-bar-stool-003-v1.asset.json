@@ -1,0 +1,61 @@
+{
+  "number": 8,
+  "localIndex": 7,
+  "groupNumber": 1,
+  "group": "의자·스툴",
+  "koreanName": "바 스툴",
+  "scientificName": "bar stool",
+  "slug": "bar-stool",
+  "form": "bar-stool",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "측판 지지대 · panel 좌석 프레임 · 다단·모듈형",
+  "designFeatures": [
+    "측판 지지대",
+    "panel 좌석 프레임",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-bar-stool-003-v1",
+  "glb": "008-bar-stool/ew3d-interior-200-bar-stool-003-v1.glb",
+  "preview": "008-bar-stool/ew3d-interior-200-bar-stool-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4493,
+    "depth": 0.4113,
+    "height": 1.1047
+  },
+  "triangles": 376,
+  "bytes": 53500,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        7.830215381492145e-05,
+        0.785,
+        0.0
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "d7eb5c00a79acd799e9c39c6b92609b79670ea790b40389b1947693893fbc466",
+  "fileSHA256": "c56797ed5b7dcabebf2ffd4afd1c1d3c28c8381e8a70ceb51622253152e24197",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

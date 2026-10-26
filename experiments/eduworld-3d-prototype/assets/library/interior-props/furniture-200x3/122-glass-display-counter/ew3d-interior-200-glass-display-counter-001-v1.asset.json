@@ -1,0 +1,56 @@
+{
+  "number": 122,
+  "localIndex": 1,
+  "groupNumber": 13,
+  "group": "상점·판매 가구",
+  "koreanName": "유리 진열대",
+  "scientificName": "glass display counter",
+  "slug": "glass-display-counter",
+  "form": "glass-display-counter",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "1열·2단 수납 · 1분할 전면 · 기본 균형형",
+  "designFeatures": [
+    "1열·2단 수납",
+    "1분할 전면",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-glass-display-counter-001-v1",
+  "glb": "122-glass-display-counter/ew3d-interior-200-glass-display-counter-001-v1.glb",
+  "preview": "122-glass-display-counter/ew3d-interior-200-glass-display-counter-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.56,
+    "depth": 0.71,
+    "height": 1.05
+  },
+  "triangles": 184,
+  "bytes": 29444,
+  "anchors": {
+    "display-surface-00": {
+      "position": [
+        0.0,
+        1.054,
+        0.0
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "81595859bc45deb92ab1ed00cba43c9da68cb9eeac5ac25a216cc738173bde17",
+  "fileSHA256": "37009f6588e723e736f757e0282390306a6be7e1d5a6545021956c6c9ea331ee",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

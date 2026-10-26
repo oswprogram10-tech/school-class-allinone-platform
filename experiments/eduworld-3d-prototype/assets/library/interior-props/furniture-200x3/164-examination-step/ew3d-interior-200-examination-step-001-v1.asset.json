@@ -1,0 +1,63 @@
+{
+  "number": 164,
+  "localIndex": 3,
+  "groupNumber": 17,
+  "group": "돌봄·의료 가구",
+  "koreanName": "검진용 계단 발판",
+  "scientificName": "examination step",
+  "slug": "examination-step",
+  "form": "examination-step",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "2단 높이 구성 · 기본 균형형",
+  "designFeatures": [
+    "2단 높이 구성",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-examination-step-001-v1",
+  "glb": "164-examination-step/ew3d-interior-200-examination-step-001-v1.glb",
+  "preview": "164-examination-step/ew3d-interior-200-examination-step-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.65,
+    "depth": 0.56,
+    "height": 0.308
+  },
+  "triangles": 80,
+  "bytes": 15788,
+  "anchors": {
+    "stand-surface-00": {
+      "position": [
+        0.0,
+        0.17200000000000001,
+        0.14
+      ],
+      "kind": "stand-surface"
+    },
+    "stand-surface-01": {
+      "position": [
+        0.0,
+        0.31200000000000006,
+        -0.14
+      ],
+      "kind": "stand-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "d568a5842d8aa7dc2b34de6037db45640eea141bc5212ded960dd69e40170d66",
+  "fileSHA256": "1ad304b31efa73a0533751f31d8d2fecb80202b48874cf2c528fa8402452aa8f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

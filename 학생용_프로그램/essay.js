@@ -17,8 +17,43 @@ function button(label, action, secondary = false) {
   b.onclick = () => Promise.resolve().then(async()=>{if(b.dataset.busy==='true')return;b.dataset.busy='true';try{return await action();}finally{b.dataset.busy='false';}}).catch(showError);
   return b;
 }
-function notice(message = '', error = false) { $('notice').textContent = message; $('notice').className = error?'error':''; }
-function showError(error) { notice(error.message || String(error), true); }
+function notice(message = '', error = false) {
+  if (error && message) { showError(new Error(message)); return; }
+  $('notice').textContent = message;
+  $('notice').className = '';
+}
+let appNoticeDialog = null;
+let appNoticeMessage = null;
+function showError(error) {
+  if (error?.noticeShown) return;
+  const message = error.message || String(error);
+  const dialog = getAppNoticeDialog();
+  if (!dialog || typeof dialog.showModal !== 'function' || !appNoticeMessage) {
+    $('notice').textContent = message;
+    $('notice').className = 'error';
+    return;
+  }
+  $('app-notice-title').textContent = error.status === 401 ? '로그인이 필요합니다' : '확인이 필요합니다';
+  appNoticeMessage.textContent = message;
+  if (!dialog.open) dialog.showModal();
+}
+function getAppNoticeDialog() {
+  if (appNoticeDialog?.isConnected) return appNoticeDialog;
+  const dialog = document.createElement('dialog');
+  if (typeof dialog.showModal !== 'function') return null;
+  dialog.id = 'app-notice-dialog';
+  dialog.className = 'app-notice-dialog';
+  dialog.setAttribute('aria-labelledby', 'app-notice-title');
+  dialog.setAttribute('aria-describedby', 'app-notice-message');
+  dialog.innerHTML = '<div class="app-notice-dialog-inner"><span class="app-notice-icon" aria-hidden="true">!</span><div class="app-notice-copy"><h2 id="app-notice-title">확인이 필요합니다</h2><p id="app-notice-message"></p></div></div><form method="dialog" class="app-notice-actions"><button type="submit" class="app-notice-confirm">확인</button></form>';
+  dialog.addEventListener('close', () => {
+    if (resumeSession) $('login-form')?.querySelector('input')?.focus?.();
+  });
+  document.body.append(dialog);
+  appNoticeDialog = dialog;
+  appNoticeMessage = dialog.querySelector('#app-notice-message');
+  return dialog;
+}
 
 const LOGIN_MOTION_MS = 380;
 function loginMotionReduced() {
@@ -97,10 +132,11 @@ function finishLoginView({animate = false, focus = false} = {}) {
 
 let primaryNavOpen = null, navHoverCloseTimer = null;
 const navHideTimers = new WeakMap();
-let navContext = {group:'수업하기', label:'대시보드'};
+let navContext = {group:'대시보드', label:'대시보드'};
 const teacherViewMeta = {
-  dashboard:['수업하기','대시보드'],
+  dashboard:['대시보드','대시보드'],
   assignments:['수업하기','과제·제출·채점'],
+  calendar:['수업하기','주간 수업 달력'],
   diagnostics:['수업하기','실시간 생각 진단'],
   foundation:['수업하기','수업·공동 운영'],
   tasks:['수업하기','일반 과제·알림장'],
@@ -108,6 +144,7 @@ const teacherViewMeta = {
   curriculum:['자료 준비','교육과정 자료'],
   templates:['자료 준비','수업 템플릿·약속'],
   statistics:['활동·기록','학습 분석'],
+  videos:['활동·기록','영상 질문 활동'],
   stage4:['활동·기록','학습 확장·관측'],
   classes:['학급·설정','학급·학생 관리'],
   records:['학급·설정','자료·운영 설정'],
@@ -122,9 +159,10 @@ function setNavContextForView(view){
 }
 function teacherNavGroups(){
   const groups = [
+    { id:'dashboard', label:'대시보드', view:'dashboard' },
     { id:'learn', label:'수업하기', items:[
-      {view:'dashboard', label:'대시보드', description:'학급 현황과 최근 과제'},
       {view:'assignments', label:'과제·제출·채점', description:'과제 배포, 제출 확인, 채점'},
+      {view:'calendar', label:'주간 수업 달력', description:'저장된 시작·마감·게시 일정'},
       ...(typeof classroomDiagnosisView === 'function' ? [
         {view:'diagnostics', label:'실시간 생각 진단', description:'수업 중 생각과 이해 확인'}
       ] : []),
@@ -134,7 +172,8 @@ function teacherNavGroups(){
     { id:'prepare', label:'자료 준비', items:[
       {view:'problems', label:'문제은행·출제', description:'문항과 평가 기준 관리'},
       {view:'curriculum', label:'교육과정 자료', description:'성취기준과 교육과정 자료'},
-      {view:'templates', label:'수업 템플릿·약속', description:'수업 템플릿과 학급 약속'}
+      {view:'templates', label:'수업 템플릿·약속', description:'수업 템플릿과 학급 약속'},
+      {href:'paper-card-scan.html', label:'종이 카드 스캔 (A13)', description:'인쇄 카드 스캔 시험용 프로토타입'}
     ]},
     { id:'activities', label:'활동·기록', items:[
       {href:'inquiry.html', label:'함께 탐구실', description:'모둠 탐구 활동'},
@@ -143,6 +182,7 @@ function teacherNavGroups(){
         {href:'vote.html', id:'cloud-vote-link', label:'익명 투표·룰렛', description:'익명 투표와 룰렛 추첨'}
       ] : []),
       {view:'statistics', label:'학습 분석', description:'학습 결과와 통계'},
+      {view:'videos', label:'영상 질문 활동', description:'영상 시간 위치별 질문과 답변'},
       {view:'stage4', label:'학습 확장·관측', description:'확장 학습과 관측 기록'}
     ]},
     { id:'settings', label:'학급·설정', items:[
@@ -153,17 +193,19 @@ function teacherNavGroups(){
     ]}
   ];
   if(!isCloudMode()){
-    groups[0].items.push({href:'./', label:'기존 학급 화면', description:'이전 학급·게임 화면'});
+    groups.find(group=>group.id==='learn')?.items.push({href:'./', label:'기존 학급 화면', description:'이전 학급·게임 화면'});
   }
   return groups;
 }
 function studentNavGroups(){
   const groups = [
     { id:'student-learn', label:'내 수업', items:[
-      {view:'student-home', label:'과제 목록', description:'배정된 과제와 피드백'}
+      {view:'student-home', label:'과제 목록', description:'배정된 과제와 피드백'},
+      {view:'calendar', label:'주간 일정', description:'저장된 시작·마감·게시 일정'}
     ]},
     { id:'student-activities', label:'함께 활동', items:[
       {href:'inquiry.html', label:'함께 탐구실', description:'모둠 탐구 활동'},
+      {href:'video-activity.html', label:'영상 질문 활동', description:'영상 시간 위치별 질문에 답하기'},
       {href:'game-entry.html', label:'학급 게임 참여', description:'게임 입장과 참여'}
     ]}
   ];
@@ -228,7 +270,19 @@ function renderPrimaryNav(){
   nav.replaceChildren();
   const groups = role === 'student' ? studentNavGroups() : teacherNavGroups();
   groups.forEach((group, index) => {
-    if(!group.items.length) return;
+    if(group.view){
+      const wrap = el('div', null, {className:'nav-group', id:`primary-nav-${role}-${group.id}`});
+      const trigger = el('button', group.label, {type:'button', className:'nav-trigger'});
+      if(navContext.group === group.label){ trigger.setAttribute('aria-current','page'); wrap.classList.add('is-active'); }
+      trigger.addEventListener('click', async () => {
+        closePrimaryNav({immediate:true});
+        try { await render(group.view); } catch(error) { showError(error); }
+      });
+      wrap.append(trigger);
+      nav.append(wrap);
+      return;
+    }
+    if(!group.items?.length) return;
     const groupId = `primary-nav-${role}-${group.id}`;
     const menuId = `${groupId}-menu`;
     const wrap = el('div', null, {className:'nav-group', id:groupId});
@@ -534,7 +588,17 @@ async function api(path, data) {
     }
   }
   const result = await response.json();
-  if (!response.ok) { const error = new Error(result.error || '요청을 처리하지 못했습니다.'); error.status = response.status;if(response.status===401&&user&&path!=='login'){resumeSession=true;showLoginView({animate:false});}throw error; }
+  if (!response.ok) {
+    const error = new Error(result.error || '요청을 처리하지 못했습니다.');
+    error.status = response.status;
+    if (response.status === 401 && user && path !== 'login') {
+      resumeSession = true;
+      showLoginView({animate:false});
+      showError(error);
+      error.noticeShown = true;
+    }
+    throw error;
+  }
   return result;
 }
 function field(parent, label, name, value = '', type = 'text') {
@@ -568,6 +632,7 @@ async function start({animateLogin = false, loginStartedAt = null, recordLogin =
     catch(error){EssayOffline.lock();notice('기기 보관을 사용하지 못했습니다. 서버 저장은 가능합니다. '+error.message,true);}
   }
   if(role==='teacher'&&typeof onboardingView==='function'){teacherSetup=await api('teacher-setup');if(!teacherSetup.completed)currentView='setup';}
+  if(role==='teacher'&&currentView!=='setup'&&new URLSearchParams(location.search).get('marketplace-share')==='problem'&&(typeof lessonTemplatesView==='function'))currentView='templates';
   await render();
   const readyAt=typeof performance==='object'&&typeof performance.now==='function'?performance.now():null;
   if(recordLogin&&role==='teacher'&&loginStartedAt!==null&&readyAt!==null){
@@ -579,14 +644,16 @@ async function render(view=currentView) {
   await beforeNavigate();beforeNavigate=async()=>{};
   cleanup(); cleanup=()=>{}; currentView=view;
   if(role==='teacher') setNavContextForView(view);
-  else if(role==='student') setNavContext('내 수업','과제 목록');
+  else if(role==='student') setNavContext('내 수업',view==='calendar'?'주간 일정':'과제 목록');
   renderPrimaryNav();
   const root=$('workspace'); root.replaceChildren();
   if(role==='student') {
     const context=el('div',null,{className:'page-context student-context'});
     context.append(el('span',navContext.group),el('span','/',{className:'context-separator'}),el('strong',navContext.label));
     root.append(context);
-    studentHome(root); return;
+    if(view==='calendar') weeklyCalendarView(root).catch(showError);
+    else studentHome(root);
+    return;
   }
   const top=el('div',null,{className:'workspace-toolbar'});
   const context=el('div',null,{className:'page-context'});
@@ -599,7 +666,7 @@ async function render(view=currentView) {
   add(top,context,picker); root.append(top);
   const layout=el('div',null,{className:'layout'}),content=el('div',null,{className:'workspace-content'});
   add(layout,content);root.append(layout);
-  return Promise.resolve(({dashboard:dashboard,classes:classView,problems:problemView,assignments:assignmentView,diagnostics:typeof classroomDiagnosisView==='function'?classroomDiagnosisView:recordsView,statistics:typeof statisticsView==='function'?statisticsView:recordsView,records:recordsView,setup:typeof onboardingView==='function'?onboardingView:recordsView,foundation:typeof foundationView==='function'?foundationView:recordsView,curriculum:typeof curriculumView==='function'?curriculumView:recordsView,templates:typeof lessonTemplatesView==='function'?lessonTemplatesView:recordsView,stage4:typeof stage4View==='function'?stage4View:recordsView,tasks:typeof generalTasksView==='function'?generalTasksView:recordsView}[view] || dashboard)(content)).catch(showError);
+  return Promise.resolve(({dashboard:dashboard,classes:classView,problems:problemView,assignments:assignmentView,calendar:weeklyCalendarView,diagnostics:typeof classroomDiagnosisView==='function'?classroomDiagnosisView:recordsView,statistics:typeof statisticsView==='function'?statisticsView:recordsView,videos:typeof videoActivityView==='function'?videoActivityView:recordsView,records:recordsView,setup:typeof onboardingView==='function'?onboardingView:recordsView,foundation:typeof foundationView==='function'?foundationView:recordsView,curriculum:typeof curriculumView==='function'?curriculumView:recordsView,templates:typeof lessonTemplatesView==='function'?lessonTemplatesView:recordsView,stage4:typeof stage4View==='function'?stage4View:recordsView,tasks:typeof generalTasksView==='function'?generalTasksView:recordsView}[view] || dashboard)(content)).catch(showError);
 }
 async function dashboard(parent) {
   let stopped=false;
@@ -612,6 +679,9 @@ async function dashboard(parent) {
   const closedCount=assignmentList.filter(a=>a.state==='closed'||a.state==='ended').length;
   const problemCount=Array.isArray(problems)?problems.length:null;
   const reports=new Map(), reportErrors=[];
+  const actionItems=[];
+  const actionErrors={grading:[],missing:[],general:[],peer:[],help:[]};
+  let actionFilter='all', actionExpanded=false, actionSortMode='priority';
   const statsByClass=new Map(), statsErrors=[];
   let studentErrors=[];
   let memberships=0, uniqueStudents=0;
@@ -654,6 +724,10 @@ async function dashboard(parent) {
   summaryCard.append(el('p','접근 가능한 학급 전체의 현재 상태입니다. 제출·채점 수치는 진행 중 과제의 제출 대상 명부를 기준으로 계산합니다.',{className:'dashboard-section-note'}));
   const summaryBody=el('div');summaryCard.append(summaryBody);
 
+  const actionCard=card(parent,'지금 처리할 일');
+  actionCard.append(el('p','현재 진행 중인 서술형 과제와 게시된 일반 과제에서 교사가 처리할 수 있는 항목, 그리고 학급별 도움 요청을 한 목록에 모았습니다. 과제 마감일과 교사가 처리하지 못한 채 기다린 시간은 서로 다른 기준이므로 각각 따로 표시하며, 정렬 기준도 선택할 수 있습니다. 도움 요청은 요청 학생·활동·요청 시각·처리 상태를 표시하고 이 화면에서 확인·지원 완료로 처리할 수 있습니다.',{className:'dashboard-section-note'}));
+  const actionBody=el('div');actionBody.setAttribute('aria-live','polite');actionCard.append(actionBody);
+
   const assignmentCard=card(parent,'과제 진행');
   assignmentCard.append(el('p','현재 제출 가능한 과제만 표시합니다. 제출·미제출은 과제별 대상 명부, 채점 대기는 제출 답안 중 아직 채점 완료·공개되지 않은 답안입니다.',{className:'dashboard-section-note'}));
   const assignmentBody=el('div');assignmentCard.append(assignmentBody);
@@ -682,7 +756,7 @@ async function dashboard(parent) {
   function showEmpty(host,message){
     host.replaceChildren(el('p',message,{className:'dashboard-empty'}));
   }
-  [summaryBody,assignmentBody,learningBody,readinessBody,featureBody].forEach(showLoading);
+  [summaryBody,actionBody,assignmentBody,learningBody,readinessBody,featureBody].forEach(showLoading);
 
   const formatNumber=value=>Number(value).toLocaleString('ko-KR');
   const submittedStatus=s=>['submitted','resubmission_complete'].includes(s?.submission_status);
@@ -933,6 +1007,335 @@ async function dashboard(parent) {
     actions.append(button('운영 설정 열기',()=>render('setup'),true));readinessBody.append(actions);
     readinessBody.append(el('p','표시된 확인 기록은 교사가 입력한 자가 보고입니다. 실제 시스템 검사·학교 승인 완료로 해석하지 마세요. API 키와 비밀값은 표시하지 않습니다.',{className:'dashboard-chart-hint'}));
   }
+  const actionLabels={grading:'채점 대기',missing:'미제출',general:'일반 과제 확인',peer:'동료 피드백 검토',help:'도움 요청'};
+  const actionKeys=['grading','missing','general','peer','help'];
+  const roomById=id=>classList.find(room=>room.id===id);
+  const hasClassAction=(room,action)=>!!room&&(room.owner===true||(Array.isArray(room.permissions)&&room.permissions.includes(action)));
+  const hasFullGrade=room=>!!room&&(room.owner===true||(hasClassAction(room,'grade')&&(!Array.isArray(room.subjects)||room.subjects.length===0)));
+  const gradingAssignments=activeAssignments.filter(a=>hasFullGrade(roomById(a.class_id)));
+  const gradeClasses=classList.filter(room=>hasClassAction(room,'grade'));
+  const peerAssignments=activeAssignments.filter(a=>hasClassAction(roomById(a.class_id),'grade'));
+  const helpClasses=classList.filter(room=>room.owner===true||hasClassAction(room,'read'));
+  const helpStatusLabels={requested:'도움 요청',acknowledged:'확인함',resolved:'지원 완료'};
+  const helpContextLabels={assignment:'과제',inquiry:'탐구 활동',game:'게임'};
+  function timeValue(value){
+    if(!value)return null;
+    const parsed=Date.parse(value);
+    return Number.isFinite(parsed)?parsed:null;
+  }
+  function waitLabel(value){
+    const time=timeValue(value);
+    if(time===null)return '';
+    const hours=Math.max(0,Math.floor((Date.now()-time)/3600000));
+    if(hours<1)return '1시간 미만 대기';
+    if(hours<24)return hours+'시간 대기';
+    return Math.floor(hours/24)+'일 대기';
+  }
+  // A01: the assignment deadline and the time a teacher has been waiting are
+  // different clocks. Keep them as separate chips and separate sort keys so an
+  // item can never look like it has been "waiting" since its due date.
+  function actionDueMeta(item){
+    const due=timeValue(item.dueAt);
+    if(due===null)return {label:'마감일 미기록',kind:'none'};
+    return due<Date.now()
+      ?{label:'마감 지남 '+stamp(item.dueAt),kind:'overdue'}
+      :{label:'마감 '+stamp(item.dueAt),kind:'due'};
+  }
+  function actionWaitMeta(item){
+    const wait=timeValue(item.waitSince);
+    if(wait===null)return null;
+    return {label:'교사 처리 대기 '+waitLabel(item.waitSince),kind:'wait'};
+  }
+  function actionTiming(item){
+    const due=actionDueMeta(item),wait=actionWaitMeta(item);
+    return [due.label,wait?wait.label:null].filter(Boolean).join(' · ');
+  }
+  const actionSortLabels={
+    priority:'우선순위(기한 지남 → 오래 대기 → 마감 임박)',
+    due:'과제 마감일 순',
+    wait:'교사 처리 대기 순',
+    class:'학급·분류 순'
+  };
+  const actionSortNotes={
+    priority:'기한이 지난 과제를 먼저, 그다음 교사가 오래 기다린 항목, 그다음 마감이 가까운 항목 순으로 보여 줍니다. 마감일과 대기 시간은 각각 다른 기준으로 계산합니다.',
+    due:'과제 마감일이 빠른 항목부터 보여 줍니다. 마감일이 없는 항목은 뒤에 두며, 교사 처리 대기 시간은 정렬에 쓰지 않습니다.',
+    wait:'교사가 처리하지 못한 채 기다린 시간이 긴 항목부터 보여 줍니다. 과제 마감일은 정렬에 쓰지 않습니다.',
+    class:'학급 이름과 처리 분류 순으로 묶어 보여 줍니다. 마감일·대기 시간은 정렬에 쓰지 않습니다.'
+  };
+  function compareIds(a,b){return String(a.id||'').localeCompare(String(b.id||''));}
+  function actionSort(a,b){
+    const now=Date.now();
+    const dueA=timeValue(a.dueAt),dueB=timeValue(b.dueAt),waitA=timeValue(a.waitSince),waitB=timeValue(b.waitSince);
+    if(actionSortMode==='class'){
+      return String(a.className||'').localeCompare(String(b.className||''))
+        ||String(a.category||'').localeCompare(String(b.category||''))
+        ||String(a.title||'').localeCompare(String(b.title||''))
+        ||compareIds(a,b);
+    }
+    if(actionSortMode==='due'){
+      if(dueA===null&&dueB===null)return compareIds(a,b);
+      if(dueA===null)return 1;
+      if(dueB===null)return -1;
+      return dueA-dueB||compareIds(a,b);
+    }
+    if(actionSortMode==='wait'){
+      if(waitA===null&&waitB===null)return compareIds(a,b);
+      if(waitA===null)return 1;
+      if(waitB===null)return -1;
+      return waitA-waitB||compareIds(a,b);
+    }
+    if(a.category==='help'&&b.category==='help'&&!a.active&&!b.active){
+      const solvedA=timeValue(a.resolvedAt||a.updatedAt),solvedB=timeValue(b.resolvedAt||b.updatedAt);
+      if(solvedA!==null&&solvedB!==null&&solvedA!==solvedB)return solvedB-solvedA;
+    }
+    // priority: overdue deadline first, then longest teacher wait, then the
+    // nearest upcoming deadline, then items with neither clock.
+    const rank=item=>{
+      if(item.due!==null&&item.due<now)return 0;
+      if(item.wait!==null)return 1;
+      if(item.due!==null)return 2;
+      return 3;
+    };
+    const ra=rank({due:dueA,wait:waitA}),rb=rank({due:dueB,wait:waitB});
+    if(ra!==rb)return ra-rb;
+    if(ra===0||ra===2)return (dueA??Infinity)-(dueB??Infinity)||compareIds(a,b);
+    if(ra===1)return (waitA??Infinity)-(waitB??Infinity)||compareIds(a,b);
+    return compareIds(a,b);
+  }
+  function actionErrorsFor(key){
+    if(key==='grading')return reportErrors.filter(a=>gradingAssignments.some(x=>x.id===a.id));
+    if(key==='missing')return reportErrors;
+    return actionErrors[key]||[];
+  }
+  function actionAvailable(key){
+    if(!classList.length)return false;
+    if(key==='grading')return classList.some(room=>hasFullGrade(room));
+    if(key==='general'||key==='peer')return gradeClasses.length>0;
+    if(key==='help')return helpClasses.length>0;
+    return true;
+  }
+  function actionState(key){
+    const available=actionAvailable(key),errors=actionErrorsFor(key);
+    const rows=actionItems.filter(item=>item.category===key);
+    const count=rows.reduce((sum,item)=>sum+item.count,0);
+    if(!available)return {available:false,rows,count:null,errors};
+    if(errors.length&&!rows.length)return {available:true,rows,count:null,errors};
+    return {available:true,rows,count,errors,partial:errors.length>0};
+  }
+  function setActionFilter(key){
+    actionFilter=key;actionExpanded=false;renderActionCenter();
+  }
+  function setActionSort(key){
+    actionSortMode=Object.prototype.hasOwnProperty.call(actionSortLabels,key)?key:'priority';
+    actionExpanded=false;renderActionCenter();
+  }
+  function openActionItem(item){
+    classId=item.classId;
+    if(typeof document!=='undefined'&&document.querySelector){
+      const picker=document.querySelector('.class-picker select');
+      if(picker)picker.value=classId;
+    }
+    if(item.category==='general'){
+      if(typeof openTaskRecordsModal==='function')return openTaskRecordsModal(parent,item.taskId);
+      return render('tasks');
+    }
+    if(item.assignmentId){
+      const preset=item.category==='grading'?'pending':item.category==='missing'?'missing':'';
+      return openReport(parent,item.assignmentId,preset);
+    }
+    return render('assignments');
+  }
+  function helpStatusMeta(item){
+    if(item.status==='acknowledged')return '확인 '+stamp(item.acknowledgedAt)+(item.acknowledgedBy?' · '+item.acknowledgedBy:'');
+    if(item.status==='resolved')return '지원 완료 '+stamp(item.resolvedAt)+(item.resolvedBy?' · '+item.resolvedBy:'');
+    return '요청 '+stamp(item.requestedAt);
+  }
+  function applyHelpData(classIdValue,data){
+    const cid=data?.class_id||classIdValue;
+    for(let index=actionItems.length-1;index>=0;index--){
+      if(actionItems[index].category==='help'&&actionItems[index].classId===cid)actionItems.splice(index,1);
+    }
+    (Array.isArray(data?.items)?data.items:[]).forEach(request=>{
+      if(!request||!request.id)return;
+      actionItems.push({
+        id:'help:'+request.id,
+        category:'help',
+        classId:request.class_id||cid,
+        className:data.class_name||roomById(cid)?.name||'학급',
+        requestId:request.id,
+        contextType:request.context_type||'',
+        contextId:request.context_id||'',
+        title:request.context_title||'활동',
+        studentName:request.student_name||'학생',
+        status:request.status||'requested',
+        statusLabel:request.status_label||helpStatusLabels[request.status]||'도움 요청',
+        active:request.active===true,
+        requestedAt:request.requested_at||null,
+        updatedAt:request.updated_at||null,
+        acknowledgedAt:request.acknowledged_at||null,
+        acknowledgedBy:request.acknowledged_by||'',
+        resolvedAt:request.resolved_at||null,
+        resolvedBy:request.resolved_by||'',
+        count:request.active===true||['requested','acknowledged'].includes(request.status)?1:0,
+        dueAt:null,
+        waitSince:request.active===true?(request.requested_at||null):null
+      });
+    });
+    actionErrors.help=actionErrors.help.filter(room=>room.id!==cid);
+  }
+  async function loadHelpClass(classIdValue){
+    try{
+      const data=await api('help-requests?class_id='+encodeURIComponent(classIdValue));
+      applyHelpData(classIdValue,data);
+    }catch(error){
+      actionErrors.help=actionErrors.help.filter(room=>room.id!==classIdValue);
+      const room=roomById(classIdValue);
+      if(room)actionErrors.help.push(room);
+      notice(error.message||'도움 요청 목록을 다시 불러오지 못했습니다.',true);
+    }
+    renderActionCenter();
+  }
+  async function changeHelpStatus(item,status,trigger){
+    const row=trigger.closest?.('.teacher-help-row');
+    const buttons=row?Array.from(row.querySelectorAll('button')):[trigger];
+    buttons.forEach(btn=>{btn.disabled=true;});
+    const original=trigger.textContent;
+    trigger.textContent='저장 중…';
+    try{
+      await api('help-request-status',{class_id:item.classId,request_id:item.requestId,status});
+      notice(status==='acknowledged'?'도움 요청을 확인으로 표시했습니다.':'도움 요청을 지원 완료로 표시했습니다.');
+      await loadHelpClass(item.classId);
+    }catch(error){
+      buttons.forEach(btn=>{btn.disabled=false;});
+      trigger.textContent=original;
+      notice(error.message||'도움 요청 상태를 저장하지 못했습니다.',true);
+    }
+  }
+  function actionRow(item){
+    if(item.category==='help')return helpRequestRow(item);
+    const row=button('',()=>openActionItem(item),true);
+    row.className='teacher-action-row';
+    row.dataset.actionCategory=item.category;
+    row.dataset.actionId=item.id;
+    row.setAttribute('aria-label',`${actionLabels[item.category]} · ${item.className} · ${item.title} · ${formatNumber(item.count)}건 · ${actionTiming(item)} · 기존 처리 화면 열기`);
+    const head=el('span',null,{className:'teacher-action-row-head'});
+    const category=el('span',actionLabels[item.category],{className:'teacher-action-category'});
+    const count=el('span',formatNumber(item.count)+'건',{className:'teacher-action-count'});
+    head.append(category,count);
+    const title=el('span',item.title||'이름 없는 항목',{className:'teacher-action-title'});
+    const meta=el('span',null,{className:'teacher-action-meta'});
+    meta.append(el('span',item.className||'학급',{className:'teacher-action-class'}));
+    const due=actionDueMeta(item),wait=actionWaitMeta(item);
+    meta.append(el('span',due.label,{className:'teacher-action-clock teacher-action-due is-'+due.kind}));
+    if(wait)meta.append(el('span',wait.label,{className:'teacher-action-clock teacher-action-wait'}));
+    row.append(head,title,meta,el('span','기존 화면 열기',{className:'teacher-action-cta'}));
+    return row;
+  }
+  function helpRequestRow(item){
+    const row=el('div',null,{className:'teacher-action-row teacher-help-row'});
+    row.dataset.actionCategory=item.category;
+    row.dataset.actionId=item.id;
+    const head=el('div',null,{className:'teacher-action-row-head'});
+    const category=el('span',actionLabels[item.category],{className:'teacher-action-category'});
+    const status=el('span',helpStatusLabels[item.status]||'도움 요청',{className:'teacher-help-status is-'+(item.status||'requested')});
+    head.append(category,status);
+    const title=el('span',`${item.studentName||'학생'} · ${item.title||'활동'}`,{className:'teacher-action-title'});
+    const meta=el('span',null,{className:'teacher-action-meta'});
+    meta.append(el('span',`${item.className||'학급'} · ${helpContextLabels[item.contextType]||'활동'} · ${helpStatusMeta(item)}`,{className:'teacher-action-class'}));
+    const wait=actionWaitMeta(item);
+    if(wait)meta.append(el('span',wait.label,{className:'teacher-action-clock teacher-action-wait'}));
+    row.append(head,title,meta);
+    const actions=el('div',null,{className:'teacher-help-actions'});
+    if(item.status==='requested'){
+      const confirmButton=button('확인',()=>changeHelpStatus(item,'acknowledged',confirmButton),true);
+      confirmButton.className='teacher-help-action';
+      confirmButton.setAttribute('aria-label',`${item.studentName||'학생'} 학생의 ${item.title||'활동'} 도움 요청 확인`);
+      actions.append(confirmButton);
+    }else if(item.status==='acknowledged'){
+      const resolveButton=button('지원 완료',()=>changeHelpStatus(item,'resolved',resolveButton),true);
+      resolveButton.className='teacher-help-action is-primary';
+      resolveButton.setAttribute('aria-label',`${item.studentName||'학생'} 학생의 ${item.title||'활동'} 도움 요청 지원 완료`);
+      actions.append(resolveButton);
+    }else{
+      actions.append(el('span','처리 완료',{className:'teacher-help-done'}));
+    }
+    if(item.contextType==='assignment'&&item.contextId){
+      const openButton=button('과제 화면',()=>openReport(parent,item.contextId),true);
+      openButton.className='secondary teacher-help-open';
+      actions.append(openButton);
+    }
+    row.append(actions);
+    return row;
+  }
+  function renderActionCenter(){
+    actionBody.replaceChildren();
+    if(!actionFilter||!actionKeys.includes(actionFilter))actionFilter='all';
+    const states=Object.fromEntries(actionKeys.map(key=>[key,actionState(key)]));
+    const availableKeys=actionKeys.filter(key=>states[key].available&&states[key].count!==null);
+    const allCount=availableKeys.reduce((sum,key)=>sum+states[key].count,0);
+    const filters=el('div',null,{className:'teacher-action-filters'});
+    filters.setAttribute('role','group');filters.setAttribute('aria-label','처리 목록 분류');
+    const makeFilter=(key,label,count,available,error)=>{
+      const active=actionFilter===key;
+      const btn=button('',()=>setActionFilter(key),true);
+      btn.className='teacher-action-filter'+(active?' is-active':'');
+      btn.setAttribute('aria-pressed',active?'true':'false');
+      btn.append(el('span',label,{className:'teacher-action-filter-label'}),el('span',error?'확인 실패':available?(count===null?'—':formatNumber(count)):'권한 없음',{className:'teacher-action-filter-count'}));
+      btn.setAttribute('aria-label',`${label}, ${error?'확인 실패':available?count===null?'확인 불가':formatNumber(count):'권한 없음'}`);
+      if(!available)btn.disabled=true;
+      filters.append(btn);
+    };
+    makeFilter('all','전체',allCount,true,false);
+    actionKeys.forEach(key=>{
+      const state=states[key];
+      makeFilter(key,actionLabels[key],state.count,state.available,state.errors.length>0&&state.count===null);
+    });
+    if(!Object.prototype.hasOwnProperty.call(actionSortLabels,actionSortMode))actionSortMode='priority';
+    const sortBar=el('div',null,{className:'teacher-action-sortbar'});
+    const sortLabel=el('label',null,{className:'teacher-action-sort-label'});
+    sortLabel.append(el('span','정렬 기준'));
+    const sortSelect=el('select',null,{className:'teacher-action-sort','ariaLabel':'처리 목록 정렬 기준'});
+    Object.entries(actionSortLabels).forEach(([value,label])=>option(sortSelect,value,label));
+    sortSelect.value=actionSortMode;
+    sortSelect.onchange=()=>setActionSort(sortSelect.value);
+    sortLabel.append(sortSelect);
+    sortBar.append(sortLabel,el('p',actionSortNotes[actionSortMode],{className:'teacher-action-sort-note'}));
+    const rows=actionFilter==='all'?actionItems.slice():actionItems.filter(item=>item.category===actionFilter);
+    rows.sort(actionSort);
+    const visible=actionExpanded?rows:rows.slice(0,6);
+    const list=el('div',null,{className:'teacher-action-list'});
+    visible.forEach(item=>list.append(actionRow(item)));
+    const notices=el('div',null,{className:'teacher-action-notices'});
+    notices.setAttribute('role','status');
+    const selectedKeys=actionFilter==='all'?actionKeys:[actionFilter];
+    selectedKeys.forEach(key=>{
+      const state=states[key];
+      if(!state.available)notices.append(el('p',`${actionLabels[key]}: 이 작업을 처리할 권한이 있는 학급이 없습니다.`,{className:'dashboard-warning'}));
+      else if(state.errors.length&&state.count===null)notices.append(el('p',`${actionLabels[key]}: 항목을 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.`,{className:'dashboard-warning'}));
+      else if(state.partial)notices.append(el('p',`${actionLabels[key]}: 일부 항목을 불러오지 못해 확인된 항목만 표시합니다.`,{className:'dashboard-warning'}));
+    });
+    const anyUnavailable=actionKeys.some(key=>!states[key].available);
+    const anyErrors=actionKeys.some(key=>states[key].errors.length>0);
+    const anyAvailable=actionKeys.some(key=>states[key].available);
+    if(actionFilter!=='all'&&!rows.length&&!notices.querySelector?.('p'))notices.append(el('p','선택한 분류에 현재 처리할 항목이 없습니다.',{className:'dashboard-empty'}));
+    if(!actionItems.length&&actionFilter==='all'&&!anyUnavailable&&!anyErrors){
+      notices.replaceChildren(el('p','지금 처리할 일이 없습니다.',{className:'dashboard-empty'}));
+    }
+    if(!actionItems.length&&!anyAvailable){
+      notices.replaceChildren(el('p','처리 목록을 확인할 수 있는 학급 권한이 없습니다.',{className:'dashboard-empty'}));
+    }
+    actionBody.append(filters,sortBar,notices,list);
+    if(rows.length>6){
+      const more=button(actionExpanded?'접기':'더 보기 ('+formatNumber(rows.length-6)+'개)',()=>{actionExpanded=!actionExpanded;renderActionCenter();},true);
+      more.className='teacher-action-more';
+      actionBody.append(more);
+    }
+    if(Object.values(states).some(state=>state.errors.length)||!Object.values(states).some(state=>state.available)){
+      const retry=button('다시 확인',()=>render('dashboard'),true);
+      retry.className='teacher-action-retry';
+      actionBody.append(retry);
+    }
+  }
   function renderFeatures(){
     const aggregate=aggregateReports();
     const reportPartial=reportErrors.length>0;
@@ -952,10 +1355,13 @@ async function dashboard(parent) {
   }
 
   try{
-    const [studentResults,reportResults,statsResults]=await Promise.all([
+    const [studentResults,reportResults,statsResults,taskResults,peerResults,helpResults]=await Promise.all([
       Promise.allSettled(classList.map(c=>api('students?class_id='+encodeURIComponent(c.id)))),
       Promise.allSettled(activeAssignments.map(a=>api('submissions?assignment_id='+encodeURIComponent(a.id)))),
-      Promise.allSettled(analyzeClasses.map(c=>api('statistics?class_id='+encodeURIComponent(c.id))))
+      Promise.allSettled(analyzeClasses.map(c=>api('statistics?class_id='+encodeURIComponent(c.id)))),
+      Promise.allSettled(gradeClasses.map(c=>api('general-tasks?class_id='+encodeURIComponent(c.id)))),
+      Promise.allSettled(peerAssignments.map(a=>api('peer-reviews-teacher?assignment_id='+encodeURIComponent(a.id)+'&status=pending_review'))),
+      Promise.allSettled(helpClasses.map(c=>api('help-requests?class_id='+encodeURIComponent(c.id))))
     ]);
     if(stopped)return;
     const studentSet=new Set();
@@ -978,11 +1384,105 @@ async function dashboard(parent) {
       if(result.status==='fulfilled'&&result.value&&Array.isArray(result.value.groups))statsByClass.set(room.id,{data:result.value});
       else statsErrors.push(room);
     });
+    taskResults.forEach((result,index)=>{
+      const room=gradeClasses[index];
+      if(result.status!=='fulfilled'||!Array.isArray(result.value)){
+        actionErrors.general.push(room);
+        return;
+      }
+      result.value.forEach(task=>{
+        if(task.status!=='published')return;
+        const count=Number(task.stats?.completed)||0;
+        if(count<1)return;
+        actionItems.push({
+          id:'general:'+task.id,
+          category:'general',
+          classId:room.id,
+          className:room.name||'학급',
+          taskId:task.id,
+          title:task.title||'일반 과제',
+          count,
+          dueAt:task.due_at||null,
+          waitSince:null
+        });
+      });
+    });
+    peerResults.forEach((result,index)=>{
+      const assignment=peerAssignments[index];
+      if(result.status!=='fulfilled'||!Array.isArray(result.value)){
+        actionErrors.peer.push(assignment);
+        return;
+      }
+      const reviews=result.value.filter(review=>review.status==='pending_review');
+      const count=reviews.length;
+      if(!count)return;
+      const oldest=reviews.reduce((value,review)=>{
+        const time=timeValue(review.created_at);
+        return time!==null&&(value===null||time<value)?time:value;
+      },null);
+      actionItems.push({
+        id:'peer:'+assignment.id,
+        category:'peer',
+        classId:assignment.class_id,
+        className:assignment.class_name||roomById(assignment.class_id)?.name||'학급',
+        assignmentId:assignment.id,
+        title:assignment.title||'과제',
+        count,
+        dueAt:assignment.due_at||null,
+        waitSince:oldest!==null?new Date(oldest).toISOString():null
+      });
+    });
+    helpClasses.forEach((room,index)=>{
+      const result=helpResults[index];
+      if(!result||result.status!=='fulfilled'||!result.value||!Array.isArray(result.value.items)){
+        actionErrors.help.push(room);
+        return;
+      }
+      applyHelpData(room.id,result.value);
+    });
+    activeAssignments.forEach(assignment=>{
+      const report=reports.get(assignment.id);
+      if(!report)return;
+      const room=roomById(assignment.class_id);
+      const counts=reportCounts(report);
+      const pendingStudents=Array.isArray(report.students)?report.students.filter(s=>submittedStatus(s)&&!['graded','published'].includes(s.grading_status)):[];
+      if(counts.pending&&hasFullGrade(room)){
+        const oldest=pendingStudents.reduce((value,student)=>{
+          const time=timeValue(student.submitted_at);
+          return time!==null&&(value===null||time<value)?time:value;
+        },null);
+        actionItems.push({
+          id:'grading:'+assignment.id,
+          category:'grading',
+          classId:assignment.class_id,
+          className:assignment.class_name||room?.name||'학급',
+          assignmentId:assignment.id,
+          title:assignment.title||'과제',
+          count:counts.pending,
+          dueAt:assignment.due_at||null,
+          waitSince:oldest!==null?new Date(oldest).toISOString():null
+        });
+      }
+      if(counts.missing){
+        actionItems.push({
+          id:'missing:'+assignment.id,
+          category:'missing',
+          classId:assignment.class_id,
+          className:assignment.class_name||room?.name||'학급',
+          assignmentId:assignment.id,
+          title:assignment.title||'과제',
+          count:counts.missing,
+          dueAt:assignment.due_at||null,
+          waitSince:null
+        });
+      }
+    });
     const aggregate=aggregateReports();
     const warningParts=[];
     if(studentErrors.length)warningParts.push(`학생 수 ${studentErrors.length}개 학급 확인 불가`);
     if(reportErrors.length)warningParts.push(`제출 현황 ${reportErrors.length}개 과제 확인 불가`);
     if(statsErrors.length)warningParts.push(`학습 결과 ${statsErrors.length}개 학급 확인 불가`);
+    if(actionErrors.help.length)warningParts.push(`도움 요청 ${actionErrors.help.length}개 학급 확인 불가`);
     if(classList.length){
       scope.textContent=`데이터 범위: 접근 가능한 활성 학급 전체 ${formatNumber(classList.length)}개 · 고유 학생 ${studentErrors.length&&uniqueStudents===0?'확인 불가':formatNumber(uniqueStudents)}명 · 진행 중 과제 ${formatNumber(activeAssignments.length)}개`;
       scopeNote.textContent='상단의 학급 선택은 상세 화면 이동에 사용됩니다. 이 요약은 공동 학급을 포함해 내가 접근할 수 있는 학급 전체를 집계합니다.';
@@ -991,12 +1491,12 @@ async function dashboard(parent) {
       scopeNote.textContent='학급을 만들고 학생을 등록하면 프로그램 현황이 표시됩니다. 상단의 학급 선택은 상세 화면 이동에 사용됩니다.';
     }
     if(warningParts.length)scopeNote.textContent+=' '+warningParts.join(' · ')+'.';
-    renderSummary();renderAssignments();renderLearning();renderReadiness();renderFeatures();
+    renderSummary();renderActionCenter();renderAssignments();renderLearning();renderReadiness();renderFeatures();
   }catch(error){
     if(stopped)return;
     scope.textContent='데이터 범위를 확인하지 못했습니다.';
     scopeNote.textContent='대시보드 데이터를 불러오는 중 오류가 발생했습니다. 현황 새로고침을 눌러 다시 시도해 주세요.';
-    [summaryBody,assignmentBody,learningBody,readinessBody,featureBody].forEach(host=>showDashboardError(host,error.message||'현황을 불러오지 못했습니다.'));
+    [summaryBody,actionBody,assignmentBody,learningBody,readinessBody,featureBody].forEach(host=>showDashboardError(host,error.message||'현황을 불러오지 못했습니다.'));
   }
 }
 async function classView(parent) {
@@ -1014,13 +1514,36 @@ async function classView(parent) {
   member.append(button('학생 등록·접속 정보 발급',async()=>{
     const r=await api('student',{class_id:classId,name:studentName.value,number:number.value});
     await render('classes');
-    credentialModal('학생 접속 정보 발급','학생 ID: '+r.login+'\n접속 코드: '+r.code+'\n코드는 이때만 표시됩니다. 학생에게 안전하게 전달해 주세요.');
+    const guidance=isCloudMode()?'온라인 학생 로그인 QR은 로그인 화면만 엽니다. 이 정보를 학생에게 안전하게 전달해 주세요.':'접속 코드는 이때만 표시됩니다. 학생에게 안전하게 전달해 주세요.';
+    credentialModal('학생 접속 정보 발급','학생 ID: '+r.login+'\n접속 코드: '+r.code+'\n'+guidance);
   }));
   const box=card(parent,'학생 목록'),rosterList=el('div',null,{className:'roster-list'}),students=await api('students?class_id='+classId);
   box.append(rosterList);
   students.forEach(s=>{
     const row=el('div',null,{className:'card roster-row'}),n=field(row,'번호','number',s.number),name=field(row,'이름','name',s.name);
-    add(row,el('p','학생 ID: '+s.login),button('수정 저장',async()=>{await api('student',{id:s.id,class_id:classId,name:name.value,number:n.value});notice('학생 정보를 저장했습니다.');}),button('접속 코드 재발급',async()=>{if(!confirm('이 학생의 기존 로그인을 종료하고 코드를 재발급할까요?'))return;const r=await api('account',{action:'reissue',class_id:classId,student_id:s.id});credentialModal('학생 접속 코드 재발급','학생 ID: '+r.login+'\n새 코드: '+r.code+'\n한 번만 표시됩니다.');},true),button('학생 로그인 정지',async()=>{if(!confirm('학생 로그인을 정지할까요? 답안은 보존됩니다.'))return;await api('account',{action:'deactivate',class_id:classId,student_id:s.id});notice('학생 로그인을 정지했습니다.');},true));
+    const actions=[button('수정 저장',async()=>{await api('student',{id:s.id,class_id:classId,name:name.value,number:n.value});notice('학생 정보를 저장했습니다.');})];
+    if(isCloudMode()){
+      actions.push(button('접속 코드 보기',async()=>{
+        const r=await api('account',{action:'view-code',class_id:classId,student_id:s.id});
+        if(r.reset_required){credentialModal('숫자 접속 코드 재설정 필요','학생 ID: '+r.login+'\n이 계정은 숫자 코드 도입 전에 만들어져 기존 코드를 확인할 수 없습니다. 학생에게 새 숫자 코드를 발급하려면 “접속 코드 재설정”을 선택하세요.');return;}
+        credentialModal('학생 접속 정보','학생 ID: '+r.login+'\n숫자 접속 코드: '+r.code+'\n학생에게 안전하게 전달해 주세요.');
+      },true),button('접속 코드 재설정',async()=>{
+        if(!confirm('새 6자리 숫자 코드로 변경할까요? 기존 코드는 즉시 사용할 수 없게 됩니다. 이미 로그인된 기기는 다시 로그인할 때 새 코드가 필요합니다.'))return;
+        const r=await api('account',{action:'reissue',class_id:classId,student_id:s.id});
+        credentialModal('학생 접속 코드 재설정','학생 ID: '+r.login+'\n새 숫자 접속 코드: '+r.code+'\n학생에게 안전하게 전달해 주세요.');
+      },true));
+    }else{
+      actions.push(button('접속 코드 재발급',async()=>{
+        if(!confirm('이 학생의 기존 로그인을 종료하고 코드를 재발급할까요?'))return;
+        const r=await api('account',{action:'reissue',class_id:classId,student_id:s.id});
+        credentialModal('학생 접속 코드 재발급','학생 ID: '+r.login+'\n새 코드: '+r.code+'\n한 번만 표시됩니다.');
+      },true));
+    }
+    actions.push(button('학생 로그인 정지',async()=>{
+      if(!confirm('학생 로그인을 정지할까요? 답안은 보존됩니다.'))return;
+      await api('account',{action:'deactivate',class_id:classId,student_id:s.id});notice('학생 로그인을 정지했습니다.');
+    },true));
+    add(row,el('p','학생 ID: '+s.login),...actions);
     rosterList.append(row);
   });
 }
@@ -1852,7 +2375,7 @@ async function gradeView(parent,report,student) {
     });
     answerPane.append(mediaWrap);
   }
-  if(typeof renderAttachments==='function')renderAttachments(answerPane,report.problem.attachments||[],report.assignment.id);
+  if(typeof renderAttachments==='function')renderAttachments(answerPane,report.problem.attachments||[],report.assignment.id,report.problem.id);
   const model=el('details');add(model,el('summary','모범 답안'),el('p',report.problem.model_answer));answerPane.append(model);
   const stampState=s=>s==='published'?['grading-stamp is-published','채점 상태: 결과 공개 완료']:s==='graded'?['grading-stamp is-graded','채점 상태: 채점 완료 (공개 전)']:s==='grading'?['grading-stamp','채점 상태: 임시 저장됨']:['grading-stamp','채점 상태: 미채점'];
   const [initStampClass,initStampText]=stampState(student.grading_status);
@@ -1923,20 +2446,757 @@ async function recordsView(parent) {
 }
 function studentHome(parent) {
   const box=card(parent,'오늘의 과제·학습 기록');
-  if(!assignments.length)empty(box,'아직 배정된 과제가 없습니다.');
-  const group=field(box,'과제 보기','group','','select');[['all','전체'],['today','오늘의 과제'],['progress','진행 중'],['complete','완료']].forEach(([v,label])=>option(group,v,label));const items=el('div');box.append(items);
-  function draw(){items.replaceChildren();const displayed=assignments.filter(a=>group.value==='all'||group.value==='today'&&a.due_at&&new Date(a.due_at).toDateString()===new Date().toDateString()||group.value==='complete'&&['submitted','resubmission_complete'].includes(a.submission_status)||group.value==='progress'&&!['submitted','resubmission_complete'].includes(a.submission_status));displayed.forEach(a=>{
-    const item=card(items,a.title);
-    item.dataset.assignmentId=a.id;
-    add(item,el('p',status(a.state)+' · '+status(a.submission_status)+' · '+status(a.grading_status||'ungraded')+' · 마감 '+stamp(a.due_at)),
-      button('문제·답안·피드백 보기',()=>studentAnswer(parent,a.id)));
-  });}group.value='all';group.onchange=draw;draw();
-  box.append(button('과제 새로고침',async()=>{await refresh();render();},true));
+  box.append(el('p','오늘 해야 할 일과 이어서 할 활동을 한곳에 모았어요.',{className:'muted'}));
+  const group=field(box,'활동 보기','studentHomeFilter','','select');
+  [['now','지금 할 일'],['done','완료한 활동'],['all','전체 활동']].forEach(([v,label])=>option(group,v,label));
+  group.value='all';
+  const summary=el('p','활동을 불러오는 중이에요.',{className:'student-activity-summary'});
+  summary.setAttribute('role','status');summary.setAttribute('aria-live','polite');
+  const items=el('div',null,{className:'student-activity-list'});
+  box.append(group,summary,items);
+
+  let stopped=false;
+  cleanup=()=>{stopped=true;};
+  const ownerKey=user&&user.id?String(user.id)+':':'';
+  const activities=[],seen=new Set();
+  const sourceErrors={tasks:'',games:'',inquiry:''};
+  let loading=true;
+
+  function addActivity(activity){
+    if(!activity||seen.has(activity.key))return;
+    seen.add(activity.key);activities.push(activity);
+  }
+  function assignmentActivity(a){
+    const resubmitted=a.submission_status==='resubmission_complete';
+    const submitted=resubmitted||a.submission_status==='submitted';
+    const revision=a.submission_status==='revision_allowed';
+    const draft=a.submission_status==='draft';
+    const scheduled=a.state==='scheduled';
+    const past=!submitted&&!revision&&['closed','ended'].includes(a.state);
+    let statusText='아직 하지 않았어요';
+    let next='문제를 읽고 답을 써 보세요.';
+    if(submitted){
+      const submittedText=resubmitted?'다시 제출했어요':'제출했어요';
+      statusText=a.grading_status==='published'?submittedText+' · 피드백이 공개되었어요':submittedText+' · 선생님 확인을 기다려요';
+      next=a.grading_status==='published'?'공개된 피드백을 확인해 보세요.':'선생님이 확인하면 피드백을 볼 수 있어요.';
+    }else if(revision){
+      statusText='다시 고칠 수 있어요';
+      next='선생님 안내를 보고 답안을 고쳐 보세요.';
+    }else if(past){
+      statusText='마감된 과제예요';
+      next='선생님께 마감을 물어보세요.';
+    }else if(draft){
+      statusText='쓰는 중이에요';
+      next='쓰던 답안을 이어서 써 보세요.';
+    }else if(scheduled){
+      statusText='아직 시작하지 않았어요';
+      next='선생님이 시작하면 답을 쓸 수 있어요.';
+    }
+    addActivity({
+      key:ownerKey+'assignment:'+a.id,
+      kind:'assignment',
+      kindLabel:'평가 과제',
+      title:a.title||'이름 없는 과제',
+      status:statusText,
+      dueAt:a.due_at||null,
+      next,
+      complete:submitted,
+      past,
+      scheduled,
+      assignmentId:a.id,
+      buttonLabel:'문제·답안·피드백 보기',
+      open:()=>studentAnswer(parent,a.id)
+    });
+  }
+  assignments.forEach(assignmentActivity);
+
+  function generalTaskActivity(t){
+    const rec=t.record||{};
+    if(['exempted','cancelled'].includes(rec.status))return;
+    const complete=['completed','verified'].includes(rec.status);
+    const statusText=rec.status==='assigned'?'아직 하지 않았어요'
+      :rec.status==='needs_revision'?'다시 해야 해요'
+      :rec.status==='completed'?'선생님 확인을 기다려요'
+      :'다 했어요';
+    const next=rec.status==='assigned'?'일반 과제 화면에서 완료를 표시해요.'
+      :rec.status==='needs_revision'?'선생님 안내를 읽고 다시 완료를 표시해요.'
+      :rec.status==='completed'?'선생님이 확인하면 끝나요.'
+      :'완료한 활동이에요.';
+    addActivity({
+      key:ownerKey+'general:'+t.id,
+      kind:'general',
+      kindLabel:'일반 과제',
+      title:t.title||'일반 과제',
+      status:statusText,
+      dueAt:t.due_at||null,
+      next,
+      complete,
+      past:false,
+      taskId:t.id,
+      buttonLabel:'일반 과제 화면 열기',
+      open:()=>openUtilityPanel('tasks','내 기록·설정','내 할 일·알림장')
+    });
+  }
+  function gameActivity(game){
+    if(!game||!game.id)return;
+    addActivity({
+      key:ownerKey+'game:'+game.id,
+      kind:'game',
+      kindLabel:'게임 활동',
+      title:game.title||'학급 게임',
+      status:'지금 참여할 수 있어요',
+      dueAt:null,
+      next:'게임 입장 화면에서 참여해요.',
+      complete:false,
+      past:false,
+      gameId:game.id,
+      buttonLabel:'게임 입장 화면 열기',
+      open:()=>navigateTo('game-entry.html?game_id='+encodeURIComponent(game.id)+(game.class_id?'&class_id='+encodeURIComponent(game.class_id):''))
+    });
+  }
+  function inquiryActivity(a){
+    if(!a||!a.id)return;
+    let statusText='활동 상태를 확인해 주세요';
+    let next='선생님께 활동 상태를 물어보세요.';
+    let past=false,scheduled=true;
+    if(a.status==='in_progress'){
+      statusText='지금 참여할 수 있어요';
+      next='모둠 탐구실에서 모둠원과 함께 탐구를 이어가요.';
+      past=false;scheduled=false;
+    }else if(a.status==='paused'){
+      statusText='일시 정지된 활동이에요';
+      next='선생님의 안내를 기다려 주세요.';
+      past=true;
+    }else if(a.status==='finished'){
+      statusText='끝난 활동이에요';
+      next='지난 탐구 내용을 다시 볼 수 있어요.';
+      past=true;
+    }else if(a.status==='waiting'){
+      statusText='아직 시작하지 않았어요';
+      next='선생님이 활동을 시작하면 참여할 수 있어요.';
+    }
+    addActivity({
+      key:ownerKey+'inquiry:'+a.id,
+      kind:'inquiry',
+      kindLabel:'탐구 활동',
+      title:a.title||'탐구 활동',
+      status:statusText,
+      dueAt:null,
+      next,
+      // An activity status is not per-student completion. Never place inquiry
+      // cards in 완료한 활동 without trustworthy student-specific completion.
+      complete:false,
+      past,
+      scheduled,
+      inquiryId:a.id,
+      buttonLabel:'탐구실 바로 열기',
+      open:()=>navigateTo('inquiry.html?activity_id='+encodeURIComponent(a.id))
+    });
+  }
+
+  function dueAtValue(value){
+    if(!value)return null;
+    const time=Date.parse(value);
+    return Number.isFinite(time)?time:null;
+  }
+  function activitySort(a,b){
+    if(a.complete!==b.complete)return a.complete?1:-1;
+    const ad=dueAtValue(a.dueAt),bd=dueAtValue(b.dueAt);
+    if(ad!==null||bd!==null)return (ad??Infinity)-(bd??Infinity)||String(a.title).localeCompare(String(b.title));
+    return String(a.title).localeCompare(String(b.title));
+  }
+  function activityCard(activity){
+    const item=el('section',null,{className:'student-activity-card'});
+    item.dataset.activityKind=activity.kind;
+    item.dataset.activityId=activity.key;
+    if(activity.assignmentId)item.dataset.assignmentId=activity.assignmentId;
+    const kind=el('span',activity.kindLabel,{className:'student-activity-kind'});
+    const title=el('h3',activity.title,{className:'student-activity-title'});
+    const stateLine=el('p',activity.status,{className:'student-activity-state'});
+    item.append(kind,title,stateLine);
+    if(activity.dueAt)item.append(el('p','마감 '+stamp(activity.dueAt),{className:'student-activity-due'}));
+    item.append(el('p','다음 행동: '+activity.next,{className:'student-activity-next'}));
+    const action=button(activity.buttonLabel,activity.open,true);
+    action.className='student-activity-action';
+    item.append(action);
+    return item;
+  }
+  function render(){
+    if(stopped)return;
+    items.replaceChildren();
+    const value=group.value||'now';
+    const visible=activities.filter(activity=>value==='all'||value==='done'&&activity.complete||value==='now'&&!activity.complete&&!activity.past&&!activity.scheduled).sort(activitySort);
+    if(loading){
+      summary.textContent='활동 정보를 확인하는 중이에요.';
+    }else if(sourceErrors.tasks&&sourceErrors.games&&sourceErrors.inquiry){
+      summary.textContent='활동 정보를 모두 확인하지 못했어요. 확인된 활동만 보여 드려요.';
+    }else if(sourceErrors.tasks||sourceErrors.games||sourceErrors.inquiry){
+      summary.textContent='일부 활동을 확인하지 못했어요. 확인된 활동만 보여 드려요.';
+    }else{
+      summary.textContent=value==='done'?'완료한 활동을 모았어요.':value==='all'?'모든 활동을 모았어요.':'지금 해야 할 활동을 모았어요.';
+    }
+    if(!visible.length){
+      const partial=Boolean(sourceErrors.tasks||sourceErrors.games||sourceErrors.inquiry);
+      const message=loading?'활동을 불러오는 중이에요.'
+        :partial&&value==='done'?'확인된 완료 활동이 없어요.'
+        :partial&&value==='all'?'확인된 활동이 없어요.'
+        :partial?'확인된 지금 할 일이 없어요.'
+        :value==='done'?'완료한 활동이 아직 없어요.'
+        :value==='all'?'아직 배정된 활동이 없어요.'
+        :'지금 할 일이 없어요.';
+      items.append(el('p',message,{className:'student-activity-empty'}));
+    }else visible.forEach(activity=>items.append(activityCard(activity)));
+    if(!loading&&(sourceErrors.tasks||sourceErrors.games||sourceErrors.inquiry)){
+      const errorText=[sourceErrors.tasks,sourceErrors.games,sourceErrors.inquiry].filter(Boolean).join(' ');
+      const warning=el('p',errorText,{className:'student-activity-warning'});
+      warning.setAttribute('role','status');items.append(warning);
+      items.append(button('다시 확인',()=>render('student-home'),true));
+    }
+  }
+  async function loadExtraActivities(){
+    const [taskResult,gameResult,inquiryResult]=await Promise.allSettled([
+      api('general-tasks'),
+      (async()=>{
+        const response=await fetch('/api/games/participation',{cache:'no-store'});
+        let data={};try{data=await response.json();}catch(error){}
+        if(response.status===401){resumeSession=true;showLoginView({animate:false});}
+        if(!response.ok)throw new Error(data.error||'게임 정보를 불러오지 못했습니다.');
+        return Array.isArray(data.games)?data.games:[];
+      })(),
+      (async()=>{
+        const response=await fetch('/api/inquiry/student-activities',{cache:'no-store'});
+        let data={};try{data=await response.json();}catch(error){}
+        if(response.status===401){resumeSession=true;showLoginView({animate:false});}
+        if(!response.ok)throw new Error(data.error||'탐구 활동 정보를 불러오지 못했습니다.');
+        return Array.isArray(data.activities)?data.activities:[];
+      })()
+    ]);
+    if(stopped)return;
+    if(taskResult.status==='fulfilled'&&Array.isArray(taskResult.value))taskResult.value.forEach(generalTaskActivity);
+    else sourceErrors.tasks='일반 과제 정보를 확인하지 못했어요.';
+    if(gameResult.status==='fulfilled'&&Array.isArray(gameResult.value))gameResult.value.forEach(gameActivity);
+    else sourceErrors.games='게임 활동 정보를 확인하지 못했어요.';
+    if(inquiryResult.status==='fulfilled'&&Array.isArray(inquiryResult.value))inquiryResult.value.forEach(inquiryActivity);
+    else sourceErrors.inquiry='탐구 활동 정보를 확인하지 못했어요.';
+    loading=false;render();
+  }
+  group.onchange=render;
+  render();
+  loadExtraActivities().catch(()=>{if(!stopped){loading=false;sourceErrors.tasks='일반 과제 정보를 확인하지 못했어요.';sourceErrors.games='게임 활동 정보를 확인하지 못했어요.';sourceErrors.inquiry='탐구 활동 정보를 확인하지 못했어요.';render();}});
+
+  box.append(button('활동 새로고침',async()=>{await refresh();await render('student-home');},true));
   if(typeof studentPrivacyView==='function')box.append(button('개인정보 안내·내 요청',()=>openUtilityPanel('privacy','내 기록·설정','개인정보 안내·내 요청'),true));
   if(typeof studentTasksView==='function')box.append(button('내 할 일·알림장 확인',()=>openUtilityPanel('tasks','내 기록·설정','내 할 일·알림장'),true));
   if(typeof studentPortfolioView==='function')box.append(button('내 성장 포트폴리오',()=>openUtilityPanel('portfolio','내 기록·설정','내 성장 포트폴리오'),true));
   if(typeof renderViewSettingsPanel==='function')box.append(button('화면 맞춤·접근성 설정',()=>openUtilityPanel('settings','내 기록·설정','화면 맞춤·접근성 설정'),true));
   if(typeof classroomDiagnosticStudentHome==='function')classroomDiagnosticStudentHome(parent);
+}
+// Comparison-report A03: a weekly calendar built only from schedule fields the
+// server already stores. It deliberately has no timetable/period model, so an
+// empty week stays empty instead of showing a guessed class schedule.
+function weeklyCalendarDate(value) {
+  if (value === null || value === undefined || value === '') return null;
+  const date = value instanceof Date ? new Date(value.getTime()) : new Date(value);
+  return Number.isFinite(date.getTime()) ? date : null;
+}
+function weeklyCalendarDayKey(date) {
+  const pad = value => String(value).padStart(2, '0');
+  return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate());
+}
+function weeklyCalendarTime(date) {
+  const pad = value => String(value).padStart(2, '0');
+  return pad(date.getHours()) + ':' + pad(date.getMinutes());
+}
+function weeklyCalendarWeekStart(base) {
+  const date = new Date(base.getFullYear(), base.getMonth(), base.getDate());
+  const weekday = date.getDay(); // Sunday = 0
+  date.setDate(date.getDate() + (weekday === 0 ? -6 : 1 - weekday));
+  return date;
+}
+function weeklyCalendarRangeLabel(start) {
+  const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6);
+  const left = start.getFullYear() + '년 ' + (start.getMonth() + 1) + '월 ' + start.getDate() + '일';
+  const right = start.getFullYear() === end.getFullYear()
+    ? (end.getMonth() + 1) + '월 ' + end.getDate() + '일'
+    : end.getFullYear() + '년 ' + (end.getMonth() + 1) + '월 ' + end.getDate() + '일';
+  return left + ' – ' + right;
+}
+async function weeklyCalendarView(parent) {
+  await beforeNavigate();beforeNavigate=async()=>{};
+  cleanup();cleanup=()=>{};
+  parent.replaceChildren();
+  setNavContext(role==='teacher'?'수업하기':'내 수업',role==='teacher'?'주간 수업 달력':'주간 일정');
+  renderPrimaryNav();
+
+  let stopped = false;
+  cleanup = () => { stopped = true; };
+  let weekOffset = 0;
+  let loading = true;
+  let events = [];
+  let errors = [];
+  let missing = {assignments: 0, tasks: 0, announcements: 0};
+  let scheduleEntries = [];
+  let scheduleClasses = [];
+  let editingScheduleId = null;
+
+  const box = card(parent,'주간 ' + (role === 'teacher' ? '수업' : '일정') + ' 달력');
+  const intro = el('p','저장된 과제 시작·마감, 일반 과제 마감, 알림장 게시 시각과 학급 주간 시간표·게임/탐구 일정을 함께 보여 줍니다. 저장되지 않은 날짜나 교시는 임의로 만들지 않습니다.',{className:'week-calendar-note'});
+  const scope = el('p',role === 'teacher'
+    ? '내가 접근할 수 있는 모든 학급을 한 주에 모아 봅니다.'
+    : '내가 받은 과제와 내 학급의 게시 일정·시간표만 표시합니다.',{className:'week-calendar-scope'});
+  const controls = el('div',null,{className:'week-calendar-controls',role:'group',ariaLabel:'달력 주 이동'});
+  const previous = button('이전 주',()=>{weekOffset -= 1;renderWeek();},true);
+  const today = button('이번 주',()=>{weekOffset = 0;renderWeek();},true);
+  const next = button('다음 주',()=>{weekOffset += 1;renderWeek();});
+  const range = el('p',null,{className:'week-calendar-range'});
+  range.setAttribute('role','status');
+  add(controls,previous,today,next,range);
+  const legend = el('div',null,{className:'week-calendar-legend'});
+  [['assignment-start','과제 시작'],['assignment-due','과제 마감'],['task-due','일반 과제 마감'],['announcement','알림장 게시'],['timetable','시간표'],['schedule-game','게임 일정'],['schedule-inquiry','탐구 일정'],['schedule-activity','활동 일정']].forEach(([kind,label])=>{
+    legend.append(el('span',label,{className:'week-calendar-key week-calendar-key-'+kind}));
+  });
+  const timetable = el('div',null,{className:'week-timetable'});
+  const summary = el('p',null,{className:'week-calendar-summary'});
+  summary.setAttribute('role','status');summary.setAttribute('aria-live','polite');
+  const grid = el('div',null,{className:'week-calendar-grid',role:'list'});
+  const editor = el('section',null,{className:'schedule-editor'});
+  editor.hidden = role !== 'teacher';
+  const notes = el('div',null,{className:'week-calendar-notes'});
+  const refreshButton = button('일정 새로 고침',()=>{load();},true);
+  add(box,intro,scope,controls,legend,timetable,summary,grid,editor,notes,refreshButton);
+
+  function parseSchedule(value) {
+    return weeklyCalendarDate(value);
+  }
+  function classNameFor(id) {
+    const room = (Array.isArray(classes) ? classes : []).find(candidate => candidate.id === id);
+    return room?.name || '';
+  }
+  function assignmentStatusLabel(value) {
+    if (value === 'scheduled') return '배포 예정';
+    if (value === 'draft') return '초안';
+    return assignmentStatus(value);
+  }
+  function generalTaskStatusLabel(task) {
+    if (role === 'teacher') {
+      return {draft:'초안',published:'배포됨',archived:'보관'}[task.status] || task.status || '';
+    }
+    const record = task.record || {};
+    return {assigned:'미완료',completed:'제출 완료',verified:'확인 완료',needs_revision:'보완 요청',exempted:'면제',cancelled:'취소'}[record.status] || record.status || '';
+  }
+  function announcementStatusLabel(announcement) {
+    if (role === 'teacher') return '게시';
+    const read = announcement.read_status || {};
+    if (read.acknowledged && !read.needs_recheck) return '확인 완료';
+    return read.acknowledged ? '다시 확인 필요' : '확인 필요';
+  }
+  function scheduleKindLabel(kind) {
+    return {timetable:'시간표',game:'게임 일정',inquiry:'탐구 일정',activity:'활동 일정'}[kind] || '일정';
+  }
+  function scheduleClassList() {
+    const seen = new Set();
+    const list = [];
+    [...(Array.isArray(classes) ? classes : []), ...(Array.isArray(scheduleClasses) ? scheduleClasses : [])]
+      .forEach(room => {
+        if (!room || !room.id || seen.has(room.id)) return;
+        seen.add(room.id);
+        list.push({id:room.id,name:room.name || room.id});
+      });
+    return list;
+  }
+  const editorHeading = el('h3','시간표·활동 일정 등록');
+  const editorHelp = el('p','시간표는 요일·교시가 매주 반복됩니다. 게임·탐구·활동 일정은 실제 날짜와 시각을 입력해야 저장됩니다. 저장하지 않은 값은 미정으로 남습니다.',{className:'week-calendar-note'});
+  const editorClass = field(editor,'학급','schedule_class_id','','select');
+  const editorKind = field(editor,'종류','schedule_kind','','select');
+  [['timetable','시간표'],['game','게임 일정'],['inquiry','탐구 일정'],['activity','활동 일정']]
+    .forEach(([value,label]) => option(editorKind,value,label));
+  const editorName = field(editor,'제목·과목','schedule_title');
+  const timetableFields = el('div',null,{className:'schedule-fields'});
+  const editorWeekday = field(timetableFields,'요일','schedule_weekday','','select');
+  ['월요일','화요일','수요일','목요일','금요일','토요일','일요일']
+    .forEach((label,index) => option(editorWeekday,String(index + 1),label));
+  const editorPeriod = field(timetableFields,'교시','schedule_period','1','number');
+  editorPeriod.min = '1'; editorPeriod.max = '12';
+  const editorStartTime = field(timetableFields,'시작 시각','schedule_start_time','','time');
+  const editorEndTime = field(timetableFields,'종료 시각','schedule_end_time','','time');
+  const datedFields = el('div',null,{className:'schedule-fields'});
+  const editorStartsAt = field(datedFields,'날짜·시작 시각','schedule_starts_at','','datetime-local');
+  const editorEndsAt = field(datedFields,'날짜·종료 시각(선택)','schedule_ends_at','','datetime-local');
+  const editorActivity = field(datedFields,'연결 활동 ID(선택)','schedule_activity_id');
+  const editorNotes = field(editor,'메모(선택)','schedule_notes','','textarea');
+  const editorActions = el('div',null,{className:'schedule-editor-actions'});
+  const saveScheduleButton = button('일정 저장',() => saveSchedule(), true);
+  const cancelScheduleButton = button('입력 취소',() => resetScheduleEditor(), true);
+  const deleteScheduleButton = button('이 일정 삭제',() => deleteSchedule(), true);
+  add(editorActions,saveScheduleButton,cancelScheduleButton,deleteScheduleButton);
+  add(editor,editorHeading,editorHelp,editorClass,editorKind,editorName,timetableFields,datedFields,editorNotes,editorActions);
+  if (role !== 'teacher') editor.replaceChildren();
+
+  function refreshScheduleClassOptions() {
+    const current = editorClass.value;
+    editorClass.replaceChildren();
+    const list = scheduleClassList();
+    if (!list.length) option(editorClass,'','접근 가능한 학급 없음');
+    list.forEach(room => option(editorClass,room.id,room.name));
+    editorClass.value = list.some(room => room.id === current) ? current : (list[0]?.id || '');
+  }
+  function syncScheduleFields() {
+    const isTimetable = editorKind.value === 'timetable';
+    timetableFields.hidden = !isTimetable;
+    datedFields.hidden = isTimetable;
+    deleteScheduleButton.hidden = !editingScheduleId;
+  }
+  function resetScheduleEditor() {
+    editingScheduleId = null;
+    editorHeading.textContent = '시간표·활동 일정 등록';
+    refreshScheduleClassOptions();
+    editorKind.value = 'timetable';
+    editorName.value = '';
+    editorWeekday.value = '1';
+    editorPeriod.value = '1';
+    editorStartTime.value = '';
+    editorEndTime.value = '';
+    editorStartsAt.value = '';
+    editorEndsAt.value = '';
+    editorActivity.value = '';
+    editorNotes.value = '';
+    syncScheduleFields();
+  }
+  function openScheduleEditor(entry) {
+    if (role !== 'teacher') return;
+    editingScheduleId = entry?.id || null;
+    editorHeading.textContent = entry ? scheduleKindLabel(entry.kind) + ' 수정' : '시간표·활동 일정 등록';
+    refreshScheduleClassOptions();
+    editorClass.value = entry?.class_id || editorClass.value;
+    editorKind.value = entry?.kind || 'timetable';
+    editorName.value = entry?.title || '';
+    editorWeekday.value = String(entry?.weekday || 1);
+    editorPeriod.value = String(entry?.period || 1);
+    editorStartTime.value = entry?.start_time || '';
+    editorEndTime.value = entry?.end_time || '';
+    editorStartsAt.value = scheduleLocalInput(entry?.starts_at);
+    editorEndsAt.value = scheduleLocalInput(entry?.ends_at);
+    editorActivity.value = entry?.activity_id || '';
+    editorNotes.value = entry?.notes || '';
+    syncScheduleFields();
+    editor.hidden = false;
+    editor.scrollIntoView?.({behavior:'smooth',block:'nearest'});
+  }
+  async function saveSchedule() {
+    const kind = editorKind.value;
+    const payload = {
+      class_id:editorClass.value, kind,
+      title:editorName.value.trim(), notes:editorNotes.value,
+    };
+    if (!payload.class_id) { notice('학급을 선택해 주세요.',true); return; }
+    if (!payload.title) { notice('제목·과목을 입력해 주세요.',true); return; }
+    if (editingScheduleId) payload.id = editingScheduleId;
+    if (kind === 'timetable') {
+      payload.weekday = Number(editorWeekday.value);
+      payload.period = Number(editorPeriod.value);
+      if (editorStartTime.value) payload.start_time = editorStartTime.value;
+      if (editorEndTime.value) payload.end_time = editorEndTime.value;
+    } else {
+      if (!editorStartsAt.value) { notice('날짜와 시작 시각을 입력해 주세요.',true); return; }
+      const startsAt = new Date(editorStartsAt.value);
+      if (!Number.isFinite(startsAt.getTime())) { notice('날짜와 시작 시각을 확인해 주세요.',true); return; }
+      payload.starts_at = startsAt.toISOString();
+      if (editorEndsAt.value) {
+        const endsAt = new Date(editorEndsAt.value);
+        if (!Number.isFinite(endsAt.getTime())) { notice('종료 시각을 확인해 주세요.',true); return; }
+        payload.ends_at = endsAt.toISOString();
+      }
+      if (editorActivity.value.trim()) payload.activity_id = editorActivity.value.trim();
+    }
+    await api('schedule-save',payload);
+    cancelScheduleButton.dataset.busy = 'false';
+    resetScheduleEditor();
+    await load();
+  }
+  async function deleteSchedule() {
+    if (!editingScheduleId) return;
+    if (!confirm('이 일정을 삭제할까요? 과제·게임·탐구 자료 자체는 삭제되지 않습니다.')) return;
+    await api('schedule-delete',{class_id:editorClass.value,id:editingScheduleId});
+    resetScheduleEditor();
+    await load();
+  }
+  editorKind.onchange = syncScheduleFields;
+  syncScheduleFields();
+  function scheduleLocalInput(value) {
+    if (!value) return '';
+    const date = new Date(value);
+    if (!Number.isFinite(date.getTime())) return '';
+    const pad = number => String(number).padStart(2,'0');
+    return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate())
+      + 'T' + pad(date.getHours()) + ':' + pad(date.getMinutes());
+  }
+  function renderTimetable() {
+    timetable.replaceChildren();
+    const heading = el('h3','주간 시간표');
+    if (loading) {
+      add(timetable,heading,el('p','시간표를 불러오는 중입니다.',{className:'week-calendar-note'}));
+      return;
+    }
+    const slots = scheduleEntries.filter(entry => entry.kind === 'timetable');
+    const note = el('p',slots.length
+      ? '요일·교시가 같은 시간표는 매주 반복 표시됩니다.'
+      : '저장된 시간표가 없습니다. 빈 시간표를 임의로 만들지 않았습니다.',{className:'week-calendar-note'});
+    if (!slots.length) { add(timetable,heading,note); return; }
+    const weekdays = [1,2,3,4,5,6,7].filter(day => day <= 5 || slots.some(slot => slot.weekday === day));
+    const maxPeriod = Math.max(1,...slots.map(slot => Number(slot.period) || 1));
+    const table = el('table',null,{className:'week-timetable-table'});
+    const head = el('thead'), headRow = el('tr');
+    headRow.append(el('th','교시'));
+    weekdays.forEach(day => headRow.append(el('th',['월','화','수','목','금','토','일'][day - 1] + '요일')));
+    head.append(headRow); table.append(head);
+    const body = el('tbody');
+    for (let period = 1; period <= maxPeriod; period += 1) {
+      const row = el('tr');
+      row.append(el('th',period + '교시'));
+      weekdays.forEach(day => {
+        const slot = slots.find(item => Number(item.weekday) === day && Number(item.period) === period);
+        const cell = el('td');
+        if (slot) {
+          const label = el('span',slot.title,{className:'week-timetable-title'});
+          const time = el('span',[slot.start_time,slot.end_time].filter(Boolean).join('–') || '시간 미정',{className:'week-timetable-time'});
+          const className = classNameFor(slot.class_id);
+          const meta = el('span',className || '',{className:'week-timetable-class'});
+          if (role === 'teacher') {
+            const edit = button('수정',() => openScheduleEditor(slot), true);
+            edit.className = 'week-timetable-edit';
+            add(cell,label,time,meta,edit);
+          } else add(cell,label,time,meta);
+        } else cell.append(el('span','—',{className:'week-timetable-empty'}));
+        row.append(cell);
+      });
+      body.append(row);
+    }
+    table.append(body);
+    add(timetable,heading,note,table);
+  }
+  function addEvent(list, event) {
+    const when = parseSchedule(event.when);
+    if (!when) return false;
+    list.push({...event, when});
+    return true;
+  }
+  function buildEvents(assignments, tasks, announcements, schedules) {
+    const rows = [];
+    const missingCount = {assignments: 0, tasks: 0, announcements: 0, schedules: 0};
+    (Array.isArray(assignments) ? assignments : []).forEach(assignment => {
+      let scheduled = 0;
+      const common = {
+        keyPrefix: 'assignment:' + assignment.id,
+        title: assignment.title || '이름 없는 과제',
+        classId: assignment.class_id || '',
+        className: classNameFor(assignment.class_id),
+        status: assignmentStatusLabel(assignment.state),
+        assignmentId: assignment.id,
+        open: role === 'teacher'
+          ? () => render('assignments')
+          : () => studentAnswer($('workspace'), assignment.id),
+        actionLabel: '과제 열기',
+      };
+      if (addEvent(rows,{...common,kind:'assignment-start',sourceLabel:'과제 시작',when:assignment.starts_at})) scheduled += 1;
+      if (addEvent(rows,{...common,kind:'assignment-due',sourceLabel:'과제 마감',when:assignment.due_at})) scheduled += 1;
+      if (!scheduled) missingCount.assignments += 1;
+    });
+    (Array.isArray(tasks) ? tasks : []).forEach(task => {
+      if (!addEvent(rows,{
+        kind:'task-due',sourceLabel:'일반 과제 마감',when:task.due_at,
+        title:task.title || '일반 과제',classId:task.class_id || '',
+        className:classNameFor(task.class_id),status:generalTaskStatusLabel(task),taskId:task.id,
+        open:role === 'teacher' ? () => render('tasks')
+          : () => openUtilityPanel('tasks','내 기록·설정','내 할 일·알림장'),
+        actionLabel:'과제 목록 열기',
+      })) missingCount.tasks += 1;
+    });
+    (Array.isArray(announcements) ? announcements : []).forEach(announcement => {
+      if (announcement.status && announcement.status !== 'published') return;
+      const when = announcement.published_at;
+      if (!when) { missingCount.announcements += 1; return; }
+      addEvent(rows,{
+        kind:'announcement',sourceLabel:'알림장 게시',when,
+        title:announcement.title || '학급 알림',classId:announcement.class_id || '',
+        className:classNameFor(announcement.class_id),status:announcementStatusLabel(announcement),
+        announcementId:announcement.id,
+        open:role === 'teacher' ? () => render('tasks')
+          : () => openUtilityPanel('tasks','내 기록·설정','내 할 일·알림장'),
+        actionLabel:'알림장 열기',
+      });
+    });
+    (Array.isArray(schedules) ? schedules : []).forEach(entry => {
+      if (!entry || entry.kind === 'timetable') return;
+      if (!addEvent(rows,{
+        keyPrefix:'schedule:' + entry.id,
+        kind:'schedule-' + entry.kind,sourceLabel:scheduleKindLabel(entry.kind),
+        when:entry.starts_at,title:entry.title || scheduleKindLabel(entry.kind),
+        classId:entry.class_id || '',className:entry.class_name || classNameFor(entry.class_id),
+        status:entry.activity_id ? '활동 연결됨' : '활동 연결 미정',
+        scheduleId:entry.id,
+        open:role === 'teacher' ? () => openScheduleEditor(entry)
+          : () => notice(entry.title + ' · ' + scheduleKindLabel(entry.kind)
+              + (entry.starts_at ? ' · ' + weeklyCalendarTime(weeklyCalendarDate(entry.starts_at)) : '')),
+        actionLabel:role === 'teacher' ? '일정 수정' : '일정 확인',
+      })) missingCount.schedules += 1;
+    });
+    rows.sort((left,right) => left.when - right.when || String(left.title).localeCompare(String(right.title)));
+    return {rows, missingCount};
+  }
+  async function loadClassScoped(action) {
+    const rooms = Array.isArray(classes) ? classes : [];
+    const results = await Promise.allSettled(rooms.map(room => api(action + '?class_id=' + encodeURIComponent(room.id))));
+    const rows = [], failed = [];
+    results.forEach((result,index) => {
+      if (result.status === 'fulfilled' && Array.isArray(result.value)) {
+        rows.push(...result.value.map(row => ({...row,class_id:row.class_id || rooms[index]?.id || ''})));
+      } else {
+        failed.push(rooms[index]?.name || '학급');
+      }
+    });
+    return {rows,failed};
+  }
+  async function load() {
+    if (stopped) return;
+    loading = true;
+    errors = [];
+    renderWeek();
+    const assignmentPromise = api('assignments');
+    const taskPromise = role === 'teacher' ? loadClassScoped('general-tasks') : api('general-tasks');
+    const announcementPromise = role === 'teacher' ? loadClassScoped('announcements') : api('announcements');
+    const schedulePromise = api('schedules');
+    const [assignmentResult,taskResult,announcementResult,scheduleResult] = await Promise.allSettled([
+      assignmentPromise,taskPromise,announcementPromise,schedulePromise]);
+    if (stopped) return;
+    if (assignmentResult.status === 'rejected') {
+      errors.push('과제 일정을 불러오지 못했습니다: ' + (assignmentResult.reason?.message || '알 수 없는 오류'));
+    }
+    let taskRows = [];
+    if (taskResult.status === 'fulfilled') {
+      if (role === 'teacher') {
+        taskRows = taskResult.value.rows;
+        if (taskResult.value.failed.length) errors.push('일반 과제 일정 일부를 불러오지 못했습니다: ' + taskResult.value.failed.join(', '));
+      } else taskRows = Array.isArray(taskResult.value) ? taskResult.value : [];
+    } else {
+      errors.push('일반 과제 일정을 불러오지 못했습니다: ' + (taskResult.reason?.message || '알 수 없는 오류'));
+    }
+    let announcementRows = [];
+    if (announcementResult.status === 'fulfilled') {
+      if (role === 'teacher') {
+        announcementRows = announcementResult.value.rows;
+        if (announcementResult.value.failed.length) errors.push('알림장 일부를 불러오지 못했습니다: ' + announcementResult.value.failed.join(', '));
+      } else announcementRows = Array.isArray(announcementResult.value) ? announcementResult.value : [];
+    } else {
+      errors.push('알림장 일정을 불러오지 못했습니다: ' + (announcementResult.reason?.message || '알 수 없는 오류'));
+    }
+    const assignments = assignmentResult.status === 'fulfilled' && Array.isArray(assignmentResult.value)
+      ? assignmentResult.value : [];
+    if (scheduleResult.status === 'fulfilled') {
+      scheduleEntries = Array.isArray(scheduleResult.value?.entries) ? scheduleResult.value.entries : [];
+      scheduleClasses = Array.isArray(scheduleResult.value?.classes) ? scheduleResult.value.classes : [];
+      if (role === 'teacher') refreshScheduleClassOptions();
+    } else {
+      scheduleEntries = [];
+      scheduleClasses = [];
+      errors.push('시간표·활동 일정을 불러오지 못했습니다: ' + (scheduleResult.reason?.message || '알 수 없는 오류'));
+    }
+    const built = buildEvents(assignments,taskRows,announcementRows,scheduleEntries);
+    events = built.rows;
+    missing = built.missingCount;
+    loading = false;
+    renderWeek();
+  }
+  function eventCard(event) {
+    const item = el('article',null,{className:'week-event week-event-'+event.kind});
+    item.dataset.eventKind = event.kind;
+    item.dataset.eventId = event.keyPrefix;
+    const head = el('div',null,{className:'week-event-head'});
+    const time = el('time',weeklyCalendarTime(event.when),{dateTime:event.when.toISOString()});
+    head.append(time,el('span',event.sourceLabel,{className:'week-event-source'}));
+    const title = el('h4',event.title,{className:'week-event-title'});
+    const meta = el('p',null,{className:'week-event-meta'});
+    const metaParts = [event.status];
+    if (event.className) metaParts.push(event.className);
+    meta.textContent = metaParts.filter(Boolean).join(' · ');
+    const open = button(event.actionLabel,event.open,true);
+    open.className = 'week-event-open';
+    add(item,head,title,meta,open);
+    return item;
+  }
+  function renderWeek() {
+    if (stopped) return;
+    const start = weeklyCalendarWeekStart(new Date());
+    start.setDate(start.getDate() + weekOffset * 7);
+    range.textContent = weeklyCalendarRangeLabel(start);
+    grid.replaceChildren();
+    const startMs = start.getTime();
+    const end = new Date(start.getFullYear(),start.getMonth(),start.getDate() + 7);
+    const endMs = end.getTime();
+    const weekEvents = events.filter(event => event.when.getTime() >= startMs && event.when.getTime() < endMs);
+    renderTimetable();
+    const todayKey = weeklyCalendarDayKey(new Date());
+    const weekdayNames = ['월요일','화요일','수요일','목요일','금요일','토요일','일요일'];
+    for (let index = 0; index < 7; index += 1) {
+      const day = new Date(start.getFullYear(),start.getMonth(),start.getDate() + index);
+      const key = weeklyCalendarDayKey(day);
+      const dayBox = el('section',null,{className:'week-calendar-day',role:'listitem'});
+      dayBox.dataset.date = key;
+      if (key === todayKey) dayBox.classList.add('is-today');
+      const heading = el('h3',null,{className:'week-calendar-day-title'});
+      heading.append(el('span',weekdayNames[index]),el('span',(day.getMonth() + 1) + '/' + day.getDate(),{className:'week-calendar-day-date'}));
+      const dayEvents = weekEvents.filter(event => weeklyCalendarDayKey(event.when) === key);
+      const list = el('div',null,{className:'week-calendar-day-events'});
+      if (loading) {
+        list.append(el('p','일정을 불러오는 중입니다.',{className:'week-calendar-empty'}));
+      } else if (!dayEvents.length) {
+        list.append(el('p','저장된 일정 없음',{className:'week-calendar-empty'}));
+      } else {
+        dayEvents.forEach(event => list.append(eventCard(event)));
+      }
+      add(dayBox,heading,list);
+      grid.append(dayBox);
+    }
+    const startCount = weekEvents.filter(event => event.kind === 'assignment-start').length;
+    const dueCount = weekEvents.filter(event => event.kind === 'assignment-due').length;
+    const taskCount = weekEvents.filter(event => event.kind === 'task-due').length;
+    const announcementCount = weekEvents.filter(event => event.kind === 'announcement').length;
+    const gameScheduleCount = weekEvents.filter(event => event.kind === 'schedule-game').length;
+    const inquiryScheduleCount = weekEvents.filter(event => event.kind === 'schedule-inquiry').length;
+    const activityScheduleCount = weekEvents.filter(event => event.kind === 'schedule-activity').length;
+    const timetableCount = scheduleEntries.filter(entry => entry.kind === 'timetable').length;
+    summary.textContent = loading
+      ? '저장된 일정을 확인하는 중입니다.'
+      : '이번 주 저장된 일정 ' + weekEvents.length + '개 · 과제 시작 ' + startCount + ' · 과제 마감 ' + dueCount
+        + ' · 일반 과제 마감 ' + taskCount + ' · 알림장 ' + announcementCount
+        + ' · 게임 일정 ' + gameScheduleCount + ' · 탐구 일정 ' + inquiryScheduleCount
+        + ' · 활동 일정 ' + activityScheduleCount + ' · 주간 시간표 ' + timetableCount + '칸';
+    notes.replaceChildren();
+    if (!loading && errors.length) {
+      const warning = el('div',null,{className:'week-calendar-warning'});
+      warning.setAttribute('role','alert');
+      warning.append(el('strong','일부 일정을 불러오지 못했습니다.'));
+      errors.forEach(message => warning.append(el('p',message)));
+      warning.append(button('다시 시도',()=>load(),true));
+      notes.append(warning);
+    }
+    if (loading) return;
+    const missingParts = [];
+    if (missing.assignments) missingParts.push('과제 ' + missing.assignments + '개');
+    if (missing.tasks) missingParts.push('일반 과제 ' + missing.tasks + '개');
+    if (missing.announcements) missingParts.push('알림장 ' + missing.announcements + '개');
+    if (missing.schedules) missingParts.push('활동 일정 ' + missing.schedules + '개');
+    if (missingParts.length) {
+      notes.append(el('p','시작·마감·게시 시각이 저장되지 않은 항목은 달력에 배치하지 않았습니다: ' + missingParts.join(', ') + '.',{className:'week-calendar-note'}));
+    }
+    if (!weekEvents.length && !errors.length) {
+      notes.append(el('p',timetableCount
+        ? '이번 주에 날짜가 지정된 일정은 없습니다. 위 주간 시간표만 저장되어 있습니다.'
+        : '이번 주에 저장된 시작·마감·게시 일정이 없습니다. 수업 시간표나 계획을 임의로 채우지 않았습니다.',{className:'week-calendar-empty-week'}));
+    }
+    notes.append(el('p','시간표는 요일·교시가 매주 반복되는 학급 일정입니다. 게임·탐구 일정은 연결된 활동 ID가 없으면 활동 연결 미정으로 표시하며, 날짜가 저장되지 않은 항목은 임의로 배치하지 않습니다.',{className:'week-calendar-note'}));
+  }
+  renderWeek();
+  await load();
 }
 async function studentAnswer(parent,id) {
   await beforeNavigate();beforeNavigate=async()=>{};
@@ -1971,7 +3231,7 @@ async function studentAnswer(parent,id) {
   if(typeof renderSupportProfileBanner==='function')api('support-profile').then(sp=>renderSupportProfileBanner(box,sp)).catch(()=>{});
   if(typeof renderLearningCriteria==='function')renderLearningCriteria(box,detail.problem);
   if(detail.problem.hint){const hint=el('details');add(hint,el('summary','힌트 보기'),el('p',detail.problem.hint));box.append(hint);}
-  if(typeof renderAttachments==='function')renderAttachments(box,detail.problem.attachments||[],id);
+  if(typeof renderAttachments==='function')renderAttachments(box,detail.problem.attachments||[],id,detail.problem.id);
   if(typeof renderWritingScaffold==='function')renderWritingScaffold(box,detail.problem,id);
   let pendingMedia=[],voiceCard=null;
   const editable=!['submitted','resubmission_complete'].includes(detail.answer?.submission_status);
@@ -2382,13 +3642,24 @@ async function studentAnswer(parent,id) {
   if(typeof renderSelfReflection==='function'&&['submitted','resubmission_complete'].includes(detail.answer?.submission_status)){
     renderSelfReflection(parent,id,detail.reflection);
   }
+  if(window.StudentHelpRequestWidget){
+    const helpHost=el('div');
+    parent.append(helpHost);
+    window.StudentHelpRequestWidget.create({
+      host:helpHost,
+      contextType:'assignment',
+      contextId:id,
+      classId:detail.assignment?.class_id||'',
+      title:'수업 중 도움 요청'
+    });
+  }
   const interval=setInterval(()=>{if(dirty&&!answer.disabled)save().catch(()=>{});},30000);
   const leave=e=>{if(dirty){e.preventDefault();e.returnValue='';}};
   window.addEventListener('beforeunload',leave);
   const reconnect=()=>{if(dirty&&!answer.disabled)save().catch(()=>{});};window.addEventListener('online',reconnect);
   cleanup=()=>{disposed=true;voiceCard?.stopVoiceListening?.();clearTimeout(timer);clearInterval(interval);window.removeEventListener('beforeunload',leave);window.removeEventListener('online',reconnect);};
 }
-$('login-form').onsubmit=async e=>{e.preventDefault();const begun=typeof performance!=='undefined'?performance.now():null;try{const previous=user;const authenticated=await api('login',Object.fromEntries(new FormData(e.target)));if(resumeSession&&previous&&previous.id!==authenticated.id){await api('logout',{});throw new Error('작성 중인 답안을 보존하려면 같은 계정으로 로그인해 주세요.');}user=authenticated;e.target.reset();notice();if(resumeSession){resumeSession=false;renderPrimaryNav();finishLoginView({animate:true,focus:true});notice('다시 로그인했습니다. 저장 재시도 버튼을 눌러 주세요.');}else {await start({animateLogin:true,loginStartedAt:begun,recordLogin:role==='teacher',focusAfter:true});}}catch(error){showError(error);}};
+$('login-form').onsubmit=async e=>{e.preventDefault();const begun=typeof performance!=='undefined'?performance.now():null;try{const previous=user;const authenticated=await api('login',Object.fromEntries(new FormData(e.target)));if(resumeSession&&previous&&previous.id!==authenticated.id){await api('logout',{});throw new Error('작성 중인 답안을 보존하려면 같은 계정으로 로그인해 주세요.');}user=authenticated;e.target.reset();notice();if(role==='teacher'&&authenticated.role==='teacher'){const nextParam=new URLSearchParams(location.search).get('next');if(nextParam&&/^\/marketplace\.html([?#].*)?$/.test(nextParam)){location.assign(nextParam);return;}}if(resumeSession){resumeSession=false;renderPrimaryNav();finishLoginView({animate:true,focus:true});notice('다시 로그인했습니다. 저장 재시도 버튼을 눌러 주세요.');}else {await start({animateLogin:true,loginStartedAt:begun,recordLogin:role==='teacher',focusAfter:true});}}catch(error){showError(error);}};
 if($('register-form'))$('register-form').onsubmit=async e=>{e.preventDefault();try{const credentials=Object.fromEntries(new FormData(e.target));const r=await api('register',credentials);e.target.reset();$('created-account').hidden=false;$('created-recovery').textContent='복구 코드: '+r.recovery_code;user=await api('login',{login:credentials.login,password:credentials.password});currentView='setup';await start({animateLogin:true,focusAfter:true});notice('계정을 만들었습니다. 복구 코드를 보관한 뒤 개인 운영 설정을 진행해 주세요.');}catch(error){showError(error);}};
 if($('dismiss-recovery'))$('dismiss-recovery').onclick=()=>{$('created-account').hidden=true;$('created-recovery').textContent='';};
 if($('brand-home'))$('brand-home').onclick=async event=>{event.preventDefault();if(!user)return;try{closePrimaryNav();await render(role==='teacher'?'dashboard':'student-home');}catch(error){showError(error);}};

@@ -1,0 +1,166 @@
+{
+  "number": 100,
+  "groupNumber": 17,
+  "group": "음악·공연",
+  "name": "합창단원",
+  "slug": "choir-singer",
+  "kind": "character",
+  "identifyingFeatures": "합창 복장·악보철·노래 자세",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "합창단원",
+  "scientificName": "choir singer",
+  "form": "choir-singer",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-choir-singer-001-v1",
+  "glb": "100-choir-singer/ew3d-c132-choir-singer-001-v1.glb",
+  "preview": "100-choir-singer/ew3d-c132-choir-singer-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6053,
+    "depth": 0.5435,
+    "height": 1.678
+  },
+  "nominalBodyHeightGameUnits": 1.678,
+  "triangles": 858,
+  "bytes": 118108,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.16460473167916906,
+        1.002152336987882,
+        0.20205248514303187
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.16460473167916906,
+        1.002152336987882,
+        0.20205248514303187
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.052286208886324285,
+        1.4920934795152911,
+        0.06940043667217212
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.052286208886324285,
+        1.4920934795152911,
+        0.06940043667217212
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.4717599538372763,
+        -0.09810908438957049
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.06421987492621214
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11135025966532025,
+        0.0,
+        -0.06421987492621214
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11135025966532025,
+        0.0,
+        -0.06421987492621214
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        0.9876283900750144,
+        0.4634835295746533
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.2717674303247976
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "suit 역할 의상",
+    "both 정적 자세",
+    "scarf 착용 소품",
+    "score 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "suit",
+    "headgear": "none",
+    "primary": "score",
+    "secondary": "scarf",
+    "pose": "both"
+  },
+  "visualSignature": "짧은 머리 · suit 역할 의상 · both 정적 자세 · scarf 착용 소품 · score 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "3068d4b06b500afb72531a11b195d2565e8e6f9019a5dd11c5cf7e112cff6b1a",
+  "fileSHA256": "df3df87427c5886a64a399187ea7d9c8de51cebc85400e1a40b193495d38ae78",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

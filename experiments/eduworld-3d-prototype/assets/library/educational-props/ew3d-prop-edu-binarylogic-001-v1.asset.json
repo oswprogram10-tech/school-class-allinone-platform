@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 63,
+  "slug": "binarylogic",
+  "variant": 1,
+  "koreanName": "이진수·논리 회로 전시판",
+  "variationName": "8비트 스위치 콘솔",
+  "assetId": "ew3d-prop-edu-binarylogic-001",
+  "glb": "ew3d-prop-edu-binarylogic-001-v1.glb",
+  "preview": "ew3d-prop-edu-binarylogic-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.65,
+    "height": 0.535
+  },
+  "triangles": 1612,
+  "bytes": 209364,
+  "meshSHA256": "f1dfd3c802c9d94f5c51d01bda9a64bf306e348653c46057dff469a350d37d94",
+  "features": [
+    "eight-bit switch and status-light console"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

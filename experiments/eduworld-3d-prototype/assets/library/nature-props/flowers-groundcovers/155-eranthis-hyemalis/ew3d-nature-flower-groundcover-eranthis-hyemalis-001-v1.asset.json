@@ -1,0 +1,62 @@
+{
+  "number": 155,
+  "koreanName": "복수초류",
+  "scientificName": "Eranthis hyemalis",
+  "modeledTaxon": "Eranthis hyemalis",
+  "slug": "eranthis-hyemalis",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "복수초류"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-eranthis-hyemalis-001-v1",
+  "glb": "155-eranthis-hyemalis/ew3d-nature-flower-groundcover-eranthis-hyemalis-001-v1.glb",
+  "preview": "155-eranthis-hyemalis/ew3d-nature-flower-groundcover-eranthis-hyemalis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1335,
+    "depth": 0.1556,
+    "height": 0.1188
+  },
+  "triangles": 1572,
+  "bytes": 204764,
+  "habit": "clump",
+  "floralArchitecture": "cup",
+  "leafType": "lobed",
+  "signature": "clump / cup / lobed 잎 / 7갈래 기본 화피",
+  "petalColor": "E8D17B",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.002737058053350859,
+        0.00047284824523925165,
+        -0.0004247484681537267
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.002737058053350859,
+        0.00047284824523925165,
+        -0.0004247484681537267
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "2dc3efcb0c6116eeb1451cfa6583daca67e6fab8813d5c983c1700b06229577d",
+  "fileSHA256": "9c1dc37324845cac45efad33ed4dabc2c3508d8666ba57d3f1bf89b12103af74",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

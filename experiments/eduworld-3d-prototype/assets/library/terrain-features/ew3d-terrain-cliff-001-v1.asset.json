@@ -1,0 +1,48 @@
+{
+  "number": 10,
+  "slug": "cliff",
+  "koreanName": "절벽·암벽 경계",
+  "variant": 1,
+  "variantName": "직선 암벽",
+  "group": "지형·수변",
+  "folder": "terrain-features",
+  "assetId": "ew3d-terrain-cliff-001",
+  "glb": "terrain-features/ew3d-terrain-cliff-001-v1.glb",
+  "preview": "terrain-features/ew3d-terrain-cliff-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.0,
+    "depth": 1.2689,
+    "height": 2.4
+  },
+  "triangles": 204,
+  "bytes": 30816,
+  "geometrySHA256": "195ed85b3a1eab3849ba7a67a862fb48e1fb6bb720527dab339e87fa0f24f660",
+  "fileSHA256": "30023a7ed6cdbb7b169f1edf23e57959c48c61a3730fce3f4868f8be1d64a6c5",
+  "anchors": {
+    "snap.left": {
+      "position": [
+        -1.5,
+        2.4,
+        -0.08447348982047359
+      ]
+    },
+    "snap.right": {
+      "position": [
+        1.5,
+        2.4,
+        -0.08447348982047359
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "길이3·6, 높이2~6. 윗면·아랫면 접속 높이를 통일하고 뒷면이 드러나도 구멍이 보이지 않게 합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

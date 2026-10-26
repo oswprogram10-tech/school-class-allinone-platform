@@ -1,0 +1,64 @@
+{
+  "number": 26,
+  "slug": "teacher",
+  "koreanName": "교사·안내 성인",
+  "variant": 3,
+  "variantName": "손인사",
+  "group": "인물",
+  "folder": "characters",
+  "assetId": "ew3d-characters-teacher-003",
+  "glb": "characters/ew3d-characters-teacher-003-v1.glb",
+  "preview": "characters/ew3d-characters-teacher-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8777,
+    "depth": 0.4903,
+    "height": 1.8088
+  },
+  "triangles": 646,
+  "bytes": 87968,
+  "geometrySHA256": "f615bfe709209c08e04aeb565ea3db0b21d33582d439ec0a33e1f8222ec55086",
+  "fileSHA256": "340ff4aa6c851171ed99f403b03608fe374afc099a2d04672c06c8365e326e13",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.3829027070448965,
+        0.8092,
+        0.18921
+      ]
+    },
+    "grip.right": {
+      "position": [
+        0.3429972929551035,
+        1.7373999999999998,
+        0.09401000000000001
+      ]
+    },
+    "interaction": {
+      "position": [
+        -0.014002707044896479,
+        1.071,
+        0.5964100000000001
+      ]
+    },
+    "feet": {
+      "position": [
+        -0.014002707044896479,
+        0.0,
+        0.04641000000000001
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Static posed character; no skeleton, skinning or walk cycle is included."
+  ],
+  "rule": "높이1.6~1.8 제안. 학생과 같은 스타일로 만들고 얼굴보다 자세·휴대 소품이 먼 거리에서 읽히게 합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

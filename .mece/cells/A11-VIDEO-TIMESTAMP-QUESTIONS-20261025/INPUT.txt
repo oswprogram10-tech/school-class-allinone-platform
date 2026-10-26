@@ -1,0 +1,51 @@
+A11 video time-anchored questions — input record
+Date: 2026-10-25
+Repository: C:\Users\oswtv\Documents\Codex\thinkgrow-platform-integration
+Branch recorded in the worktree: codex/integrate-remote-main-20261019
+Cell: A11-VIDEO-TIMESTAMP-QUESTIONS-20261025
+Status: implementation and synthetic verification complete; not committed or deployed.
+
+Instructions and scope read before implementation
+- AGENTS.md
+- .mece/WAVE.md
+- .mece/SYNTHESIS.md
+- docs/research/thinkgrow-feature-gap-triage-2026-10-25.md (A11 영상 시간 위치 질문)
+- .mece/cells/A04-MULTI-ACTIVITY-LESSON-FLOW-20261025/REPORT.md
+  (local/cloud action, normalization, audit, and backup patterns)
+- .mece/cells/A10-ANONYMOUS-COMPARISON-20261025/REPORT.md
+  (student-work privacy, teacher-only metadata, public-route discipline)
+
+Existing implementation inspected
+- 서버/essay_features.py (class access, student account checks, audit, additive
+  schema creation, feature_text/feature_error helpers)
+- 서버/essay_api.py (GET/POST action maps and JSON limits)
+- cloud/learning_extensions.py (READ_ACTIONS/WRITE_ACTIONS, class membership,
+  teacher/student authorization, audit, collection usage)
+- cloud/backup_scope.py and cloud/backup_service.py (ownership rules, id sets,
+  restore validation)
+- 학생용_프로그램/essay.js (navigation, api client, el/field/button/card helpers)
+- 학생용_프로그램/essay-extra.js (teacher report/statistics screens)
+- 학생용_프로그램/inquiry.html / inquiry.js (standalone student-page session and
+  status patterns)
+- tests/test_essay_extensions.py, tests/test_firebase_learning_extensions.py,
+  tests/test_firebase_cloud_ui.js, tests/test_essay_browser.js
+- scripts/firebase_prepare.py (student and teacher pages are copied into the
+  static Hosting build)
+
+Constraints identified before implementation
+- Never store, proxy, download, or embed the video. The teacher supplies an HTTPS
+  URL and attests that classroom use is permitted; students open the link in a
+  new window. School filtering, availability, and licensing remain external.
+- A question has an explicit position in seconds. A response belongs to one
+  student, one prompt, and one prompt version; editing prompts increments the
+  version so old answers are preserved but are not silently re-labelled.
+- The student may self-report a video position. That number is storage only and
+  must never be presented as watch time, attendance, engagement, or
+  comprehension evidence.
+- Student read access requires the student account and active class membership;
+  teacher access requires class read permission. Responses are visible to the
+  owning teacher and the response's own student only.
+- Keep the existing assignment, grading, inquiry, statistics, and public-page
+  behavior unchanged.
+- No package install, production data, real account, external upload, commit,
+  push, merge, deploy, or schema version bump.

@@ -1,0 +1,74 @@
+{
+  "number": 67,
+  "localIndex": 6,
+  "groupNumber": 7,
+  "group": "옷장·사물함",
+  "koreanName": "코트 수납장",
+  "scientificName": "coat cabinet",
+  "slug": "coat-cabinet",
+  "form": "coat-cabinet",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "2열·1단 수납 · 코트 걸이 후크 · 보강·분할형",
+  "designFeatures": [
+    "2열·1단 수납",
+    "코트 걸이 후크",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-coat-cabinet-002-v1",
+  "glb": "067-coat-cabinet/ew3d-interior-200-coat-cabinet-002-v1.glb",
+  "preview": "067-coat-cabinet/ew3d-interior-200-coat-cabinet-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1232,
+    "depth": 0.6174,
+    "height": 1.8
+  },
+  "triangles": 600,
+  "bytes": 82268,
+  "anchors": {
+    "static-hinge-reference-00": {
+      "position": [
+        -0.5496,
+        0.9,
+        0.24989999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-01": {
+      "position": [
+        0.01200000000000001,
+        0.9,
+        0.24989999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "1b44663ef80a5f1d8d651a1b89bf7aa9132e3cb7f76c49d77e76659b2923e6f2",
+  "fileSHA256": "e18f545eff9de9b32f190ed045b9ed4c15e27f07b2e2ea95b102199e0b8f4b15",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

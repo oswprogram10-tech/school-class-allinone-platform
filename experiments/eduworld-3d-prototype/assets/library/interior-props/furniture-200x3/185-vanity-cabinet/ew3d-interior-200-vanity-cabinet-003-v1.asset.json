@@ -1,0 +1,68 @@
+{
+  "number": 185,
+  "localIndex": 4,
+  "groupNumber": 19,
+  "group": "현관·욕실·생활 가구",
+  "koreanName": "세면대 하부장",
+  "scientificName": "vanity cabinet",
+  "slug": "vanity-cabinet",
+  "form": "vanity-cabinet",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "뚫린 싱크 개구부 · 다단·모듈형",
+  "designFeatures": [
+    "뚫린 싱크 개구부",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-vanity-cabinet-003-v1",
+  "glb": "185-vanity-cabinet/ew3d-interior-200-vanity-cabinet-003-v1.glb",
+  "preview": "185-vanity-cabinet/ew3d-interior-200-vanity-cabinet-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.166,
+    "depth": 0.6324,
+    "height": 1.53
+  },
+  "triangles": 712,
+  "bytes": 96184,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        -0.38478000000000007,
+        0.824,
+        -0.03491999999999998
+      ],
+      "kind": "work-surface"
+    },
+    "blank-display-01": {
+      "position": [
+        0.0,
+        1.2,
+        -0.22601
+      ],
+      "kind": "blank-display",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "c9943c469955597bc268d924e671d5b4bb783496a6c5f252d434b1a3c3324ea0",
+  "fileSHA256": "e5000642b6ff1ec2cfd2a83682f61727b7c2e2452b4efe519884e04cc6cc0e25",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

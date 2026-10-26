@@ -157,6 +157,9 @@ class MockCollectionReference:
     def where(self, field, op, value):
         return MockQuery(self, [(field, op, value)])
 
+    def limit(self, count):
+        return MockQuery(self).limit(count)
+
     def stream(self):
         for doc_id, data in list(self._docs.items()):
             yield MockSnapshot(doc_id, data, exists=True, col_ref=self)
@@ -360,6 +363,16 @@ class MockAssessmentService:
 
     def save_problem(self, actor, payload):
         return AssessmentDataService(self.identity).save_problem(actor, payload)
+
+    def create_assignment(self, actor, payload):
+        return AssessmentDataService(self.identity).create_assignment(actor, payload)
+
+    def create_bundle(self, actor, payload):
+        return AssessmentDataService(self.identity).create_bundle(actor, payload)
+
+    def _require_learning_review(self, problem, teacher_id, tx=None):
+        return AssessmentDataService(self.identity)._require_learning_review(
+            problem, teacher_id, tx)
 
 
 class MockMaterialsService:
@@ -721,6 +734,269 @@ class TestFirebaseLearningExtensions(unittest.TestCase):
         stats2 = self.service.read(self.t_alice, "statistics", {"class_id": ["class_1"]})
         self.assertEqual(stats2["groups"][0]["sample_students"], 1)
         self.assertEqual(stats2["groups"][0]["mean"], 5.0)
+
+    def test_scenario_11_choice_distribution_same_version_and_no_diagnosis(self):
+        snapshot = {
+            "id": "prob_mc", "title": "광합성 기체", "subject": "과학", "unit": "식물의 생활",
+            "body": "광합성에 필요한 기체는 무엇일까요?", "evaluation_mode": "score",
+            "question_type": "multiple_choice", "response_schema_version": 1,
+            "question_config": {
+                "options": [
+                    {"id": "opt_co2", "text": "이산화탄소"},
+                    {"id": "opt_o2", "text": "산소"},
+                    {"id": "opt_n2", "text": "질소"},
+                ],
+                "correct_option_id": "opt_co2", "max_score": 10,
+                "explanation": "식물은 이산화탄소를 흡수해 양분을 만듭니다.",
+            },
+            "rubrics": [{"id": "r1", "label": "문항 배점", "max_score": 10}],
+        }
+        self.db.collection("problems").document("prob_mc").set(copy.deepcopy(snapshot))
+        self.db.collection("assignments").document("assign_mc").set({
+            "id": "assign_mc", "class_id": "class_1", "problem_id": "prob_mc",
+            "status": "published", "snapshot": copy.deepcopy(snapshot),
+        })
+        changed = copy.deepcopy(snapshot)
+        changed["id"] = "prob_mc_changed"
+        changed["question_config"]["options"] = [
+            {"id": "opt_co2", "text": "이산화탄소"}, {"id": "opt_o2", "text": "산소"}]
+        changed["question_config"]["correct_option_id"] = "opt_o2"
+        self.db.collection("assignments").document("assign_mc_changed").set({
+            "id": "assign_mc_changed", "class_id": "class_1", "problem_id": "prob_mc_changed",
+            "status": "published", "snapshot": changed,
+        })
+
+        for sid, name in (("s_frank", "한학생"), ("s_grace", "윤학생")):
+            self.db.collection("students").document(sid).set({
+                "id": sid, "name": name, "login": sid, "role": "student", "active": True})
+            self.db.collection("classMemberships").document(f"class_1__{sid}").set({
+                "class_id": "class_1", "student_id": sid, "active": True, "status": "active"})
+
+        def answer(sid, versions):
+            self.db.collection("answers").document(f"assign_mc__{sid}").set({
+                "id": f"ans_{sid}", "assignment_id": "assign_mc", "student_id": sid,
+                "current_version": max(v[0] for v in versions), "submission_status": "submitted"})
+            for version, at, structured, body in versions:
+                self.db.collection("answerVersions").document(f"assign_mc__{sid}__{version}").set({
+                    "id": f"assign_mc__{sid}__{version}", "answer_id": f"ans_{sid}",
+                    "version": version, "at": at, "body": body,
+                    "submitted_at": at, "structured_answer": structured})
+
+        answer("s_charlie", [(1, "2026-10-15T10:00:00Z", {"selected_option_id": "opt_o2"}, "산소"),
+                             (2, "2026-10-15T11:00:00Z", {"selected_option_id": "opt_co2"}, "이산화탄소")])
+        answer("s_david", [(1, "2026-10-15T09:00:00Z", {"selected_option_id": "opt_co2"}, "이산화탄소")])
+        answer("s_frank", [(1, "2026-10-15T09:30:00Z", None, "아직 고르지 못했습니다.")])
+        answer("s_grace", [(1, "2026-10-15T09:45:00Z", {"selected_option_id": "opt_removed"}, "opt_removed")])
+        # Eve still belongs to class_2 only; a leftover class_1 submission must be excluded.
+        answer("s_eve", [(1, "2026-10-15T09:50:00Z", {"selected_option_id": "opt_o2"}, "산소")])
+
+        stats = self.service.read(self.t_alice, "statistics", {"class_id": ["class_1"]})
+        group = next(g for g in stats["groups"]
+                     if g["problem"] == "광합성 기체" and len(g["choices"]["options"]) == 3)
+        choices = group["choices"]
+        self.assertTrue(choices["supported"])
+        self.assertEqual([(o["id"], o["text"], o["correct"]) for o in choices["options"]],
+                         [("opt_co2", "이산화탄소", True), ("opt_o2", "산소", False),
+                          ("opt_n2", "질소", False)])
+        self.assertEqual({o["id"]: o["selected_count"] for o in choices["options"]},
+                         {"opt_co2": 2, "opt_o2": 0, "opt_n2": 0})
+        self.assertEqual(choices["response_count"], 2)
+        self.assertEqual(choices["non_response_count"], 1)
+        self.assertEqual(choices["unrecognized_count"], 1)
+        self.assertEqual(choices["excluded_inactive_count"], 1)
+        self.assertEqual(group["records"], [], "선택 관찰은 확정 평가 기록으로 세지 않습니다.")
+        latest = next(r for r in choices["records"] if r["student_id"] == "s_charlie")
+        self.assertEqual((latest["choice_id"], latest["version"]), ("opt_co2", 2))
+        self.assertEqual(choices["unit"], "식물의 생활")
+        self.assertEqual(choices["explanation"], "식물은 이산화탄소를 흡수해 양분을 만듭니다.")
+        self.assertIn("자동 모둠 배정을 만들지 않습니다", choices["note"])
+        self.assertEqual(choices["graded_count"], 0)
+        self.assertEqual(choices["ungraded_count"], 2)
+        self.assertEqual(choices["published_count"], 0)
+        self.assertNotIn("diagnosis", json.dumps(choices, ensure_ascii=False).lower())
+        for key in ("scores", "feedback", "level", "total"):
+            self.assertNotIn(key, choices["records"][0])
+
+        changed_group = next(g for g in stats["groups"]
+                             if g["problem"] == "광합성 기체" and len(g["choices"]["options"]) == 2)
+        self.assertNotEqual(changed_group["choices"]["version_key"], choices["version_key"])
+        self.assertEqual(changed_group["choices"]["response_count"], 0)
+
+        self.db.collection("gradingResults").document("g_mc").set({
+            "id": "g_mc", "answer_version_id": "assign_mc__s_charlie__2", "confirmed": True,
+            "public": False, "total_score": 10, "feedback": "관찰 근거가 분명합니다.",
+        })
+        graded = next(g for g in self.service.read(
+            self.t_alice, "statistics", {"class_id": ["class_1"]})["groups"]
+            if g["problem"] == "광합성 기체" and len(g["choices"]["options"]) == 3)
+        self.assertEqual(len(graded["records"]), 1)
+        self.assertEqual(graded["choices"]["response_count"], 2)
+        self.assertEqual(graded["choices"]["excluded_inactive_count"], 1)
+        self.assertEqual(graded["choices"]["graded_count"], 1)
+        self.assertEqual(graded["choices"]["ungraded_count"], 1)
+        self.assertEqual(graded["choices"]["published_count"], 0)
+
+        outside = next(g for g in self.service.read(
+            self.t_alice, "statistics", {"class_id": ["class_1"], "since": ["2099-01-01"]})["groups"]
+            if g["problem"] == "광합성 기체" and len(g["choices"]["options"]) == 3)
+        self.assertEqual(outside["records"], [])
+        self.assertEqual(outside["choices"]["response_count"], 0)
+        self.assertEqual(outside["choices"]["non_response_count"], 0)
+
+    # --------------------------------------------------------------------------
+    # Scenario 11b: A07 format-aware summaries for stored non-choice responses
+    # --------------------------------------------------------------------------
+    def test_scenario_11b_non_choice_format_summaries(self):
+        def add_student(sid, name):
+            self.db.collection("students").document(sid).set({
+                "id": sid, "name": name, "login": sid, "role": "student", "active": True})
+            self.db.collection("classMemberships").document(f"class_1__{sid}").set({
+                "class_id": "class_1", "student_id": sid, "active": True, "status": "active"})
+
+        def add_problem(pid, title, qtype, config, body, max_score=6):
+            snapshot = {
+                "id": pid, "title": title, "subject": "과학", "body": body,
+                "evaluation_mode": "score", "question_type": qtype,
+                "response_schema_version": 1, "question_config": copy.deepcopy(config),
+                "rubrics": [{"id": f"r_{pid}", "label": "문항 배점", "max_score": max_score}],
+            }
+            assignment_id = f"assign_{pid}"
+            self.db.collection("problems").document(pid).set(copy.deepcopy(snapshot))
+            self.db.collection("assignments").document(assignment_id).set({
+                "id": assignment_id, "class_id": "class_1", "problem_id": pid,
+                "status": "published", "snapshot": copy.deepcopy(snapshot),
+            })
+            return assignment_id
+
+        def add_answer(assignment_id, sid, versions):
+            answer_id = f"ans_{assignment_id}_{sid}"
+            self.db.collection("answers").document(f"{assignment_id}__{sid}").set({
+                "id": answer_id, "assignment_id": assignment_id, "student_id": sid,
+                "current_version": max(v[0] for v in versions), "submission_status": "submitted"})
+            for version, at, structured, text in versions:
+                self.db.collection("answerVersions").document(f"{answer_id}__{version}").set({
+                    "id": f"{answer_id}__{version}", "answer_id": answer_id,
+                    "version": version, "at": at, "body": text,
+                    "submitted_at": at, "structured_answer": structured})
+            return f"{answer_id}__{max(v[0] for v in versions)}"
+
+        for sid, name in [("s_m1", "연결하나"), ("s_m2", "연결둘"), ("s_m3", "무응답"),
+                          ("s_o1", "배열하나"), ("s_o2", "배열둘"),
+                          ("s_short1", "단답하나"), ("s_short2", "단답둘"),
+                          ("s_short3", "단답셋"), ("s_short4", "단답넷"),
+                          ("s_fill1", "빈칸하나"), ("s_fill2", "빈칸둘"), ("s_fill3", "빈칸셋"),
+                          ("s_essay1", "서술하나"), ("s_essay2", "서술둘")]:
+            add_student(sid, name)
+
+        matching_cfg = {
+            "left_items": [{"id": "L1", "text": "낙타"}, {"id": "L2", "text": "북극곰"}],
+            "right_items": [{"id": "R1", "text": "사막"}, {"id": "R2", "text": "빙하"}],
+            "pairs": [{"left_id": "L1", "right_id": "R1"}, {"left_id": "L2", "right_id": "R2"}],
+            "points_per_pair": 3, "max_score": 6,
+        }
+        m_aid = add_problem("prob_matching_a07", "서식지 연결", "matching", matching_cfg, "연결하세요.")
+        add_answer(m_aid, "s_m1", [(1, "2026-10-16T09:00:00Z", {"pairs": [
+            {"left_id": "L1", "right_id": "R1"}, {"left_id": "L2", "right_id": "R2"}]}, "")])
+        add_answer(m_aid, "s_m2", [(1, "2026-10-16T09:10:00Z", {"pairs": [
+            {"left_id": "L1", "right_id": "R1"}, {"left_id": "L2", "right_id": "R1"}]}, "")])
+        add_answer(m_aid, "s_m3", [(1, "2026-10-16T09:20:00Z", {"pairs": []}, "응답 없음")])
+
+        ordering_cfg = {"items": [{"id": "i1", "text": "알"}, {"id": "i2", "text": "올챙이"},
+                                  {"id": "i3", "text": "개구리"}], "max_score": 6}
+        o_aid = add_problem("prob_ordering_a07", "한살이 순서", "ordering", ordering_cfg, "순서대로 나열하세요.")
+        add_answer(o_aid, "s_o1", [(1, "2026-10-16T10:00:00Z", {"ordered_ids": ["i1", "i2", "i3"]}, "")])
+        add_answer(o_aid, "s_o2", [(1, "2026-10-16T10:10:00Z", {"ordered_ids": ["i3", "i2", "i1"]}, "")])
+
+        short_cfg = {"canonical_answer": "광합성", "acceptable_answers": ["빛합성"],
+                     "max_score": 4, "case_sensitive": False}
+        s_aid = add_problem("prob_short_a07", "단답 확인", "short_answer", short_cfg, "광합성 결과를 쓰세요.")
+        add_answer(s_aid, "s_short1", [(1, "2026-10-16T11:00:00Z", {"text": "광합성"}, "")])
+        add_answer(s_aid, "s_short2", [(1, "2026-10-16T11:10:00Z", {"text": "  광합성  "}, "")])
+        add_answer(s_aid, "s_short3", [(1, "2026-10-16T11:20:00Z", {"text": "빛합성"}, "")])
+        add_answer(s_aid, "s_short4", [(1, "2026-10-16T11:30:00Z", {"text": "호흡"}, "")])
+
+        fill_cfg = {"blanks": [
+            {"id": "b1", "canonical_answer": "이산화탄소", "max_score": 2},
+            {"id": "b2", "canonical_answer": "산소", "max_score": 2}]}
+        f_aid = add_problem("prob_fill_a07", "빈칸 확인", "fill_in_blank", fill_cfg,
+                            "식물은 [[blank:b1]]을 흡수하고 [[blank:b2]]를 방출합니다.")
+        add_answer(f_aid, "s_fill1", [(1, "2026-10-16T12:00:00Z",
+                                       {"blanks": {"b1": "이산화탄소", "b2": "산소"}}, "")])
+        add_answer(f_aid, "s_fill2", [(1, "2026-10-16T12:10:00Z",
+                                       {"blanks": {"b1": "질소", "b2": "산소"}}, "")])
+        add_answer(f_aid, "s_fill3", [(1, "2026-10-16T12:20:00Z", {"blanks": {}}, "응답 없음")])
+
+        e_aid = add_problem("prob_essay_a07", "서술 확인", "essay", {}, "설명을 쓰세요.")
+        add_answer(e_aid, "s_essay1", [(1, "2026-10-16T13:00:00Z", None, "첫 번째 서술 답안")])
+        essay_version = add_answer(e_aid, "s_essay2", [(1, "2026-10-16T13:10:00Z", None, "두 번째 서술 답안")])
+        self.db.collection("gradingResults").document("g_essay_a07").set({
+            "id": "g_essay_a07", "answer_version_id": "ans_assign_prob_essay_a07_s_essay1__1",
+            "confirmed": True, "public": False, "total_score": 4, "feedback": "확인함"})
+
+        stats = self.service.read(self.t_alice, "statistics", {"class_id": ["class_1"]})
+        by_title = {g["problem"]: g["choices"] for g in stats["groups"]}
+
+        matching = by_title["서식지 연결"]
+        self.assertTrue(matching["supported"])
+        self.assertEqual(matching["format"], "matching")
+        self.assertEqual(matching["response_count"], 2)
+        self.assertEqual(matching["non_response_count"], 1)
+        self.assertEqual(matching["exact_match_count"], 1)
+        bear = next(row for row in matching["matching"] if row["left_text"] == "북극곰")
+        self.assertEqual(bear["correct_count"], 1)
+        self.assertEqual({c["text"]: c["count"] for c in bear["choices"]}, {"빙하": 1, "사막": 1})
+        self.assertEqual(matching["graded_count"], 0)
+        self.assertEqual(matching["ungraded_count"], 2)
+        self.assertNotIn("연결둘", json.dumps(matching, ensure_ascii=False))
+        self.assertNotIn("diagnosis", json.dumps(matching, ensure_ascii=False).lower())
+
+        ordering = by_title["한살이 순서"]
+        self.assertEqual(ordering["format"], "ordering")
+        self.assertEqual(ordering["response_count"], 2)
+        self.assertEqual(ordering["exact_match_count"], 1)
+        self.assertEqual([row["text"] for row in ordering["correct_sequence"]], ["알", "올챙이", "개구리"])
+        self.assertEqual({tuple(row["texts"]): row["count"] for row in ordering["sequences"]},
+                         {("알", "올챙이", "개구리"): 1, ("개구리", "올챙이", "알"): 1})
+        self.assertEqual(len(ordering["position_rows"]), 3)
+
+        short = by_title["단답 확인"]
+        self.assertEqual(short["format"], "short_answer")
+        self.assertEqual(short["response_count"], 4)
+        self.assertEqual(short["accepted_count"], 3)
+        self.assertEqual(short["review_count"], 1)
+        self.assertEqual({row["text"]: row["count"] for row in short["answers"]},
+                         {"광합성": 2, "빛합성": 1, "호흡": 1})
+
+        fill = by_title["빈칸 확인"]
+        self.assertEqual(fill["format"], "fill_in_blank")
+        self.assertEqual(fill["response_count"], 2)
+        self.assertEqual(fill["non_response_count"], 1)
+        self.assertEqual(fill["exact_match_count"], 1)
+        self.assertEqual(fill["review_count"], 1)
+        self.assertEqual(fill["blanks"][0]["answered_count"], 2)
+        self.assertEqual({c["text"]: c["count"] for c in fill["blanks"][0]["choices"]},
+                         {"이산화탄소": 1, "질소": 1})
+
+        essay = by_title["서술 확인"]
+        self.assertEqual(essay["format"], "essay")
+        self.assertEqual(essay["response_count"], 2)
+        self.assertEqual(essay["graded_count"], 1)
+        self.assertEqual(essay["ungraded_count"], 1)
+        self.assertEqual(essay["published_count"], 0)
+        self.assertEqual(essay["review_count"], 1)
+        essay_blob = json.dumps(essay, ensure_ascii=False)
+        self.assertNotIn("서술 답안", essay_blob)
+        self.assertNotIn("서술둘", essay_blob)
+        self.assertNotIn("diagnosis", essay_blob.lower())
+
+        # Publishing only this confirmed grade moves the published counter.
+        self.db.collection("gradingResults").document("g_essay_a07").update({"public": True})
+        essay = next(g["choices"] for g in self.service.read(
+            self.t_alice, "statistics", {"class_id": ["class_1"]})["groups"]
+            if g["problem"] == "서술 확인")
+        self.assertEqual(essay["published_count"], 1)
+        self.assertEqual(essay["graded_count"], 1)
+        self.assertEqual(essay["ungraded_count"], 1)
 
     # --------------------------------------------------------------------------
     # Scenario 6: Common Feedback Idempotency and Collision Handling
@@ -1202,6 +1478,239 @@ class TestFirebaseLearningExtensions(unittest.TestCase):
         self.assertIn("3_level", rubrics)
         self.assertIn("4_level", rubrics)
 
+    def test_a04_lesson_flow_save_replay_and_source_isolation(self):
+        now = datetime.now(timezone.utc)
+        self.db.collection("classes").document("class_3").set({
+            "id": "class_3", "name": "4학년 4반", "owner_id": "t_alice",
+            "status": "active", "active": True, "created_at": now,
+        })
+        activity_id = "inq_flow_source"
+        self.db.collection("inquiryActivities").document(activity_id).set({
+            "id": activity_id, "class_id": "class_1", "teacher_id": "t_alice",
+            "title": "물의 이동 탐구", "learning_goal": "증발을 설명한다.",
+            "status": "waiting", "created_at": now,
+        })
+
+        class FakeInquiry:
+            calls = []
+
+            def clone_activity(self, actor, source_id, target_class_id=None):
+                snap = self.db.collection("inquiryActivities").document(source_id).get()
+                if not snap.exists:
+                    raise IdentityError("탐구 활동을 찾을 수 없습니다.", 404, "ACTIVITY_NOT_FOUND")
+                source = snap.to_dict()
+                new_id = "inq_flow_clone_" + uuid.uuid4().hex[:6]
+                doc = dict(source)
+                doc.update({"id": new_id, "class_id": target_class_id, "status": "waiting",
+                            "created_at": now, "updated_at": now})
+                self.db.collection("inquiryActivities").document(new_id).set(doc)
+                self.calls.append((source_id, target_class_id, new_id))
+                return doc
+
+        fake = FakeInquiry()
+        fake.db = self.db
+        service = LearningExtensionsService(
+            self.identity, self.assessment, self.materials, None, None,
+            inquiry_service_provider=lambda: fake,
+        )
+        template = service.write(self.t_alice, "lesson-template-clone", {
+            "id": BUILTIN_W32_TEMPLATE["id"]})
+        template_id = template["id"]
+        flow = {"version": 1, "steps": [
+            {"kind": "assignment", "problem_id": "prob_sc", "label": "도입"},
+            {"kind": "inquiry", "activity_id": activity_id, "label": "탐구"},
+            {"kind": "game", "game_id": "evap-game-1", "label": "마무리 성찰"},
+        ]}
+        saved = service.write(self.t_alice, "lesson-flow-save", {
+            "id": template_id, "flow": flow})
+        self.assertEqual(saved["status"], "saved")
+        detail = service.read(self.t_alice, "lesson-template-detail", {"id": [template_id]})
+        self.assertEqual(len(detail["flow"]["steps"]), 3)
+        listed = service.read(self.t_alice, "lesson-templates", {})
+        self.assertTrue(any(t["id"] == template_id and t["has_flow"] for t in listed))
+
+        run = service.write(self.t_alice, "lesson-flow-run", {
+            "id": template_id, "class_id": "class_3", "run_key": "a04-cloud-1",
+            "draft": True,
+        })
+        self.assertEqual(run["status"], "completed", run)
+        self.assertEqual([step["status"] for step in run["steps"]], ["created"] * 3)
+        self.assertEqual(fake.calls[0][0], activity_id)
+        self.assertEqual(fake.calls[0][1], "class_3")
+        created = [a.to_dict() for a in
+                   self.db.collection("assignments").where("class_id", "==", "class_3").stream()]
+        self.assertEqual(len(created), 2)
+        self.assertTrue(all(a["status"] == "draft" for a in created))
+
+        replay = service.write(self.t_alice, "lesson-flow-run", {
+            "id": template_id, "class_id": "class_3", "run_key": "a04-cloud-1",
+            "draft": True,
+        })
+        self.assertTrue(replay["replayed"])
+        self.assertEqual(len(list(
+            self.db.collection("assignments").where("class_id", "==", "class_3").stream())), 2)
+        runs = service.read(self.t_alice, "lesson-flow-runs", {"template_id": [template_id]})
+        self.assertEqual(runs["runs"][0]["status"], "completed")
+
+        # A source deleted after saving is shown as a failed step, not hidden.
+        self.db.collection("inquiryActivities").document(activity_id).delete()
+        partial = service.write(self.t_alice, "lesson-flow-run", {
+            "id": template_id, "class_id": "class_3", "run_key": "a04-cloud-2",
+            "draft": True,
+        })
+        self.assertEqual(partial["status"], "partial")
+        self.assertEqual(partial["steps"][1]["status"], "failed")
+        self.assertTrue(partial["steps"][1]["error"])
+
+        with self.assertRaises(IdentityError) as ctx:
+            service.write(self.t_alice, "lesson-flow-save", {
+                "id": BUILTIN_W32_TEMPLATE["id"], "flow": flow})
+        self.assertEqual(ctx.exception.status, 403)
+
+        with self.assertRaises(IdentityError) as ctx:
+            service.write(self.t_alice, "lesson-flow-run", {
+                "id": template_id, "class_id": "class_2", "run_key": "a04-cloud-3",
+                "draft": True,
+            })
+        self.assertEqual(ctx.exception.status, 403)
+        self.assertEqual(ctx.exception.code, "CLASS_ACCESS_DENIED")
+
+    def test_a04_lesson_flow_resume_launch_and_concurrency_guards(self):
+        now = datetime.now(timezone.utc)
+        second = {
+            "id": "prob_flow_two", "title": "두 번째 문제", "subject": "과학",
+            "evaluation_mode": "score", "author_id": "t_alice",
+            "rubrics": [{"id": "r1", "label": "설명", "max_score": 3}],
+        }
+        self.db.collection("problems").document("prob_flow_two").set(second)
+
+        class FakeGame:
+            calls = []
+
+            def start_game(self, actor, game_id, payload):
+                self.calls.append((game_id, payload.get("class_id")))
+                if game_id == "denied-game":
+                    raise IdentityError("설치된 게임만 열 수 있습니다.", 409, "MODULE_NOT_INSTALLED")
+                return {"room_code": "ROOM-A04", "run_id": "game-run-a04"}
+
+        fake_game = FakeGame()
+        service = LearningExtensionsService(
+            self.identity, self.assessment, self.materials, None, None,
+            game_service_provider=lambda: fake_game,
+        )
+        template_id = service.write(self.t_alice, "lesson-template-clone", {
+            "id": BUILTIN_W32_TEMPLATE["id"]})["id"]
+        service.write(self.t_alice, "lesson-flow-save", {
+            "id": template_id,
+            "flow": {"version": 1, "steps": [
+                {"kind": "assignment", "problem_id": "prob_sc", "label": "도입"},
+                {"kind": "assignment", "problem_id": "prob_flow_two", "label": "정리"},
+            ]},
+        })
+
+        real_step = service._run_lesson_flow_step
+        calls = {"count": 0}
+        baseline = len(list(self.db.collection("assignments")
+                            .where("class_id", "==", "class_1").stream()))
+
+        def flaky_step(*args, **kwargs):
+            calls["count"] += 1
+            if calls["count"] == 2:
+                raise IdentityError("합성 일시 오류", 503, "SYNTHETIC_STEP_FAILURE")
+            return real_step(*args, **kwargs)
+
+        service._run_lesson_flow_step = flaky_step
+        try:
+            first = service.write(self.t_alice, "lesson-flow-run", {
+                "id": template_id, "class_id": "class_1", "run_key": "a04-resume-1",
+                "draft": True,
+            })
+        finally:
+            service._run_lesson_flow_step = real_step
+        self.assertEqual(first["status"], "partial", first)
+        self.assertEqual(first["steps"][0]["status"], "created")
+        self.assertEqual(first["steps"][1]["status"], "failed")
+        created_first = list(self.db.collection("assignments")
+                             .where("class_id", "==", "class_1").stream())
+        self.assertEqual(len(created_first), baseline + 1)
+        kept_id = first["steps"][0]["assignment_id"]
+
+        resumed = service.write(self.t_alice, "lesson-flow-resume", {
+            "run_id": first["run_id"]})
+        self.assertEqual(resumed["status"], "completed", resumed)
+        self.assertEqual([step["status"] for step in resumed["steps"]],
+                         ["created", "created"])
+        self.assertEqual(resumed["steps"][0]["assignment_id"], kept_id)
+        self.assertEqual(len(list(self.db.collection("assignments")
+                                  .where("class_id", "==", "class_1").stream())), baseline + 2)
+
+        again = service.write(self.t_alice, "lesson-flow-resume", {
+            "run_id": first["run_id"]})
+        self.assertEqual(again["status"], "completed")
+        self.assertEqual(len(list(self.db.collection("assignments")
+                                  .where("class_id", "==", "class_1").stream())), baseline + 2)
+
+        # A fresh (non-stale) running run is reported in progress and is not taken over.
+        run_ref = self.db.collection("lessonFlowRuns").document(first["run_id"])
+        doc = run_ref.get().to_dict()
+        doc["status"] = "running"
+        doc["updated_at"] = datetime.now(timezone.utc)
+        run_ref.set(doc)
+        busy = service.write(self.t_alice, "lesson-flow-resume", {"run_id": first["run_id"]})
+        self.assertEqual(busy["status"], "running")
+        self.assertTrue(busy["in_progress"])
+        self.assertFalse(busy["can_resume"])
+        self.assertEqual(len(list(self.db.collection("assignments")
+                                  .where("class_id", "==", "class_1").stream())), baseline + 2)
+
+        # A stale running run is recovered by retrying only missing steps.
+        doc["updated_at"] = datetime.now(timezone.utc) - timedelta(minutes=30)
+        run_ref.set(doc)
+        listed = service.read(self.t_alice, "lesson-flow-runs", {"template_id": [template_id]})
+        self.assertEqual(listed["runs"][0]["status"], "interrupted")
+        self.assertTrue(listed["runs"][0]["can_resume"])
+        recovered = service.write(self.t_alice, "lesson-flow-resume", {
+            "run_id": first["run_id"]})
+        self.assertEqual(recovered["status"], "completed", recovered)
+        self.assertEqual(len(list(self.db.collection("assignments")
+                                  .where("class_id", "==", "class_1").stream())), baseline + 2)
+
+        # launch_room goes only through GameService.start_game and persists the room.
+        service.write(self.t_alice, "lesson-flow-save", {
+            "id": template_id,
+            "flow": {"version": 1, "steps": [
+                {"kind": "game", "game_id": "approved-game", "launch_room": True,
+                 "label": "게임 시작"},
+            ]},
+        })
+        launched = service.write(self.t_alice, "lesson-flow-run", {
+            "id": template_id, "class_id": "class_1", "run_key": "a04-launch-1",
+            "draft": True,
+        })
+        self.assertEqual(launched["status"], "completed", launched)
+        self.assertEqual(launched["steps"][0]["room_code"], "ROOM-A04")
+        self.assertEqual(fake_game.calls[-1], ("approved-game", "class_1"))
+        self.assertTrue(launched["steps"][0]["assignment_id"])
+
+        # An unapproved/unsupported game is blocked without creating a reflection task.
+        service.write(self.t_alice, "lesson-flow-save", {
+            "id": template_id,
+            "flow": {"version": 1, "steps": [
+                {"kind": "game", "game_id": "denied-game", "launch_room": True},
+            ]},
+        })
+        before = len(list(self.db.collection("assignments")
+                          .where("class_id", "==", "class_1").stream()))
+        denied = service.write(self.t_alice, "lesson-flow-run", {
+            "id": template_id, "class_id": "class_1", "run_key": "a04-launch-2",
+            "draft": True,
+        })
+        self.assertEqual(denied["steps"][0]["status"], "blocked")
+        self.assertIn("설치된 게임만", denied["steps"][0]["error"])
+        self.assertNotIn("room_code", denied["steps"][0])
+        self.assertEqual(len(list(self.db.collection("assignments")
+                                  .where("class_id", "==", "class_1").stream())), before)
+
     def test_remedial_assign_and_game_reflection_assign(self):
         # Remedial assignment creates individual tasks
         res = self.service.write(self.t_alice, "remedial-assign", {
@@ -1295,6 +1804,236 @@ class TestFirebaseLearningExtensions(unittest.TestCase):
         cands = analysis["today_candidates"]
         self.assertTrue(any(c["student_id"] == "s_david" and "학생 도움 요청" in c["reason"] for c in cands))
 
+    def test_a05_unverified_curriculum_cannot_link_or_enter_analysis(self):
+        # A client cannot turn a synthetic file into an "official" release.
+        from cloud.curriculum_data import CurriculumDataService
+        curriculum = CurriculumDataService(self.identity)
+        package = {
+            "format": "think-grow-curriculum/v1",
+            "release": {
+                "title": "합성 교육과정", "edition": "a05-1",
+                "source_title": "공식 자료가 아닌 합성 원문",
+                "source_url": "https://example.invalid/source",
+                "source_file_sha256": "a" * 64,
+                "license_name": "합성 이용 조건",
+                "license_url": "https://example.invalid/license",
+                "review_note": "합성 검수 기록",
+                "review_status": "official_approved",
+                "license_status": "unverified",
+                "errata_status": "pending_check",
+            },
+            "standards": [{
+                "code": "SYN-A05", "body": "합성 기준", "subject": "과학",
+                "grade_band": "3~4학년군", "content_area": "관찰", "source_location": "1쪽"}],
+        }
+        validated = curriculum.curriculum_package(package)
+        self.assertEqual(validated["release"]["review_status"], "reviewed")
+        self.assertNotIn("official_approved", json.dumps(validated, ensure_ascii=False))
+
+        # Unreviewed material is refused at link time, excluded from analysis,
+        # and refused again before deployment.
+        sid = "a" * 32
+        self.db.collection("curriculumReleases").document("rel_unverified").set({
+            "id": "rel_unverified", "owner_id": "t_alice", "archived": False,
+            "document": {"title": "미검수 합성", "edition": "a05-2",
+                         "review_status": "unverified", "license_status": "unverified",
+                         "errata_status": "pending_check"}})
+        self.db.collection("curriculumStandards").document(sid).set({
+            "id": sid, "release_id": "rel_unverified", "owner_id": "t_alice",
+            "code": "UNV-A05", "body": "미검수 합성 기준", "subject": "과학",
+            "grade_band": "3~4학년군", "content_area": "관찰",
+            "source_location": "1쪽", "archived": False})
+        with self.assertRaises(IdentityError) as link:
+            self.assessment.save_problem(self.t_alice, {
+                "problem": {"title": "합성 문제", "subject": "과학", "body": "설명하세요."},
+                "rubrics": [{"label": "설명", "max_score": 2, "student_description": "설명했는지"}],
+                "learning": {"standard_ids": [sid],
+                             "review": {key: True for key in ("alignment", "language", "evidence", "fairness")}},
+            })
+        self.assertEqual(link.exception.code, "CURRICULUM_STANDARD_UNVERIFIED")
+
+        self.db.collection("assignments").document("assign_unverified").set({
+            "id": "assign_unverified", "class_id": "class_1", "problem_id": "prob_sc",
+            "status": "published",
+            "snapshot": {"id": "prob_sc", "title": "미검수 과제", "subject": "과학",
+                         "learning": {"version": 1, "review": {},
+                                      "standards": [{"id": sid, "release_id": "rel_unverified",
+                                                     "code": "UNV-A05", "body": "미검수 합성 기준",
+                                                     "subject": "과학", "grade_band": "3~4학년군",
+                                                     "content_area": "관찰"}]},
+                         "rubrics": [{"id": "r1", "label": "관찰", "max_score": 5}]}})
+        analysis = self.service.read(self.t_alice, "learning-analysis", {"class_id": ["class_1"]})
+        self.assertNotIn(sid, {row["id"] for row in analysis["standards_progress"]})
+        self.assertFalse(any(row["standard_id"] == sid for row in analysis["student_evidence"]))
+        with self.assertRaises(IdentityError) as publish:
+            self.assessment._require_learning_review({
+                "rubrics": [{"student_description": "설명했는지"}],
+                "learning": {"version": 1, "review": {key: True for key in ("alignment", "language", "evidence", "fairness")},
+                             "standards": [{"release_id": "rel_unverified"}]},
+            }, "t_alice")
+        self.assertEqual(publish.exception.code, "CURRICULUM_RELEASE_UNVERIFIED")
+
+    def test_a16_bundle_creation_is_idempotent_for_a_copy_retry(self):
+        # The marketplace copy stores its progress after the bundle exists. A
+        # crash in that window must not create a second bundle on retry.
+        key = hashlib.sha256(b"marketplace-copy:t_alice:key:bundle").hexdigest()
+        payload = {
+            "class_id": "class_1", "problem_ids": ["prob_sc"],
+            "title": "합성 묶음", "draft": True, "_migration_key": key,
+        }
+        first = self.assessment.create_bundle(self.t_alice, dict(payload))
+        second = self.assessment.create_bundle(self.t_alice, dict(payload))
+        self.assertEqual(first["id"], second["id"])
+        self.assertEqual(first["assignment_ids"], second["assignment_ids"])
+        self.assertEqual(len(first["assignment_ids"]), 1)
+
+        bundles = [snap.id for snap in self.db.collection("assignmentBundles").stream()]
+        self.assertEqual(bundles.count(first["id"]), 1)
+        assigned = [snap.id for snap in self.db.collection("assignments").stream()]
+        self.assertEqual(assigned.count(first["assignment_ids"][0]), 1)
+
+        # Reusing the same key for a different request is refused.
+        with self.assertRaises(IdentityError) as conflict:
+            self.assessment.create_bundle(self.t_alice, {**payload, "allow_late": True})
+        self.assertEqual(conflict.exception.code, "MIGRATION_CONFLICT")
+
+    def test_learning_analysis_standard_evidence(self):
+        # Alice's own reviewed standard/release.
+        self.db.collection("curriculumReleases").document("rel_1").set({
+            "id": "rel_1", "owner_id": "t_alice", "archived": False, "document": {"title": "과학 검수본"}})
+        self.db.collection("curriculumStandards").document("std_1").set({
+            "id": "std_1", "release_id": "rel_1", "owner_id": "t_alice", "code": "4과01-01",
+            "body": "물의 증발을 설명할 수 있다.", "subject": "과학", "grade_band": "3~4학년군",
+            "content_area": "물질의 상태", "source_location": "15쪽", "archived": False})
+        # Another teacher's material must never be counted.
+        self.db.collection("curriculumReleases").document("rel_bob").set({
+            "id": "rel_bob", "owner_id": "t_bob", "archived": False, "document": {"title": "타교사 검수본"}})
+        self.db.collection("curriculumStandards").document("std_bob").set({
+            "id": "std_bob", "release_id": "rel_bob", "owner_id": "t_bob", "code": "OTHER-999",
+            "body": "타 교사 기준", "subject": "과학", "grade_band": "3~4학년군",
+            "content_area": "물질", "source_location": "1쪽", "archived": False})
+        # Archived release owned by Alice, linked from a class assignment, is excluded.
+        self.db.collection("curriculumReleases").document("rel_arch").set({
+            "id": "rel_arch", "owner_id": "t_alice", "archived": True, "document": {}})
+        self.db.collection("curriculumStandards").document("std_arch").set({
+            "id": "std_arch", "release_id": "rel_arch", "owner_id": "t_alice", "code": "4과09-09",
+            "body": "보관 기준", "subject": "과학", "grade_band": "3~4학년군",
+            "content_area": "보관", "source_location": "1쪽", "archived": False})
+
+        learning = {"version": 1, "standards": [{
+            "id": "std_1", "release_id": "rel_1", "code": "4과01-01",
+            "body": "물의 증발을 설명할 수 있다.", "subject": "과학", "grade_band": "3~4학년군",
+            "content_area": "물질의 상태"}], "review": {}}
+
+        def assignment(doc_id, status, standards):
+            self.db.collection("assignments").document(doc_id).set({
+                "id": doc_id, "class_id": "class_1", "problem_id": "prob_sc", "status": status,
+                "snapshot": {"id": "prob_sc", "title": "증발", "subject": "과학",
+                             "learning": {"version": 1, "standards": standards, "review": {}},
+                             "rubrics": [{"id": "r1", "label": "관찰", "max_score": 5}]}})
+
+        assignment("assign_std", "published", learning["standards"])
+        assignment("assign_draft", "draft", learning["standards"])  # draft is not evidence
+        assignment("assign_arch", "archived", learning["standards"])  # archived is not evidence
+        assignment("assign_bob", "published", [{
+            "id": "std_bob", "release_id": "rel_bob", "code": "OTHER-999", "body": "타 교사 기준",
+            "subject": "과학", "grade_band": "3~4학년군", "content_area": "물질"}])
+        assignment("assign_archstd", "published", [{
+            "id": "std_arch", "release_id": "rel_arch", "code": "4과09-09", "body": "보관 기준",
+            "subject": "과학", "grade_band": "3~4학년군", "content_area": "보관"}])
+
+        # Charlie: current submitted version with a confirmed (still private) grading.
+        c_vid = "v_std_c"
+        self.db.collection("answers").document("assign_std__s_charlie").set({
+            "id": "assign_std__s_charlie", "assignment_id": "assign_std", "student_id": "s_charlie",
+            "current_version": 1, "submission_status": "submitted", "grading_status": "graded"})
+        self.db.collection("answerVersions").document(c_vid).set({
+            "id": c_vid, "answer_id": "assign_std__s_charlie", "version": 1,
+            "submitted_at": "2026-10-20T09:00:00Z", "body": "SECRET ANSWER BODY"})
+        self.db.collection("gradingResults").document("g_std_c").set({
+            "id": "g_std_c", "answer_version_id": c_vid, "confirmed": True, "public": False,
+            "total_score": 4, "created_at": "2026-10-21T09:00:00Z"})
+        # David: submitted, not yet graded.
+        d_vid = "v_std_d"
+        self.db.collection("answers").document("assign_std__s_david").set({
+            "id": "assign_std__s_david", "assignment_id": "assign_std", "student_id": "s_david",
+            "current_version": 1, "submission_status": "submitted", "grading_status": "ungraded"})
+        self.db.collection("answerVersions").document(d_vid).set({
+            "id": d_vid, "answer_id": "assign_std__s_david", "version": 1,
+            "submitted_at": "2026-10-20T10:00:00Z", "body": "SECRET ANSWER BODY 2"})
+
+        analysis = self.service.read(self.t_alice, "learning-analysis", {"class_id": ["class_1"]})
+        rows = analysis["standards_progress"]
+        # Only Alice's own active standard is present; Bob's and the archived release are excluded.
+        self.assertEqual([r["id"] for r in rows], ["std_1"])
+        row = rows[0]
+        self.assertEqual(row["code"], "4과01-01")
+        self.assertEqual(row["body"], "물의 증발을 설명할 수 있다.")
+        self.assertEqual(row["assignment_count"], 1)  # draft/archived assignments not counted
+        self.assertEqual(row["submitted_count"], 2)
+        self.assertEqual(row["evaluated_count"], 1)
+        self.assertEqual(row["published_count"], 0)
+        self.assertEqual(row["status"], "evaluated")
+        self.assertEqual(row["latest_submitted_at"], "2026-10-20T10:00:00Z")
+        self.assertEqual(row["latest_evaluated_at"], "2026-10-21T09:00:00Z")
+        # Aggregate never carries answer text, student names, or the legacy 'assessed' flag.
+        blob = json.dumps(rows, ensure_ascii=False)
+        self.assertNotIn("SECRET ANSWER BODY", blob)
+        self.assertNotIn("이학생", blob)
+        self.assertNotIn("assessed", row)
+        self.assertNotIn("student_id", row)
+        self.assertIn("student_evidence_scope_note", analysis)
+
+        # Per-student evidence is separate from the class aggregate, carries the
+        # assignment link, and distinguishes submitted from teacher-confirmed.
+        people = analysis["student_evidence"]
+        self.assertEqual(
+            {(p["student_id"], p["assignment_id"]) for p in people},
+            {("s_charlie", "assign_std"), ("s_david", "assign_std")})
+        charlie = next(p for p in people if p["student_id"] == "s_charlie")
+        self.assertEqual(charlie["student_name"], "이학생")
+        self.assertEqual(charlie["student_number"], "1")
+        self.assertEqual(charlie["standard_id"], "std_1")
+        self.assertEqual(charlie["assignment_title"], "증발")
+        self.assertEqual(charlie["answer_version"], 1)
+        self.assertEqual(charlie["status"], "teacher_confirmed")
+        self.assertEqual(charlie["teacher_confirmed_at"], "2026-10-21T09:00:00Z")
+        self.assertIsNone(charlie["published_at"])
+        david = next(p for p in people if p["student_id"] == "s_david")
+        self.assertEqual(david["status"], "submitted")
+        self.assertIsNone(david["teacher_confirmed_at"])
+        people_blob = json.dumps(people, ensure_ascii=False)
+        self.assertNotIn("SECRET ANSWER BODY", people_blob)
+        self.assertNotIn("assessed", people_blob)
+
+        # Publishing the confirmed grading counts one published student and
+        # marks that student's evidence row as published.
+        self.db.collection("gradingResults").document("g_std_c").update({"public": True})
+        analysis = self.service.read(self.t_alice, "learning-analysis", {"class_id": ["class_1"]})
+        row = next(r for r in analysis["standards_progress"] if r["id"] == "std_1")
+        self.assertEqual(row["published_count"], 1)
+        self.assertEqual(row["evaluated_count"], 1)
+        self.assertEqual(row["status"], "evaluated")
+        charlie = next(p for p in analysis["student_evidence"] if p["student_id"] == "s_charlie")
+        self.assertEqual(charlie["status"], "published")
+        self.assertEqual(charlie["published_at"], "2026-10-21T09:00:00Z")
+
+        # revision_allowed must not count as evaluation-complete or as submitted evidence.
+        self.db.collection("answers").document("assign_std__s_charlie").update({
+            "submission_status": "revision_allowed"})
+        analysis = self.service.read(self.t_alice, "learning-analysis", {"class_id": ["class_1"]})
+        row = next(r for r in analysis["standards_progress"] if r["id"] == "std_1")
+        self.assertEqual(row["submitted_count"], 1)
+        self.assertEqual(row["evaluated_count"], 0)
+        self.assertEqual(row["published_count"], 0)
+        self.assertEqual(row["status"], "pending_review")
+        self.assertEqual([p["student_id"] for p in analysis["student_evidence"]], ["s_david"])
+
+        # A non-owner teacher may not read this class analysis.
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.read(self.t_bob, "learning-analysis", {"class_id": ["class_1"]})
+        self.assertEqual(ctx.exception.status, 403)
+
     def test_library_archive_permission_boundary(self):
         # Alice saves library resource
         self.db.collection("teacherLibraries").document("lib_alice_1").set({
@@ -1312,6 +2051,628 @@ class TestFirebaseLearningExtensions(unittest.TestCase):
         snap = self.db.collection("teacherLibraries").document("lib_alice_1").get()
         self.assertTrue(snap.to_dict()["archived"])
 
+
+    # --------------------------------------------------------------------------
+    # Scenario 16: A10 anonymous answer comparison and read-only big screen
+    # --------------------------------------------------------------------------
+    def test_scenario_16_anonymous_comparison_public_payload_and_revocation(self):
+        def seed_submission(student, number, body):
+            answer_id = f"assign_1__{student}"
+            version_id = f"av_{student}_1"
+            self.db.collection("answers").document(answer_id).set({
+                "id": answer_id, "assignment_id": "assign_1", "student_id": student,
+                "current_version": 1, "submission_status": "submitted",
+            })
+            self.db.collection("answerVersions").document(version_id).set({
+                "id": version_id, "answer_id": answer_id, "assignment_id": "assign_1",
+                "student_id": student, "version": 1, "body": body,
+                "submitted_at": self.now.isoformat(),
+            })
+        seed_submission("s_charlie", "1", "물이 수증기로 변했습니다.")
+        seed_submission("s_david", "2", "햇볕을 받아 증발했습니다.")
+        self.db.collection("gradingResults").document("private_grade").set({
+            "id": "private_grade", "answer_version_id": "av_s_charlie_1",
+            "confirmed": True, "public": True, "total_score": 5,
+            "feedback": "비공개 피드백", "student_id": "s_charlie",
+        })
+
+        comparison = self.service.read(self.t_alice, "anonymous-compare",
+                                       {"assignment_id": ["assign_1"]})
+        self.assertEqual([c["student_id"] for c in comparison["candidates"]],
+                         ["s_charlie", "s_david"])
+        self.assertEqual(comparison["limits"]["max_cards"], 40)
+        self.assertTrue(comparison["notice"])
+        with self.assertRaises(IdentityError) as error:
+            self.service.read(self.t_bob, "anonymous-compare", {"assignment_id": ["assign_1"]})
+        self.assertEqual(error.exception.status, 403)
+        with self.assertRaises(IdentityError):
+            self.service.read(self.s_charlie, "anonymous-compare", {"assignment_id": ["assign_1"]})
+
+        for payload in (
+            {"assignment_id": "assign_1", "student_ids": [], "expires_minutes": 30},
+            {"assignment_id": "assign_1", "student_ids": ["s_eve"], "expires_minutes": 30},
+            {"assignment_id": "assign_1", "student_ids": ["s_charlie"], "expires_minutes": 4},
+            {"assignment_id": "assign_1", "student_ids": ["s_charlie"], "expires_minutes": 121},
+            {"assignment_id": "assign_1", "student_ids": ["s_charlie", "s_charlie"], "expires_minutes": 30},
+            {"assignment_id": "assign_1", "student_ids": ["s_charlie"], "expires_minutes": 30,
+             "title": "가" * 121},
+        ):
+            with self.subTest(payload=payload), self.assertRaises(IdentityError):
+                self.service.write(self.t_alice, "anonymous-display-create", payload)
+        with self.assertRaises(IdentityError):
+            self.service.write(self.s_charlie, "anonymous-display-create",
+                               {"assignment_id": "assign_1", "student_ids": ["s_charlie"]})
+
+        created = self.service.write(self.t_alice, "anonymous-display-create", {
+            "assignment_id": "assign_1", "student_ids": ["s_charlie", "s_david"],
+            "title": "증발 비교", "expires_minutes": 30,
+        })
+        self.assertEqual(created["card_count"], 2)
+        self.assertGreaterEqual(len(created["token"]), 40)
+        public = self.service.read(self.t_alice, "compare", {"assignment_id": ["assign_1"],
+                                                             "student_id": ["s_charlie"]})
+        self.assertIsNotNone(public["versions"][0]["result"])
+
+        view = self.service.public_anonymous_compare(created["token"])
+        self.assertEqual(set(view), {"title", "created_at", "expires_at", "cards", "notice"})
+        self.assertEqual([c["label"] for c in view["cards"]], ["답안 1", "답안 2"])
+        self.assertEqual({c["body"] for c in view["cards"]},
+                         {"물이 수증기로 변했습니다.", "햇볕을 받아 증발했습니다."})
+        for card in view["cards"]:
+            self.assertEqual(set(card), {"label", "body", "word_count", "truncated"})
+        leaked = json.dumps(view, ensure_ascii=False)
+        for forbidden in ("s_charlie", "s_david", "class_1", "assign_1", "t_alice",
+                          "이학생", "최학생", "private_grade", "비공개 피드백"):
+            self.assertNotIn(forbidden, leaked)
+        for forbidden in ("student_id", "score", "level", "feedback", "class_id",
+                          "assignment_id", "teacher_id", "token_hash"):
+            self.assertNotIn(forbidden, leaked)
+
+        stored = self.db.collection("anonymousDisplaySessions").document(created["id"]).get().to_dict()
+        self.assertEqual(stored["token_hash"], _digest(created["token"]))
+        self.assertNotIn(created["token"], json.dumps(stored, default=str))
+        self.assertNotIn("s_charlie", json.dumps(stored["cards"], ensure_ascii=False))
+        self.assertNotIn("s_david", json.dumps(stored["cards"], ensure_ascii=False))
+
+        listed = self.service.read(self.t_alice, "anonymous-displays", {"assignment_id": ["assign_1"]})
+        self.assertEqual(len(listed["items"]), 1)
+        self.assertEqual(listed["items"][0]["status"], "active")
+        self.assertNotIn("token", listed["items"][0])
+        self.assertEqual(self.service.read(self.t_bob, "anonymous-displays", {})["items"], [])
+        with self.assertRaises(IdentityError) as error:
+            self.service.read(self.t_bob, "anonymous-displays", {"assignment_id": ["assign_1"]})
+        self.assertEqual(error.exception.status, 403)
+        with self.assertRaises(IdentityError) as error:
+            self.service.write(self.t_bob, "anonymous-display-revoke", {"id": created["id"]})
+        self.assertEqual(error.exception.status, 403)
+
+        revoked = self.service.write(self.t_alice, "anonymous-display-revoke", {"id": created["id"]})
+        self.assertEqual(revoked["status"], "revoked")
+        with self.assertRaises(IdentityError) as error:
+            self.service.public_anonymous_compare(created["token"])
+        self.assertEqual(error.exception.status, 404)
+        with self.assertRaises(IdentityError):
+            self.service.public_anonymous_compare("x" * 40)
+
+        expired = self.service.write(self.t_alice, "anonymous-display-create", {
+            "assignment_id": "assign_1", "student_ids": ["s_david"], "expires_minutes": 5,
+        })
+        self.db.collection("anonymousDisplaySessions").document(expired["id"]).update({
+            "expires_at": self.now - timedelta(minutes=1),
+        })
+        with self.assertRaises(IdentityError):
+            self.service.public_anonymous_compare(expired["token"])
+        items = {item["id"]: item for item in self.service.read(
+            self.t_alice, "anonymous-displays", {"assignment_id": ["assign_1"]})["items"]}
+        self.assertEqual(items[created["id"]]["status"], "revoked")
+        self.assertEqual(items[expired["id"]]["status"], "expired")
+
+        # A10: teacher redaction, explicit "expiry is not deletion" warning, and
+        # persistent request/failure limits.
+        self.assertIn("만료는 삭제가 아닙니다", comparison["expiry_notice"])
+        self.assertTrue(comparison["warnings"])
+        self.assertTrue(comparison["redaction_note"])
+        self.db.collection("answerVersions").document("av_s_david_1").update({
+            "body": "김학생은 ○○초등학교에서 증발을 관찰했습니다."})
+        redacted = self.service.write(self.t_alice, "anonymous-display-create", {
+            "assignment_id": "assign_1", "student_ids": ["s_david"],
+            "expires_minutes": 30,
+            "redact_terms": ["  김학생 ", "○○초등학교", "김학생"],
+        })
+        self.assertTrue(redacted["redaction_applied"])
+        self.assertGreaterEqual(redacted["redacted_count"], 2)
+        self.assertIn("만료", redacted["expiry_notice"])
+        self.assertTrue(redacted["warnings"])
+        redacted_text = json.dumps(redacted["cards"], ensure_ascii=False)
+        self.assertNotIn("김학생", redacted_text)
+        self.assertNotIn("○○초등학교", redacted_text)
+        self.assertIn("○○", redacted_text)
+        stored_redacted = self.db.collection("anonymousDisplaySessions").document(
+            redacted["id"]).get().to_dict()
+        self.assertNotIn("김학생", json.dumps(stored_redacted["cards"], ensure_ascii=False))
+        self.assertIn("김학생", self.db.collection("answerVersions").document(
+            "av_s_david_1").get().to_dict()["body"])
+        public_redacted = self.service.public_anonymous_compare(
+            redacted["token"], "203.0.113.40")
+        self.assertNotIn("김학생", json.dumps(public_redacted, ensure_ascii=False))
+        self.assertIn("만료", self.service.read(
+            self.t_alice, "anonymous-displays", {"assignment_id": ["assign_1"]})["expiry_notice"])
+
+        import cloud.learning_extensions as learning_module
+        from cloud import rate_limiter
+
+        rate_limiter.reset_all_rate_limits()
+        failure_key = "anonymous-fail:198.51.100.9"
+        epoch = time.time()
+        self.db.collection("rateLimits").document(
+            rate_limiter._rate_doc_id(failure_key)).set({
+                "attempts": [epoch, epoch], "updated_at": epoch})
+        with patch.object(learning_module, "ANONYMOUS_RATE_MAX_FAILURES", 2):
+            with self.assertRaises(IdentityError) as blocked:
+                self.service.public_anonymous_compare("x" * 40, "198.51.100.9")
+            self.assertEqual(blocked.exception.status, 429)
+        rate_limiter.reset_all_rate_limits()
+
+        limited_display = self.service.write(self.t_alice, "anonymous-display-create", {
+            "assignment_id": "assign_1", "student_ids": ["s_charlie"], "expires_minutes": 15,
+        })
+        with patch.object(learning_module, "ANONYMOUS_RATE_MAX_REQUESTS", 2):
+            self.service.public_anonymous_compare(limited_display["token"], "203.0.113.41")
+            self.service.public_anonymous_compare(limited_display["token"], "203.0.113.41")
+            with self.assertRaises(IdentityError) as limited:
+                self.service.public_anonymous_compare(limited_display["token"], "203.0.113.41")
+            self.assertEqual(limited.exception.status, 429)
+        rate_limiter.reset_all_rate_limits()
+
+        with self.assertRaises(IdentityError):
+            self.service.write(self.t_alice, "anonymous-display-create", {
+                "assignment_id": "assign_1", "student_ids": ["s_charlie"],
+                "redact_terms": ["가" * 51]})
+        with self.assertRaises(IdentityError):
+            self.service.write(self.t_alice, "anonymous-display-create", {
+                "assignment_id": "assign_1", "student_ids": ["s_charlie"],
+                "redact_terms": ["가"] * 21})
+
+        from cloud.learning_routes import dispatch_learning_route
+        class Settings:
+            public_origin = "https://synthetic-school.invalid"
+        class Handler:
+            command = "GET"
+            headers = {}
+            def __init__(self, path):
+                self.path = path
+            def send_json(self, status, value, headers=()):
+                self.status = status
+                self.value = value
+                self.headers_out = dict(headers)
+            def identity_error(self, error):
+                self.status = getattr(error, "status", 503)
+                self.value = {"error": str(error)}
+        fresh = self.service.write(self.t_alice, "anonymous-display-create", {
+            "assignment_id": "assign_1", "student_ids": ["s_charlie"], "expires_minutes": 15,
+        })
+        handler = Handler("/api/essay/public-anonymous-compare?token=" + fresh["token"])
+        self.assertTrue(dispatch_learning_route(
+            handler, "/api/essay/public-anonymous-compare", settings=Settings,
+            identity_provider=lambda: None, learning_provider=lambda: self.service))
+        self.assertEqual(handler.status, 200)
+        self.assertEqual(handler.value["title"], fresh["title"])
+        self.assertEqual(handler.headers_out.get("Cache-Control"), "no-store")
+        missing = Handler("/api/essay/public-anonymous-compare?token=missing")
+        self.assertTrue(dispatch_learning_route(
+            missing, "/api/essay/public-anonymous-compare", settings=Settings,
+            identity_provider=lambda: None, learning_provider=lambda: self.service))
+        self.assertEqual(missing.status, 404)
+        post = Handler("/api/essay/public-anonymous-compare")
+        post.command = "POST"
+        self.assertFalse(dispatch_learning_route(
+            post, "/api/essay/public-anonymous-compare", settings=Settings,
+            identity_provider=lambda: None, learning_provider=lambda: self.service))
+
+
+    # --------------------------------------------------------------------------
+    # Scenario 17: A11 video prompts / A12 worksheet annotations
+    # --------------------------------------------------------------------------
+    def test_scenario_17_video_prompts_and_worksheet_annotations(self):
+        with self.assertRaises(IdentityError):
+            self.service.write(self.t_alice, "video-activity-save", {
+                "class_id": "class_1", "title": "증발 영상",
+                "video_url": "https://school.example/video.mp4", "rights_confirmed": False,
+                "prompts": [{"position_seconds": 30, "prompt": "무엇이 보이나요?"}]})
+        for url in ("http://school.example/video.mp4", "javascript:alert(1)",
+                    "https://user:pass@school.example/v.mp4"):
+            with self.subTest(url=url), self.assertRaises(IdentityError):
+                self.service.write(self.t_alice, "video-activity-save", {
+                    "class_id": "class_1", "title": "증발 영상", "video_url": url,
+                    "rights_confirmed": True,
+                    "prompts": [{"position_seconds": 30, "prompt": "무엇이 보이나요?"}]})
+        with self.assertRaises(IdentityError):
+            self.service.write(self.t_bob, "video-activity-save", {
+                "class_id": "class_1", "title": "증발 영상",
+                "video_url": "https://school.example/video.mp4", "rights_confirmed": True,
+                "prompts": [{"position_seconds": 30, "prompt": "무엇이 보이나요?"}]})
+
+        created = self.service.write(self.t_alice, "video-activity-save", {
+            "class_id": "class_1", "title": "증발 영상 관찰",
+            "video_url": "https://school.example/video.mp4", "rights_confirmed": True,
+            "prompts": [
+                {"position_seconds": 75, "prompt": "75초 장면을 설명하세요."},
+                {"position_seconds": 15, "prompt": "처음 장면의 변화를 쓰세요."}]})
+        activity = created["activity"]
+        self.assertEqual(activity["prompt_version"], 1)
+        self.assertEqual([p["position_seconds"] for p in created["prompts"]], [15, 75])
+
+        student_list = self.service.read(self.s_charlie, "video-activities", {})
+        self.assertEqual(student_list["role"], "student")
+        self.assertEqual([a["id"] for a in student_list["activities"]], [activity["id"]])
+        self.assertNotIn("video_url", student_list["activities"][0])
+        teacher_list = self.service.read(self.t_alice, "video-activities", {})
+        self.assertEqual(teacher_list["activities"][0]["video_url"],
+                         "https://school.example/video.mp4")
+        self.assertEqual(self.service.read(self.s_eve, "video-activities", {})["activities"], [])
+        with self.assertRaises(IdentityError):
+            self.service.read(self.t_bob, "video-activity-detail", {"id": [activity["id"]]})
+        detail = self.service.read(self.s_charlie, "video-activity-detail", {"id": [activity["id"]]})
+        self.assertEqual(detail["activity"]["video_url"], "https://school.example/video.mp4")
+        prompt = detail["prompts"][0]
+        saved = self.service.write(self.s_charlie, "video-response-save", {
+            "activity_id": activity["id"], "prompt_id": prompt["id"], "prompt_version": 1,
+            "response": "물이 사라지고 수증기가 보입니다.", "video_position_seconds": 16})
+        self.assertEqual(saved["response"]["prompt_version"], 1)
+        self.assertEqual(saved["response"]["video_position_seconds"], 16)
+        with self.assertRaises(IdentityError) as mismatch:
+            self.service.write(self.s_charlie, "video-response-save", {
+                "activity_id": activity["id"], "prompt_id": prompt["id"], "prompt_version": 0,
+                "response": "이전 질문", "video_position_seconds": 10})
+        self.assertEqual(mismatch.exception.status, 409)
+        with self.assertRaises(IdentityError):
+            self.service.write(self.s_david, "video-response-save", {
+                "activity_id": activity["id"], "prompt_id": "vp_" + "0" * 32, "prompt_version": 1,
+                "response": "없는 질문", "video_position_seconds": 1})
+        updated = self.service.write(self.t_alice, "video-activity-save", {
+            "id": activity["id"], "class_id": "class_1", "title": "증발 영상 관찰(수정)",
+            "video_url": "https://school.example/video-v2.mp4", "rights_confirmed": True,
+            "prompts": [{"id": prompt["id"], "position_seconds": 16,
+                         "prompt": "수정된 질문입니다."}]})
+        self.assertEqual(updated["activity"]["prompt_version"], 2)
+        with self.assertRaises(IdentityError):
+            self.service.write(self.s_charlie, "video-response-save", {
+                "activity_id": activity["id"], "prompt_id": prompt["id"], "prompt_version": 1,
+                "response": "이전 질문 버전", "video_position_seconds": 10})
+        teacher_detail = self.service.read(self.t_alice, "video-activity-detail",
+                                           {"id": [activity["id"]]})
+        self.assertEqual(len(teacher_detail["responses"]), 1)
+        self.assertEqual(teacher_detail["responses"][0]["student_name"], "이학생")
+        self.assertEqual(teacher_detail["responses"][0]["prompt_version"], 1)
+        self.assertNotIn("watch_time", json.dumps(teacher_detail, ensure_ascii=False))
+
+        # A12: attachment is part of the problem and assignment snapshot.
+        self.db.collection("attachments").document("att_pdf").set({
+            "id": "att_pdf", "owner_id": "t_alice", "problem_id": "prob_sc",
+            "name": "증발 활동지.pdf", "mime": "application/pdf",
+            "sha256": "a" * 64, "byte_size": 24, "storage_path": "attachments/att_pdf"})
+        attachments = [{"id": "att_pdf", "name": "증발 활동지.pdf", "mime": "application/pdf",
+                        "sha256": "a" * 64, "bytes": 24}]
+        self.db.collection("problems").document("prob_sc").update({"attachments": attachments})
+        assignment = self.db.collection("assignments").document("assign_1").get().to_dict()
+        assignment["snapshot"]["attachments"] = attachments
+        self.db.collection("assignments").document("assign_1").set(assignment)
+
+        annotation = self.service.write(self.t_alice, "worksheet-annotation-save", {
+            "attachment_id": "att_pdf", "page": 2, "x": 0.25, "y": 0.5, "kind": "text",
+            "body": "이 부분의 관찰 근거를 다시 확인하세요.", "visibility": "student"})
+        self.assertEqual(annotation["annotation"]["page"], 2)
+        self.assertEqual(annotation["annotation"]["x"], 0.25)
+        with self.assertRaises(IdentityError):
+            self.service.write(self.t_alice, "worksheet-annotation-save", {
+                "attachment_id": "att_pdf", "page": 1, "x": 1.2, "y": 0.5, "kind": "text",
+                "body": "범위 밖", "visibility": "student"})
+        with self.assertRaises(IdentityError):
+            self.service.write(self.s_charlie, "worksheet-annotation-save", {
+                "attachment_id": "att_pdf", "assignment_id": "assign_1", "page": 1,
+                "x": 0.5, "y": 0.5, "kind": "teacher_feedback",
+                "body": "학생이 교사 주석 생성", "visibility": "student"})
+        student_view = self.service.read(self.s_charlie, "worksheet-annotations", {
+            "attachment_id": ["att_pdf"], "assignment_id": ["assign_1"]})
+        self.assertEqual([a["id"] for a in student_view["annotations"]],
+                         [annotation["annotation"]["id"]])
+        private = self.service.write(self.s_charlie, "worksheet-annotation-save", {
+            "attachment_id": "att_pdf", "assignment_id": "assign_1", "page": 1,
+            "x": 0.4, "y": 0.6, "kind": "text", "body": "선생님만 보는 내 질문",
+            "visibility": "teacher"})
+        own_private = self.service.read(self.s_charlie, "worksheet-annotations", {
+            "attachment_id": ["att_pdf"], "assignment_id": ["assign_1"]})
+        self.assertIn(private["annotation"]["id"], [a["id"] for a in own_private["annotations"]])
+        other_view = self.service.read(self.s_david, "worksheet-annotations", {
+            "attachment_id": ["att_pdf"], "assignment_id": ["assign_1"]})
+        self.assertEqual([a["id"] for a in other_view["annotations"]],
+                         [annotation["annotation"]["id"]])
+        teacher_view = self.service.read(self.t_alice, "worksheet-annotations", {
+            "attachment_id": ["att_pdf"]})
+        self.assertEqual(len(teacher_view["annotations"]), 2)
+        self.assertIn(private["annotation"]["id"],
+                      [a["id"] for a in teacher_view["annotations"]])
+        with self.assertRaises(IdentityError):
+            self.service.read(self.t_bob, "worksheet-annotations",
+                              {"attachment_id": ["att_pdf"]})
+        with self.assertRaises(IdentityError):
+            self.service.write(self.s_eve, "worksheet-annotation-save", {
+                "attachment_id": "att_pdf", "assignment_id": "assign_1", "page": 1,
+                "x": 0.1, "y": 0.1, "kind": "text", "body": "다른 반 학생",
+                "visibility": "student"})
+        self.service.write(self.s_charlie, "worksheet-annotation-delete",
+                           {"id": private["annotation"]["id"]})
+        self.assertEqual(len(self.service.read(self.t_alice, "worksheet-annotations",
+                                               {"attachment_id": ["att_pdf"]})["annotations"]), 1)
+
+    def test_a12_multipage_pdf_and_image_annotations_stay_normalized(self):
+        pdf = (b"%PDF-1.4\n"
+               b"1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n"
+               b"2 0 obj << /Type /Pages /Kids [3 0 R 4 0 R 5 0 R] /Count 3 >> endobj\n"
+               b"3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 300 400] >> endobj\n"
+               b"4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 300 400] >> endobj\n"
+               b"5 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 300 400] >> endobj\n"
+               b"trailer << /Root 1 0 R /Size 6 >>\n%%EOF\n")
+        image = b"\x89PNG\r\n\x1a\n" + bytes(range(32))
+        self.assertIn(b"/Count 3", pdf)
+        rows = []
+        for attachment_id, name, mime, content in (
+                ("att_multi_pdf", "3쪽 활동지.pdf", "application/pdf", pdf),
+                ("att_photo", "활동 사진.png", "image/png", image)):
+            digest = hashlib.sha256(content).hexdigest()
+            self.materials.blobs[attachment_id] = content
+            self.db.collection("attachments").document(attachment_id).set({
+                "id": attachment_id, "owner_id": "t_alice", "problem_id": "prob_sc",
+                "name": name, "mime": mime, "sha256": digest,
+                "byte_size": len(content), "storage_path": f"attachments/{attachment_id}"})
+            rows.append({"id": attachment_id, "name": name, "mime": mime,
+                         "sha256": digest, "bytes": len(content)})
+        self.db.collection("problems").document("prob_sc").update({"attachments": rows})
+        assignment = self.db.collection("assignments").document("assign_1").get().to_dict()
+        assignment["snapshot"]["attachments"] = rows
+        self.db.collection("assignments").document("assign_1").set(assignment)
+
+        visible_ids = []
+        for page, x, y in ((1, 0.10, 0.20), (2, 0.50, 0.50), (3, 0.90, 0.80)):
+            saved = self.service.write(self.t_alice, "worksheet-annotation-save", {
+                "attachment_id": "att_multi_pdf", "page": page, "x": x, "y": y,
+                "kind": "text", "body": f"{page}쪽 메모", "visibility": "student"})
+            visible_ids.append(saved["annotation"]["id"])
+        private = self.service.write(self.t_alice, "worksheet-annotation-save", {
+            "attachment_id": "att_multi_pdf", "page": 3, "x": 0.2, "y": 0.3,
+            "width": 0.4, "height": 0.25, "kind": "drawing", "body": "3쪽 영역",
+            "visibility": "teacher"})
+        photo = self.service.write(self.t_alice, "worksheet-annotation-save", {
+            "attachment_id": "att_photo", "page": 1, "x": 0.75, "y": 0.4,
+            "kind": "text", "body": "사진 메모", "visibility": "student"})
+
+        teacher_view = self.service.read(self.t_alice, "worksheet-annotations",
+                                         {"attachment_id": ["att_multi_pdf"]})
+        by_page = {}
+        for item in teacher_view["annotations"]:
+            by_page.setdefault(item["page"], []).append(item)
+        self.assertEqual(sorted(by_page), [1, 2, 3])
+        self.assertEqual(by_page[1][0]["x"], 0.10)
+        self.assertEqual(by_page[2][0]["y"], 0.50)
+        self.assertEqual(by_page[3][0]["x"], 0.90)
+        self.assertIn(private["annotation"]["id"], [a["id"] for a in by_page[3]])
+        self.assertEqual(private["annotation"]["width"], 0.4)
+        self.assertEqual(self.service.read(self.t_alice, "worksheet-annotations", {
+            "attachment_id": ["att_photo"]})["annotations"][0]["x"], 0.75)
+        self.assertEqual(photo["annotation"]["page"], 1)
+
+        student_view = self.service.read(self.s_charlie, "worksheet-annotations",
+                                         {"attachment_id": ["att_multi_pdf"],
+                                          "assignment_id": ["assign_1"]})
+        self.assertEqual([a["id"] for a in student_view["annotations"]], visible_ids)
+        self.assertTrue(all(a["visibility"] == "student" for a in student_view["annotations"]))
+        self.assertNotIn(private["annotation"]["id"],
+                         [a["id"] for a in student_view["annotations"]])
+        serialized = json.dumps(teacher_view, ensure_ascii=False)
+        self.assertNotIn("content", serialized)
+        self.assertNotIn("base64", serialized)
+        self.assertEqual(self.materials.blobs["att_multi_pdf"], pdf)
+
+    # --------------------------------------------------------------------------
+    # Scenario 18: A17 co-teacher lesson workspace
+    # --------------------------------------------------------------------------    def test_scenario_18_co_teacher_lesson_workspace_conflict_history_and_restore(self):
+        self.db.collection("teachers").document("t_outsider").set({
+            "id": "t_outsider", "uid": "t_outsider", "name": "외부 교사",
+            "active": True, "role": "teacher"})
+        outsider = {"id": "t_outsider", "role": "teacher"}
+        cloned = self.service.write(self.t_alice, "lesson-template-clone",
+                                    {"id": BUILTIN_W32_TEMPLATE["id"]})
+        template_id = cloned["id"]
+        detail = self.service.read(self.t_alice, "lesson-template-detail", {"id": [template_id]})
+        self.assertEqual(detail["revision"], 1)
+        self.assertEqual(detail["role"], "owner")
+        self.assertEqual([t for t in self.service.read(self.t_bob, "lesson-templates", {})
+                          if not t["is_builtin"]], [])
+
+        shared = self.service.write(self.t_alice, "lesson-template-share", {
+            "id": template_id, "teacher_ids": ["t_bob"]})
+        self.assertEqual([e["id"] for e in shared["editors"]], ["t_bob"])
+        shared_by_login = self.service.write(self.t_alice, "lesson-template-share", {
+            "id": template_id, "teacher_logins": ["bob@school.kr"]})
+        self.assertEqual([e["id"] for e in shared_by_login["editors"]], ["t_bob"])
+        with self.assertRaises(IdentityError) as missing_login:
+            self.service.write(self.t_alice, "lesson-template-share", {
+                "id": template_id, "teacher_logins": ["missing@school.kr"]})
+        self.assertEqual(missing_login.exception.status, 400)
+        bob_list = [t for t in self.service.read(self.t_bob, "lesson-templates", {})
+                    if not t["is_builtin"]]
+        self.assertEqual(bob_list[0]["role"], "editor")
+        self.assertEqual(bob_list[0]["owner_name"], "김선생")
+        saved = self.service.write(self.t_bob, "lesson-template-save", {
+            "id": template_id, "expected_revision": 1,
+            "title": "동료가 함께 고친 수업", "overview": "공동 편집 개요",
+            "sessions": detail["sessions"], "ai_promise": detail["ai_promise"]})
+        self.assertEqual(saved["template"]["revision"], 2)
+        self.assertEqual(saved["template"]["title"], "동료가 함께 고친 수업")
+        with self.assertRaises(IdentityError) as conflict:
+            self.service.write(self.t_alice, "lesson-template-save", {
+                "id": template_id, "expected_revision": 1, "title": "오래된 편집"})
+        self.assertEqual(conflict.exception.status, 409)
+        with self.assertRaises(IdentityError):
+            self.service.write(outsider, "lesson-template-save", {
+                "id": template_id, "expected_revision": 2, "title": "권한 없는 편집"})
+        with self.assertRaises(IdentityError):
+            self.service.write(self.t_bob, "lesson-template-share", {
+                "id": template_id, "teacher_ids": ["t_outsider"]})
+
+        # A co-editor may save a flow referencing the owner's material. Materials
+        # listing contains only the co-editor's own and the owner's (granted)
+        # materials; a third teacher's material is neither listed nor accepted.
+        self.db.collection("problems").document("prob_owner").set({
+            "id": "prob_owner", "title": "공동 편집 흐름 문제", "author_id": "t_alice",
+            "status": "active", "rubrics": [{"id": "r1", "label": "설명", "max_score": 2}]})
+        self.db.collection("problems").document("prob_bob").set({
+            "id": "prob_bob", "title": "동료 자신의 문제", "author_id": "t_bob",
+            "status": "active", "rubrics": [{"id": "r1", "label": "설명", "max_score": 2}]})
+        self.db.collection("problems").document("prob_outsider").set({
+            "id": "prob_outsider", "title": "외부 교사 문제", "author_id": "t_outsider",
+            "status": "active", "rubrics": [{"id": "r1", "label": "설명", "max_score": 2}]})
+        materials = self.service.read(self.t_bob, "lesson-template-materials",
+                                     {"id": [template_id]})
+        material_ids = {item["id"] for item in materials["problems"]}
+        self.assertIn("prob_owner", material_ids)
+        self.assertIn("prob_bob", material_ids)
+        self.assertNotIn("prob_outsider", material_ids)
+        flags = {item["id"]: item["owner_material"] for item in materials["problems"]}
+        self.assertTrue(flags["prob_owner"])
+        self.assertFalse(flags["prob_bob"])
+        self.assertEqual(materials["role"], "editor")
+        with self.assertRaises(IdentityError) as denied_material:
+            self.service.write(self.t_bob, "lesson-flow-save", {
+                "id": template_id, "flow": {"version": 1, "steps": [
+                    {"kind": "assignment", "problem_id": "prob_outsider"}]}})
+        self.assertEqual(denied_material.exception.status, 403)
+        self.assertEqual(denied_material.exception.code, "LESSON_FLOW_SOURCE_DENIED")
+
+        flow = self.service.write(self.t_bob, "lesson-flow-save", {
+            "id": template_id, "flow": {"version": 1, "steps": [
+                {"kind": "assignment", "problem_id": "prob_owner", "label": "도입"},
+                {"kind": "assignment", "problem_id": "prob_bob", "label": "동료 자료"}]}})
+        self.assertEqual(flow["revision"], 3)
+
+        revisions = self.service.read(self.t_alice, "lesson-template-revisions",
+                                      {"id": [template_id]})
+        self.assertEqual([item["revision"] for item in revisions["items"]], [3, 2, 1])
+        old = next(item for item in revisions["items"] if item["revision"] == 1)
+        restored = self.service.write(self.t_alice, "lesson-template-restore", {
+            "id": template_id, "revision_id": old["id"], "expected_revision": 3})
+        self.assertEqual(restored["revision"], 4)
+        final = self.service.read(self.t_alice, "lesson-template-detail", {"id": [template_id]})
+        self.assertEqual(final["title"], BUILTIN_W32_TEMPLATE["title"] + " (복사본)")
+        with self.assertRaises(IdentityError):
+            self.service.write(outsider, "lesson-template-restore", {
+                "id": template_id, "revision_id": old["id"], "expected_revision": 4})
+
+        # Revoking the owner's grant removes both template access and the
+        # owner-granted material listing.
+        self.service.write(self.t_alice, "lesson-template-share", {
+            "id": template_id, "teacher_ids": []})
+        with self.assertRaises(IdentityError) as revoked:
+            self.service.read(self.t_bob, "lesson-template-materials",
+                              {"id": [template_id]})
+        self.assertEqual(revoked.exception.status, 403)
+        with self.assertRaises(IdentityError):
+            self.service.read(self.t_bob, "lesson-template-detail", {"id": [template_id]})
+
+    def test_a13_paper_card_tokens_are_opaque_and_confirmation_is_idempotent(self):
+        created = self.service.write(self.t_alice, "paper-card-session-create", {
+            "class_id": "class_1", "assignment_id": "assign_1"})
+        session = created["session"]
+        self.assertEqual(session["class_id"], "class_1")
+        self.assertEqual(session["assignment_id"], "assign_1")
+        self.assertEqual(session["card_count"], 2)
+        self.assertEqual(len(created["cards"]), 2)
+        card = created["cards"][0]
+        self.assertEqual(set(card["payload"]), {"v", "kind", "t"})
+        self.assertEqual(card["payload"]["v"], 2)
+        self.assertNotIn(card["student_name"], json.dumps(card["payload"], ensure_ascii=False))
+        self.assertNotIn(card["student_id"], json.dumps(card["payload"], ensure_ascii=False))
+
+        # The stored session keeps digests only, never the printable token.
+        stored = self.db.collection("paperCardSessions").document(session["id"]).get().to_dict()
+        self.assertNotIn(card["token"], json.dumps(stored, ensure_ascii=False, default=str))
+        index = self.db.collection("paperCardTokens").document(
+            hashlib.sha256(card["token"].encode()).hexdigest()).get()
+        self.assertTrue(index.exists)
+        self.assertEqual(index.to_dict()["class_id"], "class_1")
+
+        detail = self.service.read(self.t_alice, "paper-card-session", {"id": [session["id"]]})
+        self.assertEqual(detail["confirmed_count"], 0)
+        self.assertNotIn(card["token"], json.dumps(detail, ensure_ascii=False, default=str))
+        self.assertEqual(len(detail["cards"]), 2)
+        self.assertFalse(any("token" in row and row.get("token") for row in detail["cards"]))
+
+        # Resolving alone does not save or consume anything.
+        resolved = self.service.write(self.t_alice, "paper-card-resolve", {
+            "session_id": session["id"], "token": card["token"]})
+        self.assertEqual(resolved["student_id"], card["student_id"])
+        self.assertEqual(self.service.read(self.t_alice, "paper-card-session",
+                                           {"id": [session["id"]]})["confirmed_count"], 0)
+
+        payload = {"session_id": session["id"], "token": card["token"],
+                   "answer": "A", "idempotency_key": "synthetic-confirm-1"}
+        confirmed = self.service.write(self.t_alice, "paper-card-confirm", payload)
+        self.assertFalse(confirmed["duplicate"])
+        self.assertEqual(confirmed["session"]["confirmed_count"], 1)
+        self.assertEqual(confirmed["session"]["used_count"], 1)
+        self.assertEqual(confirmed["session"]["counts"], {"A": 1})
+        self.assertTrue(self.service.write(self.t_alice, "paper-card-confirm", payload)["duplicate"])
+        with self.assertRaises(IdentityError) as used:
+            self.service.write(self.t_alice, "paper-card-confirm", {
+                **payload, "answer": "B", "idempotency_key": "synthetic-confirm-2"})
+        self.assertEqual(used.exception.code, "PAPER_CARD_TOKEN_USED")
+
+    def test_a13_paper_card_rejects_foreign_class_teachers_and_unknown_cards(self):
+        created = self.service.write(self.t_alice, "paper-card-session-create",
+                                     {"class_id": "class_1"})
+        session = created["session"]
+        with self.assertRaises(IdentityError) as denied_create:
+            self.service.write(self.t_bob, "paper-card-session-create", {"class_id": "class_1"})
+        self.assertEqual(denied_create.exception.status, 403)
+        with self.assertRaises(IdentityError) as denied_read:
+            self.service.read(self.t_bob, "paper-card-session", {"id": [session["id"]]})
+        self.assertEqual(denied_read.exception.status, 403)
+        with self.assertRaises(IdentityError) as denied_confirm:
+            self.service.write(self.t_bob, "paper-card-confirm", {
+                "session_id": session["id"], "token": created["cards"][0]["token"],
+                "answer": "A"})
+        self.assertEqual(denied_confirm.exception.status, 403)
+
+        # A card minted for another class cannot be used in this session.
+        foreign = self.service.write(self.t_bob, "paper-card-session-create",
+                                     {"class_id": "class_2"})
+        with self.assertRaises(IdentityError) as other_class:
+            self.service.write(self.t_alice, "paper-card-resolve", {
+                "session_id": session["id"], "token": foreign["cards"][0]["token"]})
+        self.assertEqual(other_class.exception.code, "PAPER_CARD_OTHER_CLASS")
+        with self.assertRaises(IdentityError) as unknown:
+            self.service.write(self.t_alice, "paper-card-resolve", {
+                "session_id": session["id"], "token": "Z" * 40})
+        self.assertEqual(unknown.exception.code, "PAPER_CARD_TOKEN_UNKNOWN")
+
+        # An activity must belong to the selected class.
+        self.db.collection("assignments").document("assign_bob").set({
+            "id": "assign_bob", "class_id": "class_2", "problem_id": "prob_sc",
+            "status": "published", "snapshot": {"title": "다른 반 활동"}})
+        with self.assertRaises(IdentityError) as activity:
+            self.service.write(self.t_alice, "paper-card-session-create", {
+                "class_id": "class_1", "assignment_id": "assign_bob"})
+        self.assertEqual(activity.exception.code, "PAPER_CARD_ACTIVITY_NOT_FOUND")
+
+        self.db.collection("classes").document("class_empty").set({
+            "id": "class_empty", "name": "빈 반", "owner_id": "t_alice",
+            "status": "active", "active": True})
+        with self.assertRaises(IdentityError) as empty:
+            self.service.write(self.t_alice, "paper-card-session-create",
+                               {"class_id": "class_empty"})
+        self.assertEqual(empty.exception.code, "PAPER_CARD_EMPTY_ROSTER")
+        self.assertEqual(self.service.read(self.t_alice, "paper-card-session",
+                                           {"id": [session["id"]]})["confirmed_count"], 0)
 
 class LearningSecurityUnitTests(unittest.TestCase):
     """Bounded conflict/failure injection; never opens Firebase or a socket."""
@@ -1795,6 +3156,73 @@ class LearningSecurityUnitTests(unittest.TestCase):
                 with self.assertRaises(IdentityError):
                     self.import_package(bad)
                 self.assertEqual(len(list(self.db.collection("problems").stream())), before)
+
+
+    def test_A03_weekly_timetable_and_dated_schedules_are_class_scoped(self):
+        slot = self.service.write(self.t_alice, "schedule-save", {
+            "class_id": "class_1", "kind": "timetable", "title": "과학",
+            "weekday": 1, "period": 3, "start_time": "09:50", "end_time": "10:30",
+        })
+        self.assertEqual(slot["entry"]["class_name"], "4학년 1반")
+        dated = self.service.write(self.t_alice, "schedule-save", {
+            "class_id": "class_1", "kind": "inquiry", "title": "물의 여행",
+            "starts_at": "2026-10-26T01:00:00Z", "ends_at": "2026-10-26T02:00:00Z",
+            "activity_id": "inq_1", "notes": "준비물: 비커",
+        })
+        self.assertEqual(dated["entry"]["starts_at"], "2026-10-26T01:00:00+00:00")
+        game = self.service.write(self.t_alice, "schedule-save", {
+            "class_id": "class_1", "kind": "game", "title": "분류 게임",
+            "starts_at": "2026-10-27T05:00:00+09:00", "activity_id": "game_1",
+        })
+        self.assertEqual(game["entry"]["starts_at"], "2026-10-26T20:00:00+00:00")
+
+        teacher_view = self.service.read(self.t_alice, "schedules", {"class_id": ["class_1"]})
+        self.assertEqual(len(teacher_view["entries"]), 3)
+        student_view = self.service.read(self.s_charlie, "schedules", {})
+        self.assertEqual(len(student_view["entries"]), 3)
+        self.assertEqual({entry["class_id"] for entry in student_view["entries"]}, {"class_1"})
+        self.assertNotIn("owner_id", student_view["entries"][0])
+        self.assertEqual(self.service.read(self.s_eve, "schedules", {})["entries"], [])
+
+        with self.assertRaises(IdentityError):
+            self.service.write(self.t_bob, "schedule-save", {
+                "class_id": "class_1", "kind": "timetable", "title": "침입",
+                "weekday": 2, "period": 1,
+            })
+        with self.assertRaises(IdentityError):
+            self.service.read(self.t_bob, "schedules", {"class_id": ["class_1"]})
+        with self.assertRaises(IdentityError):
+            self.service.read(self.s_eve, "schedules", {"class_id": ["class_1"]})
+
+        with self.assertRaises(IdentityError):
+            self.service.write(self.t_alice, "schedule-save", {
+                "class_id": "class_1", "kind": "timetable", "title": "중복",
+                "weekday": 1, "period": 3,
+            })
+        with self.assertRaises(IdentityError):
+            self.service.write(self.t_alice, "schedule-save", {
+                "class_id": "class_1", "kind": "game", "title": "중복 게임",
+                "starts_at": "2026-10-26T20:00:00Z", "activity_id": "game_1",
+            })
+        with self.assertRaises(IdentityError):
+            self.service.write(self.t_alice, "schedule-save", {
+                "class_id": "class_1", "kind": "activity", "title": "날짜 없음",
+            })
+        with self.assertRaises(IdentityError):
+            self.service.write(self.t_alice, "schedule-save", {
+                "class_id": "class_1", "kind": "activity", "title": "시간대 없음",
+                "starts_at": "2026-10-26T01:00:00",
+            })
+
+        updated = self.service.write(self.t_alice, "schedule-save", {
+            "id": slot["id"], "class_id": "class_1", "kind": "timetable",
+            "title": "과학 심화", "weekday": 1, "period": 3,
+            "start_time": "09:50", "end_time": "10:30",
+        })
+        self.assertEqual(updated["entry"]["title"], "과학 심화")
+        self.service.write(self.t_alice, "schedule-delete",
+                           {"class_id": "class_1", "id": game["id"]})
+        self.assertEqual(len(self.service.read(self.t_alice, "schedules", {})["entries"]), 2)
 
 
 if __name__ == "__main__":

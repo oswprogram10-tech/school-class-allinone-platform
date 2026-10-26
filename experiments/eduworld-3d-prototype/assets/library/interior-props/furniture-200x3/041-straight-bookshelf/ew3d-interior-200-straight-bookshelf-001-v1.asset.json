@@ -1,0 +1,63 @@
+{
+  "number": 41,
+  "localIndex": 0,
+  "groupNumber": 5,
+  "group": "책장·선반",
+  "koreanName": "일자 책장",
+  "scientificName": "straight bookshelf",
+  "slug": "straight-bookshelf",
+  "form": "straight-bookshelf",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "1열·2단 수납 · 기본 균형형",
+  "designFeatures": [
+    "1열·2단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-straight-bookshelf-001-v1",
+  "glb": "041-straight-bookshelf/ew3d-interior-200-straight-bookshelf-001-v1.glb",
+  "preview": "041-straight-bookshelf/ew3d-interior-200-straight-bookshelf-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2,
+    "depth": 0.36,
+    "height": 1.45
+  },
+  "triangles": 120,
+  "bytes": 20708,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.7515,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "f81a457a642ac80e80cceafa758c37fea85bbff80b6f5aafc873ec124c15ebb9",
+  "fileSHA256": "2c1067afec0af94fd173bf41b82a1dc9dd3efc3dcea121c68b904715501ff410",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

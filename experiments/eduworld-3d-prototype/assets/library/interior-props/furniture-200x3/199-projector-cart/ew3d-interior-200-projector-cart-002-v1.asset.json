@@ -1,0 +1,79 @@
+{
+  "number": 199,
+  "localIndex": 8,
+  "groupNumber": 20,
+  "group": "공간 구획·다목적 가구",
+  "koreanName": "프로젝터 카트",
+  "scientificName": "projector cart",
+  "slug": "projector-cart",
+  "form": "projector-cart",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "3단 이동 트레이 · 보강·분할형",
+  "designFeatures": [
+    "3단 이동 트레이",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-projector-cart-002-v1",
+  "glb": "199-projector-cart/ew3d-interior-200-projector-cart-002-v1.glb",
+  "preview": "199-projector-cart/ew3d-interior-200-projector-cart-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.768,
+    "depth": 0.525,
+    "height": 1.0428
+  },
+  "triangles": 608,
+  "bytes": 83748,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.06240000000000001,
+        0.19879754323328191,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.06240000000000001,
+        0.558797543233282,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.06240000000000001,
+        0.9187975432332819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "display-surface-03": {
+      "position": [
+        0.06240000000000001,
+        1.046797543233282,
+        0.0
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "4d67acf201077097894bad907f4606c389866084f8486a264a7d20335cc19a17",
+  "fileSHA256": "8ca09f84396c4817f53c42d2d3308b0ce8595b9270e28bdc309acd2cddfb37f5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

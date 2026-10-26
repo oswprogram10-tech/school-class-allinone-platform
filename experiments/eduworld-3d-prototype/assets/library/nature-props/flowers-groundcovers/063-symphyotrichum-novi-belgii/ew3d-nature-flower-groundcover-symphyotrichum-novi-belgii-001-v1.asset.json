@@ -1,0 +1,62 @@
+{
+  "number": 63,
+  "koreanName": "뉴욕아스터",
+  "scientificName": "Symphyotrichum novi-belgii",
+  "modeledTaxon": "Symphyotrichum novi-belgii",
+  "slug": "symphyotrichum-novi-belgii",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "뉴욕아스터"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-symphyotrichum-novi-belgii-001-v1",
+  "glb": "063-symphyotrichum-novi-belgii/ew3d-nature-flower-groundcover-symphyotrichum-novi-belgii-001-v1.glb",
+  "preview": "063-symphyotrichum-novi-belgii/ew3d-nature-flower-groundcover-symphyotrichum-novi-belgii-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4415,
+    "depth": 0.416,
+    "height": 0.5137
+  },
+  "triangles": 2230,
+  "bytes": 287820,
+  "habit": "clump",
+  "floralArchitecture": "daisy",
+  "leafType": "oval",
+  "signature": "clump / daisy / oval 잎 / 14갈래 기본 화피",
+  "petalColor": "C8B9D9",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.021424064528699327,
+        0.001794515340836961,
+        0.018222915344276017
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.021424064528699327,
+        0.001794515340836961,
+        0.018222915344276017
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "f6f5cc4a9825a99351e6a13b4fec03bf5efef518be8346b5ec4e33d9476c3c5d",
+  "fileSHA256": "6d60447b8a2c50b951f5b5ad254522a812bac4628d6dc57b59060cbefa346fa7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

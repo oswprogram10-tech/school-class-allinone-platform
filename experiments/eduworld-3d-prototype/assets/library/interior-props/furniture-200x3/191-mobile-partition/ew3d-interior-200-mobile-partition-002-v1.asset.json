@@ -1,0 +1,59 @@
+{
+  "number": 191,
+  "localIndex": 0,
+  "groupNumber": 20,
+  "group": "공간 구획·다목적 가구",
+  "koreanName": "이동식 파티션",
+  "scientificName": "mobile partition",
+  "slug": "mobile-partition",
+  "form": "mobile-partition",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "보강·분할형",
+  "designFeatures": [
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-mobile-partition-002-v1",
+  "glb": "191-mobile-partition/ew3d-interior-200-mobile-partition-002-v1.glb",
+  "preview": "191-mobile-partition/ew3d-interior-200-mobile-partition-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3632,
+    "depth": 0.6825,
+    "height": 1.865
+  },
+  "triangles": 380,
+  "bytes": 54008,
+  "anchors": {
+    "blank-display-00": {
+      "position": [
+        0.0,
+        1.0,
+        0.045149999999999996
+      ],
+      "kind": "blank-display",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "b3f79594b120e96a1da853e228adfb2616696036ab520d40ec4e0a337e520f89",
+  "fileSHA256": "dc02a3497c4cdb9820144640750c583326621fab486b145786226f42450163f7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

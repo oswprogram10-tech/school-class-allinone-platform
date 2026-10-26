@@ -1,0 +1,52 @@
+A07 input record — 2026-10-25
+Repository: C:\Users\oswtv\Documents\Codex\thinkgrow-platform-integration
+Branch: codex/integrate-remote-main-20261019
+Worktree: existing uncommitted integration worktree; nothing was reverted or cleaned.
+
+Instructions and scope read before implementation
+- AGENTS.md
+- .mece/WAVE.md
+- .mece/SYNTHESIS.md
+- docs/research/thinkgrow-feature-gap-triage-2026-10-25.md (A07 문항별 공통 오답·재지도 묶음)
+- .mece/cells/A03-WEEKLY-CALENDAR-20261025/REPORT.md
+- .mece/cells/A06-STANDARD-EVIDENCE-20261025/REPORT.md (existing statistics card)
+
+Existing implementation inspected
+- 서버/essay_features.py (existing statistics group signature, confirmed records,
+  criterion means, level counts, comparison_rule)
+- cloud/learning_extensions.py (existing get_statistics, teacher authorization,
+  class membership model, grading results and answer versions)
+- 서버/essay_questions.py (question types, config validation, answer body)
+- 서버/essay_service.py (problem snapshot, assignment, answer save, grade)
+- 서버/essay_stage2.py (assign_remedial_task authorization and duplicate checks)
+- 학생용_프로그램/essay-extra.js (statisticsView, standardsEvidenceCard)
+- 학생용_프로그램/essay.css (analysis and high-contrast styles)
+- tests/test_essay_extensions.py, tests/test_essay_foundation.py,
+  tests/test_essay_stage2.py, tests/test_essay_question_types.py
+- tests/test_firebase_learning_extensions.py, tests/test_firebase_cloud_ui.js,
+  tests/test_essay_browser.js
+
+Constraints identified before implementation
+- Statistics is a teacher-only, per-class, analyze-authorized screen. No new
+  endpoint or schema is needed; choice aggregation can extend the existing
+  statistics payload.
+- A "same question version" must include the question type, stored choice
+  config, response schema version, and body. Problem ID, evaluation mode, and
+  rubrics alone would merge an edited option set with the old one.
+- Only stored option IDs/text/correct flags may be shown. No option or answer
+  key may be invented for legacy or malformed configs.
+- Non-responses must not be counted as a chosen option. Unrecognized selections
+  and inactive submitters must be reported separately, not silently dropped.
+- No diagnostic labels, inferred concept names, or automatic group assignment.
+- Remediation must reuse the existing teacher-owned, review-checked
+  `remedial-assign` contract and require explicit teacher selection.
+- Choice observations may be available before grading, but the existing
+  confirmed-grade `records` semantics must not change.
+
+Synthetic fixtures only
+- Local: temporary SQLite database created by the existing essay test fixture.
+- Cloud: MockFirestore fixtures with class memberships, answers, versions,
+  grading results, and stored snapshots.
+- UI: controlled Node VM DOM with a mocked statistics response.
+- No production data, real accounts, live Firebase/Cloud Run, network, or
+  browser. No package installs.

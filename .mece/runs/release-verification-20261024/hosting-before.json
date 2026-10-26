@@ -1,0 +1,90 @@
+{
+  "name": "sites/schoolclassscorecheck/releases/1792790495329000",
+  "version": {
+    "name": "sites/schoolclassscorecheck/versions/2ee898d41c56ca5b",
+    "status": "FINALIZED",
+    "config": {
+      "headers": [
+        {
+          "headers": {
+            "Referrer-Policy": "no-referrer",
+            "Cache-Control": "no-cache",
+            "Content-Security-Policy": "frame-ancestors 'self'; object-src 'none'; base-uri 'self'",
+            "X-Content-Type-Options": "nosniff"
+          },
+          "glob": "**"
+        },
+        {
+          "headers": {
+            "Access-Control-Allow-Origin": "*",
+            "Content-Security-Policy": "sandbox allow-scripts allow-forms; default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self'; frame-ancestors 'self'"
+          },
+          "glob": "/play/**"
+        }
+      ],
+      "redirects": [
+        {
+          "statusCode": 302,
+          "location": "/health",
+          "glob": "/healthz"
+        },
+        {
+          "statusCode": 302,
+          "location": "/ready",
+          "glob": "/readyz"
+        }
+      ],
+      "rewrites": [
+        {
+          "glob": "/api/**",
+          "run": {
+            "serviceId": "think-grow-api",
+            "region": "us-central1"
+          }
+        },
+        {
+          "glob": "/vote/api/**",
+          "run": {
+            "serviceId": "think-grow-api",
+            "region": "us-central1"
+          }
+        },
+        {
+          "glob": "/health",
+          "run": {
+            "serviceId": "think-grow-api",
+            "region": "us-central1"
+          }
+        },
+        {
+          "glob": "/ready",
+          "run": {
+            "serviceId": "think-grow-api",
+            "region": "us-central1"
+          }
+        }
+      ]
+    },
+    "labels": {
+      "deployment-tool": "cli-firebase"
+    },
+    "createTime": "2026-10-23T21:21:30.014822Z",
+    "createUser": {
+      "email": "oswprogram10@gmail.com",
+      "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocJoxi1TfSYE1HdSERGDeK7sRex86PvJOBfee8W5XzDrlLjBaQ=mo"
+    },
+    "finalizeTime": "2026-10-23T21:21:35.263720Z",
+    "finalizeUser": {
+      "email": "oswprogram10@gmail.com",
+      "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocJoxi1TfSYE1HdSERGDeK7sRex86PvJOBfee8W5XzDrlLjBaQ=mo"
+    },
+    "fileCount": "306",
+    "versionBytes": "3777867"
+  },
+  "type": "DEPLOY",
+  "releaseTime": "2026-10-23T21:21:35.329Z",
+  "releaseUser": {
+    "email": "oswprogram10@gmail.com",
+    "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocJoxi1TfSYE1HdSERGDeK7sRex86PvJOBfee8W5XzDrlLjBaQ=mo"
+  }
+}

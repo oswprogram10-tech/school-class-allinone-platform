@@ -1,0 +1,62 @@
+{
+  "number": 171,
+  "koreanName": "초롱꽃",
+  "scientificName": "Campanula punctata",
+  "modeledTaxon": "Campanula punctata",
+  "slug": "campanula-punctata",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "초롱꽃"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-campanula-punctata-002-v1",
+  "glb": "171-campanula-punctata/ew3d-nature-flower-groundcover-campanula-punctata-002-v1.glb",
+  "preview": "171-campanula-punctata/ew3d-nature-flower-groundcover-campanula-punctata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3342,
+    "depth": 0.3656,
+    "height": 0.4085
+  },
+  "triangles": 1960,
+  "bytes": 253756,
+  "habit": "clump",
+  "floralArchitecture": "bell",
+  "leafType": "lance",
+  "signature": "clump / bell / lance 잎 / 5갈래 기본 화피 / 특징적 반점",
+  "petalColor": "E4C9D1",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.007306421870432803,
+        0.001781134235151522,
+        -0.014600572643431509
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.007306421870432803,
+        0.001781134235151522,
+        -0.014600572643431509
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "d0e3b547d311f5026f4611da192b5b07a416a79c39d45a69affa92600bb93990",
+  "fileSHA256": "bcb9032cc4d7da67d1899431f4ab1aeabac7e09b82c1762210d1bfa5ef9a1b7b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

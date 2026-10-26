@@ -248,6 +248,7 @@
   let timeLeft = 30;
   let timerInterval = null;
   let currentCorrect = "";
+  let currentQuestionId = -1;
   const TOTAL_TIME = 30;
 
   // 문제 은행 (초등 분수 곱셈 핵심 원리)
@@ -321,7 +322,8 @@
   }
 
   function nextQuestion() {
-    const q = QUESTIONS[Math.floor(Math.random() * QUESTIONS.length)];
+    currentQuestionId = Math.floor(Math.random() * QUESTIONS.length);
+    const q = QUESTIONS[currentQuestionId];
     currentCorrect = q.correct;
 
     document.getElementById('mathExpr').innerHTML = `
@@ -364,8 +366,15 @@
 
     document.getElementById('scoreDisplay').innerText = `${score}점`;
 
+    // Online builds validate the selected answer on the server. Local builds
+    // keep their existing SDK and score-report behavior.
+    if (typeof ClassroomGame.submitAnswer === 'function') {
+      ClassroomGame.submitAnswer(currentQuestionId, ans);
+    }
     // ⭐ [SDK 핵심 연동] 점수가 갱신될 때마다 교사용 대시보드 실시간 순위표로 자동 전송!
-    ClassroomGame.submitScore(score, { combo: combo, lastAnswer: ans });
+    const scoreDetails = { combo: combo };
+    if (typeof ClassroomGame.submitAnswer !== 'function') scoreDetails.lastAnswer = ans;
+    ClassroomGame.submitScore(score, scoreDetails);
 
     setTimeout(() => {
       if (timeLeft > 0) nextQuestion();

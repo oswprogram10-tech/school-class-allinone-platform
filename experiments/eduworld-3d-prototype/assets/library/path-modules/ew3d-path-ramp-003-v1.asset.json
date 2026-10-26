@@ -1,0 +1,57 @@
+{
+  "number": 22,
+  "slug": "ramp",
+  "koreanName": "보행 경사로",
+  "variant": 3,
+  "variantName": "꺾인 경사",
+  "group": "길·높이 연결",
+  "folder": "path-modules",
+  "assetId": "ew3d-path-ramp-003",
+  "glb": "path-modules/ew3d-path-ramp-003-v1.glb",
+  "preview": "path-modules/ew3d-path-ramp-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.8,
+    "depth": 3.9,
+    "height": 0.75
+  },
+  "triangles": 36,
+  "bytes": 9808,
+  "geometrySHA256": "54b4dd08a67dce5131ea1f5d04e7d4a95980d77ea14ff2fe465bdf908d6ffe03",
+  "fileSHA256": "403fbeb5c8867a95e7d0e9db1478093f0eeb01f1a3c987ecb56b7ff371a6a785",
+  "anchors": {
+    "entry": {
+      "position": [
+        -2.4,
+        0.04,
+        -1.05
+      ]
+    },
+    "turn": {
+      "position": [
+        1.5,
+        0.35,
+        -1.05
+      ]
+    },
+    "exit": {
+      "position": [
+        1.5,
+        0.75,
+        1.95
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Walking route follows entry, optional turn, and exit anchors; host path/height support required."
+  ],
+  "rule": "폭1.5~2.5. 양 끝 높이와 길이·경사를 수치로 기록하고 길 그래프가 허용하는 경사에 맞춥니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

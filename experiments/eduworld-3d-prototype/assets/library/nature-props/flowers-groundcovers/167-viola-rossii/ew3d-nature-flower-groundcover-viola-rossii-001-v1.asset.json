@@ -1,0 +1,62 @@
+{
+  "number": 167,
+  "koreanName": "고깔제비꽃",
+  "scientificName": "Viola rossii",
+  "modeledTaxon": "Viola rossii",
+  "slug": "viola-rossii",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "고깔제비꽃"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-viola-rossii-001-v1",
+  "glb": "167-viola-rossii/ew3d-nature-flower-groundcover-viola-rossii-001-v1.glb",
+  "preview": "167-viola-rossii/ew3d-nature-flower-groundcover-viola-rossii-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.152,
+    "depth": 0.1494,
+    "height": 0.1386
+  },
+  "triangles": 1220,
+  "bytes": 160356,
+  "habit": "clump",
+  "floralArchitecture": "pansy",
+  "leafType": "heart",
+  "signature": "clump / pansy / heart 잎 / 5갈래 기본 화피",
+  "petalColor": "BBA6DC",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.011272386721999483,
+        0.0005517675134800659,
+        0.004503386161751728
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.011272386721999483,
+        0.0005517675134800659,
+        0.004503386161751728
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "0c76707282596c073dfe15063f917f87cc03b0c8d82c4e152c9714e2a89e49a4",
+  "fileSHA256": "5cac321d77bb6808825bbd32c5cccda19e3423e570e992635a82bb2b1df708c4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

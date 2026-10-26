@@ -1,0 +1,85 @@
+{
+  "number": 138,
+  "localIndex": 7,
+  "groupNumber": 14,
+  "group": "카페·식당 가구",
+  "koreanName": "베이커리 진열장",
+  "scientificName": "bakery case",
+  "slug": "bakery-case",
+  "form": "bakery-case",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "1열·2단 수납 · 1분할 전면 · 기본 균형형",
+  "designFeatures": [
+    "1열·2단 수납",
+    "1분할 전면",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-bakery-case-001-v1",
+  "glb": "138-bakery-case/ew3d-interior-200-bakery-case-001-v1.glb",
+  "preview": "138-bakery-case/ew3d-interior-200-bakery-case-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.51,
+    "depth": 0.778,
+    "height": 1.3475
+  },
+  "triangles": 336,
+  "bytes": 50328,
+  "anchors": {
+    "static-hinge-reference-00": {
+      "position": [
+        -0.7125,
+        0.27499999999999997,
+        0.33299999999999996
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "display-surface-01": {
+      "position": [
+        0.0,
+        0.604,
+        -0.019000000000000045
+      ],
+      "kind": "display-surface"
+    },
+    "display-surface-02": {
+      "position": [
+        0.0,
+        0.797,
+        -0.019000000000000045
+      ],
+      "kind": "display-surface"
+    },
+    "display-surface-03": {
+      "position": [
+        0.0,
+        1.047,
+        -0.019000000000000045
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "839595d4c948a0ea072a3fbc1eb417551122de5c8b87c9f0a3c9295d0a59700e",
+  "fileSHA256": "b4f8fb0b0f1f23d4f8e241c869955de825beee69922e151275a2b02baf194c9b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

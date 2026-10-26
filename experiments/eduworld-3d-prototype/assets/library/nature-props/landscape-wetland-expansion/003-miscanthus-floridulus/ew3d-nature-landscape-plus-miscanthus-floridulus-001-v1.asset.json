@@ -1,0 +1,73 @@
+{
+  "number": 3,
+  "koreanName": "큰억새",
+  "scientificName": "Miscanthus floridulus",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "plume",
+  "height": 1.7,
+  "seed": 2873808963,
+  "variantCount": 2,
+  "slug": "miscanthus-floridulus",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가는 잎 위의 깃털 꽃차례",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-miscanthus-floridulus-001-v1",
+  "glb": "003-miscanthus-floridulus/ew3d-nature-landscape-plus-miscanthus-floridulus-001-v1.glb",
+  "preview": "003-miscanthus-floridulus/ew3d-nature-landscape-plus-miscanthus-floridulus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.9538,
+    "depth": 1.4798,
+    "height": 1.9153
+  },
+  "triangles": 5904,
+  "bytes": 750940,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.3418910825017254,
+        0.0014523882780286064,
+        -0.15946057581126422
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.30788406196089385,
+        0.0014523882780286064,
+        0.09317368492274919
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.0321089174982746,
+        0.0014523882780286064,
+        -0.15946057581126422
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "9ec595c7147186c87c4c3c2f10d9934a1a6c747910702f81f1ee1175bbdf12d4",
+  "fileSHA256": "7a4c9a125241a85b2db8fceb2187db29c529c80c1d6ae2b57ff2019f86d6939e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

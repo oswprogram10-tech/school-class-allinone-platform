@@ -1,0 +1,116 @@
+{
+  "number": 4,
+  "slug": "cabinet",
+  "koreanName": "수납장·사물함",
+  "scientificName": "original furniture design",
+  "group": "수납장·사물함",
+  "form": "cabinet",
+  "placement": "floor-or-wall-anchor",
+  "kind": "furniture",
+  "variantCount": 6,
+  "designNames": [
+    "낮은 양문 수납장",
+    "세 칸 키높은 사물함",
+    "네 단 서랍장",
+    "여섯 칸 개방·문 혼합장",
+    "중앙 전시형 수납장",
+    "미닫이 전면 수납장"
+  ],
+  "existingRule": "높이0.8~1.8. 문과 손잡이 위치를 명확히 하고 개폐용이 필요하면 문을 독립 부품으로 설계합니다.",
+  "variant": 3,
+  "variantName": "네 단 서랍장",
+  "assetId": "ew3d-interior-plus-cabinet-003-v1",
+  "glb": "004-cabinet/ew3d-interior-plus-cabinet-003-v1.glb",
+  "preview": "004-cabinet/ew3d-interior-plus-cabinet-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.055,
+    "depth": 0.5425,
+    "height": 0.95
+  },
+  "triangles": 216,
+  "bytes": 34584,
+  "anchors": {
+    "slot-0": {
+      "position": [
+        0.0,
+        0.15,
+        -0.033750000000000016
+      ],
+      "kind": "shelf-surface"
+    },
+    "slot-1": {
+      "position": [
+        0.0,
+        0.5475,
+        -0.033750000000000016
+      ],
+      "kind": "shelf-surface"
+    },
+    "hinge-2": {
+      "position": [
+        -0.47,
+        0.225,
+        0.21625
+      ],
+      "kind": "static-door-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "hinge-3": {
+      "position": [
+        -0.47,
+        0.41500000000000004,
+        0.21625
+      ],
+      "kind": "static-door-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "hinge-4": {
+      "position": [
+        -0.47,
+        0.605,
+        0.21625
+      ],
+      "kind": "static-door-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "hinge-5": {
+      "position": [
+        -0.47,
+        0.795,
+        0.21625
+      ],
+      "kind": "static-door-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Static furniture; host supplies sitting, storage, interactive displays, wheel movement and door animations.",
+    "Open shelves, knee space and sink openings are actual geometric spaces. Surface, seating, shelf and approach anchors are embedded GLB nodes."
+  ],
+  "geometrySHA256": "d51ac74c5f02ced5533b048b44cc4f5e2d8bd1f944193f6e9322a797bca1cd9c",
+  "fileSHA256": "e8b189beffd3c13379e221066e38429a18ad847a53ee274fdc6921bc3ca9bb99",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

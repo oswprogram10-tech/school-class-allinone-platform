@@ -1,0 +1,78 @@
+{
+  "number": 294,
+  "koreanName": "줄사철나무",
+  "scientificName": "Euonymus fortunei",
+  "modeledTaxon": "Euonymus fortunei",
+  "slug": "euonymus-fortunei",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "줄사철나무"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-euonymus-fortunei-001-v1",
+  "glb": "294-euonymus-fortunei/ew3d-nature-flower-groundcover-euonymus-fortunei-001-v1.glb",
+  "preview": "294-euonymus-fortunei/ew3d-nature-flower-groundcover-euonymus-fortunei-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.595,
+    "depth": 0.6631,
+    "height": 0.1758
+  },
+  "triangles": 6804,
+  "bytes": 864736,
+  "habit": "woody-mat",
+  "floralArchitecture": "berry",
+  "leafType": "oval",
+  "signature": "woody-mat / berry / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "E4C4BD",
+  "foliageColor": "9DB58E",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0029206520039996298,
+        0.002702947110927464,
+        0.013830728926987834
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.034615755813323185,
+        0.002702947110927464,
+        0.013830728926987834
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.07071786677356806,
+        0.002702947110927464,
+        0.07593893402469817
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.00796254088146812,
+        0.002702947110927464,
+        -0.11018683895244534
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "230906ddcd1e1846e48f38fc3967862ad9909e3895d10af8062edf7a78f1d988",
+  "fileSHA256": "1074e9ecaba4a2d5c86aee4d9d59e3acdfceeb729e97b3c98c3557d85307f50e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

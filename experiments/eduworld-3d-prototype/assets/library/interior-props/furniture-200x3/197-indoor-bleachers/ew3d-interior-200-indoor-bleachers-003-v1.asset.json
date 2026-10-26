@@ -1,0 +1,87 @@
+{
+  "number": 197,
+  "localIndex": 6,
+  "groupNumber": 20,
+  "group": "공간 구획·다목적 가구",
+  "koreanName": "계단식 실내 관람석",
+  "scientificName": "indoor bleachers",
+  "slug": "indoor-bleachers",
+  "form": "indoor-bleachers",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "5단 높이 구성 · 다단·모듈형",
+  "designFeatures": [
+    "5단 높이 구성",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-indoor-bleachers-003-v1",
+  "glb": "197-indoor-bleachers/ew3d-interior-200-indoor-bleachers-003-v1.glb",
+  "preview": "197-indoor-bleachers/ew3d-interior-200-indoor-bleachers-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.544,
+    "depth": 2.328,
+    "height": 1.128
+  },
+  "triangles": 200,
+  "bytes": 31596,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        0.0,
+        0.252,
+        0.9312000000000001
+      ],
+      "kind": "seat"
+    },
+    "seat-01": {
+      "position": [
+        0.0,
+        0.472,
+        0.4656000000000002
+      ],
+      "kind": "seat"
+    },
+    "seat-02": {
+      "position": [
+        0.0,
+        0.6920000000000001,
+        2.220446049250313e-16
+      ],
+      "kind": "seat"
+    },
+    "seat-03": {
+      "position": [
+        0.0,
+        0.912,
+        -0.4655999999999997
+      ],
+      "kind": "seat"
+    },
+    "seat-04": {
+      "position": [
+        0.0,
+        1.1320000000000001,
+        -0.9311999999999997
+      ],
+      "kind": "seat"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "d14a84d993b55796d75d8b419f7c5bb1cf2a0b45f08599b1560e5c4af70eac6b",
+  "fileSHA256": "fd838536aacbc6c93f51794ec61671139d0e69029298377ade9c989abeddb3a3",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "number": 164,
+  "koreanName": "산괴불주머니",
+  "scientificName": "Corydalis speciosa",
+  "modeledTaxon": "Corydalis speciosa",
+  "slug": "corydalis-speciosa",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "산괴불주머니"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-corydalis-speciosa-001-v1",
+  "glb": "164-corydalis-speciosa/ew3d-nature-flower-groundcover-corydalis-speciosa-001-v1.glb",
+  "preview": "164-corydalis-speciosa/ew3d-nature-flower-groundcover-corydalis-speciosa-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2609,
+    "depth": 0.2972,
+    "height": 0.5855
+  },
+  "triangles": 7932,
+  "bytes": 1006256,
+  "habit": "clump",
+  "floralArchitecture": "spur-spike",
+  "leafType": "pinnate",
+  "signature": "clump / spur-spike / pinnate 잎 / 5갈래 기본 화피",
+  "petalColor": "C3AFD5",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.004368691370426059,
+        0.0007225887958338836,
+        0.0016791323801465668
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.004368691370426059,
+        0.0007225887958338836,
+        0.0016791323801465668
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "4e3e4546e06b3508b2ed71ae354031b7004fd4634268ce7ccf97df1b1d9dbcab",
+  "fileSHA256": "db2839b66f8336941be5d4e0c6e2512f08bf33a67f9ca83286ed0cdb4ec0f1cb",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

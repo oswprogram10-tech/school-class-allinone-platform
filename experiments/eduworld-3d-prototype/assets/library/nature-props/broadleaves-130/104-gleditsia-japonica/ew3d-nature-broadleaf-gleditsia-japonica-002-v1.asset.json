@@ -1,0 +1,79 @@
+{
+  "number": 104,
+  "koreanName": "주엽나무",
+  "scientificName": "Gleditsia japonica",
+  "slug": "gleditsia-japonica",
+  "groupNumber": 21,
+  "group": "콩과 나무",
+  "architecture": "legume",
+  "leafType": "compound",
+  "signature": "작은 겹잎·긴 꼬투리·가시",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-gleditsia-japonica-002-v1",
+  "glb": "104-gleditsia-japonica/ew3d-nature-broadleaf-gleditsia-japonica-002-v1.glb",
+  "preview": "104-gleditsia-japonica/ew3d-nature-broadleaf-gleditsia-japonica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.5439,
+    "depth": 6.9014,
+    "height": 6.1947
+  },
+  "triangles": 5618,
+  "bytes": 715584,
+  "geometrySHA256": "80d90693b5b5c601b03f8dbdad1797a80f391fd1568fcec4166f0a35031676e3",
+  "fileSHA256": "1175040827e1c638254620e42eb6207e6a88c5e0a143b4dc1fccef00a02af416",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.2258877342909873,
+        0.0022543797206226873,
+        0.11793364048667221
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.17171325327336917,
+        2.045134379720623,
+        0.17396622294469016
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.018926507721407387,
+        4.9817743797206235,
+        0.14366442710663646
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.32175360000000003,
+      "height": 2.0428800000000003,
+      "center": [
+        0.2258877342909873,
+        1.0236943797206228,
+        0.11793364048667221
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

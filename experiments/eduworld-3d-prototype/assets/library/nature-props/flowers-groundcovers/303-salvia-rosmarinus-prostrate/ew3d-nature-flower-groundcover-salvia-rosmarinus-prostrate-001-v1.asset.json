@@ -1,0 +1,78 @@
+{
+  "number": 303,
+  "koreanName": "포복로즈마리",
+  "scientificName": "Salvia rosmarinus prostrate",
+  "modeledTaxon": "Salvia rosmarinus prostrate",
+  "slug": "salvia-rosmarinus-prostrate",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "horticultural-form",
+  "scopeNote": "포복 원예형",
+  "sourceLabels": [
+    "포복로즈마리"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-salvia-rosmarinus-prostrate-001-v1",
+  "glb": "303-salvia-rosmarinus-prostrate/ew3d-nature-flower-groundcover-salvia-rosmarinus-prostrate-001-v1.glb",
+  "preview": "303-salvia-rosmarinus-prostrate/ew3d-nature-flower-groundcover-salvia-rosmarinus-prostrate-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6506,
+    "depth": 0.7068,
+    "height": 0.2581
+  },
+  "triangles": 5556,
+  "bytes": 707664,
+  "habit": "woody-mat",
+  "floralArchitecture": "snap",
+  "leafType": "needle",
+  "signature": "woody-mat / snap / needle 잎 / 5갈래 기본 화피",
+  "petalColor": "ACC1DB",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.015254617537862392,
+        0.00302151570367495,
+        -0.013481202592037361
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.025810953958991203,
+        0.00302151570367495,
+        -0.013481202592037361
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.08942610949193243,
+        0.00302151570367495,
+        0.05446640042298069
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        -0.003348189577913295,
+        0.00302151570367495,
+        -0.14915887120124396
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "37d16188acde6ae0d2e945258a3d48d27b244674c61bb47d974924a4b2c550a3",
+  "fileSHA256": "f278bb4f04666c5861911513035b6e96217100648b859fa7517a33df0f5f8a8d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

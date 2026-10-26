@@ -1,0 +1,80 @@
+{
+  "number": 34,
+  "koreanName": "두메오리나무",
+  "scientificName": "Alnus maximowiczii",
+  "slug": "alnus-maximowiczii",
+  "groupNumber": 7,
+  "group": "오리나무",
+  "architecture": "shrub",
+  "leafType": "oval",
+  "signature": "낮은 여러 줄기·넓은 잎",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-alnus-maximowiczii-002-v1",
+  "glb": "034-alnus-maximowiczii/ew3d-nature-broadleaf-alnus-maximowiczii-002-v1.glb",
+  "preview": "034-alnus-maximowiczii/ew3d-nature-broadleaf-alnus-maximowiczii-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.8761,
+    "depth": 5.9401,
+    "height": 3.6964
+  },
+  "triangles": 5568,
+  "bytes": 709428,
+  "geometrySHA256": "3bb7a4b54743a7d1fe0c7a9dd8945ceeac0514823243099d4079a754fe575a36",
+  "fileSHA256": "fad4a6b79a867144922b3ba3825abf77a9f406db2e6ca23bbcdd4d6d8352713c",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.008185605247754468,
+        0.002609960003695933,
+        0.02553048781012457
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.005019644082323804,
+        0.764209960003696,
+        0.02483555808043695
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.4941072393663213,
+        2.972849960003696,
+        -0.28530652156829045
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.1652672,
+      "height": 0.7616,
+      "center": [
+        -0.008185605247754468,
+        0.383409960003696,
+        0.02553048781012457
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

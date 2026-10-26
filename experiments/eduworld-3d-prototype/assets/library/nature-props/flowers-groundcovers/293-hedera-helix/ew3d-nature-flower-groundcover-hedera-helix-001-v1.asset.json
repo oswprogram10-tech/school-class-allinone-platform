@@ -1,0 +1,78 @@
+{
+  "number": 293,
+  "koreanName": "서양송악·잉글리시아이비",
+  "scientificName": "Hedera helix",
+  "modeledTaxon": "Hedera helix",
+  "slug": "hedera-helix",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "담쟁이덩굴"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-hedera-helix-001-v1",
+  "glb": "293-hedera-helix/ew3d-nature-flower-groundcover-hedera-helix-001-v1.glb",
+  "preview": "293-hedera-helix/ew3d-nature-flower-groundcover-hedera-helix-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4618,
+    "depth": 0.5261,
+    "height": 0.1276
+  },
+  "triangles": 4182,
+  "bytes": 533644,
+  "habit": "woody-mat",
+  "floralArchitecture": "foliage",
+  "leafType": "ivy",
+  "signature": "woody-mat / foliage / ivy 잎",
+  "petalColor": "B7C99D",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0007506320404912087,
+        0.0020222970166184945,
+        0.016752759861469846
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.03365725577061518,
+        0.0020222970166184945,
+        0.016752759861469846
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.06289720107420257,
+        0.0020222970166184945,
+        0.07368447702394658
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.009225487188930395,
+        0.0020222970166184945,
+        -0.09692840491510556
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "0175056efc0ae46b5c852bd45eeb1e6297cdc04e5b50018d26fe7d3fb0b7a396",
+  "fileSHA256": "aa39f95fa9d26c505b2851b7f37baed343a0ad1abac9c9a0807eefbf46526c4d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

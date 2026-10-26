@@ -1,0 +1,65 @@
+{
+  "number": 256,
+  "koreanName": "워터호손",
+  "scientificName": "Aponogeton distachyos",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "water-hawthorn",
+  "height": 0.08,
+  "seed": 2513123138,
+  "variantCount": 2,
+  "slug": "aponogeton-distachyos",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "뜬잎과 두 갈래 흰 꽃차례",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-aponogeton-distachyos-001-v1",
+  "glb": "256-aponogeton-distachyos/ew3d-nature-landscape-plus-aponogeton-distachyos-001-v1.glb",
+  "preview": "256-aponogeton-distachyos/ew3d-nature-landscape-plus-aponogeton-distachyos-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8155,
+    "depth": 1.0268,
+    "height": 0.1648
+  },
+  "triangles": 896,
+  "bytes": 119624,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        -0.028897875494522496,
+        0.12002584062762625,
+        0.0047479145179227245
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        -0.028897875494522496,
+        -0.019974159372373766,
+        0.0047479145179227245
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "109fb71e3676964554a3d1aa553b2e836d90935746a6cc318974aac03c5df033",
+  "fileSHA256": "cd65870a465cba3489d4d45f06bccab64de03c9e7e4d7885551e8b8e86131db0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

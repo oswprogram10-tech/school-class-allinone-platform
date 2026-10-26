@@ -1,0 +1,65 @@
+{
+  "number": 272,
+  "koreanName": "어리연꽃",
+  "scientificName": "Nymphoides indica",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "fringed-water",
+  "height": 0.07,
+  "seed": 650072721,
+  "variantCount": 2,
+  "slug": "nymphoides-indica",
+  "source": {
+    "title": "UF/IFAS aquatic plant identification cards bibliography",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/349426/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "작은 뜬잎·갈라진 꽃 가장자리",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-nymphoides-indica-001-v1",
+  "glb": "272-nymphoides-indica/ew3d-nature-landscape-plus-nymphoides-indica-001-v1.glb",
+  "preview": "272-nymphoides-indica/ew3d-nature-landscape-plus-nymphoides-indica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8155,
+    "depth": 1.0268,
+    "height": 0.1669
+  },
+  "triangles": 1136,
+  "bytes": 149840,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        -0.028897875494522496,
+        0.12254542477006007,
+        0.0047479145179227245
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        -0.028897875494522496,
+        -0.017454575229939942,
+        0.0047479145179227245
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "2cd5734aab328ef7efe8625ccc05f3bca25104c9b674cdea8b19850af4bd27b1",
+  "fileSHA256": "61f06367861948578031556fe43e1a19f6fda6827471ef50288c08c38d706563",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

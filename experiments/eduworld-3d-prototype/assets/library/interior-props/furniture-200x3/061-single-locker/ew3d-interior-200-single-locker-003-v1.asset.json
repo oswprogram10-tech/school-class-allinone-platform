@@ -1,0 +1,183 @@
+{
+  "number": 61,
+  "localIndex": 0,
+  "groupNumber": 7,
+  "group": "옷장·사물함",
+  "koreanName": "개인 사물함",
+  "scientificName": "single locker",
+  "slug": "single-locker",
+  "form": "single-locker",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "3열·4단 수납 · 이름표·통풍 슬롯 · 다단·모듈형",
+  "designFeatures": [
+    "3열·4단 수납",
+    "이름표·통풍 슬롯",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-single-locker-003-v1",
+  "glb": "061-single-locker/ew3d-interior-200-single-locker-003-v1.glb",
+  "preview": "061-single-locker/ew3d-interior-200-single-locker-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3674,
+    "depth": 0.5704,
+    "height": 1.8
+  },
+  "triangles": 500,
+  "bytes": 73932,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.4558000000000001,
+        0.049,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.049,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.4558,
+        0.049,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        -0.4558000000000001,
+        0.4877500000000001,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        0.0,
+        0.4877500000000001,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        0.4558,
+        0.4877500000000001,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-06": {
+      "position": [
+        -0.4558000000000001,
+        0.9265,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-07": {
+      "position": [
+        0.0,
+        0.9265,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-08": {
+      "position": [
+        0.4558,
+        0.9265,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-09": {
+      "position": [
+        -0.4558000000000001,
+        1.36525,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-10": {
+      "position": [
+        0.0,
+        1.36525,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-11": {
+      "position": [
+        0.4558,
+        1.36525,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-12": {
+      "position": [
+        -0.6704500000000001,
+        0.9,
+        0.23085999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-13": {
+      "position": [
+        -0.21465,
+        0.9,
+        0.23085999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-14": {
+      "position": [
+        0.24114999999999995,
+        0.9,
+        0.23085999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "71d2a925bbc51530882934f51e92dbfdf89df94456188c747b28204956fad9d6",
+  "fileSHA256": "8cd4403d33a09375dd8d14e1269019588838a715e347379869a9f23eb2d0d75f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

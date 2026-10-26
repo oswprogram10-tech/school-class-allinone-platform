@@ -1,0 +1,128 @@
+{
+  "number": 19,
+  "groupNumber": 4,
+  "group": "버스",
+  "name": "보닛형 스쿨버스",
+  "slug": "bonnet-school-bus",
+  "identifyingStructure": "돌출된 보닛·반복 창문",
+  "status": "generated",
+  "existingGLB": "ew3d-vehicle-bus-001-v1.glb",
+  "existingVariationName": "보닛형 스쿨버스",
+  "newGLBCreated": true,
+  "koreanName": "보닛형 스쿨버스",
+  "scientificName": "bonnet school bus",
+  "form": "bonnet-school-bus",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "2축 바퀴 · 돌출 보닛·학교 버스 · 창문·지붕 모듈 1",
+  "designFeatures": [
+    "2축 바퀴",
+    "돌출 보닛·학교 버스",
+    "창문·지붕 모듈 1"
+  ],
+  "assetId": "ew3d-v96-bonnet-school-bus-001-v1",
+  "glb": "019-bonnet-school-bus/ew3d-v96-bonnet-school-bus-001-v1.glb",
+  "preview": "019-bonnet-school-bus/ew3d-v96-bonnet-school-bus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.42,
+    "depth": 4.235,
+    "height": 2.003
+  },
+  "triangles": 1288,
+  "bytes": 171000,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.61,
+        0.27297981541091065,
+        1.394
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.61,
+        0.27297981541091065,
+        1.394
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.61,
+        0.27297981541091065,
+        -1.394
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.61,
+        0.27297981541091065,
+        -1.394
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "passenger-door": {
+      "position": [
+        -0.671,
+        0.09297981541091063,
+        -1.148
+      ],
+      "kind": "entry-reference"
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -2.1175
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "10ae20d0be3d3bd53e37c21c162e06c9f0bacf74e0c3a72feaaf4d305e6987ba",
+  "fileSHA256": "d834bde6d977757870b5476d92a40a54e2d2baacdd1b538a9e6138a9aff425de",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

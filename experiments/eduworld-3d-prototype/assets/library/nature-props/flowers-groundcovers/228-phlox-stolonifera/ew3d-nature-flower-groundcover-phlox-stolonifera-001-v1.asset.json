@@ -1,0 +1,78 @@
+{
+  "number": 228,
+  "koreanName": "지면플록스",
+  "scientificName": "Phlox stolonifera",
+  "modeledTaxon": "Phlox stolonifera",
+  "slug": "phlox-stolonifera",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "지면플록스"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-phlox-stolonifera-001-v1",
+  "glb": "228-phlox-stolonifera/ew3d-nature-flower-groundcover-phlox-stolonifera-001-v1.glb",
+  "preview": "228-phlox-stolonifera/ew3d-nature-flower-groundcover-phlox-stolonifera-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3229,
+    "depth": 0.3878,
+    "height": 0.1348
+  },
+  "triangles": 4386,
+  "bytes": 560072,
+  "habit": "mat",
+  "floralArchitecture": "star",
+  "leafType": "lance",
+  "signature": "mat / star / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "DAB5D8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.010923482213254856,
+        0.0031338508770888157,
+        0.016886866427446856
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04407500460319153,
+        0.0031338508770888157,
+        0.016886866427446856
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.04895387457450492,
+        0.0031338508770888157,
+        0.07173978580950122
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.020535334641234908,
+        0.0031338508770888157,
+        -0.09264335815635438
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "49cfa37639a990d3c0e2cb1723c25e26f7c53fda63fb020f1cc4015b1afc53cd",
+  "fileSHA256": "607aa4d140615c9e6303df51461de6aec97278ae0e4724b490d0efe6dbeb0aa3",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

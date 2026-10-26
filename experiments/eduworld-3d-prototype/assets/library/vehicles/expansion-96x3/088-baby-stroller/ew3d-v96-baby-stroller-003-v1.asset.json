@@ -1,0 +1,128 @@
+{
+  "number": 88,
+  "groupNumber": 15,
+  "group": "접근성·돌봄 이동 수단",
+  "name": "유모차",
+  "slug": "baby-stroller",
+  "identifyingStructure": "아기 좌석·접이식 차양",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "유모차",
+  "scientificName": "baby stroller",
+  "form": "baby-stroller",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 3,
+  "variantName": "다단 장비·운반형",
+  "visualSignature": "2축 바퀴 · 접힌 프레임·유모차 차양 · 좌석·보조 구조 3",
+  "designFeatures": [
+    "2축 바퀴",
+    "접힌 프레임·유모차 차양",
+    "좌석·보조 구조 3"
+  ],
+  "assetId": "ew3d-v96-baby-stroller-003-v1",
+  "glb": "088-baby-stroller/ew3d-v96-baby-stroller-003-v1.glb",
+  "preview": "088-baby-stroller/ew3d-v96-baby-stroller-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0,
+    "depth": 1.103,
+    "height": 1.047
+  },
+  "triangles": 1500,
+  "bytes": 197660,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.4,
+        0.11699134946181883,
+        0.2885
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.4,
+        0.11699134946181883,
+        0.2885
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.4,
+        0.11699134946181883,
+        -0.4315
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.4,
+        0.11699134946181883,
+        -0.4315
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "child-seat": {
+      "position": [
+        -0.0,
+        0.5469913494618188,
+        -0.07150000000000001
+      ],
+      "kind": "seat"
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -0.5515
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "f187dfd99ba40ca64246b13f6b230d8ef35f83c9cea6f8b29431367686ca4f3e",
+  "fileSHA256": "8d1b058f53d657ed7a353852c71288cf6cc968f8b28d82bf6036c66a182c6336",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

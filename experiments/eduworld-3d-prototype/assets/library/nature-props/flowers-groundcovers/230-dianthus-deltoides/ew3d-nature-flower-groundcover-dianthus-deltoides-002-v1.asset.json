@@ -1,0 +1,86 @@
+{
+  "number": 230,
+  "koreanName": "애기패랭이꽃",
+  "scientificName": "Dianthus deltoides",
+  "modeledTaxon": "Dianthus deltoides",
+  "slug": "dianthus-deltoides",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "애기패랭이꽃"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-dianthus-deltoides-002-v1",
+  "glb": "230-dianthus-deltoides/ew3d-nature-flower-groundcover-dianthus-deltoides-002-v1.glb",
+  "preview": "230-dianthus-deltoides/ew3d-nature-flower-groundcover-dianthus-deltoides-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2964,
+    "depth": 0.4273,
+    "height": 0.1242
+  },
+  "triangles": 6600,
+  "bytes": 839424,
+  "habit": "mat",
+  "floralArchitecture": "fringed",
+  "leafType": "lance",
+  "signature": "mat / fringed / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "DDB0CA",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.034231757718509954,
+        0.0027412633258060096,
+        -0.016431714929745156
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.06713422296366228,
+        0.0027412633258060096,
+        -0.006253789727898761
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.04203628003597403,
+        0.0027412633258060096,
+        0.01962602627540562
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.07739852565079994,
+        0.0027412633258060096,
+        -0.12218811583830025
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.0820007272782167,
+        0.0027412633258060096,
+        0.11278408765325629
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "0a77f90ee155036946ae2b53967d72550b249fff3b4afadd737342e2c240bbfc",
+  "fileSHA256": "67c69a81ce6c1b87532e52206e99df8e9ad9d35247ecc92af9bb38f8c6a4ef9a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

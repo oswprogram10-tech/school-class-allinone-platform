@@ -1,0 +1,79 @@
+{
+  "number": 114,
+  "koreanName": "센달나무",
+  "scientificName": "Machilus japonica",
+  "slug": "machilus-japonica",
+  "groupNumber": 23,
+  "group": "녹나무 계열",
+  "architecture": "laurel",
+  "leafType": "oval",
+  "signature": "길쭉한 잎·곧은 상록 수형",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-machilus-japonica-001-v1",
+  "glb": "114-machilus-japonica/ew3d-nature-broadleaf-machilus-japonica-001-v1.glb",
+  "preview": "114-machilus-japonica/ew3d-nature-broadleaf-machilus-japonica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.5523,
+    "depth": 5.1245,
+    "height": 5.4336
+  },
+  "triangles": 2080,
+  "bytes": 269068,
+  "geometrySHA256": "0c109f3849eb1f7a75970e9b5ac524db8e72757e4224a80f379138b46a6d1231",
+  "fileSHA256": "db31dd31fea835d1851d1ba6fae7fef7ab424a44bbde23ffb6ac3285ce130c3d",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.08949633032556914,
+        0.0015667453624289569,
+        -0.03599015045403675
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.10872003971308192,
+        1.7935667453624289,
+        -0.008683823720109882
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.19637183291696753,
+        4.3695667453624285,
+        -0.02345078075619842
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.28223999999999994,
+      "height": 1.7919999999999998,
+      "center": [
+        -0.08949633032556914,
+        0.8975667453624289,
+        -0.03599015045403675
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

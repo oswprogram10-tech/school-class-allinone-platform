@@ -1,0 +1,57 @@
+{
+  "number": 237,
+  "koreanName": "북미삼백초",
+  "scientificName": "Saururus cernuus",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "lizard-tail",
+  "height": 0.4,
+  "seed": 1461076080,
+  "variantCount": 2,
+  "slug": "saururus-cernuus",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "고개 숙인 흰 꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-saururus-cernuus-002-v1",
+  "glb": "237-saururus-cernuus/ew3d-nature-landscape-plus-saururus-cernuus-002-v1.glb",
+  "preview": "237-saururus-cernuus/ew3d-nature-landscape-plus-saururus-cernuus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.451,
+    "depth": 0.4628,
+    "height": 0.4126
+  },
+  "triangles": 3776,
+  "bytes": 482116,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.03304147204401332,
+        0.0004910582158734062,
+        0.026188939858269145
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "8f620e8300be443cca6cb95e3dc61eb5f01313b8c45c68e4f3f5f78a781a6bd7",
+  "fileSHA256": "17a3ce633ce2b1dc57de74aa55e8f47ab454e572e87b369523557633f2743ced",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

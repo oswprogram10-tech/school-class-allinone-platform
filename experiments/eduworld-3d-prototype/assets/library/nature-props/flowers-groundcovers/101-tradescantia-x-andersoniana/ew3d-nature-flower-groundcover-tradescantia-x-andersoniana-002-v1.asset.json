@@ -1,0 +1,62 @@
+{
+  "number": 101,
+  "koreanName": "자주달개비",
+  "scientificName": "Tradescantia x andersoniana",
+  "modeledTaxon": "Tradescantia x andersoniana",
+  "slug": "tradescantia-x-andersoniana",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "자주달개비"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-tradescantia-x-andersoniana-002-v1",
+  "glb": "101-tradescantia-x-andersoniana/ew3d-nature-flower-groundcover-tradescantia-x-andersoniana-002-v1.glb",
+  "preview": "101-tradescantia-x-andersoniana/ew3d-nature-flower-groundcover-tradescantia-x-andersoniana-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5122,
+    "depth": 0.5078,
+    "height": 0.3381
+  },
+  "triangles": 850,
+  "bytes": 113984,
+  "habit": "clump",
+  "floralArchitecture": "flat",
+  "leafType": "blade",
+  "signature": "clump / flat / blade 잎 / 3갈래 기본 화피",
+  "petalColor": "AAB4DC",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.004626323939297627,
+        0.0012944949246193203,
+        -0.020249578557895956
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.004626323939297627,
+        0.0012944949246193203,
+        -0.020249578557895956
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "25dd8525798c61de0cf6c63fec239e546a6c10c1f849097e5ece7712264a7a6a",
+  "fileSHA256": "e6d840671674ff54d7e6ce7bf121699d4f14d6e053698878acf8db013f55e6a3",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

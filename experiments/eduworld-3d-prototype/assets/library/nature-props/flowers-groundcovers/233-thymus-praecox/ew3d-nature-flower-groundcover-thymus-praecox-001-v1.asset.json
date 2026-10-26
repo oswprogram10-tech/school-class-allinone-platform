@@ -1,0 +1,78 @@
+{
+  "number": 233,
+  "koreanName": "크리핑타임",
+  "scientificName": "Thymus praecox",
+  "modeledTaxon": "Thymus praecox",
+  "slug": "thymus-praecox",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "크리핑타임"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-thymus-praecox-001-v1",
+  "glb": "233-thymus-praecox/ew3d-nature-flower-groundcover-thymus-praecox-001-v1.glb",
+  "preview": "233-thymus-praecox/ew3d-nature-flower-groundcover-thymus-praecox-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2738,
+    "depth": 0.301,
+    "height": 0.1209
+  },
+  "triangles": 7536,
+  "bytes": 956928,
+  "habit": "mat",
+  "floralArchitecture": "thyme",
+  "leafType": "tiny",
+  "signature": "mat / thyme / tiny 잎 / 5갈래 기본 화피",
+  "petalColor": "D0B5D1",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.01386368399763007,
+        0.0020861574198946385,
+        0.0038326218921620747
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04362034663249113,
+        0.0020861574198946385,
+        0.0038326218921620747
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.039881971614898766,
+        0.0020861574198946385,
+        0.053068364293075106
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.022491241025970176,
+        0.0020861574198946385,
+        -0.09448123238350471
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "298e7d7da65a4344e0944fba17e0b531a45c06729685c31ee25cee2fe07fe307",
+  "fileSHA256": "4cd17333fe3198fe5a0efc366fef07baca6563102aeac809bef3891c55750e8b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

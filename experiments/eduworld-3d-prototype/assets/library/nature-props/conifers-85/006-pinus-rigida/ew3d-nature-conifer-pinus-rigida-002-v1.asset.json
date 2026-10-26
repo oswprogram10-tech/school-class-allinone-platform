@@ -1,0 +1,77 @@
+{
+  "number": 6,
+  "koreanName": "리기다소나무",
+  "scientificName": "Pinus rigida",
+  "slug": "pinus-rigida",
+  "groupNumber": 2,
+  "group": "도입 소나무류",
+  "architecture": "pine",
+  "signature": "3엽 다발·거친 가지·줄기의 잎눈",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-pinus-rigida-002-v1",
+  "glb": "006-pinus-rigida/ew3d-nature-conifer-pinus-rigida-002-v1.glb",
+  "preview": "006-pinus-rigida/ew3d-nature-conifer-pinus-rigida-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.3041,
+    "depth": 4.8468,
+    "height": 6.9315
+  },
+  "triangles": 10526,
+  "bytes": 1333808,
+  "geometrySHA256": "ce39f8c75a45c1e092ecb6a297053e03c73b500c2f3cb6e422f48aee0eb5cf0c",
+  "fileSHA256": "d4d4ec95081e4580950ebcd6a4e9ca58007cb4ba64f9a6d661335d2d013f0ea4",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.35487487901656234,
+        0.01189852060194396,
+        -0.1348183337913953
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.19568779188677068,
+        1.704798520601944,
+        -0.03808327591169357
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.47646335681779317,
+        6.250548520601944,
+        -0.49783314138076085
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.2818365,
+      "height": 1.6929,
+      "center": [
+        -0.35487487901656234,
+        0.858348520601944,
+        -0.1348183337913953
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

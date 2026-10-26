@@ -1,0 +1,80 @@
+{
+  "number": 24,
+  "koreanName": "박달나무",
+  "scientificName": "Betula schmidtii",
+  "slug": "betula-schmidtii",
+  "groupNumber": 5,
+  "group": "자작나무",
+  "architecture": "birch",
+  "leafType": "toothed",
+  "signature": "짙고 단단한 수피·작은 타원형 잎",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-betula-schmidtii-003-v1",
+  "glb": "024-betula-schmidtii/ew3d-nature-broadleaf-betula-schmidtii-003-v1.glb",
+  "preview": "024-betula-schmidtii/ew3d-nature-broadleaf-betula-schmidtii-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.7069,
+    "depth": 4.859,
+    "height": 5.8092
+  },
+  "triangles": 3384,
+  "bytes": 433632,
+  "geometrySHA256": "2e5c3a2cf4348a3d2af87f399313a74b49488c4c358bb374de4010db86349276",
+  "fileSHA256": "f7faa85fe6cf849e9c9f493e5dc49cc349c16e61c7228f668f5f7194c51e3e0d",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.07314020252850462,
+        0.010580980300563664,
+        -0.04144807774199988
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.09002994341124737,
+        1.9235409803005636,
+        0.113137549502701
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.3650631439540166,
+        4.6734209803005635,
+        0.42876163805318845
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.25107599999999997,
+      "height": 1.91296,
+      "center": [
+        0.07314020252850462,
+        0.9670609803005636,
+        -0.04144807774199988
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

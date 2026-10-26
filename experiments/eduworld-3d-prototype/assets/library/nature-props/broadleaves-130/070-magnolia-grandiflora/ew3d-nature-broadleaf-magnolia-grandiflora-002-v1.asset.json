@@ -1,0 +1,79 @@
+{
+  "number": 70,
+  "koreanName": "태산목",
+  "scientificName": "Magnolia grandiflora",
+  "slug": "magnolia-grandiflora",
+  "groupNumber": 14,
+  "group": "목련",
+  "architecture": "magnolia",
+  "leafType": "large-oval",
+  "signature": "큰 상록 잎·두꺼운 수관·흰 꽃",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-magnolia-grandiflora-002-v1",
+  "glb": "070-magnolia-grandiflora/ew3d-nature-broadleaf-magnolia-grandiflora-002-v1.glb",
+  "preview": "070-magnolia-grandiflora/ew3d-nature-broadleaf-magnolia-grandiflora-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.0372,
+    "depth": 6.8456,
+    "height": 6.5264
+  },
+  "triangles": 6020,
+  "bytes": 766224,
+  "geometrySHA256": "e04406cbc045b0a1f0475e22d79a492dfdb7d0d4b28af7a1756b0cfde8bdea46",
+  "fileSHA256": "8b1c8704b04afa5e311acf61d369a5decf0ef6f48b1e42b124744aff7baeaa50",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        0.09893853900222083,
+        0.008011478485992566,
+        0.01105974200318327
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.08345281954692878,
+        2.1584114784859927,
+        0.07004140774846532
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.3164184654166656,
+        5.249611478485994,
+        0.038144780550514054
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.338688,
+      "height": 2.1504000000000003,
+      "center": [
+        0.09893853900222083,
+        1.0832114784859928,
+        0.01105974200318327
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

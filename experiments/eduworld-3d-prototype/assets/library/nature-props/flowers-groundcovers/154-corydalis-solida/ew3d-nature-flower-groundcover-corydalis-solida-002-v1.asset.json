@@ -1,0 +1,62 @@
+{
+  "number": 154,
+  "koreanName": "코리달리스",
+  "scientificName": "Corydalis solida",
+  "modeledTaxon": "Corydalis solida",
+  "slug": "corydalis-solida",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "코리달리스"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-corydalis-solida-002-v1",
+  "glb": "154-corydalis-solida/ew3d-nature-flower-groundcover-corydalis-solida-002-v1.glb",
+  "preview": "154-corydalis-solida/ew3d-nature-flower-groundcover-corydalis-solida-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2776,
+    "depth": 0.2929,
+    "height": 0.6059
+  },
+  "triangles": 9910,
+  "bytes": 1255492,
+  "habit": "clump",
+  "floralArchitecture": "spur-spike",
+  "leafType": "pinnate",
+  "signature": "clump / spur-spike / pinnate 잎 / 5갈래 기본 화피",
+  "petalColor": "C3AFD5",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.01193560715572789,
+        0.0010716678065817139,
+        -0.009652557255037802
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.01193560715572789,
+        0.0010716678065817139,
+        -0.009652557255037802
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "3c941422ff8b0c8d5c5a57e83c94136ae71d853a72e21496595c6f21e0930a01",
+  "fileSHA256": "920ecf0ce276620b5bde779c179cc010d9aaf4bf444c4e9d695841794a21c44d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "number": 51,
+  "koreanName": "블루무어그라스",
+  "scientificName": "Sesleria caerulea",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "tuft",
+  "height": 0.25,
+  "seed": 1155318943,
+  "variantCount": 2,
+  "slug": "sesleria-caerulea",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "낮은 잎 다발",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-sesleria-caerulea-001-v1",
+  "glb": "051-sesleria-caerulea/ew3d-nature-landscape-plus-sesleria-caerulea-001-v1.glb",
+  "preview": "051-sesleria-caerulea/ew3d-nature-landscape-plus-sesleria-caerulea-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3997,
+    "depth": 0.2586,
+    "height": 0.2143
+  },
+  "triangles": 1272,
+  "bytes": 166616,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.1015586202390575,
+        0.00022589239103425017,
+        -0.03860080013322464
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.10692538333183638,
+        0.00022589239103425017,
+        0.04245832095790265
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.018441379760942497,
+        0.00022589239103425017,
+        -0.03860080013322464
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "607128143d7927f90acf78c5c4748b8b9d63f0273d636dbe16d676219a1d4b62",
+  "fileSHA256": "61d646952d135f9284f87640dfc0be35535f3b637cd97aee5a32e3a1444e59a7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

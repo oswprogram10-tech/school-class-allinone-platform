@@ -1,0 +1,62 @@
+{
+  "number": 7,
+  "koreanName": "페튜니아",
+  "scientificName": "Petunia x atkinsiana",
+  "modeledTaxon": "Petunia x atkinsiana",
+  "slug": "petunia-x-atkinsiana",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "페튜니아"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-petunia-x-atkinsiana-002-v1",
+  "glb": "007-petunia-x-atkinsiana/ew3d-nature-flower-groundcover-petunia-x-atkinsiana-002-v1.glb",
+  "preview": "007-petunia-x-atkinsiana/ew3d-nature-flower-groundcover-petunia-x-atkinsiana-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4418,
+    "depth": 0.3804,
+    "height": 0.4071
+  },
+  "triangles": 1658,
+  "bytes": 215724,
+  "habit": "clump",
+  "floralArchitecture": "funnel",
+  "leafType": "oval",
+  "signature": "clump / funnel / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "C5B1DF",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.016648840058522046,
+        0.0012956217757487069,
+        -0.04667383505999165
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.016648840058522046,
+        0.0012956217757487069,
+        -0.04667383505999165
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "881989656a38038cb7a90c0604d40ed70435e2cf248b831fce2485ba368a79ca",
+  "fileSHA256": "d0c769a9eabddea9d1777dbcf990a0d4e39e3aa7c139d4f9bba99bb52a9008c7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

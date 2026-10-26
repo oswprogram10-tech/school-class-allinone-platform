@@ -1,0 +1,61 @@
+{
+  "number": 151,
+  "localIndex": 0,
+  "groupNumber": 16,
+  "group": "침실 가구",
+  "koreanName": "싱글 침대",
+  "scientificName": "single bed",
+  "slug": "single-bed",
+  "form": "single-bed",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "측면·뒤 보강대 · legs 침상 하부 · 보강·분할형",
+  "designFeatures": [
+    "측면·뒤 보강대",
+    "legs 침상 하부",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-single-bed-002-v1",
+  "glb": "151-single-bed/ew3d-interior-200-single-bed-002-v1.glb",
+  "preview": "151-single-bed/ew3d-interior-200-single-bed-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.816,
+    "depth": 2.0475,
+    "height": 0.955
+  },
+  "triangles": 180,
+  "bytes": 28812,
+  "anchors": {
+    "lie-down-00": {
+      "position": [
+        0.0,
+        0.5750000000000001,
+        0.0
+      ],
+      "kind": "lie-down",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "7c8558a2e7fcb1249ba59ac2a313c378ba3c7338b2950868efddaa65b12100a2",
+  "fileSHA256": "5975b96dd2400478bfe5bb34d63d4aedb2b8e8337c7e0ea44769482847c89f00",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

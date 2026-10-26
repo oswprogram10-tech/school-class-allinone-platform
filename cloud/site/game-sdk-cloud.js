@@ -30,24 +30,29 @@
   async function drain() {
     if (sending || fatal) return;
     sending = true; failed = false; retry.hidden = true;
+    let verifiedAnswerSaved = false;
     try {
       while (queue.length) {
-        const result = await api('mini-score', queue[0]);
+        const pending = queue[0];
+        const result = await api('mini-score', pending);
         if (result.status !== 'saved' || result.sequence !== queue[0].sequence) throw Error('저장 확인 응답이 올바르지 않습니다.');
+        if (pending.event_type === 'answer' && result.verified === true) verifiedAnswerSaved = true;
         queue.shift();
       }
       lock(false);
-      note('서버 저장 완료 · 학생 기기 보고 점수이며 공식 평가 점수가 아닙니다.');
+      note(verifiedAnswerSaved
+        ? '답안을 서버가 확인해 저장했습니다. 게임 점수는 공식 평가 점수가 아닙니다.'
+        : '서버 저장 완료 · 학생 기기 보고 점수이며 공식 평가 점수가 아닙니다.');
     } catch (error) {
       failed = true; fatal = !!error.fatal; lock(true);
       note(error.message + (fatal ? ' 선생님에게 새 QR을 요청한 뒤 다시 입장하세요.' : ' 이 창을 닫지 말고 저장 재시도를 눌러 주세요.'), !fatal);
     } finally { sending = false; }
   }
-  function enqueue(type, score, details) {
+  function enqueue(type, score, details, answer) {
     if (!session || fatal) return;
     if (queue.length >= 128) { fatal = true; lock(true); note('저장 대기 기록이 너무 많습니다. 게임을 멈추고 선생님에게 알려 주세요.'); return; }
     queue.push({class_id: session.class_id, run_id: session.run_id, sequence: sequence++,
-      event_type: type, score, details: JSON.parse(JSON.stringify(details || {}))});
+      event_type: type, score, details: JSON.parse(JSON.stringify(details || {})), ...(answer || {})});
     if (!failed) { note('점수를 서버에 저장하는 중입니다. 이 창을 닫지 마세요.'); void drain(); }
   }
   async function connect() {
@@ -65,8 +70,8 @@
       // Close the interrupted attempt at its last acknowledged device score.
       if (session.progress?.status === 'playing') {
         enqueue('finish', session.progress.score, {});
-      } else { lock(false); note('온라인 점수 저장 준비 완료 · 학생 기기 보고 점수입니다.'); }
-    } catch (error) { session = null; SDK.isInitialized = false; note(error.message + ' 개인 입장 QR과 게임 방 입장을 확인해 주세요.', !error.fatal); }
+      } else { lock(false); note('온라인 게임 연결 완료 · 점수는 참고용이며 답안 제출은 서버가 확인합니다.'); }
+    } catch (error) { session = null; SDK.isInitialized = false; note(error.message + ' 학생 로그인과 게임 방 입장을 확인해 주세요.', !error.fatal); }
   }
   const SDK = {
     studentName: '로그인 확인 중', currentScore: 0, isInitialized: false,
@@ -90,6 +95,10 @@
       if (!session || fatal) return;
       const type = playing ? 'score' : 'start'; playing = true;
       this.currentScore = score; enqueue(type, score, details);
+    },
+    submitAnswer(questionId, answer) {
+      if (!session || fatal || !playing) return;
+      enqueue('answer', this.currentScore, {}, {question_id: questionId, answer});
     },
     finishGame(score, details = {}) {
       if (!session || !playing || fatal) return;

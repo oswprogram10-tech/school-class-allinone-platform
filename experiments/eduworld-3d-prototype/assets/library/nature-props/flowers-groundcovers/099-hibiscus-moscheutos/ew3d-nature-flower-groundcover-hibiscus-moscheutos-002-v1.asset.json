@@ -1,0 +1,62 @@
+{
+  "number": 99,
+  "koreanName": "미국부용",
+  "scientificName": "Hibiscus moscheutos",
+  "modeledTaxon": "Hibiscus moscheutos",
+  "slug": "hibiscus-moscheutos",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "미국부용"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-hibiscus-moscheutos-002-v1",
+  "glb": "099-hibiscus-moscheutos/ew3d-nature-flower-groundcover-hibiscus-moscheutos-002-v1.glb",
+  "preview": "099-hibiscus-moscheutos/ew3d-nature-flower-groundcover-hibiscus-moscheutos-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6084,
+    "depth": 0.6652,
+    "height": 0.8883
+  },
+  "triangles": 1436,
+  "bytes": 187676,
+  "habit": "clump",
+  "floralArchitecture": "hibiscus",
+  "leafType": "lobed",
+  "signature": "clump / hibiscus / lobed 잎 / 5갈래 기본 화피",
+  "petalColor": "E1B8C7",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.013673188343100967,
+        0.0020871781808099996,
+        -0.023938140176325756
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.013673188343100967,
+        0.0020871781808099996,
+        -0.023938140176325756
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "c136857ddff12415543315496489a5b7c6b198e47581e74a0eb5d988ad78f013",
+  "fileSHA256": "56c9a9e0ad6b8a545a956aaf1563dccc52af98ec052609494cc0f89df4d67d46",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

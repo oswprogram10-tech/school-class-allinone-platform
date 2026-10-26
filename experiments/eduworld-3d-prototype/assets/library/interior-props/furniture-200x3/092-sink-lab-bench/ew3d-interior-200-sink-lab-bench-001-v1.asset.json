@@ -1,0 +1,56 @@
+{
+  "number": 92,
+  "localIndex": 1,
+  "groupNumber": 10,
+  "group": "과학·공작 가구",
+  "koreanName": "싱크 실험대",
+  "scientificName": "sink lab bench",
+  "slug": "sink-lab-bench",
+  "form": "sink-lab-bench",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · 뚫린 싱크 개구부 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "뚫린 싱크 개구부",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-sink-lab-bench-001-v1",
+  "glb": "092-sink-lab-bench/ew3d-interior-200-sink-lab-bench-001-v1.glb",
+  "preview": "092-sink-lab-bench/ew3d-interior-200-sink-lab-bench-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.8,
+    "depth": 0.75,
+    "height": 1.0247
+  },
+  "triangles": 224,
+  "bytes": 34316,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        -0.5940000000000001,
+        0.784,
+        0.0
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "8b14384199e0d9b3c112f05013ee5adabe4b0a549a0a8698125fd398742895b8",
+  "fileSHA256": "bac1ef6f9852e3fd668500b334344e75f6c7a94e9a06776920d0bb96c86cde74",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

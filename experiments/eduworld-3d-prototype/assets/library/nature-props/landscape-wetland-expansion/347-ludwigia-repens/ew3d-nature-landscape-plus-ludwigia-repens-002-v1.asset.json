@@ -1,0 +1,65 @@
+{
+  "number": 347,
+  "koreanName": "루드위지아 레펜스",
+  "scientificName": "Ludwigia repens",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "red-stem",
+  "height": 0.4,
+  "seed": 1659221322,
+  "variantCount": 2,
+  "slug": "ludwigia-repens",
+  "source": {
+    "title": "Tropica aquatic plant profiles",
+    "url": "https://tropica.com/en/plants/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "붉은 잎의 층층 배열",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-ludwigia-repens-002-v1",
+  "glb": "347-ludwigia-repens/ew3d-nature-landscape-plus-ludwigia-repens-002-v1.glb",
+  "preview": "347-ludwigia-repens/ew3d-nature-landscape-plus-ludwigia-repens-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3851,
+    "depth": 0.4033,
+    "height": 0.3985
+  },
+  "triangles": 2400,
+  "bytes": 308532,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0007974019149329103,
+        0.0004165270088774995,
+        0.011842057990295252
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.0007974019149329103,
+        0.5004165270088775,
+        0.011842057990295252
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "2b02acdc41bb3142c56c55b3e74b3a715a6a4d7de5e68060cdd2aac5826e1880",
+  "fileSHA256": "03698e946dfd9d837b3778573c85af83b635701f0eaba787bf397c149f583a90",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 46,
+  "slug": "marinedebris",
+  "variant": 3,
+  "koreanName": "해양 쓰레기 분류 전시대",
+  "variationName": "해양 쓰레기 비교 선반",
+  "assetId": "ew3d-prop-edu-marinedebris-003",
+  "glb": "ew3d-prop-edu-marinedebris-003-v1.glb",
+  "preview": "ew3d-prop-edu-marinedebris-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.75,
+    "height": 0.965
+  },
+  "triangles": 938,
+  "bytes": 124472,
+  "meshSHA256": "57ce256fe03ba220d1f31b7070e27df05b8c89cd4feccbd22927abeeffb1dc7d",
+  "features": [
+    "marine debris comparison shelves and indicators"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

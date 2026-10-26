@@ -1,0 +1,72 @@
+{
+  "number": 76,
+  "localIndex": 5,
+  "groupNumber": 8,
+  "group": "교실·학습 가구",
+  "koreanName": "자석 게시판",
+  "scientificName": "magnetic board",
+  "slug": "magnetic-board",
+  "form": "magnetic-board",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "다단·모듈형",
+  "designFeatures": [
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-magnetic-board-003-v1",
+  "glb": "076-magnetic-board/ew3d-interior-200-magnetic-board-003-v1.glb",
+  "preview": "076-magnetic-board/ew3d-interior-200-magnetic-board-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.9398,
+    "depth": 0.1576,
+    "height": 1.0825
+  },
+  "triangles": 228,
+  "bytes": 35148,
+  "anchors": {
+    "blank-display-00": {
+      "position": [
+        0.0,
+        0.5425,
+        -0.010427500000000006
+      ],
+      "kind": "blank-display",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "wall-mount-01": {
+      "position": [
+        0.0,
+        0.5425,
+        -0.0812375
+      ],
+      "kind": "wall-mount",
+      "normal": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "6f872fa1d200e380674cf04e84b36dceb8019eba887070bd6be9318db4b57571",
+  "fileSHA256": "58629d42c6935cf38618b0640ceceb27719b543d87c7313cbd95f51c90e034e3",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

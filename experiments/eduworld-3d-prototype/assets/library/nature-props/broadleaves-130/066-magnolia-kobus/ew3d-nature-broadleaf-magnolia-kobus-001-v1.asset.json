@@ -1,0 +1,79 @@
+{
+  "number": 66,
+  "koreanName": "목련",
+  "scientificName": "Magnolia kobus",
+  "slug": "magnolia-kobus",
+  "groupNumber": 14,
+  "group": "목련",
+  "architecture": "magnolia",
+  "leafType": "large-oval",
+  "signature": "가지 끝의 흰 꽃·열린 수형",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-magnolia-kobus-001-v1",
+  "glb": "066-magnolia-kobus/ew3d-nature-broadleaf-magnolia-kobus-001-v1.glb",
+  "preview": "066-magnolia-kobus/ew3d-nature-broadleaf-magnolia-kobus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.6675,
+    "depth": 4.4142,
+    "height": 4.1716
+  },
+  "triangles": 6432,
+  "bytes": 818096,
+  "geometrySHA256": "e4fabcd0129161426fb21f7b83e5dee0ddc245b8e8b8abd052c0c7fbbd0849cf",
+  "fileSHA256": "af50865bc2fa536a2d78de7af477a6910e827ec8ccf7da7ba2ddf179d4cd5d3d",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        0.06914099631903436,
+        0.004168945787282433,
+        0.13987728828647117
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.0943729129301194,
+        1.5081689457872824,
+        0.16279509822387409
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.017515617888118153,
+        3.6701689457872826,
+        0.15040140214001405
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.23687999999999998,
+      "height": 1.504,
+      "center": [
+        0.06914099631903436,
+        0.7561689457872824,
+        0.13987728828647117
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

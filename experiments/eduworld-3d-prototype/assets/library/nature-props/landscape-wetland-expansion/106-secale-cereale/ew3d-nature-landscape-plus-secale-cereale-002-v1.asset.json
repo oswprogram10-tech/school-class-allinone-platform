@@ -1,0 +1,81 @@
+{
+  "number": 106,
+  "koreanName": "호밀",
+  "scientificName": "Secale cereale",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "awned",
+  "height": 0.8,
+  "seed": 541741934,
+  "variantCount": 2,
+  "slug": "secale-cereale",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "길게 뻗은 까끄라기",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-secale-cereale-002-v1",
+  "glb": "106-secale-cereale/ew3d-nature-landscape-plus-secale-cereale-002-v1.glb",
+  "preview": "106-secale-cereale/ew3d-nature-landscape-plus-secale-cereale-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0813,
+    "depth": 1.0386,
+    "height": 1.0069
+  },
+  "triangles": 7056,
+  "bytes": 896448,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.2169025909766204,
+        0.0007816342898068006,
+        0.03478652369100682
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.18305312147378247,
+        0.0007816342898068006,
+        0.19029034159222544
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.006819210886828946,
+        0.0007816342898068006,
+        -0.19454014928331087
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.013305409023379622,
+        0.0007816342898068006,
+        0.03478652369100682
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "8e21a5e1389eeac175ead0682aa89b0d3cc562a2b962b48bf6d0ed9dd0cd0fd0",
+  "fileSHA256": "5fd5fd39c73874fe9d19a5990f61e1d8f02c1f76a71f23aa633d58594bf6fe2f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

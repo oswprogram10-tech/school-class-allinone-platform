@@ -1,0 +1,28 @@
+{
+  "ideaNumber": 20,
+  "slug": "plantcell",
+  "variant": 1,
+  "koreanName": "식물 세포 단면 모형",
+  "variationName": "세포벽·액포 절개형",
+  "assetId": "ew3d-prop-edu-plantcell-001",
+  "glb": "ew3d-prop-edu-plantcell-001-v1.glb",
+  "preview": "ew3d-prop-edu-plantcell-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.05,
+    "depth": 0.75,
+    "height": 0.596
+  },
+  "triangles": 1512,
+  "bytes": 196792,
+  "meshSHA256": "7b2ae3d4480362bffddd4c69d5a274f5ab91118ed75a7ce10747d5e0590edcc1",
+  "features": [
+    "rectangular cell wall, vacuole and chloroplasts",
+    "complete cutaway"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

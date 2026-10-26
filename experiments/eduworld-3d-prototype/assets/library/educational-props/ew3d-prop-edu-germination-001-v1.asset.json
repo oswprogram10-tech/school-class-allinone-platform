@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 30,
+  "slug": "germination",
+  "variant": 1,
+  "koreanName": "씨앗 발아 관찰대",
+  "variationName": "세 단계 투명 발아컵",
+  "assetId": "ew3d-prop-edu-germination-001",
+  "glb": "ew3d-prop-edu-germination-001-v1.glb",
+  "preview": "ew3d-prop-edu-germination-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.65,
+    "height": 0.7954
+  },
+  "triangles": 1364,
+  "bytes": 178928,
+  "meshSHA256": "bb5991f6e71f82b427da2af4e102ecf9fb7183362b6ed8da59e80f9c1caf74d4",
+  "features": [
+    "three transparent seed germination stages"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

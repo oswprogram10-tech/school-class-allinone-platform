@@ -1,0 +1,28 @@
+{
+  "ideaNumber": 21,
+  "slug": "animalcell",
+  "variant": 3,
+  "koreanName": "동물 세포 단면 모형",
+  "variationName": "소기관 비교 전시형",
+  "assetId": "ew3d-prop-edu-animalcell-003",
+  "glb": "ew3d-prop-edu-animalcell-003-v1.glb",
+  "preview": "ew3d-prop-edu-animalcell-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.95,
+    "depth": 0.75,
+    "height": 0.586
+  },
+  "triangles": 1926,
+  "bytes": 248996,
+  "meshSHA256": "503172b01bf6d780c65c5c9ceb52c35ea38e44e296b96a36aaed5ba8b49f7ecc",
+  "features": [
+    "rounded membrane, nucleus and mitochondria",
+    "detached organelle samples on holders"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

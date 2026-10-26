@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 48,
+  "slug": "moonphases",
+  "variant": 3,
+  "koreanName": "달의 위상 회전 모형",
+  "variationName": "태양·지구·공전 배열",
+  "assetId": "ew3d-prop-edu-moonphases-003",
+  "glb": "ew3d-prop-edu-moonphases-003-v1.glb",
+  "preview": "ew3d-prop-edu-moonphases-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0625,
+    "depth": 0.85,
+    "height": 0.6959
+  },
+  "triangles": 3886,
+  "bytes": 495956,
+  "meshSHA256": "57723427683ef535c84ef68e6df1196b328d6e0b6541bc7a77eb72f63f6f2ddb",
+  "features": [
+    "orbital teaching table with Sun and phase medallions"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

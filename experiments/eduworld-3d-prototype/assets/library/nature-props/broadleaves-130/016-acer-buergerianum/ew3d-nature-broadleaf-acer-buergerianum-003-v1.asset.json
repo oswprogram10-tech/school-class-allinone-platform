@@ -1,0 +1,80 @@
+{
+  "number": 16,
+  "koreanName": "중국단풍",
+  "scientificName": "Acer buergerianum",
+  "slug": "acer-buergerianum",
+  "groupNumber": 4,
+  "group": "단풍나무 B",
+  "architecture": "maple",
+  "leafType": "trident",
+  "signature": "세 갈래의 단정한 잎·둥근 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-acer-buergerianum-003-v1",
+  "glb": "016-acer-buergerianum/ew3d-nature-broadleaf-acer-buergerianum-003-v1.glb",
+  "preview": "016-acer-buergerianum/ew3d-nature-broadleaf-acer-buergerianum-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.701,
+    "depth": 5.492,
+    "height": 5.0532
+  },
+  "triangles": 2488,
+  "bytes": 320744,
+  "geometrySHA256": "9966fd73076893fb57931e65e319493db77f013db00934c21334f61959fd0b3f",
+  "fileSHA256": "118d8f27e7f0b0c0cd2411ce333be49e6266b5228b586e3dab75ca5dc9e47161",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.023102166316345762,
+        0.015041485658434755,
+        0.09545629673049039
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.2139915786454039,
+        1.6771214856584347,
+        0.20715802346210796
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.5775075321347272,
+        4.066361485658435,
+        0.36582464682261906
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.26177759999999994,
+      "height": 1.66208,
+      "center": [
+        0.023102166316345762,
+        0.8460814856584348,
+        0.09545629673049039
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

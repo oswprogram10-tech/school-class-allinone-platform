@@ -1,0 +1,79 @@
+{
+  "number": 79,
+  "koreanName": "자두나무",
+  "scientificName": "Prunus salicina",
+  "slug": "prunus-salicina",
+  "groupNumber": 16,
+  "group": "과수 A",
+  "architecture": "orchard",
+  "leafType": "oval",
+  "signature": "타원형 잎·붉은 자두",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-prunus-salicina-001-v1",
+  "glb": "079-prunus-salicina/ew3d-nature-broadleaf-prunus-salicina-001-v1.glb",
+  "preview": "079-prunus-salicina/ew3d-nature-broadleaf-prunus-salicina-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.6017,
+    "depth": 4.3931,
+    "height": 3.3963
+  },
+  "triangles": 2672,
+  "bytes": 344260,
+  "geometrySHA256": "40ffd7a1b37e2e13b2a383797c890088b48933e64360a68b29e46c927ee06ec4",
+  "fileSHA256": "506be0389a2e5dc855e029e2121257f1e3219f2820d9104046f8bde579062c41",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.10671801503975531,
+        0.0012575425415483502,
+        -0.018196521538866195
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.11534062609778757,
+        1.1212575425415485,
+        -0.0011300673301618998
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.17476974965745373,
+        2.7312575425415484,
+        -0.01035941547771724
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.1764,
+      "height": 1.12,
+      "center": [
+        0.10671801503975531,
+        0.5612575425415484,
+        -0.018196521538866195
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

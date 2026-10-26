@@ -1,0 +1,62 @@
+{
+  "number": 59,
+  "koreanName": "샤스타데이지",
+  "scientificName": "Leucanthemum x superbum",
+  "modeledTaxon": "Leucanthemum x superbum",
+  "slug": "leucanthemum-x-superbum",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "샤스타데이지"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-leucanthemum-x-superbum-002-v1",
+  "glb": "059-leucanthemum-x-superbum/ew3d-nature-flower-groundcover-leucanthemum-x-superbum-002-v1.glb",
+  "preview": "059-leucanthemum-x-superbum/ew3d-nature-flower-groundcover-leucanthemum-x-superbum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4416,
+    "depth": 0.4812,
+    "height": 0.5448
+  },
+  "triangles": 1868,
+  "bytes": 242220,
+  "habit": "clump",
+  "floralArchitecture": "daisy",
+  "leafType": "oval",
+  "signature": "clump / daisy / oval 잎 / 15갈래 기본 화피",
+  "petalColor": "F3EDE2",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.00985134576245171,
+        0.001587180062089117,
+        -0.017409353703660743
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.00985134576245171,
+        0.001587180062089117,
+        -0.017409353703660743
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "173e543a66317cdb0e38604c03d0081cdd3d9b5ca8ac46c18de6c624e69c9870",
+  "fileSHA256": "240fbf1b5d6f33fbdd421c66fbced95f8c802111260167685259895ed9ac0c75",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

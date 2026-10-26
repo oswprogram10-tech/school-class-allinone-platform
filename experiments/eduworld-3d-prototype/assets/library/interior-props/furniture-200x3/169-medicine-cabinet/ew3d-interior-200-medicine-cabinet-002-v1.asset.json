@@ -1,0 +1,227 @@
+{
+  "number": 169,
+  "localIndex": 8,
+  "groupNumber": 17,
+  "group": "돌봄·의료 가구",
+  "koreanName": "약품 수납 캐비닛",
+  "scientificName": "medicine cabinet",
+  "slug": "medicine-cabinet",
+  "form": "medicine-cabinet",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "4열·4단 수납 · 보강·분할형",
+  "designFeatures": [
+    "4열·4단 수납",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-medicine-cabinet-002-v1",
+  "glb": "169-medicine-cabinet/ew3d-interior-200-medicine-cabinet-002-v1.glb",
+  "preview": "169-medicine-cabinet/ew3d-interior-200-medicine-cabinet-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.96,
+    "depth": 0.4389,
+    "height": 1.55
+  },
+  "triangles": 740,
+  "bytes": 106520,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.36,
+        0.049,
+        -0.035699999999999996
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        -0.12,
+        0.049,
+        -0.035699999999999996
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.12,
+        0.049,
+        -0.035699999999999996
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.36,
+        0.049,
+        -0.035699999999999996
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        -0.36,
+        0.4252500000000001,
+        -0.035699999999999996
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        -0.12,
+        0.4252500000000001,
+        -0.035699999999999996
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-06": {
+      "position": [
+        0.12,
+        0.4252500000000001,
+        -0.035699999999999996
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-07": {
+      "position": [
+        0.36,
+        0.4252500000000001,
+        -0.035699999999999996
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-08": {
+      "position": [
+        -0.36,
+        0.8015,
+        -0.035699999999999996
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-09": {
+      "position": [
+        -0.12,
+        0.8015,
+        -0.035699999999999996
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-10": {
+      "position": [
+        0.12,
+        0.8015,
+        -0.035699999999999996
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-11": {
+      "position": [
+        0.36,
+        0.8015,
+        -0.035699999999999996
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-12": {
+      "position": [
+        -0.36,
+        1.17775,
+        -0.035699999999999996
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-13": {
+      "position": [
+        -0.12,
+        1.17775,
+        -0.035699999999999996
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-14": {
+      "position": [
+        0.12,
+        1.17775,
+        -0.035699999999999996
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-15": {
+      "position": [
+        0.36,
+        1.17775,
+        -0.035699999999999996
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-16": {
+      "position": [
+        -0.46799999999999997,
+        0.775,
+        0.16065000000000002
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-17": {
+      "position": [
+        -0.22799999999999998,
+        0.775,
+        0.16065000000000002
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-18": {
+      "position": [
+        0.011999999999999997,
+        0.775,
+        0.16065000000000002
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-19": {
+      "position": [
+        0.252,
+        0.775,
+        0.16065000000000002
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "7e72d7e31e882118ddaed6fab1f0311aa7d0b3add92b221263f777814c020d85",
+  "fileSHA256": "663c91cdb33d26337e0809464de94a6afd716428a70601935982e09ea12be066",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

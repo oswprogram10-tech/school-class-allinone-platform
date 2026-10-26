@@ -1,0 +1,120 @@
+{
+  "number": 117,
+  "groupNumber": 15,
+  "group": "민물 어류",
+  "koreanName": "미꾸라지",
+  "slug": "loach",
+  "silhouetteCue": "가늘고 긴 몸·작은 지느러미·입가 수염",
+  "habitat": "하천·연못·호수·수조",
+  "placement": "underwater",
+  "scaleClass": "미소형–중형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/117-loach/ew3d-a160-loach-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "loach",
+  "form": "loach",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-loach-001-v1",
+  "glb": "117-loach/ew3d-a160-loach-001-v1.glb",
+  "preview": "117-loach/ew3d-a160-loach-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0702,
+    "depth": 0.1547,
+    "height": 0.0318
+  },
+  "triangles": 436,
+  "bytes": 64232,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.0038934012473969813,
+        0.020422245356836767,
+        0.07165092997468107
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.003893401247396988,
+        0.020422245356836767,
+        0.07165092997468107
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "swim-centre": {
+      "position": [
+        3.469446951953614e-18,
+        0.01967290936862639,
+        0.01698461522946158
+      ],
+      "kind": "swim-centre"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.015907883255741766,
+        0.07735604411119776
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "가늘고 긴 몸·낮은 등지느러미"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "bodyPlan": "fish",
+    "pectoralFinCount": 2,
+    "tailFinPlane": "vertical-YZ"
+  },
+  "recommendedDisplayScale": 1.9390857136435002,
+  "appliedScale": 1.0,
+  "geometrySHA256": "a952aeea61dbc674543726681b5a4826ef9c9ada0003cd2739ae14433a12fe6e",
+  "fileSHA256": "ba906d0314226b1697d22a5833e4586ebd511326ab95237f1dfc2ac404464763",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

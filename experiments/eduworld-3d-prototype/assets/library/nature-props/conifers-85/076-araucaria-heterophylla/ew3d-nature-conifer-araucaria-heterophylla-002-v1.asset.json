@@ -1,0 +1,77 @@
+{
+  "number": 76,
+  "koreanName": "아라우카리아",
+  "scientificName": "Araucaria heterophylla",
+  "slug": "araucaria-heterophylla",
+  "groupNumber": 16,
+  "group": "남반구 침엽수",
+  "architecture": "norfolk",
+  "signature": "매우 규칙적인 수평 가지층",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-araucaria-heterophylla-002-v1",
+  "glb": "076-araucaria-heterophylla/ew3d-nature-conifer-araucaria-heterophylla-002-v1.glb",
+  "preview": "076-araucaria-heterophylla/ew3d-nature-conifer-araucaria-heterophylla-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.2254,
+    "depth": 5.7766,
+    "height": 7.8048
+  },
+  "triangles": 16738,
+  "bytes": 2116608,
+  "geometrySHA256": "11f5195a1d18e9de4fc6b24b0a62eb3526df014433e29dab1e0f48d65477cbb3",
+  "fileSHA256": "622e62a58d5cc634cb45698578744e3c398005df9c666fb076b22af8462406e3",
+  "anchors": {
+    "root": {
+      "position": [
+        0.03801590831335866,
+        0.014052192053539556,
+        -0.145659549548101
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.04045186870903271,
+        1.3888921920535393,
+        -0.10798516326378166
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.25480852753486016,
+        7.613862192053539,
+        -0.42204582350818615
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.34332809999999997,
+      "height": 1.3748399999999998,
+      "center": [
+        0.03801590831335866,
+        0.7014721920535395,
+        -0.145659549548101
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -40,9 +40,9 @@ python -B scripts/firebase_local.py start
 | `/readyz` | 503: 전체 운영 기능이 준비되지 않음 |
 | `/api/cloud/status` | 200: Phase 5 게임/투표 및 평가 단계 완료, 전체 운영 준비는 false |
 | `GET /api/essay/session` | Firebase `__session` 쿠키를 검증. 로그인하지 않았으면 401 |
-| `POST /api/essay/register`, `/login`, `/recover`, `/logout`, `/lesson-login` | 교사 Firebase Auth·학생 코드/QR 인증 경로. 쓰기는 설정한 정확한 Origin만 허용 |
+| `POST /api/essay/register`, `/login`, `/recover`, `/logout`, `/lesson-login` | 교사 Firebase Auth·학생 ID/6자리 숫자 코드 인증 경로. 학생 로그인 QR은 공개 로그인 화면만 열며, 레거시 `/lesson-login` 경로는 호환용으로 남음. 쓰기는 설정한 정확한 Origin만 허용 |
 | `GET /api/essay/classes`, `POST /api/essay/class` | 로그인한 교사의 소유·허가 학급 목록 및 학급 생성 |
-| `GET /api/essay/students?class_id=…`, `POST /api/essay/student` | 서버 권한 확인 후 학생 명부 조회·등록·수정. 신규 접속 코드는 생성 시 한 번만 반환 |
+| `GET /api/essay/students?class_id=…`, `POST /api/essay/student`, `POST /api/essay/account` | 서버 권한 확인 후 학생 명부 조회·등록·수정. 학생 ID는 명부에 표시하며, 학급 담당 교사는 `view-code`/`reissue` 작업으로 숫자 코드를 열람·재설정. 새 코드는 해시와 함께 AES-GCM 암호화 저장; 과거 hash-only 계정은 코드 재설정 후 조회 가능 |
 | `GET /api/essay/problems`, `POST /api/essay/problem` | 교사 본인 문제 조회·저장. 편집은 이전 버전을 보관하는 새 버전 생성 방식 |
 | `GET /api/essay/curriculum`, `POST /api/essay/curriculum-preview`, `/curriculum-import`, `/curriculum-archive` | 교사 소유 교육과정 검색·미리보기·해시 확인 가져오기·보관/해제. 가져오기와 보관은 관련 기준·감사 기록을 단일 트랜잭션으로 반영 |
 | 교육과정 검수 데이터를 포함한 문제 저장 | 본인이 검수한 활성 기준과 교과를 확인하고 문제 버전에 학습 기준·학생용 평가 기준·비계를 보존. 잘못된 입력 400, 다른 교사의 기준 403, 기존 연결을 누락한 개정 409 |

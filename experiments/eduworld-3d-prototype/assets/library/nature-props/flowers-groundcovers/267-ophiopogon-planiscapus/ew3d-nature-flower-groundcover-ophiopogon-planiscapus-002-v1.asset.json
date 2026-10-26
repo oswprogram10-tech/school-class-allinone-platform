@@ -1,0 +1,86 @@
+{
+  "number": 267,
+  "koreanName": "검은맥문동",
+  "scientificName": "Ophiopogon planiscapus",
+  "modeledTaxon": "Ophiopogon planiscapus",
+  "slug": "ophiopogon-planiscapus",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "검은맥문동"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-ophiopogon-planiscapus-002-v1",
+  "glb": "267-ophiopogon-planiscapus/ew3d-nature-flower-groundcover-ophiopogon-planiscapus-002-v1.glb",
+  "preview": "267-ophiopogon-planiscapus/ew3d-nature-flower-groundcover-ophiopogon-planiscapus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4283,
+    "depth": 0.5631,
+    "height": 0.3382
+  },
+  "triangles": 3024,
+  "bytes": 388640,
+  "habit": "grass",
+  "floralArchitecture": "grass-flower",
+  "leafType": "blade",
+  "signature": "grass / grass-flower / blade 잎 / 5갈래 기본 화피",
+  "petalColor": "BDB4D1",
+  "foliageColor": "718579",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.001287449535299967,
+        0.0,
+        -0.03044254852214895
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04442677344481024,
+        0.0,
+        -0.017097991853286292
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.09870966497022166,
+        0.0,
+        0.016833744172164412
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.057884582001903905,
+        0.0,
+        -0.16910266411851335
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.0639186546837756,
+        0.0,
+        0.1389758315391055
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "260003a0f3ae997adf366459d4975fe0543bb5c7c0bf29fd53a1d576faf5ab30",
+  "fileSHA256": "9919253a21936fa7fe8a5033078a8dda71c8ed2cd79ad5051ce170bcbef1a625",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "number": 103,
+  "groupNumber": 13,
+  "group": "파충류",
+  "koreanName": "도마뱀붙이",
+  "slug": "gecko",
+  "silhouetteCue": "큰 발가락 패드·큰 눈·납작한 몸",
+  "habitat": "육지·하천·바다·전시 구역",
+  "placement": "ground",
+  "scaleClass": "소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/103-gecko/ew3d-a160-gecko-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "gecko",
+  "form": "gecko",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-gecko-001-v1",
+  "glb": "103-gecko/ew3d-a160-gecko-001-v1.glb",
+  "preview": "103-gecko/ew3d-a160-gecko-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1529,
+    "depth": 0.2248,
+    "height": 0.0705
+  },
+  "triangles": 1480,
+  "bytes": 198948,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.023928874965164368,
+        0.05221701820716292,
+        0.10792982741593915
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.023928874965164368,
+        0.05221701820716292,
+        0.10792982741593915
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "leg.-1.-1.root": {
+      "position": [
+        -0.024,
+        0.045000000000000005,
+        0.0020600062153159904
+      ],
+      "kind": "limb-root"
+    },
+    "leg.-1.-1.tip": {
+      "position": [
+        -0.06825,
+        0.018,
+        -0.007539993784684014
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.-1.contact": {
+      "position": [
+        -0.06825,
+        0.0,
+        -0.007539993784684014
+      ],
+      "kind": "ground-contact"
+    },
+    "leg.-1.1.root": {
+      "position": [
+        -0.024,
+        0.045000000000000005,
+        0.06926000621531599
+      ],
+      "kind": "limb-root"
+    },
+    "leg.-1.1.tip": {
+      "position": [
+        -0.06825,
+        0.018,
+        0.078860006215316
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.1.contact": {
+      "position": [
+        -0.06825,
+        0.0,
+        0.078860006215316
+      ],
+      "kind": "ground-contact"
+    },
+    "leg.1.-1.root": {
+      "position": [
+        0.024,
+        0.045000000000000005,
+        0.0020600062153159904
+      ],
+      "kind": "limb-root"
+    },
+    "leg.1.-1.tip": {
+      "position": [
+        0.06825,
+        0.018,
+        -0.007539993784684014
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.-1.contact": {
+      "position": [
+        0.06825,
+        0.0,
+        -0.007539993784684014
+      ],
+      "kind": "ground-contact"
+    },
+    "leg.1.1.root": {
+      "position": [
+        0.024,
+        0.045000000000000005,
+        0.06926000621531599
+      ],
+      "kind": "limb-root"
+    },
+    "leg.1.1.tip": {
+      "position": [
+        0.06825,
+        0.018,
+        0.078860006215316
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.1.contact": {
+      "position": [
+        0.06825,
+        0.0,
+        0.078860006215316
+      ],
+      "kind": "ground-contact"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.035250000000000004,
+        0.11237935576581554
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "낮고 작은 몸·벌어진 발가락과 발바닥 패드"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "legCount": 4,
+    "bodyPlan": "sprawling-reptile"
+  },
+  "recommendedDisplayScale": 1.3347647259393545,
+  "appliedScale": 1.0,
+  "geometrySHA256": "dcbb10c37dbbf7922064d33e671f6d0cdfa87399d7b8e7897fc4e4ac8cab0f5c",
+  "fileSHA256": "e1eff6c94dee499003c2cc4089dd52b739146e85db4132316511fa7e02a9744a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

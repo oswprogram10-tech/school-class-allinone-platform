@@ -1,0 +1,189 @@
+{
+  "id": "shared-culture",
+  "name": "전시·문화 실내",
+  "assetId": null,
+  "version": 1,
+  "width": 10,
+  "depth": 10,
+  "height": 3,
+  "spawn": {
+    "x": 0,
+    "y": 0,
+    "z": 4.1
+  },
+  "exit": {
+    "x": 0,
+    "z": 4.52
+  },
+  "exitRadius": 0.95,
+  "glb": "assets/interiors/shared-culture-v1.glb",
+  "courtyard": false,
+  "boxes": [
+    {
+      "name": "floor",
+      "x": 0,
+      "y": -0.12,
+      "z": 0,
+      "width": 10,
+      "height": 0.12,
+      "depth": 10,
+      "color": "#DCD8C6",
+      "solid": false
+    },
+    {
+      "name": "wall-north",
+      "x": 0,
+      "y": 0,
+      "z": -5,
+      "width": 10,
+      "height": 3,
+      "depth": 0.15,
+      "color": "#EEE4CF",
+      "solid": true
+    },
+    {
+      "name": "wall-west",
+      "x": -5,
+      "y": 0,
+      "z": 0,
+      "width": 0.15,
+      "height": 3,
+      "depth": 10,
+      "color": "#EEE4CF",
+      "solid": true
+    },
+    {
+      "name": "wall-east",
+      "x": 5,
+      "y": 0,
+      "z": 0,
+      "width": 0.15,
+      "height": 3,
+      "depth": 10,
+      "color": "#EEE4CF",
+      "solid": true
+    },
+    {
+      "name": "wall-south-left",
+      "x": -2.8,
+      "y": 0,
+      "z": 5,
+      "width": 4.4,
+      "height": 3,
+      "depth": 0.15,
+      "color": "#EEE4CF",
+      "solid": true
+    },
+    {
+      "name": "wall-south-right",
+      "x": 2.8,
+      "y": 0,
+      "z": 5,
+      "width": 4.4,
+      "height": 3,
+      "depth": 0.15,
+      "color": "#EEE4CF",
+      "solid": true
+    },
+    {
+      "name": "door-lintel",
+      "x": 0,
+      "y": 2.7,
+      "z": 5,
+      "width": 1.2,
+      "height": 0.3,
+      "depth": 0.15,
+      "color": "#CCB894",
+      "solid": false
+    },
+    {
+      "name": "display-left",
+      "y": 0,
+      "height": 0.65,
+      "color": "#C6B998",
+      "solid": true,
+      "x": -3.3,
+      "z": -1.4,
+      "width": 1.4,
+      "depth": 1.2
+    },
+    {
+      "name": "exhibit-left",
+      "y": 0.65,
+      "height": 0.8,
+      "color": "#A2B4BF",
+      "solid": false,
+      "x": -3.3,
+      "z": -1.4,
+      "width": 0.7,
+      "depth": 0.7
+    },
+    {
+      "name": "display-right",
+      "y": 0,
+      "height": 0.65,
+      "color": "#C6B998",
+      "solid": true,
+      "x": 3.3,
+      "z": -1.4,
+      "width": 1.4,
+      "depth": 1.2
+    },
+    {
+      "name": "exhibit-right",
+      "y": 0.65,
+      "height": 1.1,
+      "color": "#B7A5B9",
+      "solid": false,
+      "x": 3.3,
+      "z": -1.4,
+      "width": 0.6,
+      "depth": 0.6
+    },
+    {
+      "name": "wall-art",
+      "y": 0.9,
+      "height": 1.7,
+      "color": "#A7BFA9",
+      "solid": false,
+      "x": 0,
+      "z": -4.78,
+      "width": 3,
+      "depth": 0.08
+    },
+    {
+      "name": "viewing-seat-seat",
+      "y": 0.38,
+      "height": 0.15,
+      "color": "#A4B7A4",
+      "solid": true,
+      "x": -3.3,
+      "z": 2,
+      "width": 2,
+      "depth": 0.55
+    },
+    {
+      "name": "viewing-seat-back",
+      "y": 0.5,
+      "height": 0.45,
+      "color": "#8CA590",
+      "solid": true,
+      "x": -3.3,
+      "z": 1.77,
+      "width": 2,
+      "depth": 0.1
+    },
+    {
+      "name": "viewing-seat-base",
+      "y": 0,
+      "height": 0.38,
+      "color": "#9D8C72",
+      "solid": false,
+      "x": -3.3,
+      "z": 2,
+      "width": 1.75,
+      "depth": 0.4
+    }
+  ],
+  "templateType": "culture"
+}

@@ -1,0 +1,78 @@
+{
+  "number": 281,
+  "koreanName": "유럽산딸기",
+  "scientificName": "Fragaria vesca",
+  "modeledTaxon": "Fragaria vesca",
+  "slug": "fragaria-vesca",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "양지꽃·딸기류"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-fragaria-vesca-001-v1",
+  "glb": "281-fragaria-vesca/ew3d-nature-flower-groundcover-fragaria-vesca-001-v1.glb",
+  "preview": "281-fragaria-vesca/ew3d-nature-flower-groundcover-fragaria-vesca-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3185,
+    "depth": 0.3177,
+    "height": 0.1207
+  },
+  "triangles": 6216,
+  "bytes": 790660,
+  "habit": "mat",
+  "floralArchitecture": "strawberry",
+  "leafType": "trifoliate",
+  "signature": "mat / strawberry / trifoliate 잎 / 5갈래 기본 화피",
+  "petalColor": "F1EBDD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.006940782292769315,
+        0.0028697916151425294,
+        0.024655403131220915
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.03693802554019479,
+        0.0028697916151425294,
+        0.024655403131220915
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.047239403324303444,
+        0.0028697916151425294,
+        0.07428921319221483
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.015638092538406742,
+        0.0028697916151425294,
+        -0.0744533120324239
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "07b2e5459493c022326c99cff19216e9aee53d26c3a236abf90a53a6c006f29c",
+  "fileSHA256": "2938aee45102eeb920848bcf4d372ecbccb27ac8c9c16f36e30280fc7085ac12",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

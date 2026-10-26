@@ -1,0 +1,122 @@
+{
+  "number": 159,
+  "localIndex": 8,
+  "groupNumber": 16,
+  "group": "침실 가구",
+  "koreanName": "화장대",
+  "scientificName": "dressing table",
+  "slug": "dressing-table",
+  "form": "dressing-table",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "측면·뒤 보강대 · 직선 상판 · 1열·2단 수납 · 보강·분할형",
+  "designFeatures": [
+    "측면·뒤 보강대",
+    "직선 상판",
+    "1열·2단 수납",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-dressing-table-002-v1",
+  "glb": "159-dressing-table/ew3d-interior-200-dressing-table-002-v1.glb",
+  "preview": "159-dressing-table/ew3d-interior-200-dressing-table-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.056,
+    "depth": 0.5775,
+    "height": 1.465
+  },
+  "triangles": 788,
+  "bytes": 107484,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.734,
+        0.0
+      ],
+      "kind": "work-surface"
+    },
+    "static-hinge-reference-01": {
+      "position": [
+        -0.48240000000000005,
+        0.38749999999999996,
+        0.22260000000000002
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-02": {
+      "position": [
+        -0.48240000000000005,
+        0.5625,
+        0.22260000000000002
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-03": {
+      "position": [
+        0.2664,
+        0.38749999999999996,
+        0.22260000000000002
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-04": {
+      "position": [
+        0.2664,
+        0.5625,
+        0.22260000000000002
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "blank-display-05": {
+      "position": [
+        0.0,
+        1.1,
+        -0.16485000000000002
+      ],
+      "kind": "blank-display",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "878652c40b834e4e7c0429de17e7f6735b34cfd5adbed749e601874f5a2e171c",
+  "fileSHA256": "cc10082e937101b340c2bdd5db602b9f7f1e9a9cdfaded345eb4a4e386876b3b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

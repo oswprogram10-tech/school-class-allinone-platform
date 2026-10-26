@@ -1,0 +1,41 @@
+{
+  "number": 56,
+  "slug": "instrument",
+  "koreanName": "악기",
+  "variant": 2,
+  "variantName": "현악기",
+  "group": "생활·문화",
+  "folder": "theme-props",
+  "assetId": "ew3d-theme-instrument-002",
+  "glb": "theme-props/ew3d-theme-instrument-002-v1.glb",
+  "preview": "theme-props/ew3d-theme-instrument-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4185,
+    "depth": 0.1343,
+    "height": 1.115
+  },
+  "triangles": 280,
+  "bytes": 40872,
+  "geometrySHA256": "58f37bbfcb00e3bd1784606b312c3a6cd2cbdc8a6460f3d68b7dde0fee23f48b",
+  "fileSHA256": "15107df69dd0349adf5020a187b1a47c7b00a7d62b602d518094b17b255076cb",
+  "anchors": {
+    "grip": {
+      "position": [
+        0.0,
+        0.16,
+        -0.008352510351935571
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "높이·길이0.4~1.5. 소리 내는 구조와 잡는 위치를 알아볼 수 있게 만들고 실제 연주 소리·음정은 별도 기능으로 둡니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

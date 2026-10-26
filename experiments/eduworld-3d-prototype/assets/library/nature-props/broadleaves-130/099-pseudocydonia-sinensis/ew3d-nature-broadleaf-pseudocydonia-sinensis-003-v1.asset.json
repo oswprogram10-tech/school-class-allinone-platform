@@ -1,0 +1,80 @@
+{
+  "number": 99,
+  "koreanName": "모과나무",
+  "scientificName": "Pseudocydonia sinensis",
+  "slug": "pseudocydonia-sinensis",
+  "groupNumber": 20,
+  "group": "관상 열매 나무",
+  "architecture": "berries",
+  "leafType": "oval",
+  "signature": "얼룩 수피·큰 노란 모과",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-pseudocydonia-sinensis-003-v1",
+  "glb": "099-pseudocydonia-sinensis/ew3d-nature-broadleaf-pseudocydonia-sinensis-003-v1.glb",
+  "preview": "099-pseudocydonia-sinensis/ew3d-nature-broadleaf-pseudocydonia-sinensis-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.0612,
+    "depth": 4.6935,
+    "height": 3.9034
+  },
+  "triangles": 3756,
+  "bytes": 481220,
+  "geometrySHA256": "4e841129c35bfcdca42872aea2d26751e22ca6fd7dfec9516a83de6ba3f198b0",
+  "fileSHA256": "e0f210026be2f0eb9ddca7e7520a714504e8785ef43dd9362f4751cfec56d8a7",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.033232820935104934,
+        0.005908785965745606,
+        0.0035127951852844674
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.08424945474800473,
+        1.2916687859657456,
+        0.0019221528583303268
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.5433144069540998,
+        3.139948785965746,
+        -0.32512073726518403
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.20250719999999994,
+      "height": 1.28576,
+      "center": [
+        0.033232820935104934,
+        0.6487887859657456,
+        0.0035127951852844674
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

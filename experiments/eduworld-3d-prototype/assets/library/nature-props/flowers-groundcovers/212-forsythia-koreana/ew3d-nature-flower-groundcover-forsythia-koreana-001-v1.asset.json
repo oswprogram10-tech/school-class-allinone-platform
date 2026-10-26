@@ -1,0 +1,62 @@
+{
+  "number": 212,
+  "koreanName": "개나리",
+  "scientificName": "Forsythia koreana",
+  "modeledTaxon": "Forsythia koreana",
+  "slug": "forsythia-koreana",
+  "groupNumber": 5,
+  "group": "꽃 관목",
+  "groups": [
+    "꽃 관목"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "개나리"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-forsythia-koreana-001-v1",
+  "glb": "212-forsythia-koreana/ew3d-nature-flower-groundcover-forsythia-koreana-001-v1.glb",
+  "preview": "212-forsythia-koreana/ew3d-nature-flower-groundcover-forsythia-koreana-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0177,
+    "depth": 1.0036,
+    "height": 0.84
+  },
+  "triangles": 1142,
+  "bytes": 150496,
+  "habit": "shrub",
+  "floralArchitecture": "star",
+  "leafType": "none",
+  "signature": "shrub / star / none 잎 / 4갈래 기본 화피",
+  "petalColor": "EAD682",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.009886055467505733,
+        0.0,
+        -0.05875292012912087
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.009886055467505733,
+        0.0,
+        -0.05875292012912087
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "4191d12a3c850731a6e591d753aa6a3383f8f1a50029b2bb84770c53d1f3e779",
+  "fileSHA256": "6e518967989b701a4580f6b227ce0623418e24d7062e951e133724fd604c0399",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

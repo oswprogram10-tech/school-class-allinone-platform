@@ -1,0 +1,62 @@
+{
+  "number": 73,
+  "koreanName": "숙근샐비어",
+  "scientificName": "Salvia nemorosa",
+  "modeledTaxon": "Salvia nemorosa",
+  "slug": "salvia-nemorosa",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "숙근샐비어"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-salvia-nemorosa-001-v1",
+  "glb": "073-salvia-nemorosa/ew3d-nature-flower-groundcover-salvia-nemorosa-001-v1.glb",
+  "preview": "073-salvia-nemorosa/ew3d-nature-flower-groundcover-salvia-nemorosa-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3261,
+    "depth": 0.3842,
+    "height": 0.7254
+  },
+  "triangles": 7164,
+  "bytes": 909440,
+  "habit": "clump",
+  "floralArchitecture": "tube-spike",
+  "leafType": "oval",
+  "signature": "clump / tube-spike / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "B7ACD7",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.01226158526573859,
+        0.0011759534073639939,
+        0.00908540544146727
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.01226158526573859,
+        0.0011759534073639939,
+        0.00908540544146727
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "1b17f5f14d2a7785cdbe674586bb385847c683f41bdb486078436e1c47ac2b57",
+  "fileSHA256": "e019991b3d99435d4f1ee9df3ce7f1bb197ec5ee3d821d5caaee3d787a36121a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

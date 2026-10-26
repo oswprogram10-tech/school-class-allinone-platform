@@ -1,0 +1,78 @@
+{
+  "number": 345,
+  "koreanName": "습지사초 대표형",
+  "scientificName": "Carex wetland species",
+  "modeledTaxon": "Carex elata",
+  "slug": "carex-wetland-species",
+  "groupNumber": 10,
+  "group": "습지·물가",
+  "groups": [
+    "습지·물가"
+  ],
+  "taxonRank": "representative-group",
+  "scopeNote": "원 목록의 포괄 항목을 대표 형태로 제작",
+  "sourceLabels": [
+    "습지사초"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-carex-wetland-species-001-v1",
+  "glb": "345-carex-wetland-species/ew3d-nature-flower-groundcover-carex-wetland-species-001-v1.glb",
+  "preview": "345-carex-wetland-species/ew3d-nature-flower-groundcover-carex-wetland-species-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1493,
+    "depth": 1.3315,
+    "height": 0.6478
+  },
+  "triangles": 1644,
+  "bytes": 214584,
+  "habit": "grass",
+  "floralArchitecture": "grass",
+  "leafType": "blade",
+  "signature": "grass / grass / blade 잎",
+  "petalColor": "D1C6A5",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.02946480334397572,
+        0.0003207694939801829,
+        0.1477753106348858
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.15447923801835647,
+        0.0003207694939801829,
+        0.1477753106348858
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.19633278810812171,
+        0.0003207694939801829,
+        0.35462574200055097
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.06571111153229164,
+        0.0003207694939801829,
+        -0.26526331079079013
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "3910ec274d921677b3bfc6f8003f4efb40a17561b336d6b8f9d4c89746d2b5a7",
+  "fileSHA256": "6c928e5b05ac07e27000f1300c73978b7a551dc9913d0abf4ccb00e9cc035224",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

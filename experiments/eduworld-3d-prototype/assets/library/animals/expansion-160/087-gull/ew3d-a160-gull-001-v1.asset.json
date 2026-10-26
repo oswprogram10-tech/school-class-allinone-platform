@@ -1,0 +1,147 @@
+{
+  "number": 87,
+  "groupNumber": 11,
+  "group": "물가·바다 조류",
+  "koreanName": "갈매기",
+  "slug": "gull",
+  "silhouetteCue": "긴 날개·갈고리 끝 부리·물갈퀴",
+  "habitat": "습지·하천·해안",
+  "placement": "ground",
+  "scaleClass": "소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/087-gull/ew3d-a160-gull-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "gull",
+  "form": "gull",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-gull-001-v1",
+  "glb": "087-gull/ew3d-a160-gull-001-v1.glb",
+  "preview": "087-gull/ew3d-a160-gull-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2628,
+    "depth": 0.6605,
+    "height": 0.5404
+  },
+  "triangles": 1068,
+  "bytes": 144672,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.06395560449057448,
+        0.4730428183447197,
+        0.22539847387183398
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.06395560449057448,
+        0.4730428183447197,
+        0.22539847387183398
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.0748,
+        0.0,
+        0.0472172682926829
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.0748,
+        0.0,
+        0.0472172682926829
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.33402053704291773,
+        0.025217268292682893
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.46124053704291773,
+        0.1748172682926829
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.2702202685214588,
+        0.33025726829268287
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "흰 몸·회색 날개·곧은 부리·물갈퀴"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 3,
+    "rearToesPerFoot": 1,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "61c879aceb1705646a52a3107811d805bd567b38c16be2742c05a528b8517ce9",
+  "fileSHA256": "08a238eac0cb83697456f0534fc8616a5a2bf107a154ac242eb5e1c17b2639dd",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

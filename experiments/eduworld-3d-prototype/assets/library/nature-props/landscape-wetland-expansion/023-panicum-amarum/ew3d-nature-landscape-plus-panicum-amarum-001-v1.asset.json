@@ -1,0 +1,73 @@
+{
+  "number": 23,
+  "koreanName": "비치패니컴",
+  "scientificName": "Panicum amarum",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "airy",
+  "height": 0.85,
+  "seed": 542545050,
+  "variantCount": 2,
+  "slug": "panicum-amarum",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가지 친 성긴 꽃차례",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-panicum-amarum-001-v1",
+  "glb": "023-panicum-amarum/ew3d-nature-landscape-plus-panicum-amarum-001-v1.glb",
+  "preview": "023-panicum-amarum/ew3d-nature-landscape-plus-panicum-amarum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9796,
+    "depth": 0.7284,
+    "height": 0.9004
+  },
+  "triangles": 3240,
+  "bytes": 415236,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.16944062565263557,
+        0.0007476835468419137,
+        -0.05503984230540995
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.15544694657867406,
+        0.0007476835468419137,
+        0.07127728806159675
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.01755937434736443,
+        0.0007476835468419137,
+        -0.05503984230540995
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "b606d546c724c25fdffeaa929c707270dca27aa3232e9967e41c8585e03359b6",
+  "fileSHA256": "d96c3fca2c730e5f6f2796c096aec901d6862aeeeae661efc29935e49166213d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

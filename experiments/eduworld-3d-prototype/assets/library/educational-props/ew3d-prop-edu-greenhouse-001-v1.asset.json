@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 44,
+  "slug": "greenhouse",
+  "variant": 1,
+  "koreanName": "온실 효과 비교 모형",
+  "variationName": "지구·대기 열 이동",
+  "assetId": "ew3d-prop-edu-greenhouse-001",
+  "glb": "ew3d-prop-edu-greenhouse-001-v1.glb",
+  "preview": "ew3d-prop-edu-greenhouse-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.7,
+    "height": 0.9057
+  },
+  "triangles": 1888,
+  "bytes": 244128,
+  "meshSHA256": "20a07cb713f986a57d07b7c5b2e0f48371a036ff872479141db3dc1eeb1e67be",
+  "features": [
+    "Earth, atmospheric layers and heat-return arrows"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

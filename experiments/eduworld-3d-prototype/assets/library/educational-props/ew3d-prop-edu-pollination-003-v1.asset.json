@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 28,
+  "slug": "pollination",
+  "variant": 3,
+  "koreanName": "꽃가루받이 모형",
+  "variationName": "두 꽃 사이 꽃가루 이동",
+  "assetId": "ew3d-prop-edu-pollination-003",
+  "glb": "ew3d-prop-edu-pollination-003-v1.glb",
+  "preview": "ew3d-prop-edu-pollination-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0,
+    "depth": 0.7,
+    "height": 0.87
+  },
+  "triangles": 3916,
+  "bytes": 499644,
+  "meshSHA256": "91edf80de3984a96a8590d2286fa14f54820a53f9c617db748c65224c7989d10",
+  "features": [
+    "two flowers with pollen transfer path"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

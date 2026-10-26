@@ -1,0 +1,86 @@
+{
+  "number": 287,
+  "koreanName": "풀산딸나무",
+  "scientificName": "Cornus canadensis",
+  "modeledTaxon": "Cornus canadensis",
+  "slug": "cornus-canadensis",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "산수유층층나무"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-cornus-canadensis-002-v1",
+  "glb": "287-cornus-canadensis/ew3d-nature-flower-groundcover-cornus-canadensis-002-v1.glb",
+  "preview": "287-cornus-canadensis/ew3d-nature-flower-groundcover-cornus-canadensis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4032,
+    "depth": 0.4567,
+    "height": 0.1605
+  },
+  "triangles": 9152,
+  "bytes": 1161012,
+  "habit": "mat",
+  "floralArchitecture": "dogwood",
+  "leafType": "whorled",
+  "signature": "mat / dogwood / whorled 잎 / 4갈래 기본 화피",
+  "petalColor": "F1ECDB",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.000640440046006413,
+        0.0036778734396410457,
+        -0.02262937221885135
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.029563279149737557,
+        0.0036778734396410457,
+        -0.013286266998577724
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.07065277434324363,
+        0.0036778734396410457,
+        0.010470818969820737
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.03898567694858039,
+        0.0036778734396410457,
+        -0.11971135718242917
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.04321039399032763,
+        0.0036778734396410457,
+        0.09598781308293028
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "4c8a22d225a62c84e1638c38414b3dd5b8c5c6c1fff0b92f6810f3a93436ec6e",
+  "fileSHA256": "31cc29f2527ed2c1c8f93ad6b8ff6eae37d0b23f3106f96ab362a8e39c019914",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

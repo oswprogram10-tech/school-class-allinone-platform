@@ -1,0 +1,169 @@
+{
+  "number": 114,
+  "groupNumber": 19,
+  "group": "체육·스포츠",
+  "name": "등산 안내인",
+  "slug": "hiking-guide",
+  "kind": "character",
+  "identifyingFeatures": "등산 배낭·지도·트레킹 폴",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "등산 안내인",
+  "scientificName": "hiking guide",
+  "form": "hiking-guide",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-hiking-guide-002-v1",
+  "glb": "114-hiking-guide/ew3d-c132-hiking-guide-002-v1.glb",
+  "preview": "114-hiking-guide/ew3d-c132-hiking-guide-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9055,
+    "depth": 0.5971,
+    "height": 1.8375
+  },
+  "nominalBodyHeightGameUnits": 1.784,
+  "triangles": 1098,
+  "bytes": 149404,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.39716843713837846,
+        1.2559030582804382,
+        0.1338257357184074
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.3543145403572936,
+        0.9573687247547604,
+        0.1338257357184074
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.010103232291292598,
+        1.5863496826312748,
+        0.18838545874206575
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.10107507122861506,
+        1.5863496826312748,
+        0.18838545874206575
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.045485919468661234,
+        1.5647316791690709,
+        0.01029428736295443
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.045485919468661234,
+        0.0,
+        0.04632429313329488
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.09142810245863248,
+        0.0,
+        -0.010294287362954391
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.18239994139595495,
+        0.0,
+        0.10294287362954414
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.045485919468661234,
+        1.0500173110213502,
+        0.6073629544143103
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.045485919468661234,
+        0.05,
+        0.29853433352567793
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "vest 역할 의상",
+    "single 정적 자세",
+    "straw 머리 장비",
+    "등에 붙은 fieldpack",
+    "fieldpack 착용 소품",
+    "trekking 손 도구",
+    "trekking 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "straw",
+    "primary": "trekking",
+    "secondary": "fieldpack",
+    "pose": "single"
+  },
+  "visualSignature": "짧은 머리 · vest 역할 의상 · single 정적 자세 · straw 머리 장비 · 등에 붙은 fieldpack · fieldpack 착용 소품 · trekking 손 도구 · trekking 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "56fbb2c6287e88e55bdc8788d2b3c650f1a5dc9978d9cccfc7b82cb2b35ff8a7",
+  "fileSHA256": "2da92318ce035012e5b71ca6adaf7edd9f7b201e7409faeaecedd7ba7fab8694",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

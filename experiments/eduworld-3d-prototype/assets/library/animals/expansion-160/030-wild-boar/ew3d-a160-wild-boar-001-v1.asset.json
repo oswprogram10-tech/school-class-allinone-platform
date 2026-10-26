@@ -1,0 +1,224 @@
+{
+  "number": 30,
+  "groupNumber": 4,
+  "group": "숲·초원의 발굽동물",
+  "koreanName": "멧돼지",
+  "slug": "wild-boar",
+  "silhouetteCue": "앞쪽이 높은 몸통·뻣뻣한 등털·긴 주둥이",
+  "habitat": "숲·초원·산지",
+  "placement": "ground",
+  "scaleClass": "중형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/030-wild-boar/ew3d-a160-wild-boar-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "wild boar",
+  "form": "wild-boar",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-wild-boar-001-v1",
+  "glb": "030-wild-boar/ew3d-a160-wild-boar-001-v1.glb",
+  "preview": "030-wild-boar/ew3d-a160-wild-boar-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.61,
+    "depth": 2.3108,
+    "height": 1.1504
+  },
+  "triangles": 1108,
+  "bytes": 152584,
+  "frontAxis": "+Z",
+  "anchors": {
+    "hind.left.root": {
+      "position": [
+        -0.2013,
+        0.46,
+        -0.22746589810553086
+      ],
+      "kind": "limb-root"
+    },
+    "hind.left.tip": {
+      "position": [
+        -0.2013,
+        0.05980000000000001,
+        -0.19066589810553086
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.left.contact": {
+      "position": [
+        -0.2013,
+        0.0,
+        -0.19066589810553086
+      ],
+      "kind": "ground-contact"
+    },
+    "front.left.root": {
+      "position": [
+        -0.2013,
+        0.46,
+        0.5845341018944691
+      ],
+      "kind": "limb-root"
+    },
+    "front.left.tip": {
+      "position": [
+        -0.2013,
+        0.05980000000000001,
+        0.6213341018944691
+      ],
+      "kind": "limb-tip"
+    },
+    "front.left.contact": {
+      "position": [
+        -0.2013,
+        0.0,
+        0.6213341018944691
+      ],
+      "kind": "ground-contact"
+    },
+    "hind.right.root": {
+      "position": [
+        0.2013,
+        0.46,
+        -0.22746589810553086
+      ],
+      "kind": "limb-root"
+    },
+    "hind.right.tip": {
+      "position": [
+        0.2013,
+        0.05980000000000001,
+        -0.19066589810553086
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.right.contact": {
+      "position": [
+        0.2013,
+        0.0,
+        -0.19066589810553086
+      ],
+      "kind": "ground-contact"
+    },
+    "front.right.root": {
+      "position": [
+        0.2013,
+        0.46,
+        0.5845341018944691
+      ],
+      "kind": "limb-root"
+    },
+    "front.right.tip": {
+      "position": [
+        0.2013,
+        0.05980000000000001,
+        0.6213341018944691
+      ],
+      "kind": "limb-tip"
+    },
+    "front.right.contact": {
+      "position": [
+        0.2013,
+        0.0,
+        0.6213341018944691
+      ],
+      "kind": "ground-contact"
+    },
+    "eye.left": {
+      "position": [
+        -0.15566575034551433,
+        0.9362668139004248,
+        1.0022858216217931
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.15566575034551433,
+        0.9362668139004248,
+        1.0022858216217931
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.5428,
+        0.1785341018944691
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.9108000000000002,
+        0.861174101894469
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.5751950174491107,
+        1.1554138981055309
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "어깨 강모·굵은 주둥이·송곳니"
+  ],
+  "anatomy": {
+    "legCount": 4,
+    "bodyPlan": "quadruped",
+    "tailStyle": "tuft",
+    "eyeCountRepresented": 2
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "59fa5ecb3cfd5e90b549076dabd8d4f9a2edd8f42d101ff38320da9219846219",
+  "fileSHA256": "bf618a86355bcdbaae8bb620e73ba5e73e95e94d79767282cf897198c7ee8644",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

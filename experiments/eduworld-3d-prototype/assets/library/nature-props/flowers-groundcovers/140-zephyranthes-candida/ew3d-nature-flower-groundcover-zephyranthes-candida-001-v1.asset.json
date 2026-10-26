@@ -1,0 +1,62 @@
+{
+  "number": 140,
+  "koreanName": "흰꽃나도샤프란",
+  "scientificName": "Zephyranthes candida",
+  "modeledTaxon": "Zephyranthes candida",
+  "slug": "zephyranthes-candida",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "흰꽃나도샤프란"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-zephyranthes-candida-001-v1",
+  "glb": "140-zephyranthes-candida/ew3d-nature-flower-groundcover-zephyranthes-candida-001-v1.glb",
+  "preview": "140-zephyranthes-candida/ew3d-nature-flower-groundcover-zephyranthes-candida-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3168,
+    "depth": 0.2951,
+    "height": 0.2169
+  },
+  "triangles": 1780,
+  "bytes": 231040,
+  "habit": "clump",
+  "floralArchitecture": "lily",
+  "leafType": "blade",
+  "signature": "clump / lily / blade 잎 / 5갈래 기본 화피",
+  "petalColor": "F3ECDD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.008790427632147504,
+        0.0010746686900473409,
+        0.01378826036314948
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.008790427632147504,
+        0.0010746686900473409,
+        0.01378826036314948
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "55fb9ef322a4a2b4f0f35378b94a9831cf1954838de6e82f7a68eb8d159ae4e9",
+  "fileSHA256": "262799225e19d8aa1d83f743396aff82c150ea58b3380449eabd58b8a097ec9e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

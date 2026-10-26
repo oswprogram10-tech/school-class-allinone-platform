@@ -1,0 +1,55 @@
+{
+  "number": 195,
+  "localIndex": 4,
+  "groupNumber": 20,
+  "group": "공간 구획·다목적 가구",
+  "koreanName": "발표용 연단",
+  "scientificName": "presentation podium",
+  "slug": "presentation-podium",
+  "form": "presentation-podium",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "1열·4단 수납 · 다단·모듈형",
+  "designFeatures": [
+    "1열·4단 수납",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-presentation-podium-003-v1",
+  "glb": "195-presentation-podium/ew3d-interior-200-presentation-podium-003-v1.glb",
+  "preview": "195-presentation-podium/ew3d-interior-200-presentation-podium-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.848,
+    "depth": 0.5668,
+    "height": 1.1808
+  },
+  "triangles": 188,
+  "bytes": 29096,
+  "anchors": {
+    "tilted-display-00": {
+      "position": [
+        0.0,
+        1.1,
+        0.0
+      ],
+      "kind": "tilted-display"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "8c27622ef5043a84c437f2cecb49a89f9117851ea5713e2b7c1c52a216c00ddf",
+  "fileSHA256": "dc284e1c84c520fc4d8dc0fcba870935d64e03b4d656f474189796b6af46bbdb",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

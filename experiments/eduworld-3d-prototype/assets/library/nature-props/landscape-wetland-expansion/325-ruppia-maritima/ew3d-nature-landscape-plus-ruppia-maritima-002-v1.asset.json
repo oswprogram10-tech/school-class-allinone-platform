@@ -1,0 +1,65 @@
+{
+  "number": 325,
+  "koreanName": "줄말",
+  "scientificName": "Ruppia maritima",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "ribbon",
+  "height": 0.4,
+  "seed": 2772206420,
+  "variantCount": 2,
+  "slug": "ruppia-maritima",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "휘고 비틀리는 띠 잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-ruppia-maritima-002-v1",
+  "glb": "325-ruppia-maritima/ew3d-nature-landscape-plus-ruppia-maritima-002-v1.glb",
+  "preview": "325-ruppia-maritima/ew3d-nature-landscape-plus-ruppia-maritima-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5618,
+    "depth": 0.3574,
+    "height": 0.3924
+  },
+  "triangles": 1512,
+  "bytes": 196576,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.1055085531521774,
+        0.009124520849553966,
+        0.037525059926598076
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.1055085531521774,
+        0.509124520849554,
+        0.037525059926598076
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "490e63858d9183166245dbe9d9a892330e8aba1a4a50e77db587fd8b88f12166",
+  "fileSHA256": "3616a9d56fb7bd0a5ad1fbb18909a74edc2d71265e9de0efdf701aed448a01b9",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

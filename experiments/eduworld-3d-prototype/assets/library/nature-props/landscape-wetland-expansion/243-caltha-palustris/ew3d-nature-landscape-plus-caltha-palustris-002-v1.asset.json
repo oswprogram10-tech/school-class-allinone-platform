@@ -1,0 +1,57 @@
+{
+  "number": 243,
+  "koreanName": "동의나물",
+  "scientificName": "Caltha palustris",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "yellow-cup",
+  "height": 0.3,
+  "seed": 1239657806,
+  "variantCount": 2,
+  "slug": "caltha-palustris",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "노란 잔 모양 꽃",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-caltha-palustris-002-v1",
+  "glb": "243-caltha-palustris/ew3d-nature-landscape-plus-caltha-palustris-002-v1.glb",
+  "preview": "243-caltha-palustris/ew3d-nature-landscape-plus-caltha-palustris-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3383,
+    "depth": 0.3471,
+    "height": 0.299
+  },
+  "triangles": 1736,
+  "bytes": 225036,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.02478110403301001,
+        0.0003682936619050547,
+        0.019641704893701845
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "ae7f1f626db461479869b35bbedab950701ece5a24d47564cbcb139be70bfd6f",
+  "fileSHA256": "f84fe6b1975d1763edcab10699ab742a26e7825612c2438539dbbb1df9506d88",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

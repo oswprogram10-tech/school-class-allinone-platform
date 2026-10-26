@@ -1,0 +1,73 @@
+{
+  "number": 30,
+  "koreanName": "사이드오츠그라마",
+  "scientificName": "Bouteloua curtipendula",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "side-oats",
+  "height": 0.55,
+  "seed": 531368804,
+  "variantCount": 2,
+  "slug": "bouteloua-curtipendula",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "한쪽으로 늘어선 낟알",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-bouteloua-curtipendula-001-v1",
+  "glb": "030-bouteloua-curtipendula/ew3d-nature-landscape-plus-bouteloua-curtipendula-001-v1.glb",
+  "preview": "030-bouteloua-curtipendula/ew3d-nature-landscape-plus-bouteloua-curtipendula-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5994,
+    "depth": 0.4737,
+    "height": 0.5381
+  },
+  "triangles": 3192,
+  "bytes": 409268,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.11273364316579522,
+        0.0004881200068059747,
+        -0.06638878204446368
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.0974877271015228,
+        0.0004881200068059747,
+        0.015345831722423015
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.008266356834204791,
+        0.0004881200068059747,
+        -0.06638878204446368
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "aea47ee5fa763137f9f33ed259649be597348653e8583f0d26908fd8e8c742be",
+  "fileSHA256": "f6d80119d3ddfb6612f2034c03f983dcf30978cbb5c6204862a27d43eb75ccde",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

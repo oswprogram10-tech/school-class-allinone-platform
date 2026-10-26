@@ -1,0 +1,141 @@
+{
+  "number": 128,
+  "groupNumber": 22,
+  "group": "창작 마스코트",
+  "name": "토끼형 안내자",
+  "slug": "rabbit-guide-mascot",
+  "kind": "character",
+  "identifyingFeatures": "긴 귀·작은 배낭·별 모양 장식",
+  "existingReferences": [
+    "ew3d-characters-mascot-002-v1.glb"
+  ],
+  "referenceNotes": "기존 단순형을 기본 실루엣 참고로 연결",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "토끼형 안내자",
+  "scientificName": "rabbit guide mascot",
+  "form": "rabbit-guide-mascot",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-rabbit-guide-mascot-001-v1",
+  "glb": "128-rabbit-guide-mascot/ew3d-c132-rabbit-guide-mascot-001-v1.glb",
+  "preview": "128-rabbit-guide-mascot/ew3d-c132-rabbit-guide-mascot-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.49,
+    "depth": 0.592,
+    "height": 1.41
+  },
+  "nominalBodyHeightGameUnits": null,
+  "triangles": 1006,
+  "bytes": 135932,
+  "frontAxis": "+Z",
+  "anchors": {
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        0.04900000000000002
+      ],
+      "kind": "ground-contact"
+    },
+    "eye.left": {
+      "position": [
+        -0.073,
+        0.86,
+        0.228
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.073,
+        0.86,
+        0.228
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "grip.left": {
+      "position": [
+        -0.17,
+        0.55,
+        0.229
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.17,
+        0.55,
+        0.229
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        0.68,
+        0.594
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.29600000000000004
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "책을 든 긴 귀 안내자",
+    "독자 창작 정적 마스코트"
+  ],
+  "roleConfiguration": {
+    "wear": "fictional-mascot",
+    "headgear": "integrated",
+    "primary": "integrated",
+    "secondary": "integrated",
+    "pose": "role-pose"
+  },
+  "visualSignature": "책을 든 긴 귀 안내자 · 독자 창작 정적 마스코트",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "48a6127d1f4f768ca822177d3653f2ab2cc04770f30c99c4f25c0c4cdb5f2f82",
+  "fileSHA256": "14596f0facb12784d7cfa8cdd44e375a7936c9ab400cedf27e04051343c91fae",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "fictional-mascot"
+}

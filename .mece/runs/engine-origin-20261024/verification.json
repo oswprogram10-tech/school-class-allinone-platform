@@ -1,0 +1,62 @@
+{
+  "captured_at": "2026-10-24T05:24:19.249612+00:00",
+  "passed": true,
+  "hosting_release": "sites/schoolclassscorecheck/releases/1792819259820000",
+  "hosting_version": "sites/schoolclassscorecheck/versions/4c37fdf7d2df15a0",
+  "unchanged_backend_revision": "projects/schoolclassscorecheck/locations/us-central1/services/think-grow-api/revisions/think-grow-api-00037-6dp",
+  "changed_public_files": [
+    {
+      "path": "cloud-games.html",
+      "status": 200,
+      "sha256": "a2ea85ddfe3a5193bebb761c34c96288a897ca2904ec841663bd7f507a1bfe2d"
+    },
+    {
+      "path": "game-entry.html",
+      "status": 200,
+      "sha256": "9854d2293204f6425226c515fbff6d193da387fa8e57a6fea07a57829c5f36fb"
+    },
+    {
+      "path": "교사용_프로그램/game-hub.html",
+      "status": 200,
+      "sha256": "a2ea85ddfe3a5193bebb761c34c96288a897ca2904ec841663bd7f507a1bfe2d"
+    }
+  ],
+  "unchanged_file_count": 304,
+  "origin_and_ticket_guards": [
+    {
+      "origin": "null",
+      "status": 403,
+      "expected": 403
+    },
+    {
+      "origin": "https://wrong.invalid",
+      "status": 403,
+      "expected": 403
+    },
+    {
+      "origin": "https://schoolclassscorecheck.web.app",
+      "status": 401,
+      "expected": 401
+    }
+  ],
+  "local_browser_reproduction": {
+    "no_referrer": {
+      "origin": "null",
+      "allowed": false
+    },
+    "strict_origin_meta": {
+      "origin": "source origin",
+      "referer": "origin only",
+      "allowed": true
+    }
+  },
+  "foundation_regression_tests_passed": 14,
+  "live_teacher_entry": {
+    "game": "alley8",
+    "teacher_host_loaded": true,
+    "server_connected": true,
+    "existing_room_reopened_or_code_changed": false
+  },
+  "student_entry_policy_fixed": true,
+  "student_gameplay_verified": false
+}

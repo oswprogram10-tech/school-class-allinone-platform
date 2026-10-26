@@ -1,0 +1,167 @@
+{
+  "number": 44,
+  "groupNumber": 8,
+  "group": "의료·돌봄",
+  "name": "간호사",
+  "slug": "nurse",
+  "kind": "character",
+  "identifyingFeatures": "의료 작업복·작은 처치 주머니·기록 도구",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "간호사",
+  "scientificName": "nurse",
+  "form": "nurse",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-nurse-002-v1",
+  "glb": "044-nurse/ew3d-c132-nurse-002-v1.glb",
+  "preview": "044-nurse/ew3d-c132-nurse-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7319,
+    "depth": 0.7134,
+    "height": 1.8324
+  },
+  "nominalBodyHeightGameUnits": 1.784,
+  "triangles": 1510,
+  "bytes": 200288,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2522100403923831,
+        1.1169301788805537,
+        0.18684131563762263
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2522100403923831,
+        1.1169301788805537,
+        0.18684131563762263
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.05558915175995383,
+        1.5863496826312748,
+        0.02007386035776107
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.05558915175995383,
+        1.5863496826312748,
+        0.02007386035776107
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.5647316791690709,
+        -0.15801731102135025
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.1219873052510098
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.1369140219272937,
+        0.0,
+        -0.17860588574725908
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.1369140219272937,
+        0.0,
+        -0.06536872475476053
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0500173110213502,
+        0.4390513560300056
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.3566970571263704
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "medical 역할 의상",
+    "tray 정적 자세",
+    "hairnet 머리 장비",
+    "mask 착용 소품",
+    "testrack 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "medical",
+    "headgear": "hairnet",
+    "primary": "testrack",
+    "secondary": "mask",
+    "pose": "tray"
+  },
+  "visualSignature": "턱선 길이 머리 · medical 역할 의상 · tray 정적 자세 · hairnet 머리 장비 · mask 착용 소품 · testrack 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "6d45e6441d7a9c15cd21c3e4fe48cb6d60ac45c77afa7b60398418642723aeb7",
+  "fileSHA256": "3623149d4af577db4e73ea32170237897530fa515ca4ba5d220696da57fbcd47",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

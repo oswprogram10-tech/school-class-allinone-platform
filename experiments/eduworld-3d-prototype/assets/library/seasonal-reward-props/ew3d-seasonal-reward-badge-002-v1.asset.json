@@ -1,0 +1,41 @@
+{
+  "number": 58,
+  "slug": "badge",
+  "koreanName": "메달·배지",
+  "variant": 2,
+  "variantName": "나침반",
+  "group": "성취·행사·계절",
+  "folder": "seasonal-reward-props",
+  "assetId": "ew3d-seasonal-reward-badge-002",
+  "glb": "seasonal-reward-props/ew3d-seasonal-reward-badge-002-v1.glb",
+  "preview": "seasonal-reward-props/ew3d-seasonal-reward-badge-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.28,
+    "depth": 0.0805,
+    "height": 0.4857
+  },
+  "triangles": 208,
+  "bytes": 32432,
+  "geometrySHA256": "efe3fc544bb566783777a766e75089d01e4f88751c5a4894e94f6e565f49f868",
+  "fileSHA256": "d5e94665bef6cdc2d1f16f3dd7312af4d55f2d893494b4e4a028eb5788b5d10c",
+  "anchors": {
+    "mount": {
+      "position": [
+        0.0,
+        0.47787308542170914,
+        -0.02225
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "폭0.1~0.3. 작은 크기에서도 테두리·중앙 심볼이 읽히게 하고 금·은 색만으로 의미를 구분하지 않습니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "non-blocking decoration",
+  "animation": "static; none"
+}

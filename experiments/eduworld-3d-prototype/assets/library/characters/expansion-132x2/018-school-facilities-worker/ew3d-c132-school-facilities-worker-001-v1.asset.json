@@ -1,0 +1,168 @@
+{
+  "number": 18,
+  "groupNumber": 3,
+  "group": "학교 운영·지원",
+  "name": "학교 시설 관리원",
+  "slug": "school-facilities-worker",
+  "kind": "character",
+  "identifyingFeatures": "작업 조끼·열쇠·공구 주머니",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "학교 시설 관리원",
+  "scientificName": "school facilities worker",
+  "form": "school-facilities-worker",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-school-facilities-worker-001-v1",
+  "glb": "018-school-facilities-worker/ew3d-c132-school-facilities-worker-001-v1.glb",
+  "preview": "018-school-facilities-worker/ew3d-c132-school-facilities-worker-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7256,
+    "depth": 0.4547,
+    "height": 1.784
+  },
+  "nominalBodyHeightGameUnits": 1.732,
+  "triangles": 1270,
+  "bytes": 171100,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.26201182208643364,
+        0.9494518176572416,
+        0.1024408540103866
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2876708091888115,
+        0.9294633583381419,
+        0.0924466243508367
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.06612492075925536,
+        1.5401107905366413,
+        0.1454160415464512
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.041812759563883695,
+        1.5401107905366413,
+        0.1454160415464512
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.012156080597685831,
+        1.5191229082515867,
+        -0.027484131563762254
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.012156080597685831,
+        0.0,
+        0.007495672244662445
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.12708972168250982,
+        0.0,
+        0.007495672244662445
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.10277756048713817,
+        0.0,
+        0.007495672244662445
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.012156080597685831,
+        1.0194114252740911,
+        0.5521811886901326
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.012156080597685831,
+        0.05,
+        0.22736872475476053
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "coverall 역할 의상",
+    "work 정적 자세",
+    "cap 머리 장비",
+    "keys 착용 소품",
+    "wrench 손 도구",
+    "wrench 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "coverall",
+    "headgear": "cap",
+    "primary": "wrench",
+    "secondary": "keys",
+    "pose": "work"
+  },
+  "visualSignature": "턱선 길이 머리 · coverall 역할 의상 · work 정적 자세 · cap 머리 장비 · keys 착용 소품 · wrench 손 도구 · wrench 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "3e7587550521904d83bcb31c7bbcdfe2a95575188206f7bdcdb9217b79f36307",
+  "fileSHA256": "386d1b8e405e5d4909d1567e94e6113103174b77e758b55f43963fede7747c41",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

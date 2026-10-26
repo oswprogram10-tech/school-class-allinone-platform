@@ -1,0 +1,179 @@
+{
+  "number": 71,
+  "groupNumber": 12,
+  "group": "철도 차량",
+  "name": "저상 트램",
+  "slug": "lowfloor-tram",
+  "identifyingStructure": "낮은 바닥·넓은 문·팬터그래프",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "저상 트램",
+  "scientificName": "lowfloor tram",
+  "form": "lowfloor-tram",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "rail-reference",
+  "variant": 3,
+  "variantName": "다단 장비·운반형",
+  "visualSignature": "낮은 차체·가선 집전부 · 차량 모듈·문 구성 3",
+  "designFeatures": [
+    "낮은 차체·가선 집전부",
+    "차량 모듈·문 구성 3"
+  ],
+  "assetId": "ew3d-v96-lowfloor-tram-003-v1",
+  "glb": "071-lowfloor-tram/ew3d-v96-lowfloor-tram-003-v1.glb",
+  "preview": "071-lowfloor-tram/ew3d-v96-lowfloor-tram-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.411,
+    "depth": 5.16,
+    "height": 2.2695
+  },
+  "triangles": 3016,
+  "bytes": 390396,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.5805,
+        0.21448414068000118,
+        1.7368000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.5805,
+        0.21448414068000118,
+        1.7368000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.5805,
+        0.21448414068000118,
+        1.2968000000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.5805,
+        0.21448414068000118,
+        1.2968000000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-4": {
+      "position": [
+        0.5805,
+        0.21448414068000118,
+        -1.2968000000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-5": {
+      "position": [
+        -0.5805,
+        0.21448414068000118,
+        -1.2968000000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-6": {
+      "position": [
+        0.5805,
+        0.21448414068000118,
+        -1.7368000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-7": {
+      "position": [
+        -0.5805,
+        0.21448414068000118,
+        -1.7368000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "rail-center": {
+      "position": [
+        -0.0,
+        0.044484140680001186,
+        -0.0
+      ],
+      "kind": "rail-reference"
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -2.58
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "60b3717dfae85441b84e0eb1fc243a0cdc73519e0cf8068243a5cbe31c58b5c9",
+  "fileSHA256": "8c988643eac87bc6c112fc9523cd57694f22f3f7cd80d415e7c528c017927c1e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

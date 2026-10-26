@@ -1,0 +1,73 @@
+{
+  "number": 25,
+  "koreanName": "리틀블루스템",
+  "scientificName": "Schizachyrium scoparium",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "raceme",
+  "height": 0.7,
+  "seed": 1136700574,
+  "variantCount": 2,
+  "slug": "schizachyrium-scoparium",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가는 줄기 위의 작은 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-schizachyrium-scoparium-001-v1",
+  "glb": "025-schizachyrium-scoparium/ew3d-nature-landscape-plus-schizachyrium-scoparium-001-v1.glb",
+  "preview": "025-schizachyrium-scoparium/ew3d-nature-landscape-plus-schizachyrium-scoparium-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8339,
+    "depth": 0.618,
+    "height": 0.7523
+  },
+  "triangles": 3240,
+  "bytes": 415340,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.12971539294309922,
+        0.0006315592768618023,
+        -0.028635134841613397
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.13783907830621459,
+        0.0006315592768618023,
+        0.07539073722533329
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.024284607056900775,
+        0.0006315592768618023,
+        -0.028635134841613397
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "890236c2a7d09ed74fcdbc45d5277964d83c12ee89bd6d00947ad81d6e3eebcb",
+  "fileSHA256": "f0202fc34d29e1d9490d6fa46450a6517ae37c21208d1470ebe6454d2b78172d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

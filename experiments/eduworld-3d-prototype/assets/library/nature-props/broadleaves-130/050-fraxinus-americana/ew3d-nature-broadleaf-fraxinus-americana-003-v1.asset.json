@@ -1,0 +1,80 @@
+{
+  "number": 50,
+  "koreanName": "미국물푸레나무",
+  "scientificName": "Fraxinus americana",
+  "slug": "fraxinus-americana",
+  "groupNumber": 10,
+  "group": "물푸레나무",
+  "architecture": "ash",
+  "leafType": "compound",
+  "signature": "밝은 잎 뒷면·정돈된 가지",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-fraxinus-americana-003-v1",
+  "glb": "050-fraxinus-americana/ew3d-nature-broadleaf-fraxinus-americana-003-v1.glb",
+  "preview": "050-fraxinus-americana/ew3d-nature-broadleaf-fraxinus-americana-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.2958,
+    "depth": 6.6223,
+    "height": 6.5725
+  },
+  "triangles": 3248,
+  "bytes": 416468,
+  "geometrySHA256": "6626f40904f1f607cd4f3d47d85527b67d388241029641ae6a68db3e64410852",
+  "fileSHA256": "e142fde8a25f0b3e0ad10230f4cfd863eb937836f5a58ecf65ed5556f05f8c2d",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.12644010035976772,
+        0.013339053764578201,
+        -0.11943496362390515
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.1320812041760817,
+        2.1771790537645783,
+        -0.11322475773467432
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.7103618189074083,
+        5.2876990537645785,
+        -0.6181908491001503
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3408048,
+      "height": 2.16384,
+      "center": [
+        0.12644010035976772,
+        1.095259053764578,
+        -0.11943496362390515
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

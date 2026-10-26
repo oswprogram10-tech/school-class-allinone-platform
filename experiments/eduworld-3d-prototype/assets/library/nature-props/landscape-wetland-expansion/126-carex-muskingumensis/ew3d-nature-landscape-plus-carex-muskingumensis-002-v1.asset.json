@@ -1,0 +1,81 @@
+{
+  "number": 126,
+  "koreanName": "팜세지",
+  "scientificName": "Carex muskingumensis",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "palm-sedge",
+  "height": 0.5,
+  "seed": 1007355289,
+  "variantCount": 2,
+  "slug": "carex-muskingumensis",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "층층이 돌려나는 좁은 잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-muskingumensis-002-v1",
+  "glb": "126-carex-muskingumensis/ew3d-nature-landscape-plus-carex-muskingumensis-002-v1.glb",
+  "preview": "126-carex-muskingumensis/ew3d-nature-landscape-plus-carex-muskingumensis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6619,
+    "depth": 0.6382,
+    "height": 0.4652
+  },
+  "triangles": 3024,
+  "bytes": 387744,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.13515596066148866,
+        0.0004782764172502668,
+        0.01293453323316876
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.11502484362358398,
+        0.0004782764172502668,
+        0.1102054785425215
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.0037443384201679246,
+        0.0004782764172502668,
+        -0.13051417796844778
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.008844039338511328,
+        0.0004782764172502668,
+        0.01293453323316876
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "5b8361591800cd46f5cf64dd25fa20cca933db5f4da6e77de8e93b8e975413a3",
+  "fileSHA256": "f83ed863431834b7f592aae0ae3ba21fdb4fc75b39d4084da209f83443ce2960",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

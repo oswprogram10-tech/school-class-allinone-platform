@@ -1,0 +1,81 @@
+{
+  "number": 184,
+  "koreanName": "올방개",
+  "scientificName": "Eleocharis dulcis",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "spikerush",
+  "height": 0.65,
+  "seed": 2777222697,
+  "variantCount": 2,
+  "slug": "eleocharis-dulcis",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "원통형 줄기 끝의 작은 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-eleocharis-dulcis-002-v1",
+  "glb": "184-eleocharis-dulcis/ew3d-nature-landscape-plus-eleocharis-dulcis-002-v1.glb",
+  "preview": "184-eleocharis-dulcis/ew3d-nature-landscape-plus-eleocharis-dulcis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5344,
+    "depth": 0.5064,
+    "height": 0.7604
+  },
+  "triangles": 3900,
+  "bytes": 498824,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.1514698163031593,
+        0.0006502445940104924,
+        0.03408630567142451
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.17349420006279304,
+        0.0006502445940104924,
+        0.16043315771616465
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.019222930019796254,
+        0.0006502445940104924,
+        -0.15224161612020864
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.03557418369684072,
+        0.0006502445940104924,
+        0.03408630567142451
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "7a7aaf2209151497bbd2b274cd41c3613b947b779c3f4e8e0ce1a7e35f1e9a3b",
+  "fileSHA256": "098a23cbe80fb460239b41831a6d20c9aff2cc089309e6f062b887772136fcd7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

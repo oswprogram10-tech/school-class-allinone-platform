@@ -1,0 +1,167 @@
+{
+  "number": 34,
+  "groupNumber": 6,
+  "group": "소매·생활 서비스",
+  "name": "미용사",
+  "slug": "hairdresser",
+  "kind": "character",
+  "identifyingFeatures": "도구 앞치마·빗·가위 소품",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "미용사",
+  "scientificName": "hairdresser",
+  "form": "hairdresser",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-hairdresser-002-v1",
+  "glb": "034-hairdresser/ew3d-c132-hairdresser-002-v1.glb",
+  "preview": "034-hairdresser/ew3d-c132-hairdresser-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9055,
+    "depth": 0.4034,
+    "height": 1.784
+  },
+  "nominalBodyHeightGameUnits": 1.784,
+  "triangles": 1206,
+  "bytes": 162892,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.39716843713837846,
+        1.2559030582804382,
+        0.1064688552398088
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.3543145403572936,
+        0.9573687247547604,
+        0.1064688552398088
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.010103232291292598,
+        1.5863496826312748,
+        0.16102857826346717
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.10107507122861506,
+        1.5863496826312748,
+        0.16102857826346717
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.045485919468661234,
+        1.5647316791690709,
+        -0.017062593115644148
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.045485919468661234,
+        0.0,
+        0.0189674126546963
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.09142810245863248,
+        0.0,
+        -0.037651167841552965
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.18239994139595495,
+        0.0,
+        0.07558599315094557
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.045485919468661234,
+        1.0500173110213502,
+        0.5800060739357117
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.045485919468661234,
+        0.05,
+        0.20169101334713713
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "apron 역할 의상",
+    "single 정적 자세",
+    "toolbelt 착용 소품",
+    "scissors 손 도구",
+    "scissors 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "apron",
+    "headgear": "none",
+    "primary": "scissors",
+    "secondary": "toolbelt",
+    "pose": "single"
+  },
+  "visualSignature": "짧은 머리 · apron 역할 의상 · single 정적 자세 · toolbelt 착용 소품 · scissors 손 도구 · scissors 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "f71cf79344902143d9c0c63d490cb9ed9ae8833542f092cdcdbe53b4bcc2549f",
+  "fileSHA256": "16b602c7068a510adc13a849533afb57fdbaf8100816145083b35f57eef4a911",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

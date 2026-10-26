@@ -1,0 +1,43 @@
+{
+  "number": 30,
+  "slug": "forestanimal",
+  "koreanName": "숲의 동물",
+  "variant": 1,
+  "variantName": "토끼",
+  "group": "동물",
+  "folder": "animals",
+  "assetId": "ew3d-animals-forestanimal-001",
+  "glb": "animals/ew3d-animals-forestanimal-001-v1.glb",
+  "preview": "animals/ew3d-animals-forestanimal-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3424,
+    "depth": 0.8979,
+    "height": 0.92
+  },
+  "triangles": 712,
+  "bytes": 95468,
+  "geometrySHA256": "4b64372d70f6e26f292e761e33191c57c3929b67e085d62a4f1b2ba97db514c0",
+  "fileSHA256": "7f985c4328fb3f7237f6abaab7f8396b969a16838f67ca493e13c24145f17df9",
+  "anchors": {
+    "interaction": {
+      "position": [
+        0.0,
+        0.22,
+        0.6715225424859375
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Static species silhouette; no gait, feeding or AI behavior included."
+  ],
+  "rule": "몸길이0.4~1.8. 귀·꼬리·뿔을 단순하지만 명확하게 만들고 식생 사이에 배치해도 알아볼 수 있는 색 대비를 둡니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

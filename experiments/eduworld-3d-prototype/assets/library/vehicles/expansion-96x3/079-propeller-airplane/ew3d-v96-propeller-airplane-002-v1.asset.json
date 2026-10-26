@@ -1,0 +1,127 @@
+{
+  "number": 79,
+  "groupNumber": 14,
+  "group": "항공 이동 수단",
+  "name": "소형 프로펠러 비행기",
+  "slug": "propeller-airplane",
+  "identifyingStructure": "주익·프로펠러·착륙 장치",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "소형 프로펠러 비행기",
+  "scientificName": "propeller airplane",
+  "form": "propeller-airplane",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "flight-or-landing",
+  "variant": 2,
+  "variantName": "보강 프레임·확장형",
+  "visualSignature": "프로펠러·착륙 장치 · 익면·운반부 설계 2",
+  "designFeatures": [
+    "프로펠러·착륙 장치",
+    "익면·운반부 설계 2"
+  ],
+  "assetId": "ew3d-v96-propeller-airplane-002-v1",
+  "glb": "079-propeller-airplane/ew3d-v96-propeller-airplane-002-v1.glb",
+  "preview": "079-propeller-airplane/ew3d-v96-propeller-airplane-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.02,
+    "depth": 3.209,
+    "height": 1.397
+  },
+  "triangles": 1640,
+  "bytes": 215608,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.37,
+        0.11699134946181883,
+        0.7823000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.37,
+        0.11699134946181883,
+        0.7823000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.37,
+        0.11699134946181883,
+        -0.7977000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.37,
+        0.11699134946181883,
+        -0.7977000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "flight-origin": {
+      "position": [
+        -0.0,
+        0.9969913494618188,
+        0.055499999999999994
+      ],
+      "kind": "flight-reference"
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.6045000000000003
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "7a8d4bcf89049920f9a95b6b932a28d30f9956c8e7455476551a3ac192021401",
+  "fileSHA256": "8a2cc9a8abb0ca4636ba9ddc6776e1e75980d3ab4f4e5b6fbb7cee2fbf507b12",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "number": 6,
+  "groupNumber": 1,
+  "group": "자전거",
+  "name": "앞 적재함 삼륜 자전거",
+  "slug": "front-box-cargo-tricycle",
+  "identifyingStructure": "앞바퀴 두 개·넓은 적재함",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "앞 적재함 삼륜 자전거",
+  "scientificName": "front box cargo tricycle",
+  "form": "front-box-cargo-tricycle",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "보강 프레임·확장형",
+  "visualSignature": "앞 화물함 삼륜 · 프레임·운반부 구성 2",
+  "designFeatures": [
+    "앞 화물함 삼륜",
+    "프레임·운반부 구성 2"
+  ],
+  "assetId": "ew3d-v96-front-box-cargo-tricycle-002-v1",
+  "glb": "006-front-box-cargo-tricycle/ew3d-v96-front-box-cargo-tricycle-002-v1.glb",
+  "preview": "006-front-box-cargo-tricycle/ew3d-v96-front-box-cargo-tricycle-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.84,
+    "depth": 1.8388,
+    "height": 1.0484
+  },
+  "triangles": 2254,
+  "bytes": 290764,
+  "frontAxis": "-Z",
+  "anchors": {
+    "rider-seat": {
+      "position": [
+        -0.0,
+        1.0423982698923637,
+        0.24
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -0.9193982698923638
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "b37329f637832de75a7b7f3e431389001d40d16690c64790edc45df35f2ffc59",
+  "fileSHA256": "699b53a4d8b15c537c2558cb8271be5c5fcba30ebeebd7d55ccbb3694234ffa2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

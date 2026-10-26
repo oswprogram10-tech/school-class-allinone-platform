@@ -1,0 +1,80 @@
+{
+  "number": 110,
+  "koreanName": "구실잣밤나무",
+  "scientificName": "Castanopsis sieboldii",
+  "slug": "castanopsis-sieboldii",
+  "groupNumber": 22,
+  "group": "상록 참나무·밤나무 계열",
+  "architecture": "evergreen",
+  "leafType": "lance",
+  "signature": "큰 상록 수관·작은 견과",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-castanopsis-sieboldii-003-v1",
+  "glb": "110-castanopsis-sieboldii/ew3d-nature-broadleaf-castanopsis-sieboldii-003-v1.glb",
+  "preview": "110-castanopsis-sieboldii/ew3d-nature-broadleaf-castanopsis-sieboldii-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.9241,
+    "depth": 6.7333,
+    "height": 5.7162
+  },
+  "triangles": 3368,
+  "bytes": 432308,
+  "geometrySHA256": "634f446becb1a24169cc7ad4dd2e926bffb5333a02e86411133f87810b12634a",
+  "fileSHA256": "8b4b0d49c87db87156a9d338ec55754529258aaf3a97001ab8569aa4b788988e",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.3703182971651733,
+        0.012581960638953586,
+        -0.266969124545104
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.16530887946692563,
+        1.8941819606389536,
+        -0.19382983803461723
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.539590801019053,
+        4.5989819606389535,
+        -0.28670868216883455
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.29635199999999995,
+      "height": 1.8816,
+      "center": [
+        -0.3703182971651733,
+        0.9533819606389535,
+        -0.266969124545104
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "number": 139,
+  "koreanName": "블래더세지",
+  "scientificName": "Carex vesicaria",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "sedge",
+  "height": 0.55,
+  "seed": 2293805547,
+  "variantCount": 2,
+  "slug": "carex-vesicaria",
+  "source": {
+    "title": "Wisconsin DNR wetland ecology",
+    "url": "https://dnr.wisconsin.gov/topic/wetlands/ecology"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "사초형 잎과 작은 갈색 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-vesicaria-001-v1",
+  "glb": "139-carex-vesicaria/ew3d-nature-landscape-plus-carex-vesicaria-001-v1.glb",
+  "preview": "139-carex-vesicaria/ew3d-nature-landscape-plus-carex-vesicaria-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6423,
+    "depth": 0.4927,
+    "height": 0.5912
+  },
+  "triangles": 2472,
+  "bytes": 318472,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.10150409620740276,
+        0.0004677089052769022,
+        -0.04775490674997801
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.10871727405991526,
+        0.0004677089052769022,
+        0.03397970701690868
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.019495903792597247,
+        0.0004677089052769022,
+        -0.04775490674997801
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "b4b027897556c805844f3d3f57d0dda62a55bfce4090e99d796193252ac26983",
+  "fileSHA256": "36554c4fdd675cfb807bcee4285716388acd30316655c2b4b821d671a96dae01",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,62 @@
+{
+  "number": 6,
+  "koreanName": "해바라기",
+  "scientificName": "Helianthus annuus",
+  "modeledTaxon": "Helianthus annuus",
+  "slug": "helianthus-annuus",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "해바라기"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-helianthus-annuus-002-v1",
+  "glb": "006-helianthus-annuus/ew3d-nature-flower-groundcover-helianthus-annuus-002-v1.glb",
+  "preview": "006-helianthus-annuus/ew3d-nature-flower-groundcover-helianthus-annuus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9306,
+    "depth": 0.9007,
+    "height": 1.1534
+  },
+  "triangles": 1394,
+  "bytes": 182340,
+  "habit": "clump",
+  "floralArchitecture": "daisy",
+  "leafType": "heart",
+  "signature": "clump / daisy / heart 잎 / 16갈래 기본 화피",
+  "petalColor": "EBCB6D",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.03292979325163439,
+        0.0037580607256819296,
+        0.010829135363014802
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.03292979325163439,
+        0.0037580607256819296,
+        0.010829135363014802
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "4027eb7f708ecf5bfaecce901d44f8e869802d45be7d25870982d44f5d8b7135",
+  "fileSHA256": "50247e6997297788c5e05eff6268dc5e7c1e7b427f47fc1ab3159319a993b37a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

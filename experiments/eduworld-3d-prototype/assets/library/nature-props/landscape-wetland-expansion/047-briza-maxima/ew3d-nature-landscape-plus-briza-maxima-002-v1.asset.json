@@ -1,0 +1,81 @@
+{
+  "number": 47,
+  "koreanName": "큰방울새풀",
+  "scientificName": "Briza maxima",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "quaking",
+  "height": 0.5,
+  "seed": 3481933764,
+  "variantCount": 2,
+  "slug": "briza-maxima",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "늘어진 방울형 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-briza-maxima-002-v1",
+  "glb": "047-briza-maxima/ew3d-nature-landscape-plus-briza-maxima-002-v1.glb",
+  "preview": "047-briza-maxima/ew3d-nature-landscape-plus-briza-maxima-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6616,
+    "depth": 0.6352,
+    "height": 0.5832
+  },
+  "triangles": 5040,
+  "bytes": 641704,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.11853666776764099,
+        0.000494665877314712,
+        0.036987813381701984
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.13164413651743165,
+        0.000494665877314712,
+        0.13425875869105472
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.012874954473679746,
+        0.000494665877314712,
+        -0.10646089781991455
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.025463332232359,
+        0.000494665877314712,
+        0.036987813381701984
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "f0a88e410f63f7c9ff476693c3f6d880e4d2545f78cffb3a69b10ce8c921168f",
+  "fileSHA256": "4e933d45ab0479ad120da372fe03d2a192638c1909a4b63eccd08e64383b20d2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,78 @@
+{
+  "number": 304,
+  "koreanName": "포복세아노서스",
+  "scientificName": "Ceanothus thyrsiflorus var repens",
+  "modeledTaxon": "Ceanothus thyrsiflorus var repens",
+  "slug": "ceanothus-thyrsiflorus-var-repens",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "포복세아노서스"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-ceanothus-thyrsiflorus-var-repens-001-v1",
+  "glb": "304-ceanothus-thyrsiflorus-var-repens/ew3d-nature-flower-groundcover-ceanothus-thyrsiflorus-var-repens-001-v1.glb",
+  "preview": "304-ceanothus-thyrsiflorus-var-repens/ew3d-nature-flower-groundcover-ceanothus-thyrsiflorus-var-repens-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7922,
+    "depth": 0.6057,
+    "height": 0.222
+  },
+  "triangles": 7800,
+  "bytes": 990392,
+  "habit": "woody-mat",
+  "floralArchitecture": "corymb",
+  "leafType": "tiny",
+  "signature": "woody-mat / corymb / tiny 잎 / 5갈래 기본 화피",
+  "petalColor": "A9BCD8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0031680921478275115,
+        0.003683292251441271,
+        -0.06916927804371718
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04865394384142624,
+        0.003683292251441271,
+        -0.06916927804371718
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.0967676108033749,
+        0.003683292251441271,
+        0.0165761042918868
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.011857032689195992,
+        0.003683292251441271,
+        -0.24038552487332882
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "8b25e4e15ca977efeed867f7b1c76265a88ffb3f7eefb0c7b28346dbc4813b38",
+  "fileSHA256": "3d6c450f27b8d8556cc52d04fc0d2e393e095650f0b8da1077fd9391b9f613d1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

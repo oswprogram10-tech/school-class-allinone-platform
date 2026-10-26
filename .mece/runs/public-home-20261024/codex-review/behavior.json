@@ -1,0 +1,230 @@
+{
+  "results": [
+    {
+      "name": "tab orientation 390",
+      "passed": true
+    },
+    {
+      "name": "keyboard selects activity 390",
+      "passed": true
+    },
+    {
+      "name": "keyboard can enter panel 390",
+      "passed": true
+    },
+    {
+      "name": "single visible panel 390 class",
+      "passed": true
+    },
+    {
+      "name": "single visible panel 390 assign",
+      "passed": true
+    },
+    {
+      "name": "single visible panel 390 activity",
+      "passed": true
+    },
+    {
+      "name": "single visible panel 390 growth",
+      "passed": true
+    },
+    {
+      "name": "menu keyboard entry",
+      "passed": true
+    },
+    {
+      "name": "menu closes and returns focus",
+      "passed": true
+    },
+    {
+      "name": "mobile guide heading below header",
+      "passed": true
+    },
+    {
+      "name": "QR instructions require credentials",
+      "passed": true
+    },
+    {
+      "name": "public homepage has no API/external calls 390",
+      "passed": true,
+      "detail": {
+        "apiCalls": 0,
+        "externalCalls": 0
+      }
+    },
+    {
+      "name": "tab orientation 1440",
+      "passed": true
+    },
+    {
+      "name": "keyboard selects activity 1440",
+      "passed": true
+    },
+    {
+      "name": "keyboard can enter panel 1440",
+      "passed": true
+    },
+    {
+      "name": "single visible panel 1440 class",
+      "passed": true
+    },
+    {
+      "name": "single visible panel 1440 assign",
+      "passed": true
+    },
+    {
+      "name": "single visible panel 1440 activity",
+      "passed": true
+    },
+    {
+      "name": "single visible panel 1440 growth",
+      "passed": true
+    },
+    {
+      "name": "QR instructions require credentials",
+      "passed": true
+    },
+    {
+      "name": "public homepage has no API/external calls 1440",
+      "passed": true,
+      "detail": {
+        "apiCalls": 0,
+        "externalCalls": 0
+      }
+    },
+    {
+      "name": "reduced motion shows all content",
+      "passed": true
+    },
+    {
+      "name": "no-JS all feature explanations readable",
+      "passed": true
+    },
+    {
+      "name": "no-JS menu links usable",
+      "passed": true
+    },
+    {
+      "name": "no-JS no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "direct teacher login route 390",
+      "passed": true
+    },
+    {
+      "name": "teacher login visible 390",
+      "passed": true
+    },
+    {
+      "name": "teacher email and school signup 390",
+      "passed": true
+    },
+    {
+      "name": "teacher reauth popup visible in viewport 390",
+      "passed": true
+    },
+    {
+      "name": "teacher reauth message 390",
+      "passed": true
+    },
+    {
+      "name": "teacher reauth returns focus 390",
+      "passed": true
+    },
+    {
+      "name": "teacher uses no external network 390",
+      "passed": true
+    },
+    {
+      "name": "direct teacher login route 1440",
+      "passed": true
+    },
+    {
+      "name": "teacher login visible 1440",
+      "passed": true
+    },
+    {
+      "name": "teacher email and school signup 1440",
+      "passed": true
+    },
+    {
+      "name": "teacher reauth popup visible in viewport 1440",
+      "passed": true
+    },
+    {
+      "name": "teacher reauth message 1440",
+      "passed": true
+    },
+    {
+      "name": "teacher reauth returns focus 1440",
+      "passed": true
+    },
+    {
+      "name": "teacher uses no external network 1440",
+      "passed": true
+    },
+    {
+      "name": "direct student login route 390",
+      "passed": true
+    },
+    {
+      "name": "student login visible 390",
+      "passed": true
+    },
+    {
+      "name": "student 6 digit input 390",
+      "passed": true
+    },
+    {
+      "name": "student reauth popup visible in viewport 390",
+      "passed": true
+    },
+    {
+      "name": "student reauth message 390",
+      "passed": true
+    },
+    {
+      "name": "student reauth returns focus 390",
+      "passed": true
+    },
+    {
+      "name": "student uses no external network 390",
+      "passed": true
+    },
+    {
+      "name": "direct student login route 1440",
+      "passed": true
+    },
+    {
+      "name": "student login visible 1440",
+      "passed": true
+    },
+    {
+      "name": "student 6 digit input 1440",
+      "passed": true
+    },
+    {
+      "name": "student reauth popup visible in viewport 1440",
+      "passed": true
+    },
+    {
+      "name": "student reauth message 1440",
+      "passed": true
+    },
+    {
+      "name": "student reauth returns focus 1440",
+      "passed": true
+    },
+    {
+      "name": "student uses no external network 1440",
+      "passed": true
+    },
+    {
+      "name": "no browser script errors",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,78 @@
+{
+  "number": 305,
+  "koreanName": "베어베리",
+  "scientificName": "Arctostaphylos uva-ursi",
+  "modeledTaxon": "Arctostaphylos uva-ursi",
+  "slug": "arctostaphylos-uva-ursi",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "곰취월귤"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-arctostaphylos-uva-ursi-001-v1",
+  "glb": "305-arctostaphylos-uva-ursi/ew3d-nature-flower-groundcover-arctostaphylos-uva-ursi-001-v1.glb",
+  "preview": "305-arctostaphylos-uva-ursi/ew3d-nature-flower-groundcover-arctostaphylos-uva-ursi-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.467,
+    "depth": 0.5191,
+    "height": 0.14
+  },
+  "triangles": 6804,
+  "bytes": 864776,
+  "habit": "woody-mat",
+  "floralArchitecture": "berry",
+  "leafType": "oval",
+  "signature": "woody-mat / berry / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "EDC9CE",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0025792549502566126,
+        0.0020663277658509796,
+        0.01154336102873807
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.02771203126808092,
+        0.0020663277658509796,
+        0.01154336102873807
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.057290532795105285,
+        0.0020663277658509796,
+        0.06166369822983084
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.00620330922763309,
+        0.0020663277658509796,
+        -0.08853685077576878
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "0a7dd25f010f2f7a55cee5e88675265367008f73c43e2d936e90d6b4563ca912",
+  "fileSHA256": "2754accb70222fd81a2d48c370eb16c668ed406cdd009e554b02cefda7eb73f8",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

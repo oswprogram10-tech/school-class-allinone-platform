@@ -1,0 +1,166 @@
+{
+  "number": 88,
+  "groupNumber": 15,
+  "group": "과학·디지털",
+  "name": "소프트웨어 개발자",
+  "slug": "software-developer",
+  "kind": "character",
+  "identifyingFeatures": "자유로운 업무 복장·노트북·출입증",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "소프트웨어 개발자",
+  "scientificName": "software developer",
+  "form": "software-developer",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-software-developer-002-v1",
+  "glb": "088-software-developer/ew3d-c132-software-developer-002-v1.glb",
+  "preview": "088-software-developer/ew3d-c132-software-developer-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7469,
+    "depth": 0.6685,
+    "height": 1.766
+  },
+  "nominalBodyHeightGameUnits": 1.766,
+  "triangles": 1278,
+  "bytes": 171980,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.22777041071697024,
+        1.06999422965955,
+        0.1915799192152337
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.19003685991199684,
+        1.14132717830352,
+        0.21196076168493938
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.1095615243926771,
+        1.570343912290825,
+        0.03159030582804384
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.0004950249437337337,
+        1.570343912290825,
+        0.03159030582804384
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.05453324972447168,
+        1.548944027697634,
+        -0.14470398153491054
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.05453324972447168,
+        0.0,
+        -0.10903750721292554
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.19006585214801466,
+        0.0,
+        -0.16508482400461624
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.0809993526990713,
+        0.0,
+        -0.052990190421234845
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.05453324972447168,
+        1.0394229659549914,
+        0.44634045008655504
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.05453324972447168,
+        0.05,
+        0.33424581650317364
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "shirt 역할 의상",
+    "work 정적 자세",
+    "glasses 착용 소품",
+    "laptop 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "shirt",
+    "headgear": "none",
+    "primary": "laptop",
+    "secondary": "glasses",
+    "pose": "work"
+  },
+  "visualSignature": "턱선 길이 머리 · shirt 역할 의상 · work 정적 자세 · glasses 착용 소품 · laptop 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "88c48de7a03b2c09cd382950710fda12ffa806b65583da88e7e154a33e95e1e6",
+  "fileSHA256": "a00bc79247ccc7c18738589d6b5087c588c48bb2a32c76444693527634ef82b7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 52,
+  "slug": "lunarrover",
+  "variant": 3,
+  "koreanName": "달 탐사 로버 모형",
+  "variationName": "개방형 유인 달차",
+  "assetId": "ew3d-prop-edu-lunarrover-003",
+  "glb": "ew3d-prop-edu-lunarrover-003-v1.glb",
+  "preview": "ew3d-prop-edu-lunarrover-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8308,
+    "depth": 0.8671,
+    "height": 0.8
+  },
+  "triangles": 1046,
+  "bytes": 137256,
+  "meshSHA256": "a74e19ff9c1f383de3917ccadc578fb0ee8e54171238b24d192fdd3b3ec0b1ab",
+  "features": [
+    "open lunar buggy with seat and canopy frame"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

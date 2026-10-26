@@ -1,0 +1,80 @@
+{
+  "number": 52,
+  "koreanName": "수양버들",
+  "scientificName": "Salix babylonica",
+  "slug": "salix-babylonica",
+  "groupNumber": 11,
+  "group": "버드나무",
+  "architecture": "weeping",
+  "leafType": "lance",
+  "signature": "길게 드리운 가지·넓은 커튼형 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-salix-babylonica-003-v1",
+  "glb": "052-salix-babylonica/ew3d-nature-broadleaf-salix-babylonica-003-v1.glb",
+  "preview": "052-salix-babylonica/ew3d-nature-broadleaf-salix-babylonica-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 8.6223,
+    "depth": 7.309,
+    "height": 5.527
+  },
+  "triangles": 5524,
+  "bytes": 703320,
+  "geometrySHA256": "26246c671d70d51a4afd1ab912592152c1fc7974afa5c93b7d04c0f0d690109a",
+  "fileSHA256": "37fe1b5299e21661a79023cc90838bf8ef217dd28b8d17c0b77aa87ecbbca9a1",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.23057081600577245,
+        0.013568804125386958,
+        -0.2134453575567865
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.026920841986044997,
+        1.9461288041253872,
+        -0.11794837643825885
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.6867727397416196,
+        4.4470888041253875,
+        -0.13406304628657642
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.2864736,
+      "height": 1.9325600000000003,
+      "center": [
+        -0.23057081600577245,
+        0.9798488041253871,
+        -0.2134453575567865
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -3,7 +3,7 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const GAME=path.resolve(__dirname,'..');
-const runtimeBase=['home.html','index.html','teacher.html','student.html','room.html','performance.html','map-lab.html','styles.css','classroom.css','server.cjs','server/store.cjs','server/classroom.cjs','server/platform.cjs','server/tasks.cjs','src/core.js','src/assets.js','src/glb-loader.js','src/terrain.js','src/process.js','src/map.js','src/map-editor.js','src/map-lab.js','src/lessons.js','src/app.js','src/api.js','src/teacher.js','src/student.js','src/room.js','src/view.js','src/performance.js','vendor/three.min.js','vendor/THREE_LICENSE.txt'];
+const runtimeBase=['home.html','index.html','teacher.html','student.html','room.html','performance.html','map-lab.html','styles.css','classroom.css','assets/asset-catalog.json','server.cjs','server/store.cjs','server/classroom.cjs','server/spaces.cjs','server/platform.cjs','server/tasks.cjs','src/core.js','src/assets.js','src/spaces.js','src/interior-view.js','src/entry-controls.js','src/entry-editor.js','src/glb-loader.js','src/terrain.js','src/process.js','src/map.js','src/map-editor.js','src/map-lab.js','src/lessons.js','src/app.js','src/api.js','src/teacher.js','src/student.js','src/room.js','src/view.js','src/performance.js','vendor/three.min.js','vendor/THREE_LICENSE.txt'];
 function findGlb(dir,root=GAME){
  const found=[];
  if(!fs.existsSync(dir))return found;

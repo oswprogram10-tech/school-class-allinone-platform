@@ -1,0 +1,168 @@
+{
+  "number": 19,
+  "family": "tulou",
+  "group": "푸젠 토루",
+  "region": "중국 푸젠",
+  "variant": 3,
+  "slug": "rectangular",
+  "name": "장방형 토루",
+  "features": "길쭉한 중정·두 출입 날개",
+  "assetId": "glb:regional-tulou-003",
+  "glb": "05-tulou/ew3d-bld-res-tulou-003-v1.glb",
+  "preview": "05-tulou/ew3d-bld-res-tulou-003-v1-preview.png",
+  "rearPreview": "05-tulou/ew3d-bld-res-tulou-003-v1-rear.png",
+  "dimensions": {
+    "width": 9.0,
+    "depth": 6.79,
+    "height": 5.2683
+  },
+  "bounds": {
+    "min": [
+      -4.5,
+      0.0,
+      -3.395
+    ],
+    "max": [
+      4.5,
+      5.2683,
+      3.395
+    ]
+  },
+  "triangles": 3544,
+  "bytes": 451576,
+  "geometrySHA256": "70f4af2b938b52f43c7732bf50422c4404391a91997312ac4acd29bafb5e2357",
+  "fileSHA256": "3abed1a720505811489aaf9958b977f9001a756216ca94e3e3b1e2f74c04be1e",
+  "entrance": {
+    "x": 0.0,
+    "y": 0.15,
+    "z": 3.29
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "ground",
+  "requiresPlacementSupport": true,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        2.35,
+        -2.45
+      ],
+      "size": [
+        8.6,
+        4.4,
+        1.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -3.6,
+        2.35,
+        0.7
+      ],
+      "size": [
+        1.4,
+        4.4,
+        4.9
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        3.6,
+        2.35,
+        0.7
+      ],
+      "size": [
+        1.4,
+        4.4,
+        4.9
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -2.42,
+        2.35,
+        2.45
+      ],
+      "size": [
+        3.76,
+        4.4,
+        1.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        2.42,
+        2.35,
+        2.45
+      ],
+      "size": [
+        3.76,
+        4.4,
+        1.4
+      ],
+      "rotation": 0
+    }
+  ],
+  "registrySpec": {
+    "id": "glb:regional-tulou-003",
+    "name": "장방형 토루",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 9.0,
+      "depth": 6.79,
+      "height": 5.2683
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 9.0,
+      "depth": 6.79,
+      "height": 5.2683
+    },
+    "entrance": {
+      "x": 0.0,
+      "z": 3.29
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/05-tulou/ew3d-bld-res-tulou-003-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/05-tulou/ew3d-bld-res-tulou-003-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "number": 109,
+  "groupNumber": 14,
+  "group": "양서류",
+  "koreanName": "맹꽁이",
+  "slug": "narrow-mouthed-toad",
+  "silhouetteCue": "둥근 몸·작은 머리·짧은 다리",
+  "habitat": "연못·습지·숲·관찰 수조",
+  "placement": "ground",
+  "scaleClass": "미소형–소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/109-narrow-mouthed-toad/ew3d-a160-narrow-mouthed-toad-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "narrow mouthed toad",
+  "form": "narrow-mouthed-toad",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-narrow-mouthed-toad-001-v1",
+  "glb": "109-narrow-mouthed-toad/ew3d-a160-narrow-mouthed-toad-001-v1.glb",
+  "preview": "109-narrow-mouthed-toad/ew3d-a160-narrow-mouthed-toad-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0709,
+    "depth": 0.0608,
+    "height": 0.0376
+  },
+  "triangles": 2214,
+  "bytes": 290192,
+  "frontAxis": "+Z",
+  "anchors": {
+    "hind.-1.root": {
+      "position": [
+        -0.012833333333333332,
+        0.0198,
+        -0.016681549226894028
+      ],
+      "kind": "limb-root"
+    },
+    "hind.-1.tip": {
+      "position": [
+        -0.032266666666666666,
+        0.0021449999999999998,
+        -0.026948215893560695
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.-1.contact": {
+      "position": [
+        -0.032266666666666666,
+        0.0,
+        -0.026948215893560695
+      ],
+      "kind": "ground-contact"
+    },
+    "front.-1.root": {
+      "position": [
+        -0.012833333333333332,
+        0.0198,
+        0.00971845077310597
+      ],
+      "kind": "limb-root"
+    },
+    "front.-1.tip": {
+      "position": [
+        -0.022733333333333335,
+        0.0021449999999999998,
+        0.01998511743977264
+      ],
+      "kind": "limb-tip"
+    },
+    "front.-1.contact": {
+      "position": [
+        -0.022733333333333335,
+        0.0,
+        0.01998511743977264
+      ],
+      "kind": "ground-contact"
+    },
+    "hind.1.root": {
+      "position": [
+        0.012833333333333332,
+        0.0198,
+        -0.016681549226894028
+      ],
+      "kind": "limb-root"
+    },
+    "hind.1.tip": {
+      "position": [
+        0.032266666666666666,
+        0.0021449999999999998,
+        -0.026948215893560695
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.1.contact": {
+      "position": [
+        0.032266666666666666,
+        0.0,
+        -0.026948215893560695
+      ],
+      "kind": "ground-contact"
+    },
+    "front.1.root": {
+      "position": [
+        0.012833333333333332,
+        0.0198,
+        0.00971845077310597
+      ],
+      "kind": "limb-root"
+    },
+    "front.1.tip": {
+      "position": [
+        0.022733333333333335,
+        0.0021449999999999998,
+        0.01998511743977264
+      ],
+      "kind": "limb-tip"
+    },
+    "front.1.contact": {
+      "position": [
+        0.022733333333333335,
+        0.0,
+        0.01998511743977264
+      ],
+      "kind": "ground-contact"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.01881,
+        0.0303879358339181
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "작은 삼각 머리·둥근 몸·짧은 팔다리"
+  ],
+  "anatomy": {
+    "legCount": 4,
+    "frontDigitsPerFoot": 4,
+    "hindDigitsPerFoot": 5,
+    "externalGillPairs": 0,
+    "bodyPlan": "frog"
+  },
+  "recommendedDisplayScale": 4.233142685129439,
+  "appliedScale": 1.0,
+  "geometrySHA256": "86313f05226b57a8fa467242480b22343d253ae63a9ff4c7784a662f201efcc8",
+  "fileSHA256": "9d71a78e21ec705964822d79054268d1a456edc286b8fcd9540139c96aee6db2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

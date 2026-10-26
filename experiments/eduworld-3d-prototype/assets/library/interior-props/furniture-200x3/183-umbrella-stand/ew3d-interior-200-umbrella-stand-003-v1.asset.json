@@ -1,0 +1,80 @@
+{
+  "number": 183,
+  "localIndex": 2,
+  "groupNumber": 19,
+  "group": "현관·욕실·생활 가구",
+  "koreanName": "우산꽂이",
+  "scientificName": "umbrella stand",
+  "slug": "umbrella-stand",
+  "form": "umbrella-stand",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "4열·1단 수납 · 열린 우산 수납 칸 · 다단·모듈형",
+  "designFeatures": [
+    "4열·1단 수납",
+    "열린 우산 수납 칸",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-umbrella-stand-003-v1",
+  "glb": "183-umbrella-stand/ew3d-interior-200-umbrella-stand-003-v1.glb",
+  "preview": "183-umbrella-stand/ew3d-interior-200-umbrella-stand-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.477,
+    "depth": 0.388,
+    "height": 0.65
+  },
+  "triangles": 116,
+  "bytes": 20872,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.17887500000000003,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        -0.059625,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.059625,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.17887499999999998,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "b67d695e7b8d2b1f9da73fefbc1a1e85631a78488b83e2b0daf4605532df9420",
+  "fileSHA256": "94b604d92816f949c88a1eeac6cd460f461a61b45adcead56bfc36c1bd0fa736",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

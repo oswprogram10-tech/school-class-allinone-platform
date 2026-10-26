@@ -1,0 +1,80 @@
+{
+  "version": "0.4.0",
+  "files": [
+    {
+      "name": "EduWorld_3D_Map_Lab_0.4.0.html",
+      "bytes": 3032897,
+      "sha256": "79561423db6ea7d5ca6eb7e0ba746f1d8c6a1d1c1a5df1388dad5797fb8ee488"
+    },
+    {
+      "name": "EduWorld_3D_Standalone_0.4.0.html",
+      "bytes": 659268,
+      "sha256": "5e2e8e656c726ccfdcf53a1e1f5607a7292a88fb054f060a7d43754a982951c8"
+    },
+    {
+      "name": "EduWorld_3D_Classroom_0.4.0.zip",
+      "bytes": 594294,
+      "sha256": "63199aeb93c21f4a5359f28578ccc41ae9e207137028ce117443c5c3b6647065"
+    },
+    {
+      "name": "EduWorld_3D_Module_UNSIGNED_0.4.0.zip",
+      "bytes": 465258,
+      "sha256": "cf441c23a486ed91851d7fd0438af08f8b5b4a77c4fcf9b50abb61302baac82c"
+    },
+    {
+      "name": "EduWorld_3D_Quick_Start_0.4.0.md",
+      "bytes": 18254,
+      "sha256": "0cf64ccb44a0012402e0acb9d4c70130671d3d8662eb5ac1dccd250f89f7dfd9"
+    },
+    {
+      "name": "EduWorld_3D_thinkgrow-registration_0.4.0.patch",
+      "bytes": 11546,
+      "sha256": "eb139ad5c5dba6679d19352f4885a484fd0de619a44e628cba08b710205922b0"
+    },
+    {
+      "name": "EduWorld_3D_thinkgrow-local-gateway_0.4.0.patch",
+      "bytes": 4650,
+      "sha256": "dc01e548d09bb7c4f76e80e9b31e2d31610a4e0a63893101cb67f8838b994bc8"
+    },
+    {
+      "name": "EduWorld_3D_RELEASE_CHECKLIST_0.4.0.md",
+      "bytes": 4222,
+      "sha256": "a6cb38d8005436ca66b9c0bf4715dfaa49d0c7c0afc1ea56d3f4e47e50a7e4ef"
+    },
+    {
+      "name": "EduWorld_3D_MAP_ROADMAP_0.4.0.md",
+      "bytes": 13795,
+      "sha256": "328acb1b01889003b047b2f081d739c0c88ad65081630e3dedb4d0cb502c435f"
+    },
+    {
+      "name": "EduWorld_3D_STAGE0_CONTRACT_0.4.0.md",
+      "bytes": 13588,
+      "sha256": "87605412818d32fad38508566934bcac7d5e9326e82e9667b1917a8af2a4a14c"
+    },
+    {
+      "name": "EduWorld_3D_STAGE4_REPORT_0.4.0.md",
+      "bytes": 8164,
+      "sha256": "8d53f6567990110e69b44ecd346e0630466d16e126d876c773210e14180a358e"
+    },
+    {
+      "name": "EduWorld_3D_STAGE5_REPORT_0.4.0.md",
+      "bytes": 6446,
+      "sha256": "e947534c7898264e551add0bbda97ded30bb02ab7a1b1a77aa84c4af71790a94"
+    },
+    {
+      "name": "EduWorld_3D_STAGE6_REPORT_0.4.0.md",
+      "bytes": 2449,
+      "sha256": "326d693a9035192ccd79628660bbfc825553342c52589cdfbfa1463668da933e"
+    },
+    {
+      "name": "EduWorld_3D_STAGE7_REPORT_0.4.0.md",
+      "bytes": 2886,
+      "sha256": "4cff7b027249d33c5acea3627582148d12635280ec6c5510644d6a2f31fd12aa"
+    },
+    {
+      "name": "EduWorld_3D_STAGE8_REPORT_0.4.0.md",
+      "bytes": 6885,
+      "sha256": "7cfdfd581f077493a7db82a1fe94f375cc30e64f3ce2cb9bd5602ddbf9684b7e"
+    }
+  ]
+}

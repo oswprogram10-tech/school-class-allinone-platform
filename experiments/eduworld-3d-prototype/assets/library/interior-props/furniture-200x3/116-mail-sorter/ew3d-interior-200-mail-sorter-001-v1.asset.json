@@ -1,0 +1,207 @@
+{
+  "number": 116,
+  "localIndex": 5,
+  "groupNumber": 12,
+  "group": "사무·공공시설 가구",
+  "koreanName": "우편 분류 캐비닛",
+  "scientificName": "mail sorter",
+  "slug": "mail-sorter",
+  "form": "mail-sorter",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "4열·5단 수납 · 기본 균형형",
+  "designFeatures": [
+    "4열·5단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-mail-sorter-001-v1",
+  "glb": "116-mail-sorter/ew3d-interior-200-mail-sorter-001-v1.glb",
+  "preview": "116-mail-sorter/ew3d-interior-200-mail-sorter-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.35,
+    "depth": 0.35,
+    "height": 1.5
+  },
+  "triangles": 240,
+  "bytes": 41204,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.5062500000000001,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        -0.16874999999999996,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.16874999999999996,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.5062500000000001,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        -0.5062500000000001,
+        0.3400000000000001,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        -0.16874999999999996,
+        0.3400000000000001,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-06": {
+      "position": [
+        0.16874999999999996,
+        0.3400000000000001,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-07": {
+      "position": [
+        0.5062500000000001,
+        0.3400000000000001,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-08": {
+      "position": [
+        -0.5062500000000001,
+        0.631,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-09": {
+      "position": [
+        -0.16874999999999996,
+        0.631,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-10": {
+      "position": [
+        0.16874999999999996,
+        0.631,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-11": {
+      "position": [
+        0.5062500000000001,
+        0.631,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-12": {
+      "position": [
+        -0.5062500000000001,
+        0.922,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-13": {
+      "position": [
+        -0.16874999999999996,
+        0.922,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-14": {
+      "position": [
+        0.16874999999999996,
+        0.922,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-15": {
+      "position": [
+        0.5062500000000001,
+        0.922,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-16": {
+      "position": [
+        -0.5062500000000001,
+        1.213,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-17": {
+      "position": [
+        -0.16874999999999996,
+        1.213,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-18": {
+      "position": [
+        0.16874999999999996,
+        1.213,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-19": {
+      "position": [
+        0.5062500000000001,
+        1.213,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "d714f4442af6f2c8ef4c2a51d9278174ed10b1dc7f929f5ba75ff981af23dc9c",
+  "fileSHA256": "01d6f5cb409320d153179771ed6f3fd079b8de50fefdb890b4c1c66cd77303d7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

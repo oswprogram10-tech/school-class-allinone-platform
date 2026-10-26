@@ -1,0 +1,81 @@
+{
+  "number": 127,
+  "koreanName": "그레이세지",
+  "scientificName": "Carex grayi",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "star-sedge",
+  "height": 0.5,
+  "seed": 916109320,
+  "variantCount": 2,
+  "slug": "carex-grayi",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "별 모양의 가시 열매",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-grayi-002-v1",
+  "glb": "127-carex-grayi/ew3d-nature-landscape-plus-carex-grayi-002-v1.glb",
+  "preview": "127-carex-grayi/ew3d-nature-landscape-plus-carex-grayi-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6626,
+    "depth": 0.6165,
+    "height": 0.4986
+  },
+  "triangles": 3648,
+  "bytes": 467012,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.13181870574515395,
+        0.0004920866622173422,
+        0.012500314811981716
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.11836209853991869,
+        0.0004920866622173422,
+        0.10977126012133445
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.0004070835038332103,
+        0.0004920866622173422,
+        -0.13094839638963482
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.012181294254846042,
+        0.0004920866622173422,
+        0.012500314811981716
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "33bff50825d79c9594bb562d52dfd5767547b3d4d26011ce4967a37f7c28f261",
+  "fileSHA256": "9d787f612aa6b51749f58b5a36f07e30ce12af13fa6f89c62004b8113122cc06",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

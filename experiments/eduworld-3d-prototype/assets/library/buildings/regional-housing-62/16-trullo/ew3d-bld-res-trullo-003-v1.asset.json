@@ -1,0 +1,102 @@
+{
+  "number": 58,
+  "family": "trullo",
+  "group": "이탈리아 트룰로",
+  "region": "이탈리아 풀리아",
+  "variant": 3,
+  "slug": "cluster",
+  "name": "여러 지붕 트룰로",
+  "features": "높이가 다른 원뿔·연결된 거주동",
+  "assetId": "glb:regional-trullo-003",
+  "glb": "16-trullo/ew3d-bld-res-trullo-003-v1.glb",
+  "preview": "16-trullo/ew3d-bld-res-trullo-003-v1-preview.png",
+  "rearPreview": "16-trullo/ew3d-bld-res-trullo-003-v1-rear.png",
+  "dimensions": {
+    "width": 5.407,
+    "depth": 3.82,
+    "height": 3.66
+  },
+  "bounds": {
+    "min": [
+      -2.7035,
+      0.0,
+      -1.91
+    ],
+    "max": [
+      2.7035,
+      3.66,
+      1.91
+    ]
+  },
+  "triangles": 3276,
+  "bytes": 418536,
+  "geometrySHA256": "08bde58e7a73d5a46e04f971117fcc33cb9879a86ed6b45ea05e707afc92cbc1",
+  "fileSHA256": "81d7636eb721a5d02763f9dd0a0408fac87fbf6f202b270e3cebab55bf2b8733",
+  "entrance": {
+    "x": -0.0715,
+    "y": 0.15,
+    "z": 2.01
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "ground",
+  "requiresPlacementSupport": false,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [],
+  "registrySpec": {
+    "id": "glb:regional-trullo-003",
+    "name": "여러 지붕 트룰로",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 5.407,
+      "depth": 3.82,
+      "height": 3.66
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 5.407,
+      "depth": 3.82,
+      "height": 3.66
+    },
+    "entrance": {
+      "x": -0.0715,
+      "z": 2.01
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/16-trullo/ew3d-bld-res-trullo-003-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/16-trullo/ew3d-bld-res-trullo-003-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

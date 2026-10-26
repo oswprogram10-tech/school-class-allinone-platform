@@ -1,0 +1,73 @@
+{
+  "number": 106,
+  "koreanName": "호밀",
+  "scientificName": "Secale cereale",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "awned",
+  "height": 0.8,
+  "seed": 541741934,
+  "variantCount": 2,
+  "slug": "secale-cereale",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "길게 뻗은 까끄라기",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-secale-cereale-001-v1",
+  "glb": "106-secale-cereale/ew3d-nature-landscape-plus-secale-cereale-001-v1.glb",
+  "preview": "106-secale-cereale/ew3d-nature-landscape-plus-secale-cereale-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.886,
+    "depth": 0.7331,
+    "height": 0.9171
+  },
+  "triangles": 3672,
+  "bytes": 469684,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.13553038277401744,
+        0.0007247960361423297,
+        -0.053535820603633016
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.17024615579662694,
+        0.0007247960361423297,
+        0.06535089033002035
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.04046961722598258,
+        0.0007247960361423297,
+        -0.053535820603633016
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "792ff65dfb42ed0b816b6e156821f3b92d6c621932f8095996767340217a0a43",
+  "fileSHA256": "1979fb8228af1ad9ce0d9240c1570803fbaab7e793109308571380f0da2dfc1e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

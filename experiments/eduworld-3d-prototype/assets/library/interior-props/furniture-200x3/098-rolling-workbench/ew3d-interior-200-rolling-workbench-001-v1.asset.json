@@ -1,0 +1,56 @@
+{
+  "number": 98,
+  "localIndex": 7,
+  "groupNumber": 10,
+  "group": "과학·공작 가구",
+  "koreanName": "이동식 작업대",
+  "scientificName": "rolling workbench",
+  "slug": "rolling-workbench",
+  "form": "rolling-workbench",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · 직선 상판 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "직선 상판",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-rolling-workbench-001-v1",
+  "glb": "098-rolling-workbench/ew3d-interior-200-rolling-workbench-001-v1.glb",
+  "preview": "098-rolling-workbench/ew3d-interior-200-rolling-workbench-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.8,
+    "depth": 0.75,
+    "height": 0.7878
+  },
+  "triangles": 360,
+  "bytes": 51440,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.791797543233282,
+        0.0
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "e0f533e5c49c44aed255db17f9fdfbfe55b63a78dcb86f74c5c2fcf2b3bb18b7",
+  "fileSHA256": "2bfe68a68cef66ddf114218c3027b9df38dbde6d2321db7a239c2c394383b6b1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

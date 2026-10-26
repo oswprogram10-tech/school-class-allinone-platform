@@ -1,0 +1,80 @@
+{
+  "number": 113,
+  "koreanName": "후박나무",
+  "scientificName": "Machilus thunbergii",
+  "slug": "machilus-thunbergii",
+  "groupNumber": 23,
+  "group": "녹나무 계열",
+  "architecture": "laurel",
+  "leafType": "oval",
+  "signature": "두꺼운 큰 잎·둥글고 치밀한 수관",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-machilus-thunbergii-003-v1",
+  "glb": "113-machilus-thunbergii/ew3d-nature-broadleaf-machilus-thunbergii-003-v1.glb",
+  "preview": "113-machilus-thunbergii/ew3d-nature-broadleaf-machilus-thunbergii-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.6956,
+    "depth": 6.1634,
+    "height": 5.6237
+  },
+  "triangles": 2488,
+  "bytes": 320736,
+  "geometrySHA256": "8a69437fb57c6f958ba691dc2e409350ddaa9c765e3806a15e6b29a073f33d83",
+  "fileSHA256": "17829f6253a8d7377dcceb99a919ff021f6906d098b80935b626ae8f3790d0b8",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.1534188630958917,
+        0.015156981806684428,
+        0.05257213565084928
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.06329887139728574,
+        1.8653969818066845,
+        0.11165137949751333
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.6220036684793963,
+        4.5251169818066845,
+        -0.04531154051718628
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.29141279999999997,
+      "height": 1.85024,
+      "center": [
+        0.1534188630958917,
+        0.9402769818066845,
+        0.05257213565084928
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

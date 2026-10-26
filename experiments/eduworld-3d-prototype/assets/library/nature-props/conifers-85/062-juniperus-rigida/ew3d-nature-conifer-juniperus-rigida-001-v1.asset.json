@@ -1,0 +1,77 @@
+{
+  "number": 62,
+  "koreanName": "노간주나무",
+  "scientificName": "Juniperus rigida",
+  "slug": "juniperus-rigida",
+  "groupNumber": 13,
+  "group": "향나무류",
+  "architecture": "juniper",
+  "signature": "뾰족한 잎·늘어진 끝가지",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-juniperus-rigida-001-v1",
+  "glb": "062-juniperus-rigida/ew3d-nature-conifer-juniperus-rigida-001-v1.glb",
+  "preview": "062-juniperus-rigida/ew3d-nature-conifer-juniperus-rigida-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.1999,
+    "depth": 3.2041,
+    "height": 4.7124
+  },
+  "triangles": 14468,
+  "bytes": 1830432,
+  "geometrySHA256": "ca85cdfb178d7501de7dcfadd0cf961ffc8cbbb944e82a4fae45f5d937d6a12a",
+  "fileSHA256": "6dc427a40bd690f843949ad024ec715add1e7564605447314c1a2fe76aafcdca",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.020416337825854836,
+        0.00718228243936886,
+        -0.012825794800969681
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.05061766815721446,
+        0.7631822824393689,
+        -0.0009878101083320157
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.1190235446309911,
+        4.186182282439369,
+        -0.09967144254962174
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.18879,
+      "height": 0.756,
+      "center": [
+        -0.020416337825854836,
+        0.38518228243936886,
+        -0.012825794800969681
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

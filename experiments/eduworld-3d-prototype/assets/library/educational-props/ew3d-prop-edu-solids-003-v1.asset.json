@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 57,
+  "slug": "solids",
+  "variant": 3,
+  "koreanName": "기하 입체도형 진열대",
+  "variationName": "다면체 모서리 모형",
+  "assetId": "ew3d-prop-edu-solids-003",
+  "glb": "ew3d-prop-edu-solids-003-v1.glb",
+  "preview": "ew3d-prop-edu-solids-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.6286,
+    "height": 0.7234
+  },
+  "triangles": 1200,
+  "bytes": 157452,
+  "meshSHA256": "8f3b785365e9e3efb8d76cd9a6adad4050d687a3ed80a22a816380dd8ff9cace",
+  "features": [
+    "cube, tetrahedron and octahedron edge models"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

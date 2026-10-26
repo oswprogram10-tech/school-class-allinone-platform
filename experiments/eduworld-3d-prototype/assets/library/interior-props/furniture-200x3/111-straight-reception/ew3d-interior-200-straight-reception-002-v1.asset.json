@@ -1,0 +1,82 @@
+{
+  "number": 111,
+  "localIndex": 0,
+  "groupNumber": 12,
+  "group": "사무·공공시설 가구",
+  "koreanName": "일자 안내 데스크",
+  "scientificName": "straight reception",
+  "slug": "straight-reception",
+  "form": "straight-reception",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "2열·2단 수납 · 2분할 전면 · 보강·분할형",
+  "designFeatures": [
+    "2열·2단 수납",
+    "2분할 전면",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-straight-reception-002-v1",
+  "glb": "111-straight-reception/ew3d-interior-200-straight-reception-002-v1.glb",
+  "preview": "111-straight-reception/ew3d-interior-200-straight-reception-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.9104,
+    "depth": 0.7854,
+    "height": 0.98
+  },
+  "triangles": 328,
+  "bytes": 48380,
+  "anchors": {
+    "static-hinge-reference-00": {
+      "position": [
+        -0.9144000000000001,
+        0.46499999999999997,
+        0.3339
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-01": {
+      "position": [
+        0.012000000000000116,
+        0.46499999999999997,
+        0.3339
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "display-surface-02": {
+      "position": [
+        0.0,
+        0.984,
+        -0.01995000000000005
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "3d6682ebe256de9bca08777931d6cc052945bd4626d9377ae5b427eb399165f8",
+  "fileSHA256": "9dc485fcc8e0eb4f6ff34456960d555e61b6e169be824e6d27ceafdf43b489ce",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "number": 142,
+  "groupNumber": 18,
+  "group": "그 밖의 수중 무척추동물",
+  "koreanName": "산호",
+  "slug": "coral",
+  "silhouetteCue": "가지형 또는 덩어리형 군체 구조",
+  "habitat": "바다·갯벌·해양 관찰 수조",
+  "placement": "substrate",
+  "scaleClass": "미소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/142-coral/ew3d-a160-coral-001-v1.glb",
+  "actualPlacement": "substrate",
+  "scientificName": "coral",
+  "form": "coral",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-coral-001-v1",
+  "glb": "142-coral/ew3d-a160-coral-001-v1.glb",
+  "preview": "142-coral/ew3d-a160-coral-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3836,
+    "depth": 0.3797,
+    "height": 0.4535
+  },
+  "triangles": 928,
+  "bytes": 124216,
+  "frontAxis": "+Z",
+  "anchors": {
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "substrate-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "substrate-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.22675343635418038,
+        0.18984104030863752
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "단일 분지형 산호 군체·붙은 바닥·짧은 폴립 돌기"
+  ],
+  "anatomy": {
+    "bodyPlan": "single-branching-coral-colony"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "9c8d7af02ad2962cded46ae34e4e47823acef53e4abd02f6649b63e386dc141d",
+  "fileSHA256": "b2e6051247df6819f896b5403541904d57e8bde826cd847e1b3f89e331ba79ad",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

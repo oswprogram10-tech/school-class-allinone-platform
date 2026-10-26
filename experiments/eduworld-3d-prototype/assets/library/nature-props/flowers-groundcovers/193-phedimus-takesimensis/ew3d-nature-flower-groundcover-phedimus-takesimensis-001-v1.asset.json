@@ -1,0 +1,78 @@
+{
+  "number": 193,
+  "koreanName": "섬기린초",
+  "scientificName": "Phedimus takesimensis",
+  "modeledTaxon": "Phedimus takesimensis",
+  "slug": "phedimus-takesimensis",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "섬기린초"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-phedimus-takesimensis-001-v1",
+  "glb": "193-phedimus-takesimensis/ew3d-nature-flower-groundcover-phedimus-takesimensis-001-v1.glb",
+  "preview": "193-phedimus-takesimensis/ew3d-nature-flower-groundcover-phedimus-takesimensis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.452,
+    "depth": 0.454,
+    "height": 0.2259
+  },
+  "triangles": 7392,
+  "bytes": 938888,
+  "habit": "mat",
+  "floralArchitecture": "sedum-flower",
+  "leafType": "succulent",
+  "signature": "mat / sedum-flower / succulent 잎 / 5갈래 기본 화피",
+  "petalColor": "EBD27C",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.014256121818197312,
+        0.0038590713538768718,
+        -0.007130708738519495
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.05288818396735389,
+        0.0038590713538768718,
+        -0.007130708738519495
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.05552003330203145,
+        0.0038590713538768718,
+        0.0567903795814986
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.02545698541651474,
+        0.0038590713538768718,
+        -0.1347682390323604
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "1168b3ccdd5219d6fb5e7d9610cff5dbd9ad37a8921751c4c3c8445891d53d6e",
+  "fileSHA256": "bec6d96c89d3bef111e56286e2a45ce2cff09d07100b35a88613b440b00978ae",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

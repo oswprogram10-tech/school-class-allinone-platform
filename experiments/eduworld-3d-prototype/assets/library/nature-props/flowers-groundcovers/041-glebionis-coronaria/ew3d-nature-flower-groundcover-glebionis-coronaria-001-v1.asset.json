@@ -1,0 +1,62 @@
+{
+  "number": 41,
+  "koreanName": "꽃쑥갓",
+  "scientificName": "Glebionis coronaria",
+  "modeledTaxon": "Glebionis coronaria",
+  "slug": "glebionis-coronaria",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "꽃쑥갓"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-glebionis-coronaria-001-v1",
+  "glb": "041-glebionis-coronaria/ew3d-nature-flower-groundcover-glebionis-coronaria-001-v1.glb",
+  "preview": "041-glebionis-coronaria/ew3d-nature-flower-groundcover-glebionis-coronaria-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2898,
+    "depth": 0.3352,
+    "height": 0.3028
+  },
+  "triangles": 1788,
+  "bytes": 232032,
+  "habit": "clump",
+  "floralArchitecture": "daisy",
+  "leafType": "lance",
+  "signature": "clump / daisy / lance 잎 / 14갈래 기본 화피",
+  "petalColor": "EBCE82",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.00648665288807436,
+        0.0010280752185951151,
+        0.010971722077251111
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.00648665288807436,
+        0.0010280752185951151,
+        0.010971722077251111
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "fb412ef48bd5a46c14a92409a4affac4f33305a568d52b5f48f0ac123e68e51a",
+  "fileSHA256": "1e0d8826e22ebf05371cf518264e78198a0882b17eba624effec089f78698e10",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

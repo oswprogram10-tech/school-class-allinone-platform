@@ -1,0 +1,117 @@
+{
+  "number": 64,
+  "groupNumber": 8,
+  "group": "해양 포유동물",
+  "koreanName": "해달",
+  "slug": "sea-otter",
+  "silhouetteCue": "등을 대고 뜬 자세·작은 귀·앞발",
+  "habitat": "바다·해안",
+  "placement": "water-surface",
+  "scaleClass": "대형–초대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/064-sea-otter/ew3d-a160-sea-otter-001-v1.glb",
+  "actualPlacement": "water-surface",
+  "scientificName": "sea otter",
+  "form": "sea-otter",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-sea-otter-001-v1",
+  "glb": "064-sea-otter/ew3d-a160-sea-otter-001-v1.glb",
+  "preview": "064-sea-otter/ew3d-a160-sea-otter-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5884,
+    "depth": 1.3586,
+    "height": 0.4476
+  },
+  "triangles": 564,
+  "bytes": 80140,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.07738679950468855,
+        0.2646773475006493,
+        0.6701808830994127
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.4000062001441537,
+        0.08000124002883074,
+        0.9130141518290309
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.07738679950468855,
+        0.2646773475006493,
+        0.6701808830994127
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.4000062001441537,
+        0.08000124002883074,
+        0.9130141518290309
+      ]
+    },
+    "water-surface": {
+      "position": [
+        0.0,
+        0.21,
+        0.02267565474825145
+      ],
+      "kind": "waterline"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.2238048714009375,
+        0.6792971330994129
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "배를 위로 향한 부유 자세·가슴에 모은 앞발·넓은 뒷발"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "e6aa0089958fc39e2ffa5b58cfed119ef87243e1f61f99d44e342e5f9fd9bd6c",
+  "fileSHA256": "5b7ae66ea06e68542dd658959fd656764f5afbd3ab3c61a0fa9b99d650d75a5e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "number": 22,
+  "koreanName": "로벨리아",
+  "scientificName": "Lobelia erinus",
+  "modeledTaxon": "Lobelia erinus",
+  "slug": "lobelia-erinus",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "로벨리아"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-lobelia-erinus-001-v1",
+  "glb": "022-lobelia-erinus/ew3d-nature-flower-groundcover-lobelia-erinus-001-v1.glb",
+  "preview": "022-lobelia-erinus/ew3d-nature-flower-groundcover-lobelia-erinus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3561,
+    "depth": 0.3914,
+    "height": 0.1784
+  },
+  "triangles": 5142,
+  "bytes": 655264,
+  "habit": "mat",
+  "floralArchitecture": "lobelia",
+  "leafType": "lance",
+  "signature": "mat / lobelia / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "A1B8DB",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.008215710832975592,
+        0.00307674454790736,
+        -0.0072140398425738494
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.03612792210484281,
+        0.00307674454790736,
+        -0.0072140398425738494
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.042198548078049826,
+        0.00307674454790736,
+        0.038969850497719095
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.016308493195369585,
+        0.00307674454790736,
+        -0.09943396064374237
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "dd09f927e967d5bf1f7199b9ed898ae6d3b44369d14704cdc989b840fa8dd753",
+  "fileSHA256": "763fcdf2907d0f2f67f692e3909937ca2ddef8616945b29600516c66d30a42ff",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "number": 21,
+  "groupNumber": 4,
+  "group": "주민·가족·생활 인물",
+  "name": "반려동물 산책 주민",
+  "slug": "pet-walking-resident",
+  "kind": "character",
+  "identifyingFeatures": "리드줄 손잡이·간식 주머니·산책 복장",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "반려동물 산책 주민",
+  "scientificName": "pet walking resident",
+  "form": "pet-walking-resident",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-pet-walking-resident-001-v1",
+  "glb": "021-pet-walking-resident/ew3d-c132-pet-walking-resident-001-v1.glb",
+  "preview": "021-pet-walking-resident/ew3d-c132-pet-walking-resident-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7701,
+    "depth": 0.7147,
+    "height": 1.7469
+  },
+  "nominalBodyHeightGameUnits": 1.696,
+  "triangles": 1344,
+  "bytes": 180752,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2784127608267558,
+        0.9101442585112521,
+        0.002812898389481816
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2794175911640116,
+        0.9101442585112521,
+        0.05663863410788919
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.06702441691446498,
+        1.5080992498557413,
+        0.1085070703456272
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.038669755041680416,
+        1.5080992498557413,
+        0.1085070703456272
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.014177330936392285,
+        1.487547605308713,
+        -0.060799334732272364
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.014177330936392285,
+        0.0,
+        -0.026546593820558573
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.12672205107488044,
+        0.0,
+        -0.026546593820558573
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.09836738920209588,
+        0.0,
+        -0.026546593820558573
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.014177330936392285,
+        0.9982227351413733,
+        0.5068175146618418
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "leash-clip": {
+      "position": [
+        0.357709570390786,
+        0.2642354298903635,
+        0.3502335562082931
+      ],
+      "kind": "accessory-attachment"
+    },
+    "front-direction": {
+      "position": [
+        -0.014177330936392285,
+        0.05,
+        0.35733020605368027
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "sport 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "pouch 착용 소품",
+    "leash 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "sport",
+    "headgear": "cap",
+    "primary": "leash",
+    "secondary": "pouch",
+    "pose": "single"
+  },
+  "visualSignature": "뒤로 묶은 머리 · sport 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · leash 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "01cd0aa15106a237b0f06409f132fac11c18766ac91e40dfc919ac6efafaae6e",
+  "fileSHA256": "087f11cf5b72a083179394d5e62335b5f7a6d2dd86ea52d346601d1ec1d500d9",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

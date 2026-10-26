@@ -1,0 +1,81 @@
+{
+  "number": 23,
+  "koreanName": "비치패니컴",
+  "scientificName": "Panicum amarum",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "airy",
+  "height": 0.85,
+  "seed": 542545050,
+  "variantCount": 2,
+  "slug": "panicum-amarum",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가지 친 성긴 꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-panicum-amarum-002-v1",
+  "glb": "023-panicum-amarum/ew3d-nature-landscape-plus-panicum-amarum-002-v1.glb",
+  "preview": "023-panicum-amarum/ew3d-nature-landscape-plus-panicum-amarum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.053,
+    "depth": 1.0348,
+    "height": 0.9919
+  },
+  "triangles": 6192,
+  "bytes": 787564,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.2322485872993261,
+        0.0008351156287649491,
+        0.04069336140721022
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.1927043571792269,
+        0.0008351156287649491,
+        0.20591616792725498
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.009034995953922695,
+        0.0008351156287649491,
+        -0.20296622862800232
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.01234741270067391,
+        0.0008351156287649491,
+        0.04069336140721022
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "919b775e4428cb4ca7fdd80f089690083a11e224823bbf8e7cd14e1bf10c9ab5",
+  "fileSHA256": "c0d36c519f63fe1f16e9000b9f8f437d6d61ea83308f9d79956330f056cf97e5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

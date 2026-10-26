@@ -1,0 +1,67 @@
+{
+  "number": 7,
+  "groupNumber": 2,
+  "group": "스쿠터·오토바이",
+  "name": "스탠딩 킥스쿠터",
+  "slug": "standing-kick-scooter",
+  "identifyingStructure": "낮은 발판·수직 핸들",
+  "status": "generated",
+  "existingGLB": "ew3d-vehicle-scooter-001-v1.glb",
+  "existingVariationName": "스탠딩 킥스쿠터",
+  "newGLBCreated": true,
+  "koreanName": "스탠딩 킥스쿠터",
+  "scientificName": "standing kick scooter",
+  "form": "standing-kick-scooter",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "발판·수직 조향대 · 차체 보강·수납 설계 1",
+  "designFeatures": [
+    "발판·수직 조향대",
+    "차체 보강·수납 설계 1"
+  ],
+  "assetId": "ew3d-v96-standing-kick-scooter-001-v1",
+  "glb": "007-standing-kick-scooter/ew3d-v96-standing-kick-scooter-001-v1.glb",
+  "preview": "007-standing-kick-scooter/ew3d-v96-standing-kick-scooter-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.46,
+    "depth": 1.4188,
+    "height": 0.9504
+  },
+  "triangles": 1204,
+  "bytes": 158800,
+  "frontAxis": "-Z",
+  "anchors": {
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -0.7093982698923638
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "47b43e032756cba789ac81ced055b67ae0d49c2d00de9b9c477ac88e36393e46",
+  "fileSHA256": "86e4b0668a4c5342f298d097481eb0a046449c487274858e397d2b332815a5e3",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

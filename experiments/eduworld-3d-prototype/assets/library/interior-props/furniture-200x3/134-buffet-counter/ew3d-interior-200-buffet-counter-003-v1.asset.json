@@ -1,0 +1,95 @@
+{
+  "number": 134,
+  "localIndex": 3,
+  "groupNumber": 14,
+  "group": "카페·식당 가구",
+  "koreanName": "뷔페 배식대",
+  "scientificName": "buffet counter",
+  "slug": "buffet-counter",
+  "form": "buffet-counter",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "3열·2단 수납 · 3분할 전면 · 다단·모듈형",
+  "designFeatures": [
+    "3열·2단 수납",
+    "3분할 전면",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-buffet-counter-003-v1",
+  "glb": "134-buffet-counter/ew3d-interior-200-buffet-counter-003-v1.glb",
+  "preview": "134-buffet-counter/ew3d-interior-200-buffet-counter-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.226,
+    "depth": 0.7353,
+    "height": 1.3275
+  },
+  "triangles": 484,
+  "bytes": 69080,
+  "anchors": {
+    "static-hinge-reference-00": {
+      "position": [
+        -1.06795,
+        0.41,
+        0.31331
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-01": {
+      "position": [
+        -0.34715,
+        0.41,
+        0.31331
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-02": {
+      "position": [
+        0.3736499999999999,
+        0.41,
+        0.31331
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "display-surface-03": {
+      "position": [
+        0.0,
+        0.874,
+        -0.018430000000000057
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "6033a5061318b59d4fba8cd64b248a402bc95a8ba0ed66416663c1ede75a95fc",
+  "fileSHA256": "0b9b4d2ff077da8472774f60c8804094fe3fb56696c5b9b2808d363dc723876b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

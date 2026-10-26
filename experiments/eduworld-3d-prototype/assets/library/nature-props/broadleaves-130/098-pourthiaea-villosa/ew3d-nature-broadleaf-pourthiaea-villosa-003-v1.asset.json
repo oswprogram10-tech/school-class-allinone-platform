@@ -1,0 +1,80 @@
+{
+  "number": 98,
+  "koreanName": "윤노리나무",
+  "scientificName": "Pourthiaea villosa",
+  "slug": "pourthiaea-villosa",
+  "groupNumber": 20,
+  "group": "관상 열매 나무",
+  "architecture": "berries",
+  "leafType": "oval",
+  "signature": "작은 타원형 잎·붉은 열매송이",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-pourthiaea-villosa-003-v1",
+  "glb": "098-pourthiaea-villosa/ew3d-nature-broadleaf-pourthiaea-villosa-003-v1.glb",
+  "preview": "098-pourthiaea-villosa/ew3d-nature-broadleaf-pourthiaea-villosa-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.9241,
+    "depth": 4.2715,
+    "height": 3.1417
+  },
+  "triangles": 3768,
+  "bytes": 482744,
+  "geometrySHA256": "528c7216b9e050ec77cea9ca2998bbdec10209e2bc15df5585b342730c7d2628",
+  "fileSHA256": "5dd5735acbec5ceb91d53761ac95953150bcf16e2a453ab932a233ef45c80179",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.039191013935395924,
+        0.004676993753233462,
+        -0.0911335874726249
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.09129501804640341,
+        1.0395569937532334,
+        -0.09934564891279277
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.5035045774501071,
+        2.5271969937532335,
+        -0.39800443262695007
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.16299359999999996,
+      "height": 1.03488,
+      "center": [
+        0.039191013935395924,
+        0.5221169937532335,
+        -0.0911335874726249
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

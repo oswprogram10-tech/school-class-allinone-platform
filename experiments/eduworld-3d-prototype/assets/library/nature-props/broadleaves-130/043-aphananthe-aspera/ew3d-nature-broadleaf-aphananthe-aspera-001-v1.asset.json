@@ -1,0 +1,79 @@
+{
+  "number": 43,
+  "koreanName": "푸조나무",
+  "scientificName": "Aphananthe aspera",
+  "slug": "aphananthe-aspera",
+  "groupNumber": 9,
+  "group": "느티·팽나무 계열",
+  "architecture": "shade",
+  "leafType": "toothed",
+  "signature": "키 큰 줄기·거친 톱니 잎",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-aphananthe-aspera-001-v1",
+  "glb": "043-aphananthe-aspera/ew3d-nature-broadleaf-aphananthe-aspera-001-v1.glb",
+  "preview": "043-aphananthe-aspera/ew3d-nature-broadleaf-aphananthe-aspera-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.4609,
+    "depth": 6.9638,
+    "height": 6.6039
+  },
+  "triangles": 2592,
+  "bytes": 333560,
+  "geometrySHA256": "51e056c3bfad9fa219d2483ffa1dc0b1778539628971ed9e63c84ad98eaf8b4e",
+  "fileSHA256": "2f3730e13a8f2658336e6b888e1e87f36ea43a34a72731712eba4afcf7c4f0ec",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.14477141646246738,
+        0.00790699493144596,
+        -0.31197690104605025
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.10493668143623415,
+        1.7079069949314458,
+        -0.2895062977262438
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.18676402010951362,
+        5.311906994931446,
+        -0.296750523555818
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.44553599999999993,
+      "height": 1.7,
+      "center": [
+        0.14477141646246738,
+        0.857906994931446,
+        -0.31197690104605025
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

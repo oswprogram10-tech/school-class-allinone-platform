@@ -1,0 +1,89 @@
+{
+  "number": 158,
+  "localIndex": 7,
+  "groupNumber": 16,
+  "group": "침실 가구",
+  "koreanName": "머리맡 협탁",
+  "scientificName": "bedside table",
+  "slug": "bedside-table",
+  "form": "bedside-table",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "1열·2단 수납 · 보강·분할형",
+  "designFeatures": [
+    "1열·2단 수납",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-bedside-table-002-v1",
+  "glb": "158-bedside-table/ew3d-interior-200-bedside-table-002-v1.glb",
+  "preview": "158-bedside-table/ew3d-interior-200-bedside-table-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4608,
+    "depth": 0.5124,
+    "height": 0.55
+  },
+  "triangles": 288,
+  "bytes": 43624,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.049,
+        -0.03570000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.3015000000000001,
+        -0.03570000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-02": {
+      "position": [
+        -0.21839999999999998,
+        0.1375,
+        0.19739999999999996
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-03": {
+      "position": [
+        -0.21839999999999998,
+        0.41250000000000003,
+        0.19739999999999996
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "f2ceff4c59e555d9d5b491dae91c924f60ae8899a2fa3a9e2a40033f2bfdf7bb",
+  "fileSHA256": "343613fd0235d971d798f4eee6da14119953f2701de579ea5fe2f0e7bd812349",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "number": 111,
+  "koreanName": "녹나무",
+  "scientificName": "Cinnamomum camphora",
+  "slug": "cinnamomum-camphora",
+  "groupNumber": 23,
+  "group": "녹나무 계열",
+  "architecture": "laurel",
+  "leafType": "oval",
+  "signature": "굵게 갈라진 줄기·둥근 상록 수관",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-cinnamomum-camphora-002-v1",
+  "glb": "111-cinnamomum-camphora/ew3d-nature-broadleaf-cinnamomum-camphora-002-v1.glb",
+  "preview": "111-cinnamomum-camphora/ew3d-nature-broadleaf-cinnamomum-camphora-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 8.436,
+    "depth": 9.0447,
+    "height": 6.9645
+  },
+  "triangles": 3468,
+  "bytes": 444028,
+  "geometrySHA256": "5664b79ae7ff9da32c8deb348def998e25bd3b949b395a0dacaad138b5d1ce07",
+  "fileSHA256": "678a69a0efd2ea1ca0a83047a9490a2599edf76dfd54ab0951d7229bdfeaa536",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.18552173894020196,
+        0.01153424642503987,
+        -0.24787304438849844
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.27292369696478747,
+        2.3052942464250403,
+        -0.18495926759353093
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.10539121898482559,
+        5.602574246425041,
+        -0.21898233660467895
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.36126719999999996,
+      "height": 2.2937600000000002,
+      "center": [
+        -0.18552173894020196,
+        1.15841424642504,
+        -0.24787304438849844
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

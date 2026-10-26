@@ -1,0 +1,77 @@
+{
+  "number": 60,
+  "koreanName": "나한백",
+  "scientificName": "Thujopsis dolabrata",
+  "slug": "thujopsis-dolabrata",
+  "groupNumber": 12,
+  "group": "편백·측백류",
+  "architecture": "fan",
+  "signature": "넓고 두꺼운 비늘잎 가지",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-thujopsis-dolabrata-002-v1",
+  "glb": "060-thujopsis-dolabrata/ew3d-nature-conifer-thujopsis-dolabrata-002-v1.glb",
+  "preview": "060-thujopsis-dolabrata/ew3d-nature-conifer-thujopsis-dolabrata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.1606,
+    "depth": 5.2404,
+    "height": 5.82
+  },
+  "triangles": 12470,
+  "bytes": 1578776,
+  "geometrySHA256": "182fa148aa5dd6f0edcd1bc8094e186f9ee49886a751a8ef77b144212e5f99f2",
+  "fileSHA256": "c41c147368c67ee47cee737e205bbb06a2d7ac3ce4254d05c58b5e3e12923064",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.10353052972429344,
+        0.00600224561779965,
+        -0.16751931074642856
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.09563662100443353,
+        0.5760022456177996,
+        -0.1581720691855552
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.28571335689658184,
+        5.677502245617799,
+        -0.3737777241494772
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.25621499999999997,
+      "height": 0.57,
+      "center": [
+        -0.10353052972429344,
+        0.29100224561779964,
+        -0.16751931074642856
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

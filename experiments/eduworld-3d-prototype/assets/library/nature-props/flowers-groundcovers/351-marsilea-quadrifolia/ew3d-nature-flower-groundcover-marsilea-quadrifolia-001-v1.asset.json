@@ -1,0 +1,78 @@
+{
+  "number": 351,
+  "koreanName": "네가래",
+  "scientificName": "Marsilea quadrifolia",
+  "modeledTaxon": "Marsilea quadrifolia",
+  "slug": "marsilea-quadrifolia",
+  "groupNumber": 10,
+  "group": "습지·물가",
+  "groups": [
+    "습지·물가"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "네잎개구리밥고사리"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-marsilea-quadrifolia-001-v1",
+  "glb": "351-marsilea-quadrifolia/ew3d-nature-flower-groundcover-marsilea-quadrifolia-001-v1.glb",
+  "preview": "351-marsilea-quadrifolia/ew3d-nature-flower-groundcover-marsilea-quadrifolia-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5354,
+    "depth": 0.6301,
+    "height": 0.1086
+  },
+  "triangles": 1404,
+  "bytes": 183636,
+  "habit": "water",
+  "floralArchitecture": "foliage",
+  "leafType": "fourleaf",
+  "signature": "water / foliage / fourleaf 잎",
+  "petalColor": "B8CBA0",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.008982867470537975,
+        0.003561296636085602,
+        0.0466609340726733
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.01957089210150102,
+        0.003561296636085602,
+        0.0466609340726733
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.060555873060347196,
+        0.003561296636085602,
+        0.09390633817318193
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        -0.0007040765286844639,
+        0.003561296636085602,
+        -0.047678615763103324
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "4628d1e0a1ccb5ad513b48eb558394b7560c9f9fd2dfdd705213f8b346ca097c",
+  "fileSHA256": "d1e936203bc886182df6f1486c960d82a0d3e43bdc7423f140d0bd01eecad8f2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

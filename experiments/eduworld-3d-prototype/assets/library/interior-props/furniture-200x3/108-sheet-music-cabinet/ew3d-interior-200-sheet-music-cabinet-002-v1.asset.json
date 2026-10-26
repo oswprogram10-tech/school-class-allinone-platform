@@ -1,0 +1,425 @@
+{
+  "number": 108,
+  "localIndex": 7,
+  "groupNumber": 11,
+  "group": "미술·음악 가구",
+  "koreanName": "악보 보관장",
+  "scientificName": "sheet music cabinet",
+  "slug": "sheet-music-cabinet",
+  "form": "sheet-music-cabinet",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "3열·6단 수납 · 보강·분할형",
+  "designFeatures": [
+    "3열·6단 수납",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-sheet-music-cabinet-002-v1",
+  "glb": "108-sheet-music-cabinet/ew3d-interior-200-sheet-music-cabinet-002-v1.glb",
+  "preview": "108-sheet-music-cabinet/ew3d-interior-200-sheet-music-cabinet-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.152,
+    "depth": 0.5124,
+    "height": 1.35
+  },
+  "triangles": 1768,
+  "bytes": 241864,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.384,
+        0.049,
+        -0.03570000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.049,
+        -0.03570000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.384,
+        0.049,
+        -0.03570000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        -0.384,
+        0.2665,
+        -0.03570000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        0.0,
+        0.2665,
+        -0.03570000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        0.384,
+        0.2665,
+        -0.03570000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-06": {
+      "position": [
+        -0.384,
+        0.4840000000000001,
+        -0.03570000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-07": {
+      "position": [
+        0.0,
+        0.4840000000000001,
+        -0.03570000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-08": {
+      "position": [
+        0.384,
+        0.4840000000000001,
+        -0.03570000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-09": {
+      "position": [
+        -0.384,
+        0.7015,
+        -0.03570000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-10": {
+      "position": [
+        0.0,
+        0.7015,
+        -0.03570000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-11": {
+      "position": [
+        0.384,
+        0.7015,
+        -0.03570000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-12": {
+      "position": [
+        -0.384,
+        0.919,
+        -0.03570000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-13": {
+      "position": [
+        0.0,
+        0.919,
+        -0.03570000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-14": {
+      "position": [
+        0.384,
+        0.919,
+        -0.03570000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-15": {
+      "position": [
+        -0.384,
+        1.1365,
+        -0.03570000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-16": {
+      "position": [
+        0.0,
+        1.1365,
+        -0.03570000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-17": {
+      "position": [
+        0.384,
+        1.1365,
+        -0.03570000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-18": {
+      "position": [
+        -0.564,
+        0.1125,
+        0.19739999999999996
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-19": {
+      "position": [
+        -0.564,
+        0.3375000000000001,
+        0.19739999999999996
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-20": {
+      "position": [
+        -0.564,
+        0.5625,
+        0.19739999999999996
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-21": {
+      "position": [
+        -0.564,
+        0.7875000000000001,
+        0.19739999999999996
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-22": {
+      "position": [
+        -0.564,
+        1.0125,
+        0.19739999999999996
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-23": {
+      "position": [
+        -0.564,
+        1.2375,
+        0.19739999999999996
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-24": {
+      "position": [
+        -0.17999999999999997,
+        0.1125,
+        0.19739999999999996
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-25": {
+      "position": [
+        -0.17999999999999997,
+        0.3375000000000001,
+        0.19739999999999996
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-26": {
+      "position": [
+        -0.17999999999999997,
+        0.5625,
+        0.19739999999999996
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-27": {
+      "position": [
+        -0.17999999999999997,
+        0.7875000000000001,
+        0.19739999999999996
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-28": {
+      "position": [
+        -0.17999999999999997,
+        1.0125,
+        0.19739999999999996
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-29": {
+      "position": [
+        -0.17999999999999997,
+        1.2375,
+        0.19739999999999996
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-30": {
+      "position": [
+        0.20400000000000004,
+        0.1125,
+        0.19739999999999996
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-31": {
+      "position": [
+        0.20400000000000004,
+        0.3375000000000001,
+        0.19739999999999996
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-32": {
+      "position": [
+        0.20400000000000004,
+        0.5625,
+        0.19739999999999996
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-33": {
+      "position": [
+        0.20400000000000004,
+        0.7875000000000001,
+        0.19739999999999996
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-34": {
+      "position": [
+        0.20400000000000004,
+        1.0125,
+        0.19739999999999996
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-35": {
+      "position": [
+        0.20400000000000004,
+        1.2375,
+        0.19739999999999996
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "443d3f3517b92323788beb968eb56e20a3cdba44e59c839b7eb51ec950fd6acc",
+  "fileSHA256": "7e18eef388ffe6b5bcfb0364a81ea44b729baa38229276665a207ec2d9365ae9",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

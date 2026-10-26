@@ -1,0 +1,79 @@
+{
+  "number": 100,
+  "koreanName": "아그배나무",
+  "scientificName": "Malus sieboldii",
+  "slug": "malus-sieboldii",
+  "groupNumber": 20,
+  "group": "관상 열매 나무",
+  "architecture": "berries",
+  "leafType": "oval",
+  "signature": "작은 잎·작은 사과 같은 열매",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-malus-sieboldii-001-v1",
+  "glb": "100-malus-sieboldii/ew3d-nature-broadleaf-malus-sieboldii-001-v1.glb",
+  "preview": "100-malus-sieboldii/ew3d-nature-broadleaf-malus-sieboldii-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.7285,
+    "depth": 4.7084,
+    "height": 3.6885
+  },
+  "triangles": 3104,
+  "bytes": 398728,
+  "geometrySHA256": "bacb22f3b22fdd6daf28af3b6b9aa5afc25503d6605e5a684b274c84b036ca99",
+  "fileSHA256": "8fc354d57102b64662bf5c4ef97363d10af5b9cbbbd29b895d8aff25938420bf",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.034493736708828715,
+        0.0025254501369529284,
+        0.11962398326968593
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.004174323943949565,
+        1.218525450136953,
+        0.13815327641056488
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.011915298056930104,
+        2.966525450136953,
+        0.12813284127893337
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.19151999999999997,
+      "height": 1.216,
+      "center": [
+        0.034493736708828715,
+        0.6105254501369529,
+        0.11962398326968593
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

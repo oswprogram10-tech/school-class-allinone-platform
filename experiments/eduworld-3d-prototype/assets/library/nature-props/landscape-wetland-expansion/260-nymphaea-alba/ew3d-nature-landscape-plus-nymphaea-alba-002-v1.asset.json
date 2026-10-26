@@ -1,0 +1,65 @@
+{
+  "number": 260,
+  "koreanName": "흰수련",
+  "scientificName": "Nymphaea alba",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "waterlily",
+  "height": 0.16,
+  "seed": 4257620438,
+  "variantCount": 2,
+  "slug": "nymphaea-alba",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "갈라진 뜬잎·여러 겹 꽃",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-nymphaea-alba-002-v1",
+  "glb": "260-nymphaea-alba/ew3d-nature-landscape-plus-nymphaea-alba-002-v1.glb",
+  "preview": "260-nymphaea-alba/ew3d-nature-landscape-plus-nymphaea-alba-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0649,
+    "depth": 0.9184,
+    "height": 0.217
+  },
+  "triangles": 2664,
+  "bytes": 342328,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        0.011695940120403925,
+        0.1220090252971709,
+        0.0034793114666231695
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        0.011695940120403925,
+        -0.017990974702829107,
+        0.0034793114666231695
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "1e2de9045977e28ccec308366d5b4f69b786c175e120afe8da2d899d7cb95a96",
+  "fileSHA256": "4aa49e86087a023a085328d49f5068c08bd96c87463f7c217e9a038aae35d4ac",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

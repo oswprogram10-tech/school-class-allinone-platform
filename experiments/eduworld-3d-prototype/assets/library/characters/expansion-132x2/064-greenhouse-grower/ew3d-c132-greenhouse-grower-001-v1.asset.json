@@ -1,0 +1,167 @@
+{
+  "number": 64,
+  "groupNumber": 11,
+  "group": "농림·원예",
+  "name": "시설 재배 관리인",
+  "slug": "greenhouse-grower",
+  "kind": "character",
+  "identifyingFeatures": "원예 앞치마·모종 트레이·관수 도구",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "시설 재배 관리인",
+  "scientificName": "greenhouse grower",
+  "form": "greenhouse-grower",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-greenhouse-grower-001-v1",
+  "glb": "064-greenhouse-grower/ew3d-c132-greenhouse-grower-001-v1.glb",
+  "preview": "064-greenhouse-grower/ew3d-c132-greenhouse-grower-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7135,
+    "depth": 0.6816,
+    "height": 1.8025
+  },
+  "nominalBodyHeightGameUnits": 1.75,
+  "triangles": 1226,
+  "bytes": 164604,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.24740334679746104,
+        1.0300057703404502,
+        0.17419215233698793
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.24740334679746104,
+        1.0300057703404502,
+        0.17419215233698793
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.05452971725331794,
+        1.5561165608770915,
+        0.035848240046162744
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.05452971725331794,
+        1.5561165608770915,
+        0.035848240046162744
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.5349105597230237,
+        -0.1388488170802077
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.10350548182342753
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11612810155799193,
+        0.0,
+        -0.10350548182342753
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11612810155799193,
+        0.0,
+        -0.10350548182342753
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0300057703404502,
+        0.44684073860357754
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.34081073283323715
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "apron 역할 의상",
+    "tray 정적 자세",
+    "cap 머리 장비",
+    "utility 착용 소품",
+    "seedtray 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "apron",
+    "headgear": "cap",
+    "primary": "seedtray",
+    "secondary": "utility",
+    "pose": "tray"
+  },
+  "visualSignature": "짧은 머리 · apron 역할 의상 · tray 정적 자세 · cap 머리 장비 · utility 착용 소품 · seedtray 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "9b5f707a40e931e26415dd81f2bc4829aad25836278d6fdbbb6ac02f563ba7cc",
+  "fileSHA256": "7eb22260e42f4b493658558a7233ba974e14e65a25d32ba4465e41e1e0ef0497",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

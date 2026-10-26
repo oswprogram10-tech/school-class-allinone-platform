@@ -1,0 +1,86 @@
+{
+  "number": 307,
+  "koreanName": "향기옻나무 저성형",
+  "scientificName": "Rhus aromatica low cultivars",
+  "modeledTaxon": "Rhus aromatica low cultivars",
+  "slug": "rhus-aromatica-low-cultivars",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "horticultural-form",
+  "scopeNote": "저성 원예형; Gro-Low 항목과 별도로 보존",
+  "sourceLabels": [
+    "낮게 퍼지는 붉은병꽃나무류"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-rhus-aromatica-low-cultivars-002-v1",
+  "glb": "307-rhus-aromatica-low-cultivars/ew3d-nature-flower-groundcover-rhus-aromatica-low-cultivars-002-v1.glb",
+  "preview": "307-rhus-aromatica-low-cultivars/ew3d-nature-flower-groundcover-rhus-aromatica-low-cultivars-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.5623,
+    "depth": 1.808,
+    "height": 0.3951
+  },
+  "triangles": 12304,
+  "bytes": 1558468,
+  "habit": "woody-mat",
+  "floralArchitecture": "berry",
+  "leafType": "trifoliate",
+  "signature": "woody-mat / berry / trifoliate 잎 / 5갈래 기본 화피",
+  "petalColor": "D6AD9F",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.03234712907269055,
+        0.00678330284714173,
+        -0.1183901432955956
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.11823801100127737,
+        0.00678330284714173,
+        -0.0918209800041436
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.16674825715100688,
+        0.00678330284714173,
+        -0.024262509715937186
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.14503266008338858,
+        0.00678330284714173,
+        -0.394464002076354
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.15704656705500195,
+        0.00678330284714173,
+        0.21892376799557572
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "eb9020e938792edce873c1a90df9e7ccfb54ec2d0447b5175705455e22eaf8ee",
+  "fileSHA256": "81a75e093f56820e8637f9e6bd370d84bed9a40f7625b3b7e67b79613b3b3c82",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

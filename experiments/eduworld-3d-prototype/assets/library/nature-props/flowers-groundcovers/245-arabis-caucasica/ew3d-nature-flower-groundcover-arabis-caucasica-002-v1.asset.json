@@ -1,0 +1,86 @@
+{
+  "number": 245,
+  "koreanName": "아라비스 카우카시카",
+  "scientificName": "Arabis caucasica",
+  "modeledTaxon": "Arabis caucasica",
+  "slug": "arabis-caucasica",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "바위취"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-arabis-caucasica-002-v1",
+  "glb": "245-arabis-caucasica/ew3d-nature-flower-groundcover-arabis-caucasica-002-v1.glb",
+  "preview": "245-arabis-caucasica/ew3d-nature-flower-groundcover-arabis-caucasica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3358,
+    "depth": 0.4694,
+    "height": 0.1462
+  },
+  "triangles": 6032,
+  "bytes": 767856,
+  "habit": "mat",
+  "floralArchitecture": "flat",
+  "leafType": "tiny",
+  "signature": "mat / flat / tiny 잎 / 4갈래 기본 화피",
+  "petalColor": "F0EADF",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0018855443727161803,
+        0.0033136674128132343,
+        0.009762717904215817
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.028114205675510477,
+        0.0033136674128132343,
+        0.019042728073360365
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.07142507742154565,
+        0.0033136674128132343,
+        0.04263937974090118
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.037472972951431816,
+        0.0033136674128132343,
+        -0.08666366138431321
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.04166915999897794,
+        0.0033136674128132343,
+        0.12757886787620545
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "c04659dbcf189d3804835ac4603ff0b39d81d7584ef1b3829043889f15174813",
+  "fileSHA256": "0493f0e7d77f9fc7d478640857c3d799af79d68ed044f52102e381067d82710e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

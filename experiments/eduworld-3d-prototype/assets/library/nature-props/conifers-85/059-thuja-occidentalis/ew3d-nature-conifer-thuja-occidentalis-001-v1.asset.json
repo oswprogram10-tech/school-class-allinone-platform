@@ -1,0 +1,77 @@
+{
+  "number": 59,
+  "koreanName": "서양측백나무",
+  "scientificName": "Thuja occidentalis",
+  "slug": "thuja-occidentalis",
+  "groupNumber": 12,
+  "group": "편백·측백류",
+  "architecture": "fan",
+  "signature": "촘촘한 부채형 잔가지·좁은 수관",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-thuja-occidentalis-001-v1",
+  "glb": "059-thuja-occidentalis/ew3d-nature-conifer-thuja-occidentalis-001-v1.glb",
+  "preview": "059-thuja-occidentalis/ew3d-nature-conifer-thuja-occidentalis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.4291,
+    "depth": 3.4703,
+    "height": 5.1042
+  },
+  "triangles": 10586,
+  "bytes": 1341312,
+  "geometrySHA256": "6807433655ddc044aeb8ff4ba79a66395aeb7e833599d30d7354538ff2ea8c3f",
+  "fileSHA256": "92662536a76f8701f0763987e34c344e08772dc8472dcf85e48998cb55587fd8",
+  "anchors": {
+    "root": {
+      "position": [
+        0.06722420527095907,
+        0.004160628034860232,
+        -0.04672209556592366
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.07460325617026833,
+        0.40416062803486025,
+        -0.044825828303840715
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.004673954768863689,
+        4.97916062803486,
+        -0.11133939299795644
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.22475,
+      "height": 0.4,
+      "center": [
+        0.06722420527095907,
+        0.20416062803486024,
+        -0.04672209556592366
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

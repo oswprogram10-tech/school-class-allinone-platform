@@ -12,6 +12,7 @@ from urllib.parse import unquote, urlsplit
 from .config import Settings
 from .identity import IdentityError
 from .game_routes import dispatch_game_route
+from .marketplace import MarketplaceService, dispatch_marketplace_route
 from .game_content_routes import dispatch_game_content_route
 from .curriculum_routes import dispatch_curriculum_route
 from .teacher_tools_routes import dispatch_teacher_tools_route
@@ -31,6 +32,7 @@ from .identity_routes import dispatch_identity_route
 from .admin_directory_routes import dispatch_admin_directory_route
 from .evaluation_materials_routes import dispatch_evaluation_materials_route
 from .network_diagnostics_routes import dispatch_network_diagnostics_route
+from .guardian_routes import dispatch_guardian_route
 from .service_container import CloudServices
 
 
@@ -39,6 +41,8 @@ MAINTENANCE_POST_ALLOWLIST = frozenset({
     "/api/essay/lesson-login", "/api/essay/logout", "/api/essay/account",
     "/api/essay/signup-school-preview", "/api/essay/join-requests",
     "/api/essay/join-requests/status", "/api/essay/join-requests/withdraw",
+    "/api/essay/guardian/register", "/api/essay/guardian/login",
+    "/api/essay/guardian/password-reset", "/api/essay/guardian/logout",
     "/api/essay/teacher-setup", "/api/essay/teacher-setup-save", "/api/essay/login-measurement",
     "/api/essay/policy", "/api/essay/policy-save", "/api/essay/ai-settings",
     "/api/essay/backup-policy", "/api/essay/backup-policy-save",
@@ -81,6 +85,9 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
     evaluation_materials = services.evaluation_materials
     vote_service = services.vote
     game_service = services.game
+
+    def marketplace_service():
+        return MarketplaceService(learning, game_service, services.server_game)
     game_content_service = services.game_content
     inquiry_service = services.inquiry
     tasks_announcements_service = services.tasks_announcements
@@ -167,6 +174,11 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
             return dispatch_admin_directory_route(self, path, settings=settings,
                                                   identity_provider=identity)
 
+        def guardian_route(self, path):
+            return dispatch_guardian_route(
+                self, path, settings=settings, identity_provider=identity,
+                service_provider=services.guardian_portal, account_setup_provider=account_setup)
+
         def identity_error(self, error):
             status = getattr(error, "status", 503)
             code = getattr(error, "code", "IDENTITY_UNAVAILABLE")
@@ -229,6 +241,12 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
             return dispatch_game_content_route(
                 self, path, settings=settings, identity_provider=identity,
                 service_provider=game_content_service,
+            )
+
+        def marketplace_route(self, path):
+            return dispatch_marketplace_route(
+                self, path, settings=settings, identity_provider=identity,
+                marketplace_provider=marketplace_service,
             )
 
         def inquiry_route(self, path):
@@ -331,6 +349,8 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                 self.send_json(503, {"error": "서비스 점검 중입니다. 학교 설정과 로그인은 이용할 수 있습니다.",
                                      "code": "MAINTENANCE_READ_ONLY"})
                 return
+            if self.guardian_route(path):
+                return
             anonymous_vote = (not self.cookie_value() and path in {"/api/vote/verify-code", "/api/vote/submit",
                                "/vote/api/verify-code", "/vote/api/submit"})
             anonymous_inquiry = (not self.cookie_value() and path in {"/api/inquiry/code-info", "/api/inquiry/join"})
@@ -427,6 +447,8 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
             elif (path.startswith("/api/vote/") or path.startswith("/vote/api/")) and self.vote_route(path):
                 return
             elif path.startswith("/api/games/content-") and self.game_content_route(path):
+                return
+            elif path.startswith("/api/marketplace/") and self.marketplace_route(path):
                 return
             elif path.startswith("/api/games") and self.game_route(path):
                 return

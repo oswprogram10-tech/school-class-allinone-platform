@@ -1,0 +1,73 @@
+{
+  "number": 55,
+  "koreanName": "메도폭스테일",
+  "scientificName": "Alopecurus pratensis",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "cylinder-spike",
+  "height": 0.6,
+  "seed": 895551705,
+  "variantCount": 2,
+  "slug": "alopecurus-pratensis",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "긴 원통형 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-alopecurus-pratensis-001-v1",
+  "glb": "055-alopecurus-pratensis/ew3d-nature-landscape-plus-alopecurus-pratensis-001-v1.glb",
+  "preview": "055-alopecurus-pratensis/ew3d-nature-landscape-plus-alopecurus-pratensis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.682,
+    "depth": 0.5173,
+    "height": 0.642
+  },
+  "triangles": 2520,
+  "bytes": 324572,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.11156315232236191,
+        0.0005257228886027265,
+        -0.026295350530286046
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.11776925160562136,
+        0.0005257228886027265,
+        0.06286968266995398
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.020436847677638093,
+        0.0005257228886027265,
+        -0.026295350530286046
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "0302ac2898d3d4d5c534367c4711e282e74ff8c95fc69c5225addab4b8b4a222",
+  "fileSHA256": "0d8260b4a0ca87da382a668d6a94ec4cecc54610285c0323c50d86838244ef79",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

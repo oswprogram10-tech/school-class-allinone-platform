@@ -1,0 +1,73 @@
+{
+  "number": 184,
+  "koreanName": "올방개",
+  "scientificName": "Eleocharis dulcis",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "spikerush",
+  "height": 0.65,
+  "seed": 2777222697,
+  "variantCount": 2,
+  "slug": "eleocharis-dulcis",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "원통형 줄기 끝의 작은 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-eleocharis-dulcis-001-v1",
+  "glb": "184-eleocharis-dulcis/ew3d-nature-landscape-plus-eleocharis-dulcis-001-v1.glb",
+  "preview": "184-eleocharis-dulcis/ew3d-nature-landscape-plus-eleocharis-dulcis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4406,
+    "depth": 0.2743,
+    "height": 0.6954
+  },
+  "triangles": 2040,
+  "bytes": 264088,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.11411678736335376,
+        0.0005635503590304688,
+        -0.04453427347201734
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.1343266502252948,
+        0.0005635503590304688,
+        0.05206117916157603
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.028883212636646255,
+        0.0005635503590304688,
+        -0.04453427347201734
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "a9926250bff1063486fb3839bb9270d1ef0fcf90433a2c47769e2ecda7619dd0",
+  "fileSHA256": "35d789dfcb7ca923133cf5a549a0ad4c9d898af810e924dcdfb6d47ef58bd3d1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

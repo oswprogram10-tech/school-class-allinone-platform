@@ -1,0 +1,77 @@
+{
+  "number": 4,
+  "koreanName": "섬잣나무",
+  "scientificName": "Pinus parviflora",
+  "slug": "pinus-parviflora",
+  "groupNumber": 1,
+  "group": "익숙한 소나무류",
+  "architecture": "softpine",
+  "signature": "짧은 5엽 다발·층진 넓은 수관",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-pinus-parviflora-001-v1",
+  "glb": "004-pinus-parviflora/ew3d-nature-conifer-pinus-parviflora-001-v1.glb",
+  "preview": "004-pinus-parviflora/ew3d-nature-conifer-pinus-parviflora-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.7158,
+    "depth": 4.3432,
+    "height": 5.6191
+  },
+  "triangles": 8498,
+  "bytes": 1078336,
+  "geometrySHA256": "23a6dc9119c31480dab97bbd8adf7186ea9cea51261ed01ee045527a408e96e7",
+  "fileSHA256": "439ae7c6db33728f41b1931d34a35ddbb68a6514478b2aaadb6127a70bebdb7e",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.018097799219842114,
+        0.005262285793681706,
+        -0.0016788924118942283
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.055083821715941624,
+        1.5352622857936815,
+        0.01870045150684378
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.08213822162730097,
+        5.079762285793681,
+        -0.06758853579256766
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.22924499999999998,
+      "height": 1.5299999999999998,
+      "center": [
+        -0.018097799219842114,
+        0.7702622857936816,
+        -0.0016788924118942283
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

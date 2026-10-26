@@ -1,0 +1,31 @@
+User request (2026-10-25): implement A01 only, teacher integrated processing list.
+
+Repository: C:\Users\oswtv\Documents\Codex\thinkgrow-platform-integration
+Branch: codex/integrate-remote-main-20261019
+Preserve all uncommitted prior work.
+
+Required categories:
+- 채점 대기
+- 미제출
+- 일반 과제 확인
+- 동료 피드백 검토
+- 도움 요청
+
+Confirmed sources:
+- submissions: assignment roster, submission_status, grading_status, submitted_at.
+- general-tasks: task stats, especially stats.completed; verify requires grade.
+- peer-reviews-teacher: assignment pending_review records; requires grade.
+- reflections-summary: latest reflection per student; need_help is explicit choice; assignment read.
+
+Constraints:
+- existing dashboard graphs/statistics preserved.
+- no new top-level menu.
+- no broad frontend fetch of all student/answer/work records; use scoped existing APIs.
+- no new API/schema changes unless unavoidable; if out-of-scope changes needed, stop and report.
+- dashboard shows counts/context, not names/answers; detail screen may show names/notes under existing permissions.
+- no new grading/approval actions.
+- loading/no-items/zero/unavailable/partial/total failure distinct.
+- no automatic tests added or run; static review plus manual checklist.
+- no commit, push, deployment, production data, branch merge.
+
+Priority order: overdue, near due, oldest waiting; no fabricated urgency without due/wait.

@@ -1,0 +1,73 @@
+{
+  "number": 166,
+  "koreanName": "울그라스",
+  "scientificName": "Scirpus cyperinus",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "bulrush",
+  "height": 0.8,
+  "seed": 1846346110,
+  "variantCount": 2,
+  "slug": "scirpus-cyperinus",
+  "source": {
+    "title": "Wisconsin DNR wetland ecology",
+    "url": "https://dnr.wisconsin.gov/topic/wetlands/ecology"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "곧은 줄기 끝의 갈색 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-scirpus-cyperinus-001-v1",
+  "glb": "166-scirpus-cyperinus/ew3d-nature-landscape-plus-scirpus-cyperinus-001-v1.glb",
+  "preview": "166-scirpus-cyperinus/ew3d-nature-landscape-plus-scirpus-cyperinus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9434,
+    "depth": 0.7164,
+    "height": 0.7227
+  },
+  "triangles": 2004,
+  "bytes": 259536,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.1427451972505404,
+        0.000705306337497414,
+        -0.08249698853065293
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.16303134132010397,
+        0.000705306337497414,
+        0.03638972240300044
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.033254802749459605,
+        0.000705306337497414,
+        -0.08249698853065293
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "099a0a4546435e2a3b0a966b738a6bbcb41a6cb6f43a931b6c1a7e63b26806fb",
+  "fileSHA256": "6a773c0a798a941927148369e07faee8636ae397281e446e225682618dceb857",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

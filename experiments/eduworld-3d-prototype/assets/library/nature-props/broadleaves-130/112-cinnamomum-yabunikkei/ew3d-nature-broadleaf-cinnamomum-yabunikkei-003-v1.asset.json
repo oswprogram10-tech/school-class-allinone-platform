@@ -1,0 +1,80 @@
+{
+  "number": 112,
+  "koreanName": "생달나무",
+  "scientificName": "Cinnamomum yabunikkei",
+  "slug": "cinnamomum-yabunikkei",
+  "groupNumber": 23,
+  "group": "녹나무 계열",
+  "architecture": "laurel",
+  "leafType": "oval",
+  "signature": "윤기 있는 타원형 잎·높은 수관",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-cinnamomum-yabunikkei-003-v1",
+  "glb": "112-cinnamomum-yabunikkei/ew3d-nature-broadleaf-cinnamomum-yabunikkei-003-v1.glb",
+  "preview": "112-cinnamomum-yabunikkei/ew3d-nature-broadleaf-cinnamomum-yabunikkei-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.6755,
+    "depth": 5.6207,
+    "height": 5.4266
+  },
+  "triangles": 2488,
+  "bytes": 320808,
+  "geometrySHA256": "66108229f97b13bb4c547dd4ec90c7b07bac4447e597a0e8a8a469e059b5cfa6",
+  "fileSHA256": "e906a8e5d4e45c092e37f008b23e8934e6746e00feb2654b3d9cee6ea16832a3",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.21298061033420312,
+        0.008161805330384917,
+        -0.16376948509112665
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.15248396556119953,
+        1.7956818053303851,
+        -0.018862643607301444
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.4289950927479793,
+        4.365241805330386,
+        0.278405553103824
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.28153439999999996,
+      "height": 1.7875200000000002,
+      "center": [
+        0.21298061033420312,
+        0.901921805330385,
+        -0.16376948509112665
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

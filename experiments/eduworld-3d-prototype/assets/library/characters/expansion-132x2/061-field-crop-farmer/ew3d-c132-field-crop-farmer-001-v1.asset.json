@@ -1,0 +1,168 @@
+{
+  "number": 61,
+  "groupNumber": 11,
+  "group": "농림·원예",
+  "name": "논밭 농업인",
+  "slug": "field-crop-farmer",
+  "kind": "character",
+  "identifyingFeatures": "작업복·작업 모자·작은 농기구",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "논밭 농업인",
+  "scientificName": "field crop farmer",
+  "form": "field-crop-farmer",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-field-crop-farmer-001-v1",
+  "glb": "061-field-crop-farmer/ew3d-c132-field-crop-farmer-001-v1.glb",
+  "preview": "061-field-crop-farmer/ew3d-c132-field-crop-farmer-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7581,
+    "depth": 0.5706,
+    "height": 1.7469
+  },
+  "nominalBodyHeightGameUnits": 1.696,
+  "triangles": 1106,
+  "bytes": 149696,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2723876933206803,
+        0.9101442585112521,
+        0.074866705135603
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2854426586700871,
+        0.9101442585112521,
+        0.12869244085401038
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.060999349408389476,
+        1.5080992498557413,
+        0.1805608770917484
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.044694822547755926,
+        1.5080992498557413,
+        0.1805608770917484
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.008152263430316775,
+        1.487547605308713,
+        0.011254472013848826
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.008152263430316775,
+        0.0,
+        0.04550721292556262
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.12069698356880494,
+        0.0,
+        0.04550721292556262
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.10439245670817139,
+        0.0,
+        0.04550721292556262
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.008152263430316775,
+        0.9982227351413733,
+        0.578871321407963
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.008152263430316775,
+        0.05,
+        0.2852763993075591
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "coverall 역할 의상",
+    "single 정적 자세",
+    "straw 머리 장비",
+    "pouch 착용 소품",
+    "hoe 손 도구",
+    "hoe 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "coverall",
+    "headgear": "straw",
+    "primary": "hoe",
+    "secondary": "pouch",
+    "pose": "single"
+  },
+  "visualSignature": "뒤로 묶은 머리 · coverall 역할 의상 · single 정적 자세 · straw 머리 장비 · pouch 착용 소품 · hoe 손 도구 · hoe 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "d7a7e1fc8b4f8b4d57ae2b9f2702ad250f6f2a3926d1a6dfc1ea784b3ddaa3ba",
+  "fileSHA256": "e80047230b7d538708e2b93588fc03803ee181106f68fbf7943cd671f5831b37",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

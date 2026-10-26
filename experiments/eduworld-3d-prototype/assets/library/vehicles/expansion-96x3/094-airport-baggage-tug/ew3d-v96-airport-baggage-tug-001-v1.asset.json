@@ -1,0 +1,133 @@
+{
+  "number": 94,
+  "groupNumber": 16,
+  "group": "산업·시설 내 운반 수단",
+  "name": "공항 수하물 견인차",
+  "slug": "airport-baggage-tug",
+  "identifyingStructure": "짧고 낮은 견인 차체",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "공항 수하물 견인차",
+  "scientificName": "airport baggage tug",
+  "form": "airport-baggage-tug",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "2축 바퀴 · 낮은 견인 차체·연결봉 · 운반·지지 구조 1",
+  "designFeatures": [
+    "2축 바퀴",
+    "낮은 견인 차체·연결봉",
+    "운반·지지 구조 1"
+  ],
+  "assetId": "ew3d-v96-airport-baggage-tug-001-v1",
+  "glb": "094-airport-baggage-tug/ew3d-v96-airport-baggage-tug-001-v1.glb",
+  "preview": "094-airport-baggage-tug/ew3d-v96-airport-baggage-tug-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.22,
+    "depth": 2.084,
+    "height": 1.2042
+  },
+  "triangles": 1220,
+  "bytes": 162512,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.51,
+        0.22423341980181943,
+        0.436
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.51,
+        0.22423341980181943,
+        0.436
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.51,
+        0.22423341980181943,
+        -0.812
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.51,
+        0.22423341980181943,
+        -0.812
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "cab-4": {
+      "position": [
+        -0.0,
+        0.9842334198018194,
+        -0.5680000000000001
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.042
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "88f0a6262444b184ae62f4be241406ee158378ca8a403ee1f35cee0952a44d48",
+  "fileSHA256": "e5bb87384c7787be28b70ee018bb572fd83236034ee1ca448290587046f34053",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

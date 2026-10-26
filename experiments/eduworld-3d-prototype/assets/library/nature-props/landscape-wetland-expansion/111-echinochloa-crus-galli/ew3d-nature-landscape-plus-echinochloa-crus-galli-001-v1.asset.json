@@ -1,0 +1,73 @@
+{
+  "number": 111,
+  "koreanName": "돌피",
+  "scientificName": "Echinochloa crus-galli",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "cluster-panicle",
+  "height": 0.65,
+  "seed": 2065554264,
+  "variantCount": 2,
+  "slug": "echinochloa-crus-galli",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "작은 덩어리가 모인 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-echinochloa-crus-galli-001-v1",
+  "glb": "111-echinochloa-crus-galli/ew3d-nature-landscape-plus-echinochloa-crus-galli-001-v1.glb",
+  "preview": "111-echinochloa-crus-galli/ew3d-nature-landscape-plus-echinochloa-crus-galli-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7424,
+    "depth": 0.5757,
+    "height": 0.7187
+  },
+  "triangles": 5904,
+  "bytes": 751008,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.13643759210411918,
+        0.0005904605320288487,
+        -0.06788569208997092
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.11200584548452938,
+        0.0005904605320288487,
+        0.028709760543622453
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.006562407895880834,
+        0.0005904605320288487,
+        -0.06788569208997092
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "f3cf54d0fb1edcd82ea49e7a619ca39163576b8cc321734ba7ee36354f8385f9",
+  "fileSHA256": "b2d8126587aab533385f61bbb0204f89cfbe49e4b8a3439b0d9fa1932668614d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,73 @@
+{
+  "number": 57,
+  "koreanName": "흰털새",
+  "scientificName": "Holcus lanatus",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "soft-panicle",
+  "height": 0.55,
+  "seed": 4093584563,
+  "variantCount": 2,
+  "slug": "holcus-lanatus",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "부드러운 원추꽃차례",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-holcus-lanatus-001-v1",
+  "glb": "057-holcus-lanatus/ew3d-nature-landscape-plus-holcus-lanatus-001-v1.glb",
+  "preview": "057-holcus-lanatus/ew3d-nature-landscape-plus-holcus-lanatus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6007,
+    "depth": 0.4997,
+    "height": 0.606
+  },
+  "triangles": 5904,
+  "bytes": 750912,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.11618434045228519,
+        0.00048459732898757456,
+        -0.04841603013693724
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.09403702981503283,
+        0.00048459732898757456,
+        0.03331858362994945
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.004815659547714818,
+        0.00048459732898757456,
+        -0.04841603013693724
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "ca70c5fac26ba818d0784ddc8a58ca5fb5452b6fed91b0cd6beb33c822a90b60",
+  "fileSHA256": "c0e34837d2a052a6dbb37720043d8169e983fec8c56357c118f7e109528ada3f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

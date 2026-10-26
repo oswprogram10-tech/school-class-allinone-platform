@@ -1,0 +1,61 @@
+{
+  "number": 152,
+  "localIndex": 1,
+  "groupNumber": 16,
+  "group": "침실 가구",
+  "koreanName": "더블 침대",
+  "scientificName": "double bed",
+  "slug": "double-bed",
+  "form": "double-bed",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "측판 지지대 · legs 침상 하부 · 다단·모듈형",
+  "designFeatures": [
+    "측판 지지대",
+    "legs 침상 하부",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-double-bed-003-v1",
+  "glb": "152-double-bed/ew3d-interior-200-double-bed-003-v1.glb",
+  "preview": "152-double-bed/ew3d-interior-200-double-bed-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.537,
+    "depth": 1.8915,
+    "height": 0.955
+  },
+  "triangles": 132,
+  "bytes": 22756,
+  "anchors": {
+    "lie-down-00": {
+      "position": [
+        0.0,
+        0.5750000000000001,
+        0.0
+      ],
+      "kind": "lie-down",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "9694ec9ad0956fdcb0ecc434685ab4334246403eedfb242dc1bd5af11b95f8d8",
+  "fileSHA256": "4441bc708e070645bb5ff7f83c186a7ecd8f9c9831ebd3c2521f15ecd9ac4348",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

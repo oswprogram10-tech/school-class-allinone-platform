@@ -1,0 +1,86 @@
+{
+  "number": 64,
+  "localIndex": 3,
+  "groupNumber": 7,
+  "group": "옷장·사물함",
+  "koreanName": "미닫이 옷장",
+  "scientificName": "sliding wardrobe",
+  "slug": "sliding-wardrobe",
+  "form": "sliding-wardrobe",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "3열·1단 수납 · 다단·모듈형",
+  "designFeatures": [
+    "3열·1단 수납",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-sliding-wardrobe-003-v1",
+  "glb": "064-sliding-wardrobe/ew3d-interior-200-sliding-wardrobe-003-v1.glb",
+  "preview": "064-sliding-wardrobe/ew3d-interior-200-sliding-wardrobe-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3674,
+    "depth": 0.5704,
+    "height": 1.8
+  },
+  "triangles": 616,
+  "bytes": 84688,
+  "anchors": {
+    "static-hinge-reference-00": {
+      "position": [
+        -0.6704500000000001,
+        0.9,
+        0.23085999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-01": {
+      "position": [
+        -0.21465,
+        0.9,
+        0.23085999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-02": {
+      "position": [
+        0.24114999999999995,
+        0.9,
+        0.23085999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "c0803f78732d3365cfd361c4100a2b4e53bd177dfc0cef416435c5d3d0c79a48",
+  "fileSHA256": "c822dc5e58f4ae90c424cfb27f28760c9d7c627176673e859d0d69504ad356bc",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

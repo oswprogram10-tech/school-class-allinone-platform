@@ -1,0 +1,77 @@
+{
+  "number": 18,
+  "koreanName": "카나리아소나무",
+  "scientificName": "Pinus canariensis",
+  "slug": "pinus-canariensis",
+  "groupNumber": 4,
+  "group": "개성 있는 소나무류",
+  "architecture": "longpine",
+  "signature": "아래로 늘어지는 긴 3엽 다발",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-pinus-canariensis-002-v1",
+  "glb": "018-pinus-canariensis/ew3d-nature-conifer-pinus-canariensis-002-v1.glb",
+  "preview": "018-pinus-canariensis/ew3d-nature-conifer-pinus-canariensis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.3182,
+    "depth": 6.3262,
+    "height": 8.6791
+  },
+  "triangles": 10526,
+  "bytes": 1333888,
+  "geometrySHA256": "753c2a9c2dc8451b99f8a2d841e723396e8065fac5555d07ace9e040bdab63e8",
+  "fileSHA256": "3db76e3e70b9c4e8b17d261f7d1a59475ab968674a057e8e03290001acbf9798",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.02255673477244291,
+        0.020280160971413212,
+        0.052823751128968865
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.14872792243927224,
+        2.500920160971413,
+        0.1470656209861562
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.39227349768000286,
+        7.733520160971413,
+        -0.22768769109917725
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.34845239999999994,
+      "height": 2.4806399999999997,
+      "center": [
+        -0.02255673477244291,
+        1.260600160971413,
+        0.052823751128968865
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

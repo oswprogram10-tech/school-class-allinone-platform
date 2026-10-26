@@ -1,0 +1,147 @@
+{
+  "number": 75,
+  "groupNumber": 10,
+  "group": "숲·도심의 작은 조류",
+  "koreanName": "동박새",
+  "slug": "white-eye",
+  "silhouetteCue": "작은 몸·눈 둘레 고리·가는 부리",
+  "habitat": "숲·정원·도시 녹지",
+  "placement": "ground",
+  "scaleClass": "소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/075-white-eye/ew3d-a160-white-eye-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "white eye",
+  "form": "white-eye",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-white-eye-001-v1",
+  "glb": "075-white-eye/ew3d-a160-white-eye-001-v1.glb",
+  "preview": "075-white-eye/ew3d-a160-white-eye-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0753,
+    "depth": 0.1793,
+    "height": 0.1327
+  },
+  "triangles": 1364,
+  "bytes": 182692,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.017442437588338494,
+        0.11434290560653827,
+        0.06234814254154231
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.017442437588338494,
+        0.11434290560653827,
+        0.06234814254154231
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.0204,
+        0.0,
+        0.013753268292682927
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.0204,
+        0.0,
+        0.013753268292682927
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.08006410161513776,
+        0.007753268292682927
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.11112410161513775,
+        0.04855326829268293
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.06636205080756886,
+        0.08967326829268292
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "올리브색 몸·흰 눈테"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 3,
+    "rearToesPerFoot": 1,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.6727392996362949,
+  "appliedScale": 1.0,
+  "geometrySHA256": "1f78fc4c06dbb1ae3d461b173cd470b4241adb59bfb1b7e5def202a488b5e7e2",
+  "fileSHA256": "d1f40082a1f7c9b5e9e83ea663e4b94ef69889b32c16ed9b4b54868d3a73a0f2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

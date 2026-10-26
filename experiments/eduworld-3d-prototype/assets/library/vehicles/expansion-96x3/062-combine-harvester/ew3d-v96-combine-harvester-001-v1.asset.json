@@ -1,0 +1,81 @@
+{
+  "number": 62,
+  "groupNumber": 11,
+  "group": "농업·농촌 이동 수단",
+  "name": "콤바인",
+  "slug": "combine-harvester",
+  "identifyingStructure": "넓은 수확 헤더·배출 파이프",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "콤바인",
+  "scientificName": "combine harvester",
+  "form": "combine-harvester",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "4롤러 궤도 · 넓은 수확 헤더·배출관 · 농작업 부속 구성 1",
+  "designFeatures": [
+    "4롤러 궤도",
+    "넓은 수확 헤더·배출관",
+    "농작업 부속 구성 1"
+  ],
+  "assetId": "ew3d-v96-combine-harvester-001-v1",
+  "glb": "062-combine-harvester/ew3d-v96-combine-harvester-001-v1.glb",
+  "preview": "062-combine-harvester/ew3d-v96-combine-harvester-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.514,
+    "depth": 2.71,
+    "height": 1.75
+  },
+  "triangles": 1184,
+  "bytes": 156592,
+  "frontAxis": "-Z",
+  "anchors": {
+    "cab-0": {
+      "position": [
+        0.17700000000000005,
+        1.14,
+        -0.065
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.17700000000000005,
+        0.05,
+        -1.355
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "07e2a9ce4dc8583aeada071946bcb7a403552828e4f23a74cf1c2f04cbe301dd",
+  "fileSHA256": "a944ec483b2f1a0412cf9b547f53413bc8d95934ff2b07f725058db42699d0d6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}
