@@ -210,6 +210,72 @@ class MarketplaceTestBase(unittest.TestCase):
         return buffer.getvalue()
 
 
+class MarketplaceApiWiringTests(MarketplaceTestBase):
+    """Exercise the production handler's lazy-service wiring with synthetic data."""
+
+    def request(self, path, cookie="synthetic-teacher"):
+        from cloud.api_server import handler_for
+        from cloud.config import Settings
+        from cloud.service_container import CloudServices
+
+        def session(value):
+            if value == "synthetic-teacher":
+                return TEACHER_B
+            if value == "synthetic-student":
+                return STUDENT
+            raise IdentityError("로그인이 필요합니다.", 401, "AUTH_REQUIRED")
+
+        self.identity.session = session
+        with mock.patch.object(CloudServices, "learning", lambda service: self.learning), \
+                mock.patch.object(CloudServices, "game", lambda service: self.games), \
+                mock.patch.object(CloudServices, "server_game", lambda service: None):
+            handler_class = handler_for(Settings.load({}), identity_service=self.identity)
+            handler = handler_class.__new__(handler_class)
+            handler.command = "GET"
+            handler.path = path
+            handler.headers = {"Cookie": "__session=" + cookie} if cookie else {}
+            replies = []
+            handler.send_json = lambda status, payload, headers=(): replies.append((status, payload))
+            self.assertTrue(handler.marketplace_route(path.split("?", 1)[0]))
+            self.assertEqual(len(replies), 1)
+            return replies[0]
+
+    def test_authenticated_search_and_details_use_resolved_services(self):
+        problem_id, _ = self.seed_problem_share(TEACHER_A, 1)
+        game_id, game = self.seed_game_share(TEACHER_A, 2)
+        self.seed_approved_submission(TEACHER_A, game_id, game)
+        status, payload = self.request("/api/marketplace/search?type=all")
+        self.assertEqual(status, 200, payload)
+        self.assertEqual({(item["type"], item["id"]) for item in payload["items"]},
+                         {("problem", problem_id), ("game", game_id)})
+        for kind, share_id in (("problem", problem_id), ("game", game_id)):
+            status, detail = self.request(f"/api/marketplace/item?type={kind}&id={share_id}")
+            self.assertEqual(status, 200, detail)
+            self.assertEqual(detail["type"], kind)
+
+    def test_authenticated_collections_and_report_access(self):
+        for action, key in (("collections", "collections"), ("reports", "reports")):
+            status, payload = self.request("/api/marketplace/" + action)
+            self.assertEqual(status, 200, payload)
+            self.assertEqual(payload[key], [])
+
+    def test_auth_role_and_query_errors_keep_their_status(self):
+        for path, cookie, expected in (
+                ("/api/marketplace/search", "", 401),
+                ("/api/marketplace/search", "synthetic-student", 403),
+                ("/api/marketplace/search?type=invalid", "synthetic-teacher", 400)):
+            status, _ = self.request(path, cookie)
+            self.assertEqual(status, expected)
+
+    def test_unexpected_marketplace_error_is_not_reported_as_auth_failure(self):
+        with mock.patch.object(MarketplaceService, "search",
+                               side_effect=RuntimeError("synthetic private diagnostic")):
+            status, payload = self.request("/api/marketplace/search")
+        self.assertEqual(status, 503)
+        self.assertEqual(payload["code"], "MARKETPLACE_UNAVAILABLE")
+        self.assertNotIn("synthetic private diagnostic", json.dumps(payload))
+
+
 class MarketplaceSearchTests(MarketplaceTestBase):
     def test_pagination_over_125_items_without_gaps_or_duplicates(self):
         expected = set()

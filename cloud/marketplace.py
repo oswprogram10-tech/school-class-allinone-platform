@@ -10,6 +10,7 @@ import copy
 import hashlib
 import io
 import json
+import logging
 import re
 import unicodedata
 import uuid
@@ -2128,6 +2129,15 @@ def dispatch_marketplace_route(handler, path, *, settings, identity_provider,
                 ("X-Content-SHA256", result["sha256"]),
                 ("X-Content-Length", str(result["size"])),
             ))
-    except Exception as error:
+    except IdentityError as error:
         handler.identity_error(error)
+    except Exception as error:
+        # Keep user data and raw dependency errors out of responses and logs.
+        logging.getLogger(__name__).error(
+            "marketplace_request_failed action=%s error_type=%s",
+            parts[0], type(error).__name__)
+        handler.send_json(503, {
+            "error": "자료 마켓플레이스를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.",
+            "code": "MARKETPLACE_UNAVAILABLE",
+        })
     return True

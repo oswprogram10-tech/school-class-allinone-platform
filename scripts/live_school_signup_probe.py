@@ -138,6 +138,14 @@ def _run_probe(args):
         status, actor = call("login", {"login": email, "password": password})
         expect(endpoint + " teacher login", (status, actor.get("id")), (200, teacher_id))
         expect(endpoint + " session restoration", call("session")[0], 200)
+        # Exercise the real API factory and Firestore query paths after login;
+        # page liveness and service-only unit tests cannot detect broken wiring.
+        for kind in ("all", "problem", "game"):
+            response = public.get(base + "/api/marketplace/search",
+                                  params={"type": kind, "page_size": "1"}, timeout=40)
+            result = response.json()
+            expect(endpoint + " marketplace " + kind,
+                   (response.status_code, isinstance(result.get("items"), list)), (200, True))
         status, setup = call("teacher-setup")
         expect(endpoint + " unconfirmed policy", (status, setup["cloud"]["data_access_allowed"]), (200, False))
         status, draft = call("teacher-setup-save", {"revision": setup["revision"], "complete": False,
