@@ -87,7 +87,7 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
     game_service = services.game
 
     def marketplace_service():
-        return MarketplaceService(learning, game_service, services.server_game)
+        return MarketplaceService(learning(), game_service(), services.server_game)
     game_content_service = services.game_content
     inquiry_service = services.inquiry
     tasks_announcements_service = services.tasks_announcements
