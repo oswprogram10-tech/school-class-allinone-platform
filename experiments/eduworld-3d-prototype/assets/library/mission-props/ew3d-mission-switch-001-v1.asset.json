@@ -1,0 +1,47 @@
+{
+  "number": 48,
+  "slug": "switch",
+  "koreanName": "스위치·누름판",
+  "variant": 1,
+  "variantName": "큰 버튼",
+  "group": "미션 소품",
+  "folder": "mission-props",
+  "assetId": "ew3d-mission-switch-001",
+  "glb": "mission-props/ew3d-mission-switch-001-v1.glb",
+  "preview": "mission-props/ew3d-mission-switch-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4,
+    "depth": 0.36,
+    "height": 0.13
+  },
+  "triangles": 76,
+  "bytes": 14512,
+  "geometrySHA256": "f6cd62c9fc704ecd781f59eff8a627812239afe9ac83436f3dbd7b9a001c366a",
+  "fileSHA256": "bcff415fdb6ec4e81aa1b9d6dc0b011a6d8b99b25937170c450e7408d14dbc28",
+  "anchors": {
+    "interaction": {
+      "position": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "travel": 0.035
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "폭0.2~0.8. 누를 면·움직이는 부품·고정부를 구분하고 이동 축·행정·기본 상태를 기록합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

@@ -1,0 +1,10 @@
+User request (2026-10-25): “온라인판만 기준으로 했을 때 문제가 있는 것만 해결해줘.”
+
+Context: the previous review identified A04 local launch as out of scope, found no code defect in
+the cloud A04 route beyond pending real-environment validation, and found that the online A08
+console treated Fraction Blitz and Word Match answers only as student-device reports. The user
+authorized fixing only online problems.
+
+Implementation scope: add server-side answer-key comparison for those two fixed-question mini-games
+and present those submissions precisely as practice signals. Keep local builds and unsupported
+games unchanged.

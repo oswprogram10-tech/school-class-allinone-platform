@@ -1,0 +1,77 @@
+{
+  "number": 6,
+  "koreanName": "리기다소나무",
+  "scientificName": "Pinus rigida",
+  "slug": "pinus-rigida",
+  "groupNumber": 2,
+  "group": "도입 소나무류",
+  "architecture": "pine",
+  "signature": "3엽 다발·거친 가지·줄기의 잎눈",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-pinus-rigida-001-v1",
+  "glb": "006-pinus-rigida/ew3d-nature-conifer-pinus-rigida-001-v1.glb",
+  "preview": "006-pinus-rigida/ew3d-nature-conifer-pinus-rigida-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.7306,
+    "depth": 3.7045,
+    "height": 6.039
+  },
+  "triangles": 6962,
+  "bytes": 884712,
+  "geometrySHA256": "916ee5de28c18efac5b0b4eabefe0e9eda1cd023462e4ce86fe5129639413210",
+  "fileSHA256": "fc4cca1980ab2fe9ea93a7bba2f300175d284a009ee7e9c58ebc8cf07d163d15",
+  "anchors": {
+    "root": {
+      "position": [
+        0.03036865131702582,
+        0.005504968954401226,
+        -0.035295400166134305
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.02517292892783552,
+        1.4905049689544014,
+        -0.004989930905576121
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.11294134267090215,
+        5.4780049689544015,
+        -0.149021843646512
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.24722499999999997,
+      "height": 1.485,
+      "center": [
+        0.03036865131702582,
+        0.7480049689544013,
+        -0.035295400166134305
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

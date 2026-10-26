@@ -1,0 +1,55 @@
+{
+  "number": 162,
+  "localIndex": 1,
+  "groupNumber": 17,
+  "group": "돌봄·의료 가구",
+  "koreanName": "각도 조절 돌봄 침대",
+  "scientificName": "adjustable care bed",
+  "slug": "adjustable-care-bed",
+  "form": "adjustable-care-bed",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "네 다리 · 다단·모듈형",
+  "designFeatures": [
+    "네 다리",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-adjustable-care-bed-003-v1",
+  "glb": "162-adjustable-care-bed/ew3d-interior-200-adjustable-care-bed-003-v1.glb",
+  "preview": "162-adjustable-care-bed/ew3d-interior-200-adjustable-care-bed-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9116,
+    "depth": 1.8915,
+    "height": 1.147
+  },
+  "triangles": 140,
+  "bytes": 24400,
+  "anchors": {
+    "lie-down-00": {
+      "position": [
+        0.0,
+        0.57,
+        0.33949999999999997
+      ],
+      "kind": "lie-down"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "f9ebf8c55007139f54180d7837f1fa0dec4c3730976290d1cd3373a2a69e26e0",
+  "fileSHA256": "c37119508435873a0801067bd10683294a0e968131c4e378b14c514cc21f6168",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

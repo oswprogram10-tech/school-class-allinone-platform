@@ -1,0 +1,86 @@
+{
+  "number": 344,
+  "koreanName": "물이끼류 대표형",
+  "scientificName": "Sphagnum spp.",
+  "modeledTaxon": "Sphagnum palustre",
+  "slug": "sphagnum-spp",
+  "groupNumber": 10,
+  "group": "습지·물가",
+  "groups": [
+    "습지·물가"
+  ],
+  "taxonRank": "representative-group",
+  "scopeNote": "원 목록의 포괄 항목을 대표 형태로 제작",
+  "sourceLabels": [
+    "물이끼 위에 퍼지는 이끼류"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-sphagnum-spp-002-v1",
+  "glb": "344-sphagnum-spp/ew3d-nature-flower-groundcover-sphagnum-spp-002-v1.glb",
+  "preview": "344-sphagnum-spp/ew3d-nature-flower-groundcover-sphagnum-spp-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3256,
+    "depth": 0.4307,
+    "height": 0.0503
+  },
+  "triangles": 4720,
+  "bytes": 601920,
+  "habit": "moss",
+  "floralArchitecture": "foliage",
+  "leafType": "needle",
+  "signature": "moss / foliage / needle 잎",
+  "petalColor": "D2CBA4",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.014407218765006155,
+        0.0017197329822775873,
+        -0.008680998454338396
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.0435499767074738,
+        0.0017197329822775873,
+        0.0003339129908656053
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.05314580337072532,
+        0.0017197329822775873,
+        0.02325648756880004
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.052641395433417,
+        0.0017197329822775873,
+        -0.10235279993124069
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.05671771150976321,
+        0.0017197329822775873,
+        0.10576953979440012
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "76defbf41a63be1c24b941586d950f56701db35cf6b4c580892c78821e7882af",
+  "fileSHA256": "5ff43368245d3a6cd1953b91b6d4afcf90ba15bb4332b20f149db605dd78fe42",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

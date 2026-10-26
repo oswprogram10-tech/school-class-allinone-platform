@@ -1,0 +1,55 @@
+{
+  "number": 40,
+  "localIndex": 9,
+  "groupNumber": 4,
+  "group": "테이블",
+  "koreanName": "접이식 행사 테이블",
+  "scientificName": "folding event table",
+  "slug": "folding-event-table",
+  "form": "folding-event-table",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "교차 접이 지지대 · 다단·모듈형",
+  "designFeatures": [
+    "교차 접이 지지대",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-folding-event-table-003-v1",
+  "glb": "040-folding-event-table/ew3d-interior-200-folding-event-table-003-v1.glb",
+  "preview": "040-folding-event-table/ew3d-interior-200-folding-event-table-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.0564,
+    "depth": 0.679,
+    "height": 0.7392
+  },
+  "triangles": 172,
+  "bytes": 27812,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.7431949565431488,
+        0.0
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "a83e36bb795176ab2952ae39dcca92df9a7191bbc1c643b9abffa1373597c3be",
+  "fileSHA256": "cd4c7f22fe6b8fe1f44fa980a4e21f9c580866c6e4c38f0311d484cbf4f77c89",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 50,
+  "slug": "constellations",
+  "variant": 3,
+  "koreanName": "별자리 투영 돔",
+  "variationName": "카시오페이아 천구 돔",
+  "assetId": "ew3d-prop-edu-constellations-003",
+  "glb": "ew3d-prop-edu-constellations-003-v1.glb",
+  "preview": "ew3d-prop-edu-constellations-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0,
+    "depth": 0.8889,
+    "height": 0.6567
+  },
+  "triangles": 2394,
+  "bytes": 307948,
+  "meshSHA256": "77095735a7de2af61ec1690335700993cf4befd4088143a13c3e88cd138c855e",
+  "features": [
+    "open celestial dome with Cassiopeia pattern"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

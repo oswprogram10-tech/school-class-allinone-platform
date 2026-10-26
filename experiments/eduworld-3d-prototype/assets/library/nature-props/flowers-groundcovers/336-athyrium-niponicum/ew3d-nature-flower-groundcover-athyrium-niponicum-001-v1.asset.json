@@ -1,0 +1,78 @@
+{
+  "number": 336,
+  "koreanName": "일본개고사리",
+  "scientificName": "Athyrium niponicum",
+  "modeledTaxon": "Athyrium niponicum",
+  "slug": "athyrium-niponicum",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "십자고사리"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-athyrium-niponicum-001-v1",
+  "glb": "336-athyrium-niponicum/ew3d-nature-flower-groundcover-athyrium-niponicum-001-v1.glb",
+  "preview": "336-athyrium-niponicum/ew3d-nature-flower-groundcover-athyrium-niponicum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4974,
+    "depth": 0.5989,
+    "height": 0.2661
+  },
+  "triangles": 5436,
+  "bytes": 691596,
+  "habit": "fern",
+  "floralArchitecture": "fern",
+  "leafType": "fern",
+  "signature": "fern / fern / fern 잎",
+  "petalColor": "C5D7AD",
+  "foliageColor": "B7C7C0",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.018853378883411195,
+        0.0010546728654136277,
+        0.04598938573765077
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.08248330574590217,
+        0.0010546728654136277,
+        0.04598938573765077
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.09607322353050918,
+        0.0010546728654136277,
+        0.1512722505008608
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.03730204799162331,
+        0.0010546728654136277,
+        -0.16423927578575134
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "9c2653f8973939f90575228fe42ec17edaad59c14ecb6bc863e0b248f389ef04",
+  "fileSHA256": "08741c752bfebb5dff08d5528fc6bd196dfb98ecbd35815a695783eac5e25825",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "number": 23,
+  "groupNumber": 4,
+  "group": "주민·가족·생활 인물",
+  "name": "청소년 동네 방문객",
+  "slug": "teen-neighbourhood-visitor",
+  "kind": "character",
+  "identifyingFeatures": "캐주얼 복장·크로스백·헬멧 소품 선택형",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "청소년 동네 방문객",
+  "scientificName": "teen neighbourhood visitor",
+  "form": "teen-neighbourhood-visitor",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-teen-neighbourhood-visitor-002-v1",
+  "glb": "023-teen-neighbourhood-visitor/ew3d-c132-teen-neighbourhood-visitor-002-v1.glb",
+  "preview": "023-teen-neighbourhood-visitor/ew3d-c132-teen-neighbourhood-visitor-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8623,
+    "depth": 0.5135,
+    "height": 1.6
+  },
+  "nominalBodyHeightGameUnits": 1.6,
+  "triangles": 1156,
+  "bytes": 156676,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.3813040969417195,
+        1.1263704558568954,
+        0.13380361810441016
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.29267166762839003,
+        0.8586266589728795,
+        0.13380361810441016
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.03416041546451241,
+        1.422735141373341,
+        0.18273610512114413
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.06555106751298326,
+        1.422735141373341,
+        0.18273610512114413
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.01569532602423543,
+        1.4033467974610503,
+        0.023013081462748303
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.01569532602423543,
+        0.0,
+        0.05532698798323302
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.10709751875360647,
+        0.0,
+        0.004547992022471331
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.13848817080207732,
+        0.0,
+        0.10610598394399469
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.01569532602423543,
+        0.9417195614541258,
+        0.5585006752307805
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.01569532602423543,
+        0.05,
+        0.25673302355744787
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "sport 역할 의상",
+    "single 정적 자세",
+    "등에 붙은 pack",
+    "pack 착용 소품",
+    "helmetcarry 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "sport",
+    "headgear": "none",
+    "primary": "helmetcarry",
+    "secondary": "pack",
+    "pose": "single"
+  },
+  "visualSignature": "뒤로 묶은 머리 · sport 역할 의상 · single 정적 자세 · 등에 붙은 pack · pack 착용 소품 · helmetcarry 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "179f553f1955764acfc99542420fce2ba5d3d9592f66bbc8b17b39e76af0d76d",
+  "fileSHA256": "74248e666336c5d6b27867441ae2c40ca61ae4668559eabcaeb82f5e7de37f80",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

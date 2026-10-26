@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 29,
+  "slug": "foodweb",
+  "variant": 1,
+  "koreanName": "먹이그물 생태계 디오라마",
+  "variationName": "숲 먹이사슬",
+  "assetId": "ew3d-prop-edu-foodweb-001",
+  "glb": "ew3d-prop-edu-foodweb-001-v1.glb",
+  "preview": "ew3d-prop-edu-foodweb-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3235,
+    "depth": 0.9,
+    "height": 0.6724
+  },
+  "triangles": 1660,
+  "bytes": 215380,
+  "meshSHA256": "64ef901453e28a015ed743593904ff635b0b59ece71f3671db5290ffdb0f9980",
+  "features": [
+    "forest plants, rabbit and fox food chain"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

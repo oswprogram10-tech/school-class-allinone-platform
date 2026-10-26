@@ -1,0 +1,62 @@
+{
+  "number": 13,
+  "koreanName": "뉴기니봉선화",
+  "scientificName": "Impatiens hawkeri",
+  "modeledTaxon": "Impatiens hawkeri",
+  "slug": "impatiens-hawkeri",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "뉴기니봉선화"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-impatiens-hawkeri-001-v1",
+  "glb": "013-impatiens-hawkeri/ew3d-nature-flower-groundcover-impatiens-hawkeri-001-v1.glb",
+  "preview": "013-impatiens-hawkeri/ew3d-nature-flower-groundcover-impatiens-hawkeri-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2874,
+    "depth": 0.2738,
+    "height": 0.3411
+  },
+  "triangles": 1210,
+  "bytes": 159184,
+  "habit": "clump",
+  "floralArchitecture": "flat",
+  "leafType": "lance",
+  "signature": "clump / flat / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "ECAEBE",
+  "foliageColor": "8EAB90",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.015202557064552605,
+        0.001352856403871472,
+        0.010675623568452836
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.015202557064552605,
+        0.001352856403871472,
+        0.010675623568452836
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "396db5c7229c5f1d2482f9833f358673412f44c177712bb3ded1da50f72bbe1d",
+  "fileSHA256": "aa7d33ded5a9e34dbe45a9d05d0fc392c95e05e5d9a7ac64aa7fbc2ac996421c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

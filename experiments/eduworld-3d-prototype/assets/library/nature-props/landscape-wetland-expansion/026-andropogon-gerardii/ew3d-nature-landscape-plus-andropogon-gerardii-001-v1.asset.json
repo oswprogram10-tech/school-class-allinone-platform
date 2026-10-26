@@ -1,0 +1,73 @@
+{
+  "number": 26,
+  "koreanName": "빅블루스템",
+  "scientificName": "Andropogon gerardii",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "fingers",
+  "height": 1.2,
+  "seed": 3480128040,
+  "variantCount": 2,
+  "slug": "andropogon-gerardii",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "손가락처럼 갈라진 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-andropogon-gerardii-001-v1",
+  "glb": "026-andropogon-gerardii/ew3d-nature-landscape-plus-andropogon-gerardii-001-v1.glb",
+  "preview": "026-andropogon-gerardii/ew3d-nature-landscape-plus-andropogon-gerardii-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3717,
+    "depth": 1.049,
+    "height": 1.112
+  },
+  "triangles": 3192,
+  "bytes": 409212,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.21375256665011672,
+        0.0010793245979359863,
+        -0.11586471978742205
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.24491224120584984,
+        0.0010793245979359863,
+        0.062465346613058
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.0502474333498833,
+        0.0010793245979359863,
+        -0.11586471978742205
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "82e04be7004a5eb953e6cc9194fe42089cddc4546cc5d71976ad435ca78c4109",
+  "fileSHA256": "d1df0febce59b8d120495a370c4bea96bef04c88a0b1a8903237ee08899ce8e5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

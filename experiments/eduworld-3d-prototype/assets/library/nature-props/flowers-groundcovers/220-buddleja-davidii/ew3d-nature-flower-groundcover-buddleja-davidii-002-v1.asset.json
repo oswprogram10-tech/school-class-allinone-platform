@@ -1,0 +1,62 @@
+{
+  "number": 220,
+  "koreanName": "부들레야",
+  "scientificName": "Buddleja davidii",
+  "modeledTaxon": "Buddleja davidii",
+  "slug": "buddleja-davidii",
+  "groupNumber": 5,
+  "group": "꽃 관목",
+  "groups": [
+    "꽃 관목"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "부들레야"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-buddleja-davidii-002-v1",
+  "glb": "220-buddleja-davidii/ew3d-nature-flower-groundcover-buddleja-davidii-002-v1.glb",
+  "preview": "220-buddleja-davidii/ew3d-nature-flower-groundcover-buddleja-davidii-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.7882,
+    "depth": 1.721,
+    "height": 1.2462
+  },
+  "triangles": 8288,
+  "bytes": 1050964,
+  "habit": "shrub",
+  "floralArchitecture": "panicle",
+  "leafType": "lance",
+  "signature": "shrub / panicle / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "BCACCF",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.02524580429900769,
+        0.0,
+        -0.07061661539137049
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.02524580429900769,
+        0.0,
+        -0.07061661539137049
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "0e7a823e39f08b85430372205ce780f88f443285eaf60a387ce0be2a8a658dce",
+  "fileSHA256": "3511e4541ec6da153f85c974c853f0556ed67ff4623421621d28c050daab3e5e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

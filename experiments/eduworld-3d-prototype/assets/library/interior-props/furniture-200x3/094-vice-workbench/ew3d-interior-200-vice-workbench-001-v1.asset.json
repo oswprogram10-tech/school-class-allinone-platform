@@ -1,0 +1,56 @@
+{
+  "number": 94,
+  "localIndex": 3,
+  "groupNumber": 10,
+  "group": "과학·공작 가구",
+  "koreanName": "바이스 목공 작업대",
+  "scientificName": "vice workbench",
+  "slug": "vice-workbench",
+  "form": "vice-workbench",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · 직선 상판 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "직선 상판",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-vice-workbench-001-v1",
+  "glb": "094-vice-workbench/ew3d-interior-200-vice-workbench-001-v1.glb",
+  "preview": "094-vice-workbench/ew3d-interior-200-vice-workbench-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.8,
+    "depth": 0.969,
+    "height": 0.8678
+  },
+  "triangles": 328,
+  "bytes": 47436,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.794,
+        -0.10949999999999999
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "c51ca868d397489e01ccbdc440f755bc124d7cb6f2b0a396d6803ecb81bb0ed3",
+  "fileSHA256": "ea59ddb3fc8552100e4dddbedcebc8469b76a9197c117ce6b4aed733015bba95",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

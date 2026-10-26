@@ -1,0 +1,57 @@
+{
+  "number": 240,
+  "koreanName": "물박하",
+  "scientificName": "Mentha aquatica",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "mint",
+  "height": 0.4,
+  "seed": 2345675642,
+  "variantCount": 2,
+  "slug": "mentha-aquatica",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "마주나는 잎과 둥근 꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-mentha-aquatica-002-v1",
+  "glb": "240-mentha-aquatica/ew3d-nature-landscape-plus-mentha-aquatica-002-v1.glb",
+  "preview": "240-mentha-aquatica/ew3d-nature-landscape-plus-mentha-aquatica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4519,
+    "depth": 0.4628,
+    "height": 0.3751
+  },
+  "triangles": 3040,
+  "bytes": 389348,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.03262868101038799,
+        0.0004910582158734062,
+        0.026188939858269145
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "f2221e324044eea9b4817babc303dab8b22b045611d5a88bbde9d9b06b322090",
+  "fileSHA256": "40c3943ffbe5ca0b3450599dc4adb80e4e2a0bbfe80ef69e881b38e8f6366a6d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

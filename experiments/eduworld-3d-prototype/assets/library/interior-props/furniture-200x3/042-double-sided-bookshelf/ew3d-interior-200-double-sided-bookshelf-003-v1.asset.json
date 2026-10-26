@@ -1,0 +1,111 @@
+{
+  "number": 42,
+  "localIndex": 1,
+  "groupNumber": 5,
+  "group": "책장·선반",
+  "koreanName": "양면 책장",
+  "scientificName": "double sided bookshelf",
+  "slug": "double-sided-bookshelf",
+  "form": "double-sided-bookshelf",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "1열·4단 수납 · 다단·모듈형",
+  "designFeatures": [
+    "1열·4단 수납",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-double-sided-bookshelf-003-v1",
+  "glb": "042-double-sided-bookshelf/ew3d-interior-200-double-sided-bookshelf-003-v1.glb",
+  "preview": "042-double-sided-bookshelf/ew3d-interior-200-double-sided-bookshelf-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.272,
+    "depth": 0.6305,
+    "height": 1.69
+  },
+  "triangles": 176,
+  "bytes": 29496,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.049,
+        -0.1843
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.049,
+        0.1843
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        0.46025000000000005,
+        -0.1843
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.0,
+        0.46025000000000005,
+        0.1843
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        0.0,
+        0.8714999999999999,
+        -0.1843
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        0.0,
+        0.8714999999999999,
+        0.1843
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-06": {
+      "position": [
+        0.0,
+        1.28275,
+        -0.1843
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-07": {
+      "position": [
+        0.0,
+        1.28275,
+        0.1843
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "9d9fae6e58d9e594e1e9f975b7c064fd607e9472e16e8cfe6f80d8cb587d5aed",
+  "fileSHA256": "a3f4c655ed4fb9424ea2d74d2fc5f7ecd7c90ab628c4b7e1978529d46faf80c4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

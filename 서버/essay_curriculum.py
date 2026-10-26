@@ -156,8 +156,11 @@ class EssayCurriculumMixin:
             row=db.execute('SELECT s.*,r.document AS release_document FROM standards s JOIN curriculum_releases r ON r.id=s.release_id '
                            'WHERE s.id=? AND r.owner_id=? AND r.archived=0',(sid,actor)).fetchone()
             if not row:raise self.Error('본인이 검수한 교육과정 기준을 선택해 주세요.',403)
+            release_document=json.loads(row['release_document'])
+            if release_document.get('review_status')=='unverified':
+                raise self.Error('검수 상태가 확인되지 않은 교육과정 기준은 문제와 성취기준 분석에 연결할 수 없습니다. 원문과 검수 기록을 먼저 확인해 주세요.',409)
             if row['subject']!=subject:raise self.Error('문제 교과와 성취기준 교과가 다릅니다.')
-            item=dict(row);item['release']=json.loads(item.pop('release_document'));standards.append(item)
+            item=dict(row);item['release']=release_document;standards.append(item)
         document={'version':1,'standards':standards,'review':review,
                   'student_descriptions':{r['id']:r.get('student_description','') for r in rubrics}}
         raw_sc = spec.get('scaffold')
@@ -202,8 +205,15 @@ class EssayCurriculumMixin:
         if any(not r.get('student_description','').strip() for r in problem['rubrics']):
             raise self.Error('배포 전에 모든 평가 요소의 학생용 문장을 작성해 주세요.',409)
         for standard in problem['learning']['standards']:
-            if not db.execute('SELECT 1 FROM curriculum_releases WHERE id=? AND archived=0',(standard['release_id'],)).fetchone():
+            release=db.execute('SELECT document FROM curriculum_releases WHERE id=? AND archived=0',(standard['release_id'],)).fetchone()
+            if not release:
                 raise self.Error('보관된 교육과정 자료가 연결되어 있습니다. 문제의 기준을 다시 확인해 주세요.',409)
+            try:
+                release_document=json.loads(release['document'])
+            except (TypeError,ValueError):
+                release_document={}
+            if release_document.get('review_status')=='unverified':
+                raise self.Error('검수 상태가 확인되지 않은 교육과정 자료가 연결되어 있습니다. 문제의 기준을 다시 확인해 주세요.',409)
 
     def student_problem(self, problem, student_id: str = "", assignment_id: str = ""):
         try:

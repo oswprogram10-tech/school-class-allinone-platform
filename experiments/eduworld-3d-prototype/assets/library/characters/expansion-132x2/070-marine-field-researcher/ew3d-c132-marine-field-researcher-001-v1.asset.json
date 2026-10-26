@@ -1,0 +1,168 @@
+{
+  "number": 70,
+  "groupNumber": 12,
+  "group": "어업·해양",
+  "name": "해양 조사원",
+  "slug": "marine-field-researcher",
+  "kind": "character",
+  "identifyingFeatures": "방풍복·시료 채취통·관찰판",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "해양 조사원",
+  "scientificName": "marine field researcher",
+  "form": "marine-field-researcher",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-marine-field-researcher-001-v1",
+  "glb": "070-marine-field-researcher/ew3d-c132-marine-field-researcher-001-v1.glb",
+  "preview": "070-marine-field-researcher/ew3d-c132-marine-field-researcher-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.793,
+    "depth": 0.5335,
+    "height": 1.7283
+  },
+  "nominalBodyHeightGameUnits": 1.678,
+  "triangles": 1322,
+  "bytes": 177664,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.29097827814847077,
+        0.9004847085978072,
+        0.08278649740334677
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.26093170454050785,
+        0.9004847085978072,
+        0.13604096941719557
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.0818334426031736,
+        1.4920934795152911,
+        0.18735891517599534
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.022738975169474977,
+        1.4920934795152911,
+        0.18735891517599534
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.029547233716849308,
+        1.4717599538372763,
+        0.019849394114252725
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.029547233716849308,
+        0.0,
+        0.05373860357761106
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.14089749338216956,
+        0.0,
+        0.05373860357761106
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.08180302594847094,
+        0.0,
+        0.05373860357761106
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.029547233716849308,
+        0.9876283900750144,
+        0.5814420080784765
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.029547233716849308,
+        0.05,
+        0.2667564916330063
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "rain 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "등에 붙은 fieldpack",
+    "fieldpack 착용 소품",
+    "samples 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "rain",
+    "headgear": "cap",
+    "primary": "samples",
+    "secondary": "fieldpack",
+    "pose": "single"
+  },
+  "visualSignature": "턱선 길이 머리 · rain 역할 의상 · single 정적 자세 · cap 머리 장비 · 등에 붙은 fieldpack · fieldpack 착용 소품 · samples 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "a0e17d29ac01c74c6bf10a0a98179f4a6710df54d4d3d66c61af276d223d9616",
+  "fileSHA256": "e68e2c8f711a26f9aa157ed408d184f04f365cd9e509d02e4a12fbaed8145ad0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

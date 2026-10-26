@@ -1,0 +1,147 @@
+{
+  "number": 83,
+  "groupNumber": 11,
+  "group": "물가·바다 조류",
+  "koreanName": "황새",
+  "slug": "stork",
+  "silhouetteCue": "큰 몸통·곧은 긴 부리·긴 다리",
+  "habitat": "습지·하천·해안",
+  "placement": "ground",
+  "scaleClass": "소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/083-stork/ew3d-a160-stork-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "stork",
+  "form": "stork",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-stork-001-v1",
+  "glb": "083-stork/ew3d-a160-stork-001-v1.glb",
+  "preview": "083-stork/ew3d-a160-stork-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3942,
+    "depth": 1.1307,
+    "height": 1.6236
+  },
+  "triangles": 1132,
+  "bytes": 152828,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.09593340673586172,
+        1.5118560154970078,
+        0.2680601742223852
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.09593340673586172,
+        1.5118560154970078,
+        0.2680601742223852
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.11220000000000001,
+        0.0,
+        0.0007883658536585736
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.11220000000000001,
+        0.0,
+        0.0007883658536585736
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.9283225935443049,
+        -0.03221163414634143
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.494152593544305,
+        0.1921883658536586
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.8118222967721525,
+        0.5653483658536586
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "긴 정강이·종별 길이의 목·물가 관찰 부리"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 3,
+    "rearToesPerFoot": 1,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "c248154043b068af4392ff317296e5f4da336cdf4ee638c7edf71c840342ffb7",
+  "fileSHA256": "f1db69357f8bde31db8071a61aa8e90503dfa317910c3b3d7d3c34bfc79f961d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

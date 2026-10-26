@@ -1,0 +1,87 @@
+{
+  "number": 194,
+  "koreanName": "바위취",
+  "scientificName": "Saxifraga stolonifera",
+  "modeledTaxon": "Saxifraga stolonifera",
+  "slug": "saxifraga-stolonifera",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화",
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "바위취"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-saxifraga-stolonifera-002-v1",
+  "glb": "194-saxifraga-stolonifera/ew3d-nature-flower-groundcover-saxifraga-stolonifera-002-v1.glb",
+  "preview": "194-saxifraga-stolonifera/ew3d-nature-flower-groundcover-saxifraga-stolonifera-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5142,
+    "depth": 0.7523,
+    "height": 0.2321
+  },
+  "triangles": 5560,
+  "bytes": 708408,
+  "habit": "mat",
+  "floralArchitecture": "saxifrage",
+  "leafType": "round",
+  "signature": "mat / saxifrage / round 잎 / 5갈래 기본 화피 / 특징적 반점",
+  "petalColor": "F0E8DF",
+  "foliageColor": "A5B59C",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.06604037825371988,
+        0.006046853364764905,
+        -0.054942347709842576
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.12336485665700637,
+        0.006046853364764905,
+        -0.03720980854974209
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.06683797753337746,
+        0.006046853364764905,
+        0.00787942541825147
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.14124788740651256,
+        0.006046853364764905,
+        -0.23919694610304293
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.14926609533812923,
+        0.006046853364764905,
+        0.1701845061396251
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "a36a226ce3e2fd05e47f3bc5a2956357476517bfc54bf4a4bb970018956fffd4",
+  "fileSHA256": "841bb25f9968a5699db5472ad44a8c836ffc3bd989c68a4807197f979f553e8e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

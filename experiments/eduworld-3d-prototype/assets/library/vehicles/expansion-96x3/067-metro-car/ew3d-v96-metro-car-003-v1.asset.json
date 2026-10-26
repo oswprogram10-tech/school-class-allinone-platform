@@ -1,0 +1,179 @@
+{
+  "number": 67,
+  "groupNumber": 12,
+  "group": "철도 차량",
+  "name": "도시철도 전동차",
+  "slug": "metro-car",
+  "identifyingStructure": "반복 승강문·옆 창문·대차",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "도시철도 전동차",
+  "scientificName": "metro car",
+  "form": "metro-car",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "rail-reference",
+  "variant": 3,
+  "variantName": "다단 장비·운반형",
+  "visualSignature": "전동차·팬터그래프 · 차량 모듈·문 구성 3",
+  "designFeatures": [
+    "전동차·팬터그래프",
+    "차량 모듈·문 구성 3"
+  ],
+  "assetId": "ew3d-v96-metro-car-003-v1",
+  "glb": "067-metro-car/ew3d-v96-metro-car-003-v1.glb",
+  "preview": "067-metro-car/ew3d-v96-metro-car-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.411,
+    "depth": 6.06,
+    "height": 2.4395
+  },
+  "triangles": 3016,
+  "bytes": 390424,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.5805,
+        0.21448414068000118,
+        2.0248000000000004
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.5805,
+        0.21448414068000118,
+        2.0248000000000004
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.5805,
+        0.21448414068000118,
+        1.5848000000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.5805,
+        0.21448414068000118,
+        1.5848000000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-4": {
+      "position": [
+        0.5805,
+        0.21448414068000118,
+        -1.5848000000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-5": {
+      "position": [
+        -0.5805,
+        0.21448414068000118,
+        -1.5848000000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-6": {
+      "position": [
+        0.5805,
+        0.21448414068000118,
+        -2.0248000000000004
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-7": {
+      "position": [
+        -0.5805,
+        0.21448414068000118,
+        -2.0248000000000004
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "rail-center": {
+      "position": [
+        -0.0,
+        0.044484140680001186,
+        -0.0
+      ],
+      "kind": "rail-reference"
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -3.0300000000000002
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "8712ce486562f8ed17c9b4e54e850f284a5a6a8fefa93525eb49356771db76c8",
+  "fileSHA256": "cf19a742708e19c229dc324aadca65bb854ca239c162b6c4fb5d448bb2bf6a09",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

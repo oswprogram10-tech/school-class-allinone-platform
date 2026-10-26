@@ -1,0 +1,81 @@
+{
+  "number": 163,
+  "koreanName": "터석코튼그라스",
+  "scientificName": "Eriophorum vaginatum",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "cotton",
+  "height": 0.35,
+  "seed": 3188157423,
+  "variantCount": 2,
+  "slug": "eriophorum-vaginatum",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "흰 솜털 머리",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-eriophorum-vaginatum-002-v1",
+  "glb": "163-eriophorum-vaginatum/ew3d-nature-landscape-plus-eriophorum-vaginatum-002-v1.glb",
+  "preview": "163-eriophorum-vaginatum/ew3d-nature-landscape-plus-eriophorum-vaginatum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5373,
+    "depth": 0.5369,
+    "height": 0.3487
+  },
+  "triangles": 3600,
+  "bytes": 461052,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.12599705165339609,
+        0.0003426220548261138,
+        0.02778806838345775
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.12418375263167655,
+        0.0003426220548261138,
+        0.12505901369281047
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.00541457058792465,
+        0.0003426220548261138,
+        -0.11566064281815878
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.018002948346603903,
+        0.0003426220548261138,
+        0.02778806838345775
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "57bd0e46b8829b7da811e5b51941e1b54fe0919cbcd0b72c01687e5d45d9ac86",
+  "fileSHA256": "f5fe2cf908f98d69a4a7a6b857fe61e038f24521c71905ffe778c03c84fb0504",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,56 @@
+{
+  "number": 90,
+  "localIndex": 9,
+  "groupNumber": 9,
+  "group": "도서관 가구",
+  "koreanName": "북레스트 일체형 열람대",
+  "scientificName": "bookrest reading desk",
+  "slug": "bookrest-reading-desk",
+  "form": "bookrest-reading-desk",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · 직선 상판 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "직선 상판",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-bookrest-reading-desk-001-v1",
+  "glb": "090-bookrest-reading-desk/ew3d-interior-200-bookrest-reading-desk-001-v1.glb",
+  "preview": "090-bookrest-reading-desk/ew3d-interior-200-bookrest-reading-desk-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.65,
+    "height": 0.9621
+  },
+  "triangles": 112,
+  "bytes": 20204,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.744,
+        0.0
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "fd68b0d5d5174c0b3278cdc94077823a1643c846e55e4c5aadc04e60f9c61091",
+  "fileSHA256": "dca8103c2abbffdd764d85b244190a30b11c3aae282a3bcad8a86085fdf71288",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

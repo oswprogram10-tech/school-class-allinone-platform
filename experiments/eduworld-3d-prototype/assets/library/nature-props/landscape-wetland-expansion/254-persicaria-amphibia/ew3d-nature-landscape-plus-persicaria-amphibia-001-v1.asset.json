@@ -1,0 +1,57 @@
+{
+  "number": 254,
+  "koreanName": "미꾸리낚시형 물여뀌",
+  "scientificName": "Persicaria amphibia",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "pink-spike",
+  "height": 0.25,
+  "seed": 3076351635,
+  "variantCount": 2,
+  "slug": "persicaria-amphibia",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "수면 잎과 분홍 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-persicaria-amphibia-001-v1",
+  "glb": "254-persicaria-amphibia/ew3d-nature-landscape-plus-persicaria-amphibia-001-v1.glb",
+  "preview": "254-persicaria-amphibia/ew3d-nature-landscape-plus-persicaria-amphibia-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2567,
+    "depth": 0.2499,
+    "height": 0.2344
+  },
+  "triangles": 2652,
+  "bytes": 340492,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.018539023301356816,
+        0.00027802607599824005,
+        0.021384666427152976
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "6f5c953fffeb4363e04d6e571bca2ea74448e90f15de8da6a7c7ede776e64bd9",
+  "fileSHA256": "80da382d7f8ad143e8a164456e4d12cd53c38649a2464affa5971962b31d2cf9",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

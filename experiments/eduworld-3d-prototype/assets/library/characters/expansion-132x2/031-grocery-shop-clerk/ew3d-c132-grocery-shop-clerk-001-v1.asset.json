@@ -1,0 +1,166 @@
+{
+  "number": 31,
+  "groupNumber": 6,
+  "group": "소매·생활 서비스",
+  "name": "식료품점 점원",
+  "slug": "grocery-shop-clerk",
+  "kind": "character",
+  "identifyingFeatures": "점포 앞치마·상품 바구니·가격표 소품",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "식료품점 점원",
+  "scientificName": "grocery shop clerk",
+  "form": "grocery-shop-clerk",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-grocery-shop-clerk-001-v1",
+  "glb": "031-grocery-shop-clerk/ew3d-c132-grocery-shop-clerk-001-v1.glb",
+  "preview": "031-grocery-shop-clerk/ew3d-c132-grocery-shop-clerk-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8015,
+    "depth": 0.3869,
+    "height": 1.696
+  },
+  "nominalBodyHeightGameUnits": 1.696,
+  "triangles": 1186,
+  "bytes": 160400,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2940996184385021,
+        0.9101442585112521,
+        0.045678655535735496
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2637307335522654,
+        0.9101442585112521,
+        0.09950439125414287
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.08271127452621121,
+        1.5080992498557413,
+        0.15137282749188088
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.02298289742993418,
+        1.5080992498557413,
+        0.15137282749188088
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.02986418854813852,
+        1.487547605308713,
+        -0.017933577586018684
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.02986418854813852,
+        0.0,
+        0.016319163325695107
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.1424089086866267,
+        0.0,
+        0.016319163325695107
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.08268053159034965,
+        0.0,
+        0.016319163325695107
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.02986418854813852,
+        0.9982227351413733,
+        0.5496832718080955
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.02986418854813852,
+        0.05,
+        0.19345476632627212
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "apron 역할 의상",
+    "single 정적 자세",
+    "badge 착용 소품",
+    "groceries 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "apron",
+    "headgear": "none",
+    "primary": "groceries",
+    "secondary": "badge",
+    "pose": "single"
+  },
+  "visualSignature": "둥근 곱슬 머리 · apron 역할 의상 · single 정적 자세 · badge 착용 소품 · groceries 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "7ad1504e019525262247b214c1b6537c4af5f9f45a001482d4c7a9815a42cc58",
+  "fileSHA256": "bbe5eb383570469ef50ded7a83897d3c79ef144aba4a73b47fd4e15d73698778",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

@@ -1,0 +1,62 @@
+{
+  "number": 81,
+  "koreanName": "접시꽃",
+  "scientificName": "Alcea rosea",
+  "modeledTaxon": "Alcea rosea",
+  "slug": "alcea-rosea",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "접시꽃"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-alcea-rosea-001-v1",
+  "glb": "081-alcea-rosea/ew3d-nature-flower-groundcover-alcea-rosea-001-v1.glb",
+  "preview": "081-alcea-rosea/ew3d-nature-flower-groundcover-alcea-rosea-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0039,
+    "depth": 0.9648,
+    "height": 1.9627
+  },
+  "triangles": 5816,
+  "bytes": 739464,
+  "habit": "clump",
+  "floralArchitecture": "cup-spike",
+  "leafType": "lobed",
+  "signature": "clump / cup-spike / lobed 잎 / 5갈래 기본 화피",
+  "petalColor": "E7B9CA",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.056639178439946036,
+        0.0035941890952811417,
+        -0.020303893358878222
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.056639178439946036,
+        0.0035941890952811417,
+        -0.020303893358878222
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "77235c78b6ce07cf8f9fe74a32c9a3bf9e7a6d8aa2939e4868fa90f6d200f270",
+  "fileSHA256": "12d8fc05c9ead3da52fed5aac5027f9b4fd1fe28b538fa47a8e9a3469e7d232a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

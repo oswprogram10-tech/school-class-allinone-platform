@@ -1,0 +1,65 @@
+{
+  "number": 321,
+  "koreanName": "좀나자스",
+  "scientificName": "Najas minor",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "naiad",
+  "height": 0.35,
+  "seed": 3751447733,
+  "variantCount": 2,
+  "slug": "najas-minor",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "가는 마주난 수중 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-najas-minor-001-v1",
+  "glb": "321-najas-minor/ew3d-nature-landscape-plus-najas-minor-001-v1.glb",
+  "preview": "321-najas-minor/ew3d-nature-landscape-plus-najas-minor-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2858,
+    "depth": 0.3208,
+    "height": 0.3199
+  },
+  "triangles": 448,
+  "bytes": 62488,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.010899282098399216,
+        0.0003422786994390013,
+        0.009419818855916667
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.010899282098399216,
+        0.437842278699439,
+        0.009419818855916667
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "3727b818360c1248a012e6e76badffb80b54876e162154e16f96d9d09f8ae04f",
+  "fileSHA256": "3bc00f0fc9769f7e134793b9de9291cc08748d59043b4964f07001ab7afc3fa2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

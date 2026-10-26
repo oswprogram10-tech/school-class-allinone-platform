@@ -1,0 +1,62 @@
+{
+  "number": 149,
+  "koreanName": "타이거플라워",
+  "scientificName": "Tigridia pavonia",
+  "modeledTaxon": "Tigridia pavonia",
+  "slug": "tigridia-pavonia",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "타이거플라워"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-tigridia-pavonia-002-v1",
+  "glb": "149-tigridia-pavonia/ew3d-nature-flower-groundcover-tigridia-pavonia-002-v1.glb",
+  "preview": "149-tigridia-pavonia/ew3d-nature-flower-groundcover-tigridia-pavonia-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7242,
+    "depth": 0.7249,
+    "height": 0.521
+  },
+  "triangles": 1260,
+  "bytes": 165548,
+  "habit": "clump",
+  "floralArchitecture": "tigridia",
+  "leafType": "sword",
+  "signature": "clump / tigridia / sword 잎 / 3갈래 기본 화피",
+  "petalColor": "E6C995",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.008242660558782727,
+        0.0013881398030304547,
+        -0.029428968615157397
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.008242660558782727,
+        0.0013881398030304547,
+        -0.029428968615157397
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "d000d781ac1c01c16c4e985b43f08f324a0eb55862933bfd0e9e4dcd66b73670",
+  "fileSHA256": "68c922df19344fa23b11867e5cbb414086a35b54bcbce69e3720e84538e1b285",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "number": 21,
+  "koreanName": "자작나무",
+  "scientificName": "Betula platyphylla",
+  "slug": "betula-platyphylla",
+  "groupNumber": 5,
+  "group": "자작나무",
+  "architecture": "birch",
+  "leafType": "toothed",
+  "signature": "흰 수피·가는 잔가지·삼각형 잎",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-betula-platyphylla-003-v1",
+  "glb": "021-betula-platyphylla/ew3d-nature-broadleaf-betula-platyphylla-003-v1.glb",
+  "preview": "021-betula-platyphylla/ew3d-nature-broadleaf-betula-platyphylla-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.5539,
+    "depth": 4.6584,
+    "height": 5.9091
+  },
+  "triangles": 3384,
+  "bytes": 433712,
+  "geometrySHA256": "5a4442f2fb06d46d49b8df761b81fd895e60ca7cb13a062c9764190a7e012331",
+  "fileSHA256": "6f55554823faa36301ff44d8eb369a0170fb83c17b808994212c9b0d19e053ec",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.12837838311427996,
+        0.015419991448549442,
+        -0.15925122976017336
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.035409177914160456,
+        1.9597399914485494,
+        -0.012228186259860885
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.029133907470868137,
+        4.7546999914485495,
+        0.25696433208469643
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.2551919999999999,
+      "height": 1.9443199999999998,
+      "center": [
+        -0.12837838311427996,
+        0.9875799914485494,
+        -0.15925122976017336
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

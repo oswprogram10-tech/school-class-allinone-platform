@@ -1,0 +1,81 @@
+{
+  "number": 134,
+  "koreanName": "홉세지",
+  "scientificName": "Carex lupulina",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "star-sedge",
+  "height": 0.5,
+  "seed": 2549243361,
+  "variantCount": 2,
+  "slug": "carex-lupulina",
+  "source": {
+    "title": "Wisconsin DNR wetland ecology",
+    "url": "https://dnr.wisconsin.gov/topic/wetlands/ecology"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "별 모양의 가시 열매",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-lupulina-002-v1",
+  "glb": "134-carex-lupulina/ew3d-nature-landscape-plus-carex-lupulina-002-v1.glb",
+  "preview": "134-carex-lupulina/ew3d-nature-landscape-plus-carex-lupulina-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.635,
+    "depth": 0.6492,
+    "height": 0.4975
+  },
+  "triangles": 3648,
+  "bytes": 467020,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.13010749122200815,
+        0.0004931424176614365,
+        0.013125593051426243
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.12007331306306449,
+        0.0004931424176614365,
+        0.11039653836077898
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.0013041310193125828,
+        0.0004931424176614365,
+        -0.1303231181501903
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.013892508777991835,
+        0.0004931424176614365,
+        0.013125593051426243
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "51c835de4efb1b9448a7f68f56b33a13c23ff189c1c6936739ff1669a0972386",
+  "fileSHA256": "0250fc9626230a9fd0f91b8a8af3353359237f339f93a1d359f6182d72d13558",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,86 @@
+{
+  "number": 269,
+  "koreanName": "좀맥문동",
+  "scientificName": "Liriope spicata",
+  "modeledTaxon": "Liriope spicata",
+  "slug": "liriope-spicata",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "좀맥문동"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-liriope-spicata-002-v1",
+  "glb": "269-liriope-spicata/ew3d-nature-flower-groundcover-liriope-spicata-002-v1.glb",
+  "preview": "269-liriope-spicata/ew3d-nature-flower-groundcover-liriope-spicata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5984,
+    "depth": 0.8105,
+    "height": 0.3931
+  },
+  "triangles": 3024,
+  "bytes": 388612,
+  "habit": "grass",
+  "floralArchitecture": "grass-flower",
+  "leafType": "blade",
+  "signature": "grass / grass-flower / blade 잎 / 5갈래 기본 화피",
+  "petalColor": "CDBFD8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.01831861303025581,
+        0.0,
+        -0.0036029817163825417
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.0766631884884619,
+        0.0,
+        0.014445110440924596
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.11692433155340012,
+        0.0,
+        0.0603367135897722
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.09486445025390984,
+        0.0,
+        -0.19113641627890632
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.1030253433093096,
+        0.0,
+        0.22553003576495498
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "3c0e6a64ed5d6db51be158fed9d8890e16cabc4e9a886426784dde9b17d9e5b0",
+  "fileSHA256": "ab05559d0588fa77bf73d3c548a32c1fcfc22c01f9dfdde27f1136baa1aedf56",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

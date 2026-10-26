@@ -1,0 +1,62 @@
+{
+  "number": 86,
+  "koreanName": "비비추",
+  "scientificName": "Hosta sieboldiana",
+  "modeledTaxon": "Hosta sieboldiana",
+  "slug": "hosta-sieboldiana",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "비비추"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-hosta-sieboldiana-001-v1",
+  "glb": "086-hosta-sieboldiana/ew3d-nature-flower-groundcover-hosta-sieboldiana-001-v1.glb",
+  "preview": "086-hosta-sieboldiana/ew3d-nature-flower-groundcover-hosta-sieboldiana-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.431,
+    "depth": 0.4315,
+    "height": 0.6138
+  },
+  "triangles": 2714,
+  "bytes": 348664,
+  "habit": "clump",
+  "floralArchitecture": "hosta",
+  "leafType": "large-oval",
+  "signature": "clump / hosta / large-oval 잎 / 5갈래 기본 화피",
+  "petalColor": "C6BADA",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.010723079490315438,
+        0.0012695279161774365,
+        0.030434829313349412
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.010723079490315438,
+        0.0012695279161774365,
+        0.030434829313349412
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "487eb317c6351253a97dbbecc79b2e8febc6f8fb0124b48ed2fb47c3c745f213",
+  "fileSHA256": "e06ca83449efd45aecc98d5f2e5f0406829000963c236246976348f9bd5b95c8",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

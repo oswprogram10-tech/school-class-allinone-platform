@@ -1,0 +1,81 @@
+{
+  "number": 92,
+  "koreanName": "스무스코드그라스",
+  "scientificName": "Sporobolus alterniflorus",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "side-oats",
+  "height": 0.9,
+  "seed": 3675765497,
+  "variantCount": 2,
+  "slug": "sporobolus-alterniflorus",
+  "source": {
+    "title": "Wisconsin DNR wetland ecology",
+    "url": "https://dnr.wisconsin.gov/topic/wetlands/ecology"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "한쪽으로 늘어선 낟알",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-sporobolus-alterniflorus-002-v1",
+  "glb": "092-sporobolus-alterniflorus/ew3d-nature-landscape-plus-sporobolus-alterniflorus-002-v1.glb",
+  "preview": "092-sporobolus-alterniflorus/ew3d-nature-landscape-plus-sporobolus-alterniflorus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1996,
+    "depth": 1.1515,
+    "height": 0.9439
+  },
+  "triangles": 6096,
+  "bytes": 775568,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.22652044611978528,
+        0.000890276384980933,
+        0.011705027679292213
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.22342973038691788,
+        0.000890276384980933,
+        0.18664682281816314
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.009823356481230075,
+        0.000890276384980933,
+        -0.24628747941681517
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.03246355388021471,
+        0.000890276384980933,
+        0.011705027679292213
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "de4dfd5b770c4dde1c3422d8212a279f7a948e57dda21b709dd473dc64326e21",
+  "fileSHA256": "5df88d647f6a3f844466c81f534dd02e9c984b2cab2b028698dfc038150f97e6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

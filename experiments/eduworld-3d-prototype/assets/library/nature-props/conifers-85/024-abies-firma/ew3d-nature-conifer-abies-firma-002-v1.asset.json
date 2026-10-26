@@ -1,0 +1,77 @@
+{
+  "number": 24,
+  "koreanName": "일본전나무",
+  "scientificName": "Abies firma",
+  "slug": "abies-firma",
+  "groupNumber": 5,
+  "group": "동아시아 전나무류",
+  "architecture": "fir",
+  "signature": "넓은 원뿔 수관·두꺼운 가지층",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-abies-firma-002-v1",
+  "glb": "024-abies-firma/ew3d-nature-conifer-abies-firma-002-v1.glb",
+  "preview": "024-abies-firma/ew3d-nature-conifer-abies-firma-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.32,
+    "depth": 5.1643,
+    "height": 7.2759
+  },
+  "triangles": 13562,
+  "bytes": 1716320,
+  "geometrySHA256": "29eb3574fb6c2893cc701f307633346bcb96533c280b3d9a6cb19e22329e1d2b",
+  "fileSHA256": "aa81ed6dad1a4b1f85925f70f89dc429a26f7f72a78e5ffab88cee1de6df136f",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.31020896660399777,
+        0.01619727841626847,
+        -0.04336724146649962
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.235158639196077,
+        1.2177572784162685,
+        -0.011902350491593675
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.5885051814204258,
+        7.048857278416269,
+        -0.2991276740862799
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3177066,
+      "height": 1.20156,
+      "center": [
+        -0.31020896660399777,
+        0.6169772784162685,
+        -0.04336724146649962
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "measurement": "local session token event deltas, current turn snapshot; final answer and any later calls excluded",
+  "ratesSource": "https://learn.chatgpt.com/docs/pricing",
+  "billingAssumption": "Standard speed credit equivalents only; no claim of actual charge or included Plus allowance consumption",
+  "turns": [
+    {
+      "turnId": "01a17168-ac9f-7b73-8df2-9e7e1fcc0351",
+      "start": "2026-10-25T04:54:07.804Z",
+      "modelCalls": 11,
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "contextTime": "2026-10-25T04:55:24.513Z",
+      "snapshot": "2026-10-25T04:56:22.254Z",
+      "completedAt": "2026-10-25T04:56:22.286Z",
+      "usage": {
+        "input_tokens": 537615,
+        "cached_input_tokens": 502912,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4991,
+        "reasoning_output_tokens": 1294,
+        "total_tokens": 542606,
+        "uncached_input_tokens": 34703
+      },
+      "standardCreditEquivalent": 0.27487300000000003,
+      "contextToSnapshotSeconds": 57.8
+    },
+    {
+      "turnId": "01a1716b-c367-7812-be53-556b4c9ea805",
+      "start": "2026-10-25T04:57:30.247Z",
+      "modelCalls": 12,
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "contextTime": "2026-10-25T04:57:30.333Z",
+      "snapshot": "2026-10-25T05:03:57.940Z",
+      "usage": {
+        "input_tokens": 1159761,
+        "cached_input_tokens": 1072128,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 16341,
+        "reasoning_output_tokens": 6169,
+        "total_tokens": 1176102,
+        "uncached_input_tokens": 87633
+      },
+      "standardCreditEquivalent": 11.14722,
+      "contextToSnapshotSeconds": 387.6
+    }
+  ],
+  "combinedTokens": {
+    "input_tokens": 1697376,
+    "cached_input_tokens": 1575040,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 21332,
+    "reasoning_output_tokens": 7463,
+    "total_tokens": 1718708,
+    "uncached_input_tokens": 122336
+  },
+  "lunaPlusSolStandardCreditEquivalent": 11.422093,
+  "combinedSolSharePercent": 97.59,
+  "sameLunaTraceAtSolRate": 4.24018,
+  "bothTracesAtSolRateCounterfactual": 15.3874,
+  "counterfactualWarning": "same token traces repriced only; not a measured Sol-only from-scratch run or a prediction of its token usage",
+  "plusAllowanceAttribution": "unavailable; aggregate percentages cannot identify these tasks alone"
+}

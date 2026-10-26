@@ -1,0 +1,167 @@
+{
+  "number": 126,
+  "groupNumber": 21,
+  "group": "환경·공공 관리",
+  "name": "기상 관측원",
+  "slug": "weather-observer",
+  "kind": "character",
+  "identifyingFeatures": "방풍복·휴대 관측기·기록판",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "기상 관측원",
+  "scientificName": "weather observer",
+  "form": "weather-observer",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-weather-observer-002-v1",
+  "glb": "126-weather-observer/ew3d-c132-weather-observer-002-v1.glb",
+  "preview": "126-weather-observer/ew3d-c132-weather-observer-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8858,
+    "depth": 0.4542,
+    "height": 1.7819
+  },
+  "nominalBodyHeightGameUnits": 1.73,
+  "triangles": 1102,
+  "bytes": 149792,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.3890167474353061,
+        1.2178880553952682,
+        0.09233987305251007
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.33971954800612486,
+        0.9283900750144258,
+        0.09233987305251007
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.013667641838075922,
+        1.5383323716099249,
+        0.1452481246393537
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.09414539913134126,
+        1.5383323716099249,
+        0.1452481246393537
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.04023887864663267,
+        1.5173687247547605,
+        -0.027452394691286797
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.04023887864663267,
+        0.0,
+        0.007487016733987294
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.09253088476940888,
+        0.0,
+        -0.04741777264858627
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.17300864206267422,
+        0.0,
+        0.06239180611656085
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.04023887864663267,
+        1.0182342758222735,
+        0.5515435660703981
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.04023887864663267,
+        0.05,
+        0.2271061742642816
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "rain 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "pouch 착용 소품",
+    "weather 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "rain",
+    "headgear": "cap",
+    "primary": "weather",
+    "secondary": "pouch",
+    "pose": "single"
+  },
+  "visualSignature": "짧은 머리 · rain 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · weather 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "58f1f41288663721911a1db1d89f615f9f577a3822bb1180faca9923d0c5b15c",
+  "fileSHA256": "98f4c8534efbf85c8aced7756f71adea4e40bcb601426eb84587058190331765",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

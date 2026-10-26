@@ -1,0 +1,81 @@
+{
+  "number": 157,
+  "koreanName": "블랙니들러시",
+  "scientificName": "Juncus roemerianus",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "rush",
+  "height": 0.75,
+  "seed": 3429220039,
+  "variantCount": 2,
+  "slug": "juncus-roemerianus",
+  "source": {
+    "title": "Wisconsin DNR wetland ecology",
+    "url": "https://dnr.wisconsin.gov/topic/wetlands/ecology"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "원통 줄기와 옆 꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-juncus-roemerianus-002-v1",
+  "glb": "157-juncus-roemerianus/ew3d-nature-landscape-plus-juncus-roemerianus-002-v1.glb",
+  "preview": "157-juncus-roemerianus/ew3d-nature-landscape-plus-juncus-roemerianus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6244,
+    "depth": 0.6109,
+    "height": 0.7326
+  },
+  "triangles": 2964,
+  "bytes": 380896,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.1732083780421406,
+        0.0007323852346750998,
+        0.04743389771507803
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.20175010238011212,
+        0.0007323852346750998,
+        0.19321872699747047
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.023744790792038912,
+        0.0007323852346750998,
+        -0.16755985819834482
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.04261162195785945,
+        0.0007323852346750998,
+        0.04743389771507803
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "39901e4826a8695ff287aa7ff578b992d6c670a4aa2cd0004d6edd7faccafbe5",
+  "fileSHA256": "d792796f0791cff11c20a6ac1ab4a3ff668e01597fa62b636ca4981abb83fca0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

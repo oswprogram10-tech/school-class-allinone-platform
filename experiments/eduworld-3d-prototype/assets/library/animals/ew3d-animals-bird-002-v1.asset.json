@@ -1,0 +1,33 @@
+{
+  "number": 31,
+  "slug": "bird",
+  "koreanName": "새",
+  "variant": 2,
+  "variantName": "오리",
+  "group": "동물",
+  "folder": "animals",
+  "assetId": "ew3d-animals-bird-002",
+  "glb": "animals/ew3d-animals-bird-002-v1.glb",
+  "preview": "animals/ew3d-animals-bird-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4501,
+    "depth": 0.7285,
+    "height": 0.4264
+  },
+  "triangles": 514,
+  "bytes": 70044,
+  "geometrySHA256": "b78f6d6b4ef0a85ef749fcd7032316b43a1d9928b08703d74ffb10801087e356",
+  "fileSHA256": "3df701755bed631eb8d95382954be1781b5d02353e2bd32bd0833ef70aef2c71",
+  "anchors": {},
+  "regions": [],
+  "notes": [],
+  "rule": "몸길이0.15~0.8. 서 있는 형과 나는 형의 기준점을 구별하고 수변·육지·공중 배치 높이를 기록합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "non-blocking decoration",
+  "animation": "static; none"
+}

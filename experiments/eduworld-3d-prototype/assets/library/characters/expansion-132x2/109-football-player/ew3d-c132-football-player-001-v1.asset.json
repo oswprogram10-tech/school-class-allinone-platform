@@ -1,0 +1,165 @@
+{
+  "number": 109,
+  "groupNumber": 19,
+  "group": "체육·스포츠",
+  "name": "축구 선수",
+  "slug": "football-player",
+  "kind": "character",
+  "identifyingFeatures": "축구 유니폼·축구공·운동화",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "축구 선수",
+  "scientificName": "football player",
+  "form": "football-player",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-football-player-001-v1",
+  "glb": "109-football-player/ew3d-c132-football-player-001-v1.glb",
+  "preview": "109-football-player/ew3d-c132-football-player-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8198,
+    "depth": 0.5817,
+    "height": 1.75
+  },
+  "nominalBodyHeightGameUnits": 1.75,
+  "triangles": 1626,
+  "bytes": 215772,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.29988079776316257,
+        0.9391229082515868,
+        0.08078476630121174
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2757106621329713,
+        0.9391229082515868,
+        0.13632429313329483
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.08176192874989079,
+        1.5561165608770915,
+        0.1898442008078476
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.027297505756745097,
+        1.5561165608770915,
+        0.1898442008078476
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.027232211496572845,
+        1.5349105597230237,
+        0.015147143681477182
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.027232211496572845,
+        0.0,
+        0.05049047893825733
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.14336031305456476,
+        0.0,
+        0.05049047893825733
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.08889589006141908,
+        0.0,
+        0.05049047893825733
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.027232211496572845,
+        1.0300057703404502,
+        0.6008366993652624
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.027232211496572845,
+        0.05,
+        0.2908251586843624
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "sport 역할 의상",
+    "single 정적 자세",
+    "football 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "sport",
+    "headgear": "none",
+    "primary": "football",
+    "secondary": "none",
+    "pose": "single"
+  },
+  "visualSignature": "뒤로 묶은 머리 · sport 역할 의상 · single 정적 자세 · football 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "8f7aba8caac663aad92ac196fc9350dc7f83f9a2310830d240417a6c2e08cc82",
+  "fileSHA256": "c5a5765c9ef79eecb5e74030ed5b59947d0adda18580e2fed7c729ac01911086",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

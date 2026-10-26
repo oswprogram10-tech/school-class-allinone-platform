@@ -1,7 +1,7 @@
 # 생각쑥쑥 온라인 시범 운영 배포 결과
 
-확인일: 2026-10-22 (한국 시간)
-최신 전체 소스 배포·실사이트 검증: 2026-10-22 (한국 시간)
+확인일: 2026-10-24 (한국 시간)
+최신 전체 소스 배포·실사이트 검증: 2026-10-24 (한국 시간)
 프로젝트: `thinkgrowing` / `schoolclassscorecheck` / `633953503766`  
 접속: **https://schoolclassscorecheck.web.app**  
 판정: **온라인 시범 운영 배포 완료. 기존 로컬 버전의 모든 기능을 옮긴 정식 완전 전환판은 아님.**
@@ -9,7 +9,28 @@
 최신 수업 종료 백업·실제 파일 무결성·격리 복원 결과: [수업 종료 백업 검증](../docs/lesson-close-backup-verification-2026-10-20.md). 이전 단계에서 미검증으로 기록했던 실제 백업·복원과 버킷 보존 상태는 이 최신 결과로 갱신한다.
 운영 자료 복원 검증: [합성 교사 백업의 실제 복원](../docs/backup-restore-live-verification-2026-10-21.md). 누락된 합성 문항 1건을 덮어쓰기 없이 복구했고 시험 계정·학급·문항·정책을 정리했다. 백업 객체 68개는 2026-10-22 04:27:18.993 KST 보존 만료 전까지 유지한다.
 
-2026-10-22 최신 배포 기록: Cloud Run 활성 리비전 `think-grow-api-00027-q4s`, 이미지 digest `sha256:94895ce5994e69034a582a302e9f4024172a671ea5697dfc07e57b993c4b732f`; Firebase Hosting 출시 `1792609251624000` (UTC `2026-10-21T19:00:51.624Z`, KST `2026-10-22 04:00:51`). 배포 소스는 GitHub `main` 커밋 `90d3bbf`이다. 서버형 게임은 계속 비활성 상태다.
+2026-10-22 배포 이력: Cloud Run 활성 리비전 `think-grow-api-00027-q4s`, 이미지 digest `sha256:94895ce5994e69034a582a302e9f4024172a671ea5697dfc07e57b993c4b732f`; Firebase Hosting 출시 `1792609251624000` (UTC `2026-10-21T19:00:51.624Z`, KST `2026-10-22 04:00:51`). 당시 배포 소스는 GitHub `main` 커밋 `90d3bbf`이다.
+
+## 2026-10-24 게임 입장 출처 검사 오류 수정
+
+- 실제 8번 골목 교사 입장에서 `허용되지 않은 접속 주소입니다.` 오류가 확인됐다. Hosting의 `no-referrer` 정책 때문에 다른 출처로 제출하는 게임 입장 폼의 Origin이 `null`이 되는 브라우저 동작을 합성 루프백 서버에서 재현했다.
+- `cloud-games.html`과 `game-entry.html`에 `strict-origin` 문서 정책을 적용했다. 브라우저가 출처 도메인만 전달하며 전체 경로·쿼리는 전달하지 않는다. 관제실에서 생성되는 `교사용_프로그램/game-hub.html` 별칭에도 같은 정책이 반영됐다. 나머지 웹 파일 304개는 직전 준비 묶음과 일치했다.
+- Hosting 출시 `sites/schoolclassscorecheck/releases/1792819259820000`에 반영했다. Cloud Run 활성 리비전은 `think-grow-api-00037-6dp` 그대로다. 변경된 공개 파일 3개의 해시·크기를 대조했다.
+- 기존 foundation 검사 14개 통과. 운영 서버는 null/외부 Origin을 계속 403으로 거부하며, 정상 Origin의 잘못된 입장 티켓도 401로 거부한다. 서버의 출처·티켓 검사는 변경하지 않았다.
+- 사용자가 열어 둔 기존 8번 골목 방에서 교사용 화면 진입과 `서버 연결됨` 표시를 실제 브라우저에서 확인했다. 방 다시 열기·코드 변경은 하지 않았다. 학생 입장 페이지 정책도 수정했지만 실제 학생 입장·다인 플레이는 이번 수정 검증에 포함하지 않았다.
+- 근거: [입장 오류 수정 검증](../.mece/runs/engine-origin-20261024/verification.json), [원인·재현 기록](../.mece/runs/engine-origin-20261024/REPORT.md).
+
+## 2026-10-24 EduWorld·마켓플레이스 통합 배포 완료
+
+- 사용자가 운영 검증 중 전체 사용자에게 생기는 일시 중단, 합성 신청 승인, 검증 후 활성화·배포·정리를 명시 승인했다. 승인 대기에는 기존 정상 리비전으로 트래픽을 복원했다.
+- 활성 리비전은 `think-grow-api-00037-6dp`이며 준비된 불변 이미지에 운영 트래픽 100%가 배정됐다. `/health`와 `/ready`는 200이다.
+- Hosting 출시는 `sites/schoolclassscorecheck/releases/1792818016990000`, UTC `2026-10-24T05:00:16.990Z`이다. 준비한 웹 파일 307개(10,757,016바이트) 전체의 공개 응답 크기와 SHA-256이 일치했다. Firebase 관리 파일 `__/firebase/init.js`, `__/firebase/init.json`은 별도다.
+- 합성 학교의 정상 관리자 승인 절차를 통해 운영 가입·로그인·세션 복원·Origin 차단·미확정 학교 정책 접근 차단·세션 폐기 등 51개 검사를 통과했다. Cloud Run 직접 주소와 Hosting 주소에서 점검 모드와 활성 모드를 모두 확인했다.
+- 합성 Auth 계정, 교사 프로필, 가입 요청, 학교, 초대를 정확한 ID와 소유권 확인 후 정리하고 재조회했다. 감사·멱등성·해시 TTL 기록은 유지했다. 학교 정책 승인을 합성하거나 실제 학생 자료를 사용하지 않았다.
+- `problemShares(owner_id, published_at)`, `serverGameSubmissions(marketplace_shared, marketplace_published_at)`, `classroomDiagnosticEvents(session_id, sequence)` 인덱스를 추가했고 모두 READY를 확인했다. 기존 인덱스와 문서는 변경·삭제하지 않았다.
+- EduWorld가 게임 관제실 카탈로그와 런타임 경로에 포함되며 12개 GLB가 서버 묶음에 포함됐다. 운영 게임 경로의 비인증 요청은 401이다. 실제 학급의 다인 게임 플레이와 운영 마켓플레이스 게시·다운로드 종단간 시험은 이번 검증에 포함하지 않았다. 관련 기능의 로컬 합성 회귀 결과와 운영 릴리스 검증을 구분한다.
+- 배포 소스는 EduWorld 병합 커밋 `2e876d0`에 현재 작업 폴더의 선택된 미커밋 변경을 포함한 준비 묶음 `dist/online-release/20261024-134028-26325a98`이다. 마켓플레이스 서버 파일의 배포 목록·Docker 허용 목록 누락을 보완했다. Git 커밋이나 푸시는 하지 않았다.
+- 근거: [최종 운영 검증](../.mece/runs/release-verification-20261024/final-live-verification.json), [가입·정리 검증](../docs/live-school-signup-release-2026-10-22.json), `cloud/deployment-state.json`의 `eduworld_marketplace_release`.
 
 ## 2026-10-23 교사·학생 UI 변경 출시 상태
 

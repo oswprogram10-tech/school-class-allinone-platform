@@ -1,0 +1,72 @@
+{
+  "number": 73,
+  "localIndex": 2,
+  "groupNumber": 8,
+  "group": "교실·학습 가구",
+  "koreanName": "세 폭 접이식 칠판",
+  "scientificName": "triptych blackboard",
+  "slug": "triptych-blackboard",
+  "form": "triptych-blackboard",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "다단·모듈형",
+  "designFeatures": [
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-triptych-blackboard-003-v1",
+  "glb": "073-triptych-blackboard/ew3d-interior-200-triptych-blackboard-003-v1.glb",
+  "preview": "073-triptych-blackboard/ew3d-interior-200-triptych-blackboard-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.4256,
+    "depth": 0.3664,
+    "height": 1.0825
+  },
+  "triangles": 112,
+  "bytes": 19896,
+  "anchors": {
+    "blank-display-00": {
+      "position": [
+        0.0,
+        0.5425,
+        -0.06499000000000002
+      ],
+      "kind": "blank-display",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "wall-mount-01": {
+      "position": [
+        0.0,
+        0.5425,
+        -0.1358
+      ],
+      "kind": "wall-mount",
+      "normal": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "e4f12cf8abd52e9ef72a7266cad643a49a5bb8dc2299664676541de5dac09ca1",
+  "fileSHA256": "c85ef019618aa4ae8bedd8b0d0fb15371c633ae205243c605f027ce38a10be46",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

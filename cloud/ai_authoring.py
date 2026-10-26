@@ -366,7 +366,10 @@ class AIAuthoringService:
                 r_data = r_doc.to_dict() or {}
                 if r_data.get("owner_id") != teacher_id or r_data.get("archived") is True:
                     raise IdentityError("보관된 교육과정 자료의 성취기준은 사용할 수 없습니다.", 403, "RELEASE_ARCHIVED")
-                releases_cache[rid] = r_data.get("document", {})
+                release_document = r_data.get("document") or {}
+                if release_document.get("review_status") == "unverified":
+                    raise IdentityError("검수 상태가 확인되지 않은 교육과정 기준은 AI 제안에 사용할 수 없습니다. 원문과 검수 기록을 먼저 확인해 주세요.", 409, "RELEASE_UNVERIFIED")
+                releases_cache[rid] = release_document
 
             rel_doc = copy.deepcopy(releases_cache[rid])
             rel_doc.pop("review_note", None)  # internal review notes are not exposed

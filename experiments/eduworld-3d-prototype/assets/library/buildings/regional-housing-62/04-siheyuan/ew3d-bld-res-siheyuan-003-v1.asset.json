@@ -1,0 +1,181 @@
+{
+  "number": 15,
+  "family": "siheyuan",
+  "group": "중국 사합원",
+  "region": "중국",
+  "variant": 3,
+  "slug": "double",
+  "name": "두 마당 사합원",
+  "features": "중앙 연결채·연속된 두 안뜰",
+  "assetId": "glb:regional-siheyuan-003",
+  "glb": "04-siheyuan/ew3d-bld-res-siheyuan-003-v1.glb",
+  "preview": "04-siheyuan/ew3d-bld-res-siheyuan-003-v1-preview.png",
+  "rearPreview": "04-siheyuan/ew3d-bld-res-siheyuan-003-v1-rear.png",
+  "dimensions": {
+    "width": 7.2,
+    "depth": 8.725,
+    "height": 2.9383
+  },
+  "bounds": {
+    "min": [
+      -3.6,
+      0.0,
+      -4.3625
+    ],
+    "max": [
+      3.6,
+      2.9383,
+      4.3625
+    ]
+  },
+  "triangles": 19300,
+  "bytes": 2437532,
+  "geometrySHA256": "f20d75462bdb1aa3227e7fa0f0e2f0bde0151b2425f153d0f57e07f1fa9f24a3",
+  "fileSHA256": "c413b4888e2f36ce6f19ca9f733d7bb9642c58269afb2bdb2325cbcf90b02de6",
+  "entrance": {
+    "x": 0.0,
+    "y": 0.15,
+    "z": 4.1225
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "ground",
+  "requiresPlacementSupport": true,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.125,
+        -3.4175
+      ],
+      "size": [
+        6.8,
+        1.95,
+        1.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -2.7,
+        1.125,
+        0.6325
+      ],
+      "size": [
+        1.4,
+        1.95,
+        6.699999999999999
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        2.7,
+        1.125,
+        0.6325
+      ],
+      "size": [
+        1.4,
+        1.95,
+        6.699999999999999
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -1.97,
+        1.125,
+        3.2825
+      ],
+      "size": [
+        2.86,
+        1.95,
+        1.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        1.97,
+        1.125,
+        3.2825
+      ],
+      "size": [
+        2.86,
+        1.95,
+        1.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        0.0,
+        1.08,
+        0.2325
+      ],
+      "size": [
+        4.0,
+        1.8,
+        1.25
+      ],
+      "rotation": 0
+    }
+  ],
+  "registrySpec": {
+    "id": "glb:regional-siheyuan-003",
+    "name": "두 마당 사합원",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 7.2,
+      "depth": 8.725,
+      "height": 2.9383
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 7.2,
+      "depth": 8.725,
+      "height": 2.9383
+    },
+    "entrance": {
+      "x": 0.0,
+      "z": 4.1225
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/04-siheyuan/ew3d-bld-res-siheyuan-003-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/04-siheyuan/ew3d-bld-res-siheyuan-003-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

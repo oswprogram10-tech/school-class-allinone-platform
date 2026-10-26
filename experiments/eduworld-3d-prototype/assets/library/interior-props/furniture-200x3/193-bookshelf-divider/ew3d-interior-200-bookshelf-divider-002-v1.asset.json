@@ -1,0 +1,143 @@
+{
+  "number": 193,
+  "localIndex": 2,
+  "groupNumber": 20,
+  "group": "공간 구획·다목적 가구",
+  "koreanName": "책장형 칸막이",
+  "scientificName": "bookshelf divider",
+  "slug": "bookshelf-divider",
+  "form": "bookshelf-divider",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "4열·3단 수납 · 보강·분할형",
+  "designFeatures": [
+    "4열·3단 수납",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-bookshelf-divider-002-v1",
+  "glb": "193-bookshelf-divider/ew3d-interior-200-bookshelf-divider-002-v1.glb",
+  "preview": "193-bookshelf-divider/ew3d-interior-200-bookshelf-divider-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.344,
+    "depth": 0.441,
+    "height": 1.55
+  },
+  "triangles": 172,
+  "bytes": 30552,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.5039999999999999,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        -0.16800000000000004,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.16800000000000004,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.5039999999999999,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        -0.5039999999999999,
+        0.5506666666666666,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        -0.16800000000000004,
+        0.5506666666666666,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-06": {
+      "position": [
+        0.16800000000000004,
+        0.5506666666666666,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-07": {
+      "position": [
+        0.5039999999999999,
+        0.5506666666666666,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-08": {
+      "position": [
+        -0.5039999999999999,
+        1.0523333333333333,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-09": {
+      "position": [
+        -0.16800000000000004,
+        1.0523333333333333,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-10": {
+      "position": [
+        0.16800000000000004,
+        1.0523333333333333,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-11": {
+      "position": [
+        0.5039999999999999,
+        1.0523333333333333,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "3de7446f6a50bf56f83f45355d88a03f011dc755da2bcdd8848bdb7ccb597315",
+  "fileSHA256": "e176384409bb7622c5c702d62f43b18a4f94ae38dc8d64ad0cc2ffdbb03e7562",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

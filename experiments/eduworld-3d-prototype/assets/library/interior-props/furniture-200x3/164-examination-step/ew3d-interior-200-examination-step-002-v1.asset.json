@@ -1,0 +1,71 @@
+{
+  "number": 164,
+  "localIndex": 3,
+  "groupNumber": 17,
+  "group": "돌봄·의료 가구",
+  "koreanName": "검진용 계단 발판",
+  "scientificName": "examination step",
+  "slug": "examination-step",
+  "form": "examination-step",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "3단 높이 구성 · 보강·분할형",
+  "designFeatures": [
+    "3단 높이 구성",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-examination-step-002-v1",
+  "glb": "164-examination-step/ew3d-interior-200-examination-step-002-v1.glb",
+  "preview": "164-examination-step/ew3d-interior-200-examination-step-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.624,
+    "depth": 0.882,
+    "height": 0.448
+  },
+  "triangles": 120,
+  "bytes": 21212,
+  "anchors": {
+    "stand-surface-00": {
+      "position": [
+        0.0,
+        0.17200000000000001,
+        0.29400000000000004
+      ],
+      "kind": "stand-surface"
+    },
+    "stand-surface-01": {
+      "position": [
+        0.0,
+        0.31200000000000006,
+        0.0
+      ],
+      "kind": "stand-surface"
+    },
+    "stand-surface-02": {
+      "position": [
+        0.0,
+        0.45200000000000007,
+        -0.29400000000000004
+      ],
+      "kind": "stand-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "5c4ce730cd4e529248cb9c9655ff73dba51b0c2a0e3e010c7fe7d1543b25ce78",
+  "fileSHA256": "cd41d5f2eedbeb9104f0f187d8b23552bf5e0588197d3a6d3b91901629474bf8",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

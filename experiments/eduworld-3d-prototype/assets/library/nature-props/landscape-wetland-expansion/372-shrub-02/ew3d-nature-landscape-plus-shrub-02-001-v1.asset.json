@@ -1,0 +1,54 @@
+{
+  "number": 372,
+  "koreanName": "넓게 핀 수국 관목",
+  "scientificName": "designed landscape asset",
+  "group": "관목",
+  "groupNumber": 11,
+  "kind": "extra",
+  "form": "shrub",
+  "designIndex": 1,
+  "variantCount": 1,
+  "seed": 10017,
+  "height": 1.0,
+  "slug": "shrub-02",
+  "placement": "ground-root",
+  "sourceScope": "게임용 독자 조형",
+  "visualSignature": "넓게 핀 수국 관목",
+  "variant": 1,
+  "variantName": "넓게 핀 수국 관목",
+  "assetId": "ew3d-nature-landscape-plus-shrub-02-001-v1",
+  "glb": "372-shrub-02/ew3d-nature-landscape-plus-shrub-02-001-v1.glb",
+  "preview": "372-shrub-02/ew3d-nature-landscape-plus-shrub-02-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.2349,
+    "depth": 2.222,
+    "height": 0.9313
+  },
+  "triangles": 7588,
+  "bytes": 962408,
+  "anchors": {
+    "placement": {
+      "position": [
+        -0.060674017284278015,
+        0.01678875875739923,
+        0.01481324579262333
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "e0fe82c97cb94004e3e3c277addcc55042ac7af8f75973b7e762f3af4e4df786",
+  "fileSHA256": "ee40708305e3692ec4b9e5b9728c5a59ac6f18930036ee270ec3f672b8d515aa",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,78 @@
+{
+  "number": 346,
+  "koreanName": "골풀",
+  "scientificName": "Juncus effusus",
+  "modeledTaxon": "Juncus effusus",
+  "slug": "juncus-effusus",
+  "groupNumber": 10,
+  "group": "습지·물가",
+  "groups": [
+    "습지·물가"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "골풀"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-juncus-effusus-001-v1",
+  "glb": "346-juncus-effusus/ew3d-nature-flower-groundcover-juncus-effusus-001-v1.glb",
+  "preview": "346-juncus-effusus/ew3d-nature-flower-groundcover-juncus-effusus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.438,
+    "depth": 0.5784,
+    "height": 0.4336
+  },
+  "triangles": 1104,
+  "bytes": 146408,
+  "habit": "grass",
+  "floralArchitecture": "rush",
+  "leafType": "needle",
+  "signature": "grass / rush / needle 잎",
+  "petalColor": "BDAE87",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.03560440519961812,
+        0.0010363588819200396,
+        0.05453924632654336
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.11139863865766399,
+        0.0010363588819200396,
+        0.05453924632654336
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.10129302912755518,
+        0.0010363588819200396,
+        0.179949323384146
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.05757995667871858,
+        0.0010363588819200396,
+        -0.19587940157654268
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "7a1468d060fd13d276f949c431ad5f5fa46d43e62bdfbd5d9ea8221cd688c6b8",
+  "fileSHA256": "b2d5a2d60d28ed7c42696ae832e859c2c89336a0451c493e3ba3d88ffad878d1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

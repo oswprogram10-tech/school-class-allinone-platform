@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 63,
+  "slug": "binarylogic",
+  "variant": 2,
+  "koreanName": "이진수·논리 회로 전시판",
+  "variationName": "입력·출력 논리 보드",
+  "assetId": "ew3d-prop-edu-binarylogic-002",
+  "glb": "ew3d-prop-edu-binarylogic-002-v1.glb",
+  "preview": "ew3d-prop-edu-binarylogic-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.65,
+    "height": 0.895
+  },
+  "triangles": 892,
+  "bytes": 118640,
+  "meshSHA256": "ecb146518545c4c7250fec22f3ac627dc42de2e52b3a38afcf771e9a6bd7e1bc",
+  "features": [
+    "two-input logic paths and output lamps"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

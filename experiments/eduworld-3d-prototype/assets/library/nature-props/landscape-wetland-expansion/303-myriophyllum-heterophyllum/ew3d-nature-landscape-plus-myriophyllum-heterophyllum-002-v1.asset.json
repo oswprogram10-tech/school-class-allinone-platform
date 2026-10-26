@@ -1,0 +1,65 @@
+{
+  "number": 303,
+  "koreanName": "이형물수세미",
+  "scientificName": "Myriophyllum heterophyllum",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "feather-whorl",
+  "height": 0.6,
+  "seed": 3682371119,
+  "variantCount": 2,
+  "slug": "myriophyllum-heterophyllum",
+  "source": {
+    "title": "UF/IFAS aquatic plant identification cards bibliography",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/349426/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "깃털형 잎의 돌려나기",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-myriophyllum-heterophyllum-002-v1",
+  "glb": "303-myriophyllum-heterophyllum/ew3d-nature-landscape-plus-myriophyllum-heterophyllum-002-v1.glb",
+  "preview": "303-myriophyllum-heterophyllum/ew3d-nature-landscape-plus-myriophyllum-heterophyllum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6362,
+    "depth": 0.6175,
+    "height": 0.6134
+  },
+  "triangles": 17376,
+  "bytes": 2195568,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -3.536118649150044e-05,
+        0.0005904598986749402,
+        0.011789015173054612
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -3.536118649150044e-05,
+        0.7505904598986749,
+        0.011789015173054612
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "c8c97d702b202da4a8f049d9e8f4cad7627136859cc1a6abdb7a4815e758125c",
+  "fileSHA256": "a1ae20b05a66518e458aea087a5a8c16d9cf4fc857f5a6d27ebf6c58860fab9e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

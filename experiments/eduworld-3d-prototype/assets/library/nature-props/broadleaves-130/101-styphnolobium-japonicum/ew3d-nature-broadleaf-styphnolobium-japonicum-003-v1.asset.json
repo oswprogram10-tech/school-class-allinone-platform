@@ -1,0 +1,80 @@
+{
+  "number": 101,
+  "koreanName": "회화나무",
+  "scientificName": "Styphnolobium japonicum",
+  "slug": "styphnolobium-japonicum",
+  "groupNumber": 21,
+  "group": "콩과 나무",
+  "architecture": "legume",
+  "leafType": "compound",
+  "signature": "깃꼴겹잎·구슬처럼 잘록한 꼬투리",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-styphnolobium-japonicum-003-v1",
+  "glb": "101-styphnolobium-japonicum/ew3d-nature-broadleaf-styphnolobium-japonicum-003-v1.glb",
+  "preview": "101-styphnolobium-japonicum/ew3d-nature-broadleaf-styphnolobium-japonicum-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.5134,
+    "depth": 6.3009,
+    "height": 5.7169
+  },
+  "triangles": 3868,
+  "bytes": 495400,
+  "geometrySHA256": "1100c3186c348106cf748605fd3490b8d910935d63b9a1e4d4a3e68560cd8fe0",
+  "fileSHA256": "f82b1695fbf34103a324b99807b8092c6e1e8c76f6503aebea06428c11a58904",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.11309162268916806,
+        0.013309934330691981,
+        -0.05066275666612996
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.09502233102890636,
+        1.8949099343306919,
+        0.030284540020909093
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.7619083589626996,
+        4.599709934330693,
+        -0.022686696544263342
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.29635199999999995,
+      "height": 1.8816,
+      "center": [
+        -0.11309162268916806,
+        0.9541099343306919,
+        -0.05066275666612996
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

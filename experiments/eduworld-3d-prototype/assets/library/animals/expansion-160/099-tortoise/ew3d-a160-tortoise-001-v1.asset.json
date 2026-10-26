@@ -1,0 +1,208 @@
+{
+  "number": 99,
+  "groupNumber": 13,
+  "group": "파충류",
+  "koreanName": "육지거북",
+  "slug": "tortoise",
+  "silhouetteCue": "높은 등딱지·기둥 같은 다리",
+  "habitat": "육지·하천·바다·전시 구역",
+  "placement": "ground",
+  "scaleClass": "소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/099-tortoise/ew3d-a160-tortoise-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "tortoise",
+  "form": "tortoise",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-tortoise-001-v1",
+  "glb": "099-tortoise/ew3d-a160-tortoise-001-v1.glb",
+  "preview": "099-tortoise/ew3d-a160-tortoise-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.403,
+    "depth": 0.5963,
+    "height": 0.2897
+  },
+  "triangles": 1484,
+  "bytes": 200696,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.05002724468384335,
+        0.15296930915493792,
+        0.27400017097671464
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.05002724468384335,
+        0.15296930915493792,
+        0.27400017097671464
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "leg.-1.-1.root": {
+      "position": [
+        -0.11315789473684211,
+        0.11315789473684212,
+        -0.11460498910302962
+      ],
+      "kind": "limb-root"
+    },
+    "leg.-1.-1.tip": {
+      "position": [
+        -0.1765263157894737,
+        0.028176315789473695,
+        -0.15534183120829279
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.-1.contact": {
+      "position": [
+        -0.1765263157894737,
+        0.0,
+        -0.15534183120829279
+      ],
+      "kind": "ground-contact"
+    },
+    "leg.-1.1.root": {
+      "position": [
+        -0.11315789473684211,
+        0.11315789473684212,
+        0.09360553721275987
+      ],
+      "kind": "limb-root"
+    },
+    "leg.-1.1.tip": {
+      "position": [
+        -0.1765263157894737,
+        0.028176315789473695,
+        0.13434237931802304
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.1.contact": {
+      "position": [
+        -0.1765263157894737,
+        0.0,
+        0.13434237931802304
+      ],
+      "kind": "ground-contact"
+    },
+    "leg.1.-1.root": {
+      "position": [
+        0.11315789473684211,
+        0.11315789473684212,
+        -0.11460498910302962
+      ],
+      "kind": "limb-root"
+    },
+    "leg.1.-1.tip": {
+      "position": [
+        0.1765263157894737,
+        0.028176315789473695,
+        -0.15534183120829279
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.-1.contact": {
+      "position": [
+        0.1765263157894737,
+        0.0,
+        -0.15534183120829279
+      ],
+      "kind": "ground-contact"
+    },
+    "leg.1.1.root": {
+      "position": [
+        0.11315789473684211,
+        0.11315789473684212,
+        0.09360553721275987
+      ],
+      "kind": "limb-root"
+    },
+    "leg.1.1.tip": {
+      "position": [
+        0.1765263157894737,
+        0.028176315789473695,
+        0.13434237931802304
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.1.contact": {
+      "position": [
+        0.1765263157894737,
+        0.0,
+        0.13434237931802304
+      ],
+      "kind": "ground-contact"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.1448421052631579,
+        0.2981301100761458
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "높게 솟은 등갑·두꺼운 육상 다리"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "limbCount": 4,
+    "shellCount": 1,
+    "bodyPlan": "turtle-legs"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "fd758afb5eec67df82b154d51d985ac9cc0d5e25f0563207090cbb004b60a7d8",
+  "fileSHA256": "bdbf51785edf44917943f2a22d01df66283a567428ba85e0c80f7f1ff20d87ba",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

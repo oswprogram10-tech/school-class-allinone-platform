@@ -1,0 +1,79 @@
+{
+  "number": 111,
+  "koreanName": "녹나무",
+  "scientificName": "Cinnamomum camphora",
+  "slug": "cinnamomum-camphora",
+  "groupNumber": 23,
+  "group": "녹나무 계열",
+  "architecture": "laurel",
+  "leafType": "oval",
+  "signature": "굵게 갈라진 줄기·둥근 상록 수관",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-cinnamomum-camphora-001-v1",
+  "glb": "111-cinnamomum-camphora/ew3d-nature-broadleaf-cinnamomum-camphora-001-v1.glb",
+  "preview": "111-cinnamomum-camphora/ew3d-nature-broadleaf-cinnamomum-camphora-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.2015,
+    "depth": 7.2509,
+    "height": 6.2098
+  },
+  "triangles": 2080,
+  "bytes": 269044,
+  "geometrySHA256": "b11db81d5e379ea5085a64ee897a0d3eaffcd6a8222eaa4448da4f5566bc6667",
+  "fileSHA256": "43c2ce2c38d016bb3433797b3594bea532201fb97814edfb773c913bfab6c1d7",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.1510106662847983,
+        0.0017942372176653477,
+        -0.18618431627205334
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.11117862694356526,
+        2.0497942372176654,
+        -0.15497708571899405
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.05201026158433067,
+        4.993794237217666,
+        -0.1718536080459524
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.32255999999999996,
+      "height": 2.048,
+      "center": [
+        0.1510106662847983,
+        1.0257942372176654,
+        -0.18618431627205334
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "number": 187,
+  "localIndex": 6,
+  "groupNumber": 19,
+  "group": "현관·욕실·생활 가구",
+  "koreanName": "세탁물 분류 수납장",
+  "scientificName": "laundry sorter",
+  "slug": "laundry-sorter",
+  "form": "laundry-sorter",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "4열·1단 수납 · 보강·분할형",
+  "designFeatures": [
+    "4열·1단 수납",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-laundry-sorter-002-v1",
+  "glb": "187-laundry-sorter/ew3d-interior-200-laundry-sorter-002-v1.glb",
+  "preview": "187-laundry-sorter/ew3d-interior-200-laundry-sorter-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2,
+    "depth": 0.525,
+    "height": 0.95
+  },
+  "triangles": 128,
+  "bytes": 22320,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.44999999999999996,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        -0.15,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.15,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.44999999999999996,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "793dad28b8e106ec28f14bd7a6968151031e1a5c2205ef42a7b32f5eaeca2efb",
+  "fileSHA256": "c48480f6bb0e1698623a114c28543e4256c7fd8a81a6a073b8cb1a71c13e5aee",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

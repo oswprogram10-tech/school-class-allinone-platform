@@ -1,0 +1,79 @@
+{
+  "number": 37,
+  "koreanName": "참느릅나무",
+  "scientificName": "Ulmus parvifolia",
+  "slug": "ulmus-parvifolia",
+  "groupNumber": 8,
+  "group": "느릅나무",
+  "architecture": "vase",
+  "leafType": "toothed",
+  "signature": "작은 잎·얼룩지며 벗겨지는 수피",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-ulmus-parvifolia-001-v1",
+  "glb": "037-ulmus-parvifolia/ew3d-nature-broadleaf-ulmus-parvifolia-001-v1.glb",
+  "preview": "037-ulmus-parvifolia/ew3d-nature-broadleaf-ulmus-parvifolia-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.2342,
+    "depth": 5.9227,
+    "height": 5.5433
+  },
+  "triangles": 2832,
+  "bytes": 363716,
+  "geometrySHA256": "c891bd9b8ceb7117f953a4d8c554e4d52bda60ac8ba0be570ede4fcf6bc92f8d",
+  "fileSHA256": "560466cc9ae5836ebde57670c7d7a7e6c55a37b031fd2696fcb795c88896a02c",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.0751498450623056,
+        0.014250000000000013,
+        -0.22932062257826513
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.11076007784973677,
+        1.4392500000000001,
+        -0.2104849697954862
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.07570585263948265,
+        4.46025,
+        -0.21655733556439397
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.28728,
+      "height": 1.425,
+      "center": [
+        -0.0751498450623056,
+        0.72675,
+        -0.22932062257826513
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

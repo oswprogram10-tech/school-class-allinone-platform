@@ -333,6 +333,96 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
 
         return sorted(results, key=lambda x: x.get("created_at", ""), reverse=True)
 
+    def list_student_activities(self, actor: Dict[str, Any]) -> List[Dict[str, Any]]:
+        """List only activities assigned to the authenticated student.
+
+        Membership is resolved through inquiryGroupMembers using the session
+        user ID; no request-supplied student ID is accepted. Class membership,
+        active account/class, and an active group in the same activity are
+        re-checked. The response intentionally contains only card fields.
+        """
+        if not isinstance(actor, dict) or not actor.get("id"):
+            raise IdentityError("로그인이 필요합니다.", 401, "AUTH_REQUIRED")
+        if actor.get("role") != "student":
+            raise IdentityError("학생만 자신의 탐구 활동을 조회할 수 있습니다.", 403, "ACCESS_DENIED")
+
+        student_id = actor["id"]
+        student_doc = self.db.collection("students").document(student_id).get()
+        if student_doc.exists and (student_doc.to_dict() or {}).get("active") is False:
+            raise IdentityError("활성 학생 계정만 조회할 수 있습니다.", 403, "ACCOUNT_INACTIVE")
+
+        mem_snaps = list(
+            self.db.collection("inquiryGroupMembers")
+            .where("student_id", "==", student_id)
+            .stream()
+        )
+
+        status_order = {"in_progress": 0, "waiting": 1, "paused": 2, "finished": 3}
+        activities: Dict[str, Dict[str, Any]] = {}
+        created: Dict[str, str] = {}
+        for m_snap in mem_snaps:
+            membership = m_snap.to_dict() or {}
+            activity_id = membership.get("activity_id")
+            if not activity_id or activity_id in activities:
+                continue
+
+            act_doc = self.db.collection("inquiryActivities").document(activity_id).get()
+            if not act_doc.exists:
+                continue
+            act = act_doc.to_dict() or {}
+            if act.get("active") is False:
+                continue
+
+            class_id = act.get("class_id")
+            if not class_id:
+                continue
+            class_doc = self.db.collection("classes").document(class_id).get()
+            if not class_doc.exists:
+                continue
+            class_data = class_doc.to_dict() or {}
+            if class_data.get("active") is False or class_data.get("status") == "inactive":
+                continue
+
+            class_mem_doc = self.db.collection("classMemberships").document(
+                f"{class_id}__{student_id}"
+            ).get()
+            if not class_mem_doc.exists:
+                continue
+            class_mem = class_mem_doc.to_dict() or {}
+            if class_mem.get("active", True) is not True:
+                continue
+
+            group_ids = {
+                membership.get("group_id"),
+                membership.get("home_group_id"),
+                membership.get("expert_group_id"),
+            } - {None}
+            has_active_group = False
+            for group_id in group_ids:
+                group_doc = self.db.collection("inquiryGroups").document(group_id).get()
+                if not group_doc.exists:
+                    continue
+                group = group_doc.to_dict() or {}
+                if group.get("activity_id") == activity_id and group.get("status") != "inactive":
+                    has_active_group = True
+                    break
+            if not has_active_group:
+                continue
+
+            activities[activity_id] = {
+                "id": activity_id,
+                "class_id": class_id,
+                "title": str(act.get("title") or "탐구 활동"),
+                "status": str(act.get("status") or "waiting"),
+            }
+            created[activity_id] = str(act.get("created_at") or "")
+
+        ordered = list(activities.values())
+        ordered.sort(key=lambda item: item["title"])
+        ordered.sort(key=lambda item: created.get(item["id"], ""), reverse=True)
+        ordered.sort(key=lambda item: status_order.get(item["status"], 4))
+        return ordered
+
     def get_activity(self, actor: Dict[str, Any], activity_id: str) -> Dict[str, Any]:
         act_doc = self.db.collection("inquiryActivities").document(activity_id).get()
         if not act_doc.exists:
@@ -457,8 +547,19 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
         })
         return self.get_activity(actor, activity_id)
 
-    def clone_activity(self, actor: Dict[str, Any], activity_id: str) -> Dict[str, Any]:
+    def clone_activity(self, actor: Dict[str, Any], activity_id: str,
+                       target_class_id: Optional[str] = None) -> Dict[str, Any]:
+        """Clone only the activity definition, never groups or student work.
+
+        ``target_class_id`` creates a fresh waiting activity in another class the
+        teacher can assign; the original class is used when it is omitted.
+        """
         original = self._verify_activity_owner(actor, activity_id)
+        class_id = original["class_id"]
+        if target_class_id:
+            target_class_id = _clean_text(target_class_id, "학급 ID", 64)
+            self._verify_class_access(actor, target_class_id, required_role="teacher")
+            class_id = target_class_id
         new_id = f"inq_{_ident()}"
         now = _utc_now()
         entry_code = ""
@@ -472,7 +573,7 @@ class CloudInquiryService(InquiryFileValidationMixin, JigsawInquiryMixin):
 
         cloned_data = {
             "id": new_id,
-            "class_id": original["class_id"],
+            "class_id": class_id,
             "teacher_id": actor["id"],
             "title": f"{original['title']} (복사본)",
             "learning_goal": original["learning_goal"],

@@ -1,0 +1,77 @@
+{
+  "number": 29,
+  "koreanName": "콜로라도전나무",
+  "scientificName": "Abies concolor",
+  "slug": "abies-concolor",
+  "groupNumber": 6,
+  "group": "해외 전나무류",
+  "architecture": "fir",
+  "signature": "긴 은녹색 잎·넓은 가지층",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-abies-concolor-001-v1",
+  "glb": "029-abies-concolor/ew3d-nature-conifer-abies-concolor-001-v1.glb",
+  "preview": "029-abies-concolor/ew3d-nature-conifer-abies-concolor-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.6915,
+    "depth": 4.0166,
+    "height": 6.2744
+  },
+  "triangles": 11510,
+  "bytes": 1457772,
+  "geometrySHA256": "0547a8ff247d0d0187ce65ffe9a692825c781a7cb194ac1742a0c1adae5aaa93",
+  "fileSHA256": "6cda12b8bcef75ac8bc9d372e7a3d5a30699acdceb16290be7d075f968aeb953",
+  "anchors": {
+    "root": {
+      "position": [
+        0.00729858023068819,
+        0.00693242749455898,
+        0.0931923770921056
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.026664130949754915,
+        0.860932427494559,
+        0.09997690011317617
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.1443752223366482,
+        6.0764324274945585,
+        0.014359274225025628
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.27419499999999997,
+      "height": 0.854,
+      "center": [
+        0.00729858023068819,
+        0.43393242749455896,
+        0.0931923770921056
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

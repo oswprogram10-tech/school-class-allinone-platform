@@ -1,0 +1,86 @@
+{
+  "number": 48,
+  "localIndex": 7,
+  "groupNumber": 5,
+  "group": "책장·선반",
+  "koreanName": "천장 매달림 선반",
+  "scientificName": "suspended shelf",
+  "slug": "suspended-shelf",
+  "form": "suspended-shelf",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "다단·모듈형",
+  "designFeatures": [
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-suspended-shelf-003-v1",
+  "glb": "048-suspended-shelf/ew3d-interior-200-suspended-shelf-003-v1.glb",
+  "preview": "048-suspended-shelf/ew3d-interior-200-suspended-shelf-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.113,
+    "depth": 0.291,
+    "height": 1.54
+  },
+  "triangles": 160,
+  "bytes": 27156,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.054,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.414,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        0.774,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.0,
+        1.1340000000000001,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "ceiling-mount-04": {
+      "position": [
+        0.0,
+        1.54,
+        0.0
+      ],
+      "kind": "ceiling-mount"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "7a042011d4014a92df6e4fe2f0536633b1bee6af6fa79b9c3e9fead94e18c808",
+  "fileSHA256": "c6df77d3a8fec451b6af579b2b0aee698956c39633bfcd9ccca56843cef28474",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

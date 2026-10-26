@@ -1,0 +1,83 @@
+{
+  "number": 82,
+  "groupNumber": 14,
+  "group": "항공 이동 수단",
+  "name": "열기구",
+  "slug": "hotair-balloon",
+  "identifyingStructure": "큰 기낭·매달린 바구니",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "열기구",
+  "scientificName": "hotair balloon",
+  "form": "hotair-balloon",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "flight-or-landing",
+  "variant": 3,
+  "variantName": "다단 장비·운반형",
+  "visualSignature": "색면 기낭·바구니 · 익면·운반부 설계 3",
+  "designFeatures": [
+    "색면 기낭·바구니",
+    "익면·운반부 설계 3"
+  ],
+  "assetId": "ew3d-v96-hotair-balloon-003-v1",
+  "glb": "082-hotair-balloon/ew3d-v96-hotair-balloon-003-v1.glb",
+  "preview": "082-hotair-balloon/ew3d-v96-hotair-balloon-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.2454,
+    "depth": 2.2454,
+    "height": 3.74
+  },
+  "triangles": 528,
+  "bytes": 73400,
+  "frontAxis": "-Z",
+  "anchors": {
+    "basket-floor": {
+      "position": [
+        -0.0,
+        0.055,
+        -0.0
+      ],
+      "kind": "passenger-reference"
+    },
+    "flight-origin": {
+      "position": [
+        -0.0,
+        1.0,
+        -0.0
+      ],
+      "kind": "flight-reference"
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.1226808384339173
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "79820b617245a4885bd4ade5884c41a68064c9ef272ae3a950c6c88080c4aa10",
+  "fileSHA256": "8400a96bb7937c0e405c4f1d238a58b1a4178888b15d5530934bcc663895884c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

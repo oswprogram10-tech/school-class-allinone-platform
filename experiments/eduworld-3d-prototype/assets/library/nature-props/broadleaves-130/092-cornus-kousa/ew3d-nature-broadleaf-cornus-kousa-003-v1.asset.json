@@ -1,0 +1,80 @@
+{
+  "number": 92,
+  "koreanName": "산딸나무",
+  "scientificName": "Cornus kousa",
+  "slug": "cornus-kousa",
+  "groupNumber": 19,
+  "group": "꽃이 돋보이는 나무",
+  "architecture": "tiered",
+  "leafType": "oval",
+  "signature": "수평 가지층·네 장의 흰 포엽",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-cornus-kousa-003-v1",
+  "glb": "092-cornus-kousa/ew3d-nature-broadleaf-cornus-kousa-003-v1.glb",
+  "preview": "092-cornus-kousa/ew3d-nature-broadleaf-cornus-kousa-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.6727,
+    "depth": 5.9709,
+    "height": 3.363
+  },
+  "triangles": 3704,
+  "bytes": 474600,
+  "geometrySHA256": "2cf932e1ba0d0190a95320010969e05cb42e0fdde4e2b6b72e42dbf2fd1163af",
+  "fileSHA256": "2451bca129c440707a2b903f001c96189fde73d5eb906bed875eaf0e241416ad",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.06675945356173751,
+        0.00868900611480402,
+        -0.18717154225607935
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.09078491383863929,
+        1.3885290061148041,
+        -0.141039825877335
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.6837757030293102,
+        3.3720490061148043,
+        -0.24750353137555892
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.2173248,
+      "height": 1.3798400000000002,
+      "center": [
+        -0.06675945356173751,
+        0.6986090061148041,
+        -0.18717154225607935
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "number": 76,
+  "koreanName": "사과나무",
+  "scientificName": "Malus domestica",
+  "slug": "malus-domestica",
+  "groupNumber": 16,
+  "group": "과수 A",
+  "architecture": "orchard",
+  "leafType": "oval",
+  "signature": "낮게 벌어진 가지·붉은 사과",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-malus-domestica-003-v1",
+  "glb": "076-malus-domestica/ew3d-nature-broadleaf-malus-domestica-003-v1.glb",
+  "preview": "076-malus-domestica/ew3d-nature-broadleaf-malus-domestica-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.1054,
+    "depth": 5.1212,
+    "height": 3.2413
+  },
+  "triangles": 3228,
+  "bytes": 414652,
+  "geometrySHA256": "048aae73c7e6a7d203ee4d10c4b9c47196ae69eb012cd75f2ad40036002b8021",
+  "fileSHA256": "10b6a1c505b7bda8d16f1c925314090b10ffb18feae84338ddbd7f7d58e0edc9",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.06003302531609078,
+        0.009277746382956373,
+        -0.05213266094568647
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.08365565477972767,
+        1.0755177463829564,
+        -0.032417425191961675
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.4574698087423209,
+        2.6082377463829562,
+        -0.1961150543163903
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.16793279999999997,
+      "height": 1.06624,
+      "center": [
+        0.06003302531609078,
+        0.5423977463829565,
+        -0.05213266094568647
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

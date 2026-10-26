@@ -1,0 +1,84 @@
+{
+  "number": 78,
+  "groupNumber": 13,
+  "group": "수상 이동 수단",
+  "name": "수상 구조정",
+  "slug": "rescue-boat",
+  "identifyingStructure": "짧은 기동 선체·구조 손잡이",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "수상 구조정",
+  "scientificName": "rescue boat",
+  "form": "rescue-boat",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "water-surface",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "내부를 비운 이중 선체 · 측면 부력 튜브·구조 좌석 · 좌석·갑판 구성 1",
+  "designFeatures": [
+    "내부를 비운 이중 선체",
+    "측면 부력 튜브·구조 좌석",
+    "좌석·갑판 구성 1"
+  ],
+  "assetId": "ew3d-v96-rescue-boat-001-v1",
+  "glb": "078-rescue-boat/ew3d-v96-rescue-boat-001-v1.glb",
+  "preview": "078-rescue-boat/ew3d-v96-rescue-boat-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3664,
+    "depth": 3.2724,
+    "height": 1.23
+  },
+  "triangles": 372,
+  "bytes": 54532,
+  "frontAxis": "-Z",
+  "anchors": {
+    "waterline": {
+      "position": [
+        -0.0,
+        0.24,
+        -0.08622352329118887
+      ],
+      "kind": "water-surface"
+    },
+    "boarding": {
+      "position": [
+        -0.6572,
+        0.24,
+        0.11377647670881114
+      ],
+      "kind": "boarding-reference"
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.6362235232911888
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "42e62c689ab0ac55b0a0b6ddf520ae93c66c2ce2fa702f7f49ab957cc1d5b2fe",
+  "fileSHA256": "1cb3b52b63e091c527263630cc6f8b52c0fe327ef1ef5e5b039906195c5ed18c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

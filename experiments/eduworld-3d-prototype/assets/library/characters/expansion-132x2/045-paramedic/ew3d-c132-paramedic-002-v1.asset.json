@@ -1,0 +1,167 @@
+{
+  "number": 45,
+  "groupNumber": 8,
+  "group": "의료·돌봄",
+  "name": "응급구조사",
+  "slug": "paramedic",
+  "kind": "character",
+  "identifyingFeatures": "구조 조끼·응급 가방·무전기",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "응급구조사",
+  "scientificName": "paramedic",
+  "form": "paramedic",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-paramedic-002-v1",
+  "glb": "045-paramedic/ew3d-c132-paramedic-002-v1.glb",
+  "preview": "045-paramedic/ew3d-c132-paramedic-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9128,
+    "depth": 0.4495,
+    "height": 1.7634
+  },
+  "nominalBodyHeightGameUnits": 1.712,
+  "triangles": 1258,
+  "bytes": 169448,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.4030559723023658,
+        1.205216387766878,
+        0.1259549913444893
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.31809809578765136,
+        0.9187305251009809,
+        0.1259549913444893
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.031612233121754194,
+        1.5223266012694747,
+        0.17831275245239464
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.07507905366416616,
+        1.5223266012694747,
+        0.17831275245239464
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.021733410271205983,
+        1.5015810732833235,
+        0.007409117137911134
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.021733410271205983,
+        0.0,
+        0.041984997114829774
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.10965493364108483,
+        0.0,
+        -0.012348528563185225
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.1531217541834968,
+        0.0,
+        0.09631852279284477
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.021733410271205983,
+        1.0076399307559145,
+        0.5803808424697057
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.021733410271205983,
+        0.05,
+        0.22474321984997114
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "vest 역할 의상",
+    "single 정적 자세",
+    "helmet 머리 장비",
+    "radio 착용 소품",
+    "firstaid 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "helmet",
+    "primary": "firstaid",
+    "secondary": "radio",
+    "pose": "single"
+  },
+  "visualSignature": "둥근 곱슬 머리 · vest 역할 의상 · single 정적 자세 · helmet 머리 장비 · radio 착용 소품 · firstaid 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "7e51e9d469888cc11da61887f957ea28081abdd5969371417fa816e5ea10168a",
+  "fileSHA256": "6eeb711191270c78c3b4edd94c5789af3bdd8cef25384614cb2a64062ee96244",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

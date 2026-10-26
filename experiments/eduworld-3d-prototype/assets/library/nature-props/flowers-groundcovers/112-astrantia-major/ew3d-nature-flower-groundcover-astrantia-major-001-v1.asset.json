@@ -1,0 +1,62 @@
+{
+  "number": 112,
+  "koreanName": "아스트란티아",
+  "scientificName": "Astrantia major",
+  "modeledTaxon": "Astrantia major",
+  "slug": "astrantia-major",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "아스트란티아"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-astrantia-major-001-v1",
+  "glb": "112-astrantia-major/ew3d-nature-flower-groundcover-astrantia-major-001-v1.glb",
+  "preview": "112-astrantia-major/ew3d-nature-flower-groundcover-astrantia-major-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2742,
+    "depth": 0.2941,
+    "height": 0.4152
+  },
+  "triangles": 2956,
+  "bytes": 379192,
+  "habit": "clump",
+  "floralArchitecture": "astrantia",
+  "leafType": "palmate",
+  "signature": "clump / astrantia / palmate 잎 / 11갈래 기본 화피",
+  "petalColor": "DCBDCB",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.004786269873485183,
+        0.0011105820245619936,
+        0.0049068068157936545
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.004786269873485183,
+        0.0011105820245619936,
+        0.0049068068157936545
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "a23997bfc8ac2807515fce8f4eb0db4a1c11a2e0cb44a25f30a920b421582ed9",
+  "fileSHA256": "edc6bbf6848293aaa99645077248710079772f425547ee8efa1a5d5852bc6e6a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "number": 104,
+  "groupNumber": 18,
+  "group": "미디어·기록",
+  "name": "영상 촬영 기사",
+  "slug": "video-camera-operator",
+  "kind": "character",
+  "identifyingFeatures": "영상 카메라·배터리 가방·촬영 자세",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "영상 촬영 기사",
+  "scientificName": "video camera operator",
+  "form": "video-camera-operator",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-video-camera-operator-001-v1",
+  "glb": "104-video-camera-operator/ew3d-c132-video-camera-operator-001-v1.glb",
+  "preview": "104-video-camera-operator/ew3d-c132-video-camera-operator-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6213,
+    "depth": 0.7517,
+    "height": 1.8055
+  },
+  "nominalBodyHeightGameUnits": 1.75,
+  "triangles": 1146,
+  "bytes": 155272,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.16156953260242354,
+        1.0905943450663589,
+        0.1284227177813592
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.16156953260242354,
+        1.0905943450663589,
+        0.1284227177813592
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.05452971725331794,
+        1.5561165608770915,
+        -0.020019290297117465
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.05452971725331794,
+        1.5561165608770915,
+        -0.020019290297117465
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.5349105597230237,
+        -0.1947163474234879
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.15937301216670774
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11612810155799193,
+        0.0,
+        -0.15937301216670774
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11612810155799193,
+        0.0,
+        -0.15937301216670774
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0300057703404502,
+        0.39097320826029736
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.3758260645788202
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "coverall 역할 의상",
+    "camera 정적 자세",
+    "headphones 머리 장비",
+    "utility 착용 소품",
+    "videocamera 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "coverall",
+    "headgear": "headphones",
+    "primary": "videocamera",
+    "secondary": "utility",
+    "pose": "camera"
+  },
+  "visualSignature": "짧은 머리 · coverall 역할 의상 · camera 정적 자세 · headphones 머리 장비 · utility 착용 소품 · videocamera 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "a7d81e5a1dbf0a1fab318c5e20f50ccade413ed50746ce0e0d00b832485180e6",
+  "fileSHA256": "96ae6a094fea523aadbc5962818c8e550412dccc820bc2228cc9ea62fe01b55f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

@@ -1,0 +1,86 @@
+{
+  "number": 193,
+  "koreanName": "섬기린초",
+  "scientificName": "Phedimus takesimensis",
+  "modeledTaxon": "Phedimus takesimensis",
+  "slug": "phedimus-takesimensis",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "섬기린초"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-phedimus-takesimensis-002-v1",
+  "glb": "193-phedimus-takesimensis/ew3d-nature-flower-groundcover-phedimus-takesimensis-002-v1.glb",
+  "preview": "193-phedimus-takesimensis/ew3d-nature-flower-groundcover-phedimus-takesimensis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5114,
+    "depth": 0.633,
+    "height": 0.2324
+  },
+  "triangles": 14744,
+  "bytes": 1865604,
+  "habit": "mat",
+  "floralArchitecture": "sedum-flower",
+  "leafType": "succulent",
+  "signature": "mat / sedum-flower / succulent 잎 / 5갈래 기본 화피",
+  "petalColor": "EBD27C",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.027106929909689284,
+        0.004189482709429978,
+        0.03024896599220886
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.07105477518865436,
+        0.004189482709429978,
+        0.0438436276292279
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.07476434016051216,
+        0.004189482709429978,
+        0.07841131552394813
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.08476481129171667,
+        0.004189482709429978,
+        -0.11100993086428604
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.09091197514577203,
+        0.004189482709429978,
+        0.2028426016727973
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "0ba4fcb3da469223a5bc407423c187e52186c009daeb801dde38cbe278c9b8d2",
+  "fileSHA256": "f9ab93273e6029e1598084894e9c0fd48a59f739f2efd32a5826aff1264e840f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

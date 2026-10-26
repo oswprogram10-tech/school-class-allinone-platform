@@ -1,0 +1,87 @@
+{
+  "number": 199,
+  "localIndex": 8,
+  "groupNumber": 20,
+  "group": "공간 구획·다목적 가구",
+  "koreanName": "프로젝터 카트",
+  "scientificName": "projector cart",
+  "slug": "projector-cart",
+  "form": "projector-cart",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "4단 이동 트레이 · 다단·모듈형",
+  "designFeatures": [
+    "4단 이동 트레이",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-projector-cart-003-v1",
+  "glb": "199-projector-cart/ew3d-interior-200-projector-cart-003-v1.glb",
+  "preview": "199-projector-cart/ew3d-interior-200-projector-cart-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.848,
+    "depth": 0.485,
+    "height": 1.0428
+  },
+  "triangles": 660,
+  "bytes": 90624,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.06890000000000002,
+        0.19879754323328191,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.06890000000000002,
+        0.4387975432332819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.06890000000000002,
+        0.6787975432332819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.06890000000000002,
+        0.9187975432332819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "display-surface-04": {
+      "position": [
+        0.06890000000000002,
+        1.046797543233282,
+        0.0
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "8e76f14513e4a38ba002564796ed062601a2ad32bcdcdff1a3344fa030d16e34",
+  "fileSHA256": "c7134cf9f968689a720f547646f93b65057751f2af26eff24544084cf5e979d2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

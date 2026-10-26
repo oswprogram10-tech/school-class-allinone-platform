@@ -1,0 +1,79 @@
+{
+  "number": 62,
+  "koreanName": "찰피나무",
+  "scientificName": "Tilia mandshurica",
+  "slug": "tilia-mandshurica",
+  "groupNumber": 13,
+  "group": "피나무",
+  "architecture": "linden",
+  "leafType": "heart",
+  "signature": "큰 심장형 잎·밝은 잎 뒷면",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-tilia-mandshurica-002-v1",
+  "glb": "062-tilia-mandshurica/ew3d-nature-broadleaf-tilia-mandshurica-002-v1.glb",
+  "preview": "062-tilia-mandshurica/ew3d-nature-broadleaf-tilia-mandshurica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.4251,
+    "depth": 7.7338,
+    "height": 6.7402
+  },
+  "triangles": 3700,
+  "bytes": 473216,
+  "geometrySHA256": "054c694caeb8fc324aa07be4a82bdd7df9378a792a71ace833fe7fb382079ab1",
+  "fileSHA256": "ab66b9711d9bd5cb52ee88a4f625f42af12637da3b4b5cb9dd4979f23da3bfe6",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.08851300398556172,
+        0.004476481127113362,
+        -0.3052298779125038
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.0033554248163363554,
+        2.2265564811271137,
+        -0.24428215664237898
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.08436782281385227,
+        5.420796481127114,
+        -0.2772420047469286
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3499776,
+      "height": 2.2220800000000005,
+      "center": [
+        0.08851300398556172,
+        1.1155164811271137,
+        -0.3052298779125038
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

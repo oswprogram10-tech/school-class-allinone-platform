@@ -1,0 +1,100 @@
+{
+  "number": 120,
+  "localIndex": 9,
+  "groupNumber": 12,
+  "group": "사무·공공시설 가구",
+  "koreanName": "대기용 연결 의자",
+  "scientificName": "linked waiting seats",
+  "slug": "linked-waiting-seats",
+  "form": "linked-waiting-seats",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "네 다리 · four 좌석 프레임 · 보강·분할형",
+  "designFeatures": [
+    "네 다리",
+    "four 좌석 프레임",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-linked-waiting-seats-002-v1",
+  "glb": "120-linked-waiting-seats/ew3d-interior-200-linked-waiting-seats-002-v1.glb",
+  "preview": "120-linked-waiting-seats/ew3d-interior-200-linked-waiting-seats-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.7952,
+    "depth": 0.4725,
+    "height": 0.709
+  },
+  "triangles": 520,
+  "bytes": 72480,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        -0.6911999999999999,
+        0.425,
+        0.0
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-01": {
+      "position": [
+        -0.2304,
+        0.425,
+        0.0
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-02": {
+      "position": [
+        0.2304,
+        0.425,
+        0.0
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-03": {
+      "position": [
+        0.6911999999999999,
+        0.425,
+        0.0
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "2e3d31f0a3ea72c1f7a71a9643150980abccd98e6240becba55c2401e7c349c3",
+  "fileSHA256": "0998aa43809f37895c615985991a9491650da3e0d4a5ec7b04132fcf3de98398",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

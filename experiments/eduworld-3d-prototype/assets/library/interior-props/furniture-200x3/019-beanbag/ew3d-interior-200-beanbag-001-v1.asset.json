@@ -1,0 +1,55 @@
+{
+  "number": 19,
+  "localIndex": 8,
+  "groupNumber": 2,
+  "group": "소파·라운지 좌석",
+  "koreanName": "빈백",
+  "scientificName": "beanbag",
+  "slug": "beanbag",
+  "form": "beanbag",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "12면 오목한 쿠션 · 기본 균형형",
+  "designFeatures": [
+    "12면 오목한 쿠션",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-beanbag-001-v1",
+  "glb": "019-beanbag/ew3d-interior-200-beanbag-001-v1.glb",
+  "preview": "019-beanbag/ew3d-interior-200-beanbag-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.92,
+    "depth": 0.92,
+    "height": 0.59
+  },
+  "triangles": 92,
+  "bytes": 16836,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        0.0,
+        0.355,
+        0.05
+      ],
+      "kind": "seat"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "75e8d9df64db2621fefc5d57e28482c7737b06e6ceadc5b026245d7c9b8e60c3",
+  "fileSHA256": "fca556b1f431829c56d0a1fd299b18fb3856415031a684107dfba72b5fa727df",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

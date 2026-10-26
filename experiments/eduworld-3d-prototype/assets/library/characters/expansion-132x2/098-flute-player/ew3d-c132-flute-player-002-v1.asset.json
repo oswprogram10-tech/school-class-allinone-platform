@@ -1,0 +1,166 @@
+{
+  "number": 98,
+  "groupNumber": 17,
+  "group": "음악·공연",
+  "name": "플루트 연주자",
+  "slug": "flute-player",
+  "kind": "character",
+  "identifyingFeatures": "플루트·악보 소품·연주 손 위치",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "플루트 연주자",
+  "scientificName": "flute player",
+  "form": "flute-player",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-flute-player-002-v1",
+  "glb": "098-flute-player/ew3d-c132-flute-player-002-v1.glb",
+  "preview": "098-flute-player/ew3d-c132-flute-player-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7781,
+    "depth": 0.4243,
+    "height": 1.766
+  },
+  "nominalBodyHeightGameUnits": 1.766,
+  "triangles": 982,
+  "bytes": 134596,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2223985829005982,
+        1.4878015002885168,
+        0.16424430054243128
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.20559910896322173,
+        1.4878015002885168,
+        0.16424430054243128
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.15514180275056935,
+        1.570343912290825,
+        0.1469205844431814
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        -0.04508525341415851,
+        1.570343912290825,
+        0.1469205844431814
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.10011352808236393,
+        1.548944027697634,
+        -0.029373702919772968
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.10011352808236393,
+        0.0,
+        0.00629277140221203
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.2356461305059069,
+        0.0,
+        -0.049754545389478676
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.03541907434117905,
+        0.0,
+        0.06234008819390273
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.10011352808236393,
+        1.0394229659549914,
+        0.5616707287016927
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.10011352808236393,
+        0.05,
+        0.2121392803462397
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "suit 역할 의상",
+    "flute 정적 자세",
+    "bowtie 착용 소품",
+    "flute 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "suit",
+    "headgear": "none",
+    "primary": "flute",
+    "secondary": "bowtie",
+    "pose": "flute"
+  },
+  "visualSignature": "짧은 머리 · suit 역할 의상 · flute 정적 자세 · bowtie 착용 소품 · flute 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "d55e8a536d833f6a504aaef7492536b5978c5c5442d81a9b6cf2ea00c67a72f2",
+  "fileSHA256": "39793bc337e9757f0d47a633782fec67c6331b7481462b50d4319324a3e54c3e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

@@ -1,0 +1,62 @@
+{
+  "number": 197,
+  "koreanName": "오이풀",
+  "scientificName": "Sanguisorba officinalis",
+  "modeledTaxon": "Sanguisorba officinalis",
+  "slug": "sanguisorba-officinalis",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "오이풀"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-sanguisorba-officinalis-001-v1",
+  "glb": "197-sanguisorba-officinalis/ew3d-nature-flower-groundcover-sanguisorba-officinalis-001-v1.glb",
+  "preview": "197-sanguisorba-officinalis/ew3d-nature-flower-groundcover-sanguisorba-officinalis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3531,
+    "depth": 0.4033,
+    "height": 0.5055
+  },
+  "triangles": 1660,
+  "bytes": 215900,
+  "habit": "clump",
+  "floralArchitecture": "catkin",
+  "leafType": "pinnate",
+  "signature": "clump / catkin / pinnate 잎 / 5갈래 기본 화피",
+  "petalColor": "B79BA6",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.01445987560830568,
+        0.0013520152128413715,
+        0.017455863062255772
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.01445987560830568,
+        0.0013520152128413715,
+        0.017455863062255772
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "37a961e619b6dcb2959d9b219919b664fd5427d907f0a890fd818485c0ea65a5",
+  "fileSHA256": "f6cbc0212711acfe79eca5f4ca116f87cc2bfa434dc09040bec60a28881b5893",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

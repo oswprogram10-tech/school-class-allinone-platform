@@ -1,0 +1,167 @@
+{
+  "number": 53,
+  "groupNumber": 9,
+  "group": "소방·구조",
+  "name": "도시 탐색 구조 대원",
+  "slug": "urban-search-rescuer",
+  "kind": "character",
+  "identifyingFeatures": "구조 헬멧·탐색 장비·장갑",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "도시 탐색 구조 대원",
+  "scientificName": "urban search rescuer",
+  "form": "urban-search-rescuer",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-urban-search-rescuer-001-v1",
+  "glb": "053-urban-search-rescuer/ew3d-c132-urban-search-rescuer-001-v1.glb",
+  "preview": "053-urban-search-rescuer/ew3d-c132-urban-search-rescuer-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7742,
+    "depth": 0.5177,
+    "height": 1.784
+  },
+  "nominalBodyHeightGameUnits": 1.732,
+  "triangles": 1090,
+  "bytes": 148372,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.27816950756569475,
+        0.9294633583381419,
+        0.10893710328909403
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.29150158302865026,
+        0.9294633583381419,
+        0.16390536641661857
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.06229414691941662,
+        1.5401107905366413,
+        0.21687478361223306
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.04564353340372243,
+        1.5401107905366413,
+        0.21687478361223306
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.008325306757847095,
+        1.5191229082515867,
+        0.043974610502019604
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.008325306757847095,
+        0.0,
+        0.07895441431044431
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.1232589478426711,
+        0.0,
+        0.07895441431044431
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.1066083343269769,
+        0.0,
+        0.07895441431044431
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.008325306757847095,
+        1.0194114252740911,
+        0.6236399307559144
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.008325306757847095,
+        0.05,
+        0.2588505481823427
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "vest 역할 의상",
+    "single 정적 자세",
+    "helmet 머리 장비",
+    "radio 착용 소품",
+    "detector 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "helmet",
+    "primary": "detector",
+    "secondary": "radio",
+    "pose": "single"
+  },
+  "visualSignature": "뒤로 묶은 머리 · vest 역할 의상 · single 정적 자세 · helmet 머리 장비 · radio 착용 소품 · detector 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "bef111bdb8f85d324398b0be100e0c88b45c45329ac7319912c1e9e96befae88",
+  "fileSHA256": "9aaf821a41923d6ad828859df8e1e67058af40a54eae9f8bc956d610afeda8b7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

@@ -1,0 +1,78 @@
+{
+  "number": 317,
+  "koreanName": "오시멘시스사초",
+  "scientificName": "Carex oshimensis",
+  "modeledTaxon": "Carex oshimensis",
+  "slug": "carex-oshimensis",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "오시멘시스사초"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-carex-oshimensis-001-v1",
+  "glb": "317-carex-oshimensis/ew3d-nature-flower-groundcover-carex-oshimensis-001-v1.glb",
+  "preview": "317-carex-oshimensis/ew3d-nature-flower-groundcover-carex-oshimensis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4399,
+    "depth": 0.5237,
+    "height": 0.27
+  },
+  "triangles": 1644,
+  "bytes": 214500,
+  "habit": "grass",
+  "floralArchitecture": "grass",
+  "leafType": "blade",
+  "signature": "grass / grass / blade 잎",
+  "petalColor": "D1C6A5",
+  "foliageColor": "D5CFA7",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.010167387200279862,
+        0.00013415007039061934,
+        0.027299376461052696
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.05512631444201424,
+        0.00013415007039061934,
+        0.027299376461052696
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.07103617550745991,
+        0.00013415007039061934,
+        0.10168897409362207
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.023202642983858025,
+        0.00013415007039061934,
+        -0.12124165703696739
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "c56579bd3c4f98d39705b55a4b156919fc4b97200ae03ba76fed622256327735",
+  "fileSHA256": "cf6bae7b32ebb107d8b9dce181d4ee881399f977d35512bfa04e30b4d0e7af69",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

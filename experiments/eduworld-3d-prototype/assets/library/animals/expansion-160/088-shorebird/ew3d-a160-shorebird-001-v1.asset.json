@@ -1,0 +1,147 @@
+{
+  "number": 88,
+  "groupNumber": 11,
+  "group": "물가·바다 조류",
+  "koreanName": "도요새",
+  "slug": "shorebird",
+  "silhouetteCue": "긴 부리·가는 다리·작은 몸통",
+  "habitat": "습지·하천·해안",
+  "placement": "ground",
+  "scaleClass": "소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/088-shorebird/ew3d-a160-shorebird-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "shorebird",
+  "form": "shorebird",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-shorebird-001-v1",
+  "glb": "088-shorebird/ew3d-a160-shorebird-001-v1.glb",
+  "preview": "088-shorebird/ew3d-a160-shorebird-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1325,
+    "depth": 0.4606,
+    "height": 0.3363
+  },
+  "triangles": 1052,
+  "bytes": 142736,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.03197780224528724,
+        0.30257524226603866,
+        0.047863871082258466
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.03197780224528724,
+        0.30257524226603866,
+        0.047863871082258466
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.0374,
+        0.0,
+        -0.041226731707317076
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.0374,
+        0.0,
+        -0.041226731707317076
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.22806410161513777,
+        -0.05222673170731708
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.29667410161513774,
+        0.022573268292682927
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.16813705080756886,
+        0.23029326829268293
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "긴 정강이·종별 길이의 목·물가 관찰 부리"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 3,
+    "rearToesPerFoot": 1,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "fd62cbf1b0819bd052d5ff4358dc63df149bf2713d01c4fb88579e0204e83d5c",
+  "fileSHA256": "587b26058786589477f014cf4307710c3cf79671655bdc6cae24c5caab7cea38",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

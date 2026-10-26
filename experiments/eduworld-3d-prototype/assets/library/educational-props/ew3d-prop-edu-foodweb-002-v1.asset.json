@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 29,
+  "slug": "foodweb",
+  "variant": 2,
+  "koreanName": "먹이그물 생태계 디오라마",
+  "variationName": "담수 연못 생태계",
+  "assetId": "ew3d-prop-edu-foodweb-002",
+  "glb": "ew3d-prop-edu-foodweb-002-v1.glb",
+  "preview": "ew3d-prop-edu-foodweb-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3235,
+    "depth": 0.9,
+    "height": 0.6724
+  },
+  "triangles": 1740,
+  "bytes": 225468,
+  "meshSHA256": "c48365d8d192265f2259f86f60d939b623079769d0a0e352a04870e06bf07673",
+  "features": [
+    "freshwater pond plants and fish"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

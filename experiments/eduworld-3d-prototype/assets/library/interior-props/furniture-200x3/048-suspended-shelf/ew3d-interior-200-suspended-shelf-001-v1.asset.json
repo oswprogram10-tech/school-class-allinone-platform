@@ -1,0 +1,70 @@
+{
+  "number": 48,
+  "localIndex": 7,
+  "groupNumber": 5,
+  "group": "책장·선반",
+  "koreanName": "천장 매달림 선반",
+  "scientificName": "suspended shelf",
+  "slug": "suspended-shelf",
+  "form": "suspended-shelf",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "기본 균형형",
+  "designFeatures": [
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-suspended-shelf-001-v1",
+  "glb": "048-suspended-shelf/ew3d-interior-200-suspended-shelf-001-v1.glb",
+  "preview": "048-suspended-shelf/ew3d-interior-200-suspended-shelf-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.05,
+    "depth": 0.3,
+    "height": 0.82
+  },
+  "triangles": 104,
+  "bytes": 19556,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.054,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.414,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "ceiling-mount-02": {
+      "position": [
+        0.0,
+        0.82,
+        0.0
+      ],
+      "kind": "ceiling-mount"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "c0d0c3871c15eb8d38db1fafe76f8a865cb016353e5463acd242afba7f5ab7af",
+  "fileSHA256": "f32a02aa108e2b7f369c2f49e49995d67cff5dfa72c16016ba73899cc93ee8ee",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

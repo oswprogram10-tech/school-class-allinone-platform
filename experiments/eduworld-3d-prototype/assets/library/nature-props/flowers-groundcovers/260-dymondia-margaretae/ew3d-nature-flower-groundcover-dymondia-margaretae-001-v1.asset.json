@@ -1,0 +1,78 @@
+{
+  "number": 260,
+  "koreanName": "디몬디아",
+  "scientificName": "Dymondia margaretae",
+  "modeledTaxon": "Dymondia margaretae",
+  "slug": "dymondia-margaretae",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "디몬디아"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-dymondia-margaretae-001-v1",
+  "glb": "260-dymondia-margaretae/ew3d-nature-flower-groundcover-dymondia-margaretae-001-v1.glb",
+  "preview": "260-dymondia-margaretae/ew3d-nature-flower-groundcover-dymondia-margaretae-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2251,
+    "depth": 0.2678,
+    "height": 0.0711
+  },
+  "triangles": 6720,
+  "bytes": 854144,
+  "habit": "mat",
+  "floralArchitecture": "daisy",
+  "leafType": "lance",
+  "signature": "mat / daisy / lance 잎 / 12갈래 기본 화피",
+  "petalColor": "E4D17F",
+  "foliageColor": "B6C6B4",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.011022025131136773,
+        0.0015262437477787248,
+        0.029681909918976568
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04379931101263992,
+        0.0015262437477787248,
+        0.029681909918976568
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.04817939609399913,
+        0.0015262437477787248,
+        0.08391561294090512
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.020525372554432104,
+        0.0015262437477787248,
+        -0.07861186439463663
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "404e6f843eeccc28b259d08e506edbf2670614019db9c0660b856e23e8e2f9db",
+  "fileSHA256": "666375d761e958e3e315a796b39fc089dc19f4ecb4b88126bf0387cce282d27d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

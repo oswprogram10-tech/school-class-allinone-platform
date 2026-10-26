@@ -1,0 +1,167 @@
+{
+  "number": 52,
+  "groupNumber": 9,
+  "group": "소방·구조",
+  "name": "수상 인명구조원",
+  "slug": "water-lifeguard",
+  "kind": "character",
+  "identifyingFeatures": "구명 조끼·구조 튜브·호루라기",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "수상 인명구조원",
+  "scientificName": "water lifeguard",
+  "form": "water-lifeguard",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-water-lifeguard-002-v1",
+  "glb": "052-water-lifeguard/ew3d-c132-water-lifeguard-002-v1.glb",
+  "preview": "052-water-lifeguard/ew3d-c132-water-lifeguard-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0025,
+    "depth": 0.4589,
+    "height": 1.8005
+  },
+  "nominalBodyHeightGameUnits": 1.748,
+  "triangles": 1350,
+  "bytes": 181108,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.44675894310007225,
+        1.2305597230236585,
+        0.09330063473744953
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2895595796927725,
+        0.9380496249278708,
+        0.09330063473744953
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.06750447108622341,
+        1.554338141950375,
+        0.1467593768032314
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.0414303240666906,
+        1.554338141950375,
+        0.1467593768032314
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.013037073509766406,
+        1.5331563762261973,
+        -0.027738026543566052
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.013037073509766406,
+        0.0,
+        0.007564916330063495
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.14718825642955868,
+        0.0,
+        -0.047911136757068644
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.12111410941002587,
+        0.0,
+        0.06304096941719563
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.013037073509766406,
+        1.0288286208886324,
+        0.5572821696480093
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.013037073509766406,
+        0.05,
+        0.22946912867859204
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "sport 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "lifevest 착용 소품",
+    "rescuering 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "sport",
+    "headgear": "cap",
+    "primary": "rescuering",
+    "secondary": "lifevest",
+    "pose": "single"
+  },
+  "visualSignature": "턱선 길이 머리 · sport 역할 의상 · single 정적 자세 · cap 머리 장비 · lifevest 착용 소품 · rescuering 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "2a4e250277040aa1a131106d96d18bb302477a1ade9b65d6326b9d07fe2e52fd",
+  "fileSHA256": "f037b0773cde07efaba32c4a098d74ddc197c294ee758a7d04c952b6dd42c1dc",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

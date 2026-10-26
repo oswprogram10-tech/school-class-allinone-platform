@@ -1,0 +1,86 @@
+{
+  "number": 327,
+  "koreanName": "들잔디",
+  "scientificName": "Zoysia japonica",
+  "modeledTaxon": "Zoysia japonica",
+  "slug": "zoysia-japonica",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "들잔디"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-zoysia-japonica-002-v1",
+  "glb": "327-zoysia-japonica/ew3d-nature-flower-groundcover-zoysia-japonica-002-v1.glb",
+  "preview": "327-zoysia-japonica/ew3d-nature-flower-groundcover-zoysia-japonica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2237,
+    "depth": 0.3191,
+    "height": 0.0853
+  },
+  "triangles": 2640,
+  "bytes": 339392,
+  "habit": "grass",
+  "floralArchitecture": "grass",
+  "leafType": "blade",
+  "signature": "grass / grass / blade 잎",
+  "petalColor": "C1CB9B",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.012617589124829402,
+        0.0,
+        -0.005007808502811142
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04242382482659435,
+        0.0,
+        0.004212340664153281
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.056473376943623095,
+        0.0,
+        0.027656781375976526
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.05172222307510127,
+        0.0,
+        -0.1008121863500051
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.055891342483989345,
+        0.0,
+        0.11204836462844438
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "dc82279881ba22eb0f39f93df7b9fe6f3f348d0e092dc38803ea4bc5ce6a3849",
+  "fileSHA256": "7253cc45c81ac4a306760d905b532f26bb2a08b36518b1c454a1e5d08e47f020",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

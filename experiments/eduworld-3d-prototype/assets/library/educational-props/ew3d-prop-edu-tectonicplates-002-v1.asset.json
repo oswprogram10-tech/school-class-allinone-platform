@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 33,
+  "slug": "tectonicplates",
+  "variant": 2,
+  "koreanName": "이동식 판 구조 지형 모형",
+  "variationName": "발산·해령 경계",
+  "assetId": "ew3d-prop-edu-tectonicplates-002",
+  "glb": "ew3d-prop-edu-tectonicplates-002-v1.glb",
+  "preview": "ew3d-prop-edu-tectonicplates-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4,
+    "depth": 0.875,
+    "height": 0.6867
+  },
+  "triangles": 312,
+  "bytes": 45560,
+  "meshSHA256": "beecd649dfd25faab4a5cb519639f5da8d645ea38723d22fcad9781adb329d09",
+  "features": [
+    "divergent ridge with rising magma"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

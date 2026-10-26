@@ -1,0 +1,80 @@
+{
+  "number": 116,
+  "koreanName": "동백나무",
+  "scientificName": "Camellia japonica",
+  "slug": "camellia-japonica",
+  "groupNumber": 24,
+  "group": "상록 관상수",
+  "architecture": "shrub",
+  "leafType": "oval",
+  "signature": "두꺼운 상록 잎·붉은 꽃",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-camellia-japonica-003-v1",
+  "glb": "116-camellia-japonica/ew3d-nature-broadleaf-camellia-japonica-003-v1.glb",
+  "preview": "116-camellia-japonica/ew3d-nature-broadleaf-camellia-japonica-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.3628,
+    "depth": 4.64,
+    "height": 2.954
+  },
+  "triangles": 4688,
+  "bytes": 598564,
+  "geometrySHA256": "e90e58fb127085ccc4dd60347dfc20cf4fac42e102d44320fb61466c61da1381",
+  "fileSHA256": "843737266de932ada558f4dc96b01e392b670d12c1148bd1169531d5b0faf39e",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        0.0017912311131518255,
+        0.007116604470398395,
+        -0.24100908416634237
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.04401883792530784,
+        0.6147166044703984,
+        -0.2015203108005849
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.03278703360257115,
+        2.3767566044703985,
+        0.1831918404011706
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.1318492,
+      "height": 0.6076,
+      "center": [
+        0.0017912311131518255,
+        0.3109166044703984,
+        -0.24100908416634237
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

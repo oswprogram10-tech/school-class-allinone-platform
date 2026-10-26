@@ -1,0 +1,65 @@
+{
+  "number": 267,
+  "koreanName": "왜개연꽃형",
+  "scientificName": "Nuphar japonica",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "spatterdock",
+  "height": 0.13,
+  "seed": 2573873719,
+  "variantCount": 2,
+  "slug": "nuphar-japonica",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "뜬잎·작은 노란 잔 모양 꽃",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-nuphar-japonica-001-v1",
+  "glb": "267-nuphar-japonica/ew3d-nature-landscape-plus-nuphar-japonica-001-v1.glb",
+  "preview": "267-nuphar-japonica/ew3d-nature-landscape-plus-nuphar-japonica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8035,
+    "depth": 1.0268,
+    "height": 0.1971
+  },
+  "triangles": 1188,
+  "bytes": 156380,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        -0.022885218131066254,
+        0.12810695402827216,
+        0.0047479145179227245
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        -0.022885218131066254,
+        -0.011893045971727856,
+        0.0047479145179227245
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "91b87cdd4ceebe4afbefda21adedf0e1a5512a56a709f7573a0f1fe96caf8f8c",
+  "fileSHA256": "a9b9b18686f1d510ec4f5d68b70b9c634ee0ca1a5819e9226ff8b61466529dc4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

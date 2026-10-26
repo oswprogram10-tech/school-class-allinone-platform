@@ -1,0 +1,78 @@
+{
+  "number": 311,
+  "koreanName": "포복장미",
+  "scientificName": "Rosa groundcover cultivars",
+  "modeledTaxon": "Rosa groundcover cultivars",
+  "slug": "rosa-groundcover-cultivars",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "horticultural-form",
+  "scopeNote": "지피 장미 원예형",
+  "sourceLabels": [
+    "포복장미"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-rosa-groundcover-cultivars-001-v1",
+  "glb": "311-rosa-groundcover-cultivars/ew3d-nature-flower-groundcover-rosa-groundcover-cultivars-001-v1.glb",
+  "preview": "311-rosa-groundcover-cultivars/ew3d-nature-flower-groundcover-rosa-groundcover-cultivars-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8002,
+    "depth": 0.8106,
+    "height": 0.2544
+  },
+  "triangles": 9474,
+  "bytes": 1201276,
+  "habit": "woody-mat",
+  "floralArchitecture": "rose",
+  "leafType": "pinnate",
+  "signature": "woody-mat / rose / pinnate 잎 / 8갈래 기본 화피",
+  "petalColor": "E2B5C5",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.00508373650973909,
+        0.003446904524258673,
+        0.0352311221244867
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04762933878530878,
+        0.003446904524258673,
+        0.0352311221244867
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.10029262555248618,
+        0.003446904524258673,
+        0.12245082912705689
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.01019973357653374,
+        0.003446904524258673,
+        -0.13892905391985835
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "f42f5c9db5402598ee7895610306aeb8572f7476ea1f8f9cf986f32e8130f765",
+  "fileSHA256": "6b566e8ebaeacb7ecd3fdcf82d9d9e2b2d645bdf5bb11847ac15890a7071fe8a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

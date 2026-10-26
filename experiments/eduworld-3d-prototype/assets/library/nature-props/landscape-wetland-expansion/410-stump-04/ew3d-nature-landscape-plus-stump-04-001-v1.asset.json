@@ -1,0 +1,62 @@
+{
+  "number": 410,
+  "koreanName": "속 빈 그루터기",
+  "scientificName": "designed landscape asset",
+  "group": "그루터기",
+  "groupNumber": 15,
+  "kind": "extra",
+  "form": "stump",
+  "designIndex": 3,
+  "variantCount": 1,
+  "seed": 11407,
+  "height": 1.0,
+  "slug": "stump-04",
+  "placement": "ground-root",
+  "sourceScope": "게임용 독자 조형",
+  "visualSignature": "속 빈 그루터기",
+  "variant": 1,
+  "variantName": "속 빈 그루터기",
+  "assetId": "ew3d-nature-landscape-plus-stump-04-001-v1",
+  "glb": "410-stump-04/ew3d-nature-landscape-plus-stump-04-001-v1.glb",
+  "preview": "410-stump-04/ew3d-nature-landscape-plus-stump-04-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4069,
+    "depth": 1.4069,
+    "height": 0.702
+  },
+  "triangles": 360,
+  "bytes": 51828,
+  "anchors": {
+    "interaction": {
+      "position": [
+        0.0,
+        0.30034778947024066,
+        0.5
+      ],
+      "kind": "optional-inspect-trigger"
+    },
+    "placement": {
+      "position": [
+        0.0,
+        0.0003477894702406844,
+        0.0
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "2d3708a8b4d6ca67f7f34a86936aa3cb3e2fc3c3c43fcde1fef6ea26d3dac71f",
+  "fileSHA256": "5b43779376c2f12ffaad2f0b73199b1bd20d94940efb473e5b8c5743a5d65050",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

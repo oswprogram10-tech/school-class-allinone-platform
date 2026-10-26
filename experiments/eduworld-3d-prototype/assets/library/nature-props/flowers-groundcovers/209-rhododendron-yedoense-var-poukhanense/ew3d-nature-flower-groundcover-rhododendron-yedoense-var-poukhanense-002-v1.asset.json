@@ -1,0 +1,62 @@
+{
+  "number": 209,
+  "koreanName": "산철쭉",
+  "scientificName": "Rhododendron yedoense var poukhanense",
+  "modeledTaxon": "Rhododendron yedoense var poukhanense",
+  "slug": "rhododendron-yedoense-var-poukhanense",
+  "groupNumber": 5,
+  "group": "꽃 관목",
+  "groups": [
+    "꽃 관목"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "산철쭉"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-rhododendron-yedoense-var-poukhanense-002-v1",
+  "glb": "209-rhododendron-yedoense-var-poukhanense/ew3d-nature-flower-groundcover-rhododendron-yedoense-var-poukhanense-002-v1.glb",
+  "preview": "209-rhododendron-yedoense-var-poukhanense/ew3d-nature-flower-groundcover-rhododendron-yedoense-var-poukhanense-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2239,
+    "depth": 1.1779,
+    "height": 0.882
+  },
+  "triangles": 3014,
+  "bytes": 386548,
+  "habit": "shrub",
+  "floralArchitecture": "funnel",
+  "leafType": "oval",
+  "signature": "shrub / funnel / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "D6ADD0",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.017279526722759897,
+        0.0,
+        -0.04833364301940685
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.017279526722759897,
+        0.0,
+        -0.04833364301940685
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "b24bd53483e456c42a1c3390fb623a7ce1bd779acb506ae7da904afa6dba22e7",
+  "fileSHA256": "1a360d5f7eb49738ef5fb5f6c193e977319cb149b55b4580bc2197ed22d5ccdf",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

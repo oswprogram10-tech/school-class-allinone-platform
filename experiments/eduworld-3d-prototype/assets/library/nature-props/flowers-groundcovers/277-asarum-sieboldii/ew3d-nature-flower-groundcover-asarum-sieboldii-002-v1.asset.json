@@ -1,0 +1,86 @@
+{
+  "number": 277,
+  "koreanName": "족도리풀",
+  "scientificName": "Asarum sieboldii",
+  "modeledTaxon": "Asarum sieboldii",
+  "slug": "asarum-sieboldii",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "족도리풀"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-asarum-sieboldii-002-v1",
+  "glb": "277-asarum-sieboldii/ew3d-nature-flower-groundcover-asarum-sieboldii-002-v1.glb",
+  "preview": "277-asarum-sieboldii/ew3d-nature-flower-groundcover-asarum-sieboldii-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.416,
+    "depth": 0.4957,
+    "height": 0.1165
+  },
+  "triangles": 3496,
+  "bytes": 447504,
+  "habit": "mat",
+  "floralArchitecture": "foliage",
+  "leafType": "heart",
+  "signature": "mat / foliage / heart 잎",
+  "petalColor": "9DAF98",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.006722446395152584,
+        0.003123967577071108,
+        -0.028627125865549163
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.02435545501193218,
+        0.003123967577071108,
+        -0.01901360439854393
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.07876113833465373,
+        0.003123967577071108,
+        0.005431079736566209
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.03405056401201958,
+        0.003123967577071108,
+        -0.12851894175580214
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.03839755647494622,
+        0.003123967577071108,
+        0.09342318079053057
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "90c1ab3c3545582609165793b50e98934dcf2f0b42b2bb1f42268002385ca4b5",
+  "fileSHA256": "0a2e4d09baa7bcbe6c1dab1b5c8800c1601a5e9598127dcdeb887d5aeba863f2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

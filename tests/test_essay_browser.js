@@ -304,6 +304,91 @@ test('Teacher Pilot UI: dashboard shows report error instead of inventing zero s
   assert.ok(text.includes('제출 현황을 불러오지 못했습니다.'));
 });
 
+test('Teacher Pilot UI: dashboard renders one class help queue with inline status actions',async()=>{
+  const h=harness(async()=>({ok:true,json:async()=>({})}),async()=>({ok:true,json:async()=>[]}));
+  vm.runInContext("classId='c1';classes=[{id:'c1',name:'5-2',owner:true,permissions:[]}];assignments=[];problems=[];",h.context);
+  let requests=[{id:'hr1_demo_a1_s1',class_id:'c1',context_type:'assignment',context_id:'a1',context_title:'증발 과제',student_name:'학생A',status:'requested',status_label:'도움 요청',active:true,requested_at:'2026-10-25T01:00:00Z',acknowledged_at:null,resolved_at:null}];
+  let posted=null;
+  const queuePayload=()=>({class_id:'c1',class_name:'5-2',items:requests,counts:{requested:requests.filter(r=>r.status==='requested').length,acknowledged:requests.filter(r=>r.status==='acknowledged').length,resolved:requests.filter(r=>r.status==='resolved').length},active_count:requests.filter(r=>r.active).length});
+  h.context.fetch=async(url,options={})=>{
+    if(url.includes('/help-request-status')){
+      posted=JSON.parse(options.body);
+      const status=posted.status;
+      requests=[{...requests[0],status,status_label:status==='acknowledged'?'확인함':'지원 완료',active:status!=='resolved',acknowledged_at:'2026-10-25T01:02:00Z',acknowledged_by:'김선생',resolved_at:status==='resolved'?'2026-10-25T01:05:00Z':null,resolved_by:status==='resolved'?'김선생':null}];
+      return {ok:true,json:async()=>({})};
+    }
+    if(url.includes('/help-requests'))return {ok:true,json:async()=>queuePayload()};
+    if(url.includes('/students'))return {ok:true,json:async()=>[]};
+    if(url.includes('/statistics'))return {ok:true,json:async()=>({groups:[]})};
+    return {ok:true,json:async()=>[]};
+  };
+  const helpCount=()=>{
+    const filter=all(h.elements.workspace).find(n=>n.tagName==='BUTTON'&&String(n['aria-label']||'').startsWith('도움 요청,'));
+    return filter?.children.find(c=>String(c.className||'')==='teacher-action-filter-count')?.textContent;
+  };
+  await vm.runInContext("dashboard($('workspace'))",h.context);
+  let text=all(h.elements.workspace).map(n=>n.textContent).join(' ');
+  assert.ok(text.includes('학생A · 증발 과제'),'help row shows requester and activity');
+  assert.ok(text.includes('5-2 · 과제 · 요청'),'help row shows class, context, and request time');
+  assert.ok(text.includes('도움 요청'),'help row shows the current status');
+  assert.equal(helpCount(),'1','pending help count reflects the active request');
+  const confirm=all(h.elements.workspace).find(n=>n.tagName==='BUTTON'&&n.textContent==='확인');
+  assert.ok(confirm,'requested help row offers 확인');
+  await confirm.onclick();
+  assert.deepEqual(posted,{class_id:'c1',request_id:'hr1_demo_a1_s1',status:'acknowledged'});
+  text=all(h.elements.workspace).map(n=>n.textContent).join(' ');
+  assert.ok(text.includes('확인함'),'acknowledged status is shown after reload');
+  assert.equal(helpCount(),'1','acknowledged help request is still pending teacher support');
+  const resolve=all(h.elements.workspace).find(n=>n.tagName==='BUTTON'&&n.textContent==='지원 완료');
+  assert.ok(resolve,'acknowledged help row offers 지원 완료');
+  await resolve.onclick();
+  assert.deepEqual(posted,{class_id:'c1',request_id:'hr1_demo_a1_s1',status:'resolved'});
+  text=all(h.elements.workspace).map(n=>n.textContent).join(' ');
+  assert.ok(text.includes('지원 완료'),'resolved status stays visible as a read-only record');
+  assert.ok(text.includes('처리 완료'),'resolved help row has no further action button');
+  assert.equal(helpCount(),'0','resolved help request no longer counts as pending work');
+});
+
+test('Teacher Pilot UI: A01 shows deadline and teacher wait as separate clocks with explicit sort modes',async()=>{
+  const h=harness(async()=>({ok:true,json:async()=>({})}),async()=>({ok:true,json:async()=>[]}));
+  const now=Date.now(),iso=ms=>new Date(ms).toISOString();
+  h.context.__clock={past:iso(now-2*86400000),soon:iso(now+1*86400000),later:iso(now+3*86400000),
+    waitedLong:iso(now-3*86400000),waitedShort:iso(now-3600000)};
+  vm.runInContext("classId='c1';classes=[{id:'c1',name:'5-2',owner:true,permissions:[]}];assignments=["+
+    "{id:'a1',class_id:'c1',class_name:'5-2',title:'기한 지난 과제',state:'active',due_at:__clock.past},"+
+    "{id:'a2',class_id:'c1',class_name:'5-2',title:'오래 기다린 과제',state:'active',due_at:__clock.later},"+
+    "{id:'a3',class_id:'c1',class_name:'5-2',title:'곧 마감 과제',state:'active',due_at:__clock.soon}"+
+    "];problems=[];",h.context);
+  h.context.fetch=async(url)=>{
+    if(url.includes('/submissions')){
+      if(url.includes('assignment_id=a1'))return {ok:true,json:async()=>({students:[{student_id:'s1',submission_status:'submitted',grading_status:'ungraded',submitted_at:h.context.__clock.waitedShort}]})};
+      if(url.includes('assignment_id=a2'))return {ok:true,json:async()=>({students:[{student_id:'s1',submission_status:'submitted',grading_status:'ungraded',submitted_at:h.context.__clock.waitedLong}]})};
+      return {ok:true,json:async()=>({students:[{student_id:'s1',submission_status:'not_started',grading_status:''}]})};
+    }
+    if(url.includes('/students'))return {ok:true,json:async()=>[{id:'s1'}]};
+    if(url.includes('/statistics'))return {ok:true,json:async()=>({groups:[]})};
+    return {ok:true,json:async()=>[]};
+  };
+  await vm.runInContext("dashboard($('workspace'))",h.context);
+  const rows=()=>all(h.elements.workspace).filter(n=>String(n.dataset.actionId||'').startsWith('grading:')||String(n.dataset.actionId||'').startsWith('missing:'));
+  const ids=()=>rows().map(n=>n.dataset.actionId);
+  const text=all(h.elements.workspace).map(n=>n.textContent).join(' ');
+  assert.ok(text.includes('마감 지남'),'overdue assignment shows a deadline label');
+  assert.ok(text.includes('교사 처리 대기'),'teacher wait is labelled separately from the deadline');
+  assert.ok(!text.includes('기한·대기 정보 없음'),'missing clocks are not collapsed into one ambiguous label');
+  assert.deepEqual(ids(),['grading:a1','grading:a2','missing:a3'],'default priority: overdue, then waiting, then upcoming');
+  const sort=all(h.elements.workspace).find(n=>n.tagName==='SELECT'&&n['ariaLabel']==='처리 목록 정렬 기준');
+  assert.ok(sort,'sort selector is rendered');
+  sort.value='wait';sort.onchange();
+  assert.deepEqual(ids(),['grading:a2','grading:a1','missing:a3'],'wait sort uses teacher wait time only, longest first');
+  sort.value='due';sort.onchange();
+  assert.deepEqual(ids(),['grading:a1','missing:a3','grading:a2'],'due sort uses assignment deadlines only');
+  const updated=all(h.elements.workspace).map(n=>n.textContent).join(' ');
+  assert.ok(updated.includes('교사 처리 대기 시간은 정렬에 쓰지 않습니다'),'active sort explains which clock it uses');
+  sort.value='class';sort.onchange();
+  assert.ok(all(h.elements.workspace).some(n=>n.tagName==='SELECT'&&n['ariaLabel']==='처리 목록 정렬 기준'),'sort control survives re-render');
+});
+
 test('Teacher Pilot UI: classView renders compact roster rows and accessible credentialModal on code issue',async()=>{
   const h=harness(async()=>({ok:true,json:async()=>({})}));
   vm.runInContext("classId='c1';classes=[{id:'c1',name:'5-2',owner:true}];",h.context);
@@ -1531,4 +1616,79 @@ test('AI Authoring UI: teacher unlinked draft history listing, load, and deletio
   assert.ok(deleteReq);
   assert.equal(deleteReq.body.job_id, 'job_hist_1');
   assert.ok(h.elements.notice.textContent.includes('AI 저작 이력을 삭제했습니다.'));
+});
+
+test('Teacher Pilot UI: A06 per-student evidence separates submitted/confirmed/published and links to the assignment',async()=>{
+  const h=harness(async()=>({ok:true,json:async()=>({})}),async()=>({ok:true,json:async()=>[]}));
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../학생용_프로그램/essay-extra.js'),'utf8'),h.context);
+  vm.runInContext("classId='c1';",h.context);
+  const payload={
+    standards_progress:[{id:'st1',code:'[6과01-01]',body:'기준',subject:'과학',grade_band:'6',content_area:'물질',assignment_count:1,submitted_count:3,evaluated_count:2,published_count:1,latest_submitted_at:'2026-10-22T01:00:00Z',latest_evaluated_at:'2026-10-23T01:00:00Z',status:'evaluated',status_label:'교사 평가 기록 있음'}],
+    standards_scope_note:'성취기준 집계는 학급 전체 누적입니다.',
+    student_evidence_scope_note:'학생별 근거는 분석·명부 권한을 통과한 교사에게만 표시합니다.',
+    student_evidence:[
+      {standard_id:'st1',student_id:'s1',student_name:'김하나',student_number:'1',assignment_id:'a1',assignment_title:'증발 실험',answer_version:2,submitted_at:'2026-10-20T01:00:00Z',teacher_confirmed_at:null,published_at:null,status:'submitted',status_label:'제출'},
+      {standard_id:'st1',student_id:'s2',student_name:'이둘',student_number:'2',assignment_id:'a1',assignment_title:'증발 실험',answer_version:1,submitted_at:'2026-10-21T01:00:00Z',teacher_confirmed_at:'2026-10-22T02:00:00Z',published_at:null,status:'teacher_confirmed',status_label:'교사 확인'},
+      {standard_id:'st1',student_id:'s3',student_name:'박셋',student_number:'3',assignment_id:'a1',assignment_title:'증발 실험',answer_version:3,submitted_at:'2026-10-22T01:00:00Z',teacher_confirmed_at:'2026-10-23T02:00:00Z',published_at:'2026-10-23T02:00:00Z',status:'published',status_label:'공개된 평가'}
+    ]
+  };
+  const calls=[];
+  h.context.fetch=async url=>{calls.push(url);return {ok:true,json:async()=>payload};};
+  await vm.runInContext("standardsEvidenceCard($('workspace'))",h.context);
+  const text=all(h.elements.workspace).map(n=>n.textContent).join(' ');
+  assert.ok(text.includes('학생별·기간별 근거'));
+  assert.ok(text.includes('김하나')&&text.includes('이둘')&&text.includes('박셋'));
+  assert.ok(text.includes('제출')&&text.includes('교사 확인')&&text.includes('공개된 평가'));
+  assert.ok(text.includes('v2'),'current answer version is shown without exposing the answer body');
+  assert.ok(text.includes('이 카드의 학생·기간 필터는 아래 학생별 근거 목록에만 적용됩니다'));
+  assert.equal(all(h.elements.workspace).filter(n=>n.tagName==='BUTTON'&&n.textContent==='과제·답안 열기').length,3,'each evidence row links to its assignment');
+  const who=all(h.elements.workspace).find(n=>n.tagName==='SELECT'&&n.name==='evidenceStudent');
+  assert.ok(who,'student filter exists inside the evidence card');
+  const cellText=()=>all(h.elements.workspace).filter(n=>n.tagName==='TD').map(n=>n.textContent).join(' ');
+  who.value='s2';who.onchange();
+  const filtered=cellText();
+  assert.ok(filtered.includes('이둘'));
+  assert.ok(!filtered.includes('김하나'),'student filter hides other students evidence only');
+  const since=all(h.elements.workspace).find(n=>n.tagName==='INPUT'&&n.name==='evidenceSince');
+  since.value='2026-10-22';since.onchange();
+  assert.ok(!cellText().includes('이둘'),'period filter applies to the per-student evidence list');
+});
+
+test('A05 curriculum import clearly assigns teacher responsibility and requires both acknowledgements',async()=>{
+  const h=harness(async()=>({ok:true,json:async()=>({})}),async()=>({ok:true,json:async()=>[]}),'teacher');
+  const source=fs.readFileSync(path.join(__dirname,'../학생용_프로그램/essay-curriculum.js'),'utf8');
+  vm.runInContext(source,h.context);
+  const imports=[];
+  h.context.fetch=async(url,options)=>{
+    const body=options?.body?JSON.parse(options.body):null;
+    if(url.endsWith('/curriculum-preview'))return {ok:true,json:async()=>({
+      count:1,notice:'합성 자료 미리보기',preview_hash:'preview-hash',
+      package:{release:{title:'합성 자료',edition:'합성판',source_title:'합성 원문',source_url:'https://example.org/source',
+        license_name:'합성 이용 조건',license_url:'https://example.org/license',review_note:'합성 검수 메모'},
+        standards:[{code:'SYN-01',subject:'과학',grade_band:'3',body:'합성 성취기준'}]}
+    })};
+    if(url.endsWith('/curriculum-import')){imports.push(body);return {ok:true,json:async()=>({created:true})};}
+    return {ok:true,json:async()=>({releases:[],total:0,standards:[]})};
+  };
+  const parent=new Element('div');h.context.testParent=parent;
+  await vm.runInContext('curriculumView(testParent)',h.context);
+  const initialText=all(parent).map(n=>n.textContent).join(' ');
+  assert.match(initialText,/교육과정 파일은 교사가 직접 준비해야 합니다/);
+  assert.match(initialText,/책임은 전적으로 등록한 교사에게 있습니다/);
+  const file=all(parent).find(n=>n.tagName==='INPUT'&&n.name==='curriculumFile');
+  const document={format:'think-grow-curriculum/v1',release:{title:'합성 자료',edition:'합성판'},standards:[]};
+  file.files=[{size:Buffer.byteLength(JSON.stringify(document)),text:async()=>JSON.stringify(document)}];
+  file.onchange();
+  await all(parent).find(n=>n.tagName==='BUTTON'&&n.textContent==='파일 미리보기').onclick();
+  const previewText=all(parent).map(n=>n.textContent).join(' ');
+  assert.equal((previewText.match(/책임은 전적으로 등록한 교사에게 있습니다/g)||[]).length,2,
+    'the teacher responsibility notice appears in the page and preview');
+  const save=all(parent).find(n=>n.tagName==='BUTTON'&&n.textContent==='검수한 교육과정 저장');
+  assert.equal(save.disabled,true);
+  const reviewed=all(parent).find(n=>n.tagName==='INPUT'&&n.name==='catalogReviewed');
+  const responsibility=all(parent).find(n=>n.tagName==='INPUT'&&n.name==='catalogResponsibility');
+  reviewed.checked=true;reviewed.onchange();assert.equal(save.disabled,true,'review acknowledgement alone does not enable save');
+  responsibility.checked=true;responsibility.onchange();assert.equal(save.disabled,false);
+  await save.onclick();
+  assert.equal(imports.length,1);assert.equal(imports[0].reviewed,true);
 });

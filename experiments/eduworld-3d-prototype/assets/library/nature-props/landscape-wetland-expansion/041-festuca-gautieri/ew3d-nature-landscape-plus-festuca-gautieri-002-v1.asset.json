@@ -1,0 +1,81 @@
+{
+  "number": 41,
+  "koreanName": "곰털풀",
+  "scientificName": "Festuca gautieri",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "tuft",
+  "height": 0.18,
+  "seed": 4131564145,
+  "variantCount": 2,
+  "slug": "festuca-gautieri",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "낮은 잎 다발",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-festuca-gautieri-002-v1",
+  "glb": "041-festuca-gautieri/ew3d-nature-landscape-plus-festuca-gautieri-002-v1.glb",
+  "preview": "041-festuca-gautieri/ew3d-nature-landscape-plus-festuca-gautieri-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3919,
+    "depth": 0.3713,
+    "height": 0.1644
+  },
+  "triangles": 2256,
+  "bytes": 290924,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.13139170652737253,
+        0.00017775242030136,
+        0.024767196363359834
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.11878909775770011,
+        0.00017775242030136,
+        0.12203814167271257
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -1.9915713948204933e-05,
+        0.00017775242030136,
+        -0.1186815148382567
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.012608293472627458,
+        0.00017775242030136,
+        0.024767196363359834
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "a2652aedd36b27e4de98b21b01ab23b8fa8d58e0a486cf9f8530eb529054a156",
+  "fileSHA256": "e6833ea011243a5a0ca19bba1426b592fc50694e37159bad0e06b8817a558c6c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

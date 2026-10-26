@@ -5,11 +5,10 @@ AI, retention, and export APIs remain unavailable until their own contracts
 and transactional authorization are implemented.
 """
 import hashlib
-import secrets
 import uuid
 from datetime import datetime, timezone
 
-from .identity import IdentityError, _password_hash, _timestamp
+from .identity import IdentityError, _timestamp
 
 
 CLASS_ACTIONS = ["read", "assign", "grade", "publish", "export", "analyze", "game"]
@@ -186,8 +185,7 @@ class ClassroomDataService:
 
         student_id = uuid.uuid4().hex
         login = "s-" + student_id[:16]
-        code = secrets.token_urlsafe(12)
-        salt = secrets.token_hex(16)
+        code, credential_fields = self.identity.new_student_access_code(student_id)
         created = datetime.now(timezone.utc)
         student_ref = self.db.collection("students").document(student_id)
         login_ref = self.db.collection("studentLogins").document(hashlib.sha256(login.casefold().encode("utf-8")).hexdigest())
@@ -199,8 +197,7 @@ class ClassroomDataService:
             existing = login_ref.get(transaction=tx)
             if existing.exists:
                 raise IdentityError("학생 접속 ID를 안전하게 만들지 못했습니다. 다시 시도해 주세요.", 409, "STUDENT_LOGIN_CONFLICT")
-            tx.create(student_ref, {"uid": student_id, "login": login, "code_salt": salt,
-                                     "code_hash": _password_hash(code, salt), "name": name,
+            tx.create(student_ref, {"uid": student_id, "login": login, **credential_fields, "name": name,
                                      "active": True, "created_at": created})
             tx.create(login_ref, {"student_id": student_id, "created_at": created})
             tx.create(membership_ref, {"student_id": student_id, "class_id": class_id,

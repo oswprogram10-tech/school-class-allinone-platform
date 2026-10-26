@@ -1,0 +1,79 @@
+{
+  "number": 91,
+  "koreanName": "이팝나무",
+  "scientificName": "Chionanthus retusus",
+  "slug": "chionanthus-retusus",
+  "groupNumber": 19,
+  "group": "꽃이 돋보이는 나무",
+  "architecture": "flowering",
+  "leafType": "oval",
+  "signature": "쌀알 같은 가는 흰 꽃·넓은 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-chionanthus-retusus-002-v1",
+  "glb": "091-chionanthus-retusus/ew3d-nature-broadleaf-chionanthus-retusus-002-v1.glb",
+  "preview": "091-chionanthus-retusus/ew3d-nature-broadleaf-chionanthus-retusus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.7033,
+    "depth": 6.8326,
+    "height": 5.3292
+  },
+  "triangles": 8108,
+  "bytes": 1029336,
+  "geometrySHA256": "69b6f12db577c0a6d41a7924bd1f282f1f4e9e20f0d5f60f50210f33e6b2c6c0",
+  "fileSHA256": "04257f1e56d83dcf5973c6dc1e0ea6a065eb397341d0efd5a24477faf1a4f711",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        0.1125519647211426,
+        0.005869917158847975,
+        0.0383637926017526
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.11686576063253204,
+        1.7620299171588483,
+        0.08653215296039961
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.07195557038923556,
+        4.286509917158849,
+        0.06048324074873941
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.2765952,
+      "height": 1.7561600000000004,
+      "center": [
+        0.1125519647211426,
+        0.8839499171588482,
+        0.0383637926017526
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

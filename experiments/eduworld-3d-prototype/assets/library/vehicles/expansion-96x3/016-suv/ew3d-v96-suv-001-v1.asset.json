@@ -1,0 +1,134 @@
+{
+  "number": 16,
+  "groupNumber": 3,
+  "group": "승용차",
+  "name": "스포츠유틸리티차",
+  "slug": "suv",
+  "identifyingStructure": "높은 차체·큰 휠 아치",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "스포츠유틸리티차",
+  "scientificName": "suv",
+  "form": "suv",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "2축 바퀴 · 3줄 적재대 · 높은 휠아치·루프랙 · 차체 길이·프레임 설계 1",
+  "designFeatures": [
+    "2축 바퀴",
+    "3줄 적재대",
+    "높은 휠아치·루프랙",
+    "차체 길이·프레임 설계 1"
+  ],
+  "assetId": "ew3d-v96-suv-001-v1",
+  "glb": "016-suv/ew3d-v96-suv-001-v1.glb",
+  "preview": "016-suv/ew3d-v96-suv-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2964,
+    "depth": 3.0975,
+    "height": 1.4497
+  },
+  "triangles": 1604,
+  "bytes": 211112,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.52,
+        0.2827290945327288,
+        0.7737499999999999
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.52,
+        0.2827290945327288,
+        0.7737499999999999
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.52,
+        0.2827290945327288,
+        -0.9862500000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.52,
+        0.2827290945327288,
+        -0.9862500000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "driver-seat": {
+      "position": [
+        0.23920000000000002,
+        0.7927290945327289,
+        -0.22625000000000006
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.54875
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "34abf8a2209be6c30437c59434b2d593b3ee92dd5d22a92330138a3c569cbfa5",
+  "fileSHA256": "4a9ac11454171bce221e3f714287eb023f143a765e4c1ec53a03e8efa83d4e98",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "number": 140,
+  "groupNumber": 18,
+  "group": "그 밖의 수중 무척추동물",
+  "koreanName": "해삼",
+  "slug": "sea-cucumber",
+  "silhouetteCue": "길쭉한 주머니형 몸·표면 돌기",
+  "habitat": "바다·갯벌·해양 관찰 수조",
+  "placement": "underwater",
+  "scaleClass": "미소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/140-sea-cucumber/ew3d-a160-sea-cucumber-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "sea cucumber",
+  "form": "sea-cucumber",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-sea-cucumber-001-v1",
+  "glb": "140-sea-cucumber/ew3d-a160-sea-cucumber-001-v1.glb",
+  "preview": "140-sea-cucumber/ew3d-a160-sea-cucumber-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0872,
+    "depth": 0.2686,
+    "height": 0.0863
+  },
+  "triangles": 680,
+  "bytes": 92996,
+  "frontAxis": "+Z",
+  "anchors": {
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "swim-centre": {
+      "position": [
+        0.0,
+        0.04315490975887298,
+        0.0
+      ],
+      "kind": "swim-centre"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.04315490975887298,
+        0.13431951183233987
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "길고 두꺼운 원통 몸·등쪽 돌기·머리 눈 없음"
+  ],
+  "anatomy": {
+    "bodyPlan": "sea-cucumber"
+  },
+  "recommendedDisplayScale": 1.116740211111196,
+  "appliedScale": 1.0,
+  "geometrySHA256": "b60a296a901b8df3710cc020f6f072bceae6fb20cc7ca22d91346daf03007351",
+  "fileSHA256": "5fa4d5bcd51d7b36b091d0a17720a4aaf56952a5d560e340e22144bbfbb915a6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

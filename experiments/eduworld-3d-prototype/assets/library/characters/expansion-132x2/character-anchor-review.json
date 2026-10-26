@@ -1,0 +1,3250 @@
+{
+  "allPassed": true,
+  "handReferencesChecked": 528,
+  "handChecks": [
+    {
+      "number": 1,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.033339104229610714
+    },
+    {
+      "number": 1,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.033339104229610714
+    },
+    {
+      "number": 1,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.034640138025104884
+    },
+    {
+      "number": 1,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.034640138025104884
+    },
+    {
+      "number": 2,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.03554746431188873
+    },
+    {
+      "number": 2,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.03554746431188873
+    },
+    {
+      "number": 2,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.0367373336749765
+    },
+    {
+      "number": 2,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.0367373336749765
+    },
+    {
+      "number": 3,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.03939868971917429
+    },
+    {
+      "number": 3,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.03939868971917429
+    },
+    {
+      "number": 3,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.0405124358204326
+    },
+    {
+      "number": 3,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.0405124358204326
+    },
+    {
+      "number": 4,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.041901315965892014
+    },
+    {
+      "number": 4,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.041901315965892014
+    },
+    {
+      "number": 4,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04298614322350582
+    },
+    {
+      "number": 4,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04298614322350582
+    },
+    {
+      "number": 5,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04515580282208578
+    },
+    {
+      "number": 5,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04515580282208578
+    },
+    {
+      "number": 5,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.046240619562803405
+    },
+    {
+      "number": 5,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.046240619562803405
+    },
+    {
+      "number": 6,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.046783040224030896
+    },
+    {
+      "number": 6,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.046783040224030896
+    },
+    {
+      "number": 6,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.047867854393088126
+    },
+    {
+      "number": 6,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.047867854393088126
+    },
+    {
+      "number": 7,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04648470422611974
+    },
+    {
+      "number": 7,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04648470422611974
+    },
+    {
+      "number": 7,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04740680636725962
+    },
+    {
+      "number": 7,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.047406813963493624
+    },
+    {
+      "number": 8,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04697288124866119
+    },
+    {
+      "number": 8,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04697288124866119
+    },
+    {
+      "number": 8,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04789498223374571
+    },
+    {
+      "number": 8,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04789498223374571
+    },
+    {
+      "number": 9,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04746105087049573
+    },
+    {
+      "number": 9,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04746104760522236
+    },
+    {
+      "number": 9,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.042452629760200436
+    },
+    {
+      "number": 9,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04838314981245455
+    },
+    {
+      "number": 10,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.0455083523579461
+    },
+    {
+      "number": 10,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.0455083523579461
+    },
+    {
+      "number": 10,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04073925477388221
+    },
+    {
+      "number": 10,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.046430460522259624
+    },
+    {
+      "number": 11,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.03685936267599238
+    },
+    {
+      "number": 11,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04599653645877174
+    },
+    {
+      "number": 11,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.046918632378716164
+    },
+    {
+      "number": 11,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.046918632378716164
+    },
+    {
+      "number": 12,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.046484701686748585
+    },
+    {
+      "number": 12,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.046484701686748585
+    },
+    {
+      "number": 12,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.047406801995289065
+    },
+    {
+      "number": 12,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.047406801995289065
+    },
+    {
+      "number": 13,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04697287071227691
+    },
+    {
+      "number": 13,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04697287071227691
+    },
+    {
+      "number": 13,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04789498107548481
+    },
+    {
+      "number": 13,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04789497022657065
+    },
+    {
+      "number": 14,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.047461046229467264
+    },
+    {
+      "number": 14,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.047461046229467264
+    },
+    {
+      "number": 14,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04838314895802731
+    },
+    {
+      "number": 14,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04838314689026155
+    },
+    {
+      "number": 15,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.045508366023390125
+    },
+    {
+      "number": 15,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.045508366023390125
+    },
+    {
+      "number": 15,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.046430471392841996
+    },
+    {
+      "number": 15,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.046430471392841996
+    },
+    {
+      "number": 16,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04599653648648141
+    },
+    {
+      "number": 16,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04599653648648141
+    },
+    {
+      "number": 16,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04691863667497877
+    },
+    {
+      "number": 16,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04691863420205414
+    },
+    {
+      "number": 17,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.030456811840221212
+    },
+    {
+      "number": 17,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.030456811840221212
+    },
+    {
+      "number": 17,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.031060977602874153
+    },
+    {
+      "number": 17,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.031060977602874153
+    },
+    {
+      "number": 18,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.046972879615828855
+    },
+    {
+      "number": 18,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04697288112074218
+    },
+    {
+      "number": 18,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04789497297675869
+    },
+    {
+      "number": 18,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.0478949838537737
+    },
+    {
+      "number": 19,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.047461047089314985
+    },
+    {
+      "number": 19,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.047461047089314985
+    },
+    {
+      "number": 19,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04838315918664614
+    },
+    {
+      "number": 19,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04838315918664614
+    },
+    {
+      "number": 20,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04550836699063012
+    },
+    {
+      "number": 20,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.041598652888106685
+    },
+    {
+      "number": 20,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04073925920926166
+    },
+    {
+      "number": 20,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04244154865589925
+    },
+    {
+      "number": 21,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04599653682909213
+    },
+    {
+      "number": 21,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.710788023686959e-08
+    },
+    {
+      "number": 21,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.041167591441103005
+    },
+    {
+      "number": 21,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.0839384621733284e-08
+    },
+    {
+      "number": 22,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.046484708168641246
+    },
+    {
+      "number": 22,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04648470572908144
+    },
+    {
+      "number": 22,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04740680607481939
+    },
+    {
+      "number": 22,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04740680607481939
+    },
+    {
+      "number": 23,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04230813246543813
+    },
+    {
+      "number": 23,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.004500877981026278
+    },
+    {
+      "number": 23,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.03807411473223248
+    },
+    {
+      "number": 23,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.004616265240548612
+    },
+    {
+      "number": 24,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04746104926258087
+    },
+    {
+      "number": 24,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04746104921313757
+    },
+    {
+      "number": 24,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04245263509304414
+    },
+    {
+      "number": 24,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04838314763941214
+    },
+    {
+      "number": 25,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.045508369191976185
+    },
+    {
+      "number": 25,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.045508369191976185
+    },
+    {
+      "number": 25,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.0464304677054726
+    },
+    {
+      "number": 25,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04643047177213993
+    },
+    {
+      "number": 26,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04599653665660707
+    },
+    {
+      "number": 26,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04599653665660707
+    },
+    {
+      "number": 26,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04691863765411357
+    },
+    {
+      "number": 26,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04691863518118893
+    },
+    {
+      "number": 27,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04648470422611974
+    },
+    {
+      "number": 27,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04648470422611974
+    },
+    {
+      "number": 27,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.047406814852557815
+    },
+    {
+      "number": 27,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.047406814852557815
+    },
+    {
+      "number": 28,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04697287915317323
+    },
+    {
+      "number": 28,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04293734932977421
+    },
+    {
+      "number": 28,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04202430192839419
+    },
+    {
+      "number": 28,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.043780236935858446
+    },
+    {
+      "number": 29,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.047461046597017845
+    },
+    {
+      "number": 29,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04746105483435743
+    },
+    {
+      "number": 29,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04245263694778629
+    },
+    {
+      "number": 29,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04838314761930748
+    },
+    {
+      "number": 30,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.045508363983127874
+    },
+    {
+      "number": 30,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.045508369649008486
+    },
+    {
+      "number": 30,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04073925657464838
+    },
+    {
+      "number": 30,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04643046067584557
+    },
+    {
+      "number": 31,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04599653658195804
+    },
+    {
+      "number": 31,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04204489297289575
+    },
+    {
+      "number": 31,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04116758541036426
+    },
+    {
+      "number": 31,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.042887780815402024
+    },
+    {
+      "number": 32,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04648470801165094
+    },
+    {
+      "number": 32,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04648470801165094
+    },
+    {
+      "number": 32,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.047406801995289065
+    },
+    {
+      "number": 32,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.047406801995289065
+    },
+    {
+      "number": 33,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04697288160815052
+    },
+    {
+      "number": 33,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.159023964289899e-08
+    },
+    {
+      "number": 33,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04202430581196362
+    },
+    {
+      "number": 33,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.804057151270545e-08
+    },
+    {
+      "number": 34,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04746104979027734
+    },
+    {
+      "number": 34,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.0474610505480859
+    },
+    {
+      "number": 34,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04245263694778629
+    },
+    {
+      "number": 34,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.048186214729293575
+    },
+    {
+      "number": 35,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.0455083666394726
+    },
+    {
+      "number": 35,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.0455083655947673
+    },
+    {
+      "number": 35,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04073925679289564
+    },
+    {
+      "number": 35,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04643046154711206
+    },
+    {
+      "number": 36,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04599653450922679
+    },
+    {
+      "number": 36,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04599653483665837
+    },
+    {
+      "number": 36,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.041167585931319146
+    },
+    {
+      "number": 36,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.046918632995858175
+    },
+    {
+      "number": 37,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04648470125629098
+    },
+    {
+      "number": 37,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04648470369585112
+    },
+    {
+      "number": 37,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04159590858865887
+    },
+    {
+      "number": 37,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04740680286624474
+    },
+    {
+      "number": 38,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.029280655649560137
+    },
+    {
+      "number": 38,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.029280655649560137
+    },
+    {
+      "number": 38,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.029855459947327398
+    },
+    {
+      "number": 38,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.029855459947327398
+    },
+    {
+      "number": 39,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04746104711305754
+    },
+    {
+      "number": 39,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.03227151440489255
+    },
+    {
+      "number": 39,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.042452631304255306
+    },
+    {
+      "number": 39,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.03289851806441044
+    },
+    {
+      "number": 40,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.02981711795387087
+    },
+    {
+      "number": 40,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.02981711795387087
+    },
+    {
+      "number": 40,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.03042126169001304
+    },
+    {
+      "number": 40,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.03042126169001304
+    },
+    {
+      "number": 41,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04599653835848546
+    },
+    {
+      "number": 41,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04599653803105512
+    },
+    {
+      "number": 41,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.041167580376709895
+    },
+    {
+      "number": 41,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04691863086137157
+    },
+    {
+      "number": 42,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04648470779223326
+    },
+    {
+      "number": 42,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04648470779223326
+    },
+    {
+      "number": 42,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04740680491614761
+    },
+    {
+      "number": 42,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04740680491614761
+    },
+    {
+      "number": 43,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04697288378058318
+    },
+    {
+      "number": 43,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04697288378058318
+    },
+    {
+      "number": 43,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.0478949842073532
+    },
+    {
+      "number": 43,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.0478949842073532
+    },
+    {
+      "number": 44,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.0474610530308803
+    },
+    {
+      "number": 44,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.0474610530308803
+    },
+    {
+      "number": 44,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.048383153091493575
+    },
+    {
+      "number": 44,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.048383153091493575
+    },
+    {
+      "number": 45,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04550836079353992
+    },
+    {
+      "number": 45,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04159865344565751
+    },
+    {
+      "number": 45,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04073925742633234
+    },
+    {
+      "number": 45,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04244154847354245
+    },
+    {
+      "number": 46,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04599653602561539
+    },
+    {
+      "number": 46,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04599653478581782
+    },
+    {
+      "number": 46,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.041167578743126806
+    },
+    {
+      "number": 46,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04691863447685927
+    },
+    {
+      "number": 47,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.2133844272613694e-08
+    },
+    {
+      "number": 47,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.014835524507774898
+    },
+    {
+      "number": 47,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 5.6372693800241526e-08
+    },
+    {
+      "number": 47,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.015129798356735448
+    },
+    {
+      "number": 48,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04697287937353159
+    },
+    {
+      "number": 48,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04293734934347026
+    },
+    {
+      "number": 48,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04202430209080193
+    },
+    {
+      "number": 48,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04378023691028724
+    },
+    {
+      "number": 49,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04746104675397306
+    },
+    {
+      "number": 49,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.03620107572766313
+    },
+    {
+      "number": 49,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04245263746282032
+    },
+    {
+      "number": 49,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.03690440687306167
+    },
+    {
+      "number": 50,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.045508361367850865
+    },
+    {
+      "number": 50,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04550835958315081
+    },
+    {
+      "number": 50,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04073925444375108
+    },
+    {
+      "number": 50,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04643046713653529
+    },
+    {
+      "number": 51,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.045996538194771376
+    },
+    {
+      "number": 51,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.029041590336912507
+    },
+    {
+      "number": 51,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04116758361891811
+    },
+    {
+      "number": 51,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.029623820169954757
+    },
+    {
+      "number": 52,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04648470847732828
+    },
+    {
+      "number": 52,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.035456376912534796
+    },
+    {
+      "number": 52,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.0415959037359345
+    },
+    {
+      "number": 52,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.036159693939711454
+    },
+    {
+      "number": 53,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04697287826511787
+    },
+    {
+      "number": 53,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04697287743871797
+    },
+    {
+      "number": 53,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04202431297810619
+    },
+    {
+      "number": 53,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04789497396675853
+    },
+    {
+      "number": 54,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04746105295347656
+    },
+    {
+      "number": 54,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04746105295347656
+    },
+    {
+      "number": 54,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04838314765908868
+    },
+    {
+      "number": 54,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.048383145591322924
+    },
+    {
+      "number": 55,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.045508367125657805
+    },
+    {
+      "number": 55,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04550836704771247
+    },
+    {
+      "number": 55,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04073925653553037
+    },
+    {
+      "number": 55,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.046430464683011326
+    },
+    {
+      "number": 56,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04599653613134227
+    },
+    {
+      "number": 56,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04599653645877198
+    },
+    {
+      "number": 56,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.041167580376709895
+    },
+    {
+      "number": 56,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04691863086137157
+    },
+    {
+      "number": 57,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.046484702167387475
+    },
+    {
+      "number": 57,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04648470460694596
+    },
+    {
+      "number": 57,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.041595911598372476
+    },
+    {
+      "number": 57,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04740680914684055
+    },
+    {
+      "number": 58,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04697287838823111
+    },
+    {
+      "number": 58,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04697288106528065
+    },
+    {
+      "number": 58,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04202430820562928
+    },
+    {
+      "number": 58,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04789497396675751
+    },
+    {
+      "number": 59,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04746104757083009
+    },
+    {
+      "number": 59,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04746104875311904
+    },
+    {
+      "number": 59,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.042452635333899424
+    },
+    {
+      "number": 59,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04838314353092178
+    },
+    {
+      "number": 60,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04550836398312806
+    },
+    {
+      "number": 60,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.045508369649008784
+    },
+    {
+      "number": 60,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04073925964255793
+    },
+    {
+      "number": 60,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.046430460675846066
+    },
+    {
+      "number": 61,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04599653792490726
+    },
+    {
+      "number": 61,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04599653912932145
+    },
+    {
+      "number": 61,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.041167580736500085
+    },
+    {
+      "number": 61,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04691863177281013
+    },
+    {
+      "number": 62,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.046484708168641364
+    },
+    {
+      "number": 62,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.046484705729082566
+    },
+    {
+      "number": 62,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04159589966380175
+    },
+    {
+      "number": 62,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04740680286978113
+    },
+    {
+      "number": 63,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.046972879153174565
+    },
+    {
+      "number": 63,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.01199306445432149
+    },
+    {
+      "number": 63,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04202430216759069
+    },
+    {
+      "number": 63,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.012228494495970858
+    },
+    {
+      "number": 64,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04746105463879558
+    },
+    {
+      "number": 64,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04746105463879558
+    },
+    {
+      "number": 64,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04838315075009378
+    },
+    {
+      "number": 64,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04838315075009378
+    },
+    {
+      "number": 65,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.045508365347948214
+    },
+    {
+      "number": 65,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04550836502364797
+    },
+    {
+      "number": 65,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04073926349285849
+    },
+    {
+      "number": 65,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.046430467136535924
+    },
+    {
+      "number": 66,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.045996538170900075
+    },
+    {
+      "number": 66,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04599653784347093
+    },
+    {
+      "number": 66,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04116758796436261
+    },
+    {
+      "number": 66,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04691863177280985
+    },
+    {
+      "number": 67,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.046484708477326546
+    },
+    {
+      "number": 67,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04648470408367696
+    },
+    {
+      "number": 67,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.041595912934196747
+    },
+    {
+      "number": 67,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04740680710047138
+    },
+    {
+      "number": 68,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04697287915317399
+    },
+    {
+      "number": 68,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.0469728811207413
+    },
+    {
+      "number": 68,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04202430649035957
+    },
+    {
+      "number": 68,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.047894980504523656
+    },
+    {
+      "number": 69,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.047461049643673085
+    },
+    {
+      "number": 69,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.0474610451067547
+    },
+    {
+      "number": 69,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04245263523364708
+    },
+    {
+      "number": 69,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.0483831432769571
+    },
+    {
+      "number": 70,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04550836675283496
+    },
+    {
+      "number": 70,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.041598652696054284
+    },
+    {
+      "number": 70,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04073926005624829
+    },
+    {
+      "number": 70,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.042441548522540735
+    },
+    {
+      "number": 71,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.045996538170900624
+    },
+    {
+      "number": 71,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04599653784347017
+    },
+    {
+      "number": 71,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04116758825594726
+    },
+    {
+      "number": 71,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.046918637144106
+    },
+    {
+      "number": 72,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04648470779223326
+    },
+    {
+      "number": 72,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04648470779223326
+    },
+    {
+      "number": 72,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04740680491614761
+    },
+    {
+      "number": 72,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04740680491614761
+    },
+    {
+      "number": 73,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.046972874743586975
+    },
+    {
+      "number": 73,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.046972874743586975
+    },
+    {
+      "number": 73,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.047894974609664055
+    },
+    {
+      "number": 73,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.047894974609664055
+    },
+    {
+      "number": 74,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04746104305663028
+    },
+    {
+      "number": 74,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.047461048950886243
+    },
+    {
+      "number": 74,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04838313948551322
+    },
+    {
+      "number": 74,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04838314155327143
+    },
+    {
+      "number": 75,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04550836427028262
+    },
+    {
+      "number": 75,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.041598653229565144
+    },
+    {
+      "number": 75,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04073925927942752
+    },
+    {
+      "number": 75,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.042441548644851584
+    },
+    {
+      "number": 76,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.045996538170901095
+    },
+    {
+      "number": 76,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.045996537843470756
+    },
+    {
+      "number": 76,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04116758073650009
+    },
+    {
+      "number": 76,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.046918631772810165
+    },
+    {
+      "number": 77,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04648470216738731
+    },
+    {
+      "number": 77,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04648470460694583
+    },
+    {
+      "number": 77,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.041595902487721714
+    },
+    {
+      "number": 77,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04740680914684099
+    },
+    {
+      "number": 78,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.046972878388230895
+    },
+    {
+      "number": 78,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.046972881065280574
+    },
+    {
+      "number": 78,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04202431297810619
+    },
+    {
+      "number": 78,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04789497396675853
+    },
+    {
+      "number": 79,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04746104325439475
+    },
+    {
+      "number": 79,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04746104875312029
+    },
+    {
+      "number": 79,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.048383153028390316
+    },
+    {
+      "number": 79,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.048383136059463844
+    },
+    {
+      "number": 80,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04550836712565636
+    },
+    {
+      "number": 80,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04159865329807652
+    },
+    {
+      "number": 80,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04073926052656866
+    },
+    {
+      "number": 80,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04244154844848859
+    },
+    {
+      "number": 81,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04599653204292205
+    },
+    {
+      "number": 81,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04599653131793081
+    },
+    {
+      "number": 81,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04116758264687462
+    },
+    {
+      "number": 81,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04691863635401969
+    },
+    {
+      "number": 82,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04648470847732659
+    },
+    {
+      "number": 82,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04648470408367686
+    },
+    {
+      "number": 82,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.041595904908109244
+    },
+    {
+      "number": 82,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04740680914684044
+    },
+    {
+      "number": 83,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04697287602586065
+    },
+    {
+      "number": 83,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.046972876025861005
+    },
+    {
+      "number": 83,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04789497309254875
+    },
+    {
+      "number": 83,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.047894973092548664
+    },
+    {
+      "number": 84,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04746105295347656
+    },
+    {
+      "number": 84,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04746105295347656
+    },
+    {
+      "number": 84,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04838313923157515
+    },
+    {
+      "number": 84,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04838313923157515
+    },
+    {
+      "number": 85,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04550836433830685
+    },
+    {
+      "number": 85,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04550836433830685
+    },
+    {
+      "number": 85,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04643046608789742
+    },
+    {
+      "number": 85,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04643046608789742
+    },
+    {
+      "number": 86,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.045996538170901095
+    },
+    {
+      "number": 86,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.045996537843470756
+    },
+    {
+      "number": 86,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.041167580736500085
+    },
+    {
+      "number": 86,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04691863177281013
+    },
+    {
+      "number": 87,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04648470219024602
+    },
+    {
+      "number": 87,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04648470219024602
+    },
+    {
+      "number": 87,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04740680024353849
+    },
+    {
+      "number": 87,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04740680024353849
+    },
+    {
+      "number": 88,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.046972875999993065
+    },
+    {
+      "number": 88,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.046972875999993065
+    },
+    {
+      "number": 88,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.047894973401042366
+    },
+    {
+      "number": 88,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.047894983429490064
+    },
+    {
+      "number": 89,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04746105076086483
+    },
+    {
+      "number": 89,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04746105076086483
+    },
+    {
+      "number": 89,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.0483831453696743
+    },
+    {
+      "number": 89,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04838314561142724
+    },
+    {
+      "number": 90,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.045508361367850865
+    },
+    {
+      "number": 90,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04550835958315081
+    },
+    {
+      "number": 90,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04073925444375108
+    },
+    {
+      "number": 90,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04643046713653529
+    },
+    {
+      "number": 91,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.03685936267599238
+    },
+    {
+      "number": 91,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04599653645877174
+    },
+    {
+      "number": 91,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.03759831341495073
+    },
+    {
+      "number": 91,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.0469186253043507
+    },
+    {
+      "number": 92,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04648470229176704
+    },
+    {
+      "number": 92,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04648470229176704
+    },
+    {
+      "number": 92,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.047406798940799515
+    },
+    {
+      "number": 92,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.047406798940799515
+    },
+    {
+      "number": 93,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.046972881240412406
+    },
+    {
+      "number": 93,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04697287228493068
+    },
+    {
+      "number": 93,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04789497455731765
+    },
+    {
+      "number": 93,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.047894971793088666
+    },
+    {
+      "number": 94,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04746105391650602
+    },
+    {
+      "number": 94,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04746105391650602
+    },
+    {
+      "number": 94,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04838314665434932
+    },
+    {
+      "number": 94,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04838314665434932
+    },
+    {
+      "number": 95,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.045508367064280436
+    },
+    {
+      "number": 95,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04550836419236749
+    },
+    {
+      "number": 95,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.0407392686840607
+    },
+    {
+      "number": 95,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.046430468120477734
+    },
+    {
+      "number": 96,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.045996535316605996
+    },
+    {
+      "number": 96,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04599653549482721
+    },
+    {
+      "number": 96,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.041167583348070406
+    },
+    {
+      "number": 96,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.046918632995858404
+    },
+    {
+      "number": 97,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.020002042665785695
+    },
+    {
+      "number": 97,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04648470601959974
+    },
+    {
+      "number": 97,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.02039884097638162
+    },
+    {
+      "number": 97,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04740680830631915
+    },
+    {
+      "number": 98,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.046972864751247866
+    },
+    {
+      "number": 98,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.01422137183691417
+    },
+    {
+      "number": 98,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.01372511013461639
+    },
+    {
+      "number": 98,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.028583887535087102
+    },
+    {
+      "number": 99,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.541059736189578e-08
+    },
+    {
+      "number": 99,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.3178769915187186e-08
+    },
+    {
+      "number": 99,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.9654262573102415e-08
+    },
+    {
+      "number": 99,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.6396544375748605e-08
+    },
+    {
+      "number": 100,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.045508366023390125
+    },
+    {
+      "number": 100,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.045508366023390125
+    },
+    {
+      "number": 100,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.046430471570589694
+    },
+    {
+      "number": 100,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.046430471570589694
+    },
+    {
+      "number": 101,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.045996534901083796
+    },
+    {
+      "number": 101,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.786250275817184e-08
+    },
+    {
+      "number": 101,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04691863603773903
+    },
+    {
+      "number": 101,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 6.008096456186645e-09
+    },
+    {
+      "number": 102,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04648470522433911
+    },
+    {
+      "number": 102,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04648470522433911
+    },
+    {
+      "number": 102,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.047406794398523106
+    },
+    {
+      "number": 102,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04740681338031051
+    },
+    {
+      "number": 103,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04697288179924044
+    },
+    {
+      "number": 103,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04697288179924044
+    },
+    {
+      "number": 103,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04789498341663365
+    },
+    {
+      "number": 103,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04789498341663365
+    },
+    {
+      "number": 104,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04746105078014191
+    },
+    {
+      "number": 104,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04746105078014191
+    },
+    {
+      "number": 104,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04838315006191748
+    },
+    {
+      "number": 104,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04838315006191748
+    },
+    {
+      "number": 105,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04550836471090087
+    },
+    {
+      "number": 105,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04550836177951496
+    },
+    {
+      "number": 105,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04073925477388221
+    },
+    {
+      "number": 105,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.046430460522259624
+    },
+    {
+      "number": 106,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04599653717456938
+    },
+    {
+      "number": 106,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04599653870978402
+    },
+    {
+      "number": 106,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.041167579193645026
+    },
+    {
+      "number": 106,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.046918638355313964
+    },
+    {
+      "number": 107,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04648469956956769
+    },
+    {
+      "number": 107,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04648469956956769
+    },
+    {
+      "number": 107,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04740681426799891
+    },
+    {
+      "number": 107,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04740681426799891
+    },
+    {
+      "number": 108,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.046972885689445194
+    },
+    {
+      "number": 108,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.046972885689445194
+    },
+    {
+      "number": 108,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.047894974596800734
+    },
+    {
+      "number": 108,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.047894974596800734
+    },
+    {
+      "number": 109,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.047461049333516504
+    },
+    {
+      "number": 109,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.047461046990432174
+    },
+    {
+      "number": 109,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04245262996166194
+    },
+    {
+      "number": 109,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.048383151164746736
+    },
+    {
+      "number": 110,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04550836490636362
+    },
+    {
+      "number": 110,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04550836717198493
+    },
+    {
+      "number": 110,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04073926560933751
+    },
+    {
+      "number": 110,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04643046688145393
+    },
+    {
+      "number": 111,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04599653613134227
+    },
+    {
+      "number": 111,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04599653645877198
+    },
+    {
+      "number": 111,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.041167580496226146
+    },
+    {
+      "number": 111,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.046918636484087284
+    },
+    {
+      "number": 112,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.046484708482449295
+    },
+    {
+      "number": 112,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04648470407855415
+    },
+    {
+      "number": 112,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04159590733032593
+    },
+    {
+      "number": 112,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04740680462235605
+    },
+    {
+      "number": 113,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04697287540824193
+    },
+    {
+      "number": 113,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.046972876594691904
+    },
+    {
+      "number": 113,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04202431645253735
+    },
+    {
+      "number": 113,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.047894976576740626
+    },
+    {
+      "number": 114,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04746104737306508
+    },
+    {
+      "number": 114,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04746104895088406
+    },
+    {
+      "number": 114,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04245263593897047
+    },
+    {
+      "number": 114,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04838314506372067
+    },
+    {
+      "number": 115,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.045508356785680416
+    },
+    {
+      "number": 115,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.045508356785680416
+    },
+    {
+      "number": 115,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04643046619461688
+    },
+    {
+      "number": 115,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04643045366367803
+    },
+    {
+      "number": 116,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04599653613134227
+    },
+    {
+      "number": 116,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04599653645877198
+    },
+    {
+      "number": 116,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.041167580376709895
+    },
+    {
+      "number": 116,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04691863086137157
+    },
+    {
+      "number": 117,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.046484711824461504
+    },
+    {
+      "number": 117,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.046484711824461504
+    },
+    {
+      "number": 117,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.0474068008267216
+    },
+    {
+      "number": 117,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.0474068008267216
+    },
+    {
+      "number": 118,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04697287730891593
+    },
+    {
+      "number": 118,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04697287441002605
+    },
+    {
+      "number": 118,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04202430253027802
+    },
+    {
+      "number": 118,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04789497508649386
+    },
+    {
+      "number": 119,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.047461054346429894
+    },
+    {
+      "number": 119,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.047461054346429894
+    },
+    {
+      "number": 119,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04838314377755568
+    },
+    {
+      "number": 119,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04838314377755568
+    },
+    {
+      "number": 120,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04550836136784942
+    },
+    {
+      "number": 120,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04550835958314945
+    },
+    {
+      "number": 120,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.040739259125002904
+    },
+    {
+      "number": 120,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04643046713653505
+    },
+    {
+      "number": 121,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04599653835848444
+    },
+    {
+      "number": 121,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.045996538031055294
+    },
+    {
+      "number": 121,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04116758760457248
+    },
+    {
+      "number": 121,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04691863086137129
+    },
+    {
+      "number": 122,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04648470946076188
+    },
+    {
+      "number": 122,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.046484710746492366
+    },
+    {
+      "number": 122,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.041595904158564456
+    },
+    {
+      "number": 122,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.047406804038072306
+    },
+    {
+      "number": 123,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04697287915317286
+    },
+    {
+      "number": 123,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04697288112074072
+    },
+    {
+      "number": 123,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04202430595185657
+    },
+    {
+      "number": 123,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.047894979482371376
+    },
+    {
+      "number": 124,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04746104757083013
+    },
+    {
+      "number": 124,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04746104875311904
+    },
+    {
+      "number": 124,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04245262708228665
+    },
+    {
+      "number": 124,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04838314863724848
+    },
+    {
+      "number": 125,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04550835776755772
+    },
+    {
+      "number": 125,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04550835776755772
+    },
+    {
+      "number": 125,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.046430463971255484
+    },
+    {
+      "number": 125,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.046430463971255484
+    },
+    {
+      "number": 126,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.045996536131342095
+    },
+    {
+      "number": 126,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.045996536458772136
+    },
+    {
+      "number": 126,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 0.04116758404454979
+    },
+    {
+      "number": 126,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 0.04691863086137266
+    },
+    {
+      "number": 127,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.5831926865838428e-08
+    },
+    {
+      "number": 127,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.8630623332080017e-08
+    },
+    {
+      "number": 127,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.5833663147056292e-08
+    },
+    {
+      "number": 127,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.579512806613458e-08
+    },
+    {
+      "number": 128,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.224378639347854e-08
+    },
+    {
+      "number": 128,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.224378639347854e-08
+    },
+    {
+      "number": 128,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.3395008424502934e-08
+    },
+    {
+      "number": 128,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.3395008424502934e-08
+    },
+    {
+      "number": 129,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.2363474652197043e-08
+    },
+    {
+      "number": 129,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.0362469340440274e-08
+    },
+    {
+      "number": 129,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 8.404217848345838e-09
+    },
+    {
+      "number": 129,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.9828570522158765e-08
+    },
+    {
+      "number": 130,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.68388634348752e-08
+    },
+    {
+      "number": 130,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.3671631565667571e-08
+    },
+    {
+      "number": 130,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.68388634348752e-08
+    },
+    {
+      "number": 130,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.8868563311077086e-08
+    },
+    {
+      "number": 131,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.9839551937987434e-09
+    },
+    {
+      "number": 131,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.9839551937987434e-09
+    },
+    {
+      "number": 131,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.673751680675195e-09
+    },
+    {
+      "number": 131,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.387255319022488e-08
+    },
+    {
+      "number": 132,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.984099680741371e-08
+    },
+    {
+      "number": 132,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.984099680741371e-08
+    },
+    {
+      "number": 132,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.7357625486538453e-08
+    },
+    {
+      "number": 132,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.475672513144431e-08
+    }
+  ],
+  "unexpectedFaceOcclusions": [],
+  "intendedEyewearOrCameraOcclusions": [
+    {
+      "number": 69,
+      "variant": 1,
+      "eye": "eye.left",
+      "nearestOccluder": 0.0020431348318124833
+    },
+    {
+      "number": 69,
+      "variant": 1,
+      "eye": "eye.right",
+      "nearestOccluder": 0.0020431348318124824
+    },
+    {
+      "number": 69,
+      "variant": 2,
+      "eye": "eye.left",
+      "nearestOccluder": 0.0020925357014450847
+    },
+    {
+      "number": 69,
+      "variant": 2,
+      "eye": "eye.right",
+      "nearestOccluder": 0.002092535701445085
+    },
+    {
+      "number": 103,
+      "variant": 2,
+      "eye": "eye.left",
+      "nearestOccluder": 0.006633298155756556
+    },
+    {
+      "number": 103,
+      "variant": 2,
+      "eye": "eye.right",
+      "nearestOccluder": 0.006633298155756556
+    },
+    {
+      "number": 104,
+      "variant": 2,
+      "eye": "eye.left",
+      "nearestOccluder": 0.1971503108197118
+    },
+    {
+      "number": 104,
+      "variant": 2,
+      "eye": "eye.right",
+      "nearestOccluder": 0.150826027935114
+    },
+    {
+      "number": 113,
+      "variant": 1,
+      "eye": "eye.left",
+      "nearestOccluder": 0.0020169731586901062
+    },
+    {
+      "number": 113,
+      "variant": 1,
+      "eye": "eye.right",
+      "nearestOccluder": 0.0020169731586901062
+    },
+    {
+      "number": 113,
+      "variant": 2,
+      "eye": "eye.left",
+      "nearestOccluder": 0.002066367843134377
+    },
+    {
+      "number": 113,
+      "variant": 2,
+      "eye": "eye.right",
+      "nearestOccluder": 0.0020663678431343774
+    }
+  ],
+  "method": "Exported GLB node positions: hands near actual mesh, feet on ground, +Z front marker; forward ray from pupil references detects hair/hat/prop occlusion. Opaque diving/swim goggles and raised cameras may intentionally cover eyes."
+}

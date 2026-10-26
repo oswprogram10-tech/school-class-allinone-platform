@@ -1,0 +1,62 @@
+{
+  "number": 138,
+  "koreanName": "크로코스미아",
+  "scientificName": "Crocosmia x crocosmiiflora",
+  "modeledTaxon": "Crocosmia x crocosmiiflora",
+  "slug": "crocosmia-x-crocosmiiflora",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "크로코스미아"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-crocosmia-x-crocosmiiflora-001-v1",
+  "glb": "138-crocosmia-x-crocosmiiflora/ew3d-nature-flower-groundcover-crocosmia-x-crocosmiiflora-001-v1.glb",
+  "preview": "138-crocosmia-x-crocosmiiflora/ew3d-nature-flower-groundcover-crocosmia-x-crocosmiiflora-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0416,
+    "depth": 0.8362,
+    "height": 0.691
+  },
+  "triangles": 2342,
+  "bytes": 301956,
+  "habit": "clump",
+  "floralArchitecture": "freesia",
+  "leafType": "sword",
+  "signature": "clump / freesia / sword 잎 / 5갈래 기본 화피",
+  "petalColor": "E3AE83",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.07499827896464875,
+        0.0018144666611248298,
+        0.0817653332289085
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.07499827896464875,
+        0.0018144666611248298,
+        0.0817653332289085
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "f8346b5d8112e97eddaa76e6f53ea9858e07b4a8f91eea6e32b526a03cc2e1ca",
+  "fileSHA256": "24d9358cb5f8b9ecda901214cb23b7adea6203c570fa614eaf9d95404d2493a8",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

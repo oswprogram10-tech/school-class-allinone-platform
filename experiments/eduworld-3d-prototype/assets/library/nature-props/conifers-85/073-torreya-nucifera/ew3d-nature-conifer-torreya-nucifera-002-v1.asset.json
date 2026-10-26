@@ -1,0 +1,77 @@
+{
+  "number": 73,
+  "koreanName": "비자나무",
+  "scientificName": "Torreya nucifera",
+  "slug": "torreya-nucifera",
+  "groupNumber": 15,
+  "group": "주목·비자·나한송류",
+  "architecture": "torreya",
+  "signature": "길고 끝이 뾰족한 잎·타원형 종자",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-torreya-nucifera-002-v1",
+  "glb": "073-torreya-nucifera/ew3d-nature-conifer-torreya-nucifera-002-v1.glb",
+  "preview": "073-torreya-nucifera/ew3d-nature-conifer-torreya-nucifera-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.3588,
+    "depth": 4.3387,
+    "height": 5.48
+  },
+  "triangles": 16084,
+  "bytes": 2034180,
+  "geometrySHA256": "2b23183214744f5c1ae1bfd13cdbacf5abdf67d7075f1e216ccd97dc7197568c",
+  "fileSHA256": "658e1dd2c22966b95f0bdab7b9be60832a1e03fadd0da6f363d45966fd5eed87",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.0970078403967245,
+        0.014888494083560098,
+        -0.033502787371426423
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.1399911710335039,
+        1.08648849408356,
+        -0.0017047217402431994
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.2518561489914274,
+        5.346098494083559,
+        -0.2273856959702921
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.24084209999999998,
+      "height": 1.0715999999999999,
+      "center": [
+        -0.0970078403967245,
+        0.55068849408356,
+        -0.033502787371426423
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "number": 221,
+  "koreanName": "황매화",
+  "scientificName": "Kerria japonica",
+  "modeledTaxon": "Kerria japonica",
+  "slug": "kerria-japonica",
+  "groupNumber": 5,
+  "group": "꽃 관목",
+  "groups": [
+    "꽃 관목"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "황매화"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-kerria-japonica-001-v1",
+  "glb": "221-kerria-japonica/ew3d-nature-flower-groundcover-kerria-japonica-001-v1.glb",
+  "preview": "221-kerria-japonica/ew3d-nature-flower-groundcover-kerria-japonica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3178,
+    "depth": 1.3617,
+    "height": 0.9086
+  },
+  "triangles": 2716,
+  "bytes": 348816,
+  "habit": "shrub",
+  "floralArchitecture": "flat",
+  "leafType": "oval",
+  "signature": "shrub / flat / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "E7D27D",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0015939920924900597,
+        0.0,
+        -0.05820344415491163
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.0015939920924900597,
+        0.0,
+        -0.05820344415491163
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "97f956c50bab73ebba356e9b53829d61e690281156d4c84d846dfaff9c9b54ba",
+  "fileSHA256": "e1802692fe86aca21fa5b6213b87c7bf0a2f2b8495ad068e781ae2e79ac5a82f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

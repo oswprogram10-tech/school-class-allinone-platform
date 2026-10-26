@@ -1,0 +1,56 @@
+{
+  "number": 175,
+  "localIndex": 4,
+  "groupNumber": 18,
+  "group": "유아·놀이 가구",
+  "koreanName": "낮은 놀이 테이블",
+  "scientificName": "play table",
+  "slug": "play-table",
+  "form": "play-table",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "측면·뒤 보강대 · 타원 상판 · 보강·분할형",
+  "designFeatures": [
+    "측면·뒤 보강대",
+    "타원 상판",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-play-table-002-v1",
+  "glb": "175-play-table/ew3d-interior-200-play-table-002-v1.glb",
+  "preview": "175-play-table/ew3d-interior-200-play-table-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.056,
+    "depth": 0.6825,
+    "height": 0.45
+  },
+  "triangles": 176,
+  "bytes": 27580,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.454,
+        0.0
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "c55d0217455774817fd5fa6dc607448fd7f4517a2b6c33f9a3fc180367f250ba",
+  "fileSHA256": "86a53dd7493826efdbf624677cfe9478295c706f5a56741963e0f254695fb1fd",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

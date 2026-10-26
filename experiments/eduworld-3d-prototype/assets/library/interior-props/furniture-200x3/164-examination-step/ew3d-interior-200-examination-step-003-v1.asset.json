@@ -1,0 +1,79 @@
+{
+  "number": 164,
+  "localIndex": 3,
+  "groupNumber": 17,
+  "group": "돌봄·의료 가구",
+  "koreanName": "검진용 계단 발판",
+  "scientificName": "examination step",
+  "slug": "examination-step",
+  "form": "examination-step",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "4단 높이 구성 · 다단·모듈형",
+  "designFeatures": [
+    "4단 높이 구성",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-examination-step-003-v1",
+  "glb": "164-examination-step/ew3d-interior-200-examination-step-003-v1.glb",
+  "preview": "164-examination-step/ew3d-interior-200-examination-step-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.689,
+    "depth": 1.0864,
+    "height": 0.588
+  },
+  "triangles": 160,
+  "bytes": 26640,
+  "anchors": {
+    "stand-surface-00": {
+      "position": [
+        0.0,
+        0.17200000000000001,
+        0.40740000000000004
+      ],
+      "kind": "stand-surface"
+    },
+    "stand-surface-01": {
+      "position": [
+        0.0,
+        0.31200000000000006,
+        0.13580000000000003
+      ],
+      "kind": "stand-surface"
+    },
+    "stand-surface-02": {
+      "position": [
+        0.0,
+        0.45200000000000007,
+        -0.13579999999999998
+      ],
+      "kind": "stand-surface"
+    },
+    "stand-surface-03": {
+      "position": [
+        0.0,
+        0.5920000000000001,
+        -0.40740000000000004
+      ],
+      "kind": "stand-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "e3f85ba0121321085c06234fd0d3fdc24dd78cd91159c6ea1dd8f8cb85d41520",
+  "fileSHA256": "c816e783207dac585f77a1904a8890f901bcbb449c259077836d583271cd6591",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

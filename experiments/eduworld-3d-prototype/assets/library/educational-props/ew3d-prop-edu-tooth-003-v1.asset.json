@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 26,
+  "slug": "tooth",
+  "variant": 3,
+  "koreanName": "치아 단면·턱 모형",
+  "variationName": "아래턱 치열 전시형",
+  "assetId": "ew3d-prop-edu-tooth-003",
+  "glb": "ew3d-prop-edu-tooth-003-v1.glb",
+  "preview": "ew3d-prop-edu-tooth-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7405,
+    "depth": 0.55,
+    "height": 0.4411
+  },
+  "triangles": 3120,
+  "bytes": 399328,
+  "meshSHA256": "88b5c27b192c3e6c7cb9cdb411d19a1adf54c28bed527194c6abd6707d3de9cc",
+  "features": [
+    "curved lower jaw and eleven teeth"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

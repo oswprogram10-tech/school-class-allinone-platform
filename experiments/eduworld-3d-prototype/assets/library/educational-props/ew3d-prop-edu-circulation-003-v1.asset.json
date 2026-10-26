@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 24,
+  "slug": "circulation",
+  "variant": 3,
+  "koreanName": "심장·혈액순환 펌프 모형",
+  "variationName": "주사기 펌프 시연형",
+  "assetId": "ew3d-prop-edu-circulation-003",
+  "glb": "ew3d-prop-edu-circulation-003-v1.glb",
+  "preview": "ew3d-prop-edu-circulation-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0,
+    "depth": 0.65,
+    "height": 0.8247
+  },
+  "triangles": 1120,
+  "bytes": 148184,
+  "meshSHA256": "2514ea787fbd0da8e363b1963f5bd66b80ce1e0d4a1679e28be8737ff3360387",
+  "features": [
+    "paired syringe pump demonstrator"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

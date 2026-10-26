@@ -1,0 +1,79 @@
+{
+  "number": 59,
+  "koreanName": "양버들",
+  "scientificName": "Populus nigra var. italica",
+  "slug": "populus-nigra-var-italica",
+  "groupNumber": 12,
+  "group": "포플러·사시나무",
+  "architecture": "columnar",
+  "leafType": "round",
+  "signature": "하늘로 길게 솟는 좁은 기둥형 수관",
+  "deciduous": true,
+  "taxonRank": "variety",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-populus-nigra-var-italica-001-v1",
+  "glb": "059-populus-nigra-var-italica/ew3d-nature-broadleaf-populus-nigra-var-italica-001-v1.glb",
+  "preview": "059-populus-nigra-var-italica/ew3d-nature-broadleaf-populus-nigra-var-italica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.0809,
+    "depth": 2.9211,
+    "height": 6.6762
+  },
+  "triangles": 1624,
+  "bytes": 211636,
+  "geometrySHA256": "ad186d74606a6170413898ab98ee57b818cca45df9d71ceb2061931f24703902",
+  "fileSHA256": "e7cd2d1425130a66652951a6774c95f0278182a295f86d18a144776c678f2480",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.1140821901499317,
+        0.0021577991880157416,
+        -0.03196165626536218
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.11500506707081652,
+        1.2091577991880158,
+        -0.0201542329473932
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.022427503096393603,
+        5.540157799188016,
+        -0.016063526827031445
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.35784,
+      "height": 1.207,
+      "center": [
+        -0.1140821901499317,
+        0.6056577991880158,
+        -0.03196165626536218
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

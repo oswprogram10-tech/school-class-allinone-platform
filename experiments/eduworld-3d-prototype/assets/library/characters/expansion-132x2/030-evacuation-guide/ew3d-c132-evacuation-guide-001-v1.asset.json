@@ -1,0 +1,167 @@
+{
+  "number": 30,
+  "groupNumber": 5,
+  "group": "공공 안내·행정",
+  "name": "재난 대피 안내 요원",
+  "slug": "evacuation-guide",
+  "kind": "character",
+  "identifyingFeatures": "눈에 띄는 조끼·대피 방향판·무전기",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "재난 대피 안내 요원",
+  "scientificName": "evacuation guide",
+  "form": "evacuation-guide",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-evacuation-guide-001-v1",
+  "glb": "030-evacuation-guide/ew3d-c132-evacuation-guide-001-v1.glb",
+  "preview": "030-evacuation-guide/ew3d-c132-evacuation-guide-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.793,
+    "depth": 0.4357,
+    "height": 1.7283
+  },
+  "nominalBodyHeightGameUnits": 1.678,
+  "triangles": 1174,
+  "bytes": 158932,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.29097827814847077,
+        0.9004847085978072,
+        0.07261973456433929
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.26093170454050785,
+        0.9004847085978072,
+        0.1258742065781881
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.0818334426031736,
+        1.4920934795152911,
+        0.17719215233698785
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.022738975169474977,
+        1.4920934795152911,
+        0.17719215233698785
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.029547233716849308,
+        1.4717599538372763,
+        0.00968263127524524
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.029547233716849308,
+        0.0,
+        0.043571840738603575
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.14089749338216956,
+        0.0,
+        0.043571840738603575
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.08180302594847094,
+        0.0,
+        0.043571840738603575
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.029547233716849308,
+        0.9876283900750144,
+        0.571275245239469
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.029547233716849308,
+        0.05,
+        0.21785920369301787
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "vest 역할 의상",
+    "single 정적 자세",
+    "helmet 머리 장비",
+    "radio 착용 소품",
+    "sign 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "helmet",
+    "primary": "sign",
+    "secondary": "radio",
+    "pose": "single"
+  },
+  "visualSignature": "턱선 길이 머리 · vest 역할 의상 · single 정적 자세 · helmet 머리 장비 · radio 착용 소품 · sign 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "435a70d47e038a73f977758c31f9efe16ad517e46ccc342a193b20ef91b427d4",
+  "fileSHA256": "d847c044d2f228430e315e90f331b4e5c63c6c2512b1ff11c14df042f0d7db13",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

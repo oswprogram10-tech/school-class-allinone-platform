@@ -1,0 +1,81 @@
+{
+  "number": 57,
+  "koreanName": "흰털새",
+  "scientificName": "Holcus lanatus",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "soft-panicle",
+  "height": 0.55,
+  "seed": 4093584563,
+  "variantCount": 2,
+  "slug": "holcus-lanatus",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "부드러운 원추꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-holcus-lanatus-002-v1",
+  "glb": "057-holcus-lanatus/ew3d-nature-landscape-plus-holcus-lanatus-002-v1.glb",
+  "preview": "057-holcus-lanatus/ew3d-nature-landscape-plus-holcus-lanatus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7434,
+    "depth": 0.72,
+    "height": 0.681
+  },
+  "triangles": 11520,
+  "bytes": 1458896,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.14126675980173858,
+        0.0005448116489267418,
+        0.028103220543620022
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.13370279250791345,
+        0.0005448116489267418,
+        0.13501209535070785
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.00316556400999307,
+        0.0005448116489267418,
+        -0.12955886712622341
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.017001240198261464,
+        0.0005448116489267418,
+        0.028103220543620022
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "d2d4bd500ce2d802ef87ba24fb3c7230b7f6ec2223134ca812a5249d773bb10f",
+  "fileSHA256": "dc8f723b9b558c0e5f51a72e7d4d7ff420168199b5c87892b736831497aeb4a5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

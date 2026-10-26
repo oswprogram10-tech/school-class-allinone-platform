@@ -1,0 +1,62 @@
+{
+  "number": 82,
+  "koreanName": "디기탈리스",
+  "scientificName": "Digitalis purpurea",
+  "modeledTaxon": "Digitalis purpurea",
+  "slug": "digitalis-purpurea",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "디기탈리스"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-digitalis-purpurea-002-v1",
+  "glb": "082-digitalis-purpurea/ew3d-nature-flower-groundcover-digitalis-purpurea-002-v1.glb",
+  "preview": "082-digitalis-purpurea/ew3d-nature-flower-groundcover-digitalis-purpurea-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7933,
+    "depth": 0.7634,
+    "height": 1.461
+  },
+  "triangles": 5378,
+  "bytes": 684420,
+  "habit": "clump",
+  "floralArchitecture": "bell-spike",
+  "leafType": "oval",
+  "signature": "clump / bell-spike / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "D6B4CD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.018192451633909645,
+        0.003503283113432113,
+        0.021511399772621093
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.018192451633909645,
+        0.003503283113432113,
+        0.021511399772621093
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "36cac7a40988fd9568619815b6c3b41a57826c3b2a1d93ed7c963d97c808c8e5",
+  "fileSHA256": "604f0436965b989324eee24c0d8bbb2b12deecd1d0190b95d77278ea12c5447b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

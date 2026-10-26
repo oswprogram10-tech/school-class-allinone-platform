@@ -1,0 +1,81 @@
+{
+  "number": 137,
+  "koreanName": "블랙세지",
+  "scientificName": "Carex nigra",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "sedge",
+  "height": 0.35,
+  "seed": 2288866708,
+  "variantCount": 2,
+  "slug": "carex-nigra",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "사초형 잎과 작은 갈색 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-nigra-002-v1",
+  "glb": "137-carex-nigra/ew3d-nature-landscape-plus-carex-nigra-002-v1.glb",
+  "preview": "137-carex-nigra/ew3d-nature-landscape-plus-carex-nigra-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5151,
+    "depth": 0.5082,
+    "height": 0.4081
+  },
+  "triangles": 4656,
+  "bytes": 594032,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.1381530563324192,
+        0.0003328369911987935,
+        0.044721247322006635
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.11202774795265344,
+        0.0003328369911987935,
+        0.14199219263135937
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.006741434091098463,
+        0.0003328369911987935,
+        -0.0987274638796099
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.0058469436675807895,
+        0.0003328369911987935,
+        0.044721247322006635
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "21731a4ccae8fc8f92e2929db95ae67fc097448e5487639094c156125352f1b2",
+  "fileSHA256": "8ea0ee9e23fa28d50d65251be573d6864a8bd29018544fa171c3b1703ec022c9",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

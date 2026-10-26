@@ -1,0 +1,73 @@
+{
+  "number": 128,
+  "koreanName": "터석세지",
+  "scientificName": "Carex elata",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "sedge",
+  "height": 0.6,
+  "seed": 2263837416,
+  "variantCount": 2,
+  "slug": "carex-elata",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "사초형 잎과 작은 갈색 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-elata-001-v1",
+  "glb": "128-carex-elata/ew3d-nature-landscape-plus-carex-elata-001-v1.glb",
+  "preview": "128-carex-elata/ew3d-nature-landscape-plus-carex-elata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6999,
+    "depth": 0.5563,
+    "height": 0.6439
+  },
+  "triangles": 2472,
+  "bytes": 318436,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.10711193325951343,
+        0.0005263854031690797,
+        -0.03837389170506114
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.12222047066846985,
+        0.0005263854031690797,
+        0.05079114149517888
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.024888066740486575,
+        0.0005263854031690797,
+        -0.03837389170506114
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "1c7fe390878f1daae9b1e8253010b998e94554f840f1089ea3dedb47850d5fe7",
+  "fileSHA256": "b864628c07a157584f32f76a6ec441dcab176b83e0c0ebc69afa7c8d8e4c5fe2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

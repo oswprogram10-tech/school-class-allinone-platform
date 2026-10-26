@@ -1,0 +1,73 @@
+{
+  "number": 168,
+  "koreanName": "송이고랭이형",
+  "scientificName": "Schoenoplectus tabernaemontani",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "bulrush",
+  "height": 0.85,
+  "seed": 316570604,
+  "variantCount": 2,
+  "slug": "schoenoplectus-tabernaemontani",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "곧은 줄기 끝의 갈색 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-schoenoplectus-tabernaemontani-001-v1",
+  "glb": "168-schoenoplectus-tabernaemontani/ew3d-nature-landscape-plus-schoenoplectus-tabernaemontani-001-v1.glb",
+  "preview": "168-schoenoplectus-tabernaemontani/ew3d-nature-landscape-plus-schoenoplectus-tabernaemontani-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9602,
+    "depth": 0.7923,
+    "height": 0.7658
+  },
+  "triangles": 2004,
+  "bytes": 259624,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.15482476301596018,
+        0.0007436422764795433,
+        -0.06407730758185795
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.17006280921534944,
+        0.0007436422764795433,
+        0.06223982278514875
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.03217523698403982,
+        0.0007436422764795433,
+        -0.06407730758185795
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "e250494185e2cb3e781f7f706bc74be10fd1efa20685e8a5387633f0903b02fb",
+  "fileSHA256": "d4587dce26baea12ede4b683ce7722ab3354e0107aa81a9fd639111ef5cc2a52",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

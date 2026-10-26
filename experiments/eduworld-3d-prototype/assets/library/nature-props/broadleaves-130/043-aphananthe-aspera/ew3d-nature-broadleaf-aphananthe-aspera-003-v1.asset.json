@@ -1,0 +1,80 @@
+{
+  "number": 43,
+  "koreanName": "푸조나무",
+  "scientificName": "Aphananthe aspera",
+  "slug": "aphananthe-aspera",
+  "groupNumber": 9,
+  "group": "느티·팽나무 계열",
+  "architecture": "shade",
+  "leafType": "toothed",
+  "signature": "키 큰 줄기·거친 톱니 잎",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-aphananthe-aspera-003-v1",
+  "glb": "043-aphananthe-aspera/ew3d-nature-broadleaf-aphananthe-aspera-003-v1.glb",
+  "preview": "043-aphananthe-aspera/ew3d-nature-broadleaf-aphananthe-aspera-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.847,
+    "depth": 7.9722,
+    "height": 6.4864
+  },
+  "triangles": 3096,
+  "bytes": 397340,
+  "geometrySHA256": "f035e50344c26495397ebbff497319ffbc26860ff1f2bc680e712145431cd1a9",
+  "fileSHA256": "6b5e2858c8a3d9ae640b0fff762d36094055353e22a65b833fab0cadce060df7",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.017938073946349276,
+        0.02234021942212935,
+        -0.20568534926003812
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.06764053763631173,
+        1.6883402194221293,
+        -0.11900469827663908
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.2936369966483991,
+        5.220260219422129,
+        0.47692913334177045
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.43662527999999995,
+      "height": 1.666,
+      "center": [
+        -0.017938073946349276,
+        0.8553402194221293,
+        -0.20568534926003812
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "number": 314,
+  "koreanName": "블루페스큐",
+  "scientificName": "Festuca glauca",
+  "modeledTaxon": "Festuca glauca",
+  "slug": "festuca-glauca",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "블루페스큐"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-festuca-glauca-002-v1",
+  "glb": "314-festuca-glauca/ew3d-nature-flower-groundcover-festuca-glauca-002-v1.glb",
+  "preview": "314-festuca-glauca/ew3d-nature-flower-groundcover-festuca-glauca-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5731,
+    "depth": 0.7022,
+    "height": 0.2854
+  },
+  "triangles": 2928,
+  "bytes": 376632,
+  "habit": "grass",
+  "floralArchitecture": "grass",
+  "leafType": "blade",
+  "signature": "grass / grass / blade 잎",
+  "petalColor": "C4C8B6",
+  "foliageColor": "A4BECA",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.03974238978115696,
+        0.00041959782244153026,
+        -0.0168111934632664
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.0924932948303541,
+        0.00041959782244153026,
+        -0.0004934263318344227
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.08253440582971672,
+        0.00041959782244153026,
+        0.04099841041988558
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.10894954673765431,
+        0.00041959782244153026,
+        -0.18636523207725614
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.11632803036361575,
+        0.00041959782244153026,
+        0.19035415059605082
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "738521812c4ccda420442c9137ca901b3b2bf6da47663162babaeeecd581c7f3",
+  "fileSHA256": "e68dba758c17cdc70e940fcf2e3bd2dabd141c4b2e9bad21284a8cb73340730a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

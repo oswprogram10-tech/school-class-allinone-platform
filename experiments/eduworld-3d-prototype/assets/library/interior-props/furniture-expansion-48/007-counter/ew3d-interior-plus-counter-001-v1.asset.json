@@ -1,0 +1,72 @@
+{
+  "number": 7,
+  "slug": "counter",
+  "koreanName": "카운터·진열대",
+  "scientificName": "original furniture design",
+  "group": "카운터·진열대",
+  "form": "counter",
+  "placement": "floor-or-wall-anchor",
+  "kind": "furniture",
+  "variantCount": 6,
+  "designNames": [
+    "ㄱ자 안내 카운터",
+    "단차 계산 카운터",
+    "낮은 도서관 응대대",
+    "계단 진열 카운터",
+    "둥근 곡선 안내대",
+    "상부 진열 선반 카운터"
+  ],
+  "existingRule": "높이0.75~1.1. 응대 방향과 작업자 공간을 기록하고 물건을 올리는 평평한 상판을 둡니다.",
+  "variant": 1,
+  "variantName": "ㄱ자 안내 카운터",
+  "assetId": "ew3d-interior-plus-counter-001-v1",
+  "glb": "007-counter/ew3d-interior-plus-counter-001-v1.glb",
+  "preview": "007-counter/ew3d-interior-plus-counter-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.54,
+    "depth": 1.17,
+    "height": 0.99
+  },
+  "triangles": 60,
+  "bytes": 13352,
+  "anchors": {
+    "display": {
+      "position": [
+        -0.22999999999999998,
+        0.995,
+        0.32500000000000007
+      ],
+      "kind": "display-surface"
+    },
+    "customer": {
+      "position": [
+        -0.22999999999999998,
+        0.0,
+        1.375
+      ],
+      "kind": "customer-approach"
+    },
+    "worker": {
+      "position": [
+        -0.22999999999999998,
+        0.0,
+        -0.425
+      ],
+      "kind": "worker-approach"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Static furniture; host supplies sitting, storage, interactive displays, wheel movement and door animations.",
+    "Open shelves, knee space and sink openings are actual geometric spaces. Surface, seating, shelf and approach anchors are embedded GLB nodes."
+  ],
+  "geometrySHA256": "e1c5443412819347e239e5350553fb865e9239fc099d3d8c1a173d7a9a64faf5",
+  "fileSHA256": "62db89e2f6b80e3cc6d0d116f605da6a2e0a4cb08cee034b00692b95a4aab29c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

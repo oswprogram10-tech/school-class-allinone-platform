@@ -1,0 +1,71 @@
+{
+  "number": 199,
+  "localIndex": 8,
+  "groupNumber": 20,
+  "group": "공간 구획·다목적 가구",
+  "koreanName": "프로젝터 카트",
+  "scientificName": "projector cart",
+  "slug": "projector-cart",
+  "form": "projector-cart",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "2단 이동 트레이 · 기본 균형형",
+  "designFeatures": [
+    "2단 이동 트레이",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-projector-cart-001-v1",
+  "glb": "199-projector-cart/ew3d-interior-200-projector-cart-001-v1.glb",
+  "preview": "199-projector-cart/ew3d-interior-200-projector-cart-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8,
+    "depth": 0.5,
+    "height": 1.0428
+  },
+  "triangles": 556,
+  "bytes": 76704,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.065,
+        0.19879754323328191,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.065,
+        0.9187975432332819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "display-surface-02": {
+      "position": [
+        0.065,
+        1.046797543233282,
+        0.0
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "a4039bf7dccf816f83109daf2c54a8f0ef4a21820e181a8f2889030c5baf5d3b",
+  "fileSHA256": "36fa414de473863cea5de72e67308400e4e8e0cbbfc1e0d449379af426f03366",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

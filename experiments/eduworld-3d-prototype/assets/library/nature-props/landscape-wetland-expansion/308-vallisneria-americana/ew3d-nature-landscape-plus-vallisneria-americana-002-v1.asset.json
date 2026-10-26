@@ -1,0 +1,65 @@
+{
+  "number": 308,
+  "koreanName": "미국나사말",
+  "scientificName": "Vallisneria americana",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "ribbon",
+  "height": 0.75,
+  "seed": 2977071136,
+  "variantCount": 2,
+  "slug": "vallisneria-americana",
+  "source": {
+    "title": "UF/IFAS indexed submerged-plant research",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/342922/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "휘고 비틀리는 띠 잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-vallisneria-americana-002-v1",
+  "glb": "308-vallisneria-americana/ew3d-nature-landscape-plus-vallisneria-americana-002-v1.glb",
+  "preview": "308-vallisneria-americana/ew3d-nature-landscape-plus-vallisneria-americana-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1671,
+    "depth": 0.6406,
+    "height": 0.7182
+  },
+  "triangles": 1512,
+  "bytes": 196652,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.20608226053518175,
+        0.017108476592913684,
+        0.02657558201561161
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.20608226053518175,
+        0.9546084765929137,
+        0.02657558201561161
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "fd78694dc1ae6b2c354692b47fcf1638302dfa8f5e960fe3e541455317de6715",
+  "fileSHA256": "a98a133c751c6e95e577796aa54bb68e9a05589428cf77b767ab35ed9b65ab43",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

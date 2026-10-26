@@ -1,0 +1,97 @@
+{
+  "number": 210,
+  "koreanName": "쇠뜨기말",
+  "scientificName": "Hippuris vulgaris",
+  "group": "갈대·정수식물",
+  "groupNumber": 4,
+  "kind": "plant",
+  "form": "mare-tail",
+  "height": 0.35,
+  "seed": 330564204,
+  "variantCount": 2,
+  "slug": "hippuris-vulgaris",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가는 잎의 돌려나기",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-hippuris-vulgaris-001-v1",
+  "glb": "210-hippuris-vulgaris/ew3d-nature-landscape-plus-hippuris-vulgaris-001-v1.glb",
+  "preview": "210-hippuris-vulgaris/ew3d-nature-landscape-plus-hippuris-vulgaris-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2109,
+    "depth": 0.1889,
+    "height": 0.3174
+  },
+  "triangles": 2120,
+  "bytes": 274576,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.05994110417202437,
+        0.00013664693183987244,
+        0.005672148988508971
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.0373514308277261,
+        0.00013664693183987244,
+        0.04349973883103504
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.00883658441151075,
+        0.00013664693183987244,
+        -0.0501134609232308
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.03801411098857564,
+        0.00013664693183987244,
+        0.05011346092323082
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        -0.05120297701457557,
+        0.00013664693183987244,
+        -0.0040813278318702195
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        0.003941104172024375,
+        0.00013664693183987244,
+        0.005672148988508971
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "8a35032108308be1cadf293f3e899cb98d902383eaf2bfb20137ec7fd131110c",
+  "fileSHA256": "cca5ff8aca65a27744d51f50dfe6ceaf549bc2ecb49ee8bdb5339b4941cefa9a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

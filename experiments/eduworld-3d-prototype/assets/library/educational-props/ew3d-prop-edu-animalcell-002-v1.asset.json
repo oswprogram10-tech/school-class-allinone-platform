@@ -1,0 +1,28 @@
+{
+  "ideaNumber": 21,
+  "slug": "animalcell",
+  "variant": 2,
+  "koreanName": "동물 세포 단면 모형",
+  "variationName": "타원 세포·핵 확대형",
+  "assetId": "ew3d-prop-edu-animalcell-002",
+  "glb": "ew3d-prop-edu-animalcell-002-v1.glb",
+  "preview": "ew3d-prop-edu-animalcell-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.95,
+    "depth": 0.75,
+    "height": 0.625
+  },
+  "triangles": 1582,
+  "bytes": 205624,
+  "meshSHA256": "4f67611dcf1877b5bda237dfadd91e62daf952a103e921ead0880bf4b4ce0149",
+  "features": [
+    "rounded membrane, nucleus and mitochondria",
+    "raised organelle study"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

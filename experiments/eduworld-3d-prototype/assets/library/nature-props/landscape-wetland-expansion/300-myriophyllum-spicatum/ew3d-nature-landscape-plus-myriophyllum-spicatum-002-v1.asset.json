@@ -1,0 +1,65 @@
+{
+  "number": 300,
+  "koreanName": "물수세미",
+  "scientificName": "Myriophyllum spicatum",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "feather-whorl",
+  "height": 0.65,
+  "seed": 4004115936,
+  "variantCount": 2,
+  "slug": "myriophyllum-spicatum",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "깃털형 잎의 돌려나기",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-myriophyllum-spicatum-002-v1",
+  "glb": "300-myriophyllum-spicatum/ew3d-nature-landscape-plus-myriophyllum-spicatum-002-v1.glb",
+  "preview": "300-myriophyllum-spicatum/ew3d-nature-landscape-plus-myriophyllum-spicatum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6893,
+    "depth": 0.6689,
+    "height": 0.6756
+  },
+  "triangles": 17376,
+  "bytes": 2195560,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -3.830795203246806e-05,
+        0.0006651820528274034,
+        0.012771433104142471
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -3.830795203246806e-05,
+        0.8131651820528274,
+        0.012771433104142471
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "5b9998edda7d9dda74bc85b849558733fa120b99a5a1bc79c4e2d5d58c29a43a",
+  "fileSHA256": "70c1bdf4a6ddcf1fb644ae39ab28b50293450a2f8b2561b90b1862aa6ef27495",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

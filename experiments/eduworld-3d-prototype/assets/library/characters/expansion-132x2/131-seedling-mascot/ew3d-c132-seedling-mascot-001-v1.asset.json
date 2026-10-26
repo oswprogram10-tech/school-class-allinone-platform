@@ -1,0 +1,139 @@
+{
+  "number": 131,
+  "groupNumber": 22,
+  "group": "창작 마스코트",
+  "name": "새싹 친구",
+  "slug": "seedling-mascot",
+  "kind": "character",
+  "identifyingFeatures": "둥근 몸통·새싹 잎·화분 또는 씨앗 표식",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "새싹 친구",
+  "scientificName": "seedling mascot",
+  "form": "seedling-mascot",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-seedling-mascot-001-v1",
+  "glb": "131-seedling-mascot/ew3d-c132-seedling-mascot-001-v1.glb",
+  "preview": "131-seedling-mascot/ew3d-c132-seedling-mascot-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.784,
+    "depth": 0.46,
+    "height": 1.17
+  },
+  "nominalBodyHeightGameUnits": null,
+  "triangles": 586,
+  "bytes": 83116,
+  "frontAxis": "+Z",
+  "anchors": {
+    "feet": {
+      "position": [
+        -0.004999999999999977,
+        0.0,
+        0.055
+      ],
+      "kind": "ground-contact"
+    },
+    "eye.left": {
+      "position": [
+        -0.06499999999999997,
+        0.73,
+        0.218
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.05500000000000002,
+        0.73,
+        0.218
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "grip.left": {
+      "position": [
+        -0.345,
+        0.44,
+        0.06
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.345,
+        0.44,
+        0.06
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "interaction": {
+      "position": [
+        -0.004999999999999977,
+        0.68,
+        0.6
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.004999999999999977,
+        0.05,
+        0.23
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "화분 몸통 새싹 친구",
+    "독자 창작 정적 마스코트"
+  ],
+  "roleConfiguration": {
+    "wear": "fictional-mascot",
+    "headgear": "integrated",
+    "primary": "integrated",
+    "secondary": "integrated",
+    "pose": "role-pose"
+  },
+  "visualSignature": "화분 몸통 새싹 친구 · 독자 창작 정적 마스코트",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "3420f63e44fef5aaeb8d94274269df3291ca721d319ade004c0c90978881e9cc",
+  "fileSHA256": "577e1a830a19557ee6f6cc5d06a5ae5b6afe9f1d0542c8de82b3276e8e98a40f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "fictional-mascot"
+}

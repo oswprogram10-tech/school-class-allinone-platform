@@ -1,0 +1,168 @@
+{
+  "number": 20,
+  "family": "persian",
+  "group": "페르시아·이란 사막 주택",
+  "region": "이란",
+  "variant": 1,
+  "slug": "windcatcher",
+  "name": "바람탑 중정집",
+  "features": "높은 환기탑·물마당",
+  "assetId": "glb:regional-persian-001",
+  "glb": "06-persian/ew3d-bld-res-persian-001-v1.glb",
+  "preview": "06-persian/ew3d-bld-res-persian-001-v1-preview.png",
+  "rearPreview": "06-persian/ew3d-bld-res-persian-001-v1-rear.png",
+  "dimensions": {
+    "width": 6.7,
+    "depth": 6.3,
+    "height": 5.22
+  },
+  "bounds": {
+    "min": [
+      -3.35,
+      0.0,
+      -3.15
+    ],
+    "max": [
+      3.35,
+      5.22,
+      3.15
+    ]
+  },
+  "triangles": 1696,
+  "bytes": 219352,
+  "geometrySHA256": "cf46ad2f8d14659f310b4ab029ef9d7f0e8276712df77f1cea332037c53407c0",
+  "fileSHA256": "cb4eb8b9935370f8b6735da2f87805b0f2edb9fb5b4f1b0ae787790dffc2d00b",
+  "entrance": {
+    "x": 0.0,
+    "y": 0.15,
+    "z": 3.04
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "ground",
+  "requiresPlacementSupport": true,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.55,
+        -2.2
+      ],
+      "size": [
+        6.2,
+        2.8,
+        1.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -2.4,
+        1.55,
+        0.7
+      ],
+      "size": [
+        1.4,
+        2.8,
+        4.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        2.4,
+        1.55,
+        0.7
+      ],
+      "size": [
+        1.4,
+        2.8,
+        4.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -1.82,
+        1.55,
+        2.2
+      ],
+      "size": [
+        2.56,
+        2.8,
+        1.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        1.82,
+        1.55,
+        2.2
+      ],
+      "size": [
+        2.56,
+        2.8,
+        1.4
+      ],
+      "rotation": 0
+    }
+  ],
+  "registrySpec": {
+    "id": "glb:regional-persian-001",
+    "name": "바람탑 중정집",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 6.7,
+      "depth": 6.3,
+      "height": 5.22
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 6.7,
+      "depth": 6.3,
+      "height": 5.22
+    },
+    "entrance": {
+      "x": 0.0,
+      "z": 3.04
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/06-persian/ew3d-bld-res-persian-001-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/06-persian/ew3d-bld-res-persian-001-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

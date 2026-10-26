@@ -1,0 +1,78 @@
+{
+  "number": 340,
+  "koreanName": "유럽피막이풀",
+  "scientificName": "Hydrocotyle vulgaris",
+  "modeledTaxon": "Hydrocotyle vulgaris",
+  "slug": "hydrocotyle-vulgaris",
+  "groupNumber": 10,
+  "group": "습지·물가",
+  "groups": [
+    "습지·물가"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "물질경이류"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-hydrocotyle-vulgaris-001-v1",
+  "glb": "340-hydrocotyle-vulgaris/ew3d-nature-flower-groundcover-hydrocotyle-vulgaris-001-v1.glb",
+  "preview": "340-hydrocotyle-vulgaris/ew3d-nature-flower-groundcover-hydrocotyle-vulgaris-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3267,
+    "depth": 0.431,
+    "height": 0.1
+  },
+  "triangles": 3852,
+  "bytes": 492048,
+  "habit": "mat",
+  "floralArchitecture": "foliage",
+  "leafType": "peltate",
+  "signature": "mat / foliage / peltate 잎",
+  "petalColor": "C4D1A7",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.015472544050455464,
+        0.0028313888280048585,
+        0.034256277011315575
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04683307743574595,
+        0.0028313888280048585,
+        0.034256277011315575
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.041169978259032874,
+        0.0028313888280048585,
+        0.08614580381276782
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.024565122527444364,
+        0.0028313888280048585,
+        -0.06935664985087144
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "e873faec60f54f463d2c1b96312a926d9a2be41c1ed09307938e7b1b053bc6ea",
+  "fileSHA256": "61e2687e1614ee22a9e0778a2a94fd26c6605f9e2d92933403d07285a85a0c82",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "number": 91,
+  "localIndex": 0,
+  "groupNumber": 10,
+  "group": "과학·공작 가구",
+  "koreanName": "개방형 실험대",
+  "scientificName": "open lab bench",
+  "slug": "open-lab-bench",
+  "form": "open-lab-bench",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "측면·뒤 보강대 · 직선 상판 · 보강·분할형",
+  "designFeatures": [
+    "측면·뒤 보강대",
+    "직선 상판",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-open-lab-bench-002-v1",
+  "glb": "091-open-lab-bench/ew3d-interior-200-open-lab-bench-002-v1.glb",
+  "preview": "091-open-lab-bench/ew3d-interior-200-open-lab-bench-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.728,
+    "depth": 0.7875,
+    "height": 0.79
+  },
+  "triangles": 112,
+  "bytes": 19524,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.794,
+        0.0
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "f0480f0ee1e41fa50aec3d7dc6abf1419dd764ad524ccd1ff299821dd2f0218f",
+  "fileSHA256": "4179168afe251bfd28b805f21e1b4d820070e72f4cbfdbd0118b6b58fca0428c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

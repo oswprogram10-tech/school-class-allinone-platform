@@ -1,0 +1,51 @@
+User request (2026-10-25): implement A09 only, a class-time help-request queue for the 생각쑥쑥
+platform, extending A01 so a student can ask the teacher for help from an assignment, inquiry, or
+game screen and the teacher can handle it in the existing dashboard help area. A10 and later cells
+are out of scope.
+
+Repository: C:\Users\oswtv\Documents\Codex\thinkgrow-platform-integration
+Branch: codex/integrate-remote-main-20261019
+Preserve all uncommitted prior work (A01, A02, A06, A08, marketplace, public home/login). Do not
+reset, clean, revert, or commit the worktree.
+
+Problem:
+- A01 shows the teacher an explicit `need_help` reflection inside the assignment report, but there is
+  no class-time queue that a student can explicitly raise from the assignment/inquiry/game screen and
+  that the teacher can acknowledge and finish with a persisted handler and time.
+- Students cannot see whether the teacher has acknowledged or resolved their request.
+- A naive addition would duplicate the help list, expose other students' requests on a student or
+  public game screen, or treat free-text reflection notes as request content.
+
+Required:
+- Reuse the existing A01 dashboard help area, the existing reflection understanding value
+  `need_help`, the existing inquiry/game student screens, and the existing class permission checks.
+  No duplicate help list and no new top-level menu.
+- Teacher view shows requester, class, assignment/inquiry/game context, request time, and status.
+  Status changes persist with the handling teacher and timestamp.
+- Student sees acknowledgment/status where the request was made.
+- Students create and view only their own requests; never expose another student's name, content, or
+  status on a student or public game screen.
+- Do not modify reflection records or infer requests from free text; never expose reflection notes
+  as request content.
+- Prevent duplicate requests from repeated clicks. Define latest-status and repeat-request behavior.
+- The server verifies the signed-in student identity and active class membership for creation, and
+  the existing class permission for teacher reads/status changes. UI hiding is not authorization.
+- Audit status changes. No whole-class public view, ranking, or scoring.
+- Distinguish loading/error/empty; never show a failure as 0 requests.
+- Preserve A01/A02/A06/A08 behavior. Synthetic verification only: no deploy, push, commit,
+  production data, or package installation.
+- Create `.mece/cells/A09-HELP-REQUEST-QUEUE-20261025/{TASK.md,INPUT.txt,REPORT.md}` and update
+  `.mece/WAVE.md` and `.mece/SYNTHESIS.md`. The final report lists changed files, data flow,
+  permission boundaries, test results, and unresolved items.
+
+Review follow-up (2026-10-25):
+- The backup description in `cloud/backup_scope.py` says only status/handler/time are copied, but
+  `cloud/backup_service.py` copies the whole request document. If full-document backup is intended,
+  correct the description; otherwise restrict fields during backup. Full-document backup was chosen
+  because it matches the existing service.
+- Request ids use `context_type__context_id__student_id` and legacy reflection lookup splits on `__`,
+  while `safe_id` permits `__`. Encode ids collision-free and stop depending on delimiter parsing.
+- The student widget's initial empty status load can return after a send and visually revert the
+  just-submitted request. Ignore stale status responses and add regression coverage.
+- Keep the earlier constraints: synthetic verification only, no commit/push/deploy/package install,
+  and no schema-format bump.

@@ -1,0 +1,81 @@
+{
+  "number": 180,
+  "koreanName": "향부자",
+  "scientificName": "Cyperus rotundus",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "umbrella",
+  "height": 0.35,
+  "seed": 3262504152,
+  "variantCount": 2,
+  "slug": "cyperus-rotundus",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "우산형 방사 잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-cyperus-rotundus-002-v1",
+  "glb": "180-cyperus-rotundus/ew3d-nature-landscape-plus-cyperus-rotundus-002-v1.glb",
+  "preview": "180-cyperus-rotundus/ew3d-nature-landscape-plus-cyperus-rotundus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5155,
+    "depth": 0.4955,
+    "height": 0.3251
+  },
+  "triangles": 1680,
+  "bytes": 218408,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.12421383538825648,
+        0.0003430052206706387,
+        0.027724033438877208
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.12596696889681616,
+        0.0003430052206706387,
+        0.12499497874822994
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.007197786853064259,
+        0.0003430052206706387,
+        -0.11572467776273933
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.019786164611743512,
+        0.0003430052206706387,
+        0.027724033438877208
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "3eca3828cddf96a94943580129abcb6e67a1998e5da884f703b37d5446acb39a",
+  "fileSHA256": "f08255815baeb1eec2fc3f501f03ab768667ccf102e07b41b2168e73e52f83e5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

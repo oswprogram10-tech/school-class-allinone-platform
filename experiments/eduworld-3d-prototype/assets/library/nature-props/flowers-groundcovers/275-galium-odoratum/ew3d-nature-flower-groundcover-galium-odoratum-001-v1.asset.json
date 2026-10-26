@@ -1,0 +1,78 @@
+{
+  "number": 275,
+  "koreanName": "스위트우드러프",
+  "scientificName": "Galium odoratum",
+  "modeledTaxon": "Galium odoratum",
+  "slug": "galium-odoratum",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "족제비고사리류"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-galium-odoratum-001-v1",
+  "glb": "275-galium-odoratum/ew3d-nature-flower-groundcover-galium-odoratum-001-v1.glb",
+  "preview": "275-galium-odoratum/ew3d-nature-flower-groundcover-galium-odoratum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3608,
+    "depth": 0.4088,
+    "height": 0.1506
+  },
+  "triangles": 6864,
+  "bytes": 872264,
+  "habit": "mat",
+  "floralArchitecture": "star",
+  "leafType": "whorled",
+  "signature": "mat / star / whorled 잎 / 4갈래 기본 화피",
+  "petalColor": "F2EDDF",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.018820659147358268,
+        0.003924176470486282,
+        0.0417563509449672
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.0579930151301191,
+        0.003924176470486282,
+        0.0417563509449672
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.051931359653108855,
+        0.003924176470486282,
+        0.10657141613122753
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.030178173910447786,
+        0.003924176470486282,
+        -0.0876662709727166
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "c107319efa5a61607b8a33147b90e98b56c028fcd86bc565b3be8c811afc4062",
+  "fileSHA256": "38f8fa11ca9f3215cf599f402baa4bf45b9a41daf79ebe963530f11025f32353",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

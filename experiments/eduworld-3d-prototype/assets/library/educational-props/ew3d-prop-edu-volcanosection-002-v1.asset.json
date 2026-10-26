@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 32,
+  "slug": "volcanosection",
+  "variant": 2,
+  "koreanName": "화산 단면 전시물",
+  "variationName": "완경사 순상 화산",
+  "assetId": "ew3d-prop-edu-volcanosection-002",
+  "glb": "ew3d-prop-edu-volcanosection-002-v1.glb",
+  "preview": "ew3d-prop-edu-volcanosection-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9844,
+    "depth": 0.9,
+    "height": 0.3994
+  },
+  "triangles": 1272,
+  "bytes": 165840,
+  "meshSHA256": "a927dd8ad79fd0a8928303f6592be6a665ea1ea1e467dc5f807b589fcbf37bc8",
+  "features": [
+    "broad shallow shield volcano section"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

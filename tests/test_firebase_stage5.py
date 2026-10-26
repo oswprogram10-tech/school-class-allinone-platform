@@ -411,7 +411,8 @@ class FirebaseStage5Tests(unittest.TestCase):
             self.assertEqual(sorted(reply[1]["duplicate"] for reply in replies), [False, True])
             self.assertEqual(send({**payload, "score": 5})[0], 409)
             # A wrong answer at zero is still a score event, not a new start.
-            self.assertEqual(send({**payload, "sequence": 2, "event_type": "score", "details": {"lastAnswer": "1/2"}})[0], 200)
+            self.assertEqual(send({**payload, "sequence": 2, "event_type": "score", "details": {"lastAnswer": "1/2"}})[0], 400)
+            self.assertEqual(send({**payload, "sequence": 2, "event_type": "score"})[0], 200)
             self.assertEqual(send({**payload, "sequence": 3, "event_type": "score", "score": 42})[0], 200)
             self.assertEqual(self.call(base + "/sync", "POST", {"class_id": cls["id"], "participant_state": {"mini_progress": "spoof"}}, cookie=student["cookie"])[0], 200)
             self.assertEqual(self.call(base + "/join", "POST", {"class_id": cls["id"], "room_code": room["room_code"]}, cookie=student["cookie"])[0], 200)
@@ -449,6 +450,88 @@ class FirebaseStage5Tests(unittest.TestCase):
                 log = admin.db.collection("gameActivityLogs").document(event_id).get().to_dict()
                 self.assertEqual(log["details"]["official_grade"], False)
                 self.assertEqual(log["details"]["score_source"], "student_device_report")
+            self.assertEqual(self.call(base + "/release", "POST", {"class_id": cls["id"]}, cookie=teacher["cookie"])[0], 200)
+
+    def test_minigame_answers_are_server_checked_and_separated_from_device_scores(self):
+        from cloud.identity import IdentityService
+        teacher = self.register_teacher("mini-verified")
+        cls = self.create_class(teacher)
+        student = self.create_student(teacher, cls["id"])
+        admin = IdentityService(self.settings)
+
+        answer_cases = {
+            "fraction_blitz": (0, "1/6", "2/5"),
+            "word_match": (1,
+                {"pair_id": 1, "first_type": "term", "second_type": "def"},
+                {"pair_id": 2, "first_type": "term", "second_type": "def"}),
+        }
+        for game, (question_id, correct_answer, wrong_answer) in answer_cases.items():
+            base = "/api/games/" + game
+            self.created_scopes.append(f"{game}__{cls['id']}")
+            self.created_rooms.append(game + "__" + cls["id"])
+            code, room, _ = self.call(base + "/start", "POST", {"class_id": cls["id"]}, cookie=teacher["cookie"])
+            self.assertEqual(code, 200, room)
+            code, joined, _ = self.call(base + "/join", "POST",
+                {"class_id": cls["id"], "room_code": room["room_code"]}, cookie=student["cookie"])
+            self.assertEqual(code, 200, joined)
+            session = self.call(base + "/mini-session?class_id=" + cls["id"], cookie=student["cookie"])[1]
+            common = {"class_id": cls["id"], "run_id": session["run_id"], "score": 0, "details": {}}
+
+            def send(payload):
+                result = self.call(base + "/mini-score", "POST", payload, cookie=student["cookie"])
+                if result[0] == 200 and result[1].get("event_id"):
+                    self.minigame_events.append(result[1]["event_id"])
+                return result
+
+            self.assertEqual(send({**common, "sequence": 1, "event_type": "start"})[0], 200)
+            verified = {**common, "sequence": 2, "event_type": "answer",
+                        "question_id": question_id, "answer": correct_answer}
+            self.assertEqual(send({**verified, "verification_contract": "mini-answer-v1"})[0], 400)
+            code, result, _ = send(verified)
+            self.assertEqual(code, 200, result)
+            self.assertTrue(result["verified"])
+            self.assertTrue(result["is_correct"])
+            code, duplicate, _ = send(verified)
+            self.assertEqual(code, 200, duplicate)
+            self.assertTrue(duplicate["duplicate"])
+            self.assertTrue(duplicate["verified"])
+            self.assertTrue(duplicate["is_correct"])
+
+            code, wrong, _ = send({**common, "sequence": 3, "event_type": "answer",
+                                   "question_id": question_id, "answer": wrong_answer})
+            self.assertEqual(code, 200, wrong)
+            self.assertTrue(wrong["verified"])
+            self.assertFalse(wrong["is_correct"])
+            self.assertEqual(send({**common, "sequence": 4, "event_type": "answer",
+                                   "question_id": 999, "answer": correct_answer})[0], 400)
+            if game == "word_match":
+                same_type = {"pair_id": 1, "first_type": "term", "second_type": "term"}
+                code, result, _ = send({**common, "sequence": 4, "event_type": "answer",
+                                        "question_id": 1, "answer": same_type})
+                self.assertEqual(code, 200, result)
+                self.assertFalse(result["is_correct"])
+                self.assertEqual(send({**common, "sequence": 5, "event_type": "finish"})[0], 200)
+            else:
+                self.assertEqual(send({**common, "sequence": 4, "event_type": "finish"})[0], 200)
+
+            answer_logs = [snap.to_dict() for snap in admin.db.collection("gameActivityLogs")
+                .where("class_id", "==", cls["id"]).stream()
+                if (snap.to_dict() or {}).get("game_id") == game
+                and (snap.to_dict() or {}).get("event_type") == "minigame_answer"]
+            expected_answer_count = 3 if game == "word_match" else 2
+            self.assertEqual(len(answer_logs), expected_answer_count)
+            self.assertEqual({row["answer_correct"] for row in answer_logs}, {True, False})
+            for row in answer_logs:
+                self.assertEqual(row["verification_contract"], "mini-answer-v1")
+                self.assertEqual(row["score_source"], "server_answer_validation")
+                self.assertFalse(row["official_grade"])
+                self.assertNotIn("answer", row, "raw student response is not persisted")
+
+            score_logs = [snap.to_dict() for snap in admin.db.collection("gameActivityLogs")
+                .where("class_id", "==", cls["id"]).stream()
+                if (snap.to_dict() or {}).get("game_id") == game
+                and (snap.to_dict() or {}).get("event_type") == "minigame_start"]
+            self.assertEqual(score_logs[0]["details"]["score_source"], "student_device_report")
             self.assertEqual(self.call(base + "/release", "POST", {"class_id": cls["id"]}, cookie=teacher["cookie"])[0], 200)
 
     def test_independent_poll_creation_options_and_status_controls(self):

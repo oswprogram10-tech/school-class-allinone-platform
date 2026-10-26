@@ -1,0 +1,168 @@
+{
+  "number": 96,
+  "groupNumber": 16,
+  "group": "미술·공예",
+  "name": "보석·금속 공예가",
+  "slug": "metal-jewellery-craftsperson",
+  "kind": "character",
+  "identifyingFeatures": "확대경 소품·집게·작은 공구함",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "보석·금속 공예가",
+  "scientificName": "metal jewellery craftsperson",
+  "form": "metal-jewellery-craftsperson",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-metal-jewellery-craftsperson-002-v1",
+  "glb": "096-metal-jewellery-craftsperson/ew3d-c132-metal-jewellery-craftsperson-002-v1.glb",
+  "preview": "096-metal-jewellery-craftsperson/ew3d-c132-metal-jewellery-craftsperson-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9045,
+    "depth": 0.3978,
+    "height": 1.73
+  },
+  "nominalBodyHeightGameUnits": 1.73,
+  "triangles": 1582,
+  "bytes": 210420,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.3719732140262464,
+        1.2178880553952682,
+        0.10656520484708597
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.35676308141518454,
+        0.9283900750144258,
+        0.10656520484708597
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        0.00337589157098378,
+        1.5383323716099249,
+        0.15947345643392957
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.11118893254040096,
+        1.5383323716099249,
+        0.15947345643392957
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.05728241205569237,
+        1.5173687247547605,
+        -0.013227062896710898
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.05728241205569237,
+        0.0,
+        0.021712348528563193
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.07548735136034918,
+        0.0,
+        -0.03319244085401037
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.19005217547173392,
+        0.0,
+        0.07661713791113675
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.05728241205569237,
+        1.0182342758222735,
+        0.565768897864974
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.05728241205569237,
+        0.05,
+        0.19890507789959605
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "craft 역할 의상",
+    "single 정적 자세",
+    "glasses 착용 소품",
+    "pliers 손 도구",
+    "magnifier 손 도구",
+    "jeweler 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "craft",
+    "headgear": "none",
+    "primary": "jeweler",
+    "secondary": "glasses",
+    "pose": "single"
+  },
+  "visualSignature": "턱선 길이 머리 · craft 역할 의상 · single 정적 자세 · glasses 착용 소품 · pliers 손 도구 · magnifier 손 도구 · jeweler 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "7a66c59c2e630f07861360d4aceaa82c5261a60287a2bd7c97a63af62b0f37f8",
+  "fileSHA256": "658161dcd9a2d05039a3b710a55d1b827af81c1a3b501c665d58c1e80b91c50e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

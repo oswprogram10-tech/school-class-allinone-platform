@@ -1,0 +1,73 @@
+{
+  "number": 129,
+  "koreanName": "위핑세지",
+  "scientificName": "Carex pendula",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "droop-sedge",
+  "height": 0.65,
+  "seed": 3854469562,
+  "variantCount": 2,
+  "slug": "carex-pendula",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "길게 늘어진 사초 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-pendula-001-v1",
+  "glb": "129-carex-pendula/ew3d-nature-landscape-plus-carex-pendula-001-v1.glb",
+  "preview": "129-carex-pendula/ew3d-nature-landscape-plus-carex-pendula-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7405,
+    "depth": 0.5564,
+    "height": 0.6578
+  },
+  "triangles": 2472,
+  "bytes": 318500,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.12096892568236031,
+        0.0005852791463292445,
+        -0.03758510844380267
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.12747451190628825,
+        0.0005852791463292445,
+        0.0590103441897907
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.022031074317639704,
+        0.0005852791463292445,
+        -0.03758510844380267
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "20333780f9acdc59d8535392c98dc1da3117ede183439d1bdd0b892527f88e16",
+  "fileSHA256": "07c5e41e0e64b00b00f4462a2adbfeee3fd58e7163d8ad434407b1e851ef3e65",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

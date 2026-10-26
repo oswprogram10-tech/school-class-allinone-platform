@@ -1,0 +1,62 @@
+{
+  "number": 29,
+  "koreanName": "스위트피",
+  "scientificName": "Lathyrus odoratus",
+  "modeledTaxon": "Lathyrus odoratus",
+  "slug": "lathyrus-odoratus",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "스위트피"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-lathyrus-odoratus-002-v1",
+  "glb": "029-lathyrus-odoratus/ew3d-nature-flower-groundcover-lathyrus-odoratus-002-v1.glb",
+  "preview": "029-lathyrus-odoratus/ew3d-nature-flower-groundcover-lathyrus-odoratus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6599,
+    "depth": 0.6302,
+    "height": 0.7443
+  },
+  "triangles": 2408,
+  "bytes": 310192,
+  "habit": "clump",
+  "floralArchitecture": "pea",
+  "leafType": "pinnate",
+  "signature": "clump / pea / pinnate 잎 / 5갈래 기본 화피",
+  "petalColor": "D8AEC8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.01879957295784379,
+        0.0023825574236422237,
+        -0.012901958504893646
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.01879957295784379,
+        0.0023825574236422237,
+        -0.012901958504893646
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "41d07b201cc4462c7538b13e869831e0d7ecf6ba964340324f0473d7abe60305",
+  "fileSHA256": "6b22a3c14ca897b12bd2d35775bd047ce7de73571d681464c6ab178feac878d7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "time": "2026-10-24T04:54:24.780625+00:00",
+  "candidate": "projects/schoolclassscorecheck/locations/us-central1/services/think-grow-api/revisions/think-grow-api-00036-bhj",
+  "image_matches": true,
+  "candidate_conditions": [
+    {
+      "type": "Ready",
+      "state": "CONDITION_SUCCEEDED",
+      "lastTransitionTime": "2026-10-24T04:48:56.428844Z",
+      "revisionReason": "RETIRED"
+    },
+    {
+      "type": "Active",
+      "state": "CONDITION_FAILED",
+      "message": "Revision retired.",
+      "lastTransitionTime": "2026-10-24T04:48:56.428844Z",
+      "severity": "INFO",
+      "revisionReason": "RETIRED"
+    },
+    {
+      "type": "ResourcesAvailable",
+      "state": "CONDITION_RECONCILING",
+      "message": "Revision retired.",
+      "lastTransitionTime": "2026-10-24T04:48:56.428844Z",
+      "revisionReason": "RETIRED"
+    },
+    {
+      "type": "ContainerReady",
+      "state": "CONDITION_SUCCEEDED",
+      "message": "Container image import completed in 14.99s.",
+      "lastTransitionTime": "2026-10-24T04:48:56.232388Z"
+    }
+  ],
+  "production_traffic": [
+    {
+      "type": "TRAFFIC_TARGET_ALLOCATION_TYPE_REVISION",
+      "revision": "think-grow-api-00035-bfv",
+      "percent": 100
+    }
+  ],
+  "public_status": {
+    "health": 200,
+    "ready": 200,
+    "api/essay/classes": 401
+  },
+  "indexes": [
+    {
+      "collection_group": "problemShares",
+      "done": false,
+      "error": null,
+      "index_state": null
+    },
+    {
+      "collection_group": "serverGameSubmissions",
+      "done": false,
+      "error": null,
+      "index_state": null
+    },
+    {
+      "collection_group": "classroomDiagnosticEvents",
+      "done": false,
+      "error": null,
+      "index_state": null
+    }
+  ],
+  "cutover_performed": false,
+  "cutover_blocked_by_approval_review": true
+}

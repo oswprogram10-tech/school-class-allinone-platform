@@ -1,0 +1,55 @@
+{
+  "number": 13,
+  "slug": "riverbank",
+  "koreanName": "강둑·하천 경계",
+  "variant": 1,
+  "variantName": "직선 둑",
+  "group": "지형·수변",
+  "folder": "terrain-features",
+  "assetId": "ew3d-terrain-riverbank-001",
+  "glb": "terrain-features/ew3d-terrain-riverbank-001-v1.glb",
+  "preview": "terrain-features/ew3d-terrain-riverbank-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.0,
+    "depth": 1.5,
+    "height": 0.55
+  },
+  "triangles": 166,
+  "bytes": 26064,
+  "geometrySHA256": "503fbda717f9b9e1ec013c65fe606e98f245dc5ecdbea78d876f10bbd004106a",
+  "fileSHA256": "30b788f2fc7b720c284273424b09c970c55b98d393fca344baeba8b8cfdc775f",
+  "anchors": {
+    "snap.-1.5": {
+      "position": [
+        -1.5,
+        0.1,
+        0.0
+      ]
+    },
+    "snap.1.5": {
+      "position": [
+        1.5,
+        0.1,
+        0.0
+      ]
+    },
+    "waterline": {
+      "position": [
+        0.0,
+        0.1,
+        -0.7
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "길이3·6. 물 쪽과 육지 쪽을 구별하고 끝단 폭·표고를 맞춥니다. 접속점과 수면 높이를 기록합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

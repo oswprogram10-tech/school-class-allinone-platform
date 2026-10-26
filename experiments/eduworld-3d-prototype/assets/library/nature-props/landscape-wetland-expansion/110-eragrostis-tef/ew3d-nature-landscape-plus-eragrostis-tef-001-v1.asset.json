@@ -1,0 +1,73 @@
+{
+  "number": 110,
+  "koreanName": "테프",
+  "scientificName": "Eragrostis tef",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "airy",
+  "height": 0.55,
+  "seed": 802258399,
+  "variantCount": 2,
+  "slug": "eragrostis-tef",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가지 친 성긴 꽃차례",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-eragrostis-tef-001-v1",
+  "glb": "110-eragrostis-tef/ew3d-nature-landscape-plus-eragrostis-tef-001-v1.glb",
+  "preview": "110-eragrostis-tef/ew3d-nature-landscape-plus-eragrostis-tef-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6169,
+    "depth": 0.4739,
+    "height": 0.5841
+  },
+  "triangles": 3240,
+  "bytes": 415216,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.09995861346347361,
+        0.0004820503218703986,
+        -0.018505838962743368
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.11026275680384441,
+        0.0004820503218703986,
+        0.06322877480414332
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.021041386536526402,
+        0.0004820503218703986,
+        -0.018505838962743368
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "bddd7d03f16a18525876426bcd40afb41cd41ee1aa2ab1db6397d5761c27be66",
+  "fileSHA256": "7a40c2e5953b5e6a9627a779fa6f010c2d9031f0177ece926f2dc1bfdeaf1c13",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

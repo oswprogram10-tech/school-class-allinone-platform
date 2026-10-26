@@ -1,0 +1,70 @@
+{
+  "number": 167,
+  "localIndex": 6,
+  "groupNumber": 17,
+  "group": "돌봄·의료 가구",
+  "koreanName": "발 받침 결합 수유 의자",
+  "scientificName": "nursing chair footrest",
+  "slug": "nursing-chair-footrest",
+  "form": "nursing-chair-footrest",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "rock 좌석 프레임 · 측판 지지대 · 직선 상판 · 다단·모듈형",
+  "designFeatures": [
+    "rock 좌석 프레임",
+    "측판 지지대",
+    "직선 상판",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-nursing-chair-footrest-003-v1",
+  "glb": "167-nursing-chair-footrest/ew3d-interior-200-nursing-chair-footrest-003-v1.glb",
+  "preview": "167-nursing-chair-footrest/ew3d-interior-200-nursing-chair-footrest-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8692,
+    "depth": 1.4532,
+    "height": 0.9183
+  },
+  "triangles": 612,
+  "bytes": 83728,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        0.0,
+        0.45534812571672745,
+        -0.19489773243592728
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "work-surface-01": {
+      "position": [
+        0.0,
+        0.2943481257167274,
+        0.5326022675640727
+      ],
+      "kind": "footrest"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "b0a67f7c94d879531c39e99facf30d1b164a5d39847e9ff49d496a6506e8164f",
+  "fileSHA256": "8acf39597e7c560c029c6dad0da3975f3bf9cb8fadd061bc7304f4188dedb312",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

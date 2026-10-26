@@ -1,0 +1,62 @@
+{
+  "number": 113,
+  "koreanName": "알케밀라",
+  "scientificName": "Alchemilla mollis",
+  "modeledTaxon": "Alchemilla mollis",
+  "slug": "alchemilla-mollis",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "알케밀라"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-alchemilla-mollis-001-v1",
+  "glb": "113-alchemilla-mollis/ew3d-nature-flower-groundcover-alchemilla-mollis-001-v1.glb",
+  "preview": "113-alchemilla-mollis/ew3d-nature-flower-groundcover-alchemilla-mollis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2138,
+    "depth": 0.2098,
+    "height": 0.3069
+  },
+  "triangles": 6330,
+  "bytes": 804332,
+  "habit": "clump",
+  "floralArchitecture": "airy",
+  "leafType": "round",
+  "signature": "clump / airy / round 잎 / 5갈래 기본 화피",
+  "petalColor": "D8DD9E",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.009026237865804039,
+        0.0011110823364519483,
+        0.0021615864205552296
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.009026237865804039,
+        0.0011110823364519483,
+        0.0021615864205552296
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "0f994d4b0cd6cef10c0854be755e53e231cb1b0dc337a1153d725a0f6b118404",
+  "fileSHA256": "8f9aca567ece8cf517624c8b72b3b01c3fbba5755eb7843ea1c04ec62df430cf",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

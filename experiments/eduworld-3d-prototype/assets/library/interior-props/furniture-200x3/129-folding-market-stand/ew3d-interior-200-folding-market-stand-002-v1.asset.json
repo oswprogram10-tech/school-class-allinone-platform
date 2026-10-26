@@ -1,0 +1,54 @@
+{
+  "number": 129,
+  "localIndex": 8,
+  "groupNumber": 13,
+  "group": "상점·판매 가구",
+  "koreanName": "접이식 매대",
+  "scientificName": "folding market stand",
+  "slug": "folding-market-stand",
+  "form": "folding-market-stand",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "보강·분할형",
+  "designFeatures": [
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-folding-market-stand-002-v1",
+  "glb": "129-folding-market-stand/ew3d-interior-200-folding-market-stand-002-v1.glb",
+  "preview": "129-folding-market-stand/ew3d-interior-200-folding-market-stand-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.296,
+    "depth": 0.651,
+    "height": 0.7399
+  },
+  "triangles": 124,
+  "bytes": 21708,
+  "anchors": {
+    "display-surface-00": {
+      "position": [
+        0.0,
+        0.7443509006587258,
+        0.0
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "a94c8616f4d313651a26a7ed7f12039b43778cc7a0b1a90d6a6838110e82fbd2",
+  "fileSHA256": "f9af85d0a9167bfb105abbff1d19a685f796cbcb5836cbc6b3a48ccc351946c0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

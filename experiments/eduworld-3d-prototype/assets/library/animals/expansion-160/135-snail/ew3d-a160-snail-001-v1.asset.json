@@ -1,0 +1,91 @@
+{
+  "number": 135,
+  "groupNumber": 17,
+  "group": "갑각류·연체동물",
+  "koreanName": "달팽이",
+  "slug": "snail",
+  "silhouetteCue": "나선 껍데기·긴 배발·눈자루",
+  "habitat": "해안·바다·민물·육상",
+  "placement": "ground",
+  "scaleClass": "미소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/135-snail/ew3d-a160-snail-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "snail",
+  "form": "snail",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-snail-001-v1",
+  "glb": "135-snail/ew3d-a160-snail-001-v1.glb",
+  "preview": "135-snail/ew3d-a160-snail-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0647,
+    "depth": 0.1013,
+    "height": 0.0756
+  },
+  "triangles": 1392,
+  "bytes": 182608,
+  "frontAxis": "+Z",
+  "anchors": {
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "ground-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "ground-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.03780000000000001,
+        0.050652475842498546
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "나선형 껍데기·복족·눈자루 한 쌍"
+  ],
+  "anatomy": {
+    "bodyPlan": "snail"
+  },
+  "recommendedDisplayScale": 2.9613557383930815,
+  "appliedScale": 1.0,
+  "geometrySHA256": "a2dd6146d71c9533e6f2e5a3fa5a68ee6db85431970c41db5f3388519fe760de",
+  "fileSHA256": "95f2552cfb21acf5d5c205381c464c7a2a24472b7dd3df72e619a73fb862c3a0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

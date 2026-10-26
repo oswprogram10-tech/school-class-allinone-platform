@@ -1,0 +1,167 @@
+{
+  "number": 82,
+  "groupNumber": 14,
+  "group": "제조·정비·물류",
+  "name": "물류 분류 작업자",
+  "slug": "parcel-sorting-worker",
+  "kind": "character",
+  "identifyingFeatures": "작업 조끼·휴대 스캐너·소형 상자",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "물류 분류 작업자",
+  "scientificName": "parcel sorting worker",
+  "form": "parcel-sorting-worker",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-parcel-sorting-worker-001-v1",
+  "glb": "082-parcel-sorting-worker/ew3d-c132-parcel-sorting-worker-001-v1.glb",
+  "preview": "082-parcel-sorting-worker/ew3d-c132-parcel-sorting-worker-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7661,
+    "depth": 0.45,
+    "height": 1.7654
+  },
+  "nominalBodyHeightGameUnits": 1.714,
+  "triangles": 1074,
+  "bytes": 145668,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2752786004431875,
+        0.9198038084246971,
+        0.03708886324293133
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2884721208493687,
+        0.9198038084246971,
+        0.09148586266589727
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.06164674816390305,
+        1.5241050201961914,
+        0.14390478938257356
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.04516917797573918,
+        1.5241050201961914,
+        0.14390478938257356
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.008238785094081935,
+        1.50333525678015,
+        -0.027198499711482985
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.008238785094081935,
+        0.0,
+        0.007417772648586264
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.12197796570573802,
+        0.0,
+        0.007417772648586264
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.10550039551757415,
+        0.0,
+        0.007417772648586264
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.008238785094081935,
+        1.0088170802077323,
+        0.5464425851125215
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.008238785094081935,
+        0.05,
+        0.2250057703404501
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "vest 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "pouch 착용 소품",
+    "scanner 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "cap",
+    "primary": "scanner",
+    "secondary": "pouch",
+    "pose": "single"
+  },
+  "visualSignature": "턱선 길이 머리 · vest 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · scanner 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "1f3e5ddc122d22baa3716ec93295a52b678b5013a8e8ef81114f709424fca3f8",
+  "fileSHA256": "5ee8508c6b4dfd755f36a405470f76e4f1b4e523c1bc269d2fb9905de2bfeba8",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

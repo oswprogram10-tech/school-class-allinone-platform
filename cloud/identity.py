@@ -1,4 +1,5 @@
 """Firebase-backed identity for the cloud transition; never opens the legacy SQLite DB."""
+import base64
 import hashlib
 import hmac
 import json
@@ -373,6 +374,9 @@ class IdentityService:
 
     def _student_login(self, login, code, remote_addr):
         self._throttle(login, remote_addr)
+        if not re.fullmatch(r"[0-9]{6}", code):
+            self._failed(login, remote_addr)
+            raise IdentityError("로그인 정보가 일치하지 않습니다.", 401, "INVALID_CREDENTIALS")
         login_key = hashlib.sha256(login.casefold().encode("utf-8")).hexdigest()
         index = self.db.collection("studentLogins").document(login_key).get()
         if not index.exists:
@@ -407,6 +411,57 @@ class IdentityService:
             return self._teacher_login(login.casefold(), secret, remote_addr)
         return self._student_login(login, secret, remote_addr)
 
+    def new_student_access_code(self, student_id):
+        """Generate a child-friendly PIN and persist a hash plus an encrypted copy."""
+        code = f"{secrets.randbelow(1_000_000):06d}"
+        salt = secrets.token_hex(16)
+        fields = {"code_salt": salt, "code_hash": _password_hash(code, salt)}
+        fields.update(self._encrypt_student_access_code(student_id, code))
+        return code, fields
+
+    def _student_code_key(self):
+        from .secret_keys import master_key
+        try:
+            root_key = master_key(self.settings)
+        except RuntimeError:
+            raise IdentityError("학생 접속 코드 보호 키가 준비되지 않았습니다.", 503,
+                                "STUDENT_CODE_KEY_UNAVAILABLE") from None
+        # Domain separation keeps student PIN encryption independent from AI keys.
+        return hmac.new(root_key, b"thinkgrow/student-access-code/v1", hashlib.sha256).digest()
+
+    def _encrypt_student_access_code(self, student_id, code):
+        from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+        nonce = secrets.token_bytes(12)
+        aad = ("thinkgrow/student-access-code/v1:" + student_id).encode("utf-8")
+        ciphertext = AESGCM(self._student_code_key()).encrypt(nonce, code.encode("utf-8"), aad)
+        return {
+            "code_ciphertext": base64.b64encode(ciphertext).decode("ascii"),
+            "code_nonce": base64.b64encode(nonce).decode("ascii"),
+            "code_encryption_version": 1,
+        }
+
+    def _decrypt_student_access_code(self, student_id, student):
+        ciphertext = student.get("code_ciphertext")
+        nonce = student.get("code_nonce")
+        version = student.get("code_encryption_version")
+        if not ciphertext or not nonce or version is None:
+            return None
+        if version != 1:
+            raise IdentityError("학생 접속 코드 암호화 형식을 확인할 수 없습니다.", 503,
+                                "STUDENT_CODE_FORMAT_UNAVAILABLE")
+        try:
+            from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+            aad = ("thinkgrow/student-access-code/v1:" + student_id).encode("utf-8")
+            return AESGCM(self._student_code_key()).decrypt(
+                base64.b64decode(nonce, validate=True),
+                base64.b64decode(ciphertext, validate=True), aad,
+            ).decode("utf-8")
+        except IdentityError:
+            raise
+        except Exception:
+            raise IdentityError("학생 접속 코드를 안전하게 확인할 수 없습니다.", 503,
+                                "STUDENT_CODE_UNAVAILABLE") from None
+
     def register_teacher(self, payload, remote_addr=""):
         if self.settings.teacher_signup_mode == "school_approval":
             from .school_enrollment import SchoolEnrollmentService
@@ -438,21 +493,43 @@ class IdentityService:
         row = teacher.to_dict(); uid = row["uid"]
         self._teacher_profile(uid)
         action = payload.get("action")
-        if action in {"reissue", "deactivate"}:
+        if action in {"view-code", "reissue", "deactivate"}:
             class_id = _field(payload.get("class_id"), "학급", 128)
-            self.authorize_teacher_class(uid, class_id, action="assign", roster=True)
+            room = self.authorize_teacher_class(uid, class_id, action="assign", roster=True)
+            if room.get("owner_id") != actor["id"]:
+                raise IdentityError("학생 접속 정보는 담당 교사만 열람·변경할 수 있습니다.", 403,
+                                    "ROSTER_OWNER_REQUIRED")
             student_id = _field(payload.get("student_id"), "학생", 128)
             self.authorize_student_class(student_id, class_id)
             ref = self.db.collection("students").document(student_id)
             student = ref.get().to_dict()
+            if action == "view-code":
+                code = self._decrypt_student_access_code(student_id, student)
+                self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+                    "actor_id": actor["id"], "action": "view_student_access_code",
+                    "target_type": "user", "target_id": student_id,
+                    "details": {"class_id": class_id, "available": code is not None},
+                    "created_at": datetime.now(timezone.utc),
+                })
+                return {"login": student["login"], "code": code,
+                        "reset_required": code is None}
             update = {"updated_at": datetime.now(timezone.utc)}
             code = None
             if action == "reissue":
-                code = secrets.token_urlsafe(9); salt = secrets.token_hex(16)
-                update.update(code_salt=salt, code_hash=_password_hash(code, salt))
+                code, credential_fields = self.new_student_access_code(student_id)
+                update.update(credential_fields)
             else:
                 update["active"] = False
-            ref.update(update)
+            audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+            batch = self.db.batch()
+            batch.update(ref, update)
+            batch.set(audit_ref, {
+                "actor_id": actor["id"],
+                "action": "reset_student_access_code" if action == "reissue" else "deactivate_student_login",
+                "target_type": "user", "target_id": student_id,
+                "details": {"class_id": class_id}, "created_at": datetime.now(timezone.utc),
+            })
+            batch.commit()
             if student.get("uid"):
                 self.auth.revoke_refresh_tokens(student["uid"], app=self.app)
             return {"login": student["login"], **({"code": code} if code else {}), "saved": True}

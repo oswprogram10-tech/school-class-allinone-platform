@@ -1,0 +1,49 @@
+A13 synthetic paper-card scanning prototype — input record
+Date: 2026-10-25
+Repository: C:\Users\oswtv\Documents\Codex\thinkgrow-platform-integration
+Branch recorded in the worktree: codex/integrate-remote-main-20261019
+Cell: A13-PAPER-CARD-SCAN-20261025
+Status: standalone prototype implemented and statically/unit tested; not committed or deployed.
+
+Instructions and scope read before implementation
+- AGENTS.md
+- .mece/WAVE.md
+- .mece/SYNTHESIS.md
+- docs/research/thinkgrow-feature-gap-triage-2026-10-25.md (A13 종이 카드 스캔)
+- .mece/cells/A10-ANONYMOUS-COMPARISON-20261025/REPORT.md
+  (no student identity in a projected/public view)
+- .mece/cells/A11-VIDEO-TIMESTAMP-QUESTIONS-20261025/REPORT.md
+  (standalone student page, explicit limits, no external dependency)
+
+Existing implementation inspected
+- 교사용_프로그램/qrcode.min.js (existing local QR generator used by game/card
+  screens; no install or network)
+- 교사용_프로그램/game-content.html / game-content.js (teacher standalone page,
+  local QR pattern)
+- 교사용_프로그램/game-hub.html (teacher page shell and print/QR conventions)
+- 학생용_프로그램/essay.js (teacher navigation, teacher-only file mount)
+- 서버/start_server.py (`/교사용_프로그램/` mount requires a local/session
+  teacher and limits served extensions)
+- scripts/firebase_prepare.py (all teacher program files are copied to Hosting)
+
+Constraints identified before implementation
+- This is an independent, teacher-device-only experiment. It must not read or
+  write the student database, assignments, grades, or answers, and must not
+  create a new assessment/scanning backend.
+- Card content is synthetic: a student label (for example `S01`) and an answer
+  value (for example `A`). Do not include real names, student numbers, scores,
+  feedback, or personal data in a card.
+- All generation, camera access, image decoding, confirmation, tallying, and CSV
+  export stay in the browser tab. No `fetch`, `XMLHttpRequest`, `sendBeacon`,
+  WebSocket, Storage API, or external URL is allowed.
+- QR payloads must be strictly validated; an unknown version/kind or malformed
+  card must be rejected rather than guessed.
+- A scan is only a proposal. It enters the result only after an explicit teacher
+  confirmation. Unconfirmed scans are never counted and do not persist.
+- `BarcodeDetector` and camera support vary by browser. A visible manual-input
+  fallback and an image-file option must exist; unsupported browsers must be told
+  clearly instead of silently failing.
+- The page must state that recognition accuracy is not guaranteed and that the
+  result is not an official grade/record.
+- No package install, production data, real account, external upload, commit,
+  push, merge, deploy, or schema change.

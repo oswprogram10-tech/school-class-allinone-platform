@@ -1,0 +1,165 @@
+{
+  "number": 20,
+  "groupNumber": 4,
+  "group": "주민·가족·생활 인물",
+  "name": "장보기 주민",
+  "slug": "shopping-resident",
+  "kind": "character",
+  "identifyingFeatures": "장바구니·식료품 봉투·생활복",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "장보기 주민",
+  "scientificName": "shopping resident",
+  "form": "shopping-resident",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-shopping-resident-002-v1",
+  "glb": "020-shopping-resident/ew3d-c132-shopping-resident-002-v1.glb",
+  "preview": "020-shopping-resident/ew3d-c132-shopping-resident-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9128,
+    "depth": 0.3971,
+    "height": 1.712
+  },
+  "nominalBodyHeightGameUnits": 1.712,
+  "triangles": 1058,
+  "bytes": 144200,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.4030559723023658,
+        1.205216387766878,
+        0.1037276399307559
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.31809809578765136,
+        0.9187305251009809,
+        0.1037276399307559
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.031612233121754194,
+        1.5223266012694747,
+        0.15608540103866125
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.07507905366416616,
+        1.5223266012694747,
+        0.15608540103866125
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.021733410271205983,
+        1.5015810732833235,
+        -0.014818234275822267
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.021733410271205983,
+        0.0,
+        0.019757645701096373
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.10965493364108483,
+        0.0,
+        -0.034575879976918626
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.1531217541834968,
+        0.0,
+        0.07409117137911136
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.021733410271205983,
+        1.0076399307559145,
+        0.5581534910559722
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.021733410271205983,
+        0.05,
+        0.19856433929601844
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "shirt 역할 의상",
+    "single 정적 자세",
+    "groceries 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "shirt",
+    "headgear": "none",
+    "primary": "groceries",
+    "secondary": "none",
+    "pose": "single"
+  },
+  "visualSignature": "턱선 길이 머리 · shirt 역할 의상 · single 정적 자세 · groceries 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "91d925a431f5f3167cd768d4b16c9ba809328982edbae2e22864480e15258369",
+  "fileSHA256": "074b4cbc6e7def4fc17d5a5f9fde348132d40efa763b2cebe52920ee52437257",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

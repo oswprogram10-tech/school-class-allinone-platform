@@ -1,0 +1,65 @@
+{
+  "number": 306,
+  "koreanName": "붉은카봄바",
+  "scientificName": "Cabomba furcata",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "fanwort",
+  "height": 0.55,
+  "seed": 3985966806,
+  "variantCount": 2,
+  "slug": "cabomba-furcata",
+  "source": {
+    "title": "Tropica aquatic plant profiles",
+    "url": "https://tropica.com/en/plants/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "부채처럼 갈라진 마주난 잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-cabomba-furcata-002-v1",
+  "glb": "306-cabomba-furcata/ew3d-nature-landscape-plus-cabomba-furcata-002-v1.glb",
+  "preview": "306-cabomba-furcata/ew3d-nature-landscape-plus-cabomba-furcata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.586,
+    "depth": 0.5808,
+    "height": 0.5526
+  },
+  "triangles": 4128,
+  "bytes": 526208,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0012285273478559455,
+        0.0006163197405783952,
+        0.017333334880956314
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.0012285273478559455,
+        0.6881163197405784,
+        0.017333334880956314
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "855c71e88dd89d698bc3b954222c068826a9189a5147ccda28fdc3526dba00e9",
+  "fileSHA256": "1c29bc5734632c06d95593885c12ca0b417a835c327cb4999fe6306dec410fbf",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

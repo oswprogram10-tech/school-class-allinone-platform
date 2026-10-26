@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 51,
+  "slug": "satellite",
+  "variant": 2,
+  "koreanName": "투명 위성 단면 모형",
+  "variationName": "통신 접시 위성",
+  "assetId": "ew3d-prop-edu-satellite-002",
+  "glb": "ew3d-prop-edu-satellite-002-v1.glb",
+  "preview": "ew3d-prop-edu-satellite-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.6173,
+    "height": 0.9316
+  },
+  "triangles": 548,
+  "bytes": 75300,
+  "meshSHA256": "9d900699f914a29531313971c2d25b27b5d3c5f3d1c12ec350b8862b4bd84f75",
+  "features": [
+    "communications satellite with dish and wide arrays"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

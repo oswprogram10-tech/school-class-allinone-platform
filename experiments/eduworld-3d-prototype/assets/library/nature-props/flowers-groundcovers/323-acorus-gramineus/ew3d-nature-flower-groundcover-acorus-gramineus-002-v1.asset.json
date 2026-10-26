@@ -1,0 +1,86 @@
+{
+  "number": 323,
+  "koreanName": "석창포",
+  "scientificName": "Acorus gramineus",
+  "modeledTaxon": "Acorus gramineus",
+  "slug": "acorus-gramineus",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "창포"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-acorus-gramineus-002-v1",
+  "glb": "323-acorus-gramineus/ew3d-nature-flower-groundcover-acorus-gramineus-002-v1.glb",
+  "preview": "323-acorus-gramineus/ew3d-nature-flower-groundcover-acorus-gramineus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5293,
+    "depth": 0.7354,
+    "height": 0.263
+  },
+  "triangles": 2928,
+  "bytes": 376692,
+  "habit": "grass",
+  "floralArchitecture": "grass",
+  "leafType": "sword",
+  "signature": "grass / grass / sword 잎",
+  "petalColor": "C6D19C",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.013522740011167045,
+        0.00038570098938934524,
+        -0.023324911706442214
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.06905840865563699,
+        0.00038570098938934524,
+        -0.006145716248399134
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.11520914805065519,
+        0.00038570098938934524,
+        0.0375365086375042
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.08638339961458665,
+        0.00038570098938934524,
+        -0.20182984725240616
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.09415139945018905,
+        0.00038570098938934524,
+        0.1947768609847727
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "c99cb3a94ee84256974efc50bbcc737520dfaefb11dad0e35b55a7adb53dd918",
+  "fileSHA256": "72f5089d38a953b04474dbb1e9739dedbb3b0c4b3b058fc4efc6311161aaaa78",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

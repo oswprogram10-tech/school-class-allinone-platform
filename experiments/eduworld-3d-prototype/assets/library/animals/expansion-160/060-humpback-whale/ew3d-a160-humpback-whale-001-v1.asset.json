@@ -1,0 +1,101 @@
+{
+  "number": 60,
+  "groupNumber": 8,
+  "group": "해양 포유동물",
+  "koreanName": "혹등고래",
+  "slug": "humpback-whale",
+  "silhouetteCue": "긴 가슴지느러미·큰 꼬리·등의 굴곡",
+  "habitat": "바다·해안",
+  "placement": "underwater",
+  "scaleClass": "대형–초대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/060-humpback-whale/ew3d-a160-humpback-whale-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "humpback whale",
+  "form": "humpback-whale",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-humpback-whale-001-v1",
+  "glb": "060-humpback-whale/ew3d-a160-humpback-whale-001-v1.glb",
+  "preview": "060-humpback-whale/ew3d-a160-humpback-whale-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.2438,
+    "depth": 11.0133,
+    "height": 3.4256
+  },
+  "triangles": 688,
+  "bytes": 94604,
+  "frontAxis": "+Z",
+  "anchors": {
+    "swim-centre": {
+      "position": [
+        -2.220446049250313e-16,
+        1.6393269874634697,
+        0.761041411535166
+      ],
+      "kind": "swim-centre"
+    },
+    "blowhole": {
+      "position": [
+        -2.220446049250313e-16,
+        2.646960575249729,
+        3.280125381000815
+      ],
+      "kind": "anatomical-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        1.7127932647241013,
+        5.506661828162045
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "수평 꼬리지느러미·한 쌍 가슴지느러미·종별 머리와 등지느러미"
+  ],
+  "anatomy": {
+    "pectoralFinCount": 2,
+    "tailFlukePlane": "horizontal-XZ",
+    "dorsalFinCount": 1
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "f452b05017dde7f7d9c26d6a41703567d7441a9330069de6601eb282189f93ab",
+  "fileSHA256": "1169d8a6e1e8821e808dfabb4e6f107c06f692b2b9f4ae78e8a367f342ed685b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

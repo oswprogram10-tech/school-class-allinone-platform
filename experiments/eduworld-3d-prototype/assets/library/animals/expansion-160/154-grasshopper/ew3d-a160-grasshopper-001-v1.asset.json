@@ -1,0 +1,143 @@
+{
+  "number": 154,
+  "groupNumber": 20,
+  "group": "지상·습지의 소형 관찰 생물",
+  "koreanName": "메뚜기",
+  "slug": "grasshopper",
+  "silhouetteCue": "큰 뒷다리·굵은 몸통·접힌 날개",
+  "habitat": "흙·낙엽·풀밭·습지",
+  "placement": "ground",
+  "scaleClass": "미소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/154-grasshopper/ew3d-a160-grasshopper-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "grasshopper",
+  "form": "grasshopper",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-grasshopper-001-v1",
+  "glb": "154-grasshopper/ew3d-a160-grasshopper-001-v1.glb",
+  "preview": "154-grasshopper/ew3d-a160-grasshopper-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0447,
+    "depth": 0.0624,
+    "height": 0.0238
+  },
+  "triangles": 1080,
+  "bytes": 145628,
+  "frontAxis": "+Z",
+  "anchors": {
+    "leg.-1.0": {
+      "position": [
+        -0.019555555555555555,
+        0.00020475237834922813,
+        0.017673233253619816
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.1": {
+      "position": [
+        -0.019555555555555555,
+        0.00020475237834922813,
+        0.004839899920286482
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.2": {
+      "position": [
+        -0.022000000000000002,
+        0.00020475237834922813,
+        -0.023882322301935738
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.0": {
+      "position": [
+        0.019555555555555555,
+        0.00020475237834922813,
+        0.017673233253619816
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.1": {
+      "position": [
+        0.019555555555555555,
+        0.00020475237834922813,
+        0.004839899920286482
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.2": {
+      "position": [
+        0.022000000000000002,
+        0.00020475237834922813,
+        -0.023882322301935738
+      ],
+      "kind": "limb-tip"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "ground-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "ground-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.011896820633619059,
+        0.031215655635269075
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "크게 접힌 뒷다리·길쭉한 몸·두 접힌 날개"
+  ],
+  "anatomy": {
+    "bodyPlan": "adult-insect",
+    "legCount": 6,
+    "antennaCount": 2,
+    "visibleBodyRegions": 3,
+    "wingCountRepresented": 2
+  },
+  "recommendedDisplayScale": 4.805281098453757,
+  "appliedScale": 1.0,
+  "geometrySHA256": "56a4a14da4e4617f13a83705bc2808e42b665695176a195e86783850984a86b0",
+  "fileSHA256": "87f15f9d3545b406419df9fa9d22117fc41e0f10ce79cb26aef1d335b7c0a647",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "number": 155,
+  "localIndex": 4,
+  "groupNumber": 16,
+  "group": "침실 가구",
+  "koreanName": "수납 침대",
+  "scientificName": "storage bed",
+  "slug": "storage-bed",
+  "form": "storage-bed",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "3열·1단 수납 · cabinet 침상 하부 · 보강·분할형",
+  "designFeatures": [
+    "3열·1단 수납",
+    "cabinet 침상 하부",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-storage-bed-002-v1",
+  "glb": "155-storage-bed/ew3d-interior-200-storage-bed-002-v1.glb",
+  "preview": "155-storage-bed/ew3d-interior-200-storage-bed-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.816,
+    "depth": 2.1189,
+    "height": 0.955
+  },
+  "triangles": 464,
+  "bytes": 66604,
+  "anchors": {
+    "static-hinge-reference-00": {
+      "position": [
+        -0.39599999999999996,
+        0.2,
+        1.0006500000000003
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-01": {
+      "position": [
+        -0.12399999999999999,
+        0.2,
+        1.0006500000000003
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-02": {
+      "position": [
+        0.14800000000000005,
+        0.2,
+        1.0006500000000003
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "lie-down-03": {
+      "position": [
+        0.0,
+        0.5750000000000001,
+        -0.035699999999999954
+      ],
+      "kind": "lie-down",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "69ec2636a20d1d11c0a72d2a5c5c0c61fb26c90a38ffba66cd34c6a4d0555ca5",
+  "fileSHA256": "983baf3a08a04ba0ccf6583273051fbbd73a3dca877aad833fd8d56197af4391",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

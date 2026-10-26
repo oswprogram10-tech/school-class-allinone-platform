@@ -1,0 +1,167 @@
+{
+  "number": 83,
+  "groupNumber": 14,
+  "group": "제조·정비·물류",
+  "name": "택배 배송원",
+  "slug": "parcel-courier",
+  "kind": "character",
+  "identifyingFeatures": "배송 가방·소포·휴대 단말기",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "택배 배송원",
+  "scientificName": "parcel courier",
+  "form": "parcel-courier",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-parcel-courier-002-v1",
+  "glb": "083-parcel-courier/ew3d-c132-parcel-courier-002-v1.glb",
+  "preview": "083-parcel-courier/ew3d-c132-parcel-courier-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6562,
+    "depth": 0.7816,
+    "height": 1.819
+  },
+  "nominalBodyHeightGameUnits": 1.766,
+  "triangles": 1082,
+  "bytes": 147268,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.16505955444445103,
+        1.1209463358338139,
+        0.25934622042700517
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.18141476754054608,
+        1.1209463358338139,
+        0.25934622042700517
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.04685066812015789,
+        1.570343912290825,
+        0.09426139642238887
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.06320588121625295,
+        1.570343912290825,
+        0.09426139642238887
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.008177606548047528,
+        1.548944027697634,
+        -0.08203289094056551
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.008177606548047528,
+        0.0,
+        -0.046366416618580514
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.12735499587549545,
+        0.0,
+        -0.10241373341027121
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.1437102089715905,
+        0.0,
+        0.009680900173110185
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.008177606548047528,
+        1.0394229659549914,
+        0.5090115406809
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.008177606548047528,
+        0.05,
+        0.390802654356607
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "vest 역할 의상",
+    "both 정적 자세",
+    "cap 머리 장비",
+    "mailbag 착용 소품",
+    "parcel 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "cap",
+    "primary": "parcel",
+    "secondary": "mailbag",
+    "pose": "both"
+  },
+  "visualSignature": "뒤로 묶은 머리 · vest 역할 의상 · both 정적 자세 · cap 머리 장비 · mailbag 착용 소품 · parcel 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "d4392bbb5f910a716e26b0606aa250affa44d4fe0e78b432e4b55f41bca2d447",
+  "fileSHA256": "858eee3a40d6b52dfe4ec4ba7bc84da0f849442b61f76308040d46c0bfe8a4a6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

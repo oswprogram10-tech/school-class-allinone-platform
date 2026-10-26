@@ -1,0 +1,80 @@
+{
+  "number": 40,
+  "koreanName": "미국느릅나무",
+  "scientificName": "Ulmus americana",
+  "slug": "ulmus-americana",
+  "groupNumber": 8,
+  "group": "느릅나무",
+  "architecture": "vase",
+  "leafType": "toothed",
+  "signature": "꽃병처럼 위로 벌어지는 굵은 가지",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-ulmus-americana-003-v1",
+  "glb": "040-ulmus-americana/ew3d-nature-broadleaf-ulmus-americana-003-v1.glb",
+  "preview": "040-ulmus-americana/ew3d-nature-broadleaf-ulmus-americana-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.522,
+    "depth": 8.7659,
+    "height": 6.7679
+  },
+  "triangles": 3096,
+  "bytes": 397420,
+  "geometrySHA256": "6ed3fa3661bd07dd93c7139232332dff9ebd813a62e64f761e274da1ca8efe64",
+  "fileSHA256": "b220b68aff2f46b3d17c23debd91cbadea789fe2baece2f1a7afc406102a119b",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.08012694206028814,
+        0.01861362493643459,
+        -0.09097519395242948
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.17769557162879063,
+        1.7581136249364344,
+        0.000168862751650789
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.13331099037032743,
+        5.445853624936434,
+        0.6393342656986278
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.35068319999999986,
+      "height": 1.7394999999999998,
+      "center": [
+        0.08012694206028814,
+        0.8883636249364345,
+        -0.09097519395242948
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

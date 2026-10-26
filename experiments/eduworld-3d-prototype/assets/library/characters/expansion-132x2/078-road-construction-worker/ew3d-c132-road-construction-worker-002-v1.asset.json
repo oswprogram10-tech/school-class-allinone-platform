@@ -1,0 +1,168 @@
+{
+  "number": 78,
+  "groupNumber": 13,
+  "group": "건설·설비",
+  "name": "도로 시공 작업자",
+  "slug": "road-construction-worker",
+  "kind": "character",
+  "identifyingFeatures": "안전모·조끼·도로 작업 도구",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "도로 시공 작업자",
+  "scientificName": "road construction worker",
+  "form": "road-construction-worker",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-road-construction-worker-002-v1",
+  "glb": "078-road-construction-worker/ew3d-c132-road-construction-worker-002-v1.glb",
+  "preview": "078-road-construction-worker/ew3d-c132-road-construction-worker-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8964,
+    "depth": 0.4586,
+    "height": 1.819
+  },
+  "nominalBodyHeightGameUnits": 1.766,
+  "triangles": 998,
+  "bytes": 136768,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.393161132279359,
+        1.2432313906520482,
+        0.13247547605308713
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.35073961786489943,
+        0.9477091748413157,
+        0.13247547605308713
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.010001293848891639,
+        1.570343912290825,
+        0.18648470859780725
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.1000552554875192,
+        1.570343912290825,
+        0.18648470859780725
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.04502698081931378,
+        1.548944027697634,
+        0.010190421234852864
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.04502698081931378,
+        0.0,
+        0.04585689555683786
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.0905056216042292,
+        0.0,
+        -0.010190421234852844
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.18055958324285676,
+        0.0,
+        0.10190421234852856
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.04502698081931378,
+        1.0394229659549914,
+        0.6012348528563185
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.04502698081931378,
+        0.05,
+        0.22928447778418926
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "vest 역할 의상",
+    "single 정적 자세",
+    "helmet 머리 장비",
+    "radio 착용 소품",
+    "shovel 손 도구",
+    "shovel 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "helmet",
+    "primary": "shovel",
+    "secondary": "radio",
+    "pose": "single"
+  },
+  "visualSignature": "짧은 머리 · vest 역할 의상 · single 정적 자세 · helmet 머리 장비 · radio 착용 소품 · shovel 손 도구 · shovel 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "e0083f9e39a30c35008666a8ae618f2a5353a02f9a7ee656baadefd06e2dfd61",
+  "fileSHA256": "75617070b9ee3a4e274d9c154589f63cabf9d61817390560a5eb8a967966ee0f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

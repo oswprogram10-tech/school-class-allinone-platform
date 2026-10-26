@@ -1,0 +1,62 @@
+{
+  "number": 119,
+  "koreanName": "도로니쿰",
+  "scientificName": "Doronicum orientale",
+  "modeledTaxon": "Doronicum orientale",
+  "slug": "doronicum-orientale",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "도로니쿰"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-doronicum-orientale-001-v1",
+  "glb": "119-doronicum-orientale/ew3d-nature-flower-groundcover-doronicum-orientale-001-v1.glb",
+  "preview": "119-doronicum-orientale/ew3d-nature-flower-groundcover-doronicum-orientale-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2754,
+    "depth": 0.3175,
+    "height": 0.3373
+  },
+  "triangles": 1868,
+  "bytes": 242100,
+  "habit": "clump",
+  "floralArchitecture": "daisy",
+  "leafType": "oval",
+  "signature": "clump / daisy / oval 잎 / 15갈래 기본 화피",
+  "petalColor": "EAD477",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.006730390911643597,
+        0.0010104289315991033,
+        0.009921021359745083
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.006730390911643597,
+        0.0010104289315991033,
+        0.009921021359745083
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "69fe193142090263c50a92d36c1a555ac392c2c8072935c1450dfd4ba12c52df",
+  "fileSHA256": "cbca07a6d9a6bff6f7a7cb1dcc6903f6489c3001e3b7e12f5339e1377d9ce6c1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

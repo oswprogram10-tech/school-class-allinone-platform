@@ -1,0 +1,166 @@
+{
+  "number": 89,
+  "groupNumber": 15,
+  "group": "과학·디지털",
+  "name": "로봇 공학 기술자",
+  "slug": "robotics-technician",
+  "kind": "character",
+  "identifyingFeatures": "작업 조끼·제어 패드·전자 도구 주머니",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "로봇 공학 기술자",
+  "scientificName": "robotics technician",
+  "form": "robotics-technician",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-robotics-technician-001-v1",
+  "glb": "089-robotics-technician/ew3d-c132-robotics-technician-001-v1.glb",
+  "preview": "089-robotics-technician/ew3d-c132-robotics-technician-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6313,
+    "depth": 0.7008,
+    "height": 1.75
+  },
+  "nominalBodyHeightGameUnits": 1.75,
+  "triangles": 1098,
+  "bytes": 148472,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.17166762839007502,
+        1.0451529140219271,
+        0.26860934795152913
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.17166762839007502,
+        1.0451529140219271,
+        0.26860934795152913
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.05452971725331794,
+        1.5561165608770915,
+        0.13026543566070395
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.05452971725331794,
+        1.5561165608770915,
+        0.13026543566070395
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.5349105597230237,
+        -0.04443162146566648
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.009088286208886333
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11612810155799193,
+        0.0,
+        -0.009088286208886333
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11612810155799193,
+        0.0,
+        -0.009088286208886333
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0300057703404502,
+        0.5412579342181187
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.35040392383150604
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "coverall 역할 의상",
+    "both 정적 자세",
+    "utility 착용 소품",
+    "controller 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "coverall",
+    "headgear": "none",
+    "primary": "controller",
+    "secondary": "utility",
+    "pose": "both"
+  },
+  "visualSignature": "뒤로 묶은 머리 · coverall 역할 의상 · both 정적 자세 · utility 착용 소품 · controller 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "c7b48ed24b6f4c45117d841229404a4a339f70ee9e838203291fd3e457539dfd",
+  "fileSHA256": "c3369168d336be8df5e26a33539f4226b21529f9f64a279bc931e0eb750ecb01",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

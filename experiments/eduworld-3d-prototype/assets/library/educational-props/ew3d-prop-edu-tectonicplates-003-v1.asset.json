@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 33,
+  "slug": "tectonicplates",
+  "variant": 3,
+  "koreanName": "이동식 판 구조 지형 모형",
+  "variationName": "어긋난 변환 경계",
+  "assetId": "ew3d-prop-edu-tectonicplates-003",
+  "glb": "ew3d-prop-edu-tectonicplates-003-v1.glb",
+  "preview": "ew3d-prop-edu-tectonicplates-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4,
+    "depth": 0.875,
+    "height": 0.6517
+  },
+  "triangles": 284,
+  "bytes": 42072,
+  "meshSHA256": "a3319f98aed2befc14b0dfbfdebad36ef543826a4a70b2ad08c8cf79cd8ae7ff",
+  "features": [
+    "offset transform boundary and parallel motion arrows"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

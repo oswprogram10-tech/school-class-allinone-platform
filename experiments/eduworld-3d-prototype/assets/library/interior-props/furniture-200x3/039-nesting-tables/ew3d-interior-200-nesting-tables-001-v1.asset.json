@@ -1,0 +1,64 @@
+{
+  "number": 39,
+  "localIndex": 8,
+  "groupNumber": 4,
+  "group": "테이블",
+  "koreanName": "중첩 테이블",
+  "scientificName": "nesting tables",
+  "slug": "nesting-tables",
+  "form": "nesting-tables",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · 직선 상판 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "직선 상판",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-nesting-tables-001-v1",
+  "glb": "039-nesting-tables/ew3d-interior-200-nesting-tables-001-v1.glb",
+  "preview": "039-nesting-tables/ew3d-interior-200-nesting-tables-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.92,
+    "depth": 0.575,
+    "height": 0.54
+  },
+  "triangles": 152,
+  "bytes": 24864,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.25,
+        0.544,
+        -0.037500000000000006
+      ],
+      "kind": "work-surface"
+    },
+    "work-surface-01": {
+      "position": [
+        0.42,
+        0.47400000000000003,
+        0.0625
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "e7220fbc5ba0ae927060b37c7d0a7c712de02c3d03d35f4fdae95998358761dc",
+  "fileSHA256": "0f6e614444fb6fcec9df18c03a95f97ba196fdf066bbd3d7789beac1da4bc2a7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

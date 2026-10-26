@@ -1,0 +1,65 @@
+{
+  "number": 275,
+  "koreanName": "마름",
+  "scientificName": "Trapa natans",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "water-chestnut",
+  "height": 0.06,
+  "seed": 1536864932,
+  "variantCount": 2,
+  "slug": "trapa-natans",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "방사형 뜬잎·부푼 잎자루",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-trapa-natans-002-v1",
+  "glb": "275-trapa-natans/ew3d-nature-landscape-plus-trapa-natans-002-v1.glb",
+  "preview": "275-trapa-natans/ew3d-nature-landscape-plus-trapa-natans-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4533,
+    "depth": 1.3054,
+    "height": 0.2063
+  },
+  "triangles": 3288,
+  "bytes": 420280,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        -0.012782105090726026,
+        0.1281858131830544,
+        0.005644636264420799
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        -0.012782105090726026,
+        -0.011814186816945627,
+        0.005644636264420799
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "539790caaacc5144ff95b3525e8bfc6fb06aa8bc8982fa783e18fe407b69b183",
+  "fileSHA256": "60cc2093c58c881234bff9022e81fc0d3bdd736c9099b85138358f424d96f505",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,62 @@
+{
+  "number": 106,
+  "koreanName": "트리키르티스 히르타",
+  "scientificName": "Tricyrtis hirta",
+  "modeledTaxon": "Tricyrtis hirta",
+  "slug": "tricyrtis-hirta",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "산부채꽃·트리키르티스"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-tricyrtis-hirta-001-v1",
+  "glb": "106-tricyrtis-hirta/ew3d-nature-flower-groundcover-tricyrtis-hirta-001-v1.glb",
+  "preview": "106-tricyrtis-hirta/ew3d-nature-flower-groundcover-tricyrtis-hirta-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3159,
+    "depth": 0.3569,
+    "height": 0.4712
+  },
+  "triangles": 1388,
+  "bytes": 181712,
+  "habit": "clump",
+  "floralArchitecture": "toad-lily",
+  "leafType": "oval",
+  "signature": "clump / toad-lily / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "D3C2DB",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.01296681329118761,
+        0.0011372920944771108,
+        0.01765461853608176
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.01296681329118761,
+        0.0011372920944771108,
+        0.01765461853608176
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "cb5b3e03bcd24c3b9caeea455c1f233478b1d4f0de8b6606620fa6df8ee24175",
+  "fileSHA256": "2164d3d56c2c11ddb6b0d879b3d9210e9d9554ed59f6487c508e28843fb7b48a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

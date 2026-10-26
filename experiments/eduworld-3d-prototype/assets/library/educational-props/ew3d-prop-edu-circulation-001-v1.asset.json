@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 24,
+  "slug": "circulation",
+  "variant": 1,
+  "koreanName": "심장·혈액순환 펌프 모형",
+  "variationName": "4구획 심장 절개형",
+  "assetId": "ew3d-prop-edu-circulation-001",
+  "glb": "ew3d-prop-edu-circulation-001-v1.glb",
+  "preview": "ew3d-prop-edu-circulation-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0,
+    "depth": 0.65,
+    "height": 1.0474
+  },
+  "triangles": 784,
+  "bytes": 104992,
+  "meshSHA256": "78c9d0366288887c037d99fd967383a6ec1fed4a66c6909c316d9061b9e25802",
+  "features": [
+    "four-chamber heart cutaway"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "number": 8,
+  "koreanName": "방크스소나무",
+  "scientificName": "Pinus banksiana",
+  "slug": "pinus-banksiana",
+  "groupNumber": 2,
+  "group": "도입 소나무류",
+  "architecture": "pine",
+  "signature": "짧은 2엽 다발·불규칙한 가지·굽은 구과",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-pinus-banksiana-002-v1",
+  "glb": "008-pinus-banksiana/ew3d-nature-conifer-pinus-banksiana-002-v1.glb",
+  "preview": "008-pinus-banksiana/ew3d-nature-conifer-pinus-banksiana-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.1724,
+    "depth": 3.9926,
+    "height": 5.9581
+  },
+  "triangles": 9326,
+  "bytes": 1182660,
+  "geometrySHA256": "a71fae64330186ec51fabe57f74f5f6ab4bcb2b13f982029bbe1e88fadc9a60f",
+  "fileSHA256": "89139eeb2b1387eff8bb0fee04f3907c526508a2ca84681069579b654dcc3165",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.4299259825725923,
+        0.005344344230609722,
+        -0.11145410006458512
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.32052568390956376,
+        1.6469443442306095,
+        -0.013495149229969819
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.26122892232446643,
+        5.449984344230609,
+        -0.4282670230516678
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.24596639999999995,
+      "height": 1.6415999999999997,
+      "center": [
+        -0.4299259825725923,
+        0.8261443442306096,
+        -0.11145410006458512
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "number": 102,
+  "groupNumber": 17,
+  "group": "음악·공연",
+  "name": "연극 배우",
+  "slug": "theatre-actor",
+  "kind": "character",
+  "identifyingFeatures": "역할 의상·대본·표현 손짓",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "연극 배우",
+  "scientificName": "theatre actor",
+  "form": "theatre-actor",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-theatre-actor-001-v1",
+  "glb": "102-theatre-actor/ew3d-c132-theatre-actor-001-v1.glb",
+  "preview": "102-theatre-actor/ew3d-c132-theatre-actor-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6183,
+    "depth": 0.5756,
+    "height": 1.7654
+  },
+  "nominalBodyHeightGameUnits": 1.714,
+  "triangles": 1074,
+  "bytes": 145404,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.16813618003462205,
+        1.0236526255049048,
+        0.21659896133871898
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.16813618003462205,
+        1.0236526255049048,
+        0.21659896133871898
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.05340796306982112,
+        1.5241050201961914,
+        0.0811009809578765
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.05340796306982112,
+        1.5241050201961914,
+        0.0811009809578765
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.50333525678015,
+        -0.09000230813618003
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.05538603577611078
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11373918061165608,
+        0.0,
+        -0.05538603577611078
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11373918061165608,
+        0.0,
+        -0.05538603577611078
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0088170802077323,
+        0.4836387766878245
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.2878095787651471
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "suit 역할 의상",
+    "both 정적 자세",
+    "beret 머리 장비",
+    "utility 착용 소품",
+    "script 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "suit",
+    "headgear": "beret",
+    "primary": "script",
+    "secondary": "utility",
+    "pose": "both"
+  },
+  "visualSignature": "턱선 길이 머리 · suit 역할 의상 · both 정적 자세 · beret 머리 장비 · utility 착용 소품 · script 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "9613872f2a659e8573f2a907c93cf621ac2f26d96c78850e62705f23491af79f",
+  "fileSHA256": "86da33fdde47de001caa36218f9a67c7105b8d1c8691e04096bf4f98a19b73c3",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

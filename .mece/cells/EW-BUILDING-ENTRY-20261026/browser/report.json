@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "date": "2026-10-26",
+  "checks": [
+    "two browser students share the same interior",
+    "teacher observes the selected interior",
+    "page reload reconnects inside",
+    "teacher gather returns all indoor students to plaza"
+  ],
+  "uncaughtBrowserErrors": [],
+  "installedBrowser": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "usesSyntheticData": true,
+  "productionAccess": false,
+  "classroomRenderBudget": {
+    "maxFps": 10,
+    "pixelRatio": 0.5
+  },
+  "performanceBenchmark": false
+}

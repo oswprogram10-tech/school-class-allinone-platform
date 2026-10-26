@@ -1,0 +1,62 @@
+{
+  "number": 148,
+  "koreanName": "스파락시스",
+  "scientificName": "Sparaxis tricolor",
+  "modeledTaxon": "Sparaxis tricolor",
+  "slug": "sparaxis-tricolor",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "스파락시스"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-sparaxis-tricolor-002-v1",
+  "glb": "148-sparaxis-tricolor/ew3d-nature-flower-groundcover-sparaxis-tricolor-002-v1.glb",
+  "preview": "148-sparaxis-tricolor/ew3d-nature-flower-groundcover-sparaxis-tricolor-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5092,
+    "depth": 0.5049,
+    "height": 0.3312
+  },
+  "triangles": 1150,
+  "bytes": 151692,
+  "habit": "clump",
+  "floralArchitecture": "star",
+  "leafType": "sword",
+  "signature": "clump / star / sword 잎 / 6갈래 기본 화피",
+  "petalColor": "E5BEA5",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.004599672210026523,
+        0.0010496699871444298,
+        -0.02013292302476434
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.004599672210026523,
+        0.0010496699871444298,
+        -0.02013292302476434
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "7860a118525d85ae18b4c3b19e94fbd89fbf0aa98f877dbd117c3b385a5270ff",
+  "fileSHA256": "fc2642033a7071faf12e238972419e43f22dbc657b4df70f67dabee0b385ce94",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

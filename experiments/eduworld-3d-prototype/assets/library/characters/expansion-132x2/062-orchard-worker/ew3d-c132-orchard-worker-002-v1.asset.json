@@ -1,0 +1,167 @@
+{
+  "number": 62,
+  "groupNumber": 11,
+  "group": "농림·원예",
+  "name": "과수원 작업자",
+  "slug": "orchard-worker",
+  "kind": "character",
+  "identifyingFeatures": "수확 바구니·가지치기 도구·작업 조끼",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "과수원 작업자",
+  "scientificName": "orchard worker",
+  "form": "orchard-worker",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-orchard-worker-002-v1",
+  "glb": "062-orchard-worker/ew3d-c132-orchard-worker-002-v1.glb",
+  "preview": "062-orchard-worker/ew3d-c132-orchard-worker-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9599,
+    "depth": 0.585,
+    "height": 1.8005
+  },
+  "nominalBodyHeightGameUnits": 1.748,
+  "triangles": 1222,
+  "bytes": 164936,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.425466728886277,
+        1.2305597230236585,
+        0.13112521638776686
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.3108517939065678,
+        0.9380496249278708,
+        0.13112521638776686
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.04621225687242815,
+        1.554338141950375,
+        0.18458395845354875
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.06272253828048586,
+        1.554338141950375,
+        0.18458395845354875
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.008255140704028857,
+        1.5331563762261973,
+        0.0100865551067513
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.008255140704028857,
+        0.0,
+        0.04538949798038085
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.12589604221576342,
+        0.0,
+        -0.010086555106751292
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.14240632362382113,
+        0.0,
+        0.10086555106751298
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.008255140704028857,
+        1.0288286208886324,
+        0.5951067512983266
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.008255140704028857,
+        0.05,
+        0.29251009809578765
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "apron 역할 의상",
+    "single 정적 자세",
+    "straw 머리 장비",
+    "utility 착용 소품",
+    "fruitbasket 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "apron",
+    "headgear": "straw",
+    "primary": "fruitbasket",
+    "secondary": "utility",
+    "pose": "single"
+  },
+  "visualSignature": "짧은 머리 · apron 역할 의상 · single 정적 자세 · straw 머리 장비 · utility 착용 소품 · fruitbasket 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "af44c7695202c23a30fa3b5ed4e00035760eee2e2725e708d038bea7603245ea",
+  "fileSHA256": "83755d5d60da1c06053ef96158d90f83419f75a56bfb3124b0278f4e66789fa3",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

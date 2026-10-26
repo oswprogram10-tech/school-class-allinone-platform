@@ -1,0 +1,69 @@
+{
+  "number": 153,
+  "localIndex": 2,
+  "groupNumber": 16,
+  "group": "침실 가구",
+  "koreanName": "이층 침대",
+  "scientificName": "bunk bed",
+  "slug": "bunk-bed",
+  "form": "bunk-bed",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "측면·뒤 보강대 · legs 침상 하부 · 보강·분할형",
+  "designFeatures": [
+    "측면·뒤 보강대",
+    "legs 침상 하부",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-bunk-bed-002-v1",
+  "glb": "153-bunk-bed/ew3d-interior-200-bunk-bed-002-v1.glb",
+  "preview": "153-bunk-bed/ew3d-interior-200-bunk-bed-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2,
+    "depth": 2.1158,
+    "height": 2.0022
+  },
+  "triangles": 824,
+  "bytes": 110968,
+  "anchors": {
+    "lie-down-00": {
+      "position": [
+        -0.13679999999999995,
+        0.577225375529744,
+        0.0
+      ],
+      "kind": "lie-down",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "lie-down-01": {
+      "position": [
+        -0.13679999999999995,
+        1.5972253755297439,
+        0.0
+      ],
+      "kind": "lie-down"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "f5fdbe621c53b0e8fc59ea20f774b1a8c2530bb4af411be53c5557ccca03471b",
+  "fileSHA256": "b7a1f34b25d942024e96e2ba4aa1605dcec8c9848cee83f3e8cecd4004b151cb",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

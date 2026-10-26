@@ -1,0 +1,77 @@
+{
+  "number": 20,
+  "koreanName": "무고소나무",
+  "scientificName": "Pinus mugo",
+  "slug": "pinus-mugo",
+  "groupNumber": 4,
+  "group": "개성 있는 소나무류",
+  "architecture": "shrubpine",
+  "signature": "낮게 퍼지는 여러 줄기·짧은 2엽 다발",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-pinus-mugo-001-v1",
+  "glb": "020-pinus-mugo/ew3d-nature-conifer-pinus-mugo-001-v1.glb",
+  "preview": "020-pinus-mugo/ew3d-nature-conifer-pinus-mugo-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.2488,
+    "depth": 3.7304,
+    "height": 2.459
+  },
+  "triangles": 6250,
+  "bytes": 794940,
+  "geometrySHA256": "ffaf75943748203e5971573537d6609bec2c19e206c95fe7ed4ab8b027a30213",
+  "fileSHA256": "260243423d9dbe27fbea4dc87d44e250bfbcf02e8f4a5887fea1c44df2bd6b4c",
+  "anchors": {
+    "root": {
+      "position": [
+        0.013181864753695871,
+        0.001781417868794997,
+        -0.1657407592257586
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.016094021022798905,
+        0.190781417868795,
+        -0.1647383408081814
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.02804911412735988,
+        2.091281417868795,
+        -0.19288002414721236
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.10353000000000001,
+      "height": 0.189,
+      "center": [
+        0.013181864753695871,
+        0.096281417868795,
+        -0.1657407592257586
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

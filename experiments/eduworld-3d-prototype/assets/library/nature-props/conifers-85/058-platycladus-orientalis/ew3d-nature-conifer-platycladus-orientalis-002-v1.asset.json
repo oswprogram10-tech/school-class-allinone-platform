@@ -1,0 +1,77 @@
+{
+  "number": 58,
+  "koreanName": "측백나무",
+  "scientificName": "Platycladus orientalis",
+  "slug": "platycladus-orientalis",
+  "groupNumber": 12,
+  "group": "편백·측백류",
+  "architecture": "uprightfan",
+  "signature": "세로로 선 부채형 가지·난형 수관",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-platycladus-orientalis-002-v1",
+  "glb": "058-platycladus-orientalis/ew3d-nature-conifer-platycladus-orientalis-002-v1.glb",
+  "preview": "058-platycladus-orientalis/ew3d-nature-conifer-platycladus-orientalis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.5541,
+    "depth": 4.6822,
+    "height": 5.3655
+  },
+  "triangles": 12470,
+  "bytes": 1578892,
+  "geometrySHA256": "f7e9abcacdfddcc010de7119e17a9530452f1ee7e266195f0b55c23f735bfbe3",
+  "fileSHA256": "7da0d4461942d4f6933945e221994750868249a11f84549079c35537ca773e45",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.003916008789355718,
+        0.01665075739978569,
+        -0.12816098655708075
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.02459025586694156,
+        0.43617075739978556,
+        -0.12259233226455749
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.3690066721161481,
+        5.234430757399784,
+        -0.31791872688788547
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.23571779999999992,
+      "height": 0.4195199999999999,
+      "center": [
+        -0.003916008789355718,
+        0.22641075739978564,
+        -0.12816098655708075
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

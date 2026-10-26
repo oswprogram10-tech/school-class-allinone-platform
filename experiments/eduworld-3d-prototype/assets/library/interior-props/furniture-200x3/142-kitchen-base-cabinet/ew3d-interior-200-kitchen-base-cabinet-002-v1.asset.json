@@ -1,0 +1,142 @@
+{
+  "number": 142,
+  "localIndex": 1,
+  "groupNumber": 15,
+  "group": "주방 가구",
+  "koreanName": "조리대 하부장",
+  "scientificName": "kitchen base cabinet",
+  "slug": "kitchen-base-cabinet",
+  "form": "kitchen-base-cabinet",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "3열·2단 수납 · 보강·분할형",
+  "designFeatures": [
+    "3열·2단 수납",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-kitchen-base-cabinet-002-v1",
+  "glb": "142-kitchen-base-cabinet/ew3d-interior-200-kitchen-base-cabinet-002-v1.glb",
+  "preview": "142-kitchen-base-cabinet/ew3d-interior-200-kitchen-base-cabinet-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.5168,
+    "depth": 0.7329,
+    "height": 0.82
+  },
+  "triangles": 424,
+  "bytes": 62536,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.48,
+        0.049,
+        -0.019950000000000023
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.049,
+        -0.019950000000000023
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.48,
+        0.049,
+        -0.019950000000000023
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        -0.48,
+        0.4065000000000001,
+        -0.019950000000000023
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        0.0,
+        0.4065000000000001,
+        -0.019950000000000023
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        0.48,
+        0.4065000000000001,
+        -0.019950000000000023
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-06": {
+      "position": [
+        -0.708,
+        0.38,
+        0.30765
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-07": {
+      "position": [
+        -0.22799999999999998,
+        0.38,
+        0.30765
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-08": {
+      "position": [
+        0.252,
+        0.38,
+        0.30765
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "work-surface-09": {
+      "position": [
+        0.0,
+        0.824,
+        -0.019950000000000023
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "4710c6243fa5369c97b757b465b2dae43533d33f7130d83ef65b5544297e7f71",
+  "fileSHA256": "10dacdcbe7063e0d4fb748bb6aadc783239f3e5b27610445ba14ae9693a1430e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

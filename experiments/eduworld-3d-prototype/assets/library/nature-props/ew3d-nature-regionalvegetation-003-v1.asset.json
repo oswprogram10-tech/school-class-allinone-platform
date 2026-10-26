@@ -1,0 +1,33 @@
+{
+  "number": 3,
+  "slug": "regionalvegetation",
+  "koreanName": "지역형 식생",
+  "variant": 3,
+  "variantName": "버드나무",
+  "group": "자연물",
+  "folder": "nature-props",
+  "assetId": "ew3d-nature-regionalvegetation-003",
+  "glb": "nature-props/ew3d-nature-regionalvegetation-003-v1.glb",
+  "preview": "nature-props/ew3d-nature-regionalvegetation-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.7054,
+    "depth": 3.1589,
+    "height": 4.905
+  },
+  "triangles": 700,
+  "bytes": 93036,
+  "geometrySHA256": "90ea377c3cfa6f9200eefbc58cd3369ee45739916ee645fb481347a33f8de9cd",
+  "fileSHA256": "1e6b9128d6072a3036884c42b99b9eec426d72e3ae9a852fc1d382d7236969f1",
+  "anchors": {},
+  "regions": [],
+  "notes": [],
+  "rule": "높이2.5~6. 줄기·잎의 대표 구조를 살리고 가는 잎은 넓은 불투명 면으로 단순화합니다. 변형별 식생 이름을 구별합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

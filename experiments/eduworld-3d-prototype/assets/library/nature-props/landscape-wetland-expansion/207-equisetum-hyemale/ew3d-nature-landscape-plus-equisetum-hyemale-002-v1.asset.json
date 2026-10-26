@@ -1,0 +1,113 @@
+{
+  "number": 207,
+  "koreanName": "속새",
+  "scientificName": "Equisetum hyemale",
+  "group": "갈대·정수식물",
+  "groupNumber": 4,
+  "kind": "plant",
+  "form": "horsetail",
+  "height": 0.75,
+  "seed": 2662499779,
+  "variantCount": 2,
+  "slug": "equisetum-hyemale",
+  "source": {
+    "title": "UF/IFAS aquatic plant identification cards bibliography",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/349426/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "마디 줄기와 고리형 가지",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-equisetum-hyemale-002-v1",
+  "glb": "207-equisetum-hyemale/ew3d-nature-landscape-plus-equisetum-hyemale-002-v1.glb",
+  "preview": "207-equisetum-hyemale/ew3d-nature-landscape-plus-equisetum-hyemale-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4971,
+    "depth": 0.4681,
+    "height": 0.7555
+  },
+  "triangles": 2968,
+  "bytes": 382140,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.1412897455483432,
+        0.0003612072413992069,
+        0.002009799043794655
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.08804265837964008,
+        0.0003612072413992069,
+        0.09117483224403468
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.02082909182713251,
+        0.0003612072413992069,
+        -0.12948485289102052
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.08960469018735688,
+        0.0003612072413992069,
+        0.10676432003278188
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        -0.1206927315343567,
+        0.0003612072413992069,
+        -0.020980539175670585
+      ],
+      "kind": "planting-point"
+    },
+    "root-05": {
+      "position": [
+        0.12066430034831697,
+        0.0003612072413992069,
+        -0.06884010246007224
+      ],
+      "kind": "planting-point"
+    },
+    "root-06": {
+      "position": [
+        -0.024975552446083557,
+        0.0003612072413992069,
+        0.12948485289102052
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        0.009289745548343192,
+        0.0003612072413992069,
+        0.002009799043794655
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "7313b9ed1c8edfe081dcffd2d5bf7a48bca31965e5a3a25d01d20c814bde999a",
+  "fileSHA256": "023fcd54f6e10f6648de733898907bf28d3b10f431a0a3fce8e82878d2d37dff",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,78 @@
+{
+  "number": 320,
+  "koreanName": "퍼지는사초",
+  "scientificName": "Carex divulsa",
+  "modeledTaxon": "Carex divulsa",
+  "slug": "carex-divulsa",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "퍼지는사초"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-carex-divulsa-001-v1",
+  "glb": "320-carex-divulsa/ew3d-nature-flower-groundcover-carex-divulsa-001-v1.glb",
+  "preview": "320-carex-divulsa/ew3d-nature-flower-groundcover-carex-divulsa-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.483,
+    "depth": 0.6255,
+    "height": 0.3122
+  },
+  "triangles": 1644,
+  "bytes": 214512,
+  "habit": "grass",
+  "floralArchitecture": "grass",
+  "leafType": "blade",
+  "signature": "grass / grass / blade 잎",
+  "petalColor": "D1C6A5",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0233876469925718,
+        0.00015407722389328084,
+        0.06830331813584438
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.07569003417122183,
+        0.00015407722389328084,
+        0.06830331813584438
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.07107946860807507,
+        0.00015407722389328084,
+        0.15484349549645832
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.03855204340487244,
+        0.00015407722389328084,
+        -0.1044999741704372
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "bd1c27e2049f8663750fc8cc283433794ea40f6ea785738dff5c8422f7acf8f8",
+  "fileSHA256": "c1480f623b6b6bb919b55d8e7e7637bdb21d63c7927d4a28a2a35b6fe3a3de78",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

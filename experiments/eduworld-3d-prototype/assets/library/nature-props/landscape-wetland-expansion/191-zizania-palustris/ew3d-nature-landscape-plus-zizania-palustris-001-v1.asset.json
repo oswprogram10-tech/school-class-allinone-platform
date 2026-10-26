@@ -1,0 +1,97 @@
+{
+  "number": 191,
+  "koreanName": "북미야생벼",
+  "scientificName": "Zizania palustris",
+  "group": "갈대·정수식물",
+  "groupNumber": 4,
+  "kind": "plant",
+  "form": "rice-reed",
+  "height": 1.2,
+  "seed": 350248654,
+  "variantCount": 2,
+  "slug": "zizania-palustris",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "넓은 잎과 야생벼 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-zizania-palustris-001-v1",
+  "glb": "191-zizania-palustris/ew3d-nature-landscape-plus-zizania-palustris-001-v1.glb",
+  "preview": "191-zizania-palustris/ew3d-nature-landscape-plus-zizania-palustris-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2333,
+    "depth": 1.0941,
+    "height": 1.3373
+  },
+  "triangles": 3160,
+  "bytes": 406236,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.2006594844279062,
+        0.0005159105527222031,
+        0.05831912750248433
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.132914921285524,
+        0.0005159105527222031,
+        0.188013721248288
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.02544398810614521,
+        0.0005159105527222031,
+        -0.13294582076633776
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.1254812220846534,
+        0.0005159105527222031,
+        0.2106893398501021
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        -0.18040593678329359,
+        0.0005159105527222031,
+        0.024878635546898537
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        0.008659484427906206,
+        0.0005159105527222031,
+        0.05831912750248433
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "caecbb398bc9fb657251688f9940d689c3f7597b01d65227503cb4bb2494ed2f",
+  "fileSHA256": "15cf6ae69578385cd58ed73467e7d269dbb55c77c216847f945b65da344cd3d4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

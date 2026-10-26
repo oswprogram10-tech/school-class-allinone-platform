@@ -1,0 +1,57 @@
+{
+  "number": 232,
+  "koreanName": "물파초",
+  "scientificName": "Lysichiton camtschatcensis",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "bog-arum",
+  "height": 0.5,
+  "seed": 2921506652,
+  "variantCount": 2,
+  "slug": "lysichiton-camtschatcensis",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "큰 잎·불염포·육수꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-lysichiton-camtschatcensis-002-v1",
+  "glb": "232-lysichiton-camtschatcensis/ew3d-nature-landscape-plus-lysichiton-camtschatcensis-002-v1.glb",
+  "preview": "232-lysichiton-camtschatcensis/ew3d-nature-landscape-plus-lysichiton-camtschatcensis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6871,
+    "depth": 0.7078,
+    "height": 0.5359
+  },
+  "triangles": 848,
+  "bytes": 113196,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.051933839877924715,
+        0.0006138227698417578,
+        0.04005808986497117
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "52522bd83fda408957e88757f4ab8112ba795e21bde246344bc37b43072e375f",
+  "fileSHA256": "06476ff6ab84294de0e6f5117128cff46dd04e19f4d3eb949edf7f41beb6b1c7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

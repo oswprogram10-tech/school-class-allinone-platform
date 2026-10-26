@@ -1,0 +1,62 @@
+{
+  "number": 280,
+  "koreanName": "비올라 라브라도리카",
+  "scientificName": "Viola labradorica",
+  "modeledTaxon": "Viola labradorica",
+  "slug": "viola-labradorica",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "노랑무늬비올라"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-viola-labradorica-001-v1",
+  "glb": "280-viola-labradorica/ew3d-nature-flower-groundcover-viola-labradorica-001-v1.glb",
+  "preview": "280-viola-labradorica/ew3d-nature-flower-groundcover-viola-labradorica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.247,
+    "depth": 0.2428,
+    "height": 0.1762
+  },
+  "triangles": 1220,
+  "bytes": 160476,
+  "habit": "clump",
+  "floralArchitecture": "pansy",
+  "leafType": "heart",
+  "signature": "clump / pansy / heart 잎 / 5갈래 기본 화피",
+  "petalColor": "BBA6DC",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.018317628423249153,
+        0.0008402946965406833,
+        0.007318002512846554
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.018317628423249153,
+        0.0008402946965406833,
+        0.007318002512846554
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "e9b3030458943e171a38c93f54bb9a04121a8c4438323d68ad3acf01a582ce1c",
+  "fileSHA256": "76f40605c4734de8c8cb63ea5d3c2bdb94a3e8c632f95a8f663f294573e49f69",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

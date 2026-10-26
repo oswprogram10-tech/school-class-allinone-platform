@@ -1,0 +1,93 @@
+{
+  "number": 133,
+  "groupNumber": 17,
+  "group": "갑각류·연체동물",
+  "koreanName": "문어",
+  "slug": "octopus",
+  "silhouetteCue": "둥근 몸통·여덟 팔·팔 안쪽 흡반",
+  "habitat": "해안·바다·민물·육상",
+  "placement": "underwater",
+  "scaleClass": "미소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/133-octopus/ew3d-a160-octopus-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "octopus",
+  "form": "octopus",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-octopus-001-v1",
+  "glb": "133-octopus/ew3d-a160-octopus-001-v1.glb",
+  "preview": "133-octopus/ew3d-a160-octopus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6175,
+    "depth": 0.6175,
+    "height": 0.4266
+  },
+  "triangles": 1520,
+  "bytes": 198816,
+  "frontAxis": "+Z",
+  "anchors": {
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "swim-centre": {
+      "position": [
+        0.0,
+        0.2133224437785992,
+        0.0
+      ],
+      "kind": "swim-centre"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.2133224437785992,
+        0.3087449961479176
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "둥근 외투막·여덟 팔·팔 안쪽 흡반"
+  ],
+  "anatomy": {
+    "bodyPlan": "octopus",
+    "armCount": 8,
+    "longTentacleCount": 0
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "1f5af5801e4106ae6b50efa6e64e05ccd47d84b71409f51f55622e6eb8ff48f1",
+  "fileSHA256": "4ba0d521b1e62443a9e72c6b168e5fc0906b3a01647c78ccd7a585786d0f3aaf",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

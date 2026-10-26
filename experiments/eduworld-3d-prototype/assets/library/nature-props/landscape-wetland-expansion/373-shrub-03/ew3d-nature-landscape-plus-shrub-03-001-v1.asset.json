@@ -1,0 +1,54 @@
+{
+  "number": 373,
+  "koreanName": "아치 가지 개나리",
+  "scientificName": "designed landscape asset",
+  "group": "관목",
+  "groupNumber": 11,
+  "kind": "extra",
+  "form": "shrub",
+  "designIndex": 2,
+  "variantCount": 1,
+  "seed": 10090,
+  "height": 1.0,
+  "slug": "shrub-03",
+  "placement": "ground-root",
+  "sourceScope": "게임용 독자 조형",
+  "visualSignature": "아치 가지 개나리",
+  "variant": 1,
+  "variantName": "아치 가지 개나리",
+  "assetId": "ew3d-nature-landscape-plus-shrub-03-001-v1",
+  "glb": "373-shrub-03/ew3d-nature-landscape-plus-shrub-03-001-v1.glb",
+  "preview": "373-shrub-03/ew3d-nature-landscape-plus-shrub-03-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.9829,
+    "depth": 1.9352,
+    "height": 1.0477
+  },
+  "triangles": 4648,
+  "bytes": 591964,
+  "anchors": {
+    "placement": {
+      "position": [
+        -0.019402109251294486,
+        0.020107904963819694,
+        0.024275055422441294
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "8eba95f6f230946e7ec3e073b557400f22d2a3e228bee5dae2d2f30698278678",
+  "fileSHA256": "a2bef3dd1ab42143de5ed07256adc00daf79d1daeef4f8fa961a88fff8a0893b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

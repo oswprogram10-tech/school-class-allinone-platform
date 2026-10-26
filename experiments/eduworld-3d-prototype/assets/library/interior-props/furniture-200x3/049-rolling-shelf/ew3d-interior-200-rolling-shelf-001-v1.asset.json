@@ -1,0 +1,72 @@
+{
+  "number": 49,
+  "localIndex": 8,
+  "groupNumber": 5,
+  "group": "책장·선반",
+  "koreanName": "이동식 선반",
+  "scientificName": "rolling shelf",
+  "slug": "rolling-shelf",
+  "form": "rolling-shelf",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "1열·3단 수납 · 캐스터 네 바퀴 · 기본 균형형",
+  "designFeatures": [
+    "1열·3단 수납",
+    "캐스터 네 바퀴",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-rolling-shelf-001-v1",
+  "glb": "049-rolling-shelf/ew3d-interior-200-rolling-shelf-001-v1.glb",
+  "preview": "049-rolling-shelf/ew3d-interior-200-rolling-shelf-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2,
+    "depth": 0.4,
+    "height": 1.4478
+  },
+  "triangles": 404,
+  "bytes": 57536,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.1767975432332819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.6017975432332819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        1.0267975432332819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "282608317e51dd23f908350409baf249589e041c5a1f5dea76c89dfa7f509a1c",
+  "fileSHA256": "30f581ea1ba1f8c3de5c9020a0fdfc89e910283ae5f731406ec2801f4af18cd5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

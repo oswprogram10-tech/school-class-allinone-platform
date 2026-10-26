@@ -1,0 +1,120 @@
+{
+  "number": 127,
+  "groupNumber": 16,
+  "group": "바다 어류",
+  "koreanName": "참치",
+  "slug": "tuna",
+  "silhouetteCue": "굵은 방추형 몸·초승달 꼬리·작은 뒤 지느러미",
+  "habitat": "바다·해양 관찰 수조",
+  "placement": "underwater",
+  "scaleClass": "소형–초대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/127-tuna/ew3d-a160-tuna-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "tuna",
+  "form": "tuna",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-tuna-001-v1",
+  "glb": "127-tuna/ew3d-a160-tuna-001-v1.glb",
+  "preview": "127-tuna/ew3d-a160-tuna-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0235,
+    "depth": 1.6381,
+    "height": 0.9148
+  },
+  "triangles": 676,
+  "bytes": 94360,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.12092446227209461,
+        0.3971144987250844,
+        0.7630436668243818
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.12092446227209461,
+        0.3971144987250844,
+        0.7630436668243818
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "swim-centre": {
+      "position": [
+        0.0,
+        0.3708791208791209,
+        0.17983710242959322
+      ],
+      "kind": "swim-centre"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.45741758241758246,
+        0.8190639964715056
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "굵은 방추 몸·잔 부지느러미·큰 꼬리"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "bodyPlan": "fish",
+    "pectoralFinCount": 2,
+    "tailFinPlane": "vertical-YZ"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "ff4ba87cfbd2ad812e5979b3b07a227f2dfe1f6f4027e261560268c40f1b819e",
+  "fileSHA256": "9e7ebbad852ea04ffe1f8c5fdf8114aa966cb0559a5bf7ea4657a9f363d1a48a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

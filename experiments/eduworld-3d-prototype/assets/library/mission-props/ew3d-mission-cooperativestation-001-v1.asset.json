@@ -1,0 +1,64 @@
+{
+  "number": 47,
+  "slug": "cooperativestation",
+  "koreanName": "협동 작업 장치",
+  "variant": 1,
+  "variantName": "양손 회전판",
+  "group": "미션 소품",
+  "folder": "mission-props",
+  "assetId": "ew3d-mission-cooperativestation-001",
+  "glb": "mission-props/ew3d-mission-cooperativestation-001-v1.glb",
+  "preview": "mission-props/ew3d-mission-cooperativestation-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.283,
+    "depth": 0.65,
+    "height": 1.088
+  },
+  "triangles": 628,
+  "bytes": 85596,
+  "geometrySHA256": "05422c914974c18f428242787db5ccc2ef8aa0a32cb49d16e6cc90531f3cec24",
+  "fileSHA256": "aa72b36a598fa9d6ba60d47aa07bf473cac292faf94af67816592fe7082d8b79",
+  "anchors": {
+    "interaction.-0.4": {
+      "position": [
+        -0.39983553910210007,
+        0.85,
+        0.32
+      ]
+    },
+    "stand.-0.4": {
+      "position": [
+        -0.39983553910210007,
+        0.0,
+        0.7
+      ]
+    },
+    "interaction.0.4": {
+      "position": [
+        0.4001644608979,
+        0.85,
+        0.32
+      ]
+    },
+    "stand.0.4": {
+      "position": [
+        0.4001644608979,
+        0.0,
+        0.7
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Two-player work locations are metadata; coordination and task completion need game logic."
+  ],
+  "rule": "폭1~2. 두 학생의 서는 자리와 조작 위치가 겹치지 않게 하고 각 접속점 ID를 구별합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

@@ -1,0 +1,57 @@
+{
+  "number": 230,
+  "koreanName": "황금곤봉",
+  "scientificName": "Orontium aquaticum",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "golden-club",
+  "height": 0.3,
+  "seed": 4221637017,
+  "variantCount": 2,
+  "slug": "orontium-aquaticum",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "타원 잎·노란 곤봉 꽃차례",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-orontium-aquaticum-001-v1",
+  "glb": "230-orontium-aquaticum/ew3d-nature-landscape-plus-orontium-aquaticum-001-v1.glb",
+  "preview": "230-orontium-aquaticum/ew3d-nature-landscape-plus-orontium-aquaticum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3075,
+    "depth": 0.3217,
+    "height": 0.2923
+  },
+  "triangles": 672,
+  "bytes": 90964,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.02252827639364545,
+        0.0003336312911978881,
+        0.014761382087937064
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "0dd60e4f59f9e4e77331bdee7db2f10ac5358311a373470c29eef7405a148813",
+  "fileSHA256": "211e0dc3b838edb060eea01afd1db3eb32a182544eb9adafb88e512cb4a8d2c2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

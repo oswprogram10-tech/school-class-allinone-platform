@@ -1,0 +1,79 @@
+{
+  "number": 39,
+  "koreanName": "비술나무",
+  "scientificName": "Ulmus pumila",
+  "slug": "ulmus-pumila",
+  "groupNumber": 8,
+  "group": "느릅나무",
+  "architecture": "vase",
+  "leafType": "toothed",
+  "signature": "작은 잎·불규칙한 넓은 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-ulmus-pumila-001-v1",
+  "glb": "039-ulmus-pumila/ew3d-nature-broadleaf-ulmus-pumila-001-v1.glb",
+  "preview": "039-ulmus-pumila/ew3d-nature-broadleaf-ulmus-pumila-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.4189,
+    "depth": 5.6402,
+    "height": 5.8247
+  },
+  "triangles": 2592,
+  "bytes": 333484,
+  "geometrySHA256": "e17356017302e807bad843ba4495c89a17edcfd9a5e1a0bd984e17da650a2889",
+  "fileSHA256": "95599df7cbc04b45bd09e1efcb953b34053452c42715db39d561b89f1a1811fe",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.1140933342892283,
+        0.004696120373364761,
+        0.15916646800048673
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.13498695823178652,
+        1.5046961203733649,
+        0.17899347092972773
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.019194369644879722,
+        4.684696120373364,
+        0.17260150696245635
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.30239999999999995,
+      "height": 1.5,
+      "center": [
+        0.1140933342892283,
+        0.7546961203733648,
+        0.15916646800048673
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

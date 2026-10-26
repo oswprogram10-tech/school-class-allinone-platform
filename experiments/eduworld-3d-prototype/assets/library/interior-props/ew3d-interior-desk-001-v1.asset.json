@@ -1,0 +1,33 @@
+{
+  "number": 33,
+  "slug": "desk",
+  "koreanName": "책상·작업 책상",
+  "variant": 1,
+  "variantName": "학생용",
+  "group": "실내 가구",
+  "folder": "interior-props",
+  "assetId": "ew3d-interior-desk-001",
+  "glb": "interior-props/ew3d-interior-desk-001-v1.glb",
+  "preview": "interior-props/ew3d-interior-desk-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.85,
+    "depth": 0.6,
+    "height": 0.765
+  },
+  "triangles": 120,
+  "bytes": 20480,
+  "geometrySHA256": "cda66f5c5c14441911781f565cc3b92d11c947d7f865d2ccfc3a99ae201432ae",
+  "fileSHA256": "90b288e077cf45c50ce2b4707517a14e13b417e7f8f6fb8d06540023a2850757",
+  "anchors": {},
+  "regions": [],
+  "notes": [],
+  "rule": "상판 높이0.65~0.8. 의자·학생과 같은 기준 높이를 쓰고 다리와 상판 사이에 틈이 없게 합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

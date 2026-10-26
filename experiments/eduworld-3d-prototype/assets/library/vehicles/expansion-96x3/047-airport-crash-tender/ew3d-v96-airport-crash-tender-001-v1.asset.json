@@ -1,0 +1,135 @@
+{
+  "number": 47,
+  "groupNumber": 8,
+  "group": "소방 차량",
+  "name": "공항 구조 소방차",
+  "slug": "airport-crash-tender",
+  "identifyingStructure": "넓고 낮은 차체·지붕 방수포",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "공항 구조 소방차",
+  "scientificName": "airport crash tender",
+  "form": "airport-crash-tender",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "2축 바퀴 · 분리 운전석 · 2단 패널 보강 · 지붕 방수포·넓은 차체 · 소방 장비 설계 1",
+  "designFeatures": [
+    "2축 바퀴",
+    "분리 운전석",
+    "2단 패널 보강",
+    "지붕 방수포·넓은 차체",
+    "소방 장비 설계 1"
+  ],
+  "assetId": "ew3d-v96-airport-crash-tender-001-v1",
+  "glb": "047-airport-crash-tender/ew3d-v96-airport-crash-tender-001-v1.glb",
+  "preview": "047-airport-crash-tender/ew3d-v96-airport-crash-tender-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4784,
+    "depth": 4.135,
+    "height": 1.8027
+  },
+  "triangles": 1544,
+  "bytes": 203404,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.62,
+        0.2827290945327288,
+        1.28
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.62,
+        0.2827290945327288,
+        1.28
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.62,
+        0.2827290945327288,
+        -1.28
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.62,
+        0.2827290945327288,
+        -1.28
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "cab-4": {
+      "position": [
+        -0.0,
+        0.9112290945327287,
+        -1.4
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -2.0675000000000003
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "39a1e0751ad0d1c94df9cbf70b289d6112740647da9bf1d50f8c34a99dd7afb9",
+  "fileSHA256": "d9f77a9ce8b6a83b0d867fdba2c43b66602ff3d4a60a292d3888f4ff96085b81",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "number": 25,
+  "slug": "student",
+  "koreanName": "학생 캐릭터",
+  "variant": 2,
+  "variantName": "가리키기",
+  "group": "인물",
+  "folder": "characters",
+  "assetId": "ew3d-characters-student-002",
+  "glb": "characters/ew3d-characters-student-002-v1.glb",
+  "preview": "characters/ew3d-characters-student-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.894,
+    "depth": 0.412,
+    "height": 1.465
+  },
+  "triangles": 586,
+  "bytes": 80272,
+  "geometrySHA256": "5eb699d22fd89ed61250ad37de3f3d6f300e0fcbb63ff09bf3f3b24c8732dc86",
+  "fileSHA256": "3cc8ab6c835655d487f2b91cafce358c7646630ced6282e2170fd6f1f8351bc0",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.4,
+        0.68,
+        0.159
+      ]
+    },
+    "grip.right": {
+      "position": [
+        0.39999999999999997,
+        1.12,
+        0.11900000000000001
+      ]
+    },
+    "interaction": {
+      "position": [
+        -0.09000000000000002,
+        0.9,
+        0.5890000000000001
+      ]
+    },
+    "feet": {
+      "position": [
+        -0.09000000000000002,
+        0.0,
+        0.03900000000000001
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Static posed character; no skeleton, skinning or walk cycle is included."
+  ],
+  "rule": "높이1.2~1.45 제안. 공통 신체 비율과 발바닥 피벗을 쓰고 배낭·머리·자세로 구별합니다. 기본형은 정적으로 제작합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

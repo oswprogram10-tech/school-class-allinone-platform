@@ -1,0 +1,86 @@
+{
+  "number": 242,
+  "koreanName": "노랑송엽국",
+  "scientificName": "Delosperma nubigenum",
+  "modeledTaxon": "Delosperma nubigenum",
+  "slug": "delosperma-nubigenum",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "노랑송엽국"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-delosperma-nubigenum-002-v1",
+  "glb": "242-delosperma-nubigenum/ew3d-nature-flower-groundcover-delosperma-nubigenum-002-v1.glb",
+  "preview": "242-delosperma-nubigenum/ew3d-nature-flower-groundcover-delosperma-nubigenum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3346,
+    "depth": 0.6015,
+    "height": 0.1038
+  },
+  "triangles": 1936,
+  "bytes": 251560,
+  "habit": "succulent",
+  "floralArchitecture": "iceplant",
+  "leafType": "succulent",
+  "signature": "succulent / iceplant / succulent 잎 / 14갈래 기본 화피",
+  "petalColor": "E4D379",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.002937066996811344,
+        0.0,
+        -0.01345899428792599
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.037166487760558274,
+        0.0,
+        -0.0028705936425587487
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.07640685862311473,
+        0.0,
+        0.024052954628523263
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.0478447494928234,
+        0.0,
+        -0.12348054793706445
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.052632557785323865,
+        0.0,
+        0.12096807806010945
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "d9bcce36582d711ad6aa3e5ca881b6d579c1dba2a38dbd532e39641c3c4ad0e0",
+  "fileSHA256": "c855296672e7a9e485b647c94d67582a94fbf56f906c45bb429d02b2ae0db215",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

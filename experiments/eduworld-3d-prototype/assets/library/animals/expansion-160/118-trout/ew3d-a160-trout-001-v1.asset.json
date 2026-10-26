@@ -1,0 +1,120 @@
+{
+  "number": 118,
+  "groupNumber": 15,
+  "group": "민물 어류",
+  "koreanName": "송어",
+  "slug": "trout",
+  "silhouetteCue": "유선형 몸·작은 기름지느러미·반점 면",
+  "habitat": "하천·연못·호수·수조",
+  "placement": "underwater",
+  "scaleClass": "미소형–중형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/118-trout/ew3d-a160-trout-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "trout",
+  "form": "trout",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-trout-001-v1",
+  "glb": "118-trout/ew3d-a160-trout-001-v1.glb",
+  "preview": "118-trout/ew3d-a160-trout-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2368,
+    "depth": 0.4368,
+    "height": 0.1655
+  },
+  "triangles": 1464,
+  "bytes": 193740,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.021986265867653575,
+        0.08115271416296513,
+        0.20291357867554494
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.021986265867653548,
+        0.08115271416296513,
+        0.20291357867554494
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "swim-centre": {
+      "position": [
+        -1.3877787807814457e-17,
+        0.07582417582417583,
+        0.04795656064789153
+      ],
+      "kind": "swim-centre"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.08274725274725275,
+        0.21841706572573485
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "방추형 몸·잔 점무늬·가슴지느러미"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "bodyPlan": "fish",
+    "pectoralFinCount": 2,
+    "tailFinPlane": "vertical-YZ"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "045ddec48c0da5168b8592bb880f26e51a4cba201aeee4ee97ff45b2b2348edf",
+  "fileSHA256": "05074e623b054d175300ef6c2e30f88c3c3386c2d1c897265d64f5f9fe09e965",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

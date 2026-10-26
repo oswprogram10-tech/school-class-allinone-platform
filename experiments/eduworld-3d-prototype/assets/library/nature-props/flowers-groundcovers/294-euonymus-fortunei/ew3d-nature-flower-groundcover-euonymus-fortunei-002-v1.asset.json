@@ -1,0 +1,86 @@
+{
+  "number": 294,
+  "koreanName": "줄사철나무",
+  "scientificName": "Euonymus fortunei",
+  "modeledTaxon": "Euonymus fortunei",
+  "slug": "euonymus-fortunei",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "줄사철나무"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-euonymus-fortunei-002-v1",
+  "glb": "294-euonymus-fortunei/ew3d-nature-flower-groundcover-euonymus-fortunei-002-v1.glb",
+  "preview": "294-euonymus-fortunei/ew3d-nature-flower-groundcover-euonymus-fortunei-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.677,
+    "depth": 0.8247,
+    "height": 0.186
+  },
+  "triangles": 10184,
+  "bytes": 1291032,
+  "habit": "woody-mat",
+  "floralArchitecture": "berry",
+  "leafType": "oval",
+  "signature": "woody-mat / berry / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "E4C4BD",
+  "foliageColor": "9DB58E",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.006586207878231165,
+        0.0029316976541243632,
+        -0.050093091087781205
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04928763646660522,
+        0.0029316976541243632,
+        -0.036883991315280425
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.09239586363169458,
+        0.0029316976541243632,
+        -0.00329668693819634
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.06260883853880683,
+        0.0029316976541243632,
+        -0.1873457062797531
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.06858166102120089,
+        0.0029316976541243632,
+        0.11760556995101204
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "fa263f7ed3143de1177344d62ddaf4d9f8193fff5907ca33007cc58a30278465",
+  "fileSHA256": "3335f86c76fd9590826c3695cc051d11751792389f1d9a527fa7c717d106d4ae",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

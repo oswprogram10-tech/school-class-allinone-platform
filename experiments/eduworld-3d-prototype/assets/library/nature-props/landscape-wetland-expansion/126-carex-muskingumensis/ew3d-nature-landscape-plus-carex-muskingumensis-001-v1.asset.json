@@ -1,0 +1,73 @@
+{
+  "number": 126,
+  "koreanName": "팜세지",
+  "scientificName": "Carex muskingumensis",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "palm-sedge",
+  "height": 0.5,
+  "seed": 1007355289,
+  "variantCount": 2,
+  "slug": "carex-muskingumensis",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "층층이 돌려나는 좁은 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-muskingumensis-001-v1",
+  "glb": "126-carex-muskingumensis/ew3d-nature-landscape-plus-carex-muskingumensis-001-v1.glb",
+  "preview": "126-carex-muskingumensis/ew3d-nature-landscape-plus-carex-muskingumensis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5834,
+    "depth": 0.4315,
+    "height": 0.4305
+  },
+  "triangles": 1656,
+  "bytes": 215012,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.10123831265555133,
+        0.0004509281595363785,
+        -0.037434127047287324
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.10724569091534254,
+        0.0004509281595363785,
+        0.04362499404383996
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.018761687344448663,
+        0.0004509281595363785,
+        -0.037434127047287324
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "226c46ee639ca8063b4a14c434835336a150f75be44fe99fa9a92de00f8fed86",
+  "fileSHA256": "98828670e4a989724e50af800be88a8274d379793a66fbce2c4a5a365bbdc828",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

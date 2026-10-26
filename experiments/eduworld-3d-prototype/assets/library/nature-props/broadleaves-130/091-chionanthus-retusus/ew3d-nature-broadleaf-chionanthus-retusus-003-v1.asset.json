@@ -1,0 +1,80 @@
+{
+  "number": 91,
+  "koreanName": "이팝나무",
+  "scientificName": "Chionanthus retusus",
+  "slug": "chionanthus-retusus",
+  "groupNumber": 19,
+  "group": "꽃이 돋보이는 나무",
+  "architecture": "flowering",
+  "leafType": "oval",
+  "signature": "쌀알 같은 가는 흰 꽃·넓은 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-chionanthus-retusus-003-v1",
+  "glb": "091-chionanthus-retusus/ew3d-nature-broadleaf-chionanthus-retusus-003-v1.glb",
+  "preview": "091-chionanthus-retusus/ew3d-nature-broadleaf-chionanthus-retusus-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.0252,
+    "depth": 6.1973,
+    "height": 4.671
+  },
+  "triangles": 5528,
+  "bytes": 704532,
+  "geometrySHA256": "f31c9e436576f4ace3b1ee8ec0b36bc0a4ac0ba9de6405bcfc33ee13f97c7efb",
+  "fileSHA256": "580d0fc4f8f929308701ac4af75b9d1a2563115235b52fc45c42be4edcdd0400",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.11843071403747452,
+        0.013063763035792918,
+        -0.17617536969059588
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.07521926303201942,
+        1.549703763035793,
+        -0.0800749709884515
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.5707297257724474,
+        3.7586237630357937,
+        0.02996498893764371
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.24202079999999998,
+      "height": 1.5366400000000002,
+      "center": [
+        -0.11843071403747452,
+        0.781383763035793,
+        -0.17617536969059588
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

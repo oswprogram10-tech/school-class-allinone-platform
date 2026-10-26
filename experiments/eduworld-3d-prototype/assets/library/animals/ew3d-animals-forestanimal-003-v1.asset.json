@@ -1,0 +1,43 @@
+{
+  "number": 30,
+  "slug": "forestanimal",
+  "koreanName": "숲의 동물",
+  "variant": 3,
+  "variantName": "사슴",
+  "group": "동물",
+  "folder": "animals",
+  "assetId": "ew3d-animals-forestanimal-003",
+  "glb": "animals/ew3d-animals-forestanimal-003-v1.glb",
+  "preview": "animals/ew3d-animals-forestanimal-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6514,
+    "depth": 1.6252,
+    "height": 1.3393
+  },
+  "triangles": 708,
+  "bytes": 94972,
+  "geometrySHA256": "212790a24730582ddb8e209dd5656fa0e84458f112f7ceba6a594065b7f7a2c4",
+  "fileSHA256": "972ae64ef63a0b8687fa1db989585f91305fa9ffb8ccf4c9d224a66d5589e6a0",
+  "anchors": {
+    "interaction": {
+      "position": [
+        0.0,
+        0.65,
+        0.7881923549512562
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Static species silhouette; no gait, feeding or AI behavior included."
+  ],
+  "rule": "몸길이0.4~1.8. 귀·꼬리·뿔을 단순하지만 명확하게 만들고 식생 사이에 배치해도 알아볼 수 있는 색 대비를 둡니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

@@ -1,0 +1,100 @@
+{
+  "number": 15,
+  "localIndex": 4,
+  "groupNumber": 2,
+  "group": "소파·라운지 좌석",
+  "koreanName": "모듈 소파",
+  "scientificName": "modular sofa",
+  "slug": "modular-sofa",
+  "form": "modular-sofa",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "측판 지지대 · 1개 분할 쿠션 · 다단·모듈형",
+  "designFeatures": [
+    "측판 지지대",
+    "1개 분할 쿠션",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-modular-sofa-003-v1",
+  "glb": "015-modular-sofa/ew3d-interior-200-modular-sofa-003-v1.glb",
+  "preview": "015-modular-sofa/ew3d-interior-200-modular-sofa-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.1482,
+    "depth": 0.7518,
+    "height": 0.92
+  },
+  "triangles": 416,
+  "bytes": 59500,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        -1.1925000000000001,
+        0.464,
+        0.02182500000000001
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-01": {
+      "position": [
+        -0.3975,
+        0.464,
+        0.02182500000000001
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-02": {
+      "position": [
+        0.3975,
+        0.464,
+        0.02182500000000001
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-03": {
+      "position": [
+        1.1925000000000001,
+        0.464,
+        0.02182500000000001
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "a3a3ecee4f455fc58ebe5e221b93b01ace5ecad72e78575be0eb34b62e93b19c",
+  "fileSHA256": "de3bd4e51231f9063d637e20c635cac2cfdd5b38a17cd306934477d70518f453",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

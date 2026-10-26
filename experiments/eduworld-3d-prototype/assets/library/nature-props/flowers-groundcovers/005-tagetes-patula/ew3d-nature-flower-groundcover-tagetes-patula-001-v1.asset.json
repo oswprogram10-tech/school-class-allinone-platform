@@ -1,0 +1,62 @@
+{
+  "number": 5,
+  "koreanName": "프렌치메리골드",
+  "scientificName": "Tagetes patula",
+  "modeledTaxon": "Tagetes patula",
+  "slug": "tagetes-patula",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "프렌치메리골드"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-tagetes-patula-001-v1",
+  "glb": "005-tagetes-patula/ew3d-nature-flower-groundcover-tagetes-patula-001-v1.glb",
+  "preview": "005-tagetes-patula/ew3d-nature-flower-groundcover-tagetes-patula-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2347,
+    "depth": 0.2726,
+    "height": 0.2296
+  },
+  "triangles": 2630,
+  "bytes": 338160,
+  "habit": "clump",
+  "floralArchitecture": "double",
+  "leafType": "pinnate",
+  "signature": "clump / double / pinnate 잎 / 10갈래 기본 화피",
+  "petalColor": "DAAD75",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.004924720884142725,
+        0.0011349239714504222,
+        0.02393212627847731
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.004924720884142725,
+        0.0011349239714504222,
+        0.02393212627847731
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "ee0bce60d88d3e46b2b3b483368e7a42c88d1f1370c9d3f5aef936f53ba81ff0",
+  "fileSHA256": "e9cfb66d0217bc5e858fdc4b8c6c6effc307f7361921c717c5ccf4e0fb323f10",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

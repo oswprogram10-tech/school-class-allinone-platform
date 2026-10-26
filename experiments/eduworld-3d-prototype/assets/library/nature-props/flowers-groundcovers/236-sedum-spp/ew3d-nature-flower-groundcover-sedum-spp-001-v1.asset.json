@@ -1,0 +1,78 @@
+{
+  "number": 236,
+  "koreanName": "세덤류 대표형",
+  "scientificName": "Sedum spp.",
+  "modeledTaxon": "Sedum sexangulare",
+  "slug": "sedum-spp",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "representative-group",
+  "scopeNote": "원 목록의 포괄 항목을 대표 형태로 제작",
+  "sourceLabels": [
+    "바위솔·세덤류"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-sedum-spp-001-v1",
+  "glb": "236-sedum-spp/ew3d-nature-flower-groundcover-sedum-spp-001-v1.glb",
+  "preview": "236-sedum-spp/ew3d-nature-flower-groundcover-sedum-spp-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3464,
+    "depth": 0.5549,
+    "height": 0.1636
+  },
+  "triangles": 3864,
+  "bytes": 494256,
+  "habit": "succulent",
+  "floralArchitecture": "sedum-flower",
+  "leafType": "succulent",
+  "signature": "succulent / sedum-flower / succulent 잎 / 5갈래 기본 화피",
+  "petalColor": "E7D479",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0116525361483195,
+        0.0,
+        0.011427408768051206
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.018371438278279795,
+        0.0,
+        0.011427408768051206
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.06588100287700825,
+        0.0,
+        0.06110544856905411
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        -0.0029474755452045965,
+        0.0,
+        -0.0877696242720356
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "c7be7b09f6ce52e0547cddc7993f61f23a91107d3c9821ed66557ae269f57e72",
+  "fileSHA256": "0ee8055d80b5715d5f5c17a28eabfedd298ca8470754020c5bfae9f275f61d07",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "number": 276,
+  "koreanName": "그라운드아이비",
+  "scientificName": "Glechoma hederacea",
+  "modeledTaxon": "Glechoma hederacea",
+  "slug": "glechoma-hederacea",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "그라운드아이비"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-glechoma-hederacea-001-v1",
+  "glb": "276-glechoma-hederacea/ew3d-nature-flower-groundcover-glechoma-hederacea-001-v1.glb",
+  "preview": "276-glechoma-hederacea/ew3d-nature-flower-groundcover-glechoma-hederacea-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2817,
+    "depth": 0.352,
+    "height": 0.121
+  },
+  "triangles": 5646,
+  "bytes": 718840,
+  "habit": "mat",
+  "floralArchitecture": "snap",
+  "leafType": "kidney",
+  "signature": "mat / snap / kidney 잎 / 5갈래 기본 화피",
+  "petalColor": "B8B6D6",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.01661720609550251,
+        0.002130043825562295,
+        0.008666621207608666
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.05105182508578272,
+        0.002130043825562295,
+        0.008666621207608666
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.04557764404982487,
+        0.002130043825562295,
+        0.06564256811009439
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.026601075682401595,
+        0.002130043825562295,
+        -0.10510286144540876
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "caffc0bc9d88c1a43cc3a811b36a334e1ed4dbc8aae9d19c04720f791b4298df",
+  "fileSHA256": "8b4b346a025d2be6cbbdead1c13ceee7b580e08ab5046c4bd3b89ecf85f01bfd",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

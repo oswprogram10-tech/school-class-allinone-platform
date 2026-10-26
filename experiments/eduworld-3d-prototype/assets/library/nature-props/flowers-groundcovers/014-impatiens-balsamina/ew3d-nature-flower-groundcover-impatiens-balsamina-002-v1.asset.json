@@ -1,0 +1,62 @@
+{
+  "number": 14,
+  "koreanName": "봉선화",
+  "scientificName": "Impatiens balsamina",
+  "modeledTaxon": "Impatiens balsamina",
+  "slug": "impatiens-balsamina",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "봉선화"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-impatiens-balsamina-002-v1",
+  "glb": "014-impatiens-balsamina/ew3d-nature-flower-groundcover-impatiens-balsamina-002-v1.glb",
+  "preview": "014-impatiens-balsamina/ew3d-nature-flower-groundcover-impatiens-balsamina-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4484,
+    "depth": 0.4275,
+    "height": 0.6138
+  },
+  "triangles": 1664,
+  "bytes": 216460,
+  "habit": "clump",
+  "floralArchitecture": "snap",
+  "leafType": "lance",
+  "signature": "clump / snap / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "ECAEBE",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.017861750470144475,
+        0.0016537097307642735,
+        -0.015294070540109311
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.017861750470144475,
+        0.0016537097307642735,
+        -0.015294070540109311
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "ad3e0bf592a01b763072461ad2d502839ae6320c52a015a3c03be878d412b88c",
+  "fileSHA256": "422fad25d4f03b567105c0f6cdf8fc182dcb4e3b298c2555913dc876826df1cb",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

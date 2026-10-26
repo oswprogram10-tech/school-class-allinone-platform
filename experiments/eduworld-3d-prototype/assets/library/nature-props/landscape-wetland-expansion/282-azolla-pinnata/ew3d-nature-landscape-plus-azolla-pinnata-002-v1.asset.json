@@ -1,0 +1,65 @@
+{
+  "number": 282,
+  "koreanName": "물개구리밥",
+  "scientificName": "Azolla pinnata",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "azolla",
+  "height": 0.035,
+  "seed": 848518094,
+  "variantCount": 2,
+  "slug": "azolla-pinnata",
+  "source": {
+    "title": "NC State Extension Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "분지된 겹친 작은 잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-azolla-pinnata-002-v1",
+  "glb": "282-azolla-pinnata/ew3d-nature-landscape-plus-azolla-pinnata-002-v1.glb",
+  "preview": "282-azolla-pinnata/ew3d-nature-landscape-plus-azolla-pinnata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5805,
+    "depth": 0.5636,
+    "height": 0.1485
+  },
+  "triangles": 7296,
+  "bytes": 925276,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        -0.013864766898787101,
+        0.133,
+        -0.011363374070163051
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        -0.013864766898787101,
+        -0.007000000000000006,
+        -0.011363374070163051
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "77a282b0faf5f2183ee5136a8bfabbb09ebf63f1ca95adbc74d3f12463e80b03",
+  "fileSHA256": "3a596a471fa3256fd796662704d2e41c8029f9e84f138298790a86ece6ddde5f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

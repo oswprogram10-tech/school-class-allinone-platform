@@ -1,0 +1,147 @@
+{
+  "number": 72,
+  "groupNumber": 9,
+  "group": "농장·생활권 조류",
+  "koreanName": "까치",
+  "slug": "magpie",
+  "silhouetteCue": "긴 꼬리·뚜렷한 흑백 색면",
+  "habitat": "농장·주거·도시",
+  "placement": "ground",
+  "scaleClass": "소형–중형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/072-magpie/ew3d-a160-magpie-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "magpie",
+  "form": "magpie",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-magpie-001-v1",
+  "glb": "072-magpie/ew3d-a160-magpie-001-v1.glb",
+  "preview": "072-magpie/ew3d-a160-magpie-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2449,
+    "depth": 0.8892,
+    "height": 0.478
+  },
+  "triangles": 1052,
+  "bytes": 142652,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.05959499509348985,
+        0.4151749170136613,
+        0.3750505574714509
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.05959499509348985,
+        0.4151749170136613,
+        0.3750505574714509
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.0697,
+        0.0,
+        0.20901807045451462
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.0697,
+        0.0,
+        0.20901807045451462
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.2822223367097096,
+        0.18851807045451463
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.40417733670970957,
+        0.3279180704545146
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.23898866835485474,
+        0.4445780704545146
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "긴 꼬리·밝은 배·대비되는 접은 날개"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 3,
+    "rearToesPerFoot": 1,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "e226b8cf3ebc36cd8a70800b6f5a2ead715f1933cfe87dd5732d798beae10338",
+  "fileSHA256": "72ec6bc130f1643173ecb895ff19566ab96f1cfb4e8419efc5eff317b6ebfcc2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

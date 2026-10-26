@@ -1,0 +1,167 @@
+{
+  "number": 106,
+  "groupNumber": 18,
+  "group": "미디어·기록",
+  "name": "음향 기술자",
+  "slug": "sound-technician",
+  "kind": "character",
+  "identifyingFeatures": "헤드폰·녹음 가방·붐 마이크 소품",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "음향 기술자",
+  "scientificName": "sound technician",
+  "form": "sound-technician",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-sound-technician-002-v1",
+  "glb": "106-sound-technician/ew3d-c132-sound-technician-002-v1.glb",
+  "preview": "106-sound-technician/ew3d-c132-sound-technician-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0122,
+    "depth": 0.4536,
+    "height": 1.7849
+  },
+  "nominalBodyHeightGameUnits": 1.73,
+  "triangles": 1118,
+  "bytes": 151876,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.45221581073283323,
+        1.2178880553952682,
+        0.07205024019557002
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2765204847085978,
+        0.9283900750144258,
+        0.07205024019557002
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.07686670513560301,
+        1.5383323716099249,
+        0.12495849178241364
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.030946335833814176,
+        1.5383323716099249,
+        0.12495849178241364
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.022960184650894416,
+        1.5173687247547605,
+        -0.047742027548226845
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.022960184650894416,
+        0.0,
+        -0.012802616122952755
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.15572994806693596,
+        0.0,
+        -0.06770740550552631
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.10980957876514713,
+        0.0,
+        0.042102173259620804
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.022960184650894416,
+        1.0182342758222735,
+        0.531253933213458
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.022960184650894416,
+        0.05,
+        0.226781919364641
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "vest 역할 의상",
+    "single 정적 자세",
+    "headphones 머리 장비",
+    "mailbag 착용 소품",
+    "boommic 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "headphones",
+    "primary": "boommic",
+    "secondary": "mailbag",
+    "pose": "single"
+  },
+  "visualSignature": "짧은 머리 · vest 역할 의상 · single 정적 자세 · headphones 머리 장비 · mailbag 착용 소품 · boommic 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "d5bef5fbb77495fabbe77621054dac27c2634fdc894225407fc60637d717dcab",
+  "fileSHA256": "48f943b89a16dee06946f2a0537d6094aed96ecc46f62a5b92f07630585fefed",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

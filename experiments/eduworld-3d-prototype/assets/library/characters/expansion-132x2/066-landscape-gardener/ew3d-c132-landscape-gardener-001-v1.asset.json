@@ -1,0 +1,170 @@
+{
+  "number": 66,
+  "groupNumber": 11,
+  "group": "농림·원예",
+  "name": "조경·정원 관리인",
+  "slug": "landscape-gardener",
+  "kind": "character",
+  "identifyingFeatures": "원예 장갑·갈퀴·물뿌리개",
+  "existingReferences": [
+    "ew3d-characters-occupationnpc-002-v1.glb"
+  ],
+  "referenceNotes": "기존 단순형을 기본 실루엣 참고로 연결",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "조경·정원 관리인",
+  "scientificName": "landscape gardener",
+  "form": "landscape-gardener",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-landscape-gardener-001-v1",
+  "glb": "066-landscape-gardener/ew3d-c132-landscape-gardener-001-v1.glb",
+  "preview": "066-landscape-gardener/ew3d-c132-landscape-gardener-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7623,
+    "depth": 0.5676,
+    "height": 1.7469
+  },
+  "nominalBodyHeightGameUnits": 1.696,
+  "triangles": 1262,
+  "bytes": 170048,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.27452662363180846,
+        0.9101442585112521,
+        0.07339873052510099
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.28330372835895895,
+        0.9101442585112521,
+        0.12722446624350836
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.06313827971951763,
+        1.5080992498557413,
+        0.17909290248124637
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.042555892236627764,
+        1.5080992498557413,
+        0.17909290248124637
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.010291193741444937,
+        1.487547605308713,
+        0.009786497403346806
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.010291193741444937,
+        0.0,
+        0.0440392383150606
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.1228359138799331,
+        0.0,
+        0.0440392383150606
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.10225352639704323,
+        0.0,
+        0.0440392383150606
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.010291193741444937,
+        0.9982227351413733,
+        0.577403346797461
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.010291193741444937,
+        0.05,
+        0.2838084246970571
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "apron 역할 의상",
+    "single 정적 자세",
+    "straw 머리 장비",
+    "pouch 착용 소품",
+    "rake 손 도구",
+    "rake 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "apron",
+    "headgear": "straw",
+    "primary": "rake",
+    "secondary": "pouch",
+    "pose": "single"
+  },
+  "visualSignature": "턱선 길이 머리 · apron 역할 의상 · single 정적 자세 · straw 머리 장비 · pouch 착용 소품 · rake 손 도구 · rake 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "840396b0d7e80fd9e94106e42a03bc671c305b79031d718f50847d68f1cb5e2e",
+  "fileSHA256": "4ccea63c4b1caca6062b9b7bc4610c518a65b70751fe06312044d47d73d9a172",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

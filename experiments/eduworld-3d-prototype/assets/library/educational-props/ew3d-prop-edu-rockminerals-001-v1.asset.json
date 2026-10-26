@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 34,
+  "slug": "rockminerals",
+  "variant": 1,
+  "koreanName": "암석·광물 표본 진열장",
+  "variationName": "두 단 광물 진열장",
+  "assetId": "ew3d-prop-edu-rockminerals-001",
+  "glb": "ew3d-prop-edu-rockminerals-001-v1.glb",
+  "preview": "ew3d-prop-edu-rockminerals-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.6082,
+    "height": 1.2682
+  },
+  "triangles": 612,
+  "bytes": 83396,
+  "meshSHA256": "213a637ed0f955eaa0dd2f7e3ed82f442d2696a8be002c4b0f5cb854ffad1491",
+  "features": [
+    "two-shelf mineral cabinet and crystal clusters"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

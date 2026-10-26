@@ -1,0 +1,119 @@
+{
+  "number": 104,
+  "groupNumber": 13,
+  "group": "파충류",
+  "koreanName": "코브라",
+  "slug": "cobra",
+  "silhouetteCue": "목 부분이 넓어진 몸·긴 뱀 실루엣",
+  "habitat": "육지·하천·바다·전시 구역",
+  "placement": "ground",
+  "scaleClass": "소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/104-cobra/ew3d-a160-cobra-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "cobra",
+  "form": "cobra",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-cobra-001-v1",
+  "glb": "104-cobra/ew3d-a160-cobra-001-v1.glb",
+  "preview": "104-cobra/ew3d-a160-cobra-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6238,
+    "depth": 0.6147,
+    "height": 0.91
+  },
+  "triangles": 1288,
+  "bytes": 171332,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.06311295448700224,
+        0.8674814376910766,
+        0.23397719012344212
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.058833766831488075,
+        0.8674814376910766,
+        0.23397719012344212
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "ground-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "ground-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.455,
+        0.3073486471222562
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "연결된 똬리·세운 목·넓어진 후드·다리 없음"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "legCount": 0,
+    "bodyPlan": "cobra-hood-coil"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "da82fad4ab7a2742a4f0787da8cd29d9d1898c1a1c2b23700267cd929ecb4b0d",
+  "fileSHA256": "3e616806b9d8ec9c221e1e5ac4748d1cda935cd4ab3043588e0b4e3193a3ba18",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

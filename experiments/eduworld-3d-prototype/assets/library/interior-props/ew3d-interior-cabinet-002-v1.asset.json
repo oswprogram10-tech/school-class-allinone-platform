@@ -1,0 +1,142 @@
+{
+  "number": 36,
+  "slug": "cabinet",
+  "koreanName": "수납장·사물함",
+  "variant": 2,
+  "variantName": "개인 사물함",
+  "group": "실내 가구",
+  "folder": "interior-props",
+  "assetId": "ew3d-interior-cabinet-002",
+  "glb": "interior-props/ew3d-interior-cabinet-002-v1.glb",
+  "preview": "interior-props/ew3d-interior-cabinet-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.4785,
+    "height": 1.65
+  },
+  "triangles": 228,
+  "bytes": 36856,
+  "geometrySHA256": "af57a2737c90c7d2f11e37edbd0246cc4100e68df75226e0d0a37a39a17ba003",
+  "fileSHA256": "535be2ee3809316123bfc89df89558be24251556a69a244ea535bcb3c4656c81",
+  "anchors": {
+    "hinge.0.0": {
+      "position": [
+        -0.54,
+        0.27499999999999997,
+        0.19074999999999998
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "hinge.0.1": {
+      "position": [
+        -0.54,
+        0.8249999999999998,
+        0.19074999999999998
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "hinge.0.2": {
+      "position": [
+        -0.54,
+        1.375,
+        0.19074999999999998
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "hinge.1.0": {
+      "position": [
+        -0.17333333333333334,
+        0.27499999999999997,
+        0.19074999999999998
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "hinge.1.1": {
+      "position": [
+        -0.17333333333333334,
+        0.8249999999999998,
+        0.19074999999999998
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "hinge.1.2": {
+      "position": [
+        -0.17333333333333334,
+        1.375,
+        0.19074999999999998
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "hinge.2.0": {
+      "position": [
+        0.19333333333333325,
+        0.27499999999999997,
+        0.19074999999999998
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "hinge.2.1": {
+      "position": [
+        0.19333333333333325,
+        0.8249999999999998,
+        0.19074999999999998
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "hinge.2.2": {
+      "position": [
+        0.19333333333333325,
+        1.375,
+        0.19074999999999998
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "높이0.8~1.8. 문과 손잡이 위치를 명확히 하고 개폐용이 필요하면 문을 독립 부품으로 설계합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

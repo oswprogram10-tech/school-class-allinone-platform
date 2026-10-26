@@ -1,0 +1,62 @@
+{
+  "number": 79,
+  "koreanName": "델피니움",
+  "scientificName": "Delphinium elatum",
+  "modeledTaxon": "Delphinium elatum",
+  "slug": "delphinium-elatum",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "델피니움"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-delphinium-elatum-002-v1",
+  "glb": "079-delphinium-elatum/ew3d-nature-flower-groundcover-delphinium-elatum-002-v1.glb",
+  "preview": "079-delphinium-elatum/ew3d-nature-flower-groundcover-delphinium-elatum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5491,
+    "depth": 0.5902,
+    "height": 1.2456
+  },
+  "triangles": 15452,
+  "bytes": 1953820,
+  "habit": "clump",
+  "floralArchitecture": "delphinium-spike",
+  "leafType": "palmate",
+  "signature": "clump / delphinium-spike / palmate 잎 / 5갈래 기본 화피",
+  "petalColor": "AEB9DC",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0033519036232670663,
+        0.002317693817743857,
+        -0.0019574043088102233
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.0033519036232670663,
+        0.002317693817743857,
+        -0.0019574043088102233
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "4087460188b50a8b6bcebd665c47f4be00c74fbc7e033bcba3422a4102c88b1a",
+  "fileSHA256": "19d2366720a0ef9816b05e209df8077065b02f934519411258bea7e4f96b7673",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

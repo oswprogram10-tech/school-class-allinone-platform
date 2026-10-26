@@ -1,0 +1,78 @@
+{
+  "number": 41,
+  "koreanName": "일본잎갈나무",
+  "scientificName": "Larix kaempferi",
+  "slug": "larix-kaempferi",
+  "groupNumber": 9,
+  "group": "잎갈나무류",
+  "architecture": "larch",
+  "signature": "가벼운 잎 다발·층진 가지·짧은 구과",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-larix-kaempferi-001-v1",
+  "glb": "041-larix-kaempferi/ew3d-nature-conifer-larix-kaempferi-001-v1.glb",
+  "preview": "041-larix-kaempferi/ew3d-nature-conifer-larix-kaempferi-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.1439,
+    "depth": 4.2084,
+    "height": 6.2291
+  },
+  "triangles": 14150,
+  "bytes": 1790592,
+  "geometrySHA256": "622a9558f92aece4b4691df86f8c410cdd031ab1ab8c27a424e56df7e494675a",
+  "fileSHA256": "5d19651b34ffe9d8b9e07c98550f3ed8e1032b85fca7c6d0087fe058db3ba323",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.13445720896993585,
+        0.007078922321232015,
+        -0.14954047351508615
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.10489687548167488,
+        1.288078922321232,
+        -0.1354843746429305
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.28203456531372184,
+        6.076578922321231,
+        -0.2283735763821661
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.27419499999999997,
+      "height": 1.281,
+      "center": [
+        -0.13445720896993585,
+        0.6475789223212319,
+        -0.14954047351508615
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation.",
+    "Deciduous conifer: both variants depict leaf-on growing season."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

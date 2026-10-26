@@ -1,0 +1,79 @@
+{
+  "number": 124,
+  "koreanName": "양버즘나무",
+  "scientificName": "Platanus x hispanica",
+  "slug": "platanus-x-hispanica",
+  "groupNumber": 25,
+  "group": "개성 있는 낙엽수",
+  "architecture": "specimen",
+  "leafType": "palmate",
+  "signature": "큰 갈래 잎·얼룩 수피·둥근 열매",
+  "deciduous": true,
+  "taxonRank": "hybrid",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-platanus-x-hispanica-001-v1",
+  "glb": "124-platanus-x-hispanica/ew3d-nature-broadleaf-platanus-x-hispanica-001-v1.glb",
+  "preview": "124-platanus-x-hispanica/ew3d-nature-broadleaf-platanus-x-hispanica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.5624,
+    "depth": 7.1837,
+    "height": 6.8075
+  },
+  "triangles": 3280,
+  "bytes": 420912,
+  "geometrySHA256": "a2182cb0e18591a189ec97db43de90f4555a207ceaee0b49e4c334098211616c",
+  "fileSHA256": "6c33a6fdcc33cee1a37cc407c7c794e716fa85b76469b8e978c714c6fc5b1228",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.14627692170049467,
+        0.017500000000000016,
+        -0.23674154989730134
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.09541930460248597,
+        2.2575000000000003,
+        -0.20260864147989274
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.06165180647489872,
+        5.4775,
+        -0.22106733777500343
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3528,
+      "height": 2.24,
+      "center": [
+        -0.14627692170049467,
+        1.1375000000000002,
+        -0.23674154989730134
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

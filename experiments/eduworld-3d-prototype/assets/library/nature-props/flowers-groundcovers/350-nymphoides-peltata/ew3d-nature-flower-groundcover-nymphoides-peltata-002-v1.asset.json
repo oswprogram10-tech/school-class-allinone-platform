@@ -1,0 +1,86 @@
+{
+  "number": 350,
+  "koreanName": "노랑어리연꽃",
+  "scientificName": "Nymphoides peltata",
+  "modeledTaxon": "Nymphoides peltata",
+  "slug": "nymphoides-peltata",
+  "groupNumber": 10,
+  "group": "습지·물가",
+  "groups": [
+    "습지·물가"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "물수선화"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-nymphoides-peltata-002-v1",
+  "glb": "350-nymphoides-peltata/ew3d-nature-flower-groundcover-nymphoides-peltata-002-v1.glb",
+  "preview": "350-nymphoides-peltata/ew3d-nature-flower-groundcover-nymphoides-peltata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.533,
+    "depth": 0.6028,
+    "height": 0.098
+  },
+  "triangles": 2352,
+  "bytes": 304184,
+  "habit": "water",
+  "floralArchitecture": "water-flower",
+  "leafType": "notched-pad",
+  "signature": "water / water-flower / notched-pad 잎 / 5갈래 기본 화피",
+  "petalColor": "E4D075",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.010233890464419165,
+        0.002131431024698159,
+        -0.0033596604196760027
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04371689874895664,
+        0.002131431024698159,
+        0.006997847788710761
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.06737984823119574,
+        0.002131431024698159,
+        0.03333429665916786
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.05416230851833756,
+        0.002131431024698159,
+        -0.11098206565223631
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.058845713061728436,
+        0.002131431024698159,
+        0.12813607268552782
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "44b760fa9265e5625a58c941dd40052aeb73991946c33871fd8258f70b083044",
+  "fileSHA256": "c32a2d6abf7dc43d3c382cb3be21edd0a96646b4c15454586355d76568373ca5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

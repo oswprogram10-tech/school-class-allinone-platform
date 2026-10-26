@@ -1,0 +1,86 @@
+{
+  "number": 305,
+  "koreanName": "베어베리",
+  "scientificName": "Arctostaphylos uva-ursi",
+  "modeledTaxon": "Arctostaphylos uva-ursi",
+  "slug": "arctostaphylos-uva-ursi",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "곰취월귤"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-arctostaphylos-uva-ursi-002-v1",
+  "glb": "305-arctostaphylos-uva-ursi/ew3d-nature-flower-groundcover-arctostaphylos-uva-ursi-002-v1.glb",
+  "preview": "305-arctostaphylos-uva-ursi/ew3d-nature-flower-groundcover-arctostaphylos-uva-ursi-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6004,
+    "depth": 0.6428,
+    "height": 0.1612
+  },
+  "triangles": 10184,
+  "bytes": 1291068,
+  "habit": "woody-mat",
+  "floralArchitecture": "berry",
+  "leafType": "oval",
+  "signature": "woody-mat / berry / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "EDC9CE",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.026437845796920545,
+        0.002563758347425363,
+        -0.01729404166527379
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.060897221920423926,
+        0.002563758347425363,
+        -0.006634507491341859
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.053439117208778156,
+        0.002563758347425363,
+        0.020469914837508436
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.07164722087357761,
+        0.002563758347425363,
+        -0.1280547268972974
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.07646719395747043,
+        0.002563758347425363,
+        0.11803612004545219
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "c7ed7c8d162a2e38ec08bc6024fc00018061ed38717a7c7eaa8dc0eb326db7ec",
+  "fileSHA256": "4329e2e3dcb6800d8ed9de63dad1956b437aac7bb64a55454a866c28eba076a3",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "number": 90,
+  "groupNumber": 15,
+  "group": "과학·디지털",
+  "name": "측량·지도 제작자",
+  "slug": "survey-mapping-technician",
+  "kind": "character",
+  "identifyingFeatures": "측량 조끼·지도·측정 폴",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "측량·지도 제작자",
+  "scientificName": "survey mapping technician",
+  "form": "survey-mapping-technician",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-survey-mapping-technician-001-v1",
+  "glb": "090-survey-mapping-technician/ew3d-c132-survey-mapping-technician-001-v1.glb",
+  "preview": "090-survey-mapping-technician/ew3d-c132-survey-mapping-technician-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.75,
+    "depth": 0.4948,
+    "height": 1.7283
+  },
+  "nominalBodyHeightGameUnits": 1.678,
+  "triangles": 1426,
+  "bytes": 190804,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2694967861981731,
+        0.9004847085978072,
+        0.10215175995383725
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.28241319649080554,
+        0.9004847085978072,
+        0.15540623196768605
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.06035195065287593,
+        1.4920934795152911,
+        0.20672417772648582
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.04422046711977264,
+        1.4920934795152911,
+        0.20672417772648582
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.008065741766551643,
+        1.4717599538372763,
+        0.039214656664743205
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.008065741766551643,
+        0.0,
+        0.07310386612810155
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.1194160014318719,
+        0.0,
+        0.07310386612810155
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.10328451789876861,
+        0.0,
+        0.07310386612810155
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.008065741766551643,
+        0.9876283900750144,
+        0.600807270628967
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.008065741766551643,
+        0.05,
+        0.24739122908251582
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "vest 역할 의상",
+    "single 정적 자세",
+    "helmet 머리 장비",
+    "등에 붙은 fieldpack",
+    "fieldpack 착용 소품",
+    "surveypole 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "helmet",
+    "primary": "surveypole",
+    "secondary": "fieldpack",
+    "pose": "single"
+  },
+  "visualSignature": "턱선 길이 머리 · vest 역할 의상 · single 정적 자세 · helmet 머리 장비 · 등에 붙은 fieldpack · fieldpack 착용 소품 · surveypole 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "bf9d2e4f80a33ef00b76a053cefcd35db0fb9ea45fcca8e5dce7ee588959cd7f",
+  "fileSHA256": "032f105c0d98a3fffdd450ebf269a1592c4e1b27cadd307603b116989c2ddf81",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

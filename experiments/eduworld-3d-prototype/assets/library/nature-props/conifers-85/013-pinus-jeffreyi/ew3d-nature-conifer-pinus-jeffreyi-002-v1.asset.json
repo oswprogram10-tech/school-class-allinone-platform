@@ -1,0 +1,77 @@
+{
+  "number": 13,
+  "koreanName": "제프리소나무",
+  "scientificName": "Pinus jeffreyi",
+  "slug": "pinus-jeffreyi",
+  "groupNumber": 3,
+  "group": "북미 소나무류",
+  "architecture": "longpine",
+  "signature": "긴 3엽 다발·넓은 가지·큰 구과",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-pinus-jeffreyi-002-v1",
+  "glb": "013-pinus-jeffreyi/ew3d-nature-conifer-pinus-jeffreyi-002-v1.glb",
+  "preview": "013-pinus-jeffreyi/ew3d-nature-conifer-pinus-jeffreyi-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.2584,
+    "depth": 7.0364,
+    "height": 8.6829
+  },
+  "triangles": 10526,
+  "bytes": 1333828,
+  "geometrySHA256": "8f510715db909e783def059c4cd793a126232dbc12b53454586e837b97c64b65",
+  "fileSHA256": "55430e8baa4e97c9cac9e071e5378e36c646b4354fae29f7b8ea7e60c16fb7e5",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.1443851651428849,
+        0.020716229146877638,
+        -0.20623697202803348
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.1538314694635435,
+        2.7738162291468775,
+        -0.10029288130479562
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.35032148607096686,
+        7.847386229146878,
+        -0.4908735825242405
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.35357669999999997,
+      "height": 2.7531,
+      "center": [
+        -0.1443851651428849,
+        1.3972662291468776,
+        -0.20623697202803348
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

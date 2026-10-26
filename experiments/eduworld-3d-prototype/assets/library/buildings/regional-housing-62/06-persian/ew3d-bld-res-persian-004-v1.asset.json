@@ -1,0 +1,168 @@
+{
+  "number": 23,
+  "family": "persian",
+  "group": "페르시아·이란 사막 주택",
+  "region": "이란",
+  "variant": 4,
+  "slug": "compact",
+  "name": "작은 도시 중정집",
+  "features": "좁은 벽돌 몸체·작은 안뜰",
+  "assetId": "glb:regional-persian-004",
+  "glb": "06-persian/ew3d-bld-res-persian-004-v1.glb",
+  "preview": "06-persian/ew3d-bld-res-persian-004-v1-preview.png",
+  "rearPreview": "06-persian/ew3d-bld-res-persian-004-v1-rear.png",
+  "dimensions": {
+    "width": 5.1,
+    "depth": 6.2,
+    "height": 3.23
+  },
+  "bounds": {
+    "min": [
+      -2.55,
+      0.0,
+      -3.1
+    ],
+    "max": [
+      2.55,
+      3.23,
+      3.1
+    ]
+  },
+  "triangles": 1624,
+  "bytes": 210280,
+  "geometrySHA256": "80d0092e2863597260d2d8bd6011c4eacb759e457c5ec072fc198c8dbd74b3ec",
+  "fileSHA256": "ba960ea0c40df67108c28b20a33e7954f04a59656fdb8bd59ffd4ea46aee6eed",
+  "entrance": {
+    "x": 0.0,
+    "y": 0.15,
+    "z": 2.99
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "ground",
+  "requiresPlacementSupport": true,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.55,
+        -2.26
+      ],
+      "size": [
+        4.6,
+        2.8,
+        1.18
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -1.71,
+        1.55,
+        0.59
+      ],
+      "size": [
+        1.18,
+        2.8,
+        4.5200000000000005
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        1.71,
+        1.55,
+        0.59
+      ],
+      "size": [
+        1.18,
+        2.8,
+        4.5200000000000005
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -1.42,
+        1.55,
+        2.26
+      ],
+      "size": [
+        1.7599999999999998,
+        2.8,
+        1.18
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        1.42,
+        1.55,
+        2.26
+      ],
+      "size": [
+        1.7599999999999998,
+        2.8,
+        1.18
+      ],
+      "rotation": 0
+    }
+  ],
+  "registrySpec": {
+    "id": "glb:regional-persian-004",
+    "name": "작은 도시 중정집",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 5.1,
+      "depth": 6.2,
+      "height": 3.23
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 5.1,
+      "depth": 6.2,
+      "height": 3.23
+    },
+    "entrance": {
+      "x": 0.0,
+      "z": 2.99
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/06-persian/ew3d-bld-res-persian-004-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/06-persian/ew3d-bld-res-persian-004-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

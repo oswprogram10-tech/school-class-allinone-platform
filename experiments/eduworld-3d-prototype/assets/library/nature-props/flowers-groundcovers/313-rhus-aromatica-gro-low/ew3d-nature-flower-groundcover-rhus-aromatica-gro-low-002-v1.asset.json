@@ -1,0 +1,86 @@
+{
+  "number": 313,
+  "koreanName": "향기옻나무 그로로우",
+  "scientificName": "Rhus aromatica Gro-Low",
+  "modeledTaxon": "Rhus aromatica Gro-Low",
+  "slug": "rhus-aromatica-gro-low",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "horticultural-form",
+  "scopeNote": "",
+  "sourceLabels": [
+    "로우그로우 수마크"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-rhus-aromatica-gro-low-002-v1",
+  "glb": "313-rhus-aromatica-gro-low/ew3d-nature-flower-groundcover-rhus-aromatica-gro-low-002-v1.glb",
+  "preview": "313-rhus-aromatica-gro-low/ew3d-nature-flower-groundcover-rhus-aromatica-gro-low-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.945,
+    "depth": 1.0867,
+    "height": 0.2614
+  },
+  "triangles": 11152,
+  "bytes": 1413176,
+  "habit": "woody-mat",
+  "floralArchitecture": "berry",
+  "leafType": "trifoliate",
+  "signature": "woody-mat / berry / trifoliate 잎 / 5갈래 기본 화피",
+  "petalColor": "D6AD9F",
+  "foliageColor": "B7BD94",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.030176938474745812,
+        0.004116988676128226,
+        -0.06658200578125517
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.08806537297343502,
+        0.004116988676128226,
+        -0.048675014557658325
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.10400866965516442,
+        0.004116988676128226,
+        -0.003142194375859275
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.10612433631712037,
+        0.004116988676128226,
+        -0.25264929408920345
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.11422142708139761,
+        0.004116988676128226,
+        0.16075963771835194
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "712ffd4fe88ff1f898a170f08ef46dd60261d7780cf420ec8840a755c14df9be",
+  "fileSHA256": "86cfc105365513e0aabc03f8b311a19ccf089e5579b51b0c3f117251098f825f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

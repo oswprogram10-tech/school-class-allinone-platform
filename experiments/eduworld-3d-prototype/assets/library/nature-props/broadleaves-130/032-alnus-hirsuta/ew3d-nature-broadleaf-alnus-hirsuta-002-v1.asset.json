@@ -1,0 +1,79 @@
+{
+  "number": 32,
+  "koreanName": "물오리나무",
+  "scientificName": "Alnus hirsuta",
+  "slug": "alnus-hirsuta",
+  "groupNumber": 7,
+  "group": "오리나무",
+  "architecture": "alder",
+  "leafType": "oval",
+  "signature": "둥근 잎·물가의 열린 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-alnus-hirsuta-002-v1",
+  "glb": "032-alnus-hirsuta/ew3d-nature-broadleaf-alnus-hirsuta-002-v1.glb",
+  "preview": "032-alnus-hirsuta/ew3d-nature-broadleaf-alnus-hirsuta-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.2247,
+    "depth": 6.3125,
+    "height": 6.3073
+  },
+  "triangles": 4788,
+  "bytes": 610952,
+  "geometrySHA256": "326d2742e02caa410989c14a25c09a4c6542a7442962f3f9139a08e2429e7471",
+  "fileSHA256": "5b3cf5f5af7cb62ee2d8dfa7409233bd19b78447d740874d6fe48d15ee349afb",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.09805712621289686,
+        0.006210932918099222,
+        -0.10514142810210236
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.09474915422468254,
+        2.084930932918099,
+        -0.04812581788166305
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.12534265715380472,
+        5.0730909329181,
+        -0.07895922417301593
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3273984,
+      "height": 2.07872,
+      "center": [
+        -0.09805712621289686,
+        1.0455709329180993,
+        -0.10514142810210236
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

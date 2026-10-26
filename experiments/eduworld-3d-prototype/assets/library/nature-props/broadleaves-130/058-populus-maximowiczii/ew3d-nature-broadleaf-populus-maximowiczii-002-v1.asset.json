@@ -1,0 +1,79 @@
+{
+  "number": 58,
+  "koreanName": "황철나무",
+  "scientificName": "Populus maximowiczii",
+  "slug": "populus-maximowiczii",
+  "groupNumber": 12,
+  "group": "포플러·사시나무",
+  "architecture": "poplar",
+  "leafType": "round",
+  "signature": "곧은 큰 줄기·넓은 난형 잎",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-populus-maximowiczii-002-v1",
+  "glb": "058-populus-maximowiczii/ew3d-nature-broadleaf-populus-maximowiczii-002-v1.glb",
+  "preview": "058-populus-maximowiczii/ew3d-nature-broadleaf-populus-maximowiczii-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.6604,
+    "depth": 6.6065,
+    "height": 7.6146
+  },
+  "triangles": 3700,
+  "bytes": 473232,
+  "geometrySHA256": "f0b585dfe6dcab3c66160359cf9dbeb035a5d1ffb507829ae6522ecdcf139704",
+  "fileSHA256": "82afa19ec15decbae6de6d2a7da545e881b4ce025a266cd185b7dabcab04676f",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.26078073979718575,
+        0.009777591243934524,
+        -0.2968512283489706
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.14791824567587644,
+        2.5185775912439348,
+        -0.2280392849794749
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.18972778552710073,
+        6.124977591243935,
+        -0.265252016710418
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.395136,
+      "height": 2.5088000000000004,
+      "center": [
+        0.26078073979718575,
+        1.2641775912439348,
+        -0.2968512283489706
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

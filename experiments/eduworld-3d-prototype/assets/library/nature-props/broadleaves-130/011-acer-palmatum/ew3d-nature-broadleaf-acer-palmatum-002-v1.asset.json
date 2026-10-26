@@ -1,0 +1,79 @@
+{
+  "number": 11,
+  "koreanName": "단풍나무",
+  "scientificName": "Acer palmatum",
+  "slug": "acer-palmatum",
+  "groupNumber": 3,
+  "group": "단풍나무 A",
+  "architecture": "maple",
+  "leafType": "palmate",
+  "signature": "가늘게 갈라진 손바닥형 잎·우산형 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-acer-palmatum-002-v1",
+  "glb": "011-acer-palmatum/ew3d-nature-broadleaf-acer-palmatum-002-v1.glb",
+  "preview": "011-acer-palmatum/ew3d-nature-broadleaf-acer-palmatum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.4287,
+    "depth": 6.9674,
+    "height": 5.2166
+  },
+  "triangles": 3932,
+  "bytes": 502412,
+  "geometrySHA256": "6809471b58afa81215acc456623fffe1b9d20df4aa0f7976b13d78a9268d1878",
+  "fileSHA256": "476c9e1e66f24741dd90027781411838d5dac2881d719da4978822c812a44970",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.15102981665828197,
+        0.001923742229010914,
+        -0.23712031625464292
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.19296448983571712,
+        1.7222437422290109,
+        -0.18993498365841727
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.3291973491139144,
+        4.195203742229012,
+        -0.2154522854167783
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.2709504,
+      "height": 1.72032,
+      "center": [
+        -0.15102981665828197,
+        0.862083742229011,
+        -0.23712031625464292
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

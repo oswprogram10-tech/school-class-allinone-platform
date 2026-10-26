@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 62,
+  "slug": "teachingclock",
+  "variant": 3,
+  "koreanName": "톱니 시계 단면 모형",
+  "variationName": "기어 전달 확대형",
+  "assetId": "ew3d-prop-edu-teachingclock-003",
+  "glb": "ew3d-prop-edu-teachingclock-003-v1.glb",
+  "preview": "ew3d-prop-edu-teachingclock-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9219,
+    "depth": 0.65,
+    "height": 1.0508
+  },
+  "triangles": 2094,
+  "bytes": 270148,
+  "meshSHA256": "4e86312a188a9ff3324cbbe442c5117a6cda06e97282f5b78aae9f0b0b025000",
+  "features": [
+    "clock face and enlarged transmission wheels"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

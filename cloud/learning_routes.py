@@ -7,6 +7,19 @@ def dispatch_learning_route(handler, path, *, settings, identity_provider, learn
         return False
     from .learning_extensions import READ_ACTIONS, WRITE_ACTIONS
     action = path.removeprefix("/api/essay/")
+    if action == "public-anonymous-compare":
+        if handler.command not in {"GET", "HEAD"}:
+            return False
+        token = parse_qs(urlsplit(handler.path).query).get("token", [""])[0]
+        client_address = getattr(handler, "client_address", None)
+        client_ip = (client_address[0] if isinstance(client_address, (tuple, list))
+                     and client_address else "")
+        try:
+            result = learning_provider().public_anonymous_compare(token, client_ip)
+            handler.send_json(200, result, headers=(("Cache-Control", "no-store"),))
+        except Exception as error:
+            handler.identity_error(error)
+        return True
     read = handler.command in {"GET", "HEAD"} and action in READ_ACTIONS
     write = handler.command == "POST" and action in WRITE_ACTIONS
     if not (read or write):

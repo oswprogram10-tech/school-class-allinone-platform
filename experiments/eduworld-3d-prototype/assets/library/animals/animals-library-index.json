@@ -1,0 +1,17 @@
+{
+  "assetCount": 172,
+  "collections": [
+    {
+      "name": "기존 동물",
+      "assetCount": 12,
+      "manifest": "manifest.json"
+    },
+    {
+      "name": "동물 160유형 × 1개 · 160 GLB",
+      "typeCount": 160,
+      "assetCount": 160,
+      "manifest": "expansion-160/manifest.json",
+      "gallery": "expansion-160/gallery.html"
+    }
+  ]
+}

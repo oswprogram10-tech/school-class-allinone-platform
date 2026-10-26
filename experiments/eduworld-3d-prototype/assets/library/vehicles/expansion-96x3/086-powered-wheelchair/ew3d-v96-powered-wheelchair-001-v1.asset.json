@@ -1,0 +1,128 @@
+{
+  "number": 86,
+  "groupNumber": 15,
+  "group": "접근성·돌봄 이동 수단",
+  "name": "전동 휠체어",
+  "slug": "powered-wheelchair",
+  "identifyingStructure": "하부 배터리·조이스틱",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "전동 휠체어",
+  "scientificName": "powered wheelchair",
+  "form": "powered-wheelchair",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "2축 바퀴 · 배터리·조이스틱 · 좌석·보조 구조 1",
+  "designFeatures": [
+    "2축 바퀴",
+    "배터리·조이스틱",
+    "좌석·보조 구조 1"
+  ],
+  "assetId": "ew3d-v96-powered-wheelchair-001-v1",
+  "glb": "086-powered-wheelchair/ew3d-v96-powered-wheelchair-001-v1.glb",
+  "preview": "086-powered-wheelchair/ew3d-v96-powered-wheelchair-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.82,
+    "depth": 0.9322,
+    "height": 0.9644
+  },
+  "triangles": 1492,
+  "bytes": 196868,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.31,
+        0.13648990770545533,
+        0.3238836873886971
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.31,
+        0.13648990770545533,
+        0.3238836873886971
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.31,
+        0.13648990770545533,
+        -0.18611631261130288
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.31,
+        0.13648990770545533,
+        -0.18611631261130288
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "seat": {
+      "position": [
+        -0.0,
+        0.5114899077054553,
+        0.06388368738869712
+      ],
+      "kind": "seat"
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -0.46611631261130293
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "12bd16330d45fdc27714ba9127d458ca7669b1bf57957eec125f0b1434ef39a5",
+  "fileSHA256": "e44306c6be78a8d67e634c58b67e472db9713e756cf086f7b3d0d175b891ca4a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

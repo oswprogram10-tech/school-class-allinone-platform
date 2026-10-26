@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 26,
+  "slug": "tooth",
+  "variant": 2,
+  "koreanName": "치아 단면·턱 모형",
+  "variationName": "어금니·치수 관찰형",
+  "assetId": "ew3d-prop-edu-tooth-002",
+  "glb": "ew3d-prop-edu-tooth-002-v1.glb",
+  "preview": "ew3d-prop-edu-tooth-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6875,
+    "depth": 0.55,
+    "height": 0.9568
+  },
+  "triangles": 870,
+  "bytes": 115828,
+  "meshSHA256": "792a4472bb8394f4c176ea156a1a728ae2d164999020f48a2a17cb275dc51431",
+  "features": [
+    "three-root molar and crown cusps"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "number": 61,
+  "koreanName": "피나무",
+  "scientificName": "Tilia amurensis",
+  "slug": "tilia-amurensis",
+  "groupNumber": 13,
+  "group": "피나무",
+  "architecture": "linden",
+  "leafType": "heart",
+  "signature": "심장형 잎·부드러운 둥근 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-tilia-amurensis-003-v1",
+  "glb": "061-tilia-amurensis/ew3d-nature-broadleaf-tilia-amurensis-003-v1.glb",
+  "preview": "061-tilia-amurensis/ew3d-nature-broadleaf-tilia-amurensis-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.391,
+    "depth": 6.6269,
+    "height": 5.7209
+  },
+  "triangles": 2640,
+  "bytes": 339880,
+  "geometrySHA256": "3918249d786b9ea45746cab571a342b0fb7cc52ed22671478d196615d5ea19ff",
+  "fileSHA256": "b8a32d4db9fa88ed1dd6d9d1b45188b07f7e290c0c69f4a60bf1cac800f77a12",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.3198135591344866,
+        0.017334901712549183,
+        -0.12395593314288944
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.17872097433547207,
+        1.8989349017125492,
+        0.04731537205321784
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.257370499529175,
+        4.603734901712549,
+        0.4560001789788386
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.29635199999999995,
+      "height": 1.8816,
+      "center": [
+        -0.3198135591344866,
+        0.9581349017125491,
+        -0.12395593314288944
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

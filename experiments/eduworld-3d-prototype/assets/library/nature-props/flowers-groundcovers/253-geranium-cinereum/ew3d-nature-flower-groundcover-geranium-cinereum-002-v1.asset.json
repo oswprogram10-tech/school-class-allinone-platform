@@ -1,0 +1,86 @@
+{
+  "number": 253,
+  "koreanName": "회색쥐손이풀",
+  "scientificName": "Geranium cinereum",
+  "modeledTaxon": "Geranium cinereum",
+  "slug": "geranium-cinereum",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "회색쥐손이풀"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-geranium-cinereum-002-v1",
+  "glb": "253-geranium-cinereum/ew3d-nature-flower-groundcover-geranium-cinereum-002-v1.glb",
+  "preview": "253-geranium-cinereum/ew3d-nature-flower-groundcover-geranium-cinereum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3413,
+    "depth": 0.4829,
+    "height": 0.1477
+  },
+  "triangles": 7720,
+  "bytes": 980536,
+  "habit": "mat",
+  "floralArchitecture": "star",
+  "leafType": "palmate",
+  "signature": "mat / star / palmate 잎 / 5갈래 기본 화피",
+  "petalColor": "DABAD6",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.030810255503495143,
+        0.0031166959470219626,
+        -0.014960802901924794
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.06285572864288846,
+        0.0031166959470219626,
+        -0.005047976424018946
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.043471271337890846,
+        0.0031166959470219626,
+        0.02015776248967905
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.07285268278004797,
+        0.0031166959470219626,
+        -0.11796262599885315
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.07733501343626482,
+        0.0031166959470219626,
+        0.11088938795782556
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "80660b8be573f1cf502b871f41dc2ad848599dcd51a968ba961184bc375dec51",
+  "fileSHA256": "e2bc697788616f3b4aeee75cebf98c934c59afe38971915e0e721a1d640870b2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

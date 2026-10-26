@@ -1,0 +1,101 @@
+{
+  "number": 61,
+  "groupNumber": 8,
+  "group": "해양 포유동물",
+  "koreanName": "대왕고래",
+  "slug": "blue-whale",
+  "silhouetteCue": "매우 긴 몸통·작은 등지느러미·넓은 머리",
+  "habitat": "바다·해안",
+  "placement": "underwater",
+  "scaleClass": "대형–초대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/061-blue-whale/ew3d-a160-blue-whale-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "blue whale",
+  "form": "blue-whale",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-blue-whale-001-v1",
+  "glb": "061-blue-whale/ew3d-a160-blue-whale-001-v1.glb",
+  "preview": "061-blue-whale/ew3d-a160-blue-whale-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 9.1446,
+    "depth": 20.1911,
+    "height": 6.2768
+  },
+  "triangles": 688,
+  "bytes": 94588,
+  "frontAxis": "+Z",
+  "anchors": {
+    "swim-centre": {
+      "position": [
+        -4.440892098500626e-16,
+        3.002001636078922,
+        1.3952425878144714
+      ],
+      "kind": "swim-centre"
+    },
+    "blowhole": {
+      "position": [
+        -4.440892098500626e-16,
+        4.849329880353731,
+        6.013563198501495
+      ],
+      "kind": "anatomical-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        3.1384053981921323,
+        10.09554668496375
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "수평 꼬리지느러미·한 쌍 가슴지느러미·종별 머리와 등지느러미"
+  ],
+  "anatomy": {
+    "pectoralFinCount": 2,
+    "tailFlukePlane": "horizontal-XZ",
+    "dorsalFinCount": 1
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "ef7e32ea849e37f451bab2d8a80e115f9fed741b3d4671b706a59c0b696b8fe5",
+  "fileSHA256": "5ca609c99c9fbb047d969cc47c55ee1d3ef425f7b225b7eae7355f650f193750",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

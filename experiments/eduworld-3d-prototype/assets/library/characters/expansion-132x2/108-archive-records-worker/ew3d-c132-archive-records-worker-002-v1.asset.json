@@ -1,0 +1,166 @@
+{
+  "number": 108,
+  "groupNumber": 18,
+  "group": "미디어·기록",
+  "name": "기록·아카이브 담당자",
+  "slug": "archive-records-worker",
+  "kind": "character",
+  "identifyingFeatures": "문서 상자·자료철·보존 작업 소품",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "기록·아카이브 담당자",
+  "scientificName": "archive records worker",
+  "form": "archive-records-worker",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-archive-records-worker-002-v1",
+  "glb": "108-archive-records-worker/ew3d-c132-archive-records-worker-002-v1.glb",
+  "preview": "108-archive-records-worker/ew3d-c132-archive-records-worker-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6399,
+    "depth": 0.6583,
+    "height": 1.766
+  },
+  "nominalBodyHeightGameUnits": 1.766,
+  "triangles": 1386,
+  "bytes": 185432,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.17323716099249856,
+        1.1209463358338139,
+        0.20177034045008657
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.17323716099249856,
+        1.1209463358338139,
+        0.20177034045008657
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.05502827466820542,
+        1.570343912290825,
+        0.036685516445470245
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.05502827466820542,
+        1.570343912290825,
+        0.036685516445470245
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.548944027697634,
+        -0.13960877091748414
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.10394229659549914
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.13553260242354298,
+        0.0,
+        -0.15998961338718984
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.13553260242354298,
+        0.0,
+        -0.04789497980380844
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0394229659549914,
+        0.45143566070398145
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.32915060588574724
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "coat 역할 의상",
+    "both 정적 자세",
+    "glasses 착용 소품",
+    "archive 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "coat",
+    "headgear": "none",
+    "primary": "archive",
+    "secondary": "glasses",
+    "pose": "both"
+  },
+  "visualSignature": "턱선 길이 머리 · coat 역할 의상 · both 정적 자세 · glasses 착용 소품 · archive 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "dd8e9182f5b6e0d05363b60e20b112e6c9f1d39a4e0783e53a3a82c63d0f76fe",
+  "fileSHA256": "c5301af6e0c508f8869baebc8d7c77c1c97f10db0162dc95c96bc38f86f60670",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

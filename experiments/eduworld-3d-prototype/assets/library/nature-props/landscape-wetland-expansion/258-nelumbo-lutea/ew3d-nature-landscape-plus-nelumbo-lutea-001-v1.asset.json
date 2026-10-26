@@ -1,0 +1,65 @@
+{
+  "number": 258,
+  "koreanName": "노랑연꽃",
+  "scientificName": "Nelumbo lutea",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "lotus",
+  "height": 0.6,
+  "seed": 1520157346,
+  "variantCount": 2,
+  "slug": "nelumbo-lutea",
+  "source": {
+    "title": "UF/IFAS aquatic plant identification cards bibliography",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/349426/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "수면 위 방패형 잎·연꽃",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-nelumbo-lutea-001-v1",
+  "glb": "258-nelumbo-lutea/ew3d-nature-landscape-plus-nelumbo-lutea-001-v1.glb",
+  "preview": "258-nelumbo-lutea/ew3d-nature-landscape-plus-nelumbo-lutea-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8795,
+    "depth": 1.0922,
+    "height": 0.7393
+  },
+  "triangles": 2432,
+  "bytes": 313080,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        -0.02926399689587486,
+        0.20158834759506222,
+        0.004423115798253052
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        -0.02926399689587486,
+        -0.01841165240493778,
+        0.004423115798253052
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "03c65fbab935e28b58440b8f48fc35494712f4e782c744a5f10c727a64e185ba",
+  "fileSHA256": "34ec9a78003393892e90b2a46b902b8df68a0bc5e1aacd839a667c0ed9189f86",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,62 @@
+{
+  "number": 187,
+  "koreanName": "패랭이꽃",
+  "scientificName": "Dianthus chinensis",
+  "modeledTaxon": "Dianthus chinensis",
+  "slug": "dianthus-chinensis",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "패랭이꽃"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-dianthus-chinensis-002-v1",
+  "glb": "187-dianthus-chinensis/ew3d-nature-flower-groundcover-dianthus-chinensis-002-v1.glb",
+  "preview": "187-dianthus-chinensis/ew3d-nature-flower-groundcover-dianthus-chinensis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2523,
+    "depth": 0.2252,
+    "height": 0.2705
+  },
+  "triangles": 2168,
+  "bytes": 279980,
+  "habit": "clump",
+  "floralArchitecture": "fringed",
+  "leafType": "lance",
+  "signature": "clump / fringed / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "DDB0CA",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.009705609265190013,
+        0.0010507610394232907,
+        -0.005989380458817917
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.009705609265190013,
+        0.0010507610394232907,
+        -0.005989380458817917
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "7c02ed12db356557bdc5f4d8b55c71c5685a785ea5091ac41c9180a27ce5dac0",
+  "fileSHA256": "0b9022a6ce4b25980676e859eed2a53d976688d529a9cea6b43484263f3fd882",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

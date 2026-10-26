@@ -1,0 +1,62 @@
+{
+  "number": 170,
+  "koreanName": "둥굴레",
+  "scientificName": "Polygonatum odoratum",
+  "modeledTaxon": "Polygonatum odoratum",
+  "slug": "polygonatum-odoratum",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "둥굴레"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-polygonatum-odoratum-001-v1",
+  "glb": "170-polygonatum-odoratum/ew3d-nature-flower-groundcover-polygonatum-odoratum-001-v1.glb",
+  "preview": "170-polygonatum-odoratum/ew3d-nature-flower-groundcover-polygonatum-odoratum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4385,
+    "depth": 0.323,
+    "height": 0.4534
+  },
+  "triangles": 3278,
+  "bytes": 419800,
+  "habit": "clump",
+  "floralArchitecture": "solomon",
+  "leafType": "oval",
+  "signature": "clump / solomon / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "E6E6C9",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0908197356305684,
+        0.001178521663232024,
+        0.01857441718654025
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.0908197356305684,
+        0.001178521663232024,
+        0.01857441718654025
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "b867b5c28ecc05b322f122c68a5285d869af68f63a69ebbdc2fcc3ec09ad1e99",
+  "fileSHA256": "dbb67c76e0dbf9d2f03c896ad8d0f887eb9810c52b8d450fc352c123afb62166",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "number": 72,
+  "koreanName": "눈주목",
+  "scientificName": "Taxus cuspidata var. nana",
+  "slug": "taxus-cuspidata-var-nana",
+  "groupNumber": 15,
+  "group": "주목·비자·나한송류",
+  "architecture": "shrubyew",
+  "signature": "낮게 퍼지는 줄기·주목형 잎",
+  "deciduous": false,
+  "taxonRank": "variety",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-taxus-cuspidata-var-nana-002-v1",
+  "glb": "072-taxus-cuspidata-var-nana/ew3d-nature-conifer-taxus-cuspidata-var-nana-002-v1.glb",
+  "preview": "072-taxus-cuspidata-var-nana/ew3d-nature-conifer-taxus-cuspidata-var-nana-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.6573,
+    "depth": 4.6644,
+    "height": 2.3476
+  },
+  "triangles": 8280,
+  "bytes": 1050880,
+  "geometrySHA256": "1fcfc5af7c038a978fb9fa60ec9b91c70413af1e5d8c85581547b47d2b9a619a",
+  "fileSHA256": "f711c34eaa5c7d7ca020e38cce35de334a280c95288d93b0de9aa9991b1117c6",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.053801235919846535,
+        0.003160927989441388,
+        -0.35968566647200395
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.0485108941640008,
+        0.1673209279894414,
+        -0.3575066278357992
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.0912107203735402,
+        2.0449009279894415,
+        -0.43393869529710144
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.1011636,
+      "height": 0.16416,
+      "center": [
+        -0.053801235919846535,
+        0.08524092798944138,
+        -0.35968566647200395
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

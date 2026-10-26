@@ -1,0 +1,983 @@
+{
+  "assets": 192,
+  "types": 64,
+  "variantsPerType": 3,
+  "filePreviewSpecCounts": "192 / 192 / 192",
+  "binaryValidation": "192 pass",
+  "geometryHashAndDuplicateTriangles": "192 pass",
+  "namedAnchorNodes": "pass",
+  "roadWidthGameUnits": 6.4,
+  "roadJoinPositions": "pass",
+  "caveAdultHeightClearanceAtCenter": "pass",
+  "visualReview": "all eight contact sheets inspected; revised groups inspected again",
+  "totalTriangles": 64911,
+  "totalGLBBytes": 9221028,
+  "referenceSchool": "C:\\Users\\oswtv\\Documents\\Codex\\2026-10-24\\eduworld-asset-modeling\\outputs\\ew3d-bld-edu-drivingschool-001-v1.glb",
+  "limitations": [
+    "Static assets only; no rigging, animation or game behavior.",
+    "Host loader support for empty nodes, path height and collision must be checked at integration.",
+    "Distant scenery and hanging items use explicit placement/mount conventions."
+  ],
+  "perAsset": [
+    {
+      "number": 1,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 1,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 1,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 2,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 2,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 2,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 3,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 3,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 3,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 4,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 4,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 4,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 5,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 5,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 5,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 6,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 6,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 6,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 7,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 7,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 7,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 8,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 8,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 8,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 9,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 9,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 9,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 10,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 10,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 10,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 11,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 11,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 11,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 12,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 12,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 12,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 13,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 13,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 13,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 14,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 14,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 14,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 15,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 15,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 15,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 16,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 16,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 16,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 17,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 17,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 17,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 18,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 18,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 18,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 19,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 19,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 19,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 20,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 20,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 20,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 21,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 21,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 21,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 22,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 22,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 22,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 23,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 23,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 23,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 24,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 24,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 24,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 25,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 25,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 25,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 26,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 26,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 26,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 27,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 27,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 27,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 28,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 28,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 28,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 29,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 29,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 29,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 30,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 30,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 30,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 31,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 31,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 31,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 32,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 32,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 32,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 33,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 33,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 33,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 34,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 34,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 34,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 35,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 35,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 35,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 36,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 36,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 36,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 37,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 37,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 37,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 38,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 38,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 38,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 39,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 39,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 39,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 40,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 40,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 40,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 41,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 41,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 41,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 42,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 42,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 42,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 43,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 43,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 43,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 44,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 44,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 44,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 45,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 45,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 45,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 46,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 46,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 46,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 47,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 47,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 47,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 48,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 48,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 48,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 49,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 49,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 49,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 50,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 50,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 50,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 51,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 51,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 51,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 52,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 52,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 52,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 53,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 53,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 53,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 54,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 54,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 54,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 55,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 55,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 55,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 56,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 56,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 56,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 57,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 57,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 57,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 58,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 58,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 58,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 59,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 59,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 59,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 60,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 60,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 60,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 61,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 61,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 61,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 62,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 62,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 62,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 63,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 63,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 63,
+      "variant": 3,
+      "validation": "pass"
+    },
+    {
+      "number": 64,
+      "variant": 1,
+      "validation": "pass"
+    },
+    {
+      "number": 64,
+      "variant": 2,
+      "validation": "pass"
+    },
+    {
+      "number": 64,
+      "variant": 3,
+      "validation": "pass"
+    }
+  ]
+}

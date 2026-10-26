@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 35,
+  "slug": "fossildig",
+  "variant": 1,
+  "koreanName": "화석 발굴 모래 상자",
+  "variationName": "뼈 화석 발굴형",
+  "assetId": "ew3d-prop-edu-fossildig-001",
+  "glb": "ew3d-prop-edu-fossildig-001-v1.glb",
+  "preview": "ew3d-prop-edu-fossildig-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4,
+    "depth": 0.9496,
+    "height": 0.4991
+  },
+  "triangles": 666,
+  "bytes": 90128,
+  "meshSHA256": "d7d4de6cdef4dff6a53c8b2b79b3ba653fab9e846e9c0ce63a3414622bd831f2",
+  "features": [
+    "partly exposed rib and spine fossil"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "number": 91,
+  "groupNumber": 16,
+  "group": "미술·공예",
+  "name": "화가",
+  "slug": "painter-artist",
+  "kind": "character",
+  "identifyingFeatures": "작업 앞치마·붓·휴대 화구",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "화가",
+  "scientificName": "painter artist",
+  "form": "painter-artist",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-painter-artist-002-v1",
+  "glb": "091-painter-artist/ew3d-c132-painter-artist-002-v1.glb",
+  "preview": "091-painter-artist/ew3d-c132-painter-artist-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.666,
+    "depth": 0.7441,
+    "height": 1.7819
+  },
+  "nominalBodyHeightGameUnits": 1.73,
+  "triangles": 1270,
+  "bytes": 170320,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.19029631899449753,
+        1.0481823427582226,
+        0.2598674076995051
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2189939291301418,
+        1.118061165608771,
+        0.2798327856568045
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.07449712684216053,
+        1.5383323716099249,
+        0.10313919073470412
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.03331591412725665,
+        1.5383323716099249,
+        0.10313919073470412
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.02059060635745194,
+        1.5173687247547605,
+        -0.06956132859593636
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.02059060635745194,
+        0.0,
+        -0.03462191717066227
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.1533603697734935,
+        0.0,
+        -0.08952670655323583
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11217915705858961,
+        0.0,
+        0.020282872211911288
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.02059060635745194,
+        1.0182342758222735,
+        0.5094346321657486
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.02059060635745194,
+        0.05,
+        0.37203680464902344
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "craft 역할 의상",
+    "work 정적 자세",
+    "beret 머리 장비",
+    "toolbelt 착용 소품",
+    "brush 손 도구",
+    "palette 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "craft",
+    "headgear": "beret",
+    "primary": "palette",
+    "secondary": "toolbelt",
+    "pose": "work"
+  },
+  "visualSignature": "뒤로 묶은 머리 · craft 역할 의상 · work 정적 자세 · beret 머리 장비 · toolbelt 착용 소품 · brush 손 도구 · palette 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "76718785997da1d982f538e18566bdbbe0ed6c7cbd855dfb5fe21237230adf4b",
+  "fileSHA256": "63ce42e2d125cdc5f3ef9c58e513fed65aeb6fcd18765d241cac51025c2ca16a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

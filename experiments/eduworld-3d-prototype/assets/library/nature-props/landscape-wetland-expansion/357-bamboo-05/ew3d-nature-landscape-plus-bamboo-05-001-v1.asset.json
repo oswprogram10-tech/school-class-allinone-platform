@@ -1,0 +1,62 @@
+{
+  "number": 357,
+  "koreanName": "가는 줄기 분수형 대나무",
+  "scientificName": "designed landscape asset",
+  "group": "대나무",
+  "groupNumber": 8,
+  "kind": "extra",
+  "form": "bamboo",
+  "designIndex": 4,
+  "variantCount": 1,
+  "seed": 9303,
+  "height": 1.0,
+  "slug": "bamboo-05",
+  "placement": "ground-root",
+  "sourceScope": "게임용 독자 조형",
+  "visualSignature": "가는 줄기 분수형 대나무",
+  "variant": 1,
+  "variantName": "가는 줄기 분수형 대나무",
+  "assetId": "ew3d-nature-landscape-plus-bamboo-05-001-v1",
+  "glb": "357-bamboo-05/ew3d-nature-landscape-plus-bamboo-05-001-v1.glb",
+  "preview": "357-bamboo-05/ew3d-nature-landscape-plus-bamboo-05-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.994,
+    "depth": 2.7217,
+    "height": 3.4584
+  },
+  "triangles": 14144,
+  "bytes": 1788204,
+  "anchors": {
+    "grove-center": {
+      "position": [
+        -0.049763335833942435,
+        0.004586499658998731,
+        0.033830375182563155
+      ],
+      "kind": "planting-point"
+    },
+    "placement": {
+      "position": [
+        -0.049763335833942435,
+        0.004586499658998731,
+        0.033830375182563155
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "e7793fdba468846018ca25020ac6d6483147ba2bbde4f4ee108f9cf90686e1de",
+  "fileSHA256": "0db259b4be3ae5317b785f272c590b3fabc88454e59f18fa3f286cd0e19c2f88",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

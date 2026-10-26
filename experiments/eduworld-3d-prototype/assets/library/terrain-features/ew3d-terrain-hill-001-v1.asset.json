@@ -1,0 +1,33 @@
+{
+  "number": 9,
+  "slug": "hill",
+  "koreanName": "작은 언덕·둔덕",
+  "variant": 1,
+  "variantName": "완만한 언덕",
+  "group": "지형·수변",
+  "folder": "terrain-features",
+  "assetId": "ew3d-terrain-hill-001",
+  "glb": "terrain-features/ew3d-terrain-hill-001-v1.glb",
+  "preview": "terrain-features/ew3d-terrain-hill-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.0,
+    "depth": 4.5,
+    "height": 1.2
+  },
+  "triangles": 350,
+  "bytes": 48816,
+  "geometrySHA256": "50182b1e4fb9e9b8aaa39d820af53037302ff1cbefe19cac3d687605168a125b",
+  "fileSHA256": "36d4959acfc5c4ec230c70301b0dcf99d5c8df1dd5601e73c693d4413c681c01",
+  "anchors": {},
+  "regions": [],
+  "notes": [],
+  "rule": "폭3~8, 높이0.5~2. 장식 표면과 실제 지형 높이를 구별하고 보행용이면 높이 데이터와 같은 윤곽으로 맞춥니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

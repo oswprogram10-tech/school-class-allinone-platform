@@ -1,0 +1,57 @@
+{
+  "number": 248,
+  "koreanName": "황금버튼",
+  "scientificName": "Cotula coronopifolia",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "gold-buttons",
+  "height": 0.18,
+  "seed": 3466739154,
+  "variantCount": 2,
+  "slug": "cotula-coronopifolia",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "노란 단추 모양 꽃",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-cotula-coronopifolia-002-v1",
+  "glb": "248-cotula-coronopifolia/ew3d-nature-landscape-plus-cotula-coronopifolia-002-v1.glb",
+  "preview": "248-cotula-coronopifolia/ew3d-nature-landscape-plus-cotula-coronopifolia-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2033,
+    "depth": 0.2082,
+    "height": 0.1688
+  },
+  "triangles": 2848,
+  "bytes": 365188,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.014682906454674606,
+        0.00022097619714303278,
+        0.011785022936221107
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "3ab78b3638e47e81604f53211e10a678f2c25f19651ee2968fdd99b299e25de2",
+  "fileSHA256": "74e961c6391217b48204d5e32caffb8578d03c365ddf9e8bbdc5d811da5c7221",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,56 @@
+{
+  "number": 86,
+  "localIndex": 5,
+  "groupNumber": 9,
+  "group": "도서관 가구",
+  "koreanName": "도서 검색대",
+  "scientificName": "catalogue station",
+  "slug": "catalogue-station",
+  "form": "catalogue-station",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · 직선 상판 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "직선 상판",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-catalogue-station-001-v1",
+  "glb": "086-catalogue-station/ew3d-interior-200-catalogue-station-001-v1.glb",
+  "preview": "086-catalogue-station/ew3d-interior-200-catalogue-station-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.65,
+    "height": 0.87
+  },
+  "triangles": 152,
+  "bytes": 25188,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.744,
+        0.0
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "01018ce5668f7b96fce2ec6a4447ec56689ac9e4b95caebf904980fb30ffd70c",
+  "fileSHA256": "d9e81a18967d9404d9ac75d36b27863805180e2690f30019676634d1b20d11d4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

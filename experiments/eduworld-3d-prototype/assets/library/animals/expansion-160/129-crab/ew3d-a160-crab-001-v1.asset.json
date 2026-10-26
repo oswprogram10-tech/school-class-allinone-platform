@@ -1,0 +1,94 @@
+{
+  "number": 129,
+  "groupNumber": 17,
+  "group": "갑각류·연체동물",
+  "koreanName": "게",
+  "slug": "crab",
+  "silhouetteCue": "넓은 등딱지·집게·옆으로 뻗은 다리",
+  "habitat": "해안·바다·민물·육상",
+  "placement": "underwater",
+  "scaleClass": "미소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "ew3d-animals-aquaticlife-003-v1.glb",
+  "existingReferenceLabel": "게",
+  "existingReferenceMatch": "same-label",
+  "createdGLB": "expansion-160/129-crab/ew3d-a160-crab-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "crab",
+  "form": "crab",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-crab-001-v1",
+  "glb": "129-crab/ew3d-a160-crab-001-v1.glb",
+  "preview": "129-crab/ew3d-a160-crab-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2171,
+    "depth": 0.0839,
+    "height": 0.0609
+  },
+  "triangles": 1160,
+  "bytes": 153572,
+  "frontAxis": "+Z",
+  "anchors": {
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "swim-centre": {
+      "position": [
+        0.0,
+        0.03044317082996073,
+        0.0
+      ],
+      "kind": "swim-centre"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.03044317082996073,
+        0.041941048949776016
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "넓은 등갑·네 보행 다리 쌍과 집게 한 쌍"
+  ],
+  "anatomy": {
+    "bodyPlan": "decapod",
+    "legPairsRepresented": 5,
+    "clawPairsRepresented": 1,
+    "antennaPairsRepresented": 0
+  },
+  "recommendedDisplayScale": 1.3818104868689258,
+  "appliedScale": 1.0,
+  "geometrySHA256": "a5cf7e7d3900986e927dbdf8aa196936b1274e226fe3acf539e644a59246ddc8",
+  "fileSHA256": "369a71c0447fd75e6c46f354eb9a2dad8d313e5f68c811df675e279722d9e4e9",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

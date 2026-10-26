@@ -1,0 +1,77 @@
+{
+  "number": 39,
+  "koreanName": "붉은가문비나무",
+  "scientificName": "Picea rubens",
+  "slug": "picea-rubens",
+  "groupNumber": 8,
+  "group": "가문비나무류 B",
+  "architecture": "spruce",
+  "signature": "붉은 갈색 수피·단정한 원뿔 수관",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-picea-rubens-002-v1",
+  "glb": "039-picea-rubens/ew3d-nature-conifer-picea-rubens-002-v1.glb",
+  "preview": "039-picea-rubens/ew3d-nature-conifer-picea-rubens-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.0395,
+    "depth": 4.8413,
+    "height": 7.2295
+  },
+  "triangles": 15122,
+  "bytes": 1912952,
+  "geometrySHA256": "9306cb76d9ff3c151809e30f1fca870c4ab3abe73fe85fe6e2e708f6160f0704",
+  "fileSHA256": "eaae039abb30d849bcd8235308e9f71265b76bc4e9b2111a63e81177ca6444de",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.06293513181176968,
+        0.020154434816878317,
+        -0.04237373434736291
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.007078639593523811,
+        1.1510344348168782,
+        -0.01419224102303621
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.5305497257402023,
+        7.052814434816878,
+        -0.2981341669671432
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3177066,
+      "height": 1.1308799999999999,
+      "center": [
+        -0.06293513181176968,
+        0.5855944348168782,
+        -0.04237373434736291
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

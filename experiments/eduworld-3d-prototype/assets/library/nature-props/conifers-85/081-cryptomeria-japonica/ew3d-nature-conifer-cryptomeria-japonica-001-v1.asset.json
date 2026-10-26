@@ -1,0 +1,77 @@
+{
+  "number": 81,
+  "koreanName": "삼나무",
+  "scientificName": "Cryptomeria japonica",
+  "slug": "cryptomeria-japonica",
+  "groupNumber": 17,
+  "group": "그 밖의 침엽수",
+  "architecture": "cryptomeria",
+  "signature": "첨탑형 수관·굽은 송곳형 잎",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-cryptomeria-japonica-001-v1",
+  "glb": "081-cryptomeria-japonica/ew3d-nature-conifer-cryptomeria-japonica-001-v1.glb",
+  "preview": "081-cryptomeria-japonica/ew3d-nature-conifer-cryptomeria-japonica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.1744,
+    "depth": 4.2295,
+    "height": 7.1463
+  },
+  "triangles": 12830,
+  "bytes": 1624112,
+  "geometrySHA256": "a1f65894c905ff6d7bbf7f3956fc426971c525323d6fecc3529fbf25b8912cfc",
+  "fileSHA256": "c05573551d9c8af8ae0477d0fc318573af166d7643033e3325d6f4829eeb44c6",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.027012643184400886,
+        0.006293226794123888,
+        -0.019915738874714206
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.04703818508193856,
+        0.916293226794124,
+        -0.013142537811360207
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.0855319164762954,
+        6.971293226794124,
+        -0.11037995527956009
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.31465,
+      "height": 0.91,
+      "center": [
+        -0.027012643184400886,
+        0.4612932267941239,
+        -0.019915738874714206
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

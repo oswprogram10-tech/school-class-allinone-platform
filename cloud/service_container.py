@@ -34,6 +34,7 @@ class CloudServices:
         self._game_content = None
         self._network_diagnostics = None
         self._server_game = None
+        self._guardian_portal = None
 
     def _get(self, attribute, factory):
         value = getattr(self, attribute)
@@ -77,6 +78,7 @@ class CloudServices:
                 self.curriculum_data(), self.classroom_data(), self.backups(),
                 game_service_provider=lambda: self.game(),
                 server_game_service_provider=lambda: self.server_game(),
+                inquiry_service_provider=lambda: self.inquiry(),
             )
         return self._get("_learning", create)
 
@@ -196,3 +198,9 @@ class CloudServices:
                                      build_bucket=build_bucket,
                                      cloud_client=ServerGameCloudClient.from_environment(self.settings.project_id))
         return self._get("_server_game", create)
+
+    def guardian_portal(self):
+        def create():
+            from .guardian_portal import GuardianPortalService
+            return GuardianPortalService(self.identity(), self.evaluation_materials())
+        return self._get("_guardian_portal", create)

@@ -1,0 +1,77 @@
+{
+  "number": 1,
+  "koreanName": "소나무",
+  "scientificName": "Pinus densiflora",
+  "slug": "pinus-densiflora",
+  "groupNumber": 1,
+  "group": "익숙한 소나무류",
+  "architecture": "pine",
+  "signature": "붉은 윗줄기·2개씩 나는 잎·불규칙한 수관",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-pinus-densiflora-002-v1",
+  "glb": "001-pinus-densiflora/ew3d-nature-conifer-pinus-densiflora-002-v1.glb",
+  "preview": "001-pinus-densiflora/ew3d-nature-conifer-pinus-densiflora-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.0183,
+    "depth": 5.1784,
+    "height": 6.897
+  },
+  "triangles": 9326,
+  "bytes": 1182668,
+  "geometrySHA256": "3cd5e99ef78b33c373925ee7d2d72502ba745f13ea355aac76211ef3b32b8675",
+  "fileSHA256": "c5478c80a07bc60489d85d2cf8ca00039d1fc5ca5d33fe1abae326a0965146f9",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.3354866615458254,
+        0.008069552892878824,
+        -0.05914610556309707
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.15994889201916992,
+        2.3063095528928788,
+        0.08241313803455039
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.08542838633227334,
+        6.360149552892878,
+        -0.4287611823813602
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.28696079999999996,
+      "height": 2.29824,
+      "center": [
+        -0.3354866615458254,
+        1.1571895528928788,
+        -0.05914610556309707
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

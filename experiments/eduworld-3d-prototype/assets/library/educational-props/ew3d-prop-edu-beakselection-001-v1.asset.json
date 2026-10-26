@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 31,
+  "slug": "beakselection",
+  "variant": 1,
+  "koreanName": "새 부리 먹이 선택 게임대",
+  "variationName": "부리 모양 집게 도구",
+  "assetId": "ew3d-prop-edu-beakselection-001",
+  "glb": "ew3d-prop-edu-beakselection-001-v1.glb",
+  "preview": "ew3d-prop-edu-beakselection-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.15,
+    "depth": 0.7,
+    "height": 0.5991
+  },
+  "triangles": 988,
+  "bytes": 130776,
+  "meshSHA256": "6a687e7935a63d6a55bb635e43cc34994f0d734dd1078dc5b903b72a2b93b5f5",
+  "features": [
+    "three beak-shaped pickup tools and food trays"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

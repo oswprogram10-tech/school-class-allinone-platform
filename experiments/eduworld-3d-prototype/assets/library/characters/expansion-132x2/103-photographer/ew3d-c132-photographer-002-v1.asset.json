@@ -1,0 +1,167 @@
+{
+  "number": 103,
+  "groupNumber": 18,
+  "group": "미디어·기록",
+  "name": "사진가",
+  "slug": "photographer",
+  "kind": "character",
+  "identifyingFeatures": "카메라·어깨 끈·렌즈 가방",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "사진가",
+  "scientificName": "photographer",
+  "form": "photographer",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-photographer-002-v1",
+  "glb": "103-photographer/ew3d-c132-photographer-002-v1.glb",
+  "preview": "103-photographer/ew3d-c132-photographer-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.62,
+    "depth": 0.8132,
+    "height": 1.819
+  },
+  "nominalBodyHeightGameUnits": 1.766,
+  "triangles": 1180,
+  "bytes": 159412,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.1630467397576457,
+        1.5285631852279282,
+        0.15693248701673398
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.1630467397576457,
+        1.5285631852279282,
+        0.15693248701673398
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.05502827466820542,
+        1.570343912290825,
+        0.07846624350836698
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.05502827466820542,
+        1.570343912290825,
+        0.07846624350836698
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.548944027697634,
+        -0.0978280438545874
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.062161569532602406
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.13553260242354298,
+        0.0,
+        -0.1182088863242931
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.13553260242354298,
+        0.0,
+        -0.0061142527409117076
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0394229659549914,
+        0.49321638776687815
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.4065978072706289
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "vest 역할 의상",
+    "camera 정적 자세",
+    "cap 머리 장비",
+    "camerastrap 착용 소품",
+    "camera 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "cap",
+    "primary": "camera",
+    "secondary": "camerastrap",
+    "pose": "camera"
+  },
+  "visualSignature": "뒤로 묶은 머리 · vest 역할 의상 · camera 정적 자세 · cap 머리 장비 · camerastrap 착용 소품 · camera 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "36f056e2b6c4bef156e5fa3e8719f8dc6fb708b952a358a7990cb353d471775d",
+  "fileSHA256": "c7a2706a5fe47d04cdb8078bc5c1f9a1348f4713760b205411d38d9634dc8f9c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

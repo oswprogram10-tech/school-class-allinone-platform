@@ -1,0 +1,78 @@
+{
+  "number": 240,
+  "koreanName": "바위기린초류",
+  "scientificName": "Phedimus spurius",
+  "modeledTaxon": "Phedimus spurius",
+  "slug": "phedimus-spurius",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "바위기린초류"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-phedimus-spurius-001-v1",
+  "glb": "240-phedimus-spurius/ew3d-nature-flower-groundcover-phedimus-spurius-001-v1.glb",
+  "preview": "240-phedimus-spurius/ew3d-nature-flower-groundcover-phedimus-spurius-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3059,
+    "depth": 0.4835,
+    "height": 0.1687
+  },
+  "triangles": 3864,
+  "bytes": 494132,
+  "habit": "succulent",
+  "floralArchitecture": "sedum-flower",
+  "leafType": "succulent",
+  "signature": "succulent / sedum-flower / succulent 잎 / 5갈래 기본 화피",
+  "petalColor": "DBB7C8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.011910044560746319,
+        0.0,
+        0.017025560032588635
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.018113929865852977,
+        0.0,
+        0.017025560032588635
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.06613851128943507,
+        0.0,
+        0.06670359983359153
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        -0.003204983957631415,
+        0.0,
+        -0.08217147300749818
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "74b2f348a26ce97dda079049b14d3d57a2dbc580c049c947eac696aee4011804",
+  "fileSHA256": "03def28d43b93dae079149b9418df78d41a9a92a397dce022926f1354f272971",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

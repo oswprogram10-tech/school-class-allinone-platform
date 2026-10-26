@@ -1,0 +1,43 @@
+{
+  "number": 29,
+  "slug": "farmanimal",
+  "koreanName": "농장 동물",
+  "variant": 2,
+  "variantName": "염소",
+  "group": "동물",
+  "folder": "animals",
+  "assetId": "ew3d-animals-farmanimal-002",
+  "glb": "animals/ew3d-animals-farmanimal-002-v1.glb",
+  "preview": "animals/ew3d-animals-farmanimal-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5883,
+    "depth": 1.6252,
+    "height": 1.3393
+  },
+  "triangles": 684,
+  "bytes": 91932,
+  "geometrySHA256": "74744924204c551b356f3e44a4c1b8023a0df7722961e29e3ebaf27d57713aad",
+  "fileSHA256": "018917416bd3152179b78f2d8446e8ab6b42c9d14327163e2f3be302b1e21244",
+  "anchors": {
+    "interaction": {
+      "position": [
+        0.0,
+        0.65,
+        0.7881923549512562
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Static species silhouette; no gait, feeding or AI behavior included."
+  ],
+  "rule": "어깨 높이0.5~1.2. 종마다 몸통·머리·뿔·꼬리 실루엣을 구별하고 네 발이 땅에 닿는 기본 자세를 만듭니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

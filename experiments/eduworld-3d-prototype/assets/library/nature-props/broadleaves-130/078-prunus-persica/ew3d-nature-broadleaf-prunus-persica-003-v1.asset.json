@@ -1,0 +1,80 @@
+{
+  "number": 78,
+  "koreanName": "복사나무",
+  "scientificName": "Prunus persica",
+  "slug": "prunus-persica",
+  "groupNumber": 16,
+  "group": "과수 A",
+  "architecture": "orchard",
+  "leafType": "lance",
+  "signature": "가느다란 잎·복숭아 열매",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-prunus-persica-003-v1",
+  "glb": "078-prunus-persica/ew3d-nature-broadleaf-prunus-persica-003-v1.glb",
+  "preview": "078-prunus-persica/ew3d-nature-broadleaf-prunus-persica-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.2422,
+    "depth": 4.7144,
+    "height": 3.1448
+  },
+  "triangles": 3228,
+  "bytes": 414664,
+  "geometrySHA256": "a0da56cf5d40255233556b1c54c0be953189cdd66a014265dd23dd0c5c0a577d",
+  "fileSHA256": "3f9de2b3d465a8575934f388302e0fa334355688c11156a117025e12b510c1d1",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.2528016146978711,
+        0.0078104069099858495,
+        -0.11049012804491554
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.11890002160518992,
+        1.0426904069099858,
+        -0.05933670905010584
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.31030694317764995,
+        2.530330406909986,
+        -0.054571926096599804
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.16299359999999996,
+      "height": 1.03488,
+      "center": [
+        -0.2528016146978711,
+        0.5252504069099858,
+        -0.11049012804491554
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

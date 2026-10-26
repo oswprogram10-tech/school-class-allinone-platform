@@ -1,0 +1,79 @@
+{
+  "number": 122,
+  "koreanName": "백합나무",
+  "scientificName": "Liriodendron tulipifera",
+  "slug": "liriodendron-tulipifera",
+  "groupNumber": 25,
+  "group": "개성 있는 낙엽수",
+  "architecture": "tulip",
+  "leafType": "tulip",
+  "signature": "끝이 잘린 듯한 4갈래 잎·곧은 줄기",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-liriodendron-tulipifera-002-v1",
+  "glb": "122-liriodendron-tulipifera/ew3d-nature-broadleaf-liriodendron-tulipifera-002-v1.glb",
+  "preview": "122-liriodendron-tulipifera/ew3d-nature-broadleaf-liriodendron-tulipifera-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.1,
+    "depth": 6.6141,
+    "height": 7.6171
+  },
+  "triangles": 3700,
+  "bytes": 473228,
+  "geometrySHA256": "45b1049605258961d6d022a31f64f9c28b992db518304ceca15baa53f34fffed",
+  "fileSHA256": "edfd72683f8dcd830d5c714d23611817b4c7206f3f86ca827e5bf359ea8ba3ea",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.14648046926874003,
+        0.012302599737393756,
+        -0.03789069233465869
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.07754362039323796,
+        2.521102599737394,
+        0.03092125103483702
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.3189044586260952,
+        6.127502599737395,
+        -0.006291480696106105
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.395136,
+      "height": 2.5088000000000004,
+      "center": [
+        -0.14648046926874003,
+        1.266702599737394,
+        -0.03789069233465869
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

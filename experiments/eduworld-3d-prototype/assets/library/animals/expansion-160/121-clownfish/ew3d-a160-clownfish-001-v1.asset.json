@@ -1,0 +1,120 @@
+{
+  "number": 121,
+  "groupNumber": 16,
+  "group": "바다 어류",
+  "koreanName": "흰동가리",
+  "slug": "clownfish",
+  "silhouetteCue": "짧고 두툼한 몸·굵은 띠 무늬",
+  "habitat": "바다·해양 관찰 수조",
+  "placement": "underwater",
+  "scaleClass": "소형–초대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/121-clownfish/ew3d-a160-clownfish-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "clownfish",
+  "form": "clownfish",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-clownfish-001-v1",
+  "glb": "121-clownfish/ew3d-a160-clownfish-001-v1.glb",
+  "preview": "121-clownfish/ew3d-a160-clownfish-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0602,
+    "depth": 0.1001,
+    "height": 0.0406
+  },
+  "triangles": 732,
+  "bytes": 101528,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.006718025681783032,
+        0.02023061342726571,
+        0.046593469774661465
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.006718025681783035,
+        0.02023061342726571,
+        0.046593469774661465
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "swim-centre": {
+      "position": [
+        1.734723475976807e-18,
+        0.01888736263736264,
+        0.010990045148475139
+      ],
+      "kind": "swim-centre"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.0203228021978022,
+        0.050053910895480905
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "둥근 주황 몸·세 흰 띠"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "bodyPlan": "fish",
+    "pectoralFinCount": 2,
+    "tailFinPlane": "vertical-YZ"
+  },
+  "recommendedDisplayScale": 2.9967688301763187,
+  "appliedScale": 1.0,
+  "geometrySHA256": "96895b67b1f98695a8f8ea9415db10d32f87daceec00ab054fa945a96416b076",
+  "fileSHA256": "18b9a86e4b89a1fd1b2986abd06609e66b23a48d8aaa9e40aefeea09542aceff",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

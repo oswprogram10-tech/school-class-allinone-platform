@@ -1,0 +1,167 @@
+{
+  "number": 49,
+  "groupNumber": 9,
+  "group": "소방·구조",
+  "name": "진압 소방관",
+  "slug": "structural-firefighter",
+  "kind": "character",
+  "identifyingFeatures": "방화복 실루엣·소방 헬멧·장갑",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "진압 소방관",
+  "scientificName": "structural firefighter",
+  "form": "structural-firefighter",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-structural-firefighter-002-v1",
+  "glb": "049-structural-firefighter/ew3d-c132-structural-firefighter-002-v1.glb",
+  "preview": "049-structural-firefighter/ew3d-c132-structural-firefighter-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0742,
+    "depth": 0.4993,
+    "height": 1.8375
+  },
+  "nominalBodyHeightGameUnits": 1.784,
+  "triangles": 1542,
+  "bytes": 205296,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.481514549309477,
+        1.2559030582804382,
+        0.1518407386035776
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.26996842818619515,
+        0.9573687247547604,
+        0.1518407386035776
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.09444934446239109,
+        1.5863496826312748,
+        0.20640046162723596
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.01672895905751657,
+        1.5863496826312748,
+        0.20640046162723596
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.03886019270243726,
+        1.5647316791690709,
+        0.02830929024812466
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.03886019270243726,
+        0.0,
+        0.06433929601846511
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.17577421462973097,
+        0.0,
+        0.0077207155222158395
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.09805382922485645,
+        0.0,
+        0.12095787651471437
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.03886019270243726,
+        1.0500173110213502,
+        0.6253779572994805
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.03886019270243726,
+        0.05,
+        0.2496364685516445
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "fire 역할 의상",
+    "single 정적 자세",
+    "fire 머리 장비",
+    "oxygen 착용 소품",
+    "firehose 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "fire",
+    "headgear": "fire",
+    "primary": "firehose",
+    "secondary": "oxygen",
+    "pose": "single"
+  },
+  "visualSignature": "둥근 곱슬 머리 · fire 역할 의상 · single 정적 자세 · fire 머리 장비 · oxygen 착용 소품 · firehose 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "1ff8e9afa59adc46931ef21e49f7233106d48db1538e97d1d2910123a1bb9a57",
+  "fileSHA256": "2f5b738997ceb8400849d2fa9fa67e43963268cb208a70fddce82e00279bb17e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

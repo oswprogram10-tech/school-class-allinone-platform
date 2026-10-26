@@ -1,0 +1,147 @@
+{
+  "number": 76,
+  "groupNumber": 10,
+  "group": "숲·도심의 작은 조류",
+  "koreanName": "딱따구리",
+  "slug": "woodpecker",
+  "silhouetteCue": "곧은 부리·뻣뻣한 꼬리·나무에 붙는 발",
+  "habitat": "숲·정원·도시 녹지",
+  "placement": "ground",
+  "scaleClass": "소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/076-woodpecker/ew3d-a160-woodpecker-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "woodpecker",
+  "form": "woodpecker",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-woodpecker-001-v1",
+  "glb": "076-woodpecker/ew3d-a160-woodpecker-001-v1.glb",
+  "preview": "076-woodpecker/ew3d-a160-woodpecker-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.137,
+    "depth": 0.396,
+    "height": 0.279
+  },
+  "triangles": 1132,
+  "bytes": 152992,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.03539145716207536,
+        0.23922170959793881,
+        0.1053670167904017
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.034378293191278615,
+        0.23922170959793881,
+        0.1053670167904017
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.041306581985398376,
+        0.0,
+        0.008177268292682924
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.04029341801460163,
+        0.0,
+        0.008177268292682924
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        -0.000506581985398373,
+        0.16566410161513778,
+        -0.003822731707317076
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        -0.000506581985398373,
+        0.23278410161513777,
+        0.07777726829268293
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.1395040508075689,
+        0.1980172682926829
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "긴 끌형 부리·꼬리 지지 깃·머리의 붉은 표식"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 2,
+    "rearToesPerFoot": 2,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "82c489c1206ccb9b8e4784336dda3e73ec8a6f6c543103c6d7a66d2c31dd0296",
+  "fileSHA256": "a9833e51285ec802d86752753332b9dd84af04a0e6428cb8350eb7dca73fbbba",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

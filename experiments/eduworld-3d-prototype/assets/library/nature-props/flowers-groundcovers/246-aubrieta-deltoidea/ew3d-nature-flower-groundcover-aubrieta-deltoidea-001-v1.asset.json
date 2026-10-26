@@ -1,0 +1,78 @@
+{
+  "number": 246,
+  "koreanName": "아우브리에타",
+  "scientificName": "Aubrieta deltoidea",
+  "modeledTaxon": "Aubrieta deltoidea",
+  "slug": "aubrieta-deltoidea",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "아우브리에타"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-aubrieta-deltoidea-001-v1",
+  "glb": "246-aubrieta-deltoidea/ew3d-nature-flower-groundcover-aubrieta-deltoidea-001-v1.glb",
+  "preview": "246-aubrieta-deltoidea/ew3d-nature-flower-groundcover-aubrieta-deltoidea-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2883,
+    "depth": 0.3654,
+    "height": 0.1354
+  },
+  "triangles": 3966,
+  "bytes": 507136,
+  "habit": "mat",
+  "floralArchitecture": "flat",
+  "leafType": "tiny",
+  "signature": "mat / flat / tiny 잎 / 4갈래 기본 화피",
+  "petalColor": "C9B4D7",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.012713288385402338,
+        0.0030123546413621735,
+        0.016959784415746276
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04281745634952311,
+        0.0030123546413621735,
+        0.016959784415746276
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.041660021678134394,
+        0.0030123546413621735,
+        0.06677051343677615
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.02144160006094968,
+        0.0030123546413621735,
+        -0.08250220225366654
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "17a3901c08a978660143297a1b379fc96e2546a25a662577a69c75a3e70fc1cb",
+  "fileSHA256": "21c454a2e50ed8785b21dc706392f47aaa886a79763898e262d5afda3b53d189",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

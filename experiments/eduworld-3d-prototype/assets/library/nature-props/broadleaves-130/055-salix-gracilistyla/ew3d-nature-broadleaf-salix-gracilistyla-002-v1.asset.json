@@ -1,0 +1,80 @@
+{
+  "number": 55,
+  "koreanName": "갯버들",
+  "scientificName": "Salix gracilistyla",
+  "slug": "salix-gracilistyla",
+  "groupNumber": 11,
+  "group": "버드나무",
+  "architecture": "shrub",
+  "leafType": "lance",
+  "signature": "물가의 여러 줄기·은빛 꽃눈",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-salix-gracilistyla-002-v1",
+  "glb": "055-salix-gracilistyla/ew3d-nature-broadleaf-salix-gracilistyla-002-v1.glb",
+  "preview": "055-salix-gracilistyla/ew3d-nature-broadleaf-salix-gracilistyla-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.0609,
+    "depth": 4.0508,
+    "height": 2.3918
+  },
+  "triangles": 4264,
+  "bytes": 545232,
+  "geometrySHA256": "c995d8349e5df5daa3ccf15cbeb59fe23b4d55559277d2f921c465b87d70f4df",
+  "fileSHA256": "e5cd8cb9b8aeaff25d9fd21aafba6fc7851f22ed3c90e674de79ad516666f3f7",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.07179253235027883,
+        0.001737104783812535,
+        0.03296878612961618
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.08247276593683758,
+        0.4945371047838127,
+        0.05599571455414811
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.4483097900676043,
+        1.923657104783813,
+        0.3091962629016222
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.10693760000000001,
+      "height": 0.4928000000000001,
+      "center": [
+        -0.07179253235027883,
+        0.2481371047838126,
+        0.03296878612961618
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

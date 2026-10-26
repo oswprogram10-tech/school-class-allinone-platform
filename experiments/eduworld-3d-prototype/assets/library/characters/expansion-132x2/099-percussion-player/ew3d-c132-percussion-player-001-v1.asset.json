@@ -1,0 +1,166 @@
+{
+  "number": 99,
+  "groupNumber": 17,
+  "group": "음악·공연",
+  "name": "타악 연주자",
+  "slug": "percussion-player",
+  "kind": "character",
+  "identifyingFeatures": "북채·작은 타악기·리듬 자세",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "타악 연주자",
+  "scientificName": "percussion player",
+  "form": "percussion-player",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-percussion-player-001-v1",
+  "glb": "099-percussion-player/ew3d-c132-percussion-player-001-v1.glb",
+  "preview": "099-percussion-player/ew3d-c132-percussion-player-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7331,
+    "depth": 0.717,
+    "height": 1.8025
+  },
+  "nominalBodyHeightGameUnits": 1.75,
+  "triangles": 1290,
+  "bytes": 173484,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2647348086901033,
+        0.9593190998268897,
+        -0.025245239469128683
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2906604596307276,
+        0.9391229082515868,
+        -0.035343335256780156
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.06681213125213446,
+        1.5561165608770915,
+        0.018176572417772624
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.04224730325450142,
+        1.5561165608770915,
+        0.018176572417772624
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.012282413998816522,
+        1.5349105597230237,
+        -0.1565204847085978
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.012282413998816522,
+        0.0,
+        -0.12117714945181765
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.12841051555680844,
+        0.0,
+        -0.12117714945181765
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.1038456875591754,
+        0.0,
+        -0.12117714945181765
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.012282413998816522,
+        1.0300057703404502,
+        0.4291690709751874
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.012282413998816522,
+        0.05,
+        0.35848240046162727
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "suit 역할 의상",
+    "work 정적 자세",
+    "cap 머리 장비",
+    "drum 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "suit",
+    "headgear": "cap",
+    "primary": "drum",
+    "secondary": "none",
+    "pose": "work"
+  },
+  "visualSignature": "둥근 곱슬 머리 · suit 역할 의상 · work 정적 자세 · cap 머리 장비 · drum 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "48495997f37354bfabba6fa7231f92fca79ff195ce80c3d746bfc193cdc9ecf1",
+  "fileSHA256": "143ea5364ee05196f42658efdf3366c682a46cd0396ab5bd650ab7c8ec9094f1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

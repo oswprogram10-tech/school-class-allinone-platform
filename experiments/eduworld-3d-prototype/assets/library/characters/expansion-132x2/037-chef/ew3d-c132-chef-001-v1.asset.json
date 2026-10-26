@@ -1,0 +1,166 @@
+{
+  "number": 37,
+  "groupNumber": 7,
+  "group": "식음료·조리",
+  "name": "요리사",
+  "slug": "chef",
+  "kind": "character",
+  "identifyingFeatures": "조리 모자·조리복·팬 소품",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "요리사",
+  "scientificName": "chef",
+  "form": "chef",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-chef-001-v1",
+  "glb": "037-chef/ew3d-c132-chef-001-v1.glb",
+  "preview": "037-chef/ew3d-c132-chef-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0226,
+    "depth": 0.5321,
+    "height": 1.9187
+  },
+  "nominalBodyHeightGameUnits": 1.714,
+  "triangles": 1494,
+  "bytes": 199088,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.40354236669160315,
+        0.9198038084246971,
+        0.09791459896133872
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.16020835460095306,
+        0.9198038084246971,
+        0.15231159838430466
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.18991051441231868,
+        1.5241050201961914,
+        0.20473052510098094
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        -0.08309458827267643,
+        1.5241050201961914,
+        0.20473052510098094
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.13650255134249756,
+        1.50333525678015,
+        0.03362723600692441
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.13650255134249756,
+        0.0,
+        0.06824350836699367
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.25024173195415367,
+        0.0,
+        0.06824350836699367
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        -0.022763370730841476,
+        0.0,
+        0.06824350836699367
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.13650255134249756,
+        1.0088170802077323,
+        0.607268320830929
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.13650255134249756,
+        0.05,
+        0.26605077899596075
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "chef 역할 의상",
+    "single 정적 자세",
+    "chef 머리 장비",
+    "pan 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "chef",
+    "headgear": "chef",
+    "primary": "pan",
+    "secondary": "none",
+    "pose": "single"
+  },
+  "visualSignature": "뒤로 묶은 머리 · chef 역할 의상 · single 정적 자세 · chef 머리 장비 · pan 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "51ca7bc11957329b95e19059a1f1dcab5f80bab0fe5da7cfb2de7fa8d2e46b27",
+  "fileSHA256": "e14f13e406495be7424393bfbffa5892c59e3785c1e471e6138471698272d3c4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

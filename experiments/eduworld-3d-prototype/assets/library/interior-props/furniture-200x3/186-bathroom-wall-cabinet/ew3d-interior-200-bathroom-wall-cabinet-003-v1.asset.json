@@ -1,0 +1,171 @@
+{
+  "number": 186,
+  "localIndex": 5,
+  "groupNumber": 19,
+  "group": "현관·욕실·생활 가구",
+  "koreanName": "욕실 상부장",
+  "scientificName": "bathroom wall cabinet",
+  "slug": "bathroom-wall-cabinet",
+  "form": "bathroom-wall-cabinet",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "4열·2단 수납 · 다단·모듈형",
+  "designFeatures": [
+    "4열·2단 수납",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-bathroom-wall-cabinet-003-v1",
+  "glb": "186-bathroom-wall-cabinet/ew3d-interior-200-bathroom-wall-cabinet-003-v1.glb",
+  "preview": "186-bathroom-wall-cabinet/ew3d-interior-200-bathroom-wall-cabinet-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.848,
+    "depth": 0.3085,
+    "height": 0.74
+  },
+  "triangles": 492,
+  "bytes": 72628,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.31800000000000006,
+        0.049,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        -0.10599999999999998,
+        0.049,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.10599999999999998,
+        0.049,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.31800000000000006,
+        0.049,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        -0.31800000000000006,
+        0.3965000000000001,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        -0.10599999999999998,
+        0.3965000000000001,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-06": {
+      "position": [
+        0.10599999999999998,
+        0.3965000000000001,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-07": {
+      "position": [
+        0.31800000000000006,
+        0.3965000000000001,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-08": {
+      "position": [
+        -0.4107500000000001,
+        0.37,
+        0.09991000000000001
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-09": {
+      "position": [
+        -0.19875,
+        0.37,
+        0.09991000000000001
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-10": {
+      "position": [
+        0.013249999999999968,
+        0.37,
+        0.09991000000000001
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-11": {
+      "position": [
+        0.22525000000000003,
+        0.37,
+        0.09991000000000001
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "wall-mount-12": {
+      "position": [
+        0.0,
+        0.37,
+        -0.17363
+      ],
+      "kind": "wall-mount"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "6cb10b4ff65ede6adb8fab6809f8c59da61ae5f096eebf30b99ff8190a4b688c",
+  "fileSHA256": "379055d8d45576d5f0e7e356e9a198590c94324166bbe29c57f78454409892ed",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "number": 57,
+  "localIndex": 6,
+  "groupNumber": 6,
+  "group": "수납장·장식장",
+  "koreanName": "셔터문 수납장",
+  "scientificName": "tambour cabinet",
+  "slug": "tambour-cabinet",
+  "form": "tambour-cabinet",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "2열·2단 수납 · 기본 균형형",
+  "designFeatures": [
+    "2열·2단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-tambour-cabinet-001-v1",
+  "glb": "057-tambour-cabinet/ew3d-interior-200-tambour-cabinet-001-v1.glb",
+  "preview": "057-tambour-cabinet/ew3d-interior-200-tambour-cabinet-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2,
+    "depth": 0.488,
+    "height": 1.1
+  },
+  "triangles": 396,
+  "bytes": 57716,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.3,
+        0.049,
+        -0.034000000000000016
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.29999999999999993,
+        0.049,
+        -0.034000000000000016
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        -0.3,
+        0.5765,
+        -0.034000000000000016
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.29999999999999993,
+        0.5765,
+        -0.034000000000000016
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-04": {
+      "position": [
+        -0.5874999999999999,
+        0.55,
+        0.188
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-05": {
+      "position": [
+        0.012499999999999956,
+        0.55,
+        0.188
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "a1d374f14a5848e5a01199284327836ab91c0ff9988e8a66071519f4c749651e",
+  "fileSHA256": "dc96f2f61cf95e0969795199b34890915259647fde1062d7fdf9056b91df3a28",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

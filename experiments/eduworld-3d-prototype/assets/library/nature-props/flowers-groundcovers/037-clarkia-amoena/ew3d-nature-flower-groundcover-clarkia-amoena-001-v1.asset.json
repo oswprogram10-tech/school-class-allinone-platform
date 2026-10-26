@@ -1,0 +1,62 @@
+{
+  "number": 37,
+  "koreanName": "클라키아",
+  "scientificName": "Clarkia amoena",
+  "modeledTaxon": "Clarkia amoena",
+  "slug": "clarkia-amoena",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "클라키아"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-clarkia-amoena-001-v1",
+  "glb": "037-clarkia-amoena/ew3d-nature-flower-groundcover-clarkia-amoena-001-v1.glb",
+  "preview": "037-clarkia-amoena/ew3d-nature-flower-groundcover-clarkia-amoena-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2977,
+    "depth": 0.344,
+    "height": 0.3723
+  },
+  "triangles": 1476,
+  "bytes": 192712,
+  "habit": "clump",
+  "floralArchitecture": "poppy",
+  "leafType": "oval",
+  "signature": "clump / poppy / oval 잎 / 4갈래 기본 화피",
+  "petalColor": "E6ACC2",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.006862848565403701,
+        0.0010761443378659503,
+        0.006550766397863755
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.006862848565403701,
+        0.0010761443378659503,
+        0.006550766397863755
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "f7a7649d22f6b7a9ede1ccc07a486f0ff0e2fa0998259987003d75e8dfdd751f",
+  "fileSHA256": "a84223631a84e3e2f0c7d036df51f8dcfbab69562b5e4dba971d84ff1dd869a4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

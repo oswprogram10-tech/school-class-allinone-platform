@@ -1,0 +1,57 @@
+{
+  "number": 216,
+  "koreanName": "북미블루플래그",
+  "scientificName": "Iris versicolor",
+  "group": "갈대·정수식물",
+  "groupNumber": 4,
+  "kind": "plant",
+  "form": "water-iris",
+  "height": 0.55,
+  "seed": 3476501743,
+  "variantCount": 2,
+  "slug": "iris-versicolor",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "칼날 잎과 처진 세 갈래 꽃",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-iris-versicolor-002-v1",
+  "glb": "216-iris-versicolor/ew3d-nature-landscape-plus-iris-versicolor-002-v1.glb",
+  "preview": "216-iris-versicolor/ew3d-nature-landscape-plus-iris-versicolor-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3878,
+    "depth": 0.362,
+    "height": 0.5815
+  },
+  "triangles": 1136,
+  "bytes": 149444,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.012259462981240435,
+        0.0009865868373382628,
+        0.0005122985097506111
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "560488e3a6abd919e151ed06745a424eaa0ddb7be6a1b8cf56793923026beb92",
+  "fileSHA256": "7cabcd2cb518a22d820b4bb8f41a20e0fdc48247201ccff8c106b637185c6166",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

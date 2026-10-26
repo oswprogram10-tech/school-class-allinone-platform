@@ -1,0 +1,57 @@
+{
+  "number": 226,
+  "koreanName": "보풀",
+  "scientificName": "Sagittaria aginashi",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "arrowhead",
+  "height": 0.6,
+  "seed": 1236301744,
+  "variantCount": 2,
+  "slug": "sagittaria-aginashi",
+  "source": {
+    "title": "NC State Extension Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "화살촉 잎·세 장 꽃잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-sagittaria-aginashi-002-v1",
+  "glb": "226-sagittaria-aginashi/ew3d-nature-landscape-plus-sagittaria-aginashi-002-v1.glb",
+  "preview": "226-sagittaria-aginashi/ew3d-nature-landscape-plus-sagittaria-aginashi-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6738,
+    "depth": 0.6941,
+    "height": 0.555
+  },
+  "triangles": 944,
+  "bytes": 125240,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.05092949565580576,
+        0.0007365873238101094,
+        0.03928340978740369
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "05a1a2252ba09e6200f15ccce0bfed18c1f7625197f396c03da2ba7a61edb21f",
+  "fileSHA256": "f91f4948eda89984b547e92f599eae2772a0f8adb8a2be6106a18da6f7aa5680",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,81 @@
+{
+  "number": 97,
+  "koreanName": "조",
+  "scientificName": "Setaria italica",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "droop-bottlebrush",
+  "height": 0.65,
+  "seed": 1467494221,
+  "variantCount": 2,
+  "slug": "setaria-italica",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "휘어진 병솔형 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-setaria-italica-002-v1",
+  "glb": "097-setaria-italica/ew3d-nature-landscape-plus-setaria-italica-002-v1.glb",
+  "preview": "097-setaria-italica/ew3d-nature-landscape-plus-setaria-italica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.859,
+    "depth": 0.8463,
+    "height": 0.7213
+  },
+  "triangles": 7056,
+  "bytes": 896476,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.1627344351335809,
+        0.0006285134739670169,
+        0.03765274453871234
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.16222958123237147,
+        0.0006285134739670169,
+        0.16399959658345248
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.007958311189374671,
+        0.0006285134739670169,
+        -0.14867517725292081
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.024309564866419137,
+        0.0006285134739670169,
+        0.03765274453871234
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "729fee4757fbf271a3884b029f7cdb2c28b436055857e7b5e2e4f95f16f79415",
+  "fileSHA256": "8cf3a7985830cf7284c7ff3f88a11440d77e1856d41f54de4713328963f6ea4d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

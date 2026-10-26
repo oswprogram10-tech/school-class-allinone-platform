@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 59,
+  "slug": "algebrabalance",
+  "variant": 3,
+  "koreanName": "방정식 저울",
+  "variationName": "플랫폼 등식 저울",
+  "assetId": "ew3d-prop-edu-algebrabalance-003",
+  "glb": "ew3d-prop-edu-algebrabalance-003-v1.glb",
+  "preview": "ew3d-prop-edu-algebrabalance-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.681,
+    "height": 0.749
+  },
+  "triangles": 520,
+  "bytes": 71744,
+  "meshSHA256": "da79c237fc0da8e2d7f309273d03ae5ab7a127bbfec8e56548cf63446424bbc0",
+  "features": [
+    "short-platform equality balance"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

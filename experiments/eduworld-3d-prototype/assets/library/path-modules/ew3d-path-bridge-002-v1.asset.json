@@ -1,0 +1,121 @@
+{
+  "number": 23,
+  "slug": "bridge",
+  "koreanName": "소형 교량",
+  "variant": 2,
+  "variantName": "돌다리",
+  "group": "길·높이 연결",
+  "folder": "path-modules",
+  "assetId": "ew3d-path-bridge-002",
+  "glb": "path-modules/ew3d-path-bridge-002-v1.glb",
+  "preview": "path-modules/ew3d-path-bridge-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.1,
+    "depth": 6.0,
+    "height": 1.5225
+  },
+  "triangles": 264,
+  "bytes": 40804,
+  "geometrySHA256": "d002eba57acf3606ed8cf4fb2029a11cf21cd8daba4927dfcdea3506f59e5488",
+  "fileSHA256": "92f044f2f295185698c9556352a7b7151776fd3b129397695e955a9f322cd911",
+  "anchors": {
+    "entry": {
+      "position": [
+        0.0,
+        0.7749999999999999,
+        -3.0
+      ]
+    },
+    "exit": {
+      "position": [
+        0.0,
+        0.7749999999999999,
+        3.0
+      ]
+    }
+  },
+  "regions": [
+    {
+      "name": "deck",
+      "kind": "walkable-box",
+      "min": [
+        -1.05,
+        0.625,
+        -3.0
+      ],
+      "max": [
+        1.05,
+        0.7749999999999999,
+        3.0
+      ]
+    },
+    {
+      "name": "pier",
+      "kind": "collision-box",
+      "min": [
+        -0.94,
+        0.0,
+        -2.915
+      ],
+      "max": [
+        -0.76,
+        0.6399999999999999,
+        -2.6849999999999996
+      ]
+    },
+    {
+      "name": "pier",
+      "kind": "collision-box",
+      "min": [
+        -0.94,
+        0.0,
+        2.6849999999999996
+      ],
+      "max": [
+        -0.76,
+        0.6399999999999999,
+        2.915
+      ]
+    },
+    {
+      "name": "pier",
+      "kind": "collision-box",
+      "min": [
+        0.76,
+        0.0,
+        -2.915
+      ],
+      "max": [
+        0.94,
+        0.6399999999999999,
+        -2.6849999999999996
+      ]
+    },
+    {
+      "name": "pier",
+      "kind": "collision-box",
+      "min": [
+        0.76,
+        0.0,
+        2.6849999999999996
+      ],
+      "max": [
+        0.94,
+        0.6399999999999999,
+        2.915
+      ]
+    }
+  ],
+  "notes": [
+    "Clear underpass; do not use the full bounds as a solid collider."
+  ],
+  "rule": "길이3~8, 통행 폭1.8~2.5. 입·출구와 상판 높이를 기록하고 하부 빈 공간을 유지합니다. 겹치는 길·보행 판정은 별도 구현입니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "use named regions and preserve openings",
+  "animation": "static; none"
+}

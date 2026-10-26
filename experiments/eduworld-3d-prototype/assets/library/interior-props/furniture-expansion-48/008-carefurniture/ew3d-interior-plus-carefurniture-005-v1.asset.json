@@ -1,0 +1,64 @@
+{
+  "number": 8,
+  "slug": "carefurniture",
+  "koreanName": "돌봄·휴식 가구",
+  "scientificName": "original furniture design",
+  "group": "돌봄·휴식 가구",
+  "form": "carefurniture",
+  "placement": "floor-or-wall-anchor",
+  "kind": "furniture",
+  "variantCount": 6,
+  "designNames": [
+    "머리판 단인 침대",
+    "낮은 데이베드",
+    "쿠션 2인 소파",
+    "옆 난간 돌봄 침상",
+    "경사 등받이 휴식 의자",
+    "ㄱ자 모듈 휴식 벤치"
+  ],
+  "existingRule": "길이1.5~2, 좌·누움 높이0.4~0.6. 사람 비례를 지키고 눕기·앉기 접속점 및 주변 접근 공간을 기록합니다.",
+  "variant": 5,
+  "variantName": "경사 등받이 휴식 의자",
+  "assetId": "ew3d-interior-plus-carefurniture-005-v1",
+  "glb": "008-carefurniture/ew3d-interior-plus-carefurniture-005-v1.glb",
+  "preview": "008-carefurniture/ew3d-interior-plus-carefurniture-005-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.76,
+    "depth": 1.6389,
+    "height": 0.9778
+  },
+  "triangles": 108,
+  "bytes": 19764,
+  "anchors": {
+    "recline": {
+      "position": [
+        0.0,
+        0.54,
+        0.16945053206316005
+      ],
+      "kind": "recline"
+    },
+    "approach": {
+      "position": [
+        -0.6,
+        0.0,
+        0.019450532063160053
+      ],
+      "kind": "approach"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Static furniture; host supplies sitting, storage, interactive displays, wheel movement and door animations.",
+    "Open shelves, knee space and sink openings are actual geometric spaces. Surface, seating, shelf and approach anchors are embedded GLB nodes."
+  ],
+  "geometrySHA256": "afc6fc2e8a9887dc3407d92e7ef42de5ef8b808ce77e085782715e03a3aa2a24",
+  "fileSHA256": "427eef40b8fc46199216f73d508f818ccf3bb2da73e2098a5f451a8350332fad",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

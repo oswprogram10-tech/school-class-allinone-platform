@@ -1,0 +1,73 @@
+{
+  "number": 13,
+  "koreanName": "멕시칸페더그라스",
+  "scientificName": "Nassella tenuissima",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "hair",
+  "height": 0.5,
+  "seed": 1816213977,
+  "variantCount": 2,
+  "slug": "nassella-tenuissima",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "아주 가는 잎과 성긴 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-nassella-tenuissima-001-v1",
+  "glb": "013-nassella-tenuissima/ew3d-nature-landscape-plus-nassella-tenuissima-001-v1.glb",
+  "preview": "013-nassella-tenuissima/ew3d-nature-landscape-plus-nassella-tenuissima-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5276,
+    "depth": 0.4272,
+    "height": 0.5242
+  },
+  "triangles": 3240,
+  "bytes": 415296,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.10761161526613175,
+        0.00044753802447502193,
+        -0.03934601182109432
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.10087238830476213,
+        0.00044753802447502193,
+        0.041713109270032966
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.012388384733868246,
+        0.00044753802447502193,
+        -0.03934601182109432
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "46a7e1464df0cded1977ae0741666aa9a8c74b7e4a4762023f08c43ca7f192ae",
+  "fileSHA256": "f83d65eb5bcd7cf232764c9ea3303e574f95803892068f4894dd1cbaa0999c84",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

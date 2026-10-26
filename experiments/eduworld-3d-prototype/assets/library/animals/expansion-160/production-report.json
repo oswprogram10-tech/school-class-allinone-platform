@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-26",
+  "requestedTypes": 160,
+  "createdGLBs": 160,
+  "previews": 160,
+  "specifications": 160,
+  "uniqueGeometryCount": 160,
+  "triangleCount": 198347,
+  "glbBytes": 26708312,
+  "existing12HashesPreserved": true,
+  "placementCounts": {
+    "flight": 1,
+    "ground": 120,
+    "hanging": 1,
+    "substrate": 5,
+    "underwater": 32,
+    "water-surface": 1
+  },
+  "visualReview": "All 160 reviewed through 20 readable group sheets. Corrections: flatter integrated coat markings, shorter legs/haunches on small and low mammals, tapered tail tufts, fish head/dorsal/round puffer profiles, four-toed arrangements on zygodactyl representatives, removed coincident mallard head, proportional preview-only shadows.",
+  "notImplemented": [
+    "rigging",
+    "animation",
+    "animal AI",
+    "runtime collision",
+    "editor registry",
+    "live deployment"
+  ]
+}

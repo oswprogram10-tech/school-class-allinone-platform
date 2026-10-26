@@ -80,6 +80,7 @@ def essay_bundle(root, teacher):
         modules.append({"path": "/cloud-network-diagnostics-ui.js", "source": (root / "cloud/site/cloud-network-diagnostics-ui.js").read_text(encoding="utf-8")})
         modules.append({"path": "/cloud-email-verification-ui.js", "source": (root / "cloud/site/cloud-email-verification-ui.js").read_text(encoding="utf-8")})
         modules.append({"path": "/cloud-signup-ui.js", "source": (root / "cloud/site/cloud-signup-ui.js").read_text(encoding="utf-8")})
+        modules.append({"path": "/cloud-guardian-teacher-ui.js", "source": (root / "cloud/site/cloud-guardian-teacher-ui.js").read_text(encoding="utf-8")})
     for module in modules:
         module["source"] = module["source"].replace("/api/media-download", "/api/essay/media-download")
         if module["path"].endswith("/essay-stage4.js"):
@@ -97,9 +98,11 @@ def essay_bundle(root, teacher):
 def cloud_teacher_page(data):
     """Adapt only the generated cloud copy; the local teacher app remains unchanged."""
     page = data.decode("utf-8-sig")
-    page = page.replace(
-        "교사용 온라인 배움터입니다. 처음이라면 아래에서 계정을 만든 뒤 개인 운영 설정과 학교 확인을 완료해 주세요. 학생은 선생님이 발급한 개인 입장 QR로 로그인하고, 게임·투표는 별도 안내 QR로 참여합니다.",
-        "교사 이메일과 비밀번호로 로그인합니다. 신규 교사는 학교 초대 코드로 가입 승인을 요청하고, 승인 후 계정을 만들 수 있습니다. 첫 로그인에서 학교 확인 사항·개인정보 정책·기기 환경을 설정합니다.")
+    page = re.sub(
+        r'<p class="login-context">.*?</p>',
+        '<p class="login-context">교사 이메일과 비밀번호로 로그인합니다. 신규 교사는 학교 초대 코드로 가입 승인을 요청하고, 승인 후 계정을 만들 수 있습니다. 첫 로그인에서 학교 확인 사항·개인정보 정책·기기 환경을 설정합니다. '
+        '<a href="/online-scope.html">온라인 제공 기능과 주의 사항</a></p>',
+        page, count=1, flags=re.S)
     page = page.replace('로그인 ID<input name="login" autocomplete="username" required maxlength="80">',
                         '이메일<input name="login" type="email" autocomplete="username" required maxlength="254">')
     page = page.replace('로그인 ID<input name="login" required autocomplete="username" maxlength="80">',
@@ -113,16 +116,17 @@ def cloud_teacher_page(data):
 
 
 def cloud_student_page(data):
-    """Make online student access start from a teacher-issued, one-use QR card."""
+    """Keep online student credentials available from the public login page."""
     page = data.decode("utf-8-sig")
     page = page.replace(
         '선생님이 알려준 학생 ID와 접속 코드를 입력하세요.',
-        '학생은 선생님이 나눠 준 개인 입장 QR을 먼저 스캔해야 로그인할 수 있습니다.')
-    page = page.replace('<form id="login-form" method="post">',
-                        '<form id="login-form" method="post" hidden>')
+        '선생님이 알려준 학생 ID와 숫자 접속 코드를 입력하세요.')
     page = page.replace(
         '<p>로그인 버튼이 계속 비활성 상태라면 연결을 확인하고 화면을 새로 열어 주세요.</p>',
-        '<p>입장 QR이 없거나 만료되었다면 담당 선생님께 새 카드를 요청하세요.</p>')
+        '<p>로그인 정보가 맞지 않으면 담당 선생님께 학생 ID와 접속 코드를 확인해 주세요.</p>')
+    page = page.replace(
+        '<label>접속 코드<input name="password" type="password" autocomplete="current-password" required maxlength="200"></label>',
+        '<label>6자리 숫자 접속 코드<input name="password" type="password" inputmode="numeric" pattern="[0-9]{6}" autocomplete="current-password" required maxlength="6"></label>')
     return page.encode("utf-8")
 
 
@@ -213,8 +217,9 @@ def prepare(root, output):
                 data = re.sub(b"<head\\s*>", lambda match: match.group(0) + STORAGE_SHIM.encode("utf-8"), data, count=1, flags=re.I)
             add("play/" + module_id + "/" + relative.as_posix(), data)
     for path, relative in web_files(root / "cloud" / "site"):
-        if relative.as_posix() in {"index.html", "game-sdk-cloud.js"}:
-            continue  # The site root is the teacher app itself, not a separate landing screen.
+        if relative.as_posix() == "game-sdk-cloud.js":
+            continue  # Added explicitly below as game_sdk.js.
+        # cloud/site/index.html is the public home page and becomes the Hosting root.
         add(relative.as_posix(), canonical_cloud_page(path.read_bytes()) if path.suffix == ".html" else path.read_bytes())
     pdf_vendor = root / "cloud/site/vendor/pdfjs"
     for pdf_license in sorted(pdf_vendor.rglob("LICENSE*.txt")):
@@ -223,7 +228,6 @@ def prepare(root, output):
         add("vendor/pdfjs/" + pdf_license.relative_to(pdf_vendor).as_posix(), pdf_license.read_bytes())
     if teacher_entry_page is None:
         raise ValueError("Teacher entry page is missing from the Hosting build")
-    add("index.html", canonical_cloud_page(teacher_entry_page))
     add("game-gateway.js", (root / "게임_서버" / "game_gateway.js").read_bytes())
     add("game_sdk.js", (root / "cloud/site/game-sdk-cloud.js").read_bytes())
     for teacher, folder in ((True, "교사용_프로그램"), (False, "학생용_프로그램")):

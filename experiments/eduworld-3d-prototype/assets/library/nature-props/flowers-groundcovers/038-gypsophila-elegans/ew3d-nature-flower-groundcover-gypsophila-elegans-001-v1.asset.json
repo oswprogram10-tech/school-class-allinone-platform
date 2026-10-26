@@ -1,0 +1,62 @@
+{
+  "number": 38,
+  "koreanName": "일년생 안개초",
+  "scientificName": "Gypsophila elegans",
+  "modeledTaxon": "Gypsophila elegans",
+  "slug": "gypsophila-elegans",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "일년생 안개초"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-gypsophila-elegans-001-v1",
+  "glb": "038-gypsophila-elegans/ew3d-nature-flower-groundcover-gypsophila-elegans-001-v1.glb",
+  "preview": "038-gypsophila-elegans/ew3d-nature-flower-groundcover-gypsophila-elegans-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3189,
+    "depth": 0.3641,
+    "height": 0.4202
+  },
+  "triangles": 3854,
+  "bytes": 492412,
+  "habit": "clump",
+  "floralArchitecture": "airy",
+  "leafType": "lance",
+  "signature": "clump / airy / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "F2EBDD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.014689541469068479,
+        0.0013802045769832044,
+        0.020936118323298336
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.014689541469068479,
+        0.0013802045769832044,
+        0.020936118323298336
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "6e9318b08a9d03b0cec4c1fec6ea41b4a19cb956adce582eca2d1bb9b038690f",
+  "fileSHA256": "d42cfdc23f302ff435f80ef6e4a92c2529ba75554bad69ee0f5d9ba4d1917662",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

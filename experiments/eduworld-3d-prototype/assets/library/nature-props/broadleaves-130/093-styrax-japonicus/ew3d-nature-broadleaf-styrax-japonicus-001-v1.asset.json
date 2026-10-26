@@ -1,0 +1,79 @@
+{
+  "number": 93,
+  "koreanName": "때죽나무",
+  "scientificName": "Styrax japonicus",
+  "slug": "styrax-japonicus",
+  "groupNumber": 19,
+  "group": "꽃이 돋보이는 나무",
+  "architecture": "flowering",
+  "leafType": "oval",
+  "signature": "가지 아래로 달린 흰 종 모양 꽃",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-styrax-japonicus-001-v1",
+  "glb": "093-styrax-japonicus/ew3d-nature-broadleaf-styrax-japonicus-001-v1.glb",
+  "preview": "093-styrax-japonicus/ew3d-nature-broadleaf-styrax-japonicus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.0835,
+    "depth": 5.4423,
+    "height": 4.1729
+  },
+  "triangles": 5408,
+  "bytes": 689136,
+  "geometrySHA256": "05013cef19e13b8ee446782990a948871c10454e72d8074584a6c8f690607107",
+  "fileSHA256": "98cbdf0953396474b7c508d989edf9c3f69b2ba6eb5045a04ce58ad22e338953",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.05988620891608787,
+        0.0019095367758369109,
+        0.017803228322152087
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.09152634279326098,
+        1.3779095367758367,
+        0.03877058634998879
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.1099674507712049,
+        3.355909536775837,
+        0.027431672911563662
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.21671999999999997,
+      "height": 1.376,
+      "center": [
+        -0.05988620891608787,
+        0.6899095367758369,
+        0.017803228322152087
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

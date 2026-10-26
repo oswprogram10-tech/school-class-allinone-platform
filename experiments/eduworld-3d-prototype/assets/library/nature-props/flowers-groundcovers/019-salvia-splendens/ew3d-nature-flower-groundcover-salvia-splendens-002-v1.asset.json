@@ -1,0 +1,62 @@
+{
+  "number": 19,
+  "koreanName": "샐비어",
+  "scientificName": "Salvia splendens",
+  "modeledTaxon": "Salvia splendens",
+  "slug": "salvia-splendens",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "샐비어"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-salvia-splendens-002-v1",
+  "glb": "019-salvia-splendens/ew3d-nature-flower-groundcover-salvia-splendens-002-v1.glb",
+  "preview": "019-salvia-splendens/ew3d-nature-flower-groundcover-salvia-splendens-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4042,
+    "depth": 0.4376,
+    "height": 0.8118
+  },
+  "triangles": 8950,
+  "bytes": 1134496,
+  "habit": "clump",
+  "floralArchitecture": "tube-spike",
+  "leafType": "oval",
+  "signature": "clump / tube-spike / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "DAA49D",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.008836736363410425,
+        0.0017853562987986227,
+        -0.015340698304515774
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.008836736363410425,
+        0.0017853562987986227,
+        -0.015340698304515774
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "59c1188df0af5b829eb5fcfb204fade17a9778a137e0d5697280b9c8e33dc838",
+  "fileSHA256": "a27481d6b57966c47b42384b123be75300d7ef12496d0163ffcfdcfbd27145b0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

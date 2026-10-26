@@ -1,0 +1,65 @@
+{
+  "number": 261,
+  "koreanName": "향수련",
+  "scientificName": "Nymphaea odorata",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "waterlily",
+  "height": 0.13,
+  "seed": 60899205,
+  "variantCount": 2,
+  "slug": "nymphaea-odorata",
+  "source": {
+    "title": "UF/IFAS Lake Okeechobee aquatic plant guide bibliography",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/357394/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "갈라진 뜬잎·여러 겹 꽃",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-nymphaea-odorata-001-v1",
+  "glb": "261-nymphaea-odorata/ew3d-nature-landscape-plus-nymphaea-odorata-001-v1.glb",
+  "preview": "261-nymphaea-odorata/ew3d-nature-landscape-plus-nymphaea-odorata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8035,
+    "depth": 1.0268,
+    "height": 0.2143
+  },
+  "triangles": 1776,
+  "bytes": 230460,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        -0.022885218131066254,
+        0.12846645359360545,
+        0.0047479145179227245
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        -0.022885218131066254,
+        -0.011533546406394563,
+        0.0047479145179227245
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "7072703edc6a5d7095ab0ed443d1fedb0baedcd23b15cd82406e80934275a761",
+  "fileSHA256": "e723bb65a88df03e6c769eef9cf785bb0a0fb92ca5ced6a610e4046d2c668ec7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

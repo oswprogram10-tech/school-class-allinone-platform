@@ -1,0 +1,101 @@
+{
+  "number": 57,
+  "groupNumber": 8,
+  "group": "해양 포유동물",
+  "koreanName": "큰돌고래",
+  "slug": "bottlenose-dolphin",
+  "silhouetteCue": "긴 부리형 주둥이·등지느러미·수평 꼬리",
+  "habitat": "바다·해안",
+  "placement": "underwater",
+  "scaleClass": "대형–초대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/057-bottlenose-dolphin/ew3d-a160-bottlenose-dolphin-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "bottlenose dolphin",
+  "form": "bottlenose-dolphin",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-bottlenose-dolphin-001-v1",
+  "glb": "057-bottlenose-dolphin/ew3d-a160-bottlenose-dolphin-001-v1.glb",
+  "preview": "057-bottlenose-dolphin/ew3d-a160-bottlenose-dolphin-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0392,
+    "depth": 2.4012,
+    "height": 0.7133
+  },
+  "triangles": 528,
+  "bytes": 74476,
+  "frontAxis": "+Z",
+  "anchors": {
+    "swim-centre": {
+      "position": [
+        -5.551115123125783e-17,
+        0.34113654955442296,
+        0.1051581995773403
+      ],
+      "kind": "swim-centre"
+    },
+    "blowhole": {
+      "position": [
+        -5.551115123125783e-17,
+        0.5510602136765603,
+        0.6299673598826838
+      ],
+      "kind": "anatomical-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.3566369770672878,
+        1.2006133086929118
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "수평 꼬리지느러미·한 쌍 가슴지느러미·종별 머리와 등지느러미"
+  ],
+  "anatomy": {
+    "pectoralFinCount": 2,
+    "tailFlukePlane": "horizontal-XZ",
+    "dorsalFinCount": 1
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "6a9b7ac97e6f6cb0e274d8a5fcf64838920c01489e5a2898b59d8d223cd8d927",
+  "fileSHA256": "071499c8ba0ef5e79147c48877532b616c2e9e668764c4c3eff895342df63aaa",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

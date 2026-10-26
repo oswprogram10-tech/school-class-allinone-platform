@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 29,
+  "slug": "foodweb",
+  "variant": 3,
+  "koreanName": "먹이그물 생태계 디오라마",
+  "variationName": "연안 먹이그물",
+  "assetId": "ew3d-prop-edu-foodweb-003",
+  "glb": "ew3d-prop-edu-foodweb-003-v1.glb",
+  "preview": "ew3d-prop-edu-foodweb-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3235,
+    "depth": 0.9,
+    "height": 0.6724
+  },
+  "triangles": 2100,
+  "bytes": 270816,
+  "meshSHA256": "565512fb7d48e2e178e2449cc9e6a6596741c873e2225c1c0d4a37cba908e556",
+  "features": [
+    "coastal fish and turtle food web"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

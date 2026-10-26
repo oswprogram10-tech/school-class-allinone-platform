@@ -1,0 +1,91 @@
+{
+  "number": 141,
+  "groupNumber": 18,
+  "group": "그 밖의 수중 무척추동물",
+  "koreanName": "말미잘",
+  "slug": "sea-anemone",
+  "silhouetteCue": "붙어 있는 기둥형 몸·윗부분 촉수 고리",
+  "habitat": "바다·갯벌·해양 관찰 수조",
+  "placement": "substrate",
+  "scaleClass": "미소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/141-sea-anemone/ew3d-a160-sea-anemone-001-v1.glb",
+  "actualPlacement": "substrate",
+  "scientificName": "sea anemone",
+  "form": "sea-anemone",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-sea-anemone-001-v1",
+  "glb": "141-sea-anemone/ew3d-a160-sea-anemone-001-v1.glb",
+  "preview": "141-sea-anemone/ew3d-a160-sea-anemone-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.191,
+    "depth": 0.1881,
+    "height": 0.1652
+  },
+  "triangles": 1200,
+  "bytes": 158488,
+  "frontAxis": "+Z",
+  "anchors": {
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "substrate-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "substrate-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.08261000000000002,
+        0.09402944425760563
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "부착 기둥·입 주위를 둘러싼 촉수 고리"
+  ],
+  "anatomy": {
+    "bodyPlan": "sea-anemone"
+  },
+  "recommendedDisplayScale": 1.5710096355257646,
+  "appliedScale": 1.0,
+  "geometrySHA256": "10fcd321fb27ffd840fd20923ca32023db7a816221f7d555ddecafb66e2c8101",
+  "fileSHA256": "3966d590a367a3639cfe36c92006cfa29698fa3311d5910d55f6030a3e6da726",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

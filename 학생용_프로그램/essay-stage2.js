@@ -282,6 +282,308 @@ function renderStage2TeacherTools(parent, assignmentId, studentId, studentName) 
 }
 
 // -----------------------------------------------------------------------------
+// A04 Multi-Activity Lesson Flow editor (reuses existing problems, inquiry
+// activities and game reflection tasks; never edits the source records).
+// -----------------------------------------------------------------------------
+async function lessonFlowEditor(parent, template) {
+  const detail = await api('lesson-template-detail?id=' + encodeURIComponent(template.id));
+  const materials = await api('lesson-template-materials?id=' + encodeURIComponent(template.id));
+  const problems = Array.isArray(materials.problems) ? materials.problems : [];
+  const activityList = Array.isArray(materials.activities) ? materials.activities : [];
+  const classes = await api('classes');
+  const flow = detail.flow && Array.isArray(detail.flow.steps)
+    ? JSON.parse(JSON.stringify(detail.flow)) : {version: 1, steps: []};
+  const activityTitles = {};
+  activityList.forEach(activity => { activityTitles[activity.id] = activity.title; });
+  const kindLabels = {assignment: '과제', inquiry: '탐구 활동', game: '게임 성찰'};
+  const problemTitle = id => (problems.find(p => p.id === id) || {}).title || id;
+  const materialLabel = item => (item.owner_material ? ' · 소유자 공유' : ' · 내 자료');
+  const stepTitle = step => {
+    if (step.kind === 'assignment') return problemTitle(step.problem_id);
+    if (step.kind === 'inquiry') return activityTitles[step.activity_id] || step.activity_id;
+    return step.game_id + (step.reflection_problem_id ? ' · ' + problemTitle(step.reflection_problem_id) : ' · 새 성찰 문제');
+  };
+
+  const panel = card(parent, '수업 흐름 저장·재실행 (A04) — ' + template.title);
+  panel.append(el('p', '도입 질문 → 탐구 → 게임 성찰처럼 이미 만든 자료를 순서대로 묶어 저장하고, 다른 학급에서 같은 순서로 다시 배정합니다. 원본 문제·탐구 활동·게임은 바뀌지 않습니다.', { className: 'muted' }));
+  panel.append(el('p', materials.notice || '내 자료와 이 수업자료 소유자가 공유한 자료만 표시합니다.', { className: 'muted' }));
+
+  const stepsBox = card(panel, '저장된 단계');
+  let dirty = false;
+  const renderSteps = () => {
+    stepsBox.replaceChildren();
+    if (!flow.steps.length) {
+      stepsBox.append(el('p', '아직 저장된 단계가 없습니다.', { className: 'muted' }));
+      return;
+    }
+    flow.steps.forEach((step, index) => {
+      const row = card(stepsBox, (index + 1) + '. ' + kindLabels[step.kind] + (step.label ? ' · ' + step.label : ''));
+      row.append(el('p', '자료: ' + stepTitle(step)));
+      row.append(button('이 단계 삭제', () => {
+        flow.steps.splice(index, 1);
+        dirty = true;
+        renderSteps();
+      }, true));
+    });
+  };
+
+  const builder = card(panel, '단계 추가');
+  const kind = field(builder, '활동 종류', 'flowKind', 'assignment', 'select');
+  option(kind, 'assignment', '과제 (문제 배포)');
+  option(kind, 'inquiry', '탐구 활동 (대상 학급에 새로 복제)');
+  option(kind, 'game', '게임 성찰 과제');
+  const label = field(builder, '단계 이름 (선택)', 'flowLabel', '');
+  const refBox = el('div');
+  builder.append(refBox);
+  let readRef = () => null;
+
+  async function drawRef() {
+    refBox.replaceChildren();
+    readRef = () => null;
+    if (kind.value === 'assignment') {
+      const select = field(refBox, '배포할 문제', 'flowProblem', '', 'select');
+      if (!problems.length) option(select, '', '사용할 수 있는 문제가 없습니다');
+      problems.forEach(problem => option(select, problem.id, problem.title + materialLabel(problem)));
+      readRef = () => select.value ? { problem_id: select.value } : null;
+    } else if (kind.value === 'game') {
+      const game = field(refBox, '게임 ID', 'flowGameId', '');
+      const reflection = field(refBox, '성찰 문제 (선택, 비우면 새 성찰 문제 생성)', 'flowReflection', '', 'select');
+      option(reflection, '', '새 성찰 문제 만들기');
+      problems.forEach(problem => option(reflection, problem.id, problem.title + materialLabel(problem)));
+      readRef = () => game.value.trim()
+        ? { game_id: game.value.trim(), reflection_problem_id: reflection.value || undefined }
+        : null;
+    } else {
+      const select = field(refBox, '탐구 활동', 'flowInquiry', '', 'select');
+      if (!activityList.length) option(select, '', '사용할 수 있는 탐구 활동이 없습니다');
+      else option(select, '', '활동 선택');
+      activityList.forEach(activity => option(select, activity.id,
+        activity.title + (activity.class_id ? ' · ' + activity.class_id : '') + materialLabel(activity)));
+      readRef = () => select.value ? { activity_id: select.value } : null;
+    }
+  }
+  kind.addEventListener('change', drawRef);
+  await drawRef();
+
+  builder.append(button('이 단계 추가', () => {
+    const ref = readRef();
+    if (!ref) throw new Error('추가할 자료를 선택해 주세요.');
+    const step = Object.assign({ kind: kind.value }, ref);
+    if (label.value.trim()) step.label = label.value.trim();
+    flow.steps.push(step);
+    dirty = true;
+    renderSteps();
+  }, true));
+
+  panel.append(button('수업 흐름 저장', async () => {
+    const saved = await api('lesson-flow-save', { id: template.id, flow });
+    flow.steps = saved.flow.steps;
+    dirty = false;
+    renderSteps();
+    notice('수업 흐름을 저장했습니다. 다른 학급에서 다시 실행할 수 있습니다.');
+  }, true));
+
+  const runBox = card(panel, '다른 학급에 재실행');
+  const target = field(runBox, '대상 학급', 'flowTargetClass', '', 'select');
+  if (!classes.length) option(target, '', '먼저 학급을 만들어 주세요');
+  classes.forEach(room => option(target, room.id, room.name));
+  const startsAt = field(runBox, '시작 시간 (선택)', 'flowStartsAt', '', 'datetime-local');
+  const dueAt = field(runBox, '마감 시간 (선택)', 'flowDueAt', '', 'datetime-local');
+  const draft = field(runBox, '초안으로 만들기 (검토 전 권장)', 'flowDraft', '', 'checkbox');
+  draft.checked = true;
+  const resultBox = el('div');
+  runBox.append(resultBox);
+  let pendingRunKey = null;
+  const statusLabels = { completed: '모든 단계 완료', partial: '일부 단계 실패', failed: '실행 실패', running: '실행 중', interrupted: '중단됨' };
+
+  function renderRunResult(result) {
+    resultBox.replaceChildren();
+    const summary = card(resultBox, result.replayed ? '이미 처리한 실행입니다' : '재실행 결과');
+    summary.append(el('p', '상태: ' + (statusLabels[result.status] || result.status)));
+    (result.steps || []).forEach((step, index) => {
+      const row = card(summary, (index + 1) + '. ' + (kindLabels[step.kind] || step.kind) + (step.label ? ' · ' + step.label : ''));
+      row.append(el('p', step.status === 'created' ? '완료'
+        : step.status === 'blocked' ? '차단됨: ' + (step.error || '실행 계약을 확인할 수 없습니다.')
+          : '실패: ' + (step.error || '알 수 없는 오류')));
+      if (step.step_key) row.append(el('p', '단계 키: ' + step.step_key, { className: 'muted' }));
+      if (step.assignment_id) row.append(el('p', '과제 ID: ' + step.assignment_id, { className: 'muted' }));
+      if (step.activity_id) row.append(el('p', '탐구 활동 ID: ' + step.activity_id + (step.entry_code ? ' · 입장 코드 ' + step.entry_code : ''), { className: 'muted' }));
+      if (step.room_code) row.append(el('p', '게임 방 코드: ' + step.room_code, { className: 'muted' }));
+    });
+    if (result.status !== 'completed') {
+      summary.append(el('p', '완료된 단계는 다시 만들지 않고, 실패·중단된 단계만 다시 실행할 수 있습니다.'));
+      summary.append(button('실패한 단계만 다시 실행', async () => {
+        const resumed = await api('lesson-flow-resume', { run_id: result.run_id });
+        renderRunResult(resumed);
+        notice(resumed.status === 'completed' ? '남은 단계를 모두 완료했습니다.' : '일부 단계가 아직 실패했습니다. 결과를 확인해 주세요.');
+      }, true));
+    }
+  }
+
+  runBox.append(button('이 수업 흐름 재실행', async () => {
+    if (!flow.steps.length) throw new Error('먼저 수업 흐름을 저장해 주세요.');
+    if (dirty) throw new Error('변경한 단계를 먼저 저장한 뒤 재실행해 주세요.');
+    if (!target.value) throw new Error('대상 학급을 선택해 주세요.');
+    if (!pendingRunKey) {
+      pendingRunKey = (typeof crypto !== 'undefined' && crypto.randomUUID)
+        ? crypto.randomUUID() : 'flow-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+    }
+    const runKey = pendingRunKey;
+    const result = await api('lesson-flow-run', {
+      id: template.id,
+      class_id: target.value,
+      run_key: runKey,
+      draft: draft.checked,
+      starts_at: startsAt.value || null,
+      due_at: dueAt.value || null
+    });
+    pendingRunKey = null;
+    renderRunResult(result);
+    notice(result.status === 'completed' ? '수업 흐름을 재실행했습니다.' : '일부 단계가 실패했습니다. 결과를 확인해 주세요.');
+  }, true));
+
+  renderSteps();
+  panel.scrollIntoView({ behavior: 'smooth' });
+}
+
+// -----------------------------------------------------------------------------
+// A17 Co-teacher lesson-material workspace (edit + share + revision history)
+// -----------------------------------------------------------------------------
+async function lessonTemplateEditPanel(parent, template) {
+  const panel = card(parent, '수업자료 편집 (A17) — ' + template.title);
+  panel.append(el('p', '제목과 개요를 수정합니다. 저장할 때 확인한 버전과 서버의 최신 버전이 다르면 저장을 멈추고 최신 내용을 다시 불러오도록 안내합니다.', { className: 'muted' }));
+  const body = el('div');
+  panel.append(body);
+  const close = button('편집 닫기', () => panel.remove(), true);
+
+  const draw = detail => {
+    body.replaceChildren();
+    const title = field(body, '수업자료 제목', 'tplTitle', detail.title || '');
+    const overview = field(body, '수업 개요', 'tplOverview', detail.overview || '', 'textarea');
+    body.append(el('p', '현재 버전 ' + (detail.revision || 1)
+      + (detail.role === 'editor' ? ' · 공동 편집자로 저장합니다. 소유 교사와 같은 버전 기록에 남습니다.' : ' · 내가 만든 자료입니다.'),
+      { className: 'muted' }));
+    let expected = Number(detail.revision || 1);
+    body.append(button('변경 내용 저장', async () => {
+      try {
+        await api('lesson-template-save', {
+          id: template.id,
+          expected_revision: expected,
+          title: title.value.trim(),
+          overview: overview.value
+        });
+        notice('수업자료를 저장했습니다. 이전 내용은 버전 기록에 보존됩니다.');
+        await render('templates');
+      } catch (error) {
+        if (error.status === 409) {
+          notice('다른 교사가 먼저 저장했습니다. 최신 내용을 다시 불러온 뒤 다시 편집해 주세요.', true);
+          await reload();
+          return;
+        }
+        throw error;
+      }
+    }, true), close);
+  };
+
+  const reload = async () => {
+    body.replaceChildren(el('p', '최신 내용을 불러오는 중입니다.', { className: 'muted' }));
+    try {
+      draw(await api('lesson-template-detail?id=' + encodeURIComponent(template.id)));
+    } catch (error) {
+      body.replaceChildren(el('p', '수업자료를 불러오지 못했습니다: ' + (error.message || '다시 시도해 주세요.'), { className: 'dashboard-warning' }));
+    }
+  };
+
+  await reload();
+  panel.scrollIntoView({ behavior: 'smooth' });
+}
+
+async function lessonTemplateCollabPanel(parent, template) {
+  const panel = card(parent, '공동 편집자·버전 기록 (A17) — ' + template.title);
+  panel.append(el('p', '공유 권한은 소유 교사만 바꿀 수 있습니다. 공동 편집자는 같은 자료를 편집할 수 있고, 모든 저장은 이전 내용을 버전으로 남깁니다. 학생에게 공개되는 피드백이나 메시지 기능은 없습니다.', { className: 'muted' }));
+  const body = el('div');
+  panel.append(body, button('닫기', () => panel.remove(), true));
+
+  const reload = async () => {
+    body.replaceChildren(el('p', '권한과 버전 기록을 불러오는 중입니다.', { className: 'muted' }));
+    try {
+      const detail = await api('lesson-template-detail?id=' + encodeURIComponent(template.id));
+      body.replaceChildren();
+      const editors = Array.isArray(detail.editors) ? detail.editors : [];
+      const editorBox = card(body, '공동 편집자');
+      if (editors.length) {
+        const list = el('ul');
+        editors.forEach(editor => list.append(el('li', editor.name + ' · ' + stamp(editor.created_at))));
+        editorBox.append(list);
+      } else {
+        editorBox.append(el('p', '아직 공동 편집자가 없습니다.', { className: 'muted' }));
+      }
+      if (detail.role === 'owner') {
+        const login = field(editorBox, '추가할 교사 로그인 ID (여러 명은 쉼표로 구분)', 'tplEditorLogins', '');
+        editorBox.append(el('p', '지정한 목록이 현재 공동 편집자 전체가 됩니다. 빈 칸으로 저장하면 공유가 해제됩니다.', { className: 'muted' }));
+        editorBox.append(button('공동 편집자 저장', async () => {
+          const logins = login.value.split(',').map(value => value.trim()).filter(Boolean);
+          await api('lesson-template-share', { id: template.id, teacher_logins: logins });
+          notice(logins.length ? '공동 편집자를 저장했습니다.' : '공동 편집자 공유를 해제했습니다.');
+          await reload();
+        }, true));
+      } else {
+        editorBox.append(el('p', '공동 편집자는 공유 권한을 바꿀 수 없습니다. 소유 교사에게 요청해 주세요.', { className: 'muted' }));
+      }
+
+      const historyBox = card(body, '버전 기록·복원');
+      const history = await api('lesson-template-revisions?id=' + encodeURIComponent(template.id));
+      const table = el('table'), thead = el('thead'), head = el('tr');
+      ['버전', '편집자', '저장 시각', '상태', ''].forEach(label => head.append(el('th', label)));
+      thead.append(head); table.append(thead);
+      const tbody = el('tbody');
+      history.items.forEach(item => {
+        const row = el('tr');
+        row.append(el('td', 'v' + item.revision));
+        row.append(el('td', item.editor_name || '교사'));
+        row.append(el('td', stamp(item.created_at)));
+        row.append(el('td', item.current ? '현재' : '이전'));
+        const action = el('td');
+        if (!item.current) {
+          action.append(button('이 버전으로 복원', async () => {
+            if (!confirm('v' + item.revision + ' 내용으로 복원할까요? 현재 내용은 새 버전으로 남습니다.')) return;
+            try {
+              await api('lesson-template-restore', {
+                id: template.id,
+                revision_id: item.id,
+                expected_revision: history.current_revision
+              });
+              notice('v' + item.revision + ' 내용으로 복원했습니다. 복원 전 내용도 버전 기록에 남아 있습니다.');
+              await reload();
+              await render('templates');
+            } catch (error) {
+              if (error.status === 409) {
+                notice('다른 교사가 먼저 저장했습니다. 최신 버전 기록을 다시 불러온 뒤 복원해 주세요.', true);
+                await reload();
+                return;
+              }
+              throw error;
+            }
+          }, true));
+        }
+        row.append(action);
+        tbody.append(row);
+      });
+      table.append(tbody);
+      const wrap = el('div', null, { className: 'table-wrap' });
+      wrap.append(table);
+      historyBox.append(wrap);
+      historyBox.append(el('p', '복원은 선택한 버전의 제목·개요·차시 계획·AI 약속·수업 흐름을 새 버전으로 다시 저장합니다. 되돌리기 자체도 새 버전으로 기록됩니다.', { className: 'muted' }));
+    } catch (error) {
+      body.replaceChildren(el('p', '권한·버전 기록을 불러오지 못했습니다: ' + (error.message || '다시 시도해 주세요.'), { className: 'dashboard-warning' }));
+    }
+  };
+
+  await reload();
+  panel.scrollIntoView({ behavior: 'smooth' });
+}
+
+// -----------------------------------------------------------------------------
 // W32 Lesson Templates, Shared Packages & Game Reflection View
 // -----------------------------------------------------------------------------
 async function lessonTemplatesView(parent) {
@@ -296,8 +598,11 @@ async function lessonTemplatesView(parent) {
 
   list.forEach(t => {
     const cardItem = card(grid, t.title);
+    const roleText = t.is_builtin ? '⭐ 기본 탑재 템플릿'
+      : t.role === 'editor' ? '🤝 공동 편집' : '✏️ 내가 만든 자료';
     add(cardItem,
-      el('p', (t.is_builtin ? '⭐ 기본 탑재 템플릿 · ' : '✏️ 교사 제작 · ') + t.subject + ' (' + t.grade_band + ')'),
+      el('p', roleText + ' · ' + t.subject + ' (' + t.grade_band + ') · 버전 ' + (t.revision || 1)
+        + (t.owner_name ? ' · 소유 교사 ' + t.owner_name : '')),
       el('p', t.overview, { className: 'muted' }),
       button('상세 보기 (차시별 계획·AI 약속)', async () => {
         const detail = await api('lesson-template-detail?id=' + encodeURIComponent(t.id));
@@ -327,6 +632,13 @@ async function lessonTemplatesView(parent) {
         await render('templates');
       }, true)
     );
+    if (!t.is_builtin) {
+      cardItem.append(button('수업 흐름 저장·재실행 (A04)', () => lessonFlowEditor(tplBox, t), true));
+      cardItem.append(button('제목·개요 편집 (A17)', () => lessonTemplateEditPanel(tplBox, t), true));
+      cardItem.append(button('공동 편집자·버전 기록 (A17)', () => lessonTemplateCollabPanel(tplBox, t), true));
+    } else {
+      cardItem.append(el('p', '기본 템플릿은 복제한 뒤 수업 흐름을 저장할 수 있습니다.', { className: 'muted' }));
+    }
   });
 
   // 2. Shared Problem Package Export / Import (W09)

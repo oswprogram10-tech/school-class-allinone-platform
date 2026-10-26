@@ -1,0 +1,166 @@
+{
+  "number": 38,
+  "groupNumber": 7,
+  "group": "식음료·조리",
+  "name": "제빵사",
+  "slug": "baker",
+  "kind": "character",
+  "identifyingFeatures": "제빵 모자·빵 쟁반·앞치마",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "제빵사",
+  "scientificName": "baker",
+  "form": "baker",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-baker-001-v1",
+  "glb": "038-baker/ew3d-c132-baker-001-v1.glb",
+  "preview": "038-baker/ew3d-c132-baker-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7061,
+    "depth": 0.6697,
+    "height": 1.9389
+  },
+  "nominalBodyHeightGameUnits": 1.732,
+  "triangles": 1562,
+  "bytes": 206816,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.24485862665897284,
+        1.0194114252740911,
+        0.16995469954481263
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.24485862665897284,
+        1.0194114252740911,
+        0.16995469954481263
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.053968840161569526,
+        1.5401107905366413,
+        0.033033753208978806
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.053968840161569526,
+        1.5401107905366413,
+        0.033033753208978806
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.5191229082515867,
+        -0.13986641990123466
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.10488661609280997
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.114933641084824,
+        0.0,
+        -0.10488661609280997
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.114933641084824,
+        0.0,
+        -0.10488661609280997
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0194114252740911,
+        0.43979890035266017
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.33485948892738615
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "chef 역할 의상",
+    "tray 정적 자세",
+    "chef 머리 장비",
+    "breadtray 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "chef",
+    "headgear": "chef",
+    "primary": "breadtray",
+    "secondary": "none",
+    "pose": "tray"
+  },
+  "visualSignature": "턱선 길이 머리 · chef 역할 의상 · tray 정적 자세 · chef 머리 장비 · breadtray 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "68eaab3cf2ad312f5249498d9ea461782dbb5157193ffd472c18c9e5fac97f08",
+  "fileSHA256": "b9559b4eea4d5112310ed306dfcc12efd23ed63c8ffe67512f129a1548e34cc2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

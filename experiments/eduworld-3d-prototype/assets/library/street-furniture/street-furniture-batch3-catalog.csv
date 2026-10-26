@@ -1,0 +1,25 @@
+﻿slug,variant,koreanName,variationName,glb,preview,width,depth,height,triangles,bytes
+planter,1,화단·플랜터,목재 긴 화단,ew3d-prop-street-planter-001-v1.glb,ew3d-prop-street-planter-001-v1-preview.png,1.5,0.6241,0.8654,1232,160380
+planter,2,화단·플랜터,테라코타 원형 화분,ew3d-prop-street-planter-002-v1.glb,ew3d-prop-street-planter-002-v1-preview.png,1.0,1.0,1.1467,1760,226912
+planter,3,화단·플랜터,단차형 육각 화단,ew3d-prop-street-planter-003-v1.glb,ew3d-prop-street-planter-003-v1-preview.png,1.3333,1.0,0.9167,2088,268272
+bollard,1,볼라드,클래식 구형 마감,ew3d-prop-street-bollard-001-v1.glb,ew3d-prop-street-bollard-001-v1-preview.png,0.3184,0.3184,0.95,384,53560
+bollard,2,볼라드,사각 반사 띠 기둥,ew3d-prop-street-bollard-002-v1.glb,ew3d-prop-street-bollard-002-v1-preview.png,0.304,0.2806,0.95,84,16364
+bollard,3,볼라드,연결형 트윈 볼라드,ew3d-prop-street-bollard-003-v1.glb,ew3d-prop-street-bollard-003-v1-preview.png,1.1,0.24,0.785,1298,168684
+bikerack,1,자전거 거치대,3열 역 U형,ew3d-prop-street-bikerack-001-v1.glb,ew3d-prop-street-bikerack-001-v1-preview.png,1.4692,0.7289,1.0,792,104256
+bikerack,2,자전거 거치대,물결형 연속 레일,ew3d-prop-street-bikerack-002-v1.glb,ew3d-prop-street-bikerack-002-v1-preview.png,1.8,0.3517,0.7758,1316,170328
+bikerack,3,자전거 거치대,삼각 바퀴 슬롯형,ew3d-prop-street-bikerack-003-v1.glb,ew3d-prop-street-bikerack-003-v1-preview.png,1.7614,0.75,0.7341,312,43840
+drinkingfountain,1,식수대,원기둥 공원 식수대,ew3d-prop-street-drinkingfountain-001-v1.glb,ew3d-prop-street-drinkingfountain-001-v1-preview.png,0.6827,0.6827,1.45,584,79488
+drinkingfountain,2,식수대,높낮이 다른 2구 식수대,ew3d-prop-street-drinkingfountain-002-v1.glb,ew3d-prop-street-drinkingfountain-002-v1-preview.png,1.0,0.3604,0.898,784,104668
+drinkingfountain,3,식수대,물병 리필·반려동물 겸용,ew3d-prop-street-drinkingfountain-003-v1.glb,ew3d-prop-street-drinkingfountain-003-v1-preview.png,0.4535,0.7698,1.45,572,78028
+mailbox,1,우편함,둥근 지붕 기둥 우체통,ew3d-prop-street-mailbox-001-v1.glb,ew3d-prop-street-mailbox-001-v1-preview.png,0.4725,0.4808,1.5,234,35328
+mailbox,2,우편함,2구 독립 우편함,ew3d-prop-street-mailbox-002-v1.glb,ew3d-prop-street-mailbox-002-v1-preview.png,1.0,0.5,1.3588,304,44076
+mailbox,3,우편함,6칸 소형 택배 보관함,ew3d-prop-street-mailbox-003-v1.glb,ew3d-prop-street-mailbox-003-v1-preview.png,0.9928,0.518,1.5,234,35312
+infokiosk,1,안내 키오스크,양기둥 지도 안내판,ew3d-prop-street-infokiosk-001-v1.glb,ew3d-prop-street-infokiosk-001-v1-preview.png,1.0473,0.4373,2.1,360,51236
+infokiosk,2,안내 키오스크,버튼형 정보 토템,ew3d-prop-street-infokiosk-002-v1.glb,ew3d-prop-street-infokiosk-002-v1-preview.png,0.8495,0.4656,2.1,428,59796
+infokiosk,3,안내 키오스크,낮은 경사 해설대,ew3d-prop-street-infokiosk-003-v1.glb,ew3d-prop-street-infokiosk-003-v1-preview.png,1.1,0.595,1.0166,276,40624
+treeguard,1,수목 보호대,원형 철제 보호망,ew3d-prop-street-treeguard-001-v1.glb,ew3d-prop-street-treeguard-001-v1-preview.png,1.0519,1.1,2.4517,1642,212112
+treeguard,2,수목 보호대,사각 목재 보호대,ew3d-prop-street-treeguard-002-v1.glb,ew3d-prop-street-treeguard-002-v1-preview.png,1.0178,1.1,2.4517,518,70452
+treeguard,3,수목 보호대,삼각 벌림 지지대,ew3d-prop-street-treeguard-003-v1.glb,ew3d-prop-street-treeguard-003-v1-preview.png,1.0178,1.1,2.4546,818,108280
+draincover,1,배수구·맨홀,원형 맨홀,ew3d-prop-street-draincover-001-v1.glb,ew3d-prop-street-draincover-001-v1-preview.png,0.9,0.9,0.0484,492,66476
+draincover,2,배수구·맨홀,긴 우수 배수구,ew3d-prop-street-draincover-002-v1.glb,ew3d-prop-street-draincover-002-v1-preview.png,1.4,0.4253,0.0742,252,36276
+draincover,3,배수구·맨홀,2분할 사각 배수구,ew3d-prop-street-draincover-003-v1.glb,ew3d-prop-street-draincover-003-v1-preview.png,0.9,0.9,0.0849,312,43840

@@ -1,0 +1,62 @@
+{
+  "number": 26,
+  "koreanName": "캘리포니아양귀비",
+  "scientificName": "Eschscholzia californica",
+  "modeledTaxon": "Eschscholzia californica",
+  "slug": "eschscholzia-californica",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "캘리포니아양귀비"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-eschscholzia-californica-001-v1",
+  "glb": "026-eschscholzia-californica/ew3d-nature-flower-groundcover-eschscholzia-californica-001-v1.glb",
+  "preview": "026-eschscholzia-californica/ew3d-nature-flower-groundcover-eschscholzia-californica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2617,
+    "depth": 0.3095,
+    "height": 0.2582
+  },
+  "triangles": 5288,
+  "bytes": 673100,
+  "habit": "clump",
+  "floralArchitecture": "poppy",
+  "leafType": "thread",
+  "signature": "clump / poppy / thread 잎 / 4갈래 기본 화피",
+  "petalColor": "E4C477",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.010694286119885592,
+        0.0011204358027490373,
+        0.026843218261147092
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.010694286119885592,
+        0.0011204358027490373,
+        0.026843218261147092
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "6ff49b1bbb300d9d88870357176893d79e08a3c4d049eaf21b12323b1b2d1d09",
+  "fileSHA256": "609b6eb63b80faf8513a5e983c16ae62d6bda7740f55e1da4736641ae3cd854b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

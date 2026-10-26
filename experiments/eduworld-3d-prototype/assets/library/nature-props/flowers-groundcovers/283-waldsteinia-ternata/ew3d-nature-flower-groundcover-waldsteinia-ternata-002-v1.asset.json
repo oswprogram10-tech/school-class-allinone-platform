@@ -1,0 +1,86 @@
+{
+  "number": 283,
+  "koreanName": "발트슈타이니아 테르나타",
+  "scientificName": "Waldsteinia ternata",
+  "modeledTaxon": "Waldsteinia ternata",
+  "slug": "waldsteinia-ternata",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "숲개별꽃류"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-waldsteinia-ternata-002-v1",
+  "glb": "283-waldsteinia-ternata/ew3d-nature-flower-groundcover-waldsteinia-ternata-002-v1.glb",
+  "preview": "283-waldsteinia-ternata/ew3d-nature-flower-groundcover-waldsteinia-ternata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3474,
+    "depth": 0.4234,
+    "height": 0.1247
+  },
+  "triangles": 8536,
+  "bytes": 1083400,
+  "habit": "mat",
+  "floralArchitecture": "flat",
+  "leafType": "trifoliate",
+  "signature": "mat / flat / trifoliate 잎 / 5갈래 기본 화피",
+  "petalColor": "E6D181",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.006432786190413722,
+        0.002882822548797539,
+        -0.019336738215966265
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.040800431487347584,
+        0.002882822548797539,
+        -0.008705579711898937
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.07323154441549588,
+        0.002882822548797539,
+        0.018326690670409908
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.05152181395348015,
+        0.002882822548797539,
+        -0.12980257860891548
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.05632895627359351,
+        0.002882822548797539,
+        0.11563317473259355
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "397ac3025fb540862a31afa8581a529175b4e6a62b5cc655e2526ff4e12bbaff",
+  "fileSHA256": "0a10fda84db2b54304a01638d5f41bad35e427fb4a0e2a83da37a1a762cb1f6c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

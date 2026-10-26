@@ -1,0 +1,81 @@
+{
+  "number": 146,
+  "koreanName": "대사초",
+  "scientificName": "Carex siderosticta",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "wide-sedge",
+  "height": 0.24,
+  "seed": 3993495474,
+  "variantCount": 2,
+  "slug": "carex-siderosticta",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "폭이 넓은 사초 잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-siderosticta-002-v1",
+  "glb": "146-carex-siderosticta/ew3d-nature-landscape-plus-carex-siderosticta-002-v1.glb",
+  "preview": "146-carex-siderosticta/ew3d-nature-landscape-plus-carex-siderosticta-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4443,
+    "depth": 0.4457,
+    "height": 0.2808
+  },
+  "triangles": 6096,
+  "bytes": 775520,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.12980371889642134,
+        0.00023162631362672593,
+        0.022248744927976516
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.12037708538865129,
+        0.00023162631362672593,
+        0.11951969023732925
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.0016079033448993842,
+        0.00023162631362672593,
+        -0.12119996627364002
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.014196281103578637,
+        0.00023162631362672593,
+        0.022248744927976516
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "c968d240c1b8e5311a3c8f95f8f62014e06f3a70528503832c5a96b9f21a5d36",
+  "fileSHA256": "e9dccd9ec4e216149e8c6890bb6786908d9797a7b2183c0764ad5becca81e2f1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

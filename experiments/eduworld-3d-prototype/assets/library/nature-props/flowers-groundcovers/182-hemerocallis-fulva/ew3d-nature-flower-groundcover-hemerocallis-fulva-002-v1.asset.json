@@ -1,0 +1,62 @@
+{
+  "number": 182,
+  "koreanName": "원추리",
+  "scientificName": "Hemerocallis fulva",
+  "modeledTaxon": "Hemerocallis fulva",
+  "slug": "hemerocallis-fulva",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "원추리"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-hemerocallis-fulva-002-v1",
+  "glb": "182-hemerocallis-fulva/ew3d-nature-flower-groundcover-hemerocallis-fulva-002-v1.glb",
+  "preview": "182-hemerocallis-fulva/ew3d-nature-flower-groundcover-hemerocallis-fulva-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9274,
+    "depth": 0.9242,
+    "height": 0.6337
+  },
+  "triangles": 1508,
+  "bytes": 196788,
+  "habit": "clump",
+  "floralArchitecture": "lily",
+  "leafType": "blade",
+  "signature": "clump / lily / blade 잎 / 6갈래 기본 화피",
+  "petalColor": "E6C17D",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.009547900350513477,
+        0.0015787053863797367,
+        -0.037215250451410664
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.009547900350513477,
+        0.0015787053863797367,
+        -0.037215250451410664
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "7720ba0a889a4d1c5f8395a9efe8a5f9a39380185a032c75f896df3bb4839b76",
+  "fileSHA256": "be3d11a033deb2567c8bbe867614679e21bd6032391bc120d657d3c1f6ca1c85",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

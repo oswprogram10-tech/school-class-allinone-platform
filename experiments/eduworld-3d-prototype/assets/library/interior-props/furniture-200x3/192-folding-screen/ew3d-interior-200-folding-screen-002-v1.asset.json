@@ -1,0 +1,45 @@
+{
+  "number": 192,
+  "localIndex": 1,
+  "groupNumber": 20,
+  "group": "공간 구획·다목적 가구",
+  "koreanName": "접이식 병풍",
+  "scientificName": "folding screen",
+  "slug": "folding-screen",
+  "form": "folding-screen",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "보강·분할형",
+  "designFeatures": [
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-folding-screen-002-v1",
+  "glb": "192-folding-screen/ew3d-interior-200-folding-screen-002-v1.glb",
+  "preview": "192-folding-screen/ew3d-interior-200-folding-screen-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.92,
+    "depth": 0.1486,
+    "height": 1.7
+  },
+  "triangles": 192,
+  "bytes": 29280,
+  "anchors": {},
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "e75f758c22eff365d933e4716cb4b0b9edf1e689a68cbd688822b225c499b727",
+  "fileSHA256": "67ee62d01abf377d84c43161dc1ef651ae7c71e513f96746d828428827aa7280",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

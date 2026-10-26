@@ -1,0 +1,78 @@
+{
+  "number": 310,
+  "koreanName": "서양측백 저성형",
+  "scientificName": "Thuja low cultivars",
+  "modeledTaxon": "Thuja occidentalis low cultivar",
+  "slug": "thuja-low-cultivars",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "representative-group",
+  "scopeNote": "원 목록의 포괄 항목을 대표 형태로 제작",
+  "sourceLabels": [
+    "눈측백류"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-thuja-low-cultivars-001-v1",
+  "glb": "310-thuja-low-cultivars/ew3d-nature-flower-groundcover-thuja-low-cultivars-001-v1.glb",
+  "preview": "310-thuja-low-cultivars/ew3d-nature-flower-groundcover-thuja-low-cultivars-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8613,
+    "depth": 0.8783,
+    "height": 0.2866
+  },
+  "triangles": 6180,
+  "bytes": 785644,
+  "habit": "conifer-mat",
+  "floralArchitecture": "foliage",
+  "leafType": "scale",
+  "signature": "conifer-mat / foliage / scale 잎",
+  "petalColor": "97B7A6",
+  "foliageColor": "9AB8A3",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0017844221345622857,
+        0.006435646523055813,
+        0.05887908254816318
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.06068730447624218,
+        0.006435646523055813,
+        0.05887908254816318
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.10460432406886476,
+        0.006435646523055813,
+        0.15634052092360223
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.01886254620957496,
+        0.006435646523055813,
+        -0.13573176686114938
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "d0c7396be6b669a56f8a8c0b1a7c63c0be4679f0b5c222792d49f81d3f3e0463",
+  "fileSHA256": "4f4aa5f99d9492fccbd0f67706b5b759cf86a6debe0656564fe850f1496fc15f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

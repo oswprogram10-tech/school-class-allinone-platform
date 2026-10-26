@@ -1,0 +1,97 @@
+{
+  "number": 204,
+  "koreanName": "가느다란흑삼릉형",
+  "scientificName": "Sparganium emersum",
+  "group": "갈대·정수식물",
+  "groupNumber": 4,
+  "kind": "plant",
+  "form": "bur-reed",
+  "height": 0.55,
+  "seed": 674246219,
+  "variantCount": 2,
+  "slug": "sparganium-emersum",
+  "source": {
+    "title": "Wisconsin DNR wetland ecology",
+    "url": "https://dnr.wisconsin.gov/topic/wetlands/ecology"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "여러 층의 가시 열매",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-sparganium-emersum-001-v1",
+  "glb": "204-sparganium-emersum/ew3d-nature-landscape-plus-sparganium-emersum-001-v1.glb",
+  "preview": "204-sparganium-emersum/ew3d-nature-landscape-plus-sparganium-emersum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5652,
+    "depth": 0.501,
+    "height": 0.5786
+  },
+  "triangles": 2840,
+  "bytes": 365972,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.09191919850357315,
+        0.00022032534860268426,
+        0.026869986251443295
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.06096907078174904,
+        0.00022032534860268426,
+        0.08631334171826999
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.011612096022766019,
+        0.00022032534860268426,
+        -0.0607931150384335
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.05746249492958227,
+        0.00022032534860268426,
+        0.09670633357743479
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        -0.08273578621822679,
+        0.00022032534860268426,
+        0.011543094105133137
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        0.00391919850357314,
+        0.00022032534860268426,
+        0.026869986251443295
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "721c3e3a98b2c7aa2f28296b6e7a8720db12fb28b5aa28fbbf01485e95763457",
+  "fileSHA256": "4ff55c34d2edc675f8abb2d2be9aa17bfab75642bfafaef72c20b041bbb9cb2c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

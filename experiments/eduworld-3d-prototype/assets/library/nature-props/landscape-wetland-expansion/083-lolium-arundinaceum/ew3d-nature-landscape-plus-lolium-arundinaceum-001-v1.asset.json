@@ -1,0 +1,73 @@
+{
+  "number": 83,
+  "koreanName": "톨페스큐",
+  "scientificName": "Lolium arundinaceum",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "grain-panicle",
+  "height": 0.3,
+  "seed": 731375456,
+  "variantCount": 2,
+  "slug": "lolium-arundinaceum",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "분지된 낟알 꽃차례",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-lolium-arundinaceum-001-v1",
+  "glb": "083-lolium-arundinaceum/ew3d-nature-landscape-plus-lolium-arundinaceum-001-v1.glb",
+  "preview": "083-lolium-arundinaceum/ew3d-nature-landscape-plus-lolium-arundinaceum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4446,
+    "depth": 0.2782,
+    "height": 0.3194
+  },
+  "triangles": 3240,
+  "bytes": 415280,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.10150978420815648,
+        0.0002703715287177459,
+        -0.03395069066917192
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.10697421936273739,
+        0.0002703715287177459,
+        0.047108430421955366
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.01849021579184351,
+        0.0002703715287177459,
+        -0.03395069066917192
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "06d8388e697ec63d2181ca443edf87dd5132b0f592d546aa7bc03eccfcba0db6",
+  "fileSHA256": "cb062589e54201d51deca563169fafb80e77b662e805ede9146fd2f1c741f176",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,168 @@
+{
+  "number": 25,
+  "family": "riad",
+  "group": "북아프리카 리아드",
+  "region": "북아프리카",
+  "variant": 2,
+  "slug": "tall",
+  "name": "다층 리아드",
+  "features": "세 층의 내부 회랑·높은 난간",
+  "assetId": "glb:regional-riad-002",
+  "glb": "07-riad/ew3d-bld-res-riad-002-v1.glb",
+  "preview": "07-riad/ew3d-bld-res-riad-002-v1-preview.png",
+  "rearPreview": "07-riad/ew3d-bld-res-riad-002-v1-rear.png",
+  "dimensions": {
+    "width": 6.3,
+    "depth": 6.3,
+    "height": 5.53
+  },
+  "bounds": {
+    "min": [
+      -3.15,
+      0.0,
+      -3.15
+    ],
+    "max": [
+      3.15,
+      5.53,
+      3.15
+    ]
+  },
+  "triangles": 3208,
+  "bytes": 409860,
+  "geometrySHA256": "b27a819a11fdcf0b7734357b577f57ea87eafc1fcf9bd2148ab689b8e4a3de90",
+  "fileSHA256": "55becc761fb95808a3bfcd8bb0490f51cbc0acb8755c5186f6a5641bd632fad3",
+  "entrance": {
+    "x": 0.0,
+    "y": 0.15,
+    "z": 3.04
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "ground",
+  "requiresPlacementSupport": true,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        2.7,
+        -2.2
+      ],
+      "size": [
+        5.8,
+        5.1,
+        1.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -2.2,
+        2.7,
+        0.7
+      ],
+      "size": [
+        1.4,
+        5.1,
+        4.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        2.2,
+        2.7,
+        0.7
+      ],
+      "size": [
+        1.4,
+        5.1,
+        4.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -1.72,
+        2.7,
+        2.2
+      ],
+      "size": [
+        2.36,
+        5.1,
+        1.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        1.72,
+        2.7,
+        2.2
+      ],
+      "size": [
+        2.36,
+        5.1,
+        1.4
+      ],
+      "rotation": 0
+    }
+  ],
+  "registrySpec": {
+    "id": "glb:regional-riad-002",
+    "name": "다층 리아드",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 6.3,
+      "depth": 6.3,
+      "height": 5.53
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 6.3,
+      "depth": 6.3,
+      "height": 5.53
+    },
+    "entrance": {
+      "x": 0.0,
+      "z": 3.04
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/07-riad/ew3d-bld-res-riad-002-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/07-riad/ew3d-bld-res-riad-002-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

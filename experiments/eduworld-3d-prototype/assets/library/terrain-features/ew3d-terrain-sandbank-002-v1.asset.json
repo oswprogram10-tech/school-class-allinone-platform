@@ -1,0 +1,33 @@
+{
+  "number": 12,
+  "slug": "sandbank",
+  "koreanName": "해변·모래 언덕",
+  "variant": 2,
+  "variantName": "능선 사구",
+  "group": "지형·수변",
+  "folder": "terrain-features",
+  "assetId": "ew3d-terrain-sandbank-002",
+  "glb": "terrain-features/ew3d-terrain-sandbank-002-v1.glb",
+  "preview": "terrain-features/ew3d-terrain-sandbank-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.0,
+    "depth": 3.0,
+    "height": 1.2297
+  },
+  "triangles": 292,
+  "bytes": 41532,
+  "geometrySHA256": "d307dc87dd1d5d3ac3310c683829cde6b315d3a5c0e5a0b2fe78dccf9f6742b1",
+  "fileSHA256": "af4e5517ac09397f0091057f737d85db0e9182b269f1a2c393e3c1bf964dc441",
+  "anchors": {},
+  "regions": [],
+  "notes": [],
+  "rule": "길이3·6, 높이0.1~1.5. 지형 위에 얹는 얇은 경계로 만들고 잔물결은 넓은 면 변화로 표현합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

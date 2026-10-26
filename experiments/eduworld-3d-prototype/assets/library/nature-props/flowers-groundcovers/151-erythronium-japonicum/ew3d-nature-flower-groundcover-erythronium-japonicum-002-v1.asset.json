@@ -1,0 +1,63 @@
+{
+  "number": 151,
+  "koreanName": "얼레지",
+  "scientificName": "Erythronium japonicum",
+  "modeledTaxon": "Erythronium japonicum",
+  "slug": "erythronium-japonicum",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리",
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "얼레지"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-erythronium-japonicum-002-v1",
+  "glb": "151-erythronium-japonicum/ew3d-nature-flower-groundcover-erythronium-japonicum-002-v1.glb",
+  "preview": "151-erythronium-japonicum/ew3d-nature-flower-groundcover-erythronium-japonicum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2597,
+    "depth": 0.312,
+    "height": 0.3098
+  },
+  "triangles": 2132,
+  "bytes": 275508,
+  "habit": "clump",
+  "floralArchitecture": "reflex-lily",
+  "leafType": "large-oval",
+  "signature": "clump / reflex-lily / large-oval 잎 / 6갈래 기본 화피 / 특징적 반점",
+  "petalColor": "D6AFCD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.02095293506521556,
+        0.0009675244192950537,
+        0.019839134394828067
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.02095293506521556,
+        0.0009675244192950537,
+        0.019839134394828067
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "3a21c0d18099f16088981d166145aa7e2083512597c4a5c86b2498b057b29bf2",
+  "fileSHA256": "50f547a980ce0106f24f6871180f8dcce987c03b53127e4a4cee8170941614c9",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

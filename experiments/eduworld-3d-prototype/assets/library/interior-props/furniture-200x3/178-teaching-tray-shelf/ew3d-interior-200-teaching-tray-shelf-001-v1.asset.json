@@ -1,0 +1,96 @@
+{
+  "number": 178,
+  "localIndex": 7,
+  "groupNumber": 18,
+  "group": "유아·놀이 가구",
+  "koreanName": "교구 트레이 선반",
+  "scientificName": "teaching tray shelf",
+  "slug": "teaching-tray-shelf",
+  "form": "teaching-tray-shelf",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "3열·2단 수납 · 낮은 교구 트레이 앞턱 · 기본 균형형",
+  "designFeatures": [
+    "3열·2단 수납",
+    "낮은 교구 트레이 앞턱",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-teaching-tray-shelf-001-v1",
+  "glb": "178-teaching-tray-shelf/ew3d-interior-200-teaching-tray-shelf-001-v1.glb",
+  "preview": "178-teaching-tray-shelf/ew3d-interior-200-teaching-tray-shelf-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.3925,
+    "height": 0.9
+  },
+  "triangles": 180,
+  "bytes": 29968,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.3666666666666667,
+        0.049,
+        -0.0062500000000000056
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.049,
+        -0.0062500000000000056
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.3666666666666666,
+        0.049,
+        -0.0062500000000000056
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        -0.3666666666666667,
+        0.4765000000000001,
+        -0.0062500000000000056
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        0.0,
+        0.4765000000000001,
+        -0.0062500000000000056
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        0.3666666666666666,
+        0.4765000000000001,
+        -0.0062500000000000056
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "040e224ba1fdc202ca31bd933d488196a0401e2894a67e5399a8c002d4f518d2",
+  "fileSHA256": "824d423f58c4ca63cbaca92f86d0315f1073e0ce4bbfb3ce099b622fafb491ad",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "number": 130,
+  "koreanName": "자카란다",
+  "scientificName": "Jacaranda mimosifolia",
+  "slug": "jacaranda-mimosifolia",
+  "groupNumber": 26,
+  "group": "열대·아열대 나무",
+  "architecture": "jacaranda",
+  "leafType": "bipinnate",
+  "signature": "섬세한 겹잎·보라색 꽃구름",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-jacaranda-mimosifolia-002-v1",
+  "glb": "130-jacaranda-mimosifolia/ew3d-nature-broadleaf-jacaranda-mimosifolia-002-v1.glb",
+  "preview": "130-jacaranda-mimosifolia/ew3d-nature-broadleaf-jacaranda-mimosifolia-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 8.3248,
+    "depth": 8.2587,
+    "height": 5.2866
+  },
+  "triangles": 13468,
+  "bytes": 1704796,
+  "geometrySHA256": "4590dca5098b7d6ca0932bf62db982b50549f2c9e0f9bd2fd8dc63669f6b1e87",
+  "fileSHA256": "e2306a776e6daa45642758946dc0e7ed5d3511d51e507217f2bf5461533366bc",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.15388350643657844,
+        0.010237170221025113,
+        -0.18845133956472937
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.08995104900239508,
+        2.0531171702210256,
+        -0.13241875710671142
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.2738498802397241,
+        4.989757170221026,
+        -0.16272055294476512
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.32175360000000003,
+      "height": 2.0428800000000003,
+      "center": [
+        -0.15388350643657844,
+        1.0316771702210252,
+        -0.18845133956472937
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "number": 54,
+  "slug": "merchandise",
+  "koreanName": "상점 상품·포장",
+  "variant": 2,
+  "variantName": "병 상품",
+  "group": "생활·문화",
+  "folder": "theme-props",
+  "assetId": "ew3d-theme-merchandise-002",
+  "glb": "theme-props/ew3d-theme-merchandise-002-v1.glb",
+  "preview": "theme-props/ew3d-theme-merchandise-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.15,
+    "depth": 0.156,
+    "height": 0.32
+  },
+  "triangles": 140,
+  "bytes": 23044,
+  "geometrySHA256": "c32bb55c1759b9af65fff41d10a87c0c9ae7defc60360f43e5f3bc7751f747ef",
+  "fileSHA256": "d2ef84bd5eb7587709f4e3602036a253f710152b818111a45dba48937b5eede8",
+  "anchors": {},
+  "regions": [],
+  "notes": [],
+  "rule": "폭0.15~0.6. 실존 상표 대신 단순 심볼을 쓰고 품목·개수 판단에 필요한 큰 구분점을 만듭니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

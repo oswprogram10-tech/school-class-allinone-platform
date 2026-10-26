@@ -1,0 +1,54 @@
+{
+  "number": 367,
+  "koreanName": "꼬불꼬불 용버들",
+  "scientificName": "designed landscape asset",
+  "group": "버드나무",
+  "groupNumber": 10,
+  "kind": "extra",
+  "form": "willow",
+  "designIndex": 2,
+  "variantCount": 1,
+  "seed": 9779,
+  "height": 1.0,
+  "slug": "willow-03",
+  "placement": "ground-root",
+  "sourceScope": "게임용 독자 조형",
+  "visualSignature": "꼬불꼬불 용버들",
+  "variant": 1,
+  "variantName": "꼬불꼬불 용버들",
+  "assetId": "ew3d-nature-landscape-plus-willow-03-001-v1",
+  "glb": "367-willow-03/ew3d-nature-landscape-plus-willow-03-001-v1.glb",
+  "preview": "367-willow-03/ew3d-nature-landscape-plus-willow-03-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.6712,
+    "depth": 3.2156,
+    "height": 3.7692
+  },
+  "triangles": 18952,
+  "bytes": 2393584,
+  "anchors": {
+    "placement": {
+      "position": [
+        0.01076634890978545,
+        0.00650896381399308,
+        0.03391951785435543
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "e9c51a09ec1b81b9389fb47a79c4e72ac5bd672fb777bddb089ab4318329488e",
+  "fileSHA256": "11ed05b7d613d49a75492a6d221a66ccd1b07f00dfa8b6d15d95876d29db2d06",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,224 @@
+{
+  "number": 23,
+  "groupNumber": 3,
+  "group": "숲·강가의 소형 포유동물",
+  "koreanName": "수달",
+  "slug": "otter",
+  "silhouetteCue": "매끈한 긴 몸통·점차 가늘어지는 꼬리",
+  "habitat": "숲·강가·도시 녹지",
+  "placement": "ground",
+  "scaleClass": "소형–중형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/023-otter/ew3d-a160-otter-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "otter",
+  "form": "otter",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-otter-001-v1",
+  "glb": "023-otter/ew3d-a160-otter-001-v1.glb",
+  "preview": "023-otter/ew3d-a160-otter-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.26,
+    "depth": 1.341,
+    "height": 0.4372
+  },
+  "triangles": 1072,
+  "bytes": 147924,
+  "frontAxis": "+Z",
+  "anchors": {
+    "hind.left.root": {
+      "position": [
+        -0.0858,
+        0.175,
+        -0.04673702704035654
+      ],
+      "kind": "limb-root"
+    },
+    "hind.left.tip": {
+      "position": [
+        -0.0858,
+        0.02275,
+        -0.032737027040356526
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.left.contact": {
+      "position": [
+        -0.0858,
+        0.0,
+        -0.032737027040356526
+      ],
+      "kind": "ground-contact"
+    },
+    "front.left.root": {
+      "position": [
+        -0.0858,
+        0.175,
+        0.37086297295964343
+      ],
+      "kind": "limb-root"
+    },
+    "front.left.tip": {
+      "position": [
+        -0.0858,
+        0.02275,
+        0.38486297295964345
+      ],
+      "kind": "limb-tip"
+    },
+    "front.left.contact": {
+      "position": [
+        -0.0858,
+        0.0,
+        0.38486297295964345
+      ],
+      "kind": "ground-contact"
+    },
+    "hind.right.root": {
+      "position": [
+        0.0858,
+        0.175,
+        -0.04673702704035654
+      ],
+      "kind": "limb-root"
+    },
+    "hind.right.tip": {
+      "position": [
+        0.0858,
+        0.02275,
+        -0.032737027040356526
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.right.contact": {
+      "position": [
+        0.0858,
+        0.0,
+        -0.032737027040356526
+      ],
+      "kind": "ground-contact"
+    },
+    "front.right.root": {
+      "position": [
+        0.0858,
+        0.175,
+        0.37086297295964343
+      ],
+      "kind": "limb-root"
+    },
+    "front.right.tip": {
+      "position": [
+        0.0858,
+        0.02275,
+        0.38486297295964345
+      ],
+      "kind": "limb-tip"
+    },
+    "front.right.contact": {
+      "position": [
+        0.0858,
+        0.0,
+        0.38486297295964345
+      ],
+      "kind": "ground-contact"
+    },
+    "eye.left": {
+      "position": [
+        -0.06586026142871444,
+        0.3561884618099441,
+        0.5846345968169504
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.06586026142871444,
+        0.3561884618099441,
+        0.5846345968169504
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.2065,
+        0.16206297295964345
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.34650000000000003,
+        0.5131349729596435
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.21857500000000002,
+        0.6704793829561128
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "종별 몸 비율·귀·주둥이·꼬리"
+  ],
+  "anatomy": {
+    "legCount": 4,
+    "bodyPlan": "quadruped",
+    "tailStyle": "otter",
+    "eyeCountRepresented": 2
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "d5f3ddce89cbb3ede597755d77ec61b4702acadf904caeb9b2f8e349d460aa68",
+  "fileSHA256": "e7782c7e2d572dc61384733b80711a695d8df585823b4f1f9a94bde57e7890a1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 40,
+  "slug": "oceancurrents",
+  "variant": 2,
+  "koreanName": "해류 순환 수조 모형",
+  "variationName": "따뜻한 물·찬물 비교",
+  "assetId": "ew3d-prop-edu-oceancurrents-002",
+  "glb": "ew3d-prop-edu-oceancurrents-002-v1.glb",
+  "preview": "ew3d-prop-edu-oceancurrents-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2267,
+    "depth": 0.8,
+    "height": 0.704
+  },
+  "triangles": 1784,
+  "bytes": 231908,
+  "meshSHA256": "9306def0474c687c748aed9abf638195f7ad3f72ff7938325644c277ee6541df",
+  "features": [
+    "warm and cold current depth comparison"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

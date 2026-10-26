@@ -1,0 +1,120 @@
+{
+  "number": 120,
+  "groupNumber": 15,
+  "group": "민물 어류",
+  "koreanName": "피라미",
+  "slug": "pale-chub",
+  "silhouetteCue": "작은 유선형 몸·짧은 지느러미·옆줄",
+  "habitat": "하천·연못·호수·수조",
+  "placement": "underwater",
+  "scaleClass": "미소형–중형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/120-pale-chub/ew3d-a160-pale-chub-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "pale chub",
+  "form": "pale-chub",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-pale-chub-001-v1",
+  "glb": "120-pale-chub/ew3d-a160-pale-chub-001-v1.glb",
+  "preview": "120-pale-chub/ew3d-a160-pale-chub-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0572,
+    "depth": 0.1183,
+    "height": 0.0343
+  },
+  "triangles": 436,
+  "bytes": 64228,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.00396974244832634,
+        0.01604616161663587,
+        0.05484651204889599
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.003969742448326336,
+        0.01604616161663587,
+        0.05484651204889599
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "swim-centre": {
+      "position": [
+        -1.734723475976807e-18,
+        0.015044450746709716,
+        0.012988235175470618
+      ],
+      "kind": "swim-centre"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.017165082516212002,
+        0.059154621967386516
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "작고 가는 몸·은빛 옆면"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "bodyPlan": "fish",
+    "pectoralFinCount": 2,
+    "tailFinPlane": "vertical-YZ"
+  },
+  "recommendedDisplayScale": 2.5357274716876543,
+  "appliedScale": 1.0,
+  "geometrySHA256": "2384fbf100030020adb9a634f8d0f6c14dfd0c37fa4aa6c454fde027021db52a",
+  "fileSHA256": "d68bff0835014e4a3b8beaf98a2e2fd82cbe06e228e70ba86af670d780265088",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "number": 83,
+  "koreanName": "수송",
+  "scientificName": "Glyptostrobus pensilis",
+  "slug": "glyptostrobus-pensilis",
+  "groupNumber": 17,
+  "group": "그 밖의 침엽수",
+  "architecture": "glypto",
+  "signature": "습지형 넓은 밑동·가벼운 잎가지",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-glyptostrobus-pensilis-001-v1",
+  "glb": "083-glyptostrobus-pensilis/ew3d-nature-conifer-glyptostrobus-pensilis-001-v1.glb",
+  "preview": "083-glyptostrobus-pensilis/ew3d-nature-conifer-glyptostrobus-pensilis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.7727,
+    "depth": 3.6311,
+    "height": 6.1331
+  },
+  "triangles": 12020,
+  "bytes": 1522156,
+  "geometrySHA256": "b7cce947249a342e83c9a6a37ad610317db13b6e59e5d9499fa1408c8912d724",
+  "fileSHA256": "ebb4118b80fa1f11ae4a3b73005bebf8ca07fbb1463bdced80c18d516c23d893",
+  "anchors": {
+    "root": {
+      "position": [
+        0.1857034928343626,
+        0.01311198812335383,
+        -0.08957588053371124
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.16026425167411867,
+        1.033111988123354,
+        -0.08003643990343415
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.3113057839927862,
+        5.983111988123354,
+        -0.16711663745215055
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.5481,
+      "height": 1.02,
+      "center": [
+        0.1857034928343626,
+        0.5231119881233538,
+        -0.08957588053371124
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation.",
+    "Deciduous conifer: both variants depict leaf-on growing season."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

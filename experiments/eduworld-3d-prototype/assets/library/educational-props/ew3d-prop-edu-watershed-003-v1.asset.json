@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 37,
+  "slug": "watershed",
+  "variant": 3,
+  "koreanName": "유역·강물 흐름 지형 모형",
+  "variationName": "하구 삼각주 분기형",
+  "assetId": "ew3d-prop-edu-watershed-003",
+  "glb": "ew3d-prop-edu-watershed-003-v1.glb",
+  "preview": "ew3d-prop-edu-watershed-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4891,
+    "depth": 1.0,
+    "height": 0.6642
+  },
+  "triangles": 2842,
+  "bytes": 363680,
+  "meshSHA256": "94a485c54fe8ab267e4b2ff67e4fefc0e7ed97ff4d187c896d902fd8722aec03",
+  "features": [
+    "branching estuary and delta channels"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

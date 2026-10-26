@@ -1,0 +1,97 @@
+{
+  "number": 193,
+  "koreanName": "토피도그라스",
+  "scientificName": "Panicum repens",
+  "group": "갈대·정수식물",
+  "groupNumber": 4,
+  "kind": "plant",
+  "form": "reed",
+  "height": 0.65,
+  "seed": 1166488973,
+  "variantCount": 2,
+  "slug": "panicum-repens",
+  "source": {
+    "title": "UF/IFAS aquatic plant identification cards bibliography",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/349426/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "마디 줄기·긴 잎·원추 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-panicum-repens-001-v1",
+  "glb": "193-panicum-repens/ew3d-nature-landscape-plus-panicum-repens-001-v1.glb",
+  "preview": "193-panicum-repens/ew3d-nature-landscape-plus-panicum-repens-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6679,
+    "depth": 0.5921,
+    "height": 0.778
+  },
+  "triangles": 5380,
+  "bytes": 686012,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.10863178004967738,
+        0.00026248640383730787,
+        0.031755438297160266
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.07205435637843066,
+        0.00026248640383730787,
+        0.10200667657613725
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.013723386208723504,
+        0.00026248640383730787,
+        -0.07184640868178503
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.06791022128041543,
+        0.00026248640383730787,
+        0.11428930331878658
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        -0.09777865643972254,
+        0.00026248640383730787,
+        0.013641838487884621
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        0.004631780049677375,
+        0.00026248640383730787,
+        0.031755438297160266
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "7886db45bcb2bcbfcb6acfa020aed0347edbfc607482b64634aa417dead0520c",
+  "fileSHA256": "3865da35d810cb3dd0a4df3de9414eb44102704bc69629c5126b6d9f75486ee6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

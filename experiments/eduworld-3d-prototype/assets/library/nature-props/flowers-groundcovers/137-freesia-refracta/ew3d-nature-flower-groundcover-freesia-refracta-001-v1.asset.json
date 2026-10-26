@@ -1,0 +1,62 @@
+{
+  "number": 137,
+  "koreanName": "프리지아",
+  "scientificName": "Freesia refracta",
+  "modeledTaxon": "Freesia refracta",
+  "slug": "freesia-refracta",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "프리지아"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-freesia-refracta-001-v1",
+  "glb": "137-freesia-refracta/ew3d-nature-flower-groundcover-freesia-refracta-001-v1.glb",
+  "preview": "137-freesia-refracta/ew3d-nature-flower-groundcover-freesia-refracta-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9154,
+    "depth": 0.4678,
+    "height": 0.5102
+  },
+  "triangles": 2342,
+  "bytes": 301788,
+  "habit": "clump",
+  "floralArchitecture": "freesia",
+  "leafType": "blade",
+  "signature": "clump / freesia / blade 잎 / 5갈래 기본 화피",
+  "petalColor": "EADBAB",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.2082930024657188,
+        0.0011256487936508752,
+        0.04574773394684427
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.2082930024657188,
+        0.0011256487936508752,
+        0.04574773394684427
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "7c4ad14207a1fe6392d1db633a256cd2ca77602e242504b41441a15affd7ff4e",
+  "fileSHA256": "b3d61718ca0c6ec304966bf6b2715bc626c571e73cf4407be1cca843bbdc2337",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

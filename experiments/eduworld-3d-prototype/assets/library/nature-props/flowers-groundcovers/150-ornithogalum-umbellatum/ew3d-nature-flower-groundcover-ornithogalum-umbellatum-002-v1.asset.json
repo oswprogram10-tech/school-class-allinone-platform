@@ -1,0 +1,62 @@
+{
+  "number": 150,
+  "koreanName": "오니소갈룸",
+  "scientificName": "Ornithogalum umbellatum",
+  "modeledTaxon": "Ornithogalum umbellatum",
+  "slug": "ornithogalum-umbellatum",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "오니소갈룸"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-ornithogalum-umbellatum-002-v1",
+  "glb": "150-ornithogalum-umbellatum/ew3d-nature-flower-groundcover-ornithogalum-umbellatum-002-v1.glb",
+  "preview": "150-ornithogalum-umbellatum/ew3d-nature-flower-groundcover-ornithogalum-umbellatum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4222,
+    "depth": 0.4186,
+    "height": 0.2798
+  },
+  "triangles": 1150,
+  "bytes": 151736,
+  "habit": "clump",
+  "floralArchitecture": "star",
+  "leafType": "blade",
+  "signature": "clump / star / blade 잎 / 6갈래 기본 화피",
+  "petalColor": "F0EBDC",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.00381373277067594,
+        0.0010716835617946175,
+        -0.0166928391422477
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.00381373277067594,
+        0.0010716835617946175,
+        -0.0166928391422477
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "1fa59323c92fc2a9ffc3fffa57b3db9667e6526c0d01be5d9ac9906eca8e8b87",
+  "fileSHA256": "ca3709773485155b6cad018bbcc19eed7857458f7e1ff68f23aa9414cdb1a8b2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

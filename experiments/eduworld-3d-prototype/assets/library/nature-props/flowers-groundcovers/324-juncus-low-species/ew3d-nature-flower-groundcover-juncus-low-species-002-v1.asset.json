@@ -1,0 +1,86 @@
+{
+  "number": 324,
+  "koreanName": "골풀류 저성 대표형",
+  "scientificName": "Juncus low species",
+  "modeledTaxon": "Juncus tenuis",
+  "slug": "juncus-low-species",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "representative-group",
+  "scopeNote": "원 목록의 포괄 항목을 대표 형태로 제작",
+  "sourceLabels": [
+    "왜성골풀"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-juncus-low-species-002-v1",
+  "glb": "324-juncus-low-species/ew3d-nature-flower-groundcover-juncus-low-species-002-v1.glb",
+  "preview": "324-juncus-low-species/ew3d-nature-flower-groundcover-juncus-low-species-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2856,
+    "depth": 0.4224,
+    "height": 0.2232
+  },
+  "triangles": 1968,
+  "bytes": 255836,
+  "habit": "grass",
+  "floralArchitecture": "rush",
+  "leafType": "needle",
+  "signature": "grass / rush / needle 잎",
+  "petalColor": "BDAE87",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.020832130075316257,
+        0.0005476169144881062,
+        -0.015315820585953543
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.06528513994823518,
+        0.0005476169144881062,
+        -0.0015648932280052513
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.08221011341699301,
+        0.0005476169144881062,
+        0.033400137742545306
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.07915276796000503,
+        0.0005476169144881062,
+        -0.15819843739549547
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.08537059124030962,
+        0.0005476169144881062,
+        0.15926171654268456
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "066cd1ddbf7854d85c772b76ae06a12e249177c2d402703835f9d5b165fbd586",
+  "fileSHA256": "cfd53c5e7598a014bad176d50196c5dadff50dfa55415268d57a09721fc1ab64",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

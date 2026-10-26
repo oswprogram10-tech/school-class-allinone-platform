@@ -1,0 +1,73 @@
+{
+  "number": 171,
+  "koreanName": "캘리포니아불러시",
+  "scientificName": "Schoenoplectus californicus",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "bulrush",
+  "height": 1.1,
+  "seed": 3308260711,
+  "variantCount": 2,
+  "slug": "schoenoplectus-californicus",
+  "source": {
+    "title": "UF/IFAS Lake Okeechobee aquatic plant guide bibliography",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/357394/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "곧은 줄기 끝의 갈색 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-schoenoplectus-californicus-001-v1",
+  "glb": "171-schoenoplectus-californicus/ew3d-nature-landscape-plus-schoenoplectus-californicus-001-v1.glb",
+  "preview": "171-schoenoplectus-californicus/ew3d-nature-landscape-plus-schoenoplectus-californicus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1973,
+    "depth": 0.9489,
+    "height": 0.9831
+  },
+  "triangles": 2004,
+  "bytes": 259616,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.23809653711522524,
+        0.0009779380456756666,
+        -0.07095374181845807
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.1823462034194108,
+        0.0009779380456756666,
+        0.09251548571531532
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.0039034628847747777,
+        0.0009779380456756666,
+        -0.07095374181845807
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "3b2649f64560df92c5d6156b2dabe6e9063d9e7b2968cfc5eb9aac3195e63d71",
+  "fileSHA256": "3c0d10d8c12fbfcebdc491b26266c1ce6a8e57df212c534560d06965aabc71c3",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,62 @@
+{
+  "number": 118,
+  "koreanName": "스토크시아",
+  "scientificName": "Stokesia laevis",
+  "modeledTaxon": "Stokesia laevis",
+  "slug": "stokesia-laevis",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "스토크시아"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-stokesia-laevis-002-v1",
+  "glb": "118-stokesia-laevis/ew3d-nature-flower-groundcover-stokesia-laevis-002-v1.glb",
+  "preview": "118-stokesia-laevis/ew3d-nature-flower-groundcover-stokesia-laevis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3526,
+    "depth": 0.3842,
+    "height": 0.4447
+  },
+  "triangles": 1548,
+  "bytes": 201804,
+  "habit": "clump",
+  "floralArchitecture": "thistle",
+  "leafType": "oval",
+  "signature": "clump / thistle / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "BCC2DE",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.007865232618141885,
+        0.0013158371118533179,
+        -0.01389948337136876
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.007865232618141885,
+        0.0013158371118533179,
+        -0.01389948337136876
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "2b8f69b3c691a0ecaf893c25be04050c61e285305b2fcfdbbedb1f121587b0a1",
+  "fileSHA256": "7bf2eada5b5f23cb5f669b902a61796a0f97475c1e9c289dae3070d80cb05c4e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

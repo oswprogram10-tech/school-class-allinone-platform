@@ -1,0 +1,80 @@
+{
+  "number": 69,
+  "koreanName": "일본목련",
+  "scientificName": "Magnolia obovata",
+  "slug": "magnolia-obovata",
+  "groupNumber": 14,
+  "group": "목련",
+  "architecture": "magnolia",
+  "leafType": "large-oval",
+  "signature": "매우 큰 잎·크림색 꽃",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-magnolia-obovata-003-v1",
+  "glb": "069-magnolia-obovata/ew3d-nature-broadleaf-magnolia-obovata-003-v1.glb",
+  "preview": "069-magnolia-obovata/ew3d-nature-broadleaf-magnolia-obovata-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.7104,
+    "depth": 5.676,
+    "height": 5.3335
+  },
+  "triangles": 4160,
+  "bytes": 532116,
+  "geometrySHA256": "8f60de32069fc7f5a1c09288a640d2a0814ea7033f8d95e5a5a572364e02fbfa",
+  "fileSHA256": "478b24c4c2195dd3da0d9570c2ccfb8811d55e4ab742527930dcfa7c67f12de9",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        0.11642227473765043,
+        0.010144165446907612,
+        -0.25472740781895786
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.13571970980396572,
+        1.7663041654469076,
+        -0.250316980681872
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.6377006156253272,
+        4.290784165446907,
+        -0.6633632040083586
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.27659519999999993,
+      "height": 1.75616,
+      "center": [
+        0.11642227473765043,
+        0.8882241654469076,
+        -0.25472740781895786
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

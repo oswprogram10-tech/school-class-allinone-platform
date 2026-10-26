@@ -1,0 +1,65 @@
+{
+  "number": 281,
+  "koreanName": "대형생이가래",
+  "scientificName": "Salvinia molesta",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "salvinia",
+  "height": 0.055,
+  "seed": 4023049182,
+  "variantCount": 2,
+  "slug": "salvinia-molesta",
+  "source": {
+    "title": "NC State Extension Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "쌍으로 놓인 주름진 뜬잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-salvinia-molesta-002-v1",
+  "glb": "281-salvinia-molesta/ew3d-nature-landscape-plus-salvinia-molesta-002-v1.glb",
+  "preview": "281-salvinia-molesta/ew3d-nature-landscape-plus-salvinia-molesta-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5182,
+    "depth": 0.4873,
+    "height": 0.1336
+  },
+  "triangles": 12160,
+  "bytes": 1538160,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        -0.009888053165570732,
+        0.133,
+        0.007640177307587981
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        -0.009888053165570732,
+        -0.007000000000000006,
+        0.007640177307587981
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "1e47500fab27b5d967fdd2ee701a57826b4c6dadc79db75c1c18407a15c77311",
+  "fileSHA256": "93ec9b6df2dd7ed18cecdf7ce7543dce2bca541830398b5cdc30b82829b1107c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,61 @@
+{
+  "number": 2,
+  "localIndex": 1,
+  "groupNumber": 1,
+  "group": "의자·스툴",
+  "koreanName": "일체형 쉘 의자",
+  "scientificName": "shell chair",
+  "slug": "shell-chair",
+  "form": "shell-chair",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · four 좌석 프레임 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "four 좌석 프레임",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-shell-chair-001-v1",
+  "glb": "002-shell-chair/ew3d-interior-200-shell-chair-001-v1.glb",
+  "preview": "002-shell-chair/ew3d-interior-200-shell-chair-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.485,
+    "depth": 0.46,
+    "height": 0.7515
+  },
+  "triangles": 136,
+  "bytes": 22528,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        0.0,
+        0.425,
+        0.0
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "afbf8c01e19494aeda1e6a299f0e588933731bf65dfbe8f1039c2bf2e0eaa613",
+  "fileSHA256": "eee682ac8979765b9014fa9f44f53c730ccb29ead2a6a411ef76b54b76f677e5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "number": 190,
+  "localIndex": 9,
+  "groupNumber": 19,
+  "group": "현관·욕실·생활 가구",
+  "koreanName": "벽 부착 접이 벤치",
+  "scientificName": "wall folding bench",
+  "slug": "wall-folding-bench",
+  "form": "wall-folding-bench",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "보강·분할형",
+  "designFeatures": [
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-wall-folding-bench-002-v1",
+  "glb": "190-wall-folding-bench/ew3d-interior-200-wall-folding-bench-002-v1.glb",
+  "preview": "190-wall-folding-bench/ew3d-interior-200-wall-folding-bench-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.008,
+    "depth": 0.4305,
+    "height": 0.4
+  },
+  "triangles": 88,
+  "bytes": 17420,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        0.0,
+        0.36400000000000005,
+        0.005249999999999991
+      ],
+      "kind": "seat"
+    },
+    "wall-mount-01": {
+      "position": [
+        0.0,
+        0.21000000000000002,
+        -0.22575
+      ],
+      "kind": "wall-mount"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "d070712386d388a801ebe028edfe4aa9a4a58d516261af9ebacc900eba99153b",
+  "fileSHA256": "9ee7a565121e953d9ca26c7bf4af29ae0dbc507149b3c47744eedaa3cd23649e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "number": 266,
+  "koreanName": "왜성맥문동",
+  "scientificName": "Ophiopogon japonicus",
+  "modeledTaxon": "Ophiopogon japonicus",
+  "slug": "ophiopogon-japonicus",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "왜성맥문동"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-ophiopogon-japonicus-002-v1",
+  "glb": "266-ophiopogon-japonicus/ew3d-nature-flower-groundcover-ophiopogon-japonicus-002-v1.glb",
+  "preview": "266-ophiopogon-japonicus/ew3d-nature-flower-groundcover-ophiopogon-japonicus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5065,
+    "depth": 0.6693,
+    "height": 0.3594
+  },
+  "triangles": 3024,
+  "bytes": 388684,
+  "habit": "grass",
+  "floralArchitecture": "grass-flower",
+  "leafType": "blade",
+  "signature": "grass / grass-flower / blade 잎 / 5갈래 기본 화피",
+  "petalColor": "BDB4D1",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0046783153709135245,
+        0.0,
+        -0.012811156020478137
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.05370231840663567,
+        0.0,
+        0.0023537452194429334
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.10895950740454774,
+        0.0,
+        0.040914143926857494
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.06899592034024596,
+        0.0,
+        -0.1703860392566795
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.07585310702435699,
+        0.0,
+        0.1797177578737673
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "c6b02d35d80b867506422d6263dbaa7cc5d42105c400b148b307036a49323a36",
+  "fileSHA256": "18917f5295b338ce0b12410a879222ce4cbd44f8854b73a73df87831c697c457",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

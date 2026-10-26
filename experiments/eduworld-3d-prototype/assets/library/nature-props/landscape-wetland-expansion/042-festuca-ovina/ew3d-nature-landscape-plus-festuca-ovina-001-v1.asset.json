@@ -1,0 +1,73 @@
+{
+  "number": 42,
+  "koreanName": "양김의털",
+  "scientificName": "Festuca ovina",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "tuft",
+  "height": 0.25,
+  "seed": 3438859553,
+  "variantCount": 2,
+  "slug": "festuca-ovina",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "낮은 잎 다발",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-festuca-ovina-001-v1",
+  "glb": "042-festuca-ovina/ew3d-nature-landscape-plus-festuca-ovina-001-v1.glb",
+  "preview": "042-festuca-ovina/ew3d-nature-landscape-plus-festuca-ovina-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3983,
+    "depth": 0.2654,
+    "height": 0.2149
+  },
+  "triangles": 1272,
+  "bytes": 166568,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.10508680473822794,
+        0.0002222281997401321,
+        -0.029900837910988583
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.10339719883266593,
+        0.0002222281997401321,
+        0.0511582831801387
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.014913195261772053,
+        0.0002222281997401321,
+        -0.029900837910988583
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "fac5d79b1c42253b95931d90f70f32425d59da2890a419731c0848d25163ba4c",
+  "fileSHA256": "7e283023f3376d568579ffd92ccc9056cc9232adb3382ba354a11f7dd59d277f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

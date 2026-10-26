@@ -1,0 +1,62 @@
+{
+  "number": 206,
+  "koreanName": "나무수국",
+  "scientificName": "Hydrangea paniculata",
+  "modeledTaxon": "Hydrangea paniculata",
+  "slug": "hydrangea-paniculata",
+  "groupNumber": 5,
+  "group": "꽃 관목",
+  "groups": [
+    "꽃 관목"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "나무수국"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-hydrangea-paniculata-002-v1",
+  "glb": "206-hydrangea-paniculata/ew3d-nature-flower-groundcover-hydrangea-paniculata-002-v1.glb",
+  "preview": "206-hydrangea-paniculata/ew3d-nature-flower-groundcover-hydrangea-paniculata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.009,
+    "depth": 1.945,
+    "height": 1.5705
+  },
+  "triangles": 15206,
+  "bytes": 1922744,
+  "habit": "shrub",
+  "floralArchitecture": "hydrangea-panicle",
+  "leafType": "large-oval",
+  "signature": "shrub / hydrangea-panicle / large-oval 잎 / 4갈래 기본 화피",
+  "petalColor": "E9E3D0",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.027223045221582975,
+        0.0,
+        -0.07417100004185195
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.027223045221582975,
+        0.0,
+        -0.07417100004185195
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "4feaf3f7433a6437dec82deafce76ea2efe71c5bec7a582f650105d5443b41ae",
+  "fileSHA256": "a02dd5cf3daf8e2ec99da2f2d30586bf321398eab84f0e84a4182652a2fcb224",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "number": 390,
+  "koreanName": "밝은 석영맥 바위",
+  "scientificName": "designed landscape asset",
+  "group": "바위",
+  "groupNumber": 13,
+  "kind": "extra",
+  "form": "rock",
+  "designIndex": 7,
+  "variantCount": 1,
+  "seed": 11077,
+  "height": 1.0,
+  "slug": "rock-08",
+  "placement": "ground-root",
+  "sourceScope": "게임용 독자 조형",
+  "visualSignature": "밝은 석영맥 바위",
+  "variant": 1,
+  "variantName": "밝은 석영맥 바위",
+  "assetId": "ew3d-nature-landscape-plus-rock-08-001-v1",
+  "glb": "390-rock-08/ew3d-nature-landscape-plus-rock-08-001-v1.glb",
+  "preview": "390-rock-08/ew3d-nature-landscape-plus-rock-08-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.5363,
+    "depth": 1.2223,
+    "height": 0.85
+  },
+  "triangles": 98,
+  "bytes": 18560,
+  "anchors": {
+    "placement": {
+      "position": [
+        -0.0052109026600682395,
+        0.0,
+        -0.061642399272738624
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "ff620b5fb1aa150e6eae7b7d8c694584547122d42f9f0c65100da5a9439d9641",
+  "fileSHA256": "f80c2219b26e7f78fa7e87f99ff9d1e7530d8deb7c3164a20095a143526fcc33",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

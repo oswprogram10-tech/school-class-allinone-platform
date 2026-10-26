@@ -1,0 +1,77 @@
+{
+  "number": 4,
+  "koreanName": "섬잣나무",
+  "scientificName": "Pinus parviflora",
+  "slug": "pinus-parviflora",
+  "groupNumber": 1,
+  "group": "익숙한 소나무류",
+  "architecture": "softpine",
+  "signature": "짧은 5엽 다발·층진 넓은 수관",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-pinus-parviflora-002-v1",
+  "glb": "004-pinus-parviflora/ew3d-nature-conifer-pinus-parviflora-002-v1.glb",
+  "preview": "004-pinus-parviflora/ew3d-nature-conifer-pinus-parviflora-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.7165,
+    "depth": 5.8023,
+    "height": 6.3939
+  },
+  "triangles": 12926,
+  "bytes": 1636276,
+  "geometrySHA256": "c8acf0e71f05feff6ba7ff521f945f03c0ea494e19098143fecf1f74e6c2e392",
+  "fileSHA256": "1caa475c1607f198f299f644806e0264c6ee921a4807d7e9fd9cdc569f392232",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.009770915005777647,
+        0.005750224305569119,
+        -0.1571094379509923
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.09311242453496825,
+        1.749950224305569,
+        -0.0920585721623806
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.04399077624740901,
+        5.790680224305568,
+        -0.36749301962210185
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.26133929999999994,
+      "height": 1.7441999999999998,
+      "center": [
+        -0.009770915005777647,
+        0.877850224305569,
+        -0.1571094379509923
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

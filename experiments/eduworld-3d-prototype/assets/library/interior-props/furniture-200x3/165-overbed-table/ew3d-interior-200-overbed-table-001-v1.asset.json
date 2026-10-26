@@ -1,0 +1,54 @@
+{
+  "number": 165,
+  "localIndex": 4,
+  "groupNumber": 17,
+  "group": "돌봄·의료 가구",
+  "koreanName": "환자용 오버베드 테이블",
+  "scientificName": "overbed table",
+  "slug": "overbed-table",
+  "form": "overbed-table",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "기본 균형형",
+  "designFeatures": [
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-overbed-table-001-v1",
+  "glb": "165-overbed-table/ew3d-interior-200-overbed-table-001-v1.glb",
+  "preview": "165-overbed-table/ew3d-interior-200-overbed-table-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.95,
+    "depth": 0.57,
+    "height": 0.9333
+  },
+  "triangles": 356,
+  "bytes": 50908,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.9372869780703303,
+        0.0
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "213808a8136fb37ac45c7619eea96634d07cd2a95d2dc779fceda32b96ff62b9",
+  "fileSHA256": "6065bfe941230e84d1cb08f0f8626a752c2648f0b0dabb21c956af66a5cc7f7d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

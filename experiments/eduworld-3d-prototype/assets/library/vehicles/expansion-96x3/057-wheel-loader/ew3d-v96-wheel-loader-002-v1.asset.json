@@ -1,0 +1,133 @@
+{
+  "number": 57,
+  "groupNumber": 10,
+  "group": "건설 장비",
+  "name": "휠로더",
+  "slug": "wheel-loader",
+  "identifyingStructure": "큰 네 바퀴·앞 적재 버킷",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "휠로더",
+  "scientificName": "wheel loader",
+  "form": "wheel-loader",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "보강 프레임·확장형",
+  "visualSignature": "2축 바퀴 · 들어 올린 전면 버킷 · 붐 길이·보강부 설계 2",
+  "designFeatures": [
+    "2축 바퀴",
+    "들어 올린 전면 버킷",
+    "붐 길이·보강부 설계 2"
+  ],
+  "assetId": "ew3d-v96-wheel-loader-002-v1",
+  "glb": "057-wheel-loader/ew3d-v96-wheel-loader-002-v1.glb",
+  "preview": "057-wheel-loader/ew3d-v96-wheel-loader-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.38,
+    "depth": 3.065,
+    "height": 1.5917
+  },
+  "triangles": 1684,
+  "bytes": 221084,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.59,
+        0.3217262110200018,
+        1.2025000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.59,
+        0.3217262110200018,
+        1.2025000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.59,
+        0.3217262110200018,
+        -0.27749999999999997
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.59,
+        0.3217262110200018,
+        -0.27749999999999997
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "cab-4": {
+      "position": [
+        -0.0,
+        0.9817262110200018,
+        0.8625
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.5325000000000002
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "4851a889f29a11dc8e69d6c258bc57b8daef6389290a24d301d455fc14e5418e",
+  "fileSHA256": "60b4d6d65611d2b16f5ec83aa856fedbe804f297e1ab4f68a648129bf211d1ba",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

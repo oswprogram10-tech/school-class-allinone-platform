@@ -1,0 +1,70 @@
+{
+  "number": 136,
+  "localIndex": 5,
+  "groupNumber": 14,
+  "group": "카페·식당 가구",
+  "koreanName": "음료 서비스 스테이션",
+  "scientificName": "beverage station",
+  "slug": "beverage-station",
+  "form": "beverage-station",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "1열·2단 수납 · 1분할 전면 · 3열·1단 수납 · 기본 균형형",
+  "designFeatures": [
+    "1열·2단 수납",
+    "1분할 전면",
+    "3열·1단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-beverage-station-001-v1",
+  "glb": "136-beverage-station/ew3d-interior-200-beverage-station-001-v1.glb",
+  "preview": "136-beverage-station/ew3d-interior-200-beverage-station-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.86,
+    "depth": 0.758,
+    "height": 1.42
+  },
+  "triangles": 348,
+  "bytes": 50468,
+  "anchors": {
+    "static-hinge-reference-00": {
+      "position": [
+        -0.8875000000000001,
+        0.41,
+        0.32299999999999995
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "display-surface-01": {
+      "position": [
+        0.0,
+        0.874,
+        -0.019000000000000045
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "9ac0607e449b3add8caf04cb0c9b25968e66a3d2d21f5e5fd2519a6f60a9c063",
+  "fileSHA256": "7a31321546d559b4c52102e2542a99c2805b8002baa5ff53329abecadaa45680",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

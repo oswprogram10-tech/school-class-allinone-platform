@@ -1,0 +1,143 @@
+{
+  "number": 146,
+  "groupNumber": 19,
+  "group": "날개·꽃 주변 관찰 곤충",
+  "koreanName": "호박벌",
+  "slug": "bumblebee",
+  "silhouetteCue": "둥글고 털 많은 몸·굵은 띠 무늬",
+  "habitat": "풀밭·정원·숲",
+  "placement": "ground",
+  "scaleClass": "미소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/146-bumblebee/ew3d-a160-bumblebee-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "bumblebee",
+  "form": "bumblebee",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-bumblebee-001-v1",
+  "glb": "146-bumblebee/ew3d-a160-bumblebee-001-v1.glb",
+  "preview": "146-bumblebee/ew3d-a160-bumblebee-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0295,
+    "depth": 0.0359,
+    "height": 0.0157
+  },
+  "triangles": 1512,
+  "bytes": 200088,
+  "frontAxis": "+Z",
+  "anchors": {
+    "leg.-1.0": {
+      "position": [
+        -0.012088888888888889,
+        0.00010522226242108955,
+        0.009603049243651846
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.1": {
+      "position": [
+        -0.012088888888888889,
+        0.00010522226242108955,
+        0.0016697159103185113
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.2": {
+      "position": [
+        -0.012088888888888889,
+        0.00010522226242108955,
+        -0.006263617423014821
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.0": {
+      "position": [
+        0.012088888888888889,
+        0.00010522226242108955,
+        0.009603049243651846
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.1": {
+      "position": [
+        0.012088888888888889,
+        0.00010522226242108955,
+        0.0016697159103185113
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.2": {
+      "position": [
+        0.012088888888888889,
+        0.00010522226242108955,
+        -0.006263617423014821
+      ],
+      "kind": "limb-tip"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "ground-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "ground-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.007860765111098246,
+        0.017974728534125933
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "세 몸 구역·여섯 다리·두 쌍의 밝은 불투명 날개·배의 줄"
+  ],
+  "anatomy": {
+    "bodyPlan": "adult-insect",
+    "legCount": 6,
+    "antennaCount": 2,
+    "visibleBodyRegions": 3,
+    "wingCountRepresented": 4
+  },
+  "recommendedDisplayScale": 8.34504953525264,
+  "appliedScale": 1.0,
+  "geometrySHA256": "5478929c735d497dcf3ee4115c986456ffcfe79cc216ae76a65b228cbc230ba2",
+  "fileSHA256": "6fd66005d6e0bd11848f02da38341c799ab9a9ae20f67fa08578373edd8a725b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

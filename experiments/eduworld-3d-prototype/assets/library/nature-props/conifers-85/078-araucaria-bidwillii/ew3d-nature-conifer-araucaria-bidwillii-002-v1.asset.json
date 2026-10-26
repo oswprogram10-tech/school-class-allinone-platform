@@ -1,0 +1,77 @@
+{
+  "number": 78,
+  "koreanName": "부냐파인",
+  "scientificName": "Araucaria bidwillii",
+  "slug": "araucaria-bidwillii",
+  "groupNumber": 16,
+  "group": "남반구 침엽수",
+  "architecture": "bunya",
+  "signature": "둥근 윗수관·두꺼운 가지·큰 구과",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-araucaria-bidwillii-002-v1",
+  "glb": "078-araucaria-bidwillii/ew3d-nature-conifer-araucaria-bidwillii-002-v1.glb",
+  "preview": "078-araucaria-bidwillii/ew3d-nature-conifer-araucaria-bidwillii-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.9624,
+    "depth": 4.6403,
+    "height": 7.2323
+  },
+  "triangles": 19022,
+  "bytes": 2404308,
+  "geometrySHA256": "6e3d8a13aaf4e4f08e55ca0d1f6a9b22bf31589275a5c1a0e4b9a21bcce5236d",
+  "fileSHA256": "09eee5a2aac27822419fd12dff89bae6d530bf9a8a2c0c578cd2ac2296f4a5e9",
+  "anchors": {
+    "root": {
+      "position": [
+        0.033139982836277726,
+        0.022947023025287845,
+        -0.151205367274998
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.13244596013906224,
+        1.648587023025288,
+        -0.09813811482248833
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.4508855587516097,
+        7.055607023025288,
+        -0.40696579989477827
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3177066,
+      "height": 1.62564,
+      "center": [
+        0.033139982836277726,
+        0.8357670230252878,
+        -0.151205367274998
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

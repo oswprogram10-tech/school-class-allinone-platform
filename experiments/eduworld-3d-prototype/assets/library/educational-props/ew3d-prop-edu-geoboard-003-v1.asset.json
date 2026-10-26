@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 55,
+  "slug": "geoboard",
+  "variant": 3,
+  "koreanName": "대형 지오보드",
+  "variationName": "원형 핀 내접 도형",
+  "assetId": "ew3d-prop-edu-geoboard-003",
+  "glb": "ew3d-prop-edu-geoboard-003-v1.glb",
+  "preview": "ew3d-prop-edu-geoboard-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9596,
+    "depth": 0.4213,
+    "height": 1.1
+  },
+  "triangles": 762,
+  "bytes": 102256,
+  "meshSHA256": "644fb1d7447464443d5f4e701007fa8e7bbc1be8d61517a74cf594bea4f2c39e",
+  "features": [
+    "circular peg arrangement and inscribed polygons"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

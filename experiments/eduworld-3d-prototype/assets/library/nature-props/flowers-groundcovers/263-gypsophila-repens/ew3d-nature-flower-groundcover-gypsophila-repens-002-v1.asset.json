@@ -1,0 +1,86 @@
+{
+  "number": 263,
+  "koreanName": "포복안개초",
+  "scientificName": "Gypsophila repens",
+  "modeledTaxon": "Gypsophila repens",
+  "slug": "gypsophila-repens",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "포복안개초"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-gypsophila-repens-002-v1",
+  "glb": "263-gypsophila-repens/ew3d-nature-flower-groundcover-gypsophila-repens-002-v1.glb",
+  "preview": "263-gypsophila-repens/ew3d-nature-flower-groundcover-gypsophila-repens-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3145,
+    "depth": 0.4185,
+    "height": 0.1329
+  },
+  "triangles": 15032,
+  "bytes": 1901840,
+  "habit": "mat",
+  "floralArchitecture": "airy",
+  "leafType": "lance",
+  "signature": "mat / airy / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "F2EBDD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.015760448221412218,
+        0.002379365171764242,
+        0.013859815234515682
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.049658130105510505,
+        0.002379365171764242,
+        0.024345597019002713
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.06281450543215335,
+        0.002379365171764242,
+        0.05100821222314032
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.060232902076493754,
+        0.002379365171764242,
+        -0.09509545022947694
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.0649743087027233,
+        0.002379365171764242,
+        0.14698407014129264
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "599fbfac17876c05399ef4ac9f1f404b6c6a7567aeb9efbe9420f35b64856607",
+  "fileSHA256": "4cfe57ae295b5ea219bd6b36226d7e43e10306063787f9c99983ee8640b0d332",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

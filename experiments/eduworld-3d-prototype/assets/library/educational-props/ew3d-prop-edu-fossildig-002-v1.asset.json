@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 35,
+  "slug": "fossildig",
+  "variant": 2,
+  "koreanName": "화석 발굴 모래 상자",
+  "variationName": "암모나이트·치아 화석",
+  "assetId": "ew3d-prop-edu-fossildig-002",
+  "glb": "ew3d-prop-edu-fossildig-002-v1.glb",
+  "preview": "ew3d-prop-edu-fossildig-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4,
+    "depth": 0.9496,
+    "height": 0.4825
+  },
+  "triangles": 1588,
+  "bytes": 206340,
+  "meshSHA256": "8145bf53dd9a9e0c3b06c9bdb268501b196a6041e61b15378ba752960369ee7c",
+  "features": [
+    "ammonite spiral and fossil teeth"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

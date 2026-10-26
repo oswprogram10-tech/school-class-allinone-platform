@@ -1,0 +1,33 @@
+{
+  "number": 32,
+  "slug": "aquaticlife",
+  "koreanName": "수중 생물",
+  "variant": 2,
+  "variantName": "바다거북",
+  "group": "동물",
+  "folder": "animals",
+  "assetId": "ew3d-animals-aquaticlife-002",
+  "glb": "animals/ew3d-animals-aquaticlife-002-v1.glb",
+  "preview": "animals/ew3d-animals-aquaticlife-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8253,
+    "depth": 0.8423,
+    "height": 0.34
+  },
+  "triangles": 640,
+  "bytes": 86000,
+  "geometrySHA256": "778ad32544c2f2e26ce5a634f47d3a9de4a2100773208652a01653d2df8b5f1a",
+  "fileSHA256": "7202a8f4fcbc8875a86e33809f6257abff2996b2261abdb97f6c0a40da75c848",
+  "anchors": {},
+  "regions": [],
+  "notes": [],
+  "rule": "몸길이0.2~1.2. 지느러미·등딱지·집게의 종별 특징을 살리고 물속 기준점과 바닥 접지형을 구별합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "non-blocking decoration",
+  "animation": "static; none"
+}

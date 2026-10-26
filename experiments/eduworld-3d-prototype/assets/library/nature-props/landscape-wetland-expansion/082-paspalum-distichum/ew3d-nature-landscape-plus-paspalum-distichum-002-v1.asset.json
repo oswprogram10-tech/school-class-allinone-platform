@@ -1,0 +1,81 @@
+{
+  "number": 82,
+  "koreanName": "물참새피",
+  "scientificName": "Paspalum distichum",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "fork-spike",
+  "height": 0.25,
+  "seed": 2388807451,
+  "variantCount": 2,
+  "slug": "paspalum-distichum",
+  "source": {
+    "title": "UF/IFAS aquatic plant identification cards bibliography",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/349426/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "두 갈래 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-paspalum-distichum-002-v1",
+  "glb": "082-paspalum-distichum/ew3d-nature-landscape-plus-paspalum-distichum-002-v1.glb",
+  "preview": "082-paspalum-distichum/ew3d-nature-landscape-plus-paspalum-distichum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4524,
+    "depth": 0.4217,
+    "height": 0.2536
+  },
+  "triangles": 3792,
+  "bytes": 485188,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.13587697205788776,
+        0.0002456455754845039,
+        0.01853175000340858
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.11430383222718488,
+        0.0002456455754845039,
+        0.11580269531276131
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.004465349816567026,
+        0.0002456455754845039,
+        -0.12491696119820796
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.008123027942112226,
+        0.0002456455754845039,
+        0.01853175000340858
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "d68c176f46258448de9949cd6a4efdba4f176fa6c7b34d1941326af93f077031",
+  "fileSHA256": "c6f47f7e86016ea25b78b52e3942aca0965c34f867234eb2635e17ac26f056e8",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

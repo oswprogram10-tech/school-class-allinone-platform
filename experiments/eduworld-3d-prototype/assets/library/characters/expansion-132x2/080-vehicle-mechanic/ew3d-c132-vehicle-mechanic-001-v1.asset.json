@@ -1,0 +1,167 @@
+{
+  "number": 80,
+  "groupNumber": 14,
+  "group": "제조·정비·물류",
+  "name": "자동차 정비사",
+  "slug": "vehicle-mechanic",
+  "kind": "character",
+  "identifyingFeatures": "작업복·휴대 공구함·점검판",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "자동차 정비사",
+  "scientificName": "vehicle mechanic",
+  "form": "vehicle-mechanic",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-vehicle-mechanic-001-v1",
+  "glb": "080-vehicle-mechanic/ew3d-c132-vehicle-mechanic-001-v1.glb",
+  "preview": "080-vehicle-mechanic/ew3d-c132-vehicle-mechanic-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.793,
+    "depth": 0.4406,
+    "height": 1.7283
+  },
+  "nominalBodyHeightGameUnits": 1.678,
+  "triangles": 986,
+  "bytes": 135232,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.29097827814847077,
+        0.9004847085978072,
+        0.036309867282169644
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.26093170454050785,
+        0.9004847085978072,
+        0.08956433929601845
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.0818334426031736,
+        1.4920934795152911,
+        0.1408822850548182
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.022738975169474977,
+        1.4920934795152911,
+        0.1408822850548182
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.029547233716849308,
+        1.4717599538372763,
+        -0.026627236006924404
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.029547233716849308,
+        0.0,
+        0.00726197345643393
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.14089749338216956,
+        0.0,
+        0.00726197345643393
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.08180302594847094,
+        0.0,
+        0.00726197345643393
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.029547233716849308,
+        0.9876283900750144,
+        0.5349653779572994
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.029547233716849308,
+        0.05,
+        0.22027986151182918
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "coverall 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "pouch 착용 소품",
+    "toolcase 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "coverall",
+    "headgear": "cap",
+    "primary": "toolcase",
+    "secondary": "pouch",
+    "pose": "single"
+  },
+  "visualSignature": "짧은 머리 · coverall 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · toolcase 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "b9277dc8c223f5267b7ee9685b8997e8deca148f9403d7bc543c31332575f58d",
+  "fileSHA256": "da96c4859b2a4b5d89ea75e71d716a3bc736dde1ea0b07d4201943c5e9332a6e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

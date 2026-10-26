@@ -1,0 +1,62 @@
+{
+  "number": 199,
+  "koreanName": "금꿩의다리",
+  "scientificName": "Thalictrum rochebrunianum",
+  "modeledTaxon": "Thalictrum rochebrunianum",
+  "slug": "thalictrum-rochebrunianum",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "금꿩의다리"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-thalictrum-rochebrunianum-001-v1",
+  "glb": "199-thalictrum-rochebrunianum/ew3d-nature-flower-groundcover-thalictrum-rochebrunianum-001-v1.glb",
+  "preview": "199-thalictrum-rochebrunianum/ew3d-nature-flower-groundcover-thalictrum-rochebrunianum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5541,
+    "depth": 0.6155,
+    "height": 0.8336
+  },
+  "triangles": 4430,
+  "bytes": 564972,
+  "habit": "clump",
+  "floralArchitecture": "airy",
+  "leafType": "trifoliate",
+  "signature": "clump / airy / trifoliate 잎 / 5갈래 기본 화피",
+  "petalColor": "CBB6D7",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.002537008459832041,
+        0.002221382253458539,
+        0.025333783080875888
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.002537008459832041,
+        0.002221382253458539,
+        0.025333783080875888
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "1d1dc204e10d0f2af4852bbc3f8cbc3266856ef7406bcc3ca07e925771adb1f5",
+  "fileSHA256": "fc2b472aaa854fcab7ed346843a2fc2b67fff880e8e15a42fa50408ce8d333cb",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

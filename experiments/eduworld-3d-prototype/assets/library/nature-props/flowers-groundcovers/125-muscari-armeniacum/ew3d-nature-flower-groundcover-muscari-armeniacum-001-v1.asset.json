@@ -1,0 +1,62 @@
+{
+  "number": 125,
+  "koreanName": "무스카리",
+  "scientificName": "Muscari armeniacum",
+  "modeledTaxon": "Muscari armeniacum",
+  "slug": "muscari-armeniacum",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "무스카리"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-muscari-armeniacum-001-v1",
+  "glb": "125-muscari-armeniacum/ew3d-nature-flower-groundcover-muscari-armeniacum-001-v1.glb",
+  "preview": "125-muscari-armeniacum/ew3d-nature-flower-groundcover-muscari-armeniacum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.247,
+    "depth": 0.2397,
+    "height": 0.3891
+  },
+  "triangles": 6524,
+  "bytes": 828764,
+  "habit": "clump",
+  "floralArchitecture": "grape",
+  "leafType": "blade",
+  "signature": "clump / grape / blade 잎 / 5갈래 기본 화피",
+  "petalColor": "A4B0D1",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.003341538685555645,
+        0.00044877329133750167,
+        0.012993584757618713
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.003341538685555645,
+        0.00044877329133750167,
+        0.012993584757618713
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "4d3672f3893c7300fedc3e9ebcf80f7bdf0b81c024f846f918e11274575658b4",
+  "fileSHA256": "850fdf45097fd7b0bbe5b562ba5aec20e438431c1b055e51c41e831ec86e6536",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

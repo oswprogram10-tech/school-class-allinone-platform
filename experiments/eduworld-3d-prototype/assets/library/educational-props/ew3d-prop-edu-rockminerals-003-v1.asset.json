@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 34,
+  "slug": "rockminerals",
+  "variant": 3,
+  "koreanName": "암석·광물 표본 진열장",
+  "variationName": "회전식 결정 표본대",
+  "assetId": "ew3d-prop-edu-rockminerals-003",
+  "glb": "ew3d-prop-edu-rockminerals-003-v1.glb",
+  "preview": "ew3d-prop-edu-rockminerals-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7647,
+    "depth": 0.65,
+    "height": 0.4932
+  },
+  "triangles": 420,
+  "bytes": 59184,
+  "meshSHA256": "e8847652c79ff8027dfbd1b996023fec0ffa759f1ea63590d0f072ed93620f8c",
+  "features": [
+    "round mineral study turntable"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

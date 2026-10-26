@@ -1,0 +1,147 @@
+{
+  "number": 74,
+  "groupNumber": 10,
+  "group": "숲·도심의 작은 조류",
+  "koreanName": "박새",
+  "slug": "great-tit",
+  "silhouetteCue": "작은 몸통·검은 머리와 가슴 무늬",
+  "habitat": "숲·정원·도시 녹지",
+  "placement": "ground",
+  "scaleClass": "소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/074-great-tit/ew3d-a160-great-tit-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "great tit",
+  "form": "great-tit",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-great-tit-001-v1",
+  "glb": "074-great-tit/ew3d-a160-great-tit-001-v1.glb",
+  "preview": "074-great-tit/ew3d-a160-great-tit-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0925,
+    "depth": 0.2235,
+    "height": 0.1648
+  },
+  "triangles": 1132,
+  "bytes": 152888,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.02180304698542312,
+        0.14181260660438844,
+        0.07810286110375717
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.02180304698542312,
+        0.14181260660438844,
+        0.07810286110375717
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.025500000000000002,
+        0.0,
+        0.017359268292682917
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.025500000000000002,
+        0.0,
+        0.017359268292682917
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.10146410161513775,
+        0.009859268292682917
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.13778910161513777,
+        0.06085926829268292
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.08239455080756887,
+        0.11175926829268293
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "검은 머리와 턱·밝은 배·짧은 부리"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 3,
+    "rearToesPerFoot": 1,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.3421705625986167,
+  "appliedScale": 1.0,
+  "geometrySHA256": "6bcc0ece914a0997743985ac7b25056ba8ed3006791f8650eb4b17157ab5ced9",
+  "fileSHA256": "5f5a4cd0ae008a6fd15701cb9a59d09ed9b299aa891127aeed3d3de3ed180566",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

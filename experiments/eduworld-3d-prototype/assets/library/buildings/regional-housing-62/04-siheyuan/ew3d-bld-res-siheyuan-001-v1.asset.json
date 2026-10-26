@@ -1,0 +1,168 @@
+{
+  "number": 13,
+  "family": "siheyuan",
+  "group": "중국 사합원",
+  "region": "중국",
+  "variant": 1,
+  "slug": "compact",
+  "name": "소형 사합원",
+  "features": "작은 중정·좌우 날개",
+  "assetId": "glb:regional-siheyuan-001",
+  "glb": "04-siheyuan/ew3d-bld-res-siheyuan-001-v1.glb",
+  "preview": "04-siheyuan/ew3d-bld-res-siheyuan-001-v1-preview.png",
+  "rearPreview": "04-siheyuan/ew3d-bld-res-siheyuan-001-v1-rear.png",
+  "dimensions": {
+    "width": 5.4,
+    "depth": 5.625,
+    "height": 2.9383
+  },
+  "bounds": {
+    "min": [
+      -2.7,
+      0.0,
+      -2.8125
+    ],
+    "max": [
+      2.7,
+      2.9383,
+      2.8125
+    ]
+  },
+  "triangles": 12592,
+  "bytes": 1592300,
+  "geometrySHA256": "e413da9a12db57a580e9538d0d67bc0d035f6e8c7b69cb61eae33f8afa2b2e3f",
+  "fileSHA256": "959a38f9ff701c5afb41d0d3b1fe7a05551823146f372b83407b19c9c02d37db",
+  "entrance": {
+    "x": 0.0,
+    "y": 0.15,
+    "z": 2.5725
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "ground",
+  "requiresPlacementSupport": true,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.125,
+        -1.8675
+      ],
+      "size": [
+        5,
+        1.95,
+        1.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -1.8,
+        1.125,
+        0.6325
+      ],
+      "size": [
+        1.4,
+        1.95,
+        3.6
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        1.8,
+        1.125,
+        0.6325
+      ],
+      "size": [
+        1.4,
+        1.95,
+        3.6
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -1.52,
+        1.125,
+        1.7325
+      ],
+      "size": [
+        1.96,
+        1.95,
+        1.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        1.52,
+        1.125,
+        1.7325
+      ],
+      "size": [
+        1.96,
+        1.95,
+        1.4
+      ],
+      "rotation": 0
+    }
+  ],
+  "registrySpec": {
+    "id": "glb:regional-siheyuan-001",
+    "name": "소형 사합원",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 5.4,
+      "depth": 5.625,
+      "height": 2.9383
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 5.4,
+      "depth": 5.625,
+      "height": 2.9383
+    },
+    "entrance": {
+      "x": 0.0,
+      "z": 2.5725
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/04-siheyuan/ew3d-bld-res-siheyuan-001-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/04-siheyuan/ew3d-bld-res-siheyuan-001-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

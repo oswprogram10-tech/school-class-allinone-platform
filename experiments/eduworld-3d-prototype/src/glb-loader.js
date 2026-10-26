@@ -128,6 +128,7 @@
       if (!def || ancestors.has(index)) fail('NODE');
       const node = new T.Group();
       node.name = def.name || 'node-' + index;
+      if(def.extras)node.userData.gltfExtras=JSON.parse(JSON.stringify(def.extras));
       if (def.matrix) {
         node.matrix.fromArray(def.matrix);
         node.matrix.decompose(node.position, node.quaternion, node.scale);
@@ -161,10 +162,10 @@
     return bytes.buffer;
   }
 
-  async function load(url) {
+  async function load(url, {signal} = {}) {
     const embedded = embeddedBuffer(url);
     if (embedded) return parse(embedded);
-    const response = await fetch(url, { credentials: 'same-origin' });
+    const response = await fetch(url, { credentials: 'same-origin', ...(signal ? {signal} : {}) });
     if (!response.ok) fail('HTTP_' + response.status);
     return parse(await response.arrayBuffer());
   }

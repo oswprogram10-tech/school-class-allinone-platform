@@ -1,0 +1,86 @@
+{
+  "number": 300,
+  "koreanName": "포복향나무",
+  "scientificName": "Juniperus sabina low cultivars",
+  "modeledTaxon": "Juniperus sabina low cultivars",
+  "slug": "juniperus-sabina-low-cultivars",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "horticultural-form",
+  "scopeNote": "저성 포복 원예형",
+  "sourceLabels": [
+    "포복향나무"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-juniperus-sabina-low-cultivars-002-v1",
+  "glb": "300-juniperus-sabina-low-cultivars/ew3d-nature-flower-groundcover-juniperus-sabina-low-cultivars-002-v1.glb",
+  "preview": "300-juniperus-sabina-low-cultivars/ew3d-nature-flower-groundcover-juniperus-sabina-low-cultivars-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9739,
+    "depth": 1.168,
+    "height": 0.2821
+  },
+  "triangles": 10960,
+  "bytes": 1388264,
+  "habit": "conifer-mat",
+  "floralArchitecture": "foliage",
+  "leafType": "scale",
+  "signature": "conifer-mat / foliage / scale 잎",
+  "petalColor": "97B7A6",
+  "foliageColor": "9AB8A3",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0543559659523811,
+        0.006601013622762689,
+        -0.023946645848191117
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.12519548631255356,
+        0.006601013622762689,
+        -0.002033414295830826
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.10985030774424373,
+        0.006601013622762689,
+        0.05368623281947789
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.14729468993668293,
+        0.006601013622762689,
+        -0.2516418249042328
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.15720330175217723,
+        0.006601013622762689,
+        0.2542569905581476
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "d558acd45d09d7e17d4af1c52f408052f4c6bb45e328f79fc867150bc2c19082",
+  "fileSHA256": "527320e336fabeba2a4af6a12ec6db709785b51b4e5040bdf6ef03113998e27e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

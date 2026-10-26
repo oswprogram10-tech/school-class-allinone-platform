@@ -1,0 +1,79 @@
+{
+  "number": 86,
+  "koreanName": "밤나무",
+  "scientificName": "Castanea crenata",
+  "slug": "castanea-crenata",
+  "groupNumber": 18,
+  "group": "견과·열매 나무",
+  "architecture": "nut",
+  "leafType": "toothed",
+  "signature": "긴 톱니 잎·가시 있는 밤송이",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-castanea-crenata-002-v1",
+  "glb": "086-castanea-crenata/ew3d-nature-broadleaf-castanea-crenata-002-v1.glb",
+  "preview": "086-castanea-crenata/ew3d-nature-broadleaf-castanea-crenata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 8.0388,
+    "depth": 7.7712,
+    "height": 6.4121
+  },
+  "triangles": 7906,
+  "bytes": 1003868,
+  "geometrySHA256": "83fe369440b0599e7590de8c54be2124c54f2a3e5f4c387456635dc0f394d8cf",
+  "fileSHA256": "4e6777e2ef43d8cc27d28b0101faa8cd09b6c2fa2cf1d8e9e88d7db0a6bc38e6",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.17066798986738552,
+        0.002333480763451554,
+        0.16465617200911797
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.11380330867802299,
+        2.116893480763452,
+        0.22265480999197867
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.04262731808499248,
+        5.156573480763453,
+        0.1912897932473266
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.33304320000000004,
+      "height": 2.1145600000000004,
+      "center": [
+        -0.17066798986738552,
+        1.0596134807634519,
+        0.16465617200911797
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "number": 4,
+  "groupNumber": 1,
+  "group": "학생·학습자",
+  "name": "중학생 학습자",
+  "slug": "middle-school-learner",
+  "kind": "character",
+  "identifyingFeatures": "청소년 비율·교재·크로스백",
+  "existingReferences": [
+    "ew3d-characters-student-001-v1.glb",
+    "ew3d-characters-student-002-v1.glb",
+    "ew3d-characters-student-003-v1.glb"
+  ],
+  "referenceNotes": "공통 신체·포즈 참고이며 해당 세부 유형의 제작 완료를 뜻하지 않음",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "중학생 학습자",
+  "scientificName": "middle school learner",
+  "form": "middle-school-learner",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-middle-school-learner-002-v1",
+  "glb": "004-middle-school-learner/ew3d-c132-middle-school-learner-002-v1.glb",
+  "preview": "004-middle-school-learner/ew3d-c132-middle-school-learner-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5743,
+    "depth": 0.6512,
+    "height": 1.585
+  },
+  "nominalBodyHeightGameUnits": 1.585,
+  "triangles": 1298,
+  "bytes": 174372,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.1554818234275822,
+        1.0060588574725906,
+        0.25151471436814765
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.1554818234275822,
+        1.0060588574725906,
+        0.25151471436814765
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.04938834391229082,
+        1.4093969994229658,
+        0.10334968263127517
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.04938834391229082,
+        1.4093969994229658,
+        0.10334968263127517
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.3901904212348528,
+        -0.05487593768032317
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.02286497403346801
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.12164166185804962,
+        0.0,
+        -0.07316791690709755
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.12164166185804962,
+        0.0,
+        0.027437968840161517
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        0.9328909405654933,
+        0.4755914598961337
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.32559723023658393
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "vest 역할 의상",
+    "both 정적 자세",
+    "등에 붙은 schoolbag",
+    "schoolbag 착용 소품",
+    "controller 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "none",
+    "primary": "controller",
+    "secondary": "schoolbag",
+    "pose": "both"
+  },
+  "visualSignature": "턱선 길이 머리 · vest 역할 의상 · both 정적 자세 · 등에 붙은 schoolbag · schoolbag 착용 소품 · controller 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "a7b1d1249305014945e30b50f1c7936e8fdf3951948e5fab552120a8ef43a165",
+  "fileSHA256": "7dc977dceb46914178d6dad708fdb76c72ffcb26e9974de8c5dfe6d1353ab430",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

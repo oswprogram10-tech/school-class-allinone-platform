@@ -1,0 +1,120 @@
+{
+  "checkedDate": "2026-10-26",
+  "timezone": "Asia/Seoul",
+  "timestamps": "Repository/API timestamps retained in UTC",
+  "localRuntime": {
+    "threeRevision": "128",
+    "transport": "HTTP commands + SSE",
+    "movement": "server-authoritative road walking, terrain Y",
+    "assetCollection": "regional-housing-62: exterior-only, unregistered"
+  },
+  "projects": [
+    {
+      "id": "three",
+      "repository": "https://github.com/mrdoob/three.js",
+      "license": "MIT",
+      "archived": false,
+      "branch": "dev",
+      "pushedAt": "2026-10-25T22:44:37Z",
+      "lastCommit": [
+        {
+          "sha": "3efcf0f0a3d8ae5107742cba2f7de81d811f130e",
+          "date": "2026-10-25T22:44:36Z",
+          "title": "LightShadow: Clean up. (#35213)",
+          "url": "https://github.com/mrdoob/three.js/commit/3efcf0f0a3d8ae5107742cba2f7de81d811f130e"
+        }
+      ],
+      "lastRelease": [
+        {
+          "tag": "r186",
+          "publishedAt": "2026-09-24T14:35:44Z",
+          "url": "https://github.com/mrdoob/three.js/releases/tag/r186"
+        }
+      ]
+    },
+    {
+      "id": "rapier",
+      "repository": "https://github.com/dimforge/rapier",
+      "license": "Apache-2.0",
+      "archived": false,
+      "branch": "master",
+      "pushedAt": "2026-10-10T12:08:59Z",
+      "lastCommit": [
+        {
+          "sha": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+          "date": "2026-10-10T12:08:56Z",
+          "title": "Release bevy_rapier v0.37.0 (#1036)",
+          "url": "https://github.com/dimforge/rapier/commit/475caa3ff4646fd9a796b67d14116256f4962bc7"
+        }
+      ],
+      "lastRelease": []
+    },
+    {
+      "id": "colyseus",
+      "repository": "https://github.com/colyseus/colyseus",
+      "license": "MIT",
+      "archived": false,
+      "branch": "master",
+      "pushedAt": "2026-10-22T12:14:11Z",
+      "lastCommit": [
+        {
+          "sha": "307a1b0d752b3dafa1875bd4b58b5f2f7d3428fe",
+          "date": "2026-10-22T04:16:17Z",
+          "title": "release: stop pinning sibling packages to their latest version",
+          "url": "https://github.com/colyseus/colyseus/commit/307a1b0d752b3dafa1875bd4b58b5f2f7d3428fe"
+        }
+      ],
+      "lastRelease": [
+        {
+          "tag": "colyseus@0.18.10",
+          "publishedAt": "2026-10-22T11:27:05Z",
+          "url": "https://github.com/colyseus/colyseus/releases/tag/colyseus%400.18.10"
+        }
+      ]
+    }
+  ],
+  "rapierMigration": {
+    "archivedRepository": "https://github.com/dimforge/rapier.js",
+    "notice": "**⚠️ This repository has been merged into the main Rapier repository: https://github.com/dimforge/rapier (into the `typescript` directory) ⚠️**",
+    "currentRepository": "https://github.com/dimforge/rapier",
+    "bindingsDirectory": "bindings/typescript",
+    "verifiedDirectoryURL": "https://github.com/dimforge/rapier/tree/master/bindings/typescript"
+  },
+  "issues": [
+    {
+      "url": "https://github.com/mrdoob/three.js/pull/35216",
+      "title": "Octree: Correct line segment to line segment closest point calculation.",
+      "state": "open",
+      "updatedAt": "2026-10-26T04:11:50Z",
+      "note": "open PR; not proof that the current prototype is affected"
+    },
+    {
+      "url": "https://github.com/dimforge/rapier/issues/1050",
+      "title": "`Collider::set_active_collision_types` sets no change flag: widening a collider's types after creation never creates the pair",
+      "state": "open",
+      "updatedAt": "2026-10-21T18:02:36Z",
+      "note": "open issue; verify applicability before any future physics dependency"
+    },
+    {
+      "url": "https://github.com/colyseus/colyseus/issues/989",
+      "title": "Please consider auditing the documentation for \"sloppiness\" and ensuring that it's easy to read by humans",
+      "state": "open",
+      "updatedAt": "2026-10-22T16:17:41Z",
+      "note": "documentation-quality discussion; does not demonstrate a specific runtime fault"
+    }
+  ],
+  "sources": [
+    "https://github.com/mrdoob/three.js/blob/dev/examples/games_fps.html",
+    "https://github.com/mrdoob/three.js/blob/dev/examples/webgl_portal.html",
+    "https://threejs.org/docs/pages/Raycaster.html",
+    "https://rapier.rs/docs/user_guides/javascript/character_controller/",
+    "https://docs.colyseus.io/state",
+    "https://docs.colyseus.io/room/reconnection",
+    "https://github.com/KhronosGroup/glTF/blob/main/specification/2.0/Specification.adoc"
+  ],
+  "adoption": {
+    "newExternalDependencies": [],
+    "copiedExternalImplementation": false,
+    "recommendation": "same-page scene transition, shared building instance spaces, simple authored single-floor movement; reuse current runtime"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "number": 341,
+  "koreanName": "병풀",
+  "scientificName": "Centella asiatica",
+  "modeledTaxon": "Centella asiatica",
+  "slug": "centella-asiatica",
+  "groupNumber": 10,
+  "group": "습지·물가",
+  "groups": [
+    "습지·물가"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "병풀"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-centella-asiatica-001-v1",
+  "glb": "341-centella-asiatica/ew3d-nature-flower-groundcover-centella-asiatica-001-v1.glb",
+  "preview": "341-centella-asiatica/ew3d-nature-flower-groundcover-centella-asiatica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2367,
+    "depth": 0.3215,
+    "height": 0.0666
+  },
+  "triangles": 3468,
+  "bytes": 443604,
+  "habit": "mat",
+  "floralArchitecture": "foliage",
+  "leafType": "kidney",
+  "signature": "mat / foliage / kidney 잎",
+  "petalColor": "C4D1A7",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.01936109868756703,
+        0.0017830239420292538,
+        0.020844534349581154
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.052031459852374874,
+        0.0017830239420292538,
+        0.020844534349581154
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.03964719809110489,
+        0.0017830239420292538,
+        0.07490131841147374
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.028833444680952443,
+        0.0017830239420292538,
+        -0.08709596845826402
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "932b93ba2e3f225662b696c0c373f4f5f1454178589c2ff06a43e7623b4c2827",
+  "fileSHA256": "2a7c5b93e000ddc4676b201d1997007f32e9088b2a23bf6e135a47c8d2e324e9",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

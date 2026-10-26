@@ -1,0 +1,79 @@
+{
+  "number": 85,
+  "koreanName": "비파나무",
+  "scientificName": "Eriobotrya japonica",
+  "slug": "eriobotrya-japonica",
+  "groupNumber": 17,
+  "group": "과수 B",
+  "architecture": "orchard",
+  "leafType": "large-oval",
+  "signature": "긴 두꺼운 잎·노란 열매송이",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-eriobotrya-japonica-001-v1",
+  "glb": "085-eriobotrya-japonica/ew3d-nature-broadleaf-eriobotrya-japonica-001-v1.glb",
+  "preview": "085-eriobotrya-japonica/ew3d-nature-broadleaf-eriobotrya-japonica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.285,
+    "depth": 4.8662,
+    "height": 4.0753
+  },
+  "triangles": 3104,
+  "bytes": 398752,
+  "geometrySHA256": "23e38dbdda90f21da743a113ce523600607080dc4b0936ad17ad34cad5ed989d",
+  "fileSHA256": "f05b99564cc60aff5cc0c048d9aff830780c3bd0ac92ce214da50ca3ad725a75",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.11604076386083717,
+        0.001264509771115708,
+        -0.32225810671264865
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.12940421167306135,
+        1.3452645097711158,
+        -0.3017783616622035
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.1967289725272411,
+        3.277264509771116,
+        -0.3128535794392699
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.21167999999999998,
+      "height": 1.344,
+      "center": [
+        0.11604076386083717,
+        0.6732645097711157,
+        -0.32225810671264865
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

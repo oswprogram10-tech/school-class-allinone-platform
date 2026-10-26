@@ -1,0 +1,73 @@
+{
+  "number": 28,
+  "koreanName": "인디언그라스",
+  "scientificName": "Sorghastrum nutans",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "plume",
+  "height": 1.1,
+  "seed": 2075346917,
+  "variantCount": 2,
+  "slug": "sorghastrum-nutans",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가는 잎 위의 깃털 꽃차례",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-sorghastrum-nutans-001-v1",
+  "glb": "028-sorghastrum-nutans/ew3d-nature-landscape-plus-sorghastrum-nutans-001-v1.glb",
+  "preview": "028-sorghastrum-nutans/ew3d-nature-landscape-plus-sorghastrum-nutans-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1239,
+    "depth": 0.8766,
+    "height": 1.2415
+  },
+  "triangles": 5904,
+  "bytes": 750948,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.20226384735224792,
+        0.0009743278076199312,
+        -0.061627927417020945
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.21817889318238812,
+        0.0009743278076199312,
+        0.10184130011675244
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.0397361526477521,
+        0.0009743278076199312,
+        -0.061627927417020945
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "64f27debbbf0fa38f0c5d79dd7574fbfa2b6f21f5a38b6814f9eb3f98005b99a",
+  "fileSHA256": "8f79d06e12eccd958986f999cd4b0fb55cc72307088d44ddca68a692af33aa53",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

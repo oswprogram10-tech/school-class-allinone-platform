@@ -1,0 +1,79 @@
+{
+  "number": 81,
+  "koreanName": "감나무",
+  "scientificName": "Diospyros kaki",
+  "slug": "diospyros-kaki",
+  "groupNumber": 17,
+  "group": "과수 B",
+  "architecture": "orchard",
+  "leafType": "oval",
+  "signature": "큰 타원형 잎·주황색 감과 꽃받침",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-diospyros-kaki-001-v1",
+  "glb": "081-diospyros-kaki/ew3d-nature-broadleaf-diospyros-kaki-001-v1.glb",
+  "preview": "081-diospyros-kaki/ew3d-nature-broadleaf-diospyros-kaki-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.3391,
+    "depth": 5.0441,
+    "height": 4.2707
+  },
+  "triangles": 2928,
+  "bytes": 376564,
+  "geometrySHA256": "e671748f24f5e78052d86b43b843a9bbb0404c672d86bc99d27465533fc25b8d",
+  "fileSHA256": "53dc03cfd1bc8f6d30a6608ada2260ac882b38f2bd9fb2d0b70e79969078f0ac",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.004421324853579156,
+        0.0026881403934023466,
+        -0.04479644367224367
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.039185765321558354,
+        1.4106881403934024,
+        -0.02334147266701541
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.03738028649034996,
+        3.4346881403934026,
+        -0.034944081766799265
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.22176,
+      "height": 1.4080000000000001,
+      "center": [
+        0.004421324853579156,
+        0.7066881403934024,
+        -0.04479644367224367
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

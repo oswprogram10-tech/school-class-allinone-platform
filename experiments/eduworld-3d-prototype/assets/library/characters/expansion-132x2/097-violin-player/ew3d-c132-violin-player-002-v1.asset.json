@@ -1,0 +1,166 @@
+{
+  "number": 97,
+  "groupNumber": 17,
+  "group": "음악·공연",
+  "name": "바이올린 연주자",
+  "slug": "violin-player",
+  "kind": "character",
+  "identifyingFeatures": "바이올린·활·연주 자세",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "바이올린 연주자",
+  "scientificName": "violin player",
+  "form": "violin-player",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-violin-player-002-v1",
+  "glb": "097-violin-player/ew3d-c132-violin-player-002-v1.glb",
+  "preview": "097-violin-player/ew3d-c132-violin-player-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7012,
+    "depth": 0.5668,
+    "height": 1.748
+  },
+  "nominalBodyHeightGameUnits": 1.748,
+  "triangles": 1226,
+  "bytes": 165408,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.11843911782618133,
+        1.2406462781304097,
+        0.19003574670296278
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.29510964155062186,
+        1.0893479515291402,
+        0.12951641606245498
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.11238718476213054,
+        1.554338141950375,
+        0.07202305195397257
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        -0.0034523896092165246,
+        1.554338141950375,
+        0.07202305195397257
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.05791978718567353,
+        1.5331563762261973,
+        -0.10247435139282488
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.05791978718567353,
+        0.0,
+        -0.06717140851919533
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.1920709701054658,
+        0.0,
+        -0.12264746160632747
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.07623139573411875,
+        0.0,
+        -0.011695355432063195
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.05791978718567353,
+        1.0288286208886324,
+        0.4825458447987504
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.05791978718567353,
+        0.05,
+        0.28337708601426537
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "suit 역할 의상",
+    "violin 정적 자세",
+    "bowtie 착용 소품",
+    "violin 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "suit",
+    "headgear": "none",
+    "primary": "violin",
+    "secondary": "bowtie",
+    "pose": "violin"
+  },
+  "visualSignature": "둥근 곱슬 머리 · suit 역할 의상 · violin 정적 자세 · bowtie 착용 소품 · violin 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "c021dfe3207886a6818fa477111653dc9d4ff8fd3fc84660551ddb21e98215dd",
+  "fileSHA256": "fd7e0a9faa83397d17017a9cbbca8b2a5b1ef8b818f8b9bd0d4aab6f4d405fa2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

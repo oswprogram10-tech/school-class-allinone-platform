@@ -1,0 +1,120 @@
+{
+  "number": 119,
+  "groupNumber": 15,
+  "group": "민물 어류",
+  "koreanName": "철갑상어",
+  "slug": "sturgeon",
+  "silhouetteCue": "길게 돌출한 주둥이·몸의 뼈판·비대칭 꼬리",
+  "habitat": "하천·연못·호수·수조",
+  "placement": "underwater",
+  "scaleClass": "미소형–중형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/119-sturgeon/ew3d-a160-sturgeon-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "sturgeon",
+  "form": "sturgeon",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-sturgeon-001-v1",
+  "glb": "119-sturgeon/ew3d-a160-sturgeon-001-v1.glb",
+  "preview": "119-sturgeon/ew3d-a160-sturgeon-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5921,
+    "depth": 1.319,
+    "height": 0.3396
+  },
+  "triangles": 732,
+  "bytes": 101500,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.054965664669133926,
+        0.1589305093616773,
+        0.39382580529260547
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.05496566466913387,
+        0.1589305093616773,
+        0.39382580529260547
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "swim-centre": {
+      "position": [
+        -2.7755575615628914e-17,
+        0.14835164835164832,
+        0.006433260223471959
+      ],
+      "kind": "swim-centre"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.16978021978021973,
+        0.659500805710594
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "등 갑판·긴 주둥이·상어형 꼬리"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "bodyPlan": "fish",
+    "pectoralFinCount": 2,
+    "tailFinPlane": "vertical-YZ"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "5f93fe59dd796c2c3c016306ebcbcc7eb225743830191a55bf850a5eb5f82cb6",
+  "fileSHA256": "a7fabf65c5204066a8891143148f1369aae0dca52e4a40149ce6cb3715a9dfc3",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

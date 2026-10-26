@@ -1,0 +1,77 @@
+{
+  "number": 12,
+  "koreanName": "로지폴소나무",
+  "scientificName": "Pinus contorta",
+  "slug": "pinus-contorta",
+  "groupNumber": 3,
+  "group": "북미 소나무류",
+  "architecture": "narrowpine",
+  "signature": "가늘고 곧은 줄기·좁은 수관·2엽 다발",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-pinus-contorta-002-v1",
+  "glb": "012-pinus-contorta/ew3d-nature-conifer-pinus-contorta-002-v1.glb",
+  "preview": "012-pinus-contorta/ew3d-nature-conifer-pinus-contorta-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.1593,
+    "depth": 3.8985,
+    "height": 8.431
+  },
+  "triangles": 9326,
+  "bytes": 1182696,
+  "geometrySHA256": "1c996623ca347c989894dbecb51db05dcecbb6c6303f827d840b6fc4998f1ee0",
+  "fileSHA256": "bb746c12ae4777a4628e2b395f69488f84d984343f7e0cc1fa77d3b43c5d4842",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.24518007542349607,
+        0.025118404035884643,
+        -0.1447512493111197
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.11850048674641084,
+        2.815838404035884,
+        -0.037317894795047976
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.7690651011270324,
+        7.738358404035884,
+        -0.4252626915392658
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.34845239999999994,
+      "height": 2.7907199999999994,
+      "center": [
+        -0.24518007542349607,
+        1.4204784040358844,
+        -0.1447512493111197
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

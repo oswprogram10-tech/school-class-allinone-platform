@@ -1,0 +1,72 @@
+{
+  "number": 177,
+  "localIndex": 6,
+  "groupNumber": 18,
+  "group": "유아·놀이 가구",
+  "koreanName": "장난감 정리함",
+  "scientificName": "toy organizer",
+  "slug": "toy-organizer",
+  "form": "toy-organizer",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "3열·2단 수납 · 손잡이 달린 장난감 분류함 · 기본 균형형",
+  "designFeatures": [
+    "3열·2단 수납",
+    "손잡이 달린 장난감 분류함",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-toy-organizer-001-v1",
+  "glb": "177-toy-organizer/ew3d-interior-200-toy-organizer-001-v1.glb",
+  "preview": "177-toy-organizer/ew3d-interior-200-toy-organizer-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.412,
+    "height": 0.9
+  },
+  "triangles": 396,
+  "bytes": 56700,
+  "anchors": {
+    "shelf-surface-03": {
+      "position": [
+        -0.3666666666666667,
+        0.4765000000000001,
+        -0.016
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        0.0,
+        0.4765000000000001,
+        -0.016
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        0.3666666666666666,
+        0.4765000000000001,
+        -0.016
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "4f495dd30041da76dada74d65540967b3df34c520565b0815dbf1e6789addd69",
+  "fileSHA256": "531e9739a4420d0a278911e62c23f2ee2c209fa3a999f59b74a4d5afc4f6e2fc",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

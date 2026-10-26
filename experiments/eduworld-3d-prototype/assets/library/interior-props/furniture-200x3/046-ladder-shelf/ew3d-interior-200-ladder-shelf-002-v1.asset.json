@@ -1,0 +1,78 @@
+{
+  "number": 46,
+  "localIndex": 5,
+  "groupNumber": 5,
+  "group": "책장·선반",
+  "koreanName": "사다리형 선반",
+  "scientificName": "ladder shelf",
+  "slug": "ladder-shelf",
+  "form": "ladder-shelf",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "보강·분할형",
+  "designFeatures": [
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-ladder-shelf-002-v1",
+  "glb": "046-ladder-shelf/ew3d-interior-200-ladder-shelf-002-v1.glb",
+  "preview": "046-ladder-shelf/ew3d-interior-200-ladder-shelf-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9744,
+    "depth": 0.567,
+    "height": 1.5803
+  },
+  "triangles": 136,
+  "bytes": 24212,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.18216139379522905,
+        -0.02100000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.6221613937952291,
+        -0.02100000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        1.0621613937952288,
+        -0.02100000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.0,
+        1.5021613937952287,
+        -0.02100000000000002
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "ed8fdce83ee7738cb44cc1be41426526e065bfc0ef000428bb2d78ce31f39645",
+  "fileSHA256": "3f6c49426e8daf3274ce6d983d4a8b0fd5a97fca09b91a8fbc1a8db5dc8f4427",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

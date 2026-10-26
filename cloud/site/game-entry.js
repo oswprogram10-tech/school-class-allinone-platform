@@ -68,7 +68,7 @@
    join.elements.room_code.value=roomCode;
   }
   let user;try{user=await api('essay/session');}catch{}
-  if(user?.role!=='student'){note(user?.role==='teacher'?'교사는 게임 관제실에서 게임을 열어 주세요.':'학생은 선생님이 나눠 준 개인 입장 QR로 먼저 로그인해 주세요.');loginHelp.hidden=false;return;}
+  if(user?.role!=='student'){note(user?.role==='teacher'?'교사는 게임 관제실에서 게임을 열어 주세요.':'학생용 프로그램에서 학생 ID와 숫자 접속 코드로 로그인한 뒤 게임 QR을 다시 열어 주세요.');loginHelp.hidden=false;return;}
   const data=await api('games/participation');
   selected=(data.games||[]).find(game=>game.id===id&&game.class_id===classId);
   if(!selected){note('이 학급에서 현재 참여할 수 있는 게임이 아닙니다. 선생님에게 새 QR을 요청해 주세요.');return;}

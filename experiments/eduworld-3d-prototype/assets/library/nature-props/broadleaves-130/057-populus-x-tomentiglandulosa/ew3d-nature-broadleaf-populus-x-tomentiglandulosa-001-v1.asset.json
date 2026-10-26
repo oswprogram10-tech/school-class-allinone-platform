@@ -1,0 +1,79 @@
+{
+  "number": 57,
+  "koreanName": "은사시나무",
+  "scientificName": "Populus x tomentiglandulosa",
+  "slug": "populus-x-tomentiglandulosa",
+  "groupNumber": 12,
+  "group": "포플러·사시나무",
+  "architecture": "poplar",
+  "leafType": "triangle",
+  "signature": "밝은 잎 뒷면·회백색 줄기",
+  "deciduous": true,
+  "taxonRank": "hybrid",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-populus-x-tomentiglandulosa-001-v1",
+  "glb": "057-populus-x-tomentiglandulosa/ew3d-nature-broadleaf-populus-x-tomentiglandulosa-001-v1.glb",
+  "preview": "057-populus-x-tomentiglandulosa/ew3d-nature-broadleaf-populus-x-tomentiglandulosa-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.9243,
+    "depth": 4.7908,
+    "height": 6.5034
+  },
+  "triangles": 1952,
+  "bytes": 252960,
+  "geometrySHA256": "2d25246ae7733352451d4b3475e1e56bd97bd921a8205b357721f20fe9f97ead",
+  "fileSHA256": "9500af74954fec84fba28b0001543fdb30d9ea374a20c9e3885de42db089d299",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.06675198895655465,
+        0.004421695398633612,
+        -0.08173759547428561
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.013325330272630748,
+        2.1484216953986337,
+        -0.04906752598905167
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.025996108659197416,
+        5.2304216953986336,
+        -0.06673513530008618
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.33768,
+      "height": 2.144,
+      "center": [
+        -0.06675198895655465,
+        1.0764216953986336,
+        -0.08173759547428561
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

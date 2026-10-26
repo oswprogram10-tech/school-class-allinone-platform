@@ -1,0 +1,166 @@
+{
+  "number": 113,
+  "groupNumber": 19,
+  "group": "체육·스포츠",
+  "name": "수영 선수",
+  "slug": "swimmer",
+  "kind": "character",
+  "identifyingFeatures": "수영복·수모·수경·수건 선택형",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "수영 선수",
+  "scientificName": "swimmer",
+  "form": "swimmer",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-swimmer-002-v1",
+  "glb": "113-swimmer/ew3d-c132-swimmer-002-v1.glb",
+  "preview": "113-swimmer/ew3d-c132-swimmer-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9059,
+    "depth": 0.4153,
+    "height": 1.7935
+  },
+  "nominalBodyHeightGameUnits": 1.766,
+  "triangles": 1134,
+  "bytes": 153740,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.39793594922100395,
+        1.2432313906520482,
+        0.11336843623773803
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.34596480092325443,
+        0.9477091748413157,
+        0.11336843623773803
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.01477611079053661,
+        1.570343912290825,
+        0.16737766878245813
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.09528043854587423,
+        1.570343912290825,
+        0.16737766878245813
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.040252163877668806,
+        1.548944027697634,
+        -0.008916618580496236
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.040252163877668806,
+        0.0,
+        0.026749855741488762
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.09528043854587417,
+        0.0,
+        -0.029297461050201944
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.1757847663012118,
+        0.0,
+        0.08279717253317946
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.040252163877668806,
+        1.0394229659549914,
+        0.5821278130409694
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.040252163877668806,
+        0.05,
+        0.2076298326601269
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "swim 역할 의상",
+    "single 정적 자세",
+    "swim 머리 장비",
+    "towel 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "swim",
+    "headgear": "swim",
+    "primary": "towel",
+    "secondary": "none",
+    "pose": "single"
+  },
+  "visualSignature": "둥근 곱슬 머리 · swim 역할 의상 · single 정적 자세 · swim 머리 장비 · towel 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "a9d156da31408dfe673f30a369e8c0f3e58d84ddff5847581315e299b855f5f7",
+  "fileSHA256": "4417b707a08199cffa7c3245fcdb7b12fb2d2d450b501b91cbce5b4b7c8ab0d7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

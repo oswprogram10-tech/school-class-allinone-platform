@@ -1,0 +1,57 @@
+{
+  "number": 218,
+  "koreanName": "물옥잠형",
+  "scientificName": "Monochoria korsakowii",
+  "group": "갈대·정수식물",
+  "groupNumber": 4,
+  "kind": "plant",
+  "form": "pickerel",
+  "height": 0.4,
+  "seed": 2813296857,
+  "variantCount": 2,
+  "slug": "monochoria-korsakowii",
+  "source": {
+    "title": "NC State Extension Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "세운 넓은 잎과 보라색 꽃대",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-monochoria-korsakowii-001-v1",
+  "glb": "218-monochoria-korsakowii/ew3d-nature-landscape-plus-monochoria-korsakowii-001-v1.glb",
+  "preview": "218-monochoria-korsakowii/ew3d-nature-landscape-plus-monochoria-korsakowii-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5022,
+    "depth": 0.5001,
+    "height": 0.3751
+  },
+  "triangles": 2832,
+  "bytes": 363172,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.036527076647776394,
+        0.00044484172159718404,
+        0.03649908240742987
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "86d70706fdaf288467a8d7febe7229f39c96603080917a7e5201f9ee38ea4c62",
+  "fileSHA256": "8642fa29cb12a32808a9accffcd6198d778481a14b309cbaf97dc99c6dcb15e1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

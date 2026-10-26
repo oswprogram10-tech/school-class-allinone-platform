@@ -1,0 +1,62 @@
+{
+  "number": 226,
+  "koreanName": "꽃댕강나무",
+  "scientificName": "Abelia x grandiflora",
+  "modeledTaxon": "Abelia x grandiflora",
+  "slug": "abelia-x-grandiflora",
+  "groupNumber": 5,
+  "group": "꽃 관목",
+  "groups": [
+    "꽃 관목"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "꽃댕강나무"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-abelia-x-grandiflora-002-v1",
+  "glb": "226-abelia-x-grandiflora/ew3d-nature-flower-groundcover-abelia-x-grandiflora-002-v1.glb",
+  "preview": "226-abelia-x-grandiflora/ew3d-nature-flower-groundcover-abelia-x-grandiflora-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2679,
+    "depth": 1.2203,
+    "height": 0.8725
+  },
+  "triangles": 3344,
+  "bytes": 428068,
+  "habit": "shrub",
+  "floralArchitecture": "funnel",
+  "leafType": "oval",
+  "signature": "shrub / funnel / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "E8CFD5",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.017900397494974907,
+        0.0,
+        -0.050070319419571185
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.017900397494974907,
+        0.0,
+        -0.050070319419571185
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "a6a5ab3a7c76c5412bce19bcf1bc784cb0f538102ca0ba6f3ab5fe501d66eeaf",
+  "fileSHA256": "e0047e9c99375c8a848b3c6189c1fa40f1d5f55cd35ad11f4cf6abba79e2c518",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

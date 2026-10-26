@@ -1,0 +1,62 @@
+{
+  "number": 89,
+  "koreanName": "프리뮬라",
+  "scientificName": "Primula vulgaris",
+  "modeledTaxon": "Primula vulgaris",
+  "slug": "primula-vulgaris",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "프리뮬라"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-primula-vulgaris-001-v1",
+  "glb": "089-primula-vulgaris/ew3d-nature-flower-groundcover-primula-vulgaris-001-v1.glb",
+  "preview": "089-primula-vulgaris/ew3d-nature-flower-groundcover-primula-vulgaris-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2091,
+    "depth": 0.2447,
+    "height": 0.2424
+  },
+  "triangles": 972,
+  "bytes": 129236,
+  "habit": "clump",
+  "floralArchitecture": "primrose",
+  "leafType": "oval",
+  "signature": "clump / primrose / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "E3B4C8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.004772392112343579,
+        0.0008473459906094544,
+        0.006602086346788598
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.004772392112343579,
+        0.0008473459906094544,
+        0.006602086346788598
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "edb2b2dd978806bcfb5b16294e8712f02fab11def9a56df984def8e27ac13494",
+  "fileSHA256": "3062577ce490cc241b31fdc986a8e6479e9b4af6182f14f875c3b3bda99a142f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

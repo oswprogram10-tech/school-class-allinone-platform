@@ -1,0 +1,73 @@
+{
+  "number": 149,
+  "koreanName": "캘리포니아그레이러시",
+  "scientificName": "Juncus patens",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "rush",
+  "height": 0.45,
+  "seed": 3373698655,
+  "variantCount": 2,
+  "slug": "juncus-patens",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "원통 줄기와 옆 꽃차례",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-juncus-patens-001-v1",
+  "glb": "149-juncus-patens/ew3d-nature-landscape-plus-juncus-patens-001-v1.glb",
+  "preview": "149-juncus-patens/ew3d-nature-landscape-plus-juncus-patens-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3458,
+    "depth": 0.2159,
+    "height": 0.4059
+  },
+  "triangles": 1572,
+  "bytes": 205092,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.09638648132545474,
+        0.00041019575294135615,
+        -0.03203389004383676
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.11209752224543913,
+        0.00041019575294135615,
+        0.04902523104729052
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.023613518674545253,
+        0.00041019575294135615,
+        -0.03203389004383676
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "2dc63b4d7132aecd26b199b334dbe267910961df287c0a81221d36de9d22bf94",
+  "fileSHA256": "2e55e165430fa983271f9bb1f4f8e0891291a1816be135986b58ecda7a8d8e4e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

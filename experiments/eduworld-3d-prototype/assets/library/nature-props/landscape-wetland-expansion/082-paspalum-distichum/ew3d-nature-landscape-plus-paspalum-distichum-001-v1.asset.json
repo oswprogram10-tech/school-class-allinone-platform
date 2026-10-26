@@ -1,0 +1,73 @@
+{
+  "number": 82,
+  "koreanName": "물참새피",
+  "scientificName": "Paspalum distichum",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "fork-spike",
+  "height": 0.25,
+  "seed": 2388807451,
+  "variantCount": 2,
+  "slug": "paspalum-distichum",
+  "source": {
+    "title": "UF/IFAS aquatic plant identification cards bibliography",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/349426/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "두 갈래 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-paspalum-distichum-001-v1",
+  "glb": "082-paspalum-distichum/ew3d-nature-landscape-plus-paspalum-distichum-001-v1.glb",
+  "preview": "082-paspalum-distichum/ew3d-nature-landscape-plus-paspalum-distichum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4002,
+    "depth": 0.2799,
+    "height": 0.2288
+  },
+  "triangles": 2040,
+  "bytes": 264072,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.10558546876646797,
+        0.00022522023486962688,
+        -0.03758134604081849
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.1028985348044259,
+        0.00022522023486962688,
+        0.043477775050308795
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.014414531233532021,
+        0.00022522023486962688,
+        -0.03758134604081849
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "8e5c895ba4f55a10fd039d5eb2cb90e4f44fe7bf24775b4be87bab65609ad19c",
+  "fileSHA256": "42d6cc25047f3da7aa043a0c16f719a7f155bd360b17dab65dc85807cfe3a419",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

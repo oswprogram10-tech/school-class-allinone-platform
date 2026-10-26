@@ -1,0 +1,136 @@
+{
+  "number": 39,
+  "groupNumber": 7,
+  "group": "의료·구조 차량",
+  "name": "산악 구조 트럭",
+  "slug": "mountain-rescue-truck",
+  "identifyingStructure": "높은 지상고·구조 장비함",
+  "status": "generated",
+  "existingGLB": "ew3d-vehicle-ambulance-003-v1.glb",
+  "existingVariationName": "산악 구조 트럭",
+  "newGLBCreated": true,
+  "koreanName": "산악 구조 트럭",
+  "scientificName": "mountain rescue truck",
+  "form": "mountain-rescue-truck",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "보강 프레임·확장형",
+  "visualSignature": "2축 바퀴 · 분리 운전석 · 3단 패널 보강 · 4줄 적재대 · 험로 구조차·지붕 장비 · 의료실·장비 배치 2",
+  "designFeatures": [
+    "2축 바퀴",
+    "분리 운전석",
+    "3단 패널 보강",
+    "4줄 적재대",
+    "험로 구조차·지붕 장비",
+    "의료실·장비 배치 2"
+  ],
+  "assetId": "ew3d-v96-mountain-rescue-truck-002-v1",
+  "glb": "039-mountain-rescue-truck/ew3d-v96-mountain-rescue-truck-002-v1.glb",
+  "preview": "039-mountain-rescue-truck/ew3d-v96-mountain-rescue-truck-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3692,
+    "depth": 3.3725,
+    "height": 1.79
+  },
+  "triangles": 2192,
+  "bytes": 285260,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.56,
+        0.2924783736545471,
+        1.05355
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.56,
+        0.2924783736545471,
+        1.05355
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.56,
+        0.2924783736545471,
+        -0.9560500000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.56,
+        0.2924783736545471,
+        -0.9560500000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "cab-4": {
+      "position": [
+        -0.0,
+        0.9274783736545471,
+        -1.0502500000000001
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.6862499999999998
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "dd0fea129670c49e4669e877e1002635a5ed44fab08c11a868661bebe4b1afc7",
+  "fileSHA256": "dc39540fd7f2cdcc5a0c98ece04e15c24d7b06a3b4561c3b29a9fe9b9f3536ed",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

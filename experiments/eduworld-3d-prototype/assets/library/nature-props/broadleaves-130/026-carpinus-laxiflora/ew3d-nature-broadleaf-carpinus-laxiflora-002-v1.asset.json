@@ -1,0 +1,79 @@
+{
+  "number": 26,
+  "koreanName": "서어나무",
+  "scientificName": "Carpinus laxiflora",
+  "slug": "carpinus-laxiflora",
+  "groupNumber": 6,
+  "group": "서어나무",
+  "architecture": "hornbeam",
+  "leafType": "toothed",
+  "signature": "근육처럼 굴곡진 줄기·촘촘한 잎",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-carpinus-laxiflora-002-v1",
+  "glb": "026-carpinus-laxiflora/ew3d-nature-broadleaf-carpinus-laxiflora-002-v1.glb",
+  "preview": "026-carpinus-laxiflora/ew3d-nature-broadleaf-carpinus-laxiflora-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.0502,
+    "depth": 6.8454,
+    "height": 6.3044
+  },
+  "triangles": 4596,
+  "bytes": 586084,
+  "geometrySHA256": "33d475d2eda2fb29d4f2f2b2f610e7fd601d9f63195813ee0ae45f384d4bf9c2",
+  "fileSHA256": "a69619bf6bb7bc8dacbd4a32de692e5b830a30182ec7b27aa0cc7f26fcd2cd5d",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.0715383032685375,
+        0.003309860481651749,
+        -0.2401000985013011
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.03185098249942061,
+        2.082029860481652,
+        -0.18308448828086177
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.15186445983817884,
+        5.070189860481652,
+        -0.21391789457221466
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3273984,
+      "height": 2.07872,
+      "center": [
+        -0.0715383032685375,
+        1.0426698604816518,
+        -0.2401000985013011
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

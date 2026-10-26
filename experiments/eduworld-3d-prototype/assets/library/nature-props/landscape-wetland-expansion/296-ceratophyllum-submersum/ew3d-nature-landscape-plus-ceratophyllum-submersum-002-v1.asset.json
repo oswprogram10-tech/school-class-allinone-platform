@@ -1,0 +1,65 @@
+{
+  "number": 296,
+  "koreanName": "연한붕어마름",
+  "scientificName": "Ceratophyllum submersum",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "hornwort",
+  "height": 0.55,
+  "seed": 2180473382,
+  "variantCount": 2,
+  "slug": "ceratophyllum-submersum",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "갈라지는 가는 돌려난 잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-ceratophyllum-submersum-002-v1",
+  "glb": "296-ceratophyllum-submersum/ew3d-nature-landscape-plus-ceratophyllum-submersum-002-v1.glb",
+  "preview": "296-ceratophyllum-submersum/ew3d-nature-landscape-plus-ceratophyllum-submersum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6752,
+    "depth": 0.6665,
+    "height": 0.5399
+  },
+  "triangles": 5856,
+  "bytes": 744000,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.002205823153583142,
+        0.0006015098554105558,
+        0.010225149712068587
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        0.002205823153583142,
+        0.6881015098554105,
+        0.010225149712068587
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "3e6b7875c2dfb197b3d091779c8f0c0b702c0e80d00870de185fcaf75311fcfe",
+  "fileSHA256": "903b0bba1724d31143f50c9075f69464f0ce761507b520ac78c2bb87ced19909",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

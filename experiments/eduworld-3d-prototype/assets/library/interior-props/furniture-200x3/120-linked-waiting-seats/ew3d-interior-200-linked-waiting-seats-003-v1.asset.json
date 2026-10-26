@@ -1,0 +1,113 @@
+{
+  "number": 120,
+  "localIndex": 9,
+  "groupNumber": 12,
+  "group": "사무·공공시설 가구",
+  "koreanName": "대기용 연결 의자",
+  "scientificName": "linked waiting seats",
+  "slug": "linked-waiting-seats",
+  "form": "linked-waiting-seats",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "네 다리 · four 좌석 프레임 · 다단·모듈형",
+  "designFeatures": [
+    "네 다리",
+    "four 좌석 프레임",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-linked-waiting-seats-003-v1",
+  "glb": "120-linked-waiting-seats/ew3d-interior-200-linked-waiting-seats-003-v1.glb",
+  "preview": "120-linked-waiting-seats/ew3d-interior-200-linked-waiting-seats-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.491,
+    "depth": 0.4365,
+    "height": 0.7447
+  },
+  "triangles": 704,
+  "bytes": 95832,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        -1.0176,
+        0.425,
+        0.0
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-01": {
+      "position": [
+        -0.5088,
+        0.425,
+        0.0
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-02": {
+      "position": [
+        0.0,
+        0.425,
+        0.0
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-03": {
+      "position": [
+        0.5088,
+        0.425,
+        0.0
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-04": {
+      "position": [
+        1.0176,
+        0.425,
+        0.0
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "630aa84755ed34b947ef92c5cb70ddad3c2da9c993ef0ef9bd05198aa927e860",
+  "fileSHA256": "c758fe75e465e54bb20a4798999a49ce3d841d2e41aee7f56eefacf273abbaf5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

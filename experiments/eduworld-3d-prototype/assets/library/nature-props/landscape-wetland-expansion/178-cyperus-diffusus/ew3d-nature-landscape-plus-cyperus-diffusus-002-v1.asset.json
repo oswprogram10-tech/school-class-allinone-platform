@@ -1,0 +1,81 @@
+{
+  "number": 178,
+  "koreanName": "키페루스 디푸수스",
+  "scientificName": "Cyperus diffusus",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "umbrella",
+  "height": 0.45,
+  "seed": 2680305752,
+  "variantCount": 2,
+  "slug": "cyperus-diffusus",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "우산형 방사 잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-cyperus-diffusus-002-v1",
+  "glb": "178-cyperus-diffusus/ew3d-nature-landscape-plus-cyperus-diffusus-002-v1.glb",
+  "preview": "178-cyperus-diffusus/ew3d-nature-landscape-plus-cyperus-diffusus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.624,
+    "depth": 0.5744,
+    "height": 0.4195
+  },
+  "triangles": 1680,
+  "bytes": 218404,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.13004441537039935,
+        0.0004334819642113037,
+        0.02595941140701552
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.12013638891467329,
+        0.0004334819642113037,
+        0.12323035671636826
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.0013672068709213898,
+        0.0004334819642113037,
+        -0.11748929979460102
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.013955584629600642,
+        0.0004334819642113037,
+        0.02595941140701552
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "d826772a062a8710510d60b5377f73849124ba132e7204bb33d9f5ee9df0f022",
+  "fileSHA256": "44bc4ba111c76592f745b9cff0d6b0afb88f01513d08398d11be07f59c209b7e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

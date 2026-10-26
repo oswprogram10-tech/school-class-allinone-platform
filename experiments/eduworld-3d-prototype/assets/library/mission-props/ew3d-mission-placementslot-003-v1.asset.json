@@ -1,0 +1,64 @@
+{
+  "number": 46,
+  "slug": "placementslot",
+  "koreanName": "배치 슬롯·작업 영역",
+  "variant": 3,
+  "variantName": "조립 자리",
+  "group": "미션 소품",
+  "folder": "mission-props",
+  "assetId": "ew3d-mission-placementslot-003",
+  "glb": "mission-props/ew3d-mission-placementslot-003-v1.glb",
+  "preview": "mission-props/ew3d-mission-placementslot-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 1.1,
+    "height": 0.105
+  },
+  "triangles": 60,
+  "bytes": 13160,
+  "geometrySHA256": "b7287b4592c576323997590c0a592a3540c4a940accbf0cea85017385c4b52b9",
+  "fileSHA256": "3ec6c63decd659201f131ddfb20c6e0b4450a903fa22af3cf943a4e52c2b8ebc",
+  "anchors": {
+    "slot.(-0.25, -0.25)": {
+      "position": [
+        -0.25,
+        0.11,
+        -0.25
+      ]
+    },
+    "slot.(0.25, -0.25)": {
+      "position": [
+        0.25,
+        0.11,
+        -0.25
+      ]
+    },
+    "slot.(-0.25, 0.25)": {
+      "position": [
+        -0.25,
+        0.11,
+        0.25
+      ]
+    },
+    "slot.(0.25, 0.25)": {
+      "position": [
+        0.25,
+        0.11,
+        0.25
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Suggested slot IDs only; snapping, validity and sorting are implemented by the game."
+  ],
+  "rule": "폭0.5~2. 바닥 표시를 얇게 만들고 스냅 위치·허용 방향·슬롯 ID는 JSON으로 분리합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "non-blocking decoration",
+  "animation": "static; none"
+}

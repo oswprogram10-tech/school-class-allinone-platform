@@ -25,7 +25,8 @@ function fixture(options = {}) {
     if (mode === 'offline') throw Error('합성 네트워크 끊김');
     if (mode === 'closed') return {ok: false, status: 409, json: async () => ({error: '방이 종료됨'})};
     const body = JSON.parse(init.body);
-    return {ok: true, status: 200, json: async () => ({status: 'saved', sequence: body.sequence})};
+    return {ok: true, status: 200, json: async () => ({status: 'saved', sequence: body.sequence,
+      ...(body.event_type === 'answer' ? {verified: true, is_correct: body.answer === '1/6'} : {})})};
   }
   const location = {pathname: '/games/fraction_blitz/index.html', search: '?class_id=class-a&student_id=spoof&student_name=spoof', origin: 'https://school.example.invalid'};
   vm.runInNewContext(source, {window, document, location, fetch, URLSearchParams, Set, JSON, Error});
@@ -53,6 +54,15 @@ test('network failure is visible, locks replay and retries the identical idempot
   f.mode('ok'); retry.onclick(); await settle();
   assert.equal(f.requests.at(-1).init.body, original);
   assert(f.buttons.every(b => !b.disabled));
+});
+test('answer events use the authenticated ordered queue and show server verification', async () => {
+  const f = fixture(); await settle();
+  f.sdk.submitScore(0);f.sdk.submitAnswer(0, '1/6');f.sdk.finishGame(12);await settle();await settle();
+  const bodies=f.requests.filter(r=>r.init.method==='POST').map(r=>JSON.parse(r.init.body));
+  assert.deepEqual(bodies.map(body=>body.event_type),['start','answer','finish']);
+  assert.equal(bodies[1].question_id,0);assert.equal(bodies[1].answer,'1/6');
+  assert.equal(bodies[1].class_id,'class-a');assert.equal(bodies[1].student_id,undefined);
+  assert.match(f.elements[0].textContent,/답안을 서버가 확인해 저장했습니다/);
 });
 test('closed room is terminal and cannot be silently retried as saved', async () => {
   const f = fixture(); await settle(); f.mode('closed'); f.sdk.submitScore(0); await settle();

@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 27,
+  "slug": "insectlife",
+  "variant": 1,
+  "koreanName": "곤충 한살이 전시대",
+  "variationName": "나비 네 단계 일렬형",
+  "assetId": "ew3d-prop-edu-insectlife-001",
+  "glb": "ew3d-prop-edu-insectlife-001-v1.glb",
+  "preview": "ew3d-prop-edu-insectlife-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.7,
+    "height": 0.505
+  },
+  "triangles": 1474,
+  "bytes": 191916,
+  "meshSHA256": "7d9bc2e4e356a0a59e43bdb1e2f2dc72d46e2e593e910363687e9f6acdd1d144",
+  "features": [
+    "butterfly four-stage sequence"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

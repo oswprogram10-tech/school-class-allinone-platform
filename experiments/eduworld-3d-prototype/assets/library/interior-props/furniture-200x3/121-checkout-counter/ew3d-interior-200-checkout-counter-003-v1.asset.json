@@ -1,0 +1,103 @@
+{
+  "number": 121,
+  "localIndex": 0,
+  "groupNumber": 13,
+  "group": "상점·판매 가구",
+  "koreanName": "계산 카운터",
+  "scientificName": "checkout counter",
+  "slug": "checkout-counter",
+  "form": "checkout-counter",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "3열·2단 수납 · 3분할 전면 · 다단·모듈형",
+  "designFeatures": [
+    "3열·2단 수납",
+    "3분할 전면",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-checkout-counter-003-v1",
+  "glb": "121-checkout-counter/ew3d-interior-200-checkout-counter-003-v1.glb",
+  "preview": "121-checkout-counter/ew3d-interior-200-checkout-counter-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.9716,
+    "depth": 0.7256,
+    "height": 1.085
+  },
+  "triangles": 452,
+  "bytes": 64848,
+  "anchors": {
+    "static-hinge-reference-00": {
+      "position": [
+        -0.9407500000000001,
+        0.45999999999999996,
+        0.30845999999999996
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-01": {
+      "position": [
+        -0.30474999999999997,
+        0.45999999999999996,
+        0.30845999999999996
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-02": {
+      "position": [
+        0.33125000000000004,
+        0.45999999999999996,
+        0.30845999999999996
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "display-surface-03": {
+      "position": [
+        0.0,
+        0.974,
+        -0.01843000000000003
+      ],
+      "kind": "display-surface"
+    },
+    "display-surface-04": {
+      "position": [
+        0.5088,
+        1.09,
+        -0.06693000000000003
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "46d64c2e831ef502f170a9994ff20061d5c9007079403350c4812e36dc2f9efa",
+  "fileSHA256": "4155026f88ca59af99e66f50ab87f4750ae0bbb01c0b8f584e20cbddfb5479e6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

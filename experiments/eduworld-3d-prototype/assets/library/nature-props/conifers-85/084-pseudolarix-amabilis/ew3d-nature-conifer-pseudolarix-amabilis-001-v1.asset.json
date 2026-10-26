@@ -1,0 +1,78 @@
+{
+  "number": 84,
+  "koreanName": "금전송",
+  "scientificName": "Pseudolarix amabilis",
+  "slug": "pseudolarix-amabilis",
+  "groupNumber": 17,
+  "group": "그 밖의 침엽수",
+  "architecture": "goldenlarch",
+  "signature": "넓게 퍼지는 가지·로제트형 잎 다발",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-pseudolarix-amabilis-001-v1",
+  "glb": "084-pseudolarix-amabilis/ew3d-nature-conifer-pseudolarix-amabilis-001-v1.glb",
+  "preview": "084-pseudolarix-amabilis/ew3d-nature-conifer-pseudolarix-amabilis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.5798,
+    "depth": 3.9119,
+    "height": 5.8177
+  },
+  "triangles": 14150,
+  "bytes": 1790572,
+  "geometrySHA256": "7ed6e1e75372515c806214daa8270204088390f84970ccaf3368017dd5962331",
+  "fileSHA256": "cc934fd9459d1b17f74d201c0c64fc6037c280af908b0dd208dfde85675e7f98",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.06673002003668516,
+        0.003717598228196052,
+        -0.11181816599578287
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.06947078275334469,
+        1.3147175982281962,
+        -0.09653381909125819
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.03271510603906734,
+        5.675217598228196,
+        -0.1854818850683002
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.25621499999999997,
+      "height": 1.3110000000000002,
+      "center": [
+        -0.06673002003668516,
+        0.6592175982281961,
+        -0.11181816599578287
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation.",
+    "Deciduous conifer: both variants depict leaf-on growing season."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

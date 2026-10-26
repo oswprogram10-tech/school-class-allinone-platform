@@ -1,0 +1,77 @@
+{
+  "number": 40,
+  "koreanName": "동양가문비나무",
+  "scientificName": "Picea orientalis",
+  "slug": "picea-orientalis",
+  "groupNumber": 8,
+  "group": "가문비나무류 B",
+  "architecture": "spruce",
+  "signature": "매우 짧은 잎·치밀한 가지층",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-picea-orientalis-002-v1",
+  "glb": "040-picea-orientalis/ew3d-nature-conifer-picea-orientalis-002-v1.glb",
+  "preview": "040-picea-orientalis/ew3d-nature-conifer-picea-orientalis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.2475,
+    "depth": 5.1596,
+    "height": 7.1133
+  },
+  "triangles": 15122,
+  "bytes": 1912972,
+  "geometrySHA256": "47faefd87f1b62405df5271cfe86a1d66c67955ef2429c9d88442abfb53aaac5",
+  "fileSHA256": "162ac8bc0730b3f2dd51a53783b3d1bd8003bfb07918da34e83c57a4203839df",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.016842317497234527,
+        0.02025117662849691,
+        -0.029066944230999203
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.06442236252007869,
+        0.8547311766284967,
+        -0.01288090400196499
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.4490044375951391,
+        6.939481176628496,
+        -0.28070220858271844
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3125822999999999,
+      "height": 0.8344799999999998,
+      "center": [
+        -0.016842317497234527,
+        0.4374911766284968,
+        -0.029066944230999203
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

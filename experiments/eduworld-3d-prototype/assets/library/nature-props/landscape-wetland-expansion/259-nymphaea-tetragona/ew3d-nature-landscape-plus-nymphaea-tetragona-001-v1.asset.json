@@ -1,0 +1,65 @@
+{
+  "number": 259,
+  "koreanName": "수련",
+  "scientificName": "Nymphaea tetragona",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "waterlily",
+  "height": 0.12,
+  "seed": 1842375213,
+  "variantCount": 2,
+  "slug": "nymphaea-tetragona",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "갈라진 뜬잎·여러 겹 꽃",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-nymphaea-tetragona-001-v1",
+  "glb": "259-nymphaea-tetragona/ew3d-nature-landscape-plus-nymphaea-tetragona-001-v1.glb",
+  "preview": "259-nymphaea-tetragona/ew3d-nature-landscape-plus-nymphaea-tetragona-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8035,
+    "depth": 1.0268,
+    "height": 0.2048
+  },
+  "triangles": 1776,
+  "bytes": 230468,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        -0.022885218131066254,
+        0.12101935567960959,
+        0.0047479145179227245
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        -0.022885218131066254,
+        -0.018980644320390427,
+        0.0047479145179227245
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "194545ff6d1d7fcea87245eaa3076b55b355eeca380b22ad68eb1caf3a725386",
+  "fileSHA256": "1beb388e907438fcc6a6043621bc2d11ab7f730b4782385170fccaf4a03fa7c3",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

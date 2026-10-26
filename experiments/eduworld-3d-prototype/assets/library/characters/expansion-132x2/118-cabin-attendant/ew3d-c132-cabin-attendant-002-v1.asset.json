@@ -1,0 +1,166 @@
+{
+  "number": 118,
+  "groupNumber": 20,
+  "group": "여행·교통",
+  "name": "객실 승무원",
+  "slug": "cabin-attendant",
+  "kind": "character",
+  "identifyingFeatures": "일반화한 승무원 복장·소형 여행 가방",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "객실 승무원",
+  "scientificName": "cabin attendant",
+  "form": "cabin-attendant",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-cabin-attendant-002-v1",
+  "glb": "118-cabin-attendant/ew3d-c132-cabin-attendant-002-v1.glb",
+  "preview": "118-cabin-attendant/ew3d-c132-cabin-attendant-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9416,
+    "depth": 0.4019,
+    "height": 1.766
+  },
+  "nominalBodyHeightGameUnits": 1.766,
+  "triangles": 962,
+  "bytes": 132092,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.4157691863819965,
+        1.2432313906520482,
+        0.10412081525679943
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.32813156376226194,
+        0.9477091748413157,
+        0.10412081525679943
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.03260934795152914,
+        1.570343912290825,
+        0.15813004780151957
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.0774472013848817,
+        1.570343912290825,
+        0.15813004780151957
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.02241892671667628,
+        1.548944027697634,
+        -0.018164239561434828
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.02241892671667628,
+        0.0,
+        0.01750223476055017
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.1131136757068667,
+        0.0,
+        -0.038545082031140536
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.15795152914021926,
+        0.0,
+        0.07354955155224087
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.02241892671667628,
+        1.0394229659549914,
+        0.5728801920600307
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.02241892671667628,
+        0.05,
+        0.20092981698790158
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "suit 역할 의상",
+    "single 정적 자세",
+    "scarf 착용 소품",
+    "cabinbag 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "suit",
+    "headgear": "none",
+    "primary": "cabinbag",
+    "secondary": "scarf",
+    "pose": "single"
+  },
+  "visualSignature": "짧은 머리 · suit 역할 의상 · single 정적 자세 · scarf 착용 소품 · cabinbag 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "370277716a61e5d29074abddfe3b24f3146289bd349a9c8262ea0d41a819531c",
+  "fileSHA256": "c818d27caabb293573208207e830d10503cd5000b093afec2e05c4eec357fe3c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

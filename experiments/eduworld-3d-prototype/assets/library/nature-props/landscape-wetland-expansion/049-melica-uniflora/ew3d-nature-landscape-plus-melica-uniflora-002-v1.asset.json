@@ -1,0 +1,81 @@
+{
+  "number": 49,
+  "koreanName": "멜리카 우니플로라",
+  "scientificName": "Melica uniflora",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "sparse-grains",
+  "height": 0.4,
+  "seed": 3003038868,
+  "variantCount": 2,
+  "slug": "melica-uniflora",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가지 끝의 드문 낟알",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-melica-uniflora-002-v1",
+  "glb": "049-melica-uniflora/ew3d-nature-landscape-plus-melica-uniflora-002-v1.glb",
+  "preview": "049-melica-uniflora/ew3d-nature-landscape-plus-melica-uniflora-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5725,
+    "depth": 0.5689,
+    "height": 0.4606
+  },
+  "triangles": 6192,
+  "bytes": 787632,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.11173407598655397,
+        0.0003947510983268514,
+        0.03331443927562652
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.13844672829851867,
+        0.0003947510983268514,
+        0.13058538458497926
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.01967754625476677,
+        0.0003947510983268514,
+        -0.11013427192599001
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.03226592401344602,
+        0.0003947510983268514,
+        0.03331443927562652
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "83b9dc2ccbcf37bf6b514f39fd5bc7300ba7dedadd4585d9b33427c7a9a6c669",
+  "fileSHA256": "269a73e5bf1a371b7d3eef9007f752b4d75df75b11ddd2fd3edb3adc1e8ab790",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

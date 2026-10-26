@@ -1,0 +1,79 @@
+{
+  "number": 13,
+  "koreanName": "고로쇠나무",
+  "scientificName": "Acer pictum subsp. mono",
+  "slug": "acer-pictum-subsp-mono",
+  "groupNumber": 3,
+  "group": "단풍나무 A",
+  "architecture": "maple",
+  "leafType": "palmate",
+  "signature": "큰 손바닥형 잎·넓은 수관",
+  "deciduous": true,
+  "taxonRank": "subspecies",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-acer-pictum-subsp-mono-002-v1",
+  "glb": "013-acer-pictum-subsp-mono/ew3d-nature-broadleaf-acer-pictum-subsp-mono-002-v1.glb",
+  "preview": "013-acer-pictum-subsp-mono/ew3d-nature-broadleaf-acer-pictum-subsp-mono-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.3383,
+    "depth": 6.6438,
+    "height": 6.7469
+  },
+  "triangles": 3932,
+  "bytes": 502512,
+  "geometrySHA256": "72e04f1e0bef311f5135877bfd717d248783761a8aba5def5037a0f8fdf7c403",
+  "fileSHA256": "7438e4bb4e73a005d6286dacd5396686fc814fbf7509845a9a57fad1cd987ad4",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.05984278047083147,
+        0.011178920307908109,
+        -0.02837621213424546
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.012036400440455786,
+        2.2332589203079087,
+        0.03257150913587933
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.18345187477292807,
+        5.427498920307909,
+        -0.0003883389686703091
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3499776,
+      "height": 2.2220800000000005,
+      "center": [
+        -0.05984278047083147,
+        1.1222189203079083,
+        -0.02837621213424546
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

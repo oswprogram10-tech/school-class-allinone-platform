@@ -1,0 +1,73 @@
+{
+  "number": 175,
+  "koreanName": "키페루스 알테르니폴리우스",
+  "scientificName": "Cyperus alternifolius",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "umbrella",
+  "height": 0.75,
+  "seed": 3123493118,
+  "variantCount": 2,
+  "slug": "cyperus-alternifolius",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "우산형 방사 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-cyperus-alternifolius-001-v1",
+  "glb": "175-cyperus-alternifolius/ew3d-nature-landscape-plus-cyperus-alternifolius-001-v1.glb",
+  "preview": "175-cyperus-alternifolius/ew3d-nature-landscape-plus-cyperus-alternifolius-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7932,
+    "depth": 0.629,
+    "height": 0.61
+  },
+  "triangles": 760,
+  "bytes": 102196,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.1340909771070984,
+        0.0006765325757971334,
+        -0.05495953189378408
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.15257452780288067,
+        0.0006765325757971334,
+        0.056496759606515956
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.030909022892901594,
+        0.0006765325757971334,
+        -0.05495953189378408
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "e10023d15a028bca7f81792dcc647e448b056d749e966e675136ef989effb510",
+  "fileSHA256": "e1f457390ffc694415fd13a80ef8e71fe255bbcf23512ea104b78c9f534cfa6c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

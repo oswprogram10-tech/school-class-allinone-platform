@@ -1,0 +1,158 @@
+{
+  "number": 157,
+  "groupNumber": 20,
+  "group": "지상·습지의 소형 관찰 생물",
+  "koreanName": "거미",
+  "slug": "spider",
+  "silhouetteCue": "두 부분 몸통·여덟 다리·더듬이 없음",
+  "habitat": "흙·낙엽·풀밭·습지",
+  "placement": "ground",
+  "scaleClass": "미소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/157-spider/ew3d-a160-spider-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "spider",
+  "form": "spider",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-spider-001-v1",
+  "glb": "157-spider/ew3d-a160-spider-001-v1.glb",
+  "preview": "157-spider/ew3d-a160-spider-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.157,
+    "depth": 0.1235,
+    "height": 0.0529
+  },
+  "triangles": 928,
+  "bytes": 126932,
+  "frontAxis": "+Z",
+  "anchors": {
+    "walking-leg.-1.0": {
+      "position": [
+        -0.0774,
+        0.0006761985650546392,
+        0.059003824532283575
+      ],
+      "kind": "limb-tip"
+    },
+    "walking-leg.-1.1": {
+      "position": [
+        -0.0774,
+        0.0006761985650546392,
+        0.021203824532283578
+      ],
+      "kind": "limb-tip"
+    },
+    "walking-leg.-1.2": {
+      "position": [
+        -0.0774,
+        0.0006761985650546392,
+        -0.01659617546771642
+      ],
+      "kind": "limb-tip"
+    },
+    "walking-leg.-1.3": {
+      "position": [
+        -0.0774,
+        0.0006761985650546392,
+        -0.054396175467716426
+      ],
+      "kind": "limb-tip"
+    },
+    "walking-leg.1.0": {
+      "position": [
+        0.0774,
+        0.0006761985650546392,
+        0.059003824532283575
+      ],
+      "kind": "limb-tip"
+    },
+    "walking-leg.1.1": {
+      "position": [
+        0.0774,
+        0.0006761985650546392,
+        0.021203824532283578
+      ],
+      "kind": "limb-tip"
+    },
+    "walking-leg.1.2": {
+      "position": [
+        0.0774,
+        0.0006761985650546392,
+        -0.01659617546771642
+      ],
+      "kind": "limb-tip"
+    },
+    "walking-leg.1.3": {
+      "position": [
+        0.0774,
+        0.0006761985650546392,
+        -0.054396175467716426
+      ],
+      "kind": "limb-tip"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "ground-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "ground-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.02643809928252732,
+        0.06175848136646547
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "머리가슴·큰 배·여덟 보행 다리·더듬이 없음"
+  ],
+  "anatomy": {
+    "bodyPlan": "spider",
+    "walkingLegCount": 8,
+    "antennaCount": 0,
+    "eyeCountRepresented": 8
+  },
+  "recommendedDisplayScale": 1.9106525553407996,
+  "appliedScale": 1.0,
+  "geometrySHA256": "3bacc107b264ca861e612800aaf1c1cea9d0e790383dd62647ea7731b1fcfd40",
+  "fileSHA256": "c4bf4cb0b5a385199c3756fef4f3540eafbe23688eced19c9a41fe27ca7af5a2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

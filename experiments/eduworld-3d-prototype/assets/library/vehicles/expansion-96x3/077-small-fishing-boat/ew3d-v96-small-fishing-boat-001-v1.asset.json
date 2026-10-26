@@ -1,0 +1,84 @@
+{
+  "number": 77,
+  "groupNumber": 13,
+  "group": "수상 이동 수단",
+  "name": "소형 어선",
+  "slug": "small-fishing-boat",
+  "identifyingStructure": "조타실·작업 갑판·어구",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "소형 어선",
+  "scientificName": "small fishing boat",
+  "form": "small-fishing-boat",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "water-surface",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "내부를 비운 이중 선체 · 작업 갑판·어구 윈치 · 좌석·갑판 구성 1",
+  "designFeatures": [
+    "내부를 비운 이중 선체",
+    "작업 갑판·어구 윈치",
+    "좌석·갑판 구성 1"
+  ],
+  "assetId": "ew3d-v96-small-fishing-boat-001-v1",
+  "glb": "077-small-fishing-boat/ew3d-v96-small-fishing-boat-001-v1.glb",
+  "preview": "077-small-fishing-boat/ew3d-v96-small-fishing-boat-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4,
+    "depth": 3.7,
+    "height": 1.99
+  },
+  "triangles": 344,
+  "bytes": 50820,
+  "frontAxis": "-Z",
+  "anchors": {
+    "waterline": {
+      "position": [
+        -0.0,
+        0.24,
+        -0.0
+      ],
+      "kind": "water-surface"
+    },
+    "boarding": {
+      "position": [
+        -0.742,
+        0.24,
+        0.2
+      ],
+      "kind": "boarding-reference"
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.85
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "c852ca5f5419d9be0f9544f950b883057636ccb3bcb72dc1ce63f73009e4a3ce",
+  "fileSHA256": "925656ecb7b6338cb6aacf869270dace043f5c40407ccd8dc012e097b6e8c447",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

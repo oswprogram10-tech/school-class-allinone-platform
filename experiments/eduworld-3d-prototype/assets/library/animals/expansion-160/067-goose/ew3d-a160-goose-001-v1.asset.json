@@ -1,0 +1,147 @@
+{
+  "number": 67,
+  "groupNumber": 9,
+  "group": "농장·생활권 조류",
+  "koreanName": "거위",
+  "slug": "goose",
+  "silhouetteCue": "긴 목·넓은 부리·큰 몸통",
+  "habitat": "농장·주거·도시",
+  "placement": "ground",
+  "scaleClass": "소형–중형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/067-goose/ew3d-a160-goose-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "goose",
+  "form": "goose",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-goose-001-v1",
+  "glb": "067-goose/ew3d-a160-goose-001-v1.glb",
+  "preview": "067-goose/ew3d-a160-goose-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4001,
+    "depth": 0.9934,
+    "height": 1.0503
+  },
+  "triangles": 1068,
+  "bytes": 144728,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.0973869432015566,
+        0.9476420079260591,
+        0.34931866171060316
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.0973869432015566,
+        0.9476420079260591,
+        0.34931866171060316
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.11390000000000002,
+        0.0,
+        0.07799728048780488
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.11390000000000002,
+        0.0,
+        0.07799728048780488
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.512085352307406,
+        0.04449728048780488
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.9296703523074061,
+        0.2722972804878049
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.5251351761537031,
+        0.49671728048780495
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "종별 목·부리·접은 날개·발 비율"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 3,
+    "rearToesPerFoot": 1,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "3398465a22f4d65e897020634205e7777f97b746daabd970e2f594fcccdb8933",
+  "fileSHA256": "51b32f53e6653b907e4118e8bead43d3fac4b7c0969e1d69d26a6b2b3a1820da",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

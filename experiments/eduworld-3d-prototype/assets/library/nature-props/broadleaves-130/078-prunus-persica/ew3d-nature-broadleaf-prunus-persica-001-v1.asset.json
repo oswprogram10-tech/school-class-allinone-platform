@@ -1,0 +1,79 @@
+{
+  "number": 78,
+  "koreanName": "복사나무",
+  "scientificName": "Prunus persica",
+  "slug": "prunus-persica",
+  "groupNumber": 16,
+  "group": "과수 A",
+  "architecture": "orchard",
+  "leafType": "lance",
+  "signature": "가느다란 잎·복숭아 열매",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-prunus-persica-001-v1",
+  "glb": "078-prunus-persica/ew3d-nature-broadleaf-prunus-persica-001-v1.glb",
+  "preview": "078-prunus-persica/ew3d-nature-broadleaf-prunus-persica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.6684,
+    "depth": 4.5996,
+    "height": 3.2022
+  },
+  "triangles": 2672,
+  "bytes": 344296,
+  "geometrySHA256": "74cbe2a715aad7275dbbd7a5534e445e30f09b45e584fc38edb337ca537a10dd",
+  "fileSHA256": "39b3de026da2522a82894c68c8f023785ce478c768db7bfef2412a49fc660516",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.04644177962304252,
+        0.0012327525493237236,
+        0.06945767939838343
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.023608187840162893,
+        1.0572327525493237,
+        0.08554890765230462
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.00198744332041656,
+        2.5752327525493235,
+        0.07684695082746673
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.16631999999999997,
+      "height": 1.056,
+      "center": [
+        0.04644177962304252,
+        0.5292327525493238,
+        0.06945767939838343
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

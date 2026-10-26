@@ -1,0 +1,86 @@
+{
+  "number": 250,
+  "koreanName": "안테나리아",
+  "scientificName": "Antennaria dioica",
+  "modeledTaxon": "Antennaria dioica",
+  "slug": "antennaria-dioica",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "안테나리아"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-antennaria-dioica-002-v1",
+  "glb": "250-antennaria-dioica/ew3d-nature-flower-groundcover-antennaria-dioica-002-v1.glb",
+  "preview": "250-antennaria-dioica/ew3d-nature-flower-groundcover-antennaria-dioica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3932,
+    "depth": 0.5383,
+    "height": 0.1809
+  },
+  "triangles": 6032,
+  "bytes": 767856,
+  "habit": "mat",
+  "floralArchitecture": "cotton",
+  "leafType": "lance",
+  "signature": "mat / cotton / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "E5D5D6",
+  "foliageColor": "BFCBB8",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0007761785079132832,
+        0.0042131225076264805,
+        0.01582940149415729
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.03549393900033897,
+        0.0042131225076264805,
+        0.027049063617060373
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.08485044682999646,
+        0.0042131225076264805,
+        0.055577745602982224
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.046808819567156164,
+        0.0042131225076264805,
+        -0.10075144008178735
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.05188206841277781,
+        0.0042131225076264805,
+        0.15827077507175255
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "db3977c0ccc3f9f3dc0248f321182dc093074da09ee1c4671589caded8c81505",
+  "fileSHA256": "e4a3183dfd2cd5ca26f19c558b9d1c85e8740922f751cdc5c1e14d796c6f327a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "number": 89,
+  "koreanName": "굴피나무",
+  "scientificName": "Platycarya strobilacea",
+  "slug": "platycarya-strobilacea",
+  "groupNumber": 18,
+  "group": "견과·열매 나무",
+  "architecture": "nut",
+  "leafType": "compound",
+  "signature": "깃꼴겹잎·솔방울 같은 열매차례",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-platycarya-strobilacea-003-v1",
+  "glb": "089-platycarya-strobilacea/ew3d-nature-broadleaf-platycarya-strobilacea-003-v1.glb",
+  "preview": "089-platycarya-strobilacea/ew3d-nature-broadleaf-platycarya-strobilacea-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.6194,
+    "depth": 5.1122,
+    "height": 4.6649
+  },
+  "triangles": 4128,
+  "bytes": 528148,
+  "geometrySHA256": "ce2be4522657d0fc6930134356abebc8d161fc85c567d47739f8f5e0d81543cf",
+  "fileSHA256": "9d8d5019ada2f4b34fff7aaeb6d6f1c82d697dbeadf95bdc45ee4fef029a72bf",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.19843602129567417,
+        0.006944627088134533,
+        -0.3324560806842718
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.10388885712050577,
+        1.5435846270881348,
+        -0.21465202154188603
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.4688998801779731,
+        3.7525046270881353,
+        0.00631775841210952
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.24202079999999998,
+      "height": 1.5366400000000002,
+      "center": [
+        0.19843602129567417,
+        0.7752646270881346,
+        -0.3324560806842718
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "number": 67,
+  "localIndex": 6,
+  "groupNumber": 7,
+  "group": "옷장·사물함",
+  "koreanName": "코트 수납장",
+  "scientificName": "coat cabinet",
+  "slug": "coat-cabinet",
+  "form": "coat-cabinet",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "3열·1단 수납 · 코트 걸이 후크 · 다단·모듈형",
+  "designFeatures": [
+    "3열·1단 수납",
+    "코트 걸이 후크",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-coat-cabinet-003-v1",
+  "glb": "067-coat-cabinet/ew3d-interior-200-coat-cabinet-003-v1.glb",
+  "preview": "067-coat-cabinet/ew3d-interior-200-coat-cabinet-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3674,
+    "depth": 0.5704,
+    "height": 1.8
+  },
+  "triangles": 772,
+  "bytes": 104372,
+  "anchors": {
+    "static-hinge-reference-00": {
+      "position": [
+        -0.6704500000000001,
+        0.9,
+        0.23085999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-01": {
+      "position": [
+        -0.21465,
+        0.9,
+        0.23085999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-02": {
+      "position": [
+        0.24114999999999995,
+        0.9,
+        0.23085999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "b3cfe567bd6230e50bcf8ea4411a2ac938af2c03f4fabf004237f76f497c9450",
+  "fileSHA256": "339998681b5877dfdb0921195b9791e6ce918c891c676a99a12687f47d475504",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

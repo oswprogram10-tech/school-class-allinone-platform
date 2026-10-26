@@ -1,0 +1,81 @@
+{
+  "number": 58,
+  "groupNumber": 10,
+  "group": "건설 장비",
+  "name": "불도저",
+  "slug": "bulldozer",
+  "identifyingStructure": "무한궤도·넓은 앞 블레이드",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "불도저",
+  "scientificName": "bulldozer",
+  "form": "bulldozer",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "4롤러 궤도 · 궤도·넓은 블레이드 · 붐 길이·보강부 설계 1",
+  "designFeatures": [
+    "4롤러 궤도",
+    "궤도·넓은 블레이드",
+    "붐 길이·보강부 설계 1"
+  ],
+  "assetId": "ew3d-v96-bulldozer-001-v1",
+  "glb": "058-bulldozer/ew3d-v96-bulldozer-001-v1.glb",
+  "preview": "058-bulldozer/ew3d-v96-bulldozer-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.57,
+    "depth": 2.21,
+    "height": 1.53
+  },
+  "triangles": 908,
+  "bytes": 121768,
+  "frontAxis": "-Z",
+  "anchors": {
+    "cab-0": {
+      "position": [
+        -0.0,
+        0.9199999999999999,
+        0.43500000000000005
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.105
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "e0597db4f9bc0380c238f9a99af55e107fbc0e8fe4ee4764b43b52d9470de8ae",
+  "fileSHA256": "4121c4f02e2547ef53443b6c8dde94d67d9841f0dd58353937884010a4843da1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

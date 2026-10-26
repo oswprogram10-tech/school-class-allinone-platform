@@ -1,0 +1,78 @@
+{
+  "number": 306,
+  "koreanName": "포복마호니아",
+  "scientificName": "Mahonia repens",
+  "modeledTaxon": "Mahonia repens",
+  "slug": "mahonia-repens",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "포복마호니아"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-mahonia-repens-001-v1",
+  "glb": "306-mahonia-repens/ew3d-nature-flower-groundcover-mahonia-repens-001-v1.glb",
+  "preview": "306-mahonia-repens/ew3d-nature-flower-groundcover-mahonia-repens-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7701,
+    "depth": 0.7774,
+    "height": 0.2193
+  },
+  "triangles": 6954,
+  "bytes": 883716,
+  "habit": "woody-mat",
+  "floralArchitecture": "berry",
+  "leafType": "pinnate",
+  "signature": "woody-mat / berry / pinnate 잎 / 5갈래 기본 화피",
+  "petalColor": "E6D17B",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0025298106945098875,
+        0.0034106718809009005,
+        0.0303389713917466
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.048917340757724304,
+        0.0034106718809009005,
+        0.0303389713917466
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.0954522233362427,
+        0.0034106718809009005,
+        0.11546406513110333
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.012386621250374897,
+        0.0034106718809009005,
+        -0.1396386841282481
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "037f4c1353b10677ca0973bdf947ebd3b47ea6caf71d9a03864b59f29638f044",
+  "fileSHA256": "f838d308dbf2293f7f802b71654867f3a80b8cc57b71c5e4d618cee52d4e5273",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

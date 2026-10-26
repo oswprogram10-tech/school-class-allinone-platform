@@ -15,6 +15,7 @@ class Element {
   }
   set textContent(value){this._text=String(value??'');this.children=[];}
   get textContent(){return this._text+this.children.map(child=>child.textContent).join('');}
+  get childElementCount(){return this.children.filter(child=>child.tagName!=='#text').length;}
   set value(value){this._value=String(value??'');}
   get value(){return this._value;}
   set innerHTML(_){throw new Error('Unsafe HTML write');}
@@ -53,9 +54,10 @@ async function settle(){for(let index=0;index<16;index++)await tick();}
 
 function harness(options={}){
   const ids=new Map(),calls=[];
-  for(const id of ['notice','dashboard','game-usage','controls','games','catalog','installed','share-publish','shared-games','share-detail','my-shares','share-search','submission-form','my-submissions','submission-detail','submission-review-section','review-submissions','share-report-review-section','share-report-review']){
+  for(const id of ['notice','console-feedback','login-required','dashboard','game-usage','game-report','game-report-refresh','controls','games','active-games','active-room-count','panel-operation','game-status-refresh','game-source-filter','game-grade-filter','game-subject-filter','game-mode-filter','builtin-catalog','builtin-section','catalog-section','shared-section','game-room-detail','catalog','installed','share-publish','shared-games','share-detail','my-shares','share-search','submission-form','my-submissions','submission-detail','submission-review-section','review-submissions','share-report-review-section','share-report-review']){
     ids.set(id,new Element('div'));
   }
+  ids.get('game-source-filter').value='all';
   const body=new Element('body');
   const state={
     session:{role:'teacher',id:'t2',name:'합성 수신 교사'},
@@ -101,6 +103,35 @@ function harness(options={}){
     }],
     usage:{storage_bytes:2048,storage_limit_bytes:262144000,storage_estimated_for_legacy_installs:false,
       daily_download_bytes:4096,daily_download_limit_bytes:1073741824,date_utc:'2026-10-20'},
+    report:{
+      class_id:'c1',generated_at:'2026-10-25T05:00:00+00:00',
+      scope_note:'게임별 기록 출처가 다릅니다. 게임 간 점수 합산·순위·등급은 만들지 않으며 게임 성찰 과제는 게임 기록에 연결하지 않았습니다.',
+      games:[
+        {game_id:'question-quiz',title:'문항 퀴즈',subject:'수학',record_kind:'verified_results',
+          participation:{source:'gameRooms',room_status:'stopped',joined_count:1,
+            students:[{student_id:'s1',name:'김하늘',joined_at:'2026-10-25T02:00:00+00:00',last_seen_at:'2026-10-25T02:20:00+00:00'}]},
+          content_results:{verified:true,source:'gameContentProgress',session_count:1,latest_session_id:'sess1',
+            latest_result_at:'2026-10-25T02:12:00+00:00',student_count:1,
+            students:[{student_id:'s1',name:'김하늘',problems_attempted:2,problems_solved:1,score_total:3,max_score_total:5,
+              attempt_count:3,first_attempt_at:'2026-10-25T02:05:00+00:00',first_attempt_correct:false,
+              latest_attempt_at:'2026-10-25T02:12:00+00:00',latest_attempt_correct:false,latest_result_at:'2026-10-25T02:12:00+00:00'}]},
+          server_checked_answers:null,activity:null,sources:['content_results','participation'],
+          notes:['서버가 채점한 문항 게임 결과입니다. 공식 성적이나 학급 경제 점수와 연결되지 않습니다.']},
+        {game_id:'fraction_blitz',title:'분수 블리츠',subject:'수학',record_kind:'server_checked_answers',
+          participation:{source:'gameRooms',room_status:'running',joined_count:1,
+            students:[{student_id:'s1',name:'김하늘',joined_at:'2026-10-25T01:00:00+00:00',last_seen_at:'2026-10-25T01:05:00+00:00'}]},
+          content_results:null,
+          server_checked_answers:{server_checked:true,source:'gameActivityLogs:mini-answer-v1',answer_count:2,correct_count:1,
+            latest_answer_at:'2026-10-25T01:07:00+00:00',student_count:1,
+            students:[{student_id:'s1',name:'김하늘',answer_count:2,correct_count:1,latest_answer_at:'2026-10-25T01:07:00+00:00'}]},
+          activity:{verified:false,source:'gameActivityLogs',event_count:3,student_count:2,
+            latest_event_at:'2026-10-25T01:05:00+00:00',latest_event_type:'minigame_finish',
+            students:[{student_id:'s1',name:'김하늘',event_count:2,latest_event_at:'2026-10-25T01:05:00+00:00',latest_event_type:'minigame_finish'}]},
+          sources:['server_checked_answers','activity_log','participation'],
+          notes:['학생이 기기에서 직접 보고한 활동 기록입니다. 서버가 정답이나 학습 성과를 검증하지 않았습니다.']},
+      ],
+    },
+    reportError:false,
     submissionDetails:{
       'sub-approved':{
         id:'sub-approved',title:'내 승인 게임',version:'1.0.0',category:'과학',description:'승인된 제출',
@@ -149,6 +180,13 @@ function harness(options={}){
     },
   };
   state.reviewer=options.reviewer!==false;
+  if(options.classes)state.classes=options.classes;
+  state.statusByClass=options.statusByClass||null;
+  state.reportByClass=options.reportByClass||null;
+  state.deferStatus=options.deferStatus||[];
+  state.deferReport=options.deferReport||[];
+  state.pendingStatus={};
+  state.pendingReport={};
   const document={
     body,
     createElement:tag=>new Element(tag),
@@ -158,12 +196,25 @@ function harness(options={}){
     const parsed=new URL(url,'https://school.test');
     const action=parsed.pathname;
     const data=options.body?JSON.parse(options.body):undefined;
-    calls.push({action,data});
+    calls.push({action,data,search:parsed.search});
     if(action==='/api/essay/session')return {ok:true,status:200,json:async()=>state.session};
     if(action==='/api/essay/classes')return {ok:true,status:200,json:async()=>state.classes};
     if(action==='/api/games/usage')return {ok:true,status:200,json:async()=>state.usage};
+    if(action==='/api/games/report'){
+      const cid=parsed.searchParams.get('class_id')||'';
+      const payload=()=>state.reportError
+        ?{ok:false,status:500,json:async()=>({error:'합성 리포트 조회 실패'})}
+        :{ok:true,status:200,json:async()=>(state.reportByClass?.[cid]||state.report)};
+      if(state.deferReport.includes(cid))return new Promise(resolve=>{state.pendingReport[cid]=()=>resolve(payload());});
+      return payload();
+    }
     if(action==='/api/games/catalog')return {ok:true,status:200,json:async()=>({catalog:state.catalog})};
-    if(action==='/api/games/status')return {ok:true,status:200,json:async()=>state.status};
+    if(action==='/api/games/status'){
+      const cid=parsed.searchParams.get('class_id')||'';
+      const payload=()=>({ok:true,status:200,json:async()=>(state.statusByClass?.[cid]||state.status)});
+      if(state.deferStatus.includes(cid))return new Promise(resolve=>{state.pendingStatus[cid]=()=>resolve(payload());});
+      return payload();
+    }
     if(action==='/api/games/submissions'&&options.method!=='POST')return {ok:true,status:200,json:async()=>({submissions:state.submissions,reviewer:state.reviewer})};
     if(action==='/api/games/submissions/review')return {ok:true,status:200,json:async()=>({submissions:state.reviewSubmissions,reviewer:true})};
     if(action==='/api/games/reports'&&options.method!=='POST')return {ok:true,status:200,json:async()=>({reports:state.shareReports,reviewer:true})};
@@ -234,8 +285,10 @@ function harness(options={}){
   }
   const context=vm.createContext({
     document,URL,URLSearchParams,Date,Map,Set,console,Option:OptionElement,FileReader:MockFileReader,
-    location:{origin:'https://school.test',protocol:'https:',hostname:'school.test',pathname:'/cloud-games.html'},
-    window:{confirm:()=>true},
+    location:{origin:'https://school.test',protocol:'https:',hostname:'school.test',pathname:'/cloud-games.html',
+      href:'https://school.test/cloud-games.html',search:'',hash:''},
+    history:{replaceState(){}},
+    window:{confirm:()=>true,GameConsoleUI:{closeRoom(){},openRoom(){},activate(){}}},
     fetch,setTimeout,clearTimeout,
   });
   context.window=Object.assign(context.window,{addEventListener(){},removeEventListener(){}});
@@ -253,6 +306,34 @@ function button(root,label){const found=root.querySelectorAll('button').find(ite
   assert.match(usage.textContent,/2\.0 KB/);
   assert.match(usage.textContent,/250\.0 MB/);
   assert.match(usage.textContent,/오늘\(UTC\) 다운로드/);
+
+  // A08: the class game report is rendered with explicit provenance and no
+  // cross-game sum/rank/grade.
+  const report=h.ids.get('game-report');
+  const reportCall=h.calls.find(call=>call.action==='/api/games/report');
+  assert.ok(reportCall,'the console must request the class game report');
+  assert.equal(reportCall.search,'?class_id=c1','the report request must be scoped to the selected class');
+  assert.match(report.textContent,/게임별 기록 출처가 다릅니다/);
+  assert.match(report.textContent,/순위/);
+  assert.match(report.textContent,/문항 퀴즈/);
+  assert.match(report.textContent,/분수 블리츠/);
+  // Server-graded question results keep their own trust label and real fields.
+  assert.match(report.textContent,/서버 확인 학습 기록/);
+  assert.match(report.textContent,/해결 문항/);
+  assert.match(report.textContent,/3 \/ 5/);
+  assert.match(report.textContent,/최초 시도/);
+  assert.match(report.textContent,/오답/);
+  assert.match(report.textContent,/서버 확인 답안 연습 기록/);
+  assert.match(report.textContent,/서버 정답표와 대조한 답안/);
+  assert.match(report.textContent,/직접 풀이 여부는 확인되지 않습니다/);
+  assert.match(report.textContent,/정답 1 \/ 제출 2/);
+  assert.match(report.textContent,/정답 \/ 제출/);
+  // Self-reported minigame activity is labelled as unverified self-report.
+  assert.match(report.textContent,/활동 기록\(자기 보고\)/);
+  assert.match(report.textContent,/학습 성과를 검증하지 않았습니다/);
+  // Participation is a connection record, not a learning result.
+  assert.match(report.textContent,/게임 방 참여 기록/);
+  assert.match(report.textContent,/학습 결과가 아님/);
 
   const catalog=h.ids.get('catalog');
   assert.match(catalog.textContent,/카탈로그 게임/);
@@ -279,9 +360,13 @@ function button(root,label){const found=root.querySelectorAll('button').find(ite
   shareSelect.value='install-catalog-1';
   publish.querySelector('#shareGameRightsAck').checked=true;
   publish.querySelector('#shareGamePrivacyAck').checked=true;
+  publish.querySelector('#shareGameDescription').value='교사 공유 설명';
+  publish.querySelector('#shareGameTags').value='과학, 4학년';
+  publish.querySelector('#shareGameSubject').value='과학';
+  publish.querySelector('#shareGameGrade').value='4학년';
   await button(publish,'선택한 게임을 자료실에 게시').click();await settle();
   const publishCall=h.calls.find(call=>call.action==='/api/games/shares/publish');
-  assert.deepEqual(publishCall.data,{module_id:'install-catalog-1',rights_confirmed:true,privacy_reviewed:true});
+  assert.deepEqual(publishCall.data,{module_id:'install-catalog-1',rights_confirmed:true,privacy_reviewed:true,description:'교사 공유 설명',tags:['과학','4학년'],subject:'과학',grade_band:'4학년'});
 
   const shared=h.ids.get('shared-games');
   assert.match(shared.textContent,/공유 받을 게임/);
@@ -385,6 +470,64 @@ function button(root,label){const found=root.querySelectorAll('button').find(ite
   assert.ok(reviewReportCall);assert.deepEqual(reviewReportCall.data,{decision:'withdrawn',note:''});
   assert.match(h.ids.get('notice').textContent,/신고 검토와 게시 중단/);
 
+  // A08: loading, fetch error, and legitimate empty must stay distinct. An
+  // error is never rendered as a no-records or non-participation result.
+  h.state.reportError=true;
+  const reportRefresh=h.ids.get('game-report-refresh');
+  await reportRefresh.onclick({currentTarget:reportRefresh});await settle();
+  assert.match(report.textContent,/게임별 리포트를 불러오지 못했습니다/);
+  assert.doesNotMatch(report.textContent,/저장된 게임 기록이 없습니다/);
+  assert.doesNotMatch(report.textContent,/결과 자료 없음/);
+  h.state.reportError=false;
+  h.state.report={class_id:'c1',generated_at:'2026-10-25T06:00:00+00:00',
+    scope_note:'게임별 기록 출처가 다릅니다. 게임 간 점수 합산·순위·등급은 만들지 않습니다.',games:[]};
+  await reportRefresh.onclick({currentTarget:reportRefresh});await settle();
+  assert.match(report.textContent,/저장된 게임 기록이 없습니다/);
+  assert.match(report.textContent,/조회 오류가 아닙니다/);
+
+  // A08: switching class must invalidate an in-flight report immediately. A slow
+  // response for class A must not render after class B is selected, even before
+  // class B's own status/report responses arrive; class B must render normally.
+  const race=harness({
+    classes:[{id:'cA',name:'A반'},{id:'cB',name:'B반'}],
+    statusByClass:{cA:{games:[]},cB:{games:[]}},
+    reportByClass:{
+      cA:{class_id:'cA',generated_at:'2026-10-25T07:00:00+00:00',scope_note:'A반 리포트 표식',games:[]},
+      cB:{class_id:'cB',generated_at:'2026-10-25T07:01:00+00:00',scope_note:'B반 리포트 표식',games:[]},
+    },
+    deferStatus:['cA','cB'],
+    deferReport:['cA','cB'],
+  });
+  vm.runInContext(fs.readFileSync(path.join(root,'cloud/site/cloud-games.js'),'utf8'),race.context,{filename:'cloud-games.js'});
+  await settle();
+  assert.ok(race.state.pendingStatus.cA,'startup status for the first class must be in flight');
+  race.state.pendingStatus.cA();await settle();
+  assert.ok(race.state.pendingReport.cA,'the first class report request must be in flight');
+  const raceReport=race.ids.get('game-report');
+  const raceSelect=race.ids.get('controls').querySelector('#game-class-select');
+  assert.ok(raceSelect,'class selector must exist');
+  raceSelect.value='cB';
+  const switching=raceSelect.onchange();  // do not await: class B status is deferred
+  await settle();
+  assert.ok(race.state.pendingStatus.cB,'class B status request must be in flight');
+  // Return the slow class-A report while class B is still loading.
+  race.state.pendingReport.cA();await settle();
+  assert.doesNotMatch(raceReport.textContent,/A반 리포트 표식/,
+    'a stale class-A report must never render after switching to class B');
+  // Complete class B: its status and then its report must render normally.
+  race.state.pendingStatus.cB();await settle();
+  assert.ok(race.state.pendingReport.cB,'class B report request must follow its status');
+  race.state.pendingReport.cB();await settle();
+  await switching;
+  assert.match(raceReport.textContent,/B반 리포트 표식/);
+  assert.doesNotMatch(raceReport.textContent,/A반 리포트 표식/);
+  // Deselecting the class must clear the previous result, not keep it on screen.
+  raceSelect.value='';
+  const clearing=raceSelect.onchange();await settle();
+  await clearing;
+  assert.match(raceReport.textContent,/학급을 선택하면/);
+  assert.doesNotMatch(raceReport.textContent,/B반 리포트 표식/);
+
   const general=harness({reviewer:false});
   vm.runInContext(fs.readFileSync(path.join(root,'cloud/site/cloud-games.js'),'utf8'),general.context,{filename:'cloud-games.js'});
   await settle();
@@ -392,5 +535,5 @@ function button(root,label){const found=root.querySelectorAll('button').find(ite
   assert.equal(general.ids.get('share-report-review-section').hidden,true,'non-reviewers do not get a share-report console');
   assert.ok(general.ids.get('submission-form').querySelector('#gameSubmissionFile'));
   assert.equal(general.calls.some(call=>call.action==='/api/games/submissions/review'),false);
-  console.log(JSON.stringify({gameSharingUi:'ok',checks:14}));
+  console.log(JSON.stringify({gameSharingUi:'ok',checks:20}));
 })().catch(error=>{console.error(error.stack);process.exitCode=1;});

@@ -1,0 +1,166 @@
+{
+  "number": 47,
+  "groupNumber": 8,
+  "group": "의료·돌봄",
+  "name": "재활 치료사",
+  "slug": "rehabilitation-therapist",
+  "kind": "character",
+  "identifyingFeatures": "활동복·운동 밴드·관찰판",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "재활 치료사",
+  "scientificName": "rehabilitation therapist",
+  "form": "rehabilitation-therapist",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-rehabilitation-therapist-002-v1",
+  "glb": "047-rehabilitation-therapist/ew3d-c132-rehabilitation-therapist-002-v1.glb",
+  "preview": "047-rehabilitation-therapist/ew3d-c132-rehabilitation-therapist-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.673,
+    "depth": 0.7061,
+    "height": 1.748
+  },
+  "nominalBodyHeightGameUnits": 1.748,
+  "triangles": 1000,
+  "bytes": 136268,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.19227628069501831,
+        1.0590882862088864,
+        0.28544950952106174
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.22127247868178493,
+        1.1296941719561455,
+        0.3056226197345643
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.07527224145670323,
+        1.554338141950375,
+        0.12709059434506637
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.03366255369621078,
+        1.554338141950375,
+        0.12709059434506637
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.020804843880246227,
+        1.5331563762261973,
+        -0.04740680900173108
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.020804843880246227,
+        0.0,
+        -0.012103866128101534
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.1549560268000385,
+        0.0,
+        -0.06757991921523368
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11334633903954605,
+        0.0,
+        0.0433721869590306
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.020804843880246227,
+        1.0288286208886324,
+        0.5376133871898442
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.020804843880246227,
+        0.05,
+        0.3530294287362954
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "sport 역할 의상",
+    "work 정적 자세",
+    "pouch 착용 소품",
+    "band 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "sport",
+    "headgear": "none",
+    "primary": "band",
+    "secondary": "pouch",
+    "pose": "work"
+  },
+  "visualSignature": "뒤로 묶은 머리 · sport 역할 의상 · work 정적 자세 · pouch 착용 소품 · band 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "5a975ad07ae2e371154d5d5882c5da1db83f462be436a7739c6b1f4b13308236",
+  "fileSHA256": "4b186c57c9fc02b737e069f2a1cf86b4993a9341844bcdcb143b2bea55b0a473",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

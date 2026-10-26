@@ -1,0 +1,65 @@
+{
+  "number": 301,
+  "koreanName": "북방물수세미",
+  "scientificName": "Myriophyllum sibiricum",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "feather-whorl",
+  "height": 0.6,
+  "seed": 285691385,
+  "variantCount": 2,
+  "slug": "myriophyllum-sibiricum",
+  "source": {
+    "title": "UF/IFAS indexed submerged-plant research",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/342922/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "깃털형 잎의 돌려나기",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-myriophyllum-sibiricum-002-v1",
+  "glb": "301-myriophyllum-sibiricum/ew3d-nature-landscape-plus-myriophyllum-sibiricum-002-v1.glb",
+  "preview": "301-myriophyllum-sibiricum/ew3d-nature-landscape-plus-myriophyllum-sibiricum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6362,
+    "depth": 0.6175,
+    "height": 0.5775
+  },
+  "triangles": 17376,
+  "bytes": 2195540,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -3.536118649150044e-05,
+        0.0007263895190017369,
+        0.011789015173054612
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -3.536118649150044e-05,
+        0.7507263895190017,
+        0.011789015173054612
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "aa199a00ae5412d2496e5aa3612dace356bd9df3e23358f3fcc4dd6298c03c36",
+  "fileSHA256": "4017405f83223799df3b374d1386c49477aa13a4e009bfd1b8f5c043ea49d2ea",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

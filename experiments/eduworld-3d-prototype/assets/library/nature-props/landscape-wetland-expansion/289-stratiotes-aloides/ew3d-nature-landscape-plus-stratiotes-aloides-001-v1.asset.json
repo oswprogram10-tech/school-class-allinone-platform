@@ -1,0 +1,65 @@
+{
+  "number": 289,
+  "koreanName": "워터솔저",
+  "scientificName": "Stratiotes aloides",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "water-soldier",
+  "height": 0.16,
+  "seed": 108301948,
+  "variantCount": 2,
+  "slug": "stratiotes-aloides",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "칼날형 잎의 수면 로제트",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-stratiotes-aloides-001-v1",
+  "glb": "289-stratiotes-aloides/ew3d-nature-landscape-plus-stratiotes-aloides-001-v1.glb",
+  "preview": "289-stratiotes-aloides/ew3d-nature-landscape-plus-stratiotes-aloides-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.026,
+    "depth": 1.2437,
+    "height": 0.3956
+  },
+  "triangles": 736,
+  "bytes": 98744,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        -0.043044420268113115,
+        0.1276295288388653,
+        0.006913239315720465
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        -0.043044420268113115,
+        -0.01237047116113471,
+        0.006913239315720465
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "1d56c3c7ce653d999736c7020e92ea1da5f90dd0f5f1f430d7ef7a460958a9c0",
+  "fileSHA256": "58c8e38a5bb6f722a0066b46650ee94eb75ed5ce8e5bc8effb0156edee1c6e91",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

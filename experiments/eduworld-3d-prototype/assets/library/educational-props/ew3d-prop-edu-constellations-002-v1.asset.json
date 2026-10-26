@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 50,
+  "slug": "constellations",
+  "variant": 2,
+  "koreanName": "별자리 투영 돔",
+  "variationName": "오리온자리 별 지도",
+  "assetId": "ew3d-prop-edu-constellations-002",
+  "glb": "ew3d-prop-edu-constellations-002-v1.glb",
+  "preview": "ew3d-prop-edu-constellations-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0,
+    "depth": 0.4,
+    "height": 1.1111
+  },
+  "triangles": 760,
+  "bytes": 101964,
+  "meshSHA256": "1cba9a1d921f84e80481b042b96dafab33f3f04bd8efe6814104a3c041e96da6",
+  "features": [
+    "Orion belt and bright stars board"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

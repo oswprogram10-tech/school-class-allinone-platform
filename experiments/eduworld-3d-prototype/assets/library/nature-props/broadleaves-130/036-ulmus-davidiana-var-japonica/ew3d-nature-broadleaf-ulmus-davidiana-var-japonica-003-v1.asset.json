@@ -1,0 +1,80 @@
+{
+  "number": 36,
+  "koreanName": "느릅나무",
+  "scientificName": "Ulmus davidiana var. japonica",
+  "slug": "ulmus-davidiana-var-japonica",
+  "groupNumber": 8,
+  "group": "느릅나무",
+  "architecture": "vase",
+  "leafType": "toothed",
+  "signature": "위로 퍼지는 가지·넓은 그늘",
+  "deciduous": true,
+  "taxonRank": "variety",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-ulmus-davidiana-var-japonica-003-v1",
+  "glb": "036-ulmus-davidiana-var-japonica/ew3d-nature-broadleaf-ulmus-davidiana-var-japonica-003-v1.glb",
+  "preview": "036-ulmus-davidiana-var-japonica/ew3d-nature-broadleaf-ulmus-davidiana-var-japonica-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.5313,
+    "depth": 7.0149,
+    "height": 6.1977
+  },
+  "triangles": 3096,
+  "bytes": 397380,
+  "geometrySHA256": "f904bf2fb164d9c44491d97b264686e2e12b69056dd53f83f0525e4b6fef929c",
+  "fileSHA256": "e88a4a6d3a31e66507a9eb5fee5aa83bd7afbf471dd91d1756bff5d71c8f0a51",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.049365542172512544,
+        0.018799425160365344,
+        0.03218100615564312
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.08044984326984403,
+        1.6112994251603654,
+        0.10525279871618469
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.6025155540789942,
+        4.9873994251603655,
+        0.4156005623983559
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.321048,
+      "height": 1.5925,
+      "center": [
+        -0.049365542172512544,
+        0.8150494251603654,
+        0.03218100615564312
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "number": 41,
+  "groupNumber": 7,
+  "group": "식음료·조리",
+  "name": "시장 먹거리 판매원",
+  "slug": "market-food-vendor",
+  "kind": "character",
+  "identifyingFeatures": "판매 앞치마·집게·음식 용기",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "시장 먹거리 판매원",
+  "scientificName": "market food vendor",
+  "form": "market-food-vendor",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-market-food-vendor-001-v1",
+  "glb": "041-market-food-vendor/ew3d-c132-market-food-vendor-001-v1.glb",
+  "preview": "041-market-food-vendor/ew3d-c132-market-food-vendor-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7581,
+    "depth": 0.5461,
+    "height": 1.7469
+  },
+  "nominalBodyHeightGameUnits": 1.696,
+  "triangles": 1086,
+  "bytes": 147196,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2723876933206803,
+        0.9101442585112521,
+        0.08709982688978649
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2854426586700871,
+        0.9101442585112521,
+        0.14092556260819386
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.060999349408389476,
+        1.5080992498557413,
+        0.19279399884593187
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.044694822547755926,
+        1.5080992498557413,
+        0.19279399884593187
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.008152263430316775,
+        1.487547605308713,
+        0.023487593768032305
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.008152263430316775,
+        0.0,
+        0.0577403346797461
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.12069698356880494,
+        0.0,
+        0.0577403346797461
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.10439245670817139,
+        0.0,
+        0.0577403346797461
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.008152263430316775,
+        0.9982227351413733,
+        0.5911044431621465
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.008152263430316775,
+        0.05,
+        0.27304327755337565
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "apron 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "pouch 착용 소품",
+    "tongs 손 도구",
+    "tongs 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "apron",
+    "headgear": "cap",
+    "primary": "tongs",
+    "secondary": "pouch",
+    "pose": "single"
+  },
+  "visualSignature": "뒤로 묶은 머리 · apron 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · tongs 손 도구 · tongs 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "b224b3b8ec530873f00aa37d46a58f9c245f0e7bab471b02c8e80c86308345b8",
+  "fileSHA256": "d69fa6c0ab672167c943059a71ee82fc5a69d63586e361f1a74d38177b910a51",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

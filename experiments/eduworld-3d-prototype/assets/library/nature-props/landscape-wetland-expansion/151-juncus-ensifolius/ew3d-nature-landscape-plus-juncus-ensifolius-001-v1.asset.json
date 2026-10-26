@@ -1,0 +1,73 @@
+{
+  "number": 151,
+  "koreanName": "칼잎골풀",
+  "scientificName": "Juncus ensifolius",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "flat-rush",
+  "height": 0.3,
+  "seed": 2810965996,
+  "variantCount": 2,
+  "slug": "juncus-ensifolius",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "납작한 잎과 짙은 머리",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-juncus-ensifolius-001-v1",
+  "glb": "151-juncus-ensifolius/ew3d-nature-landscape-plus-juncus-ensifolius-001-v1.glb",
+  "preview": "151-juncus-ensifolius/ew3d-nature-landscape-plus-juncus-ensifolius-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4298,
+    "depth": 0.2965,
+    "height": 0.2682
+  },
+  "triangles": 2004,
+  "bytes": 259532,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.11135282540217081,
+        0.00026405204512964045,
+        -0.039397001590040455
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.09713117816872306,
+        0.00026405204512964045,
+        0.04166211950108683
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.008647174597829183,
+        0.00026405204512964045,
+        -0.039397001590040455
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "51760b247925998b4276985b76f7e2e184e8559ccb50ba4932fc3bbf45ec534b",
+  "fileSHA256": "83482d7c5ef9e0a169e08ed1f3f66742d7b3a133fc437f2df8178224ec119499",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

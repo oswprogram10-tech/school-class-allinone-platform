@@ -1,0 +1,93 @@
+{
+  "number": 134,
+  "groupNumber": 17,
+  "group": "갑각류·연체동물",
+  "koreanName": "오징어",
+  "slug": "squid",
+  "silhouetteCue": "긴 몸통·옆 지느러미·팔과 긴 촉수",
+  "habitat": "해안·바다·민물·육상",
+  "placement": "underwater",
+  "scaleClass": "미소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/134-squid/ew3d-a160-squid-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "squid",
+  "form": "squid",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-squid-001-v1",
+  "glb": "134-squid/ew3d-a160-squid-001-v1.glb",
+  "preview": "134-squid/ew3d-a160-squid-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4769,
+    "depth": 0.4709,
+    "height": 0.7284
+  },
+  "triangles": 1744,
+  "bytes": 227040,
+  "frontAxis": "+Z",
+  "anchors": {
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "swim-centre": {
+      "position": [
+        0.0,
+        0.36421271357947105,
+        0.0
+      ],
+      "kind": "swim-centre"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.36421271357947105,
+        0.23545477272147525
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "긴 외투막·여덟 팔과 긴 촉수 두 개"
+  ],
+  "anatomy": {
+    "bodyPlan": "squid",
+    "armCount": 8,
+    "longTentacleCount": 2
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "e1dfe03e9eadabbc45a771b7c35c78ab603cc1296eaf96b6c2e22e89336d2e9a",
+  "fileSHA256": "02e01d8664ba86748543dd935af64ec14d8e377f33ae3c1b21376386cc6f70e7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

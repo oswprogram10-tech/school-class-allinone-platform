@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 25,
+  "slug": "lungs",
+  "variant": 1,
+  "koreanName": "폐·호흡 작동 모형",
+  "variationName": "벨자·횡격막 실험형",
+  "assetId": "ew3d-prop-edu-lungs-001",
+  "glb": "ew3d-prop-edu-lungs-001-v1.glb",
+  "preview": "ew3d-prop-edu-lungs-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9,
+    "depth": 0.65,
+    "height": 0.895
+  },
+  "triangles": 780,
+  "bytes": 105280,
+  "meshSHA256": "fdd069f6422d1ed66adb0574488c53b20e0f30f18a4060710e390db8b912d1e8",
+  "features": [
+    "bell-jar lungs and flexible diaphragm"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

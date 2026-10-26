@@ -1,0 +1,86 @@
+{
+  "number": 279,
+  "koreanName": "티아렐라",
+  "scientificName": "Tiarella cordifolia",
+  "modeledTaxon": "Tiarella cordifolia",
+  "slug": "tiarella-cordifolia",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "티아렐라"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-tiarella-cordifolia-002-v1",
+  "glb": "279-tiarella-cordifolia/ew3d-nature-flower-groundcover-tiarella-cordifolia-002-v1.glb",
+  "preview": "279-tiarella-cordifolia/ew3d-nature-flower-groundcover-tiarella-cordifolia-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6569,
+    "depth": 0.8461,
+    "height": 0.3031
+  },
+  "triangles": 15752,
+  "bytes": 1992604,
+  "habit": "mat",
+  "floralArchitecture": "airy",
+  "leafType": "lobed",
+  "signature": "mat / airy / lobed 잎 / 5갈래 기본 화피",
+  "petalColor": "EDE6DF",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.04907877615026679,
+        0.006792633020079141,
+        0.04233861570311956
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.11862525207731985,
+        0.006792633020079141,
+        0.06385186173996009
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.11213021570414394,
+        0.006792633020079141,
+        0.1185544497454455
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.14032107560969725,
+        0.006792633020079141,
+        -0.1812004089601537
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.15004882404154885,
+        0.006792633020079141,
+        0.31546415923841964
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "aa32616440efbe1a647bf4788820db62c3415bb7ec9f713971f30fadb8a4ccae",
+  "fileSHA256": "2ed229320bed69f370d1fcf7cd123579c97861cdcfa8a6452930b724f07e2ead",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

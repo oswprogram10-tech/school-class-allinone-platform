@@ -1,0 +1,62 @@
+{
+  "number": 28,
+  "koreanName": "델피니움 일년초",
+  "scientificName": "Consolida ajacis",
+  "modeledTaxon": "Consolida ajacis",
+  "slug": "consolida-ajacis",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "델피니움 일년초"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-consolida-ajacis-002-v1",
+  "glb": "028-consolida-ajacis/ew3d-nature-flower-groundcover-consolida-ajacis-002-v1.glb",
+  "preview": "028-consolida-ajacis/ew3d-nature-flower-groundcover-consolida-ajacis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5841,
+    "depth": 0.6279,
+    "height": 1.2975
+  },
+  "triangles": 15452,
+  "bytes": 1953848,
+  "habit": "clump",
+  "floralArchitecture": "delphinium-spike",
+  "leafType": "palmate",
+  "signature": "clump / delphinium-spike / palmate 잎 / 5갈래 기본 화피",
+  "petalColor": "AEB9DC",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0035656025399326274,
+        0.002731857923750105,
+        -0.002082197628452742
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.0035656025399326274,
+        0.002731857923750105,
+        -0.002082197628452742
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "19a58ce861b90578c87f575b3b9264193bd984cd9acdf4033b22909482177993",
+  "fileSHA256": "9f7996f715b17d557880fa0d578adc0f5ccdb4561c90baf963cf49acc9a86667",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

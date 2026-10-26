@@ -1,0 +1,143 @@
+{
+  "number": 149,
+  "groupNumber": 19,
+  "group": "날개·꽃 주변 관찰 곤충",
+  "koreanName": "무당벌레",
+  "slug": "ladybird",
+  "silhouetteCue": "둥근 딱지날개·작은 머리·점 무늬",
+  "habitat": "풀밭·정원·숲",
+  "placement": "ground",
+  "scaleClass": "미소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/149-ladybird/ew3d-a160-ladybird-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "ladybird",
+  "form": "ladybird",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-ladybird-001-v1",
+  "glb": "149-ladybird/ew3d-a160-ladybird-001-v1.glb",
+  "preview": "149-ladybird/ew3d-a160-ladybird-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.008,
+    "depth": 0.0114,
+    "height": 0.0048
+  },
+  "triangles": 1183,
+  "bytes": 158596,
+  "frontAxis": "+Z",
+  "anchors": {
+    "leg.-1.0": {
+      "position": [
+        -0.003911111111111111,
+        3.4042496665646636e-05,
+        0.0029846466507239626
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.1": {
+      "position": [
+        -0.003911111111111111,
+        3.4042496665646636e-05,
+        0.0004179799840572961
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.2": {
+      "position": [
+        -0.003911111111111111,
+        3.4042496665646636e-05,
+        -0.00214868668260937
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.0": {
+      "position": [
+        0.003911111111111111,
+        3.4042496665646636e-05,
+        0.0029846466507239626
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.1": {
+      "position": [
+        0.003911111111111111,
+        3.4042496665646636e-05,
+        0.0004179799840572961
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.2": {
+      "position": [
+        0.003911111111111111,
+        3.4042496665646636e-05,
+        -0.00214868668260937
+      ],
+      "kind": "limb-tip"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "ground-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "ground-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.002375910137221712,
+        0.005693131127053814
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "둥근 딱지날개·좌우 검은 반점·여섯 다리"
+  ],
+  "anatomy": {
+    "bodyPlan": "adult-insect",
+    "legCount": 6,
+    "antennaCount": 2,
+    "visibleBodyRegions": 3,
+    "wingCountRepresented": 0
+  },
+  "recommendedDisplayScale": 26.347539983261328,
+  "appliedScale": 1.0,
+  "geometrySHA256": "1f01634186c45c275f4bb8b3a8f25ee25d42684eb83a2bc675258dd5a20d7b40",
+  "fileSHA256": "789a2385e62313e3de7485a2a1d8860436ed189fb434f20db82fa8972932d0f8",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

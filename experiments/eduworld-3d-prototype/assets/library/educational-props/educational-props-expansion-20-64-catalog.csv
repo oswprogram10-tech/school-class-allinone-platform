@@ -1,0 +1,136 @@
+﻿ideaNumber,variant,koreanName,variationName,glb,preview,width,depth,height,triangles,bytes
+20,1,식물 세포 단면 모형,세포벽·액포 절개형,ew3d-prop-edu-plantcell-001-v1.glb,ew3d-prop-edu-plantcell-001-v1-preview.png,1.05,0.75,0.596,1512,196792
+20,2,식물 세포 단면 모형,소기관 확대 관찰형,ew3d-prop-edu-plantcell-002-v1.glb,ew3d-prop-edu-plantcell-002-v1-preview.png,1.05,0.75,0.625,1672,216964
+20,3,식물 세포 단면 모형,분리 표본 비교형,ew3d-prop-edu-plantcell-003-v1.glb,ew3d-prop-edu-plantcell-003-v1-preview.png,1.05,0.75,0.596,2016,260328
+21,1,동물 세포 단면 모형,둥근 세포 절개형,ew3d-prop-edu-animalcell-001-v1.glb,ew3d-prop-edu-animalcell-001-v1-preview.png,0.95,0.75,0.586,1422,185428
+21,2,동물 세포 단면 모형,타원 세포·핵 확대형,ew3d-prop-edu-animalcell-002-v1.glb,ew3d-prop-edu-animalcell-002-v1-preview.png,0.95,0.75,0.625,1582,205624
+21,3,동물 세포 단면 모형,소기관 비교 전시형,ew3d-prop-edu-animalcell-003-v1.glb,ew3d-prop-edu-animalcell-003-v1-preview.png,0.95,0.75,0.586,1926,248996
+22,1,DNA 이중 나선 조형물,수직 이중 나선,ew3d-prop-edu-dnahelix-001-v1.glb,ew3d-prop-edu-dnahelix-001-v1-preview.png,0.7,0.56,1.4479,4540,578240
+22,2,DNA 이중 나선 조형물,휘어진 나선 구조,ew3d-prop-edu-dnahelix-002-v1.glb,ew3d-prop-edu-dnahelix-002-v1-preview.png,0.7,0.56,1.4484,4484,571176
+22,3,DNA 이중 나선 조형물,나선 풀림 분기형,ew3d-prop-edu-dnahelix-003-v1.glb,ew3d-prop-edu-dnahelix-003-v1-preview.png,0.6662,0.7,1.3798,4260,542996
+23,1,인체 골격 모형,직립 전신 골격,ew3d-prop-edu-skeleton-001-v1.glb,ew3d-prop-edu-skeleton-001-v1-preview.png,0.7148,0.5718,1.6,4386,558856
+23,2,인체 골격 모형,팔 올림 관절 자세,ew3d-prop-edu-skeleton-002-v1.glb,ew3d-prop-edu-skeleton-002-v1-preview.png,0.95,0.5269,1.4744,4386,558860
+23,3,인체 골격 모형,몸통·무릎 관절 비교,ew3d-prop-edu-skeleton-003-v1.glb,ew3d-prop-edu-skeleton-003-v1-preview.png,0.8564,0.5718,1.6,3230,413228
+24,1,심장·혈액순환 펌프 모형,4구획 심장 절개형,ew3d-prop-edu-circulation-001-v1.glb,ew3d-prop-edu-circulation-001-v1-preview.png,1.0,0.65,1.0474,784,104992
+24,2,심장·혈액순환 펌프 모형,폐·전신 순환 비교형,ew3d-prop-edu-circulation-002-v1.glb,ew3d-prop-edu-circulation-002-v1-preview.png,1.0,0.65,1.045,1096,144340
+24,3,심장·혈액순환 펌프 모형,주사기 펌프 시연형,ew3d-prop-edu-circulation-003-v1.glb,ew3d-prop-edu-circulation-003-v1-preview.png,1.0,0.65,0.8247,1120,148184
+25,1,폐·호흡 작동 모형,벨자·횡격막 실험형,ew3d-prop-edu-lungs-001-v1.glb,ew3d-prop-edu-lungs-001-v1-preview.png,0.9,0.65,0.895,780,105280
+25,2,폐·호흡 작동 모형,기관지 분지 관찰형,ew3d-prop-edu-lungs-002-v1.glb,ew3d-prop-edu-lungs-002-v1-preview.png,0.9,0.65,0.935,616,83788
+25,3,폐·호흡 작동 모형,쌍둥이 병 호흡 실험,ew3d-prop-edu-lungs-003-v1.glb,ew3d-prop-edu-lungs-003-v1-preview.png,0.9,0.65,0.895,684,93172
+26,1,치아 단면·턱 모형,두 뿌리 치아 단면,ew3d-prop-edu-tooth-001-v1.glb,ew3d-prop-edu-tooth-001-v1-preview.png,0.6875,0.55,0.9396,590,80556
+26,2,치아 단면·턱 모형,어금니·치수 관찰형,ew3d-prop-edu-tooth-002-v1.glb,ew3d-prop-edu-tooth-002-v1-preview.png,0.6875,0.55,0.9568,870,115828
+26,3,치아 단면·턱 모형,아래턱 치열 전시형,ew3d-prop-edu-tooth-003-v1.glb,ew3d-prop-edu-tooth-003-v1-preview.png,0.7405,0.55,0.4411,3120,399328
+27,1,곤충 한살이 전시대,나비 네 단계 일렬형,ew3d-prop-edu-insectlife-001-v1.glb,ew3d-prop-edu-insectlife-001-v1-preview.png,1.1,0.7,0.505,1474,191916
+27,2,곤충 한살이 전시대,딱정벌레 순환 배치,ew3d-prop-edu-insectlife-002-v1.glb,ew3d-prop-edu-insectlife-002-v1-preview.png,1.1,0.7,0.49,1234,161680
+27,3,곤충 한살이 전시대,메뚜기 불완전 변태,ew3d-prop-edu-insectlife-003-v1.glb,ew3d-prop-edu-insectlife-003-v1-preview.png,1.1,0.7,0.7213,934,123912
+28,1,꽃가루받이 모형,꽃·벌 수분 관찰형,ew3d-prop-edu-pollination-001-v1.glb,ew3d-prop-edu-pollination-001-v1-preview.png,1.0,0.7,0.87,2108,271816
+28,2,꽃가루받이 모형,꽃 단면·씨방 확대형,ew3d-prop-edu-pollination-002-v1.glb,ew3d-prop-edu-pollination-002-v1-preview.png,1.0,0.7,0.832,1700,220412
+28,3,꽃가루받이 모형,두 꽃 사이 꽃가루 이동,ew3d-prop-edu-pollination-003-v1.glb,ew3d-prop-edu-pollination-003-v1-preview.png,1.0,0.7,0.87,3916,499644
+29,1,먹이그물 생태계 디오라마,숲 먹이사슬,ew3d-prop-edu-foodweb-001-v1.glb,ew3d-prop-edu-foodweb-001-v1-preview.png,1.3235,0.9,0.6724,1660,215380
+29,2,먹이그물 생태계 디오라마,담수 연못 생태계,ew3d-prop-edu-foodweb-002-v1.glb,ew3d-prop-edu-foodweb-002-v1-preview.png,1.3235,0.9,0.6724,1740,225468
+29,3,먹이그물 생태계 디오라마,연안 먹이그물,ew3d-prop-edu-foodweb-003-v1.glb,ew3d-prop-edu-foodweb-003-v1-preview.png,1.3235,0.9,0.6724,2100,270816
+30,1,씨앗 발아 관찰대,세 단계 투명 발아컵,ew3d-prop-edu-germination-001-v1.glb,ew3d-prop-edu-germination-001-v1-preview.png,1.1,0.65,0.7954,1364,178928
+30,2,씨앗 발아 관찰대,흙 속 뿌리 관찰창,ew3d-prop-edu-germination-002-v1.glb,ew3d-prop-edu-germination-002-v1-preview.png,1.1,0.65,0.7954,1052,139584
+30,3,씨앗 발아 관찰대,수경 재배 발아컵,ew3d-prop-edu-germination-003-v1.glb,ew3d-prop-edu-germination-003-v1-preview.png,1.1,0.65,0.7954,1952,252988
+31,1,새 부리 먹이 선택 게임대,부리 모양 집게 도구,ew3d-prop-edu-beakselection-001-v1.glb,ew3d-prop-edu-beakselection-001-v1-preview.png,1.15,0.7,0.5991,988,130776
+31,2,새 부리 먹이 선택 게임대,세 가지 부리 비교,ew3d-prop-edu-beakselection-002-v1.glb,ew3d-prop-edu-beakselection-002-v1-preview.png,1.15,0.7,0.74,1336,174604
+31,3,새 부리 먹이 선택 게임대,레버 작동 먹이 선택,ew3d-prop-edu-beakselection-003-v1.glb,ew3d-prop-edu-beakselection-003-v1-preview.png,1.15,0.7,0.74,1384,180652
+32,1,화산 단면 전시물,급경사 성층 화산,ew3d-prop-edu-volcanosection-001-v1.glb,ew3d-prop-edu-volcanosection-001-v1-preview.png,1.05,0.9,0.756,1272,165808
+32,2,화산 단면 전시물,완경사 순상 화산,ew3d-prop-edu-volcanosection-002-v1.glb,ew3d-prop-edu-volcanosection-002-v1-preview.png,0.9844,0.9,0.3994,1272,165840
+32,3,화산 단면 전시물,칼데라·용암호,ew3d-prop-edu-volcanosection-003-v1.glb,ew3d-prop-edu-volcanosection-003-v1-preview.png,1.0988,0.9,0.6227,1352,175904
+33,1,이동식 판 구조 지형 모형,수렴·섭입 경계,ew3d-prop-edu-tectonicplates-001-v1.glb,ew3d-prop-edu-tectonicplates-001-v1-preview.png,1.4,0.875,0.8342,258,38772
+33,2,이동식 판 구조 지형 모형,발산·해령 경계,ew3d-prop-edu-tectonicplates-002-v1.glb,ew3d-prop-edu-tectonicplates-002-v1-preview.png,1.4,0.875,0.6867,312,45560
+33,3,이동식 판 구조 지형 모형,어긋난 변환 경계,ew3d-prop-edu-tectonicplates-003-v1.glb,ew3d-prop-edu-tectonicplates-003-v1-preview.png,1.4,0.875,0.6517,284,42072
+34,1,암석·광물 표본 진열장,두 단 광물 진열장,ew3d-prop-edu-rockminerals-001-v1.glb,ew3d-prop-edu-rockminerals-001-v1-preview.png,1.1,0.6082,1.2682,612,83396
+34,2,암석·광물 표본 진열장,암석 유형 비교 트레이,ew3d-prop-edu-rockminerals-002-v1.glb,ew3d-prop-edu-rockminerals-002-v1-preview.png,1.05,0.65,0.465,600,81876
+34,3,암석·광물 표본 진열장,회전식 결정 표본대,ew3d-prop-edu-rockminerals-003-v1.glb,ew3d-prop-edu-rockminerals-003-v1-preview.png,0.7647,0.65,0.4932,420,59184
+35,1,화석 발굴 모래 상자,뼈 화석 발굴형,ew3d-prop-edu-fossildig-001-v1.glb,ew3d-prop-edu-fossildig-001-v1-preview.png,1.4,0.9496,0.4991,666,90128
+35,2,화석 발굴 모래 상자,암모나이트·치아 화석,ew3d-prop-edu-fossildig-002-v1.glb,ew3d-prop-edu-fossildig-002-v1-preview.png,1.4,0.9496,0.4825,1588,206340
+35,3,화석 발굴 모래 상자,발자국 화석 관찰형,ew3d-prop-edu-fossildig-003-v1.glb,ew3d-prop-edu-fossildig-003-v1-preview.png,1.4,0.9496,0.4778,780,104520
+36,1,투명 토양층 관찰 기둥,토양층·뿌리 절개형,ew3d-prop-edu-soilprofile-001-v1.glb,ew3d-prop-edu-soilprofile-001-v1-preview.png,0.9208,0.65,0.9431,1116,147720
+36,2,투명 토양층 관찰 기둥,세 가지 토양 코어,ew3d-prop-edu-soilprofile-002-v1.glb,ew3d-prop-edu-soilprofile-002-v1-preview.png,0.9208,0.65,0.9431,1392,182496
+36,3,투명 토양층 관찰 기둥,침투수 관찰 단면,ew3d-prop-edu-soilprofile-003-v1.glb,ew3d-prop-edu-soilprofile-003-v1-preview.png,0.9208,0.65,0.9431,1184,156296
+37,1,유역·강물 흐름 지형 모형,산지 지류 합류형,ew3d-prop-edu-watershed-001-v1.glb,ew3d-prop-edu-watershed-001-v1-preview.png,1.5,1.0,0.6691,2282,293076
+37,2,유역·강물 흐름 지형 모형,저수지·구불구불 하천,ew3d-prop-edu-watershed-002-v1.glb,ew3d-prop-edu-watershed-002-v1-preview.png,1.5,1.0,0.6691,2414,309736
+37,3,유역·강물 흐름 지형 모형,하구 삼각주 분기형,ew3d-prop-edu-watershed-003-v1.glb,ew3d-prop-edu-watershed-003-v1-preview.png,1.4891,1.0,0.6642,2842,363680
+38,1,물의 순환 전시 모형,산·구름·바다 순환형,ew3d-prop-edu-watercycle-001-v1.glb,ew3d-prop-edu-watercycle-001-v1-preview.png,1.1979,0.75,1.0781,1230,161248
+38,2,물의 순환 전시 모형,투명 테라리움형,ew3d-prop-edu-watercycle-002-v1.glb,ew3d-prop-edu-watercycle-002-v1-preview.png,1.1979,0.75,1.0781,1266,166612
+38,3,물의 순환 전시 모형,빗물 수집 펌프형,ew3d-prop-edu-watercycle-003-v1.glb,ew3d-prop-edu-watercycle-003-v1-preview.png,1.1979,0.75,1.0781,1284,168040
+39,1,해저 지형 측량 테이블,수심 측정봉·격자,ew3d-prop-edu-bathymetry-001-v1.glb,ew3d-prop-edu-bathymetry-001-v1-preview.png,1.3,0.8667,0.5552,1222,161056
+39,2,해저 지형 측량 테이블,측량선·음향 탐사,ew3d-prop-edu-bathymetry-002-v1.glb,ew3d-prop-edu-bathymetry-002-v1-preview.png,1.3,0.8667,0.5742,1034,137352
+39,3,해저 지형 측량 테이블,해저 등고선 관찰형,ew3d-prop-edu-bathymetry-003-v1.glb,ew3d-prop-edu-bathymetry-003-v1-preview.png,1.3,0.8667,0.5552,2614,336456
+40,1,해류 순환 수조 모형,두 소용돌이 표층 해류,ew3d-prop-edu-oceancurrents-001-v1.glb,ew3d-prop-edu-oceancurrents-001-v1-preview.png,1.2267,0.8,0.704,1820,236432
+40,2,해류 순환 수조 모형,따뜻한 물·찬물 비교,ew3d-prop-edu-oceancurrents-002-v1.glb,ew3d-prop-edu-oceancurrents-002-v1-preview.png,1.2267,0.8,0.704,1784,231908
+40,3,해류 순환 수조 모형,바람·해안 흐름형,ew3d-prop-edu-oceancurrents-003-v1.glb,ew3d-prop-edu-oceancurrents-003-v1-preview.png,1.2267,0.8,0.7573,396,56992
+41,1,침식·빙하 지형 실험 트레이,하천·강둑 침식,ew3d-prop-edu-erosiontray-001-v1.glb,ew3d-prop-edu-erosiontray-001-v1-preview.png,1.4,0.9154,0.4686,1962,252792
+41,2,침식·빙하 지형 실험 트레이,빙하·U자 계곡,ew3d-prop-edu-erosiontray-002-v1.glb,ew3d-prop-edu-erosiontray-002-v1-preview.png,1.4,0.9154,0.657,1482,192304
+41,3,침식·빙하 지형 실험 트레이,파식 해안·낙석,ew3d-prop-edu-erosiontray-003-v1.glb,ew3d-prop-edu-erosiontray-003-v1-preview.png,1.4,0.9154,0.4523,3012,385116
+42,1,기상 관측 장비 세트,통합 기상 관측 마스트,ew3d-prop-edu-weatherinstruments-001-v1.glb,ew3d-prop-edu-weatherinstruments-001-v1-preview.png,1.1,0.8412,1.1096,1244,163944
+42,2,기상 관측 장비 세트,탁상 관측 장비 모음,ew3d-prop-edu-weatherinstruments-002-v1.glb,ew3d-prop-edu-weatherinstruments-002-v1-preview.png,1.1,0.7333,0.872,1304,171472
+42,3,기상 관측 장비 세트,이중 마스트·기압계,ew3d-prop-edu-weatherinstruments-003-v1.glb,ew3d-prop-edu-weatherinstruments-003-v1-preview.png,1.1,0.8412,1.1096,1492,195168
+43,1,구름 종류 회전 전시판,세 종류 구름 선반,ew3d-prop-edu-cloudtypes-001-v1.glb,ew3d-prop-edu-cloudtypes-001-v1-preview.png,1.0155,0.5188,1.35,1166,153196
+43,2,구름 종류 회전 전시판,회전식 구름 모형대,ew3d-prop-edu-cloudtypes-002-v1.glb,ew3d-prop-edu-cloudtypes-002-v1-preview.png,0.8325,0.75,1.11,1406,183408
+43,3,구름 종류 회전 전시판,고도 차이 비교형,ew3d-prop-edu-cloudtypes-003-v1.glb,ew3d-prop-edu-cloudtypes-003-v1-preview.png,1.1,0.6,0.8987,1370,178824
+44,1,온실 효과 비교 모형,지구·대기 열 이동,ew3d-prop-edu-greenhouse-001-v1.glb,ew3d-prop-edu-greenhouse-001-v1-preview.png,1.1,0.7,0.9057,1888,244128
+44,2,온실 효과 비교 모형,두 온도 비교 챔버,ew3d-prop-edu-greenhouse-002-v1.glb,ew3d-prop-edu-greenhouse-002-v1-preview.png,1.1,0.7,0.93,1136,150164
+44,3,온실 효과 비교 모형,복사 에너지 수지판,ew3d-prop-edu-greenhouse-003-v1.glb,ew3d-prop-edu-greenhouse-003-v1-preview.png,1.1,0.7,0.935,468,65188
+45,1,공기질 관측 모니터,야외 입자 센서,ew3d-prop-edu-airquality-001-v1.glb,ew3d-prop-edu-airquality-001-v1-preview.png,0.8201,0.6939,1.35,312,45548
+45,2,공기질 관측 모니터,탁상 3채널 모니터,ew3d-prop-edu-airquality-002-v1.glb,ew3d-prop-edu-airquality-002-v1-preview.png,0.95,0.6861,0.7917,288,42528
+45,3,공기질 관측 모니터,태양광 관측 스테이션,ew3d-prop-edu-airquality-003-v1.glb,ew3d-prop-edu-airquality-003-v1-preview.png,0.7322,0.6477,1.35,372,53156
+46,1,해양 쓰레기 분류 전시대,쓰레기 표본 분류함,ew3d-prop-edu-marinedebris-001-v1.glb,ew3d-prop-edu-marinedebris-001-v1-preview.png,1.1,0.75,0.517,1256,164524
+46,2,해양 쓰레기 분류 전시대,해변·부유 쓰레기,ew3d-prop-edu-marinedebris-002-v1.glb,ew3d-prop-edu-marinedebris-002-v1-preview.png,1.1,0.75,0.605,734,98732
+46,3,해양 쓰레기 분류 전시대,해양 쓰레기 비교 선반,ew3d-prop-edu-marinedebris-003-v1.glb,ew3d-prop-edu-marinedebris-003-v1-preview.png,1.1,0.75,0.965,938,124472
+47,1,행성 궤도 태양계 모형,수평 황동 궤도형,ew3d-prop-edu-orrery-001-v1.glb,ew3d-prop-edu-orrery-001-v1-preview.png,1.1765,1.0,0.7059,6834,867320
+47,2,행성 궤도 태양계 모형,수직 행성 배치형,ew3d-prop-edu-orrery-002-v1.glb,ew3d-prop-edu-orrery-002-v1-preview.png,1.1765,1.0,1.0857,2242,288696
+47,3,행성 궤도 태양계 모형,다단 행성 궤도형,ew3d-prop-edu-orrery-003-v1.glb,ew3d-prop-edu-orrery-003-v1-preview.png,1.1765,1.0,0.8365,7170,909652
+48,1,달의 위상 회전 모형,달 위상 원형 배열,ew3d-prop-edu-moonphases-001-v1.glb,ew3d-prop-edu-moonphases-001-v1-preview.png,1.0364,0.4309,1.2,3858,492400
+48,2,달의 위상 회전 모형,여덟 위상 비교 선반,ew3d-prop-edu-moonphases-002-v1.glb,ew3d-prop-edu-moonphases-002-v1-preview.png,1.25,0.6,0.543,2756,353492
+48,3,달의 위상 회전 모형,태양·지구·공전 배열,ew3d-prop-edu-moonphases-003-v1.glb,ew3d-prop-edu-moonphases-003-v1-preview.png,1.0625,0.85,0.6959,3886,495956
+49,1,일식·월식 정렬 모형,일식·달 그림자,ew3d-prop-edu-eclipses-001-v1.glb,ew3d-prop-edu-eclipses-001-v1-preview.png,1.15,0.65,0.62,1112,147140
+49,2,일식·월식 정렬 모형,월식·지구 그림자,ew3d-prop-edu-eclipses-002-v1.glb,ew3d-prop-edu-eclipses-002-v1-preview.png,1.15,0.65,0.62,1112,147156
+49,3,일식·월식 정렬 모형,달 궤도 경사 비교,ew3d-prop-edu-eclipses-003-v1.glb,ew3d-prop-edu-eclipses-003-v1-preview.png,1.15,0.65,0.696,1482,192964
+50,1,별자리 투영 돔,북두칠성 관찰 프레임,ew3d-prop-edu-constellations-001-v1.glb,ew3d-prop-edu-constellations-001-v1-preview.png,1.0,0.4,1.1111,1376,179648
+50,2,별자리 투영 돔,오리온자리 별 지도,ew3d-prop-edu-constellations-002-v1.glb,ew3d-prop-edu-constellations-002-v1-preview.png,1.0,0.4,1.1111,760,101964
+50,3,별자리 투영 돔,카시오페이아 천구 돔,ew3d-prop-edu-constellations-003-v1.glb,ew3d-prop-edu-constellations-003-v1-preview.png,1.0,0.8889,0.6567,2394,307948
+51,1,투명 위성 단면 모형,큐브위성·전자 장비,ew3d-prop-edu-satellite-001-v1.glb,ew3d-prop-edu-satellite-001-v1-preview.png,1.1,0.6173,0.9361,462,64488
+51,2,투명 위성 단면 모형,통신 접시 위성,ew3d-prop-edu-satellite-002-v1.glb,ew3d-prop-edu-satellite-002-v1-preview.png,1.1,0.6173,0.9316,548,75300
+51,3,투명 위성 단면 모형,관측 기기 탑재 위성,ew3d-prop-edu-satellite-003-v1.glb,ew3d-prop-edu-satellite-003-v1-preview.png,1.1,0.7464,0.7296,564,77348
+52,1,달 탐사 로버 모형,6륜 관측 로버,ew3d-prop-edu-lunarrover-001-v1.glb,ew3d-prop-edu-lunarrover-001-v1-preview.png,0.7138,0.7508,0.8,932,123688
+52,2,달 탐사 로버 모형,4륜 시료 채취 로버,ew3d-prop-edu-lunarrover-002-v1.glb,ew3d-prop-edu-lunarrover-002-v1-preview.png,0.7334,0.879,0.8,772,103524
+52,3,달 탐사 로버 모형,개방형 유인 달차,ew3d-prop-edu-lunarrover-003-v1.glb,ew3d-prop-edu-lunarrover-003-v1-preview.png,0.8308,0.8671,0.8,1046,137256
+53,1,로켓 단면 전시물,탱크·엔진 절개형,ew3d-prop-edu-rocketsection-001-v1.glb,ew3d-prop-edu-rocketsection-001-v1-preview.png,0.8167,0.7,1.645,514,71028
+53,2,로켓 단면 전시물,쌍둥이 부스터 로켓,ew3d-prop-edu-rocketsection-002-v1.glb,ew3d-prop-edu-rocketsection-002-v1-preview.png,0.8167,0.7,1.645,676,91428
+53,3,로켓 단면 전시물,분리 단계 비교형,ew3d-prop-edu-rocketsection-003-v1.glb,ew3d-prop-edu-rocketsection-003-v1-preview.png,0.8167,0.7,1.3767,776,104016
+54,1,우주정거장 연구 모듈,십자형 연구 모듈,ew3d-prop-edu-stationmodule-001-v1.glb,ew3d-prop-edu-stationmodule-001-v1-preview.png,1.4,0.875,0.8477,644,87396
+54,2,우주정거장 연구 모듈,꺾인 도킹·내부 관찰,ew3d-prop-edu-stationmodule-002-v1.glb,ew3d-prop-edu-stationmodule-002-v1-preview.png,1.4,0.875,0.8477,668,90464
+54,3,우주정거장 연구 모듈,다방향 허브·관측창,ew3d-prop-edu-stationmodule-003-v1.glb,ew3d-prop-edu-stationmodule-003-v1-preview.png,1.4,0.9,0.9312,844,112612
+55,1,대형 지오보드,수직 사각 핀 격자,ew3d-prop-edu-geoboard-001-v1.glb,ew3d-prop-edu-geoboard-001-v1-preview.png,0.9596,0.4213,1.1,1386,180872
+55,2,대형 지오보드,탁상 다각형 고무줄판,ew3d-prop-edu-geoboard-002-v1.glb,ew3d-prop-edu-geoboard-002-v1-preview.png,1.05,0.7875,0.3852,1218,159724
+55,3,대형 지오보드,원형 핀 내접 도형,ew3d-prop-edu-geoboard-003-v1.glb,ew3d-prop-edu-geoboard-003-v1-preview.png,0.9596,0.4213,1.1,762,102256
+56,1,분수 원판·막대 교구대,원형 분수 조각,ew3d-prop-edu-fractions-001-v1.glb,ew3d-prop-edu-fractions-001-v1-preview.png,1.1,0.75,0.33,472,65692
+56,2,분수 원판·막대 교구대,등가 분수 막대판,ew3d-prop-edu-fractions-002-v1.glb,ew3d-prop-edu-fractions-002-v1-preview.png,1.1,0.4168,1.0305,180,28904
+56,3,분수 원판·막대 교구대,원판·막대 대응 세트,ew3d-prop-edu-fractions-003-v1.glb,ew3d-prop-edu-fractions-003-v1-preview.png,1.1,0.75,0.345,568,77820
+57,1,기하 입체도형 진열대,여섯 입체도형 선반,ew3d-prop-edu-solids-001-v1.glb,ew3d-prop-edu-solids-001-v1-preview.png,1.1,0.5875,1.25,340,49028
+57,2,기하 입체도형 진열대,정육면체 전개도,ew3d-prop-edu-solids-002-v1.glb,ew3d-prop-edu-solids-002-v1-preview.png,1.0,0.75,0.5836,576,78752
+57,3,기하 입체도형 진열대,다면체 모서리 모형,ew3d-prop-edu-solids-003-v1.glb,ew3d-prop-edu-solids-003-v1-preview.png,1.1,0.6286,0.7234,1200,157452
+58,1,주판·수 세기 프레임,5줄 10구 주판,ew3d-prop-edu-abacus-001-v1.glb,ew3d-prop-edu-abacus-001-v1-preview.png,0.95,0.4694,1.0087,4288,546496
+58,2,주판·수 세기 프레임,두 줄 수 세기 프레임,ew3d-prop-edu-abacus-002-v1.glb,ew3d-prop-edu-abacus-002-v1-preview.png,0.95,0.4694,0.6734,1744,225972
+58,3,주판·수 세기 프레임,세로 자릿값 막대,ew3d-prop-edu-abacus-003-v1.glb,ew3d-prop-edu-abacus-003-v1-preview.png,0.95,0.4694,1.0087,1968,254184
+59,1,방정식 저울,미지수·단위 블록 평형,ew3d-prop-edu-algebrabalance-001-v1.glb,ew3d-prop-edu-algebrabalance-001-v1-preview.png,1.1,0.681,0.7386,536,73816
+59,2,방정식 저울,기울어진 수량 비교,ew3d-prop-edu-algebrabalance-002-v1.glb,ew3d-prop-edu-algebrabalance-002-v1-preview.png,1.1,0.681,0.7985,512,70764
+59,3,방정식 저울,플랫폼 등식 저울,ew3d-prop-edu-algebrabalance-003-v1.glb,ew3d-prop-edu-algebrabalance-003-v1-preview.png,1.1,0.681,0.749,520,71744
+60,1,좌표 평면 바닥 보드,사분면 좌표 경로,ew3d-prop-edu-coordinategrid-001-v1.glb,ew3d-prop-edu-coordinategrid-001-v1-preview.png,1.5,1.1667,0.1333,488,67736
+60,2,좌표 평면 바닥 보드,양의 좌표 탐색 지도,ew3d-prop-edu-coordinategrid-002-v1.glb,ew3d-prop-edu-coordinategrid-002-v1-preview.png,1.5,0.9828,0.1443,512,70780
+60,3,좌표 평면 바닥 보드,다각형 꼭짓점 격자,ew3d-prop-edu-coordinategrid-003-v1.glb,ew3d-prop-edu-coordinategrid-003-v1-preview.png,1.5,1.1667,0.1333,546,75076
+61,1,확률 회전판·주사위대,동일 넓이 확률 회전판,ew3d-prop-edu-probability-001-v1.glb,ew3d-prop-edu-probability-001-v1-preview.png,0.7919,0.6701,1.2,592,80868
+61,2,확률 회전판·주사위대,주사위 실험 트레이,ew3d-prop-edu-probability-002-v1.glb,ew3d-prop-edu-probability-002-v1-preview.png,1.0179,0.75,0.5325,1024,135296
+61,3,확률 회전판·주사위대,다른 비율 쌍둥이 회전판,ew3d-prop-edu-probability-003-v1.glb,ew3d-prop-edu-probability-003-v1-preview.png,1.1,0.6368,0.9379,760,102048
+62,1,톱니 시계 단면 모형,기어 노출 원형 시계,ew3d-prop-edu-teachingclock-001-v1.glb,ew3d-prop-edu-teachingclock-001-v1-preview.png,0.8667,0.65,1.0508,1994,257560
+62,2,톱니 시계 단면 모형,진자 시계 관찰형,ew3d-prop-edu-teachingclock-002-v1.glb,ew3d-prop-edu-teachingclock-002-v1-preview.png,0.8667,0.65,1.1917,1558,202612
+62,3,톱니 시계 단면 모형,기어 전달 확대형,ew3d-prop-edu-teachingclock-003-v1.glb,ew3d-prop-edu-teachingclock-003-v1-preview.png,0.9219,0.65,1.0508,2094,270148
+63,1,이진수·논리 회로 전시판,8비트 스위치 콘솔,ew3d-prop-edu-binarylogic-001-v1.glb,ew3d-prop-edu-binarylogic-001-v1-preview.png,1.1,0.65,0.535,1612,209364
+63,2,이진수·논리 회로 전시판,입력·출력 논리 보드,ew3d-prop-edu-binarylogic-002-v1.glb,ew3d-prop-edu-binarylogic-002-v1-preview.png,1.1,0.65,0.895,892,118640
+63,3,이진수·논리 회로 전시판,이진수 회전 드럼,ew3d-prop-edu-binarylogic-003-v1.glb,ew3d-prop-edu-binarylogic-003-v1-preview.png,1.1,0.65,0.585,1128,148348
+64,1,분류 알고리즘 컨베이어,색·높이 분류 벨트,ew3d-prop-edu-sortingconveyor-001-v1.glb,ew3d-prop-edu-sortingconveyor-001-v1-preview.png,1.3476,0.85,0.5338,716,96552
+64,2,분류 알고리즘 컨베이어,다단 분류·수거함,ew3d-prop-edu-sortingconveyor-002-v1.glb,ew3d-prop-edu-sortingconveyor-002-v1-preview.png,1.3476,0.85,0.7152,1704,221036
+64,3,분류 알고리즘 컨베이어,정렬 전후 비교 벨트,ew3d-prop-edu-sortingconveyor-003-v1.glb,ew3d-prop-edu-sortingconveyor-003-v1-preview.png,1.3476,0.85,0.5778,1268,166092

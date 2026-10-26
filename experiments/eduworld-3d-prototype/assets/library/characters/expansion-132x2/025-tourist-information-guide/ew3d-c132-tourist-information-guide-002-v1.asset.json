@@ -1,0 +1,167 @@
+{
+  "number": 25,
+  "groupNumber": 5,
+  "group": "공공 안내·행정",
+  "name": "관광 안내원",
+  "slug": "tourist-information-guide",
+  "kind": "character",
+  "identifyingFeatures": "안내 표식·접힌 지도·안내 손짓",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "관광 안내원",
+  "scientificName": "tourist information guide",
+  "form": "tourist-information-guide",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-tourist-information-guide-002-v1",
+  "glb": "025-tourist-information-guide/ew3d-c132-tourist-information-guide-002-v1.glb",
+  "preview": "025-tourist-information-guide/ew3d-c132-tourist-information-guide-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7142,
+    "depth": 0.6085,
+    "height": 1.7634
+  },
+  "nominalBodyHeightGameUnits": 1.712,
+  "triangles": 1202,
+  "bytes": 161768,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.21586633214633014,
+        1.037276399307559,
+        0.2193098672821696
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.1891654047261453,
+        1.1064281592613965,
+        0.23906751298326595
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.10127198707997122,
+        1.5223266012694747,
+        0.06421234852856315
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.005419299705949135,
+        1.5223266012694747,
+        0.06421234852856315
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.04792634368701104,
+        1.5015810732833235,
+        -0.10669128678592037
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.04792634368701104,
+        0.0,
+        -0.07211540680900172
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.17931468759930186,
+        0.0,
+        -0.12644893248701672
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.08346200022527978,
+        0.0,
+        -0.017781881130986735
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.04792634368701104,
+        1.0076399307559145,
+        0.46628043854587414
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.04792634368701104,
+        0.05,
+        0.304267743796884
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "vest 역할 의상",
+    "work 정적 자세",
+    "cap 머리 장비",
+    "badge 착용 소품",
+    "map 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "cap",
+    "primary": "map",
+    "secondary": "badge",
+    "pose": "work"
+  },
+  "visualSignature": "둥근 곱슬 머리 · vest 역할 의상 · work 정적 자세 · cap 머리 장비 · badge 착용 소품 · map 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "a0304019ff16681ebc7d43e13c2fc22102d4301f1a2d16bef5f212c5b2f1dba3",
+  "fileSHA256": "d595faa3bce2692a836d24725134134f38b5501411b476913e5b8fe2b592c503",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

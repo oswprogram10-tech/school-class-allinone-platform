@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 40,
+  "slug": "oceancurrents",
+  "variant": 3,
+  "koreanName": "해류 순환 수조 모형",
+  "variationName": "바람·해안 흐름형",
+  "assetId": "ew3d-prop-edu-oceancurrents-003",
+  "glb": "ew3d-prop-edu-oceancurrents-003-v1.glb",
+  "preview": "ew3d-prop-edu-oceancurrents-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2267,
+    "depth": 0.8,
+    "height": 0.7573
+  },
+  "triangles": 396,
+  "bytes": 56992,
+  "meshSHA256": "93b655f5fcca064f05fe35dce923b63815a7a160218ea9fcd46c6acb5df260f9",
+  "features": [
+    "coastline and wind-driven current arrows"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

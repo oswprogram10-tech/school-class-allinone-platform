@@ -1,0 +1,62 @@
+{
+  "number": 127,
+  "koreanName": "스노드롭",
+  "scientificName": "Galanthus nivalis",
+  "modeledTaxon": "Galanthus nivalis",
+  "slug": "galanthus-nivalis",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "스노드롭"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-galanthus-nivalis-002-v1",
+  "glb": "127-galanthus-nivalis/ew3d-nature-flower-groundcover-galanthus-nivalis-002-v1.glb",
+  "preview": "127-galanthus-nivalis/ew3d-nature-flower-groundcover-galanthus-nivalis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2372,
+    "depth": 0.2464,
+    "height": 0.1447
+  },
+  "triangles": 1530,
+  "bytes": 199520,
+  "habit": "clump",
+  "floralArchitecture": "snowdrop",
+  "leafType": "blade",
+  "signature": "clump / snowdrop / blade 잎 / 3갈래 기본 화피",
+  "petalColor": "F3EEDF",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.00760758057259768,
+        0.0006801806378844567,
+        -0.017525597549140397
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.00760758057259768,
+        0.0006801806378844567,
+        -0.017525597549140397
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "a72fa616ea3e7790d87a7702147fc8b2a91f9fa46efa0a65baf04f0bff834b43",
+  "fileSHA256": "59b4bac85afaf64b9c79a2c916c3250115b031ed1526c1650950d1fe24873acf",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

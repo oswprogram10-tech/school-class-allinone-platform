@@ -1,0 +1,78 @@
+{
+  "number": 329,
+  "koreanName": "왜성대나무",
+  "scientificName": "Pleioblastus pygmaeus",
+  "modeledTaxon": "Pleioblastus pygmaeus",
+  "slug": "pleioblastus-pygmaeus",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "왜성대나무"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-pleioblastus-pygmaeus-001-v1",
+  "glb": "329-pleioblastus-pygmaeus/ew3d-nature-flower-groundcover-pleioblastus-pygmaeus-001-v1.glb",
+  "preview": "329-pleioblastus-pygmaeus/ew3d-nature-flower-groundcover-pleioblastus-pygmaeus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5998,
+    "depth": 0.759,
+    "height": 0.4074
+  },
+  "triangles": 3444,
+  "bytes": 440676,
+  "habit": "bamboo",
+  "floralArchitecture": "bamboo",
+  "leafType": "lance",
+  "signature": "bamboo / bamboo / lance 잎",
+  "petalColor": "C5D1AE",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.007571232116097976,
+        0.0010527899624936184,
+        0.09784588413845385
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.08756388077589924,
+        0.0010527899624936184,
+        0.09784588413845385
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.13690926286276275,
+        0.0010527899624936184,
+        0.23020271096777098
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.030764059437797777,
+        0.0010527899624936184,
+        -0.16644402296459898
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "d6856305b4a9cf3ee391485fe2ef0d23027fb33aec0da111f24c88b8f7388b66",
+  "fileSHA256": "7df302379a23989eb869c8723ed8655850900dc4bc5310e0b32abad529a5ed72",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 60,
+  "slug": "coordinategrid",
+  "variant": 3,
+  "koreanName": "좌표 평면 바닥 보드",
+  "variationName": "다각형 꼭짓점 격자",
+  "assetId": "ew3d-prop-edu-coordinategrid-003",
+  "glb": "ew3d-prop-edu-coordinategrid-003-v1.glb",
+  "preview": "ew3d-prop-edu-coordinategrid-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.5,
+    "depth": 1.1667,
+    "height": 0.1333
+  },
+  "triangles": 546,
+  "bytes": 75076,
+  "meshSHA256": "b3f7a6e804912e1071ac62d78f048af45256385cf99bf70decf2b6a37bdde0bb",
+  "features": [
+    "polygon vertices and perimeter study grid"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

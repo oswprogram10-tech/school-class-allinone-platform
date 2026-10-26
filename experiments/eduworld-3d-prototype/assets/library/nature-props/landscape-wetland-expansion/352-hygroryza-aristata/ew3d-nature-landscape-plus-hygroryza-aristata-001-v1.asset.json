@@ -1,0 +1,65 @@
+{
+  "number": 352,
+  "koreanName": "하이그로리자",
+  "scientificName": "Hygroryza aristata",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "floating-grass",
+  "height": 0.18,
+  "seed": 2390370909,
+  "variantCount": 2,
+  "slug": "hygroryza-aristata",
+  "source": {
+    "title": "Tropica aquatic plant profiles",
+    "url": "https://tropica.com/en/plants/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "수면에 퍼지는 풀줄기",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-hygroryza-aristata-001-v1",
+  "glb": "352-hygroryza-aristata/ew3d-nature-landscape-plus-hygroryza-aristata-001-v1.glb",
+  "preview": "352-hygroryza-aristata/ew3d-nature-landscape-plus-hygroryza-aristata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9215,
+    "depth": 0.3431,
+    "height": 0.0803
+  },
+  "triangles": 756,
+  "bytes": 101276,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        -0.0500000000000001,
+        0.01893708336034708,
+        -0.01227089394962011
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        -0.0500000000000001,
+        -0.12106291663965293,
+        -0.01227089394962011
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "4ac6ba53a7d8420b53171a6e1cf3fd72050c4c0bf4e01dbd2c03bbe5116ec61f",
+  "fileSHA256": "52f15f1116bbed4fae875acb5f2d29ac16e9586ab7398e1cc7888a4c8982004a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

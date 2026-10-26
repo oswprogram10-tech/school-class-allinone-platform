@@ -1,0 +1,80 @@
+{
+  "number": 117,
+  "koreanName": "애기동백나무",
+  "scientificName": "Camellia sasanqua",
+  "slug": "camellia-sasanqua",
+  "groupNumber": 24,
+  "group": "상록 관상수",
+  "architecture": "shrub",
+  "leafType": "oval",
+  "signature": "작은 상록 잎·분홍 꽃",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-camellia-sasanqua-002-v1",
+  "glb": "117-camellia-sasanqua/ew3d-nature-broadleaf-camellia-sasanqua-002-v1.glb",
+  "preview": "117-camellia-sasanqua/ew3d-nature-broadleaf-camellia-sasanqua-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.4997,
+    "depth": 4.7836,
+    "height": 3.0457
+  },
+  "triangles": 6712,
+  "bytes": 853676,
+  "geometrySHA256": "2ad5eaf2aef766cd4d6a94d081436aed89280d1ce085aa2d1286210a0c426e95",
+  "fileSHA256": "03a339893d7aa7524e0296f0c7bd64ab95862bd4d3bcf18024fcd7b48d1acfe9",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        0.014196151303625504,
+        0.003779176998835674,
+        0.01815228959979409
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.02700328489889091,
+        0.6309791769988358,
+        0.025053040880080264
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.4495294031539285,
+        2.449859176998836,
+        -0.08587918740184207
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.13610239999999998,
+      "height": 0.6272000000000001,
+      "center": [
+        0.014196151303625504,
+        0.3173791769988357,
+        0.01815228959979409
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

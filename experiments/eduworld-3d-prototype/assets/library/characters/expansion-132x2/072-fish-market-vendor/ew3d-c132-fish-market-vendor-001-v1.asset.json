@@ -1,0 +1,167 @@
+{
+  "number": 72,
+  "groupNumber": 12,
+  "group": "어업·해양",
+  "name": "수산물 판매원",
+  "slug": "fish-market-vendor",
+  "kind": "character",
+  "identifyingFeatures": "방수 앞치마·상품 쟁반·집게",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "수산물 판매원",
+  "scientificName": "fish market vendor",
+  "form": "fish-market-vendor",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-fish-market-vendor-001-v1",
+  "glb": "072-fish-market-vendor/ew3d-c132-fish-market-vendor-001-v1.glb",
+  "preview": "072-fish-market-vendor/ew3d-c132-fish-market-vendor-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6988,
+    "depth": 0.6607,
+    "height": 1.7605
+  },
+  "nominalBodyHeightGameUnits": 1.714,
+  "triangles": 1186,
+  "bytes": 159540,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2423139065204847,
+        1.0088170802077323,
+        0.1671471436814772
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2423139065204847,
+        1.0088170802077323,
+        0.1671471436814772
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.05340796306982112,
+        1.5241050201961914,
+        0.03164916330063472
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.05340796306982112,
+        1.5241050201961914,
+        0.03164916330063472
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.50333525678015,
+        -0.1394541257934218
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.10483785343335256
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11373918061165608,
+        0.0,
+        -0.10483785343335256
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11373918061165608,
+        0.0,
+        -0.10483785343335256
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0088170802077323,
+        0.43418695903058274
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.33033814195037503
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "apron 역할 의상",
+    "tray 정적 자세",
+    "hairnet 머리 장비",
+    "mask 착용 소품",
+    "fishtray 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "apron",
+    "headgear": "hairnet",
+    "primary": "fishtray",
+    "secondary": "mask",
+    "pose": "tray"
+  },
+  "visualSignature": "짧은 머리 · apron 역할 의상 · tray 정적 자세 · hairnet 머리 장비 · mask 착용 소품 · fishtray 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "1b11c0b091485765459ebe4ff37d1d0f94e4a7788a11f60728bc9f9e211687b7",
+  "fileSHA256": "7b0954f43805922992524ec9b08a332a861251014255820c750e80cf8f8044b6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

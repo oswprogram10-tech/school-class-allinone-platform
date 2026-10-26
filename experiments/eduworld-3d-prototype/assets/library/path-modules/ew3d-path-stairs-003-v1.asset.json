@@ -1,0 +1,50 @@
+{
+  "number": 21,
+  "slug": "stairs",
+  "koreanName": "계단",
+  "variant": 3,
+  "variantName": "중간참",
+  "group": "길·높이 연결",
+  "folder": "path-modules",
+  "assetId": "ew3d-path-stairs-003",
+  "glb": "path-modules/ew3d-path-stairs-003-v1.glb",
+  "preview": "path-modules/ew3d-path-stairs-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.8,
+    "depth": 3.04,
+    "height": 1.26
+  },
+  "triangles": 96,
+  "bytes": 17240,
+  "geometrySHA256": "513ab578ed9753b2c0e1f3ad26439b5d3e1814101731eb49aa57e050de16ebdf",
+  "fileSHA256": "36921e7f3a3af3b806481bc84c7cd42c9befa016a8dbb069bd4b54289a0531a1",
+  "anchors": {
+    "entry": {
+      "position": [
+        0.0,
+        0.0,
+        -1.52
+      ]
+    },
+    "exit": {
+      "position": [
+        0.0,
+        1.26,
+        1.5200000000000002
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Walking surface requires height/path logic; recommended collision is a ramp approximation."
+  ],
+  "rule": "폭1.5~2.5, 한 단0.15~0.22. 발을 놓는 면을 일정하게 하고 실제 이동 판정용 경사·계단 영역은 별도로 기록합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

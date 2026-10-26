@@ -1,0 +1,79 @@
+{
+  "number": 135,
+  "localIndex": 4,
+  "groupNumber": 14,
+  "group": "카페·식당 가구",
+  "koreanName": "식판 반납대",
+  "scientificName": "tray return",
+  "slug": "tray-return",
+  "form": "tray-return",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "1열·3단 수납 · 기본 균형형",
+  "designFeatures": [
+    "1열·3단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-tray-return-001-v1",
+  "glb": "135-tray-return/ew3d-interior-200-tray-return-001-v1.glb",
+  "preview": "135-tray-return/ew3d-interior-200-tray-return-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.25,
+    "depth": 0.65,
+    "height": 1.21
+  },
+  "triangles": 176,
+  "bytes": 28316,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.4173333333333334,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        0.7856666666666666,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "display-surface-03": {
+      "position": [
+        0.0,
+        1.214,
+        0.0
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "9e8493ec4af52631863dad0642d2ddcb5352934975f915fcf7bb2f82b3e4f07d",
+  "fileSHA256": "f7b2e41472c500190f400f7bfdb3378854c72a983b773872e6ca09b9fc4c14b0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

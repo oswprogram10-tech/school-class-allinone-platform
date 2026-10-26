@@ -1,0 +1,57 @@
+{
+  "number": 231,
+  "koreanName": "칼라팔루스트리스",
+  "scientificName": "Calla palustris",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "bog-arum",
+  "height": 0.25,
+  "seed": 3208660742,
+  "variantCount": 2,
+  "slug": "calla-palustris",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "큰 잎·불염포·육수꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-calla-palustris-002-v1",
+  "glb": "231-calla-palustris/ew3d-nature-landscape-plus-calla-palustris-002-v1.glb",
+  "preview": "231-calla-palustris/ew3d-nature-landscape-plus-calla-palustris-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3436,
+    "depth": 0.3539,
+    "height": 0.268
+  },
+  "triangles": 848,
+  "bytes": 113144,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.025966919938962357,
+        0.0003069113849208789,
+        0.020029044932485585
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "53cf29d030ec0be026e3d6d055d6f882087f37e6c3c1b3665d5f0401a64d1676",
+  "fileSHA256": "9978ba30cd5d3bc03b1ca60477fe7621bc45477c331ef6b41116351f046820b1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

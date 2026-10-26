@@ -1,0 +1,81 @@
+{
+  "number": 26,
+  "koreanName": "빅블루스템",
+  "scientificName": "Andropogon gerardii",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "fingers",
+  "height": 1.2,
+  "seed": 3480128040,
+  "variantCount": 2,
+  "slug": "andropogon-gerardii",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "손가락처럼 갈라진 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-andropogon-gerardii-002-v1",
+  "glb": "026-andropogon-gerardii/ew3d-nature-landscape-plus-andropogon-gerardii-002-v1.glb",
+  "preview": "026-andropogon-gerardii/ew3d-nature-landscape-plus-andropogon-gerardii-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4738,
+    "depth": 1.5331,
+    "height": 1.2169
+  },
+  "triangles": 6096,
+  "bytes": 775496,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.2676547185696036,
+        0.001164829343924715,
+        0.09911241984762248
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.33227885010600067,
+        0.001164829343924715,
+        0.33236814669945036
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.04747035156508356,
+        0.001164829343924715,
+        -0.24487758961385403
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.07765728143039641,
+        0.001164829343924715,
+        0.09911241984762248
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "7e96fb583654276aa5bdfc6769b46b5ae22bf89033c43c72cd85849a9655c6c8",
+  "fileSHA256": "9c0d55f925254bf1bffb74f9e5b568a392e3e130ebb6b2ace69cdec189c61154",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

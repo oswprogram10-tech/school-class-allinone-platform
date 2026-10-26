@@ -1,0 +1,62 @@
+{
+  "number": 163,
+  "koreanName": "꿩의바람꽃",
+  "scientificName": "Anemone raddeana",
+  "modeledTaxon": "Anemone raddeana",
+  "slug": "anemone-raddeana",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "꿩의바람꽃"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-anemone-raddeana-002-v1",
+  "glb": "163-anemone-raddeana/ew3d-nature-flower-groundcover-anemone-raddeana-002-v1.glb",
+  "preview": "163-anemone-raddeana/ew3d-nature-flower-groundcover-anemone-raddeana-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2668,
+    "depth": 0.2866,
+    "height": 0.177
+  },
+  "triangles": 1430,
+  "bytes": 186904,
+  "habit": "clump",
+  "floralArchitecture": "star",
+  "leafType": "lobed",
+  "signature": "clump / star / lobed 잎 / 9갈래 기본 화피",
+  "petalColor": "F0EBE3",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.016991247019665374,
+        0.0010754185478545107,
+        -0.004546700771987405
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.016991247019665374,
+        0.0010754185478545107,
+        -0.004546700771987405
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "0e9b925dae49be935b6eaee855d5e9a5c99a193136e6d1da87ab3233427d5945",
+  "fileSHA256": "594d10840fd0cf79bcb8b6a524b30dc8cfb006534834f2c6e68e2d15e42ef463",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

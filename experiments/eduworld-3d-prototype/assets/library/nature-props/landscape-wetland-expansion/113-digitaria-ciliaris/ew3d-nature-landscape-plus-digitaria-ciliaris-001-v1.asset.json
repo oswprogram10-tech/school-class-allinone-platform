@@ -1,0 +1,73 @@
+{
+  "number": 113,
+  "koreanName": "바랭이",
+  "scientificName": "Digitaria ciliaris",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "fingers",
+  "height": 0.25,
+  "seed": 2169155596,
+  "variantCount": 2,
+  "slug": "digitaria-ciliaris",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "손가락처럼 갈라진 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-digitaria-ciliaris-001-v1",
+  "glb": "113-digitaria-ciliaris/ew3d-nature-landscape-plus-digitaria-ciliaris-001-v1.glb",
+  "preview": "113-digitaria-ciliaris/ew3d-nature-landscape-plus-digitaria-ciliaris-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3646,
+    "depth": 0.2701,
+    "height": 0.2328
+  },
+  "triangles": 3192,
+  "bytes": 409212,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.09761249378763227,
+        0.00022548485944324666,
+        -0.044345062831199475
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.1108715097832616,
+        0.00022548485944324666,
+        0.03671405825992781
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.022387506212367722,
+        0.00022548485944324666,
+        -0.044345062831199475
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "b8aa85f89701a0c38d5043eb24f3cf00da837b3c0ea174945ca56466b5a3d6e5",
+  "fileSHA256": "e124f0168c079de1d6f7c1c9143ca534e0cdef018ea6bd3c5969db43ff57307c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

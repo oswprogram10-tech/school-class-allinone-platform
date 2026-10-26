@@ -1,0 +1,33 @@
+{
+  "number": 57,
+  "slug": "trophy",
+  "koreanName": "트로피·기념 조형물",
+  "variant": 1,
+  "variantName": "탐험",
+  "group": "성취·행사·계절",
+  "folder": "seasonal-reward-props",
+  "assetId": "ew3d-seasonal-reward-trophy-001",
+  "glb": "seasonal-reward-props/ew3d-seasonal-reward-trophy-001-v1.glb",
+  "preview": "seasonal-reward-props/ew3d-seasonal-reward-trophy-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4,
+    "depth": 0.32,
+    "height": 0.62
+  },
+  "triangles": 92,
+  "bytes": 17632,
+  "geometrySHA256": "76a21be89de2bce697e1e0a40b959c6af89e29400c5e4eccaf302912185c97d2",
+  "fileSHA256": "6ed77e3ba466bcd64adfe5549bba393fe6f307497c5de6f2a104444316d3ffd2",
+  "anchors": {},
+  "regions": [],
+  "notes": [],
+  "rule": "높이0.25~0.7. 성취 내용을 하나의 큰 심볼로 구별하고 가느다란 줄기와 컵은 받침에 확실히 연결합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

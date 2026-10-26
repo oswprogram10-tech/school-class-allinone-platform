@@ -1,0 +1,80 @@
+{
+  "number": 64,
+  "koreanName": "염주나무",
+  "scientificName": "Tilia megaphylla",
+  "slug": "tilia-megaphylla",
+  "groupNumber": 13,
+  "group": "피나무",
+  "architecture": "linden",
+  "leafType": "heart",
+  "signature": "크고 넓은 잎·높은 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-tilia-megaphylla-003-v1",
+  "glb": "064-tilia-megaphylla/ew3d-nature-broadleaf-tilia-megaphylla-003-v1.glb",
+  "preview": "064-tilia-megaphylla/ew3d-nature-broadleaf-tilia-megaphylla-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.1377,
+    "depth": 6.4394,
+    "height": 5.6227
+  },
+  "triangles": 2640,
+  "bytes": 339844,
+  "geometrySHA256": "bb612820f8b126e1cc1fbcd68cffdaea6e4ea10a3c1da7d28a9a92b0d8728735",
+  "fileSHA256": "1fc711caccc229cc778d8c7c0207e22429f8cd28c946bd5e91dc3387cba55bc8",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.09216809592830977,
+        0.014198828833908302,
+        -0.07259732462158586
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.03814687055817379,
+        1.8644388288339084,
+        0.09764842484697006
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.39985250291664926,
+        4.524158828833909,
+        0.5088698668997178
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.29141279999999997,
+      "height": 1.85024,
+      "center": [
+        -0.09216809592830977,
+        0.9393188288339084,
+        -0.07259732462158586
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

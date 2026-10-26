@@ -1,0 +1,58 @@
+{
+  "number": 36,
+  "slug": "cabinet",
+  "koreanName": "수납장·사물함",
+  "variant": 1,
+  "variantName": "낮은 수납",
+  "group": "실내 가구",
+  "folder": "interior-props",
+  "assetId": "ew3d-interior-cabinet-001",
+  "glb": "interior-props/ew3d-interior-cabinet-001-v1.glb",
+  "preview": "interior-props/ew3d-interior-cabinet-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.4785,
+    "height": 0.9
+  },
+  "triangles": 60,
+  "bytes": 13432,
+  "geometrySHA256": "966d8c1f44db049fdde592ca0a5a04ea7c32a7461b1b1e76686750bb9e76e4c0",
+  "fileSHA256": "9135bafa5e0dba72b96ab56ee2c73c4eb87dbdaf178a9e1231ed4d3e9a77504f",
+  "anchors": {
+    "hinge.0.0": {
+      "position": [
+        -0.54,
+        0.45,
+        0.19074999999999998
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "hinge.1.0": {
+      "position": [
+        0.01,
+        0.45,
+        0.19074999999999998
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "높이0.8~1.8. 문과 손잡이 위치를 명확히 하고 개폐용이 필요하면 문을 독립 부품으로 설계합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

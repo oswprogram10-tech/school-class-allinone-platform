@@ -1,0 +1,62 @@
+{
+  "number": 76,
+  "koreanName": "네페타",
+  "scientificName": "Nepeta x faassenii",
+  "modeledTaxon": "Nepeta x faassenii",
+  "slug": "nepeta-x-faassenii",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "네페타"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-nepeta-x-faassenii-002-v1",
+  "glb": "076-nepeta-x-faassenii/ew3d-nature-flower-groundcover-nepeta-x-faassenii-002-v1.glb",
+  "preview": "076-nepeta-x-faassenii/ew3d-nature-flower-groundcover-nepeta-x-faassenii-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3384,
+    "depth": 0.3216,
+    "height": 0.6253
+  },
+  "triangles": 10736,
+  "bytes": 1359560,
+  "habit": "clump",
+  "floralArchitecture": "tube-spike",
+  "leafType": "oval",
+  "signature": "clump / tube-spike / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "B5B4D8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.013479621301018638,
+        0.0014462039712017601,
+        -0.010994998185883537
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.013479621301018638,
+        0.0014462039712017601,
+        -0.010994998185883537
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "1cb33a56e2449c76d9c46d4236ca614c9f2a5325c5057acbd1ad8a7eada411de",
+  "fileSHA256": "ee2297d8bba18c95235e40bc45bc46c1de9b9747ddee55243fecc62909a8136e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

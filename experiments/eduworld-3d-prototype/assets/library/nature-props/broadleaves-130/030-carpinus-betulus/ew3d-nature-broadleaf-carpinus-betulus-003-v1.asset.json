@@ -1,0 +1,80 @@
+{
+  "number": 30,
+  "koreanName": "유럽서어나무",
+  "scientificName": "Carpinus betulus",
+  "slug": "carpinus-betulus",
+  "groupNumber": 6,
+  "group": "서어나무",
+  "architecture": "hornbeam",
+  "leafType": "toothed",
+  "signature": "세로로 굴곡진 줄기·치밀한 난형 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-carpinus-betulus-003-v1",
+  "glb": "030-carpinus-betulus/ew3d-nature-broadleaf-carpinus-betulus-003-v1.glb",
+  "preview": "030-carpinus-betulus/ew3d-nature-broadleaf-carpinus-betulus-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.3666,
+    "depth": 7.1251,
+    "height": 6.0052
+  },
+  "triangles": 3336,
+  "bytes": 427664,
+  "geometrySHA256": "35ba3dbd944f5e2fac94794a8c0c049b4bdcee3b10cf45c59079a5194d9542ac",
+  "fileSHA256": "75f15c455d873a884e33ac6319b6e577cbba5e02561e6def81455d4927fc5212",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.2518552222333412,
+        0.01646078491180612,
+        -0.17714449948615507
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.16070302029547895,
+        1.992140784911806,
+        0.0030498760160147242
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.44886208290971064,
+        4.832180784911806,
+        0.434006393524342
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.31116959999999994,
+      "height": 1.9756799999999999,
+      "center": [
+        -0.2518552222333412,
+        1.004300784911806,
+        -0.17714449948615507
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

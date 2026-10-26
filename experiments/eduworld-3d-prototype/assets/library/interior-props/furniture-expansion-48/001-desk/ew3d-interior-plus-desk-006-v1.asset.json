@@ -1,0 +1,84 @@
+{
+  "number": 1,
+  "slug": "desk",
+  "koreanName": "책상·작업 책상",
+  "scientificName": "original furniture design",
+  "group": "책상·작업 책상",
+  "form": "desk",
+  "placement": "floor-or-wall-anchor",
+  "kind": "furniture",
+  "variantCount": 6,
+  "designNames": [
+    "서랍형 학생 책상",
+    "2인용 공유 책상",
+    "ㄱ자 교사용 책상",
+    "기울어진 제도 책상",
+    "원형 모둠 책상",
+    "넓은 접근형 책상"
+  ],
+  "existingRule": "상판 높이0.65~0.8. 의자·학생과 같은 기준 높이를 쓰고 다리와 상판 사이에 틈이 없게 합니다.",
+  "variant": 6,
+  "variantName": "넓은 접근형 책상",
+  "assetId": "ew3d-interior-plus-desk-006-v1",
+  "glb": "001-desk/ew3d-interior-plus-desk-006-v1.glb",
+  "preview": "001-desk/ew3d-interior-plus-desk-006-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.25,
+    "depth": 0.72,
+    "height": 0.75
+  },
+  "triangles": 72,
+  "bytes": 14636,
+  "anchors": {
+    "work-0": {
+      "position": [
+        0.0,
+        0.75,
+        0.0
+      ],
+      "kind": "work-surface",
+      "normal": [
+        0,
+        1,
+        0
+      ]
+    },
+    "approach": {
+      "position": [
+        0.0,
+        0.0,
+        0.8
+      ],
+      "kind": "work-approach"
+    }
+  },
+  "regions": [
+    {
+      "name": "knee-clearance",
+      "kind": "empty-space",
+      "min": [
+        -0.45,
+        0.1,
+        -0.1
+      ],
+      "max": [
+        0.45,
+        0.64,
+        0.3
+      ]
+    }
+  ],
+  "notes": [
+    "Static furniture; host supplies sitting, storage, interactive displays, wheel movement and door animations.",
+    "Open shelves, knee space and sink openings are actual geometric spaces. Surface, seating, shelf and approach anchors are embedded GLB nodes."
+  ],
+  "geometrySHA256": "a8c6532a43eeebbb31e36414fa0ab8cf6875eaf692cfbf3a9d33a4174f2b32aa",
+  "fileSHA256": "758276448a781d2c9f80e22b0f827fcbcec2880648eb2666af823cd6e0773e84",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

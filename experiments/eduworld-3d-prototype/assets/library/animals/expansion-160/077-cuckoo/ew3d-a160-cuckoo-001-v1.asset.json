@@ -1,0 +1,147 @@
+{
+  "number": 77,
+  "groupNumber": 10,
+  "group": "숲·도심의 작은 조류",
+  "koreanName": "뻐꾸기",
+  "slug": "cuckoo",
+  "silhouetteCue": "긴 몸통·긴 꼬리·가는 부리",
+  "habitat": "숲·정원·도시 녹지",
+  "placement": "ground",
+  "scaleClass": "소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/077-cuckoo/ew3d-a160-cuckoo-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "cuckoo",
+  "form": "cuckoo",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-cuckoo-001-v1",
+  "glb": "077-cuckoo/ew3d-a160-cuckoo-001-v1.glb",
+  "preview": "077-cuckoo/ew3d-a160-cuckoo-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1655,
+    "depth": 0.4247,
+    "height": 0.3031
+  },
+  "triangles": 1684,
+  "bytes": 222496,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.04276467740417438,
+        0.2586950415400758,
+        0.15412488106075978
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.041540437606128335,
+        0.2586950415400758,
+        0.15412488106075978
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.04991211989902303,
+        0.0,
+        0.0366872682926829
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.04868788010097698,
+        0.0,
+        0.0366872682926829
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        -0.0006121198990230239,
+        0.18002126522752449,
+        0.022187268292682902
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        -0.0006121198990230239,
+        0.25091626522752447,
+        0.12078726829268291
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.15155813261376225,
+        0.2123272682926829
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "가로 무늬 몸·긴 꼬리·가느다란 부리"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 2,
+    "rearToesPerFoot": 2,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "d150fda5c48cdadb33936e689ac6f8d179b344046d0372de623da86fcaa4f436",
+  "fileSHA256": "bb0c260ed15ee9401d88bdd477d57f1e4c9ce6f3624d8cdf2a52588d64410b8f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

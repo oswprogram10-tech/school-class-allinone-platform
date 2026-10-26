@@ -1,0 +1,166 @@
+{
+  "number": 14,
+  "groupNumber": 3,
+  "group": "학교 운영·지원",
+  "name": "학교 행정 직원",
+  "slug": "school-office-staff",
+  "kind": "character",
+  "identifyingFeatures": "사원증·문서 묶음·서류함 소품",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "학교 행정 직원",
+  "scientificName": "school office staff",
+  "form": "school-office-staff",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-school-office-staff-002-v1",
+  "glb": "014-school-office-staff/ew3d-c132-school-office-staff-002-v1.glb",
+  "preview": "014-school-office-staff/ew3d-c132-school-office-staff-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7442,
+    "depth": 0.6093,
+    "height": 1.784
+  },
+  "nominalBodyHeightGameUnits": 1.784,
+  "triangles": 990,
+  "bytes": 135680,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.22494482275061506,
+        1.0809001731102135,
+        0.21970601623230734
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.19712095913051586,
+        1.1529601846508943,
+        0.24029459095821615
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.10553108934034386,
+        1.5863496826312748,
+        0.05808570463392303
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.005647214179563799,
+        1.5863496826312748,
+        0.05808570463392303
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.04994193758039003,
+        1.5647316791690709,
+        -0.12000546674518829
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.04994193758039003,
+        0.0,
+        -0.08397546097484784
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.18685595950768374,
+        0.0,
+        -0.1405940414710971
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.08697208434690368,
+        0.0,
+        -0.027356880478598578
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.04994193758039003,
+        1.0500173110213502,
+        0.47706320030616756
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.04994193758039003,
+        0.05,
+        0.30463388697668126
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "shirt 역할 의상",
+    "work 정적 자세",
+    "keys 착용 소품",
+    "inventory 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "shirt",
+    "headgear": "none",
+    "primary": "inventory",
+    "secondary": "keys",
+    "pose": "work"
+  },
+  "visualSignature": "짧은 머리 · shirt 역할 의상 · work 정적 자세 · keys 착용 소품 · inventory 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "9533c90b5d28fbb97a1b2dbc77c883b298f640a414ce3292e0be4b97bd1fd40f",
+  "fileSHA256": "5da5c452af2e3e6db0baff822e555db92d22dc881e84d025521bf666df4278fe",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

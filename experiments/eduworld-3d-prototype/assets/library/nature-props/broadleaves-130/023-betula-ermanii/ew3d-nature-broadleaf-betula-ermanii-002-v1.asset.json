@@ -1,0 +1,79 @@
+{
+  "number": 23,
+  "koreanName": "사스래나무",
+  "scientificName": "Betula ermanii",
+  "slug": "betula-ermanii",
+  "groupNumber": 5,
+  "group": "자작나무",
+  "architecture": "birch",
+  "leafType": "toothed",
+  "signature": "회백색 수피·불규칙한 산악 수형",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-betula-ermanii-002-v1",
+  "glb": "023-betula-ermanii/ew3d-nature-broadleaf-betula-ermanii-002-v1.glb",
+  "preview": "023-betula-ermanii/ew3d-nature-broadleaf-betula-ermanii-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.8852,
+    "depth": 5.4239,
+    "height": 5.9823
+  },
+  "triangles": 4636,
+  "bytes": 591104,
+  "geometrySHA256": "5ce5f5e02ab85dcbceb341b5ad110db0f472f59e65a7b6d95624ad6dee0a4a9e",
+  "fileSHA256": "8f4af3b371f4e1341e1c0d11351754d7d2b7bc2d2d851a45f51477f5304ac500",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.12379254137125928,
+        0.007143053819684253,
+        0.03204977428429734
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.09191111428932103,
+        1.9783430538196842,
+        0.08611630121747255
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.3017000103891513,
+        4.811943053819684,
+        0.05687772628601723
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.25871999999999995,
+      "height": 1.9712,
+      "center": [
+        -0.12379254137125928,
+        0.9927430538196843,
+        0.03204977428429734
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

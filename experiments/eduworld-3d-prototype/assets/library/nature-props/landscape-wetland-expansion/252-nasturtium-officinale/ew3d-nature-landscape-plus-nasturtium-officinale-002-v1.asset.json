@@ -1,0 +1,57 @@
+{
+  "number": 252,
+  "koreanName": "물냉이",
+  "scientificName": "Nasturtium officinale",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "white-stars",
+  "height": 0.2,
+  "seed": 2080367231,
+  "variantCount": 2,
+  "slug": "nasturtium-officinale",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "작은 흰 꽃",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-nasturtium-officinale-002-v1",
+  "glb": "252-nasturtium-officinale/ew3d-nature-landscape-plus-nasturtium-officinale-002-v1.glb",
+  "preview": "252-nasturtium-officinale/ew3d-nature-landscape-plus-nasturtium-officinale-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2304,
+    "depth": 0.2364,
+    "height": 0.1856
+  },
+  "triangles": 1792,
+  "bytes": 232128,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.014296942826175989,
+        0.0002455291079367031,
+        0.010811486536382586
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "b1d67a3ed345a4668eebe79d0944d6edd524fd6192c95de29d7437262a320842",
+  "fileSHA256": "ee46b85a264fe1def92f2c52d374f6f69cca9e4c14a2b20593d8d86604109e41",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,65 @@
+{
+  "number": 334,
+  "koreanName": "자바모스",
+  "scientificName": "Taxiphyllum barbieri",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "aquatic-moss",
+  "height": 0.1,
+  "seed": 3069058955,
+  "variantCount": 2,
+  "slug": "taxiphyllum-barbieri",
+  "source": {
+    "title": "Tropica aquatic plant profiles",
+    "url": "https://tropica.com/en/plants/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "불규칙하게 갈라지는 이끼",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-taxiphyllum-barbieri-001-v1",
+  "glb": "334-taxiphyllum-barbieri/ew3d-nature-landscape-plus-taxiphyllum-barbieri-001-v1.glb",
+  "preview": "334-taxiphyllum-barbieri/ew3d-nature-landscape-plus-taxiphyllum-barbieri-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0852,
+    "depth": 0.0943,
+    "height": 0.0951
+  },
+  "triangles": 3904,
+  "bytes": 498016,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.003239144077435911,
+        8.753333855886832e-05,
+        0.002836074494254482
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.003239144077435911,
+        0.12508753333855888,
+        0.002836074494254482
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "40ed27b33a1221539a33edd7d9248ddc1858ec7f6203dc598878207208f561af",
+  "fileSHA256": "b2aa1383b73a6b5a20f4fe8a0786050da87f063a5c16c3ff856acc5a70699eb4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

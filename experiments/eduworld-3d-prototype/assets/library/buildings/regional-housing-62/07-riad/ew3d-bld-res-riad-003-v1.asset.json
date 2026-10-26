@@ -1,0 +1,168 @@
+{
+  "number": 26,
+  "family": "riad",
+  "group": "북아프리카 리아드",
+  "region": "북아프리카",
+  "variant": 3,
+  "slug": "garden",
+  "name": "정원 리아드",
+  "features": "긴 물길·나무와 화단·큰 중정",
+  "assetId": "glb:regional-riad-003",
+  "glb": "07-riad/ew3d-bld-res-riad-003-v1.glb",
+  "preview": "07-riad/ew3d-bld-res-riad-003-v1-preview.png",
+  "rearPreview": "07-riad/ew3d-bld-res-riad-003-v1-rear.png",
+  "dimensions": {
+    "width": 7.5,
+    "depth": 7.8,
+    "height": 3.93
+  },
+  "bounds": {
+    "min": [
+      -3.75,
+      0.0,
+      -3.9
+    ],
+    "max": [
+      3.75,
+      3.93,
+      3.9
+    ]
+  },
+  "triangles": 2864,
+  "bytes": 366520,
+  "geometrySHA256": "3dfd86d8c3d2e36bc4543ddb7052a8fa1e363ffe569b73e2397649c51285c47d",
+  "fileSHA256": "42ce10721e89aefba384ca63ce91308b6b987f1cbafd332e773a193f6b1b6d39",
+  "entrance": {
+    "x": 0.0,
+    "y": 0.15,
+    "z": 3.79
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "ground",
+  "requiresPlacementSupport": true,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.9,
+        -2.95
+      ],
+      "size": [
+        7,
+        3.5,
+        1.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -2.8,
+        1.9,
+        0.7
+      ],
+      "size": [
+        1.4,
+        3.5,
+        5.9
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        2.8,
+        1.9,
+        0.7
+      ],
+      "size": [
+        1.4,
+        3.5,
+        5.9
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -2.02,
+        1.9,
+        2.95
+      ],
+      "size": [
+        2.96,
+        3.5,
+        1.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        2.02,
+        1.9,
+        2.95
+      ],
+      "size": [
+        2.96,
+        3.5,
+        1.4
+      ],
+      "rotation": 0
+    }
+  ],
+  "registrySpec": {
+    "id": "glb:regional-riad-003",
+    "name": "정원 리아드",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 7.5,
+      "depth": 7.8,
+      "height": 3.93
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 7.5,
+      "depth": 7.8,
+      "height": 3.93
+    },
+    "entrance": {
+      "x": 0.0,
+      "z": 3.79
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/07-riad/ew3d-bld-res-riad-003-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/07-riad/ew3d-bld-res-riad-003-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

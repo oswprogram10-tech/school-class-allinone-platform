@@ -1,0 +1,63 @@
+{
+  "number": 110,
+  "localIndex": 9,
+  "groupNumber": 11,
+  "group": "미술·음악 가구",
+  "koreanName": "합주용 계단 단상",
+  "scientificName": "choir riser",
+  "slug": "choir-riser",
+  "form": "choir-riser",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "2단 높이 구성 · 기본 균형형",
+  "designFeatures": [
+    "2단 높이 구성",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-choir-riser-001-v1",
+  "glb": "110-choir-riser/ew3d-interior-200-choir-riser-001-v1.glb",
+  "preview": "110-choir-riser/ew3d-interior-200-choir-riser-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.2,
+    "depth": 0.88,
+    "height": 0.388
+  },
+  "triangles": 80,
+  "bytes": 15756,
+  "anchors": {
+    "stand-surface-00": {
+      "position": [
+        0.0,
+        0.212,
+        0.22000000000000003
+      ],
+      "kind": "stand-surface"
+    },
+    "stand-surface-01": {
+      "position": [
+        0.0,
+        0.392,
+        -0.21999999999999997
+      ],
+      "kind": "stand-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "b2a7830224670ebb87f42495a53f5ffc849094d5ba350e53a55115f680c8457f",
+  "fileSHA256": "4335f89421f1530fe3eeb2a31cfafaa02c146e6867e4e0cc845e3f3a6e3f05fb",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

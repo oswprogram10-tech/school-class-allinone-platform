@@ -1,0 +1,170 @@
+{
+  "number": 79,
+  "groupNumber": 14,
+  "group": "제조·정비·물류",
+  "name": "기계 정비사",
+  "slug": "mechanical-maintenance-worker",
+  "kind": "character",
+  "identifyingFeatures": "정비 작업복·스패너·공구 벨트",
+  "existingReferences": [
+    "ew3d-characters-occupationnpc-003-v1.glb"
+  ],
+  "referenceNotes": "기존 단순형을 기본 실루엣 참고로 연결",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "기계 정비사",
+  "scientificName": "mechanical maintenance worker",
+  "form": "mechanical-maintenance-worker",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-mechanical-maintenance-worker-001-v1",
+  "glb": "079-mechanical-maintenance-worker/ew3d-c132-mechanical-maintenance-worker-001-v1.glb",
+  "preview": "079-mechanical-maintenance-worker/ew3d-c132-mechanical-maintenance-worker-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7331,
+    "depth": 0.4595,
+    "height": 1.8025
+  },
+  "nominalBodyHeightGameUnits": 1.75,
+  "triangles": 1190,
+  "bytes": 160368,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2647348086901033,
+        0.9593190998268897,
+        0.10350548182342757
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2906604596307276,
+        0.9391229082515868,
+        0.0934073860357761
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.06681213125213446,
+        1.5561165608770915,
+        0.14692729371032887
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.04224730325450142,
+        1.5561165608770915,
+        0.14692729371032887
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.012282413998816522,
+        1.5349105597230237,
+        -0.02776976341604155
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.012282413998816522,
+        0.0,
+        0.007573571840738598
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.12841051555680844,
+        0.0,
+        0.007573571840738598
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.1038456875591754,
+        0.0,
+        0.007573571840738598
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.012282413998816522,
+        1.0300057703404502,
+        0.5579197922677437
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.012282413998816522,
+        0.05,
+        0.229731679169071
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "coverall 역할 의상",
+    "work 정적 자세",
+    "cap 머리 장비",
+    "toolbelt 착용 소품",
+    "wrench 손 도구",
+    "wrench 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "coverall",
+    "headgear": "cap",
+    "primary": "wrench",
+    "secondary": "toolbelt",
+    "pose": "work"
+  },
+  "visualSignature": "둥근 곱슬 머리 · coverall 역할 의상 · work 정적 자세 · cap 머리 장비 · toolbelt 착용 소품 · wrench 손 도구 · wrench 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "e07575e9c2a5d169408e9e85eb269b270b25d8afb0842713c79d266dc8700988",
+  "fileSHA256": "239c3e38589b0fd5e93479736e664ec6f5a34d472dc896fe74411bfe24965449",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

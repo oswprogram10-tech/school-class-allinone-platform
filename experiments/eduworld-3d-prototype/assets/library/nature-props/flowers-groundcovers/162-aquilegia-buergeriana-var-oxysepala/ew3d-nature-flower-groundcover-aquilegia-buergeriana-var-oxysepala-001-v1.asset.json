@@ -1,0 +1,62 @@
+{
+  "number": 162,
+  "koreanName": "매발톱",
+  "scientificName": "Aquilegia buergeriana var oxysepala",
+  "modeledTaxon": "Aquilegia buergeriana var oxysepala",
+  "slug": "aquilegia-buergeriana-var-oxysepala",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "매발톱"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-aquilegia-buergeriana-var-oxysepala-001-v1",
+  "glb": "162-aquilegia-buergeriana-var-oxysepala/ew3d-nature-flower-groundcover-aquilegia-buergeriana-var-oxysepala-001-v1.glb",
+  "preview": "162-aquilegia-buergeriana-var-oxysepala/ew3d-nature-flower-groundcover-aquilegia-buergeriana-var-oxysepala-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3131,
+    "depth": 0.3529,
+    "height": 0.4786
+  },
+  "triangles": 2572,
+  "bytes": 330944,
+  "habit": "clump",
+  "floralArchitecture": "columbine",
+  "leafType": "trifoliate",
+  "signature": "clump / columbine / trifoliate 잎 / 5갈래 기본 화피",
+  "petalColor": "C2B0DA",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.004601940828973083,
+        0.0013501641762139424,
+        0.005839420925411329
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.004601940828973083,
+        0.0013501641762139424,
+        0.005839420925411329
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "3e630fc3a044cca86f1a6febe50c0f20f6df1bb7a8ad90f9c8e1ae8a92ac0acc",
+  "fileSHA256": "5dbaac4481a39ca160786bb13392c2ef87bfee69e2a03683b19645bf7957e998",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

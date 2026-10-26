@@ -1,0 +1,62 @@
+{
+  "number": 348,
+  "koreanName": "물칸나",
+  "scientificName": "Thalia dealbata",
+  "modeledTaxon": "Thalia dealbata",
+  "slug": "thalia-dealbata",
+  "groupNumber": 10,
+  "group": "습지·물가",
+  "groups": [
+    "습지·물가"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "물칸나"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-thalia-dealbata-001-v1",
+  "glb": "348-thalia-dealbata/ew3d-nature-flower-groundcover-thalia-dealbata-001-v1.glb",
+  "preview": "348-thalia-dealbata/ew3d-nature-flower-groundcover-thalia-dealbata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0057,
+    "depth": 1.2751,
+    "height": 1.0235
+  },
+  "triangles": 3758,
+  "bytes": 480176,
+  "habit": "wet",
+  "floralArchitecture": "panicle",
+  "leafType": "large-oval",
+  "signature": "wet / panicle / large-oval 잎 / 5갈래 기본 화피",
+  "petalColor": "BEAFCA",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.001611015210941924,
+        0.006211975330903531,
+        0.18017459705515482
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.001611015210941924,
+        0.006211975330903531,
+        0.18017459705515482
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "71e4d236434e969b75ecac1b8239136919983a6e9dcf0a69088e149153a61a50",
+  "fileSHA256": "29cc558b71bb58efd647759b9381caad78ff7cb563673c86aeddcb5dc20f8fec",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

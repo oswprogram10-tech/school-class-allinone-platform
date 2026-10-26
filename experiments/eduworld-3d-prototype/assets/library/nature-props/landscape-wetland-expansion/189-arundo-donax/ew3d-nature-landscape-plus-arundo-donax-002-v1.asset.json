@@ -1,0 +1,113 @@
+{
+  "number": 189,
+  "koreanName": "큰갈대",
+  "scientificName": "Arundo donax",
+  "group": "갈대·정수식물",
+  "groupNumber": 4,
+  "kind": "plant",
+  "form": "giant-reed",
+  "height": 1.8,
+  "seed": 2694970482,
+  "variantCount": 2,
+  "slug": "arundo-donax",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "굵은 갈대 줄기·큰 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-arundo-donax-002-v1",
+  "glb": "189-arundo-donax/ew3d-nature-landscape-plus-arundo-donax-002-v1.glb",
+  "preview": "189-arundo-donax/ew3d-nature-landscape-plus-arundo-donax-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.035,
+    "depth": 1.9661,
+    "height": 2.3623
+  },
+  "triangles": 7532,
+  "bytes": 957800,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.3310881493060452,
+        0.002022197716170145,
+        0.015790740587570795
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.21930962012111468,
+        0.002022197716170145,
+        0.22978682026814684
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.04198258037513952,
+        0.002022197716170145,
+        -0.29979642405598567
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.20704401643967807,
+        0.002022197716170145,
+        0.26720159096114016
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        -0.29766979569243457,
+        0.002022197716170145,
+        -0.03938607113914577
+      ],
+      "kind": "planting-point"
+    },
+    "root-05": {
+      "position": [
+        0.2815870808259822,
+        0.002022197716170145,
+        -0.15424902302170973
+      ],
+      "kind": "planting-point"
+    },
+    "root-06": {
+      "position": [
+        -0.06794856588057903,
+        0.002022197716170145,
+        0.3217308698209129
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        0.014288149306045161,
+        0.002022197716170145,
+        0.015790740587570795
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "57a53fbef9fccf53bbe42e946db0a4486f74fbbadf6a551d17124a059fa865eb",
+  "fileSHA256": "03e5cdaecbaf24d569f445b5ef0c43caab3adf169fd2c95338576c93ffd4c564",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

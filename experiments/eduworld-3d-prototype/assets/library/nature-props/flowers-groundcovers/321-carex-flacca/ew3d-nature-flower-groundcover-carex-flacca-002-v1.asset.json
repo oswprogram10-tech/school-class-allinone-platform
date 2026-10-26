@@ -1,0 +1,86 @@
+{
+  "number": 321,
+  "koreanName": "플라카사초",
+  "scientificName": "Carex flacca",
+  "modeledTaxon": "Carex flacca",
+  "slug": "carex-flacca",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "플라카사초"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-carex-flacca-002-v1",
+  "glb": "321-carex-flacca/ew3d-nature-flower-groundcover-carex-flacca-002-v1.glb",
+  "preview": "321-carex-flacca/ew3d-nature-flower-groundcover-carex-flacca-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4726,
+    "depth": 0.6441,
+    "height": 0.2301
+  },
+  "triangles": 2928,
+  "bytes": 376680,
+  "habit": "grass",
+  "floralArchitecture": "grass",
+  "leafType": "blade",
+  "signature": "grass / grass / blade 잎",
+  "petalColor": "D1C6A5",
+  "foliageColor": "A6C2BD",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.013197986056505448,
+        0.0003353825048038211,
+        -0.013281954890299486
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.06267131097477394,
+        0.0003353825048038211,
+        0.0020219378956360043
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.10148136652672633,
+        0.0003353825048038211,
+        0.040935755945945264
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.07810508404060934,
+        0.0003353825048038211,
+        -0.1723010662350484
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.08502511920381398,
+        0.0003353825048038211,
+        0.18101155284938383
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "996537df4af3b933d498ac781e707aaa8e291425fc33053222947355d8486565",
+  "fileSHA256": "478d5049f285913d67656fbeb9f006c2d269d792c7d647ec9af43cd8374bdd7e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

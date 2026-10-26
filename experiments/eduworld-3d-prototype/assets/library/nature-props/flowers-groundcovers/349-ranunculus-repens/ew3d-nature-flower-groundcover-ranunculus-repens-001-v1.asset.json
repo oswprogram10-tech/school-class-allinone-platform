@@ -1,0 +1,78 @@
+{
+  "number": 349,
+  "koreanName": "습지미나리아재비",
+  "scientificName": "Ranunculus repens",
+  "modeledTaxon": "Ranunculus repens",
+  "slug": "ranunculus-repens",
+  "groupNumber": 10,
+  "group": "습지·물가",
+  "groups": [
+    "습지·물가"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "습지미나리아재비"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-ranunculus-repens-001-v1",
+  "glb": "349-ranunculus-repens/ew3d-nature-flower-groundcover-ranunculus-repens-001-v1.glb",
+  "preview": "349-ranunculus-repens/ew3d-nature-flower-groundcover-ranunculus-repens-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2395,
+    "depth": 0.3383,
+    "height": 0.1138
+  },
+  "triangles": 2022,
+  "bytes": 262200,
+  "habit": "mat",
+  "floralArchitecture": "flat",
+  "leafType": "lobed",
+  "signature": "mat / flat / lobed 잎 / 5갈래 기본 화피",
+  "petalColor": "E6D174",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.01793521860632097,
+        0.0025490680627392108,
+        0.04469430175089954
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04860074133309203,
+        0.0025490680627392108,
+        0.04469430175089954
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.037451994801151585,
+        0.0025490680627392108,
+        0.09543385531211812
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.02682628778889539,
+        0.0025490680627392108,
+        -0.05662236032379535
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "5337eecc5b921ba72b9f2e4a0862c694b78646244776755471aeeed5e37b2b7e",
+  "fileSHA256": "d38984ad26aa3fecd4bd0987abdadaccb71686bf7c20016b61d930dafb8af8fd",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

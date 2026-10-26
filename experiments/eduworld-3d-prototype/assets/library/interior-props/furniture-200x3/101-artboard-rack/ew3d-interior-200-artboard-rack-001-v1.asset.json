@@ -1,0 +1,87 @@
+{
+  "number": 101,
+  "localIndex": 0,
+  "groupNumber": 11,
+  "group": "미술·음악 가구",
+  "koreanName": "화판 보관장",
+  "scientificName": "artboard rack",
+  "slug": "artboard-rack",
+  "form": "artboard-rack",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "5열·1단 수납 · 기본 균형형",
+  "designFeatures": [
+    "5열·1단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-artboard-rack-001-v1",
+  "glb": "101-artboard-rack/ew3d-interior-200-artboard-rack-001-v1.glb",
+  "preview": "101-artboard-rack/ew3d-interior-200-artboard-rack-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.55,
+    "height": 1.25
+  },
+  "triangles": 140,
+  "bytes": 24128,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.44000000000000006,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        -0.22000000000000003,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.22000000000000008,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        0.43999999999999995,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "dd5c15f4916ded544dd31cbfa0258a4f5925c0f8fc4c0a055070e0d635cc4ea1",
+  "fileSHA256": "dcb630595a7c572c27862efa73e36d981b538ac7a9fa1a9680a3690376e0ff21",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "number": 84,
+  "koreanName": "석류나무",
+  "scientificName": "Punica granatum",
+  "slug": "punica-granatum",
+  "groupNumber": 17,
+  "group": "과수 B",
+  "architecture": "shrub",
+  "leafType": "oval",
+  "signature": "가는 여러 줄기·왕관 모양 꽃받침의 열매",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-punica-granatum-003-v1",
+  "glb": "084-punica-granatum/ew3d-nature-broadleaf-punica-granatum-003-v1.glb",
+  "preview": "084-punica-granatum/ew3d-nature-broadleaf-punica-granatum-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.5645,
+    "depth": 4.4784,
+    "height": 2.762
+  },
+  "triangles": 4094,
+  "bytes": 523776,
+  "geometrySHA256": "88f62023ec317ed15acb5b37dfd8d76fed7896f2aada7ad4cfdb02eb99ec8f5a",
+  "fileSHA256": "e2f53394a7afa42e0311a509e95129b4ea61e966ec74abcb38c6044b6cada5fb",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.1343149329620612,
+        0.005276605086477539,
+        -0.12163036762648138
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.08515502572419059,
+        0.5736766050864776,
+        -0.09875587147842776
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.3601908982090425,
+        2.222036605086478,
+        -0.010818404515534036
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.12334279999999999,
+      "height": 0.5684,
+      "center": [
+        -0.1343149329620612,
+        0.28947660508647755,
+        -0.12163036762648138
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "number": 113,
+  "localIndex": 2,
+  "groupNumber": 12,
+  "group": "사무·공공시설 가구",
+  "koreanName": "높낮이 결합 접수대",
+  "scientificName": "split height reception",
+  "slug": "split-height-reception",
+  "form": "split-height-reception",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "1열·2단 수납 · 1분할 전면 · 네 다리 · 직선 상판 · 기본 균형형",
+  "designFeatures": [
+    "1열·2단 수납",
+    "1분할 전면",
+    "네 다리",
+    "직선 상판",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-split-height-reception-001-v1",
+  "glb": "113-split-height-reception/ew3d-interior-200-split-height-reception-001-v1.glb",
+  "preview": "113-split-height-reception/ew3d-interior-200-split-height-reception-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.07,
+    "depth": 0.748,
+    "height": 1.02
+  },
+  "triangles": 308,
+  "bytes": 45780,
+  "anchors": {
+    "static-hinge-reference-00": {
+      "position": [
+        -0.9925000000000002,
+        0.485,
+        0.31799999999999995
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "display-surface-01": {
+      "position": [
+        -0.405,
+        1.024,
+        -0.019000000000000045
+      ],
+      "kind": "display-surface"
+    },
+    "work-surface-02": {
+      "position": [
+        0.625,
+        0.764,
+        -0.019000000000000045
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "2898e3ffc8d317deb70f73d345a66b813c148fc2019ea415221dea9bdbe69e9f",
+  "fileSHA256": "0baf1276b360726b4e761762a5607971bffdf54c2789635c5d84164fe34dbc19",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

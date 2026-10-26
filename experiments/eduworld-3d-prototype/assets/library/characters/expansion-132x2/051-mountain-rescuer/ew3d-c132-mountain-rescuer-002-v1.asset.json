@@ -1,0 +1,168 @@
+{
+  "number": 51,
+  "groupNumber": 9,
+  "group": "소방·구조",
+  "name": "산악 구조 대원",
+  "slug": "mountain-rescuer",
+  "kind": "character",
+  "identifyingFeatures": "등산 헬멧·로프·구조 배낭",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "산악 구조 대원",
+  "scientificName": "mountain rescuer",
+  "form": "mountain-rescuer",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-mountain-rescuer-002-v1",
+  "glb": "051-mountain-rescuer/ew3d-c132-mountain-rescuer-002-v1.glb",
+  "preview": "051-mountain-rescuer/ew3d-c132-mountain-rescuer-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9326,
+    "depth": 0.5321,
+    "height": 1.7819
+  },
+  "nominalBodyHeightGameUnits": 1.73,
+  "triangles": 2590,
+  "bytes": 337372,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.41238119790703714,
+        1.2178880553952682,
+        0.17120311598384302
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.31635509753439384,
+        0.9283900750144258,
+        0.17120311598384302
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.03703209230980695,
+        1.5383323716099249,
+        0.22411136757068664
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.07078094865961024,
+        1.5383323716099249,
+        0.22411136757068664
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.016874428174901646,
+        1.5173687247547605,
+        0.05141084824004616
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.016874428174901646,
+        0.0,
+        0.08635025966532026
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.1158953352411399,
+        0.0,
+        0.03144547028274668
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.1496441915909432,
+        0.0,
+        0.14125504904789382
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.016874428174901646,
+        1.0182342758222735,
+        0.6304068090017311
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.016874428174901646,
+        0.05,
+        0.26603866128101555
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "vest 역할 의상",
+    "single 정적 자세",
+    "helmet 머리 장비",
+    "등에 붙은 fieldpack",
+    "ropeback 착용 소품",
+    "rope 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "helmet",
+    "primary": "rope",
+    "secondary": "ropeback",
+    "pose": "single"
+  },
+  "visualSignature": "뒤로 묶은 머리 · vest 역할 의상 · single 정적 자세 · helmet 머리 장비 · 등에 붙은 fieldpack · ropeback 착용 소품 · rope 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "b289a6b728278eea9bd26bbdcd24bc3170273981e4332c1ebd2137836c38d417",
+  "fileSHA256": "ac385923c49ebea824b8f02fb67d6b9ab3cac6f5789acc0877c2c4f9a8a80c73",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

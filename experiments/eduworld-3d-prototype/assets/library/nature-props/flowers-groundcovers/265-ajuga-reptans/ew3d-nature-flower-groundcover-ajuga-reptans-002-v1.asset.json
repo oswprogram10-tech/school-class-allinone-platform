@@ -1,0 +1,86 @@
+{
+  "number": 265,
+  "koreanName": "아주가",
+  "scientificName": "Ajuga reptans",
+  "modeledTaxon": "Ajuga reptans",
+  "slug": "ajuga-reptans",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "아주가"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-ajuga-reptans-002-v1",
+  "glb": "265-ajuga-reptans/ew3d-nature-flower-groundcover-ajuga-reptans-002-v1.glb",
+  "preview": "265-ajuga-reptans/ew3d-nature-flower-groundcover-ajuga-reptans-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4305,
+    "depth": 0.4046,
+    "height": 0.3137
+  },
+  "triangles": 14112,
+  "bytes": 1785892,
+  "habit": "mat",
+  "floralArchitecture": "tube-spike",
+  "leafType": "oval",
+  "signature": "mat / tube-spike / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "AAB9D7",
+  "foliageColor": "98AF9B",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.04934728292947166,
+        0.0038681633332842886,
+        -0.03775749599473005
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.09022341048226781,
+        0.0038681633332842886,
+        -0.025113027998983503
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.04540373393887931,
+        0.0038681633332842886,
+        0.007038564658646461
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.10297518889017186,
+        0.0038681633332842886,
+        -0.1691431566390995
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.10869269909326189,
+        0.0038681633332842886,
+        0.12277277396727201
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "033c6ef0db2f9185be371595e49e9f7306aa9f62e6757bc8327d206b0d0261ff",
+  "fileSHA256": "1fd1309793038ff567885340c422d5a987df0947c7c73271cb8709a4c718d2fc",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

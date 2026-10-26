@@ -1,0 +1,78 @@
+{
+  "number": 315,
+  "koreanName": "하코네풀",
+  "scientificName": "Hakonechloa macra",
+  "modeledTaxon": "Hakonechloa macra",
+  "slug": "hakonechloa-macra",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "하코네풀"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-hakonechloa-macra-001-v1",
+  "glb": "315-hakonechloa-macra/ew3d-nature-flower-groundcover-hakonechloa-macra-001-v1.glb",
+  "preview": "315-hakonechloa-macra/ew3d-nature-flower-groundcover-hakonechloa-macra-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6182,
+    "depth": 0.8016,
+    "height": 0.3346
+  },
+  "triangles": 1644,
+  "bytes": 214532,
+  "habit": "grass",
+  "floralArchitecture": "grass",
+  "leafType": "blade",
+  "signature": "grass / grass / blade 잎",
+  "petalColor": "D4CFAE",
+  "foliageColor": "C6CE8E",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.026393676718224623,
+        0.00017163264236732585,
+        0.059924399545374596
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.09962609116853913,
+        0.00017163264236732585,
+        0.059924399545374596
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.10587667143935064,
+        0.00017163264236732585,
+        0.18109565915593412
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.04762646211980151,
+        0.00017163264236732585,
+        -0.18203018423542414
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "d073728d5fbe2d03b7bd8f7e4d41e2469c4fa4b99f07d69a357da2740fad7290",
+  "fileSHA256": "2793775a736a1282b313998b5c53418d380b7076421b648d2fe3ba2d7642c516",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "number": 179,
+  "koreanName": "기름골",
+  "scientificName": "Cyperus esculentus",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "umbrella",
+  "height": 0.4,
+  "seed": 3205843679,
+  "variantCount": 2,
+  "slug": "cyperus-esculentus",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "우산형 방사 잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-cyperus-esculentus-002-v1",
+  "glb": "179-cyperus-esculentus/ew3d-nature-landscape-plus-cyperus-esculentus-002-v1.glb",
+  "preview": "179-cyperus-esculentus/ew3d-nature-landscape-plus-cyperus-esculentus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5718,
+    "depth": 0.5319,
+    "height": 0.3753
+  },
+  "triangles": 1680,
+  "bytes": 218432,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.13329287050299493,
+        0.00037269092159304684,
+        0.028386197794983678
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.11688793378207771,
+        0.00037269092159304684,
+        0.1256571431043364
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.0018812482616741948,
+        0.00037269092159304684,
+        -0.11506251340663286
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.010707129497005058,
+        0.00037269092159304684,
+        0.028386197794983678
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "c5a3ef63b42cd992ab40f1a64bd38f57860f45d9d05569feb012505ea2a8c086",
+  "fileSHA256": "ea78ecc35189d8369630bf62c8801433279d5536de32c9cf21324d04aa2d67a3",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

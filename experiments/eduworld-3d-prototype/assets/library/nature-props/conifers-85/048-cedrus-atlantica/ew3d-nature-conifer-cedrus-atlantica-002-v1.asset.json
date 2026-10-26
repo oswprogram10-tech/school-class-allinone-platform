@@ -1,0 +1,77 @@
+{
+  "number": 48,
+  "koreanName": "아틀라스시다",
+  "scientificName": "Cedrus atlantica",
+  "slug": "cedrus-atlantica",
+  "groupNumber": 10,
+  "group": "시다·미송류",
+  "architecture": "cedar",
+  "signature": "성긴 넓은 가지층·청록색 잎 다발",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-cedrus-atlantica-002-v1",
+  "glb": "048-cedrus-atlantica/ew3d-nature-conifer-cedrus-atlantica-002-v1.glb",
+  "preview": "048-cedrus-atlantica/ew3d-nature-conifer-cedrus-atlantica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.1647,
+    "depth": 5.8343,
+    "height": 6.8336
+  },
+  "triangles": 13554,
+  "bytes": 1715316,
+  "geometrySHA256": "cf06f179a3167feb9500c1d5765b51e0c487f38cace32aadb4b29e4d0b0d009f",
+  "fileSHA256": "013446b89551b31c8088ef7c75eaa646e4db410c32e9c2de1cac87ee7c316a04",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.15792652553011544,
+        0.006308010145633298,
+        0.007384031530081492
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.17505030919928352,
+        1.3743080101456333,
+        0.047977306803932425
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.35123113699004593,
+        6.812108010145633,
+        -0.24012606455357688
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.307458,
+      "height": 1.368,
+      "center": [
+        -0.15792652553011544,
+        0.6903080101456334,
+        0.007384031530081492
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

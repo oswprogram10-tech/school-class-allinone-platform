@@ -1,0 +1,168 @@
+{
+  "number": 6,
+  "family": "hanok",
+  "group": "한옥",
+  "region": "한국",
+  "variant": 6,
+  "slug": "goteak",
+  "name": "여러 채가 연결된 고택",
+  "features": "대청·좌우 날개·솟을대문",
+  "assetId": "glb:regional-hanok-006",
+  "glb": "01-hanok/ew3d-bld-res-hanok-006-v1.glb",
+  "preview": "01-hanok/ew3d-bld-res-hanok-006-v1-preview.png",
+  "rearPreview": "01-hanok/ew3d-bld-res-hanok-006-v1-rear.png",
+  "dimensions": {
+    "width": 7.4,
+    "depth": 6.715,
+    "height": 3.6083
+  },
+  "bounds": {
+    "min": [
+      -3.7,
+      0.0,
+      -3.3575
+    ],
+    "max": [
+      3.7,
+      3.6083,
+      3.3575
+    ]
+  },
+  "triangles": 20804,
+  "bytes": 2627040,
+  "geometrySHA256": "13abd388e1c60f12b86637755db09863d89258d38e92ab6d7e78601cffb5139a",
+  "fileSHA256": "8820f0aec400a11dac3745aa9927ee52f8ca635e8e80fdbef01817a8bf4b9f27",
+  "entrance": {
+    "x": 0.0,
+    "y": 0.15,
+    "z": 3.0275
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "ground",
+  "requiresPlacementSupport": false,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.2,
+        -2.4125
+      ],
+      "size": [
+        7,
+        2.1,
+        1.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -2.8,
+        1.2,
+        0.5875
+      ],
+      "size": [
+        1.4,
+        2.1,
+        4.6
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        2.8,
+        1.2,
+        0.5875
+      ],
+      "size": [
+        1.4,
+        2.1,
+        4.6
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -2.02,
+        1.2,
+        2.1875
+      ],
+      "size": [
+        2.96,
+        2.1,
+        1.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        2.02,
+        1.2,
+        2.1875
+      ],
+      "size": [
+        2.96,
+        2.1,
+        1.4
+      ],
+      "rotation": 0
+    }
+  ],
+  "registrySpec": {
+    "id": "glb:regional-hanok-006",
+    "name": "여러 채가 연결된 고택",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 7.4,
+      "depth": 6.715,
+      "height": 3.6083
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 7.4,
+      "depth": 6.715,
+      "height": 3.6083
+    },
+    "entrance": {
+      "x": 0.0,
+      "z": 3.0275
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/01-hanok/ew3d-bld-res-hanok-006-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/01-hanok/ew3d-bld-res-hanok-006-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

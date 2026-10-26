@@ -1,0 +1,91 @@
+{
+  "number": 139,
+  "groupNumber": 18,
+  "group": "그 밖의 수중 무척추동물",
+  "koreanName": "성게",
+  "slug": "sea-urchin",
+  "silhouetteCue": "둥근 몸·방사형 가시",
+  "habitat": "바다·갯벌·해양 관찰 수조",
+  "placement": "underwater",
+  "scaleClass": "미소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/139-sea-urchin/ew3d-a160-sea-urchin-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "sea urchin",
+  "form": "sea-urchin",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-sea-urchin-001-v1",
+  "glb": "139-sea-urchin/ew3d-a160-sea-urchin-001-v1.glb",
+  "preview": "139-sea-urchin/ew3d-a160-sea-urchin-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2821,
+    "depth": 0.278,
+    "height": 0.18
+  },
+  "triangles": 2000,
+  "bytes": 259244,
+  "frontAxis": "+Z",
+  "anchors": {
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "swim-centre": {
+      "position": [
+        0.0,
+        0.0899917578471653,
+        0.0
+      ],
+      "kind": "swim-centre"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.0899917578471653,
+        0.13898455988590255
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "낮은 반구 껍질·방사형 가시"
+  ],
+  "anatomy": {
+    "bodyPlan": "sea-urchin"
+  },
+  "recommendedDisplayScale": 1.0635901298010606,
+  "appliedScale": 1.0,
+  "geometrySHA256": "95916040edf8f184d650b688fbc41ddbb0be2cbd4cf6eb8bf1404697b78e8638",
+  "fileSHA256": "66f97251bd3da56a894a5afcf626cf4e1322ea4a21c45d3255f0c6a6b063d6f5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "number": 180,
+  "koreanName": "용담",
+  "scientificName": "Gentiana scabra",
+  "modeledTaxon": "Gentiana scabra",
+  "slug": "gentiana-scabra",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "용담"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-gentiana-scabra-002-v1",
+  "glb": "180-gentiana-scabra/ew3d-nature-flower-groundcover-gentiana-scabra-002-v1.glb",
+  "preview": "180-gentiana-scabra/ew3d-nature-flower-groundcover-gentiana-scabra-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2141,
+    "depth": 0.235,
+    "height": 0.3544
+  },
+  "triangles": 1390,
+  "bytes": 181892,
+  "habit": "clump",
+  "floralArchitecture": "gentian",
+  "leafType": "lance",
+  "signature": "clump / gentian / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "A8B3D4",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.004635387463935582,
+        0.0011426016773488968,
+        -0.017413224078582576
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.004635387463935582,
+        0.0011426016773488968,
+        -0.017413224078582576
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "a3ca2d2e131ed6d45c9b88717b98ebc47575f7b38dbf825b2303019e92701c6d",
+  "fileSHA256": "5ced88caedb4db2c79c37b95aa4c8bcd05e2a78148ca6c1eed4ce9079d2980ea",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -424,6 +424,48 @@ class CloudInquiryServiceTests(unittest.TestCase):
         self.assertEqual(fetched["title"], act["title"])
         self.assertEqual(fetched["entry_code"], act["entry_code"])
 
+    def test_01b_clone_activity_to_target_class_without_student_work(self):
+        other_class = "class_grade5_2"
+        self.db.collection("classes").document(other_class).set({
+            "id": other_class, "owner_id": "teacher_01", "name": "5학년 2반",
+            "grade": "5", "section": "2", "active": True,
+        })
+        source = self.service.create_activity(self.teacher, {
+            "class_id": self.class_id,
+            "title": "원본 탐구",
+            "learning_goal": "관찰 결과를 설명한다.",
+            "stages": ["문제 탐색", "모둠 토의", "결론 도출"],
+        })
+        # Add a synthetic group to prove that cloning does not copy student work.
+        self.db.collection("inquiryGroups").document("grp_source").set({
+            "id": "grp_source", "activity_id": source["id"], "name": "1모둠",
+            "status": "active", "order_index": 0,
+        })
+        self.db.collection("inquiryGroupMembers").document("mem_source").set({
+            "id": "mem_source", "activity_id": source["id"], "group_id": "grp_source",
+            "student_id": "st_01", "role": "진행자",
+        })
+
+        cloned = self.service.clone_activity(self.teacher, source["id"], target_class_id=other_class)
+        self.assertNotEqual(cloned["id"], source["id"])
+        self.assertEqual(cloned["class_id"], other_class)
+        self.assertEqual(cloned["status"], "waiting")
+        self.assertEqual(cloned["groups"], [])
+        self.assertEqual(cloned["members"], [])
+
+        original = self.service.get_activity(self.teacher, source["id"])
+        self.assertEqual(original["class_id"], self.class_id)
+        self.assertEqual(len(original["groups"]), 1)
+        self.assertEqual(len(original["members"]), 1)
+
+        same_class = self.service.clone_activity(self.teacher, source["id"])
+        self.assertEqual(same_class["class_id"], self.class_id)
+
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.clone_activity(
+                self.teacher_other, source["id"], target_class_id=self.class_id)
+        self.assertEqual(ctx.exception.status, 403)
+
     def test_02_group_auto_assignment_and_history_snapshot_preservation(self):
         act = self.service.create_activity(self.teacher, {
             "class_id": self.class_id,
@@ -1047,6 +1089,102 @@ class CloudInquiryServiceTests(unittest.TestCase):
         self.assertEqual(imgs[0]["mime"], "image/png")
         self.assertTrue(imgs[0]["data_url"].startswith("data:image/png;base64,"))
 
+    def test_student_assigned_activity_listing_and_authorization(self):
+        student1 = {"id": "st_01", "role": "student", "name": "강하늘"}
+        student2 = {"id": "st_02", "role": "student", "name": "김바다"}
+
+        def create(title, status=None):
+            act = self.service.create_activity(self.teacher, {
+                "class_id": self.class_id, "title": title, "learning_goal": "목표",
+            })
+            if status:
+                self.service.set_activity_status(self.teacher, act["id"], status)
+            return act
+
+        def assign(act_id, student_ids):
+            return self.service.manual_assign_groups(
+                self.teacher,
+                act_id,
+                [{"name": "1모둠", "members": [{"student_id": s} for s in student_ids]}],
+            )[0]["id"]
+
+        main = create("진행 중 탐구", "in_progress")
+        main_groups = self.service.auto_assign_groups(self.teacher, main["id"], group_size=2)
+        self.assertTrue(any(m["student_id"] == "st_01" for g in main_groups for m in g["members"]))
+
+        # A legacy duplicate link for the same activity must not duplicate a card.
+        self.db.collection("inquiryGroupMembers").document("legacy_duplicate_st_01").set({
+            "id": "legacy_duplicate_st_01",
+            "group_id": main_groups[1]["id"],
+            "activity_id": main["id"],
+            "student_id": "st_01",
+            "role": "기록자",
+            "created_at": "2026-10-25T00:00:00Z",
+            "updated_at": "2026-10-25T00:00:00Z",
+        })
+
+        other = create("다른 학생 탐구", "in_progress")
+        assign(other["id"], ["st_02"])
+        paused = create("일시 정지 탐구", "paused")
+        assign(paused["id"], ["st_01"])
+        finished = create("끝난 탐구", "finished")
+        assign(finished["id"], ["st_01"])
+        inactive_group_act = create("비활성 모둠 탐구", "in_progress")
+        inactive_group = assign(inactive_group_act["id"], ["st_01"])
+        self.db.collection("inquiryGroups").document(inactive_group).update({"status": "inactive"})
+        deleted = create("삭제된 탐구", "in_progress")
+        assign(deleted["id"], ["st_01"])
+        self.service.delete_activity(self.teacher, deleted["id"])
+        create("모둠 미배정 탐구", "in_progress")
+
+        inactive_membership_act = create("비활성 멤버십 탐구", "in_progress")
+        assign(inactive_membership_act["id"], ["st_03"])
+        self.db.collection("classMemberships").document(f"{self.class_id}__st_03").update({"active": False})
+
+        inactive_user_act = create("비활성 계정 탐구", "in_progress")
+        assign(inactive_user_act["id"], ["st_04"])
+        self.db.collection("students").document("st_04").update({"active": False})
+
+        cards = self.service.list_student_activities(student1)
+        self.assertEqual(
+            [card["title"] for card in cards],
+            ["진행 중 탐구", "일시 정지 탐구", "끝난 탐구"],
+        )
+        self.assertEqual([card["status"] for card in cards], ["in_progress", "paused", "finished"])
+        self.assertEqual(len({card["id"] for card in cards}), 3)
+        for card in cards:
+            self.assertEqual(set(card.keys()), {"id", "class_id", "title", "status"})
+            self.assertEqual(card["class_id"], self.class_id)
+            self.assertNotIn("entry_code", card)
+            self.assertNotIn("learning_goal", card)
+            self.assertNotIn("groups", card)
+
+        student2_cards = self.service.list_student_activities(student2)
+        self.assertEqual({card["id"] for card in student2_cards}, {main["id"], other["id"]})
+        self.assertNotIn(finished["id"], {card["id"] for card in student2_cards})
+        self.assertEqual(
+            [card["id"] for card in self.service.list_student_activities({"id": "st_03", "role": "student"})],
+            [],
+        )
+        self.assertEqual(self.service.list_student_activities({"id": "st_99", "role": "student"}), [])
+
+        for actor in (self.teacher, self.teacher_other, {"id": "st_02", "role": "teacher"}):
+            with self.assertRaises(IdentityError) as ctx:
+                self.service.list_student_activities(actor)
+            self.assertEqual(ctx.exception.status, 403)
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.list_student_activities({})
+        self.assertEqual(ctx.exception.status, 401)
+        with self.assertRaises(IdentityError) as ctx:
+            self.service.list_student_activities({"id": "st_04", "role": "student"})
+        self.assertEqual(ctx.exception.status, 403)
+
+        # Inactive class hides every assignment, then restoration keeps the data.
+        self.db.collection("classes").document(self.class_id).update({"active": False})
+        self.assertEqual(self.service.list_student_activities(student1), [])
+        self.db.collection("classes").document(self.class_id).update({"active": True})
+        self.assertEqual(len(self.service.list_student_activities(student1)), 3)
+
 
 class FirebaseInquiryHttpApiTests(unittest.TestCase):
     """Verify HTTP Server route dispatching for /api/inquiry/."""
@@ -1202,8 +1340,43 @@ class FirebaseInquiryHttpApiTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(detail["status"], "in_progress")
 
-    def test_http_02_group_workspace_and_sync_flow(self):
-        # 1. Classes & Roster
+    def test_http_03_student_activities_and_tampered_entry(self):
+        act = self.service.create_activity(self.teacher, {
+            "class_id": self.class_id, "title": "학생 홈 탐구", "learning_goal": "목표",
+        })
+        self.service.set_activity_status(self.teacher, act["id"], "in_progress")
+        self.service.manual_assign_groups(
+            self.teacher, act["id"],
+            [{"name": "1모둠", "members": [{"student_id": "st_http_1"}]}],
+        )
+        unassigned = self.service.create_activity(self.teacher, {
+            "class_id": self.class_id, "title": "미배정 탐구", "learning_goal": "목표",
+        })
+
+        status, data = self._request(
+            "GET", "/api/inquiry/student-activities", cookie=self.student_cookie
+        )
+        self.assertEqual(status, 200, data)
+        card = next(item for item in data["activities"] if item["id"] == act["id"])
+        self.assertEqual(set(card.keys()), {"id", "class_id", "title", "status"})
+        self.assertEqual(card["status"], "in_progress")
+        self.assertNotIn("entry_code", card)
+
+        status, data = self._request(
+            "GET", "/api/inquiry/student-activities", cookie=self.teacher_cookie
+        )
+        self.assertEqual(status, 403, data)
+        status, data = self._request("GET", "/api/inquiry/student-activities")
+        self.assertEqual(status, 401, data)
+
+        # Tampered activity_id cannot open a workspace without an assignment.
+        status, data = self._request(
+            "GET", f"/api/inquiry/workspace?activity_id={unassigned['id']}",
+            cookie=self.student_cookie,
+        )
+        self.assertEqual(status, 403, data)
+
+    def test_http_02_group_workspace_and_sync_flow(self):        # 1. Classes & Roster
         status, classes = self._request("GET", "/api/inquiry/classes", cookie=self.teacher_cookie)
         self.assertEqual(status, 200)
         self.assertGreaterEqual(len(classes), 1)

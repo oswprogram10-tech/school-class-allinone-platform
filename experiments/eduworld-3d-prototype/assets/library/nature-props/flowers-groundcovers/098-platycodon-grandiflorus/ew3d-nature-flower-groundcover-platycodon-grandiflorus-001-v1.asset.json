@@ -1,0 +1,63 @@
+{
+  "number": 98,
+  "koreanName": "도라지",
+  "scientificName": "Platycodon grandiflorus",
+  "modeledTaxon": "Platycodon grandiflorus",
+  "slug": "platycodon-grandiflorus",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화",
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "도라지"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-platycodon-grandiflorus-001-v1",
+  "glb": "098-platycodon-grandiflorus/ew3d-nature-flower-groundcover-platycodon-grandiflorus-001-v1.glb",
+  "preview": "098-platycodon-grandiflorus/ew3d-nature-flower-groundcover-platycodon-grandiflorus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.322,
+    "depth": 0.3639,
+    "height": 0.4393
+  },
+  "triangles": 972,
+  "bytes": 129284,
+  "habit": "clump",
+  "floralArchitecture": "balloon",
+  "leafType": "lance",
+  "signature": "clump / balloon / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "B0B9E0",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.013218195187618242,
+        0.0011707943979995046,
+        0.017996880847468297
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.013218195187618242,
+        0.0011707943979995046,
+        0.017996880847468297
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "d514bc3df0730865806533632aec03c339bb9d1c507bc73c75c3b56a74f97f7b",
+  "fileSHA256": "04103d59c0e3c19ebf16dd63cf3d4475477165a5435cbd4790d15cd76d299542",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

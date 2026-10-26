@@ -1,0 +1,57 @@
+{
+  "number": 233,
+  "koreanName": "서양물파초",
+  "scientificName": "Lysichiton americanus",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "bog-arum",
+  "height": 0.65,
+  "seed": 1190204880,
+  "variantCount": 2,
+  "slug": "lysichiton-americanus",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "큰 잎·불염포·육수꽃차례",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-lysichiton-americanus-001-v1",
+  "glb": "233-lysichiton-americanus/ew3d-nature-landscape-plus-lysichiton-americanus-001-v1.glb",
+  "preview": "233-lysichiton-americanus/ew3d-nature-landscape-plus-lysichiton-americanus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.812,
+    "depth": 0.8126,
+    "height": 0.6333
+  },
+  "triangles": 636,
+  "bytes": 86472,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0613763562193656,
+        0.0007228677975954241,
+        0.0593110089120735
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "020a9081b0446779355bfb89677b0c85289860d8766b3a8b07647676d43f9a50",
+  "fileSHA256": "0831e228bc2297aa8ca508f8df1c6985efca40312741371f3b50beee0721368e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

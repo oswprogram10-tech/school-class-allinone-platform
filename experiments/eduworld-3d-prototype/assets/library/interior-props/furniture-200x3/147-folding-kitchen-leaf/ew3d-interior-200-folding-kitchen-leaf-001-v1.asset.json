@@ -1,0 +1,62 @@
+{
+  "number": 147,
+  "localIndex": 6,
+  "groupNumber": 15,
+  "group": "주방 가구",
+  "koreanName": "접이식 주방 보조 상판",
+  "scientificName": "folding kitchen leaf",
+  "slug": "folding-kitchen-leaf",
+  "form": "folding-kitchen-leaf",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "기본 균형형",
+  "designFeatures": [
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-folding-kitchen-leaf-001-v1",
+  "glb": "147-folding-kitchen-leaf/ew3d-interior-200-folding-kitchen-leaf-001-v1.glb",
+  "preview": "147-folding-kitchen-leaf/ew3d-interior-200-folding-kitchen-leaf-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.6,
+    "height": 0.5618
+  },
+  "triangles": 64,
+  "bytes": 14380,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.5658251809990535,
+        0.0
+      ],
+      "kind": "work-surface"
+    },
+    "wall-mount-01": {
+      "position": [
+        0.0,
+        0.21182518099905356,
+        -0.29
+      ],
+      "kind": "wall-mount"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "e38f6720258c12024f3082db916aec5f9760505db5e646544b30222da184a21a",
+  "fileSHA256": "dd23af2fb3bfdd79aad47370c33efa58515826030e259cad0bf6ec1ecb833295",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

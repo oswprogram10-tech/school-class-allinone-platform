@@ -176,6 +176,8 @@ class AssessmentDataService:
             r_data = r_snap.to_dict() if r_snap.exists else None
             if not r_data or r_data.get("owner_id") != teacher_id or r_data.get("archived") is True:
                 raise IdentityError("보관된 교육과정 자료가 연결되어 있습니다. 문제의 기준을 다시 확인해 주세요.", 409, "CURRICULUM_RELEASE_ARCHIVED")
+            if (r_data.get("document") or {}).get("review_status") == "unverified":
+                raise IdentityError("검수 상태가 확인되지 않은 교육과정 자료가 연결되어 있습니다. 문제의 기준을 다시 확인해 주세요.", 409, "CURRICULUM_RELEASE_UNVERIFIED")
 
     def _authorize_teacher_assignment(self, actor, assignment_id, action="read", tx=None):
         uid = self._teacher_uid(actor)
@@ -408,6 +410,8 @@ class AssessmentDataService:
                     r_data = r_snap.to_dict() if r_snap.exists else None
                     if not r_data or r_data.get("owner_id") != teacher_id or r_data.get("archived") is True:
                         raise IdentityError("본인이 검수한 교육과정 기준을 선택해 주세요.", 403, "CURRICULUM_ACCESS_DENIED")
+                    if (r_data.get("document") or {}).get("review_status") == "unverified":
+                        raise IdentityError("검수 상태가 확인되지 않은 교육과정 기준은 문제와 성취기준 분석에 연결할 수 없습니다. 원문과 검수 기록을 먼저 확인해 주세요.", 409, "CURRICULUM_STANDARD_UNVERIFIED")
                     standards_list.append({
                         "id": sid,
                         "release_id": s_data["release_id"],
@@ -581,6 +585,31 @@ class AssessmentDataService:
                 self._require_learning_review(p, teacher_id)
             problems.append((pid, p))
 
+        # A16: a marketplace copy stores its progress after the bundle is
+        # created. If the process dies in that window a retry would otherwise
+        # create a second bundle, so the bundle accepts the same deterministic
+        # idempotency key as a single assignment.
+        migration_key = payload.get("_migration_key")
+        if migration_key is not None:
+            if not isinstance(migration_key, str) or not re.fullmatch(r"[0-9a-f]{64}", migration_key):
+                raise IdentityError("이관 중복 방지 키를 확인해 주세요.", 400, "INVALID_REQUEST")
+            existing = self.db.collection("assignmentBundles").where(
+                "_migration_key", "==", migration_key).limit(1).stream()
+            for snapshot in existing:
+                document = snapshot.to_dict() or {}
+                if (document.get("author_id") != teacher_id
+                        or document.get("class_id") != class_id
+                        or document.get("student_id") != student_id
+                        or sorted(document.get("problem_ids") or []) != sorted(problem_ids)
+                        or document.get("allow_late") is not (payload.get("allow_late") is True)):
+                    raise IdentityError("기존 이관 묶음과 현재 요청이 달라졌습니다.", 409,
+                                        "MIGRATION_CONFLICT")
+                return {"id": snapshot.id,
+                        "assignment_ids": list(document.get("assignment_ids") or []),
+                        "class_id": class_id, "student_id": student_id,
+                        "starts_at": document.get("starts_at"), "due_at": document.get("due_at"),
+                        "status": document.get("status", "draft")}
+
         bundle_id = uuid.uuid4().hex
         now = datetime.now(timezone.utc)
         status = "draft" if is_draft else "published"
@@ -591,6 +620,7 @@ class AssessmentDataService:
             "class_id": class_id,
             "author_id": teacher_id,
             "student_id": student_id,
+            "problem_ids": list(problem_ids),
             "starts_at": starts_at,
             "due_at": due_at,
             "allow_late": bool(payload.get("allow_late", False)),
@@ -598,6 +628,8 @@ class AssessmentDataService:
             "created_at": now,
             "updated_at": now,
         }
+        if migration_key is not None:
+            bundle_doc["_migration_key"] = migration_key
 
         assignment_docs = []
         assignment_ids = []
@@ -624,6 +656,9 @@ class AssessmentDataService:
                 "created_at": now,
                 "updated_at": now,
             })
+
+        # Stored on the bundle so an idempotent retry can return the same ids.
+        bundle_doc["assignment_ids"] = list(assignment_ids)
 
         tx = self.db.transaction()
         @self.identity._transactional

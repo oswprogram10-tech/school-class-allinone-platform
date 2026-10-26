@@ -1,0 +1,129 @@
+{
+  "number": 9,
+  "family": "minka",
+  "group": "일본 농가 민가",
+  "region": "일본",
+  "variant": 3,
+  "slug": "timber",
+  "name": "목재 복합 민가",
+  "features": "층수와 날개채가 다른 목조 주택",
+  "assetId": "glb:regional-minka-003",
+  "glb": "02-minka/ew3d-bld-res-minka-003-v1.glb",
+  "preview": "02-minka/ew3d-bld-res-minka-003-v1-preview.png",
+  "rearPreview": "02-minka/ew3d-bld-res-minka-003-v1-rear.png",
+  "dimensions": {
+    "width": 5.55,
+    "depth": 4.235,
+    "height": 4.9483
+  },
+  "bounds": {
+    "min": [
+      -2.775,
+      0.0,
+      -2.1175
+    ],
+    "max": [
+      2.775,
+      4.9483,
+      2.1175
+    ]
+  },
+  "triangles": 4000,
+  "bytes": 509728,
+  "geometrySHA256": "33f8c4f17050dc3b0351ea282f558189d545e1ee1ce895e17ca6010e4504f5cc",
+  "fileSHA256": "7f07f90fb830f88f4f3225f97faeb42fb624f7e0b8c5d265f9c6b09d0999c39b",
+  "entrance": {
+    "x": -0.125,
+    "y": 0.15,
+    "z": 2.2175
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "ground",
+  "requiresPlacementSupport": false,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [
+    {
+      "center": [
+        -0.825,
+        1.88,
+        -0.3725
+      ],
+      "size": [
+        3.5,
+        3.4,
+        3
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        1.675,
+        1.13,
+        0.3275
+      ],
+      "size": [
+        1.8,
+        1.9,
+        2.7
+      ],
+      "rotation": 0
+    }
+  ],
+  "registrySpec": {
+    "id": "glb:regional-minka-003",
+    "name": "목재 복합 민가",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 5.55,
+      "depth": 4.235,
+      "height": 4.9483
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 5.55,
+      "depth": 4.235,
+      "height": 4.9483
+    },
+    "entrance": {
+      "x": -0.125,
+      "z": 2.2175
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/02-minka/ew3d-bld-res-minka-003-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/02-minka/ew3d-bld-res-minka-003-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

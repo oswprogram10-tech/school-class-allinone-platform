@@ -1,0 +1,62 @@
+{
+  "number": 159,
+  "koreanName": "복수초",
+  "scientificName": "Adonis amurensis",
+  "modeledTaxon": "Adonis amurensis",
+  "slug": "adonis-amurensis",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "복수초"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-adonis-amurensis-001-v1",
+  "glb": "159-adonis-amurensis/ew3d-nature-flower-groundcover-adonis-amurensis-001-v1.glb",
+  "preview": "159-adonis-amurensis/ew3d-nature-flower-groundcover-adonis-amurensis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1705,
+    "depth": 0.1958,
+    "height": 0.1836
+  },
+  "triangles": 5768,
+  "bytes": 733464,
+  "habit": "clump",
+  "floralArchitecture": "cup",
+  "leafType": "thread",
+  "signature": "clump / cup / thread 잎 / 12갈래 기본 화피",
+  "petalColor": "E8D075",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0031626354372146295,
+        0.000680081644418309,
+        0.011032438370347092
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.0031626354372146295,
+        0.000680081644418309,
+        0.011032438370347092
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "0595701d9b4f465ebfc57b870129765b41633f78af865fd7d1d5d8dd17cf8c56",
+  "fileSHA256": "2c1899146ea3c9a512ec2febe5f0b55024a568d455ae52d09b0fb082a073cd82",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

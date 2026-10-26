@@ -1,0 +1,62 @@
+{
+  "number": 158,
+  "koreanName": "깽깽이풀",
+  "scientificName": "Jeffersonia dubia",
+  "modeledTaxon": "Jeffersonia dubia",
+  "slug": "jeffersonia-dubia",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "깽깽이풀"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-jeffersonia-dubia-001-v1",
+  "glb": "158-jeffersonia-dubia/ew3d-nature-flower-groundcover-jeffersonia-dubia-001-v1.glb",
+  "preview": "158-jeffersonia-dubia/ew3d-nature-flower-groundcover-jeffersonia-dubia-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1777,
+    "depth": 0.2059,
+    "height": 0.1836
+  },
+  "triangles": 988,
+  "bytes": 131200,
+  "habit": "clump",
+  "floralArchitecture": "flat",
+  "leafType": "bilobed",
+  "signature": "clump / flat / bilobed 잎 / 8갈래 기본 화피",
+  "petalColor": "C4B6D9",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.004422273916971982,
+        0.0006464515349894268,
+        0.006187358378601876
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.004422273916971982,
+        0.0006464515349894268,
+        0.006187358378601876
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "696bd0b3d1a38e0c15b38d32d995177c01e3a2c9c28ff3f2c16cdcae7d4710b9",
+  "fileSHA256": "61c3069dd617ce4daf3d9c0f5e5ac78e084acb512c2df2efbca29dee589d71a4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

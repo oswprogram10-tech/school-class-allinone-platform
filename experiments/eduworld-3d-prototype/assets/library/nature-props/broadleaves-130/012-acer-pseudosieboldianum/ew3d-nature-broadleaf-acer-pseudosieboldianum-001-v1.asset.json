@@ -1,0 +1,79 @@
+{
+  "number": 12,
+  "koreanName": "당단풍나무",
+  "scientificName": "Acer pseudosieboldianum",
+  "slug": "acer-pseudosieboldianum",
+  "groupNumber": 3,
+  "group": "단풍나무 A",
+  "architecture": "maple",
+  "leafType": "palmate",
+  "signature": "여러 갈래 잎·갈라지는 줄기",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-acer-pseudosieboldianum-001-v1",
+  "glb": "012-acer-pseudosieboldianum/ew3d-nature-broadleaf-acer-pseudosieboldianum-001-v1.glb",
+  "preview": "012-acer-pseudosieboldianum/ew3d-nature-broadleaf-acer-pseudosieboldianum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.722,
+    "depth": 5.1551,
+    "height": 4.5605
+  },
+  "triangles": 2336,
+  "bytes": 301312,
+  "geometrySHA256": "8b3157cfc85c7cef75be68293cc448f3d8ce02616b8dbfe11be0d3ffec62a33e",
+  "fileSHA256": "c4355b1401adcf9cf39d1e07741b4dd210372d43c54576b398a14050a51ee9c9",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.17045338207751826,
+        0.0014557088571188258,
+        0.1392294259556477
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.1849202453334021,
+        1.5054557088571188,
+        0.1621472358930506
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.2609596462999674,
+        3.667455708857119,
+        0.14975353980919057
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.23687999999999998,
+      "height": 1.504,
+      "center": [
+        -0.17045338207751826,
+        0.7534557088571189,
+        0.1392294259556477
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

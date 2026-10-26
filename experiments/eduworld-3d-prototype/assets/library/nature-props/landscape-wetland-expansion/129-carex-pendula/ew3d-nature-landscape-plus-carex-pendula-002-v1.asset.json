@@ -1,0 +1,81 @@
+{
+  "number": 129,
+  "koreanName": "위핑세지",
+  "scientificName": "Carex pendula",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "droop-sedge",
+  "height": 0.65,
+  "seed": 3854469562,
+  "variantCount": 2,
+  "slug": "carex-pendula",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "길게 늘어진 사초 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-pendula-002-v1",
+  "glb": "129-carex-pendula/ew3d-nature-landscape-plus-carex-pendula-002-v1.glb",
+  "preview": "129-carex-pendula/ew3d-nature-landscape-plus-carex-pendula-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8024,
+    "depth": 0.8482,
+    "height": 0.7148
+  },
+  "triangles": 4656,
+  "bytes": 594060,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.14844333541441657,
+        0.0006389610684816325,
+        0.04261328045714868
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.1765206809515358,
+        0.0006389610684816325,
+        0.16896013250188882
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.022249410908539012,
+        0.0006389610684816325,
+        -0.14371464133448447
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.03860066458558348,
+        0.0006389610684816325,
+        0.04261328045714868
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "d8d1b0206dabe6171205fada3ee0031fb8870ff7cf68dcdd54a65d1d38742c0f",
+  "fileSHA256": "11d2f5acd0ee77f7097f1ae0f29c2bbec8b40d69d95cf537f6f23185aec573ab",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

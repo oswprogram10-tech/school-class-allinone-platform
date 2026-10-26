@@ -1,0 +1,82 @@
+{
+  "number": 168,
+  "localIndex": 7,
+  "groupNumber": 17,
+  "group": "돌봄·의료 가구",
+  "koreanName": "보호자용 소파베드",
+  "scientificName": "companion sofa bed",
+  "slug": "companion-sofa-bed",
+  "form": "companion-sofa-bed",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · 2개 분할 쿠션 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "2개 분할 쿠션",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-companion-sofa-bed-001-v1",
+  "glb": "168-companion-sofa-bed/ew3d-interior-200-companion-sofa-bed-001-v1.glb",
+  "preview": "168-companion-sofa-bed/ew3d-interior-200-companion-sofa-bed-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.78,
+    "depth": 1.205,
+    "height": 0.94
+  },
+  "triangles": 168,
+  "bytes": 27956,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        -0.4375,
+        0.48400000000000004,
+        0.022500000000000003
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-01": {
+      "position": [
+        0.4375,
+        0.48400000000000004,
+        0.022500000000000003
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "lie-down-02": {
+      "position": [
+        0.4375,
+        0.484,
+        0.10250000000000001
+      ],
+      "kind": "lie-down"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "d15135b14a1a731c4bb87175f4b6ead3d7a89077137bad8efdb0d0f2d1dc4e38",
+  "fileSHA256": "0851817cfc821c31883ca3492776a28f4e8a2205e8df1ee6efcf3de2fef26e58",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

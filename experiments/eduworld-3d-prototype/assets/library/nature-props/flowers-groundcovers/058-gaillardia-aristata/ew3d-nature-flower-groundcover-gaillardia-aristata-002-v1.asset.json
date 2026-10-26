@@ -1,0 +1,62 @@
+{
+  "number": 58,
+  "koreanName": "천인국",
+  "scientificName": "Gaillardia aristata",
+  "modeledTaxon": "Gaillardia aristata",
+  "slug": "gaillardia-aristata",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "천인국"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-gaillardia-aristata-002-v1",
+  "glb": "058-gaillardia-aristata/ew3d-nature-flower-groundcover-gaillardia-aristata-002-v1.glb",
+  "preview": "058-gaillardia-aristata/ew3d-nature-flower-groundcover-gaillardia-aristata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3657,
+    "depth": 0.3984,
+    "height": 0.4807
+  },
+  "triangles": 2748,
+  "bytes": 353068,
+  "habit": "clump",
+  "floralArchitecture": "bicolor-daisy",
+  "leafType": "lance",
+  "signature": "clump / bicolor-daisy / lance 잎 / 13갈래 기본 화피",
+  "petalColor": "E0AA86",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.008157280580175216,
+        0.001454577313906214,
+        -0.014415592174376185
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.008157280580175216,
+        0.001454577313906214,
+        -0.014415592174376185
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "4e9a3d0cf6d14e352fa9cc847046abdaf896beceabce31376dd498362d255201",
+  "fileSHA256": "fec3b034dc166439c1c5e0f8336de20c54a3f9c60cba9eb4cfa39f1af418963a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

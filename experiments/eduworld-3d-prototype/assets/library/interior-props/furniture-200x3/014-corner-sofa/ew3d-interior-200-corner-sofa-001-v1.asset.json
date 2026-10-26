@@ -1,0 +1,88 @@
+{
+  "number": 14,
+  "localIndex": 3,
+  "groupNumber": 2,
+  "group": "소파·라운지 좌석",
+  "koreanName": "코너 소파",
+  "scientificName": "corner sofa",
+  "slug": "corner-sofa",
+  "form": "corner-sofa",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · 2개 분할 쿠션 · 1개 분할 쿠션 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "2개 분할 쿠션",
+    "1개 분할 쿠션",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-corner-sofa-001-v1",
+  "glb": "014-corner-sofa/ew3d-interior-200-corner-sofa-001-v1.glb",
+  "preview": "014-corner-sofa/ew3d-interior-200-corner-sofa-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.34,
+    "depth": 1.32,
+    "height": 0.935
+  },
+  "triangles": 284,
+  "bytes": 42520,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        -0.7425,
+        0.464,
+        -0.24499999999999997
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-01": {
+      "position": [
+        0.0824999999999998,
+        0.464,
+        -0.24499999999999997
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-02": {
+      "position": [
+        0.77,
+        0.464,
+        0.10500000000000004
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "9e4cf0e6366130b589cca8dbb85670e15cbe7c0e4a6fbcd838e4549eb932dab9",
+  "fileSHA256": "0e27f92fbe4a28b452034b568c6a024a3ba62309e26acd0bae95393b476dcc49",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,1187 @@
+{
+  "assetCount": 24,
+  "assets": [
+    {
+      "number": 9,
+      "slug": "hill",
+      "koreanName": "작은 언덕·둔덕",
+      "variant": 1,
+      "variantName": "완만한 언덕",
+      "group": "지형·수변",
+      "folder": "terrain-features",
+      "assetId": "ew3d-terrain-hill-001",
+      "glb": "terrain-features/ew3d-terrain-hill-001-v1.glb",
+      "preview": "terrain-features/ew3d-terrain-hill-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 6.0,
+        "depth": 4.5,
+        "height": 1.2
+      },
+      "triangles": 350,
+      "bytes": 48816,
+      "geometrySHA256": "50182b1e4fb9e9b8aaa39d820af53037302ff1cbefe19cac3d687605168a125b",
+      "fileSHA256": "36d4959acfc5c4ec230c70301b0dcf99d5c8df1dd5601e73c693d4413c681c01",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "폭3~8, 높이0.5~2. 장식 표면과 실제 지형 높이를 구별하고 보행용이면 높이 데이터와 같은 윤곽으로 맞춥니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 9,
+      "slug": "hill",
+      "koreanName": "작은 언덕·둔덕",
+      "variant": 2,
+      "variantName": "두 봉우리",
+      "group": "지형·수변",
+      "folder": "terrain-features",
+      "assetId": "ew3d-terrain-hill-002",
+      "glb": "terrain-features/ew3d-terrain-hill-002-v1.glb",
+      "preview": "terrain-features/ew3d-terrain-hill-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 6.0,
+        "depth": 4.5,
+        "height": 1.4077
+      },
+      "triangles": 350,
+      "bytes": 48820,
+      "geometrySHA256": "eb631a8b9f1d540d432f84378873b91ae6cbd58c33ae099cd6e9d21a42d93b9f",
+      "fileSHA256": "7539160ee9d907800e5cb6dc933f22633daacccccd38422416bb3ae4ace41343",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "폭3~8, 높이0.5~2. 장식 표면과 실제 지형 높이를 구별하고 보행용이면 높이 데이터와 같은 윤곽으로 맞춥니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 9,
+      "slug": "hill",
+      "koreanName": "작은 언덕·둔덕",
+      "variant": 3,
+      "variantName": "평평한 정상",
+      "group": "지형·수변",
+      "folder": "terrain-features",
+      "assetId": "ew3d-terrain-hill-003",
+      "glb": "terrain-features/ew3d-terrain-hill-003-v1.glb",
+      "preview": "terrain-features/ew3d-terrain-hill-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 6.0,
+        "depth": 4.5,
+        "height": 1.38
+      },
+      "triangles": 350,
+      "bytes": 48824,
+      "geometrySHA256": "31d5c7220fd969833dd95e20d47e8e29b9bc2eb4fcdb7c2af8a8fdc4123e0eb4",
+      "fileSHA256": "6c71fa70396c186123b6a75888dfb9a0861a98186a3146f71d8e2054ab996930",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "폭3~8, 높이0.5~2. 장식 표면과 실제 지형 높이를 구별하고 보행용이면 높이 데이터와 같은 윤곽으로 맞춥니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 10,
+      "slug": "cliff",
+      "koreanName": "절벽·암벽 경계",
+      "variant": 1,
+      "variantName": "직선 암벽",
+      "group": "지형·수변",
+      "folder": "terrain-features",
+      "assetId": "ew3d-terrain-cliff-001",
+      "glb": "terrain-features/ew3d-terrain-cliff-001-v1.glb",
+      "preview": "terrain-features/ew3d-terrain-cliff-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 3.0,
+        "depth": 1.2689,
+        "height": 2.4
+      },
+      "triangles": 204,
+      "bytes": 30816,
+      "geometrySHA256": "195ed85b3a1eab3849ba7a67a862fb48e1fb6bb720527dab339e87fa0f24f660",
+      "fileSHA256": "30023a7ed6cdbb7b169f1edf23e57959c48c61a3730fce3f4868f8be1d64a6c5",
+      "anchors": {
+        "snap.left": {
+          "position": [
+            -1.5,
+            2.4,
+            -0.08447348982047359
+          ]
+        },
+        "snap.right": {
+          "position": [
+            1.5,
+            2.4,
+            -0.08447348982047359
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "길이3·6, 높이2~6. 윗면·아랫면 접속 높이를 통일하고 뒷면이 드러나도 구멍이 보이지 않게 합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 10,
+      "slug": "cliff",
+      "koreanName": "절벽·암벽 경계",
+      "variant": 2,
+      "variantName": "바깥 모서리",
+      "group": "지형·수변",
+      "folder": "terrain-features",
+      "assetId": "ew3d-terrain-cliff-002",
+      "glb": "terrain-features/ew3d-terrain-cliff-002-v1.glb",
+      "preview": "terrain-features/ew3d-terrain-cliff-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 3.0,
+        "depth": 2.05,
+        "height": 2.4
+      },
+      "triangles": 108,
+      "bytes": 18636,
+      "geometrySHA256": "4c6cdb611dcc0f66a7b6d0b76532c52dec819a1fe9518134545d1214b3afe024",
+      "fileSHA256": "ae7f6b5880331122a3a08cd9e87dd7956d6518b03fe97b4072924d604c8ede0e",
+      "anchors": {
+        "snap.left": {
+          "position": [
+            -1.5,
+            2.4,
+            -0.475
+          ]
+        },
+        "snap.right": {
+          "position": [
+            1.5,
+            2.4,
+            -0.475
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "길이3·6, 높이2~6. 윗면·아랫면 접속 높이를 통일하고 뒷면이 드러나도 구멍이 보이지 않게 합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 10,
+      "slug": "cliff",
+      "koreanName": "절벽·암벽 경계",
+      "variant": 3,
+      "variantName": "안쪽 모서리",
+      "group": "지형·수변",
+      "folder": "terrain-features",
+      "assetId": "ew3d-terrain-cliff-003",
+      "glb": "terrain-features/ew3d-terrain-cliff-003-v1.glb",
+      "preview": "terrain-features/ew3d-terrain-cliff-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 3.0,
+        "depth": 3.0,
+        "height": 2.4
+      },
+      "triangles": 212,
+      "bytes": 31708,
+      "geometrySHA256": "70044000d27c430ced80d7bf64fd512d9c742f088b6e5dee9437ee36a9f356ee",
+      "fileSHA256": "a88b9ce5e21463efd6bda41ee4bf023554cb76b0d32be73e7803e571e3bfb1bd",
+      "anchors": {
+        "snap.left": {
+          "position": [
+            -1.5,
+            2.4,
+            0.0
+          ]
+        },
+        "snap.right": {
+          "position": [
+            1.5,
+            2.4,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "길이3·6, 높이2~6. 윗면·아랫면 접속 높이를 통일하고 뒷면이 드러나도 구멍이 보이지 않게 합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 11,
+      "slug": "reef",
+      "koreanName": "해안 암초·시스택",
+      "variant": 1,
+      "variantName": "낮은 암초",
+      "group": "지형·수변",
+      "folder": "terrain-features",
+      "assetId": "ew3d-terrain-reef-001",
+      "glb": "terrain-features/ew3d-terrain-reef-001-v1.glb",
+      "preview": "terrain-features/ew3d-terrain-reef-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 2.2327,
+        "depth": 1.5526,
+        "height": 0.65
+      },
+      "triangles": 156,
+      "bytes": 24812,
+      "geometrySHA256": "8631144ec35838d1aed1462ba12d62adac808fdaaeda79a70d58fd5dd4954bcd",
+      "fileSHA256": "ee69fc317a37dfe9a9b1328ed1e4fd86e03fc6259cbfb8267b8dd60d4815379b",
+      "anchors": {
+        "waterline": {
+          "position": [
+            0.08040872939879817,
+            0.18,
+            -0.00800888560061691
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Place partly below water using the waterline anchor; no ocean plane is included."
+      ],
+      "rule": "폭1~4, 높이0.3~4. 해식아치와 구별되는 형상을 만들고 수면선과 잠기는 깊이를 사양에 기록합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 11,
+      "slug": "reef",
+      "koreanName": "해안 암초·시스택",
+      "variant": 2,
+      "variantName": "고립 기둥",
+      "group": "지형·수변",
+      "folder": "terrain-features",
+      "assetId": "ew3d-terrain-reef-002",
+      "glb": "terrain-features/ew3d-terrain-reef-002-v1.glb",
+      "preview": "terrain-features/ew3d-terrain-reef-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.3792,
+        "depth": 1.1581,
+        "height": 2.8
+      },
+      "triangles": 104,
+      "bytes": 18256,
+      "geometrySHA256": "60d81383d414cda95496de692af19e745dc1696ff9f1101e75e735b739602a4a",
+      "fileSHA256": "6fdb4052236f269c16fd44bfea1207487798e97bdb508ac545f7f6b357fccf44",
+      "anchors": {
+        "waterline": {
+          "position": [
+            -0.049745807879195525,
+            0.18,
+            0.045732786940498205
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Place partly below water using the waterline anchor; no ocean plane is included."
+      ],
+      "rule": "폭1~4, 높이0.3~4. 해식아치와 구별되는 형상을 만들고 수면선과 잠기는 깊이를 사양에 기록합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 11,
+      "slug": "reef",
+      "koreanName": "해안 암초·시스택",
+      "variant": 3,
+      "variantName": "층진 바위섬",
+      "group": "지형·수변",
+      "folder": "terrain-features",
+      "assetId": "ew3d-terrain-reef-003",
+      "glb": "terrain-features/ew3d-terrain-reef-003-v1.glb",
+      "preview": "terrain-features/ew3d-terrain-reef-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 2.1679,
+        "depth": 1.1362,
+        "height": 1.3
+      },
+      "triangles": 156,
+      "bytes": 24820,
+      "geometrySHA256": "8ca106c38d5965b8c569322548e957c966310067dc405b47bf333dd6bcab86a9",
+      "fileSHA256": "8c8eca627d4eda91ed7dd69bce0b3fe22c022bc5efe3f93adfc08646940bf821",
+      "anchors": {
+        "waterline": {
+          "position": [
+            -0.036022379192301446,
+            0.18,
+            -0.0881920836476639
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Place partly below water using the waterline anchor; no ocean plane is included."
+      ],
+      "rule": "폭1~4, 높이0.3~4. 해식아치와 구별되는 형상을 만들고 수면선과 잠기는 깊이를 사양에 기록합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 12,
+      "slug": "sandbank",
+      "koreanName": "해변·모래 언덕",
+      "variant": 1,
+      "variantName": "완만한 모래턱",
+      "group": "지형·수변",
+      "folder": "terrain-features",
+      "assetId": "ew3d-terrain-sandbank-001",
+      "glb": "terrain-features/ew3d-terrain-sandbank-001-v1.glb",
+      "preview": "terrain-features/ew3d-terrain-sandbank-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 3.0,
+        "depth": 2.0,
+        "height": 0.34
+      },
+      "triangles": 166,
+      "bytes": 25664,
+      "geometrySHA256": "1e005302d65c583c3f7d995dd85856e92a5f9615efa3194bbc05179011317143",
+      "fileSHA256": "44162345415a1fac7a16439508068c12b92fe99d307c605d6e0d1d560aa86cb6",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "길이3·6, 높이0.1~1.5. 지형 위에 얹는 얇은 경계로 만들고 잔물결은 넓은 면 변화로 표현합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 12,
+      "slug": "sandbank",
+      "koreanName": "해변·모래 언덕",
+      "variant": 2,
+      "variantName": "능선 사구",
+      "group": "지형·수변",
+      "folder": "terrain-features",
+      "assetId": "ew3d-terrain-sandbank-002",
+      "glb": "terrain-features/ew3d-terrain-sandbank-002-v1.glb",
+      "preview": "terrain-features/ew3d-terrain-sandbank-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 6.0,
+        "depth": 3.0,
+        "height": 1.2297
+      },
+      "triangles": 292,
+      "bytes": 41532,
+      "geometrySHA256": "d307dc87dd1d5d3ac3310c683829cde6b315d3a5c0e5a0b2fe78dccf9f6742b1",
+      "fileSHA256": "af4e5517ac09397f0091057f737d85db0e9182b269f1a2c393e3c1bf964dc441",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "길이3·6, 높이0.1~1.5. 지형 위에 얹는 얇은 경계로 만들고 잔물결은 넓은 면 변화로 표현합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 12,
+      "slug": "sandbank",
+      "koreanName": "해변·모래 언덕",
+      "variant": 3,
+      "variantName": "자갈 해변",
+      "group": "지형·수변",
+      "folder": "terrain-features",
+      "assetId": "ew3d-terrain-sandbank-003",
+      "glb": "terrain-features/ew3d-terrain-sandbank-003-v1.glb",
+      "preview": "terrain-features/ew3d-terrain-sandbank-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 3.0,
+        "depth": 2.0,
+        "height": 0.23
+      },
+      "triangles": 634,
+      "bytes": 84620,
+      "geometrySHA256": "7379f33263434ae261da502e11fa16348beee8737a84e75040ed89d899cb01e3",
+      "fileSHA256": "0aaf5fd54179ba9ce6081622266d127b1c93bd9906e6e31e627e5e3f9594d206",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "길이3·6, 높이0.1~1.5. 지형 위에 얹는 얇은 경계로 만들고 잔물결은 넓은 면 변화로 표현합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 13,
+      "slug": "riverbank",
+      "koreanName": "강둑·하천 경계",
+      "variant": 1,
+      "variantName": "직선 둑",
+      "group": "지형·수변",
+      "folder": "terrain-features",
+      "assetId": "ew3d-terrain-riverbank-001",
+      "glb": "terrain-features/ew3d-terrain-riverbank-001-v1.glb",
+      "preview": "terrain-features/ew3d-terrain-riverbank-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 3.0,
+        "depth": 1.5,
+        "height": 0.55
+      },
+      "triangles": 166,
+      "bytes": 26064,
+      "geometrySHA256": "503fbda717f9b9e1ec013c65fe606e98f245dc5ecdbea78d876f10bbd004106a",
+      "fileSHA256": "30b788f2fc7b720c284273424b09c970c55b98d393fca344baeba8b8cfdc775f",
+      "anchors": {
+        "snap.-1.5": {
+          "position": [
+            -1.5,
+            0.1,
+            0.0
+          ]
+        },
+        "snap.1.5": {
+          "position": [
+            1.5,
+            0.1,
+            0.0
+          ]
+        },
+        "waterline": {
+          "position": [
+            0.0,
+            0.1,
+            -0.7
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "길이3·6. 물 쪽과 육지 쪽을 구별하고 끝단 폭·표고를 맞춥니다. 접속점과 수면 높이를 기록합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 13,
+      "slug": "riverbank",
+      "koreanName": "강둑·하천 경계",
+      "variant": 2,
+      "variantName": "굽은 둑",
+      "group": "지형·수변",
+      "folder": "terrain-features",
+      "assetId": "ew3d-terrain-riverbank-002",
+      "glb": "terrain-features/ew3d-terrain-riverbank-002-v1.glb",
+      "preview": "terrain-features/ew3d-terrain-riverbank-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 3.0,
+        "depth": 3.0,
+        "height": 0.53
+      },
+      "triangles": 166,
+      "bytes": 26060,
+      "geometrySHA256": "9dccd0aebd004c919150095104ae8e15fe597f167899fc48bb403bbb8ee47b3c",
+      "fileSHA256": "e59cd5335f60cf96a801b2e6b45aace4f7b0e9c80975c5c2cac4e54fa3735213",
+      "anchors": {
+        "snap.-1.5": {
+          "position": [
+            -1.5,
+            0.1,
+            0.0
+          ]
+        },
+        "snap.1.5": {
+          "position": [
+            1.5,
+            0.1,
+            0.0
+          ]
+        },
+        "waterline": {
+          "position": [
+            0.0,
+            0.1,
+            -0.7
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "길이3·6. 물 쪽과 육지 쪽을 구별하고 끝단 폭·표고를 맞춥니다. 접속점과 수면 높이를 기록합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 13,
+      "slug": "riverbank",
+      "koreanName": "강둑·하천 경계",
+      "variant": 3,
+      "variantName": "합류 둑",
+      "group": "지형·수변",
+      "folder": "terrain-features",
+      "assetId": "ew3d-terrain-riverbank-003",
+      "glb": "terrain-features/ew3d-terrain-riverbank-003-v1.glb",
+      "preview": "terrain-features/ew3d-terrain-riverbank-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 3.0,
+        "depth": 3.0,
+        "height": 0.58
+      },
+      "triangles": 408,
+      "bytes": 56560,
+      "geometrySHA256": "a03b358ad3da8daa095856139d3a44875136505a51962bc3978b543de3cb6081",
+      "fileSHA256": "a17d61f2d7d08754b97e3ab6b82aeb119ef69df16870a37a080c4ee6dc6c33a0",
+      "anchors": {
+        "snap.-1.5": {
+          "position": [
+            -1.5,
+            0.1,
+            0.0
+          ]
+        },
+        "snap.1.5": {
+          "position": [
+            1.5,
+            0.1,
+            0.0
+          ]
+        },
+        "waterline": {
+          "position": [
+            0.0,
+            0.1,
+            -0.7
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "길이3·6. 물 쪽과 육지 쪽을 구별하고 끝단 폭·표고를 맞춥니다. 접속점과 수면 높이를 기록합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 14,
+      "slug": "pond",
+      "koreanName": "연못·습지 가장자리",
+      "variant": 1,
+      "variantName": "둥근 연못",
+      "group": "지형·수변",
+      "folder": "terrain-features",
+      "assetId": "ew3d-terrain-pond-001",
+      "glb": "terrain-features/ew3d-terrain-pond-001-v1.glb",
+      "preview": "terrain-features/ew3d-terrain-pond-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 3.4135,
+        "depth": 2.7173,
+        "height": 0.17
+      },
+      "triangles": 1144,
+      "bytes": 149164,
+      "geometrySHA256": "e8b9f16441280bda148df1042c5e133467b19f81532fca1d30c06dd02938b555",
+      "fileSHA256": "018dbe0880d29c2a15d11b081f08be941090f53c65547593f7fb4f4e38c76c5a",
+      "anchors": {
+        "waterline": {
+          "position": [
+            -0.012199819492822672,
+            0.08,
+            -0.01069677004166969
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "폭2~6. 수면은 단순한 별도 면으로 두고 구멍 뚫기·지형 낮추기는 배치 기능에 맡깁니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 14,
+      "slug": "pond",
+      "koreanName": "연못·습지 가장자리",
+      "variant": 2,
+      "variantName": "길쭉한 연못",
+      "group": "지형·수변",
+      "folder": "terrain-features",
+      "assetId": "ew3d-terrain-pond-002",
+      "glb": "terrain-features/ew3d-terrain-pond-002-v1.glb",
+      "preview": "terrain-features/ew3d-terrain-pond-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 4.6135,
+        "depth": 2.1264,
+        "height": 0.17
+      },
+      "triangles": 1144,
+      "bytes": 149176,
+      "geometrySHA256": "2c0cf6bebdcaffe7ce33305b6512a0dd466e0ec6019600d186d7512cdd0c6431",
+      "fileSHA256": "ccc096397120a6ee8efc51ed1c88df77003ac20d95bd0dd38df82bbfc1e4d9a0",
+      "anchors": {
+        "waterline": {
+          "position": [
+            -0.012199819492822783,
+            0.08,
+            -0.01069677004166969
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "폭2~6. 수면은 단순한 별도 면으로 두고 구멍 뚫기·지형 낮추기는 배치 기능에 맡깁니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 14,
+      "slug": "pond",
+      "koreanName": "연못·습지 가장자리",
+      "variant": 3,
+      "variantName": "습지 가장자리",
+      "group": "지형·수변",
+      "folder": "terrain-features",
+      "assetId": "ew3d-terrain-pond-003",
+      "glb": "terrain-features/ew3d-terrain-pond-003-v1.glb",
+      "preview": "terrain-features/ew3d-terrain-pond-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 3.8135,
+        "depth": 3.0127,
+        "height": 0.728
+      },
+      "triangles": 1634,
+      "bytes": 210936,
+      "geometrySHA256": "9839552ff7cc4fe8a4951523e5582de34338f15bf7b9c66bcf4d6b242d6f363d",
+      "fileSHA256": "ada29e414defa379454d1fc4c3497d364cc5860eb4a8051d8d6fe2a8a0e23221",
+      "anchors": {
+        "waterline": {
+          "position": [
+            -0.012199819492822672,
+            0.08,
+            -0.01069677004166969
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "폭2~6. 수면은 단순한 별도 면으로 두고 구멍 뚫기·지형 낮추기는 배치 기능에 맡깁니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 15,
+      "slug": "waterfall",
+      "koreanName": "폭포·계류",
+      "variant": 1,
+      "variantName": "한 단 폭포",
+      "group": "지형·수변",
+      "folder": "terrain-features",
+      "assetId": "ew3d-terrain-waterfall-001",
+      "glb": "terrain-features/ew3d-terrain-waterfall-001-v1.glb",
+      "preview": "terrain-features/ew3d-terrain-waterfall-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 2.2997,
+        "depth": 1.8899,
+        "height": 2.2
+      },
+      "triangles": 188,
+      "bytes": 29604,
+      "geometrySHA256": "215a9742b7ac3fdb7e034ae2914144ec3d76c2e1677173158ae1d673a833e24d",
+      "fileSHA256": "4320be50d3317acbc2324a77c4786d0742dff231ea602a33ede0ac41126ece51",
+      "anchors": {
+        "upstream": {
+          "position": [
+            0.0011331230652973368,
+            2.2,
+            -0.8050266035738234
+          ]
+        },
+        "downstream": {
+          "position": [
+            0.0011331230652973368,
+            0.14,
+            0.8949733964261767
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "높이1.5~4. 상류·낙수·하류의 연결이 보이게 만들고 정적 물줄기를 바위에 묻히지 않게 합니다. 수면 애니메이션은 별도입니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 15,
+      "slug": "waterfall",
+      "koreanName": "폭포·계류",
+      "variant": 2,
+      "variantName": "두 단 폭포",
+      "group": "지형·수변",
+      "folder": "terrain-features",
+      "assetId": "ew3d-terrain-waterfall-002",
+      "glb": "terrain-features/ew3d-terrain-waterfall-002-v1.glb",
+      "preview": "terrain-features/ew3d-terrain-waterfall-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 2.3007,
+        "depth": 1.8,
+        "height": 2.8
+      },
+      "triangles": 252,
+      "bytes": 37592,
+      "geometrySHA256": "78e2e7b5f14fb41fe923d5352553e4c3f89163dcc1685703a72befd7fc0a78fe",
+      "fileSHA256": "0738427120294cc68f0afa9d5c9c3856c84777cba8fd409eb6cffcf303438dd8",
+      "anchors": {
+        "upstream": {
+          "position": [
+            -0.06316186798086953,
+            2.8,
+            -0.8500000000000001
+          ]
+        },
+        "downstream": {
+          "position": [
+            -0.06316186798086953,
+            0.14,
+            0.85
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "높이1.5~4. 상류·낙수·하류의 연결이 보이게 만들고 정적 물줄기를 바위에 묻히지 않게 합니다. 수면 애니메이션은 별도입니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 15,
+      "slug": "waterfall",
+      "koreanName": "폭포·계류",
+      "variant": 3,
+      "variantName": "좁은 계류",
+      "group": "지형·수변",
+      "folder": "terrain-features",
+      "assetId": "ew3d-terrain-waterfall-003",
+      "glb": "terrain-features/ew3d-terrain-waterfall-003-v1.glb",
+      "preview": "terrain-features/ew3d-terrain-waterfall-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 2.298,
+        "depth": 1.8,
+        "height": 1.6
+      },
+      "triangles": 344,
+      "bytes": 49180,
+      "geometrySHA256": "e5acf0210fd1fb260ef2cdd898da97909716025aa53f98fffa95a0926c6ce9f6",
+      "fileSHA256": "e08212325d71bd283ea27b963b0a74f910b5789bdeb1e43a0c86d488ae30a454",
+      "anchors": {
+        "upstream": {
+          "position": [
+            0.013394562847593883,
+            1.6,
+            -0.8500000000000001
+          ]
+        },
+        "downstream": {
+          "position": [
+            0.013394562847593883,
+            0.14,
+            0.85
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "높이1.5~4. 상류·낙수·하류의 연결이 보이게 만들고 정적 물줄기를 바위에 묻히지 않게 합니다. 수면 애니메이션은 별도입니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 16,
+      "slug": "cave",
+      "koreanName": "동굴 입구",
+      "variant": 1,
+      "variantName": "둥근 동굴",
+      "group": "지형·수변",
+      "folder": "terrain-features",
+      "assetId": "ew3d-terrain-cave-001",
+      "glb": "terrain-features/ew3d-terrain-cave-001-v1.glb",
+      "preview": "terrain-features/ew3d-terrain-cave-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 4.2,
+        "depth": 1.1,
+        "height": 2.92
+      },
+      "triangles": 216,
+      "bytes": 32860,
+      "geometrySHA256": "d9a51dd50041ddac58d1b205363b13e79bfc11a6bc5314e92a9de27e8e6b8b17",
+      "fileSHA256": "098b92a66a9dd15cfeb2f6b3069bf455a0f7aa7e2ecfa05035be010173e6ee5a",
+      "anchors": {
+        "entry": {
+          "position": [
+            0.0,
+            0.04,
+            0.65
+          ]
+        },
+        "exit": {
+          "position": [
+            0.0,
+            0.04,
+            -0.65
+          ]
+        }
+      },
+      "regions": [
+        {
+          "name": "left-pillar",
+          "kind": "collision-box",
+          "min": [
+            -2.1,
+            0.0,
+            -0.55
+          ],
+          "max": [
+            -1.22,
+            2.0,
+            0.55
+          ]
+        },
+        {
+          "name": "right-pillar",
+          "kind": "collision-box",
+          "min": [
+            1.22,
+            0.0,
+            -0.55
+          ],
+          "max": [
+            2.1,
+            2.0,
+            0.55
+          ]
+        },
+        {
+          "name": "roof",
+          "kind": "collision-box",
+          "min": [
+            -1.22,
+            2.35,
+            -0.55
+          ],
+          "max": [
+            1.22,
+            2.92,
+            0.55
+          ]
+        }
+      ],
+      "notes": [
+        "Collision must keep the central opening clear; use side pillars and roof, not the whole bounds."
+      ],
+      "rule": "개구 폭2~3, 높이2~2.5. 입구와 내부 장면 이동용 접속점을 기록하고 통로 전체를 막는 박스 충돌을 제안하지 않습니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "use named regions and preserve openings",
+      "animation": "static; none"
+    },
+    {
+      "number": 16,
+      "slug": "cave",
+      "koreanName": "동굴 입구",
+      "variant": 2,
+      "variantName": "층리 동굴",
+      "group": "지형·수변",
+      "folder": "terrain-features",
+      "assetId": "ew3d-terrain-cave-002",
+      "glb": "terrain-features/ew3d-terrain-cave-002-v1.glb",
+      "preview": "terrain-features/ew3d-terrain-cave-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 4.2,
+        "depth": 1.1425,
+        "height": 2.92
+      },
+      "triangles": 264,
+      "bytes": 39048,
+      "geometrySHA256": "7af505826db6b891e01197e69665b543807de469b9f13e80a4999cb9856c02f8",
+      "fileSHA256": "e7938a11f4f51e0bae8a5b995e1cac83861fb794db3625d1712b365cbd774f2b",
+      "anchors": {
+        "entry": {
+          "position": [
+            0.0,
+            0.04,
+            0.6287500000000001
+          ]
+        },
+        "exit": {
+          "position": [
+            0.0,
+            0.04,
+            -0.6712499999999999
+          ]
+        }
+      },
+      "regions": [
+        {
+          "name": "left-pillar",
+          "kind": "collision-box",
+          "min": [
+            -2.1,
+            0.0,
+            -0.57125
+          ],
+          "max": [
+            -1.22,
+            2.0,
+            0.52875
+          ]
+        },
+        {
+          "name": "right-pillar",
+          "kind": "collision-box",
+          "min": [
+            1.22,
+            0.0,
+            -0.57125
+          ],
+          "max": [
+            2.1,
+            2.0,
+            0.52875
+          ]
+        },
+        {
+          "name": "roof",
+          "kind": "collision-box",
+          "min": [
+            -1.22,
+            2.35,
+            -0.57125
+          ],
+          "max": [
+            1.22,
+            2.92,
+            0.52875
+          ]
+        }
+      ],
+      "notes": [
+        "Collision must keep the central opening clear; use side pillars and roof, not the whole bounds."
+      ],
+      "rule": "개구 폭2~3, 높이2~2.5. 입구와 내부 장면 이동용 접속점을 기록하고 통로 전체를 막는 박스 충돌을 제안하지 않습니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "use named regions and preserve openings",
+      "animation": "static; none"
+    },
+    {
+      "number": 16,
+      "slug": "cave",
+      "koreanName": "동굴 입구",
+      "variant": 3,
+      "variantName": "얼음 동굴",
+      "group": "지형·수변",
+      "folder": "terrain-features",
+      "assetId": "ew3d-terrain-cave-003",
+      "glb": "terrain-features/ew3d-terrain-cave-003-v1.glb",
+      "preview": "terrain-features/ew3d-terrain-cave-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 4.2,
+        "depth": 1.18,
+        "height": 2.92
+      },
+      "triangles": 264,
+      "bytes": 39036,
+      "geometrySHA256": "6802f53cddda58811ba93cc6284368c5f806d7947e087f50fc3d02ea73c237f6",
+      "fileSHA256": "b01d41273fa0bc0cbfc60bb358c475dc9ec41e35140485858b7128b1db005b11",
+      "anchors": {
+        "entry": {
+          "position": [
+            0.0,
+            0.04,
+            0.6100000000000001
+          ]
+        },
+        "exit": {
+          "position": [
+            0.0,
+            0.04,
+            -0.69
+          ]
+        }
+      },
+      "regions": [
+        {
+          "name": "left-pillar",
+          "kind": "collision-box",
+          "min": [
+            -2.1,
+            0.0,
+            -0.5900000000000001
+          ],
+          "max": [
+            -1.22,
+            2.0,
+            0.51
+          ]
+        },
+        {
+          "name": "right-pillar",
+          "kind": "collision-box",
+          "min": [
+            1.22,
+            0.0,
+            -0.5900000000000001
+          ],
+          "max": [
+            2.1,
+            2.0,
+            0.51
+          ]
+        },
+        {
+          "name": "roof",
+          "kind": "collision-box",
+          "min": [
+            -1.22,
+            2.35,
+            -0.5900000000000001
+          ],
+          "max": [
+            1.22,
+            2.92,
+            0.51
+          ]
+        }
+      ],
+      "notes": [
+        "Collision must keep the central opening clear; use side pillars and roof, not the whole bounds."
+      ],
+      "rule": "개구 폭2~3, 높이2~2.5. 입구와 내부 장면 이동용 접속점을 기록하고 통로 전체를 막는 박스 충돌을 제안하지 않습니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "use named regions and preserve openings",
+      "animation": "static; none"
+    }
+  ]
+}

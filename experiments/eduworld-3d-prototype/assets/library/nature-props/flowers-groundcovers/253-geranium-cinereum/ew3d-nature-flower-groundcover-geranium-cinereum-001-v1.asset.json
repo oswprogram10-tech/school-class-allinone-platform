@@ -1,0 +1,78 @@
+{
+  "number": 253,
+  "koreanName": "회색쥐손이풀",
+  "scientificName": "Geranium cinereum",
+  "modeledTaxon": "Geranium cinereum",
+  "slug": "geranium-cinereum",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "회색쥐손이풀"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-geranium-cinereum-001-v1",
+  "glb": "253-geranium-cinereum/ew3d-nature-flower-groundcover-geranium-cinereum-001-v1.glb",
+  "preview": "253-geranium-cinereum/ew3d-nature-flower-groundcover-geranium-cinereum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2974,
+    "depth": 0.4146,
+    "height": 0.1443
+  },
+  "triangles": 4644,
+  "bytes": 592572,
+  "habit": "mat",
+  "floralArchitecture": "star",
+  "leafType": "palmate",
+  "signature": "mat / star / palmate 잎 / 5갈래 기본 화피",
+  "petalColor": "DABAD6",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.006113844552028833,
+        0.0028353016413280056,
+        0.03628350325667237
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.037100141428885784,
+        0.0028353016413280056,
+        0.03628350325667237
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.049852742194835625,
+        0.0028353016413280056,
+        0.0875538136979988
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.015097918024333011,
+        0.0028353016413280056,
+        -0.06609297333532656
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "e229d6cdce7e30534eab79f69dc63231510d74d2f54a2e0c140a02f916c35c74",
+  "fileSHA256": "2ca0034f98c59c68f761394b462e662588fb830a6518b77817e1cc26052c37d6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

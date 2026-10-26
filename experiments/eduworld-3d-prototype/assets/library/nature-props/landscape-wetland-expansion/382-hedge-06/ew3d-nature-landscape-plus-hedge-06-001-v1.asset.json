@@ -1,0 +1,62 @@
+{
+  "number": 382,
+  "koreanName": "통로 아치 생울타리",
+  "scientificName": "designed landscape asset",
+  "group": "생울타리",
+  "groupNumber": 12,
+  "kind": "extra",
+  "form": "hedge",
+  "designIndex": 5,
+  "variantCount": 1,
+  "seed": 10620,
+  "height": 1.0,
+  "slug": "hedge-06",
+  "placement": "ground-root",
+  "sourceScope": "게임용 독자 조형",
+  "visualSignature": "통로 아치 생울타리",
+  "variant": 1,
+  "variantName": "통로 아치 생울타리",
+  "assetId": "ew3d-nature-landscape-plus-hedge-06-001-v1",
+  "glb": "382-hedge-06/ew3d-nature-landscape-plus-hedge-06-001-v1.glb",
+  "preview": "382-hedge-06/ew3d-nature-landscape-plus-hedge-06-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.9987,
+    "depth": 0.7498,
+    "height": 2.69
+  },
+  "triangles": 1160,
+  "bytes": 152072,
+  "anchors": {
+    "walk-through": {
+      "position": [
+        -0.0032445360166972748,
+        0.0,
+        0.006166573063685649
+      ],
+      "kind": "opening-center"
+    },
+    "placement": {
+      "position": [
+        -0.0032445360166972748,
+        0.0,
+        0.006166573063685649
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "1e258a10711b1ce3abe0142aa2b7cc7d8d7bbb04dd087c919e8b88fd37cfe6a1",
+  "fileSHA256": "2d820eb2187707c29dd2d7bea66542fafd77929adf380cfb32ed04cfdc58404a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

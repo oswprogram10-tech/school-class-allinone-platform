@@ -1,0 +1,33 @@
+{
+  "number": 53,
+  "slug": "craftmaterial",
+  "koreanName": "공예·제작 재료",
+  "variant": 1,
+  "variantName": "나무 블록",
+  "group": "생활·문화",
+  "folder": "theme-props",
+  "assetId": "ew3d-theme-craftmaterial-001",
+  "glb": "theme-props/ew3d-theme-craftmaterial-001-v1.glb",
+  "preview": "theme-props/ew3d-theme-craftmaterial-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.425,
+    "depth": 0.21,
+    "height": 0.24
+  },
+  "triangles": 36,
+  "bytes": 9312,
+  "geometrySHA256": "95bd5c14b2e5db8a4578c3e6f944ba980be29bb8d1f9f085ad4c6fd375fb85e2",
+  "fileSHA256": "fe814014557d19bde2ecd1c4d147f81c16d58acb651fe12a17c40bfa17a8aec6",
+  "anchors": {},
+  "regions": [],
+  "notes": [],
+  "rule": "폭0.2~0.8. 재료 차이를 형태와 큰 색면으로 표현하고 자르기·조립용이면 분리된 파트를 제공합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

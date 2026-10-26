@@ -1,0 +1,73 @@
+{
+  "number": 181,
+  "koreanName": "네모골형",
+  "scientificName": "Eleocharis palustris",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "spikerush",
+  "height": 0.5,
+  "seed": 1684878433,
+  "variantCount": 2,
+  "slug": "eleocharis-palustris",
+  "source": {
+    "title": "Wisconsin DNR wetland ecology",
+    "url": "https://dnr.wisconsin.gov/topic/wetlands/ecology"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "원통형 줄기 끝의 작은 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-eleocharis-palustris-001-v1",
+  "glb": "181-eleocharis-palustris/ew3d-nature-landscape-plus-eleocharis-palustris-001-v1.glb",
+  "preview": "181-eleocharis-palustris/ew3d-nature-landscape-plus-eleocharis-palustris-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3563,
+    "depth": 0.2178,
+    "height": 0.5303
+  },
+  "triangles": 2040,
+  "bytes": 264080,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.0964677539799278,
+        0.00044334720772635285,
+        -0.037639955280334064
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.11201624959096608,
+        0.00044334720772635285,
+        0.04341916581079322
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.0235322460200722,
+        0.00044334720772635285,
+        -0.037639955280334064
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "27657d5c6ad5e8fffddedb5b0f4b2171c6aeaa0b5cd8eaf1e04e2d7f38808184",
+  "fileSHA256": "6886f5faf36bbfa7a96ba84b025a5b82bdf65082713d67aeb44b40928883bd5c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

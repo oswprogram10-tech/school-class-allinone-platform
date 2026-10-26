@@ -1,0 +1,79 @@
+{
+  "number": 107,
+  "localIndex": 6,
+  "groupNumber": 11,
+  "group": "미술·음악 가구",
+  "koreanName": "악기 보관장",
+  "scientificName": "instrument cabinet",
+  "slug": "instrument-cabinet",
+  "form": "instrument-cabinet",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "4열·1단 수납 · 보강·분할형",
+  "designFeatures": [
+    "4열·1단 수납",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-instrument-cabinet-002-v1",
+  "glb": "107-instrument-cabinet/ew3d-interior-200-instrument-cabinet-002-v1.glb",
+  "preview": "107-instrument-cabinet/ew3d-interior-200-instrument-cabinet-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.44,
+    "depth": 0.63,
+    "height": 1.8
+  },
+  "triangles": 128,
+  "bytes": 22224,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.54,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        -0.18,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.18,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.54,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "f141de39d8f3e6077abba85de8d7c60ea864efde002128f4b4ee7f7c6c2e35a9",
+  "fileSHA256": "c0159b4a358aae2dee98fab71151c1753f8d18ec6d715bc4f2129c7dee79cbdd",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

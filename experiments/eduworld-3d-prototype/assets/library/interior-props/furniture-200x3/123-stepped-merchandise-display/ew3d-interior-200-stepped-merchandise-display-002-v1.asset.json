@@ -1,0 +1,78 @@
+{
+  "number": 123,
+  "localIndex": 2,
+  "groupNumber": 13,
+  "group": "상점·판매 가구",
+  "koreanName": "계단 상품 진열대",
+  "scientificName": "stepped merchandise display",
+  "slug": "stepped-merchandise-display",
+  "form": "stepped-merchandise-display",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "보강·분할형",
+  "designFeatures": [
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-stepped-merchandise-display-002-v1",
+  "glb": "123-stepped-merchandise-display/ew3d-interior-200-stepped-merchandise-display-002-v1.glb",
+  "preview": "123-stepped-merchandise-display/ew3d-interior-200-stepped-merchandise-display-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3728,
+    "depth": 1.3125,
+    "height": 0.92
+  },
+  "triangles": 160,
+  "bytes": 26536,
+  "anchors": {
+    "display-surface-00": {
+      "position": [
+        0.0,
+        0.324,
+        0.4725
+      ],
+      "kind": "display-surface"
+    },
+    "display-surface-01": {
+      "position": [
+        0.0,
+        0.524,
+        0.15749999999999997
+      ],
+      "kind": "display-surface"
+    },
+    "display-surface-02": {
+      "position": [
+        0.0,
+        0.7240000000000001,
+        -0.15750000000000003
+      ],
+      "kind": "display-surface"
+    },
+    "display-surface-03": {
+      "position": [
+        0.0,
+        0.9240000000000002,
+        -0.4725
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "449afe9f7df0945081a6c54f0199507ba2821d0623e85dc54d8d3a5560060846",
+  "fileSHA256": "24b3d68894ddecd43d845c8f199d4d0086e041dde861db07cb78cb4935d49c18",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

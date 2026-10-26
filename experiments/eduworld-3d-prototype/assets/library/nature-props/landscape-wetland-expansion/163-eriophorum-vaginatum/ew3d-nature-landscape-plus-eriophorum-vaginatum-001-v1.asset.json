@@ -1,0 +1,73 @@
+{
+  "number": 163,
+  "koreanName": "터석코튼그라스",
+  "scientificName": "Eriophorum vaginatum",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "cotton",
+  "height": 0.35,
+  "seed": 3188157423,
+  "variantCount": 2,
+  "slug": "eriophorum-vaginatum",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "흰 솜털 머리",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-eriophorum-vaginatum-001-v1",
+  "glb": "163-eriophorum-vaginatum/ew3d-nature-landscape-plus-eriophorum-vaginatum-001-v1.glb",
+  "preview": "163-eriophorum-vaginatum/ew3d-nature-landscape-plus-eriophorum-vaginatum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4739,
+    "depth": 0.3484,
+    "height": 0.3178
+  },
+  "triangles": 1944,
+  "bytes": 252016,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.10742278983591086,
+        0.0003074177459340074,
+        -0.04210495185691383
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.10106121373498302,
+        0.0003074177459340074,
+        0.03895416923421345
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.012577210164089137,
+        0.0003074177459340074,
+        -0.04210495185691383
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "8cfc211f8320251a3cc35360864d6abbfc58ea1929316fbcd240a71de2befe60",
+  "fileSHA256": "2e8f38fcbd58e2d74cf5fcd6188a0dd5daf187eda714597e5d99b65b516faaaf",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

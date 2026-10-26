@@ -1,0 +1,62 @@
+{
+  "number": 94,
+  "koreanName": "카르파티아초롱꽃",
+  "scientificName": "Campanula carpatica",
+  "modeledTaxon": "Campanula carpatica",
+  "slug": "campanula-carpatica",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "카르파티아초롱꽃"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-campanula-carpatica-002-v1",
+  "glb": "094-campanula-carpatica/ew3d-nature-flower-groundcover-campanula-carpatica-002-v1.glb",
+  "preview": "094-campanula-carpatica/ew3d-nature-flower-groundcover-campanula-carpatica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2381,
+    "depth": 0.257,
+    "height": 0.1538
+  },
+  "triangles": 1150,
+  "bytes": 151668,
+  "habit": "clump",
+  "floralArchitecture": "bell",
+  "leafType": "lance",
+  "signature": "clump / bell / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "B9B6DC",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0163780957934168,
+        0.0009198310676600389,
+        -0.03011704874121364
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.0163780957934168,
+        0.0009198310676600389,
+        -0.03011704874121364
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "a6b61a287375126e519977ea0e52970ba114d3e543a98601860535e63debfccc",
+  "fileSHA256": "d7908d6b2ef5fbbeb9d1d14c1fe9501b50d32ee715b7e35463e9633af6ba5442",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

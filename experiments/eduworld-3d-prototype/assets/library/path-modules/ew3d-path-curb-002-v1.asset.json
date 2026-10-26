@@ -1,0 +1,48 @@
+{
+  "number": 19,
+  "slug": "curb",
+  "koreanName": "연석·배수 경계",
+  "variant": 2,
+  "variantName": "곡선",
+  "group": "길·높이 연결",
+  "folder": "path-modules",
+  "assetId": "ew3d-path-curb-002",
+  "glb": "path-modules/ew3d-path-curb-002-v1.glb",
+  "preview": "path-modules/ew3d-path-curb-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.6,
+    "depth": 1.6,
+    "height": 0.12
+  },
+  "triangles": 144,
+  "bytes": 23064,
+  "geometrySHA256": "8b8549c109b9e6bb1a45ecca1db980082cd95503cdbf35c8cb43e63f9b4f0ff5",
+  "fileSHA256": "c8229789518b45d1825fffe0509382ad8df1385c94d82c57608e38bfa42f4460",
+  "anchors": {
+    "entry": {
+      "position": [
+        0.7,
+        0.12,
+        -0.8
+      ]
+    },
+    "exit": {
+      "position": [
+        -0.8,
+        0.12,
+        0.7
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "길이1.5·3, 높이0.08~0.15. 시작·끝 단면을 맞추고 횡단보도 접점에는 낮은 턱 변형을 둡니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

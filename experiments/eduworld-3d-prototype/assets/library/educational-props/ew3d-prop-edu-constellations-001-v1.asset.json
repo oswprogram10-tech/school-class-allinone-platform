@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 50,
+  "slug": "constellations",
+  "variant": 1,
+  "koreanName": "별자리 투영 돔",
+  "variationName": "북두칠성 관찰 프레임",
+  "assetId": "ew3d-prop-edu-constellations-001",
+  "glb": "ew3d-prop-edu-constellations-001-v1.glb",
+  "preview": "ew3d-prop-edu-constellations-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0,
+    "depth": 0.4,
+    "height": 1.1111
+  },
+  "triangles": 1376,
+  "bytes": 179648,
+  "meshSHA256": "007bd875203c44b2b1418ed2569a72107965ee1cff8e3563dedfe0f9179abec6",
+  "features": [
+    "Big Dipper star map and circular viewing frame"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

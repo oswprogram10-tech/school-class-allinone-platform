@@ -1,0 +1,78 @@
+{
+  "number": 308,
+  "koreanName": "왜성자두",
+  "scientificName": "Prunus pumila var depressa",
+  "modeledTaxon": "Prunus pumila var depressa",
+  "slug": "prunus-pumila-var-depressa",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "왜성자두"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-prunus-pumila-var-depressa-001-v1",
+  "glb": "308-prunus-pumila-var-depressa/ew3d-nature-flower-groundcover-prunus-pumila-var-depressa-001-v1.glb",
+  "preview": "308-prunus-pumila-var-depressa/ew3d-nature-flower-groundcover-prunus-pumila-var-depressa-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8352,
+    "depth": 0.9505,
+    "height": 0.2476
+  },
+  "triangles": 8148,
+  "bytes": 1034204,
+  "habit": "woody-mat",
+  "floralArchitecture": "flat",
+  "leafType": "oval",
+  "signature": "woody-mat / flat / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "E9D9DB",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.01358921605023905,
+        0.00365983111116997,
+        0.011083133352488977
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.0708814233413362,
+        0.00365983111116997,
+        0.011083133352488977
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.08989037371872625,
+        0.00365983111116997,
+        0.1058795288481138
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.030200345858335937,
+        0.00365983111116997,
+        -0.17820616255629995
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "1118c033f97bd1afd522d0dadc6db1659ad2d6a23208a9b17267d75f03903e47",
+  "fileSHA256": "21654903edc1fdfddcd8a23de1d36b82b838b5a07ffc30ba64a2a433936b15f9",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

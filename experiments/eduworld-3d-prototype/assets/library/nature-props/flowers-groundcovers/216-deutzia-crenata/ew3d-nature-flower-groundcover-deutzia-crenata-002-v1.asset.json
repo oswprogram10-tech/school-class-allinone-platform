@@ -1,0 +1,62 @@
+{
+  "number": 216,
+  "koreanName": "빈도리",
+  "scientificName": "Deutzia crenata",
+  "modeledTaxon": "Deutzia crenata",
+  "slug": "deutzia-crenata",
+  "groupNumber": 5,
+  "group": "꽃 관목",
+  "groups": [
+    "꽃 관목"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "빈도리"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-deutzia-crenata-002-v1",
+  "glb": "216-deutzia-crenata/ew3d-nature-flower-groundcover-deutzia-crenata-002-v1.glb",
+  "preview": "216-deutzia-crenata/ew3d-nature-flower-groundcover-deutzia-crenata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4012,
+    "depth": 1.3485,
+    "height": 0.85
+  },
+  "triangles": 3050,
+  "bytes": 390932,
+  "habit": "shrub",
+  "floralArchitecture": "flat",
+  "leafType": "oval",
+  "signature": "shrub / flat / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "F0EADF",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.019781677837131972,
+        0.0,
+        -0.05533256611973558
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.019781677837131972,
+        0.0,
+        -0.05533256611973558
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "054fb010e82888b1cae2794b7c26367da2f2dc3c1e8d61fad4ee66afb94bb39c",
+  "fileSHA256": "f82d97e2adaeae8cd36fd0d012cef32d3e3442c75f16ef5e899d34c5dd650620",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

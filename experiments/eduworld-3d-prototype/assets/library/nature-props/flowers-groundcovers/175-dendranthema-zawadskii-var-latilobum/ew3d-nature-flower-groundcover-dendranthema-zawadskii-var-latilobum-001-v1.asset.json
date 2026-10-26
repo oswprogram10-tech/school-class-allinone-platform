@@ -1,0 +1,62 @@
+{
+  "number": 175,
+  "koreanName": "구절초",
+  "scientificName": "Dendranthema zawadskii var latilobum",
+  "modeledTaxon": "Dendranthema zawadskii var latilobum",
+  "slug": "dendranthema-zawadskii-var-latilobum",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "구절초"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-dendranthema-zawadskii-var-latilobum-001-v1",
+  "glb": "175-dendranthema-zawadskii-var-latilobum/ew3d-nature-flower-groundcover-dendranthema-zawadskii-var-latilobum-001-v1.glb",
+  "preview": "175-dendranthema-zawadskii-var-latilobum/ew3d-nature-flower-groundcover-dendranthema-zawadskii-var-latilobum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3176,
+    "depth": 0.3589,
+    "height": 0.4465
+  },
+  "triangles": 3260,
+  "bytes": 417604,
+  "habit": "clump",
+  "floralArchitecture": "double",
+  "leafType": "lobed",
+  "signature": "clump / double / lobed 잎 / 12갈래 기본 화피",
+  "petalColor": "E7D39A",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.013037477909516634,
+        0.0013483137291095003,
+        0.01775083006104021
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.013037477909516634,
+        0.0013483137291095003,
+        0.01775083006104021
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "e26196a4877dfeaccc54ba58a6af49fb2c2691a80bc742cf8f04adb0497db9cd",
+  "fileSHA256": "7086c4fb05c7e24368abf1540ed3efd9ab87a44663bba914c569c42f82e9884b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

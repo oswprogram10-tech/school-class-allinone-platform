@@ -1,0 +1,70 @@
+{
+  "number": 47,
+  "localIndex": 6,
+  "groupNumber": 5,
+  "group": "책장·선반",
+  "koreanName": "벽 부착 선반",
+  "scientificName": "wall shelf",
+  "slug": "wall-shelf",
+  "form": "wall-shelf",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "기본 균형형",
+  "designFeatures": [
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-wall-shelf-001-v1",
+  "glb": "047-wall-shelf/ew3d-interior-200-wall-shelf-001-v1.glb",
+  "preview": "047-wall-shelf/ew3d-interior-200-wall-shelf-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.05,
+    "depth": 0.3,
+    "height": 0.5605
+  },
+  "triangles": 104,
+  "bytes": 19648,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.20454576859665136,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.5645457685966513,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "wall-mount-02": {
+      "position": [
+        0.0,
+        0.3505457685966514,
+        -0.16
+      ],
+      "kind": "wall-mount"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "5e8b0d94071fac01f4f310196de0185d6ec4a04de30b649737c5c49ddf477fc0",
+  "fileSHA256": "e07a9aabf24b7e5803a361505c96ebce8c757426f22e1b890433cc8dca125dae",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

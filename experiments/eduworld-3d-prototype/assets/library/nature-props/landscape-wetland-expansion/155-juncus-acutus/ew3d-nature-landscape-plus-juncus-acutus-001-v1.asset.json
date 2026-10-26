@@ -1,0 +1,73 @@
+{
+  "number": 155,
+  "koreanName": "스파이니러시",
+  "scientificName": "Juncus acutus",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "rush",
+  "height": 0.7,
+  "seed": 610670294,
+  "variantCount": 2,
+  "slug": "juncus-acutus",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "원통 줄기와 옆 꽃차례",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-juncus-acutus-001-v1",
+  "glb": "155-juncus-acutus/ew3d-nature-landscape-plus-juncus-acutus-001-v1.glb",
+  "preview": "155-juncus-acutus/ew3d-nature-landscape-plus-juncus-acutus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4811,
+    "depth": 0.3137,
+    "height": 0.6324
+  },
+  "triangles": 1572,
+  "bytes": 205088,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.12155753713133574,
+        0.0006371079204525863,
+        -0.03879386825186611
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.14599693411797807,
+        0.0006371079204525863,
+        0.06523200381508058
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.03244246286866426,
+        0.0006371079204525863,
+        -0.03879386825186611
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "3cf5639ec81772eda971e422004a0e283513830403975f9c7c5a1ef90e2ec3a7",
+  "fileSHA256": "fc35056b7b292a0d7523fd9b8d7e288abe506cb1e18df7fccc14c120a29dcd57",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

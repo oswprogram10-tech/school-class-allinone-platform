@@ -1,0 +1,62 @@
+{
+  "number": 109,
+  "koreanName": "브루네라",
+  "scientificName": "Brunnera macrophylla",
+  "modeledTaxon": "Brunnera macrophylla",
+  "slug": "brunnera-macrophylla",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "브루네라"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-brunnera-macrophylla-002-v1",
+  "glb": "109-brunnera-macrophylla/ew3d-nature-flower-groundcover-brunnera-macrophylla-002-v1.glb",
+  "preview": "109-brunnera-macrophylla/ew3d-nature-flower-groundcover-brunnera-macrophylla-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2236,
+    "depth": 0.2399,
+    "height": 0.3434
+  },
+  "triangles": 6290,
+  "bytes": 799364,
+  "habit": "clump",
+  "floralArchitecture": "airy",
+  "leafType": "heart",
+  "signature": "clump / airy / heart 잎 / 5갈래 기본 화피",
+  "petalColor": "A6C9DF",
+  "foliageColor": "B3C7AC",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.004665026649912883,
+        0.0011382572342630059,
+        -0.007708120381582334
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.004665026649912883,
+        0.0011382572342630059,
+        -0.007708120381582334
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "f876ed94ac6b18e1bb60659daf28f3070e0998b2b89bf47e8a6887f57ee5def9",
+  "fileSHA256": "bf2fcc4fd1a1bc921bcafc3a7c8371962d2244f0f60ccbc6d4edf652ce54e2c7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

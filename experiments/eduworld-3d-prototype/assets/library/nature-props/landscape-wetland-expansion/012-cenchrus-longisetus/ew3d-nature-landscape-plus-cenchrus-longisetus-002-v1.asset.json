@@ -1,0 +1,81 @@
+{
+  "number": 12,
+  "koreanName": "페더톱그라스",
+  "scientificName": "Cenchrus longisetus",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "bottlebrush",
+  "height": 0.5,
+  "seed": 2589559890,
+  "variantCount": 2,
+  "slug": "cenchrus-longisetus",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "병솔형 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-cenchrus-longisetus-002-v1",
+  "glb": "012-cenchrus-longisetus/ew3d-nature-landscape-plus-cenchrus-longisetus-002-v1.glb",
+  "preview": "012-cenchrus-longisetus/ew3d-nature-landscape-plus-cenchrus-longisetus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6516,
+    "depth": 0.6368,
+    "height": 0.5847
+  },
+  "triangles": 7056,
+  "bytes": 896484,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.1299830357426997,
+        0.0004898610030361977,
+        0.011383092837592174
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.12019776854237293,
+        0.0004898610030361977,
+        0.10865403814694491
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.0014285864986210324,
+        0.0004898610030361977,
+        -0.13206561836402436
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.014016964257300285,
+        0.0004898610030361977,
+        0.011383092837592174
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "5911232854a934a1072851336a6e98d123e49bfd33eda774947a9ba02806e70e",
+  "fileSHA256": "d5d57e9b32ee2ae2d3b6c493f3dd507e47002287d7f4401972f6fc24f3c00a15",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

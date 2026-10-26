@@ -1,0 +1,78 @@
+{
+  "number": 288,
+  "koreanName": "윈터그린",
+  "scientificName": "Gaultheria procumbens",
+  "modeledTaxon": "Gaultheria procumbens",
+  "slug": "gaultheria-procumbens",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "윈터그린"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-gaultheria-procumbens-001-v1",
+  "glb": "288-gaultheria-procumbens/ew3d-nature-flower-groundcover-gaultheria-procumbens-001-v1.glb",
+  "preview": "288-gaultheria-procumbens/ew3d-nature-flower-groundcover-gaultheria-procumbens-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3358,
+    "depth": 0.3353,
+    "height": 0.1242
+  },
+  "triangles": 4488,
+  "bytes": 572916,
+  "habit": "mat",
+  "floralArchitecture": "berry",
+  "leafType": "oval",
+  "signature": "mat / berry / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "F0E7D9",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0051487216848887934,
+        0.0030444929843318354,
+        0.02827124059653542
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.03594790030752898,
+        0.0030444929843318354,
+        0.02827124059653542
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.05047989728066372,
+        0.0030444929843318354,
+        0.07923194285779894
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.014078542654850614,
+        0.0030444929843318354,
+        -0.07348701086036949
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "2ad2c352ad01bf62c53b1eed090732d6193df89330d1ca590ec30fc1f9a507c3",
+  "fileSHA256": "1cee98ff77b6b70b01706fedc48d6f13f385e610ea92a06d9b3c5877e2322911",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

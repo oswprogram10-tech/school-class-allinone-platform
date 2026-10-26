@@ -1,0 +1,168 @@
+{
+  "number": 111,
+  "groupNumber": 19,
+  "group": "체육·스포츠",
+  "name": "야구 선수",
+  "slug": "baseball-player",
+  "kind": "character",
+  "identifyingFeatures": "야구 모자·글러브·방망이 선택형",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "야구 선수",
+  "scientificName": "baseball player",
+  "form": "baseball-player",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-baseball-player-002-v1",
+  "glb": "111-baseball-player/ew3d-c132-baseball-player-002-v1.glb",
+  "preview": "111-baseball-player/ew3d-c132-baseball-player-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.918,
+    "depth": 0.557,
+    "height": 1.7819
+  },
+  "nominalBodyHeightGameUnits": 1.73,
+  "triangles": 1124,
+  "bytes": 151900,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.36519648695948437,
+        1.2178880553952682,
+        0.14375072129255623
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.36353980848194656,
+        0.9283900750144258,
+        0.14375072129255623
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        0.010152618637745803,
+        1.5383323716099249,
+        0.19665897287939985
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.11796565960716299,
+        1.5383323716099249,
+        0.19665897287939985
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0640591391224544,
+        1.5173687247547605,
+        0.023958453548759362
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0640591391224544,
+        0.0,
+        0.05889786497403345
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.06871062429358715,
+        0.0,
+        0.003993075591459887
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.19682890253849594,
+        0.0,
+        0.11380265435660701
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0640591391224544,
+        1.0182342758222735,
+        0.6029544143104443
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0640591391224544,
+        0.05,
+        0.27851702250432775
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "sport 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "pouch 착용 소품",
+    "bat 손 도구",
+    "glove 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "sport",
+    "headgear": "cap",
+    "primary": "glove",
+    "secondary": "pouch",
+    "pose": "single"
+  },
+  "visualSignature": "뒤로 묶은 머리 · sport 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · bat 손 도구 · glove 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "b95655cff56bb0923e953ce5526f5eee7bc9c4acd48f42045cc36ccb3ff2ad20",
+  "fileSHA256": "7ad3c6b3b24e7b29a63ebaa4c159a3781b15afa8a5d245db90065abfaa8f756c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

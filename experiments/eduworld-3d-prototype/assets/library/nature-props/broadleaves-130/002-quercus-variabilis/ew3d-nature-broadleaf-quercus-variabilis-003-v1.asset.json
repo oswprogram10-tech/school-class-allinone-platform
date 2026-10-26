@@ -1,0 +1,80 @@
+{
+  "number": 2,
+  "koreanName": "굴참나무",
+  "scientificName": "Quercus variabilis",
+  "slug": "quercus-variabilis",
+  "groupNumber": 1,
+  "group": "국내 참나무",
+  "architecture": "oak",
+  "leafType": "toothed",
+  "signature": "두꺼운 코르크 수피·좁은 잎·도토리",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-quercus-variabilis-003-v1",
+  "glb": "002-quercus-variabilis/ew3d-nature-broadleaf-quercus-variabilis-003-v1.glb",
+  "preview": "002-quercus-variabilis/ew3d-nature-broadleaf-quercus-variabilis-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.8378,
+    "depth": 7.2418,
+    "height": 6.0017
+  },
+  "triangles": 4216,
+  "bytes": 539184,
+  "geometrySHA256": "e039a077ce4e1eefc44977e340e7214cc565d2c68db061a29e7b8472d4e138b5",
+  "fileSHA256": "c5946a920ff27433e95f4f07c3a820bc3ab06b7a80a5dccad245cf92e0f97492",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.15574785316632456,
+        0.012955406499756312,
+        -0.25010614224117944
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.2010923623940024,
+        1.5564554064997562,
+        -0.2116465313193476
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.3480146876847473,
+        4.828675406499756,
+        -0.7684891275499945
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.31116959999999994,
+      "height": 1.5434999999999999,
+      "center": [
+        -0.15574785316632456,
+        0.7847054064997563,
+        -0.25010614224117944
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

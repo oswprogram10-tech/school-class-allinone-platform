@@ -1,0 +1,92 @@
+{
+  "number": 159,
+  "groupNumber": 20,
+  "group": "지상·습지의 소형 관찰 생물",
+  "koreanName": "지렁이",
+  "slug": "earthworm",
+  "silhouetteCue": "다리 없는 긴 마디 몸·굵기 변화",
+  "habitat": "흙·낙엽·풀밭·습지",
+  "placement": "ground",
+  "scaleClass": "미소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/159-earthworm/ew3d-a160-earthworm-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "earthworm",
+  "form": "earthworm",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-earthworm-001-v1",
+  "glb": "159-earthworm/ew3d-a160-earthworm-001-v1.glb",
+  "preview": "159-earthworm/ew3d-a160-earthworm-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0314,
+    "depth": 0.1579,
+    "height": 0.0144
+  },
+  "triangles": 1392,
+  "bytes": 182628,
+  "frontAxis": "+Z",
+  "anchors": {
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "ground-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "ground-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.0072000000000000015,
+        0.07893
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "다리 없는 고리 분절·도톰한 환대"
+  ],
+  "anatomy": {
+    "bodyPlan": "earthworm",
+    "legCount": 0
+  },
+  "recommendedDisplayScale": 1.9004180919802356,
+  "appliedScale": 1.0,
+  "geometrySHA256": "e44049a56e601878ce73e677d71c4e7cda3dd7808cdf3d5ab2dbc466acea7285",
+  "fileSHA256": "96b20bd61275ad475219a8ebf0c795f52cbd3e562fb7a50b8192a4cbf4eb70ab",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

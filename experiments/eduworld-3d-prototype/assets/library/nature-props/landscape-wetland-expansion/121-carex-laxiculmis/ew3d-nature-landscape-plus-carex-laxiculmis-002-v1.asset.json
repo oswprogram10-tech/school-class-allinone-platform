@@ -1,0 +1,81 @@
+{
+  "number": 121,
+  "koreanName": "카렉스 락시쿨미스",
+  "scientificName": "Carex laxiculmis",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "sedge",
+  "height": 0.25,
+  "seed": 372877009,
+  "variantCount": 2,
+  "slug": "carex-laxiculmis",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "사초형 잎과 작은 갈색 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-laxiculmis-002-v1",
+  "glb": "121-carex-laxiculmis/ew3d-nature-landscape-plus-carex-laxiculmis-002-v1.glb",
+  "preview": "121-carex-laxiculmis/ew3d-nature-landscape-plus-carex-laxiculmis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4598,
+    "depth": 0.4431,
+    "height": 0.2898
+  },
+  "triangles": 4656,
+  "bytes": 594080,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.12760697509628696,
+        0.00023917159342320453,
+        0.022203511539512485
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.12257382918878568,
+        0.00023917159342320453,
+        0.11947445684886522
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.0038046471450337745,
+        0.00023917159342320453,
+        -0.12124519966210405
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.016393024903713027,
+        0.00023917159342320453,
+        0.022203511539512485
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "8eb72f31d17e2e9688084a82fee2861f04e47c07bd0d554b6aaf82b866a06e64",
+  "fileSHA256": "1a8d80a2e65a3fcc796ea09125b486b569a9be2c2b115a37bc1a1f1a08242679",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

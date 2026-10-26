@@ -1,0 +1,92 @@
+{
+  "number": 138,
+  "groupNumber": 18,
+  "group": "그 밖의 수중 무척추동물",
+  "koreanName": "불가사리",
+  "slug": "sea-star",
+  "silhouetteCue": "방사형 팔·두꺼운 중심부",
+  "habitat": "바다·갯벌·해양 관찰 수조",
+  "placement": "underwater",
+  "scaleClass": "미소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/138-sea-star/ew3d-a160-sea-star-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "sea star",
+  "form": "sea-star",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-sea-star-001-v1",
+  "glb": "138-sea-star/ew3d-a160-sea-star-001-v1.glb",
+  "preview": "138-sea-star/ew3d-a160-sea-star-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2442,
+    "depth": 0.2568,
+    "height": 0.0302
+  },
+  "triangles": 516,
+  "bytes": 72336,
+  "frontAxis": "+Z",
+  "anchors": {
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "swim-centre": {
+      "position": [
+        0.0,
+        0.015075000000000002,
+        0.0
+      ],
+      "kind": "swim-centre"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.015075000000000002,
+        0.12839262969984572
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "중앙 원반과 연결된 다섯 팔·등쪽 돌기"
+  ],
+  "anatomy": {
+    "bodyPlan": "sea-star",
+    "armCount": 5
+  },
+  "recommendedDisplayScale": 1.1682913602647413,
+  "appliedScale": 1.0,
+  "geometrySHA256": "2111572103c848242cb599014b4e78eaf7e5182879ccaad2221dce94826818c5",
+  "fileSHA256": "e5d839f34aea545dc8ecd0ae38b2aedd6af2c1f2c5699b0dc9afead3c59ae01b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

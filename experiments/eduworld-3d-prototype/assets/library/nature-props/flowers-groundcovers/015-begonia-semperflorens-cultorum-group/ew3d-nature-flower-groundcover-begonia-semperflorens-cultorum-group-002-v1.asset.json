@@ -1,0 +1,62 @@
+{
+  "number": 15,
+  "koreanName": "사계베고니아",
+  "scientificName": "Begonia Semperflorens-Cultorum Group",
+  "modeledTaxon": "Begonia Semperflorens-Cultorum Group",
+  "slug": "begonia-semperflorens-cultorum-group",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "horticultural-form",
+  "scopeNote": "",
+  "sourceLabels": [
+    "사계베고니아"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-begonia-semperflorens-cultorum-group-002-v1",
+  "glb": "015-begonia-semperflorens-cultorum-group/ew3d-nature-flower-groundcover-begonia-semperflorens-cultorum-group-002-v1.glb",
+  "preview": "015-begonia-semperflorens-cultorum-group/ew3d-nature-flower-groundcover-begonia-semperflorens-cultorum-group-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2496,
+    "depth": 0.2369,
+    "height": 0.3194
+  },
+  "triangles": 1328,
+  "bytes": 174356,
+  "habit": "clump",
+  "floralArchitecture": "begonia",
+  "leafType": "asymmetric",
+  "signature": "clump / begonia / asymmetric 잎 / 4갈래 기본 화피",
+  "petalColor": "E9A7B8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.008868991539959604,
+        0.0010621148636571418,
+        -0.007249424897269173
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.008868991539959604,
+        0.0010621148636571418,
+        -0.007249424897269173
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "2b80e414e99027a386b07d132ecdca4970d3d7454e3c89731a7f14ef7eb2215d",
+  "fileSHA256": "6ae29672439c3f566a6698c5015c9a14e7037e5379cf227947ca7fdcab15c2c2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

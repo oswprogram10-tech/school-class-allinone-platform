@@ -1,0 +1,80 @@
+{
+  "number": 59,
+  "koreanName": "양버들",
+  "scientificName": "Populus nigra var. italica",
+  "slug": "populus-nigra-var-italica",
+  "groupNumber": 12,
+  "group": "포플러·사시나무",
+  "architecture": "columnar",
+  "leafType": "round",
+  "signature": "하늘로 길게 솟는 좁은 기둥형 수관",
+  "deciduous": true,
+  "taxonRank": "variety",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-populus-nigra-var-italica-003-v1",
+  "glb": "059-populus-nigra-var-italica/ew3d-nature-broadleaf-populus-nigra-var-italica-003-v1.glb",
+  "preview": "059-populus-nigra-var-italica/ew3d-nature-broadleaf-populus-nigra-var-italica-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.2277,
+    "depth": 3.3273,
+    "height": 6.5617
+  },
+  "triangles": 1688,
+  "bytes": 220068,
+  "geometrySHA256": "00e8a346f40185b5d1c25e8bc4537034fbe6f079ac95f89f412e07a72ff26f7b",
+  "fileSHA256": "4dd2e240ceb78c52f2be8964885bd3c52c905815beb08590d2d0029e4b006de2",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.17230336245854716,
+        0.021131990697943248,
+        -0.18828154822976306
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.09221338410689163,
+        1.2039919906979433,
+        -0.1549562766571274
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.01733676265607162,
+        5.448371990697943,
+        -0.05642785432066014
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.35068319999999986,
+      "height": 1.18286,
+      "center": [
+        -0.17230336245854716,
+        0.6125619906979433,
+        -0.18828154822976306
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

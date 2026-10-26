@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 59,
+  "slug": "algebrabalance",
+  "variant": 2,
+  "koreanName": "방정식 저울",
+  "variationName": "기울어진 수량 비교",
+  "assetId": "ew3d-prop-edu-algebrabalance-002",
+  "glb": "ew3d-prop-edu-algebrabalance-002-v1.glb",
+  "preview": "ew3d-prop-edu-algebrabalance-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.681,
+    "height": 0.7985
+  },
+  "triangles": 512,
+  "bytes": 70764,
+  "meshSHA256": "6f531f14be6f561207ce597c60da275d6d1c545dd6b5f5b2522494715e241cdc",
+  "features": [
+    "tilted balance and unequal quantities"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

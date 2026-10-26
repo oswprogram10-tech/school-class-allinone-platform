@@ -1,0 +1,35 @@
+{
+  "number": 64,
+  "slug": "backdrop",
+  "koreanName": "먼 배경 실루엣",
+  "variant": 3,
+  "variantName": "먼 섬",
+  "group": "성취·행사·계절",
+  "folder": "seasonal-reward-props",
+  "assetId": "ew3d-seasonal-reward-backdrop-003",
+  "glb": "seasonal-reward-props/ew3d-seasonal-reward-backdrop-003-v1.glb",
+  "preview": "seasonal-reward-props/ew3d-seasonal-reward-backdrop-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 11.7933,
+    "depth": 4.6094,
+    "height": 3.216
+  },
+  "triangles": 1332,
+  "bytes": 172728,
+  "geometrySHA256": "9afa7df0f4601ed9b648aa43febf37a3b2fe3612a7ae1e80b9f465dddcf2f3ce",
+  "fileSHA256": "97679eb9b946798ae3bfb342bc49e97fbf2a9257c6213f1f76248b8ed5a2a3ab",
+  "anchors": {},
+  "regions": [],
+  "notes": [
+    "Distant background only: exclude from collision, selection and walkable ground."
+  ],
+  "rule": "지도 크기에 맞춘 별도 범위. 적은 면과2~3겹 색으로 깊이를 표현하고 실제 이동 영역·선택 대상과 구별합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "non-blocking decoration",
+  "animation": "static; none"
+}

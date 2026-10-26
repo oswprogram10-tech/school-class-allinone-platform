@@ -1,0 +1,143 @@
+{
+  "number": 50,
+  "localIndex": 9,
+  "groupNumber": 5,
+  "group": "책장·선반",
+  "koreanName": "레일 이동식 서가",
+  "scientificName": "rail archive shelf",
+  "slug": "rail-archive-shelf",
+  "form": "rail-archive-shelf",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "1열·4단 수납 · 보강·분할형",
+  "designFeatures": [
+    "1열·4단 수납",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-rail-archive-shelf-002-v1",
+  "glb": "050-rail-archive-shelf/ew3d-interior-200-rail-archive-shelf-002-v1.glb",
+  "preview": "050-rail-archive-shelf/ew3d-interior-200-rail-archive-shelf-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.0832,
+    "depth": 0.5114,
+    "height": 1.68
+  },
+  "triangles": 1164,
+  "bytes": 156536,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.6911999999999999,
+        0.129,
+        -0.029925000000000007
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        -0.6911999999999999,
+        0.51775,
+        -0.029925000000000007
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        -0.6911999999999999,
+        0.9065,
+        -0.029925000000000007
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        -0.6911999999999999,
+        1.2952500000000002,
+        -0.029925000000000007
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        0.0,
+        0.129,
+        -0.029925000000000007
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        0.0,
+        0.51775,
+        -0.029925000000000007
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-06": {
+      "position": [
+        0.0,
+        0.9065,
+        -0.029925000000000007
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-07": {
+      "position": [
+        0.0,
+        1.2952500000000002,
+        -0.029925000000000007
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-08": {
+      "position": [
+        0.6911999999999999,
+        0.129,
+        -0.029925000000000007
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-09": {
+      "position": [
+        0.6911999999999999,
+        0.51775,
+        -0.029925000000000007
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-10": {
+      "position": [
+        0.6911999999999999,
+        0.9065,
+        -0.029925000000000007
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-11": {
+      "position": [
+        0.6911999999999999,
+        1.2952500000000002,
+        -0.029925000000000007
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "6fda25228a2a2f1da3cbe4299468e1670e9eabafebf8816af834be94d150dd88",
+  "fileSHA256": "39f48b405bf5e926e2805ae75f17922230a7470a92922a1024fce233f1671f33",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

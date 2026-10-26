@@ -1,0 +1,65 @@
+{
+  "number": 284,
+  "koreanName": "좀개구리밥",
+  "scientificName": "Lemna minor",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "duckweed",
+  "height": 0.018,
+  "seed": 137824158,
+  "variantCount": 2,
+  "slug": "lemna-minor",
+  "source": {
+    "title": "NC State Extension Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "작은 엽상체와 뿌리",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-lemna-minor-002-v1",
+  "glb": "284-lemna-minor/ew3d-nature-landscape-plus-lemna-minor-002-v1.glb",
+  "preview": "284-lemna-minor/ew3d-nature-landscape-plus-lemna-minor-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5036,
+    "depth": 0.523,
+    "height": 0.134
+  },
+  "triangles": 6688,
+  "bytes": 848644,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        -0.010087755748126592,
+        0.133,
+        0.0074630143695863516
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        -0.010087755748126592,
+        -0.007000000000000006,
+        0.0074630143695863516
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "556ffc548721855f08942b133577abe6adc138df28b3b9200c43ab4dccfa21e7",
+  "fileSHA256": "811429ef6502d7aa585d3ef1a0403840e2e02eea30052b733bff77c42a4adf3b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

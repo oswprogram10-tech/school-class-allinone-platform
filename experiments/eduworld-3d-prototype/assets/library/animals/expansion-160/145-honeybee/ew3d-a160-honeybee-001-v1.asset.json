@@ -1,0 +1,143 @@
+{
+  "number": 145,
+  "groupNumber": 19,
+  "group": "날개·꽃 주변 관찰 곤충",
+  "koreanName": "꿀벌",
+  "slug": "honeybee",
+  "silhouetteCue": "머리·가슴·배·두 쌍 날개·다리",
+  "habitat": "풀밭·정원·숲",
+  "placement": "ground",
+  "scaleClass": "미소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/145-honeybee/ew3d-a160-honeybee-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "honeybee",
+  "form": "honeybee",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-honeybee-001-v1",
+  "glb": "145-honeybee/ew3d-a160-honeybee-001-v1.glb",
+  "preview": "145-honeybee/ew3d-a160-honeybee-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0234,
+    "depth": 0.0282,
+    "height": 0.0125
+  },
+  "triangles": 1512,
+  "bytes": 199808,
+  "frontAxis": "+Z",
+  "anchors": {
+    "leg.-1.0": {
+      "position": [
+        -0.0096,
+        8.355885545204171e-05,
+        0.007475950869958817
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.1": {
+      "position": [
+        -0.0096,
+        8.355885545204171e-05,
+        0.0011759508699588175
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.2": {
+      "position": [
+        -0.0096,
+        8.355885545204171e-05,
+        -0.005124049130041181
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.0": {
+      "position": [
+        0.0096,
+        8.355885545204171e-05,
+        0.007475950869958817
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.1": {
+      "position": [
+        0.0096,
+        8.355885545204171e-05,
+        0.0011759508699588175
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.2": {
+      "position": [
+        0.0096,
+        8.355885545204171e-05,
+        -0.005124049130041181
+      ],
+      "kind": "limb-tip"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "ground-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "ground-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.00624237229410743,
+        0.014124049130041182
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "세 몸 구역·여섯 다리·두 쌍의 밝은 불투명 날개·배의 줄"
+  ],
+  "anatomy": {
+    "bodyPlan": "adult-insect",
+    "legCount": 6,
+    "antennaCount": 2,
+    "visibleBodyRegions": 3,
+    "wingCountRepresented": 4
+  },
+  "recommendedDisplayScale": 10.62018395850501,
+  "appliedScale": 1.0,
+  "geometrySHA256": "f1331db7b656271e9a018700a74425e5ac0c2cfee6b07fa813c61823dcfb1679",
+  "fileSHA256": "b9b741004c4172729bc7c0403a6fbe876262579fab0ea61f7e3d6f3371a85c1f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "number": 54,
+  "groupNumber": 9,
+  "group": "공공·생활 서비스 차량",
+  "name": "견인차",
+  "slug": "tow-truck",
+  "identifyingStructure": "견인 붐 또는 경사진 운반대",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "견인차",
+  "scientificName": "tow truck",
+  "form": "tow-truck",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "보강 프레임·확장형",
+  "visualSignature": "2축 바퀴 · 분리 운전석 · 견인 붐·실제 후크 · 서비스 장비 구성 2",
+  "designFeatures": [
+    "2축 바퀴",
+    "분리 운전석",
+    "견인 붐·실제 후크",
+    "서비스 장비 구성 2"
+  ],
+  "assetId": "ew3d-v96-tow-truck-002-v1",
+  "glb": "054-tow-truck/ew3d-v96-tow-truck-002-v1.glb",
+  "preview": "054-tow-truck/ew3d-v96-tow-truck-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4147,
+    "depth": 4.0391,
+    "height": 1.4998
+  },
+  "triangles": 1684,
+  "bytes": 221164,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.585,
+        0.2632305362890924,
+        0.9753453117904848
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.585,
+        0.2632305362890924,
+        0.9753453117904848
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.585,
+        0.2632305362890924,
+        -1.3094546882095153
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.585,
+        0.2632305362890924,
+        -1.3094546882095153
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "cab-4": {
+      "position": [
+        -0.0,
+        0.8787305362890923,
+        -1.4165546882095152
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -2.019554688209515
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "a885e540076820a749cb4983705a570d798f26b3ac731381ca1517ec40030d7f",
+  "fileSHA256": "21beeb7970fadaaca23abbe506e82313a92e5bef947b4c34f52f3d57524f59fb",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

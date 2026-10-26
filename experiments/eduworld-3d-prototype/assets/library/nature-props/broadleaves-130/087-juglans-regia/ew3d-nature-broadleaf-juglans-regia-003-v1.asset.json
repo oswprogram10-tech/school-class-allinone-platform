@@ -1,0 +1,80 @@
+{
+  "number": 87,
+  "koreanName": "호두나무",
+  "scientificName": "Juglans regia",
+  "slug": "juglans-regia",
+  "groupNumber": 18,
+  "group": "견과·열매 나무",
+  "architecture": "nut",
+  "leafType": "compound",
+  "signature": "큰 깃꼴겹잎·둥근 풋호두",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-juglans-regia-003-v1",
+  "glb": "087-juglans-regia/ew3d-nature-broadleaf-juglans-regia-003-v1.glb",
+  "preview": "087-juglans-regia/ew3d-nature-broadleaf-juglans-regia-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.5935,
+    "depth": 5.7585,
+    "height": 5.5217
+  },
+  "triangles": 4128,
+  "bytes": 527984,
+  "geometrySHA256": "4b11c29dc65f3ca3c1c0b3f58ee3537be4f982a3e0d803f8f196603881bef1cf",
+  "fileSHA256": "bfb482f351e7f8369ae6511b63fe7f7114a605d8085e2a5cc3a072123bf7fd2f",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.14403716028963376,
+        0.008220170839016388,
+        -0.20216086268860534
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.027375008753683386,
+        1.8271001708390164,
+        -0.06486654803664729
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.6541947519808042,
+        4.441740170839017,
+        0.185714813799212
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.2864736,
+      "height": 1.81888,
+      "center": [
+        0.14403716028963376,
+        0.9176601708390164,
+        -0.20216086268860534
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

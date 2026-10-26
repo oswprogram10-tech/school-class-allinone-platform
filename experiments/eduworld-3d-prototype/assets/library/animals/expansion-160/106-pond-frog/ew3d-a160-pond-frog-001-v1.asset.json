@@ -1,0 +1,183 @@
+{
+  "number": 106,
+  "groupNumber": 14,
+  "group": "양서류",
+  "koreanName": "참개구리",
+  "slug": "pond-frog",
+  "silhouetteCue": "큰 뒷다리·넓은 입·등의 선",
+  "habitat": "연못·습지·숲·관찰 수조",
+  "placement": "ground",
+  "scaleClass": "미소형–소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/106-pond-frog/ew3d-a160-pond-frog-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "pond frog",
+  "form": "pond-frog",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-pond-frog-001-v1",
+  "glb": "106-pond-frog/ew3d-a160-pond-frog-001-v1.glb",
+  "preview": "106-pond-frog/ew3d-a160-pond-frog-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.116,
+    "depth": 0.0995,
+    "height": 0.0616
+  },
+  "triangles": 1978,
+  "bytes": 260064,
+  "frontAxis": "+Z",
+  "anchors": {
+    "hind.-1.root": {
+      "position": [
+        -0.020999999999999998,
+        0.0324,
+        -0.027297080553099318
+      ],
+      "kind": "limb-root"
+    },
+    "hind.-1.tip": {
+      "position": [
+        -0.0528,
+        0.0035099999999999997,
+        -0.04409708055309931
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.-1.contact": {
+      "position": [
+        -0.0528,
+        0.0,
+        -0.04409708055309931
+      ],
+      "kind": "ground-contact"
+    },
+    "front.-1.root": {
+      "position": [
+        -0.020999999999999998,
+        0.0324,
+        0.015902919446900678
+      ],
+      "kind": "limb-root"
+    },
+    "front.-1.tip": {
+      "position": [
+        -0.0372,
+        0.0035099999999999997,
+        0.03270291944690068
+      ],
+      "kind": "limb-tip"
+    },
+    "front.-1.contact": {
+      "position": [
+        -0.0372,
+        0.0,
+        0.03270291944690068
+      ],
+      "kind": "ground-contact"
+    },
+    "hind.1.root": {
+      "position": [
+        0.020999999999999998,
+        0.0324,
+        -0.027297080553099318
+      ],
+      "kind": "limb-root"
+    },
+    "hind.1.tip": {
+      "position": [
+        0.0528,
+        0.0035099999999999997,
+        -0.04409708055309931
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.1.contact": {
+      "position": [
+        0.0528,
+        0.0,
+        -0.04409708055309931
+      ],
+      "kind": "ground-contact"
+    },
+    "front.1.root": {
+      "position": [
+        0.020999999999999998,
+        0.0324,
+        0.015902919446900678
+      ],
+      "kind": "limb-root"
+    },
+    "front.1.tip": {
+      "position": [
+        0.0372,
+        0.0035099999999999997,
+        0.03270291944690068
+      ],
+      "kind": "limb-tip"
+    },
+    "front.1.contact": {
+      "position": [
+        0.0372,
+        0.0,
+        0.03270291944690068
+      ],
+      "kind": "ground-contact"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.03078,
+        0.04972571318277508
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "등 반점·강한 접힌 뒷다리·넓은 입"
+  ],
+  "anatomy": {
+    "legCount": 4,
+    "frontDigitsPerFoot": 4,
+    "hindDigitsPerFoot": 5,
+    "externalGillPairs": 0,
+    "bodyPlan": "frog"
+  },
+  "recommendedDisplayScale": 2.5869205298013243,
+  "appliedScale": 1.0,
+  "geometrySHA256": "084015ffd76d8552e2ef2f4931dea535330794beb847dc429a0424695538463d",
+  "fileSHA256": "353a883271c81c3abb6a485e8037b51ef5c50eb70440c6090c22a7e977a46c94",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

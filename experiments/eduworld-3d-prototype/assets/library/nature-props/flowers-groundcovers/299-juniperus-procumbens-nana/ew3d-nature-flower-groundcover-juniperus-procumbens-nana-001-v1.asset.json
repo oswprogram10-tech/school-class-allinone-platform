@@ -1,0 +1,78 @@
+{
+  "number": 299,
+  "koreanName": "왜성향나무",
+  "scientificName": "Juniperus procumbens Nana",
+  "modeledTaxon": "Juniperus procumbens Nana",
+  "slug": "juniperus-procumbens-nana",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "horticultural-form",
+  "scopeNote": "",
+  "sourceLabels": [
+    "왜성향나무"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-juniperus-procumbens-nana-001-v1",
+  "glb": "299-juniperus-procumbens-nana/ew3d-nature-flower-groundcover-juniperus-procumbens-nana-001-v1.glb",
+  "preview": "299-juniperus-procumbens-nana/ew3d-nature-flower-groundcover-juniperus-procumbens-nana-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7849,
+    "depth": 0.8918,
+    "height": 0.2356
+  },
+  "triangles": 6180,
+  "bytes": 785512,
+  "habit": "conifer-mat",
+  "floralArchitecture": "foliage",
+  "leafType": "scale",
+  "signature": "conifer-mat / foliage / scale 잎",
+  "petalColor": "97B7A6",
+  "foliageColor": "9AB8A3",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0258832258581993,
+        0.00578909234034894,
+        0.07806330227705552
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.08286146329936389,
+        0.00578909234034894,
+        0.07806330227705552
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.07702928030887635,
+        0.00578909234034894,
+        0.17234019937184752
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.04240332419483342,
+        0.00578909234034894,
+        -0.11018866002843278
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "63b31b44d7ad4ce80c348f22d2fb8b4953425d5480e661c7991347dfc23072a8",
+  "fileSHA256": "ac2488743259aad2a395b92c3d424d66982aa0c7ce7161290f9fb27ede0bd695",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

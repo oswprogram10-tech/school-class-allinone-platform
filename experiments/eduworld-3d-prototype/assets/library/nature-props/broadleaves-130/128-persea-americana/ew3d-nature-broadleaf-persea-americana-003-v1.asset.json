@@ -1,0 +1,80 @@
+{
+  "number": 128,
+  "koreanName": "아보카도나무",
+  "scientificName": "Persea americana",
+  "slug": "persea-americana",
+  "groupNumber": 26,
+  "group": "열대·아열대 나무",
+  "architecture": "avocado",
+  "leafType": "large-oval",
+  "signature": "큰 타원형 잎·녹색 배 모양 열매",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-persea-americana-003-v1",
+  "glb": "128-persea-americana/ew3d-nature-broadleaf-persea-americana-003-v1.glb",
+  "preview": "128-persea-americana/ew3d-nature-broadleaf-persea-americana-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.8724,
+    "depth": 6.9444,
+    "height": 4.7642
+  },
+  "triangles": 3468,
+  "bytes": 444948,
+  "geometrySHA256": "50f6795253c9ae05f2623eda522efb5b6758235e1645f62ad58c292197ba5161",
+  "fileSHA256": "0c714686df36399050388f05597e8fb90054e957ad749d4ccacbe1c231e414d4",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.007792754208806318,
+        0.01117483903679438,
+        0.07233576047433043
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.013758555665749236,
+        1.5791748390367943,
+        0.23194234955725268
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.36618553486028727,
+        3.833174839036795,
+        0.6587911403616007
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.24695999999999999,
+      "height": 1.568,
+      "center": [
+        -0.007792754208806318,
+        0.7951748390367944,
+        0.07233576047433043
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

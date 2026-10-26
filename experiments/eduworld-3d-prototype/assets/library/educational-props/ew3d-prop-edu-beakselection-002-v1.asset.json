@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 31,
+  "slug": "beakselection",
+  "variant": 2,
+  "koreanName": "새 부리 먹이 선택 게임대",
+  "variationName": "세 가지 부리 비교",
+  "assetId": "ew3d-prop-edu-beakselection-002",
+  "glb": "ew3d-prop-edu-beakselection-002-v1.glb",
+  "preview": "ew3d-prop-edu-beakselection-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.15,
+    "depth": 0.7,
+    "height": 0.74
+  },
+  "triangles": 1336,
+  "bytes": 174604,
+  "meshSHA256": "1ea52a1be6e1990d57736abaad5e779e86b2a1d5b8131576e654b1bd0f36b752",
+  "features": [
+    "three mounted bird heads with different beaks"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

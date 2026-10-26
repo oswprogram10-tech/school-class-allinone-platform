@@ -1,0 +1,77 @@
+{
+  "number": 63,
+  "koreanName": "두송",
+  "scientificName": "Juniperus communis",
+  "slug": "juniperus-communis",
+  "groupNumber": 13,
+  "group": "향나무류",
+  "architecture": "shrubjuniper",
+  "signature": "낮은 여러 줄기·청록 잎·푸른 구과",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-juniperus-communis-002-v1",
+  "glb": "063-juniperus-communis/ew3d-nature-conifer-juniperus-communis-002-v1.glb",
+  "preview": "063-juniperus-communis/ew3d-nature-conifer-juniperus-communis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.6821,
+    "depth": 3.8302,
+    "height": 3.6171
+  },
+  "triangles": 11140,
+  "bytes": 1411172,
+  "geometrySHA256": "8e878a74718482f76be750fdca52f2d5ae78a3c90ea982a3359ad3e8b70c59d1",
+  "fileSHA256": "619eab67ef95890b792878966bc5224e2dad73c6160e124052d2c374acf92da3",
+  "anchors": {
+    "root": {
+      "position": [
+        0.1318446760273252,
+        0.01014397293564106,
+        -0.18736550039380506
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.11564908100122628,
+        0.26550397293564104,
+        -0.18397588473748655
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.3087562159876871,
+        3.1861839729356407,
+        -0.3028702118995123
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.1573656,
+      "height": 0.25536,
+      "center": [
+        0.1318446760273252,
+        0.13782397293564105,
+        -0.18736550039380506
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

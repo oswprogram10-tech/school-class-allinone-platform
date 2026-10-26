@@ -1,0 +1,33 @@
+{
+  "number": 31,
+  "slug": "bird",
+  "koreanName": "새",
+  "variant": 3,
+  "variantName": "왜가리",
+  "group": "동물",
+  "folder": "animals",
+  "assetId": "ew3d-animals-bird-003",
+  "glb": "animals/ew3d-animals-bird-003-v1.glb",
+  "preview": "animals/ew3d-animals-bird-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4501,
+    "depth": 0.8085,
+    "height": 1.1264
+  },
+  "triangles": 514,
+  "bytes": 70056,
+  "geometrySHA256": "75d707d25b9c1ce551124710e0e37bc331d6f70f78e6e7b509bfc1378bd39e68",
+  "fileSHA256": "2fa74f5bc1f9e344920879de04e11c37bb07315a7430383693410665af828d3f",
+  "anchors": {},
+  "regions": [],
+  "notes": [],
+  "rule": "몸길이0.15~0.8. 서 있는 형과 나는 형의 기준점을 구별하고 수변·육지·공중 배치 높이를 기록합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "non-blocking decoration",
+  "animation": "static; none"
+}

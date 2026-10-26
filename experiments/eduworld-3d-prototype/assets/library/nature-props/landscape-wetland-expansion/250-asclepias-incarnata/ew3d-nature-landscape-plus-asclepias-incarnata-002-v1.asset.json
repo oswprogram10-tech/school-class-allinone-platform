@@ -1,0 +1,57 @@
+{
+  "number": 250,
+  "koreanName": "습지아스클레피아스",
+  "scientificName": "Asclepias incarnata",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "pink-umbel",
+  "height": 0.65,
+  "seed": 604910728,
+  "variantCount": 2,
+  "slug": "asclepias-incarnata",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "분홍 산형 꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-asclepias-incarnata-002-v1",
+  "glb": "250-asclepias-incarnata/ew3d-nature-landscape-plus-asclepias-incarnata-002-v1.glb",
+  "preview": "250-asclepias-incarnata/ew3d-nature-landscape-plus-asclepias-incarnata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7343,
+    "depth": 0.752,
+    "height": 0.6486
+  },
+  "triangles": 5776,
+  "bytes": 734176,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.05302160664188049,
+        0.0007979696007942851,
+        0.042557027269687325
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "a87fa9d49e83f229be73e9967c965fd1d69353a8005b31fa0a62443bff1aa432",
+  "fileSHA256": "b94bab5eb615fcb6a81691b14e9fc5a21eb479ac4648a7ad356f2618cc970479",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

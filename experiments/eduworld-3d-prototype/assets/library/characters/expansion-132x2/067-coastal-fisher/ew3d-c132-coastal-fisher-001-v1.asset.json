@@ -1,0 +1,168 @@
+{
+  "number": 67,
+  "groupNumber": 12,
+  "group": "어업·해양",
+  "name": "연안 어업 종사자",
+  "slug": "coastal-fisher",
+  "kind": "character",
+  "identifyingFeatures": "방수 작업복·그물·어구 가방",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "연안 어업 종사자",
+  "scientificName": "coastal fisher",
+  "form": "coastal-fisher",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-coastal-fisher-001-v1",
+  "glb": "067-coastal-fisher/ew3d-c132-coastal-fisher-001-v1.glb",
+  "preview": "067-coastal-fisher/ew3d-c132-coastal-fisher-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7903,
+    "depth": 0.45,
+    "height": 1.7654
+  },
+  "nominalBodyHeightGameUnits": 1.714,
+  "triangles": 1370,
+  "bytes": 183628,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2873957470102998,
+        0.9198038084246971,
+        0.03708886324293133
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2763549742822564,
+        0.9198038084246971,
+        0.09148586266589727
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.0737638947310153,
+        1.5241050201961914,
+        0.14390478938257356
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.03305203140862694,
+        1.5241050201961914,
+        0.14390478938257356
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.020355931661194177,
+        1.50333525678015,
+        -0.027198499711482985
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.020355931661194177,
+        0.0,
+        0.007417772648586264
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.13409511227285026,
+        0.0,
+        0.007417772648586264
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.0933832489504619,
+        0.0,
+        0.007417772648586264
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.020355931661194177,
+        1.0088170802077323,
+        0.5464425851125215
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.020355931661194177,
+        0.05,
+        0.2250057703404501
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "rain 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "lifevest 착용 소품",
+    "net 손 도구",
+    "net 역할 소품"
+  ],
+  "roleConfiguration": {
+    "wear": "rain",
+    "headgear": "cap",
+    "primary": "net",
+    "secondary": "lifevest",
+    "pose": "single"
+  },
+  "visualSignature": "둥근 곱슬 머리 · rain 역할 의상 · single 정적 자세 · cap 머리 장비 · lifevest 착용 소품 · net 손 도구 · net 역할 소품",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "cd80196c9a7eaccc8f378f00702c0fce2278edc477e292fb92e90fea1ff885d6",
+  "fileSHA256": "7e32676260cfa8c1ff13e42f25db7bd08e66151cd464eb83641e2121c354530a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role"
+}

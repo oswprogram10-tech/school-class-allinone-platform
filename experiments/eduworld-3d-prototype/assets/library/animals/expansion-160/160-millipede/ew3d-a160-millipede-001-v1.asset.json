@@ -1,0 +1,93 @@
+{
+  "number": 160,
+  "groupNumber": 20,
+  "group": "지상·습지의 소형 관찰 생물",
+  "koreanName": "노래기",
+  "slug": "millipede",
+  "silhouetteCue": "원통형 마디 몸·여러 짧은 다리",
+  "habitat": "흙·낙엽·풀밭·습지",
+  "placement": "ground",
+  "scaleClass": "미소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/160-millipede/ew3d-a160-millipede-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "millipede",
+  "form": "millipede",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-millipede-001-v1",
+  "glb": "160-millipede/ew3d-a160-millipede-001-v1.glb",
+  "preview": "160-millipede/ew3d-a160-millipede-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.027,
+    "depth": 0.0801,
+    "height": 0.0105
+  },
+  "triangles": 3264,
+  "bytes": 418872,
+  "frontAxis": "+Z",
+  "anchors": {
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "ground-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "ground-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.005257279299416045,
+        0.04003181553427312
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "대부분 몸통 마디당 두 쌍의 짧은 다리·둥근 분절·더듬이"
+  ],
+  "anatomy": {
+    "bodyPlan": "millipede",
+    "trunkSegmentsRepresented": 17,
+    "legPairPattern": "simplified: first 3 leg-bearing rings one pair; remaining middle rings two pairs; terminal rings legless"
+  },
+  "recommendedDisplayScale": 3.747019664186301,
+  "appliedScale": 1.0,
+  "geometrySHA256": "90951d71fb789b97520c70f7810e04c954f323f7207018d4bd3299a876ed8528",
+  "fileSHA256": "9f1dca9ba3fe263d30c792415e691397fe5c7cb1322ababcfbf86ce9b670c095",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

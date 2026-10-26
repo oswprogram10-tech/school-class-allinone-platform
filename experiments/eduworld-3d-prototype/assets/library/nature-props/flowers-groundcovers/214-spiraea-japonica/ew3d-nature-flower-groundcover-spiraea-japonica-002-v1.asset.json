@@ -1,0 +1,62 @@
+{
+  "number": 214,
+  "koreanName": "일본조팝나무",
+  "scientificName": "Spiraea japonica",
+  "modeledTaxon": "Spiraea japonica",
+  "slug": "spiraea-japonica",
+  "groupNumber": 5,
+  "group": "꽃 관목",
+  "groups": [
+    "꽃 관목"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "일본조팝나무"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-spiraea-japonica-002-v1",
+  "glb": "214-spiraea-japonica/ew3d-nature-flower-groundcover-spiraea-japonica-002-v1.glb",
+  "preview": "214-spiraea-japonica/ew3d-nature-flower-groundcover-spiraea-japonica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8323,
+    "depth": 0.8011,
+    "height": 0.5395
+  },
+  "triangles": 12410,
+  "bytes": 1570380,
+  "habit": "shrub",
+  "floralArchitecture": "corymb",
+  "leafType": "oval",
+  "signature": "shrub / corymb / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "E1B6C9",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.011750911130664038,
+        0.0,
+        -0.03286920717534414
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.011750911130664038,
+        0.0,
+        -0.03286920717534414
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "edc7c7f1e06985929a829b142f503f8e2cea27ba43591c8badaed12f01611930",
+  "fileSHA256": "c70026dbbd08293e1399e33cc873944a08e4fcca512a515ec2211c5b991c9c81",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

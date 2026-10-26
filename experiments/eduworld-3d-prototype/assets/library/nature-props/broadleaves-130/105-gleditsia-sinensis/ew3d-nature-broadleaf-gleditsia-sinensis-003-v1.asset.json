@@ -1,0 +1,80 @@
+{
+  "number": 105,
+  "koreanName": "조각자나무",
+  "scientificName": "Gleditsia sinensis",
+  "slug": "gleditsia-sinensis",
+  "groupNumber": 21,
+  "group": "콩과 나무",
+  "architecture": "legume",
+  "leafType": "compound",
+  "signature": "굵은 가시·큰 긴 꼬투리",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-gleditsia-sinensis-003-v1",
+  "glb": "105-gleditsia-sinensis/ew3d-nature-broadleaf-gleditsia-sinensis-003-v1.glb",
+  "preview": "105-gleditsia-sinensis/ew3d-nature-broadleaf-gleditsia-sinensis-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.8386,
+    "depth": 5.729,
+    "height": 5.2431
+  },
+  "triangles": 3928,
+  "bytes": 502928,
+  "geometrySHA256": "f0f5e5b8b9f5199f8a889f9e2bfa6744670690abf642581dc3092ead76a4060f",
+  "fileSHA256": "5e6b212af1f19ce63d135f6d0d1538a256aeb63e382622d258ba482f574b11b5",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.21622760524221984,
+        0.014763385911597126,
+        -0.2992997076320931
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.016684919491805866,
+        1.739563385911597,
+        -0.2513256603191736
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.44021676396854803,
+        4.218963385911597,
+        -0.4339350161234536
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.27165599999999995,
+      "height": 1.7247999999999999,
+      "center": [
+        0.21622760524221984,
+        0.877163385911597,
+        -0.2992997076320931
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

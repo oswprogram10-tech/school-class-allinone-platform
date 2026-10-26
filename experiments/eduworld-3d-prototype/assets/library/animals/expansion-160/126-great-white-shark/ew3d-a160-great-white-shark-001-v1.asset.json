@@ -1,0 +1,120 @@
+{
+  "number": 126,
+  "groupNumber": 16,
+  "group": "바다 어류",
+  "koreanName": "백상아리",
+  "slug": "great-white-shark",
+  "silhouetteCue": "큰 방추형 몸·삼각 등지느러미·입",
+  "habitat": "바다·해양 관찰 수조",
+  "placement": "underwater",
+  "scaleClass": "소형–초대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/126-great-white-shark/ew3d-a160-great-white-shark-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "great white shark",
+  "form": "great-white-shark",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-great-white-shark-001-v1",
+  "glb": "126-great-white-shark/ew3d-a160-great-white-shark-001-v1.glb",
+  "preview": "126-great-white-shark/ew3d-a160-great-white-shark-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.1437,
+    "depth": 3.5543,
+    "height": 1.606
+  },
+  "triangles": 836,
+  "bytes": 114668,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.25916384198551656,
+        0.6536935165033579,
+        1.6079600713045825
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.25916384198551634,
+        0.6536935165033579,
+        1.6079600713045825
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "swim-centre": {
+      "position": [
+        -1.1102230246251565e-16,
+        0.6098901098901097,
+        0.27617098420819786
+      ],
+      "kind": "swim-centre"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.8030219780219778,
+        1.7771257190885053
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "유선형 몸·삼각 등지느러미·다섯 아가미 틈"
+  ],
+  "anatomy": {
+    "eyeCountRepresented": 2,
+    "bodyPlan": "fish",
+    "pectoralFinCount": 2,
+    "tailFinPlane": "vertical-YZ"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "f7e0064f1ebf39519ad32119e966676dc292bb4fdc82f2c2a5de5a7238e8713c",
+  "fileSHA256": "d69d5380798a8292a24bc2ba68d56fda0e1470ae0fdf3f8373056b9a47dd2286",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

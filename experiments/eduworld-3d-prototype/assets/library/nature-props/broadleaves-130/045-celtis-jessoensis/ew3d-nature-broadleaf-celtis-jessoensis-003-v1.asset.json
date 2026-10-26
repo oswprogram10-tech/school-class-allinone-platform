@@ -1,0 +1,80 @@
+{
+  "number": 45,
+  "koreanName": "풍게나무",
+  "scientificName": "Celtis jessoensis",
+  "slug": "celtis-jessoensis",
+  "groupNumber": 9,
+  "group": "느티·팽나무 계열",
+  "architecture": "shade",
+  "leafType": "toothed",
+  "signature": "난형 잎·가벼운 잔가지",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-celtis-jessoensis-003-v1",
+  "glb": "045-celtis-jessoensis/ew3d-nature-broadleaf-celtis-jessoensis-003-v1.glb",
+  "preview": "045-celtis-jessoensis/ew3d-nature-broadleaf-celtis-jessoensis-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.3089,
+    "depth": 6.8108,
+    "height": 5.6281
+  },
+  "triangles": 3096,
+  "bytes": 397348,
+  "geometrySHA256": "7ac7aea4a9b73b9493a289c80c2775b7856eaf28d530d13278460961e2b75494",
+  "fileSHA256": "1d2b0c56342da92777bdaebdcb0a48d0d68e390c07c09bb8c048d501e72b3764",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.02150514572436446,
+        0.019579741127248553,
+        -0.16015224163055009
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.05455923751134824,
+        1.4650797411272485,
+        -0.1259052134044813
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.24511700141512274,
+        4.529539741127249,
+        -0.6943163440468689
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.37883663999999995,
+      "height": 1.4455,
+      "center": [
+        0.02150514572436446,
+        0.7423297411272486,
+        -0.16015224163055009
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

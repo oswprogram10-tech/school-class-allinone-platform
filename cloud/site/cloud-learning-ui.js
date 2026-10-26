@@ -195,6 +195,7 @@ const CloudLearningUI = (() => {
     });
     const tools = card(parent, '학습·피드백 도구');
     empty(tools, '공통 피드백·동료 피드백 검토는 과제 제출 현황에서, 학생별 지원·음성 피드백 대체 글은 채점 화면에서 사용합니다. 글쓰기 도움은 교사가 승인한 비계를 학생 과제 화면에 표시합니다.');
+    tools.append(button('마켓플레이스(문항·게임 검색·공유)', () => { location.href = '/marketplace.html'; }, true));
     tools.append(button('수업 템플릿·학급 약속', () => render('templates'), true));
     if (can('read')) tools.append(button('과제·제출·채점', () => render('assignments'), true));
     if (can('analyze')) tools.append(button('학생·학급 학습 분석', () => render('statistics'), true));
@@ -285,12 +286,12 @@ const CloudLearningUI = (() => {
         await render('foundation'); notice('학생 처리 기록을 저장했습니다.');
       }); save.disabled=!students.length; box.append(save);
     });
-    await section(parent,'수업 전 점검과 간편 입장',async box => {
+    await section(parent,'수업 전 점검과 학생 로그인',async box => {
       const check=await api(query('lesson-preflight',{class_id:classId}));
       add(box,el('p','활성 학생 계정 '+check.active_student_accounts+'명 · 기기 수나 현재 접속 수가 아닙니다.'),
         el('p',check.free_bytes===null || check.free_bytes===undefined ? '관리형 클라우드 저장소의 남은 디스크 공간은 이 화면에서 측정하지 않습니다.' : '남은 저장 공간 '+(check.free_bytes/1024**3).toFixed(1)+'GB'),
         el('p','최근 완료 백업: '+when(check.latest_backup_at)),el('p','학생 기기와 학교망의 실제 접속·인쇄는 별도로 확인해 주세요. 수업 종료 백업은 내 백업 정책에서 별도로 선택할 수 있습니다.'));
-      let entryBase=null;
+      let studentLoginUrl=null;
       try {
         const response=await fetch('/api/status',{cache:'no-store'});
         if (!response.ok) throw new Error('학생 입장 주소를 불러오지 못했습니다.');
@@ -298,31 +299,38 @@ const CloudLearningUI = (() => {
         if (!status.student_direct_url) throw new Error('학생 입장 주소가 없습니다.');
         const base=new URL(status.student_direct_url,location.origin);
         if (base.origin!==location.origin || !['http:','https:'].includes(base.protocol)) throw new Error('학생 입장 주소를 확인해 주세요.');
-        entryBase=new URL('lesson-entry.html',base); box.append(el('p','학생 주소: '+new URL('essay.html',base).href));
+        studentLoginUrl=new URL('essay.html',base);
       } catch(error) { box.append(el('p',error.message,{className:'error'})); }
-      const minutes=field(box,'입장 유효 시간 (분, 5~120)','lessonMinutes',30,'number'); minutes.min=5; minutes.max=120; minutes.step=1;
       const cards=el('div',null,{className:'entry-cards'}); box.append(cards);
-      const open=button('수업 열기·일회용 QR 카드 발급',async () => {
-        const duration=Number(minutes.value);
-        if (!Number.isInteger(duration)||duration<5||duration>120) throw new Error('입장 유효 시간은 5~120분의 정수로 입력해 주세요.');
-        const lesson=await api('lesson-open',{class_id:classId,minutes:duration});
-        cards.replaceChildren(el('p','입장 카드는 '+when(lesson.expires_at||lesson.expires)+'까지 한 번 사용할 수 있습니다. 새로고침 후 다시 조회할 수 없습니다.'));
-        list(lesson.cards).forEach(item => {
-          const row=el('section',null,{className:'entry-card'}),url=new URL(entryBase); url.hash='token='+encodeURIComponent(item.token);
-          row.append(el('h3',item.number+' · '+item.name)); const qr=el('div'); row.append(qr);
-          if(typeof QRCode!=='undefined') new QRCode(qr,{text:url.href,width:128,height:128,correctLevel:QRCode.CorrectLevel.M});
-          row.append(el('a','학생 입장 카드 열기',{href:url.href})); cards.append(row);
-        });
-        cards.append(button('입장 카드 인쇄',() => {
+      if(studentLoginUrl) {
+        cards.append(el('p','학생은 이 QR로 로그인 화면을 열고 학생 ID와 6자리 접속 코드를 입력합니다. QR에는 수업 토큰이나 학생별 정보가 들어 있지 않습니다.'),
+          el('p','학생 로그인 주소: '+studentLoginUrl.href));
+        const row=el('section',null,{className:'entry-card'}),qr=el('div');
+        row.append(el('h3','학생용 프로그램 로그인'));
+        if(typeof QRCode!=='undefined') new QRCode(qr,{text:studentLoginUrl.href,width:180,height:180,correctLevel:QRCode.CorrectLevel.M});
+        else qr.append(el('p','QR 표시 기능을 불러오지 못했습니다. 아래 링크를 사용해 주세요.'));
+        row.append(qr,el('a','학생 로그인 화면 열기',{href:studentLoginUrl.href})); cards.append(row);
+        cards.append(button('학생 로그인 QR 인쇄',() => {
           document.body.classList.add('print-entry');
           const finish=() => { document.body.classList.remove('print-entry'); window.removeEventListener('afterprint',finish); };
           window.addEventListener('afterprint',finish); window.print();
-        },true));
-        open.disabled=true; notice('입장 카드를 발급했습니다. 다른 학생에게 카드를 공유하지 않도록 안내하세요.');
-      }); open.disabled=!entryBase; box.append(open);
+        },true),el('p','이 QR은 수업 시간과 관계없이 학생 로그인 화면으로 연결됩니다. 게임 참여 QR은 로그인 후 별도로 사용합니다.'));
+      }
+      const minutes=field(box,'수업 운영 시간 (분, 5~120)','lessonMinutes',30,'number'); minutes.min=5; minutes.max=120; minutes.step=1;
+      const activeLesson=list(check.lessons).find(lesson=>{
+        const expiry=date(lesson.expires_at||lesson.expires)?.getTime()||0;
+        return !lesson.closed_at&&expiry>Date.now();
+      });
+      if(activeLesson) box.append(el('p','현재 수업이 진행 중입니다. 학생 로그인 QR은 계속 사용할 수 있습니다.'));
+      const open=button('수업 운영 기록 시작',async () => {
+        const duration=Number(minutes.value);
+        if (!Number.isInteger(duration)||duration<5||duration>120) throw new Error('수업 운영 시간은 5~120분의 정수로 입력해 주세요.');
+        await api('lesson-open',{class_id:classId,minutes:duration,issue_cards:false});
+        await render('foundation'); notice('수업 운영 기록을 시작했습니다. 학생 로그인 QR은 계속 사용할 수 있습니다.');
+      }); open.disabled=!studentLoginUrl||Boolean(activeLesson); box.append(open);
       for(const lesson of list(check.lessons)) {
         const row=card(box,'수업 '+when(lesson.created_at));
-        add(row,el('p',(lesson.closed_at?'종료됨':'입장 종료 시각 '+when(lesson.expires))+' · 백업 '+backupLabel(lesson.backup_state)),el('p',lesson.backup_error||''));
+        add(row,el('p',(lesson.closed_at?'종료됨':'운영 종료 예정 '+when(lesson.expires))+' · 백업 '+backupLabel(lesson.backup_state)),el('p',lesson.backup_error||''));
         if(lesson.backup_pending) {
           row.append(el('p','서버가 백업을 이어서 처리합니다.'+(lesson.backup_retry_after?' 재시도 예정: '+when(lesson.backup_retry_after):'')));
           row.append(button('종료 백업 다시 확인·진행',async()=>{
@@ -330,14 +338,141 @@ const CloudLearningUI = (() => {
             notice('종료 백업 '+backupLabel(result.backup)+(result.backup_error?' ('+result.backup_error+')':''));
           },true));
         }
-        if(!lesson.closed_at) row.append(button('수업 종료·남은 입장 카드 무효화',async () => {
-          if(!confirm('수업을 종료하고 아직 사용하지 않은 입장 카드를 무효화할까요? 수업 종료 백업을 켠 경우 정책 확인 후 백업이 시작됩니다.')) return;
+        if(!lesson.closed_at) row.append(button('수업 종료',async () => {
+          if(!confirm('수업을 종료할까요? 수업 종료 백업을 켠 경우 정책 확인 후 백업이 시작됩니다. 학생 로그인 QR은 학생 로그인 화면으로 계속 연결됩니다.')) return;
           const result=await api('lesson-close',{id:lesson.id}); await render('foundation'); notice('수업 종료 · 백업 '+backupLabel(result.backup)+(result.backup_error?' ('+result.backup_error+')':''));
         },true));
       }
     });
   };
 
+  const lessonFlowEditor = async function(parent, template) {
+    const detail = await api(query('lesson-template-detail', {id:template.id}));
+    const materials = await api(query('lesson-template-materials', {id:template.id}));
+    const problems = list(materials.problems);
+    const activityList = list(materials.activities);
+    const flow = detail.flow && Array.isArray(detail.flow.steps)
+      ? JSON.parse(JSON.stringify(detail.flow)) : {version:1,steps:[]};
+    const activityTitles = {};
+    activityList.forEach(activity => { activityTitles[activity.id] = activity.title; });
+    const kindLabels = {assignment:'과제',inquiry:'탐구 활동',game:'게임 성찰'};
+    const problemTitle = id => (problems.find(problem => problem.id === id) || {}).title || id;
+    const materialLabel = item => item.owner_material ? ' · 소유자 공유' : ' · 내 자료';
+    const stepTitle = step => {
+      if(step.kind === 'assignment') return problemTitle(step.problem_id);
+      if(step.kind === 'inquiry') return activityTitles[step.activity_id] || step.activity_id;
+      return step.game_id + (step.reflection_problem_id ? ' · ' + problemTitle(step.reflection_problem_id) : ' · 새 성찰 문제');
+    };
+    const panel = card(parent, '수업 흐름 저장·재실행 (A04) — ' + template.title);
+    panel.append(el('p','도입 질문 → 탐구 → 게임 성찰처럼 이미 만든 자료를 순서대로 묶어 저장하고 다른 학급에서 다시 배정합니다. 원본 문제·탐구 활동·게임은 바뀌지 않습니다.',{className:'muted'}));
+    panel.append(el('p',materials.notice || '내 자료와 이 수업자료 소유자가 공유한 자료만 표시합니다.',{className:'muted'}));
+    const stepsBox = card(panel,'저장된 단계');
+    let dirty = false;
+    const renderSteps = () => {
+      stepsBox.replaceChildren();
+      if(!flow.steps.length) { empty(stepsBox,'아직 저장된 단계가 없습니다.'); return; }
+      flow.steps.forEach((step,index) => {
+        const row = card(stepsBox,(index + 1) + '. ' + kindLabels[step.kind] + (step.label ? ' · ' + step.label : ''));
+        row.append(el('p','자료: ' + stepTitle(step)),button('이 단계 삭제',() => {
+          flow.steps.splice(index,1); dirty = true; renderSteps();
+        },true));
+      });
+    };
+    const builder = card(panel,'단계 추가');
+    const kind = field(builder,'활동 종류','flowKind','assignment','select');
+    option(kind,'assignment','과제 (문제 배포)');
+    option(kind,'inquiry','탐구 활동 (대상 학급에 새로 복제)');
+    option(kind,'game','게임 성찰 과제');
+    const label = field(builder,'단계 이름 (선택)','flowLabel','');
+    const refBox = el('div'); builder.append(refBox);
+    let readRef = () => null;
+    async function drawRef() {
+      refBox.replaceChildren(); readRef = () => null;
+      if(kind.value === 'assignment') {
+        const select = field(refBox,'배포할 문제','flowProblem','','select');
+        if(!problems.length) option(select,'','사용할 수 있는 문제가 없습니다');
+        problems.forEach(problem => option(select,problem.id,problem.title + materialLabel(problem)));
+        readRef = () => select.value ? {problem_id:select.value} : null;
+      } else if(kind.value === 'game') {
+        const game = field(refBox,'게임 ID','flowGameId','');
+        const reflection = field(refBox,'성찰 문제 (선택, 비우면 새 성찰 문제 생성)','flowReflection','','select');
+        option(reflection,'','새 성찰 문제 만들기');
+        problems.forEach(problem => option(reflection,problem.id,problem.title + materialLabel(problem)));
+        const launch = field(refBox,'승인·설치된 게임이면 수업 시작 시 게임 방도 함께 열기','flowLaunchRoom','','checkbox');
+        readRef = () => game.value.trim() ? {game_id:game.value.trim(),reflection_problem_id:reflection.value || undefined,
+          launch_room:launch.checked === true} : null;
+      } else {
+        const select = field(refBox,'탐구 활동','flowInquiry','','select');
+        if(!activityList.length) option(select,'','사용할 수 있는 탐구 활동이 없습니다');
+        else option(select,'','활동 선택');
+        activityList.forEach(activity => option(select,activity.id,
+          activity.title + (activity.class_id ? ' · ' + activity.class_id : '') + materialLabel(activity)));
+        readRef = () => select.value ? {activity_id:select.value} : null;
+      }
+    }
+    kind.addEventListener('change',drawRef);
+    await drawRef();
+    builder.append(button('이 단계 추가',() => {
+      const ref = readRef();
+      if(!ref) throw new Error('추가할 자료를 선택해 주세요.');
+      const step = Object.assign({kind:kind.value},ref);
+      if(label.value.trim()) step.label = label.value.trim();
+      flow.steps.push(step); dirty = true; renderSteps();
+    },true));
+    panel.append(button('수업 흐름 저장',async () => {
+      const saved = await api('lesson-flow-save',{id:template.id,flow});
+      flow.steps = saved.flow.steps; dirty = false; renderSteps();
+      notice('수업 흐름을 저장했습니다. 다른 학급에서 다시 실행할 수 있습니다.');
+    },true));
+    const runBox = card(panel,'다른 학급에 재실행');
+    const target = field(runBox,'대상 학급','flowTargetClass','','select');
+    if(!classes.length) option(target,'','먼저 학급을 만들어 주세요');
+    classes.forEach(room => option(target,room.id,room.name));
+    const startsAt = field(runBox,'시작 시간 (선택)','flowStartsAt','','datetime-local');
+    const dueAt = field(runBox,'마감 시간 (선택)','flowDueAt','','datetime-local');
+    const draft = field(runBox,'초안으로 만들기 (검토 전 권장)','flowDraft','','checkbox'); draft.checked = true;
+    const resultBox = el('div'); runBox.append(resultBox);
+    let pendingRunKey = null;
+    const statusLabels = {completed:'모든 단계 완료',partial:'일부 단계 실패',failed:'실행 실패',running:'실행 중',interrupted:'중단됨'};
+    const renderRunResult = result => {
+      resultBox.replaceChildren();
+      const summary = card(resultBox,result.replayed ? '이미 처리한 실행입니다' : '재실행 결과');
+      summary.append(el('p','상태: ' + (statusLabels[result.status] || result.status)));
+      list(result.steps).forEach((step,index) => {
+        const row = card(summary,(index + 1) + '. ' + (kindLabels[step.kind] || step.kind) + (step.label ? ' · ' + step.label : ''));
+        row.append(el('p',step.status === 'created' ? '완료' : step.status === 'blocked'
+          ? '차단됨: ' + (step.error || '실행 계약을 확인할 수 없습니다.')
+          : '실패: ' + (step.error || '알 수 없는 오류')));
+        if(step.step_key) row.append(el('p','단계 키: ' + step.step_key,{className:'muted'}));
+        if(step.assignment_id) row.append(el('p','과제 ID: ' + step.assignment_id,{className:'muted'}));
+        if(step.activity_id) row.append(el('p','탐구 활동 ID: ' + step.activity_id + (step.entry_code ? ' · 입장 코드 ' + step.entry_code : ''),{className:'muted'}));
+        if(step.room_code) row.append(el('p','게임 방 코드: ' + step.room_code,{className:'muted'}));
+      });
+      if(result.status !== 'completed') {
+        summary.append(el('p','완료된 단계는 다시 만들지 않고 실패·중단된 단계만 다시 실행합니다.'));
+        summary.append(button('실패한 단계만 다시 실행',async () => {
+          const resumed = await api('lesson-flow-resume',{run_id:result.run_id});
+          renderRunResult(resumed);
+          notice(resumed.status === 'completed' ? '남은 단계를 모두 완료했습니다.' : '일부 단계가 아직 실패했습니다. 결과를 확인해 주세요.');
+        },true));
+      }
+    };
+    runBox.append(button('이 수업 흐름 재실행',async () => {
+      if(!flow.steps.length) throw new Error('먼저 수업 흐름을 저장해 주세요.');
+      if(dirty) throw new Error('변경한 단계를 먼저 저장한 뒤 재실행해 주세요.');
+      if(!target.value) throw new Error('대상 학급을 선택해 주세요.');
+      if(!pendingRunKey) pendingRunKey = (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID() : 'flow-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+      const result = await api('lesson-flow-run',{
+        id:template.id,class_id:target.value,run_key:pendingRunKey,draft:draft.checked,
+        starts_at:startsAt.value || null,due_at:dueAt.value || null
+      });
+      pendingRunKey = null;
+      renderRunResult(result);
+      notice(result.status === 'completed' ? '수업 흐름을 재실행했습니다.' : '일부 단계가 실패했습니다. 결과를 확인해 주세요.');
+    },true));
+    renderSteps();
+    panel.scrollIntoView({behavior:'smooth',block:'start'});
+  };
   lessonTemplatesView=async function(parent) {
     const box=card(parent,'수업 템플릿·학급 AI 약속'),templates=await api('lesson-templates');
     templates.forEach(template => {
@@ -356,6 +491,8 @@ const CloudLearningUI = (() => {
         if(!confirm('수업 계획을 내 목록으로 복제할까요? 과제는 별도로 배포합니다.')) return;
         await api('lesson-template-clone',{id:template.id}); await render('templates'); notice('수업 계획을 복제했습니다. 과제는 별도로 배포해 주세요.');
       },true));
+      if(!template.is_builtin) row.append(button('수업 흐름 저장·재실행 (A04)',() => lessonFlowEditor(box,template),true));
+      else row.append(el('p','기본 템플릿은 복제한 뒤 수업 흐름을 저장할 수 있습니다.',{className:'muted'}));
     });
     if(classId) await section(parent,'학급 AI 사용 약속',async target => {
       const promise=await api(query('ai-promise',{class_id:classId})),rules=field(target,'규칙 (한 줄에 하나, 각 300자 이내)','cloudPromiseRules',list(promise.rules).join('\n'),'textarea');
@@ -384,12 +521,27 @@ const CloudLearningUI = (() => {
       }));
     },true));
     const shareBox=card(parent,'교사 문제 자료실 (온라인 공유)');
+    if(new URLSearchParams(location.search).get('marketplace-share')==='problem'){
+      history.replaceState(null,'',location.pathname);
+      setTimeout(()=>{shareBox.scrollIntoView({behavior:'smooth',block:'start'});shareBox.classList.add('highlight-target');},150);
+    }
     empty(shareBox,'내 문제를 교사 로그인 사용자에게 공유하고, 다른 교사의 자료는 내용을 검토한 뒤 내 문제은행으로 복사합니다. 학생에게 직접 공개되는 기능은 아닙니다.');
     shareBox.append(el('p','게시하면 로그인한 다른 교사에게 자신의 수업에서 이 자료를 복사·수정·사용할 수 있는 비독점적 허용을 제공합니다. 외부 재배포와 판매 권한은 포함하지 않습니다. 확인 문구는 교사 본인의 진술이며 학교나 법률기관의 승인을 뜻하지 않습니다.'));
     const shareSelect=field(shareBox,'공유할 내 문제','shareProblemSelect','','select');
     shareSelect.multiple=true;shareSelect.size=Math.min(8,Math.max(3,problems.length));
     shareBox.append(el('p','한 문항은 하나만 선택하고, 문제 묶음은 Ctrl(Windows) 또는 Command(Mac)을 누른 채 여러 문항을 선택하세요. 첨부는 파일 원본과 해시를 확인해 복사합니다.'));
     problems.forEach(problem=>option(shareSelect,problem.id,problem.title+' · '+(problem.subject||'교과 미지정')));
+    shareBox.append(el('p','공유 설명과 태그는 마켓플레이스 검색에 사용됩니다. 설명은 500자까지, 태그는 30자 이하 10개까지 입력할 수 있습니다.'));
+    const shareDesc=field(shareBox,'공유 설명 (마켓플레이스 검색용)','shareDescription','','textarea');
+    const shareTags=field(shareBox,'태그 (쉼표 구분) 예: 증발, 관찰','shareTags','','text');
+    shareBox.append(el('p','수업 적합 정보는 선택 입력입니다. 비워 두면 미기록으로 표시되고, "필요 없음"을 선택하면 기록된 값으로 구분됩니다. 검토자 확인 정보와는 별도로 게시자 입력으로 표시됩니다.'));
+    const shareMinutes=field(shareBox,'예상 소요 시간 (분, 1~600, 비우면 미기록)','shareMinutes','','number');
+    const shareStandards=field(shareBox,'성취기준 ID (정확한 ID를 쉼표로 구분, 없으면 미기록)','shareStandards','','text');
+    const shareDevices=field(shareBox,'필요 기기 (쉼표 구분)','shareDevices','','text');
+    const shareDevicesNone=field(shareBox,'필요 기기 없음 (기록된 "필요 없음")','shareDevicesNone','','checkbox');
+    const shareMaterials=field(shareBox,'준비물 (쉼표 구분)','shareMaterials','','text');
+    const shareMaterialsNone=field(shareBox,'준비물 없음 (기록된 "필요 없음")','shareMaterialsNone','','checkbox');
+    const splitItems=value=>value.split(',').map(item=>item.trim()).filter(Boolean);
     const rightsAck=field(shareBox,'내가 이 교사 수업용 복사·수정·사용을 허용할 권리가 있음을 확인합니다.','shareRightsAck','','checkbox');
     const privacyAck=field(shareBox,'문제·예시 답안에 학생 이름, 답안, 개인정보가 없음을 확인합니다.','sharePrivacyAck','','checkbox');
     shareBox.append(button('선택한 문제를 교사 자료실에 게시',async()=>{
@@ -397,8 +549,24 @@ const CloudLearningUI = (() => {
       if(!problemIds.length) throw new Error('공유할 문제를 선택해 주세요.');
       if(problemIds.length>30) throw new Error('문제 묶음은 30문항까지 선택할 수 있습니다.');
       if(!rightsAck.checked||!privacyAck.checked) throw new Error('공유 권리와 개인정보 확인을 모두 표시해 주세요.');
+      const tags=shareTags.value.split(',').map(item=>item.trim()).filter(Boolean);
+      if(tags.length>10) throw new Error('태그는 10개까지 입력할 수 있습니다.');
       const publishPayload=problemIds.length===1?{problem_id:problemIds[0]}:{problem_ids:problemIds};
-      await api('problem-share-publish',{...publishPayload,rights_confirmed:true,privacy_reviewed:true});
+      const metadata={};
+      if(shareMinutes.value.trim()) {
+        const minutes=Number(shareMinutes.value);
+        if(!Number.isInteger(minutes)||minutes<1||minutes>600) throw new Error('예상 소요 시간은 1~600분의 정수로 입력해 주세요.');
+        metadata.estimated_minutes=minutes;
+      }
+      if(shareStandards.value.trim()) metadata.standard_ids=splitItems(shareStandards.value);
+      if(shareDevicesNone.checked&&shareDevices.value.trim()) throw new Error('필요 기기 없음과 기기 목록을 동시에 입력할 수 없습니다.');
+      if(shareMaterialsNone.checked&&shareMaterials.value.trim()) throw new Error('준비물 없음과 준비물 목록을 동시에 입력할 수 없습니다.');
+      if(shareDevicesNone.checked) metadata.required_devices=[];
+      else if(shareDevices.value.trim()) metadata.required_devices=splitItems(shareDevices.value);
+      if(shareMaterialsNone.checked) metadata.required_materials=[];
+      else if(shareMaterials.value.trim()) metadata.required_materials=splitItems(shareMaterials.value);
+      await api('problem-share-publish',{...publishPayload,...metadata,rights_confirmed:true,privacy_reviewed:true,
+        description:shareDesc.value,tags});
       notice(problemIds.length===1?'문제를 교사 자료실에 게시했습니다.':'문제 묶음을 교사 자료실에 게시했습니다. 로그인한 교사만 열람할 수 있습니다.');
       await render('templates');
     },true));

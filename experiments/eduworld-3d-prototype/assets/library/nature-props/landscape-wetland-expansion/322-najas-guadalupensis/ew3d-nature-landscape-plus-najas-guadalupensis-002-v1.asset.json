@@ -1,0 +1,65 @@
+{
+  "number": 322,
+  "koreanName": "과달루페나자스",
+  "scientificName": "Najas guadalupensis",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "naiad",
+  "height": 0.45,
+  "seed": 4255410545,
+  "variantCount": 2,
+  "slug": "najas-guadalupensis",
+  "source": {
+    "title": "UF/IFAS Lake Okeechobee aquatic plant guide bibliography",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/357394/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "가는 마주난 수중 잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-najas-guadalupensis-002-v1",
+  "glb": "322-najas-guadalupensis/ew3d-nature-landscape-plus-najas-guadalupensis-002-v1.glb",
+  "preview": "322-najas-guadalupensis/ew3d-nature-landscape-plus-najas-guadalupensis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4332,
+    "depth": 0.4537,
+    "height": 0.4394
+  },
+  "triangles": 672,
+  "bytes": 90780,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0008970771542995554,
+        0.0004676916222894764,
+        0.013322315239082144
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.0008970771542995554,
+        0.5629676916222894,
+        0.013322315239082144
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "23328e6cf75714d8aa11d585467b4eeb9b98c0b7f93abf1628e928ce6c89177a",
+  "fileSHA256": "c2a5aa726f906a6ed137be63cb8871deb4a195fe4a566f0d9599698ce573e120",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

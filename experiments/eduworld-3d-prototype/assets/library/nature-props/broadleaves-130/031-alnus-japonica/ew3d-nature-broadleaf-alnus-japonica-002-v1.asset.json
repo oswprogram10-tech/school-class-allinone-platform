@@ -1,0 +1,79 @@
+{
+  "number": 31,
+  "koreanName": "오리나무",
+  "scientificName": "Alnus japonica",
+  "slug": "alnus-japonica",
+  "groupNumber": 7,
+  "group": "오리나무",
+  "architecture": "alder",
+  "leafType": "oval",
+  "signature": "곧은 줄기·작은 솔방울형 열매",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-alnus-japonica-002-v1",
+  "glb": "031-alnus-japonica/ew3d-nature-broadleaf-alnus-japonica-002-v1.glb",
+  "preview": "031-alnus-japonica/ew3d-nature-broadleaf-alnus-japonica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.3195,
+    "depth": 6.3224,
+    "height": 6.6319
+  },
+  "triangles": 4788,
+  "bytes": 610936,
+  "geometrySHA256": "0213c162fb252946ab332bfb56c306cba9cc4eee11e32bbbb57d27572e8ff465",
+  "fileSHA256": "a435b91c3b68ad5df330b1b366ac656614781219fc0589990fdcd199b783081e",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.17535626472279775,
+        0.004891032267759246,
+        -0.26916425874644956
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.08829987055999891,
+        2.1911310322677595,
+        -0.20919956523874614
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.01699401514820595,
+        5.333851032267759,
+        -0.24162780288999658
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.34433279999999994,
+      "height": 2.18624,
+      "center": [
+        0.17535626472279775,
+        1.0980110322677594,
+        -0.26916425874644956
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

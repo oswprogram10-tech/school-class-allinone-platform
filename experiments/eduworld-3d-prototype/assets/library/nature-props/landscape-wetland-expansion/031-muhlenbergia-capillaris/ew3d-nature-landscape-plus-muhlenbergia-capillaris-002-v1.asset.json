@@ -1,0 +1,81 @@
+{
+  "number": 31,
+  "koreanName": "핑크뮬리",
+  "scientificName": "Muhlenbergia capillaris",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "pink-cloud",
+  "height": 0.7,
+  "seed": 2869142323,
+  "variantCount": 2,
+  "slug": "muhlenbergia-capillaris",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "분홍빛 가는 꽃차례 구름",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-muhlenbergia-capillaris-002-v1",
+  "glb": "031-muhlenbergia-capillaris/ew3d-nature-landscape-plus-muhlenbergia-capillaris-002-v1.glb",
+  "preview": "031-muhlenbergia-capillaris/ew3d-nature-landscape-plus-muhlenbergia-capillaris-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8965,
+    "depth": 0.8959,
+    "height": 0.8647
+  },
+  "triangles": 13776,
+  "bytes": 1743248,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.1548650634666671,
+        0.0006912638163612963,
+        0.04294923353912303
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.19509618492743538,
+        0.0006912638163612963,
+        0.1790150742026893
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.028957894111900414,
+        0.0006912638163612963,
+        -0.15771160531340492
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.04656693653333291,
+        0.0006912638163612963,
+        0.04294923353912303
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "5c38c991582bbe923d457ae925563f1e9f349c09e1bbf2bcb870510421c90480",
+  "fileSHA256": "d24defb5b80e228e637849ac0ede662cd366e9af920b2c3da7482eda624701cb",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

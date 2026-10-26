@@ -1,0 +1,73 @@
+{
+  "number": 66,
+  "koreanName": "베티베르",
+  "scientificName": "Chrysopogon zizanioides",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "upright-panicle",
+  "height": 1.0,
+  "seed": 1168424309,
+  "variantCount": 2,
+  "slug": "chrysopogon-zizanioides",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "곧게 선 원추꽃차례",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-chrysopogon-zizanioides-001-v1",
+  "glb": "066-chrysopogon-zizanioides/ew3d-nature-landscape-plus-chrysopogon-zizanioides-001-v1.glb",
+  "preview": "066-chrysopogon-zizanioides/ew3d-nature-landscape-plus-chrysopogon-zizanioides-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0943,
+    "depth": 0.8671,
+    "height": 1.0439
+  },
+  "triangles": 3240,
+  "bytes": 415312,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.17768602855551927,
+        0.0009055891768866271,
+        -0.1236720804342342
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.20453464465778617,
+        0.0009055891768866271,
+        0.024936308232832494
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.042313971444480736,
+        0.0009055891768866271,
+        -0.1236720804342342
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "e37d0e8a25fe61d649aae7be147f35babffb59061efb20dda5e32d2109b2ef8d",
+  "fileSHA256": "dfde3af8d73c6cf72cb142b61cbc449237b186ca20f876e7b8bab6bd3ada19b0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

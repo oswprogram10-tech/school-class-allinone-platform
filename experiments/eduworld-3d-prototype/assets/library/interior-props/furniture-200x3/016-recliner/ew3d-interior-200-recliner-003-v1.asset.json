@@ -1,0 +1,56 @@
+{
+  "number": 16,
+  "localIndex": 5,
+  "groupNumber": 2,
+  "group": "소파·라운지 좌석",
+  "koreanName": "리클라이너",
+  "scientificName": "recliner",
+  "slug": "recliner",
+  "form": "recliner",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "측판 지지대 · 52도 등받이 · 다단·모듈형",
+  "designFeatures": [
+    "측판 지지대",
+    "52도 등받이",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-recliner-003-v1",
+  "glb": "016-recliner/ew3d-interior-200-recliner-003-v1.glb",
+  "preview": "016-recliner/ew3d-interior-200-recliner-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0388,
+    "depth": 1.8847,
+    "height": 1.081
+  },
+  "triangles": 204,
+  "bytes": 32440,
+  "anchors": {
+    "recline-00": {
+      "position": [
+        0.0,
+        0.475,
+        0.020838900657160153
+      ],
+      "kind": "recline"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "56de507a4f969295bc6d5dcc53d18feedd8b0208dbab604b5de43c982ea0aeed",
+  "fileSHA256": "5df5b188662757a1064487b697e4c4f547f65259c5fc7531598059a57b73fd68",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

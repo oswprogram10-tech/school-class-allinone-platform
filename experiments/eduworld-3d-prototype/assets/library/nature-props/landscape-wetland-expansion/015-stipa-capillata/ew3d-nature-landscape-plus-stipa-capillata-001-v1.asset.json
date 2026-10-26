@@ -1,0 +1,73 @@
+{
+  "number": 15,
+  "koreanName": "스티파 카필라타",
+  "scientificName": "Stipa capillata",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "awned",
+  "height": 0.7,
+  "seed": 2275981226,
+  "variantCount": 2,
+  "slug": "stipa-capillata",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "길게 뻗은 까끄라기",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-stipa-capillata-001-v1",
+  "glb": "015-stipa-capillata/ew3d-nature-landscape-plus-stipa-capillata-001-v1.glb",
+  "preview": "015-stipa-capillata/ew3d-nature-landscape-plus-stipa-capillata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7359,
+    "depth": 0.6232,
+    "height": 0.8089
+  },
+  "triangles": 3672,
+  "bytes": 469720,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.13576114773081951,
+        0.0006236518016726592,
+        -0.05444668163255062
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.1317933235184943,
+        0.0006236518016726592,
+        0.04957919043439607
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.018238852269180483,
+        0.0006236518016726592,
+        -0.05444668163255062
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "4306633ebcde51919a4596749a64501817fa4a44070955589dde66055a3f85fb",
+  "fileSHA256": "08ce8e20bbe8990d47c42ec590487ae90055d9b78ffe602d0c6bcc742e6fb69c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

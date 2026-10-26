@@ -1,0 +1,64 @@
+{
+  "number": 26,
+  "slug": "teacher",
+  "koreanName": "교사·안내 성인",
+  "variant": 2,
+  "variantName": "지도 들기",
+  "group": "인물",
+  "folder": "characters",
+  "assetId": "ew3d-characters-teacher-002",
+  "glb": "characters/ew3d-characters-teacher-002-v1.glb",
+  "preview": "characters/ew3d-characters-teacher-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7556,
+    "depth": 0.7283,
+    "height": 1.7434
+  },
+  "triangles": 674,
+  "bytes": 91336,
+  "geometrySHA256": "918669d672203deb8224e1753fa8d5d6a1cb35a5cff2edc97daa9dd835cb9481",
+  "fileSHA256": "35fada94d5b9c242f5833e3905f7d86e10eaae530b4f08e3788f6840439892e1",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.1309,
+        0.9995999999999999,
+        0.30821
+      ]
+    },
+    "grip.right": {
+      "position": [
+        0.1309,
+        0.9995999999999999,
+        0.30821
+      ]
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.071,
+        0.47741000000000006
+      ]
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.07258999999999999
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Static posed character; no skeleton, skinning or walk cycle is included."
+  ],
+  "rule": "높이1.6~1.8 제안. 학생과 같은 스타일로 만들고 얼굴보다 자세·휴대 소품이 먼 거리에서 읽히게 합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

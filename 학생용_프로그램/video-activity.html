@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>영상 질문 활동</title>
+  <style>
+    :root { color-scheme: light; --ink:#17221c; --muted:#5b6b62; --line:#d8e3dc; --accent:#1f6b4d; --paper:#f6faf7; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"Pretendard","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--paper); }
+    header { padding:1.6rem clamp(1rem,4vw,2.5rem) 1rem; border-bottom:1px solid var(--line); background:#fff; }
+    h1 { margin:0 0 .4rem; font-size:clamp(1.3rem,2.6vw,2rem); }
+    .meta { margin:0; color:var(--muted); font-size:.95rem; }
+    main { padding:clamp(1rem,3vw,2rem) clamp(1rem,4vw,2.5rem) 3rem; display:grid; gap:1rem; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:.9rem; padding:1rem 1.1rem; }
+    .card h2 { margin:0 0 .6rem; font-size:1.1rem; }
+    .card h3 { margin:.9rem 0 .4rem; font-size:1rem; }
+    .activity { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; justify-content:space-between; border-top:1px solid var(--line); padding:.7rem 0; }
+    .activity:first-child { border-top:0; }
+    .activity p { margin:0; }
+    .muted { color:var(--muted); font-size:.9rem; }
+    button { font:inherit; padding:.5rem .95rem; border-radius:.55rem; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; }
+    button:hover { border-color:var(--accent); }
+    button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    a { color:var(--accent); }
+    .prompt { border:1px solid var(--line); border-radius:.7rem; padding:.8rem; margin:.7rem 0; }
+    .prompt-head { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; justify-content:space-between; }
+    .prompt-time { font-variant-numeric:tabular-nums; font-weight:700; color:var(--accent); }
+    textarea { width:100%; min-height:4.5rem; margin-top:.5rem; padding:.55rem; border:1px solid var(--line); border-radius:.5rem; font:inherit; }
+    input[type="number"] { width:8rem; padding:.45rem; border:1px solid var(--line); border-radius:.5rem; font:inherit; }
+    .row { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin-top:.5rem; }
+    .status { margin:0; color:var(--muted); }
+    .status[data-tone="error"] { color:#9b2c2c; font-weight:600; }
+    .saved { margin:.4rem 0 0; color:var(--accent); font-size:.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>영상 질문 활동</h1>
+    <p class="meta" id="identity">로그인 상태를 확인하는 중입니다.</p>
+  </header>
+  <main>
+    <p class="status" id="status" role="status" aria-live="polite">영상 활동을 불러오는 중입니다.</p>
+    <section class="card" id="list-card" hidden>
+      <h2>내 학급 영상 활동</h2>
+      <p class="muted">영상은 새 창에서 열립니다. 질문 위치로 이동한 뒤 직접 답을 적어 주세요. 영상 시청 시간은 이해도 평가에 사용하지 않습니다.</p>
+      <div id="activities"></div>
+    </section>
+    <section class="card" id="detail-card" hidden>
+      <div class="row" style="justify-content:space-between">
+        <h2 id="detail-title">영상 활동</h2>
+        <button type="button" id="back">목록으로</button>
+      </div>
+      <p class="muted" id="detail-notice"></p>
+      <p id="video-link-row"></p>
+      <div id="prompts"></div>
+    </section>
+  </main>
+  <script src="video-activity.js" defer></script>
+</body>
+</html>

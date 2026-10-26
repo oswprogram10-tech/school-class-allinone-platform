@@ -1,0 +1,143 @@
+{
+  "number": 155,
+  "groupNumber": 20,
+  "group": "지상·습지의 소형 관찰 생물",
+  "koreanName": "귀뚜라미",
+  "slug": "cricket",
+  "silhouetteCue": "긴 더듬이·큰 뒷다리·짙은 몸 색면",
+  "habitat": "흙·낙엽·풀밭·습지",
+  "placement": "ground",
+  "scaleClass": "미소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/155-cricket/ew3d-a160-cricket-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "cricket",
+  "form": "cricket",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-cricket-001-v1",
+  "glb": "155-cricket/ew3d-a160-cricket-001-v1.glb",
+  "preview": "155-cricket/ew3d-a160-cricket-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0284,
+    "depth": 0.0433,
+    "height": 0.0151
+  },
+  "triangles": 1144,
+  "bytes": 153660,
+  "frontAxis": "+Z",
+  "anchors": {
+    "leg.-1.0": {
+      "position": [
+        -0.012444444444444445,
+        0.00013029696804041791,
+        0.013011530045594697
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.1": {
+      "position": [
+        -0.012444444444444445,
+        0.00013029696804041791,
+        0.004844863378928029
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.2": {
+      "position": [
+        -0.014000000000000002,
+        0.00013029696804041791,
+        -0.013432914398849747
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.0": {
+      "position": [
+        0.012444444444444445,
+        0.00013029696804041791,
+        0.013011530045594697
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.1": {
+      "position": [
+        0.012444444444444445,
+        0.00013029696804041791,
+        0.004844863378928029
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.2": {
+      "position": [
+        0.014000000000000002,
+        0.00013029696804041791,
+        -0.013432914398849747
+      ],
+      "kind": "limb-tip"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "ground-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "ground-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.0075707040395757656,
+        0.021629435197553316
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "긴 더듬이·큰 뒷다리·꼬리털 한 쌍"
+  ],
+  "anatomy": {
+    "bodyPlan": "adult-insect",
+    "legCount": 6,
+    "antennaCount": 2,
+    "visibleBodyRegions": 3,
+    "wingCountRepresented": 2
+  },
+  "recommendedDisplayScale": 6.934993846578469,
+  "appliedScale": 1.0,
+  "geometrySHA256": "3deda269da5e2f62a3646069e42f2a6a885b344ab9e25507e8a3abd2bd91d635",
+  "fileSHA256": "92bc849fe10ec00e3702ec7dd202f6e1a316d81960bf96e823639266b260be5b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

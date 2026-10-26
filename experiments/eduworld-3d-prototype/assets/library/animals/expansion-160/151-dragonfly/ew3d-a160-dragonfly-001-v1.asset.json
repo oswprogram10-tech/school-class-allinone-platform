@@ -1,0 +1,143 @@
+{
+  "number": 151,
+  "groupNumber": 19,
+  "group": "날개·꽃 주변 관찰 곤충",
+  "koreanName": "잠자리",
+  "slug": "dragonfly",
+  "silhouetteCue": "긴 배·큰 눈·옆으로 펼친 두 쌍 날개",
+  "habitat": "풀밭·정원·숲",
+  "placement": "ground",
+  "scaleClass": "미소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/151-dragonfly/ew3d-a160-dragonfly-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "dragonfly",
+  "form": "dragonfly",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-dragonfly-001-v1",
+  "glb": "151-dragonfly/ew3d-a160-dragonfly-001-v1.glb",
+  "preview": "151-dragonfly/ew3d-a160-dragonfly-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0839,
+    "depth": 0.0721,
+    "height": 0.0239
+  },
+  "triangles": 1792,
+  "bytes": 235308,
+  "frontAxis": "+Z",
+  "anchors": {
+    "leg.-1.0": {
+      "position": [
+        -0.019692307692307693,
+        0.00017140278041444463,
+        0.022412206912736033
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.1": {
+      "position": [
+        -0.019692307692307693,
+        0.00017140278041444463,
+        0.00948912998965911
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.2": {
+      "position": [
+        -0.019692307692307693,
+        0.00017140278041444463,
+        -0.003433946933417812
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.0": {
+      "position": [
+        0.019692307692307693,
+        0.00017140278041444463,
+        0.022412206912736033
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.1": {
+      "position": [
+        0.019692307692307693,
+        0.00017140278041444463,
+        0.00948912998965911
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.2": {
+      "position": [
+        0.019692307692307693,
+        0.00017140278041444463,
+        -0.003433946933417812
+      ],
+      "kind": "limb-tip"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "ground-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "ground-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.0119626244671303,
+        0.036049331548802424
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "네 가는 날개·큰 겹눈·길고 가는 분절 배"
+  ],
+  "anatomy": {
+    "bodyPlan": "adult-insect",
+    "legCount": 6,
+    "antennaCount": 2,
+    "visibleBodyRegions": 3,
+    "wingCountRepresented": 4
+  },
+  "recommendedDisplayScale": 3.5743259808064045,
+  "appliedScale": 1.0,
+  "geometrySHA256": "9da094bdd6241fd6a78fa39d203fdf750c041521a0c4c75048fdcd55d53263cd",
+  "fileSHA256": "964e4d3671f598f00cca66888b9f2dbd7ff74dd7a790b4970b81d7e13f9ab36a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -6,6 +6,7 @@ and are shared among multiple Cloud Run container instances.
 import hashlib
 import threading
 import time
+from datetime import datetime, timezone
 
 from google.cloud.firestore import transactional
 from .identity import IdentityError
@@ -50,6 +51,12 @@ def check_rate_limit(db, key, window_seconds=300, max_attempts=5, error_message=
 
 
 def record_failed_attempt(db, key, window_seconds=300, max_attempts=5):
+    """Record one attempt without persisting the caller's raw key.
+
+    Keys may include IP addresses, class identifiers, or other request context;
+    the digest is sufficient for lookup and the raw value is deliberately not
+    written to Firestore.
+    """
     if not key:
         return False
     now = time.time()
@@ -74,11 +81,15 @@ def record_failed_attempt(db, key, window_seconds=300, max_attempts=5):
                 attempts.append(now)
                 transaction.set(doc_ref, {
                     "key_hash": doc_id,
-                    "key_repr": str(key)[:100],
                     "attempts": attempts,
                     "count": len(attempts),
                     "updated_at": now,
                     "expires_at": now + window_seconds,
+                    # Firestore TTL accepts a timestamp field. Retain the ledger
+                    # through the active rate-limit window, then let TTL remove it.
+                    "delete_after": datetime.fromtimestamp(
+                        now + max(1, float(window_seconds)), tz=timezone.utc
+                    ),
                 })
                 return len(attempts) >= max_attempts
 

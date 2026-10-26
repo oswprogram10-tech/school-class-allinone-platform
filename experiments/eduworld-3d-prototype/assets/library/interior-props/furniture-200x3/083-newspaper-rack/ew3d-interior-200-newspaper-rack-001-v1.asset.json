@@ -1,0 +1,45 @@
+{
+  "number": 83,
+  "localIndex": 2,
+  "groupNumber": 9,
+  "group": "도서관 가구",
+  "koreanName": "신문 걸이",
+  "scientificName": "newspaper rack",
+  "slug": "newspaper-rack",
+  "form": "newspaper-rack",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "기본 균형형",
+  "designFeatures": [
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-newspaper-rack-001-v1",
+  "glb": "083-newspaper-rack/ew3d-interior-200-newspaper-rack-001-v1.glb",
+  "preview": "083-newspaper-rack/ew3d-interior-200-newspaper-rack-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0,
+    "depth": 0.5,
+    "height": 1.16
+  },
+  "triangles": 124,
+  "bytes": 21332,
+  "anchors": {},
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "18f1228e97862d39f810d6332b3ea2e119aa90fc593cf7fa5335aabb4746d745",
+  "fileSHA256": "340fa132298c4cd84e1062131bb2a7cafbc107d736d6b21e486d70e9b7e8cd13",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

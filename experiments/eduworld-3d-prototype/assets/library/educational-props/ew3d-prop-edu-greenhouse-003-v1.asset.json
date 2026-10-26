@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 44,
+  "slug": "greenhouse",
+  "variant": 3,
+  "koreanName": "온실 효과 비교 모형",
+  "variationName": "복사 에너지 수지판",
+  "assetId": "ew3d-prop-edu-greenhouse-003",
+  "glb": "ew3d-prop-edu-greenhouse-003-v1.glb",
+  "preview": "ew3d-prop-edu-greenhouse-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.7,
+    "height": 0.935
+  },
+  "triangles": 468,
+  "bytes": 65188,
+  "meshSHA256": "4f4d4c8d9a1cae8725e028e5b79dd4237a53c66d70384198045ac9afe3578f5c",
+  "features": [
+    "incoming sunlight and outgoing heat budget board"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

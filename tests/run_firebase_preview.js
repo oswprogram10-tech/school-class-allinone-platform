@@ -192,7 +192,7 @@ async function unusedPort() {
     const catalogItem={id:'quiz-cards',name:'플래시 퀴즈 카드',version:'1.0.0',author:'합성 카탈로그',category:'종합 퀴즈',description:'합성 시험용 정적 게임',runtime_type:'static',signature_status:'static',can_install:true,requires_operator_approval:false,persists_data:false,transports:['http'],endpoints:{student:'/index.html'}};
     const statusGames=()=>[
       {id:'drawer-sort',title:'서랍 정리',is_builtin:true,module_status:'built-in',runtime_type:'static',studentPath:'/play/drawer-sort/index.html',running:activeGameRooms.has('drawer-sort'),room_code:activeGameRooms.get('drawer-sort')||null},
-      {id:'alley8',title:'8번 골목',is_builtin:true,module_status:'built-in',runtime_type:'bundled-engine',studentPath:'/play/alley8/student/',running:false,room_code:null},
+      {id:'alley8',title:'8번 골목',is_builtin:true,module_status:'built-in',runtime_type:'bundled-engine',studentPath:'/play/alley8/student/',running:activeGameRooms.has('alley8'),room_code:activeGameRooms.get('alley8')||null},
       ...(quizInstalled?[{id:quizInstallId,install_id:quizInstallId,source_module_id:'quiz-cards',title:'플래시 퀴즈 카드',is_builtin:false,module_status:'installed',version:'1.0.0',previous_version:null,has_rollback:false,runtime_type:'static',studentPath:'/api/games/'+quizInstallId+'/content/index.html',running:activeGameRooms.has(quizInstallId),room_code:activeGameRooms.get(quizInstallId)||null}]:[])
     ];
     await page.route('**/api/games/**',async route=>{
@@ -204,23 +204,30 @@ async function unusedPort() {
       else if(path.endsWith('/engine-ticket'))data={launch_url:'https://engine.example/teacher',token:'synthetic-engine-ticket'};
       await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(data)});
     });
-    await page.goto(origin+'/cloud-games.html');
+    await page.goto(origin+'/cloud-games.html#explore');
     await page.getByRole('heading',{name:'승인된 게임 카탈로그'}).waitFor();
     await page.getByRole('button',{name:'내 계정에 설치',exact:true}).click();
     await page.getByText('이미 설치되어 있습니다.',{exact:true}).waitFor();
     assert.equal(await page.locator('#installed').getByText('상태: installed · 버전 1.0.0',{exact:true}).count(),1,'Only this teacher’s installation should be shown');
+    await page.getByRole('tab',{name:'수업 운영',exact:true}).click();
     const builtInCard=page.locator('#games .card').filter({has:page.getByRole('heading',{name:'서랍 정리',exact:true})});
     await builtInCard.getByRole('button',{name:'학급 방 열기 · QR/코드 만들기'}).click();
-    await builtInCard.getByText('학급 방 코드: 1234',{exact:true}).waitFor();
-    const gameLink=await builtInCard.getByRole('link',{name:'학생 참여 링크'}).getAttribute('href');
+    const roomDialog=page.locator('#game-room-dialog');
+    await roomDialog.getByText('학급 방 코드: 1234',{exact:true}).waitFor();
+    const gameLink=await roomDialog.getByRole('link',{name:'학생 참여 링크'}).getAttribute('href');
     assert.equal(new URL(gameLink).pathname,'/game-entry.html');assert.match(new URL(gameLink).hash,/room_code=1234/);assert.match(new URL(gameLink).hash,/game=drawer-sort/);
     assert.equal(new URL(gameLink).search,'','No credentials or student data may be placed in the QR URL');
+    assert.equal(await roomDialog.locator('canvas').count(),1,'Built-in game QR must render');
+    await roomDialog.getByRole('button',{name:'닫기',exact:true}).click();
     const moduleCard=page.locator('#games .card').filter({has:page.getByRole('heading',{name:'플래시 퀴즈 카드',exact:true})});
     await moduleCard.getByRole('button',{name:'학급 방 열기 · QR/코드 만들기'}).click();
-    await moduleCard.getByText('학급 방 코드: 5678',{exact:true}).waitFor();
-    assert(await page.locator('#games canvas').count()>=2,'Built-in and installed game QR codes must render');
-    const moduleLink=await moduleCard.getByRole('link',{name:'학생 참여 링크'}).getAttribute('href');assert.match(new URL(moduleLink).hash,/game=install-quiz-1/);
-    const engineCard=page.locator('#games .card').filter({has:page.getByRole('heading',{name:'8번 골목',exact:true})});
+    await roomDialog.getByText('학급 방 코드: 5678',{exact:true}).waitFor();
+    assert.equal(await roomDialog.locator('canvas').count(),1,'Installed game QR must render');
+    const moduleLink=await roomDialog.getByRole('link',{name:'학생 참여 링크'}).getAttribute('href');assert.match(new URL(moduleLink).hash,/game=install-quiz-1/);
+    await roomDialog.getByRole('button',{name:'닫기',exact:true}).click();
+    await page.locator('#games .card').filter({has:page.getByRole('heading',{name:'8번 골목',exact:true})}).getByRole('button',{name:'학급 방 열기 · QR/코드 만들기'}).click();
+    await roomDialog.waitFor();await roomDialog.getByRole('button',{name:'닫기',exact:true}).click();
+    const engineCard=page.locator('#active-games .card').filter({has:page.getByRole('heading',{name:'8번 골목',exact:true})});
     assert.equal(await engineCard.getByRole('button',{name:'교사용 게임 화면 열기'}).count(),1,'Bundled engine teacher action remains available');
     const samplePoll={id:'mock-poll',class_id:'mock-class',title:'합성 투표',description:'',join_code:'123456',
       status:'open',show_results:false,allow_multiple:false,options:[{id:'opt_1',text:'가',votes:0},{id:'opt_2',text:'나',votes:0}]};

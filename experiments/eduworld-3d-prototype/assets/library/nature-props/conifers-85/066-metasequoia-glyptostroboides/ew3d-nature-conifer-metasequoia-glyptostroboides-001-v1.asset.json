@@ -1,0 +1,78 @@
+{
+  "number": 66,
+  "koreanName": "메타세쿼이아",
+  "scientificName": "Metasequoia glyptostroboides",
+  "slug": "metasequoia-glyptostroboides",
+  "groupNumber": 14,
+  "group": "거대목·습지 침엽수",
+  "architecture": "metasequoia",
+  "signature": "마주나는 깃털형 잔가지·붉은 줄기",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-metasequoia-glyptostroboides-001-v1",
+  "glb": "066-metasequoia-glyptostroboides/ew3d-nature-conifer-metasequoia-glyptostroboides-001-v1.glb",
+  "preview": "066-metasequoia-glyptostroboides/ew3d-nature-conifer-metasequoia-glyptostroboides-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.7293,
+    "depth": 3.8354,
+    "height": 8.1636
+  },
+  "triangles": 11972,
+  "bytes": 1516168,
+  "geometrySHA256": "3707151003b10e7b69e62dc8c392ac5761a3125f5e964b258c11dd2799c60c29",
+  "fileSHA256": "f0e7cab4c2e0322b3556b09fd8077358f4e5c8d56223628c582619d6e63b0947",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.15369816361728228,
+        0.003609368904412015,
+        -0.07438207522166818
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.12931433182710655,
+        1.443609368904412,
+        -0.060289236301861435
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.19528536986775077,
+        7.963609368904412,
+        -0.1777697511129206
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3596,
+      "height": 1.44,
+      "center": [
+        -0.15369816361728228,
+        0.723609368904412,
+        -0.07438207522166818
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation.",
+    "Deciduous conifer: both variants depict leaf-on growing season."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

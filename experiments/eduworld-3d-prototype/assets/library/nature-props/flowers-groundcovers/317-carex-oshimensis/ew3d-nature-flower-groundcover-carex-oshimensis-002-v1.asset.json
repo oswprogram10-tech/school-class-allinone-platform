@@ -1,0 +1,86 @@
+{
+  "number": 317,
+  "koreanName": "오시멘시스사초",
+  "scientificName": "Carex oshimensis",
+  "modeledTaxon": "Carex oshimensis",
+  "slug": "carex-oshimensis",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "오시멘시스사초"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-carex-oshimensis-002-v1",
+  "glb": "317-carex-oshimensis/ew3d-nature-flower-groundcover-carex-oshimensis-002-v1.glb",
+  "preview": "317-carex-oshimensis/ew3d-nature-flower-groundcover-carex-oshimensis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5602,
+    "depth": 0.757,
+    "height": 0.3009
+  },
+  "triangles": 2928,
+  "bytes": 376660,
+  "habit": "grass",
+  "floralArchitecture": "grass",
+  "leafType": "blade",
+  "signature": "grass / grass / blade 잎",
+  "petalColor": "D1C6A5",
+  "foliageColor": "D5CFA7",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.008315724058776564,
+        0.000439176748863381,
+        -0.03478491450309454
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.042829564812921106,
+        0.000439176748863381,
+        -0.018963822658322783
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.12687069535246537,
+        0.000439176748863381,
+        0.02126509804938629
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.058784926275617114,
+        0.000439176748863381,
+        -0.19917811830097845
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.06593882583682724,
+        0.000439176748863381,
+        0.16607479314053158
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "567e80a03e518604a123d4d257336ff42917a2a45bf925fddeee505eec97c425",
+  "fileSHA256": "07fc46e00fb1a0bf7722ddb59918d86529a8392926e6667739001f658965537b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "number": 40,
+  "groupNumber": 7,
+  "group": "의료·구조 차량",
+  "name": "환자 이송 차량",
+  "slug": "patient-transfer-vehicle",
+  "identifyingStructure": "승하차 손잡이·환자 공간",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "환자 이송 차량",
+  "scientificName": "patient transfer vehicle",
+  "form": "patient-transfer-vehicle",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "보강 프레임·확장형",
+  "visualSignature": "2축 바퀴 · 3단 패널 보강 · 운전석·높은 화물 객실 · 환자 이송용 측창 · 의료실·장비 배치 2",
+  "designFeatures": [
+    "2축 바퀴",
+    "3단 패널 보강",
+    "운전석·높은 화물 객실",
+    "환자 이송용 측창",
+    "의료실·장비 배치 2"
+  ],
+  "assetId": "ew3d-v96-patient-transfer-vehicle-002-v1",
+  "glb": "040-patient-transfer-vehicle/ew3d-v96-patient-transfer-vehicle-002-v1.glb",
+  "preview": "040-patient-transfer-vehicle/ew3d-v96-patient-transfer-vehicle-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3692,
+    "depth": 3.275,
+    "height": 1.7339
+  },
+  "triangles": 1756,
+  "bytes": 230304,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.56,
+        0.2388573384845468,
+        1.0048000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.56,
+        0.2388573384845468,
+        1.0048000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.56,
+        0.2388573384845468,
+        -1.0048000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.56,
+        0.2388573384845468,
+        -1.0048000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "cab-4": {
+      "position": [
+        -0.0,
+        0.9338573384845468,
+        -0.942
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.6375
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "424141cba3ae7fee2a114bccdf1370e1763c389e40131cfc89ede0fc4535b4bf",
+  "fileSHA256": "841d5ffbb4e0b94c303d73272437f01a9747e8f284f95722782d08a0c801852c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

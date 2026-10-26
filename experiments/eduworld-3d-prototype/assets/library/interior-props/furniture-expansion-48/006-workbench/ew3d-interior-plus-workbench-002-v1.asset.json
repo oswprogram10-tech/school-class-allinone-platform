@@ -1,0 +1,69 @@
+{
+  "number": 6,
+  "slug": "workbench",
+  "koreanName": "실험·공작 작업대",
+  "scientificName": "original furniture design",
+  "group": "실험·공작 작업대",
+  "form": "workbench",
+  "placement": "floor-or-wall-anchor",
+  "kind": "furniture",
+  "variantCount": 6,
+  "designNames": [
+    "개방 싱크 실험대",
+    "목공 바이스 작업대",
+    "공유 과학 실험 섬",
+    "넓은 미술 작업대",
+    "상부 선반 전자 작업대",
+    "이동식 도구 작업대"
+  ],
+  "existingRule": "상판 높이0.7~0.85. 기존 교육용 교구를 올릴 수 있는 폭1.5~2.5의 작업 면을 확보하고 도구를 일체화하지 않습니다.",
+  "variant": 2,
+  "variantName": "목공 바이스 작업대",
+  "assetId": "ew3d-interior-plus-workbench-002-v1",
+  "glb": "006-workbench/ew3d-interior-plus-workbench-002-v1.glb",
+  "preview": "006-workbench/ew3d-interior-plus-workbench-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.0,
+    "depth": 1.009,
+    "height": 0.8728
+  },
+  "triangles": 312,
+  "bytes": 45496,
+  "anchors": {
+    "work-0": {
+      "position": [
+        0.0,
+        0.8,
+        -0.10449999999999998
+      ],
+      "kind": "work-surface",
+      "normal": [
+        0,
+        1,
+        0
+      ]
+    },
+    "stand": {
+      "position": [
+        0.0,
+        0.0,
+        0.7955000000000001
+      ],
+      "kind": "work-approach"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Static furniture; host supplies sitting, storage, interactive displays, wheel movement and door animations.",
+    "Open shelves, knee space and sink openings are actual geometric spaces. Surface, seating, shelf and approach anchors are embedded GLB nodes."
+  ],
+  "geometrySHA256": "f398fce49edfa9f3706c70d2b989eccaaa51fbf7d1a9fa9781b301726b238863",
+  "fileSHA256": "9f9e0f284abb7e7b85d36c74cf579b088fbc7e8ee9876a9f13ac0f1bf3f66b9a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,80 @@
+{
+  "number": 88,
+  "koreanName": "가래나무",
+  "scientificName": "Juglans mandshurica",
+  "slug": "juglans-mandshurica",
+  "groupNumber": 18,
+  "group": "견과·열매 나무",
+  "architecture": "nut",
+  "leafType": "compound",
+  "signature": "긴 깃꼴겹잎·타원형 열매",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-juglans-mandshurica-003-v1",
+  "glb": "088-juglans-mandshurica/ew3d-nature-broadleaf-juglans-mandshurica-003-v1.glb",
+  "preview": "088-juglans-mandshurica/ew3d-nature-broadleaf-juglans-mandshurica-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.1126,
+    "depth": 6.5039,
+    "height": 6.0077
+  },
+  "triangles": 4128,
+  "bytes": 528068,
+  "geometrySHA256": "839322f4fc0b9a190df09675bf4702d567c7b1c63383532bcbd8cacce484aeb7",
+  "fileSHA256": "accc6de305d08444c7e3b5a90730749f7425aca62026ee0d8c70670b59167197",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.1082689625500719,
+        0.018937457190540803,
+        0.027519167584192816
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.09071634834018744,
+        1.9946174571905406,
+        0.03854600208806484
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.2610747661314693,
+        4.8346574571905405,
+        -0.3951315788393521
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.31116959999999994,
+      "height": 1.9756799999999999,
+      "center": [
+        0.1082689625500719,
+        1.0067774571905408,
+        0.027519167584192816
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

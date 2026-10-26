@@ -116,6 +116,10 @@ def dispatch_server_game_route(handler: Any, path: str, *, settings: Any, identi
                     res = svc.install_server_game(actor, submission_id, payload)
                 elif action == "rollback":
                     res = svc.rollback_server_game(actor, submission_id, payload)
+                elif action == "publish-share":
+                    res = svc.publish_marketplace_share(actor, submission_id, payload)
+                elif action == "withdraw-share":
+                    res = svc.withdraw_marketplace_share(actor, submission_id)
                 else:
                     return False
                 handler.send_json(200, res)

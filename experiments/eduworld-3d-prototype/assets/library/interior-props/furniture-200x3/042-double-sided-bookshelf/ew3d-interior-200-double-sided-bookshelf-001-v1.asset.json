@@ -1,0 +1,79 @@
+{
+  "number": 42,
+  "localIndex": 1,
+  "groupNumber": 5,
+  "group": "책장·선반",
+  "koreanName": "양면 책장",
+  "scientificName": "double sided bookshelf",
+  "slug": "double-sided-bookshelf",
+  "form": "double-sided-bookshelf",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "1열·2단 수납 · 기본 균형형",
+  "designFeatures": [
+    "1열·2단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-double-sided-bookshelf-001-v1",
+  "glb": "042-double-sided-bookshelf/ew3d-interior-200-double-sided-bookshelf-001-v1.glb",
+  "preview": "042-double-sided-bookshelf/ew3d-interior-200-double-sided-bookshelf-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2,
+    "depth": 0.65,
+    "height": 1.45
+  },
+  "triangles": 120,
+  "bytes": 21228,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.049,
+        -0.19
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.049,
+        0.19
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        0.7515,
+        -0.19
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.0,
+        0.7515,
+        0.19
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "db7e837d4b05dcd554135a245bf076705f8b63e5f87d8f2ef376e09d13057874",
+  "fileSHA256": "a7aff76de9d93481d537bde9b34f895b2208bd1e2962c6c36874b6d3cfba710b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

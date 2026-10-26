@@ -1,0 +1,33 @@
+{
+  "number": 50,
+  "slug": "harvest",
+  "koreanName": "과일·수확물",
+  "variant": 2,
+  "variantName": "호박",
+  "group": "생활·문화",
+  "folder": "theme-props",
+  "assetId": "ew3d-theme-harvest-002",
+  "glb": "theme-props/ew3d-theme-harvest-002-v1.glb",
+  "preview": "theme-props/ew3d-theme-harvest-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3783,
+    "depth": 0.3671,
+    "height": 0.3657
+  },
+  "triangles": 668,
+  "bytes": 88920,
+  "geometrySHA256": "e034664f7b0372625e849b267fbc00892bce404ce790c72cbc3eaae7492fe129",
+  "fileSHA256": "88a61b790da827ee7f7d4f4c77e53713a2469480792dbe9146df2a2d3bbe8294",
+  "anchors": {},
+  "regions": [],
+  "notes": [],
+  "rule": "폭0.1~0.5. 색뿐 아니라 껍질 윤곽·꼭지·잎으로 종류를 구별하고 여러 개 묶음은 별도 에셋으로 둡니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

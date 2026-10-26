@@ -1,0 +1,78 @@
+{
+  "number": 309,
+  "koreanName": "포복피토스포룸",
+  "scientificName": "Pittosporum tobira low cultivars",
+  "modeledTaxon": "Pittosporum tobira low cultivars",
+  "slug": "pittosporum-tobira-low-cultivars",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "horticultural-form",
+  "scopeNote": "난쟁이 돈나무 원예형",
+  "sourceLabels": [
+    "포복피토스포룸"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-pittosporum-tobira-low-cultivars-001-v1",
+  "glb": "309-pittosporum-tobira-low-cultivars/ew3d-nature-flower-groundcover-pittosporum-tobira-low-cultivars-001-v1.glb",
+  "preview": "309-pittosporum-tobira-low-cultivars/ew3d-nature-flower-groundcover-pittosporum-tobira-low-cultivars-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2092,
+    "depth": 0.9351,
+    "height": 0.3444
+  },
+  "triangles": 8376,
+  "bytes": 1063072,
+  "habit": "woody-mat",
+  "floralArchitecture": "corymb",
+  "leafType": "whorled",
+  "signature": "woody-mat / corymb / whorled 잎 / 5갈래 기본 화피",
+  "petalColor": "E5D9B7",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.003820683025836047,
+        0.005171596762851313,
+        -0.1024996139797888
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.08295793395207496,
+        0.005171596762851313,
+        -0.1024996139797888
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.13911481638131296,
+        0.005171596762851313,
+        0.028441861169240773
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.026765498908256493,
+        0.005171596762851313,
+        -0.3639633490366975
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "34d6edc7d082dedd611ff552686e4c2a12d46ac612a4f48303e3a37deaacd991",
+  "fileSHA256": "f568e3a3904f893a20928fa874e12606337bafcb3da897f5c1dbdf355788fc2e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

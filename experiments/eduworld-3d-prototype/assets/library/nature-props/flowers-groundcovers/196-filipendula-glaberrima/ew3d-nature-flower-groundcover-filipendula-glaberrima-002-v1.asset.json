@@ -1,0 +1,62 @@
+{
+  "number": 196,
+  "koreanName": "터리풀",
+  "scientificName": "Filipendula glaberrima",
+  "modeledTaxon": "Filipendula glaberrima",
+  "slug": "filipendula-glaberrima",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "터리풀"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-filipendula-glaberrima-002-v1",
+  "glb": "196-filipendula-glaberrima/ew3d-nature-flower-groundcover-filipendula-glaberrima-002-v1.glb",
+  "preview": "196-filipendula-glaberrima/ew3d-nature-flower-groundcover-filipendula-glaberrima-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4849,
+    "depth": 0.5221,
+    "height": 0.9211
+  },
+  "triangles": 4428,
+  "bytes": 564768,
+  "habit": "clump",
+  "floralArchitecture": "plume",
+  "leafType": "pinnate",
+  "signature": "clump / plume / pinnate 잎 / 5갈래 기본 화피",
+  "petalColor": "E7C6D6",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.003708601186144189,
+        0.0016680376872405386,
+        -0.011999916701740845
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.003708601186144189,
+        0.0016680376872405386,
+        -0.011999916701740845
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "01873913c6d688cf9d7d7a8b59bbe5978e7fe865596059a5e61dfafdbb628323",
+  "fileSHA256": "e3388be1c9bf9eb527fa55e46772c9935f900f86ab28391c8d4a24b53880d286",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

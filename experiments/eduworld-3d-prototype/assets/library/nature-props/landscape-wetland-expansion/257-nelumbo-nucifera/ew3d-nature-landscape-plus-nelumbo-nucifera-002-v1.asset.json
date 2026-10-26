@@ -1,0 +1,65 @@
+{
+  "number": 257,
+  "koreanName": "연꽃",
+  "scientificName": "Nelumbo nucifera",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "lotus",
+  "height": 0.65,
+  "seed": 3595009276,
+  "variantCount": 2,
+  "slug": "nelumbo-nucifera",
+  "source": {
+    "title": "NC State Extension Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "수면 위 방패형 잎·연꽃",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-nelumbo-nucifera-002-v1",
+  "glb": "257-nelumbo-nucifera/ew3d-nature-landscape-plus-nelumbo-nucifera-002-v1.glb",
+  "preview": "257-nelumbo-nucifera/ew3d-nature-landscape-plus-nelumbo-nucifera-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1409,
+    "depth": 0.9838,
+    "height": 0.8258
+  },
+  "triangles": 3648,
+  "bytes": 466364,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        0.005317161355595346,
+        0.2018082956033393,
+        0.003154512746953525
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        0.005317161355595346,
+        -0.018191704396660707,
+        0.003154512746953525
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "3b6649fc47b31725e2d9ce0b1a4dcd69ef41b262d8b53f801d7bfcf19d06bb29",
+  "fileSHA256": "330ad013810da0a361c7d90892bfc3b3b9113d222ceb5dfb8f0f1e679e40122e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

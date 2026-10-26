@@ -1,0 +1,72 @@
+{
+  "number": 183,
+  "localIndex": 2,
+  "groupNumber": 19,
+  "group": "현관·욕실·생활 가구",
+  "koreanName": "우산꽂이",
+  "scientificName": "umbrella stand",
+  "slug": "umbrella-stand",
+  "form": "umbrella-stand",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "3열·1단 수납 · 열린 우산 수납 칸 · 보강·분할형",
+  "designFeatures": [
+    "3열·1단 수납",
+    "열린 우산 수납 칸",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-umbrella-stand-002-v1",
+  "glb": "183-umbrella-stand/ew3d-interior-200-umbrella-stand-002-v1.glb",
+  "preview": "183-umbrella-stand/ew3d-interior-200-umbrella-stand-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.432,
+    "depth": 0.42,
+    "height": 0.65
+  },
+  "triangles": 104,
+  "bytes": 19036,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.14400000000000002,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.144,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "88150c53b2c9900bf8303fbdea25e2b394158fba170706aeb5bb2f5733d2576d",
+  "fileSHA256": "6fdd0ca438fe1bbb4649ea68e766a4d830fbc3aa1c55541e8f268b961cc5b1ae",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

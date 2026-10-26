@@ -1,0 +1,78 @@
+{
+  "number": 238,
+  "koreanName": "흰세덤",
+  "scientificName": "Sedum album",
+  "modeledTaxon": "Sedum album",
+  "slug": "sedum-album",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "흰세덤"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-sedum-album-001-v1",
+  "glb": "238-sedum-album/ew3d-nature-flower-groundcover-sedum-album-001-v1.glb",
+  "preview": "238-sedum-album/ew3d-nature-flower-groundcover-sedum-album-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2396,
+    "depth": 0.4023,
+    "height": 0.1215
+  },
+  "triangles": 3864,
+  "bytes": 494044,
+  "habit": "succulent",
+  "floralArchitecture": "sedum-flower",
+  "leafType": "succulent",
+  "signature": "succulent / sedum-flower / succulent 잎 / 5갈래 기본 화피",
+  "petalColor": "EEE9DF",
+  "foliageColor": "A5BAA0",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.002492705105112944,
+        0.0,
+        0.013313824773965324
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.03206224948575724,
+        0.0,
+        0.013313824773965324
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.05091498272610395,
+        0.0,
+        0.06223995899481545
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.01106600963111069,
+        0.0,
+        -0.08438180436660743
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "3b3036cdffc992dca9f99cc74e38caffab341f2462fd00fbc95eb192f2086532",
+  "fileSHA256": "ee012d7aca5e4163ff7183fe6d80ab110ccbbf2eff1617eca0369e497db3d0a6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

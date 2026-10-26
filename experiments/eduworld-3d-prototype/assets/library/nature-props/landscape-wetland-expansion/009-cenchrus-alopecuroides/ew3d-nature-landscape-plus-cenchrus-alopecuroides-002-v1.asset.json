@@ -1,0 +1,81 @@
+{
+  "number": 9,
+  "koreanName": "수크령",
+  "scientificName": "Cenchrus alopecuroides",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "bottlebrush",
+  "height": 0.65,
+  "seed": 490020343,
+  "variantCount": 2,
+  "slug": "cenchrus-alopecuroides",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "병솔형 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-cenchrus-alopecuroides-002-v1",
+  "glb": "009-cenchrus-alopecuroides/ew3d-nature-landscape-plus-cenchrus-alopecuroides-002-v1.glb",
+  "preview": "009-cenchrus-alopecuroides/ew3d-nature-landscape-plus-cenchrus-alopecuroides-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8204,
+    "depth": 0.8067,
+    "height": 0.7645
+  },
+  "triangles": 7056,
+  "bytes": 896536,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.13084865048066194,
+        0.0006334546942517514,
+        -0.012085887563559161
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.19411536588529044,
+        0.0006334546942517514,
+        0.11426096448118098
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.03984409584229364,
+        0.0006334546942517514,
+        -0.19841380935519232
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.056195349519338106,
+        0.0006334546942517514,
+        -0.012085887563559161
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "4be063c1fc4015c5b9109c049189a20bdab649e6dfd91b1d2b46c61f9641166e",
+  "fileSHA256": "604cb81ad8fbdba1cc4769bdf9fe3708dea9fe082e689a42d9b88ec97bbd8f36",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

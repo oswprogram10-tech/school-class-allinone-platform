@@ -1,0 +1,62 @@
+{
+  "number": 32,
+  "koreanName": "분꽃",
+  "scientificName": "Mirabilis jalapa",
+  "modeledTaxon": "Mirabilis jalapa",
+  "slug": "mirabilis-jalapa",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "분꽃"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-mirabilis-jalapa-002-v1",
+  "glb": "032-mirabilis-jalapa/ew3d-nature-flower-groundcover-mirabilis-jalapa-002-v1.glb",
+  "preview": "032-mirabilis-jalapa/ew3d-nature-flower-groundcover-mirabilis-jalapa-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3921,
+    "depth": 0.4328,
+    "height": 0.6016
+  },
+  "triangles": 1190,
+  "bytes": 156688,
+  "habit": "clump",
+  "floralArchitecture": "funnel",
+  "leafType": "oval",
+  "signature": "clump / funnel / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "E5A5C7",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.014203874035524505,
+        0.0017884915170914251,
+        -0.02500394219812295
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.014203874035524505,
+        0.0017884915170914251,
+        -0.02500394219812295
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "e162c657a2bc3fa8b36cae13307ca2f865fa1e778b4cfc6e6ba6c6a88f61dede",
+  "fileSHA256": "89f9a96649136341c1c88506896bd24672bd5b89bbd1ccce918bc04e7d5e1493",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}
