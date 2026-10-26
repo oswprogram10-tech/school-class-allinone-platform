@@ -493,6 +493,18 @@ def deploy(client, activate=False, runtime_policy=None):
         op = client.request("run.googleapis.com", f"/v2/projects/{PROJECT}/locations/{REGION}/services?serviceId={SERVICE}", "POST", body)
     state["deploy_operation"] = op["name"]; save_state(state)
     client.wait("run.googleapis.com", op["name"], "v2")
+    if not activate:
+        # Cloud Run keeps an explicit traffic target pinned to the old
+        # revision after a template update. Move traffic to the new maintenance
+        # revision so the release probe actually exercises this image.
+        deployed = client.request("run.googleapis.com", base)
+        target = deployed.get("latestCreatedRevision", "")
+        revision_prefix = base.removeprefix("/v2/") + "/revisions/"
+        if not target.startswith(revision_prefix):
+            raise RuntimeError("New maintenance revision is missing")
+        from scripts.school_signup_release import checked_runtime, route
+        route(client, target)
+        checked_runtime(client, state["image"])
     bind(client, "run.googleapis.com", base, "roles/run.invoker", "allUsers", "GET")
     deployed = client.request("run.googleapis.com", base)
     deployed_image = state["image"]
