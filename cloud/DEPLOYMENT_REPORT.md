@@ -1,13 +1,23 @@
 # 생각쑥쑥 온라인 시범 운영 배포 결과
 
-확인일: 2026-10-24 (한국 시간)
-최신 전체 소스 배포·실사이트 검증: 2026-10-24 (한국 시간)
+확인일: 2026-10-26 (한국 시간)
+최신 전체 소스 배포·실사이트 검증: 2026-10-26 (한국 시간)
 프로젝트: `thinkgrowing` / `schoolclassscorecheck` / `633953503766`  
 접속: **https://schoolclassscorecheck.web.app**  
 판정: **온라인 시범 운영 배포 완료. 기존 로컬 버전의 모든 기능을 옮긴 정식 완전 전환판은 아님.**
 최신 실사이트·백업 점검 세부 결과: [온라인 통합 반영 7단계 결과](../docs/online-stage7-results-2026-10-20.md)
 최신 수업 종료 백업·실제 파일 무결성·격리 복원 결과: [수업 종료 백업 검증](../docs/lesson-close-backup-verification-2026-10-20.md). 이전 단계에서 미검증으로 기록했던 실제 백업·복원과 버킷 보존 상태는 이 최신 결과로 갱신한다.
 운영 자료 복원 검증: [합성 교사 백업의 실제 복원](../docs/backup-restore-live-verification-2026-10-21.md). 누락된 합성 문항 1건을 덮어쓰기 없이 복구했고 시험 계정·학급·문항·정책을 정리했다. 백업 객체 68개는 2026-10-22 04:27:18.993 KST 보존 만료 전까지 유지한다.
+
+## 2026-10-26 최신 EduWorld·보호자 포털 통합 배포
+
+- GitHub 통합 브랜치 `codex/integrate-remote-main-20261019`에 통합 커밋 `15664751`과 점검 모드 트래픽 전환 보완 커밋 `61564fc6`을 푸시했다.
+- Cloud Build 성공 이미지 `us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/api@sha256:2d8c083b6167de06a496dcfcc3aa0a6e93f13ff510d73d9f8a9ccd07c7057661`를 Cloud Run 리비전 `think-grow-api-00039-nj8`에 활성화했다. `/health`, `/ready`는 200이고 `/ready`의 `production_ready`는 true다.
+- Firebase Hosting 출시 `1793008291702000` (UTC `2026-10-26T09:51:31.702Z`)에 323개 파일, 11,422,855바이트를 게시했다. 메인, 보호자, 마켓플레이스, 게임 관제실 페이지가 각각 HTTP 200으로 응답한다.
+- EduWorld 최신 에셋 카탈로그와 건물 진입 편집 흐름을 포함해 GLB 모델 4,082개를 컨테이너 빌드 소스에 포함했다. 교사 게임 카탈로그·서버 실행 경로에 `eduworld-3d`가 등록되어 있고 미인증 게임 경로는 401로 차단된다. 학급 방을 통한 실제 교사·학생 게임 플레이와 다인 플레이는 이번 가입 릴리스 검사 범위에 포함하지 않았다.
+- 보호자 포털 백엔드·교사 UI와 필요한 Firestore 인덱스를 추가했다. 관련 복합 인덱스 4개 모두 `READY`이며, 설정 파일에 없는 기존 인덱스 11개는 이번 배포에서 삭제하지 않았다.
+- Cloud Run 직접 주소와 Firebase Hosting 경유로 합성 가입·관리자 승인·로그인·세션 복원·학교 미확정 정책 차단·Origin 차단·세션 철회 등 51개 검사를 통과했다. 정확히 소유가 확인된 합성 계정·교사 프로필·가입 요청·학교·초대는 삭제를 재확인했다. 감사·멱등성·해시 TTL 기록은 보존했다.
+- 근거: [이번 가입·정리 검증](../docs/live-school-signup-release-2026-10-22.json), `cloud/deployment-state.json`, EduWorld [대량 건물 진입 보고서](../experiments/eduworld-3d-prototype/integration/BULK_BUILDING_ENTRY_REPORT.md).
 
 2026-10-22 배포 이력: Cloud Run 활성 리비전 `think-grow-api-00027-q4s`, 이미지 digest `sha256:94895ce5994e69034a582a302e9f4024172a671ea5697dfc07e57b993c4b732f`; Firebase Hosting 출시 `1792609251624000` (UTC `2026-10-21T19:00:51.624Z`, KST `2026-10-22 04:00:51`). 당시 배포 소스는 GitHub `main` 커밋 `90d3bbf`이다.
 
