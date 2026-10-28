@@ -1,0 +1,24 @@
+{
+  "project": "schoolclassscorecheck",
+  "checks": [
+    {
+      "app": "b21",
+      "own_database_read_write": true,
+      "other_app_database_denied": true,
+      "thinkgrow_database_denied": true,
+      "execution": "projects/schoolclassscorecheck/locations/us-central1/jobs/b21-storage-check-eb081411/executions/b21-storage-check-eb081411-lplrn",
+      "synthetic_cleanup_verified": true
+    },
+    {
+      "app": "b22",
+      "own_database_read_write": true,
+      "other_app_database_denied": true,
+      "thinkgrow_database_denied": true,
+      "execution": "projects/schoolclassscorecheck/locations/us-central1/jobs/b22-storage-check-97e4cb57/executions/b22-storage-check-97e4cb57-8qmlv",
+      "synthetic_cleanup_verified": true
+    }
+  ],
+  "synthetic_cleanup_verified": true,
+  "temporary_jobs_removed": true,
+  "impersonation_tokens_used": false
+}

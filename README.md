@@ -7,6 +7,7 @@
 ## 사용 안내
 
 - [프로젝트 구조와 데이터 경계](docs/architecture.md)
+- [B21·B22 앱 진입·연동 계약](docs/app-integration-contract.md)
 - [온라인 서버 업로드 파일 분류·준비](docs/online-upload-preparation.md)
 - [온라인 통합 반영 2단계 검증 결과](docs/online-stage2-results-2026-10-20.md)
 - [학생용 안내](docs/3.0/student.md)
@@ -31,7 +32,7 @@
 
 ## 실행
 
-Firebase 온라인 시범판은 기존 교사 PC 실행과 분리해 배포·운영합니다. 온라인판은 Hosting·Cloud Run·Firestore 기반이며 기존 평가 DB를 읽거나 변경하지 않았고, 기존 과제·답안·채점 기록도 이관하지 않았습니다. 이 저장소의 교사 PC판은 계속 로컬/학교 내부망에서 별도로 실행됩니다. 온라인판의 저장 위치·기능 범위·검증 한계는 [온라인 안내](https://schoolclassscorecheck.web.app/online-scope.html)와 [배포 보고서](cloud/DEPLOYMENT_REPORT.md), 운영 설정은 [클라우드 안내](cloud/README.md)를 참고하세요.
+Firebase 온라인 시범판은 기존 교사 PC 실행과 분리해 배포·운영합니다. 온라인판은 Hosting·Cloud Run·Firestore 기반이며 기존 평가 DB를 읽거나 변경하지 않았고, 기존 과제·답안·채점 기록도 이관하지 않았습니다. 이 저장소의 교사 PC판은 계속 로컬/학교 내부망에서 별도로 실행됩니다. 온라인판의 저장 위치·기능 범위·검증 한계는 [온라인 안내](https://schoolclassscorecheck.web.app/online-scope.html)와 [배포 보고서](cloud/DEPLOYMENT_REPORT.md), 운영 설정은 [클라우드 안내](cloud/README.md)를 참고하세요. 로그인 후 앱 진입 화면은 `/apps.html`이며, B21·B22는 주소가 설정될 때까지 `준비 중`으로 표시됩니다. 자동 로그인(SSO)은 연결되지 않았습니다.
 
 Python 3.10 이상, `requirements.txt`의 암호화 의존성, Node.js 22.5 이상이 필요합니다. 게임 서버 라이브러리가 없는 PC는 첫 일반 실행 때 `npm`으로 잠금 파일 기준 의존성을 설치하므로 초기 설치에는 인터넷 연결이 필요합니다. `--check`는 설치를 변경하지 않고 필요한 의존성만 점검합니다.
 
@@ -71,8 +72,9 @@ python -B launch.py --config "C:\학교운영\classroom.env"
 
 ~~~powershell
 python -B -m unittest discover -s tests -p "test_*.py"
-node --test tests/test_game_security.js tests/test_essay_browser.js tests/test_game_hub.js tests/test_game_gateway.js
+node --test tests/test_game_security.js tests/test_essay_browser.js tests/test_essay_offline.js tests/test_student_service_worker.js tests/test_picture_password_ui.js tests/test_firebase_cloud_ui.js tests/test_app_launcher.js tests/test_game_hub.js tests/test_game_gateway.js
 node tests/run_browser_35.js
+node tests/run_edge_offline_service_worker.js
 ~~~
 
-Python 시험에는 Pillow가 필요하며 실제 OCR 시험에는 Tesseract와 `kor` 언어팩·한글 글꼴이 필요합니다. 브라우저 시험에는 Playwright가 필요합니다. 자동 시험은 합성 자료와 격리된 DB를 사용합니다. TLS·게임 통합 시험의 실행 조건은 GitHub Actions 설정을 참고하세요.
+Python 시험에는 Pillow가 필요하며 실제 OCR 시험에는 Tesseract와 `kor` 언어팩·한글 글꼴이 필요합니다. 브라우저 시험에는 Playwright가 필요합니다. `run_edge_offline_service_worker.js`는 Microsoft Edge가 설치된 Windows에서 실행하며, 루프백 서버·임시 프로필·합성 수업만 사용해 오프라인 새로고침을 확인합니다. 자동 시험은 합성 자료와 격리된 DB를 사용합니다. TLS·게임 통합 시험의 실행 조건은 GitHub Actions 설정을 참고하세요.

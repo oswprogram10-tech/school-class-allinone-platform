@@ -909,7 +909,10 @@ class IdentityService:
 
     @staticmethod
     def cookie_header(value, secure):
-        flags = "; Path=/; HttpOnly; SameSite=Strict"
+        # Cloud's OIDC top-level authorization callback must receive the verified
+        # ThinkGrow session cookie. Local/emulator behavior remains Strict.
+        same_site = "Lax" if secure else "Strict"
+        flags = f"; Path=/; HttpOnly; SameSite={same_site}"
         if secure:
             flags += "; Secure"
         if value:

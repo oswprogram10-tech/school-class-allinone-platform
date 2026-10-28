@@ -30,6 +30,9 @@
 | `cloud/evaluation_common.py` | 평가 도메인의 공유 텍스트 검증·날짜 직렬화 보조 함수 |
 | `scripts/firebase_prepare.py` | 허용 목록 기준 온라인 Hosting 파일 산출 |
 | `scripts/firebase_deploy.py` | 명시적 Cloud Run 배포 소스 선택 및 배포 보조 |
+| `cloud/site/apps-catalog.js` | B21·B22 앱 ID·대상·상태·진입 주소의 유일한 원본 |
+| `cloud/site/apps.js`, `cloud/site/apps.html` | 로그인 세션을 확인해 이용 가능한 앱과 준비 상태를 보여주는 `/apps.html` 진입 화면 |
+| `docs/app-integration-contract.md` | 앱 진입·세션·SSO 미충족 조건·독립 배포 계약 |
 | `tests/` | 로컬·온라인·게임·패키지 경계 회귀 검사 |
 | `docs/releases/` | 버전별 변경 기록 |
 
@@ -40,6 +43,7 @@
 - 온라인 `cloud/api_server.py`는 공통 HTTP/보안 경계와 도메인 라우트 디스패치를 소유한다. 개별 도메인의 경로·요청 처리는 `cloud/*_routes.py`, 서비스 인스턴스 생성은 `CloudServices`로 분리했으며, 저장·인가 로직은 각 도메인 서비스에 둔다.
 - 온라인 배포는 자동 전체 폴더 복사가 아니다. 새 Python 모듈은 `scripts/firebase_deploy.py`의 `SOURCE_FILES` 허용 목록 및 `tests/test_firebase_build_source.py` 검증에도 등록해야 한다.
 - Hosting 파일은 `firebase_prepare.py`의 허용 목록으로만 공개한다. `cloud/`나 로컬 앱 폴더 전체를 공개 경로로 바꾸지 않는다.
+- `/apps.html`의 앱 카드 표시 여부는 사용 편의를 위한 필터일 뿐 인가가 아니다. B21·B22는 자체 출처·저장소·배포를 가지며, 실제 접근 권한은 각 앱 서버가 다시 확인한다. 세션 쿠키 `__session`은 호스트 전용·`SameSite=Strict`이므로 다른 도메인 앱으로 자동 전달하지 않는다.
 - 게임 소스, 설치본, 온라인 내장 엔진/정적 게임은 서로 다른 생명주기를 가진다. 경로를 옮길 때 manifest, 서명·해시, 백업 범위, 실행 URL을 함께 검증한다.
 
 ## 현재 모듈화 수준과 추가 필요성

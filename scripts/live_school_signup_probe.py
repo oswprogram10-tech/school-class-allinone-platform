@@ -8,7 +8,7 @@ Default probe mode does not set deployment flags. Release mode requires the exac
 image at 100% traffic and tests both direct and Hosting endpoints before activation.
 """
 import argparse
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 from pathlib import Path
@@ -43,9 +43,12 @@ def main():
     parser.add_argument("--invite-code", required=True)
     parser.add_argument("--verify-release", action="store_true")
     parser.add_argument("--activate-after", action="store_true")
+    parser.add_argument("--verify-app-logins", action="store_true")
     args = parser.parse_args()
     if args.activate_after and not args.verify_release:
         parser.error("--activate-after requires --verify-release")
+    if args.verify_app_logins and args.verify_release:
+        parser.error("App login verification uses the separately staged active rollout, not maintenance activation")
     return run_probe(args)
 
 
@@ -169,6 +172,7 @@ def _run_probe(args):
     invite = document(REGISTRY, "schoolInvites", invite_id)
     if (not invite or field_values(invite).get("school_id") != args.school_id
             or field_values(invite).get("max_uses") != 1
+            or field_values(invite).get("memo") != "합성 운영시험 전용 · 시험 후 철회"
             or field_values(invite).get("token_hash") != hashlib.sha256(args.invite_code.encode()).hexdigest()):
         raise RuntimeError("The invite is not the authorized one-seat fixture")
     if account("lookup", {"email": [email]}).get("users"):
@@ -209,6 +213,9 @@ def _run_probe(args):
         usage = field_values(document(REGISTRY, "schoolInvites", invite_id))
         expect("invite reservation converted exactly once", (usage.get("successful_uses"), usage.get("reserved_uses")), (1, 0))
         expect("teacher projection owned by synthetic user", field_values(document("(default)", "teachers", teacher_id)).get("email"), email)
+        if getattr(args, "verify_app_logins", False):
+            from scripts.app_login_probe import verify_app_logins
+            receipt["independent_apps"] = verify_app_logins(public, base, teacher_id, args.school_id, expect)
         if release:
             for endpoint in (release_state["cloud_run_url"], "https://schoolclassscorecheck.web.app"):
                 endpoint_checks(endpoint)
@@ -266,9 +273,12 @@ def _run_probe(args):
                and row.get("name") == field_values(school).get("name"))
         receipt.update(cleanup_verified=True, removed_documents=deleted, finished_at=datetime.now(timezone.utc).isoformat(),
                        retained_records="Admin audit/idempotency logs and hashed TTL rate-limit records")
-        report_date = datetime.now(timezone.utc).date().isoformat()
+        report_date = (datetime.now(timezone.utc) + timedelta(hours=9)).date().isoformat()
         output = ROOT / (f"docs/live-school-signup-release-{report_date}.json" if release
                          else f"docs/live-school-signup-probe-{report_date}.json")
+        if getattr(args, "verify_app_logins", False):
+            output = ROOT / f"docs/releases/b21-b22-signup-verification-{report_date}-{(request_id or 'no-request')[-8:]}.json"
+            output.parent.mkdir(parents=True, exist_ok=True)
         if release and receipt.get("passed"):
             gate.finish(image, verified_revision, activated)
         output.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

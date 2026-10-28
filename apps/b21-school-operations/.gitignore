@@ -1,0 +1,9 @@
+# 개발용 로컬 데이터와 비밀 설정은 저장소에 넣지 않는다.
+var/
+node_modules/
+data/
+.env
+.env.*
+*.log
+*.local.json
+.DS_Store

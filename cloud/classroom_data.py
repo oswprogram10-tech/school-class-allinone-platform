@@ -178,6 +178,61 @@ class ClassroomDataService:
         result.sort(key=order)
         return result
 
+    def save_academic_profile(self, actor, payload):
+        uid = self._teacher_uid(actor)
+        class_id = _safe_id(payload.get("class_id"), "학급")
+        room = self.identity.authorize_teacher_class(uid, class_id, "read", roster=True)
+        if room.get("owner_id") != actor["id"]:
+            raise IdentityError("대표 교사만 학급의 학년 정보를 변경할 수 있습니다.", 403, "CLASS_ACCESS_DENIED")
+        level = payload.get("school_level")
+        year, grade, term = (payload.get(key) for key in ("academic_year", "grade_level", "term"))
+        if (level not in {"elementary", "middle"} or any(type(n) is not int for n in (year, grade, term))
+                or not 2000 <= year <= 2100 or not 1 <= grade <= (6 if level == "elementary" else 3)
+                or term not in {1, 2}):
+            raise IdentityError("학교급·학년도·학년·학기를 확인해 주세요.", 400, "INVALID_ACADEMIC_PROFILE")
+        from google.cloud.firestore import transactional
+        ref = self.db.collection("classes").document(class_id)
+        @transactional
+        def save(tx):
+            snap = ref.get(transaction=tx)
+            current = snap.to_dict() if snap.exists else {}
+            if current.get("active") is not True or current.get("owner_id") != actor["id"]:
+                raise IdentityError("학급 관리 권한을 확인해 주세요.", 403, "CLASS_ACCESS_DENIED")
+            revision = current.get("academic_revision", 0)
+            if type(payload.get("expected_revision")) is not int or payload["expected_revision"] != revision:
+                raise IdentityError("다른 창에서 학년 정보가 변경됐습니다. 다시 불러와 주세요.", 409, "ACADEMIC_CONFLICT")
+            values = dict(school_level=level, academic_year=year, grade_level=grade, term=term,
+                          academic_revision=revision + 1, academic_updated_by=actor["id"],
+                          academic_updated_at=datetime.now(timezone.utc).isoformat())
+            tx.update(ref, values)
+            tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+                "actor_id": actor["id"], "action": "academic-profile-update", "target_type": "class",
+                "target_id": class_id, "details": values, "created_at": datetime.now(timezone.utc)})
+            return values
+        return save(self.db.transaction())
+
+    def transition_roster(self, actor):
+        """Minimal, owner-only academic/roster assertion for the B22 login callback."""
+        profile = self.identity._teacher_profile(self._teacher_uid(actor))
+        if profile.get("membership_status") != "active" or profile.get("school_id") != actor.get("school_id"):
+            raise IdentityError("소속 학교를 다시 확인해 주세요.", 403, "MEMBERSHIP_REQUIRED")
+        result = []
+        for room in self.list_classes(actor):
+            if room.get("owner_id") != actor["id"] or room.get("school_id") != actor.get("school_id"):
+                continue
+            period = {("elementary", 6, 2): "ELEM_6_TERM_2", ("middle", 1, 1): "MID_1_TERM_1"}.get(
+                (room.get("school_level"), room.get("grade_level"), room.get("term")))
+            if not period or not room.get("academic_revision"):
+                continue
+            if len(result) >= 20:
+                raise IdentityError("연결할 학급 수를 확인해 주세요.", 409, "ROSTER_LIMIT")
+            students = self.list_students(actor, room["id"])
+            if len(students) > 100:
+                raise IdentityError("학급 학생 수를 확인해 주세요.", 409, "ROSTER_LIMIT")
+            result.append({**{k: room.get(k) for k in ("id", "name", "school_id", "academic_year", "school_level", "grade_level", "term", "academic_revision")},
+                           "period": period, "students": [{"id": s["id"], "name": s["name"]} for s in students]})
+        return {"classes": result, "verified_at": datetime.now(timezone.utc).isoformat()}
+
     def save_student(self, actor, payload):
         uid = self._teacher_uid(actor)
         class_id = _safe_id(payload.get("class_id"), "학급")
