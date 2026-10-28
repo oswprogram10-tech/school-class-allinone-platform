@@ -266,7 +266,9 @@ def _run_probe(args):
                and row.get("name") == field_values(school).get("name"))
         receipt.update(cleanup_verified=True, removed_documents=deleted, finished_at=datetime.now(timezone.utc).isoformat(),
                        retained_records="Admin audit/idempotency logs and hashed TTL rate-limit records")
-        output = ROOT / ("docs/live-school-signup-release-2026-10-22.json" if release else "docs/live-school-signup-probe-2026-10-22.json")
+        report_date = datetime.now(timezone.utc).date().isoformat()
+        output = ROOT / (f"docs/live-school-signup-release-{report_date}.json" if release
+                         else f"docs/live-school-signup-probe-{report_date}.json")
         if release and receipt.get("passed"):
             gate.finish(image, verified_revision, activated)
         output.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
