@@ -3,13 +3,13 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const A=require('../src/assets.js'),S=require('../src/spaces.js'),L=require('../src/lessons.js'),M=require('../src/map.js');
 const {Classroom}=require('../server/classroom.cjs'),{Store}=require('../server/store.cjs');
-const ROOT=path.resolve(__dirname,'..'),buildings=A.list().filter(spec=>spec.glb&&spec.category==='building');
+const ROOT=path.resolve(__dirname,'..'),buildings=A.list().filter(spec=>spec.glb&&spec.category==='building'&&spec.interiorType!=='none');
 function empty(){const lesson=L.defaultLesson();lesson.map={...M.defaults(),shape:'rectangle',relief:'flat',elevation:0};lesson.assets=[];lesson.features=[];delete lesson.interiors;delete lesson.interiorsVersion;return lesson;}
 function place(specs){
  let lesson=empty();const spots=[];for(let z=-66;z<=66;z+=12)for(let x=-66;x<=66;x+=12)if(Math.hypot(x,z)>=14)spots.push({x,z});spots.sort((a,b)=>Math.hypot(a.x,a.z)-Math.hypot(b.x,b.z)||a.z-b.z||a.x-b.x);
  for(const [i,spec]of specs.entries()){
-  let added=false;for(const point of spots){const asset={id:'bulk-building-'+i,assetId:spec.id,type:'building',...point,rotation:i%4*90,scale:.6};
-   try{const next=L.validate({...lesson,assets:[...lesson.assets,asset]}),interiors=S.connect(next,L.worldFor(next),asset.id);lesson=L.validate({...next,interiorsVersion:1,interiors});added=true;break;}catch(e){if(!/ASSET|INTERIOR/.test(e.message))throw e;}}
+  let added=false;for(const scale of [.6,.5,.4]){for(const point of spots){const asset={id:'bulk-building-'+i,assetId:spec.id,type:'building',...point,rotation:i%4*90,scale};
+   try{const next=L.validate({...lesson,assets:[...lesson.assets,asset]}),interiors=S.connect(next,L.worldFor(next),asset.id);lesson=L.validate({...next,interiorsVersion:1,interiors});added=true;break;}catch(e){if(!/ASSET|INTERIOR/.test(e.message))throw e;}}if(added)break;}
   assert(added,'no valid synthetic placement for '+spec.name);
  }
  return lesson;
@@ -19,6 +19,12 @@ test('every building maps to a room and library-folder names cannot misclassify 
  for(const spec of A.list().filter(x=>x.category!=='building'))assert.equal(S.profileForAsset(spec),null);
  const mapped=text=>S.profileForAsset({...A.get('glb:cottage'),id:'fixture:classification',name:text,sourceAssetId:text,englishName:text,package:{path:'assets/library/'+text+'.glb'}}).templateType;
  for(const [text,expected]of [['bld-res-minka','home'],['bld-com-bakery','cafe'],['bld-com-market','shop'],['bld-civ-firestation','office'],['bld-trn-station','transport'],['bld-med-clinic','clinic'],['bld-edu-school','learning'],['bld-civ-library','library'],['bld-civ-museum','culture'],['bld-ind-factory','workshop'],['bld-res-riad','courtyard'],['clock-tower','hall']])assert.equal(mapped(text),expected,text);
+});
+
+test('explicit open structures opt out of interior inference and bulk binding',()=>{
+ const source={...A.get('glb:cottage'),id:'fixture:open-platform',name:'열린 정류장',interiorType:'none'};
+ assert.equal(S.profileForAsset(source),null);
+ for(const spec of A.list().filter(x=>x.interiorType==='none'))assert.equal(S.profileForAsset(spec),null,spec.name);
 });
 test('62 authored housing entrances survive compact catalog registration and display scale',()=>{
  const dir=path.join(ROOT,'assets/library/buildings/regional-housing-62');let count=0;

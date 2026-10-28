@@ -35,6 +35,11 @@ class CloudServices:
         self._network_diagnostics = None
         self._server_game = None
         self._guardian_portal = None
+        self._guardian_engagement = None
+        self._attendance = None
+        self._school_admin = None
+        self._school_admin_provisioning = None
+        self._external_links = None
 
     def _get(self, attribute, factory):
         value = getattr(self, attribute)
@@ -204,3 +209,35 @@ class CloudServices:
             from .guardian_portal import GuardianPortalService
             return GuardianPortalService(self.identity(), self.evaluation_materials())
         return self._get("_guardian_portal", create)
+
+    def guardian_engagement(self):
+        def create():
+            from .guardian_engagement import GuardianEngagementService
+            return GuardianEngagementService(
+                self.identity(), self.guardian_portal(),
+                evaluation_materials_provider=self.evaluation_materials)
+        return self._get("_guardian_engagement", create)
+
+    def attendance(self):
+        def create():
+            from .attendance import AttendanceService
+            return AttendanceService(self.identity())
+        return self._get("_attendance", create)
+
+    def school_admin(self):
+        def create():
+            from .school_admin import SchoolAdminDashboardService
+            return SchoolAdminDashboardService(self.identity())
+        return self._get("_school_admin", create)
+
+    def school_admin_provisioning(self):
+        def create():
+            from .school_admin import SchoolAdminProvisioningService
+            return SchoolAdminProvisioningService(self.identity())
+        return self._get("_school_admin_provisioning", create)
+
+    def external_links(self):
+        def create():
+            from .external_links import ExternalLinkService
+            return ExternalLinkService(self.identity())
+        return self._get("_external_links", create)

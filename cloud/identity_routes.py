@@ -1,5 +1,9 @@
 def dispatch_identity_route(self, path, *, settings, identity_provider):
     identity = identity_provider
+    if path == "/api/essay/picture-catalog" and self.command in {"GET", "HEAD"}:
+        from .picture_password import catalog
+        self.send_json(200, catalog())
+        return True
     if path == "/api/essay/session" and self.command in {"GET", "HEAD"}:
         try:
             self.send_json(200, identity().session(self.cookie_value()))
@@ -7,7 +11,8 @@ def dispatch_identity_route(self, path, *, settings, identity_provider):
             self.identity_error(error)
         return True
     identity_posts = {"/api/essay/register", "/api/essay/login", "/api/essay/recover",
-                      "/api/essay/lesson-login", "/api/essay/logout", "/api/essay/account",
+                      "/api/essay/lesson-login", "/api/essay/picture-login", "/api/essay/picture-password",
+                      "/api/essay/logout", "/api/essay/account",
                       "/api/essay/signup-school-preview", "/api/essay/join-requests",
                       "/api/essay/join-requests/status", "/api/essay/join-requests/withdraw"}
     if self.command != "POST" or path not in identity_posts:
@@ -50,6 +55,13 @@ def dispatch_identity_route(self, path, *, settings, identity_provider):
             user, session = service.lesson_login(payload, self.client_address[0])
             cookie = service.cookie_header(session, settings.mode == "cloud")
             self.send_json(200, user, (("Set-Cookie", cookie),))
+        elif path == "/api/essay/picture-login":
+            user, session = service.picture_login(payload, self.client_address[0])
+            cookie = service.cookie_header(session, settings.mode == "cloud")
+            self.send_json(200, user, (("Set-Cookie", cookie),))
+        elif path == "/api/essay/picture-password":
+            actor = service.session(self.cookie_value())
+            self.send_json(200, service.update_student_picture(actor, payload))
         return True
     except Exception as error:
         self.identity_error(error)

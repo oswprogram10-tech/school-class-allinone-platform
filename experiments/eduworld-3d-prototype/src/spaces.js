@@ -94,7 +94,7 @@
   {name:'planter-left',x:-4,z:-3.5,width:.65,depth:.65,height:.65,color:'#9FB48D'},
   {name:'planter-right',x:4,z:-3.5,width:.65,depth:.65,height:.65,color:'#9FB48D'}]);
  function profileForAsset(assetId){
-  const spec=typeof assetId==='string'?Assets.get(assetId):assetId;if(!spec||spec.category!=='building')return null;
+  const spec=typeof assetId==='string'?Assets.get(assetId):assetId;if(!spec||spec.category!=='building'||spec.interiorType==='none')return null;
   const exact=Object.values(PROFILES).find(p=>p.assetId===spec.id);if(exact)return exact;
   if(PROFILES['shared-'+spec.interiorType])return PROFILES['shared-'+spec.interiorType];
   const text=[spec.sourceAssetId,spec.id,spec.name,spec.englishName,spec.package?.path?.replace(/^assets\/library\//,'')].filter(Boolean).join(' ').toLowerCase();
@@ -136,14 +136,73 @@
  function circleBox(x,z,box,r=RADIUS){const dx=Math.max(Math.abs(x-box.x)-box.width/2,0),dz=Math.max(Math.abs(z-box.z)-box.depth/2,0);return dx*dx+dz*dz<r*r-1e-8;}
  function interiorWalkable(p,x,z){return Number.isFinite(x)&&Number.isFinite(z)&&Math.abs(x)<=p.width/2-RADIUS-.08&&Math.abs(z)<=p.depth/2-RADIUS-.08&&!p.boxes.some(b=>b.solid&&circleBox(x,z,b));}
  function obstacle(lesson,x,z,ignore=null){return lesson.assets.some(a=>{if(a.id===ignore)return false;const s=Assets.get(a.assetId);if(!s||s.collision.blocking===false)return false;const p=local(a,{x,z});return circleBox(p.x,p.z,{x:0,z:0,width:s.collision.width,depth:s.collision.depth},RADIUS/(a.scale||1));});}
- function outdoorWalkable(lesson,world,x,z){
+ const walkCache=new WeakMap();
+ function walkRows(lesson,world){
+  const cached=walkCache.get(lesson);if(cached?.world===world)return cached.rows;
+  const rows=[];
+  for(const asset of lesson.assets){const spec=Assets.get(asset.assetId),data=spec?.walkSurface;if(!data)continue;
+   const scale=(asset.scale||1)*(spec.modelScale||1),angle=(asset.rotation||0)*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle),w=spec.collision.width*(asset.scale||1),d=spec.collision.depth*(asset.scale||1);
+   // Exactly the same four terrain samples and offset as GLB placement in view.
+   const base=Math.max(...[-1,1].flatMap(dx=>[-1,1].map(dz=>MapGen.heightAt(world,asset.x+dx*w/2*c-dz*d/2*s,asset.z+dx*w/2*s+dz*d/2*c))))+.02;
+   rows.push({asset,spec,data,scale,base,placement:{...asset,scale}});
+  }
+  walkCache.set(lesson,{world,rows});return rows;
+ }
+ function inRect(p,r,marginX=0,marginZ=marginX){return p.x>=r.minX+marginX-1e-7&&p.x<=r.maxX-marginX+1e-7&&p.z>=r.minZ+marginZ-1e-7&&p.z<=r.maxZ-marginZ+1e-7;}
+ function walkBlocked(row,p,height){const radius=RADIUS/row.scale,foot=(height-row.base)/row.scale;
+  return row.data.obstacles.some(o=>foot<o.maxY-.025&&foot+2.38/row.scale>o.minY+.025&&(o.radius?Math.hypot(p.x-o.x,p.z-o.z)<o.radius+radius:circleBox(p.x,p.z,o,radius)));
+ }
+ function choicesAt(rows,x,z){const result=[];
+  for(const row of rows){const p=local(row.placement,{x,z}),radius=RADIUS/row.scale;
+   if(inRect(p,row.data.deck,radius))result.push({row,p,kind:'deck',height:row.base+row.data.deck.height*row.scale});
+   if(inRect(p,row.data.stairs,radius,0)){const r=row.data.stairs,t=Math.max(0,Math.min(1,(r.maxZ-p.z)/(r.maxZ-r.minZ))),step=Math.ceil(t*r.steps-1e-8);
+    result.push({row,p,kind:'stairs',height:row.base+Math.max(0,step)/r.steps*r.height*row.scale});}
+  }
+  return result;
+ }
+ function currentSupport(rows,actor){if(!Number.isFinite(actor.y))return null;return choicesAt(rows,actor.x,actor.z).filter(c=>Math.abs(c.height-actor.y)<.045*c.row.scale+.007).sort((a,b)=>Math.abs(a.height-actor.y)-Math.abs(b.height-actor.y))[0]||null;}
+ function groundWalkable(lesson,world,x,z){
   if(!Number.isFinite(x)||!Number.isFinite(z)||!MapGen.onLand(world,x,z)||MapGen.inWater(world,x,z)||MapGen.closureCollision(x,z,lesson.closures)||obstacle(lesson,x,z))return false;
+  const rows=walkRows(lesson,world),ground=MapGen.heightAt(world,x,z);
+  for(const row of rows){const p=local(row.placement,{x,z});
+   if((inRect(p,row.data.approach,RADIUS/row.scale,0)||inRect(p,row.data.deck,RADIUS/row.scale))&&!walkBlocked(row,p,ground))return true;
+  }
   return MapGen.walkable(world,x,z,lesson.closures)||bindingList(lesson).some(b=>MapGen.polylineDistance(x,z,b.approach)<=ACCESS_WIDTH/2-RADIUS);
  }
+ function movement(lesson,world,actor,to){
+  if((actor.spaceId||'outdoor')!=='outdoor'){const r=bySpace(lesson,actor.spaceId);return r&&interiorWalkable(r.profile,to.x,to.z)?{height:0}:null;}
+  if(!Number.isFinite(to.x)||!Number.isFinite(to.z)||!MapGen.onLand(world,to.x,to.z)||MapGen.inWater(world,to.x,to.z)||MapGen.closureCollision(to.x,to.z,lesson.closures)||obstacle(lesson,to.x,to.z))return null;
+  const rows=walkRows(lesson,world),current=currentSupport(rows,actor),choices=choicesAt(rows,to.x,to.z),ground=MapGen.heightAt(world,to.x,to.z),dist=Math.hypot(to.x-actor.x,to.z-actor.z);
+  if(current){
+   const maxStep=.22*current.row.scale+.025;
+   const next=choices.find(c=>c.row.asset.id===current.row.asset.id&&Math.abs(c.height-actor.y)<=maxStep+dist*MapGen.MAX_GRADE&&!walkBlocked(c.row,c.p,c.height));
+   if(next)return{height:next.height};
+   const p=local(current.row.placement,to);
+   if(current.kind==='stairs'&&p.z>=current.row.data.stairs.maxZ-.01&&Math.abs(actor.y-ground)<=maxStep&&groundWalkable(lesson,world,to.x,to.z))return{height:ground};
+   return null; // Stay on the deck/flight; no falling through a railing or side.
+  }
+  if(Number.isFinite(actor.y)&&actor.y>MapGen.heightAt(world,actor.x,actor.z)+.30)return null;
+  for(const c of choices){const p=local(c.row.placement,actor),maxStep=.22*c.row.scale+.025;
+   if(c.kind==='stairs'&&p.z>=c.row.data.stairs.maxZ-.01&&c.height-ground<=maxStep&&!walkBlocked(c.row,c.p,c.height))return{height:c.height};
+  }
+  // Ground actors remain under a raised deck. Solid stair volumes cannot be
+  // entered from below or used to jump sideways onto the middle of a flight.
+  if(choices.some(c=>c.kind==='stairs'&&c.height-ground>.025))return null;
+  if(!groundWalkable(lesson,world,to.x,to.z))return null;
+  return dist<1e-8||Math.abs(ground-MapGen.heightAt(world,actor.x,actor.z))<=dist*MapGen.MAX_GRADE+.002?{height:ground}:null;
+ }
+ function moveActor(lesson,world,actor,to){const result=movement(lesson,world,actor,to);if(!result)return false;actor.x=to.x;actor.z=to.z;actor.y=result.height;return true;}
+ function surfaceHeight(lesson,world,actor){return currentSupport(walkRows(lesson,world),actor)?.height??MapGen.heightAt(world,actor.x,actor.z);}
+ function nearWalkSurface(lesson,world,actor,to=actor){return walkRows(lesson,world).some(row=>[actor,to].some(point=>{const p=local(row.placement,point);return['deck','stairs','approach'].some(k=>inRect(p,row.data[k]));}));}
+ function walkLocation(lesson,world,actor){const current=currentSupport(walkRows(lesson,world),actor);return current?current.row.data.name.replace('계단·마루',current.kind==='deck'?'마루':'계단'):null;}
+ function walkFocus(lesson,world,actor){const current=actor&&currentSupport(walkRows(lesson,world),actor);return current&&actor.y>current.row.base+.8*current.row.scale?current.row.asset.id:null;}
+ function walkEntryFor(lesson,world,instanceId){const row=walkRows(lesson,world).find(r=>r.asset.id===instanceId);if(!row)return null;const q=transform(row.placement,{x:(row.data.stairs.minX+row.data.stairs.maxX)/2,z:row.data.stairs.maxZ+.8});if(!groundWalkable(lesson,world,q.x,q.z))fail('INTERIOR_ACCESS_BLOCKED');return{x:q.x,y:MapGen.heightAt(world,q.x,q.z),z:q.z};}
+ function hasWalkSurfaces(lesson){return lesson.assets.some(a=>Boolean(Assets.get(a.assetId)?.walkSurface));}
+ function outdoorWalkable(lesson,world,x,z){
+  return groundWalkable(lesson,world,x,z);
+ }
  function canMove(lesson,world,actor,to){
-  if((actor.spaceId||'outdoor')!=='outdoor'){const r=bySpace(lesson,actor.spaceId);return !!r&&interiorWalkable(r.profile,to.x,to.z);}
-  if(!outdoorWalkable(lesson,world,to.x,to.z))return false;
-  const dist=Math.hypot(to.x-actor.x,to.z-actor.z);return dist<1e-8||Math.abs(MapGen.heightAt(world,to.x,to.z)-MapGen.heightAt(world,actor.x,actor.z))<=dist*MapGen.MAX_GRADE+.002;
+  return Boolean(movement(lesson,world,actor,to));
  }
  function checkFootprint(lesson,world,asset,spec){
   for(let ix=0;ix<=4;ix++)for(let iz=0;iz<=4;iz++){const q=transform(asset,{x:spec.collision.width*(ix/4-.5),z:spec.collision.depth*(iz/4-.5)});
@@ -234,5 +293,5 @@
   }
   return validate(lesson);
  }
- return Object.freeze({VERSION,RADIUS,ACCESS_WIDTH,MAX_BINDINGS,PROFILES,profileForAsset,entranceFor,transform,local,bindingList,resolve,bySpace,interiorWalkable,outdoorWalkable,canMove,normalize,connect,connectAll,nearest,spawn,safeOutside,pilot});
+ return Object.freeze({VERSION,RADIUS,ACCESS_WIDTH,MAX_BINDINGS,PROFILES,profileForAsset,entranceFor,transform,local,bindingList,resolve,bySpace,interiorWalkable,outdoorWalkable,canMove,moveActor,surfaceHeight,nearWalkSurface,walkLocation,walkFocus,walkEntryFor,hasWalkSurfaces,normalize,connect,connectAll,nearest,spawn,safeOutside,pilot});
 });

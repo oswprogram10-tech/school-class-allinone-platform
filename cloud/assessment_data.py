@@ -754,6 +754,9 @@ class AssessmentDataService:
                         continue
                     if a.get("student_id") and a["student_id"] != student_id:
                         continue
+                    ans_snap = self.db.collection("answers").document(
+                        f"{a_snap.id}__{student_id}").get()
+                    answer = ans_snap.to_dict() if ans_snap.exists else None
                     item = {
                         "id": a_snap.id,
                         "problem_id": a.get("problem_id", ""),
@@ -764,6 +767,8 @@ class AssessmentDataService:
                         "allow_late": a.get("allow_late", False),
                         "status": a.get("status", "published"),
                         "state": _compute_state(a, now),
+                        "submission_status": (answer or {}).get("submission_status"),
+                        "grading_status": (answer or {}).get("grading_status"),
                         "problem_title": a.get("snapshot", {}).get("title", ""),
                         "class_name": c_data.get("name", ""),
                         "grade": c_data.get("grade", ""),

@@ -4,7 +4,12 @@ Only class and roster endpoints are enabled here. Assessment, answer, media,
 AI, retention, and export APIs remain unavailable until their own contracts
 and transactional authorization are implemented.
 """
+import csv
 import hashlib
+import hmac
+import io
+import json
+import re
 import uuid
 from datetime import datetime, timezone
 
@@ -12,6 +17,30 @@ from .identity import IdentityError, _timestamp
 
 
 CLASS_ACTIONS = ["read", "assign", "grade", "publish", "export", "analyze", "game"]
+
+ROSTER_IMPORT_MAX_BYTES = 512 * 1024
+# One student import creates three documents (student, login index, membership)
+# plus one audit record. Firestore transactions accept at most 500 writes, so
+# cap the batch well below that limit while still covering a full class roster.
+ROSTER_IMPORT_MAX_ROWS = 100
+ROSTER_IMPORT_PREVIEW_ROWS = 20
+ROSTER_HEADER_ALIASES = {
+    "name": ("이름", "성명", "학생명", "학생 이름"),
+    "number": ("번호", "학번", "반번호", "학생번호"),
+}
+_ROSTER_CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+
+
+def _csv_cell(value, label, limit, required=True):
+    if value is None:
+        value = ""
+    if not isinstance(value, str):
+        raise IdentityError(f"{label}을(를) 확인해 주세요.", 400, "INVALID_REQUEST")
+    value = " ".join(value.split())
+    if len(value) > limit or _ROSTER_CONTROL.search(value) or (required and not value):
+        raise IdentityError(f"{label}을(를) 확인해 주세요.", 400, "INVALID_REQUEST")
+    return value
+
 
 
 def _text(value, label, limit, required=True):
@@ -209,3 +238,297 @@ class ClassroomDataService:
 
         create(transaction)
         return {"id": student_id, "login": login, "code": code}
+
+    # -------------------------------------------------------- roster CSV import
+    def _import_authorize(self, actor, class_id):
+        uid = self._teacher_uid(actor)
+        class_id = _safe_id(class_id, "학급")
+        room = self.identity.authorize_teacher_class(uid, class_id, action="assign")
+        if room.get("owner_id") != actor["id"]:
+            raise IdentityError("학급 명부 변경은 담당 교사만 할 수 있습니다.", 403,
+                                "ROSTER_OWNER_REQUIRED")
+        return class_id
+
+    @staticmethod
+    def _roster_row_error(field, code, message):
+        return {"field": field, "code": code, "message": message}
+
+    def _parse_roster_csv(self, payload):
+        text = payload.get("csv_text")
+        if not isinstance(text, str) or not text.strip():
+            raise IdentityError("CSV 내용을 확인해 주세요.", 400, "INVALID_REQUEST")
+        if len(text.encode("utf-8")) > ROSTER_IMPORT_MAX_BYTES:
+            raise IdentityError("CSV 파일이 허용 크기를 넘었습니다.", 413, "IMPORT_TOO_LARGE")
+        text = text.lstrip("\ufeff")
+        if "\x00" in text:
+            raise IdentityError("CSV 형식을 확인해 주세요.", 400, "INVALID_CSV")
+        mapping = payload.get("mapping") or {}
+        if not isinstance(mapping, dict) or any(key not in {"name", "number"} for key in mapping):
+            raise IdentityError("열 매핑을 확인해 주세요.", 400, "INVALID_REQUEST")
+
+        try:
+            reader = csv.reader(io.StringIO(text, newline=""), strict=True)
+            header = next(reader)
+            header = [str(cell).strip().lstrip("\ufeff") for cell in header]
+            if not header or len(header) > 50 or not any(header):
+                raise IdentityError("CSV 첫 줄에 열 이름이 필요합니다.", 400, "INVALID_CSV_HEADER")
+
+            resolved = {}
+            for field in ("name", "number"):
+                requested = mapping.get(field)
+                if requested is not None:
+                    if not isinstance(requested, str) or not requested.strip():
+                        raise IdentityError("열 매핑을 확인해 주세요.", 400, "INVALID_REQUEST")
+                    label = requested.strip()
+                    if label not in header:
+                        raise IdentityError("CSV에서 매핑한 열을 찾을 수 없습니다.", 400,
+                                            "UNKNOWN_COLUMN")
+                    if header.count(label) > 1:
+                        raise IdentityError("같은 이름의 열이 여러 개입니다.", 400,
+                                            "DUPLICATE_HEADER")
+                    resolved[field] = header.index(label)
+                else:
+                    resolved[field] = next(
+                        (index for index, value in enumerate(header)
+                         if value in ROSTER_HEADER_ALIASES[field]), None)
+            if resolved["name"] is None:
+                raise IdentityError("이름 열을 매핑해 주세요.", 400, "NAME_COLUMN_REQUIRED")
+            if resolved["number"] is not None and resolved["number"] == resolved["name"]:
+                raise IdentityError("이름과 번호에 서로 다른 열을 지정해 주세요.", 400,
+                                    "DUPLICATE_MAPPING")
+            for index in resolved.values():
+                if index is not None and header.count(header[index]) > 1:
+                    raise IdentityError("같은 이름의 열이 여러 개입니다.", 400,
+                                        "DUPLICATE_HEADER")
+
+            rows = []
+            for line, raw in enumerate(reader, start=2):
+                if not raw or all(not str(cell).strip() for cell in raw):
+                    continue
+                if len(rows) >= ROSTER_IMPORT_MAX_ROWS:
+                    raise IdentityError(
+                        f"한 번에 {ROSTER_IMPORT_MAX_ROWS}명까지만 가져올 수 있습니다.", 413,
+                        "IMPORT_TOO_MANY_ROWS")
+                errors = []
+                extra_cells = [cell for cell in raw[len(header):] if str(cell).strip()]
+                if extra_cells:
+                    errors.append(self._roster_row_error(
+                        "", "COLUMN_COUNT", "열 수가 첫 줄보다 많습니다."))
+                name_raw = raw[resolved["name"]] if resolved["name"] < len(raw) else ""
+                number_raw = (raw[resolved["number"]]
+                              if resolved["number"] is not None and resolved["number"] < len(raw)
+                              else "")
+                try:
+                    name = _csv_cell(name_raw, "이름", 80)
+                except IdentityError:
+                    name = ""
+                    errors.append(self._roster_row_error(
+                        "name", "INVALID_NAME", "이름은 1~80자이며 제어문자를 포함할 수 없습니다."))
+                try:
+                    number = _csv_cell(number_raw, "번호", 30, required=False)
+                except IdentityError:
+                    number = ""
+                    errors.append(self._roster_row_error(
+                        "number", "INVALID_NUMBER", "번호는 30자 이하여야 합니다."))
+                rows.append({"line": line, "name": name, "number": number, "errors": errors})
+
+            if not rows:
+                raise IdentityError("가져올 학생 행이 없습니다.", 400, "EMPTY_CSV")
+            return header, {
+                "name": header[resolved["name"]],
+                "number": (header[resolved["number"]]
+                           if resolved["number"] is not None else None),
+            }, rows
+        except csv.Error:
+            raise IdentityError("CSV 형식을 확인해 주세요. 쉼표로 구분된 UTF-8 파일이어야 합니다.",
+                                400, "INVALID_CSV") from None
+
+    def _existing_roster(self, class_id):
+        rows = {}
+        for snapshot in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+            membership = snapshot.to_dict() or {}
+            if membership.get("active") is not True:
+                continue
+            student_id = membership.get("student_id")
+            if not isinstance(student_id, str) or not student_id:
+                continue
+            student_snapshot = self.db.collection("students").document(student_id).get()
+            student = student_snapshot.to_dict() if student_snapshot.exists else None
+            if not student or student.get("active") is not True:
+                continue
+            name = " ".join(str(student.get("name") or "").split())[:80]
+            number = " ".join(str(membership.get("number") or "").split())[:30]
+            if not name:
+                continue
+            rows[student_id] = {"name": name, "number": number}
+        return rows
+
+    def _roster_review(self, actor, payload):
+        class_id = self._import_authorize(actor, payload.get("class_id"))
+        header, mapping_labels, rows = self._parse_roster_csv(payload)
+        existing = self._existing_roster(class_id)
+        by_number = {row["number"]: student_id for student_id, row in existing.items()
+                     if row["number"]}
+        by_name = {}
+        for student_id, row in existing.items():
+            by_name.setdefault(row["name"].casefold(), []).append(student_id)
+
+        seen = {}
+        for row in rows:
+            key = (("number", row["number"]) if row["number"]
+                   else ("name", row["name"].casefold()))
+            if key in seen:
+                row["errors"].append(self._roster_row_error(
+                    "number" if row["number"] else "name", "DUPLICATE_IN_FILE",
+                    "같은 파일 안에 같은 번호 또는 이름이 이미 있습니다."))
+            else:
+                seen[key] = row["line"]
+
+            if row["errors"]:
+                row["status"] = "error"
+                continue
+            number_id = by_number.get(row["number"]) if row["number"] else None
+            name_ids = by_name.get(row["name"].casefold(), [])
+            if number_id:
+                if existing[number_id]["name"].casefold() != row["name"].casefold():
+                    row["status"] = "conflict"
+                    row["errors"].append(self._roster_row_error(
+                        "number", "NUMBER_CONFLICT", "같은 번호의 다른 학생이 이미 있습니다."))
+                else:
+                    row["status"] = "existing"
+            elif len(name_ids) == 1:
+                student_id = name_ids[0]
+                if (row["number"] and existing[student_id]["number"]
+                        and existing[student_id]["number"] != row["number"]):
+                    row["status"] = "conflict"
+                    row["errors"].append(self._roster_row_error(
+                        "number", "NUMBER_CONFLICT", "같은 이름의 학생 번호와 다릅니다."))
+                else:
+                    row["status"] = "existing"
+            elif len(name_ids) > 1:
+                row["status"] = "conflict"
+                row["errors"].append(self._roster_row_error(
+                    "name", "AMBIGUOUS_NAME", "같은 이름의 학생이 여러 명이라 자동으로 구분할 수 없습니다."))
+            else:
+                row["status"] = "new"
+
+        new_rows = [row for row in rows if row["status"] == "new"]
+        existing_rows = sum(1 for row in rows if row["status"] == "existing")
+        conflict_rows = sum(1 for row in rows if row["status"] == "conflict")
+        error_rows = sum(1 for row in rows if row["status"] == "error")
+        duplicate_rows = sum(1 for row in rows for error in row["errors"]
+                             if error["code"] == "DUPLICATE_IN_FILE")
+        digest_payload = {
+            "class_id": class_id,
+            "header": header,
+            "mapping": mapping_labels,
+            "rows": [[row["line"], row["name"], row["number"], row["status"],
+                      [error["code"] for error in row["errors"]]] for row in rows],
+            "existing": sorted([student_id, row["name"].casefold(), row["number"]]
+                               for student_id, row in existing.items()),
+        }
+        digest = hashlib.sha256(
+            json.dumps(digest_payload, ensure_ascii=False, sort_keys=True,
+                       separators=(",", ":")).encode("utf-8")).hexdigest()
+        public = {
+            "class_id": class_id,
+            "headers": header,
+            "mapping": mapping_labels,
+            "total_rows": len(rows),
+            "new_rows": len(new_rows),
+            "existing_rows": existing_rows,
+            "conflict_rows": conflict_rows,
+            "error_rows": error_rows,
+            "duplicate_rows": duplicate_rows,
+            "preview_rows": [{
+                "line": row["line"], "name": row["name"], "number": row["number"],
+                "status": row["status"], "errors": row["errors"],
+            } for row in rows[:ROSTER_IMPORT_PREVIEW_ROWS]],
+            "errors": [{"line": row["line"], "name": row["name"], "number": row["number"],
+                        "status": row["status"], "errors": row["errors"]}
+                       for row in rows if row["errors"]],
+            "preview_digest": digest,
+            "requires_confirmation": True,
+            "notice": ("미리보기 단계에서는 명부를 변경하지 않습니다. 오류·충돌 행을 고친 뒤 "
+                       "화면에서 확인하고 적용해야 반영됩니다."),
+        }
+        return {"public": public, "new_rows": new_rows, "error_rows": error_rows,
+                "conflict_rows": conflict_rows, "digest": digest, "class_id": class_id}
+
+    def preview_roster_import(self, actor, payload):
+        return self._roster_review(actor, payload)["public"]
+
+    def apply_roster_import(self, actor, payload):
+        if payload.get("confirm") is not True:
+            raise IdentityError("미리보기를 확인한 뒤 명시적으로 확정해 주세요.", 409,
+                                "IMPORT_CONFIRMATION_REQUIRED")
+        digest = payload.get("preview_digest")
+        if not isinstance(digest, str) or not digest:
+            raise IdentityError("미리보기 확인 값이 필요합니다. 다시 미리보기해 주세요.", 409,
+                                "IMPORT_PREVIEW_REQUIRED")
+        review = self._roster_review(actor, payload)
+        if not hmac.compare_digest(digest, review["digest"]):
+            raise IdentityError("미리보기 이후 명부가 바뀌었습니다. 다시 미리보기해 주세요.", 409,
+                                "IMPORT_PREVIEW_STALE")
+        if review["error_rows"] or review["conflict_rows"]:
+            raise IdentityError("오류 또는 충돌 행을 먼저 해결해 주세요.", 409,
+                                "IMPORT_NEEDS_REVIEW")
+        if not review["new_rows"]:
+            raise IdentityError("새로 추가할 학생이 없습니다.", 409, "IMPORT_NOTHING_TO_ADD")
+
+        class_id = review["class_id"]
+        now = datetime.now(timezone.utc)
+        prepared = []
+        for row in review["new_rows"]:
+            student_id = uuid.uuid4().hex
+            login = "s-" + student_id[:16]
+            code, credential_fields = self.identity.new_student_access_code(student_id)
+            login_key = hashlib.sha256(login.casefold().encode("utf-8")).hexdigest()
+            prepared.append({
+                "student_id": student_id,
+                "login": login,
+                "code": code,
+                "number": row["number"],
+                "line": row["line"],
+                "student_ref": self.db.collection("students").document(student_id),
+                "login_ref": self.db.collection("studentLogins").document(login_key),
+                "membership_ref": self.db.collection("classMemberships").document(
+                    class_id + "__" + student_id),
+                "student": {"uid": student_id, "login": login, **credential_fields,
+                            "name": row["name"], "active": True, "created_at": now},
+            })
+        audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+        transaction = self.db.transaction()
+
+        @self.identity._transactional
+        def create_all(tx):
+            for item in prepared:
+                if item["login_ref"].get(transaction=tx).exists:
+                    raise IdentityError("학생 접속 ID를 안전하게 만들지 못했습니다. 다시 시도해 주세요.",
+                                        409, "STUDENT_LOGIN_CONFLICT")
+            for item in prepared:
+                tx.create(item["student_ref"], item["student"])
+                tx.create(item["login_ref"], {"student_id": item["student_id"], "created_at": now})
+                tx.create(item["membership_ref"], {
+                    "student_id": item["student_id"], "class_id": class_id, "active": True,
+                    "number": item["number"], "joined_at": now,
+                })
+            # Import history intentionally keeps only actor, class, and counts.
+            tx.create(audit_ref, {
+                "actor_id": actor["id"], "action": "roster_import", "target_type": "class",
+                "target_id": class_id,
+                "details": {"created_count": len(prepared)},
+                "created_at": now,
+            })
+
+        create_all(transaction)
+        return {
+            "class_id": class_id,
+            "created_count": len(prepared),
+            "skipped_existing": review["public"]["existing_rows"],
+            "credentials": [{"line": item["line"], "number": item["number"],
+                             "login": item["login"], "code": item["code"]}
+                            for item in prepared],
+            "notice": ("학생별 접속 코드는 이 응답에서만 확인할 수 있습니다. 안전하게 전달한 뒤 "
+                       "화면을 닫아 주세요."),
+        }

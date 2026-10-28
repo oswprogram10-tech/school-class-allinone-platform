@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 // Controlled DOM/VM smoke only. No Firebase, network, emulator, browser, real
 // accounts, storage, AI calls, physical devices, deployment or backend validation.
 const assert=require('node:assert/strict');
@@ -51,7 +51,7 @@ const checkNames=[];
 function harness(role='teacher') {
   const ids=new Map(),calls=[],failures=[],renders=[],responses=new Map(),body=new Element('body');body.dataset.role=role;
   for(const id of ['notice','auth','workspace']) ids.set(id,new Element('div'));
-  const document={body,createElement:tag=>new Element(tag),getElementById:id=>ids.get(id)||null,querySelector:selector=>body.querySelector(selector)};
+  const document={body,createElement:tag=>new Element(tag),createTextNode:value=>{const text=new Element('#text');text.textContent=value;return text;},getElementById:id=>ids.get(id)||null,querySelector:selector=>body.querySelector(selector)};
   const context=vm.createContext({document,URL,URLSearchParams,Blob,Date,Map,Set,Event,console,
     location:{origin:'https://school.test',protocol:'https:',hash:'',pathname:'/학생용_프로그램/essay.html'},
     localStorage:{getItem:()=>null,setItem(){}},crypto:{randomUUID:()=> 'test-request-uuid'},
@@ -88,6 +88,12 @@ function harness(role='teacher') {
   }
   run('var onboardingView=async function(){return "backup-wrapper-preserved"}; var originalOnboarding=onboardingView;');
   run(fs.readFileSync(path.join(root,'cloud/site/cloud-learning-ui.js'),'utf8'));
+  run(fs.readFileSync(path.join(root,'cloud/site/cloud-class-points-ui.js'),'utf8'));
+  run(fs.readFileSync(path.join(root,'cloud/site/cloud-external-links-ui.js'),'utf8'));
+  run(fs.readFileSync(path.join(root,'cloud/site/cloud-seating-ui.js'),'utf8'));
+  run(fs.readFileSync(path.join(root,'cloud/site/cloud-wellbeing-ui.js'),'utf8'));
+  run(fs.readFileSync(path.join(root,'cloud/site/cloud-class-showcase-ui.js'),'utf8'));
+  run(fs.readFileSync(path.join(root,'cloud/site/cloud-class-focus-ui.js'),'utf8'));
   run(fs.readFileSync(path.join(root,'cloud/site/cloud-ui-scope.js'),'utf8'));
   run('var mount=document.createElement("main");');
   body.append(run('mount'));
@@ -105,9 +111,20 @@ function harness(role='teacher') {
   set('processing-permissions',{policy_hash:'real-shape-hash',records:[]});
   set('lesson-preflight',{active_student_accounts:1,free_bytes:null,latest_backup_at:iso,lessons:[{id:'lesson1',created_at:iso,expires:1792200000,closed_at:null,backup_state:'pending'}]});
   run('classes=[{id:"c1",name:"학급",owner:true,permissions:[]}];classId="c1";assignments=[{id:"a1",class_id:"c1",title:"관찰"}];');
+  set('external-links',{class_id:'c1',school_id:'school-a',can_manage:true,links:[],hosts:[],default_expiry_days:1,max_expiry_days:365,notice:''});
+  set('external-links-student',{class_id:'c1',links:[],notice:''});
   return {context,run,mount,calls,failures,renders,responses,set,field,button,click,nodes};
 }
 async function tick(){ await new Promise(resolve=>setImmediate(resolve)); }
+function fakeExternalWindow(){
+  const state={navigated:'',closed:false,html:'',link:null};
+  const body={append(){}};
+  const doc={body,documentElement:body,open(){},close(){},write(html){state.html=html;},
+    getElementById(){return {textContent:''};},
+    createElement(tag){const link={tagName:tag,href:'',target:'',rel:'',referrerPolicy:'',click(){state.navigated=this.href;}};state.link=link;return link;}};
+  const win={opener:{},document:doc,location:{replace(url){state.navigated=url;}},close(){state.closed=true;}};
+  return {win,state};
+}
 async function test(name,fn){await fn();checkNames.push(name);}
 
 (async()=> {
@@ -561,6 +578,550 @@ async function test(name,fn){await fn();checkNames.push(name);}
     assert.match(page,/textContent/);
     assert.doesNotMatch(page,/innerHTML/);
     assert.doesNotMatch(page,/<script[^>]+src=/);
+  });
+  await test('B08 course design: teacher orders units/sessions and publishes to a class; student sees only provable assignment progress',async()=>{
+    const h=harness();
+    let saved=null, published=null;
+    h.set('lesson-templates',[{id:'plan1',title:'물의 상태',subject:'과학',grade_band:'3~4',overview:'관찰 수업',unit_count:1,session_count:1,has_course:true,revision:2}]);
+    h.set('course-offerings',{offerings:[]});
+    h.set('lesson-template-detail',({params})=>{
+      assert.equal(params.id,'plan1');
+      return {id:'plan1',title:'물의 상태',overview:'관찰 수업',revision:3,units:[
+        {id:'u1',title:'1단원',sessions:[{id:'s1',title:'1차시',goal:'관찰하기',items:[
+          {kind:'assignment',problem_id:'p1',label:'관찰 글'}]}]}]};
+    });
+    h.set('lesson-template-materials',{problems:[{id:'p1',title:'관찰 문제'}],activities:[],notice:'내 자료만 연결합니다.'});
+    h.set('curriculum',{standards:[]});
+    await h.run('coursesView(mount)');
+    assert.match(h.mount.textContent,/수업 설계·공개 — 수업 → 단원 → 차시/);
+    assert.match(h.mount.textContent,/과제 제출 기록만 진도로 계산/);
+    await h.click('수업 설계 열기');
+    assert.match(h.mount.textContent,/수업 설계 — 물의 상태/);
+    assert.match(h.mount.textContent,/관찰 글/);
+    assert.match(h.mount.textContent,/내 자료만 연결합니다/);
+    h.set('lesson-template-save',({data})=>{
+      saved=data;
+      assert.equal(data.id,'plan1');assert.equal(data.expected_revision,3);
+      assert.equal(data.units[0].sessions[0].items[0].problem_id,'p1');
+      return {status:'saved',template:{id:'plan1',title:data.title,overview:data.overview,revision:4,units:data.units}};
+    });
+    await h.click('수업 설계 저장');
+    assert.ok(saved);assert.match(h.run("$('notice').textContent"),/수업 설계를 저장/);
+    await h.click('학급에 공개');
+    assert.match(h.mount.textContent,/같은 수업을 다시 공개하면 이미 만든 자료는 재사용합니다/);
+    h.field('course_publish_class_plan1').value='c1';
+    h.set('course-publish',({data})=>{
+      published=data;
+      assert.equal(data.id,'plan1');assert.equal(data.class_id,'c1');assert.match(data.run_key,/test-request-uuid/);
+      return {status:'published',replayed:false,offering:{id:'co1',status:'published',errors:[],title:'물의 상태',template_revision:4,units:[],published_at:iso}};
+    });
+    await h.click('이 수업을 학급에 공개');
+    assert.ok(published);assert.match(h.run("$('notice').textContent"),/수업을 학급에 공개/);
+    assert.deepEqual(h.failures,[]);
+
+    const student=harness('student');
+    student.set('course-offerings',{offerings:[{id:'co1',class_id:'c1',title:'물의 상태 <img src=x onerror=bad()>',subject:'과학',grade_band:'3~4',overview:'관찰 수업',
+      progress:{assignment_total:2,assignment_submitted:1,notice:'과제 제출 기록만 진도로 계산합니다. 탐구 활동·게임 화면을 열어 본 것은 완료나 성취로 계산하지 않습니다.'},
+      units:[{id:'u1',title:'1단원',sessions:[{id:'s1',title:'1차시',goal:'관찰하기',items:[
+        {kind:'assignment',assignment_id:'a1',label:'관찰 글',assignment_status:{submission_status:'submitted',grading_status:'ungraded',state:'active',due_at:iso}},
+        {kind:'inquiry',activity_id:'act1',label:'모둠 탐구',inquiry_status:'in_progress'},
+        {kind:'material',code:'4과01-01',subject:'과학',body:'물의 상태 변화를 설명한다.',artifact_status:'ready'}]}]}]}]});
+    await student.run('studentCoursesView(mount)');await tick();
+    assert.match(student.mount.textContent,/과제 제출 확인 1 \/ 2/);
+    assert.match(student.mount.textContent,/1단원 · 1단원/);
+    assert.match(student.mount.textContent,/1차시 · 1차시/);
+    assert.match(student.mount.textContent,/제출 확인됨/);
+    assert.match(student.mount.textContent,/지금 참여할 수 있어요/);
+    assert.match(student.mount.textContent,/활동을 열어 본 것은 완료로 계산하지 않습니다/);
+    assert.match(student.mount.textContent,/자료 열람은 학습 완료나 성취로 계산하지 않습니다/);
+    assert.equal(student.nodes('img').length,0,'course titles and bodies must stay text');
+    student.set('course-offerings',{offerings:[]});
+    await student.run('studentCoursesView(mount)');await tick();
+    assert.match(student.mount.textContent,/아직 공개된 수업이 없어요/);
+    assert.deepEqual(student.failures,[]);
+  });
+  await test('points: teacher awards/decides/reverses and student sees only own balance and ledger',async()=> {
+    const h=harness();
+    const view=h.run("$('workspace')");
+    const wnodes=selector=>view.querySelectorAll(selector);
+    const wbutton=label=>{const node=wnodes('button').find(item=>item.textContent===label);assert.ok(node,'Missing button '+label);return node;};
+    const wclick=async label=>{await wbutton(label).click();await tick();};
+    h.set('class-points-state',()=>({role:'teacher',class_id:'c1',class_name:'학급',
+      settings:{enabled:true,notice:'긍정 행동을 기록합니다.'},
+      behaviors:[{id:'b1',label:'끝까지 참여함',points:3,active:true}],
+      rewards:[{id:'r1',title:'모둠 자리 고르기',description:'작은 학급 선택',cost:2,per_student_limit:1,stock:3,stock_used:1,stock_remaining:2,active:true}],
+      accounts:[{student_id:'s1',name:'학생 <img src=x onerror=bad()>',number:'01',balance:3,held:2,total_awarded:5,total_spent:0}],
+      requests:[{id:'q1',student_id:'s1',student_name:'학생',student_number:'01',reward_id:'r1',reward_title:'모둠 자리 고르기',cost:2,status:'pending',requested_at:iso,note:''}],
+      entries:[]}));
+    h.set('class-points-ledger',()=>({entries:[{id:'e1',class_id:'c1',student_id:'s1',kind:'award',points:3,balance_after:3,behavior_label:'끝까지 참여함',reward_title:'',reason:'합성 적립',created_at:iso,reversed:false}]}));
+    await h.run("openUtilityPanel('points','수업하기','우리 반 상점')");await tick();
+    assert.match(view.textContent,/끝까지 참여함/);
+    assert.match(view.textContent,/모둠 자리 고르기/);
+    assert.match(view.textContent,/사용 가능 3점/);
+    assert.match(view.textContent,/교사 확인 대기/);
+    assert.equal(wnodes('img').length,0,'student names and labels must stay text');
+
+    let decided=null;
+    h.set('class-points-decide',({data})=>{decided=data;return {status:'approve',request:{id:'q1',status:'approved'},account:{balance:3,held:0}};});
+    wnodes('input').find(input=>input['aria-label']==='신청 처리 메모').value='확인 완료';
+    await wclick('승인');
+    assert.equal(decided.request_id,'q1');assert.equal(decided.decision,'approve');
+    assert.equal(decided.class_id,'c1');assert.equal(decided.note,'확인 완료');
+    assert.match(h.run("$('notice').textContent"),/교환을 승인/);
+
+    const before=h.calls.filter(call=>call.action==='class-points-award').length;
+    await wclick('선택한 학생에게 적립');
+    assert.equal(h.calls.filter(call=>call.action==='class-points-award').length,before);
+    assert.ok(h.failures.some(message=>/학생을 선택/.test(message)),'empty selection must be rejected');
+    h.failures.length=0;
+
+    const pick=wnodes('input').find(input=>String(input['aria-label']||'').includes('01번 학생'));
+    assert.ok(pick,'student checkbox');pick.checked=true;
+    let awarded=null;
+    h.set('class-points-award',({data})=>{awarded=data;return {status:'awarded',duplicate:false,points:3,entries:[],accounts:[]};});
+    await wclick('선택한 학생에게 적립');
+    assert.deepEqual(awarded.student_ids,['s1']);assert.equal(awarded.behavior_id,'b1');
+    assert.equal(awarded.class_id,'c1');assert.match(awarded.request_id,/^[a-z0-9]{8,64}$/);
+    assert.match(h.run("$('notice').textContent"),/포인트를 적립/);
+
+    let reversed=null;
+    h.set('class-points-reverse',({data})=>{reversed=data;return {status:'reversed',entry:{id:'e1',reversed:true},account:{balance:0}};});
+    await wclick('적립 정정');
+    assert.equal(reversed.entry_id,'e1');assert.equal(reversed.reason,'검토 메모');
+    assert.deepEqual(h.failures,[]);
+
+    assert.match(view.textContent,/포인트 계정·적립\/신청 기록만 지웁니다/);
+    assert.match(view.textContent,/보관은 기록을 유지하므로/);
+    let resetPoints=null;
+    h.set('class-points-reset',({data})=>{resetPoints=data;return {status:'deleted',class_id:'c1',counts:{accounts:1,entries:1,requests:1},message:'학생 포인트 계정·원장·교환 신청을 삭제했습니다. 행동 목록·보상·상점 설정은 유지됩니다.'};});
+    await wclick('학생 포인트 기록 정리');
+    assert.equal(resetPoints.class_id,'c1');assert.equal(resetPoints.confirmed,true);
+    assert.match(h.run("$('notice').textContent"),/행동 목록·보상·상점 설정은 유지/);
+
+    const student=harness('student');
+    const studentView=student.run("$('workspace')");
+    const snodes=selector=>studentView.querySelectorAll(selector);
+    const sbutton=label=>{const node=snodes('button').find(item=>item.textContent===label);assert.ok(node,'Missing student button '+label);return node;};
+    const sclick=async label=>{await sbutton(label).click();await tick();};
+    student.set('class-points-state',{role:'student',class_id:'c1',class_name:'학급',
+      settings:{enabled:true,notice:'긍정 행동을 기록합니다.'},
+      account:{student_id:'s1',name:'나',number:'01',balance:4,held:2,total_awarded:6},
+      rewards:[{id:'r1',title:'모둠 자리 고르기',description:'작은 학급 선택',cost:2,per_student_limit:1,stock:3,stock_used:0,stock_remaining:3,active:true,used_count:0}],
+      requests:[{id:'q1',student_id:'s1',reward_id:'r1',reward_title:'모둠 자리 고르기',cost:2,status:'pending',requested_at:iso,note:''}],
+      entries:[]});
+    student.set('class-points-ledger',()=>({entries:[{id:'e1',class_id:'c1',student_id:'s1',kind:'award',points:4,balance_after:4,behavior_label:'끝까지 참여함',created_at:iso,reversed:false}]}));
+    await student.run("openUtilityPanel('points','내 기록·설정','내 포인트')");await tick();
+    assert.match(studentView.textContent,/사용 가능\s*4점/);
+    assert.match(studentView.textContent,/신청 보류\s*2점/);
+    assert.match(studentView.textContent,/누적 적립\s*6점/);
+    assert.match(studentView.textContent,/다른 학생의 포인트나 순위는 보이지 않습니다/);
+    assert.doesNotMatch(studentView.textContent,/학급 전체|전체 순위/);
+    assert.equal(snodes('img').length,0);
+    assert.equal(snodes('button').filter(node=>node.textContent==='적립 정정').length,0,'students must not see teacher correction controls');
+    assert.equal(snodes('button').filter(node=>node.textContent==='학생 포인트 기록 정리').length,0,'students must not see cleanup controls');
+
+    let redeemed=null;
+    student.set('class-points-redeem',({data})=>{redeemed=data;return {status:'requested',request:{id:'q2',status:'pending'},account:{balance:2,held:4}};});
+    await sclick('교환 신청');
+    assert.equal(redeemed.class_id,'c1');assert.equal(redeemed.reward_id,'r1');
+    assert.match(redeemed.request_id,/^[a-z0-9]{8,64}$/);
+    assert.match(student.run("$('notice').textContent"),/교환을 신청/);
+
+    let cancelled=null;
+    student.set('class-points-cancel',({data})=>{cancelled=data;return {status:'cancelled',request:{id:'q1',status:'cancelled'},account:{balance:6,held:0}};});
+    await sclick('신청 취소·환급');
+    assert.equal(cancelled.request_id,'q1');assert.equal(cancelled.class_id,'c1');
+    assert.match(student.run("$('notice').textContent"),/신청을 취소/);
+    assert.deepEqual(student.failures,[]);
+  });
+  await test('seating: manual plan, random fill, groups, restore and own-seat-only student view',async()=> {
+    const h=harness();
+    const view=h.run("$('workspace')");
+    const wnodes=selector=>view.querySelectorAll(selector);
+    const wbutton=label=>{const node=wnodes('button').find(item=>item.textContent===label);assert.ok(node,'Missing button '+label);return node;};
+    const wclick=async label=>{await wbutton(label).click();await tick();};
+    const teacherState=()=>({role:'teacher',class_id:'c1',class_name:'학급',revision:2,randomized:false,
+      layout:{rows:3,cols:3,blocked:['3-3']},
+      assignments:[{student_id:'s1',name:'합성 학생 1',number:'01',row:1,col:1},
+                   {student_id:'s2',name:'합성 학생 2',number:'02',row:1,col:2}],
+      groups:[{id:'g1',name:'1모둠',student_ids:['s1','s2'],members:[{student_id:'s1',name:'합성 학생 1',number:'01'}]}],
+      roster:[{student_id:'s1',name:'합성 학생 1',number:'01',row:1,col:1,group_id:'g1'},
+              {student_id:'s2',name:'합성 학생 2',number:'02',row:1,col:2,group_id:'g1'},
+              {student_id:'s3',name:'합성 학생 3',number:'03',row:null,col:null,group_id:null}],
+      history:[{revision:1,saved_at:iso,saved_by_name:'교사',randomized:false,assignment_count:2,group_count:1}],
+      updated_at:iso});
+    h.set('seating-state',()=>clone(teacherState()));
+    await h.run("openUtilityPanel('seating','수업하기','자리 배치')");await tick();
+    assert.match(view.textContent,/1모둠/);
+    assert.match(view.textContent,/3행 3열/);
+    assert.match(view.textContent,/빈 좌석/);
+    assert.match(view.textContent,/성격·친밀도·건강·성적 메모는 입력받지 않으며/);
+    assert.match(view.textContent,/학생마다 좌석과 모둠을 직접 고릅니다/);
+    assert.doesNotMatch(view.textContent,/무작위로 빈자리를 채웠습니다/);
+    assert.equal(wnodes('img').length,0,'student names and group names must stay text');
+
+    await wclick('빈자리 무작위 채우기');
+    assert.match(h.run("$('notice').textContent"),/무작위로 빈자리를 채웠습니다/);
+    assert.match(view.textContent,/무작위 빈자리 채우기를 포함한 배치입니다/);
+    assert.match(view.textContent,/추천이나 판단이 아니/);
+
+    const groupName=wnodes('input').find(input=>input['aria-label']==='새 모둠 이름');
+    assert.ok(groupName,'new group name field');groupName.value='2모둠';
+    await wclick('모둠 추가');
+    assert.match(view.textContent,/2모둠/);
+    const thirdGroup=wnodes('select').find(select=>String(select['aria-label']||'').includes('03번 합성 학생 3 모둠'));
+    assert.ok(thirdGroup,'third student group select');
+    const secondGroup=thirdGroup.children.find(option=>option.textContent==='2모둠');
+    assert.ok(secondGroup,'2모둠 option');thirdGroup.value=secondGroup.value;
+    await thirdGroup.onchange();await tick();
+    assert.match(view.textContent,/03번 합성 학생 3/);
+
+    let saved=null;
+    h.set('seating-save',({data})=>{saved=data;return {status:'saved',revision:3,randomized:true,state:clone(teacherState())};});
+    await wclick('좌석표 저장');
+    assert.equal(saved.class_id,'c1');
+    assert.equal(saved.expected_revision,2);
+    assert.equal(saved.assignments.length,3);
+    assert.equal(saved.randomized,true);
+    assert.deepEqual(saved.layout,{rows:3,cols:3,blocked:['3-3']});
+    const added=saved.groups.find(group=>group.name==='2모둠');
+    assert.ok(added&&added.student_ids.includes('s3'));
+    assert.match(h.run("$('notice').textContent"),/좌석표와 모둠을 저장/);
+
+    let restored=null;
+    h.set('seating-restore',({data})=>{restored=data;return {status:'restored',revision:3,source_revision:1,state:clone(teacherState())};});
+    await wclick('이 배치로 복원');
+    assert.deepEqual(restored,{class_id:'c1',expected_revision:2,revision:1});
+    assert.match(h.run("$('notice').textContent"),/이전 배치로 복원/);
+    assert.deepEqual(h.failures,[]);
+
+    assert.match(view.textContent,/좌석·모둠·변경 이력만 지웁니다/);
+    assert.match(view.textContent,/보관은 기록을 유지하므로/);
+    let resetSeating=null;
+    h.set('seating-reset',({data})=>{resetSeating=data;return {status:'deleted',class_id:'c1',counts:{plans:1},message:'이 학급의 좌석표·모둠·변경 이력을 삭제했습니다.'};});
+    await wclick('좌석표 기록 정리');
+    assert.equal(resetSeating.class_id,'c1');assert.equal(resetSeating.confirmed,true);
+    assert.match(h.run("$('notice').textContent"),/좌석표·모둠·변경 이력/);
+
+    const student=harness('student');
+    const studentView=student.run("$('workspace')");
+    const snodes=selector=>studentView.querySelectorAll(selector);
+    student.set('seating-state',{role:'student',class_id:'c1',class_name:'학급',
+      seat:{row:3,col:2},group:{id:'g1',name:'1모둠'},randomized:true,updated_at:iso});
+    await student.run("openUtilityPanel('seating','내 기록·설정','내 자리')");await tick();
+    assert.match(studentView.textContent,/3행 2열/);
+    assert.match(studentView.textContent,/1모둠/);
+    assert.match(studentView.textContent,/다른 학생의 자리나 모둠은 보이지 않습니다/);
+    assert.match(studentView.textContent,/무작위/);
+    assert.doesNotMatch(studentView.textContent,/합성 학생 1|합성 학생 2|합성 학생 3/);
+    assert.equal(snodes('button').filter(node=>/좌석표 저장|모둠 추가|이 배치로 복원|빈자리 무작위|좌석표 기록 정리/.test(node.textContent)).length,0);
+    assert.equal(snodes('img').length,0);
+    assert.deepEqual(student.failures,[]);
+  });
+  await test('wellbeing: teacher/support controls, manual flag, case, guardian summary and student privacy',async()=> {
+    const h=harness();
+    const view=h.run("$('workspace')");
+    const wnodes=selector=>view.querySelectorAll(selector);
+    const wbutton=label=>{const node=wnodes('button').find(item=>item.textContent===label);assert.ok(node,'Missing button '+label);return node;};
+    const wclick=async label=>{await wbutton(label).click();await tick();};
+    const wfield=name=>{const node=wnodes('[name="'+name+'"]').at(-1);assert.ok(node,'Missing field '+name);return node;};
+    const retention={semester_end:'2026-12-31',expires_on:'2027-01-30',retention_days:30,revision:1,expired:false};
+    const teacherState=()=>({role:'owner',class_id:'c1',class_name:'합성 학급',can_manage:true,
+      retention:clone(retention),attention_count:1,open_case_count:1,
+      students:[{student_id:'s1',name:'합성 학생 1',number:'01',
+                 latest:{date:'2026-10-28',emotion:'tired',emotion_label:'지쳐요',needs_attention:true},
+                 case:{status:'open',status_label:'지원 중',follow_up_date:'2026-11-04'}},
+                {student_id:'s2',name:'합성 학생 2',number:'02',latest:null,case:null}],
+      grants:[{teacher_id:'t2',name:'지원 담당 교사',login:'support@example.test',expires_at:null}],
+      notice:'교사가 직접 확인이 필요하다고 표시한 기록만 모읍니다. 자동 감지·위험 점수·진단은 만들지 않습니다.'});
+    const detailState={role:'owner',class_id:'c1',
+      student:{student_id:'s1',name:'합성 학생 1',number:'01',active_member:true},
+      checkins:[{id:'c1__s1__2026-10-28',date:'2026-10-28',emotion:'tired',emotion_label:'지쳐요',
+                 memo:'오늘은 조금 지쳤어요',needs_attention:false,attention_note:'',updated_at:iso}],
+      case:{id:'c1__s1',status:'open',status_label:'지원 중',support_type:'monitoring',
+            support_type_label:'관찰·지속 확인',summary:'쉬는 시간에 대화를 나눔',next_step:'다음 주 확인',
+            follow_up_date:'',revision:1,updated_at:iso},
+      retention:clone(retention),notice:'확인 필요 표시는 교사가 직접 남기는 참고 표시입니다. 자동 위험 감지나 진단이 아닙니다.'};
+    h.set('wellbeing-classes',{classes:[{class_id:'c1',name:'합성 학급',role:'owner'}]});
+    h.set('wellbeing-state',()=>clone(teacherState()));
+    h.set('wellbeing-student',()=>clone(detailState));
+    // The UI harness derives the mock action from the last URL path segment.
+    h.set('links',[{id:'link1',student_id:'s1',student_name:'합성 학생 1',
+      guardian_name:'합성 보호자',status:'active'}]);
+    h.set('wellbeing-summaries',[]);
+    await h.run("openUtilityPanel('wellbeing','수업하기','마음 체크인·지원')");await tick();
+    assert.match(view.textContent,/합성 학급/);
+    assert.match(view.textContent,/확인 필요/);
+    assert.match(view.textContent,/지원 중/);
+    assert.match(view.textContent,/보관 만료일: 2027-01-30/);
+    assert.match(view.textContent,/첫 웰빙 접속 때/);
+    assert.match(view.textContent,/지원 담당자 허용/);
+    assert.match(view.textContent,/보호자 마음 지원 요약/);
+    assert.match(view.textContent,/감정 체크인 원문·메모·지원 기록은 자동으로 포함되지 않습니다/);
+    assert.equal(wnodes('img').length,0);
+
+    let published=null;
+    h.set('wellbeing-summary',({data})=>{published=data;return {status:'published',summary_id:'sum1'};});
+    const ack=wnodes('input').find(input=>input.type==='checkbox');
+    assert.ok(ack,'teacher-authored acknowledgement checkbox');ack.checked=true;
+    wfield('wb-guardian-summary').value='가정에서 함께 이야기할 지원 내용입니다.';
+    await wclick('보호자에게 요약 공유');
+    assert.equal(published.class_id,'c1');
+    assert.equal(published.student_id,'s1');
+    assert.equal(published.guardian_link_id,'link1');
+    assert.equal(published.summary,'가정에서 함께 이야기할 지원 내용입니다.');
+    assert.equal(published.confirmed,true);
+
+    let granted=null;
+    h.set('wellbeing-grant-save',({data})=>{granted=data;return {status:'added',teacher_id:'t2',revision:2,grants:[]};});
+    wfield('wb-grant-login').value='support@example.test';
+    await wclick('지원 담당자로 허용');
+    assert.deepEqual(granted,{class_id:'c1',action:'add',login:'support@example.test'});
+    await wclick('허용 취소');
+    assert.deepEqual(granted,{class_id:'c1',action:'revoke',teacher_id:'t2'});
+
+    await wclick('자세히');
+    assert.match(view.textContent,/오늘은 조금 지쳤어요/);
+    assert.equal(wfield('wb-case-summary').value,'쉬는 시간에 대화를 나눔');
+    let savedCase=null;
+    h.set('wellbeing-case-save',({data})=>{savedCase=data;return {status:'saved',case:{revision:2}};});
+    wfield('wb-case-summary').value='쉬는 시간에 대화를 나눔';
+    await wclick('지원 기록 저장');
+    assert.equal(savedCase.student_id,'s1');
+    assert.equal(savedCase.expected_revision,1);
+    assert.equal(savedCase.summary,'쉬는 시간에 대화를 나눔');
+    assert.doesNotMatch(JSON.stringify(savedCase),/diagnosis|risk_score/);
+
+    // Saving a flag refreshes the class view, so reopen the detail first.
+    await wclick('자세히');
+    let flagged=null;
+    h.set('wellbeing-flag',({data})=>{flagged=data;return {status:'saved',checkin:{needs_attention:true}};});
+    const flagBox=wnodes('input').filter(input=>input.type==='checkbox').at(-1);
+    assert.ok(flagBox,'manual confirm-needed checkbox');flagBox.checked=true;
+    await wclick('표시 저장');
+    assert.equal(flagged.checkin_id,'c1__s1__2026-10-28');
+    assert.equal(flagged.needs_attention,true);
+    assert.equal(flagged.class_id,'c1');
+    assert.deepEqual(h.failures,[]);
+
+    const support=harness();
+    const supportView=support.run("$('workspace')");
+    support.set('wellbeing-classes',{classes:[{class_id:'c1',name:'합성 학급',role:'support'}]});
+    support.set('wellbeing-state',{role:'support',class_id:'c1',class_name:'합성 학급',can_manage:false,
+      retention:clone(retention),attention_count:0,open_case_count:0,
+      students:[{student_id:'s1',name:'합성 학생 1',number:'01',
+                 latest:{date:'2026-10-28',emotion:'tired',emotion_label:'지쳐요',needs_attention:false},case:null}],
+      notice:'교사가 직접 확인이 필요하다고 표시한 기록만 모읍니다.'});
+    await support.run("openUtilityPanel('wellbeing','수업하기','마음 체크인·지원')");await tick();
+    assert.match(supportView.textContent,/지원 담당자 권한으로 보고 있습니다/);
+    assert.match(supportView.textContent,/성적·과제·포인트 자료는 포함되지 않습니다/);
+    assert.equal(supportView.querySelectorAll('button').filter(node=>/지원 담당자로 허용|학급 기록 즉시 삭제/.test(node.textContent)).length,0);
+    assert.deepEqual(support.failures,[]);
+
+    const student=harness('student');
+    const studentView=student.run("$('workspace')");
+    const snodes=selector=>studentView.querySelectorAll(selector);
+    student.set('wellbeing-state',{role:'student',class_id:'c1',class_name:'합성 학급',
+      today:{id:'c1__s1__2026-10-28',date:'2026-10-28',emotion:'okay',emotion_label:'괜찮아요',memo:'오늘은 괜찮아요'},
+      history:[{date:'2026-10-28',emotion:'okay',emotion_label:'괜찮아요',memo:'오늘은 괜찮아요'}],
+      retention:clone(retention),can_checkin:true,
+      notice:'오늘의 마음은 선생님과 학교에서 허용한 지원 담당자만 볼 수 있습니다.'});
+    let savedCheckin=null;
+    student.set('wellbeing-checkin-save',({data})=>{savedCheckin=data;return {status:'saved',state:{}};});
+    await student.run("openUtilityPanel('wellbeing-checkin','내 기록·설정','마음 체크인')");await tick();
+    assert.match(studentView.textContent,/오늘의 마음/);
+    assert.match(studentView.textContent,/오늘은 괜찮아요/);
+    assert.match(studentView.textContent,/보관 안내/);
+    assert.match(studentView.textContent,/첫 웰빙 접속 때 삭제/);
+    assert.match(studentView.textContent,/필수 학습·평가·포인트에 영향을 주지 않습니다/);
+    assert.equal(snodes('input').filter(input=>input.type==='radio').length,4);
+    assert.equal(studentView.querySelectorAll('textarea')[0].maxLength,'200');
+    assert.doesNotMatch(studentView.textContent,/지원 담당자로 허용|보호자에게 요약 공유|합성 학생 2|확인 메모/);
+    await student.run("$('notice').textContent=''");
+    await student.run("(function(){const b=[...$('workspace').querySelectorAll('button')].find(n=>n.textContent==='오늘 체크인 수정');return b.click();})()");await tick();
+    assert.equal(savedCheckin.class_id,'c1');
+    assert.equal(savedCheckin.emotion,'okay');
+    assert.equal(savedCheckin.memo,'오늘은 괜찮아요');
+    assert.deepEqual(student.failures,[]);
+  });
+  await test('B17: teacher selects a portfolio work and student can submit a moderated comment',async()=>{
+    const h=harness(), view=h.run("$('workspace')"), body=h.context.document.body;
+    h.set('showcase-items',[]);
+    h.set('portfolio',{version_trajectories:[{item_id:'v1',assignment_title:'관찰 작품',version:1,excerpt:'학생의 작품'}]});
+    h.set('showcase-source-preview',({params})=>{assert.equal(params.student_id,'s1');assert.equal(params.version_id,'v1');return {title:'관찰 작품',content_text:'학생의 작품 원문',source_digest:'digest1'};});
+    let saved=null;
+    h.set('showcase-item-save',({data})=>{saved=data;return {id:'work1',status:'draft'};});
+    await h.run("openUtilityPanel('class-showcase','수업하기','학급 작품 전시실')");await tick();
+    const findButton=(root,label)=>{const b=root.querySelectorAll('button').find(n=>n.textContent===label);assert.ok(b,'Missing '+label);return b;};
+    await findButton(view,'새 전시 작품 선정·등록').click();await tick();
+    const student=body.querySelector('[name="showcaseStudent"]'),work=body.querySelector('[name="showcaseWork"]');
+    assert.ok(student && work);student.value='s1';student.onchange();
+    await findButton(body,'학생 작품 불러오기').click();await tick();
+    work.value='v1';await work.onchange();
+    assert.match(body.textContent,/학생의 작품 원문/);
+    await findButton(body,'저장').click();await tick();
+    assert.equal(saved.class_id,'c1');assert.equal(saved.student_id,'s1');assert.equal(saved.source_version_id,'v1');
+    assert.equal(saved.source_digest,'digest1');
+    assert.ok(!Object.hasOwn(saved,'content_text'));assert.deepEqual(h.failures,[]);
+
+    const s=harness('student'), sv=s.run("$('workspace')"), sb=s.context.document.body;
+    s.run('classes=[]');s.set('memberships',[{id:'c1',name:'합성 학급'}]);
+    s.set('showcase-items',[{id:'work1',title:'관찰 작품',student_name:'학생',content_preview:'작품'}]);
+    s.set('showcase-item-detail',{title:'관찰 작품',student_name:'학생',content_text:'작품 원문',comments:[]});
+    let comment=null;s.set('showcase-comment-submit',({data})=>{comment=data;return {id:'comment1',status:'pending',message:'확인 후 게시'};});
+    await s.run("openUtilityPanel('class-showcase','내 기록·설정','전시실')");await tick();
+    await findButton(sv,'작품 감상 및 댓글 쓰기').click();await tick();
+    const textarea=sb.querySelector('textarea');assert.ok(textarea);textarea.value='멋진 관찰이에요';
+    await findButton(sb,'댓글 등록').click();await tick();
+    assert.equal(comment.class_id,'c1');assert.equal(comment.showcase_id,'work1');assert.equal(comment.content,'멋진 관찰이에요');
+    assert.deepEqual(s.failures,[]);
+  });
+  await test('B19: teacher selects a class assignment; student opens it and sends a supported help request',async()=>{
+    const h=harness(), view=h.run("$('workspace')");
+    h.run('assignments=[{id:"a1",class_id:"c1",status:"published",student_id:null,problem_title:"관찰 과제"}]');
+    h.set('focus-session-state',{active:false});let started=null;
+    h.set('focus-session-start',({data})=>{started=data;return {active:true};});
+    await h.run("openUtilityPanel('class-focus','수업하기','집중 모드')");await tick();
+    const assignment=view.querySelector('[name="focusAssignment"]');assert.ok(assignment);assignment.value='a1';
+    const start=view.querySelectorAll('button').find(n=>n.textContent==='수업 집중 모드 시작');assert.ok(start);
+    await start.click();await tick();assert.equal(started.activity_type,'assignment');assert.equal(started.activity_id,'a1');
+    assert.equal(started.class_id,'c1');assert.deepEqual(h.failures,[]);
+
+    const s=harness('student'), sv=s.run("$('workspace')");s.run('classes=[]');
+    s.set('memberships',[{id:'c1',name:'합성 학급'}]);
+    s.set('focus-session-state',{active:true,activity_type:'assignment',activity_id:'a1',activity_title:'관찰 과제'});
+    let help=null;s.set('help-request',({data})=>{help=data;return {message:'요청을 보냈어요'};});
+    s.run('studentAnswer=async function(parent,id){window.openedAssignment=id;};');
+    await s.run("openUtilityPanel('class-focus','내 기록·설정','집중 모드')");await tick();
+    const b=label=>{const node=sv.querySelectorAll('button').find(n=>n.textContent===label);assert.ok(node,'Missing '+label);return node;};
+    await b('선생님께 도움 요청').click();await tick();
+    assert.deepEqual(help,{class_id:'c1',context_type:'assignment',context_id:'a1'});
+    await b('지금 과제 열기').click();await tick();assert.equal(s.context.openedAssignment,'a1');
+    assert.deepEqual(s.failures,[]);
+  });
+  await test('B20: approved host only, student sees host and notice, and opening severs opener with no-referrer',async()=>{
+    const h=harness();
+    let created=null,requested=null;
+    h.set('external-links',{class_id:'c1',school_id:'school-a',can_manage:true,default_expiry_days:1,max_expiry_days:365,
+      links:[{id:'l1',title:'과학 탐구',host:'classroom.google.com',notice:'수업 시간에만 엽니다.',
+        expires_at:iso,url:'https://classroom.google.com/c/secret'}],
+      hosts:[{id:'h1',host:'classroom.google.com',status:'active',purpose:'수업',decided_at:iso}]});
+    h.set('external-links-create',({data})=>{created=data;return {id:'l2',...data,expires_at:iso};});
+    h.set('external-links-host-request',({data})=>{requested=data;return {host:data.host,status:'pending',created:true};});
+    await h.run('classView(mount)');await tick();
+    assert.match(h.mount.textContent,/학급 외부 수업 링크/);
+    assert.match(h.mount.textContent,/classroom\.google\.com/);
+    assert.doesNotMatch(h.mount.textContent,/c\/secret/);
+    h.field('externalLinkTitle').value='물의 상태';
+    h.field('externalLinkUrl').value='https://classroom.google.com/c/new';
+    h.field('externalLinkNotice').value='수업 시간에만 여는 링크입니다.';
+    h.field('externalLinkDays').value='2';
+    await h.click('링크 저장');
+    assert.deepEqual(created,{class_id:'c1',title:'물의 상태',url:'https://classroom.google.com/c/new',
+      notice:'수업 시간에만 여는 링크입니다.',expires_in_days:2});
+    h.field('externalHostName').value='classroom.google.com';
+    h.field('externalHostPurpose').value='과학 탐구 수업 자료 안내';
+    await h.click('승인 요청 보내기');
+    assert.deepEqual(requested,{class_id:'c1',host:'classroom.google.com',purpose:'과학 탐구 수업 자료 안내'});
+    assert.deepEqual(h.failures,[]);
+
+    const s=harness('student');const popup=fakeExternalWindow();
+    s.context.open=(...args)=>{s.context.openArgs=args;return popup.win;};
+    s.run('classes=[]');s.set('memberships',[{id:'c1',name:'학급'}]);
+    s.set('ai-promise',{class_id:'c1',rules:[],acknowledged:true});
+    s.set('external-links-student',{class_id:'c1',notice:'생각쑥쑥 밖의 사이트입니다.',links:[
+      {id:'l1',title:'과학 탐구',host:'classroom.google.com',notice:'수업 시간에만 엽니다.',expires_at:iso}]});
+    s.set('external-links-open',{url:'https://classroom.google.com/c/secret',host:'classroom.google.com',title:'과학 탐구',notice:'수업 시간에만 엽니다.',expires_at:iso});
+    await s.run('studentHome(mount)');await tick();
+    assert.match(s.mount.textContent,/승인된 사이트: classroom\.google\.com/);
+    assert.doesNotMatch(s.mount.textContent,/c\/secret|https:\/\//);
+    await s.click('외부 사이트 열기');
+    assert.equal(popup.state.navigated,'https://classroom.google.com/c/secret');
+    assert.deepEqual(s.context.openArgs,['about:blank','_blank']);
+    assert.equal(popup.win.opener,null);
+    assert.match(popup.state.html,/name="referrer" content="no-referrer"/);
+    assert.equal(popup.state.link.rel,'noopener noreferrer');
+    assert.equal(popup.state.link.target,'_self');
+    assert.deepEqual(s.failures,[]);
+  });
+  await test('B20: student without classId uses memberships, auto-selects one, and asks when multiple or none',async()=>{
+    const one=harness('student');one.run('classes=[];classId="";');
+    one.set('memberships',[{id:'c9',name:'하나뿐인 학급'}]);
+    one.set('ai-promise',{class_id:'c9',rules:[],acknowledged:true});
+    one.set('external-links-student',({params})=>{assert.equal(params.class_id,'c9');return {class_id:'c9',links:[
+      {id:'l9',title:'자동 선택',host:'classroom.google.com',notice:'자동 선택된 학급 링크입니다.',expires_at:iso}]};});
+    await one.run('studentHome(mount)');await tick();
+    assert.equal(one.run('classId'),'c9');
+    assert.match(one.mount.textContent,/승인된 사이트: classroom\.google\.com/);
+    assert.equal(one.calls.some(c=>c.action==='memberships'),true);
+    assert.deepEqual(one.failures,[]);
+
+    const many=harness('student');many.run('classes=[];classId="";');
+    many.set('memberships',[{id:'c1',name:'첫 학급'},{id:'c2',name:'둘째 학급'}]);
+    many.set('ai-promise',{class_id:'c1',rules:[],acknowledged:true});
+    many.set('external-links-student',({params})=>{assert.equal(params.class_id,'c2');return {class_id:'c2',links:[
+      {id:'l2',title:'둘째 학급 링크',host:'classroom.google.com',notice:'선택한 학급 링크입니다.',expires_at:iso}]};});
+    await many.run('studentHome(mount)');await tick();
+    assert.match(many.mount.textContent,/학급을 선택하면/);
+    assert.equal(many.calls.some(c=>c.action==='external-links-student'),false);
+    const picker=many.field('externalLinkClass');assert.deepEqual(picker.children.map(o=>o.value),['','c1','c2']);
+    picker.value='c2';await picker.onchange();await tick();
+    assert.equal(many.run('classId'),'c2');
+    assert.match(many.mount.textContent,/둘째 학급 링크/);
+    assert.deepEqual(many.failures,[]);
+
+    const none=harness('student');none.run('classes=[];classId="";');none.set('memberships',[]);
+    none.set('ai-promise',{class_id:'',rules:[],acknowledged:true});
+    await none.run('studentHome(mount)');await tick();
+    assert.match(none.mount.textContent,/현재 소속된 활성 학급이 없습니다/);
+    assert.equal(none.calls.some(c=>c.action==='external-links-student'),false);
+    assert.deepEqual(none.failures,[]);
+  });
+  await test('B20: blocked popup, delayed API and API failure close or guide without opening a stale URL',async()=>{
+    const blocked=harness('student');blocked.run('classId="c1";');
+    blocked.set('memberships',[{id:'c1',name:'학급'}]);
+    blocked.set('ai-promise',{class_id:'c1',rules:[],acknowledged:true});
+    blocked.set('external-links-student',{class_id:'c1',links:[
+      {id:'l1',title:'막힌 창',host:'classroom.google.com',notice:'팝업 차단을 확인합니다.',expires_at:iso}]});
+    blocked.context.open=()=>null;
+    await blocked.run('studentHome(mount)');await tick();
+    await blocked.click('외부 사이트 열기');
+    assert.match(blocked.failures.join(' '),/팝업 차단/);
+    assert.equal(blocked.calls.some(c=>c.action==='external-links-open'),false);
+
+    const delayed=harness('student');delayed.run('classId="c1";');
+    delayed.set('memberships',[{id:'c1',name:'학급'}]);
+    delayed.set('ai-promise',{class_id:'c1',rules:[],acknowledged:true});
+    delayed.set('external-links-student',{class_id:'c1',links:[
+      {id:'l1',title:'지연 응답',host:'classroom.google.com',notice:'지연 응답 뒤 이동합니다.',expires_at:iso}]});
+    const popup=fakeExternalWindow(),order=[];
+    delayed.context.open=()=>{order.push('window.open');return popup.win;};
+    let resolveOpen=null;
+    delayed.set('external-links-open',()=>{order.push('api');return new Promise(resolve=>{resolveOpen=resolve;});});
+    await delayed.run('studentHome(mount)');await tick();
+    const pending=delayed.button('외부 사이트 열기').click();
+    await tick();
+    assert.deepEqual(order,['window.open','api']);
+    assert.equal(popup.win.opener,null);
+    assert.match(popup.state.html,/no-referrer/);
+    assert.equal(popup.state.navigated,'');
+    resolveOpen({url:'https://classroom.google.com/c/delayed'});
+    await pending;await tick();
+    assert.equal(popup.state.navigated,'https://classroom.google.com/c/delayed');
+    assert.deepEqual(delayed.failures,[]);
+
+    const failed=harness('student');failed.run('classId="c1";');
+    failed.set('memberships',[{id:'c1',name:'학급'}]);
+    failed.set('ai-promise',{class_id:'c1',rules:[],acknowledged:true});
+    failed.set('external-links-student',{class_id:'c1',links:[
+      {id:'l1',title:'만료',host:'classroom.google.com',notice:'서버가 거부하는 링크입니다.',expires_at:iso}]});
+    const failedPopup=fakeExternalWindow();failed.context.open=()=>failedPopup.win;
+    failed.set('external-links-open',{error:'이 링크는 만료되었거나 취소되었습니다.',status:410});
+    await failed.run('studentHome(mount)');await tick();
+    await failed.button('외부 사이트 열기').click();await tick();
+    assert.equal(failedPopup.state.closed,true);
+    assert.match(failed.failures.join(' '),/만료되었거나 취소/);
+    assert.equal(failedPopup.state.navigated,'');
   });
   console.log(JSON.stringify({kind:'controlled DOM/VM UI smoke (mock API only; not real backend)',passed:true,checks:checkNames.length,scenarios:checkNames,firebaseEmulatorsStarted:0,networkRequests:0,physicalDevicesTested:0},null,2));
 })().catch(error=>{console.error(error.stack||error);process.exitCode=1;});

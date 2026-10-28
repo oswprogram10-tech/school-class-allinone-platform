@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>생각쑥쑥 3.1 · Stable 1.0 · 학생 배움터</title>
   <link rel="stylesheet" href="/학생용_프로그램/essay.css">
+  <script>
+    // B09: cache this app shell so an offline reload can still start the
+    // student app. Only this page and its own assets are cached; API calls and
+    // attachments always go to the network and stay in IndexedDB.
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
   <script defer src="/학생용_프로그램/help-request-widget.js"></script>
   <script defer src="/학생용_프로그램/essay-app.js"></script>
   <noscript><style>body.auth-booting #auth-boot{display:none}body.auth-booting #auth{display:grid!important}body.auth-booting .app-header,body.auth-booting footer{display:none}</style></noscript>
@@ -48,6 +58,17 @@
           <p class="login-lead">선생님이 알려준 학생 ID와 접속 코드를 입력하세요.</p>
           <form id="login-form" method="post"><label>로그인 ID<input name="login" autocomplete="username" required maxlength="80"></label><label>접속 코드<input name="password" type="password" autocomplete="current-password" required maxlength="200"></label><button disabled>로그인</button></form>
           <p class="login-help">로그인 버튼이 계속 비활성 상태라면 연결을 확인하고 화면을 새로 열어 주세요.</p>
+          <details id="picture-login" class="picture-login" hidden>
+            <summary>그림 비밀번호로 로그인 (선택)</summary>
+            <p class="muted">학생 ID와 그림 5개를 순서대로 고르세요. 숫자 접속 코드 로그인은 그대로 사용할 수 있습니다.</p>
+            <label>학생 ID<input id="picture-login-id" autocomplete="username" maxlength="80"></label>
+            <div id="picture-catalog" class="picture-catalog" role="group" aria-label="그림 비밀번호 선택"></div>
+            <p id="picture-sequence" role="status" aria-live="polite" class="muted">그림을 5개 골라 주세요.</p>
+            <div class="actions">
+              <button id="picture-enter" type="button">그림 비밀번호로 로그인</button>
+              <button id="picture-reset" type="button" class="secondary">선택 지우기</button>
+            </div>
+          </details>
           <p class="login-privacy">답안과 평가 결과는 본인과 담당 선생님만 확인할 수 있습니다. 개인정보 문의는 담당 선생님께 해 주세요.</p>
           <noscript>로그인하려면 브라우저에서 JavaScript를 허용해 주세요.</noscript>
         </div>

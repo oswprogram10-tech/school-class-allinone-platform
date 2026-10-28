@@ -92,3 +92,22 @@ class AdminApplicationBridge:
             "applicant_key": applicant_key, "claim_id": claim_id,
             "teacher_id": teacher_id, "uid": uid, "email": email,
         })
+
+    def school_admin_status(self, school_id):
+        """Read the registry's current school status; never trust stale projections."""
+        url = self.base_url + "/api/internal/schools/" + urllib.parse.quote(school_id, safe="") + "/admin-status"
+        headers = {"Accept": "application/json"}
+        token = self._authorization()
+        if token:
+            headers["Authorization"] = token
+        request = urllib.request.Request(url, headers=headers, method="GET")
+        try:
+            with urllib.request.urlopen(request, timeout=8) as response:
+                result = json.loads(response.read(16 * 1024))
+            if (not isinstance(result, dict) or result.get("school_id") != school_id
+                    or result.get("status") not in ("active", "enrollment_closed", "archived")):
+                raise ValueError("invalid school status")
+            return result
+        except (urllib.error.URLError, TimeoutError, ValueError, TypeError):
+            raise IdentityError("학교 운영 상태를 확인할 수 없습니다. 잠시 후 다시 시도해 주세요.",
+                                503, "SCHOOL_REGISTRY_UNAVAILABLE") from None

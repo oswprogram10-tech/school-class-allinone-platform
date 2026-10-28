@@ -141,6 +141,19 @@ class FirebaseFoundationTests(unittest.TestCase):
         self.assertFalse(any("node_modules" in name or name.startswith("서버/") for name in names))
         self.assertFalse(manifest["production_ready"])
 
+    def test_student_service_worker_ships_and_is_registered(self):
+        manifest = json.loads((self.output / "build-manifest.json").read_text(encoding="utf-8"))
+        names = {entry["path"] for entry in manifest["files"]}
+        self.assertIn("학생용_프로그램/sw.js", names)
+        worker = (self.output / "hosting" / "학생용_프로그램" / "sw.js").read_text(encoding="utf-8")
+        for asset in ("essay.html", "essay-app.js", "essay.css", "help-request-widget.js"):
+            self.assertIn(asset, worker)
+        student = (self.output / "hosting" / "학생용_프로그램" / "essay.html").read_text(encoding="utf-8")
+        self.assertIn("'serviceWorker' in navigator", student)
+        self.assertIn("register('./sw.js')", student)
+        teacher = (self.output / "hosting" / "교사용_프로그램" / "essay.html").read_text(encoding="utf-8")
+        self.assertNotIn("serviceWorker", teacher)
+
     def test_login_screen_split_preserves_teacher_and_student_cloud_flows(self):
         teacher = (self.output / "hosting" / "교사용_프로그램" / "essay.html").read_text(encoding="utf-8")
         student = (self.output / "hosting" / "학생용_프로그램" / "essay.html").read_text(encoding="utf-8")

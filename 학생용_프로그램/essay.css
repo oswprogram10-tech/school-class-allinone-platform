@@ -1838,6 +1838,31 @@ body.auth-booting #auth {
   width: 100%;
   margin-top: 12px;
 }
+.picture-catalog {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.login-panel .picture-catalog button {
+  width: 100%;
+  margin: 0;
+}
+.picture-catalog button {
+  min-height: 52px;
+  margin: 0;
+  font-size: 1.35em;
+  line-height: 1;
+}
+.picture-catalog button[aria-pressed="true"] {
+  outline: 3px solid var(--ink-strong);
+  outline-offset: 1px;
+}
+.picture-login .actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
 .login-panel .login-context,
 .login-panel .login-help,
 .login-panel .login-privacy {

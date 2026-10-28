@@ -32,6 +32,13 @@
     const paths = [copy.package.path, copy.glb?.url].filter(Boolean);
     if (paths.some(value => value.startsWith('/') || value.includes('\\') || value.split('/').some(part => part === '.' || part === '..') || /^https?:/i.test(value))) throw Error('ASSET_PATH_INVALID');
     if (copy.glb && (!copy.glb.url.startsWith('assets/') || !copy.glb.url.toLowerCase().endsWith('.glb'))) throw Error('ASSET_PATH_INVALID');
+    if(copy.walkSurface){
+      const w=copy.walkSurface,rect=r=>r&&['minX','maxX','minZ','maxZ'].every(k=>Number.isFinite(r[k])&&Math.abs(r[k])<500)&&r.minX<r.maxX&&r.minZ<r.maxZ;
+      if(w.version!==1||typeof w.name!=='string'||!rect(w.deck)||!rect(w.stairs)||!rect(w.approach)||
+        !Number.isFinite(w.deck.height)||w.deck.height<=0||w.deck.height>30||w.deck.height!==w.stairs.height||
+        !Number.isInteger(w.stairs.steps)||w.stairs.steps<1||w.stairs.steps>100||!Array.isArray(w.obstacles)||w.obstacles.length>128||
+        w.obstacles.some(o=>!['x','z','minY','maxY'].every(k=>Number.isFinite(o[k]))||o.minY>=o.maxY||!(Number.isFinite(o.radius)&&o.radius>0||Number.isFinite(o.width)&&o.width>0&&Number.isFinite(o.depth)&&o.depth>0)))throw Error('ASSET_WALK_SURFACE_INVALID');
+    }
     REGISTRY.set(copy.id, freezeDeep(copy));
   }
 
@@ -275,7 +282,7 @@
       if(!item||typeof item.id!=='string'||typeof item.name!=='string'||typeof (item.package?.path||item.path)!=='string')throw Error('ASSET_CATALOG_INVALID');
       if(REGISTRY.has(item.id))continue;
       register({id:item.id,name:item.name,version:1,category:item.category,legacyType:item.legacyType,
-        libraryGroup:item.libraryGroup,subcategory:item.subcategory,englishName:item.englishName,sourceAssetId:item.assetId||item.sourceAssetId,interiorType:item.interiorType,
+        libraryGroup:item.libraryGroup,subcategory:item.subcategory,englishName:item.englishName,sourceAssetId:item.assetId||item.sourceAssetId,interiorType:item.interiorType,walkSurface:item.walkSurface||null,
         dimensions:item.dimensions||{width:item.width,depth:item.depth,height:item.height},anchor:item.anchor||{x:0,y:0,z:0},rotationAxis:'y',
         collision:item.collision||{type:'box',width:item.collisionWidth||item.width,depth:item.collisionDepth||item.depth,height:item.height,blocking:item.blocking!==false},
         entrance:item.entrance||(Number.isFinite(item.entranceX)&&Number.isFinite(item.entranceZ)?{x:item.entranceX,z:item.entranceZ,normalX:item.entranceNormalX??0,normalZ:item.entranceNormalZ??1,source:item.entranceSource}:null),

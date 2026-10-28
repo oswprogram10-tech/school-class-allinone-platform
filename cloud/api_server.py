@@ -28,21 +28,24 @@ from .classroom_toolkit_routes import dispatch_classroom_toolkit_route
 from .classroom_diagnostic_routes import dispatch_classroom_diagnostic_route
 from .growth_timeline_routes import dispatch_growth_timeline_route
 from .ai_authoring_routes import dispatch_ai_authoring_route
-from .identity_routes import dispatch_identity_route
-from .admin_directory_routes import dispatch_admin_directory_route
+from .identity_routes import dispatch_identity_routefrom .admin_directory_routes import dispatch_admin_directory_route
+from .school_admin_routes import dispatch_school_admin_route
+from .external_link_routes import dispatch_external_link_route
 from .evaluation_materials_routes import dispatch_evaluation_materials_route
 from .network_diagnostics_routes import dispatch_network_diagnostics_route
 from .guardian_routes import dispatch_guardian_route
+from .attendance_routes import dispatch_attendance_route
 from .service_container import CloudServices
 
 
 MAINTENANCE_POST_ALLOWLIST = frozenset({
     "/api/essay/session", "/api/essay/register", "/api/essay/login", "/api/essay/recover",
-    "/api/essay/lesson-login", "/api/essay/logout", "/api/essay/account",
+    "/api/essay/lesson-login", "/api/essay/picture-login", "/api/essay/logout", "/api/essay/account",
     "/api/essay/signup-school-preview", "/api/essay/join-requests",
     "/api/essay/join-requests/status", "/api/essay/join-requests/withdraw",
     "/api/essay/guardian/register", "/api/essay/guardian/login",
     "/api/essay/guardian/password-reset", "/api/essay/guardian/logout",
+    "/api/essay/school-admin/login", "/api/essay/school-admin/logout",
     "/api/essay/teacher-setup", "/api/essay/teacher-setup-save", "/api/essay/login-measurement",
     "/api/essay/policy", "/api/essay/policy-save", "/api/essay/ai-settings",
     "/api/essay/backup-policy", "/api/essay/backup-policy-save",
@@ -174,10 +177,23 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
             return dispatch_admin_directory_route(self, path, settings=settings,
                                                   identity_provider=identity)
 
+        def school_admin_route(self, path):
+            return dispatch_school_admin_route(
+                self, path, settings=settings, identity_provider=identity,
+                dashboard_provider=services.school_admin,
+                provisioning_provider=services.school_admin_provisioning,
+                external_links_provider=services.external_links)
+
         def guardian_route(self, path):
             return dispatch_guardian_route(
                 self, path, settings=settings, identity_provider=identity,
-                service_provider=services.guardian_portal, account_setup_provider=account_setup)
+                service_provider=services.guardian_portal, account_setup_provider=account_setup,
+                engagement_provider=services.guardian_engagement)
+
+        def attendance_route(self, path):
+            return dispatch_attendance_route(
+                self, path, settings=settings, identity_provider=identity,
+                service_provider=services.attendance)
 
         def identity_error(self, error):
             status = getattr(error, "status", 503)
@@ -202,6 +218,11 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
             return dispatch_classroom_route(
                 self, path, settings=settings, identity_provider=identity,
                 classroom_data_provider=classroom_data)
+
+        def external_link_route(self, path):
+            return dispatch_external_link_route(
+                self, path, settings=settings, identity_provider=identity,
+                service_provider=services.external_links)
 
         def extension_route(self, path):
             return dispatch_learning_route(
@@ -285,8 +306,7 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
             path = unquote(urlsplit(self.path).path)
             if any(part in {".", ".."} or "\\" in part for part in path.split("/")):
                 self.send_json(404, {"error": "Not found"})
-                return
-            if path.startswith("/internal/engines/"):
+                return            if path.startswith("/internal/engines/"):
                 try:
                     from .engine_bridge import EngineBridge
                     EngineBridge.require_internal(self.headers.get("Authorization", ""))
@@ -320,6 +340,9 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
             if path.startswith("/api/internal/admin/teachers/"):
                 self.admin_directory_route(path)
                 return
+            if path == "/api/internal/admin/school-admins":
+                self.school_admin_route(path)
+                return
             if path == "/internal/backup/run-due":
                 try:
                     if self.command != "POST":
@@ -334,7 +357,9 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                     self.identity_error(error)
                 return
             identity_paths = {"/api/essay/session", "/api/essay/register", "/api/essay/login",
-                              "/api/essay/recover", "/api/essay/lesson-login", "/api/essay/logout",
+                              "/api/essay/recover", "/api/essay/lesson-login", "/api/essay/picture-login",
+                              "/api/essay/picture-catalog", "/api/essay/picture-password",
+                              "/api/essay/logout",
                               "/api/essay/account", "/api/essay/signup-school-preview",
                               "/api/essay/join-requests", "/api/essay/join-requests/status",
                               "/api/essay/join-requests/withdraw"}
@@ -351,10 +376,12 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                 return
             if self.guardian_route(path):
                 return
+            if self.school_admin_route(path):
+                return
             anonymous_vote = (not self.cookie_value() and path in {"/api/vote/verify-code", "/api/vote/submit",
                                "/vote/api/verify-code", "/vote/api/submit"})
             anonymous_inquiry = (not self.cookie_value() and path in {"/api/inquiry/code-info", "/api/inquiry/join"})
-            if settings.onboarding_required and not anonymous_vote and not anonymous_inquiry and path.startswith(("/api/essay/", "/api/vote/", "/vote/api/", "/api/games", "/api/inquiry/")) and path not in identity_paths | setup_paths:
+            if settings.onboarding_required and not anonymous_vote and not anonymous_inquiry and path.startswith(("/api/essay/", "/api/vote/", "/vote/api/", "/api/games", "/api/inquiry/")) and path not in identity_paths | setup_paths and not path.startswith("/api/essay/school-admin/"):
                 try:
                     account_setup().require_access(identity().session(self.cookie_value()))
                 except Exception as error:
@@ -371,6 +398,10 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
             if self.command not in {"GET", "HEAD"}:
                 if path.startswith("/api/"):
                     if self.classroom_route(path):
+                        return
+                    if self.external_link_route(path):
+                        return
+                    if self.attendance_route(path):
                         return
                     if self.assessment_route(path):
                         return
@@ -426,6 +457,8 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                 return
             elif path.startswith("/api/essay/") and self.classroom_route(path):
                 return
+            elif path.startswith("/api/essay/") and self.external_link_route(path):
+                return
             elif path.startswith("/api/essay/") and self.assessment_route(path):
                 return
             elif path.startswith("/api/essay/") and self.curriculum_route(path):
@@ -441,6 +474,8 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
             elif self.classroom_diagnostic_route(path):
                 return
             elif path.startswith("/api/essay/") and self.growth_timeline_route(path):
+                return
+            elif path.startswith("/api/essay/attendance") and self.attendance_route(path):
                 return
             elif path.startswith("/api/essay/") and self.ai_authoring_route(path):
                 return

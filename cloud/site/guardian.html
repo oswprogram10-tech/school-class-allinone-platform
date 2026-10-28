@@ -56,11 +56,21 @@
         <div><p class="eyebrow">내 보호자 포털</p><h2 id="welcome-title">자녀의 배움 기록</h2><p id="guardian-email"></p></div>
         <button class="secondary" id="logout" type="button">로그아웃</button>
       </div>
-      <form id="accept-invite-form" class="accept-invite-form">
-        <label>새 자녀 연결 초대 코드<input name="invite_code" autocomplete="off" required maxlength="128"></label>
-        <button class="secondary" type="submit">초대 코드 연결 요청</button>
-      </form>
-      <div id="children-list" class="children-list"></div>
+      <div class="portal-tabs" role="tablist" aria-label="보호자 포털 메뉴">
+        <button class="tab is-active" type="button" role="tab" aria-selected="true" data-guardian-tab="records">주간 기록</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-guardian-tab="messages">메시지</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-guardian-tab="notices">가정통신문</button>
+      </div>
+      <div id="records-panel">
+        <form id="accept-invite-form" class="accept-invite-form">
+          <label>새 자녀 연결 초대 코드<input name="invite_code" autocomplete="off" required maxlength="128"></label>
+          <button class="secondary" type="submit">초대 코드 연결 요청</button>
+        </form>
+        <div id="children-list" class="children-list"></div>
+      </div>
+      <div id="messages-panel" class="portal-panel" hidden></div>
+      <div id="notices-panel" class="portal-panel" hidden></div>
+      <p class="status" id="portal-status" role="status" aria-live="polite"></p>
     </section>
   </main>
   <footer>궁금한 점이나 연결 정보 수정이 필요하면 담당 교사에게 문의해 주세요.</footer>

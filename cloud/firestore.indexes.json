@@ -14,10 +14,23 @@
     {"collectionGroup": "guardianInvites", "queryScope": "COLLECTION", "fields": [{"fieldPath": "class_id", "order": "ASCENDING"}, {"fieldPath": "student_id", "order": "ASCENDING"}, {"fieldPath": "email_hash", "order": "ASCENDING"}]},
     {"collectionGroup": "guardianLinks", "queryScope": "COLLECTION", "fields": [{"fieldPath": "class_id", "order": "ASCENDING"}, {"fieldPath": "student_id", "order": "ASCENDING"}]},
     {"collectionGroup": "guardianLinks", "queryScope": "COLLECTION", "fields": [{"fieldPath": "class_id", "order": "ASCENDING"}, {"fieldPath": "teacher_id", "order": "ASCENDING"}]},
-    {"collectionGroup": "guardianReports", "queryScope": "COLLECTION", "fields": [{"fieldPath": "class_id", "order": "ASCENDING"}, {"fieldPath": "teacher_id", "order": "ASCENDING"}]}
+    {"collectionGroup": "guardianReports", "queryScope": "COLLECTION", "fields": [{"fieldPath": "class_id", "order": "ASCENDING"}, {"fieldPath": "teacher_id", "order": "ASCENDING"}]},
+    {"collectionGroup": "attendanceRecords", "queryScope": "COLLECTION", "fields": [{"fieldPath": "class_id", "order": "ASCENDING"}, {"fieldPath": "date", "order": "ASCENDING"}]},
+    {"collectionGroup": "classPointEntries", "queryScope": "COLLECTION", "fields": [{"fieldPath": "class_id", "order": "ASCENDING"}, {"fieldPath": "created_at", "order": "DESCENDING"}]},
+    {"collectionGroup": "classPointEntries", "queryScope": "COLLECTION", "fields": [{"fieldPath": "class_id", "order": "ASCENDING"}, {"fieldPath": "student_id", "order": "ASCENDING"}, {"fieldPath": "created_at", "order": "DESCENDING"}]},
+    {"collectionGroup": "classPointRequests", "queryScope": "COLLECTION", "fields": [{"fieldPath": "class_id", "order": "ASCENDING"}, {"fieldPath": "requested_at", "order": "DESCENDING"}]},
+    {"collectionGroup": "classPointRequests", "queryScope": "COLLECTION", "fields": [{"fieldPath": "class_id", "order": "ASCENDING"}, {"fieldPath": "status", "order": "ASCENDING"}, {"fieldPath": "requested_at", "order": "DESCENDING"}]},
+    {"collectionGroup": "classPointRequests", "queryScope": "COLLECTION", "fields": [{"fieldPath": "class_id", "order": "ASCENDING"}, {"fieldPath": "student_id", "order": "ASCENDING"}, {"fieldPath": "requested_at", "order": "DESCENDING"}]},
+    {"collectionGroup": "classPointRequests", "queryScope": "COLLECTION", "fields": [{"fieldPath": "class_id", "order": "ASCENDING"}, {"fieldPath": "student_id", "order": "ASCENDING"}, {"fieldPath": "status", "order": "ASCENDING"}, {"fieldPath": "requested_at", "order": "DESCENDING"}]},
+    {"collectionGroup": "wellbeingCheckins", "queryScope": "COLLECTION", "fields": [{"fieldPath": "class_id", "order": "ASCENDING"}, {"fieldPath": "date", "order": "ASCENDING"}]},
+    {"collectionGroup": "wellbeingCheckins", "queryScope": "COLLECTION", "fields": [{"fieldPath": "class_id", "order": "ASCENDING"}, {"fieldPath": "student_id", "order": "ASCENDING"}, {"fieldPath": "date", "order": "ASCENDING"}]},
+    {"collectionGroup": "wellbeingCases", "queryScope": "COLLECTION", "fields": [{"fieldPath": "class_id", "order": "ASCENDING"}, {"fieldPath": "status", "order": "ASCENDING"}]},
+    {"collectionGroup": "guardianWellbeingSummaries", "queryScope": "COLLECTION", "fields": [{"fieldPath": "class_id", "order": "ASCENDING"}, {"fieldPath": "teacher_id", "order": "ASCENDING"}]},
+    {"collectionGroup": "guardianWellbeingSummaries", "queryScope": "COLLECTION", "fields": [{"fieldPath": "guardian_link_id", "order": "ASCENDING"}, {"fieldPath": "period_end", "order": "DESCENDING"}]}
   ],
   "fieldOverrides": [
     {"collectionGroup": "publicSignupRateLimits", "fieldPath": "delete_after", "ttl": true, "indexes": []},
-    {"collectionGroup": "rateLimits", "fieldPath": "delete_after", "ttl": true, "indexes": []}
+    {"collectionGroup": "rateLimits", "fieldPath": "delete_after", "ttl": true, "indexes": []},
+    {"collectionGroup": "guardianTranslationDrafts", "fieldPath": "expires_at", "ttl": true, "indexes": []}
   ]
 }
