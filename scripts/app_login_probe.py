@@ -31,6 +31,9 @@ def verify_app_logins(teacher_session,base,teacher_id,school_id,expect):
         client.request('firestore.googleapis.com',path+'?currentDocument.updateTime='+quote(row['updateTime'],safe=''),'DELETE')
         if client.optional('firestore.googleapis.com',path):raise RuntimeError('App synthetic cleanup read-back failed')
     try:
+        cookie=next(cookie for cookie in teacher_session.cookies if cookie.name=='__session' and cookie.domain==urlsplit(base).hostname)
+        expect('cloud login cookie remains secure and uses Lax',
+            (cookie.secure,cookie._rest.get('SameSite'),cookie.path,cookie.domain_specified),(True,'Lax','/',False))
         for kind in ['all','problem','game']:
             response=teacher_session.get(base+'/api/marketplace/search',params={'type':kind,'page_size':'1'},timeout=45)
             expect('authenticated marketplace '+kind,(response.status_code,isinstance(response.json().get('items'),list)),(200,True))

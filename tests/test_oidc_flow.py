@@ -87,6 +87,28 @@ class OidcFlowTests(unittest.TestCase):
         self.db.collection("oidcAuthorizationCodes").document(_digest(code)).update({"expires_at":datetime.now(timezone.utc)-timedelta(seconds=1)})
         self.assertEqual(self.exchange(code,verifier).status,400)
 
+    def test_form_encoded_basic_credentials_from_real_client_library(self):
+        # oauth4webapi encodes even '-' as %2D; '+' in a secret must survive.
+        client_id = "thinkgrow-b22-v1"
+        secret = "synthetic-secret+colon:percent%"
+        body = urlencode(dict(grant_type="authorization_code", code="nonexistent",
+            code_verifier="v"*43, redirect_uri="https://b22.invalid/api/auth/oidc/callback")).encode()
+        with patch.dict(os.environ, {"THINKGROW_OIDC_B22_CLIENT_ID": client_id,
+                                     "THINKGROW_OIDC_B22_CLIENT_SECRET": secret}):
+            encoded = "thinkgrow%2Db22%2Dv1:synthetic%2Dsecret%2Bcolon%3Apercent%25"
+            auth = base64.b64encode(encoded.encode()).decode()
+            response = self.call(Handler("/api/oidc/token", "POST", {
+                "Authorization": "Basic " + auth,
+                "Content-Type": "application/x-www-form-urlencoded",
+                "Content-Length": str(len(body))}, body))
+            self.assertEqual((response.status, response.value["error"]), (400, "invalid_grant"))
+            bad = base64.b64encode((encoded + "wrong").encode()).decode()
+            response = self.call(Handler("/api/oidc/token", "POST", {
+                "Authorization": "Basic " + bad,
+                "Content-Type": "application/x-www-form-urlencoded",
+                "Content-Length": str(len(body))}, body))
+            self.assertEqual(response.status, 401)
+
     def test_jwks_exposes_only_public_key_and_unregistered_redirect_never_redirects(self):
         result=self.call(Handler("/api/oidc/jwks"));self.assertEqual(result.status,200)
         self.assertEqual(set(result.value["keys"][0]),{"kty","use","alg","kid","n","e"})
