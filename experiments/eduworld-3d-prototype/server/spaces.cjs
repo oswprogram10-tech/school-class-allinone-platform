@@ -37,15 +37,15 @@ function command(model,run,actor,input){
    const now=model.now(),key=run.id+':'+a.id,last=model.moves.get(key)??now-100,dt=Math.min(Math.max((now-last)/1000,0),.25),norm=Math.max(1,Math.hypot(dx,dz));model.moves.set(key,now);
    let remaining=dt;
    while(remaining>0){const t=Math.min(.025,remaining),x=a.x+dx/norm*C.SPEED*t,z=a.z+dz/norm*C.SPEED*t;
-    if(S.canMove(run.lesson,world,a,{x,z:a.z}))a.x=x;
-    if(S.canMove(run.lesson,world,a,{x:a.x,z}))a.z=z;
+    S.moveActor(run.lesson,world,a,{x,z:a.z});
+    S.moveActor(run.lesson,world,a,{x:a.x,z});
     remaining-=t;
    }
-   a.y=(a.spaceId||'outdoor')==='outdoor'?L.heightAt(run.lesson,a.x,a.z):0;if(dx||dz)a.heading=Math.atan2(dx,dz);a.lastSeq=input.seq;delete a.pendingEntry;model.dirty=true;
+   a.y=(a.spaceId||'outdoor')==='outdoor'?S.surfaceHeight(run.lesson,world,a):0;if(dx||dz)a.heading=Math.atan2(dx,dz);a.lastSeq=input.seq;delete a.pendingEntry;model.dirty=true;
   }
   return{ok:true,x:a.x,y:a.y,z:a.z,seq:a.lastSeq,spaceId:a.spaceId||'outdoor',spaceEpoch:a.spaceEpoch||0};
  }
  need(false,'ACTION_INVALID');
 }
-function location(run,a){const entry=S.bySpace(run.lesson,a.spaceId);return{spaceId:a.spaceId||'outdoor',floorId:a.floorId||'ground',spaceEpoch:a.spaceEpoch||0,locationName:entry?entry.spec.name+' · 1층':'마을 밖'};}
+function location(run,a){const entry=S.bySpace(run.lesson,a.spaceId),raised=!entry&&S.walkLocation(run.lesson,L.worldFor(run.lesson),a);return{spaceId:a.spaceId||'outdoor',floorId:raised?'raised-platform':a.floorId||'ground',spaceEpoch:a.spaceEpoch||0,locationName:entry?entry.spec.name+' · 1층':raised||'마을 밖'};}
 module.exports={reset,recover,command,location};

@@ -153,7 +153,7 @@
    this.pendingModels.set(spec.id,pending);
   }
   build(lesson,hash){
-   this.disposeScene();this.hash=hash;this.lesson=lesson;this.caveInterior=null;this.caveStations=null;const baseWorld=window.EduLessons.worldFor(lesson);let world=baseWorld,derived=null;
+   this.disposeScene();this.hash=hash;this.lesson=lesson;this.walkRoofBatches=[];this.walkRoofFocus=null;this.caveInterior=null;this.caveStations=null;const baseWorld=window.EduLessons.worldFor(lesson);let world=baseWorld,derived=null;
    if(this.state?.run?.process&&window.EduProcess?.deriveScene){
     derived=window.EduProcess.deriveScene(baseWorld,this.state.run.process);
     if(derived){
@@ -182,7 +182,7 @@
      const base=Math.max(...[-1,1].flatMap(dx=>[-1,1].map(dz=>ground(asset.x+dx*width/2*c-dz*depth/2*s,asset.z+dx*width/2*s+dz*depth/2*c))))+.02;
      foundation(asset.x,asset.z,width,depth,base,rotation);
      model.lastUsed=++this.modelUseClock;const modelScale=scale*(spec.glb.modelScale||spec.modelScale||1),placement=new T.Matrix4().compose(new T.Vector3(asset.x,base,asset.z),new T.Quaternion().setFromEuler(new T.Euler(0,rotation,0)),new T.Vector3(modelScale,modelScale,modelScale));
-     for(const mesh of model.meshes){if(!glbBatches.has(mesh))glbBatches.set(mesh,[]);glbBatches.get(mesh).push(placement.clone().multiply(mesh.matrixWorld));}
+     for(const mesh of model.meshes){if(!glbBatches.has(mesh))glbBatches.set(mesh,[]);const matrix=placement.clone().multiply(mesh.matrixWorld);if(spec.walkSurface?.roofNode===mesh.parent?.name)matrix.walkInstanceId=asset.id;glbBatches.get(mesh).push(matrix);}
      continue;
     }
     if(asset.assetId==='blockout:community_center'){
@@ -294,7 +294,7 @@
    for(const binding of window.EduSpaces?.bindingList(lesson)||[]){for(let i=1;i<binding.approach.length;i++){const a=binding.approach[i-1],b=binding.approach[i],dx=b.x-a.x,dz=b.z-a.z,length=Math.hypot(dx,dz);add('box',0xd4c5a6,(a.x+b.x)/2,ground((a.x+b.x)/2,(a.z+b.z)/2)+.055,(a.z+b.z)/2,1.8,.06,length,Math.atan2(dx,dz));}}
    for(const b of window.EduSpaces?.bindingList(lesson)||[]){const r=window.EduSpaces.resolve(lesson,b.instanceId);if(r)add('box',0xc9ad69,r.outside.x,ground(r.outside.x,r.outside.z)+.09,r.outside.z,.7,.09,.7);}
    for(const batch of batches.values()){const item=new T.InstancedMesh(this[batch.shape],this.mat(batch.color),batch.rows.length);item.frustumCulled=false;batch.rows.forEach((row,index)=>{this.dummy.position.set(row.x,row.y,row.z);this.dummy.rotation.set(0,row.rotation,0);this.dummy.scale.set(row.sx,row.sy,row.sz);this.dummy.updateMatrix();item.setMatrixAt(index,this.dummy.matrix);});this.scene.add(item);}
-    for(const [mesh,matrices] of glbBatches){const item=new T.InstancedMesh(mesh.geometry,mesh.material,matrices.length);item.frustumCulled=false;matrices.forEach((matrix,index)=>item.setMatrixAt(index,matrix));item.instanceMatrix.needsUpdate=true;this.scene.add(item);}
+    for(const [mesh,matrices] of glbBatches){const item=new T.InstancedMesh(mesh.geometry,mesh.material,matrices.length);item.frustumCulled=false;matrices.forEach((matrix,index)=>item.setMatrixAt(index,matrix));item.instanceMatrix.needsUpdate=true;this.scene.add(item);if(matrices.some(m=>m.walkInstanceId))this.walkRoofBatches.push({item,matrices});}
    this.trimModels(lesson);
    for(const b of window.EduSpaces?.bindingList(lesson)||[]){const r=window.EduSpaces.resolve(lesson,b.instanceId);if(r)this.label('출입 · '+r.spec.name,r.outside.x,ground(r.outside.x,r.outside.z)+3.1,r.outside.z);}
    for(const point of lesson.landmarks)this.label(point.name,point.x,ground(point.x,point.z)+3.5,point.z);
@@ -318,7 +318,9 @@
    this.raf=requestAnimationFrame(this.frame);const rawDelta=this.previous===null?0:(time-this.previous)/1000,delta=Math.min(rawDelta,.1);this.previous=time;if(!this.scene||this.width<2||this.height<2)return;
    if(this.suspended)return;
    if(this.displaySpace&&this.displaySpace!=='outdoor'){if(!this.interiorView)this.interiorView=new window.EduInteriorView();if(this.interiorView.frame(this,this.displaySpace,delta))return;}
-   const ground=(x,z)=>M.heightAt(this.world,x,z);this.targets.slice(0,30).forEach((target,index)=>{let current=this.positions.get(target.id);if(!current){current=new T.Vector3(target.x,ground(target.x,target.z),target.z);this.positions.set(target.id,current);}current.lerp(new T.Vector3(target.x,ground(target.x,target.z),target.z),1-Math.exp(-18*delta));current.y=ground(current.x,current.z);this.dummy.rotation.set(0,target.heading||0,0);this.dummy.position.set(current.x,current.y+1.2,current.z);this.dummy.scale.set(.45,.65,.35);this.dummy.updateMatrix();this.bodies.setMatrixAt(index,this.dummy.matrix);this.dummy.position.y=current.y+2.05;this.dummy.scale.set(.33,.33,.33);this.dummy.updateMatrix();this.heads.setMatrixAt(index,this.dummy.matrix);});
+   const ground=(x,z)=>M.heightAt(this.world,x,z);this.targets.slice(0,30).forEach((target,index)=>{const y=Number.isFinite(target.y)?target.y:ground(target.x,target.z);let current=this.positions.get(target.id);if(!current){current=new T.Vector3(target.x,y,target.z);this.positions.set(target.id,current);}current.lerp(new T.Vector3(target.x,y,target.z),1-Math.exp(-18*delta));this.dummy.rotation.set(0,target.heading||0,0);this.dummy.position.set(current.x,current.y+1.2,current.z);this.dummy.scale.set(.45,.65,.35);this.dummy.updateMatrix();this.bodies.setMatrixAt(index,this.dummy.matrix);this.dummy.position.y=current.y+2.05;this.dummy.scale.set(.33,.33,.33);this.dummy.updateMatrix();this.heads.setMatrixAt(index,this.dummy.matrix);});
+   const focusId=this.state?.actor.role==='student'?window.EduSpaces?.walkFocus(this.lesson,this.world,this.targets.find(t=>t.id===this.selfId)):null;
+   if(focusId!==this.walkRoofFocus){this.walkRoofFocus=focusId;for(const batch of this.walkRoofBatches||[]){const visible=batch.matrices.filter(m=>m.walkInstanceId!==focusId);batch.item.count=visible.length;visible.forEach((matrix,i)=>batch.item.setMatrixAt(i,matrix));batch.item.instanceMatrix.needsUpdate=true;}}
    this.bodies.count=this.heads.count=Math.min(this.targets.length,30);this.bodies.instanceMatrix.needsUpdate=this.heads.instanceMatrix.needsUpdate=true;
    const self=this.positions.get(this.selfId)||new T.Vector3(0,ground(0,0),0);this.me.visible=!this.editor;this.me.position.set(self.x,self.y+.2,self.z);this.marker.visible=Boolean(this.goal);if(this.goal)this.marker.position.set(this.goal.x,ground(this.goal.x,this.goal.z)+.22,this.goal.z);
    const cells=this.work||[];this.voxels.count=cells.length;cells.forEach((cell,index)=>{const [x,y,z]=cell.split(',').map(Number);this.dummy.position.set((x-1)*1.15,this.workBase+.6+y*1.15,6+(z-1)*1.15);this.dummy.rotation.set(0,0,0);this.dummy.scale.set(1,1,1);this.dummy.updateMatrix();this.voxels.setMatrixAt(index,this.dummy.matrix);});this.voxels.instanceMatrix.needsUpdate=true;

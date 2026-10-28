@@ -9,11 +9,13 @@ encrypted offline keys, and clean fixture deletion.
 import base64
 import copy
 import hashlib
+import io
 import json
 import time
 import threading
 import unittest
 import uuid
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
@@ -1080,6 +1082,48 @@ class TestFirebaseLearningExtensions(unittest.TestCase):
             "package": pkg, "preview_hash": prev["preview_hash"], "reviewed": True
         })
         self.assertEqual(imported["author_id"], "t_alice")
+
+    def test_qti3_export_is_teacher_scoped_and_reports_unverified_lms_compatibility(self):
+        problem_id = "prob_qti_export_test"
+        self.db.collection("problems").document(problem_id).set({
+            "id": problem_id, "author_id": "t_alice", "title": "물의 상태 변화",
+            "subject": "과학", "body": "물이 수증기가 되는 과정을 고르세요.",
+            "question_type": "multiple_choice",
+            "question_config": {
+                "options": [{"id": "a", "text": "증발"}, {"id": "b", "text": "응결"}],
+                "correct_option_id": "a", "max_score": 5,
+            },
+        })
+
+        info = self.service.read(self.t_alice, "qti-export-info", {"problem_id": [problem_id]})
+        self.assertEqual(info["format"], "QTI 3.0")
+        self.assertEqual(info["format_version"], "3.0.0")
+        self.assertFalse(info["lms_import_verified"])
+        self.assertEqual(info["exported_question_type"], "multiple_choice")
+        self.assertNotIn("data", info)
+
+        exported = self.service.export_qti3_package(self.t_alice, problem_id)
+        self.assertTrue(exported["data"].startswith(b"PK"))
+        with zipfile.ZipFile(io.BytesIO(exported["data"])) as archive:
+            self.assertEqual(
+                sorted(archive.namelist()),
+                ["assessment.xml", "export-report.json", "imsmanifest.xml", "items/item-1.xml"],
+            )
+            report = json.loads(archive.read("export-report.json"))
+            self.assertFalse(report["lms_import_verified"])
+            self.assertIn("검증되지 않았습니다", report["warnings"][0])
+
+        audits = [row.to_dict() for row in self.db.collection("auditLogs")
+                  .where("action", "==", "problem_qti_export").stream()]
+        self.assertEqual(len(audits), 1)
+        self.assertEqual(audits[0]["target_id"], problem_id)
+
+        with self.assertRaises(IdentityError) as denied:
+            self.service.read(self.t_bob, "qti-export-info", {"problem_id": [problem_id]})
+        self.assertEqual(denied.exception.status, 403)
+        with self.assertRaises(IdentityError) as missing:
+            self.service.export_qti3_package(self.t_alice, "prob_missing")
+        self.assertEqual(missing.exception.status, 404)
 
     def test_teacher_problem_sharing_is_scoped_reviewed_and_reversible(self):
         problem_id = "prob_share_test"

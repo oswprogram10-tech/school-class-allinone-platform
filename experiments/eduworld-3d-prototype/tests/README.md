@@ -59,3 +59,9 @@ python tools/check_release.py --output "검토 산출물 폴더" --node "Node �
 `node tests/building_entry_browser.cjs`는 번들 Playwright가 있는 경우 메모리상의 별도 개발 서버와 합성 브라우저 문맥으로 편집기 체험, 이동·출입·복귀, 취소·실패, 교사/학생 화면, 좁은 화면과 자원 반복을 확인합니다. 새 패키지를 설치하지 않으며 실제 운영 서버·학생 기록을 사용하지 않습니다. 로그와 화면은 `.mece/cells/EW-BUILDING-ENTRY-20261026/` 또는 `.mece/runs/`에 기록합니다.
 
 `python tools/package_entry_preview.py --output <검토 폴더>`는 3개 시범 건물에 필요한 에셋만 내장한 독립 출입 체험 미리보기를 만듭니다. 전체 정식 배포 ZIP 생성·서명·설치·온라인 배포와 구분합니다. 새 런타임의 기본 패키징 목록과 편집기 단일 HTML 포함은 합성 패키지 검사로 확인합니다.
+
+## 650개 세부 후보 × 2 모델 (2026-10-27)
+
+`node assets/library/buildings/commercial-culture-transport-650x2/source/validate_collection.cjs`는 650개 후보에 A/B가 대응하는지와 실제 GLB 1,300개의 로드·형상 고유성·치수·유한 정점/색·법선·재질·카탈로그·입구·합성 배치를 검사합니다. 닫힌 건물 1,278개는 공통 실내 바인딩/JSON 복원, 열린·설비 구조물 22개는 실내 자동 연결 제외를 확인합니다. 기본 도로 간격을 고려해 배치 축척 0.4~0.6을 사용합니다.
+
+`node --test tests/bulk_building_entry.test.cjs tests/building_entry.test.cjs tests/roads_and_assets.test.cjs tests/frontend.test.cjs`는 전체 출입 대상 1,513종, 실내 제외, 서버 출입/복원, 기존 편집기·등록·패키지 범위를 확인합니다. 임시 저장소와 로컬 서버에 대한 접근이 필요한 일부 검사에서는 실행 환경 권한이 필요합니다. 실제 계정·기록을 사용하지 않습니다.

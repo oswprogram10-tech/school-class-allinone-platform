@@ -206,7 +206,7 @@ const CloudLearningUI = (() => {
       logs.forEach(item => box.append(el('p', when(item.created_at) + ' · ' + item.action + ' · ' + item.target_type + ' · ' + item.target_id)));
     });
     await section(parent, '학급 보관·복원', async box => {
-      empty(box, '학급 보관은 기록을 유지하고 학생 접근을 중단합니다. 백업 설정과 실행 기록은 내 운영 설정에서 확인하세요.');
+      empty(box, '학급 보관은 기록을 유지하고 학생 접근을 중단합니다. 상점·좌석표 같은 운영 기록을 정리하려면 보관 전에 각 화면에서 실행하세요. 백업 설정과 실행 기록은 내 운영 설정에서 확인하세요.');
       if (classes.find(c => c.id === classId)?.owner === true) box.append(button('선택 학급 보관', async () => {
         if (!confirm('학급 기록을 유지하고 학생 접근을 중단할까요?')) return;
         await api('class-archive', {class_id:classId}); await refresh(); await render('records');
@@ -508,6 +508,19 @@ const CloudLearningUI = (() => {
       const result=await api(query('package-export',{problem_id:select.value})),url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));
       const link=el('a','',{href:url,download:'think-grow-problem-'+select.value+'.json'}); document.body.append(link); link.click(); link.remove(); URL.revokeObjectURL(url); notice('문제 패키지를 내보냈습니다.');
     },true));
+    const qti=card(packages,'표준(QTI 3.0) 내보내기');
+    empty(qti,'QTI 3.0 단독 ZIP입니다. 실제 LMS 가져오기·실행·성적 전송 호환성은 아직 검증되지 않았습니다. 가져온 뒤 문항 유형·정답·배점·한글 표시를 직접 확인하세요.');
+    const qtiInfo=el('div'); qti.append(qtiInfo);
+    qti.append(button('선택한 문제 QTI 3.0 ZIP 다운로드',async () => {
+      if(!select.value) throw new Error('내보낼 문제를 선택해 주세요.');
+      const info=await api(query('qti-export-info',{problem_id:select.value}));
+      const response=await fetch(query('/api/essay/qti-export',{problem_id:select.value}),{cache:'no-store'});
+      if(!response.ok){let value={};try{value=await response.json();}catch{}throw Error(value.error||'QTI 패키지를 내보내지 못했습니다.');}
+      const url=URL.createObjectURL(await response.blob()),link=el('a','',{href:url,download:info.filename});
+      document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
+      qtiInfo.replaceChildren();list(info.warnings).forEach(text=>qtiInfo.append(el('p',text)));
+      notice('QTI 3.0 패키지를 내보냈습니다. LMS 가져오기 호환성은 검증되지 않았습니다.');
+    },true));
     const input=field(packages,'패키지 JSON','pkgJson','','textarea'),preview=el('div'); packages.append(preview); let proposed=null;
     input.oninput=() => { proposed=null; preview.replaceChildren(); };
     packages.append(button('패키지 무결성 검증 및 미리보기',async () => {
@@ -656,6 +669,260 @@ const CloudLearningUI = (() => {
           await refresh(); await render('assignments');
         }, true));
       });
+    }
+  };
+
+  // B08: 수업 -> 단원 -> 차시 composition and class publication.
+  // The plan remains a teacher-owned lessonTemplates document; publishing only
+  // creates class-scoped assignments/activities through the existing services.
+  const courseStatusLabels = {published:'공개됨',partial:'일부 자료 준비 실패',archived:'공개 취소',publishing:'공개 중',failed:'공개 실패'};
+  coursesView=async function(parent) {
+    await beforeNavigate(); beforeNavigate=async()=>{};
+    cleanup(); cleanup=()=>{};
+    parent.replaceChildren();
+
+    const intro=card(parent,'수업 설계·공개 — 수업 → 단원 → 차시');
+    empty(intro,'수업 계획은 한 번 만들고 여러 학급에 공개할 수 있습니다. 공개하면 기존 문제·탐구 활동·게임으로 학급별 과제·활동이 만들어지며, 답안·성적은 복제하지 않습니다. 학생에게는 공개한 수업만 보이고, 과제 제출 기록만 진도로 계산합니다.');
+
+    const createBox=card(intro,'새 수업 만들기');
+    const newTitle=field(createBox,'수업 이름','course_new_title','');
+    const newSubject=field(createBox,'교과 (선택)','course_new_subject','');
+    const newGrade=field(createBox,'학년군 (선택)','course_new_grade','');
+    createBox.append(button('수업 만들기',async()=>{
+      if(!newTitle.value.trim()) throw new Error('수업 이름을 입력해 주세요.');
+      const result=await api('course-plan-create',{
+        title:newTitle.value.trim(),subject:newSubject.value.trim(),grade_band:newGrade.value.trim()
+      });
+      notice('수업을 만들었습니다. 단원과 차시를 구성해 주세요.');
+      await render('courses');
+      return result;
+    },true));
+
+    const plans=await api('lesson-templates');
+    const mine=list(plans).filter(plan=>!plan.is_builtin);
+    const listBox=card(intro,'내 수업');
+    if(!mine.length) empty(listBox,'아직 만든 수업이 없습니다. 위에서 새 수업을 만들어 주세요.');
+    mine.forEach(plan=>{
+      const row=card(listBox,plan.title||'이름 없는 수업');
+      const meta=[plan.subject,plan.grade_band].filter(Boolean).join(' · ');
+      row.append(el('p',(meta?meta+' · ':'')+'단원 '+(plan.unit_count||0)+' · 차시 '+(plan.session_count||0),{className:'muted'}));
+      if(plan.overview) row.append(el('p',plan.overview));
+      row.append(button('수업 설계 열기',()=>courseEditor(row,plan),true));
+      row.append(button('학급에 공개',()=>coursePublishPanel(row,plan),true));
+    });
+
+    const offeringsBox=card(intro,'학급 공개 현황');
+    const offerings=await api('course-offerings');
+    const rows=list(offerings.offerings);
+    if(!rows.length) empty(offeringsBox,'아직 학급에 공개한 수업이 없습니다.');
+    rows.forEach(offering=>{
+      const room=(Array.isArray(classes)?classes:[]).find(candidate=>candidate.id===offering.class_id);
+      const row=card(offeringsBox,offering.title||'이름 없는 수업');
+      row.append(el('p',(room?.name||offering.class_id||'학급')+' · '+(courseStatusLabels[offering.status]||offering.status)+' · 공개 '+when(offering.published_at),{className:'muted'}));
+      row.append(el('p','단원 '+(list(offering.units).length)+' · 공개 버전 '+(offering.template_revision||'-')));
+      list(offering.errors).forEach(error=>row.append(el('p','자료 준비 실패: '+(error.error||'알 수 없는 오류'),{className:'error'})));
+      row.append(button('구조·자료 확인',()=>{
+        const panel=card(row,'공개된 수업 구조');
+        list(offering.units).forEach((unit,unitIndex)=>{
+          const unitCard=card(panel,(unitIndex+1)+'단원 · '+(unit.title||'단원'));
+          list(unit.sessions).forEach((session,sessionIndex)=>{
+            const sessionCard=card(unitCard,(sessionIndex+1)+'차시 · '+(session.title||'차시'));
+            if(session.goal) sessionCard.append(el('p','목표: '+session.goal,{className:'muted'}));
+            const items=list(session.items);
+            if(!items.length) empty(sessionCard,'연결된 자료가 없습니다.');
+            items.forEach(item=>{
+              const kind={assignment:'과제',inquiry:'탐구 활동',game:'게임',material:'교육과정 자료'}[item.kind]||item.kind;
+              sessionCard.append(el('p',kind+' · '+(item.label||item.title||item.code||item.problem_id||item.activity_id||item.game_id||'자료')+' · '+(item.artifact_status==='ready'?'준비됨':'준비 실패')));
+            });
+          });
+        });
+        panel.append(button('닫기',()=>panel.remove()));
+      },true));
+      row.append(button(offering.status==='archived'?'다시 공개':'공개 취소',async()=>{
+        if(!confirm(offering.status==='archived'?'이 수업을 다시 학생에게 공개할까요?':'학생 화면에서 이 수업을 숨길까요? 기존 과제·활동 기록은 삭제되지 않습니다.')) return;
+        await api('course-offering-update',{id:offering.id,action:offering.status==='archived'?'restore':'archive'});
+        notice(offering.status==='archived'?'수업을 다시 공개했습니다.':'수업 공개를 취소했습니다.');
+        await render('courses');
+      },true));
+    });
+
+    function coursePublishPanel(parent,plan) {
+      const panel=card(parent,'학급에 공개 — '+(plan.title||'수업'));
+      empty(panel,'공개하면 이 수업의 단원·차시 순서대로 기존 문제·탐구 활동·게임이 해당 학급에 만들어집니다. 같은 수업을 다시 공개하면 이미 만든 자료는 재사용합니다.');
+      const room=field(panel,'공개할 학급','course_publish_class_'+plan.id,'','select');
+      if(!list(classes).length) option(room,'','먼저 학급을 만들어 주세요');
+      else option(room,'','학급 선택');
+      list(classes).forEach(candidate=>option(room,candidate.id,candidate.name));
+      let runKey=null;
+      const resultBox=el('div'); panel.append(resultBox);
+      panel.append(button('이 수업을 학급에 공개',async()=>{
+        if(!room.value) throw new Error('공개할 학급을 선택해 주세요.');
+        if(!runKey) runKey=(typeof crypto!=='undefined'&&crypto.randomUUID)?crypto.randomUUID():('course-'+Date.now()+'-'+Math.random().toString(36).slice(2));
+        const result=await api('course-publish',{id:plan.id,class_id:room.value,run_key:runKey});
+        runKey=null;
+        resultBox.replaceChildren();
+        const offering=result.offering||{};
+        resultBox.append(el('p','공개 상태: '+(courseStatusLabels[offering.status||result.status]||offering.status||result.status)));
+        list(offering.errors).forEach(error=>resultBox.append(el('p','자료 준비 실패: '+(error.error||'알 수 없는 오류'),{className:'error'})));
+        resultBox.append(button('공개 현황 새로고침',()=>render('courses'),true));
+        notice((offering.status||result.status)==='published'?'수업을 학급에 공개했습니다.':'일부 자료를 준비하지 못했습니다. 오류를 확인해 주세요.',(offering.status||result.status)!=='published');
+      },true));
+    }
+
+    async function courseEditor(parent,plan) {
+      let detail=await api(query('lesson-template-detail',{id:plan.id}));
+      const materials=await api(query('lesson-template-materials',{id:plan.id}));
+      const curriculum=await api('curriculum').catch(()=>({standards:[]}));
+      const problems=list(materials.problems),activities=list(materials.activities),standards=list(curriculum.standards);
+      let units=JSON.parse(JSON.stringify(list(detail.units)));
+      let dirty=false;
+
+      const panel=card(parent,'수업 설계 — '+(detail.title||plan.title));
+      panel.append(el('p',materials.notice||'내 자료와 이 수업을 함께 편집하는 교사의 자료만 연결할 수 있습니다.',{className:'muted'}));
+      const titleInput=field(panel,'수업 이름','course_edit_title_'+plan.id,detail.title||'');
+      const overviewInput=field(panel,'수업 개요','course_edit_overview_'+plan.id,detail.overview||'','textarea');
+      titleInput.oninput=()=>{dirty=true;};
+      overviewInput.oninput=()=>{dirty=true;};
+
+      const unitsBox=el('div'); panel.append(unitsBox);
+      const stateLine=el('p','',{className:'muted'}); panel.append(stateLine);
+
+      function problemOptions(select,selected,allowNew) {
+        if(allowNew)option(select,'','새 성찰 문제 만들기');
+        else option(select,'','문제 선택');
+        problems.forEach(problem=>option(select,problem.id,problem.title+(problem.owner_material?' · 소유자 공유':' · 내 자료')));
+        if(selected)select.value=selected;
+      }
+      function activityOptions(select,selected) {
+        option(select,'','활동 선택');
+        activities.forEach(activity=>option(select,activity.id,activity.title+(activity.owner_material?' · 소유자 공유':' · 내 자료')));
+        if(selected)select.value=selected;
+      }
+      function standardOptions(select,selected) {
+        option(select,'','교육과정 기준 선택');
+        standards.forEach(standard=>option(select,standard.id,standard.code+' · '+(standard.body||'').slice(0,80)));
+        if(selected)select.value=selected;
+      }
+      function itemSummary(item) {
+        if(item.kind==='assignment')return (item.label?item.label+' · ':'과제 · ')+((problems.find(problem=>problem.id===item.problem_id)||{}).title||item.problem_id);
+        if(item.kind==='inquiry')return (item.label?item.label+' · ':'탐구 활동 · ')+((activities.find(activity=>activity.id===item.activity_id)||{}).title||item.activity_id);
+        if(item.kind==='game')return (item.label?item.label+' · ':'게임 · ')+item.game_id+(item.reflection_problem_id?' · 성찰 문제 '+item.reflection_problem_id:'');
+        return (item.label?item.label+' · ':'교육과정 자료 · ')+((standards.find(standard=>standard.id===item.standard_id)||{}).code||item.standard_id);
+      }
+      function addItemBuilder(sessionCard,session) {
+        const builder=card(sessionCard,'자료 연결');
+        const kind=field(builder,'자료 종류','course_kind','assignment','select');
+        option(kind,'assignment','과제 (문제를 학급에 배포)');
+        option(kind,'inquiry','탐구 활동 (학급에 복제)');
+        option(kind,'game','게임 (선택한 성찰 문제 포함)');
+        option(kind,'material','교육과정 자료 (기준 연결)');
+        const refBox=el('div'); builder.append(refBox);
+        let readRef=()=>null;
+        const drawRef=()=>{
+          refBox.replaceChildren(); readRef=()=>null;
+          if(kind.value==='assignment'){
+            if(!problems.length){empty(refBox,'사용할 수 있는 문제가 없습니다. 문제은행에서 먼저 문제를 만들어 주세요.');return;}
+            const select=field(refBox,'배포할 문제','course_problem','','select'); problemOptions(select,'',false);
+            readRef=()=>select.value?{kind:'assignment',problem_id:select.value}:null;
+          }else if(kind.value==='inquiry'){
+            if(!activities.length){empty(refBox,'사용할 수 있는 탐구 활동이 없습니다. 함께 탐구실에서 먼저 활동을 만들어 주세요.');return;}
+            const select=field(refBox,'탐구 활동','course_activity','','select'); activityOptions(select,'');
+            readRef=()=>select.value?{kind:'inquiry',activity_id:select.value}:null;
+          }else if(kind.value==='game'){
+            const game=field(refBox,'게임 ID','course_game_id','');
+            const reflection=field(refBox,'성찰 문제 (선택)','course_reflection','','select'); problemOptions(reflection,'',true);
+            readRef=()=>{
+              if(!game.value.trim())return null;
+              const item={kind:'game',game_id:game.value.trim()};
+              if(reflection.value)item.reflection_problem_id=reflection.value;
+              return item;
+            };
+          }else{
+            if(!standards.length){empty(refBox,'가져온 교육과정 기준이 없습니다. 교육과정 자료에서 먼저 기준을 가져와 주세요.');return;}
+            const select=field(refBox,'교육과정 기준','course_standard','','select'); standardOptions(select,'');
+            readRef=()=>select.value?{kind:'material',standard_id:select.value}:null;
+          }
+        };
+        kind.onchange=drawRef; drawRef();
+        builder.append(button('이 자료 연결',()=>{
+          const item=readRef();
+          if(!item) throw new Error('연결할 자료를 선택해 주세요.');
+          const signature=item.kind+'|'+(item.problem_id||item.activity_id||item.game_id||item.standard_id||'');
+          const duplicate=session.items.some(existing=>{
+            const existingSignature=existing.kind+'|'+(existing.problem_id||existing.activity_id||existing.game_id||existing.standard_id||'');
+            return existingSignature===signature;
+          });
+          if(duplicate) throw new Error('같은 자료를 이 차시에 이미 연결했습니다.');
+          session.items.push(item); dirty=true; renderUnits();
+        },true));
+      }
+
+      function renderUnits() {
+        unitsBox.replaceChildren();
+        if(!units.length){empty(unitsBox,'아직 단원이 없습니다. 아래에서 단원을 추가해 주세요.');}
+        units.forEach((unit,unitIndex)=>{
+          const unitCard=card(unitsBox,'단원 '+(unitIndex+1));
+          const unitTitle=field(unitCard,'단원 이름','course_unit_title_'+unit.id,unit.title||'');
+          unitTitle.oninput=()=>{unit.title=unitTitle.value;dirty=true;};
+          const unitTools=el('div',null,{className:'toolbar'});
+          unitTools.append(
+            button('위로',()=>{if(unitIndex>0){units.splice(unitIndex-1,0,units.splice(unitIndex,1)[0]);dirty=true;renderUnits();}}),
+            button('아래로',()=>{if(unitIndex<units.length-1){units.splice(unitIndex+1,0,units.splice(unitIndex,1)[0]);dirty=true;renderUnits();}}),
+            button('단원 삭제',()=>{if(!confirm('이 단원과 차시 구성을 삭제할까요? 저장 전에는 서버에 반영되지 않습니다.'))return;units.splice(unitIndex,1);dirty=true;renderUnits();})
+          );
+          unitCard.append(unitTools);
+          const sessionsBox=el('div'); unitCard.append(sessionsBox);
+          if(!unit.sessions?.length)empty(sessionsBox,'이 단원에는 아직 차시가 없습니다.');
+          (unit.sessions||[]).forEach((session,sessionIndex)=>{
+            const sessionCard=card(sessionsBox,'차시 '+(sessionIndex+1));
+            const sessionTitle=field(sessionCard,'차시 이름','course_session_title_'+session.id,session.title||'');
+            const sessionGoal=field(sessionCard,'차시 목표 (선택)','course_session_goal_'+session.id,session.goal||'','textarea');
+            sessionTitle.oninput=()=>{session.title=sessionTitle.value;dirty=true;};
+            sessionGoal.oninput=()=>{session.goal=sessionGoal.value;dirty=true;};
+            const tools=el('div',null,{className:'toolbar'});
+            tools.append(
+              button('위로',()=>{if(sessionIndex>0){unit.sessions.splice(sessionIndex-1,0,unit.sessions.splice(sessionIndex,1)[0]);dirty=true;renderUnits();}}),
+              button('아래로',()=>{if(sessionIndex<unit.sessions.length-1){unit.sessions.splice(sessionIndex+1,0,unit.sessions.splice(sessionIndex,1)[0]);dirty=true;renderUnits();}}),
+              button('차시 삭제',()=>{if(!confirm('이 차시를 삭제할까요?'))return;unit.sessions.splice(sessionIndex,1);dirty=true;renderUnits();})
+            );
+            sessionCard.append(tools);
+            const itemsBox=card(sessionCard,'연결된 자료');
+            if(!session.items?.length)empty(itemsBox,'아직 연결한 자료가 없습니다.');
+            (session.items||[]).forEach((item,itemIndex)=>{
+              const itemRow=el('div',null,{className:'toolbar'});
+              itemRow.append(el('p',itemSummary(item)));
+              itemRow.append(button('삭제',()=>{session.items.splice(itemIndex,1);dirty=true;renderUnits();}));
+              itemsBox.append(itemRow);
+            });
+            addItemBuilder(sessionCard,session);
+          });
+          const newSessionTitle=field(unitCard,'새 차시 이름','course_new_session_'+unit.id,'');
+          unitCard.append(button('차시 추가',()=>{
+            unit.sessions=unit.sessions||[];
+            unit.sessions.push({id:'',title:newSessionTitle.value.trim()||'새 차시',items:[]});
+            dirty=true;renderUnits();
+          },true));
+        });
+        const newUnitTitle=field(unitsBox,'새 단원 이름','course_new_unit','');
+        unitsBox.append(button('단원 추가',()=>{
+          units.push({id:'',title:newUnitTitle.value.trim()||'새 단원',sessions:[]});
+          dirty=true;renderUnits();
+        },true));
+        stateLine.textContent=dirty?'저장하지 않은 변경이 있습니다.':'저장된 상태입니다.';
+      }
+
+      panel.append(button('수업 설계 저장',async()=>{
+        const saved=await api('lesson-template-save',{
+          id:plan.id,expected_revision:detail.revision,
+          title:titleInput.value.trim(),overview:overviewInput.value,units
+        });
+        detail=saved.template||detail;
+        units=JSON.parse(JSON.stringify(list(detail.units)));
+        dirty=false;renderUnits();
+        notice('수업 설계를 저장했습니다. 학급에 공개하면 학생 화면에 반영됩니다.');
+      },true));
+      renderUnits();
+      panel.scrollIntoView({behavior:'smooth',block:'start'});
     }
   };
 

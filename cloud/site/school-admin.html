@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>학교 학습 현황 | 생각쑥쑥</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/school-admin.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="topbar">
+  <a class="brand" href="/">생각쑥쑥</a>
+  <div class="topbar-actions">
+    <a class="secondary topbar-link" href="/apps.html">앱 목록</a>
+    <span class="school-label" id="school-label" hidden></span>
+    <button class="secondary" type="button" id="logout-button" hidden>로그아웃</button>
+  </div>
+</header>
+
+<main id="main" class="shell">
+  <section class="panel login-panel" id="login-panel" aria-labelledby="login-title">
+    <p class="eyebrow">SCHOOL ADMINISTRATOR</p>
+    <h1 id="login-title">학교 학습 현황</h1>
+    <p class="login-copy">학교 단위로 승인된 관리자 계정만 이용할 수 있습니다. 학생 이름과 개별 학습 기록은 표시하지 않습니다.</p>
+    <form id="login-form" class="form-stack" novalidate>
+      <label for="login-email">이메일
+        <input id="login-email" name="login" type="email" autocomplete="username" required maxlength="254">
+      </label>
+      <label for="login-password">비밀번호
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="200">
+      </label>
+      <button class="primary" type="submit">로그인</button>
+      <p class="status" id="login-status" role="status" aria-live="polite"></p>
+      <p class="form-help">계정과 학교 연결은 학교 관리자 등록 절차에서 발급합니다. 계정이 없다면 학교 담당 부서에 문의해 주세요.</p>
+    </form>
+  </section>
+
+  <section id="dashboard" hidden aria-labelledby="dashboard-title">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">SCHOOL OVERVIEW</p>
+        <h1 id="dashboard-title">학교 학습 현황</h1>
+        <p class="heading-meta" id="period-meta"></p>
+      </div>
+      <div class="period-control">
+        <label for="period-select">집계 기간</label>
+        <select id="period-select">
+          <option value="7">최근 7일</option>
+          <option value="28" selected>최근 28일</option>
+          <option value="90">최근 90일</option>
+        </select>
+        <button class="secondary" type="button" id="refresh-button">새로고침</button>
+      </div>
+    </div>
+
+    <p class="status" id="dashboard-status" role="status" aria-live="polite"></p>
+    <p class="warning-note" id="completeness-note" role="status" aria-live="polite" hidden></p>
+
+    <div class="metric-grid" id="metric-grid" aria-label="학교 전체 요약 지표"></div>
+
+    <p class="privacy-note" id="privacy-note"></p>
+
+    <section class="panel chart-panel" aria-labelledby="trend-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="trend-title">과제 게시와 제출 추이</h2>
+          <p>과제를 게시한 주를 기준으로, 그 과제에 제출된 답안 수를 함께 표시합니다.</p>
+        </div>
+        <ul class="legend" aria-label="그래프 범례">
+          <li><span class="swatch swatch-assignment" aria-hidden="true"></span>게시 과제</li>
+          <li><span class="swatch swatch-submission" aria-hidden="true"></span>제출 답안</li>
+        </ul>
+      </div>
+      <figure class="trend-figure">
+        <figcaption id="trend-caption" class="visually-hidden">7일 구간별 과제 게시 수와 제출 답안 수 막대 그래프</figcaption>
+        <div class="trend-chart" id="trend-chart" role="img" aria-labelledby="trend-caption trend-summary"></div>
+        <p class="trend-summary" id="trend-summary"></p>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <caption>7일 구간별 과제·제출 집계</caption>
+          <thead>
+            <tr><th scope="col">구간</th><th scope="col">게시 과제</th><th scope="col">제출 답안</th></tr>
+          </thead>
+          <tbody id="trend-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel class-panel" aria-labelledby="class-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="class-title">학급별 집계</h2>
+          <p>활성 학생 5명 이상인 학급만 표시합니다. 학생 개인은 식별할 수 없습니다.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>학급별 학생·과제·제출·게임 활동 집계</caption>
+          <thead>
+            <tr>
+              <th scope="col">학급</th>
+              <th scope="col">학생 수</th>
+              <th scope="col">게시 과제</th>
+              <th scope="col">제출 답안</th>
+              <th scope="col">제출 학생</th>
+              <th scope="col">게임 활동 기록</th>
+            </tr>
+          </thead>
+          <tbody id="class-table-body"></tbody>
+        </table>
+      </div>
+      <p class="empty-state" id="class-empty" hidden>표시할 수 있는 학급 집계가 없습니다.</p>
+    </section>
+
+    <section class="panel definitions-panel" aria-labelledby="external-host-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="external-host-title">학급 외부 수업 링크 사이트 승인</h2>
+          <p>교사가 요청한 사이트의 호스트를 검토합니다. 승인은 이 학교의 모든 학급에 적용되며, 승인만으로 학급 링크가 자동 게시되지는 않습니다.</p>
+        </div>
+        <button class="secondary" type="button" id="external-host-refresh">새로고침</button>
+      </div>
+      <p class="status" id="external-host-status" role="status" aria-live="polite"></p>
+      <p class="privacy-note">승인은 입력한 호스트와 정확히 일치하는 주소에만 적용됩니다. 와일드카드·하위 주소·부분 일치는 허용하지 않습니다. 생각쑥쑥은 사이트 내용을 불러오거나 검사하지 않습니다.</p>
+      <div id="external-host-pending"></div>
+      <div id="external-host-active"></div>
+    </section>
+
+    <section class="panel definitions-panel" aria-labelledby="definitions-title">
+      <h2 id="definitions-title">지표 정의와 이용 범위</h2>
+      <dl class="definitions" id="definitions"></dl>
+      <p class="disclaimer" id="disclaimer"></p>
+    </section>
+  </section>
+</main>
+
+<footer>
+  <p>생각쑥쑥 학교 학습 현황 · 학생 개인 정보와 개별 답안은 제공하지 않습니다.</p>
+</footer>
+
+<script src="/school-admin.js" defer></script>
+</body>
+</html>

@@ -12,6 +12,17 @@
     .guardian-share-link{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 0;border-top:1px solid #edf1f3}
     .guardian-share-link p{margin:3px 0;color:#71808a;font-size:12px}.guardian-share-records{display:grid;gap:8px;margin:12px 0}.guardian-share-record{display:grid!important;grid-template-columns:20px 1fr;align-items:start;gap:8px!important;padding:10px;border-radius:9px;background:#f5f8f9;font-weight:400!important;line-height:1.55}
     .guardian-share-record input{width:16px;min-height:16px;margin-top:3px}.guardian-share-record small{display:block;color:#71808a;font-weight:400}.guardian-share-empty{padding:12px;border-radius:9px;background:#f4f7f8;color:#78868e;font-size:13px}
+    .guardian-share-thread{display:grid;gap:10px;max-height:420px;overflow:auto;padding:12px;border:1px solid #e8edf0;border-radius:10px;background:#fafcfd}
+    .guardian-share-message{display:grid;gap:4px;padding:10px 12px;border-radius:9px;background:#fff;border:1px solid #e8edf0}
+    .guardian-share-message-body{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}.guardian-share-translation{padding:8px 10px;border-radius:8px;background:#eef5f7;border-left:3px solid #b7d3da}
+    .guardian-share-translation p{margin:3px 0 0;white-space:pre-wrap}.guardian-share-compose{margin-top:12px}.guardian-share-tools{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin-top:12px;padding:12px;border-radius:9px;background:#f5f8f9}
+    .guardian-share-tools label{min-width:170px}.guardian-share-check{display:flex!important;grid-template-columns:none!important;align-items:flex-start;gap:8px!important;font-weight:400!important;line-height:1.55;color:#546671!important;min-height:0!important}
+    .guardian-share-check input{width:16px!important;min-height:16px!important;margin-top:2px}.guardian-share-draft{display:grid;gap:8px;margin-top:12px;padding:12px;border:1px solid #d6e5e9;border-radius:9px;background:#f2f8f9}
+    .guardian-share-warning{padding:9px 11px;border-radius:8px;background:#fff8e8;border:1px solid #f0dfb5;color:#6d5a2f;font-size:13px;line-height:1.6;margin:0}
+    .guardian-share-preview-text{margin:0;padding:10px;border:1px solid #d7e0e6;border-radius:8px;background:#fff;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:13px;line-height:1.6}
+    .guardian-share-draft-meta{margin:0;color:#5d707c;font-size:12px;line-height:1.6}
+    .guardian-share-draft h3{margin:0}.guardian-share-notice{display:grid;gap:8px;margin-top:12px;padding:14px;border:1px solid #e4ebef;border-radius:10px;background:#fbfdfe}
+    .guardian-share-notice h3{margin:0}.guardian-share-reply{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:7px 0;border-top:1px solid #edf2f4;font-size:13px}.guardian-share-reply span{color:#5d707c}.guardian-share-reply p{margin:0;flex-basis:100%;color:#687985;font-size:12px}
     @media(max-width:640px){.guardian-share-grid{grid-template-columns:1fr}.guardian-share-card{padding:16px}.guardian-share-link{grid-template-columns:1fr}}
   `;
   document.head.append(style);
@@ -182,5 +193,258 @@
       row.append(details,gButton('공유 취소',async()=>{if(!confirm('이 주간 요약을 보호자 화면에서 숨길까요?'))return;await api('guardian/report-revoke',{report_id:report.id});await renderGuardianSharing(root);},true));
       reportsCard.append(row);
     }
+
+    const approvedLinks=links.filter(link=>link.status==='active');
+    renderGuardianMessages(root,approvedLinks);
+    renderGuardianNotices(root,approvedLinks,classId);
+  }
+
+  function renderGuardianMessages(root,links) {
+    const card=gCard(root,'보호자 메시지','승인된 보호자 연결과만 1:1 텍스트 메시지를 주고받습니다. 첨부 파일, 문자·메일·푸시 알림은 제공하지 않습니다. 연결이 해제되면 대화는 즉시 보이지 않습니다.');
+    if(!links.length){card.append(g('p','승인된 보호자 연결이 있어야 메시지를 주고받을 수 있습니다.',{className:'guardian-share-empty'}));return;}
+    const recipients=links.map(link=>({id:link.id,label:(link.student_name||'학생')+' · '+(link.guardian_name||'보호자')}));
+    const linkSelect=gSelect(card,'대화 상대',recipients,links[0].id,row=>row.label);
+    const thread=g('div',null,{className:'guardian-share-thread'});card.append(thread);
+    const composer=g('div',null,{className:'guardian-share-compose'});
+    const bodyLabel=g('label','메시지');const body=g('textarea',null,{maxLength:2000,placeholder:'보호자에게 전달할 내용을 2000자 이내로 적어 주세요.'});
+    bodyLabel.append(body);composer.append(bodyLabel);card.append(composer);
+    const sendRow=g('div',null,{className:'guardian-share-row'});card.append(sendRow);
+
+    const t=languages();
+    let composeDraft=null;
+    const composeBox=g('div',null,{className:'guardian-share-draft'});composeBox.hidden=true;card.append(composeBox);
+    const sendButton=gButton('메시지 보내기',async()=>{
+      if(!linkSelect.value)throw new Error('대화 상대를 선택해 주세요.');
+      if(!body.value.trim())throw new Error('보낼 메시지를 입력해 주세요.');
+      const payload={link_id:linkSelect.value,body:body.value.trim()};
+      const attached=Boolean(composeDraft);
+      if(composeDraft)payload.translation={draft_id:composeDraft.draft_id,text:composeDraft.text};
+      await api('guardian/message-send',payload);
+      body.value='';composeDraft=null;composeBox.replaceChildren();composeBox.hidden=true;
+      notice(attached?'메시지와 번역을 보냈습니다.':'메시지를 보냈습니다.');await loadThread();
+    });
+    sendRow.append(sendButton);
+
+    const tools=g('div',null,{className:'guardian-share-tools'});
+    const langLabel=g('label','번역 언어');const lang=g('select');
+    Object.entries(t).forEach(([value,label])=>option(lang,value,label));
+    langLabel.append(lang);tools.append(langLabel);
+    tools.append(g('p','번역은 교사가 외부로 보낼 내용을 확인·수정하고 동의한 경우에만 AI 제공자에게 전송됩니다. 원문은 그대로 보존되며 자동으로 발송되지 않습니다.',{className:'guardian-share-help'}));
+    const composeTranslate=gButton('작성 중인 메시지 번역 초안',()=>{
+      if(!linkSelect.value)throw new Error('대화 상대를 선택해 주세요.');
+      if(!body.value.trim())throw new Error('번역할 메시지를 먼저 입력해 주세요.');
+      openTranslationFlow(composeBox,{
+        linkId:linkSelect.value,messageId:null,original:body.value.trim(),targetLanguage:lang.value,
+        confirmHint:'메시지를 보내기 전에 원문과 번역 초안을 직접 확인·수정한 뒤 전송 버튼을 눌러 주세요.',
+        onDraft:draft=>{composeDraft=draft;showComposeDraft(draft);}
+      }).catch(showError);
+    },true);
+    tools.append(composeTranslate);card.append(tools);
+    body.addEventListener('input',()=>{
+      if(!composeDraft)return;
+      composeDraft=null;composeBox.replaceChildren();composeBox.hidden=true;
+      notice('원문이 바뀌어 번역 초안을 다시 확인해야 합니다.');
+    });
+
+    function showComposeDraft(draft) {
+      composeBox.hidden=false;composeBox.replaceChildren();
+      composeBox.append(g('h3','번역 초안 · '+(t[draft.target_language]||draft.target_language)),
+        g('p',draft.notice||'원문과 번역은 별도로 보관됩니다.',{className:'guardian-share-draft-meta'}),
+        g('p','원문: '+body.value.trim(),{className:'guardian-share-message-body'}));
+      const label=g('label','번역문 수정 (보낼 내용)');const edit=g('textarea',null,{maxLength:4000});edit.value=draft.text||'';
+      label.append(edit);composeBox.append(label);
+      const row=g('div',null,{className:'guardian-share-row'});
+      row.append(gButton('번역 첨부해 메시지 보내기',async()=>{
+        if(!edit.value.trim())throw new Error('번역문을 확인해 주세요.');
+        composeDraft={...draft,text:edit.value.trim()};
+        sendButton.click();
+      }),gButton('초안 버리기',()=>{composeDraft=null;composeBox.replaceChildren();composeBox.hidden=true;},true));
+      composeBox.append(row);
+    }
+
+    async function loadThread() {
+      if(!linkSelect.value){thread.replaceChildren(g('p','대화 상대를 선택해 주세요.',{className:'guardian-share-empty'}));return;}
+      const data=await api('guardian/messages?link_id='+encodeURIComponent(linkSelect.value));
+      thread.replaceChildren();
+      if(!data.messages?.length){thread.append(g('p','아직 주고받은 메시지가 없습니다.',{className:'guardian-share-empty'}));}
+      for(const message of data.messages||[]){
+        const row=g('div',null,{className:'guardian-share-message'});
+        row.append(g('strong',message.sender_role==='teacher'?'교사':'보호자'),
+          g('p',message.body||'',{className:'guardian-share-message-body'}),
+          g('p',new Date(message.created_at).toLocaleString('ko-KR')+(message.guardian_read_at?' · 보호자 읽음':''),{className:'guardian-share-help'}));
+        for(const translation of Object.values(message.translations||{})){
+          const translationBox=g('div',null,{className:'guardian-share-translation'});
+          translationBox.append(g('strong','번역('+translation.language+')'),g('p',translation.text));
+          row.append(translationBox);
+        }
+        const flow=g('div',null,{className:'guardian-share-draft'});flow.hidden=true;
+        row.append(gButton('이 메시지 번역 초안',()=>{
+          flow.hidden=false;
+          openTranslationFlow(flow,{
+            linkId:linkSelect.value,messageId:message.id,original:message.body||'',targetLanguage:lang.value,
+            confirmHint:'원문은 그대로 유지됩니다. 번역을 저장해도 보호자에게 자동으로 발송되지 않습니다.',
+            onDraft:draft=>showDraft(flow,draft,message)
+          }).catch(showError);
+        },true),flow);
+        thread.append(row);
+      }
+      try{await api('guardian/messages-read',{link_id:linkSelect.value});}catch(error){if(error.code!=='AUTH_REQUIRED')throw error;}
+    }
+
+    function showDraft(box,draft,message) {
+      box.hidden=false;box.replaceChildren();
+      box.append(g('h3','번역 초안 · '+(t[draft.target_language]||draft.target_language)),
+        g('p',draft.notice||'원문과 번역은 별도로 보관됩니다.',{className:'guardian-share-draft-meta'}),
+        g('p','원문: '+(message.body||''),{className:'guardian-share-message-body'}));
+      const label=g('label','번역문 수정');const edit=g('textarea',null,{maxLength:4000});edit.value=draft.text||'';
+      label.append(edit);box.append(label);
+      const row=g('div',null,{className:'guardian-share-row'});
+      row.append(gButton('이 번역 저장',async()=>{
+        if(!edit.value.trim())throw new Error('번역문을 확인해 주세요.');
+        await api('guardian/message-translation-save',{draft_id:draft.draft_id,text:edit.value.trim()});
+        box.replaceChildren();box.hidden=true;
+        notice('번역을 원문과 별도로 저장했습니다. 원문은 바뀌지 않았고 보호자에게 자동 발송되지 않았습니다.');
+        await loadThread();
+      }),gButton('초안 버리기',()=>{box.replaceChildren();box.hidden=true;},true));
+      box.append(row);
+    }
+
+    linkSelect.addEventListener('change',()=>{
+      composeDraft=null;composeBox.replaceChildren();composeBox.hidden=true;
+      loadThread().catch(showError);
+    });
+    loadThread().catch(showError);
+  }
+
+  function languages() {
+    return {ko:'한국어',en:'English',vi:'Tiếng Việt',zh:'中文',ja:'日本語',th:'ไทย',ru:'Русский',mn:'Монгол',fil:'Filipino'};
+  }
+
+  async function openTranslationFlow(container,{linkId,messageId,original,targetLanguage,confirmHint,onDraft}) {
+    container.replaceChildren();container.hidden=false;
+    const originalBox=g('div',null,{className:'guardian-share-translation'});
+    originalBox.append(g('strong','원문'),g('p',original,{className:'guardian-share-message-body'}));
+    const sentLabel=g('label','외부 AI로 보낼 내용 (수정 가능)');
+    const sent=g('textarea',null,{maxLength:2000});sent.value=original;
+    sentLabel.append(sent);
+    const sendRow=g('div',null,{className:'guardian-share-row'});
+    const check=gButton('전송 내용 확인',()=>preview().catch(showError),true);
+    sendRow.append(check);
+    const previewBox=g('div');
+    container.append(g('h3','외부 AI 전송 확인'),originalBox,
+      g('p','아래에서 이름이나 이메일을 빼거나 표현을 고칠 수 있습니다. 전송을 확인하기 전에는 외부 AI를 호출하지 않습니다.',{className:'guardian-share-warning'}),
+      sentLabel,sendRow,previewBox);
+    let previewed=null;
+
+    sent.addEventListener('input',()=>{
+      previewed=null;previewBox.replaceChildren();
+    });
+
+    async function preview() {
+      if(!sent.value.trim())throw new Error('외부 AI로 보낼 내용을 입력해 주세요.');
+      const result=await api('guardian/message-translation-preview',{
+        link_id:linkId,...(messageId?{message_id:messageId}:{body:original}),
+        text:sent.value.trim(),target_language:targetLanguage
+      });
+      previewed=result;previewBox.replaceChildren();
+      previewBox.append(g('strong','외부 AI 제공자에게 전송될 내용'),
+        g('pre',result.text,{className:'guardian-share-preview-text'}),
+        g('p',result.notice,{className:'guardian-share-warning'}));
+      if(result.sensitivity?.labels?.length)previewBox.append(g('p','확인된 개인정보: '+result.sensitivity.labels.join(', ')+' — 이 부분도 그대로 전송됩니다.',{className:'guardian-share-warning'}));
+      const confirmLabel=g('label',null,{className:'guardian-share-check'});
+      const confirmed=g('input',null,{type:'checkbox'});
+      confirmLabel.append(confirmed,g('span','위 내용을 외부 AI 제공자에게 전송하는 데 동의합니다.'));
+      const go=gButton('번역 초안 만들기',()=>generate().catch(showError),true);
+      go.disabled=true;
+      confirmed.addEventListener('change',()=>{go.disabled=!confirmed.checked;});
+      previewBox.append(confirmLabel);
+      if(confirmHint)previewBox.append(g('p',confirmHint,{className:'guardian-share-help'}));
+      previewBox.append(go);
+    }
+
+    async function generate() {
+      if(!previewed)throw new Error('먼저 외부로 보낼 내용을 확인해 주세요.');
+      if(sent.value.trim()!==previewed.text)throw new Error('전송할 내용이 확인된 내용과 다릅니다. 다시 확인해 주세요.');
+      const draft=await api('guardian/message-translate',{
+        link_id:linkId,...(messageId?{message_id:messageId}:{body:original}),
+        text:previewed.text,target_language:previewed.target_language,
+        preview_hash:previewed.preview_hash,confirm_external:true
+      });
+      onDraft(draft);
+    }
+  }
+
+  function renderGuardianNotices(root,links,classId) {
+    const card=gCard(root,'가정통신문·구조화 회신','승인된 보호자에게 안내를 발행하고 확인·동의·미동의를 회수 단위로 구분해 확인합니다. 읽음은 회신과 별개이며 읽음만으로 동의가 되지 않습니다. 앱 회신은 학교의 공식 출처를 대체하지 않고 법적 전자서명이나 공식 동의로 인정되지 않습니다.');
+    if(!links.length){card.append(g('p','승인된 보호자 연결이 있어야 가정통신문을 발행할 수 있습니다.',{className:'guardian-share-empty'}));return;}
+    const form=g('div',null,{className:'guardian-share-grid'});
+    const kindLabel=g('label','종류');const kind=g('select');option(kind,'notice','안내');option(kind,'consent','동의 요청');kindLabel.append(kind);form.append(kindLabel);
+    const targetLabel=g('label','대상');const target=g('select');option(target,'all','현재 승인된 전체 보호자');option(target,'selected','선택한 보호자');targetLabel.append(target);form.append(targetLabel);
+    const titleLabel=g('label','제목');const title=g('input',null,{maxLength:120});titleLabel.append(title);form.append(titleLabel);
+    card.append(form);
+    const targetList=g('div',null,{className:'guardian-share-records'});card.append(targetList);
+    const selectedIds=new Set();
+    for(const link of links){
+      const label=g('label',null,{className:'guardian-share-record'});
+      const box=g('input',null,{type:'checkbox',value:link.id});
+      box.addEventListener('change',()=>{box.checked?selectedIds.add(link.id):selectedIds.delete(link.id);});
+      label.append(box,g('span',(link.student_name||'학생')+' · '+(link.guardian_name||'보호자')));
+      targetList.append(label);
+    }
+    function syncTargets(){targetList.hidden=target.value!=='selected';}
+    target.addEventListener('change',syncTargets);syncTargets();
+    const contentLabel=g('label','내용');const content=g('textarea',null,{maxLength:5000,placeholder:'가정통신문 내용을 5000자 이내로 적어 주세요.'});contentLabel.append(content);card.append(contentLabel);
+    const hint=g('p','동의 요청은 보호자가 확인·동의·미동의 중 하나를 직접 선택해야 회신으로 집계됩니다. 수정해 다시 발행하면 차수가 올라가고 이전 차수 회신은 현재 회신으로 집계되지 않습니다.',{className:'guardian-share-help'});card.append(hint);
+    let editing=null;
+    const publishRow=g('div',null,{className:'guardian-share-row'});card.append(publishRow);
+    const publishButton=gButton('가정통신문 발행',async()=>{
+      if(!title.value.trim()||!content.value.trim())throw new Error('제목과 내용을 입력해 주세요.');
+      const chosen=target.value==='selected'?links.filter(link=>selectedIds.has(link.id)).map(link=>link.id):[];
+      if(target.value==='selected'&&!chosen.length)throw new Error('공지할 보호자를 선택해 주세요.');
+      const payload={class_id:classId,title:title.value.trim(),content:content.value.trim(),kind:kind.value,target_type:target.value};
+      if(target.value==='selected')payload.link_ids=chosen;
+      if(editing){payload.notice_id=editing.id;payload.expected_version=editing.version;}
+      if(!confirm((editing?'수정한 가정통신문을 새 차수로 다시 발행할까요?':'가정통신문을 발행할까요?')+'\n\n대상 보호자: '+(target.value==='all'?links.length:chosen.length)+'명\n이전 차수 회신은 현재 회신으로 집계되지 않습니다.'))return;
+      const result=await api('guardian/notice-publish',payload);
+      notice(result.message||'가정통신문을 발행했습니다.');resetEditor();await loadNotices();
+    });
+    publishRow.append(publishButton);
+    const cancelEdit=gButton('수정 취소',()=>{resetEditor();notice('수정을 취소했습니다.');},true);
+    cancelEdit.hidden=true;publishRow.append(cancelEdit);
+    function resetEditor() {
+      editing=null;title.value='';content.value='';kind.value='notice';target.value='all';selectedIds.clear();
+      targetList.querySelectorAll('input').forEach(box=>{box.checked=false;});
+      syncTargets();publishButton.textContent='가정통신문 발행';cancelEdit.hidden=true;
+    }
+    const list=g('div');card.append(list);
+
+    async function loadNotices() {
+      const rows=await api('guardian/notices?class_id='+encodeURIComponent(classId));
+      list.replaceChildren();
+      if(!rows.length){list.append(g('p','발행한 가정통신문이 없습니다.',{className:'guardian-share-empty'}));return;}
+      for(const item of rows){
+        const box=g('section',null,{className:'guardian-share-notice'});
+        box.append(g('h3',item.title+' · '+(item.kind==='consent'?'동의 요청':'안내')+' · '+item.version+'차'),
+          g('p',item.content||'',{className:'guardian-share-message-body'}),
+          g('p','대상 '+item.target_count+'명 · 읽음 '+item.read_count+'명 · 회신 '+item.reply_count+'명'+(item.status==='revoked'?' · 발행 취소됨':''),{className:'guardian-share-help'}));
+        for(const person of item.targets||[]){
+          const line=g('div',null,{className:'guardian-share-reply'});
+          const state=!person.access_current?'현재 연결 아님':(person.reply?(person.reply.choice_label+' · '+new Date(person.reply.updated_at).toLocaleString('ko-KR')):(person.read_at?'읽음 · 회신 없음':'읽지 않음'));
+          line.append(g('strong',(person.student_name||'학생')+' · '+(person.guardian_name||'보호자')),g('span',state));
+          if(person.reply?.message)line.append(g('p',person.reply.message));
+          box.append(line);
+        }
+        const actions=g('div',null,{className:'guardian-share-row'});
+        if(item.status==='published'){
+          actions.append(gButton('수정 발행 준비',()=>{
+            editing=item;title.value=item.title||'';content.value=item.content||'';kind.value=item.kind||'notice';target.value='selected';selectedIds.clear();
+            targetList.querySelectorAll('input').forEach(box=>{box.checked=(item.targets||[]).some(person=>person.link_id===box.value);if(box.checked)selectedIds.add(box.value);});
+            syncTargets();publishButton.textContent='수정 발행';cancelEdit.hidden=false;title.scrollIntoView({block:'center',behavior:'smooth'});notice('수정할 내용을 고친 뒤 발행 버튼을 눌러 주세요. 발행하면 새 차수가 됩니다.');
+          },true),gButton('발행 취소',async()=>{if(!confirm('보호자 화면에서 이 가정통신문을 숨길까요? 이미 받은 회신 기록은 보존됩니다.'))return;await api('guardian/notice-revoke',{notice_id:item.id});notice('가정통신문을 발행 취소했습니다.');await loadNotices();},true));
+        }
+        box.append(actions);list.append(box);
+      }
+    }
+    loadNotices().catch(showError);
   }
 })();

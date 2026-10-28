@@ -4,9 +4,10 @@
  class EntryPreview{
   constructor(editor,instanceId){
    this.editor=editor;this.lesson=L.clone(editor.lesson);this.keys=new Set();this.pointers=new Map();this.seq=0;this.closed=false;
-   const world=L.worldFor(this.lesson),entry=S.resolve(this.lesson,instanceId);this.actor={id:'entry-preview',name:'체험자',spaceId:'outdoor',floorId:'ground',spaceEpoch:0,heading:Math.PI,...S.safeOutside(this.lesson,world,entry)};
+   const world=L.worldFor(this.lesson),entry=S.resolve(this.lesson,instanceId),point=entry?S.safeOutside(this.lesson,world,entry):S.walkEntryFor(this.lesson,world,instanceId);if(!point)throw Error('INTERIOR_NOT_READY');this.actor={id:'entry-preview',name:'체험자',spaceId:'outdoor',floorId:'ground',spaceEpoch:0,heading:Math.PI,...point};
    this.state={actor:{id:this.actor.id,name:'체험자',role:'student'},run:{id:'local-entry-preview',mode:'explore',status:'running',frozen:false,hash:world.fingerprint,lesson:this.lesson,players:[this.actor],layers:{sea:false,cave:false}}};
    const dialog=document.createElement('dialog');this.dialog=dialog;dialog.className='entry-preview-dialog';dialog.innerHTML='<header class="row spread"><strong>출입 체험 · 편집 내용에 저장되지 않음</strong><button type="button" data-local="close">체험 닫기</button></header><canvas data-local="scene" tabindex="0" aria-label="출입 체험 · 방향키 또는 WASD로 이동"></canvas><div data-local="entry"></div><div class="row wrap" aria-label="체험 이동 버튼"><button data-vector="0,-1" aria-label="북쪽 이동">↑</button><button data-vector="-1,0" aria-label="서쪽 이동">←</button><button data-vector="0,1" aria-label="남쪽 이동">↓</button><button data-vector="1,0" aria-label="동쪽 이동">→</button></div><p class="fineprint">방향키·WASD로 이동하고 E 또는 들어가기를 누르세요. 이 화면은 혼자 하는 편집기 체험이며 학급 서버에 연결되지 않습니다.</p>';
+   if(!entry)dialog.querySelector('.fineprint').textContent='방향키·WASD 또는 화살표 버튼으로 계단을 오르내려 보세요. 마루에서는 지붕이 잠시 걷혀 내부가 보입니다. 이 체험은 편집 내용에 저장되지 않습니다.';
    document.body.append(dialog);dialog.showModal();editor.view&&(editor.view.suspended=true);
    this.view=new window.EduWorldView(dialog.querySelector('canvas'));this.view.update(this.state);this.view.yaw=-.35;this.view.zoom=.45;
    this.controls=new window.EduEntryControls(dialog.querySelector('[data-local="entry"]'),{getState:()=>this.state,getView:()=>this.view,send:(a,d)=>this.command(a,d),refresh:async()=>this.update(),onTransition:()=>this.clear(),onError:text=>editor.notice(text,true)});
@@ -18,7 +19,7 @@
    dialog.querySelector('canvas').focus();
   }
   clear(){this.keys.clear();this.pointers.clear();}
-  update(){this.actor.locationName=(S.bySpace(this.lesson,this.actor.spaceId)?.spec.name||'마을 밖')+(this.actor.spaceId==='outdoor'?'':' · 1층');this.view.update(this.state);this.controls?.update();}
+  update(){this.actor.locationName=(S.bySpace(this.lesson,this.actor.spaceId)?.spec.name||S.walkLocation(this.lesson,L.worldFor(this.lesson),this.actor)||'마을 밖')+(this.actor.spaceId==='outdoor'?'':' · 1층');this.view.update(this.state);this.controls?.update();}
   async command(action,data){
    if(data.spaceEpoch!==this.actor.spaceEpoch)throw Error('SPACE_STALE');const a=this.actor,world=L.worldFor(this.lesson),entry=S.bySpace(this.lesson,a.spaceId);
    if(action==='enter_prepare'){const r=S.nearest(this.lesson,a);if(!r||r.asset.id!==data.instanceId)throw Error('ENTRANCE_TOO_FAR');this.pending={instanceId:r.asset.id,token:crypto.randomUUID(),expires:Date.now()+12000};return{token:this.pending.token,profileId:r.profile.id};}
@@ -26,7 +27,7 @@
    if(action==='enter_commit'){const p=this.pending,r=p&&S.resolve(this.lesson,p.instanceId);if(!p||p.token!==data.token||p.expires<Date.now()||!r||S.nearest(this.lesson,a)?.asset.id!==r.asset.id)throw Error('ENTRY_EXPIRED');a.spaceId=r.spaceId;a.floorId='floor-01';a.spaceEpoch++;Object.assign(a,S.spawn(r.profile));this.pending=null;}
    else if(action==='exit'||action==='space_rescue'){if(!entry||action==='exit'&&Math.hypot(a.x-entry.profile.exit.x,a.z-entry.profile.exit.z)>entry.profile.exitRadius)throw Error('EXIT_TOO_FAR');Object.assign(a,S.safeOutside(this.lesson,world,entry));a.spaceId='outdoor';a.floorId='ground';a.spaceEpoch++;}
    else if(action==='return_to_entry'){if(!entry)throw Error('NOT_INSIDE');Object.assign(a,S.spawn(entry.profile));a.spaceEpoch++;}
-   else if(action==='move'){const norm=Math.max(1,Math.hypot(data.x,data.z));for(let i=0;i<4;i++){const x=a.x+data.x/norm*5.4*.025,z=a.z+data.z/norm*5.4*.025;if(S.canMove(this.lesson,world,a,{x,z:a.z}))a.x=x;if(S.canMove(this.lesson,world,a,{x:a.x,z}))a.z=z;}a.y=a.spaceId==='outdoor'?L.heightAt(this.lesson,a.x,a.z):0;a.heading=Math.atan2(data.x,data.z);this.pending=null;}
+   else if(action==='move'){const norm=Math.max(1,Math.hypot(data.x,data.z));for(let i=0;i<4;i++){const x=a.x+data.x/norm*5.4*.025,z=a.z+data.z/norm*5.4*.025;S.moveActor(this.lesson,world,a,{x,z:a.z});S.moveActor(this.lesson,world,a,{x:a.x,z});}a.y=a.spaceId==='outdoor'?S.surfaceHeight(this.lesson,world,a):0;a.heading=Math.atan2(data.x,data.z);this.pending=null;}
    this.update();return{ok:true};
   }
   dispose(){if(this.closed)return;this.closed=true;this.controls.dispose();clearInterval(this.timer);this.clear();window.removeEventListener('keydown',this.down);window.removeEventListener('keyup',this.up);window.removeEventListener('blur',this.blur);document.removeEventListener('visibilitychange',this.blur);this.view.dispose();this.dialog.close();this.dialog.remove();if(this.editor.view)this.editor.view.suspended=false;this.editor.entryPreview=null;}
@@ -68,11 +69,11 @@
   selection(){
    const asset=this.editor.lesson.assets.find(a=>a.id===this.$('asset').value),spec=asset&&window.EduAssets.get(asset.assetId),p=S.profileForAsset(spec),b=S.bindingList(this.editor.lesson).find(b=>b.instanceId===asset?.id),r=b&&S.resolve(this.editor.lesson,b.instanceId),e=spec&&S.entranceFor(spec,b?.entrance);
    this.$('path').value=b?b.approach.map(p=>p.x+', '+p.z).join('\n'):'';
-   this.$('status').textContent=p?p.name+' · '+(r?'연결됨':'출입 연결 전')+' · '+(e.source==='inferred-front'?'입구 추정 위치':e.source==='manual'?'입구 직접 지정':'등록된 입구 좌표')+(r?' · 문 앞 X '+r.outside.x+', Z '+r.outside.z:''):'배치한 건물이 없습니다.';
+   this.$('status').textContent=spec?.walkSurface?'계단을 따라 마루로 오르내릴 수 있습니다. 별도 실내 연결은 필요하지 않습니다.':p?p.name+' · '+(r?'연결됨':'출입 연결 전')+' · '+(e.source==='inferred-front'?'입구 추정 위치':e.source==='manual'?'입구 직접 지정':'등록된 입구 좌표')+(r?' · 문 앞 X '+r.outside.x+', Z '+r.outside.z:''):'배치한 건물이 없습니다.';
    this.$('door-x').value=e?.x??0;this.$('door-z').value=e?.z??0;this.$('door-side').value=e?e.normalX+','+e.normalZ:'0,1';
-   this.$('preview').disabled=!r;this.$('remove').disabled=!r;this.$('connect').disabled=!p;this.$('door-apply').disabled=!p;
+   this.$('preview').disabled=!r&&!spec?.walkSurface;this.$('remove').disabled=!r;this.$('connect').disabled=!p;this.$('door-apply').disabled=!p;
   }
-  refresh(){const rows=this.editor.lesson.assets.filter(a=>S.profileForAsset(a.assetId)),sig=JSON.stringify([rows,S.bindingList(this.editor.lesson)]);if(sig===this.signature)return;const previous=this.$('asset').value;this.$('asset').replaceChildren(...rows.map(a=>{const o=document.createElement('option');o.value=a.id;o.textContent=window.EduAssets.get(a.assetId).name+' ('+a.x+', '+a.z+')';return o;}));if(rows.some(r=>r.id===previous))this.$('asset').value=previous;this.signature=sig;this.$('batch').disabled=this.busy||!rows.length;this.$('result').textContent='';this.$('failures').replaceChildren();this.selection();}
+  refresh(){const rows=this.editor.lesson.assets.filter(a=>S.profileForAsset(a.assetId)||window.EduAssets.get(a.assetId)?.walkSurface),sig=JSON.stringify([rows,S.bindingList(this.editor.lesson)]);if(sig===this.signature)return;const previous=this.$('asset').value;this.$('asset').replaceChildren(...rows.map(a=>{const o=document.createElement('option');o.value=a.id;o.textContent=window.EduAssets.get(a.assetId).name+' ('+a.x+', '+a.z+')';return o;}));if(rows.some(r=>r.id===previous))this.$('asset').value=previous;this.signature=sig;this.$('batch').disabled=this.busy||!rows.some(a=>S.profileForAsset(a.assetId));this.$('result').textContent='';this.$('failures').replaceChildren();this.selection();}
  }
  window.EduEntryEditor=EntryEditor;
 })();

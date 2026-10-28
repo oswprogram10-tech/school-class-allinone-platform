@@ -81,11 +81,21 @@ def essay_bundle(root, teacher):
         modules.append({"path": "/cloud-email-verification-ui.js", "source": (root / "cloud/site/cloud-email-verification-ui.js").read_text(encoding="utf-8")})
         modules.append({"path": "/cloud-signup-ui.js", "source": (root / "cloud/site/cloud-signup-ui.js").read_text(encoding="utf-8")})
         modules.append({"path": "/cloud-guardian-teacher-ui.js", "source": (root / "cloud/site/cloud-guardian-teacher-ui.js").read_text(encoding="utf-8")})
+        modules.append({"path": "/cloud-attendance-teacher-ui.js", "source": (root / "cloud/site/cloud-attendance-teacher-ui.js").read_text(encoding="utf-8")})
     for module in modules:
         module["source"] = module["source"].replace("/api/media-download", "/api/essay/media-download")
         if module["path"].endswith("/essay-stage4.js"):
             module["source"] = module["source"].replace("window.classId", "classId").replace("window.assignments", "assignments")
     modules.append({"path": "/cloud-learning-ui.js", "source": (root / "cloud/site/cloud-learning-ui.js").read_text(encoding="utf-8")})
+    modules.append({"path": "/cloud-class-points-ui.js", "source": (root / "cloud/site/cloud-class-points-ui.js").read_text(encoding="utf-8")})
+    modules.append({"path": "/cloud-external-links-ui.js", "source": (root / "cloud/site/cloud-external-links-ui.js").read_text(encoding="utf-8")})
+    modules.append({"path": "/cloud-seating-ui.js", "source": (root / "cloud/site/cloud-seating-ui.js").read_text(encoding="utf-8")})
+    modules.append({"path": "/cloud-wellbeing-ui.js", "source": (root / "cloud/site/cloud-wellbeing-ui.js").read_text(encoding="utf-8")})
+    modules.append({"path": "/cloud-adaptive-diagnostics-ui.js", "source": (root / "cloud/site/cloud-adaptive-diagnostics-ui.js").read_text(encoding="utf-8")})
+    modules.append({"path": "/cloud-ai-tutoring-ui.js", "source": (root / "cloud/site/cloud-ai-tutoring-ui.js").read_text(encoding="utf-8")})
+    modules.append({"path": "/cloud-interactive-materials-ui.js", "source": (root / "cloud/site/cloud-interactive-materials-ui.js").read_text(encoding="utf-8")})
+    modules.append({"path": "/cloud-class-showcase-ui.js", "source": (root / "cloud/site/cloud-class-showcase-ui.js").read_text(encoding="utf-8")})
+    modules.append({"path": "/cloud-class-focus-ui.js", "source": (root / "cloud/site/cloud-class-focus-ui.js").read_text(encoding="utf-8")})
     modules.append({"path": "/cloud-classroom-diagnostics-ui.js", "source": (root / "cloud/site/cloud-classroom-diagnostics-ui.js").read_text(encoding="utf-8")})
     modules.append({"path": "/cloud-ui-scope.js", "source": (root / "cloud/site/cloud-ui-scope.js").read_text(encoding="utf-8")})
     # Keep separate classic-script execution, as the existing LAN bundler does.

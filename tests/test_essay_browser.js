@@ -52,7 +52,7 @@ function harness(saveRequest,readRequest,role='student') {
   });
   const intervals=[],timeouts=[],durations=[];
   const context=vm.createContext({console,document:{body:{dataset:{role}},getElementById:id=>elements[id],createElement:tag=>new Element(tag),createTextNode:text=>{const e=new Element('span');e.textContent=text;return e;}},
-    window:{addEventListener(){},removeEventListener(){}},location:{reload(){}},confirm:()=>true,crypto:{randomUUID:require('node:crypto').randomUUID},
+    window:{addEventListener(){},removeEventListener(){}},location:{reload(){}},navigator:{onLine:true},confirm:()=>true,crypto:{randomUUID:require('node:crypto').randomUUID},
     setTimeout:(fn,ms)=>{timeouts.push(fn);durations.push(ms);return timeouts.length;},clearTimeout(){},setInterval:(fn,ms)=>{intervals.push(fn);durations.push(ms);return intervals.length;},clearInterval(){},
     fetch:async(url,options)=>{
       if(url.includes('/session'))return {ok:false,status:401,json:async()=>({error:'login'})};
@@ -140,6 +140,25 @@ test('FR13 submission waits for acknowledgement and never claims success on fail
   accept();await pending;
   assert.equal(answer.disabled,true);
   assert.ok(all(h.elements.workspace).some(n=>n.textContent.startsWith('제출 완료')));
+});
+
+test('FR14 an offline submit attempt keeps the draft and allows manual submission after reconnection',async()=>{
+  const requests=[];
+  const h=harness(async p=>{requests.push(p);return {ok:true,json:async()=>({version:1,saved_at:'2026-10-14T01:00:00Z'})};});
+  await vm.runInContext("studentAnswer($('workspace'),'a')",h.context);
+  const nodes=all(h.elements.workspace),answer=nodes.find(n=>n.tagName==='TEXTAREA'),submit=nodes.find(n=>n.textContent==='제출하기');
+  answer.value='오프라인에서 쓴 답안';answer.oninput();
+  h.context.navigator.onLine=false;
+  await submit.onclick();
+  assert.equal(requests.length,0,'an offline submit must not send an answer');
+  assert.equal(answer.value,'오프라인에서 쓴 답안');
+  assert.equal(answer.disabled,false,'the editor must stay usable for later manual submission');
+  assert.equal(submit.disabled,false,'the submit button must be usable after reconnection');
+  assert.ok(all(h.elements.workspace).some(n=>n.textContent.startsWith('오프라인에서는 제출할 수 없습니다')));
+  h.context.navigator.onLine=true;
+  await submit.onclick();
+  assert.equal(requests.length,1);
+  assert.equal(requests[0].submit,true,'submission must happen only after the student presses submit again');
 });
 
 test('transient read failure recovers but a write is never replayed automatically',async()=>{

@@ -10,6 +10,8 @@ from .identity import IdentityError, _email_key, _timestamp
 
 EMAIL_RE = re.compile(r"[^\s@]+@[^\s@]+\.[^\s@]+")
 SAFE_ID_RE = re.compile(r"[A-Za-z0-9_-]{1,128}")
+WELLBEING_SUMMARIES = "guardianWellbeingSummaries"
+WELLBEING_SUMMARY_LIMIT = 1000
 
 
 def _now():
@@ -593,6 +595,117 @@ class GuardianPortalService:
         })
         return {"status": "revoked", "message": "보호자에게 공유한 주간 요약을 숨겼습니다."}
 
+    def publish_wellbeing_summary(self, actor, payload):
+        """Share a teacher-authored wellbeing summary, never raw check-ins."""
+        teacher_id = self._teacher(actor)
+        class_id = _safe(payload.get("class_id"), "학급", 128)
+        student_id = _safe(payload.get("student_id"), "학생", 128)
+        summary = _safe(payload.get("summary"), "마음 지원 요약", WELLBEING_SUMMARY_LIMIT)
+        period_start, period_end = (_safe(payload.get("period_start"), "시작일", 10),
+                                    _safe(payload.get("period_end"), "종료일", 10))
+        try:
+            start_date = datetime.fromisoformat(period_start).date()
+            end_date = datetime.fromisoformat(period_end).date()
+        except ValueError:
+            raise IdentityError("공유 기간을 확인해 주세요.", 400, "INVALID_REQUEST") from None
+        if (start_date.isoformat() != period_start or end_date.isoformat() != period_end
+                or end_date < start_date or (end_date - start_date).days > 30):
+            raise IdentityError("공유 기간은 최대 31일로 입력해 주세요.", 400, "INVALID_REQUEST")
+        if payload.get("confirmed") is not True:
+            raise IdentityError("보호자에게 공유할 요약을 확인해 주세요.", 400, "CONFIRMATION_REQUIRED")
+
+        uid = self._teacher_uid(teacher_id)
+        room = self.identity.authorize_teacher_class(uid, class_id, "publish", roster=True)
+        if room.get("owner_id") != teacher_id:
+            raise IdentityError("마음 지원 요약은 학급 담당 교사만 공유할 수 있습니다.",
+                                403, "ROSTER_OWNER_REQUIRED")
+        self.identity.authorize_student_class(student_id, class_id)
+        link_id = _safe(payload.get("guardian_link_id"), "보호자 연결", 64)
+        link_ref = self.db.collection("guardianLinks").document(link_id)
+        link_snap = link_ref.get()
+        link = link_snap.to_dict() if link_snap.exists else None
+        if (not link or link.get("teacher_id") != teacher_id or link.get("status") != "active"
+                or link.get("student_id") != student_id or link.get("class_id") != class_id):
+            raise IdentityError("승인된 보호자 연결을 확인할 수 없습니다.", 409, "ACTIVE_LINK_REQUIRED")
+
+        summary_id, now = uuid.uuid4().hex, _now()
+        self.db.collection(WELLBEING_SUMMARIES).document(summary_id).create({
+            "id": summary_id, "class_id": class_id, "student_id": student_id,
+            "teacher_id": teacher_id, "guardian_uid": link.get("guardian_uid"),
+            "guardian_link_id": link_id,
+            "guardian_link_revision": link.get("link_revision"),
+            "period_start": period_start, "period_end": period_end,
+            "summary": summary, "status": "published",
+            "created_at": now, "updated_at": now,
+        })
+        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+            "actor_id": teacher_id, "action": "guardian_wellbeing_summary_published",
+            "target_type": "guardian_wellbeing_summary", "target_id": summary_id,
+            "details": {"class_id": class_id, "student_id": student_id,
+                        "period_start": period_start, "period_end": period_end},
+            "created_at": now,
+        })
+        return {"status": "published", "summary_id": summary_id,
+                "message": "선생님이 작성한 마음 지원 요약을 보호자에게 공유했습니다."}
+
+    def list_wellbeing_summaries(self, actor, class_id):
+        teacher_id = self._teacher(actor)
+        class_id = _safe(class_id, "학급", 128)
+        uid = self._teacher_uid(teacher_id)
+        room = self.identity.authorize_teacher_class(uid, class_id, "read", roster=True)
+        if room.get("owner_id") != teacher_id:
+            raise IdentityError("마음 지원 요약 관리는 학급 담당 교사만 할 수 있습니다.",
+                                403, "ROSTER_OWNER_REQUIRED")
+        rows = []
+        for snap in self.db.collection(WELLBEING_SUMMARIES).where(
+                "class_id", "==", class_id).where("teacher_id", "==", teacher_id).stream():
+            row = snap.to_dict() or {}
+            if row.get("status") != "published":
+                continue
+            link = self.db.collection("guardianLinks").document(
+                row.get("guardian_link_id", "")).get()
+            link_row = link.to_dict() if link.exists else None
+            if (not link_row or link_row.get("status") != "active"
+                    or row.get("guardian_link_revision") != link_row.get("link_revision")):
+                continue
+            student = self.db.collection("students").document(row.get("student_id", "")).get()
+            student_row = student.to_dict() if student.exists else {}
+            rows.append({
+                "id": snap.id, "student_id": row.get("student_id"),
+                "student_name": student_row.get("name", "학생"),
+                "guardian_name": link_row.get("guardian_name", "보호자"),
+                "guardian_email": link_row.get("guardian_email", ""),
+                "period_start": row.get("period_start"), "period_end": row.get("period_end"),
+                "summary": row.get("summary", ""),
+                "created_at": _iso(row.get("created_at")),
+            })
+        rows.sort(key=lambda row: str(row.get("period_end") or ""), reverse=True)
+        return rows
+
+    def revoke_wellbeing_summary(self, actor, payload):
+        teacher_id = self._teacher(actor)
+        summary_id = _safe(payload.get("summary_id"), "마음 지원 요약", 64)
+        ref = self.db.collection(WELLBEING_SUMMARIES).document(summary_id)
+        snap = ref.get()
+        row = snap.to_dict() if snap.exists else None
+        if not row or row.get("teacher_id") != teacher_id:
+            raise IdentityError("공유한 마음 지원 요약을 찾을 수 없습니다.", 404, "NOT_FOUND")
+        class_id = row.get("class_id")
+        uid = self._teacher_uid(teacher_id)
+        room = self.identity.authorize_teacher_class(uid, class_id, "publish", roster=True)
+        if room.get("owner_id") != teacher_id:
+            raise IdentityError("학급 담당 교사만 공유를 취소할 수 있습니다.",
+                                403, "ROSTER_OWNER_REQUIRED")
+        now = _now()
+        ref.update({"status": "revoked", "revoked_at": now, "updated_at": now})
+        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+            "actor_id": teacher_id, "action": "guardian_wellbeing_summary_revoked",
+            "target_type": "guardian_wellbeing_summary", "target_id": summary_id,
+            "details": {"class_id": class_id, "student_id": row.get("student_id")},
+            "created_at": now,
+        })
+        return {"status": "revoked", "message": "보호자에게 공유한 마음 지원 요약을 숨겼습니다."}
+
     def _teacher(self, actor):
         if not isinstance(actor, dict) or actor.get("role") != "teacher" or not actor.get("id"):
             raise IdentityError("교사 권한이 필요합니다.", 403, "TEACHER_REQUIRED")
@@ -632,6 +745,37 @@ class GuardianPortalService:
                                "created_at": item.get("observed_at") or item.get("created_at")})
         return result
 
+    def _owner_ready(self, row, class_row):
+        """Revalidate the owning class, teacher account, and school policy.
+
+        The check runs for one guardian link at a time. A missing policy or a
+        deactivated owner hides only that class; sibling classes stay visible.
+        """
+        class_id, teacher_id = row.get("class_id"), row.get("teacher_id")
+        if (not isinstance(class_id, str) or not isinstance(teacher_id, str)
+                or not class_row or class_row.get("active") is not True
+                or class_row.get("owner_id") != teacher_id):
+            return False
+        teacher_snap = self.db.collection("teachers").document(teacher_id).get()
+        teacher = teacher_snap.to_dict() if teacher_snap.exists else None
+        if (not teacher or teacher.get("active") is not True
+                or not isinstance(teacher.get("uid"), str)):
+            return False
+        mapping_snap = self.db.collection("uidMappings").document(teacher["uid"]).get()
+        mapping = mapping_snap.to_dict() if mapping_snap.exists else None
+        if (not mapping or mapping.get("role") != "teacher"
+                or mapping.get("active") is not True
+                or mapping.get("app_user_id") != teacher_id):
+            return False
+        settings = getattr(self.identity, "settings", None)
+        if getattr(settings, "onboarding_required", False):
+            from .account_setup import AccountSetupService
+            try:
+                AccountSetupService(self.identity).require_owners([teacher_id])
+            except IdentityError:
+                return False
+        return True
+
     def home(self, guardian):
         links = []
         for snap in self.db.collection("guardianLinks").where("guardian_uid", "==", guardian["id"]).stream():
@@ -647,7 +791,8 @@ class GuardianPortalService:
             member = membership.to_dict() if membership.exists else None
             if (not class_row or class_row.get("active") is not True
                     or class_row.get("owner_id") != row.get("teacher_id") or not student
-                    or student.get("active") is not True or not member or member.get("active") is not True):
+                    or student.get("active") is not True or not member or member.get("active") is not True
+                    or not self._owner_ready(row, class_row)):
                 continue
             link = {"id": snap.id, "class_id": row["class_id"], "student_id": row["student_id"],
                     "class_name": class_row.get("name", "학급"), "student_name": student.get("name", "학생"),
@@ -674,6 +819,22 @@ class GuardianPortalService:
                         "created_at": _iso(report.get("created_at")), "records": shared,
                     })
                 link["reports"].sort(key=lambda item: item.get("week_end") or "", reverse=True)
+                wellbeing = []
+                for summary_snap in self.db.collection(WELLBEING_SUMMARIES).where(
+                        "guardian_link_id", "==", snap.id).stream():
+                    summary = summary_snap.to_dict() or {}
+                    if (summary.get("status") == "published"
+                            and summary.get("guardian_uid") == guardian["id"]
+                            and summary.get("guardian_link_revision") == row.get("link_revision")):
+                        wellbeing.append({
+                            "id": summary_snap.id,
+                            "period_start": summary.get("period_start"),
+                            "period_end": summary.get("period_end"),
+                            "summary": str(summary.get("summary") or "")[:WELLBEING_SUMMARY_LIMIT],
+                            "created_at": _iso(summary.get("created_at")),
+                        })
+                wellbeing.sort(key=lambda item: str(item.get("period_end") or ""), reverse=True)
+                link["wellbeing_summaries"] = wellbeing[:6]
             links.append(link)
         links.sort(key=lambda item: (item["status"] != "active", item["student_name"], item["class_name"]))
         return {"guardian": {"name": guardian.get("name", "보호자"), "email": guardian.get("login", "")},
