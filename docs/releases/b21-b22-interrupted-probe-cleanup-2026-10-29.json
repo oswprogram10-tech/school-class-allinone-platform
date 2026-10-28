@@ -1,0 +1,18 @@
+{
+  "finished_at": "2026-10-28T23:22:26.462310+00:00",
+  "request_id": "req_FfN62b9yiyntHkZv-eNPKdbL",
+  "result": "failed_before_fix",
+  "failure": "B22 callback 401: form-encoded Basic credentials were not decoded",
+  "auth_account_absent": true,
+  "cleanup_verified": true,
+  "checked_absent": [
+    "thinkgrow-school-registry/schoolSignupRequests/signup_3fd451334ac218da6797c4817c339019cbfdb2c3",
+    "thinkgrow-school-registry/teacherJoinRequestEmailIndex/80f6e8f5f32dcb6b34ab4b9851a912db963f84481a102caec9de24a861db2a42",
+    "thinkgrow-school-registry/teacherJoinRequests/req_FfN62b9yiyntHkZv-eNPKdbL",
+    "(default)/schools/sch_S_hjW4DijBjfEYWE",
+    "thinkgrow-school-registry/schoolInvites/inv_29FM66tiUVYk3p3f",
+    "thinkgrow-school-registry/schools/sch_S_hjW4DijBjfEYWE"
+  ],
+  "audit_and_idempotency_records_preserved": true,
+  "credentials_persisted": false
+}

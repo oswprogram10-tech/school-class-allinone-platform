@@ -6,7 +6,7 @@ const source = fs.readFileSync('cloud/site/cloud-class-academic-ui.js','utf8');
 
 test('academic class controls save numeric fields and the expected revision only for the owner',async()=>{
   const controls={},saved=[],notices=[];let box;
-  const make=()=>({children:[],append(...items){this.children.push(...items);}});
+  const make=()=>({children:[],append(...items){this.children.push(...items);},prepend(item){this.children.unshift(item);}});
   const context={classView:async()=>{},classes:[{id:'class-a',owner:true,academic_revision:2}],classId:'class-a',
     card(){box=make();return box;},el:make,option(){},field(parent,label,id,value){return controls[id]={value:String(value)};},
     button(label,click){return {label,click};},api:async(path,payload)=>saved.push({path,payload}),

@@ -13,7 +13,7 @@ import re
 import secrets
 import time
 from datetime import datetime, timedelta, timezone
-from urllib.parse import parse_qs, urlencode, urlsplit, urlunsplit
+from urllib.parse import parse_qs, unquote_plus, urlencode, urlsplit, urlunsplit
 
 from .identity import IdentityError
 
@@ -145,6 +145,10 @@ def _token_endpoint(handler, settings, identity_provider):
         try:
             decoded = base64.b64decode(auth[6:], validate=True).decode("utf-8")
             client_id, client_secret = decoded.split(":", 1)
+            # RFC 6749 section 2.3.1: Basic credentials are individually
+            # form-encoded before Base64 (oauth4webapi also encodes hyphens).
+            client_id = unquote_plus(client_id, encoding="utf-8", errors="strict")
+            client_secret = unquote_plus(client_secret, encoding="utf-8", errors="strict")
         except Exception:
             handler.send_json(401, {"error": "invalid_client"}); return
         client = clients.get(client_id)
