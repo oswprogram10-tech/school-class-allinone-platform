@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "code_commit": "bc07ff87",
+  "image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/api@sha256:c4592b13852ee2125d87af161657e3bc91684e25e10c53b6ebbd3575bda23276",
+  "active_revision": "projects/schoolclassscorecheck/locations/us-central1/services/think-grow-api/revisions/think-grow-api-00080-zac",
+  "previous_revision": "projects/schoolclassscorecheck/locations/us-central1/services/think-grow-api/revisions/think-grow-api-00044-v9k",
+  "runtime_environment_unchanged": true,
+  "api_source_base": "e1e68132",
+  "eduworld_tests_passed": 126,
+  "registration_tests_passed": 3,
+  "preview_checks": {
+    "/health": 200,
+    "/ready": 200,
+    "/api/essay/classes": 401,
+    "/api/marketplace/search": 401
+  },
+  "direct_checks": {
+    "/health": 200,
+    "/ready": 200,
+    "/api/essay/classes": 401,
+    "/api/marketplace/search": 401
+  },
+  "hosting_checks": {
+    "/health": 200,
+    "/ready": 200,
+    "/api/essay/classes": 401,
+    "/api/marketplace/search": 401
+  },
+  "live_gameplay_verified": false,
+  "b21_b22_included": false,
+  "finished_at": "2026-10-28T20:23:39.768726+00:00"
+}
