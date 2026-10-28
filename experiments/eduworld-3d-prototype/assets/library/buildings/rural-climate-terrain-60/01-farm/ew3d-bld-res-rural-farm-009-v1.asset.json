@@ -1,0 +1,66 @@
+{
+  "number": 9,
+  "family": "farm",
+  "group": "농촌 생활",
+  "name": "저장 다락 농가",
+  "slug": "granary",
+  "features": "돌출 저장 다락·외부 적재 처마",
+  "assetId": "ew3d-bld-res-rural-farm-009-v1",
+  "glb": "01-farm/ew3d-bld-res-rural-farm-009-v1.glb",
+  "dimensions": {
+    "width": 4.7,
+    "depth": 4.325,
+    "height": 4.43
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.3775,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 1126,
+  "bytes": 147996,
+  "geometrySHA256": "57b6fc8d6896dad05bd92bae8fb0c18432eff95163c5fba30371ea8a084f7ae0",
+  "fileSHA256": "ce7e6233e1aead7adca44d9e005ff29067b49ea0fb86c1357635d82035e54231",
+  "preview": "01-farm/ew3d-bld-res-rural-farm-009-v1-preview.png",
+  "rearPreview": "01-farm/ew3d-bld-res-rural-farm-009-v1-rear.png",
+  "koreanName": "저장 다락 농가",
+  "englishName": "rural farm granary",
+  "dimensionsGameUnits": {
+    "width": 4.7,
+    "depth": 4.325,
+    "height": 4.43
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.58,
+        -0.3625
+      ],
+      "size": [
+        4.3,
+        2.8,
+        3.2
+      ],
+      "rotation": 0
+    }
+  ]
+}

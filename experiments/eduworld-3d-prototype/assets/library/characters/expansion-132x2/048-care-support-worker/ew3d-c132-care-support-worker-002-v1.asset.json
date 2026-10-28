@@ -21,36 +21,36 @@
   "glb": "048-care-support-worker/ew3d-c132-care-support-worker-002-v1.glb",
   "preview": "048-care-support-worker/ew3d-c132-care-support-worker-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.9416,
-    "depth": 0.4137,
+    "width": 0.9747,
+    "depth": 0.3784,
     "height": 1.766
   },
   "nominalBodyHeightGameUnits": 1.766,
-  "triangles": 1142,
-  "bytes": 154812,
+  "triangles": 3056,
+  "bytes": 396224,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.4157691863819965,
-        1.2432313906520482,
-        0.1049613387189844
+        -0.43313371769484166,
+        1.2908273920076687,
+        0.0833959139656102
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.32813156376226194,
-        0.9477091748413157,
-        0.1049613387189844
+        0.3392466070310586,
+        0.9839913725960099,
+        0.0833959139656102
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.03260934795152914,
-        1.570343912290825,
-        0.1589705712637045
+        -0.020449852138553833,
+        1.6237973758312862,
+        0.0918815169852016
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.0774472013848817,
-        1.570343912290825,
-        0.1589705712637045
+        0.06410992259034198,
+        1.6237973758312862,
+        0.0918815169852016
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        0.02241892671667628,
-        1.548944027697634,
-        -0.01732371609924986
+        0.02183003522589408,
+        1.6082439638128334,
+        -0.04357071475645559
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        0.02241892671667628,
+        0.02183003522589408,
         0.0,
-        0.018342758222735137
+        -0.006538781379186398
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.1131136757068667,
+        -0.11889131160772884,
         0.0,
-        -0.03770455856895557
+        -0.06473181954346655
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.15795152914021926,
+        0.162551382059517,
         0.0,
-        0.07439007501442584
+        0.05165425678509375
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        0.02241892671667628,
-        1.0394229659549914,
-        0.5737207155222157
+        0.02183003522589408,
+        1.0792163441375593,
+        0.5701013240668623
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        0.02241892671667628,
+        0.02183003522589408,
         0.05,
-        0.20686555106751298
+        0.18920143790066501
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,7 +137,8 @@
     "medical 역할 의상",
     "single 정적 자세",
     "badge 착용 소품",
-    "carebag 역할 소품"
+    "carebag 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "medical",
@@ -146,7 +147,7 @@
     "secondary": "badge",
     "pose": "single"
   },
-  "visualSignature": "턱선 길이 머리 · medical 역할 의상 · single 정적 자세 · badge 착용 소품 · carebag 역할 소품",
+  "visualSignature": "턱선 길이 머리 · medical 역할 의상 · single 정적 자세 · badge 착용 소품 · carebag 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -154,13 +155,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "b3bd492ce0844e7edaa36a14ee9cf9dc03acad3122639f13aebc2cb24fb885cb",
-  "fileSHA256": "26e9c7bccd98005b2e56b73f7944623b86d8f5899236e6f8d90f84275657cc66",
+  "geometrySHA256": "1f24c1e2ae66eb6e62890d6e8b81cd7dbc9bfdd14da305993119c876c6ab9f99",
+  "fileSHA256": "7d5c4fa3259e9d9445b48267f843682971712e2dd220a87d1ad23cf2887bd231",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "048-care-support-worker/ew3d-c132-care-support-worker-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

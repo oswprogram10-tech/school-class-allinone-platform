@@ -21,36 +21,36 @@
   "glb": "032-bookshop-clerk/ew3d-c132-bookshop-clerk-001-v1.glb",
   "preview": "032-bookshop-clerk/ew3d-c132-bookshop-clerk-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.6183,
-    "depth": 0.5552,
+    "width": 0.6264,
+    "depth": 0.5286,
     "height": 1.714
   },
   "nominalBodyHeightGameUnits": 1.714,
-  "triangles": 890,
-  "bytes": 122132,
+  "triangles": 2804,
+  "bytes": 363556,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.16813618003462205,
-        1.0236526255049048,
-        0.2063873417968753
+        -0.17457312324006952,
+        1.0628422503145407,
+        0.19034594384227957
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.16813618003462205,
-        1.0236526255049048,
-        0.2063873417968753
+        0.17457312324006952,
+        1.0628422503145407,
+        0.19034594384227957
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.05340796306982112,
-        1.5241050201961914,
-        0.0708893614160328
+        -0.04103495296866575,
+        1.575984542567851,
+        0.0034705499174098597
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.05340796306982112,
-        1.5241050201961914,
-        0.0708893614160328
+        0.04103495296866575,
+        1.575984542567851,
+        0.0034705499174098597
       ],
       "kind": "face-reference",
       "normal": [
@@ -75,8 +75,8 @@
     "head": {
       "position": [
         0.0,
-        1.50333525678015,
-        -0.10021392767802373
+        1.5608891019112097,
+        -0.1279932808896119
       ],
       "kind": "head-reference"
     },
@@ -84,31 +84,31 @@
       "position": [
         0.0,
         0.0,
-        -0.06559765531795447
+        -0.09205175551665641
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.11373918061165608,
+        -0.11809358336828232,
         0.0,
-        -0.06559765531795447
+        -0.09205175551665641
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.11373918061165608,
+        0.11809358336828232,
         0.0,
-        -0.06559765531795447
+        -0.09205175551665641
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
         0.0,
-        1.0088170802077323,
-        0.4734271571459808
+        1.047438739440417,
+        0.4676091395765075
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -121,7 +121,7 @@
       "position": [
         0.0,
         0.05,
-        0.27759795922330344
+        0.2642827960380737
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,7 +137,8 @@
     "apron 역할 의상",
     "both 정적 자세",
     "pouch 착용 소품",
-    "book 역할 소품"
+    "book 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "apron",
@@ -146,7 +147,7 @@
     "secondary": "pouch",
     "pose": "both"
   },
-  "visualSignature": "짧은 머리 · apron 역할 의상 · both 정적 자세 · pouch 착용 소품 · book 역할 소품",
+  "visualSignature": "짧은 머리 · apron 역할 의상 · both 정적 자세 · pouch 착용 소품 · book 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -154,13 +155,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "db9b7c4d09c7e30223d92aa99ef354c4e695b9abf631e7b4a1f82845cab075be",
-  "fileSHA256": "a1dc9ce5236ea0f31882f0edfc9681b063baee976520b3aeb3b2d6c2fe7210dc",
+  "geometrySHA256": "30cd39d790199869f9971c51c99e32f588046e98171e48390f91453178939f0b",
+  "fileSHA256": "d0d29cf8f505a5de4dd81437b030b8dfd94645cd2b72c7eca3cb2d3a85753035",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "032-bookshop-clerk/ew3d-c132-bookshop-clerk-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

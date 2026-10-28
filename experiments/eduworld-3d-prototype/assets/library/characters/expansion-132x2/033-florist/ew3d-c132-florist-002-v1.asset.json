@@ -21,36 +21,36 @@
   "glb": "033-florist/ew3d-c132-florist-002-v1.glb",
   "preview": "033-florist/ew3d-c132-florist-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.9776,
-    "depth": 0.3993,
+    "width": 1.0121,
+    "depth": 0.3559,
     "height": 1.766
   },
   "nominalBodyHeightGameUnits": 1.766,
-  "triangles": 1726,
-  "bytes": 227688,
+  "triangles": 3640,
+  "bytes": 469108,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.43376082810384187,
-        1.2432313906520482,
-        0.10539461791115605
+        -0.45181415332120195,
+        1.2908273920076687,
+        0.09310886106284826
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.31013992204041657,
-        0.9477091748413157,
-        0.10539461791115605
+        0.32056617140469823,
+        0.9839913725960099,
+        0.09310886106284826
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.0506009896733745,
-        1.570343912290825,
-        0.15940385045587618
+        -0.03913028776491415,
+        1.6237973758312862,
+        0.10159446408243965
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.05945555966303633,
-        1.570343912290825,
-        0.15940385045587618
+        0.04542948696398167,
+        1.6237973758312862,
+        0.10159446408243965
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        0.004427284994830916,
-        1.548944027697634,
-        -0.016890436907078213
+        0.003149599599533759,
+        1.6082439638128334,
+        -0.03385776765921754
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        0.004427284994830916,
+        0.003149599599533759,
         0.0,
-        0.018776037414906785
+        0.0031741657180516525
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.13110531742871206,
+        -0.13757174723408916,
         0.0,
-        -0.03727127937678392
+        -0.055018872446228495
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.1399598874183739,
+        0.14387094643315668,
         0.0,
-        0.07482335420659748
+        0.0613672038823318
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        0.004427284994830916,
-        1.0394229659549914,
-        0.5741539947143873
+        0.003149599599533759,
+        1.0792163441375593,
+        0.5798142711641003
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        0.004427284994830916,
+        0.003149599599533759,
         0.05,
-        0.19965601433354496
+        0.17793920743244368
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,7 +137,8 @@
     "apron 역할 의상",
     "single 정적 자세",
     "pouch 착용 소품",
-    "flowers 역할 소품"
+    "flowers 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "apron",
@@ -146,7 +147,7 @@
     "secondary": "pouch",
     "pose": "single"
   },
-  "visualSignature": "둥근 곱슬 머리 · apron 역할 의상 · single 정적 자세 · pouch 착용 소품 · flowers 역할 소품",
+  "visualSignature": "둥근 곱슬 머리 · apron 역할 의상 · single 정적 자세 · pouch 착용 소품 · flowers 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -154,13 +155,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "ba851054866634d17e73e89b65616defe44ac050d1d39c4949511653330bb340",
-  "fileSHA256": "b947d3c469e54c5ed87f7155286870c43b90848e03e328b2547b4010b06561e7",
+  "geometrySHA256": "b1812b5b5a0981e07bc866fc6f5db44387032e9733253e24c4cf84ed216e7ec2",
+  "fileSHA256": "52c8403812ab5032087e52b9393ac8adeb1c054e40288c5b63c083341b75844b",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "033-florist/ew3d-c132-florist-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

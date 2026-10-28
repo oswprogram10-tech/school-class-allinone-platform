@@ -21,36 +21,36 @@
   "glb": "077-painting-worker/ew3d-c132-painting-worker-001-v1.glb",
   "preview": "077-painting-worker/ew3d-c132-painting-worker-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.8891,
-    "depth": 0.5519,
-    "height": 1.7654
+    "width": 0.9191,
+    "depth": 0.4416,
+    "height": 1.7514
   },
   "nominalBodyHeightGameUnits": 1.714,
-  "triangles": 1110,
-  "bytes": 150872,
+  "triangles": 3024,
+  "bytes": 392260,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.33678241285432675,
-        0.9198038084246971,
-        0.08802423542989035
+        -0.3517237672997425,
+        0.9550176741956744,
+        0.09379276342523217
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.22696830843822946,
-        0.9198038084246971,
-        0.1424212348528563
+        0.2336096459169612,
+        0.9550176741956744,
+        0.15027230329701935
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.12315056057504228,
-        1.5241050201961914,
-        0.19484016156953257
+        -0.11549552453418013,
+        1.575984542567851,
+        0.15850804711105088
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        -0.016334634435400043,
-        1.5241050201961914,
-        0.19484016156953257
+        -0.03342561859684864,
+        1.575984542567851,
+        0.15850804711105088
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.06974259750522116,
-        1.50333525678015,
-        0.02373687247547604
+        -0.07446057156551439,
+        1.5608891019112097,
+        0.027044216304029117
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.06974259750522116,
+        -0.07446057156551439,
         0.0,
-        0.05835314483554529
+        0.0629857416769846
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.18348177811687724,
+        -0.1925541549337967,
         0.0,
-        0.05835314483554529
+        0.0629857416769846
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.04399658310643492,
+        0.043633011802767935,
         0.0,
-        0.05835314483554529
+        0.0629857416769846
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.06974259750522116,
-        1.0088170802077323,
-        0.5973779572994806
+        -0.07446057156551439,
+        1.047438739440417,
+        0.6226466367701485
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.06974259750522116,
+        -0.07446057156551439,
         0.05,
-        0.2759411425274091
+        0.22082038310050628
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -139,7 +139,8 @@
     "cap 머리 장비",
     "pouch 착용 소품",
     "roller 손 도구",
-    "roller 역할 소품"
+    "roller 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "coverall",
@@ -148,7 +149,7 @@
     "secondary": "pouch",
     "pose": "single"
   },
-  "visualSignature": "뒤로 묶은 머리 · coverall 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · roller 손 도구 · roller 역할 소품",
+  "visualSignature": "뒤로 묶은 머리 · coverall 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · roller 손 도구 · roller 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -156,13 +157,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "77eed91b42a1ba4de6d0b00030aaa17968acfbb5eb46467daa34438fb3d06027",
-  "fileSHA256": "eda45f35a68d88ef817cdf52120bb102fdc497bbb8d41889de188292e1b994cc",
+  "geometrySHA256": "d969f03bcc1d61cab64ab500a3290c243ac7a786867e4359415a64af7d6cf4d9",
+  "fileSHA256": "0c72f3c5ccc921c2f029dcf040a74afc383f50e46b4057b0a45346cff7b2267d",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "077-painting-worker/ew3d-c132-painting-worker-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

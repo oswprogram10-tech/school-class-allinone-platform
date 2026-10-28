@@ -30,15 +30,15 @@
     "depth": 0.3256,
     "height": 0.2563
   },
-  "triangles": 1660,
-  "bytes": 219308,
+  "triangles": 2958,
+  "bytes": 383748,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.03197780224528724,
-        0.22257524226603875,
-        0.11536387108225846
+        -0.03302946870105886,
+        0.22378991213585062,
+        0.11466484892408717
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.03197780224528724,
-        0.22257524226603875,
-        0.11536387108225846
+        0.03160120758105887,
+        0.22378991213585062,
+        0.11656919708408718
       ],
       "kind": "eye-reference",
       "normal": [
@@ -123,9 +123,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "짧은 꼬리·밝은 점무늬·곧은 부리"
+    "짧은 꼬리·밝은 점무늬·곧은 부리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 78,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "legCount": 2,
     "wingCount": 2,
@@ -136,12 +144,22 @@
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "d6aa2554cbf172f45efc29f4124ed2591d96ea09a2aab5a7cba6f100fee7366b",
-  "fileSHA256": "67c34d0bdecf65c8b1796ede11eeb079f17d4a289cae8bbf4ca79693f97fadc2",
+  "geometrySHA256": "eddb8346bd3ec484ca118beaea22bf71fb400a755d9922b99d3531f3d05f9afb",
+  "fileSHA256": "63c169d6820595362b588468195f96e977cec9ab16ea6caae7cbe2b7e3038739",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "078-starling/ew3d-a160-starling-001-v1-side.png",
+  "visualSignature": "짧은 꼬리·밝은 점무늬·곧은 부리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 78,
+    "face": "작은 옆눈의 대비를 높이고 둥근 머리를 살림",
+    "identity": "곧은 부리와 작은 밝은 점무늬를 유지",
+    "caution": "반점을 모두 없애거나 눈처럼 키우지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

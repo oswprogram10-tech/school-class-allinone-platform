@@ -30,15 +30,15 @@
     "depth": 0.3453,
     "height": 0.5127
   },
-  "triangles": 792,
-  "bytes": 108984,
+  "triangles": 1352,
+  "bytes": 180432,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.034534935295645657,
-        0.36936547303585876,
-        0.16386588467433982
+        -0.03724581938667315,
+        0.3718805553856072,
+        0.1637620458117683
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.034534935295645657,
-        0.36936547303585876,
-        0.16386588467433982
+        0.032620814191291994,
+        0.3718805553856072,
+        0.16578833505399443
       ],
       "kind": "eye-reference",
       "normal": [
@@ -99,9 +99,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "손가락 지지 막날개·큰 귀·두 뒷다리"
+    "손가락 지지 막날개·큰 귀·두 뒷다리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 55,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.19,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "wingCount": 2,
     "hindLegCount": 2,
@@ -109,12 +117,22 @@
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "f91585e3e238917da3a7cd095aa5caaa4006e5bf753eb4f756e401b4a754d023",
-  "fileSHA256": "0ac2e716e1b800549b01c362fadfc1bd8d24f91da3fadbd5feaad4d526005d65",
+  "geometrySHA256": "9563e1612bf5b3756f3fa1d2edc26ffbc64b4416f77621f9384df1a83446d50a",
+  "fileSHA256": "d144e99d963d51b2faa6ccb108db857d229ff33cddb649322bf1d96af87c7d48",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "055-bat/ew3d-a160-bat-001-v1-side.png",
+  "visualSignature": "손가락 지지 막날개·큰 귀·두 뒷다리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 55,
+    "face": "머리의 눈을 약간 키우고 얼굴과 분리",
+    "identity": "큰 귀와 작은 코, 날개막 연결 유지",
+    "caution": "날개를 새 깃털처럼 바꾸지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

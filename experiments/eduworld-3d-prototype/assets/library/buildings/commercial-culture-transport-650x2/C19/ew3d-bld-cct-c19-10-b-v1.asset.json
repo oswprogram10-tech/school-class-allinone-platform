@@ -1,0 +1,52 @@
+{
+  "number": 428,
+  "assetId": "ew3d-bld-cct-c19-10-b-v1",
+  "candidateId": "C19-10",
+  "groupId": "C19",
+  "domain": "상업·생활",
+  "family": "시장·집합 판매",
+  "name": "푸드홀",
+  "koreanName": "푸드홀",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "market",
+  "interiorType": "shop",
+  "assetUnit": "복합시설 후보",
+  "visualFocus": "반복 점포·아케이드 지붕·하역 공간",
+  "sourceRefs": [
+    "commercial",
+    "industry"
+  ],
+  "glb": "C19/ew3d-bld-cct-c19-10-b-v1.glb",
+  "preview": "C19/ew3d-bld-cct-c19-10-b-v1-preview.png",
+  "rearPreview": "C19/ew3d-bld-cct-c19-10-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 10.3132,
+    "depth": 8.5267,
+    "height": 4.8983
+  },
+  "dimensions": {
+    "width": 10.3132,
+    "depth": 8.5267,
+    "height": 4.8983
+  },
+  "entrance": {
+    "x": -0.06,
+    "y": 0.18,
+    "z": 4.56335,
+    "side": "+Z"
+  },
+  "triangles": 1160,
+  "bytes": 152472,
+  "geometrySHA256": "a05903dc8477cc504126e50dff05707b0b89073bf1876b855f238fea91928e5c",
+  "fileSHA256": "7331208f08b510c3c1f0e9b5d5cb760ba0e5bb3512ccd40d1fb8e83351fb0e89",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

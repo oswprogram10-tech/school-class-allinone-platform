@@ -1,0 +1,52 @@
+{
+  "number": 141,
+  "assetId": "ew3d-bld-cct-c06-11-a-v1",
+  "candidateId": "C06-11",
+  "groupId": "C06",
+  "domain": "상업·생활",
+  "family": "간편식·식음 영업 형태",
+  "name": "드라이브스루 음식점",
+  "koreanName": "드라이브스루 음식점",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "restaurant",
+  "interiorType": "cafe",
+  "assetUnit": "점포 유형",
+  "visualFocus": "주문창·회차 동선·포장 픽업문",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C06/ew3d-bld-cct-c06-11-a-v1.glb",
+  "preview": "C06/ew3d-bld-cct-c06-11-a-v1-preview.png",
+  "rearPreview": "C06/ew3d-bld-cct-c06-11-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.0,
+    "depth": 4.75,
+    "height": 3.53
+  },
+  "dimensions": {
+    "width": 6.0,
+    "depth": 4.75,
+    "height": 3.53
+  },
+  "entrance": {
+    "x": -0.06,
+    "y": 0.18,
+    "z": 2.145,
+    "side": "+Z"
+  },
+  "triangles": 708,
+  "bytes": 95492,
+  "geometrySHA256": "98dde022e6fbe11a03be4a6453cf140ccc9cbade1e75cb46ccc85dd34a31d9df",
+  "fileSHA256": "722b8af453a4d38f2f898a0b7e15fac45cb20b3640deedbf7940594386c2e36f",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

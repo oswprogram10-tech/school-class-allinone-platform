@@ -21,36 +21,36 @@
   "glb": "050-wildland-firefighter/ew3d-c132-wildland-firefighter-001-v1.glb",
   "preview": "050-wildland-firefighter/ew3d-c132-wildland-firefighter-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.75,
-    "depth": 0.4948,
-    "height": 1.7283
+    "width": 0.769,
+    "depth": 0.4614,
+    "height": 1.7146
   },
   "nominalBodyHeightGameUnits": 1.678,
-  "triangles": 1250,
-  "bytes": 168636,
+  "triangles": 3164,
+  "bytes": 410052,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.2694967861981731,
-        0.9004847085978072,
-        0.10215175995383725
+        -0.2789796896531065,
+        0.9349589599185191,
+        0.13220118626804864
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.28241319649080554,
-        0.9004847085978072,
-        0.15540623196768605
+        0.2940596728775987,
+        0.9349589599185191,
+        0.18749445809118687
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.06035195065287593,
-        1.4920934795152911,
-        0.20672417772648582
+        -0.047713066922293476,
+        1.5428833503085495,
+        0.19555722245521537
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.04422046711977264,
-        1.4920934795152911,
-        0.20672417772648582
+        0.0326330836978012,
+        1.5428833503085495,
+        0.19555722245521537
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.008065741766551643,
-        1.4717599538372763,
-        0.039214656664743205
+        -0.0075399916122461386,
+        1.5281049667485471,
+        0.06685459229524893
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.008065741766551643,
+        -0.0075399916122461386,
         0.0,
-        0.07310386612810155
+        0.10204121981906417
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.1194160014318719,
+        -0.12315319633335332,
         0.0,
-        0.07310386612810155
+        0.10204121981906417
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.10328451789876861,
+        0.10807321310886105,
         0.0,
-        0.07310386612810155
+        0.10204121981906417
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.008065741766551643,
-        0.9876283900750144,
-        0.600807270628967
+        -0.0075399916122461386,
+        1.0254388592654724,
+        0.6499472769756156
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.008065741766551643,
+        -0.0075399916122461386,
         0.05,
-        0.24739122908251582
+        0.23072374333473128
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -140,7 +140,8 @@
     "등에 붙은 fieldpack",
     "fieldpack 착용 소품",
     "shovel 손 도구",
-    "shovel 역할 소품"
+    "shovel 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "coverall",
@@ -149,7 +150,7 @@
     "secondary": "fieldpack",
     "pose": "single"
   },
-  "visualSignature": "턱선 길이 머리 · coverall 역할 의상 · single 정적 자세 · helmet 머리 장비 · 등에 붙은 fieldpack · fieldpack 착용 소품 · shovel 손 도구 · shovel 역할 소품",
+  "visualSignature": "턱선 길이 머리 · coverall 역할 의상 · single 정적 자세 · helmet 머리 장비 · 등에 붙은 fieldpack · fieldpack 착용 소품 · shovel 손 도구 · shovel 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -157,13 +158,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "f9bd3c313ce74616e8a68b3b863855d06dbaf08ef54955959aa483df134b4a83",
-  "fileSHA256": "6ed0311205de715e50ecd3462ac0ac8b51787e5ea35deaedb34788b74c1fedfa",
+  "geometrySHA256": "14168f0e8751d3be74147a56a7e3f995f7d3b2b00a6da688432d35f7344ef110",
+  "fileSHA256": "50e060c42c4aeb41da6b976d13ae1360a7527300de1c13f690c05e74c2eb6292",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "050-wildland-firefighter/ew3d-c132-wildland-firefighter-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

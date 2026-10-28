@@ -27,18 +27,18 @@
   "preview": "103-gecko/ew3d-a160-gecko-001-v1-preview.png",
   "dimensionsGameUnits": {
     "width": 0.1529,
-    "depth": 0.2248,
+    "depth": 0.2256,
     "height": 0.0705
   },
-  "triangles": 1480,
-  "bytes": 198948,
+  "triangles": 2908,
+  "bytes": 379796,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.023928874965164368,
-        0.05221701820716292,
-        0.10792982741593915
+        -0.024533442580113297,
+        0.052915290993284715,
+        0.10714066902645426
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.023928874965164368,
-        0.05221701820716292,
-        0.10792982741593915
+        0.023712383380113295,
+        0.052915290993284715,
+        0.10823541462645427
       ],
       "kind": "eye-reference",
       "normal": [
@@ -64,7 +64,7 @@
       "position": [
         -0.024,
         0.045000000000000005,
-        0.0020600062153159904
+        0.0016726921146194076
       ],
       "kind": "limb-root"
     },
@@ -72,7 +72,7 @@
       "position": [
         -0.06825,
         0.018,
-        -0.007539993784684014
+        -0.007927307885380597
       ],
       "kind": "limb-tip"
     },
@@ -80,7 +80,7 @@
       "position": [
         -0.06825,
         0.0,
-        -0.007539993784684014
+        -0.007927307885380597
       ],
       "kind": "ground-contact"
     },
@@ -88,7 +88,7 @@
       "position": [
         -0.024,
         0.045000000000000005,
-        0.06926000621531599
+        0.06887269211461941
       ],
       "kind": "limb-root"
     },
@@ -96,7 +96,7 @@
       "position": [
         -0.06825,
         0.018,
-        0.078860006215316
+        0.07847269211461941
       ],
       "kind": "limb-tip"
     },
@@ -104,7 +104,7 @@
       "position": [
         -0.06825,
         0.0,
-        0.078860006215316
+        0.07847269211461941
       ],
       "kind": "ground-contact"
     },
@@ -112,7 +112,7 @@
       "position": [
         0.024,
         0.045000000000000005,
-        0.0020600062153159904
+        0.0016726921146194076
       ],
       "kind": "limb-root"
     },
@@ -120,7 +120,7 @@
       "position": [
         0.06825,
         0.018,
-        -0.007539993784684014
+        -0.007927307885380597
       ],
       "kind": "limb-tip"
     },
@@ -128,7 +128,7 @@
       "position": [
         0.06825,
         0.0,
-        -0.007539993784684014
+        -0.007927307885380597
       ],
       "kind": "ground-contact"
     },
@@ -136,7 +136,7 @@
       "position": [
         0.024,
         0.045000000000000005,
-        0.06926000621531599
+        0.06887269211461941
       ],
       "kind": "limb-root"
     },
@@ -144,7 +144,7 @@
       "position": [
         0.06825,
         0.018,
-        0.078860006215316
+        0.07847269211461941
       ],
       "kind": "limb-tip"
     },
@@ -152,7 +152,7 @@
       "position": [
         0.06825,
         0.0,
-        0.078860006215316
+        0.07847269211461941
       ],
       "kind": "ground-contact"
     },
@@ -168,7 +168,7 @@
       "position": [
         0.0,
         0.035250000000000004,
-        0.11237935576581554
+        0.1128012181521607
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -187,21 +187,39 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "낮고 작은 몸·벌어진 발가락과 발바닥 패드"
+    "낮고 작은 몸·벌어진 발가락과 발바닥 패드",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 103,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "legCount": 4,
     "bodyPlan": "sprawling-reptile"
   },
-  "recommendedDisplayScale": 1.3347647259393545,
+  "recommendedDisplayScale": 1.3297728735310361,
   "appliedScale": 1.0,
-  "geometrySHA256": "dcbb10c37dbbf7922064d33e671f6d0cdfa87399d7b8e7897fc4e4ac8cab0f5c",
-  "fileSHA256": "e1eff6c94dee499003c2cc4089dd52b739146e85db4132316511fa7e02a9744a",
+  "geometrySHA256": "5b3a50718235a2b35d7006dd569a86f47543d20f35cf472461aa58f9ffdea8ff",
+  "fileSHA256": "c61ebb86a900cf78ef02f16e742cd1e7f328f2082d02b87466b89353d80fc381",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "103-gecko/ew3d-a160-gecko-001-v1-side.png",
+  "visualSignature": "낮고 작은 몸·벌어진 발가락과 발바닥 패드 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 103,
+    "face": "옆눈을 부드럽게 키우고 머리를 살짝 둥글게",
+    "identity": "짧은 주둥이와 발가락 패드 유지",
+    "caution": "눈을 사람 눈처럼 흰자와 속눈썹으로 채우지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

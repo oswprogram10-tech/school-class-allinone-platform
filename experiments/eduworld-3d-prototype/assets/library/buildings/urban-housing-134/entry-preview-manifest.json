@@ -1,0 +1,3554 @@
+{
+  "purpose": "local review only",
+  "models": [
+    "assets/interiors/shared-home-v1.glb",
+    "assets/library/buildings/urban-housing-134/01-detached/ew3d-bld-res-urban-detached-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/01-detached/ew3d-bld-res-urban-detached-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/01-detached/ew3d-bld-res-urban-detached-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/01-detached/ew3d-bld-res-urban-detached-004-v1.glb",
+    "assets/library/buildings/urban-housing-134/02-bungalow/ew3d-bld-res-urban-bungalow-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/02-bungalow/ew3d-bld-res-urban-bungalow-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/02-bungalow/ew3d-bld-res-urban-bungalow-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/03-narrow/ew3d-bld-res-urban-narrow-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/03-narrow/ew3d-bld-res-urban-narrow-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/03-narrow/ew3d-bld-res-urban-narrow-003-v1.glb",
+    "assets/interiors/shared-courtyard-v1.glb",
+    "assets/library/buildings/urban-housing-134/04-courtyard-home/ew3d-bld-res-urban-courtyard-home-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/04-courtyard-home/ew3d-bld-res-urban-courtyard-home-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/04-courtyard-home/ew3d-bld-res-urban-courtyard-home-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/05-multigeneration/ew3d-bld-res-urban-multigeneration-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/05-multigeneration/ew3d-bld-res-urban-multigeneration-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/05-multigeneration/ew3d-bld-res-urban-multigeneration-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/06-villa/ew3d-bld-res-urban-villa-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/06-villa/ew3d-bld-res-urban-villa-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/06-villa/ew3d-bld-res-urban-villa-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/07-adu/ew3d-bld-res-urban-adu-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/07-adu/ew3d-bld-res-urban-adu-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/07-adu/ew3d-bld-res-urban-adu-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/08-semi/ew3d-bld-res-urban-semi-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/08-semi/ew3d-bld-res-urban-semi-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/08-semi/ew3d-bld-res-urban-semi-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/09-duplex/ew3d-bld-res-urban-duplex-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/09-duplex/ew3d-bld-res-urban-duplex-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/09-duplex/ew3d-bld-res-urban-duplex-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/10-houseplex/ew3d-bld-res-urban-houseplex-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/10-houseplex/ew3d-bld-res-urban-houseplex-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/10-houseplex/ew3d-bld-res-urban-houseplex-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/10-houseplex/ew3d-bld-res-urban-houseplex-004-v1.glb",
+    "assets/library/buildings/urban-housing-134/11-row-townhouse/ew3d-bld-res-urban-row-townhouse-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/11-row-townhouse/ew3d-bld-res-urban-row-townhouse-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/11-row-townhouse/ew3d-bld-res-urban-row-townhouse-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/11-row-townhouse/ew3d-bld-res-urban-row-townhouse-004-v1.glb",
+    "assets/library/buildings/urban-housing-134/11-row-townhouse/ew3d-bld-res-urban-row-townhouse-005-v1.glb",
+    "assets/library/buildings/urban-housing-134/12-mews/ew3d-bld-res-urban-mews-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/12-mews/ew3d-bld-res-urban-mews-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/12-mews/ew3d-bld-res-urban-mews-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/13-walkup/ew3d-bld-res-urban-walkup-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/13-walkup/ew3d-bld-res-urban-walkup-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/13-walkup/ew3d-bld-res-urban-walkup-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/13-walkup/ew3d-bld-res-urban-walkup-004-v1.glb",
+    "assets/library/buildings/urban-housing-134/14-gallery/ew3d-bld-res-urban-gallery-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/14-gallery/ew3d-bld-res-urban-gallery-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/14-gallery/ew3d-bld-res-urban-gallery-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/15-corridor/ew3d-bld-res-urban-corridor-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/15-corridor/ew3d-bld-res-urban-corridor-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/15-corridor/ew3d-bld-res-urban-corridor-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/16-slab/ew3d-bld-res-urban-slab-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/16-slab/ew3d-bld-res-urban-slab-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/16-slab/ew3d-bld-res-urban-slab-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/16-slab/ew3d-bld-res-urban-slab-004-v1.glb",
+    "assets/library/buildings/urban-housing-134/16-slab/ew3d-bld-res-urban-slab-005-v1.glb",
+    "assets/library/buildings/urban-housing-134/17-wing-apartment/ew3d-bld-res-urban-wing-apartment-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/17-wing-apartment/ew3d-bld-res-urban-wing-apartment-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/17-wing-apartment/ew3d-bld-res-urban-wing-apartment-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/17-wing-apartment/ew3d-bld-res-urban-wing-apartment-004-v1.glb",
+    "assets/library/buildings/urban-housing-134/18-court-block/ew3d-bld-res-urban-court-block-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/18-court-block/ew3d-bld-res-urban-court-block-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/18-court-block/ew3d-bld-res-urban-court-block-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/18-court-block/ew3d-bld-res-urban-court-block-004-v1.glb",
+    "assets/library/buildings/urban-housing-134/18-court-block/ew3d-bld-res-urban-court-block-005-v1.glb",
+    "assets/library/buildings/urban-housing-134/19-terraced-apartment/ew3d-bld-res-urban-terraced-apartment-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/19-terraced-apartment/ew3d-bld-res-urban-terraced-apartment-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/19-terraced-apartment/ew3d-bld-res-urban-terraced-apartment-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/19-terraced-apartment/ew3d-bld-res-urban-terraced-apartment-004-v1.glb",
+    "assets/library/buildings/urban-housing-134/20-tower/ew3d-bld-res-urban-tower-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/20-tower/ew3d-bld-res-urban-tower-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/20-tower/ew3d-bld-res-urban-tower-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/20-tower/ew3d-bld-res-urban-tower-004-v1.glb",
+    "assets/library/buildings/urban-housing-134/20-tower/ew3d-bld-res-urban-tower-005-v1.glb",
+    "assets/library/buildings/urban-housing-134/21-podium/ew3d-bld-res-urban-podium-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/21-podium/ew3d-bld-res-urban-podium-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/21-podium/ew3d-bld-res-urban-podium-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/22-linked-towers/ew3d-bld-res-urban-linked-towers-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/22-linked-towers/ew3d-bld-res-urban-linked-towers-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/22-linked-towers/ew3d-bld-res-urban-linked-towers-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/23-shophouse/ew3d-bld-res-urban-shophouse-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/23-shophouse/ew3d-bld-res-urban-shophouse-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/23-shophouse/ew3d-bld-res-urban-shophouse-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/23-shophouse/ew3d-bld-res-urban-shophouse-004-v1.glb",
+    "assets/library/buildings/urban-housing-134/24-shop-top/ew3d-bld-res-urban-shop-top-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/24-shop-top/ew3d-bld-res-urban-shop-top-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/24-shop-top/ew3d-bld-res-urban-shop-top-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/25-mixed-highrise/ew3d-bld-res-urban-mixed-highrise-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/25-mixed-highrise/ew3d-bld-res-urban-mixed-highrise-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/25-mixed-highrise/ew3d-bld-res-urban-mixed-highrise-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/26-live-work/ew3d-bld-res-urban-live-work-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/26-live-work/ew3d-bld-res-urban-live-work-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/26-live-work/ew3d-bld-res-urban-live-work-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/27-loft/ew3d-bld-res-urban-loft-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/27-loft/ew3d-bld-res-urban-loft-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/27-loft/ew3d-bld-res-urban-loft-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/28-student-corridor/ew3d-bld-res-urban-student-corridor-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/28-student-corridor/ew3d-bld-res-urban-student-corridor-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/28-student-corridor/ew3d-bld-res-urban-student-corridor-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/29-student-cluster/ew3d-bld-res-urban-student-cluster-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/29-student-cluster/ew3d-bld-res-urban-student-cluster-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/29-student-cluster/ew3d-bld-res-urban-student-cluster-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/30-worker-dorm/ew3d-bld-res-urban-worker-dorm-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/30-worker-dorm/ew3d-bld-res-urban-worker-dorm-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/30-worker-dorm/ew3d-bld-res-urban-worker-dorm-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/31-staff-home/ew3d-bld-res-urban-staff-home-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/31-staff-home/ew3d-bld-res-urban-staff-home-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/31-staff-home/ew3d-bld-res-urban-staff-home-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/32-coliving/ew3d-bld-res-urban-coliving-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/32-coliving/ew3d-bld-res-urban-coliving-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/32-coliving/ew3d-bld-res-urban-coliving-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/33-cohousing/ew3d-bld-res-urban-cohousing-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/33-cohousing/ew3d-bld-res-urban-cohousing-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/33-cohousing/ew3d-bld-res-urban-cohousing-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/34-senior-independent/ew3d-bld-res-urban-senior-independent-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/34-senior-independent/ew3d-bld-res-urban-senior-independent-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/34-senior-independent/ew3d-bld-res-urban-senior-independent-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/35-senior-care/ew3d-bld-res-urban-senior-care-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/35-senior-care/ew3d-bld-res-urban-senior-care-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/35-senior-care/ew3d-bld-res-urban-senior-care-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/36-supported-home/ew3d-bld-res-urban-supported-home-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/36-supported-home/ew3d-bld-res-urban-supported-home-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/36-supported-home/ew3d-bld-res-urban-supported-home-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/37-residence/ew3d-bld-res-urban-residence-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/37-residence/ew3d-bld-res-urban-residence-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/37-residence/ew3d-bld-res-urban-residence-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/38-tiny/ew3d-bld-res-urban-tiny-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/38-tiny/ew3d-bld-res-urban-tiny-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/38-tiny/ew3d-bld-res-urban-tiny-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/39-exposed-module/ew3d-bld-res-urban-exposed-module-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/39-exposed-module/ew3d-bld-res-urban-exposed-module-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/39-exposed-module/ew3d-bld-res-urban-exposed-module-003-v1.glb",
+    "assets/library/buildings/urban-housing-134/40-mobile-home/ew3d-bld-res-urban-mobile-home-001-v1.glb",
+    "assets/library/buildings/urban-housing-134/40-mobile-home/ew3d-bld-res-urban-mobile-home-002-v1.glb",
+    "assets/library/buildings/urban-housing-134/40-mobile-home/ew3d-bld-res-urban-mobile-home-003-v1.glb",
+    "assets/interiors/pilot-library-v1.glb",
+    "assets/buildings/ew3d-bld-civ-library-neighborhood-001-v1.glb",
+    "assets/interiors/pilot-home-v1.glb",
+    "assets/buildings/ew3d-bld-res-cottage-001-v1.glb",
+    "assets/interiors/pilot-courtyard-v1.glb",
+    "assets/library/buildings/regional-housing-62/01-hanok/ew3d-bld-res-hanok-004-v1.glb"
+  ],
+  "lesson": {
+    "schema": 2,
+    "title": "도시 주거134종 · 공통 단층 출입 전시",
+    "subject": "english",
+    "seed": 731204,
+    "generatorVersion": "0.4.0",
+    "landmarks": [
+      {
+        "id": "park",
+        "name": "공원",
+        "x": 0,
+        "z": -12
+      },
+      {
+        "id": "library",
+        "name": "도서관",
+        "x": -18,
+        "z": -14.4
+      },
+      {
+        "id": "museum",
+        "name": "박물관",
+        "x": 18,
+        "z": -14.4
+      },
+      {
+        "id": "pond",
+        "name": "연못",
+        "x": 18,
+        "z": 12
+      },
+      {
+        "id": "shelter",
+        "name": "집결지",
+        "x": 0,
+        "z": 24
+      }
+    ],
+    "assets": [
+      {
+        "id": "urban-1",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-detached-001-v1",
+        "x": -6,
+        "z": -18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-2",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-detached-002-v1",
+        "x": 6,
+        "z": -18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-3",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-detached-003-v1",
+        "x": -18,
+        "z": -6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-4",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-detached-004-v1",
+        "x": 18,
+        "z": -6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-5",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-bungalow-001-v1",
+        "x": -18,
+        "z": 6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-6",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-bungalow-002-v1",
+        "x": 18,
+        "z": 6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-7",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-bungalow-003-v1",
+        "x": -6,
+        "z": 18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-8",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-narrow-001-v1",
+        "x": 6,
+        "z": 18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-9",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-narrow-002-v1",
+        "x": -18,
+        "z": -18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-10",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-narrow-003-v1",
+        "x": 18,
+        "z": -18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-11",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-courtyard-home-001-v1",
+        "x": -18,
+        "z": 18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-12",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-courtyard-home-002-v1",
+        "x": 18,
+        "z": 18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-13",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-courtyard-home-003-v1",
+        "x": -6,
+        "z": -30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-14",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-multigeneration-001-v1",
+        "x": 6,
+        "z": -30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-15",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-multigeneration-002-v1",
+        "x": -30,
+        "z": -6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-16",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-multigeneration-003-v1",
+        "x": 30,
+        "z": -6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-17",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-villa-001-v1",
+        "x": -30,
+        "z": 6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-18",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-villa-002-v1",
+        "x": 30,
+        "z": 6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-19",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-villa-003-v1",
+        "x": -6,
+        "z": 30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-20",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-adu-001-v1",
+        "x": 6,
+        "z": 30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-21",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-adu-002-v1",
+        "x": -18,
+        "z": -30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-22",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-adu-003-v1",
+        "x": 18,
+        "z": -30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-23",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-semi-001-v1",
+        "x": -30,
+        "z": -18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-24",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-semi-002-v1",
+        "x": 30,
+        "z": -18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-25",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-semi-003-v1",
+        "x": -30,
+        "z": 18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-26",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-duplex-001-v1",
+        "x": 30,
+        "z": 18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-27",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-duplex-002-v1",
+        "x": -18,
+        "z": 30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-28",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-duplex-003-v1",
+        "x": 18,
+        "z": 30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-29",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-houseplex-001-v1",
+        "x": -6,
+        "z": -42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-30",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-houseplex-002-v1",
+        "x": 6,
+        "z": -42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-31",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-houseplex-003-v1",
+        "x": -30,
+        "z": -30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-32",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-houseplex-004-v1",
+        "x": 30,
+        "z": -30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-33",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-row-townhouse-001-v1",
+        "x": -42,
+        "z": -6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-34",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-row-townhouse-002-v1",
+        "x": 42,
+        "z": -6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-35",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-row-townhouse-003-v1",
+        "x": -42,
+        "z": 6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-36",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-row-townhouse-004-v1",
+        "x": 42,
+        "z": 6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-37",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-row-townhouse-005-v1",
+        "x": -30,
+        "z": 30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-38",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-mews-001-v1",
+        "x": 30,
+        "z": 30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-39",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-mews-002-v1",
+        "x": -6,
+        "z": 42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-40",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-mews-003-v1",
+        "x": 6,
+        "z": 42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-41",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-walkup-001-v1",
+        "x": -18,
+        "z": -42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-42",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-walkup-002-v1",
+        "x": 18,
+        "z": -42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-43",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-walkup-003-v1",
+        "x": -42,
+        "z": -18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-44",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-walkup-004-v1",
+        "x": 42,
+        "z": -18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-45",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-gallery-001-v1",
+        "x": -42,
+        "z": 18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-46",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-gallery-002-v1",
+        "x": 42,
+        "z": 18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-47",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-gallery-003-v1",
+        "x": -18,
+        "z": 42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-48",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-corridor-001-v1",
+        "x": 18,
+        "z": 42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-49",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-corridor-002-v1",
+        "x": -30,
+        "z": -42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-50",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-corridor-003-v1",
+        "x": 30,
+        "z": -42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-51",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-slab-001-v1",
+        "x": -42,
+        "z": -30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-52",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-slab-002-v1",
+        "x": 42,
+        "z": -30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-53",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-slab-003-v1",
+        "x": -42,
+        "z": 30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-54",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-slab-004-v1",
+        "x": 42,
+        "z": 30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-55",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-slab-005-v1",
+        "x": -30,
+        "z": 42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-56",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-wing-apartment-001-v1",
+        "x": 30,
+        "z": 42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-57",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-wing-apartment-002-v1",
+        "x": -6,
+        "z": -54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-58",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-wing-apartment-003-v1",
+        "x": 6,
+        "z": -54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-59",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-wing-apartment-004-v1",
+        "x": -54,
+        "z": -6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-60",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-court-block-001-v1",
+        "x": 54,
+        "z": -6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-61",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-court-block-002-v1",
+        "x": -54,
+        "z": 6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-62",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-court-block-003-v1",
+        "x": 54,
+        "z": 6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-63",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-court-block-004-v1",
+        "x": -6,
+        "z": 54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-64",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-court-block-005-v1",
+        "x": 6,
+        "z": 54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-65",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-terraced-apartment-001-v1",
+        "x": -18,
+        "z": -54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-66",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-terraced-apartment-002-v1",
+        "x": 18,
+        "z": -54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-67",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-terraced-apartment-003-v1",
+        "x": -54,
+        "z": -18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-68",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-terraced-apartment-004-v1",
+        "x": 54,
+        "z": -18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-69",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-tower-001-v1",
+        "x": -54,
+        "z": 18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-70",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-tower-002-v1",
+        "x": 54,
+        "z": 18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-71",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-tower-003-v1",
+        "x": -18,
+        "z": 54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-72",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-tower-004-v1",
+        "x": 18,
+        "z": 54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-73",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-tower-005-v1",
+        "x": -42,
+        "z": -42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-74",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-podium-001-v1",
+        "x": 42,
+        "z": -42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-75",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-podium-002-v1",
+        "x": -42,
+        "z": 42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-76",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-podium-003-v1",
+        "x": 42,
+        "z": 42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-77",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-linked-towers-001-v1",
+        "x": -30,
+        "z": -54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-78",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-linked-towers-002-v1",
+        "x": 30,
+        "z": -54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-79",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-linked-towers-003-v1",
+        "x": -54,
+        "z": -30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-80",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-shophouse-001-v1",
+        "x": 54,
+        "z": -30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-81",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-shophouse-002-v1",
+        "x": -54,
+        "z": 30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-82",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-shophouse-003-v1",
+        "x": 54,
+        "z": 30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-83",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-shophouse-004-v1",
+        "x": -30,
+        "z": 54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-84",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-shop-top-001-v1",
+        "x": 30,
+        "z": 54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-85",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-shop-top-002-v1",
+        "x": -6,
+        "z": -66,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-86",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-shop-top-003-v1",
+        "x": 6,
+        "z": -66,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-87",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-mixed-highrise-001-v1",
+        "x": -66,
+        "z": -6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-88",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-mixed-highrise-002-v1",
+        "x": 66,
+        "z": -6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-89",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-mixed-highrise-003-v1",
+        "x": -66,
+        "z": 6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-90",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-live-work-001-v1",
+        "x": 66,
+        "z": 6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-91",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-live-work-002-v1",
+        "x": -6,
+        "z": 66,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-92",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-live-work-003-v1",
+        "x": 6,
+        "z": 66,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-93",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-loft-001-v1",
+        "x": -18,
+        "z": -66,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-94",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-loft-002-v1",
+        "x": 18,
+        "z": -66,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-95",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-loft-003-v1",
+        "x": -66,
+        "z": -18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-96",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-student-corridor-001-v1",
+        "x": 66,
+        "z": -18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-97",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-student-corridor-002-v1",
+        "x": -66,
+        "z": 18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-98",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-student-corridor-003-v1",
+        "x": 66,
+        "z": 18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-99",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-student-cluster-001-v1",
+        "x": -18,
+        "z": 66,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-100",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-student-cluster-002-v1",
+        "x": 18,
+        "z": 66,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-101",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-student-cluster-003-v1",
+        "x": -42,
+        "z": -54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-102",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-worker-dorm-001-v1",
+        "x": 42,
+        "z": -54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-103",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-worker-dorm-002-v1",
+        "x": -54,
+        "z": -42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-104",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-worker-dorm-003-v1",
+        "x": 54,
+        "z": -42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-105",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-staff-home-001-v1",
+        "x": -54,
+        "z": 42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-106",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-staff-home-002-v1",
+        "x": 54,
+        "z": 42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-107",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-staff-home-003-v1",
+        "x": -42,
+        "z": 54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-108",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-coliving-001-v1",
+        "x": 42,
+        "z": 54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-109",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-coliving-002-v1",
+        "x": -30,
+        "z": -66,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-110",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-coliving-003-v1",
+        "x": 30,
+        "z": -66,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-111",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-cohousing-001-v1",
+        "x": -66,
+        "z": -30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-112",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-cohousing-002-v1",
+        "x": 66,
+        "z": -30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-113",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-cohousing-003-v1",
+        "x": -66,
+        "z": 30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-114",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-senior-independent-001-v1",
+        "x": 66,
+        "z": 30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-115",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-senior-independent-002-v1",
+        "x": -30,
+        "z": 66,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-116",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-senior-independent-003-v1",
+        "x": 30,
+        "z": 66,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-117",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-senior-care-001-v1",
+        "x": -54,
+        "z": -54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-118",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-senior-care-002-v1",
+        "x": 54,
+        "z": -54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-119",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-senior-care-003-v1",
+        "x": -54,
+        "z": 54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-120",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-supported-home-001-v1",
+        "x": 54,
+        "z": 54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-121",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-supported-home-002-v1",
+        "x": -6,
+        "z": -78,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-122",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-supported-home-003-v1",
+        "x": 6,
+        "z": -78,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-123",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-residence-001-v1",
+        "x": -42,
+        "z": -66,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-124",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-residence-002-v1",
+        "x": 42,
+        "z": -66,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-125",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-residence-003-v1",
+        "x": -66,
+        "z": -42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-126",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-tiny-001-v1",
+        "x": 66,
+        "z": -42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-127",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-tiny-002-v1",
+        "x": -78,
+        "z": -6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-128",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-tiny-003-v1",
+        "x": 78,
+        "z": -6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-129",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-exposed-module-001-v1",
+        "x": -78,
+        "z": 6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-130",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-exposed-module-002-v1",
+        "x": 78,
+        "z": 6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-131",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-exposed-module-003-v1",
+        "x": -66,
+        "z": 42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-132",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-mobile-home-001-v1",
+        "x": 66,
+        "z": 42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-133",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-mobile-home-002-v1",
+        "x": -42,
+        "z": 66,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "urban-134",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-urban-mobile-home-003-v1",
+        "x": 42,
+        "z": 66,
+        "rotation": 0,
+        "scale": 0.4
+      }
+    ],
+    "closures": [],
+    "curriculum": {
+      "grades": [
+        5,
+        6
+      ],
+      "source": "https://ncic.re.kr/",
+      "standardCode": "",
+      "reviewed": false,
+      "notes": "제안 학년 5~6. 친구에게 길을 안내하고 방향 표현을 듣고 수행하는 연습 자료입니다. 실제 수업 전 해당 학년 영어 성취기준 원문과 표현 난이도를 대조하세요."
+    },
+    "map": {
+      "version": "0.4.0",
+      "width": 20,
+      "depth": 20,
+      "cellSize": 12,
+      "shape": "rectangle",
+      "terrain": "standard",
+      "relief": "flat",
+      "elevation": 0,
+      "layout": "town",
+      "roadMode": "auto",
+      "cellEdits": [],
+      "heightEdits": []
+    },
+    "seafloorVersion": 1,
+    "seafloor": {
+      "version": 1,
+      "maxDepth": 14,
+      "contourInterval": 3,
+      "spots": []
+    },
+    "featuresVersion": 1,
+    "features": [],
+    "processLessonsVersion": 1,
+    "processLessons": [
+      {
+        "id": "river_development",
+        "kind": "alluvial_fan_to_floodplain",
+        "title": "선상지에서 범람원으로 이어지는 하천 발달",
+        "focus": {
+          "x": 0,
+          "z": -12
+        },
+        "steps": [
+          {
+            "id": "step_1",
+            "title": "1단계: 원래 지형",
+            "guide": "산지 골짜기 입구와 하류 평지를 관찰하세요. 경사가 급한 골짜기를 빠져나오는 물길의 모습을 살펴봅니다.",
+            "question": "경사가 급한 산지에서 평지로 이어지는 골짜기 입구의 지형 경사는 어떻게 달라지나요?",
+            "progress": 0
+          },
+          {
+            "id": "step_2",
+            "title": "2단계: 선상지 퇴적",
+            "guide": "골짜기 입구에 부채꼴 모양으로 모래와 자갈이 쌓이고 물길이 여러 갈래로 갈라지는 모습을 관찰하세요.",
+            "question": "골짜기를 빠져나온 하천의 유속이 급격히 느려지면서 어떤 지형이 형성되나요?",
+            "progress": 0.5
+          },
+          {
+            "id": "step_3",
+            "title": "3단계: 범람원 형성",
+            "guide": "하류의 넓고 평평한 평야와 굽이치는 하천, 하천 주변에 형성된 평야를 관찰하세요.",
+            "question": "하류 평야에서 하천이 곡류하고 홍수 시 퇴적이 반복되면서 어떤 지형이 발달하나요?",
+            "progress": 1
+          }
+        ]
+      },
+      {
+        "id": "meander_oxbow",
+        "kind": "meander_oxbow",
+        "title": "곡류 절단과 우각호 형성",
+        "focus": {
+          "x": 0,
+          "z": 12
+        },
+        "steps": [
+          {
+            "id": "step_1",
+            "title": "1단계: 곡류 하천",
+            "guide": "평야를 크게 굽이쳐 흐르는 곡류 하천의 바깥쪽(공격사면)과 안쪽(포인트바)을 관찰하세요.",
+            "question": "굽이치는 하천의 바깥쪽과 안쪽에서는 각각 어떤 작용(침식/퇴적)이 활발할까요?",
+            "progress": 0
+          },
+          {
+            "id": "step_2",
+            "title": "2단계: 목 좁아짐",
+            "guide": "공격사면의 계속된 침식으로 굽이치는 물길 사이의 좁은 목(neck)이 점점 더 가까워집니다.",
+            "question": "침식이 계속되면 마주 보는 하천의 굴곡부 사이의 거리는 어떻게 변하나요?",
+            "progress": 0.5
+          },
+          {
+            "id": "step_3",
+            "title": "3단계: 절단된 하천과 우각호",
+            "guide": "홍수 등으로 물길이 직선으로 곧게 뚫리고, 남겨진 곡류 하도가 소뿔 모양의 호수로 분리됩니다.",
+            "question": "하천이 곧게 뚫린 후 원래의 물길이 분리되어 남은 호수를 무엇이라고 부를까요?",
+            "progress": 1
+          }
+        ]
+      }
+    ],
+    "interiors": {
+      "bindings": [
+        {
+          "instanceId": "urban-1",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -6,
+              "z": -12
+            },
+            {
+              "x": -6,
+              "z": -16.087
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-2",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 6.166,
+              "z": -12
+            },
+            {
+              "x": 6.166,
+              "z": -15.971
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-3",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -18,
+              "z": 0
+            },
+            {
+              "x": -18,
+              "z": -4.067
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-4",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 18.594,
+              "z": 0
+            },
+            {
+              "x": 18.594,
+              "z": -4.086
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-5",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -18,
+              "z": 12
+            },
+            {
+              "x": -18,
+              "z": 7.774
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-6",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 18.28,
+              "z": 12
+            },
+            {
+              "x": 18.28,
+              "z": 8.003
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-7",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -6,
+              "z": 24
+            },
+            {
+              "x": -6,
+              "z": 19.935
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-8",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 6,
+              "z": 24
+            },
+            {
+              "x": 6,
+              "z": 20.253
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-9",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -17.96,
+              "z": -12
+            },
+            {
+              "x": -17.96,
+              "z": -15.886
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-10",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 18.375,
+              "z": -12
+            },
+            {
+              "x": 18.375,
+              "z": -15.756
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-11",
+          "profileId": "shared-courtyard",
+          "approach": [
+            {
+              "x": -18,
+              "z": 24
+            },
+            {
+              "x": -18,
+              "z": 20.37
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-12",
+          "profileId": "shared-courtyard",
+          "approach": [
+            {
+              "x": 18,
+              "z": 24
+            },
+            {
+              "x": 18,
+              "z": 20.44
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-13",
+          "profileId": "shared-courtyard",
+          "approach": [
+            {
+              "x": -6,
+              "z": -24
+            },
+            {
+              "x": -6,
+              "z": -27.49
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-14",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 5.436,
+              "z": -24
+            },
+            {
+              "x": 5.436,
+              "z": -28.1016
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-15",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -30.16,
+              "z": 0
+            },
+            {
+              "x": -30.16,
+              "z": -3.887
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-16",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 30.02,
+              "z": 0
+            },
+            {
+              "x": 30.02,
+              "z": -3.877
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-17",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -36,
+              "z": 7.974
+            },
+            {
+              "x": -36,
+              "z": 9.974
+            },
+            {
+              "x": -30,
+              "z": 9.974
+            },
+            {
+              "x": -30,
+              "z": 7.974
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-18",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 24,
+              "z": 8.154
+            },
+            {
+              "x": 24,
+              "z": 10.154
+            },
+            {
+              "x": 30,
+              "z": 10.154
+            },
+            {
+              "x": 30,
+              "z": 8.154
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-19",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -6.03,
+              "z": 36
+            },
+            {
+              "x": -6.03,
+              "z": 32.11
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-20",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 6,
+              "z": 36
+            },
+            {
+              "x": 6,
+              "z": 31.733
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-21",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -18,
+              "z": -24
+            },
+            {
+              "x": -18,
+              "z": -27.886
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-22",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 18.391,
+              "z": -24
+            },
+            {
+              "x": 18.391,
+              "z": -27.998
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-23",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -30.62,
+              "z": -12
+            },
+            {
+              "x": -30.62,
+              "z": -16.087
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-24",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 29.38,
+              "z": -12
+            },
+            {
+              "x": 29.38,
+              "z": -16.0016
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-25",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -36,
+              "z": 19.914
+            },
+            {
+              "x": -36,
+              "z": 21.914
+            },
+            {
+              "x": -30.62,
+              "z": 21.914
+            },
+            {
+              "x": -30.62,
+              "z": 19.914
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-26",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 29.821,
+              "z": 24
+            },
+            {
+              "x": 29.821,
+              "z": 20.112
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-27",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -18,
+              "z": 36
+            },
+            {
+              "x": -18,
+              "z": 32.352
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-28",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 17.15,
+              "z": 36
+            },
+            {
+              "x": 17.15,
+              "z": 31.994
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-29",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -6,
+              "z": -36
+            },
+            {
+              "x": -6,
+              "z": -39.886
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-30",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 6,
+              "z": -36
+            },
+            {
+              "x": 6,
+              "z": -39.886
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-31",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -29.09,
+              "z": -24
+            },
+            {
+              "x": -29.09,
+              "z": -27.866
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-32",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 24,
+              "z": -27.726
+            },
+            {
+              "x": 24,
+              "z": -25.726
+            },
+            {
+              "x": 30,
+              "z": -25.726
+            },
+            {
+              "x": 30,
+              "z": -27.726
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-33",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -42.74,
+              "z": 0
+            },
+            {
+              "x": -42.74,
+              "z": -4.117
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-34",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 40.89,
+              "z": 0
+            },
+            {
+              "x": 40.89,
+              "z": -4.117
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-35",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -42.74,
+              "z": 12
+            },
+            {
+              "x": -42.74,
+              "z": 8.313
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-36",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 40.89,
+              "z": 12
+            },
+            {
+              "x": 40.89,
+              "z": 7.883
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-37",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -31.11,
+              "z": 36
+            },
+            {
+              "x": -31.11,
+              "z": 31.884
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-38",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 30,
+              "z": 36
+            },
+            {
+              "x": 30,
+              "z": 31.733
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-39",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -12,
+              "z": 43.894
+            },
+            {
+              "x": -12,
+              "z": 45.894
+            },
+            {
+              "x": -6,
+              "z": 45.894
+            },
+            {
+              "x": -6,
+              "z": 43.894
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-40",
+          "profileId": "shared-courtyard",
+          "approach": [
+            {
+              "x": 6,
+              "z": 48
+            },
+            {
+              "x": 6,
+              "z": 44.17
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-41",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -18,
+              "z": -36
+            },
+            {
+              "x": -18,
+              "z": -39.956
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-42",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 18.65,
+              "z": -36
+            },
+            {
+              "x": 18.65,
+              "z": -39.6329
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-43",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -42.983,
+              "z": -12
+            },
+            {
+              "x": -42.983,
+              "z": -15.916
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-44",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 41.98,
+              "z": -12
+            },
+            {
+              "x": 41.98,
+              "z": -15.956
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-45",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -48,
+              "z": 19.974
+            },
+            {
+              "x": -48,
+              "z": 21.974
+            },
+            {
+              "x": -43.25,
+              "z": 21.974
+            },
+            {
+              "x": -43.25,
+              "z": 19.974
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-46",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 41.18,
+              "z": 24
+            },
+            {
+              "x": 41.18,
+              "z": 20.21
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-47",
+          "profileId": "shared-courtyard",
+          "approach": [
+            {
+              "x": -18,
+              "z": 48
+            },
+            {
+              "x": -18,
+              "z": 44.51
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-48",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 12,
+              "z": 44.314
+            },
+            {
+              "x": 12,
+              "z": 46.314
+            },
+            {
+              "x": 18,
+              "z": 46.314
+            },
+            {
+              "x": 18,
+              "z": 44.314
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-49",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -28.84,
+              "z": -36
+            },
+            {
+              "x": -28.84,
+              "z": -39.886
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-50",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 30,
+              "z": -36
+            },
+            {
+              "x": 30,
+              "z": -39.806
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-51",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -36,
+              "z": -28
+            },
+            {
+              "x": -36,
+              "z": -26
+            },
+            {
+              "x": -42,
+              "z": -26
+            },
+            {
+              "x": -42,
+              "z": -28
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-52",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 42,
+              "z": -24
+            },
+            {
+              "x": 42,
+              "z": -28
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-53",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -42,
+              "z": 36
+            },
+            {
+              "x": -42,
+              "z": 31.994
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-54",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 42,
+              "z": 36
+            },
+            {
+              "x": 42,
+              "z": 31.994
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-55",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -30,
+              "z": 48
+            },
+            {
+              "x": -30,
+              "z": 43.994
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-56",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 24,
+              "z": 44.39
+            },
+            {
+              "x": 24,
+              "z": 46.39
+            },
+            {
+              "x": 30,
+              "z": 46.39
+            },
+            {
+              "x": 30,
+              "z": 44.39
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-57",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -6,
+              "z": -48
+            },
+            {
+              "x": -6,
+              "z": -51.5
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-58",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 6,
+              "z": -48
+            },
+            {
+              "x": 6,
+              "z": -51.3229
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-59",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -54,
+              "z": 0
+            },
+            {
+              "x": -54,
+              "z": -3.118
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-60",
+          "profileId": "shared-courtyard",
+          "approach": [
+            {
+              "x": 54,
+              "z": 0
+            },
+            {
+              "x": 54,
+              "z": -3.29
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-61",
+          "profileId": "shared-courtyard",
+          "approach": [
+            {
+              "x": -54,
+              "z": 12
+            },
+            {
+              "x": -54,
+              "z": 8.76
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-62",
+          "profileId": "shared-courtyard",
+          "approach": [
+            {
+              "x": 54,
+              "z": 12
+            },
+            {
+              "x": 54,
+              "z": 8.81
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-63",
+          "profileId": "shared-courtyard",
+          "approach": [
+            {
+              "x": -12,
+              "z": 56.8
+            },
+            {
+              "x": -12,
+              "z": 58.8
+            },
+            {
+              "x": -6,
+              "z": 58.8
+            },
+            {
+              "x": -6,
+              "z": 56.8
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-64",
+          "profileId": "shared-courtyard",
+          "approach": [
+            {
+              "x": 6,
+              "z": 60
+            },
+            {
+              "x": 6,
+              "z": 56.91
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-65",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -18,
+              "z": -48
+            },
+            {
+              "x": -18,
+              "z": -51.673
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-66",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 18,
+              "z": -48
+            },
+            {
+              "x": 18,
+              "z": -51.906
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-67",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -60,
+              "z": -12
+            },
+            {
+              "x": -54.9,
+              "z": -12
+            },
+            {
+              "x": -54.9,
+              "z": -15.606
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-68",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 54,
+              "z": -12
+            },
+            {
+              "x": 54,
+              "z": -15.794
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-69",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -60,
+              "z": 20.214
+            },
+            {
+              "x": -60,
+              "z": 22.214
+            },
+            {
+              "x": -54,
+              "z": 22.214
+            },
+            {
+              "x": -54,
+              "z": 20.214
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-70",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 54,
+              "z": 24
+            },
+            {
+              "x": 54,
+              "z": 20.51
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-71",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -24,
+              "z": 56.4788
+            },
+            {
+              "x": -24,
+              "z": 58.4788
+            },
+            {
+              "x": -18,
+              "z": 58.4788
+            },
+            {
+              "x": -18,
+              "z": 56.4788
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-72",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 24,
+              "z": 56.2298
+            },
+            {
+              "x": 24,
+              "z": 58.2298
+            },
+            {
+              "x": 18,
+              "z": 58.2298
+            },
+            {
+              "x": 18,
+              "z": 56.2298
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-73",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -42,
+              "z": -36
+            },
+            {
+              "x": -42,
+              "z": -39.766
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-74",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 42,
+              "z": -36
+            },
+            {
+              "x": 42,
+              "z": -39.506
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-75",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -36,
+              "z": 44.494
+            },
+            {
+              "x": -36,
+              "z": 46.494
+            },
+            {
+              "x": -42,
+              "z": 46.494
+            },
+            {
+              "x": -42,
+              "z": 44.494
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-76",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 42,
+              "z": 48
+            },
+            {
+              "x": 42,
+              "z": 44.494
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-77",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -30,
+              "z": -48
+            },
+            {
+              "x": -30,
+              "z": -51.646
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-78",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 30,
+              "z": -48
+            },
+            {
+              "x": 30,
+              "z": -51.646
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-79",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -54,
+              "z": -24
+            },
+            {
+              "x": -54,
+              "z": -27.646
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-80",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 48,
+              "z": -27.914
+            },
+            {
+              "x": 48,
+              "z": -25.914
+            },
+            {
+              "x": 54.408,
+              "z": -25.914
+            },
+            {
+              "x": 54.408,
+              "z": -27.914
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-81",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -53.2462,
+              "z": 36
+            },
+            {
+              "x": -53.2462,
+              "z": 32.055
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-82",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 54.952,
+              "z": 36
+            },
+            {
+              "x": 54.952,
+              "z": 31.966
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-83",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -29.32,
+              "z": 60
+            },
+            {
+              "x": -29.32,
+              "z": 56.155
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-84",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 30,
+              "z": 60
+            },
+            {
+              "x": 30,
+              "z": 56.102
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-85",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -6,
+              "z": -60
+            },
+            {
+              "x": -6,
+              "z": -63.71
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-86",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 6,
+              "z": -60
+            },
+            {
+              "x": 6,
+              "z": -63.856
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-87",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -65.2,
+              "z": 0
+            },
+            {
+              "x": -65.2,
+              "z": -3.526
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-88",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 66.8,
+              "z": 0
+            },
+            {
+              "x": 66.8,
+              "z": -3.515
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-89",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -60,
+              "z": 12
+            },
+            {
+              "x": -65.2,
+              "z": 12
+            },
+            {
+              "x": -65.2,
+              "z": 8.474
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-90",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 66.64,
+              "z": 12
+            },
+            {
+              "x": 66.64,
+              "z": 8.053
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-91",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -6.454,
+              "z": 72
+            },
+            {
+              "x": -6.454,
+              "z": 67.97
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-92",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 6,
+              "z": 72
+            },
+            {
+              "x": 6,
+              "z": 68.184
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-93",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -18,
+              "z": -60
+            },
+            {
+              "x": -18,
+              "z": -63.907
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-94",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 12,
+              "z": -63.747
+            },
+            {
+              "x": 12,
+              "z": -61.747
+            },
+            {
+              "x": 18,
+              "z": -61.747
+            },
+            {
+              "x": 18,
+              "z": -63.747
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-95",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -66,
+              "z": -12
+            },
+            {
+              "x": -66,
+              "z": -15.886
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-96",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 60,
+              "z": -15.746
+            },
+            {
+              "x": 60,
+              "z": -13.746
+            },
+            {
+              "x": 66,
+              "z": -13.746
+            },
+            {
+              "x": 66,
+              "z": -15.746
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-97",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -66,
+              "z": 24
+            },
+            {
+              "x": -66,
+              "z": 20.104
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-98",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 67.13,
+              "z": 24
+            },
+            {
+              "x": 67.13,
+              "z": 20.174
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-99",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -18,
+              "z": 72
+            },
+            {
+              "x": -18,
+              "z": 68.404
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-100",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 18,
+              "z": 72
+            },
+            {
+              "x": 18,
+              "z": 68.244
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-101",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -42,
+              "z": -48
+            },
+            {
+              "x": -42,
+              "z": -51.886
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-102",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 41.18,
+              "z": -48
+            },
+            {
+              "x": 41.18,
+              "z": -51.91
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-103",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -53.35,
+              "z": -36
+            },
+            {
+              "x": -53.35,
+              "z": -39.686
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-104",
+          "profileId": "shared-courtyard",
+          "approach": [
+            {
+              "x": 54,
+              "z": -36
+            },
+            {
+              "x": 54,
+              "z": -39.49
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-105",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -54.8,
+              "z": 48
+            },
+            {
+              "x": -54.8,
+              "z": 44.094
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-106",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 54.89,
+              "z": 48
+            },
+            {
+              "x": 54.89,
+              "z": 44.094
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-107",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -42,
+              "z": 60
+            },
+            {
+              "x": -42,
+              "z": 56.314
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-108",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 42,
+              "z": 60
+            },
+            {
+              "x": 42,
+              "z": 56.374
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-109",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -30,
+              "z": -60
+            },
+            {
+              "x": -30,
+              "z": -63.786
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-110",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 30,
+              "z": -60
+            },
+            {
+              "x": 30,
+              "z": -63.646
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-111",
+          "profileId": "shared-courtyard",
+          "approach": [
+            {
+              "x": -66,
+              "z": -24
+            },
+            {
+              "x": -66,
+              "z": -27.687
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-112",
+          "profileId": "shared-courtyard",
+          "approach": [
+            {
+              "x": 66,
+              "z": -24
+            },
+            {
+              "x": 66,
+              "z": -27.53
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-113",
+          "profileId": "shared-courtyard",
+          "approach": [
+            {
+              "x": -65.14,
+              "z": 36
+            },
+            {
+              "x": -65.14,
+              "z": 32.374
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-114",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 66,
+              "z": 36
+            },
+            {
+              "x": 66,
+              "z": 32.318
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-115",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -30,
+              "z": 72
+            },
+            {
+              "x": -30,
+              "z": 68.318
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-116",
+          "profileId": "shared-courtyard",
+          "approach": [
+            {
+              "x": 30,
+              "z": 72
+            },
+            {
+              "x": 30,
+              "z": 68.59
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-117",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -60,
+              "z": -51.656
+            },
+            {
+              "x": -60,
+              "z": -49.656
+            },
+            {
+              "x": -54,
+              "z": -49.656
+            },
+            {
+              "x": -54,
+              "z": -51.656
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-118",
+          "profileId": "shared-courtyard",
+          "approach": [
+            {
+              "x": 54,
+              "z": -48
+            },
+            {
+              "x": 54,
+              "z": -51.37
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-119",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -54.02,
+              "z": 60
+            },
+            {
+              "x": -54.02,
+              "z": 56.474
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-120",
+          "profileId": "shared-courtyard",
+          "approach": [
+            {
+              "x": 48,
+              "z": 56.5
+            },
+            {
+              "x": 48,
+              "z": 58.5
+            },
+            {
+              "x": 54,
+              "z": 58.5
+            },
+            {
+              "x": 54,
+              "z": 56.5
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-121",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -6,
+              "z": -72
+            },
+            {
+              "x": -6,
+              "z": -75.632
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-122",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 5.29,
+              "z": -72
+            },
+            {
+              "x": 5.29,
+              "z": -75.442
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-123",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -42,
+              "z": -60
+            },
+            {
+              "x": -42,
+              "z": -63.846
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-124",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 48,
+              "z": -63.736
+            },
+            {
+              "x": 48,
+              "z": -61.736
+            },
+            {
+              "x": 42.89,
+              "z": -61.736
+            },
+            {
+              "x": 42.89,
+              "z": -63.736
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-125",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -66,
+              "z": -36
+            },
+            {
+              "x": -66,
+              "z": -39.626
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-126",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 66,
+              "z": -36
+            },
+            {
+              "x": 66,
+              "z": -40.246
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-127",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -78,
+              "z": 0
+            },
+            {
+              "x": -78,
+              "z": -4.067
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-128",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 78.384,
+              "z": 0
+            },
+            {
+              "x": 78.384,
+              "z": -4.076
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-129",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -84,
+              "z": 7.994
+            },
+            {
+              "x": -84,
+              "z": 9.994
+            },
+            {
+              "x": -78,
+              "z": 9.994
+            },
+            {
+              "x": -78,
+              "z": 7.994
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-130",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 77.43,
+              "z": 12
+            },
+            {
+              "x": 77.43,
+              "z": 8.074
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-131",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -66,
+              "z": 48
+            },
+            {
+              "x": -66,
+              "z": 44.094
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-132",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 65.76,
+              "z": 48
+            },
+            {
+              "x": 65.76,
+              "z": 43.736
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-133",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -42.24,
+              "z": 72
+            },
+            {
+              "x": -42.24,
+              "z": 67.756
+            }
+          ]
+        },
+        {
+          "instanceId": "urban-134",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 41.76,
+              "z": 72
+            },
+            {
+              "x": 41.76,
+              "z": 67.869
+            }
+          ]
+        }
+      ]
+    },
+    "interiorsVersion": 1
+  },
+  "productionDeployed": false,
+  "scope": "134 exterior models at placement scale 0.4; shared single-storey home/courtyard interior only"
+}

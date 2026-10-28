@@ -18,6 +18,13 @@ class Person(Asset):
 def rod(m,a,b,r=.014,color=FRAME,mat=1):m.cyl(a,b,r,color,mat,7)
 def beam(m,a,b,w=.04,color=FRAME,mat=0):m.beam(a,b,w,color=color,mat=mat)
 
+def limb(m,a,b,w,color,mat=0):
+    """Tapered garment/limb with a rounded connected joint, rather than a bar."""
+    a,b=vec(a),vec(b)
+    m.cyl(a,b,w*.54,color,mat,10,r1=w*.40)
+    m.ell(a,(w*.53,w*.54,w*.51),color,mat,rings=4,sides=10)
+    m.ell(b,(w*.41,w*.43,w*.40),color,mat,rings=4,sides=10)
+
 def head(m,style=0):
     m.cyl((0,1.29,0),(0,1.41,0),.061,m.skin,0,9)
     m.ell((0,1.52,0),(.179,.193,.157),m.skin,rings=6,sides=12)
@@ -41,8 +48,9 @@ def head(m,style=0):
         m.ell((s*.054,1.542,.155),(.022,.027,.012),IVORY,2,rings=3,sides=7)
         m.ell((s*.054,1.541,.166),(.011,.016,.006),DARK,2,rings=3,sides=6)
         m.anchor('eye.'+('left' if s<0 else 'right'),(s*.054,1.541,.173),kind='face-reference',normal=[0,0,1])
-    m.ell((0,1.506,.164),(.020,.025,.021),m.skin,rings=3,sides=7)
-    m.line([(-.033,1.473,.154),(0,1.466,.160),(.033,1.473,.154)],.004,DARK,2,sides=5)
+    m.ell((0,1.482,.160),(.020,.033,.025),m.skin,rings=4,sides=8)
+    m.line([(-.030,1.435,.143),(0,1.427,.148),(.030,1.435,.143)],.004,DARK,2,sides=6)
+    for s in(-1,1):m.line([(s*.032,1.584,.151),(s*.055,1.590,.148),(s*.077,1.584,.139)],.005,m.hair,2,sides=5)
     m.anchor('head',(0,1.52,0),kind='head-reference');m.feature(['짧은 머리','뒤로 묶은 머리','턱선 길이 머리','둥근 곱슬 머리'][style])
 
 def pose_points(m,pose):
@@ -72,23 +80,30 @@ def body(m,wear='shirt',pose='single',head_style=0):
     for i,s in enumerate((-1,1)):
         z=.055*(1 if s>0 else -1) if v else 0
         ankle=vec((s*(.115+v*.018),.11,z));knee=vec((s*.115,.47,z*.45));hip=vec((s*.105,.84,0))
-        m.box(ankle+vec((0,-.055,.035)),(.145,.11,.245),DARK if wear!='swim' else IVORY)
-        beam(m,hip,knee,.115,colour if short else DARK)
-        beam(m,knee,ankle,.095,m.skin if short else DARK)
-        if short:beam(m,hip,(hip+knee)/2,.13,m.paint)
+        shoe=DARK if wear!='swim' else IVORY
+        m.ell(ankle+vec((0,-.050,.032)),(.069,.060,.119),shoe,rings=5,sides=12)
+        limb(m,hip,knee,.135,colour if short else DARK)
+        limb(m,knee,ankle,.105,m.skin if short else DARK)
+        if short:limb(m,hip,(hip+knee)/2,.15,m.paint)
         legs.append((float(ankle[0]),0.,float(ankle[2]+.035)))
-    m.box((0,.845,0),(.335,.18,.215),DARK if not short else m.paint)
+    m.ell((0,.845,0),(.180,.115,.113),DARK if not short else m.paint,rings=5,sides=12)
     # Slightly tapered connected torso; thick clothes remain separate large colour fields.
-    rings=[(-.18,.91,-.105),(.18,.91,-.105),(.18,.91,.105),(-.18,.91,.105)]
-    top=[(-.212,1.31,-.115),(.212,1.31,-.115),(.212,1.31,.115),(-.212,1.31,.115)]
-    m.face(rings,colour,0,(0,1.1,0));m.face(top,colour,0,(0,1.1,0))
-    for i in range(4):m.face([rings[i],rings[(i+1)%4],top[(i+1)%4],top[i]],colour,0,(0,1.1,0))
+    sections=[]
+    for yy,ww,dd in ((.88,.167,.103),(.98,.176,.109),(1.15,.194,.119),(1.25,.211,.117),(1.295,.194,.108),(1.325,.085,.075)):
+        cc=.035
+        sections.append([vec((x,yy,z)) for x,z in ((-ww+cc,-dd),(ww-cc,-dd),(ww,-dd+cc),(ww,dd-cc),(ww-cc,dd),(-ww+cc,dd),(-ww,dd-cc),(-ww,-dd+cc))])
+    m.face(sections[0],colour,0,(0,1.1,0));m.face(sections[-1],colour,0,(0,1.1,0))
+    for aa,bb in zip(sections,sections[1:]):
+        for i in range(8):m.face([aa[i],aa[(i+1)%8],bb[(i+1)%8],bb[i]],colour,0,(0,1.1,0))
     hands=pose_points(m,pose)
     for i,h in enumerate(hands):
         shoulder=m.joints['shoulder.'+str(i)];elbow=m.joints['elbow.'+str(i)]
-        beam(m,shoulder,elbow,.112,colour)
-        beam(m,elbow,h,.080,colour if wear in('coat','coverall','fire','suit','medical','rain') else m.skin)
-        m.ell(h,(.054,.068,.047),m.skin,rings=4,sides=8)
+        limb(m,shoulder,elbow,.128,colour)
+        limb(m,elbow,h,.092,colour if wear in('coat','coverall','fire','suit','medical','rain') else m.skin)
+        m.ell(h,(.040,.055,.030),m.skin,rings=5,sides=10)
+        # Four short curled finger pads and an opposed thumb remain attached to the palm.
+        for j in range(4):m.ell(h+vec((-.024+j*.016,-.026,.020)),(.009,.025,.014),m.skin,rings=3,sides=6)
+        m.ell(h+vec(((-1 if i==0 else 1)*.038,.003,.009)),(.017,.028,.018),m.skin,rings=3,sides=7)
         m.anchor('grip.'+('left' if i==0 else 'right'),h.tolist(),kind='hand-grip-reference')
     head(m,head_style)
     if wear in('coat','chef','medical'):

@@ -26,19 +26,19 @@
   "glb": "051-sloth/ew3d-a160-sloth-001-v1.glb",
   "preview": "051-sloth/ew3d-a160-sloth-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.681,
-    "depth": 0.7302,
-    "height": 0.8336
+    "width": 0.6897,
+    "depth": 0.7341,
+    "height": 0.8357
   },
-  "triangles": 1396,
-  "bytes": 185864,
+  "triangles": 3088,
+  "bytes": 399940,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.060436136767379904,
-        0.18208722735347604,
-        0.3575769202177747
+        -0.06518018392667801,
+        0.1864886214655359,
+        0.35482845172820465
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.060436136767379904,
-        0.18208722735347604,
-        0.3575769202177747
+        0.057086424834761014,
+        0.1864886214655359,
+        0.35837445790210043
       ],
       "kind": "eye-reference",
       "normal": [
@@ -64,7 +64,7 @@
       "position": [
         -0.18,
         0.82,
-        0.21963143804623006
+        0.2170646875661602
       ],
       "kind": "hanging-grip"
     },
@@ -72,7 +72,7 @@
       "position": [
         -0.18,
         0.82,
-        -0.33036856195376996
+        -0.3329353124338398
       ],
       "kind": "hanging-grip"
     },
@@ -80,7 +80,7 @@
       "position": [
         0.18,
         0.82,
-        0.21963143804623006
+        0.2170646875661602
       ],
       "kind": "hanging-grip"
     },
@@ -88,7 +88,7 @@
       "position": [
         0.18,
         0.82,
-        -0.33036856195376996
+        -0.3329353124338398
       ],
       "kind": "hanging-grip"
     },
@@ -103,8 +103,8 @@
     "front-direction": {
       "position": [
         0.0,
-        0.4167888994543604,
-        0.3650844202177747
+        0.4178415230105891,
+        0.3670646875661602
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -123,9 +123,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "매달린 네 팔다리·갈고리 발톱·짧은 목"
+    "매달린 네 팔다리·갈고리 발톱·짧은 목",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 51,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.19,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "forelimbCount": 2,
     "hindLegCount": 2,
@@ -133,12 +141,22 @@
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "6a4cf3e3f55ac7a799e043fa2f2d9c7a8f7e04c1c50279cf585cfce27b7b67d4",
-  "fileSHA256": "c59a654a1e277f9e3e9dddcc3b986bde5b4922dc28e29dbafe5de5ea47ec2994",
+  "geometrySHA256": "4016d34bf54d23c217f5e233612c0a5be8871d10706cee86719e58c5a5315f36",
+  "fileSHA256": "d87c9f0c4b3ffc821d0a1e5d69838624c9bf24b67e60669382c5d5df58f26c5e",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "051-sloth/ew3d-a160-sloth-001-v1-side.png",
+  "visualSignature": "매달린 네 팔다리·갈고리 발톱·짧은 목 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 51,
+    "face": "작고 둥근 눈과 눈가 무늬를 부드럽게 표현",
+    "identity": "짧은 코와 둥근 머리, 매달린 자세 유지",
+    "caution": "입을 과장해 얼굴 전체가 미소처럼 보이지 않게"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

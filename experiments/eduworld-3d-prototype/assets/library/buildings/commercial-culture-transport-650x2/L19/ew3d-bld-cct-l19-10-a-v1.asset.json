@@ -1,0 +1,52 @@
+{
+  "number": 943,
+  "assetId": "ew3d-bld-cct-l19-10-a-v1",
+  "candidateId": "L19-10",
+  "groupId": "L19",
+  "domain": "문화·여가",
+  "family": "휴양·치유·야외 레저",
+  "name": "스키장 베이스로지",
+  "koreanName": "스키장 베이스로지",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "lodge",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "접수·탈의·장비대여·지형 연결",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L19/ew3d-bld-cct-l19-10-a-v1.glb",
+  "preview": "L19/ew3d-bld-cct-l19-10-a-v1-preview.png",
+  "rearPreview": "L19/ew3d-bld-cct-l19-10-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.85,
+    "depth": 6.2,
+    "height": 3.8983
+  },
+  "dimensions": {
+    "width": 6.85,
+    "depth": 6.2,
+    "height": 3.8983
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.275,
+    "side": "+Z"
+  },
+  "triangles": 1244,
+  "bytes": 163020,
+  "geometrySHA256": "d4005f9076965e3195cd6d862cb94c89ed9f392337c219413d78bf8dd9b2aa22",
+  "fileSHA256": "b849221f04e0747432aa4cb3c04fba7aacff9b50c00ede1eaf44ca5aea9eee13",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

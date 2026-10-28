@@ -23,36 +23,36 @@
   "glb": "066-landscape-gardener/ew3d-c132-landscape-gardener-001-v1.glb",
   "preview": "066-landscape-gardener/ew3d-c132-landscape-gardener-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.7623,
-    "depth": 0.5676,
-    "height": 1.7469
+    "width": 0.7875,
+    "depth": 0.4361,
+    "height": 1.733
   },
   "nominalBodyHeightGameUnits": 1.696,
-  "triangles": 1262,
-  "bytes": 170048,
+  "triangles": 3176,
+  "bytes": 411448,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.27452662363180846,
-        0.9101442585112521,
-        0.07339873052510099
+        -0.28706306392666714,
+        0.9449883170570967,
+        0.07356683242466003
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.28330372835895895,
-        0.9101442585112521,
-        0.12722446624350836
+        0.2921233239470373,
+        0.9449883170570967,
+        0.12945323827212274
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.06313827971951763,
-        1.5080992498557413,
-        0.17909290248124637
+        -0.05331563117847945,
+        1.5594339464382003,
+        0.13760249236115274
       ],
       "kind": "face-reference",
       "normal": [
@@ -63,9 +63,9 @@
     },
     "eye.right": {
       "position": [
-        0.042555892236627764,
-        1.5080992498557413,
-        0.17909290248124637
+        0.027892397100233633,
+        1.5594339464382003,
+        0.13760249236115274
       ],
       "kind": "face-reference",
       "normal": [
@@ -76,41 +76,41 @@
     },
     "head": {
       "position": [
-        -0.010291193741444937,
-        1.487547605308713,
-        0.009786497403346806
+        -0.012711617039122908,
+        1.5444970343298785,
+        0.0075192618776586395
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.010291193741444937,
+        -0.012711617039122908,
         0.0,
-        0.0440392383150606
+        0.043083338326044
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.1228359138799331,
+        -0.12956501108381768,
         0.0,
-        0.0440392383150606
+        0.043083338326044
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.10225352639704323,
+        0.10414177700557185,
         0.0,
-        0.0440392383150606
+        0.043083338326044
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.010291193741444937,
-        0.9982227351413733,
-        0.577403346797461
+        -0.012711617039122908,
+        1.0364387993529447,
+        0.5968668144509016
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -121,9 +121,9 @@
     },
     "front-direction": {
       "position": [
-        -0.010291193741444937,
+        -0.012711617039122908,
         0.05,
-        0.2838084246970571
+        0.21805859445209994
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -141,7 +141,8 @@
     "straw 머리 장비",
     "pouch 착용 소품",
     "rake 손 도구",
-    "rake 역할 소품"
+    "rake 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "apron",
@@ -150,7 +151,7 @@
     "secondary": "pouch",
     "pose": "single"
   },
-  "visualSignature": "턱선 길이 머리 · apron 역할 의상 · single 정적 자세 · straw 머리 장비 · pouch 착용 소품 · rake 손 도구 · rake 역할 소품",
+  "visualSignature": "턱선 길이 머리 · apron 역할 의상 · single 정적 자세 · straw 머리 장비 · pouch 착용 소품 · rake 손 도구 · rake 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -158,13 +159,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "840396b0d7e80fd9e94106e42a03bc671c305b79031d718f50847d68f1cb5e2e",
-  "fileSHA256": "4ccea63c4b1caca6062b9b7bc4610c518a65b70751fe06312044d47d73d9a172",
+  "geometrySHA256": "8c2c85144fea9a6859ca76e364b0c4bd9958c310ab224b89e766b97dbb7368a4",
+  "fileSHA256": "1218442a39529044e6d33d9d629227224ffc333a1a9795c98892f84cdd2a0800",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "066-landscape-gardener/ew3d-c132-landscape-gardener-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

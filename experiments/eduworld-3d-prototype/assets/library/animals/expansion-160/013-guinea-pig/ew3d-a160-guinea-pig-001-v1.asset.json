@@ -26,115 +26,187 @@
   "glb": "013-guinea-pig/ew3d-a160-guinea-pig-001-v1.glb",
   "preview": "013-guinea-pig/ew3d-a160-guinea-pig-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.1815,
-    "depth": 0.3252,
-    "height": 0.1965
+    "width": 0.1674,
+    "depth": 0.3085,
+    "height": 0.1588
   },
-  "triangles": 1008,
-  "bytes": 140468,
+  "triangles": 3176,
+  "bytes": 417928,
   "frontAxis": "+Z",
   "anchors": {
+    "hind.left.knee": {
+      "position": [
+        -0.04739600000000001,
+        0.050512,
+        -0.10230455615170216
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.left.hock": {
+      "position": [
+        -0.053108,
+        0.029175999999999997,
+        -0.10985655615170217
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
     "hind.left.root": {
       "position": [
-        -0.05712522544663956,
-        0.08,
-        -0.12479747589756865
+        -0.0425,
+        0.0688,
+        -0.10585655615170217
       ],
       "kind": "limb-root"
     },
     "hind.left.tip": {
       "position": [
-        -0.05712522544663956,
+        -0.056100000000000004,
         0.018,
-        -0.11839747589756865
+        -0.10745655615170216
       ],
       "kind": "limb-tip"
     },
     "hind.left.contact": {
       "position": [
-        -0.05712522544663956,
+        -0.056100000000000004,
         0.0,
-        -0.11839747589756865
+        -0.10745655615170216
       ],
       "kind": "ground-contact"
     },
+    "front.left.knee": {
+      "position": [
+        -0.04739600000000001,
+        0.050512,
+        0.0218930438482978
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.left.hock": {
+      "position": [
+        -0.053108,
+        0.029175999999999997,
+        0.0232530438482978
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
     "front.left.root": {
       "position": [
-        -0.05712522544663956,
-        0.08,
-        0.03180252410243134
+        -0.0425,
+        0.0688,
+        0.02255544384829781
       ],
       "kind": "limb-root"
     },
     "front.left.tip": {
       "position": [
-        -0.05712522544663956,
+        -0.056100000000000004,
         0.018,
-        0.03820252410243134
+        0.024155443848297813
       ],
       "kind": "limb-tip"
     },
     "front.left.contact": {
       "position": [
-        -0.05712522544663956,
+        -0.056100000000000004,
         0.0,
-        0.03820252410243134
+        0.024155443848297813
       ],
       "kind": "ground-contact"
     },
+    "hind.right.knee": {
+      "position": [
+        0.04739600000000001,
+        0.050512,
+        -0.10230455615170216
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.right.hock": {
+      "position": [
+        0.053108,
+        0.029175999999999997,
+        -0.10985655615170217
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
     "hind.right.root": {
       "position": [
-        0.05507477455336045,
-        0.08,
-        -0.12479747589756865
+        0.0425,
+        0.0688,
+        -0.10585655615170217
       ],
       "kind": "limb-root"
     },
     "hind.right.tip": {
       "position": [
-        0.05507477455336045,
+        0.056100000000000004,
         0.018,
-        -0.11839747589756865
+        -0.10745655615170216
       ],
       "kind": "limb-tip"
     },
     "hind.right.contact": {
       "position": [
-        0.05507477455336045,
+        0.056100000000000004,
         0.0,
-        -0.11839747589756865
+        -0.10745655615170216
       ],
       "kind": "ground-contact"
     },
+    "front.right.knee": {
+      "position": [
+        0.04739600000000001,
+        0.050512,
+        0.0218930438482978
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.right.hock": {
+      "position": [
+        0.053108,
+        0.029175999999999997,
+        0.0232530438482978
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
     "front.right.root": {
       "position": [
-        0.05507477455336045,
-        0.08,
-        0.03180252410243134
+        0.0425,
+        0.0688,
+        0.02255544384829781
       ],
       "kind": "limb-root"
     },
     "front.right.tip": {
       "position": [
-        0.05507477455336045,
+        0.056100000000000004,
         0.018,
-        0.03820252410243134
+        0.024155443848297813
       ],
       "kind": "limb-tip"
     },
     "front.right.contact": {
       "position": [
-        0.05507477455336045,
+        0.056100000000000004,
         0.0,
-        0.03820252410243134
+        0.024155443848297813
       ],
       "kind": "ground-contact"
     },
     "eye.left": {
       "position": [
-        -0.058112516782870535,
-        0.1324609921956624,
-        0.12125547556215262
+        -0.05013565620143582,
+        0.1106881704810262,
+        0.12023554595773239
       ],
       "kind": "eye-reference",
       "normal": [
@@ -145,9 +217,9 @@
     },
     "eye.right": {
       "position": [
-        0.05606206588959142,
-        0.1324609921956624,
-        0.12125547556215262
+        0.04831074074543582,
+        0.1106881704810262,
+        0.12266876656573239
       ],
       "kind": "eye-reference",
       "normal": [
@@ -158,17 +230,17 @@
     },
     "body-centre": {
       "position": [
-        -0.0010252254466395563,
-        0.0944,
-        -0.046497475897568655
+        0.0,
+        0.0784,
+        -0.04165055615170218
       ],
       "kind": "body-reference"
     },
     "head": {
       "position": [
-        -0.0010252254466395563,
-        0.12480000000000001,
-        0.08515452410243136
+        0.0,
+        0.1024,
+        0.09000144384829784
       ],
       "kind": "head-reference"
     },
@@ -183,8 +255,8 @@
     "front-direction": {
       "position": [
         0.0,
-        0.09824000000000001,
-        0.16259747589756868
+        0.07942400000000001,
+        0.15424971278832417
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -203,22 +275,43 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "종별 몸 비율·귀·주둥이·꼬리"
+    "종별 몸 비율·귀·주둥이·꼬리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+    "낮은 몸의 짧은 휴식 자세"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 13,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "legPosture": "compact-rest",
+    "legPostureRevision": "2026-10-27-species-stance-r3",
     "legCount": 4,
     "bodyPlan": "quadruped",
     "tailStyle": "none",
+    "faceEyeScaleFactor": 1.28,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "4fa5935b765b3b11c07991ba9f4fe4d086097ebfcaf5855c2edca307786e57a4",
-  "fileSHA256": "fcac216df2b2eac31a0a5d6f4b60ed7b28ba5c211843b5986a92671e72aa05a9",
+  "geometrySHA256": "3f2c04ac35cb1e4a638f375ea610bcc4930969c769d545c0381d518a8a1757d4",
+  "fileSHA256": "f7cfbbe7ac3fbf2ba692fdc8d3d4d2981e9c17f6aec9f3fded967b9d1a135167",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "013-guinea-pig/ew3d-a160-guinea-pig-001-v1-side.png",
+  "visualSignature": "종별 몸 비율·귀·주둥이·꼬리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴 · 낮은 몸의 짧은 휴식 자세",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 13,
+    "face": "둥근 옆눈과 완만한 이마를 정리",
+    "identity": "햄스터보다 긴 얼굴과 작은 귀, 둥근 주둥이 유지",
+    "caution": "햄스터와 같은 볼·코 비율로 통일하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

@@ -1,0 +1,1563 @@
+{
+  "purpose": "local review only",
+  "models": [
+    "assets/library/buildings/landmarks-64/SKY-01/ew3d-landmark-sky-01-v1.glb",
+    "assets/library/buildings/landmarks-64/SKY-04/ew3d-landmark-sky-04-v1.glb",
+    "assets/library/buildings/landmarks-64/SKY-13/ew3d-landmark-sky-13-v1.glb",
+    "assets/library/buildings/landmarks-64/SKY-15/ew3d-landmark-sky-15-v1.glb",
+    "assets/library/buildings/landmarks-64/TWR-01/ew3d-landmark-twr-01-v1.glb",
+    "assets/library/buildings/landmarks-64/CUL-03/ew3d-landmark-cul-03-v1.glb",
+    "assets/library/buildings/landmarks-64/HER-09/ew3d-landmark-her-09-v1.glb",
+    "assets/library/buildings/landmarks-64/HER-10/ew3d-landmark-her-10-v1.glb",
+    "assets/library/buildings/landmarks-64/SKY-03/ew3d-landmark-sky-03-v1.glb",
+    "assets/library/buildings/landmarks-64/SKY-05/ew3d-landmark-sky-05-v1.glb",
+    "assets/library/buildings/landmarks-64/SKY-06/ew3d-landmark-sky-06-v1.glb",
+    "assets/library/buildings/landmarks-64/SKY-07/ew3d-landmark-sky-07-v1.glb",
+    "assets/library/buildings/landmarks-64/SKY-09/ew3d-landmark-sky-09-v1.glb",
+    "assets/library/buildings/landmarks-64/SKY-10/ew3d-landmark-sky-10-v1.glb",
+    "assets/library/buildings/landmarks-64/SKY-11/ew3d-landmark-sky-11-v1.glb",
+    "assets/library/buildings/landmarks-64/SKY-12/ew3d-landmark-sky-12-v1.glb",
+    "assets/library/buildings/landmarks-64/SKY-18/ew3d-landmark-sky-18-v1.glb",
+    "assets/library/buildings/landmarks-64/SKY-20/ew3d-landmark-sky-20-v1.glb",
+    "assets/library/buildings/landmarks-64/SKY-21/ew3d-landmark-sky-21-v1.glb",
+    "assets/library/buildings/landmarks-64/SKY-23/ew3d-landmark-sky-23-v1.glb",
+    "assets/library/buildings/landmarks-64/TWR-02/ew3d-landmark-twr-02-v1.glb",
+    "assets/library/buildings/landmarks-64/TWR-05/ew3d-landmark-twr-05-v1.glb",
+    "assets/library/buildings/landmarks-64/TWR-06/ew3d-landmark-twr-06-v1.glb",
+    "assets/library/buildings/landmarks-64/TWR-08/ew3d-landmark-twr-08-v1.glb",
+    "assets/library/buildings/landmarks-64/CUL-08/ew3d-landmark-cul-08-v1.glb",
+    "assets/library/buildings/landmarks-64/CUL-09/ew3d-landmark-cul-09-v1.glb",
+    "assets/library/buildings/landmarks-64/HER-01/ew3d-landmark-her-01-v1.glb",
+    "assets/library/buildings/landmarks-64/HER-02/ew3d-landmark-her-02-v1.glb",
+    "assets/library/buildings/landmarks-64/HER-03/ew3d-landmark-her-03-v1.glb",
+    "assets/library/buildings/landmarks-64/HER-11/ew3d-landmark-her-11-v1.glb",
+    "assets/library/buildings/landmarks-64/HER-12/ew3d-landmark-her-12-v1.glb",
+    "assets/interiors/shared-office-v1.glb",
+    "assets/interiors/shared-culture-v1.glb",
+    "assets/interiors/pilot-library-v1.glb",
+    "assets/buildings/ew3d-bld-civ-library-neighborhood-001-v1.glb",
+    "assets/interiors/pilot-home-v1.glb",
+    "assets/buildings/ew3d-bld-res-cottage-001-v1.glb",
+    "assets/interiors/pilot-courtyard-v1.glb",
+    "assets/library/buildings/regional-housing-62/01-hanok/ew3d-bld-res-hanok-004-v1.glb"
+  ],
+  "lesson": {
+    "schema": 2,
+    "title": "랜드마크31개 · 공통 실내·경회루 계단 체험",
+    "subject": "english",
+    "seed": 731204,
+    "generatorVersion": "0.4.0",
+    "landmarks": [
+      {
+        "id": "park",
+        "name": "공원",
+        "x": -90,
+        "z": 0
+      },
+      {
+        "id": "library",
+        "name": "도서관",
+        "x": -54,
+        "z": 0
+      },
+      {
+        "id": "museum",
+        "name": "박물관",
+        "x": -18,
+        "z": 0
+      },
+      {
+        "id": "pond",
+        "name": "연못",
+        "x": 18,
+        "z": 0
+      },
+      {
+        "id": "shelter",
+        "name": "집결지",
+        "x": 54,
+        "z": 0
+      }
+    ],
+    "assets": [
+      {
+        "id": "landmark-0",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-sky-01-v1",
+        "x": -18,
+        "z": -18,
+        "rotation": 0,
+        "scale": 1
+      },
+      {
+        "id": "landmark-1",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-sky-04-v1",
+        "x": 18,
+        "z": -18,
+        "rotation": 0,
+        "scale": 1
+      },
+      {
+        "id": "landmark-2",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-sky-13-v1",
+        "x": -18,
+        "z": 18,
+        "rotation": 0,
+        "scale": 1
+      },
+      {
+        "id": "landmark-3",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-sky-15-v1",
+        "x": 18,
+        "z": 18,
+        "rotation": 0,
+        "scale": 1
+      },
+      {
+        "id": "landmark-4",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-twr-01-v1",
+        "x": -18,
+        "z": -54,
+        "rotation": 0,
+        "scale": 1
+      },
+      {
+        "id": "landmark-5",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-cul-03-v1",
+        "x": 18,
+        "z": -54,
+        "rotation": 0,
+        "scale": 1
+      },
+      {
+        "id": "landmark-6",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-her-09-v1",
+        "x": -54,
+        "z": -18,
+        "rotation": 180,
+        "scale": 1
+      },
+      {
+        "id": "landmark-7",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-her-10-v1",
+        "x": 54,
+        "z": -18,
+        "rotation": 0,
+        "scale": 1
+      },
+      {
+        "id": "landmark-8",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-sky-03-v1",
+        "x": -54,
+        "z": 18,
+        "rotation": 0,
+        "scale": 1
+      },
+      {
+        "id": "landmark-9",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-sky-05-v1",
+        "x": 54,
+        "z": 18,
+        "rotation": 0,
+        "scale": 1
+      },
+      {
+        "id": "landmark-10",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-sky-06-v1",
+        "x": -18,
+        "z": 54,
+        "rotation": 0,
+        "scale": 1
+      },
+      {
+        "id": "landmark-11",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-sky-07-v1",
+        "x": 18,
+        "z": 54,
+        "rotation": 0,
+        "scale": 1
+      },
+      {
+        "id": "landmark-12",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-sky-09-v1",
+        "x": -54,
+        "z": -54,
+        "rotation": 0,
+        "scale": 1
+      },
+      {
+        "id": "landmark-13",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-sky-10-v1",
+        "x": 54,
+        "z": -54,
+        "rotation": 0,
+        "scale": 1
+      },
+      {
+        "id": "landmark-14",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-sky-11-v1",
+        "x": -54,
+        "z": 54,
+        "rotation": 0,
+        "scale": 1
+      },
+      {
+        "id": "landmark-15",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-sky-12-v1",
+        "x": 54,
+        "z": 54,
+        "rotation": 0,
+        "scale": 1
+      },
+      {
+        "id": "landmark-16",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-sky-18-v1",
+        "x": -18,
+        "z": -90,
+        "rotation": 0,
+        "scale": 1
+      },
+      {
+        "id": "landmark-17",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-sky-20-v1",
+        "x": 18,
+        "z": -90,
+        "rotation": 0,
+        "scale": 1
+      },
+      {
+        "id": "landmark-18",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-sky-21-v1",
+        "x": -90,
+        "z": -18,
+        "rotation": 0,
+        "scale": 1
+      },
+      {
+        "id": "landmark-19",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-sky-23-v1",
+        "x": 90,
+        "z": -18,
+        "rotation": 0,
+        "scale": 1
+      },
+      {
+        "id": "landmark-20",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-twr-02-v1",
+        "x": -90,
+        "z": 18,
+        "rotation": 0,
+        "scale": 1
+      },
+      {
+        "id": "landmark-21",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-twr-05-v1",
+        "x": 90,
+        "z": 18,
+        "rotation": 0,
+        "scale": 1
+      },
+      {
+        "id": "landmark-22",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-twr-06-v1",
+        "x": -18,
+        "z": 90,
+        "rotation": 0,
+        "scale": 1
+      },
+      {
+        "id": "landmark-23",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-twr-08-v1",
+        "x": 18,
+        "z": 90,
+        "rotation": 0,
+        "scale": 1
+      },
+      {
+        "id": "landmark-24",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-cul-08-v1",
+        "x": -54,
+        "z": -90,
+        "rotation": 0,
+        "scale": 1
+      },
+      {
+        "id": "landmark-25",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-cul-09-v1",
+        "x": 54,
+        "z": -90,
+        "rotation": 0,
+        "scale": 1
+      },
+      {
+        "id": "landmark-26",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-her-01-v1",
+        "x": -90,
+        "z": -54,
+        "rotation": 0,
+        "scale": 1
+      },
+      {
+        "id": "landmark-27",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-her-02-v1",
+        "x": 90,
+        "z": -54,
+        "rotation": 0,
+        "scale": 1
+      },
+      {
+        "id": "landmark-28",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-her-03-v1",
+        "x": -90,
+        "z": 54,
+        "rotation": 0,
+        "scale": 1
+      },
+      {
+        "id": "landmark-29",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-her-11-v1",
+        "x": 90,
+        "z": 54,
+        "rotation": 0,
+        "scale": 1
+      },
+      {
+        "id": "landmark-30",
+        "type": "building",
+        "assetId": "model:ew3d-landmark-her-12-v1",
+        "x": -54,
+        "z": 90,
+        "rotation": 0,
+        "scale": 1
+      }
+    ],
+    "closures": [],
+    "curriculum": {
+      "grades": [
+        5,
+        6
+      ],
+      "source": "https://ncic.re.kr/",
+      "standardCode": "",
+      "reviewed": false,
+      "notes": "제안 학년 5~6. 친구에게 길을 안내하고 방향 표현을 듣고 수행하는 연습 자료입니다. 실제 수업 전 해당 학년 영어 성취기준 원문과 표현 난이도를 대조하세요."
+    },
+    "map": {
+      "version": "0.4.0",
+      "width": 20,
+      "depth": 20,
+      "cellSize": 12,
+      "shape": "rectangle",
+      "terrain": "standard",
+      "relief": "flat",
+      "elevation": 0,
+      "layout": "town",
+      "roadMode": "manual",
+      "cellEdits": [],
+      "heightEdits": [],
+      "roadGraph": {
+        "version": 1,
+        "nodes": [
+          {
+            "id": "n0_0",
+            "x": -108,
+            "z": -108
+          },
+          {
+            "id": "n0_1",
+            "x": -108,
+            "z": -72
+          },
+          {
+            "id": "n0_2",
+            "x": -108,
+            "z": -36
+          },
+          {
+            "id": "n0_3",
+            "x": -108,
+            "z": 0
+          },
+          {
+            "id": "n0_4",
+            "x": -108,
+            "z": 36
+          },
+          {
+            "id": "n0_5",
+            "x": -108,
+            "z": 72
+          },
+          {
+            "id": "n0_6",
+            "x": -108,
+            "z": 108
+          },
+          {
+            "id": "n1_0",
+            "x": -72,
+            "z": -108
+          },
+          {
+            "id": "n1_1",
+            "x": -72,
+            "z": -72
+          },
+          {
+            "id": "n1_2",
+            "x": -72,
+            "z": -36
+          },
+          {
+            "id": "n1_3",
+            "x": -72,
+            "z": 0
+          },
+          {
+            "id": "n1_4",
+            "x": -72,
+            "z": 36
+          },
+          {
+            "id": "n1_5",
+            "x": -72,
+            "z": 72
+          },
+          {
+            "id": "n1_6",
+            "x": -72,
+            "z": 108
+          },
+          {
+            "id": "n2_0",
+            "x": -36,
+            "z": -108
+          },
+          {
+            "id": "n2_1",
+            "x": -36,
+            "z": -72
+          },
+          {
+            "id": "n2_2",
+            "x": -36,
+            "z": -36
+          },
+          {
+            "id": "n2_3",
+            "x": -36,
+            "z": 0
+          },
+          {
+            "id": "n2_4",
+            "x": -36,
+            "z": 36
+          },
+          {
+            "id": "n2_5",
+            "x": -36,
+            "z": 72
+          },
+          {
+            "id": "n2_6",
+            "x": -36,
+            "z": 108
+          },
+          {
+            "id": "n3_0",
+            "x": 0,
+            "z": -108
+          },
+          {
+            "id": "n3_1",
+            "x": 0,
+            "z": -72
+          },
+          {
+            "id": "n3_2",
+            "x": 0,
+            "z": -36
+          },
+          {
+            "id": "n3_3",
+            "x": 0,
+            "z": 0
+          },
+          {
+            "id": "n3_4",
+            "x": 0,
+            "z": 36
+          },
+          {
+            "id": "n3_5",
+            "x": 0,
+            "z": 72
+          },
+          {
+            "id": "n3_6",
+            "x": 0,
+            "z": 108
+          },
+          {
+            "id": "n4_0",
+            "x": 36,
+            "z": -108
+          },
+          {
+            "id": "n4_1",
+            "x": 36,
+            "z": -72
+          },
+          {
+            "id": "n4_2",
+            "x": 36,
+            "z": -36
+          },
+          {
+            "id": "n4_3",
+            "x": 36,
+            "z": 0
+          },
+          {
+            "id": "n4_4",
+            "x": 36,
+            "z": 36
+          },
+          {
+            "id": "n4_5",
+            "x": 36,
+            "z": 72
+          },
+          {
+            "id": "n4_6",
+            "x": 36,
+            "z": 108
+          },
+          {
+            "id": "n5_0",
+            "x": 72,
+            "z": -108
+          },
+          {
+            "id": "n5_1",
+            "x": 72,
+            "z": -72
+          },
+          {
+            "id": "n5_2",
+            "x": 72,
+            "z": -36
+          },
+          {
+            "id": "n5_3",
+            "x": 72,
+            "z": 0
+          },
+          {
+            "id": "n5_4",
+            "x": 72,
+            "z": 36
+          },
+          {
+            "id": "n5_5",
+            "x": 72,
+            "z": 72
+          },
+          {
+            "id": "n5_6",
+            "x": 72,
+            "z": 108
+          },
+          {
+            "id": "n6_0",
+            "x": 108,
+            "z": -108
+          },
+          {
+            "id": "n6_1",
+            "x": 108,
+            "z": -72
+          },
+          {
+            "id": "n6_2",
+            "x": 108,
+            "z": -36
+          },
+          {
+            "id": "n6_3",
+            "x": 108,
+            "z": 0
+          },
+          {
+            "id": "n6_4",
+            "x": 108,
+            "z": 36
+          },
+          {
+            "id": "n6_5",
+            "x": 108,
+            "z": 72
+          },
+          {
+            "id": "n6_6",
+            "x": 108,
+            "z": 108
+          }
+        ],
+        "segments": [
+          {
+            "id": "x1_0",
+            "from": "n0_0",
+            "to": "n1_0",
+            "width": 6.4
+          },
+          {
+            "id": "x1_1",
+            "from": "n0_1",
+            "to": "n1_1",
+            "width": 6.4
+          },
+          {
+            "id": "x1_2",
+            "from": "n0_2",
+            "to": "n1_2",
+            "width": 6.4
+          },
+          {
+            "id": "x1_3",
+            "from": "n0_3",
+            "to": "n1_3",
+            "width": 6.4
+          },
+          {
+            "id": "x1_4",
+            "from": "n0_4",
+            "to": "n1_4",
+            "width": 6.4
+          },
+          {
+            "id": "x1_5",
+            "from": "n0_5",
+            "to": "n1_5",
+            "width": 6.4
+          },
+          {
+            "id": "x1_6",
+            "from": "n0_6",
+            "to": "n1_6",
+            "width": 6.4
+          },
+          {
+            "id": "x2_0",
+            "from": "n1_0",
+            "to": "n2_0",
+            "width": 6.4
+          },
+          {
+            "id": "x2_1",
+            "from": "n1_1",
+            "to": "n2_1",
+            "width": 6.4
+          },
+          {
+            "id": "x2_2",
+            "from": "n1_2",
+            "to": "n2_2",
+            "width": 6.4
+          },
+          {
+            "id": "x2_3",
+            "from": "n1_3",
+            "to": "n2_3",
+            "width": 6.4
+          },
+          {
+            "id": "x2_4",
+            "from": "n1_4",
+            "to": "n2_4",
+            "width": 6.4
+          },
+          {
+            "id": "x2_5",
+            "from": "n1_5",
+            "to": "n2_5",
+            "width": 6.4
+          },
+          {
+            "id": "x2_6",
+            "from": "n1_6",
+            "to": "n2_6",
+            "width": 6.4
+          },
+          {
+            "id": "x3_0",
+            "from": "n2_0",
+            "to": "n3_0",
+            "width": 6.4
+          },
+          {
+            "id": "x3_1",
+            "from": "n2_1",
+            "to": "n3_1",
+            "width": 6.4
+          },
+          {
+            "id": "x3_2",
+            "from": "n2_2",
+            "to": "n3_2",
+            "width": 6.4
+          },
+          {
+            "id": "x3_3",
+            "from": "n2_3",
+            "to": "n3_3",
+            "width": 6.4
+          },
+          {
+            "id": "x3_4",
+            "from": "n2_4",
+            "to": "n3_4",
+            "width": 6.4
+          },
+          {
+            "id": "x3_5",
+            "from": "n2_5",
+            "to": "n3_5",
+            "width": 6.4
+          },
+          {
+            "id": "x3_6",
+            "from": "n2_6",
+            "to": "n3_6",
+            "width": 6.4
+          },
+          {
+            "id": "x4_0",
+            "from": "n3_0",
+            "to": "n4_0",
+            "width": 6.4
+          },
+          {
+            "id": "x4_1",
+            "from": "n3_1",
+            "to": "n4_1",
+            "width": 6.4
+          },
+          {
+            "id": "x4_2",
+            "from": "n3_2",
+            "to": "n4_2",
+            "width": 6.4
+          },
+          {
+            "id": "x4_3",
+            "from": "n3_3",
+            "to": "n4_3",
+            "width": 6.4
+          },
+          {
+            "id": "x4_4",
+            "from": "n3_4",
+            "to": "n4_4",
+            "width": 6.4
+          },
+          {
+            "id": "x4_5",
+            "from": "n3_5",
+            "to": "n4_5",
+            "width": 6.4
+          },
+          {
+            "id": "x4_6",
+            "from": "n3_6",
+            "to": "n4_6",
+            "width": 6.4
+          },
+          {
+            "id": "x5_0",
+            "from": "n4_0",
+            "to": "n5_0",
+            "width": 6.4
+          },
+          {
+            "id": "x5_1",
+            "from": "n4_1",
+            "to": "n5_1",
+            "width": 6.4
+          },
+          {
+            "id": "x5_2",
+            "from": "n4_2",
+            "to": "n5_2",
+            "width": 6.4
+          },
+          {
+            "id": "x5_3",
+            "from": "n4_3",
+            "to": "n5_3",
+            "width": 6.4
+          },
+          {
+            "id": "x5_4",
+            "from": "n4_4",
+            "to": "n5_4",
+            "width": 6.4
+          },
+          {
+            "id": "x5_5",
+            "from": "n4_5",
+            "to": "n5_5",
+            "width": 6.4
+          },
+          {
+            "id": "x5_6",
+            "from": "n4_6",
+            "to": "n5_6",
+            "width": 6.4
+          },
+          {
+            "id": "x6_0",
+            "from": "n5_0",
+            "to": "n6_0",
+            "width": 6.4
+          },
+          {
+            "id": "x6_1",
+            "from": "n5_1",
+            "to": "n6_1",
+            "width": 6.4
+          },
+          {
+            "id": "x6_2",
+            "from": "n5_2",
+            "to": "n6_2",
+            "width": 6.4
+          },
+          {
+            "id": "x6_3",
+            "from": "n5_3",
+            "to": "n6_3",
+            "width": 6.4
+          },
+          {
+            "id": "x6_4",
+            "from": "n5_4",
+            "to": "n6_4",
+            "width": 6.4
+          },
+          {
+            "id": "x6_5",
+            "from": "n5_5",
+            "to": "n6_5",
+            "width": 6.4
+          },
+          {
+            "id": "x6_6",
+            "from": "n5_6",
+            "to": "n6_6",
+            "width": 6.4
+          },
+          {
+            "id": "z0_1",
+            "from": "n0_0",
+            "to": "n0_1",
+            "width": 6.4
+          },
+          {
+            "id": "z0_2",
+            "from": "n0_1",
+            "to": "n0_2",
+            "width": 6.4
+          },
+          {
+            "id": "z0_3",
+            "from": "n0_2",
+            "to": "n0_3",
+            "width": 6.4
+          },
+          {
+            "id": "z0_4",
+            "from": "n0_3",
+            "to": "n0_4",
+            "width": 6.4
+          },
+          {
+            "id": "z0_5",
+            "from": "n0_4",
+            "to": "n0_5",
+            "width": 6.4
+          },
+          {
+            "id": "z0_6",
+            "from": "n0_5",
+            "to": "n0_6",
+            "width": 6.4
+          },
+          {
+            "id": "z1_1",
+            "from": "n1_0",
+            "to": "n1_1",
+            "width": 6.4
+          },
+          {
+            "id": "z1_2",
+            "from": "n1_1",
+            "to": "n1_2",
+            "width": 6.4
+          },
+          {
+            "id": "z1_3",
+            "from": "n1_2",
+            "to": "n1_3",
+            "width": 6.4
+          },
+          {
+            "id": "z1_4",
+            "from": "n1_3",
+            "to": "n1_4",
+            "width": 6.4
+          },
+          {
+            "id": "z1_5",
+            "from": "n1_4",
+            "to": "n1_5",
+            "width": 6.4
+          },
+          {
+            "id": "z1_6",
+            "from": "n1_5",
+            "to": "n1_6",
+            "width": 6.4
+          },
+          {
+            "id": "z2_1",
+            "from": "n2_0",
+            "to": "n2_1",
+            "width": 6.4
+          },
+          {
+            "id": "z2_2",
+            "from": "n2_1",
+            "to": "n2_2",
+            "width": 6.4
+          },
+          {
+            "id": "z2_3",
+            "from": "n2_2",
+            "to": "n2_3",
+            "width": 6.4
+          },
+          {
+            "id": "z2_4",
+            "from": "n2_3",
+            "to": "n2_4",
+            "width": 6.4
+          },
+          {
+            "id": "z2_5",
+            "from": "n2_4",
+            "to": "n2_5",
+            "width": 6.4
+          },
+          {
+            "id": "z2_6",
+            "from": "n2_5",
+            "to": "n2_6",
+            "width": 6.4
+          },
+          {
+            "id": "z3_1",
+            "from": "n3_0",
+            "to": "n3_1",
+            "width": 6.4
+          },
+          {
+            "id": "z3_2",
+            "from": "n3_1",
+            "to": "n3_2",
+            "width": 6.4
+          },
+          {
+            "id": "z3_3",
+            "from": "n3_2",
+            "to": "n3_3",
+            "width": 6.4
+          },
+          {
+            "id": "z3_4",
+            "from": "n3_3",
+            "to": "n3_4",
+            "width": 6.4
+          },
+          {
+            "id": "z3_5",
+            "from": "n3_4",
+            "to": "n3_5",
+            "width": 6.4
+          },
+          {
+            "id": "z3_6",
+            "from": "n3_5",
+            "to": "n3_6",
+            "width": 6.4
+          },
+          {
+            "id": "z4_1",
+            "from": "n4_0",
+            "to": "n4_1",
+            "width": 6.4
+          },
+          {
+            "id": "z4_2",
+            "from": "n4_1",
+            "to": "n4_2",
+            "width": 6.4
+          },
+          {
+            "id": "z4_3",
+            "from": "n4_2",
+            "to": "n4_3",
+            "width": 6.4
+          },
+          {
+            "id": "z4_4",
+            "from": "n4_3",
+            "to": "n4_4",
+            "width": 6.4
+          },
+          {
+            "id": "z4_5",
+            "from": "n4_4",
+            "to": "n4_5",
+            "width": 6.4
+          },
+          {
+            "id": "z4_6",
+            "from": "n4_5",
+            "to": "n4_6",
+            "width": 6.4
+          },
+          {
+            "id": "z5_1",
+            "from": "n5_0",
+            "to": "n5_1",
+            "width": 6.4
+          },
+          {
+            "id": "z5_2",
+            "from": "n5_1",
+            "to": "n5_2",
+            "width": 6.4
+          },
+          {
+            "id": "z5_3",
+            "from": "n5_2",
+            "to": "n5_3",
+            "width": 6.4
+          },
+          {
+            "id": "z5_4",
+            "from": "n5_3",
+            "to": "n5_4",
+            "width": 6.4
+          },
+          {
+            "id": "z5_5",
+            "from": "n5_4",
+            "to": "n5_5",
+            "width": 6.4
+          },
+          {
+            "id": "z5_6",
+            "from": "n5_5",
+            "to": "n5_6",
+            "width": 6.4
+          },
+          {
+            "id": "z6_1",
+            "from": "n6_0",
+            "to": "n6_1",
+            "width": 6.4
+          },
+          {
+            "id": "z6_2",
+            "from": "n6_1",
+            "to": "n6_2",
+            "width": 6.4
+          },
+          {
+            "id": "z6_3",
+            "from": "n6_2",
+            "to": "n6_3",
+            "width": 6.4
+          },
+          {
+            "id": "z6_4",
+            "from": "n6_3",
+            "to": "n6_4",
+            "width": 6.4
+          },
+          {
+            "id": "z6_5",
+            "from": "n6_4",
+            "to": "n6_5",
+            "width": 6.4
+          },
+          {
+            "id": "z6_6",
+            "from": "n6_5",
+            "to": "n6_6",
+            "width": 6.4
+          }
+        ]
+      }
+    },
+    "seafloorVersion": 1,
+    "seafloor": {
+      "version": 1,
+      "maxDepth": 14,
+      "contourInterval": 3,
+      "spots": []
+    },
+    "featuresVersion": 1,
+    "features": [],
+    "processLessonsVersion": 1,
+    "processLessons": [
+      {
+        "id": "river_development",
+        "kind": "alluvial_fan_to_floodplain",
+        "title": "선상지에서 범람원으로 이어지는 하천 발달",
+        "focus": {
+          "x": 0,
+          "z": -12
+        },
+        "steps": [
+          {
+            "id": "step_1",
+            "title": "1단계: 원래 지형",
+            "guide": "산지 골짜기 입구와 하류 평지를 관찰하세요. 경사가 급한 골짜기를 빠져나오는 물길의 모습을 살펴봅니다.",
+            "question": "경사가 급한 산지에서 평지로 이어지는 골짜기 입구의 지형 경사는 어떻게 달라지나요?",
+            "progress": 0
+          },
+          {
+            "id": "step_2",
+            "title": "2단계: 선상지 퇴적",
+            "guide": "골짜기 입구에 부채꼴 모양으로 모래와 자갈이 쌓이고 물길이 여러 갈래로 갈라지는 모습을 관찰하세요.",
+            "question": "골짜기를 빠져나온 하천의 유속이 급격히 느려지면서 어떤 지형이 형성되나요?",
+            "progress": 0.5
+          },
+          {
+            "id": "step_3",
+            "title": "3단계: 범람원 형성",
+            "guide": "하류의 넓고 평평한 평야와 굽이치는 하천, 하천 주변에 형성된 평야를 관찰하세요.",
+            "question": "하류 평야에서 하천이 곡류하고 홍수 시 퇴적이 반복되면서 어떤 지형이 발달하나요?",
+            "progress": 1
+          }
+        ]
+      },
+      {
+        "id": "meander_oxbow",
+        "kind": "meander_oxbow",
+        "title": "곡류 절단과 우각호 형성",
+        "focus": {
+          "x": 0,
+          "z": 12
+        },
+        "steps": [
+          {
+            "id": "step_1",
+            "title": "1단계: 곡류 하천",
+            "guide": "평야를 크게 굽이쳐 흐르는 곡류 하천의 바깥쪽(공격사면)과 안쪽(포인트바)을 관찰하세요.",
+            "question": "굽이치는 하천의 바깥쪽과 안쪽에서는 각각 어떤 작용(침식/퇴적)이 활발할까요?",
+            "progress": 0
+          },
+          {
+            "id": "step_2",
+            "title": "2단계: 목 좁아짐",
+            "guide": "공격사면의 계속된 침식으로 굽이치는 물길 사이의 좁은 목(neck)이 점점 더 가까워집니다.",
+            "question": "침식이 계속되면 마주 보는 하천의 굴곡부 사이의 거리는 어떻게 변하나요?",
+            "progress": 0.5
+          },
+          {
+            "id": "step_3",
+            "title": "3단계: 절단된 하천과 우각호",
+            "guide": "홍수 등으로 물길이 직선으로 곧게 뚫리고, 남겨진 곡류 하도가 소뿔 모양의 호수로 분리됩니다.",
+            "question": "하천이 곧게 뚫린 후 원래의 물길이 분리되어 남은 호수를 무엇이라고 부를까요?",
+            "progress": 1
+          }
+        ]
+      }
+    ],
+    "interiors": {
+      "bindings": [
+        {
+          "instanceId": "landmark-0",
+          "profileId": "shared-office",
+          "approach": [
+            {
+              "x": -18,
+              "z": 0
+            },
+            {
+              "x": -18,
+              "z": -13.068
+            }
+          ]
+        },
+        {
+          "instanceId": "landmark-1",
+          "profileId": "shared-office",
+          "approach": [
+            {
+              "x": 18,
+              "z": 0
+            },
+            {
+              "x": 18,
+              "z": -14.55
+            }
+          ]
+        },
+        {
+          "instanceId": "landmark-2",
+          "profileId": "shared-office",
+          "approach": [
+            {
+              "x": -18,
+              "z": 36
+            },
+            {
+              "x": -18,
+              "z": 20.95
+            }
+          ]
+        },
+        {
+          "instanceId": "landmark-3",
+          "profileId": "shared-office",
+          "approach": [
+            {
+              "x": 18,
+              "z": 36
+            },
+            {
+              "x": 18,
+              "z": 21.85
+            }
+          ]
+        },
+        {
+          "instanceId": "landmark-5",
+          "profileId": "shared-culture",
+          "approach": [
+            {
+              "x": 18,
+              "z": -36
+            },
+            {
+              "x": 18,
+              "z": -45.9175
+            }
+          ]
+        },
+        {
+          "instanceId": "landmark-8",
+          "profileId": "shared-office",
+          "approach": [
+            {
+              "x": -54,
+              "z": 36
+            },
+            {
+              "x": -54,
+              "z": 22.45
+            }
+          ]
+        },
+        {
+          "instanceId": "landmark-9",
+          "profileId": "shared-office",
+          "approach": [
+            {
+              "x": 54,
+              "z": 36
+            },
+            {
+              "x": 54,
+              "z": 22.709
+            }
+          ]
+        },
+        {
+          "instanceId": "landmark-10",
+          "profileId": "shared-office",
+          "approach": [
+            {
+              "x": -18,
+              "z": 72
+            },
+            {
+              "x": -18,
+              "z": 58.382
+            }
+          ]
+        },
+        {
+          "instanceId": "landmark-11",
+          "profileId": "shared-office",
+          "approach": [
+            {
+              "x": 18,
+              "z": 72
+            },
+            {
+              "x": 18,
+              "z": 58.568
+            }
+          ]
+        },
+        {
+          "instanceId": "landmark-12",
+          "profileId": "shared-office",
+          "approach": [
+            {
+              "x": -54,
+              "z": -36
+            },
+            {
+              "x": -54,
+              "z": -50.25
+            }
+          ]
+        },
+        {
+          "instanceId": "landmark-13",
+          "profileId": "shared-office",
+          "approach": [
+            {
+              "x": 54,
+              "z": -36
+            },
+            {
+              "x": 54,
+              "z": -49.55
+            }
+          ]
+        },
+        {
+          "instanceId": "landmark-14",
+          "profileId": "shared-office",
+          "approach": [
+            {
+              "x": -54,
+              "z": 72
+            },
+            {
+              "x": -54,
+              "z": 58.185
+            }
+          ]
+        },
+        {
+          "instanceId": "landmark-15",
+          "profileId": "shared-office",
+          "approach": [
+            {
+              "x": 54,
+              "z": 72
+            },
+            {
+              "x": 54,
+              "z": 58.135
+            }
+          ]
+        },
+        {
+          "instanceId": "landmark-16",
+          "profileId": "shared-office",
+          "approach": [
+            {
+              "x": -18,
+              "z": -72
+            },
+            {
+              "x": -18,
+              "z": -85.6
+            }
+          ]
+        },
+        {
+          "instanceId": "landmark-17",
+          "profileId": "shared-office",
+          "approach": [
+            {
+              "x": 18,
+              "z": -72
+            },
+            {
+              "x": 18,
+              "z": -85.5964
+            }
+          ]
+        },
+        {
+          "instanceId": "landmark-18",
+          "profileId": "shared-office",
+          "approach": [
+            {
+              "x": -90,
+              "z": 0
+            },
+            {
+              "x": -90,
+              "z": -13.25
+            }
+          ]
+        },
+        {
+          "instanceId": "landmark-19",
+          "profileId": "shared-office",
+          "approach": [
+            {
+              "x": 93.25,
+              "z": 0
+            },
+            {
+              "x": 93.25,
+              "z": -13.05
+            }
+          ]
+        },
+        {
+          "instanceId": "landmark-20",
+          "profileId": "shared-office",
+          "approach": [
+            {
+              "x": -90,
+              "z": 36
+            },
+            {
+              "x": -90,
+              "z": 21.95
+            }
+          ]
+        },
+        {
+          "instanceId": "landmark-21",
+          "profileId": "shared-office",
+          "approach": [
+            {
+              "x": 90,
+              "z": 36
+            },
+            {
+              "x": 90,
+              "z": 22.15
+            }
+          ]
+        },
+        {
+          "instanceId": "landmark-22",
+          "profileId": "shared-office",
+          "approach": [
+            {
+              "x": -18,
+              "z": 108
+            },
+            {
+              "x": -18,
+              "z": 95.5
+            }
+          ]
+        },
+        {
+          "instanceId": "landmark-24",
+          "profileId": "shared-culture",
+          "approach": [
+            {
+              "x": -54,
+              "z": -72
+            },
+            {
+              "x": -54,
+              "z": -82.604
+            }
+          ]
+        },
+        {
+          "instanceId": "landmark-25",
+          "profileId": "shared-culture",
+          "approach": [
+            {
+              "x": 54,
+              "z": -72
+            },
+            {
+              "x": 54,
+              "z": -84.45
+            }
+          ]
+        },
+        {
+          "instanceId": "landmark-26",
+          "profileId": "shared-culture",
+          "approach": [
+            {
+              "x": -90,
+              "z": -36
+            },
+            {
+              "x": -90,
+              "z": -45.75
+            }
+          ]
+        },
+        {
+          "instanceId": "landmark-28",
+          "profileId": "shared-culture",
+          "approach": [
+            {
+              "x": -90,
+              "z": 72
+            },
+            {
+              "x": -90,
+              "z": 61.85
+            }
+          ]
+        }
+      ]
+    },
+    "interiorsVersion": 1
+  },
+  "productionDeployed": false
+}

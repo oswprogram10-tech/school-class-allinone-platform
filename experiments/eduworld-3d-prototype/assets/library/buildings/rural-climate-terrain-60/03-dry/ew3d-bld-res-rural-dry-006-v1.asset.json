@@ -1,0 +1,66 @@
+{
+  "number": 26,
+  "family": "dry",
+  "group": "고온·건조",
+  "name": "차양 격자 주택",
+  "slug": "pergola",
+  "features": "전면 깊은 퍼걸러·두꺼운 기둥",
+  "assetId": "ew3d-bld-res-rural-dry-006-v1",
+  "glb": "03-dry/ew3d-bld-res-rural-dry-006-v1.glb",
+  "dimensions": {
+    "width": 4.6,
+    "depth": 5.24,
+    "height": 2.46
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 0.97,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 824,
+  "bytes": 109896,
+  "geometrySHA256": "be3ba36f7554035573fe17d023aca9b63132516134e037b35ff27d0a97282cc9",
+  "fileSHA256": "8be032391d44fe97c7ef17d3b70ac58f06b0819ef960d5d227321284d5b1e65a",
+  "preview": "03-dry/ew3d-bld-res-rural-dry-006-v1-preview.png",
+  "rearPreview": "03-dry/ew3d-bld-res-rural-dry-006-v1-rear.png",
+  "koreanName": "차양 격자 주택",
+  "englishName": "rural dry pergola",
+  "dimensionsGameUnits": {
+    "width": 4.6,
+    "depth": 5.24,
+    "height": 2.46
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.18,
+        -0.77
+      ],
+      "size": [
+        4.1,
+        2,
+        3.2
+      ],
+      "rotation": 0
+    }
+  ]
+}

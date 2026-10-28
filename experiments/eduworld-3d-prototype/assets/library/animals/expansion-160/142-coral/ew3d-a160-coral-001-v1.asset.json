@@ -26,12 +26,12 @@
   "glb": "142-coral/ew3d-a160-coral-001-v1.glb",
   "preview": "142-coral/ew3d-a160-coral-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.3836,
-    "depth": 0.3797,
-    "height": 0.4535
+    "width": 0.3963,
+    "depth": 0.392,
+    "height": 0.4616
   },
-  "triangles": 928,
-  "bytes": 124216,
+  "triangles": 2748,
+  "bytes": 354204,
   "frontAxis": "+Z",
   "anchors": {
     "bounds-bottom": {
@@ -53,8 +53,8 @@
     "front-direction": {
       "position": [
         0.0,
-        0.22675343635418038,
-        0.18984104030863752
+        0.230775,
+        0.19599259525748886
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -73,19 +73,35 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "단일 분지형 산호 군체·붙은 바닥·짧은 폴립 돌기"
+    "단일 분지형 산호 군체·붙은 바닥·짧은 폴립 돌기",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 142,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 0,
     "bodyPlan": "single-branching-coral-colony"
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "9c8d7af02ad2962cded46ae34e4e47823acef53e4abd02f6649b63e386dc141d",
-  "fileSHA256": "b2e6051247df6819f896b5403541904d57e8bde826cd847e1b3f89e331ba79ad",
+  "geometrySHA256": "aca4c23eae55f45302cece4a474cebfbf28bb32207bb4a963db03c1c44f39e3e",
+  "fileSHA256": "8130fb129dd023018bd25f5a249c7d0bf15521e60e2e8912eff7e99f2a60428a",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "142-coral/ew3d-a160-coral-001-v1-side.png",
+  "visualSignature": "단일 분지형 산호 군체·붙은 바닥·짧은 폴립 돌기 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 142,
+    "face": "가지의 끝을 둥글게 하고 밝은 색 대비 정리",
+    "identity": "가지 모양 군체와 작은 돌기 유지",
+    "caution": "각 가지에 만화 눈·입을 넣지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

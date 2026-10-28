@@ -1,0 +1,52 @@
+{
+  "number": 1226,
+  "assetId": "ew3d-bld-cct-t13-05-b-v1",
+  "candidateId": "T13-05",
+  "groupId": "T13",
+  "domain": "교통",
+  "family": "항만 운영·정비",
+  "name": "선박 수리작업동",
+  "koreanName": "선박 수리작업동",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "warehouse",
+  "interiorType": "workshop",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "해상 시야·작업동·장비 반입",
+  "sourceRefs": [
+    "port",
+    "industry"
+  ],
+  "glb": "T13/ew3d-bld-cct-t13-05-b-v1.glb",
+  "preview": "T13/ew3d-bld-cct-t13-05-b-v1-preview.png",
+  "rearPreview": "T13/ew3d-bld-cct-t13-05-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 10.5496,
+    "depth": 8.6572,
+    "height": 5.33
+  },
+  "dimensions": {
+    "width": 10.5496,
+    "depth": 8.6572,
+    "height": 5.33
+  },
+  "entrance": {
+    "x": -4.40733,
+    "y": 0.18,
+    "z": 3.6586,
+    "side": "+Z"
+  },
+  "triangles": 692,
+  "bytes": 92844,
+  "geometrySHA256": "5bd3ca8277dfaf1af2577d4f9efe235487eebdb127d04fc3cc00f9006f1bf607",
+  "fileSHA256": "5befa5322988eda117e7ec830eff8deebad46830506918873166c7bae2a4a5c5",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

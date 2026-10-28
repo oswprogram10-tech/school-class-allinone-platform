@@ -26,19 +26,19 @@
   "glb": "077-cuckoo/ew3d-a160-cuckoo-001-v1.glb",
   "preview": "077-cuckoo/ew3d-a160-cuckoo-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.1655,
+    "width": 0.164,
     "depth": 0.4247,
     "height": 0.3031
   },
-  "triangles": 1684,
-  "bytes": 222496,
+  "triangles": 3000,
+  "bytes": 389200,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.04276467740417438,
-        0.2586950415400758,
-        0.15412488106075978
+        -0.043929868490647894,
+        0.260296197277555,
+        0.15320344276135217
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.041540437606128335,
-        0.2586950415400758,
-        0.15412488106075978
+        0.041265113881234564,
+        0.260296197277555,
+        0.15571371988135219
       ],
       "kind": "eye-reference",
       "normal": [
@@ -62,7 +62,7 @@
     },
     "foot.-1": {
       "position": [
-        -0.04991211989902303,
+        -0.04969102338470667,
         0.0,
         0.0366872682926829
       ],
@@ -70,7 +70,7 @@
     },
     "foot.1": {
       "position": [
-        0.04868788010097698,
+        0.04890897661529334,
         0.0,
         0.0366872682926829
       ],
@@ -78,7 +78,7 @@
     },
     "body-centre": {
       "position": [
-        -0.0006121198990230239,
+        -0.0003910233847066666,
         0.18002126522752449,
         0.022187268292682902
       ],
@@ -86,7 +86,7 @@
     },
     "head": {
       "position": [
-        -0.0006121198990230239,
+        -0.0003910233847066666,
         0.25091626522752447,
         0.12078726829268291
       ],
@@ -123,9 +123,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "가로 무늬 몸·긴 꼬리·가느다란 부리"
+    "가로 무늬 몸·긴 꼬리·가느다란 부리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 77,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "legCount": 2,
     "wingCount": 2,
@@ -136,12 +144,22 @@
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "d150fda5c48cdadb33936e689ac6f8d179b344046d0372de623da86fcaa4f436",
-  "fileSHA256": "bb0c260ed15ee9401d88bdd477d57f1e4c9ce6f3624d8cdf2a52588d64410b8f",
+  "geometrySHA256": "ee6743854567cd115a7226a5beaa8afcef52361e3f46f9a19df81635588bbf58",
+  "fileSHA256": "173b90b4a3f0728beb0e7a3c419c78b1f5e3f9a95df4d2df2934dfa29831dab8",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "077-cuckoo/ew3d-a160-cuckoo-001-v1-side.png",
+  "visualSignature": "가로 무늬 몸·긴 꼬리·가느다란 부리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 77,
+    "face": "옆눈을 부드럽게 강조하고 눈가 색을 정리",
+    "identity": "가느다란 부리와 줄무늬·긴 꼬리 유지",
+    "caution": "얼굴을 정면 눈의 올빼미 형태로 바꾸지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

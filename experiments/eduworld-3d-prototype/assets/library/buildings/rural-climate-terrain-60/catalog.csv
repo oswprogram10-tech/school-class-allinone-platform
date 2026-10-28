@@ -1,0 +1,61 @@
+﻿번호,유형군,이름,형태 차이,가로,깊이,높이,삼각형,배치 상태,실내,GLB
+1,농촌 생활,긴 처마 농가,긴 주거동·작업 처마·장작 보관,6.1,4.07,3.2483,1040,ground-supported,home,01-farm/ew3d-bld-res-rural-farm-001-v1.glb
+2,농촌 생활,ㄱ자 작업마당 농가,연결된 직각 날개·열린 작업마당,6.1,4.89,3.2483,1172,ground-supported,home,01-farm/ew3d-bld-res-rural-farm-002-v1.glb
+3,농촌 생활,ㄷ자 안마당 농가,연결된 세 날개·보호된 안마당,6.1,4.89,3.2483,1640,ground-supported,courtyard,01-farm/ew3d-bld-res-rural-farm-003-v1.glb
+4,농촌 생활,헛간 전환 주택,높은 꺾임지붕·다락 채광·큰 미닫이문,4.8,4.34,4.03,786,ground-supported,home,01-farm/ew3d-bld-res-rural-farm-004-v1.glb
+5,농촌 생활,과수원 베란다 주택,측면 긴 베란다·과실 선반·낮은 지붕,5.0,3.685,3.2483,776,ground-supported,home,01-farm/ew3d-bld-res-rural-farm-005-v1.glb
+6,농촌 생활,축사 연결 농가,높은 거주동·낮은 연결 작업동·환기탑,5.6,3.79,3.9483,1748,ground-supported,home,01-farm/ew3d-bld-res-rural-farm-006-v1.glb
+7,농촌 생활,포도밭 테라스 주택,돌기단·그늘 퍼걸러·긴 테라스,4.9,5.135,3.5183,836,ground-supported,home,01-farm/ew3d-bld-res-rural-farm-007-v1.glb
+8,농촌 생활,온실 연결 농가,주거동 옆 투명색 온실·반복 프레임,5.15,4.085,3.2483,920,ground-supported,home,01-farm/ew3d-bld-res-rural-farm-008-v1.glb
+9,농촌 생활,저장 다락 농가,돌출 저장 다락·외부 적재 처마,4.7,4.325,4.43,1126,ground-supported,home,01-farm/ew3d-bld-res-rural-farm-009-v1.glb
+10,농촌 생활,현대 채광 농가,엇갈린 두 박공·큰 창·태양광 캐노피,5.3,4.97,3.7483,1784,ground-supported,home,01-farm/ew3d-bld-res-rural-farm-010-v1.glb
+11,한랭·적설,이중 현관 한랭 주택,작은 외피·돌출 방풍실·굴뚝,4.0,4.485,3.7,1312,ground-supported,home,02-cold/ew3d-bld-res-rural-cold-001-v1.glb
+12,한랭·적설,급경사 적설 주택,급한 지붕·지붕창·덮인 현관,4.25,3.785,4.8183,1648,ground-supported,home,02-cold/ew3d-bld-res-rural-cold-002-v1.glb
+13,한랭·적설,설원 A프레임 주택,지면 가까이 내려오는 삼각 지붕·전면 채광,4.29,4.425,4.0183,881,ground-supported,home,02-cold/ew3d-bld-res-rural-cold-003-v1.glb
+14,한랭·적설,다락형 꺾임지붕 주택,두 단계 경사·넓은 다락·측면 창,4.4,4.04,3.83,658,ground-supported,home,02-cold/ew3d-bld-res-rural-cold-004-v1.glb
+15,한랭·적설,높인 현관 산촌 주택,높인 기단·현관 계단·긴 장작 처마,4.25,4.1138,4.1183,932,ground-supported,home,02-cold/ew3d-bld-res-rural-cold-005-v1.glb
+16,한랭·적설,바람막이 ㄱ자 주택,낮은 바람막이 날개·안쪽 출입,5.0,4.89,3.7983,1196,ground-supported,home,02-cold/ew3d-bld-res-rural-cold-006-v1.glb
+17,한랭·적설,일사 확보 온실 현관집,돌출 유리색 현관·낮은 겨울 햇빛 창,4.2,5.035,4.0983,922,ground-supported,home,02-cold/ew3d-bld-res-rural-cold-007-v1.glb
+18,한랭·적설,잔디 외피 다락집,두꺼운 식생 외피·작은 돌출 박공,3.9,4.392,4.0683,1312,ground-supported,home,02-cold/ew3d-bld-res-rural-cold-008-v1.glb
+19,한랭·적설,석조 산악 주택,두꺼운 돌기단·넓은 목재 발코니,5.0,4.6775,4.8183,1340,ground-supported,home,02-cold/ew3d-bld-res-rural-cold-009-v1.glb
+20,한랭·적설,한랭지 모임지붕 주택,작은 개구부·모임지붕·방풍 출입실,4.1,4.79,3.7,1282,ground-supported,home,02-cold/ew3d-bld-res-rural-cold-010-v1.glb
+21,고온·건조,두꺼운 흙벽 주택,깊은 창턱·낮은 평지붕·흙벽 버트레스,4.6,3.89,2.46,704,ground-supported,home,03-dry/ew3d-bld-res-rural-dry-001-v1.glb
+22,고온·건조,그늘 중정 주택,세 면의 연결 거주동·중정 회랑,6.3,5.3,2.43,1156,ground-supported,courtyard,03-dry/ew3d-bld-res-rural-dry-002-v1.glb
+23,고온·건조,쌍 바람탑 주택,높이가 다른 두 환기탑·평지붕,4.6,3.89,4.42,824,ground-supported,home,03-dry/ew3d-bld-res-rural-dry-003-v1.glb
+24,고온·건조,연속 볼트 주택,세 개의 반원통 지붕·좁은 채광창,5.17,4.125,2.83,806,ground-supported,home,03-dry/ew3d-bld-res-rural-dry-004-v1.glb
+25,고온·건조,돔 거주 주택,둥근 돔 지붕·직사각 현관동,3.9,4.765,3.1,876,ground-supported,home,03-dry/ew3d-bld-res-rural-dry-005-v1.glb
+26,고온·건조,차양 격자 주택,전면 깊은 퍼걸러·두꺼운 기둥,4.6,5.24,2.46,824,ground-supported,home,03-dry/ew3d-bld-res-rural-dry-006-v1.glb
+27,고온·건조,깊은 벽체 창 주택,좁고 깊은 세로창·높은 벽체,4.6,3.89,3.26,536,ground-supported,home,03-dry/ew3d-bld-res-rural-dry-007-v1.glb
+28,고온·건조,오아시스 회랑 주택,ㄱ자 거주동·그늘 회랑·물 저장조,7.0,5.3,2.43,1284,ground-supported,courtyard,03-dry/ew3d-bld-res-rural-dry-008-v1.glb
+29,고온·건조,계단 옥상 주택,물러선 상층·옥상 그늘막,5.3,3.89,4.28,1388,ground-supported,home,03-dry/ew3d-bld-res-rural-dry-009-v1.glb
+30,고온·건조,흙둑 단열 주택,측면 흙둑·노출 정면·환기 굴뚝,4.95,3.94,3.05,716,ground-supported,home,03-dry/ew3d-bld-res-rural-dry-010-v1.glb
+31,열대·다우,바람길 연결 주택,두 연결 거주동·가운데 덮인 통풍 통로,5.5,3.885,3.1983,1388,ground-supported,home,04-tropical/ew3d-bld-res-rural-tropical-001-v1.glb
+32,열대·다우,둘레 베란다 주택,사방 처마·둘레 마루·가벼운 기둥,5.65,4.9,3.35,788,ground-supported,home,04-tropical/ew3d-bld-res-rural-tropical-002-v1.glb
+33,열대·다우,빗물 집수 나비지붕 주택,가운데 낮은 두 지붕·빗물통,5.63,3.64,2.9,752,ground-supported,home,04-tropical/ew3d-bld-res-rural-tropical-003-v1.glb
+34,열대·다우,높은 환기창 주택,단차 지붕·띠 환기창·그늘 포치,3.985,3.935,3.2983,860,ground-supported,home,04-tropical/ew3d-bld-res-rural-tropical-004-v1.glb
+35,열대·다우,루버 외피 주택,외부 수평 루버·엇갈린 차양판,4.35,3.49,3.28,842,ground-supported,home,04-tropical/ew3d-bld-res-rural-tropical-005-v1.glb
+36,열대·다우,고상 통풍 주택,짧은 기둥·높은 마루·큰 모임지붕,4.3,5.1402,3.5,1034,ground-supported,home,04-tropical/ew3d-bld-res-rural-tropical-006-v1.glb
+37,열대·다우,우기 집수 주택,긴 비막이 처마·빗물받이·저수통,5.33,4.475,3.28,934,ground-supported,home,04-tropical/ew3d-bld-res-rural-tropical-007-v1.glb
+38,열대·다우,십자 통풍 주택,직교하는 연결 거주동·네 방향 창,4.35,5.49,3.28,1354,ground-supported,home,04-tropical/ew3d-bld-res-rural-tropical-008-v1.glb
+39,열대·다우,깊은 박공 처마 주택,길게 뻗은 지붕·열린 현관·통풍 격자,5.0,4.995,3.6683,794,ground-supported,home,04-tropical/ew3d-bld-res-rural-tropical-009-v1.glb
+40,열대·다우,이중 통기지붕 주택,띄운 상부 지붕·사이 환기층,4.6,4.19,4.2483,812,ground-supported,home,04-tropical/ew3d-bld-res-rural-tropical-010-v1.glb
+41,수변·홍수,홍수 대응 말뚝 주택,긴 기둥·개방 하부·외부 계단,4.0,5.8852,4.4183,1100,ground-supported,home,05-water/ew3d-bld-res-rural-water-001-v1.glb
+42,수변·홍수,해안 가새 주택,교차 가새·높인 생활층·짧은 처마,4.25,6.5658,4.8683,1244,ground-supported,home,05-water/ew3d-bld-res-rural-water-002-v1.glb
+43,수변·홍수,강변 높은 베란다집,넓은 높은 마루·측면 계단,4.9,5.695,4.2183,1136,ground-supported,home,05-water/ew3d-bld-res-rural-water-003-v1.glb
+44,수변·홍수,호숫가 접안 주택,연결 데크·접안 말뚝·낮은 몸체,5.215,5.645,3.3683,1100,land-display-only,home,05-water/ew3d-bld-res-rural-water-004-v1.glb
+45,수변·홍수,폰툰 수상 주택,두 부력체·둘레 데크·접근 경사판,4.1,5.0797,3.25,998,land-display-only,home,05-water/ew3d-bld-res-rural-water-005-v1.glb
+46,수변·홍수,정박형 주거선,평저 선체·선수 데크·좁고 긴 거주실,3.1,5.0,2.85,766,land-display-only,home,05-water/ew3d-bld-res-rural-water-006-v1.glb
+47,수변·홍수,가이드 기둥 수륙 주택,부력 기초·상승 유도 기둥·분리형 경사판,4.13,5.0797,3.6,1046,land-display-only,home,05-water/ew3d-bld-res-rural-water-007-v1.glb
+48,수변·홍수,하구 교각 주택,반복 교각·가벼운 상부·긴 출입 데크,4.25,6.9453,5.1183,1268,land-display-only,home,05-water/ew3d-bld-res-rural-water-008-v1.glb
+49,수변·홍수,해안 소형 방풍 주택,낮은 모임지붕·덧문·높인 콘크리트 기둥,4.6,5.5105,4.05,1094,ground-supported,home,05-water/ew3d-bld-res-rural-water-009-v1.glb
+50,수변·홍수,계절 침수 대응 주택,긴 기둥·큰 지붕·높은 저장 다락,4.0,6.5655,5.9183,1712,ground-supported,home,05-water/ew3d-bld-res-rural-water-010-v1.glb
+51,경사·특수 지형,경사지 단차 주택,높이가 다른 두 연결 생활동·단차 기초,3.75,3.752,3.6183,1052,ground-supported,home,06-terrain/ew3d-bld-res-rural-terrain-001-v1.glb
+52,경사·특수 지형,계단식 경사지 주택,세 단계 테라스·뒤로 물러선 지붕,5.4,3.902,4.1683,1532,land-display-only,home,06-terrain/ew3d-bld-res-rural-terrain-002-v1.glb
+53,경사·특수 지형,경사지 긴기둥 주택,뒤쪽 짧고 앞쪽 긴 기둥·상부 마루,4.6,6.7655,4.8183,1280,land-display-only,home,06-terrain/ew3d-bld-res-rural-terrain-003-v1.glb
+54,경사·특수 지형,절벽 돌출 주택,후면 지지동·돌출 거주동·사선 지지,5.2,4.145,4.2483,1676,land-display-only,home,06-terrain/ew3d-bld-res-rural-terrain-004-v1.glb
+55,경사·특수 지형,능선형 좁은 주택,좁고 긴 몸체·분절 지붕·바람막이 벽,3.1,6.485,3.7183,824,ground-supported,home,06-terrain/ew3d-bld-res-rural-terrain-005-v1.glb
+56,경사·특수 지형,암반 그늘 주택,자립 암반 캐노피·안쪽 주거 정면,5.15,4.25,3.15,670,ground-supported,home,06-terrain/ew3d-bld-res-rural-terrain-006-v1.glb
+57,경사·특수 지형,흙덮개 주택,자체 흙둑 외피·잔디 지붕·정면 출입,4.65,4.44,2.7183,764,ground-supported,home,06-terrain/ew3d-bld-res-rural-terrain-007-v1.glb
+58,경사·특수 지형,선큰마당 주택,낮은 거주동·둘레 흙벽·개방 채광마당,6.3,5.4,2.13,1192,land-display-only,courtyard,06-terrain/ew3d-bld-res-rural-terrain-008-v1.glb
+59,경사·특수 지형,수목 플랫폼 주택,자체 지지 줄기·높은 마루·계단,4.85,6.9842,7.15,1332,ground-supported,home,06-terrain/ew3d-bld-res-rural-terrain-009-v1.glb
+60,경사·특수 지형,현수 플랫폼 주택,독립 지지 프레임·현수 케이블·높은 생활층,5.0,6.465,5.28,1256,ground-supported,home,06-terrain/ew3d-bld-res-rural-terrain-010-v1.glb

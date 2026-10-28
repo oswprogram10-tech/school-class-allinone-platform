@@ -1,0 +1,52 @@
+{
+  "number": 1003,
+  "assetId": "ew3d-bld-cct-t02-08-a-v1",
+  "candidateId": "T02-08",
+  "groupId": "T02",
+  "domain": "교통",
+  "family": "버스·택시 운영 정비",
+  "name": "택시 배차사무소",
+  "koreanName": "택시 배차사무소",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "office",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "큰 정비문·차량 통과·운영 사무",
+  "sourceRefs": [
+    "transport",
+    "industry"
+  ],
+  "glb": "T02/ew3d-bld-cct-t02-08-a-v1.glb",
+  "preview": "T02/ew3d-bld-cct-t02-08-a-v1-preview.png",
+  "rearPreview": "T02/ew3d-bld-cct-t02-08-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 4.96,
+    "depth": 4.66,
+    "height": 3.68
+  },
+  "dimensions": {
+    "width": 4.96,
+    "depth": 4.66,
+    "height": 3.68
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.47,
+    "side": "+Z"
+  },
+  "triangles": 1234,
+  "bytes": 161736,
+  "geometrySHA256": "444488863b97dfde5ad7d88ba5857f38e723393c26d8ec30acb98a609cebdbb7",
+  "fileSHA256": "e222d63fd7e6c802038052d6005a1eded516ab76bf39b5d508cf1f1d9a874211",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

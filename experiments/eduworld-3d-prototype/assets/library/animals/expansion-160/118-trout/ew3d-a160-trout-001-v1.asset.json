@@ -27,18 +27,18 @@
   "preview": "118-trout/ew3d-a160-trout-001-v1-preview.png",
   "dimensionsGameUnits": {
     "width": 0.2368,
-    "depth": 0.4368,
+    "depth": 0.451,
     "height": 0.1655
   },
-  "triangles": 1464,
-  "bytes": 193740,
+  "triangles": 2014,
+  "bytes": 263932,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.021986265867653575,
-        0.08115271416296513,
-        0.20291357867554494
+        -0.025090252020108172,
+        0.08291828715949977,
+        0.20279423281448816
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.021986265867653548,
-        0.08115271416296513,
-        0.20291357867554494
+        0.02402969448867957,
+        0.08291828715949977,
+        0.20420830952305957
       ],
       "kind": "eye-reference",
       "normal": [
@@ -63,8 +63,8 @@
     "swim-centre": {
       "position": [
         -1.3877787807814457e-17,
-        0.07582417582417583,
-        0.04795656064789153
+        0.07582417582417582,
+        0.040876337342267796
       ],
       "kind": "swim-centre"
     },
@@ -79,8 +79,8 @@
     "front-direction": {
       "position": [
         0.0,
-        0.08274725274725275,
-        0.21841706572573485
+        0.08274725274725274,
+        0.22549728903135857
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -99,9 +99,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "방추형 몸·잔 점무늬·가슴지느러미"
+    "방추형 몸·잔 점무늬·가슴지느러미",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 118,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.17,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "bodyPlan": "fish",
     "pectoralFinCount": 2,
@@ -109,12 +117,22 @@
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "045ddec48c0da5168b8592bb880f26e51a4cba201aeee4ee97ff45b2b2348edf",
-  "fileSHA256": "05074e623b054d175300ef6c2e30f88c3c3386c2d1c897265d64f5f9fe09e965",
+  "geometrySHA256": "c5627e787526386be9621d0ccd132b39379585cc02c3e025551dad45f1022ee0",
+  "fileSHA256": "0473272c8c3e02f9bebc34e68811b0006c88425c0b24a982876c6792e5cc0a20",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "118-trout/ew3d-a160-trout-001-v1-side.png",
+  "visualSignature": "방추형 몸·잔 점무늬·가슴지느러미 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 118,
+    "face": "작은 옆눈을 또렷하게, 입선을 간결하게",
+    "identity": "뾰족한 머리와 몸의 잔 점무늬를 유지",
+    "caution": "반점을 얼굴의 눈과 혼동하지 않게 함"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

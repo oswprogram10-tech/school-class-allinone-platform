@@ -1,0 +1,52 @@
+{
+  "number": 641,
+  "assetId": "ew3d-bld-cct-l05-07-a-v1",
+  "candidateId": "L05-07",
+  "groupId": "L05",
+  "domain": "문화·여가",
+  "family": "미술·디자인·전시",
+  "name": "소규모 화랑",
+  "koreanName": "소규모 화랑",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "gallery",
+  "interiorType": "culture",
+  "assetUnit": "독립 건물/점포 유형",
+  "visualFocus": "중립 전시벽·천창·조각 반입",
+  "sourceRefs": [
+    "bca",
+    "culture"
+  ],
+  "glb": "L05/ew3d-bld-cct-l05-07-a-v1.glb",
+  "preview": "L05/ew3d-bld-cct-l05-07-a-v1-preview.png",
+  "rearPreview": "L05/ew3d-bld-cct-l05-07-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.76,
+    "depth": 5.94,
+    "height": 4.28
+  },
+  "dimensions": {
+    "width": 7.76,
+    "depth": 5.94,
+    "height": 4.28
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.17,
+    "side": "+Z"
+  },
+  "triangles": 539,
+  "bytes": 74148,
+  "geometrySHA256": "7abc689de377a450614466f16552a5a1fc44edb1035401e81ce9d902da007ed5",
+  "fileSHA256": "2c306b5b84aad6f46c0d75431b40e887a95d91f9f66aed55256d84494e6c27ff",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

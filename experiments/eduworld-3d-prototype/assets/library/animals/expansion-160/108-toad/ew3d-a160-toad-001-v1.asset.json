@@ -27,18 +27,31 @@
   "preview": "108-toad/ew3d-a160-toad-001-v1-preview.png",
   "dimensionsGameUnits": {
     "width": 0.1546,
-    "depth": 0.1326,
+    "depth": 0.1349,
     "height": 0.0821
   },
-  "triangles": 2214,
-  "bytes": 289612,
+  "triangles": 3442,
+  "bytes": 447024,
   "frontAxis": "+Z",
   "anchors": {
+    "eye.left": {
+      "position": [
+        -0.02693137438238369,
+        0.07881849639154999,
+        0.06397900372839378
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.2193320543028929,
+        0.3589069979501884,
+        0.9072371337074207
+      ]
+    },
     "hind.-1.root": {
       "position": [
         -0.027999999999999997,
         0.0432,
-        -0.03639610740413243
+        -0.03662046803513143
       ],
       "kind": "limb-root"
     },
@@ -46,7 +59,7 @@
       "position": [
         -0.0704,
         0.00468,
-        -0.058796107404132436
+        -0.05902046803513143
       ],
       "kind": "limb-tip"
     },
@@ -54,7 +67,7 @@
       "position": [
         -0.0704,
         0.0,
-        -0.058796107404132436
+        -0.05902046803513143
       ],
       "kind": "ground-contact"
     },
@@ -62,7 +75,7 @@
       "position": [
         -0.027999999999999997,
         0.0432,
-        0.021203892595867566
+        0.020979531964868566
       ],
       "kind": "limb-root"
     },
@@ -70,7 +83,7 @@
       "position": [
         -0.0496,
         0.00468,
-        0.04360389259586757
+        0.04337953196486857
       ],
       "kind": "limb-tip"
     },
@@ -78,15 +91,28 @@
       "position": [
         -0.0496,
         0.0,
-        0.04360389259586757
+        0.04337953196486857
       ],
       "kind": "ground-contact"
+    },
+    "eye.right": {
+      "position": [
+        0.024005115673897244,
+        0.07881849639154999,
+        0.06468645088868721
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.2193320543028929,
+        0.3589069979501884,
+        0.9072371337074207
+      ]
     },
     "hind.1.root": {
       "position": [
         0.027999999999999997,
         0.0432,
-        -0.03639610740413243
+        -0.03662046803513143
       ],
       "kind": "limb-root"
     },
@@ -94,7 +120,7 @@
       "position": [
         0.0704,
         0.00468,
-        -0.058796107404132436
+        -0.05902046803513143
       ],
       "kind": "limb-tip"
     },
@@ -102,7 +128,7 @@
       "position": [
         0.0704,
         0.0,
-        -0.058796107404132436
+        -0.05902046803513143
       ],
       "kind": "ground-contact"
     },
@@ -110,7 +136,7 @@
       "position": [
         0.027999999999999997,
         0.0432,
-        0.021203892595867566
+        0.020979531964868566
       ],
       "kind": "limb-root"
     },
@@ -118,7 +144,7 @@
       "position": [
         0.0496,
         0.00468,
-        0.04360389259586757
+        0.04337953196486857
       ],
       "kind": "limb-tip"
     },
@@ -126,7 +152,7 @@
       "position": [
         0.0496,
         0.0,
-        0.04360389259586757
+        0.04337953196486857
       ],
       "kind": "ground-contact"
     },
@@ -142,7 +168,7 @@
       "position": [
         0.0,
         0.04104,
-        0.06630095091036678
+        0.06747425875698534
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -161,9 +187,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "둥근 몸·짧은 다리·울퉁불퉁한 피부"
+    "둥근 몸·짧은 다리·울퉁불퉁한 피부",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 108,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.12,
+    "eyeStyle": "small rounded eye; species position retained",
     "legCount": 4,
     "frontDigitsPerFoot": 4,
     "hindDigitsPerFoot": 5,
@@ -172,12 +206,22 @@
   },
   "recommendedDisplayScale": 1.940190397350993,
   "appliedScale": 1.0,
-  "geometrySHA256": "f8542398141ab49a421949b7f9b95d8031ea895f7c6e10d99ea1a874f311d914",
-  "fileSHA256": "c670d78758364946daff05d9bfc589f403839979a47b0b54f65ab4ca3f0a8f49",
+  "geometrySHA256": "2fcae38e85b189fd5e746d3f99830f0b4f12a7a372c9fffb547ca82ccc88de6b",
+  "fileSHA256": "892122a909b3d19b0ebdd738ecae085e1ed259dc4dd0cf68979697c6ed33a7b5",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "108-toad/ew3d-a160-toad-001-v1-side.png",
+  "visualSignature": "둥근 몸·짧은 다리·울퉁불퉁한 피부 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 108,
+    "face": "작은 돌출 눈에 명도 차이를 주고 눈두덩을 둥글게",
+    "identity": "넓은 머리와 울퉁불퉁한 피부 특징 유지",
+    "caution": "개구리처럼 매끈한 몸으로 바꾸지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

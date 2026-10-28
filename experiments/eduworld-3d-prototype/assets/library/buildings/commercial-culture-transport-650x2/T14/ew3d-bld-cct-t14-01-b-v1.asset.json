@@ -1,0 +1,53 @@
+{
+  "number": 1242,
+  "assetId": "ew3d-bld-cct-t14-01-b-v1",
+  "candidateId": "T14-01",
+  "groupId": "T14",
+  "domain": "교통",
+  "family": "화물·물류·환적",
+  "name": "도시택배 집배송센터",
+  "koreanName": "도시택배 집배송센터",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "warehouse",
+  "interiorType": "workshop",
+  "assetUnit": "독립 건물/복합시설 후보",
+  "visualFocus": "하역 도크·트럭 회차·크로스도킹",
+  "sourceRefs": [
+    "industry",
+    "transport",
+    "port"
+  ],
+  "glb": "T14/ew3d-bld-cct-t14-01-b-v1.glb",
+  "preview": "T14/ew3d-bld-cct-t14-01-b-v1-preview.png",
+  "rearPreview": "T14/ew3d-bld-cct-t14-01-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 9.564,
+    "depth": 8.0713,
+    "height": 5.33
+  },
+  "dimensions": {
+    "width": 9.564,
+    "depth": 8.0713,
+    "height": 5.33
+  },
+  "entrance": {
+    "x": -3.98352,
+    "y": 0.18,
+    "z": 3.36565,
+    "side": "+Z"
+  },
+  "triangles": 680,
+  "bytes": 91340,
+  "geometrySHA256": "97af0b19793bea36bc5743a9190e479bd4cfcf95df0e4597eb84ba2157b4cadd",
+  "fileSHA256": "2651e417c8495a1b3049b4417df13e9e03d37e7ed6d2ec9fd04c99ac75f52835",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

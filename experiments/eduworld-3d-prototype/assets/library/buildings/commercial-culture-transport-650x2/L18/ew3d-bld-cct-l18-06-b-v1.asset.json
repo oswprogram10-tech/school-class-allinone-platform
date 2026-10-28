@@ -1,0 +1,52 @@
+{
+  "number": 912,
+  "assetId": "ew3d-bld-cct-l18-06-b-v1",
+  "candidateId": "L18-06",
+  "groupId": "L18",
+  "domain": "문화·여가",
+  "family": "동식물·환경 관람",
+  "name": "나비생태관",
+  "koreanName": "나비생태관",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "nature-museum",
+  "interiorType": "learning",
+  "assetUnit": "독립 건물/복합시설 후보",
+  "visualFocus": "온실·큰 수조·서식환경 전시",
+  "sourceRefs": [
+    "industry",
+    "museums"
+  ],
+  "glb": "L18/ew3d-bld-cct-l18-06-b-v1.glb",
+  "preview": "L18/ew3d-bld-cct-l18-06-b-v1-preview.png",
+  "rearPreview": "L18/ew3d-bld-cct-l18-06-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 9.7496,
+    "depth": 9.6815,
+    "height": 5.35
+  },
+  "dimensions": {
+    "width": 9.7496,
+    "depth": 9.6815,
+    "height": 5.35
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.89093,
+    "side": "+Z"
+  },
+  "triangles": 950,
+  "bytes": 126044,
+  "geometrySHA256": "f12d2df44e72e410000b6d072c297e7103f26faba00621d3de233b7e2b88f136",
+  "fileSHA256": "577986f9db2660b00a89cdbb2d3c8568f4dd2e976635d6dff9f5a9c98721d860",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

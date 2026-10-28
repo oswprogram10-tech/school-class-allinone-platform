@@ -26,19 +26,19 @@
   "glb": "049-kangaroo/ew3d-a160-kangaroo-001-v1.glb",
   "preview": "049-kangaroo/ew3d-a160-kangaroo-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.6653,
-    "depth": 1.3481,
+    "width": 0.6699,
+    "depth": 1.3603,
     "height": 1.5248
   },
-  "triangles": 840,
-  "bytes": 116312,
+  "triangles": 1836,
+  "bytes": 242760,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.05611926985542419,
-        1.1852239159725264,
-        0.595295354860166
+        -0.06052445650334387,
+        1.1893109247908678,
+        0.5880439702472757
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.05611926985542419,
-        1.1852239159725264,
-        0.595295354860166
+        0.0530088230608495,
+        1.1893109247908678,
+        0.5913366902658932
       ],
       "kind": "eye-reference",
       "normal": [
@@ -64,7 +64,7 @@
       "position": [
         -0.175,
         0.5,
-        0.28981269686028943
+        0.2827300503990778
       ],
       "kind": "limb-root"
     },
@@ -72,7 +72,7 @@
       "position": [
         -0.19,
         0.065,
-        0.5098126968602894
+        0.5027300503990777
       ],
       "kind": "limb-tip"
     },
@@ -80,7 +80,7 @@
       "position": [
         -0.19,
         0.0,
-        0.5098126968602894
+        0.5027300503990777
       ],
       "kind": "ground-contact"
     },
@@ -88,7 +88,7 @@
       "position": [
         0.175,
         0.5,
-        0.28981269686028943
+        0.2827300503990778
       ],
       "kind": "limb-root"
     },
@@ -96,7 +96,7 @@
       "position": [
         0.19,
         0.065,
-        0.5098126968602894
+        0.5027300503990777
       ],
       "kind": "limb-tip"
     },
@@ -104,7 +104,7 @@
       "position": [
         0.19,
         0.0,
-        0.5098126968602894
+        0.5027300503990777
       ],
       "kind": "ground-contact"
     },
@@ -112,7 +112,7 @@
       "position": [
         0.0,
         0.0,
-        0.0
+        5.551115123125783e-17
       ],
       "kind": "bounds-pivot-reference"
     },
@@ -120,7 +120,7 @@
       "position": [
         0.0,
         0.7624047779929489,
-        0.6740466344468774
+        0.6801438104248265
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -139,9 +139,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "큰 뒷다리·긴 지지 꼬리·작은 앞팔·긴 귀"
+    "큰 뒷다리·긴 지지 꼬리·작은 앞팔·긴 귀",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 49,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.19,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "forelimbCount": 2,
     "hindLegCount": 2,
@@ -149,12 +157,22 @@
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "2679ad3cebc38568818ce7e496101b759194616b71255c13fa5e041f6b376d8c",
-  "fileSHA256": "b8da95671dd70df38caef65b98dc0fda1220d07b4b385105dd104cc971a54e9f",
+  "geometrySHA256": "e9a34ea54b1495cf73d28604a223c233136a53293f1cc7ee4149bb0b492c6f74",
+  "fileSHA256": "4500a04ca1fc961d7288e0071061b2a4201c4f4db4a8929010ae82a97bc47d3d",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "049-kangaroo/ew3d-a160-kangaroo-001-v1-side.png",
+  "visualSignature": "큰 뒷다리·긴 지지 꼬리·작은 앞팔·긴 귀 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 49,
+    "face": "둥근 눈과 짧은 눈가선을 추가",
+    "identity": "길고 뾰족한 귀와 좁은 주둥이 유지",
+    "caution": "토끼처럼 둥근 얼굴과 지나치게 긴 귀로 만들지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

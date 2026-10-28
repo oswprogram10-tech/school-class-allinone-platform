@@ -21,36 +21,36 @@
   "glb": "042-food-inspection-worker/ew3d-c132-food-inspection-worker-001-v1.glb",
   "preview": "042-food-inspection-worker/ew3d-c132-food-inspection-worker-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.6988,
-    "depth": 0.6607,
-    "height": 1.7605
+    "width": 0.7034,
+    "depth": 0.6344,
+    "height": 1.7478
   },
   "nominalBodyHeightGameUnits": 1.714,
-  "triangles": 1386,
-  "bytes": 184772,
+  "triangles": 3300,
+  "bytes": 426180,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.2423139065204847,
-        1.0088170802077323,
-        0.1671471436814772
+        -0.25159067761068843,
+        1.047438739440417,
+        0.14778128332634355
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.2423139065204847,
-        1.0088170802077323,
-        0.1671471436814772
+        0.25159067761068843,
+        1.047438739440417,
+        0.14778128332634355
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.05340796306982112,
-        1.5241050201961914,
-        0.03164916330063472
+        -0.04103495296866575,
+        1.575984542567851,
+        -0.03909411059852616
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.05340796306982112,
-        1.5241050201961914,
-        0.03164916330063472
+        0.04103495296866575,
+        1.575984542567851,
+        -0.03909411059852616
       ],
       "kind": "face-reference",
       "normal": [
@@ -75,8 +75,8 @@
     "head": {
       "position": [
         0.0,
-        1.50333525678015,
-        -0.1394541257934218
+        1.5608891019112097,
+        -0.17055794140554792
       ],
       "kind": "head-reference"
     },
@@ -84,31 +84,31 @@
       "position": [
         0.0,
         0.0,
-        -0.10483785343335256
+        -0.13461641603259245
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.11373918061165608,
+        -0.11809358336828232,
         0.0,
-        -0.10483785343335256
+        -0.13461641603259245
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.11373918061165608,
+        0.11809358336828232,
         0.0,
-        -0.10483785343335256
+        -0.13461641603259245
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
         0.0,
-        1.0088170802077323,
-        0.43418695903058274
+        1.047438739440417,
+        0.4250444790605715
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -121,7 +121,7 @@
       "position": [
         0.0,
         0.05,
-        0.33033814195037503
+        0.3172199029417051
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "tray 정적 자세",
     "hairnet 머리 장비",
     "badge 착용 소품",
-    "testrack 역할 소품"
+    "testrack 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "coat",
@@ -147,7 +148,7 @@
     "secondary": "badge",
     "pose": "tray"
   },
-  "visualSignature": "턱선 길이 머리 · coat 역할 의상 · tray 정적 자세 · hairnet 머리 장비 · badge 착용 소품 · testrack 역할 소품",
+  "visualSignature": "턱선 길이 머리 · coat 역할 의상 · tray 정적 자세 · hairnet 머리 장비 · badge 착용 소품 · testrack 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "c7c92186644787b36a92fb452152b4fe6e82ed4055826646b00df81f3272c261",
-  "fileSHA256": "3dcb0fbdbc99fb175d7897476c1be39406c9dc1c20a140b148d1650ad5df8ad4",
+  "geometrySHA256": "f64543c9672831a1e2dd1f5d3343da3cfdba5204a895c1b0a94c1614544bbfc5",
+  "fileSHA256": "500cb8271e7d38414bc6e81d393de028d8e6a8dd928f0315e5ec2ac0137a07ce",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "042-food-inspection-worker/ew3d-c132-food-inspection-worker-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

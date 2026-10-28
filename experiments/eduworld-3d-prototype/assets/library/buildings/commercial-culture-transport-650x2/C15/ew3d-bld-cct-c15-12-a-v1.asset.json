@@ -1,0 +1,52 @@
+{
+  "number": 343,
+  "assetId": "ew3d-bld-cct-c15-12-a-v1",
+  "candidateId": "C15-12",
+  "groupId": "C15",
+  "domain": "상업·생활",
+  "family": "동네 의료·건강",
+  "name": "건강검진센터",
+  "koreanName": "건강검진센터",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "clinic",
+  "interiorType": "clinic",
+  "assetUnit": "독립 건물/점포 유형",
+  "visualFocus": "무장애 진입·대기 홀·진료실 창",
+  "sourceRefs": [
+    "industry",
+    "bca"
+  ],
+  "glb": "C15/ew3d-bld-cct-c15-12-a-v1.glb",
+  "preview": "C15/ew3d-bld-cct-c15-12-a-v1-preview.png",
+  "rearPreview": "C15/ew3d-bld-cct-c15-12-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.68,
+    "depth": 5.51,
+    "height": 3.33
+  },
+  "dimensions": {
+    "width": 5.68,
+    "depth": 5.51,
+    "height": 3.33
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.855,
+    "side": "+Z"
+  },
+  "triangles": 610,
+  "bytes": 83096,
+  "geometrySHA256": "76e3da2c7cb91ed3d2430bc3ea3bffdd5a3cb3cfc887efbedae74b74c6aeabe7",
+  "fileSHA256": "aa87c9ed8e00b2f62a37411e11ccc8b55e3d9b876771c6bb5419443d8e8a0965",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

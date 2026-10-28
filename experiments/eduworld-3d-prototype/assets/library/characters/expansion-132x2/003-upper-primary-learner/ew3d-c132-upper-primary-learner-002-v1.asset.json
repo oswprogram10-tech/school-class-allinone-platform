@@ -25,36 +25,36 @@
   "glb": "003-upper-primary-learner/ew3d-c132-upper-primary-learner-002-v1.glb",
   "preview": "003-upper-primary-learner/ew3d-c132-upper-primary-learner-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.5412,
-    "depth": 0.6038,
+    "width": 0.5429,
+    "depth": 0.6172,
     "height": 1.455
   },
   "nominalBodyHeightGameUnits": 1.4549999999999998,
-  "triangles": 1054,
-  "bytes": 143752,
+  "triangles": 2968,
+  "bytes": 385140,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.14653436018957344,
-        0.9093749999999995,
-        0.2480309537914691
+        -0.15130753937910996,
+        0.9389967884997702,
+        0.2529951062853647
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.14653436018957344,
-        0.9093749999999995,
-        0.2480309537914691
+        0.15130753937910996,
+        0.9389967884997702,
+        0.2529951062853647
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.046546208530805676,
-        1.2895023696682462,
-        0.10839232819905206
+        -0.03844991588927971,
+        1.3268336137024006,
+        0.07801238721517047
       ],
       "kind": "face-reference",
       "normal": [
@@ -65,9 +65,9 @@
     },
     "eye.right": {
       "position": [
-        0.046546208530805676,
-        1.2895023696682462,
-        0.10839232819905206
+        0.03844991588927971,
+        1.3268336137024006,
+        0.07801238721517047
       ],
       "kind": "face-reference",
       "normal": [
@@ -79,8 +79,8 @@
     "head": {
       "position": [
         0.0,
-        1.2714010663507107,
-        -0.040727932464455
+        1.312815415201101,
+        -0.0451697507264108
       ],
       "kind": "head-reference"
     },
@@ -88,31 +88,31 @@
       "position": [
         0.0,
         0.0,
-        -0.010559093601895761
+        -0.014018198501299928
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.1146415876777251,
+        -0.1183758984554213,
         0.0,
-        -0.05796726895734598
+        -0.06297063771218844
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.1146415876777251,
+        0.1183758984554213,
         0.0,
-        0.03684908175355446
+        0.034934240709588574
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
         0.0,
-        0.8404176540284358,
-        0.4592128258293837
+        0.86779324055666,
+        0.4710559718611407
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -125,7 +125,7 @@
       "position": [
         0.0,
         0.05,
-        0.3019038803317535
+        0.3086228781159198
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -143,7 +143,8 @@
     "등에 붙은 schoolbag",
     "schoolbag 착용 소품",
     "notes 역할 소품",
-    "어린이의 짧은 다리·큰 상대 머리 비율"
+    "어린이의 짧은 다리·큰 상대 머리 비율",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "shirt",
@@ -152,7 +153,7 @@
     "secondary": "schoolbag",
     "pose": "both"
   },
-  "visualSignature": "뒤로 묶은 머리 · shirt 역할 의상 · both 정적 자세 · 등에 붙은 schoolbag · schoolbag 착용 소품 · notes 역할 소품 · 어린이의 짧은 다리·큰 상대 머리 비율",
+  "visualSignature": "뒤로 묶은 머리 · shirt 역할 의상 · both 정적 자세 · 등에 붙은 schoolbag · schoolbag 착용 소품 · notes 역할 소품 · 어린이의 짧은 다리·큰 상대 머리 비율 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -160,13 +161,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "36b39ed8e48ad988994ec7ace731ba03009ab743ca5d9d244bdeb576487cfc4b",
-  "fileSHA256": "821e20476250e7f55560f1ca32273f8b7bea371163f036790a82622e43ec5b4e",
+  "geometrySHA256": "152c1c6f6401496009ba82a302552ea86ee51d0756ca5822735f6a34b3a5f95f",
+  "fileSHA256": "4e3134ccae643a1aca413ecdf07939e196c77bb643867ac67ad25def3fa70f7f",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "003-upper-primary-learner/ew3d-c132-upper-primary-learner-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

@@ -173,6 +173,49 @@
       operations.append(rosterHeading, roster);
       target.append(operations);
 
+      // Teacher demo control panel
+      const demoBox = node('div', '', 'process-card demo-card');
+      demoBox.append(node('span', '교사 월드 시연 (공유 아바타)', 'eyebrow'));
+      const demo = run.teacherDemo;
+      if (!demo || !demo.active) {
+        demoBox.append(node('p', '교사가 월드를 직접 걸으며 학생들에게 도로, 교량, 지형을 실시간으로 시연할 수 있습니다. (학생 자리 및 과제 불침범)'));
+        demoBox.append(button('교사 시연 시작', async () => {
+          await classroomControl('demo_start');
+          notice('교사 시연을 시작했습니다. 방향키나 WASD, 화면 버튼으로 이동하세요.');
+        }));
+      } else {
+        demoBox.append(node('p', '선생님 아바타(보라색)가 월드에 표시 중입니다. 방향키나 WASD, 아래 화면 버튼으로 이동할 수 있습니다.'));
+        const dRow = node('div', '', 'row wrap');
+        dRow.append(button('시작점으로 복귀', async () => {
+          await classroomControl('demo_reset');
+          notice('시연 아바타를 시작점으로 복귀시켰습니다.');
+        }));
+        const stopBtn = button('시연 종료', async () => {
+          await classroomControl('demo_stop');
+          notice('교사 시연을 종료했습니다.');
+        });
+        stopBtn.classList.add('danger');
+        dRow.append(stopBtn);
+        demoBox.append(dRow);
+
+        // On-screen D-pad buttons
+        const dpad = node('div', '', 'demo-dpad');
+        const sendStep = (dx, dz) => {
+          teacherDemoSeq++;
+          api.request('control', { method: 'POST', data: { classId, runId: state.run.id, action: 'demo_move', dx, dz, seq: teacherDemoSeq } })
+            .then(refresh)
+            .catch(err => notice(err.message, true));
+        };
+        dpad.append(button('▲ 북쪽', () => sendStep(0, -1)));
+        const lrRow = node('div', '', 'row wrap');
+        lrRow.append(button('◀ 서쪽', () => sendStep(-1, 0)));
+        lrRow.append(button('▶ 동쪽', () => sendStep(1, 0)));
+        dpad.append(lrRow);
+        dpad.append(button('▼ 남쪽', () => sendStep(0, 1)));
+        demoBox.append(dpad);
+      }
+      target.append(demoBox);
+
       // Teacher terrain process control panel
       const procBox = node('div', '', 'process-card');
       procBox.append(node('span', '지형 발달 과정 수업', 'eyebrow'));
@@ -374,8 +417,69 @@
       }
     }
 
+  function updateFollowTeacherButton() {
+    const btn = $('#follow-teacher');
+    if (!btn) return;
+    const demoActive = Boolean(state?.run?.teacherDemo?.active && state?.actor.role === 'student');
+    btn.hidden = !demoActive;
+    if (demoActive) {
+      btn.textContent = view?.followTeacher ? '선생님 따라보기 해제' : '선생님 따라보기';
+      btn.classList.toggle('primary', Boolean(view?.followTeacher));
+    }
+  }
+
+
+  let teacherDemoKeys = { KeyW: false, KeyA: false, KeyS: false, KeyD: false, ArrowUp: false, ArrowDown: false, ArrowLeft: false, ArrowRight: false };
+  let teacherDemoSeq = 0;
+  let teacherDemoInterval = null;
+  let teacherDemoPingInterval = null;
+
+  function syncTeacherDemoLoop() {
+    const isTeacher = state?.actor?.role === 'teacher';
+    const active = Boolean(isTeacher && state?.run?.teacherDemo?.active);
+    if (active && !teacherDemoInterval) {
+      teacherDemoInterval = setInterval(() => {
+        if (!state?.run?.teacherDemo?.active) return;
+        const dz = (teacherDemoKeys.KeyS || teacherDemoKeys.ArrowDown ? 1 : 0) - (teacherDemoKeys.KeyW || teacherDemoKeys.ArrowUp ? 1 : 0);
+        const dx = (teacherDemoKeys.KeyD || teacherDemoKeys.ArrowRight ? 1 : 0) - (teacherDemoKeys.KeyA || teacherDemoKeys.ArrowLeft ? 1 : 0);
+        if (dx !== 0 || dz !== 0) {
+          teacherDemoSeq++;
+          api.request('control', { method: 'POST', data: { classId, runId: state.run.id, action: 'demo_move', dx, dz, seq: teacherDemoSeq } })
+            .catch(() => {});
+        }
+      }, 90);
+      teacherDemoPingInterval = setInterval(() => {
+        if (!state?.run?.teacherDemo?.active) return;
+        api.request('control', { method: 'POST', data: { classId, runId: state.run.id, action: 'demo_ping' } })
+          .catch(() => {});
+      }, 4000);
+    } else if (!active && teacherDemoInterval) {
+      clearInterval(teacherDemoInterval);
+      teacherDemoInterval = null;
+      clearInterval(teacherDemoPingInterval);
+      teacherDemoPingInterval = null;
+      Object.keys(teacherDemoKeys).forEach(k => { teacherDemoKeys[k] = false; });
+    }
+  }
+
+  window.addEventListener('keydown', event => {
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target?.tagName)) return;
+    if (event.code in teacherDemoKeys && state?.actor?.role === 'teacher' && state?.run?.teacherDemo?.active) {
+      teacherDemoKeys[event.code] = true;
+      event.preventDefault();
+    }
+  });
+  window.addEventListener('keyup', event => {
+    if (event.code in teacherDemoKeys) {
+      teacherDemoKeys[event.code] = false;
+    }
+  });
+  window.addEventListener('blur', () => {
+    Object.keys(teacherDemoKeys).forEach(k => { teacherDemoKeys[k] = false; });
+  });
   function receive(value) {
     if (recoveryTimer) clearTimeout(recoveryTimer);
+    syncTeacherDemoLoop();
     recoveryTimer = null;
     recoveryDelay = 500;
     recovering = false;
@@ -389,6 +493,7 @@
     attachViewMode();
     view.update(state);
     updateCaveControls();
+    updateFollowTeacherButton();
     $('#room-name').textContent = state.actor.name;
     const pair = state.run?.pair;
     $('#role-badge').textContent = state.actor.role === 'teacher' ? '교사 관찰실' : state.run?.mode==='explore'?'자유 탐험':pair?.role === 'navigator' ? '안내자' : pair?.role === 'runner' ? '이동자·제작자' : pair?.role === 'complete' ? '완료' : '대기';
@@ -408,7 +513,8 @@
       state.run?.myProcessResponse,
       state.run?.processResponses?.length,
       state.actor.role === 'teacher' ? state.run?.players?.map(player => [player.id, player.online, player.help]) : null,
-      state.actor.role === 'teacher' ? state.run?.pairs?.map(pairItem => [pairItem.id, pairItem.members, pairItem.round, pairItem.status, pairItem.phase]) : null
+      state.actor.role === 'teacher' ? state.run?.pairs?.map(pairItem => [pairItem.id, pairItem.members, pairItem.round, pairItem.status, pairItem.phase]) : null,
+      state.run?.teacherDemo
     ]);
     if (next !== signature) {
       if (old?.run?.id !== state.run?.id || old?.run?.pair?.round !== pair?.round) localProgram = [];
@@ -528,6 +634,13 @@
   $('#cave-exit').addEventListener('click', () => { caveViewMode = 'surface'; caveLayerOn = false; attachViewMode(); view?.update(state); updateCaveControls(); });
   $('#cave-prev').addEventListener('click', () => { caveStation -= 1; attachViewMode(); view?.update(state); updateCaveControls(); });
   $('#cave-next').addEventListener('click', () => { caveStation += 1; attachViewMode(); view?.update(state); updateCaveControls(); });
+  $('#follow-teacher')?.addEventListener('click', () => {
+    if (view) {
+      view.followTeacher = !view.followTeacher;
+      updateFollowTeacherButton();
+      renderTask();
+    }
+  });
   $('#reset-camera').addEventListener('click', () => view?.resetCamera());
   $('#low-quality').addEventListener('click', () => {
     if (!view) return;
@@ -541,7 +654,7 @@
 
   (async () => {
     if (!classId) throw Error('학급 입장 화면에서 다시 들어와 주세요.');
-    await window.EduAssets.loadLibrary();
+    if (window.EduAssets?.loadLibrary) await window.EduAssets.loadLibrary();
     await api.request('connect', { method: 'POST', data: { tabId: api.tabId } });
     await refresh();
     subscribe();

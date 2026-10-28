@@ -1,0 +1,52 @@
+{
+  "number": 529,
+  "assetId": "ew3d-bld-cct-c24-09-a-v1",
+  "candidateId": "C24-09",
+  "groupId": "C24",
+  "domain": "상업·생활",
+  "family": "생활 공공·위생·지역 지원",
+  "name": "재활용품 재사용센터",
+  "koreanName": "재활용품 재사용센터",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "civic",
+  "interiorType": "office",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "안내 입구·대기·위생 구역 분리",
+  "sourceRefs": [
+    "bca",
+    "industry"
+  ],
+  "glb": "C24/ew3d-bld-cct-c24-09-a-v1.glb",
+  "preview": "C24/ew3d-bld-cct-c24-09-a-v1-preview.png",
+  "rearPreview": "C24/ew3d-bld-cct-c24-09-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.44,
+    "depth": 5.8,
+    "height": 4.28
+  },
+  "dimensions": {
+    "width": 7.44,
+    "depth": 5.8,
+    "height": 4.28
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.1,
+    "side": "+Z"
+  },
+  "triangles": 479,
+  "bytes": 66612,
+  "geometrySHA256": "93045bbc90e43b88b6d89272e0afc8aa6fb1da52d19d3c98445cd3935c08de2a",
+  "fileSHA256": "daae57f35c8371ff1d0f4d0d299bf7ae696de1878b7be434493855ce6960ad6a",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

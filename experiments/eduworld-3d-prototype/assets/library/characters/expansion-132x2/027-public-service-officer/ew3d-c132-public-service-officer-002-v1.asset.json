@@ -21,36 +21,36 @@
   "glb": "027-public-service-officer/ew3d-c132-public-service-officer-002-v1.glb",
   "preview": "027-public-service-officer/ew3d-c132-public-service-officer-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.6333,
-    "depth": 0.7066,
+    "width": 0.6388,
+    "depth": 0.6691,
     "height": 1.748
   },
   "nominalBodyHeightGameUnits": 1.748,
-  "triangles": 1134,
-  "bytes": 153628,
+  "triangles": 3048,
+  "bytes": 395028,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.1714714368147721,
-        1.1095210617426428,
-        0.2902406231967686
+        -0.17803606734168115,
+        1.1519980827991132,
+        0.26908137166585566
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.1714714368147721,
-        1.1095210617426428,
-        0.2902406231967686
+        0.17803606734168115,
+        1.1519980827991132,
+        0.26908137166585566
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.05446739757645701,
-        1.554338141950375,
-        0.12683843046739754
+        -0.0418489485351387,
+        1.6072467797016357,
+        0.05231722332243699
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.05446739757645701,
-        1.554338141950375,
-        0.12683843046739754
+        0.0418489485351387,
+        1.6072467797016357,
+        0.05231722332243699
       ],
       "kind": "face-reference",
       "normal": [
@@ -75,8 +75,8 @@
     "head": {
       "position": [
         0.0,
-        1.5331563762261973,
-        -0.04765897287939991
+        1.591851896231502,
+        -0.08175440809569254
       ],
       "kind": "head-reference"
     },
@@ -84,31 +84,31 @@
       "position": [
         0.0,
         0.0,
-        -0.01235603000577036
+        -0.04509992364299347
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.13415118291979228,
+        -0.13928704092025643,
         0.0,
-        -0.0678320830929025
+        -0.10269982778294914
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.13415118291979228,
+        0.13928704092025643,
         0.0,
-        0.04312002308136177
+        0.012499980496962187
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
         0.0,
-        1.0288286208886324,
-        0.5373612233121754
+        1.068216404050087,
+        0.525662762834749
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -121,7 +121,7 @@
       "position": [
         0.0,
         0.05,
-        0.35328159261396425
+        0.33453580818853257
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,7 +137,8 @@
     "suit 역할 의상",
     "both 정적 자세",
     "keys 착용 소품",
-    "inventory 역할 소품"
+    "inventory 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "suit",
@@ -146,7 +147,7 @@
     "secondary": "keys",
     "pose": "both"
   },
-  "visualSignature": "뒤로 묶은 머리 · suit 역할 의상 · both 정적 자세 · keys 착용 소품 · inventory 역할 소품",
+  "visualSignature": "뒤로 묶은 머리 · suit 역할 의상 · both 정적 자세 · keys 착용 소품 · inventory 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -154,13 +155,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "cbf71219034fdfdc7917833c4737bc62682580d71be72161405140874bd4cae9",
-  "fileSHA256": "d1570fbca178e20df655fa5427befc5da794872d2294096fff4054e13ffb7639",
+  "geometrySHA256": "fc4c63890626c8ab71403433cd1a82dcd0ef33b04860b3d71df6951014cbb2f2",
+  "fileSHA256": "bbaa15a2bac9dbd8eff11fc40e76d3d6d57f5d48cfb5eae48fbee1f0dd51b986",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "027-public-service-officer/ew3d-c132-public-service-officer-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

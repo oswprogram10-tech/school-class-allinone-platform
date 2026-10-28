@@ -1,0 +1,52 @@
+{
+  "number": 1238,
+  "assetId": "ew3d-bld-cct-t13-11-b-v1",
+  "candidateId": "T13-11",
+  "groupId": "T13",
+  "domain": "교통",
+  "family": "항만 운영·정비",
+  "name": "항만 보안검색동",
+  "koreanName": "항만 보안검색동",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "office",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "해상 시야·작업동·장비 반입",
+  "sourceRefs": [
+    "port",
+    "industry"
+  ],
+  "glb": "T13/ew3d-bld-cct-t13-11-b-v1.glb",
+  "preview": "T13/ew3d-bld-cct-t13-11-b-v1-preview.png",
+  "rearPreview": "T13/ew3d-bld-cct-t13-11-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.5848,
+    "depth": 4.6166,
+    "height": 5.2
+  },
+  "dimensions": {
+    "width": 5.5848,
+    "depth": 4.6166,
+    "height": 5.2
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.4483,
+    "side": "+Z"
+  },
+  "triangles": 1534,
+  "bytes": 199588,
+  "geometrySHA256": "bab424dd13771d99b42d4c55aef2952c629f514fc973b918746517bfcb5bcfed",
+  "fileSHA256": "afcb589e93fec433a01dc60e0ba9f6c9d68587cc0e667a7396b9e272773bf73a",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

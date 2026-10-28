@@ -1,0 +1,193 @@
+{
+  "candidateId": "CUL-07",
+  "assetId": "ew3d-landmark-cul-07-v1",
+  "phase": 3,
+  "koreanName": "베이징 국가체육장",
+  "englishName": "Beijing National Stadium Bird's Nest",
+  "group": "현대 문화건축",
+  "glb": "CUL-07/ew3d-landmark-cul-07-v1.glb",
+  "preview": "CUL-07/ew3d-landmark-cul-07-v1-preview.png",
+  "sidePreview": "CUL-07/ew3d-landmark-cul-07-v1-side.png",
+  "rearPreview": "CUL-07/ew3d-landmark-cul-07-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 18.0,
+    "depth": 14.0,
+    "height": 3.8397
+  },
+  "triangles": 14944,
+  "bytes": 1892152,
+  "fileSHA256": "439bc3bac137ee54a2544144f52adb57ef48466976bbdbb3152ef498abdbec1f",
+  "geometrySHA256": "7d66ddd53f15cb1e76b7a1f5bdc543dfe4f0a231024c59a108adf38b80e27264",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 6.82486,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "culture",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 0.78,
+  "designFeatures": [
+    "큰 불규칙 구조선·중앙 개방",
+    "큰 구조선만 남기고 내부 빈 공간 확보",
+    "경기장 본체"
+  ],
+  "landmarkStructure": {
+    "ellipticalStadium": true,
+    "irregularSteelWeave": true,
+    "openCentralArena": true
+  },
+  "openingProbes": [
+    {
+      "name": "arena",
+      "origin": [
+        0.0,
+        8.0,
+        0.0
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "maxDistance": 7
+    }
+  ],
+  "sourceReferences": [
+    "https://www.herzogdemeuron.com/projects/226-national-stadium/"
+  ],
+  "sourceScope": "경기장 본체",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "cul-07-weave",
+    "description": "경기장 외벽 격자와 겹쳐 연결한 넓은 게이트",
+    "kind": "weave",
+    "canopy": "weave",
+    "surround": "silver",
+    "leafMaterial": "glassdeep",
+    "leafWidth": 1.85,
+    "leafHeight": 1.9,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.13,
+      6.70486086573731
+    ],
+    "portalBounds": {
+      "min": [
+        -1.105,
+        0.18,
+        6.125025850305733
+      ],
+      "max": [
+        1.105,
+        2.3000000000000003,
+        6.62986086573731
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.7030000000000001,
+        0.34,
+        6.265025850305733
+      ],
+      [
+        -0.7030000000000001,
+        0.65,
+        6.265025850305733
+      ],
+      [
+        -0.7030000000000001,
+        1.05,
+        6.502617104439361
+      ],
+      [
+        -0.7030000000000001,
+        1.5,
+        6.265025850305733
+      ],
+      [
+        -0.7030000000000001,
+        1.85,
+        6.265025850305733
+      ],
+      [
+        0.0,
+        0.34,
+        6.50986086573731
+      ],
+      [
+        0.0,
+        0.65,
+        6.3
+      ],
+      [
+        0.0,
+        1.05,
+        6.3
+      ],
+      [
+        0.0,
+        1.5,
+        6.493081847630496
+      ],
+      [
+        0.0,
+        1.85,
+        6.3
+      ],
+      [
+        0.7030000000000001,
+        0.34,
+        6.502532757739874
+      ],
+      [
+        0.7030000000000001,
+        0.65,
+        6.265025850305733
+      ],
+      [
+        0.7030000000000001,
+        1.05,
+        6.265025850305733
+      ],
+      [
+        0.7030000000000001,
+        1.5,
+        6.265025850305733
+      ],
+      [
+        0.7030000000000001,
+        1.85,
+        6.265025850305733
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 14764,
+      "matchedOriginalBodyTriangles": 14764,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.10600000000000032
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      7.019
+    ]
+  }
+}

@@ -21,36 +21,36 @@
   "glb": "046-dental-care-worker/ew3d-c132-dental-care-worker-002-v1.glb",
   "preview": "046-dental-care-worker/ew3d-c132-dental-care-worker-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.8781,
-    "depth": 0.4048,
-    "height": 1.7769
+    "width": 0.903,
+    "depth": 0.3555,
+    "height": 1.7641
   },
   "nominalBodyHeightGameUnits": 1.73,
-  "triangles": 1134,
-  "bytes": 153860,
+  "triangles": 3048,
+  "bytes": 395280,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.38514652256132,
-        1.2178880553952682,
-        0.11005914598961337
+        -0.39838173168432844,
+        1.264513809837637,
+        0.09465418338934657
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.343589772880111,
-        0.9283900750144258,
-        0.11005914598961337
+        0.35825358075950353,
+        0.9639326583188546,
+        0.09465418338934657
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.009797416964089783,
-        1.5383323716099249,
-        0.162967397576457
+        0.005889552241140371,
+        1.5906961835719848,
+        0.10296680695893497
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.0980156240053274,
-        1.5383323716099249,
-        0.162967397576457
+        0.08872557165279935,
+        1.5906961835719848,
+        0.10296680695893497
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        0.04410910352061881,
-        1.5173687247547605,
-        -0.00973312175418349
+        0.04730756194696986,
+        1.5754598286501706,
+        -0.029724224135666902
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        0.04410910352061881,
+        0.04730756194696986,
         0.0,
-        0.0252062896710906
+        0.006552811392462034
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.08866065989542274,
+        -0.09054517305992008,
         0.0,
-        -0.029698499711482966
+        -0.05045395872316914
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.17687886693666036,
+        0.1851602969538598,
         0.0,
-        0.08011107905366416
+        0.06355958150809321
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        0.04410910352061881,
-        1.0182342758222735,
-        0.5692628390075014
+        0.04730756194696986,
+        1.0572164639626145,
+        0.5714380789018982
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        0.04410910352061881,
+        0.04730756194696986,
         0.05,
-        0.20239901904212348
+        0.17775525882502047
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "single 정적 자세",
     "hairnet 머리 장비",
     "mask 착용 소품",
-    "dentalmirror 역할 소품"
+    "dentalmirror 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "medical",
@@ -147,7 +148,7 @@
     "secondary": "mask",
     "pose": "single"
   },
-  "visualSignature": "짧은 머리 · medical 역할 의상 · single 정적 자세 · hairnet 머리 장비 · mask 착용 소품 · dentalmirror 역할 소품",
+  "visualSignature": "짧은 머리 · medical 역할 의상 · single 정적 자세 · hairnet 머리 장비 · mask 착용 소품 · dentalmirror 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "f8071ba559f59776daa9796c3d77a10fd21e6d39e3171c2f42556e883086d36b",
-  "fileSHA256": "118fb367f971257b445b7a25428d170b0843ca373b19de1af1131bbacba52b77",
+  "geometrySHA256": "1617cc5a8c175e1dc6b5667e8eff6bdcefa2ac0b707f14df39a3c776247280cc",
+  "fileSHA256": "1d98e66c2bb3dcd860577ab3db3429d4ae59caf3f5a69e51f31c8b095f2cd8f1",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "046-dental-care-worker/ew3d-c132-dental-care-worker-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

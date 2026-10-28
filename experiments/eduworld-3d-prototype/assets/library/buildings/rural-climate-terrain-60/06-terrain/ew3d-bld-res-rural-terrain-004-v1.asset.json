@@ -1,0 +1,79 @@
+{
+  "number": 54,
+  "family": "terrain",
+  "group": "경사·특수 지형",
+  "name": "절벽 돌출 주택",
+  "slug": "cantilever",
+  "features": "후면 지지동·돌출 거주동·사선 지지",
+  "assetId": "ew3d-bld-res-rural-terrain-004-v1",
+  "glb": "06-terrain/ew3d-bld-res-rural-terrain-004-v1.glb",
+  "dimensions": {
+    "width": 5.2,
+    "depth": 4.145,
+    "height": 4.2483
+  },
+  "entrance": {
+    "x": -1.25,
+    "y": 0.18,
+    "z": 1.4125,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "cliff",
+    "runtime": "land-display-only",
+    "needs": [
+      "terrain shaping / height-aware exterior traversal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 1676,
+  "bytes": 217404,
+  "geometrySHA256": "9621b96883191ce61d9200c8c53eb20ab75c342eba8d6461a8371dc1c12c0935",
+  "fileSHA256": "75a60b49193a317e36955182b566ead78cae299c2413f579454378129a1491e2",
+  "preview": "06-terrain/ew3d-bld-res-rural-terrain-004-v1-preview.png",
+  "rearPreview": "06-terrain/ew3d-bld-res-rural-terrain-004-v1-rear.png",
+  "koreanName": "절벽 돌출 주택",
+  "englishName": "rural terrain cantilever",
+  "dimensionsGameUnits": {
+    "width": 5.2,
+    "depth": 4.145,
+    "height": 4.2483
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        -1.25,
+        1.68,
+        -0.2775
+      ],
+      "size": [
+        2.3,
+        3,
+        3.1
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        1.0,
+        2.15,
+        0.3225
+      ],
+      "size": [
+        2.7,
+        1.8,
+        3
+      ],
+      "rotation": 0
+    }
+  ]
+}

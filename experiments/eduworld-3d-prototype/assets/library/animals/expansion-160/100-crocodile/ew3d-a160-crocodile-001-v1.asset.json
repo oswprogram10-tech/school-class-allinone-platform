@@ -26,19 +26,19 @@
   "glb": "100-crocodile/ew3d-a160-crocodile-001-v1.glb",
   "preview": "100-crocodile/ew3d-a160-crocodile-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.8629,
-    "depth": 3.2648,
+    "width": 0.8708,
+    "depth": 3.2852,
     "height": 0.4496
   },
-  "triangles": 1320,
-  "bytes": 178528,
+  "triangles": 2804,
+  "bytes": 366428,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.1378217885994042,
-        0.3237455128844101,
-        1.5021569604991374
+        -0.14157010781208756,
+        0.3280748041583652,
+        1.4896429435342637
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.1378217885994042,
-        0.3237455128844101,
-        1.5021569604991374
+        0.13647954077208757,
+        0.3280748041583652,
+        1.4964303662542637
       ],
       "kind": "eye-reference",
       "normal": [
@@ -64,7 +64,7 @@
       "position": [
         -0.1376,
         0.279,
-        -0.06356649722848745
+        -0.07358907960287381
       ],
       "kind": "limb-root"
     },
@@ -72,7 +72,7 @@
       "position": [
         -0.3913,
         0.030745,
-        -0.1955664972284875
+        -0.20558907960287387
       ],
       "kind": "limb-tip"
     },
@@ -80,7 +80,7 @@
       "position": [
         -0.3913,
         0.0,
-        -0.1955664972284875
+        -0.20558907960287387
       ],
       "kind": "ground-contact"
     },
@@ -88,7 +88,7 @@
       "position": [
         -0.1376,
         0.279,
-        0.8604335027715126
+        0.8504109203971262
       ],
       "kind": "limb-root"
     },
@@ -96,7 +96,7 @@
       "position": [
         -0.3913,
         0.030745,
-        0.9924335027715127
+        0.9824109203971263
       ],
       "kind": "limb-tip"
     },
@@ -104,7 +104,7 @@
       "position": [
         -0.3913,
         0.0,
-        0.9924335027715127
+        0.9824109203971263
       ],
       "kind": "ground-contact"
     },
@@ -112,7 +112,7 @@
       "position": [
         0.1376,
         0.279,
-        -0.06356649722848745
+        -0.07358907960287381
       ],
       "kind": "limb-root"
     },
@@ -120,7 +120,7 @@
       "position": [
         0.3913,
         0.030745,
-        -0.1955664972284875
+        -0.20558907960287387
       ],
       "kind": "limb-tip"
     },
@@ -128,7 +128,7 @@
       "position": [
         0.3913,
         0.0,
-        -0.1955664972284875
+        -0.20558907960287387
       ],
       "kind": "ground-contact"
     },
@@ -136,7 +136,7 @@
       "position": [
         0.1376,
         0.279,
-        0.8604335027715126
+        0.8504109203971262
       ],
       "kind": "limb-root"
     },
@@ -144,7 +144,7 @@
       "position": [
         0.3913,
         0.030745,
-        0.9924335027715127
+        0.9824109203971263
       ],
       "kind": "limb-tip"
     },
@@ -152,7 +152,7 @@
       "position": [
         0.3913,
         0.0,
-        0.9924335027715127
+        0.9824109203971263
       ],
       "kind": "ground-contact"
     },
@@ -168,7 +168,7 @@
       "position": [
         0.0,
         0.22478137013451444,
-        1.632417241534001
+        1.6426240713356586
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -187,21 +187,39 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "긴 납작 주둥이·등의 갑판·굵은 꼬리"
+    "긴 납작 주둥이·등의 갑판·굵은 꼬리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 100,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "legCount": 4,
     "bodyPlan": "sprawling-reptile"
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "17bc2c252abf402edd53901de1c909b356c0dc94e7cbdcf7f260e137595eafe1",
-  "fileSHA256": "4802f1030e51776fb899af083cfafa084bdaf2844237396326e71c584977a0df",
+  "geometrySHA256": "0602960c6b0ced3cab0173d478f9804a478c0913cbc6e0e5e4f9f80a8c977d47",
+  "fileSHA256": "d8af7535901d775b29b39ca7b10fb067babe7b3127aaa30d9e1ae13406277d78",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "100-crocodile/ew3d-a160-crocodile-001-v1-side.png",
+  "visualSignature": "긴 납작 주둥이·등의 갑판·굵은 꼬리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 100,
+    "face": "머리 위쪽 눈을 작게 강조하고 눈꺼풀선을 완화",
+    "identity": "길고 납작한 주둥이와 콧구멍·턱 유지",
+    "caution": "과장된 웃는 입이나 커다란 송곳니를 추가하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

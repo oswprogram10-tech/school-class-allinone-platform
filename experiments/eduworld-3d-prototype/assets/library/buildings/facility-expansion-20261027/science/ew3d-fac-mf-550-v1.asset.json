@@ -1,0 +1,76 @@
+{
+  "number": 429,
+  "researchId": "MF-550",
+  "assetId": "ew3d-fac-mf-550-v1",
+  "name": "인공태양 일사 실험동",
+  "field": "과학·환경",
+  "family": "science",
+  "group": "building.facility.science",
+  "features": "다중 고광도 램프·고정 조사대",
+  "drawnFunctionalFeatures": [
+    "개별 고정장치 인공태양 일사 실험동",
+    "다중 고광도 램프·고정 조사대"
+  ],
+  "assetUnit": "독립 건물+부속 설비",
+  "catalogueCategory": "building",
+  "glb": "science/ew3d-fac-mf-550-v1.glb",
+  "gamePath": "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-550-v1.glb",
+  "dimensions": {
+    "width": 6.18,
+    "depth": 5.34,
+    "height": 3.906
+  },
+  "entrance": {
+    "x": -2.04,
+    "y": 0.0,
+    "z": 2.745,
+    "side": "+Z"
+  },
+  "interiorType": "learning",
+  "triangles": 904,
+  "bytes": 119352,
+  "geometrySHA256": "a4c5ff69dd31dc2e01a283c157705eec8ba97c9affbc2a1e8a5ac3339dcb882e",
+  "fileSHA256": "71cc8c5679706dc6192e2722b8b0b58f30f9c3316f381c3ee7f53a7d2dbeae2b",
+  "preview": "science/ew3d-fac-mf-550-v1-oblique.png",
+  "frontPreview": "science/ew3d-fac-mf-550-v1-front.png",
+  "sidePreview": "science/ew3d-fac-mf-550-v1-side.png",
+  "sourceRefs": [
+    "clock",
+    "nbl",
+    "nasaenv",
+    "nist",
+    "jaxawind"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": true,
+  "koreanName": "인공태양 일사 실험동",
+  "dimensionsGameUnits": {
+    "width": 6.18,
+    "depth": 5.34,
+    "height": 3.906
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": true,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "하나의 시설/설비/실내 모듈. 캠퍼스 배치 세트는 포함하지 않는다.",
+  "comparison": {
+    "name": "시민천문대 · A · 기본형",
+    "id": "model:ew3d-bld-cct-l03-11-a-v1",
+    "assetId": "ew3d-bld-cct-l03-11-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/L03/ew3d-bld-cct-l03-11-a-v1.glb"
+  },
+  "differences": "기존 보유 시설의 일반 기능과 구분되는 전용 장치/공간을 제작한다. 이름의 차이만으로 신규를 확정하지 않고 실제 형상을 비교한다."
+}

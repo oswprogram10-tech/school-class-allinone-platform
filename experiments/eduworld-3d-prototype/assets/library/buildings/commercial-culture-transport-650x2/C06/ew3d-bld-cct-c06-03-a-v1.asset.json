@@ -1,0 +1,52 @@
+{
+  "number": 125,
+  "assetId": "ew3d-bld-cct-c06-03-a-v1",
+  "candidateId": "C06-03",
+  "groupId": "C06",
+  "domain": "상업·생활",
+  "family": "간편식·식음 영업 형태",
+  "name": "치킨가게",
+  "koreanName": "치킨가게",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "restaurant",
+  "interiorType": "cafe",
+  "assetUnit": "점포 유형",
+  "visualFocus": "주문창·회차 동선·포장 픽업문",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C06/ew3d-bld-cct-c06-03-a-v1.glb",
+  "preview": "C06/ew3d-bld-cct-c06-03-a-v1-preview.png",
+  "rearPreview": "C06/ew3d-bld-cct-c06-03-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.2,
+    "depth": 5.19,
+    "height": 3.53
+  },
+  "dimensions": {
+    "width": 5.2,
+    "depth": 5.19,
+    "height": 3.53
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.345,
+    "side": "+Z"
+  },
+  "triangles": 684,
+  "bytes": 92432,
+  "geometrySHA256": "dc919ec4a2146ed7fe034b91c9011ba94b7a50c7ee411759fdc8a39424c06c16",
+  "fileSHA256": "0ce75575d3f02818f4d8e06c19c0fa2399e38bd30182ef9ac523e6ea5e8656ae",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

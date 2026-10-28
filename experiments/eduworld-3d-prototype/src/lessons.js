@@ -39,8 +39,8 @@
   function clone(value){return JSON.parse(JSON.stringify(value));}
   function collisionBox(asset,spec){const rotation=(asset.rotation||0)*Math.PI/180,scale=asset.scale||1;return{x:asset.x,z:asset.z,rotation,width:spec.collision.width*scale,depth:spec.collision.depth*scale};}
   function boxesOverlap(a,b){
-    const axes=[{x:Math.cos(a.rotation),z:Math.sin(a.rotation)},{x:-Math.sin(a.rotation),z:Math.cos(a.rotation)},{x:Math.cos(b.rotation),z:Math.sin(b.rotation)},{x:-Math.sin(b.rotation),z:Math.cos(b.rotation)}];
-    for(const axis of axes){const center=Math.abs((b.x-a.x)*axis.x+(b.z-a.z)*axis.z),ra=a.width/2*Math.abs(Math.cos(a.rotation)*axis.x+Math.sin(a.rotation)*axis.z)+a.depth/2*Math.abs(-Math.sin(a.rotation)*axis.x+Math.cos(a.rotation)*axis.z),rb=b.width/2*Math.abs(Math.cos(b.rotation)*axis.x+Math.sin(b.rotation)*axis.z)+b.depth/2*Math.abs(-Math.sin(b.rotation)*axis.x+Math.cos(b.rotation)*axis.z);if(center>=ra+rb-1e-6)return false;}
+    const axes=[{x:Math.cos(a.rotation),z:-Math.sin(a.rotation)},{x:Math.sin(a.rotation),z:Math.cos(a.rotation)},{x:Math.cos(b.rotation),z:-Math.sin(b.rotation)},{x:Math.sin(b.rotation),z:Math.cos(b.rotation)}];
+    for(const axis of axes){const center=Math.abs((b.x-a.x)*axis.x+(b.z-a.z)*axis.z),ra=a.width/2*Math.abs(Math.cos(a.rotation)*axis.x-Math.sin(a.rotation)*axis.z)+a.depth/2*Math.abs(Math.sin(a.rotation)*axis.x+Math.cos(a.rotation)*axis.z),rb=b.width/2*Math.abs(Math.cos(b.rotation)*axis.x-Math.sin(b.rotation)*axis.z)+b.depth/2*Math.abs(Math.sin(b.rotation)*axis.x+Math.cos(b.rotation)*axis.z);if(center>=ra+rb-1e-6)return false;}
     return true;
   }
   function defaultLesson(subject='english',seed=731204){
@@ -69,19 +69,46 @@
     }
     return null;
   }
-  function validate(value){
+  function checkReadiness(lesson){
+    const reasons=[];
+    const missingLandmarks=[];
+    const unreachableLandmarks=[];
+    let spawnBlocked=false;
+    const ids=new Set((lesson.landmarks||[]).map(p=>p.id));
+    const required=[['park','공원'],['library','도서관'],['museum','박물관']];
+    for(const [rid, rlabel] of required){
+      if(!ids.has(rid)){
+        missingLandmarks.push(rid);
+        reasons.push('필수 목적지 부족: '+rlabel);
+      }
+    }
+    if(!walkable(lesson,0,0)){
+      spawnBlocked=true;
+      reasons.push('시작 지점(0, 0)과 연결된 도로가 없습니다.');
+    }
+    for(const target of (lesson.landmarks||[])){
+      if(!path(lesson,{x:0,z:0},target)){
+        unreachableLandmarks.push(target.id);
+        reasons.push('목적지에 도달할 수 없습니다: '+(target.name||target.id));
+      }
+    }
+    return {ready:reasons.length===0,reasons,missingLandmarks,unreachableLandmarks,spawnBlocked};
+  }
+  function validateDraft(value){
     if(!value||typeof value!=='object'||Array.isArray(value)||new TextEncoder().encode(JSON.stringify(value)).byteLength>64000)fail('LESSON_INVALID');
     if(!((value.schema===1&&value.generatorVersion===Core.GENERATOR_VERSION)||(value.schema===2&&value.generatorVersion===MapGen.VERSION)))fail('LESSON_VERSION');
     if(typeof value.title!=='string'||!value.title.trim()||value.title.length>80||!SUBJECTS[value.subject])fail('LESSON_TITLE_OR_SUBJECT');
     const lesson={schema:value.schema,title:value.title.trim(),subject:value.subject,seed:Core.parseSeed(value.seed),generatorVersion:value.generatorVersion,landmarks:[],assets:[],closures:[],curriculum:{}};
     if(value.schema===2)lesson.map=MapGen.normalize(value.map);
-    if(!Array.isArray(value.landmarks)||value.landmarks.length<3||value.landmarks.length>12)fail('LANDMARKS_INVALID');
+    if(value.clearedTrees&&Array.isArray(value.clearedTrees)){
+      lesson.clearedTrees=[...new Set(value.clearedTrees)].filter(x=>typeof x==='string'&&x.length<=64);
+    }
+    if(!Array.isArray(value.landmarks)||value.landmarks.length>12)fail('LANDMARKS_INVALID');
     const ids=new Set();
     for(const p of value.landmarks){
       if(!p||!/^[a-z][a-z0-9_-]{0,23}$/.test(p.id)||ids.has(p.id)||typeof p.name!=='string'||p.name.length>32||!p.name.trim()||!Number.isFinite(p.x)||!Number.isFinite(p.z))fail('LANDMARK_INVALID');
       ids.add(p.id);lesson.landmarks.push({id:p.id,name:p.name.trim(),x:p.x,z:p.z});
     }
-    if(!['park','library','museum'].every(id=>ids.has(id)))fail('REQUIRED_LANDMARKS');
     if(!Array.isArray(value.assets)||value.assets.length>(lesson.schema===2?200:40)||!Array.isArray(value.closures)||value.closures.length>(lesson.schema===2?100:24))fail('ASSETS_INVALID');
     const baseWorld=lesson.schema===2?MapGen.generate(lesson.seed,lesson.map):null,assetIds=new Set();
     for(const [index,item]of value.assets.entries()){
@@ -100,7 +127,7 @@
       const angle=rotation*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle),size=[spec.collision.width*scale,spec.collision.depth*scale],candidate=collisionBox({x:item.x,z:item.z,rotation,scale},spec);
       const stepsX=Math.max(1,Math.ceil(size[0]/2)),stepsZ=Math.max(1,Math.ceil(size[1]/2));
       for(let ix=0;ix<=stepsX;ix++)for(let iz=0;iz<=stepsZ;iz++){
-        const u=-size[0]/2+size[0]*ix/stepsX,v=-size[1]/2+size[1]*iz/stepsZ,x=item.x+u*c-v*s,z=item.z+u*s+v*c;
+        const u=-size[0]/2+size[0]*ix/stepsX,v=-size[1]/2+size[1]*iz/stepsZ,x=item.x+u*c+v*s,z=item.z-u*s+v*c;
         if(!MapGen.onLand(baseWorld,x,z)||MapGen.walkable(baseWorld,x,z))fail('ASSET_PLACEMENT');
       }
       for(const placed of lesson.assets){const placedSpec=Assets.get(placed.assetId);if(spec.collision.blocking!==false&&placedSpec?.collision?.blocking!==false&&placedSpec&&boxesOverlap(candidate,collisionBox(placed,placedSpec)))fail('ASSET_OVERLAP');}
@@ -148,7 +175,7 @@
      lesson.features=[];
      const raw=value.features??[];
      if(!Array.isArray(raw)||raw.length>Terrain.LIMITS.features)fail('FEATURE_LIMIT');
-     const rivers=baseWorld.generatedRiver?[{generated:true,points:baseWorld.generatedRiver.points,width:baseWorld.generatedRiver.width}]:[],lakes=[],relief=[],caveLines=[];
+     const rivers=baseWorld?.generatedRiver?[{generated:true,points:baseWorld.generatedRiver.points,width:baseWorld.generatedRiver.width}]:[],lakes=[],relief=[],caveLines=[];
      const spread=(x,z,radius)=>{let low=Infinity,high=-Infinity;for(let n=0;n<8;n++){const a=n*Math.PI/4,h=MapGen.heightAt(baseWorld,x+Math.cos(a)*radius,z+Math.sin(a)*radius);low=Math.min(low,h);high=Math.max(high,h);}return high-low;};
      const nearRiverLine=(x,z,delta)=>rivers.some(r=>MapGen.polylineDistance(x,z,r.points)<=delta);
      const checkLineShape=(item,onWater)=>{
@@ -238,7 +265,7 @@
        if(lesson.features.some(f=>f!==feature&&['lake','area','dune','tidalflat'].includes(f.type)&&(feature.type==='dune'?f.type==='dune':feature.type==='tidalflat'?f.type==='tidalflat':feature.type==='lake'?f.type==='lake'&&f.shape===feature.shape:f.kind===kind)&&Math.hypot(f.x-feature.x,f.z-feature.z)<.2&&Math.abs(f.radius-feature.radius)<.2))fail('FEATURE_DUPLICATE');
        if(spec.overlap==='strict'&&nearWater(feature))fail('FEATURE_OVERLAP');
        if(spec.overlap==='river'&&!nearRiverLine(feature.x,feature.z,feature.radius))fail('FEATURE_NOT_NEAR_RIVER');
-       if(kind==='dune'&&baseWorld.segments.some(edge=>MapGen.edgeDistance(feature.x,feature.z,edge)<feature.radius+2.5))fail('DUNE_ON_ROAD');
+       if(kind==='dune'&&baseWorld?.segments.some(edge=>MapGen.edgeDistance(feature.x,feature.z,edge)<feature.radius+2.5))fail('DUNE_ON_ROAD');
       }else{
        if(lesson.features.some(f=>f!==feature&&f.type==='point'&&f.kind===kind&&Math.hypot(f.x-feature.x,f.z-feature.z)<.2&&Math.abs((f.size||0)-(feature.size||0))<.2))fail('FEATURE_DUPLICATE');
       }
@@ -276,19 +303,27 @@
        lesson.processLessons.push({id:item.id,kind:item.kind,title:item.title.trim(),focus:{x:fx,z:fz},steps});
      }
     }
-    if(!walkable(lesson,0,0))fail('SPAWN_BLOCKED');
-    for(const target of lesson.landmarks)if(!path(lesson,{x:0,z:0},target))fail('DESTINATION_UNREACHABLE:'+target.id);
     const c=value.curriculum;
     if(!c||!Array.isArray(c.grades)||!c.grades.length||c.grades.some(n=>!Number.isInteger(n)||n<3||n>6)||typeof c.source!=='string'||c.source.length>400||!/^https:\/\//.test(c.source)||typeof c.standardCode!=='string'||c.standardCode.length>100||typeof c.notes!=='string'||c.notes.length>1000)fail('CURRICULUM_INVALID');
     lesson.curriculum={grades:[...new Set(c.grades)].sort(),source:c.source,standardCode:c.standardCode,reviewed:c.reviewed===true,notes:c.notes};
     if(value.interiors!==undefined||value.interiorsVersion!==undefined){lesson.interiors=Spaces.normalize(lesson,value.interiors===undefined?{bindings:[]}:value.interiors,value.interiorsVersion??1,worldFor(lesson));lesson.interiorsVersion=1;}
     return lesson;
   }
+  function validate(value){
+    const lesson=validateDraft(value);
+    if(!Array.isArray(lesson.landmarks)||lesson.landmarks.length<3||lesson.landmarks.length>12)fail('LANDMARKS_INVALID');
+    const readiness=checkReadiness(lesson);
+    if(readiness.missingLandmarks.length>0)fail('REQUIRED_LANDMARKS');
+    if(readiness.spawnBlocked)fail('SPAWN_BLOCKED');
+    if(readiness.unreachableLandmarks.length>0)fail('DESTINATION_UNREACHABLE:'+readiness.unreachableLandmarks[0]);
+    return lesson;
+  }
   const worlds=new Map();
  function worldFor(lesson){
   const cacheKey=JSON.stringify(lesson);if(worlds.has(cacheKey))return worlds.get(cacheKey);
   const world=lesson.schema===2?{...MapGen.generate(lesson.seed,lesson.map)}:Core.generateWorld(lesson.seed);
-  world.landmarks=Object.fromEntries(lesson.landmarks.map(p=>[p.id,p]));world.assets=clone(lesson.assets);world.closures=clone(lesson.closures);
+  world.landmarks=Object.fromEntries((lesson.landmarks||[]).map(p=>[p.id,p]));world.assets=clone(lesson.assets||[]);world.closures=clone(lesson.closures||[]);world.clearedTrees=new Set(lesson.clearedTrees||[]);
+  if(world.clearedTrees.size>0&&world.trees){world.trees=world.trees.filter(t=>!world.clearedTrees.has(t.id));}
   if(lesson.schema===2){
    world.features=clone(lesson.features||[]);
    MapGen.attachSeafloor(world,lesson.seafloor);
@@ -302,7 +337,7 @@
    }
    MapGen.attachWater(world,{rivers,lakes});
   }
-  world.fingerprint=lesson.schema===2?Core.fingerprint({generator:MapGen.VERSION,terrain:world.terrainHash,landmarks:lesson.landmarks,assets:lesson.assets,closures:lesson.closures,...(lesson.features?.length?{features:lesson.features}:{}),...(lesson.seafloor?.spots?.length?{seafloor:lesson.seafloor}:{}),...(lesson.map?.roadMode==='manual'?{roadMode:'manual',roadGraph:lesson.map.roadGraph}:{}),...(lesson.interiors?.bindings?.length?{interiorsVersion:1,interiors:lesson.interiors}:{})}):Core.fingerprint({generator:world.generatorVersion,lesson,buildings:world.buildings,trees:world.trees});
+  world.fingerprint=lesson.schema===2?Core.fingerprint({generator:MapGen.VERSION,terrain:world.terrainHash,landmarks:lesson.landmarks,assets:lesson.assets,closures:lesson.closures,...(lesson.clearedTrees?.length?{clearedTrees:lesson.clearedTrees}:{}),...(lesson.features?.length?{features:lesson.features}:{}),...(lesson.seafloor?.spots?.length?{seafloor:lesson.seafloor}:{}),...(lesson.map?.roadMode==='manual'?{roadMode:'manual',roadGraph:lesson.map.roadGraph}:{}),...(lesson.interiors?.bindings?.length?{interiorsVersion:1,interiors:lesson.interiors}:{})}):Core.fingerprint({generator:world.generatorVersion,lesson,buildings:world.buildings,trees:world.trees});
   if(worlds.size>=24)worlds.delete(worlds.keys().next().value);worlds.set(cacheKey,world);return world;
  }
   function heightAt(lesson,x,z){return lesson.schema===2?MapGen.heightAt(worldFor(lesson),x,z):0;}
@@ -314,5 +349,5 @@
     for(const c of commands){if(c==='left')heading=(heading+3)%4;else if(c==='right')heading=(heading+1)%4;else {const [dx,dz]=vectors[heading];for(let i=0;i<12;i++){x+=dx;z+=dz;if(!canStep(lesson,{x:x-dx,z:z-dz},{x,z}))fail('UNSAFE_ROUTE');trail.push({x,z});}}}
     return {x,y:heightAt(lesson,x,z),z,heading,trail};
   }
-  return {SUBJECTS,POIS,SOURCE,DEFAULT_PROCESS_LESSONS,clone,defaultLesson,legacyDefault,validate,walkable,canStep,heightAt,path,worldFor,program,edgeKey};
+  return {SUBJECTS,POIS,SOURCE,DEFAULT_PROCESS_LESSONS,clone,defaultLesson,legacyDefault,validate,validateDraft,checkReadiness,walkable,canStep,heightAt,path,worldFor,program,edgeKey};
 });

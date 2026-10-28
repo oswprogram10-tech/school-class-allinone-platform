@@ -21,36 +21,36 @@
   "glb": "030-evacuation-guide/ew3d-c132-evacuation-guide-001-v1.glb",
   "preview": "030-evacuation-guide/ew3d-c132-evacuation-guide-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.793,
-    "depth": 0.4357,
-    "height": 1.7283
+    "width": 0.8193,
+    "depth": 0.3387,
+    "height": 1.7146
   },
   "nominalBodyHeightGameUnits": 1.678,
-  "triangles": 1174,
-  "bytes": 158932,
+  "triangles": 3088,
+  "bytes": 400328,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.29097827814847077,
-        0.9004847085978072,
-        0.07261973456433929
+        -0.30412304834940995,
+        0.9349589599185191,
+        0.07082565454436522
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.26093170454050785,
-        0.9004847085978072,
-        0.1258742065781881
+        0.26891631418129525,
+        0.9349589599185191,
+        0.12611892636750344
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.0818334426031736,
-        1.4920934795152911,
-        0.17719215233698785
+        -0.07285642561859688,
+        1.5428833503085495,
+        0.13418169073153197
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.022738975169474977,
-        1.4920934795152911,
-        0.17719215233698785
+        0.007489725001497791,
+        1.5428833503085495,
+        0.13418169073153197
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.029547233716849308,
-        1.4717599538372763,
-        0.00968263127524524
+        -0.03268335030854955,
+        1.5281049667485471,
+        0.005479060571565511
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.029547233716849308,
+        -0.03268335030854955,
         0.0,
-        0.043571840738603575
+        0.04066568809538074
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.14089749338216956,
+        -0.14829655502965672,
         0.0,
-        0.043571840738603575
+        0.04066568809538074
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.08180302594847094,
+        0.08292985441255764,
         0.0,
-        0.043571840738603575
+        0.04066568809538074
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.029547233716849308,
-        0.9876283900750144,
-        0.571275245239469
+        -0.03268335030854955,
+        1.0254388592654724,
+        0.5885717452519322
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.029547233716849308,
+        -0.03268335030854955,
         0.05,
-        0.21785920369301787
+        0.16934821161104785
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "single 정적 자세",
     "helmet 머리 장비",
     "radio 착용 소품",
-    "sign 역할 소품"
+    "sign 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "vest",
@@ -147,7 +148,7 @@
     "secondary": "radio",
     "pose": "single"
   },
-  "visualSignature": "턱선 길이 머리 · vest 역할 의상 · single 정적 자세 · helmet 머리 장비 · radio 착용 소품 · sign 역할 소품",
+  "visualSignature": "턱선 길이 머리 · vest 역할 의상 · single 정적 자세 · helmet 머리 장비 · radio 착용 소품 · sign 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "435a70d47e038a73f977758c31f9efe16ad517e46ccc342a193b20ef91b427d4",
-  "fileSHA256": "d847c044d2f228430e315e90f331b4e5c63c6c2512b1ff11c14df042f0d7db13",
+  "geometrySHA256": "2005ba3fa09ee720f897da3bd9194264ac3f76b614b2c3308278514718cec8f9",
+  "fileSHA256": "5ae455a4c6f421845accdce5f319b1496db11c4c6467c03b74c332001b9d4eb1",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "030-evacuation-guide/ew3d-c132-evacuation-guide-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

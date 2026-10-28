@@ -21,36 +21,36 @@
   "glb": "126-weather-observer/ew3d-c132-weather-observer-002-v1.glb",
   "preview": "126-weather-observer/ew3d-c132-weather-observer-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.8858,
-    "depth": 0.4542,
-    "height": 1.7819
+    "width": 0.9169,
+    "depth": 0.3706,
+    "height": 1.7677
   },
   "nominalBodyHeightGameUnits": 1.73,
-  "triangles": 1102,
-  "bytes": 149792,
+  "triangles": 3016,
+  "bytes": 391196,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.3890167474353061,
-        1.2178880553952682,
-        0.09233987305251007
+        -0.4053275847221246,
+        1.264513809837637,
+        0.09248984006837029
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.33971954800612486,
-        0.9283900750144258,
-        0.09233987305251007
+        0.3513077277217074,
+        0.9639326583188546,
+        0.09248984006837029
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.013667641838075922,
-        1.5383323716099249,
-        0.1452481246393537
+        -0.001056300796655786,
+        1.5906961835719848,
+        0.10080246363795868
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.09414539913134126,
-        1.5383323716099249,
-        0.1452481246393537
+        0.08177971861500319,
+        1.5906961835719848,
+        0.10080246363795868
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        0.04023887864663267,
-        1.5173687247547605,
-        -0.027452394691286797
+        0.040361708909173705,
+        1.5754598286501706,
+        -0.03188856745664319
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        0.04023887864663267,
+        0.040361708909173705,
         0.0,
-        0.007487016733987294
+        0.004388468071485747
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.09253088476940888,
+        -0.09749102609771623,
         0.0,
-        -0.04741777264858627
+        -0.05261830204414543
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.17300864206267422,
+        0.17821444391606364,
         0.0,
-        0.06239180611656085
+        0.061395238187116924
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        0.04023887864663267,
-        1.0182342758222735,
-        0.5515435660703981
+        0.040361708909173705,
+        1.0572164639626145,
+        0.569273735580922
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        0.04023887864663267,
+        0.040361708909173705,
         0.05,
-        0.2271061742642816
+        0.1852886034041598
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "single 정적 자세",
     "cap 머리 장비",
     "pouch 착용 소품",
-    "weather 역할 소품"
+    "weather 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "rain",
@@ -147,7 +148,7 @@
     "secondary": "pouch",
     "pose": "single"
   },
-  "visualSignature": "짧은 머리 · rain 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · weather 역할 소품",
+  "visualSignature": "짧은 머리 · rain 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · weather 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "58f1f41288663721911a1db1d89f615f9f577a3822bb1180faca9923d0c5b15c",
-  "fileSHA256": "98f4c8534efbf85c8aced7756f71adea4e40bcb601426eb84587058190331765",
+  "geometrySHA256": "e3219573fc3f35d918b93accff6f4c013bcec8d5a7aa54a03dc192a93668b36e",
+  "fileSHA256": "396a76caa8f7e91fbe109047bb58835ddd37c51b1142a7f5a19ad6e148f0694f",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "126-weather-observer/ew3d-c132-weather-observer-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

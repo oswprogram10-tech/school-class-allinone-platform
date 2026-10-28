@@ -1,0 +1,70 @@
+{
+  "number": 313,
+  "researchId": "MF-434",
+  "assetId": "ew3d-fac-mf-434-v1",
+  "name": "로봇 수술실",
+  "field": "의료·돌봄",
+  "family": "healthcare",
+  "group": "interior.facility.healthcare",
+  "features": "다관절 수술팔·집도의 콘솔",
+  "drawnFunctionalFeatures": [
+    "수술대",
+    "관절형 수술/영상팔",
+    "독립 콘솔"
+  ],
+  "assetUnit": "부속동/실내 모듈",
+  "catalogueCategory": "interior-module",
+  "glb": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-434-v1.glb",
+  "gamePath": "assets/library/interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-434-v1.glb",
+  "dimensions": {
+    "width": 5.0,
+    "depth": 4.0,
+    "height": 1.7863
+  },
+  "entrance": null,
+  "interiorType": null,
+  "triangles": 672,
+  "bytes": 89324,
+  "geometrySHA256": "427b9c4246a23852950cecde84f56e4d9178d0d2b9e1b793790a698d5b1d81eb",
+  "fileSHA256": "eb2a19cae26a71a3faa53a7c0dbd9394d354fdae6bf8e442907c359e28063174",
+  "preview": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-434-v1-oblique.png",
+  "frontPreview": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-434-v1-front.png",
+  "sidePreview": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-434-v1-side.png",
+  "sourceRefs": [
+    "hbn",
+    "cancer"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": true,
+  "koreanName": "로봇 수술실",
+  "dimensionsGameUnits": {
+    "width": 5.0,
+    "depth": 4.0,
+    "height": 1.7863
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": false,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "하나의 시설/설비/실내 모듈. 캠퍼스 배치 세트는 포함하지 않는다.",
+  "comparison": {
+    "name": "내과 의원 · A · 기본형",
+    "id": "model:ew3d-bld-cct-c15-02-a-v1",
+    "assetId": "ew3d-bld-cct-c15-02-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/C15/ew3d-bld-cct-c15-02-a-v1.glb"
+  },
+  "differences": "기존 보유 시설의 일반 기능과 구분되는 전용 장치/공간을 제작한다. 이름의 차이만으로 신규를 확정하지 않고 실제 형상을 비교한다.",
+  "collisionRecommendation": "nonblocking interior display module"
+}

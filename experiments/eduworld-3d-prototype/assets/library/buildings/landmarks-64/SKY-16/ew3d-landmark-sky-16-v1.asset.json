@@ -1,0 +1,177 @@
+{
+  "candidateId": "SKY-16",
+  "assetId": "ew3d-landmark-sky-16-v1",
+  "phase": 3,
+  "koreanName": "카얀 타워",
+  "englishName": "Cayan Tower",
+  "group": "마천루·고층",
+  "glb": "SKY-16/ew3d-landmark-sky-16-v1.glb",
+  "preview": "SKY-16/ew3d-landmark-sky-16-v1-preview.png",
+  "sidePreview": "SKY-16/ew3d-landmark-sky-16-v1-side.png",
+  "rearPreview": "SKY-16/ew3d-landmark-sky-16-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.4,
+    "depth": 7.4,
+    "height": 25.147
+  },
+  "triangles": 5412,
+  "bytes": 691056,
+  "fileSHA256": "92d475e30c5662605a7def4eea99ee43d50728040ba90939cc838b01ce26c85e",
+  "geometrySHA256": "6ed234ceab092942826ef95c2c23aabe2bec18e6b70f77f995a5f5044acef6b2",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 3.20838,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "office",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "연속 회전 직사각 단면",
+    "동일 단면 회전으로 제작하고 창은 띠로 정리",
+    "본체 한 동"
+  ],
+  "landmarkStructure": {
+    "rectangularTwistingShaft": true,
+    "quarterTurn": true
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.cayan.net/projects/cayantower"
+  ],
+  "sourceScope": "본체 한 동",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "sky-16-twist",
+    "description": "비틀린 층판을 따르는 휜 흰 캐노피",
+    "kind": "twist",
+    "canopy": "wave",
+    "surround": "white",
+    "leafMaterial": "glassdeep",
+    "leafWidth": 1.3,
+    "leafHeight": 1.85,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.105,
+      3.088380348366156
+    ],
+    "portalBounds": {
+      "min": [
+        -0.8300000000000001,
+        0.18,
+        2.6428724552736664
+      ],
+      "max": [
+        0.8300000000000001,
+        2.2500000000000004,
+        3.0133803483661556
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.49400000000000005,
+        0.34,
+        2.8237303345264735
+      ],
+      [
+        -0.49400000000000005,
+        0.65,
+        2.8353313619865346
+      ],
+      [
+        -0.49400000000000005,
+        1.05,
+        2.8616327085839015
+      ],
+      [
+        -0.49400000000000005,
+        1.5,
+        2.880181961790545
+      ],
+      [
+        -0.49400000000000005,
+        1.85,
+        2.8933803483661555
+      ],
+      [
+        0.0,
+        0.34,
+        2.8237303345264735
+      ],
+      [
+        0.0,
+        0.65,
+        2.811062698200418
+      ],
+      [
+        0.0,
+        1.05,
+        2.8373640447977846
+      ],
+      [
+        0.0,
+        1.5,
+        2.8315272085321053
+      ],
+      [
+        0.0,
+        1.85,
+        2.8447255951077164
+      ],
+      [
+        0.49400000000000005,
+        0.34,
+        2.8237303345264735
+      ],
+      [
+        0.49400000000000005,
+        0.65,
+        2.7867940344143007
+      ],
+      [
+        0.49400000000000005,
+        1.05,
+        2.8130953810116677
+      ],
+      [
+        0.49400000000000005,
+        1.5,
+        2.7828724552736666
+      ],
+      [
+        0.49400000000000005,
+        1.85,
+        2.7960708418492772
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 4944,
+      "matchedOriginalBodyTriangles": 4944,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.1060000000000001
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      3.7190000000000003
+    ]
+  }
+}

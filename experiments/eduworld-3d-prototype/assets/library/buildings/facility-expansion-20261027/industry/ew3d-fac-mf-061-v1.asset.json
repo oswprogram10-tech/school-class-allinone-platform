@@ -1,0 +1,73 @@
+{
+  "number": 41,
+  "researchId": "MF-061",
+  "assetId": "ew3d-fac-mf-061-v1",
+  "name": "곡물 제분 공장",
+  "field": "산업·제작",
+  "family": "industry",
+  "group": "building.facility.industry",
+  "features": "높은 제분동·곡물 사일로",
+  "drawnFunctionalFeatures": [
+    "silo"
+  ],
+  "assetUnit": "독립 건물+부속 설비",
+  "catalogueCategory": "building",
+  "glb": "industry/ew3d-fac-mf-061-v1.glb",
+  "gamePath": "assets/library/buildings/facility-expansion-20261027/industry/ew3d-fac-mf-061-v1.glb",
+  "dimensions": {
+    "width": 5.7947,
+    "depth": 5.34,
+    "height": 5.0
+  },
+  "entrance": {
+    "x": -1.89665,
+    "y": 0.0,
+    "z": 2.745,
+    "side": "+Z"
+  },
+  "interiorType": "workshop",
+  "triangles": 1032,
+  "bytes": 135484,
+  "geometrySHA256": "7a794df564bbb0ef9cd1ecead23e777cf41a0d7933a678ae03402f95712937a9",
+  "fileSHA256": "d18217b2f12f10114aaa3b9b889f60961939b09018a72fdd349edb82a41b851d",
+  "preview": "industry/ew3d-fac-mf-061-v1-oblique.png",
+  "frontPreview": "industry/ew3d-fac-mf-061-v1-front.png",
+  "sidePreview": "industry/ew3d-fac-mf-061-v1-side.png",
+  "sourceRefs": [
+    "epa",
+    "doeindustry"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": false,
+  "koreanName": "곡물 제분 공장",
+  "dimensionsGameUnits": {
+    "width": 5.7947,
+    "depth": 5.34,
+    "height": 5.0
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": true,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "단일 주동과 최소 부속설비. 캠퍼스·대규모 단지 확장은 별도 계획.",
+  "comparison": {
+    "name": "유제품 치즈 공방 & 우유 사일로",
+    "id": "model:ew3d-bld-ind-dairy-001",
+    "assetId": "ew3d-bld-ind-dairy-001",
+    "path": "assets/library/ew3d-bld-ind-dairy-001-v1.glb"
+  },
+  "differences": "보유 명세의 ‘유제품 치즈 공방 & 우유 사일로’와 비교해 높은 제분동·곡물 사일로의 전용 구성은 명시되지 않았다. 별도 공정·장치와 배치 단위를 가진 후보로 분류했다. 메시를 직접 대조하면 일부가 이미 표현되어 있을 수 있다.",
+  "comparisonCorrection": "이전 부분문자열 자동매칭을 실제 산업용 GLB 비교물로 정정. 대표 비교물이며 유일한 최근접 형태라는 뜻은 아니다."
+}

@@ -1,0 +1,52 @@
+{
+  "number": 752,
+  "assetId": "ew3d-bld-cct-l10-12-b-v1",
+  "candidateId": "L10-12",
+  "groupId": "L10",
+  "domain": "문화·여가",
+  "family": "공예·체험 작업장",
+  "name": "전통발효체험관",
+  "koreanName": "전통발효체험관",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "workshop",
+  "interiorType": "workshop",
+  "assetUnit": "독립 건물/점포 유형",
+  "visualFocus": "밝은 작업창·재료실·세척·건조부",
+  "sourceRefs": [
+    "industry",
+    "museums"
+  ],
+  "glb": "L10/ew3d-bld-cct-l10-12-b-v1.glb",
+  "preview": "L10/ew3d-bld-cct-l10-12-b-v1-preview.png",
+  "rearPreview": "L10/ew3d-bld-cct-l10-12-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 9.5704,
+    "depth": 5.0868,
+    "height": 4.73
+  },
+  "dimensions": {
+    "width": 9.5704,
+    "depth": 5.0868,
+    "height": 4.73
+  },
+  "entrance": {
+    "x": 3.8352,
+    "y": 0.18,
+    "z": 1.8663,
+    "side": "+Z"
+  },
+  "triangles": 835,
+  "bytes": 111540,
+  "geometrySHA256": "41a88784b891d5bf8978291dcc0aa84ebbae81d86c132b8e4683bfbfda4a4db7",
+  "fileSHA256": "8519c0072a22d3ee89b3b7e6a592295b8266970ae1ab4826b866411da3361d34",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

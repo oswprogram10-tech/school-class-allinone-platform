@@ -1,0 +1,52 @@
+{
+  "number": 292,
+  "assetId": "ew3d-bld-cct-c13-08-b-v1",
+  "candidateId": "C13-08",
+  "groupId": "C13",
+  "domain": "상업·생활",
+  "family": "수선·세탁·생활 수리",
+  "name": "열쇠·도장집",
+  "koreanName": "열쇠·도장집",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "shop",
+  "interiorType": "workshop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "작업창·수리대·픽업 선반",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C13/ew3d-bld-cct-c13-08-b-v1.glb",
+  "preview": "C13/ew3d-bld-cct-c13-08-b-v1-preview.png",
+  "rearPreview": "C13/ew3d-bld-cct-c13-08-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.6662,
+    "depth": 4.6812,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 6.6662,
+    "depth": 4.6812,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 1.9156,
+    "side": "+Z"
+  },
+  "triangles": 930,
+  "bytes": 123512,
+  "geometrySHA256": "cbbdf4a7ac5d5811b7c4f5b4a04121446337125cc8d0adcd0b126fc7b0b34859",
+  "fileSHA256": "c550b8f9b9f7be809e7a30bf00ddf819e67b3dc33a7115ac35c83d5e7c93ffc5",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

@@ -27,18 +27,18 @@
   "preview": "121-clownfish/ew3d-a160-clownfish-001-v1-preview.png",
   "dimensionsGameUnits": {
     "width": 0.0602,
-    "depth": 0.1001,
+    "depth": 0.1034,
     "height": 0.0406
   },
-  "triangles": 732,
-  "bytes": 101528,
+  "triangles": 1296,
+  "bytes": 173492,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.006718025681783032,
-        0.02023061342726571,
-        0.046593469774661465
+        -0.007666465895033047,
+        0.020722608448011645,
+        0.0465338645712223
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.006718025681783035,
-        0.02023061342726571,
-        0.046593469774661465
+        0.007342406649318765,
+        0.020722608448011645,
+        0.04696594356550801
       ],
       "kind": "eye-reference",
       "normal": [
@@ -64,7 +64,7 @@
       "position": [
         1.734723475976807e-18,
         0.01888736263736264,
-        0.010990045148475139
+        0.009367493974269704
       ],
       "kind": "swim-centre"
     },
@@ -80,7 +80,7 @@
       "position": [
         0.0,
         0.0203228021978022,
-        0.050053910895480905
+        0.05167646206968634
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -99,22 +99,40 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "둥근 주황 몸·세 흰 띠"
+    "둥근 주황 몸·세 흰 띠",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 121,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.17,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "bodyPlan": "fish",
     "pectoralFinCount": 2,
     "tailFinPlane": "vertical-YZ"
   },
-  "recommendedDisplayScale": 2.9967688301763187,
+  "recommendedDisplayScale": 2.9026754927170355,
   "appliedScale": 1.0,
-  "geometrySHA256": "96895b67b1f98695a8f8ea9415db10d32f87daceec00ab054fa945a96416b076",
-  "fileSHA256": "18b9a86e4b89a1fd1b2986abd06609e66b23a48d8aaa9e40aefeea09542aceff",
+  "geometrySHA256": "ea33c305a4cbf964f71a020278ac02552fc6445f867429745bd46bc1514e93d4",
+  "fileSHA256": "7bc081eceb60ef2883dcdd756416d53af7c2adad3d81805a1d6dd1b4ff26bc72",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "121-clownfish/ew3d-a160-clownfish-001-v1-side.png",
+  "visualSignature": "둥근 주황 몸·세 흰 띠 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 121,
+    "face": "옆눈을 소폭 키우고 흰 띠와 분리",
+    "identity": "주황 얼굴·흰 띠와 짧은 입 유지",
+    "caution": "흰 띠를 눈의 흰자로 바꾸지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

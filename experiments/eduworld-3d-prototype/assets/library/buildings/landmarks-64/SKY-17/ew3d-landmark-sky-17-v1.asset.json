@@ -1,0 +1,178 @@
+{
+  "candidateId": "SKY-17",
+  "assetId": "ew3d-landmark-sky-17-v1",
+  "phase": 4,
+  "koreanName": "아쿠아 타워",
+  "englishName": "Aqua Tower",
+  "group": "마천루·고층",
+  "glb": "SKY-17/ew3d-landmark-sky-17-v1.glb",
+  "preview": "SKY-17/ew3d-landmark-sky-17-v1-preview.png",
+  "sidePreview": "SKY-17/ew3d-landmark-sky-17-v1-side.png",
+  "rearPreview": "SKY-17/ew3d-landmark-sky-17-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 8.0,
+    "depth": 7.0,
+    "height": 26.58
+  },
+  "triangles": 5964,
+  "bytes": 760284,
+  "fileSHA256": "4b874d75d065b21a427f710cabb54328410712b7d915e1198e789ef4acf4e6ee",
+  "geometrySHA256": "7a954a018bb17093f6281d6daf3f54153bb1f8120661b1edf943e70a0d1e5a9b",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 2.63923,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "office",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "대표 물결 발코니 4~6패턴",
+    "모든 층 대신 대표 파형 몇 개를 반복·변형",
+    "본체 한 동"
+  ],
+  "landmarkStructure": {
+    "representativeBalconyPatterns": 6,
+    "wavyFloorPlates": 35,
+    "glazedRecessedCore": true
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://studiogang.com/wp-content/uploads/reveal-aqua-tower-lr.pdf"
+  ],
+  "sourceScope": "본체 한 동",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "sky-17-wave",
+    "description": "물결 발코니와 이어지는 얇은 곡선 문두",
+    "kind": "wave",
+    "canopy": "wave",
+    "surround": "white",
+    "leafMaterial": "glassdeep",
+    "leafWidth": 1.4,
+    "leafHeight": 1.85,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.105,
+      2.519234056402777
+    ],
+    "portalBounds": {
+      "min": [
+        -0.8799999999999999,
+        0.18,
+        1.56
+      ],
+      "max": [
+        0.8799999999999999,
+        2.2500000000000004,
+        2.444234056402777
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.5319999999999999,
+        0.34,
+        1.7
+      ],
+      [
+        -0.5319999999999999,
+        0.65,
+        1.7
+      ],
+      [
+        -0.5319999999999999,
+        1.05,
+        2.324234056402777
+      ],
+      [
+        -0.5319999999999999,
+        1.5,
+        1.7
+      ],
+      [
+        -0.5319999999999999,
+        1.85,
+        1.7
+      ],
+      [
+        0.0,
+        0.34,
+        1.7
+      ],
+      [
+        0.0,
+        0.65,
+        1.7
+      ],
+      [
+        0.0,
+        1.05,
+        2.3083348754051447
+      ],
+      [
+        0.0,
+        1.5,
+        1.7
+      ],
+      [
+        0.0,
+        1.85,
+        1.7
+      ],
+      [
+        0.5319999999999999,
+        0.34,
+        1.7
+      ],
+      [
+        0.5319999999999999,
+        0.65,
+        1.7
+      ],
+      [
+        0.5319999999999999,
+        1.05,
+        2.264666039569737
+      ],
+      [
+        0.5319999999999999,
+        1.5,
+        1.7
+      ],
+      [
+        0.5319999999999999,
+        1.85,
+        1.7
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 5496,
+      "matchedOriginalBodyTriangles": 5496,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.1060000000000001
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      3.519
+    ]
+  }
+}

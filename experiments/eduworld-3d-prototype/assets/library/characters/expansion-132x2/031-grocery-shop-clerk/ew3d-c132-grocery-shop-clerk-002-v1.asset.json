@@ -21,36 +21,36 @@
   "glb": "031-grocery-shop-clerk/ew3d-c132-grocery-shop-clerk-002-v1.glb",
   "preview": "031-grocery-shop-clerk/ew3d-c132-grocery-shop-clerk-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.9224,
-    "depth": 0.5181,
+    "width": 0.9549,
+    "depth": 0.4741,
     "height": 1.73
   },
   "nominalBodyHeightGameUnits": 1.73,
-  "triangles": 1126,
-  "bytes": 152804,
+  "triangles": 3040,
+  "bytes": 394192,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.4072937103289094,
-        1.2178880553952682,
-        0.16321696480092324
+        -0.424304264786,
+        1.264513809837637,
+        0.13752703473437014
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.32144258511252166,
-        0.9283900750144258,
-        0.16321696480092324
+        0.332331047657832,
+        0.9639326583188546,
+        0.13752703473437014
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.03194460473167915,
-        1.5383323716099249,
-        0.21612521638776686
+        -0.020032980860531187,
+        1.5906961835719848,
+        0.14583965830395854
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.07586843623773804,
-        1.5383323716099249,
-        0.21612521638776686
+        0.06280303855112779,
+        1.5906961835719848,
+        0.14583965830395854
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        0.021961915753029443,
-        1.5173687247547605,
-        0.04342469705712637
+        0.021385028845298304,
+        1.5754598286501706,
+        0.013148627209356667
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        0.021961915753029443,
+        0.021385028845298304,
         0.0,
-        0.07836410848240047
+        0.0494256627374856
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.1108078476630121,
+        -0.11646770616159163,
         0.0,
-        0.023459319099826896
+        -0.0075811073781455775
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.154731679169071,
+        0.15923776385218824,
         0.0,
-        0.13326889786497403
+        0.10643243285311678
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        0.021961915753029443,
-        1.0182342758222735,
-        0.6224206578188113
+        0.021385028845298304,
+        1.0572164639626145,
+        0.6143109302469218
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        0.021961915753029443,
+        0.021385028845298304,
         0.05,
-        0.25905077899596074
+        0.23702976075438092
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,7 +137,8 @@
     "apron 역할 의상",
     "single 정적 자세",
     "badge 착용 소품",
-    "groceries 역할 소품"
+    "groceries 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "apron",
@@ -146,7 +147,7 @@
     "secondary": "badge",
     "pose": "single"
   },
-  "visualSignature": "뒤로 묶은 머리 · apron 역할 의상 · single 정적 자세 · badge 착용 소품 · groceries 역할 소품",
+  "visualSignature": "뒤로 묶은 머리 · apron 역할 의상 · single 정적 자세 · badge 착용 소품 · groceries 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -154,13 +155,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "b49fd6edfe39c91d2a0d0ec6877179cdbfb75ccea685ffeb6ecff1c43e492501",
-  "fileSHA256": "da54873b01845ba9fd00747024fbc6733f67a69830040443c4328d0933b9abca",
+  "geometrySHA256": "b32e2def0b2652275f646a26bf2debc44f84bce4914682313ac6368ede37c563",
+  "fileSHA256": "3fe4cf0d233d269fbfb77281788edbe87868807e51ed2fbcf209d7685e14096d",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "031-grocery-shop-clerk/ew3d-c132-grocery-shop-clerk-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

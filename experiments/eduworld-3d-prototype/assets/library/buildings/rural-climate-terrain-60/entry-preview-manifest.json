@@ -1,0 +1,1674 @@
+{
+  "purpose": "local review only",
+  "models": [
+    "assets/interiors/shared-home-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/01-farm/ew3d-bld-res-rural-farm-001-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/01-farm/ew3d-bld-res-rural-farm-002-v1.glb",
+    "assets/interiors/shared-courtyard-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/01-farm/ew3d-bld-res-rural-farm-003-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/01-farm/ew3d-bld-res-rural-farm-004-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/01-farm/ew3d-bld-res-rural-farm-005-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/01-farm/ew3d-bld-res-rural-farm-006-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/01-farm/ew3d-bld-res-rural-farm-007-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/01-farm/ew3d-bld-res-rural-farm-008-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/01-farm/ew3d-bld-res-rural-farm-009-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/01-farm/ew3d-bld-res-rural-farm-010-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/02-cold/ew3d-bld-res-rural-cold-001-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/02-cold/ew3d-bld-res-rural-cold-002-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/02-cold/ew3d-bld-res-rural-cold-003-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/02-cold/ew3d-bld-res-rural-cold-004-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/02-cold/ew3d-bld-res-rural-cold-005-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/02-cold/ew3d-bld-res-rural-cold-006-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/02-cold/ew3d-bld-res-rural-cold-007-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/02-cold/ew3d-bld-res-rural-cold-008-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/02-cold/ew3d-bld-res-rural-cold-009-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/02-cold/ew3d-bld-res-rural-cold-010-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/03-dry/ew3d-bld-res-rural-dry-001-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/03-dry/ew3d-bld-res-rural-dry-002-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/03-dry/ew3d-bld-res-rural-dry-003-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/03-dry/ew3d-bld-res-rural-dry-004-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/03-dry/ew3d-bld-res-rural-dry-005-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/03-dry/ew3d-bld-res-rural-dry-006-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/03-dry/ew3d-bld-res-rural-dry-007-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/03-dry/ew3d-bld-res-rural-dry-008-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/03-dry/ew3d-bld-res-rural-dry-009-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/03-dry/ew3d-bld-res-rural-dry-010-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/04-tropical/ew3d-bld-res-rural-tropical-001-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/04-tropical/ew3d-bld-res-rural-tropical-002-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/04-tropical/ew3d-bld-res-rural-tropical-003-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/04-tropical/ew3d-bld-res-rural-tropical-004-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/04-tropical/ew3d-bld-res-rural-tropical-005-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/04-tropical/ew3d-bld-res-rural-tropical-006-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/04-tropical/ew3d-bld-res-rural-tropical-007-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/04-tropical/ew3d-bld-res-rural-tropical-008-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/04-tropical/ew3d-bld-res-rural-tropical-009-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/04-tropical/ew3d-bld-res-rural-tropical-010-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/05-water/ew3d-bld-res-rural-water-001-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/05-water/ew3d-bld-res-rural-water-002-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/05-water/ew3d-bld-res-rural-water-003-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/05-water/ew3d-bld-res-rural-water-004-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/05-water/ew3d-bld-res-rural-water-005-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/05-water/ew3d-bld-res-rural-water-006-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/05-water/ew3d-bld-res-rural-water-007-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/05-water/ew3d-bld-res-rural-water-008-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/05-water/ew3d-bld-res-rural-water-009-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/05-water/ew3d-bld-res-rural-water-010-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/06-terrain/ew3d-bld-res-rural-terrain-001-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/06-terrain/ew3d-bld-res-rural-terrain-002-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/06-terrain/ew3d-bld-res-rural-terrain-003-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/06-terrain/ew3d-bld-res-rural-terrain-004-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/06-terrain/ew3d-bld-res-rural-terrain-005-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/06-terrain/ew3d-bld-res-rural-terrain-006-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/06-terrain/ew3d-bld-res-rural-terrain-007-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/06-terrain/ew3d-bld-res-rural-terrain-008-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/06-terrain/ew3d-bld-res-rural-terrain-009-v1.glb",
+    "assets/library/buildings/rural-climate-terrain-60/06-terrain/ew3d-bld-res-rural-terrain-010-v1.glb",
+    "assets/interiors/pilot-library-v1.glb",
+    "assets/buildings/ew3d-bld-civ-library-neighborhood-001-v1.glb",
+    "assets/interiors/pilot-home-v1.glb",
+    "assets/buildings/ew3d-bld-res-cottage-001-v1.glb",
+    "assets/interiors/pilot-courtyard-v1.glb",
+    "assets/library/buildings/regional-housing-62/01-hanok/ew3d-bld-res-hanok-004-v1.glb"
+  ],
+  "lesson": {
+    "schema": 2,
+    "title": "농촌·기후·지형 주거 60종 · 육상 출입 전시",
+    "subject": "english",
+    "seed": 731204,
+    "generatorVersion": "0.4.0",
+    "landmarks": [
+      {
+        "id": "park",
+        "name": "공원",
+        "x": 0,
+        "z": -12
+      },
+      {
+        "id": "library",
+        "name": "도서관",
+        "x": -18,
+        "z": -14.4
+      },
+      {
+        "id": "museum",
+        "name": "박물관",
+        "x": 18,
+        "z": -14.4
+      },
+      {
+        "id": "pond",
+        "name": "연못",
+        "x": 18,
+        "z": 12
+      },
+      {
+        "id": "shelter",
+        "name": "집결지",
+        "x": 0,
+        "z": 24
+      }
+    ],
+    "assets": [
+      {
+        "id": "rural-1",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-farm-001-v1",
+        "x": -6,
+        "z": -18,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-2",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-farm-002-v1",
+        "x": 6,
+        "z": -18,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-3",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-farm-003-v1",
+        "x": -18,
+        "z": -6,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-4",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-farm-004-v1",
+        "x": 18,
+        "z": -6,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-5",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-farm-005-v1",
+        "x": -18,
+        "z": 6,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-6",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-farm-006-v1",
+        "x": 18,
+        "z": 6,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-7",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-farm-007-v1",
+        "x": -6,
+        "z": 18,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-8",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-farm-008-v1",
+        "x": 6,
+        "z": 18,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-9",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-farm-009-v1",
+        "x": -18,
+        "z": -18,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-10",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-farm-010-v1",
+        "x": 18,
+        "z": -18,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-11",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-cold-001-v1",
+        "x": -18,
+        "z": 18,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-12",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-cold-002-v1",
+        "x": 18,
+        "z": 18,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-13",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-cold-003-v1",
+        "x": -6,
+        "z": -30,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-14",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-cold-004-v1",
+        "x": 6,
+        "z": -30,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-15",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-cold-005-v1",
+        "x": -30,
+        "z": -6,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-16",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-cold-006-v1",
+        "x": 30,
+        "z": -6,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-17",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-cold-007-v1",
+        "x": -30,
+        "z": 6,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-18",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-cold-008-v1",
+        "x": 30,
+        "z": 6,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-19",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-cold-009-v1",
+        "x": -6,
+        "z": 30,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-20",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-cold-010-v1",
+        "x": 6,
+        "z": 30,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-21",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-dry-001-v1",
+        "x": -18,
+        "z": -30,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-22",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-dry-002-v1",
+        "x": 18,
+        "z": -30,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-23",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-dry-003-v1",
+        "x": -30,
+        "z": -18,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-24",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-dry-004-v1",
+        "x": 30,
+        "z": -18,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-25",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-dry-005-v1",
+        "x": -30,
+        "z": 18,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-26",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-dry-006-v1",
+        "x": 30,
+        "z": 18,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-27",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-dry-007-v1",
+        "x": -18,
+        "z": 30,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-28",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-dry-008-v1",
+        "x": 18,
+        "z": 30,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-29",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-dry-009-v1",
+        "x": -6,
+        "z": -42,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-30",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-dry-010-v1",
+        "x": 6,
+        "z": -42,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-31",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-tropical-001-v1",
+        "x": -30,
+        "z": -30,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-32",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-tropical-002-v1",
+        "x": 30,
+        "z": -30,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-33",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-tropical-003-v1",
+        "x": -42,
+        "z": -6,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-34",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-tropical-004-v1",
+        "x": 42,
+        "z": -6,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-35",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-tropical-005-v1",
+        "x": -42,
+        "z": 6,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-36",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-tropical-006-v1",
+        "x": 42,
+        "z": 6,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-37",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-tropical-007-v1",
+        "x": -30,
+        "z": 30,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-38",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-tropical-008-v1",
+        "x": 30,
+        "z": 30,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-39",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-tropical-009-v1",
+        "x": -6,
+        "z": 42,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-40",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-tropical-010-v1",
+        "x": 6,
+        "z": 42,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-41",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-water-001-v1",
+        "x": -18,
+        "z": -42,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-42",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-water-002-v1",
+        "x": 18,
+        "z": -42,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-43",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-water-003-v1",
+        "x": -42,
+        "z": -18,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-44",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-water-004-v1",
+        "x": 42,
+        "z": -18,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-45",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-water-005-v1",
+        "x": -42,
+        "z": 18,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-46",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-water-006-v1",
+        "x": 42,
+        "z": 18,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-47",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-water-007-v1",
+        "x": -18,
+        "z": 42,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-48",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-water-008-v1",
+        "x": 18,
+        "z": 42,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-49",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-water-009-v1",
+        "x": -30,
+        "z": -42,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-50",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-water-010-v1",
+        "x": 30,
+        "z": -42,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-51",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-terrain-001-v1",
+        "x": -42,
+        "z": -30,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-52",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-terrain-002-v1",
+        "x": 42,
+        "z": -30,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-53",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-terrain-003-v1",
+        "x": -42,
+        "z": 30,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-54",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-terrain-004-v1",
+        "x": 42,
+        "z": 30,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-55",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-terrain-005-v1",
+        "x": -30,
+        "z": 42,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-56",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-terrain-006-v1",
+        "x": 30,
+        "z": 42,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-57",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-terrain-007-v1",
+        "x": -6,
+        "z": -54,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-58",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-terrain-008-v1",
+        "x": 6,
+        "z": -54,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-59",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-terrain-009-v1",
+        "x": -54,
+        "z": -6,
+        "rotation": 0,
+        "scale": 0.6
+      },
+      {
+        "id": "rural-60",
+        "type": "building",
+        "assetId": "model:ew3d-bld-res-rural-terrain-010-v1",
+        "x": 54,
+        "z": -6,
+        "rotation": 0,
+        "scale": 0.6
+      }
+    ],
+    "closures": [],
+    "curriculum": {
+      "grades": [
+        5,
+        6
+      ],
+      "source": "https://ncic.re.kr/",
+      "standardCode": "",
+      "reviewed": false,
+      "notes": "제안 학년 5~6. 친구에게 길을 안내하고 방향 표현을 듣고 수행하는 연습 자료입니다. 실제 수업 전 해당 학년 영어 성취기준 원문과 표현 난이도를 대조하세요."
+    },
+    "map": {
+      "version": "0.4.0",
+      "width": 20,
+      "depth": 20,
+      "cellSize": 12,
+      "shape": "rectangle",
+      "terrain": "standard",
+      "relief": "flat",
+      "elevation": 0,
+      "layout": "town",
+      "roadMode": "auto",
+      "cellEdits": [],
+      "heightEdits": []
+    },
+    "seafloorVersion": 1,
+    "seafloor": {
+      "version": 1,
+      "maxDepth": 14,
+      "contourInterval": 3,
+      "spots": []
+    },
+    "featuresVersion": 1,
+    "features": [],
+    "processLessonsVersion": 1,
+    "processLessons": [
+      {
+        "id": "river_development",
+        "kind": "alluvial_fan_to_floodplain",
+        "title": "선상지에서 범람원으로 이어지는 하천 발달",
+        "focus": {
+          "x": 0,
+          "z": -12
+        },
+        "steps": [
+          {
+            "id": "step_1",
+            "title": "1단계: 원래 지형",
+            "guide": "산지 골짜기 입구와 하류 평지를 관찰하세요. 경사가 급한 골짜기를 빠져나오는 물길의 모습을 살펴봅니다.",
+            "question": "경사가 급한 산지에서 평지로 이어지는 골짜기 입구의 지형 경사는 어떻게 달라지나요?",
+            "progress": 0
+          },
+          {
+            "id": "step_2",
+            "title": "2단계: 선상지 퇴적",
+            "guide": "골짜기 입구에 부채꼴 모양으로 모래와 자갈이 쌓이고 물길이 여러 갈래로 갈라지는 모습을 관찰하세요.",
+            "question": "골짜기를 빠져나온 하천의 유속이 급격히 느려지면서 어떤 지형이 형성되나요?",
+            "progress": 0.5
+          },
+          {
+            "id": "step_3",
+            "title": "3단계: 범람원 형성",
+            "guide": "하류의 넓고 평평한 평야와 굽이치는 하천, 하천 주변에 형성된 평야를 관찰하세요.",
+            "question": "하류 평야에서 하천이 곡류하고 홍수 시 퇴적이 반복되면서 어떤 지형이 발달하나요?",
+            "progress": 1
+          }
+        ]
+      },
+      {
+        "id": "meander_oxbow",
+        "kind": "meander_oxbow",
+        "title": "곡류 절단과 우각호 형성",
+        "focus": {
+          "x": 0,
+          "z": 12
+        },
+        "steps": [
+          {
+            "id": "step_1",
+            "title": "1단계: 곡류 하천",
+            "guide": "평야를 크게 굽이쳐 흐르는 곡류 하천의 바깥쪽(공격사면)과 안쪽(포인트바)을 관찰하세요.",
+            "question": "굽이치는 하천의 바깥쪽과 안쪽에서는 각각 어떤 작용(침식/퇴적)이 활발할까요?",
+            "progress": 0
+          },
+          {
+            "id": "step_2",
+            "title": "2단계: 목 좁아짐",
+            "guide": "공격사면의 계속된 침식으로 굽이치는 물길 사이의 좁은 목(neck)이 점점 더 가까워집니다.",
+            "question": "침식이 계속되면 마주 보는 하천의 굴곡부 사이의 거리는 어떻게 변하나요?",
+            "progress": 0.5
+          },
+          {
+            "id": "step_3",
+            "title": "3단계: 절단된 하천과 우각호",
+            "guide": "홍수 등으로 물길이 직선으로 곧게 뚫리고, 남겨진 곡류 하도가 소뿔 모양의 호수로 분리됩니다.",
+            "question": "하천이 곧게 뚫린 후 원래의 물길이 분리되어 남은 호수를 무엇이라고 부를까요?",
+            "progress": 1
+          }
+        ]
+      }
+    ],
+    "interiors": {
+      "bindings": [
+        {
+          "instanceId": "rural-1",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -6,
+              "z": -12
+            },
+            {
+              "x": -6,
+              "z": -15.729
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-2",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 6,
+              "z": -12
+            },
+            {
+              "x": 6,
+              "z": -15.483
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-3",
+          "profileId": "shared-courtyard",
+          "approach": [
+            {
+              "x": -18,
+              "z": 0
+            },
+            {
+              "x": -18,
+              "z": -3.483
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-4",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 18,
+              "z": 0
+            },
+            {
+              "x": 18,
+              "z": -3.648
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-5",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -18.18,
+              "z": 12
+            },
+            {
+              "x": -18.18,
+              "z": 8.1555
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-6",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 17.43,
+              "z": 12
+            },
+            {
+              "x": 17.43,
+              "z": 8.187
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-7",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -6,
+              "z": 24
+            },
+            {
+              "x": -6,
+              "z": 20.5965
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-8",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 5.565,
+              "z": 24
+            },
+            {
+              "x": 5.565,
+              "z": 20.2755
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-9",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -18,
+              "z": -12
+            },
+            {
+              "x": -18,
+              "z": -15.6525
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-10",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 17.37,
+              "z": -12
+            },
+            {
+              "x": 17.37,
+              "z": -15.459
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-11",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -18,
+              "z": 24
+            },
+            {
+              "x": -18,
+              "z": 20.3955
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-12",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 18,
+              "z": 24
+            },
+            {
+              "x": 18,
+              "z": 20.1855
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-13",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -6,
+              "z": -24
+            },
+            {
+              "x": -6,
+              "z": -27.6225
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-14",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 6,
+              "z": -24
+            },
+            {
+              "x": 6,
+              "z": -27.738
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-15",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -30,
+              "z": 0
+            },
+            {
+              "x": -30,
+              "z": -3.6671
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-16",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 30.21,
+              "z": 0
+            },
+            {
+              "x": 30.21,
+              "z": -3.483
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-17",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -36,
+              "z": 8.5605
+            },
+            {
+              "x": -36,
+              "z": 10.5605
+            },
+            {
+              "x": -30,
+              "z": 10.5605
+            },
+            {
+              "x": -30,
+              "z": 8.5605
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-18",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 24,
+              "z": 8.3676
+            },
+            {
+              "x": 24,
+              "z": 10.3676
+            },
+            {
+              "x": 30,
+              "z": 10.3676
+            },
+            {
+              "x": 30,
+              "z": 8.3676
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-19",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -6,
+              "z": 36
+            },
+            {
+              "x": -6,
+              "z": 32.4532
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-20",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 6,
+              "z": 36
+            },
+            {
+              "x": 6,
+              "z": 32.487
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-21",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -18,
+              "z": -24
+            },
+            {
+              "x": -18,
+              "z": -27.783
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-22",
+          "profileId": "shared-courtyard",
+          "approach": [
+            {
+              "x": 18,
+              "z": -24
+            },
+            {
+              "x": 18,
+              "z": -27.36
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-23",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -30,
+              "z": -12
+            },
+            {
+              "x": -30,
+              "z": -15.783
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-24",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 30,
+              "z": -12
+            },
+            {
+              "x": 30,
+              "z": -15.7125
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-25",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -36,
+              "z": 20.4795
+            },
+            {
+              "x": -36,
+              "z": 22.4795
+            },
+            {
+              "x": -30,
+              "z": 22.4795
+            },
+            {
+              "x": -30,
+              "z": 20.4795
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-26",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 30,
+              "z": 24
+            },
+            {
+              "x": 30,
+              "z": 20.622
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-27",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -18,
+              "z": 36
+            },
+            {
+              "x": -18,
+              "z": 32.217
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-28",
+          "profileId": "shared-courtyard",
+          "approach": [
+            {
+              "x": 18,
+              "z": 36
+            },
+            {
+              "x": 18,
+              "z": 32.64
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-29",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -6,
+              "z": -36
+            },
+            {
+              "x": -6,
+              "z": -39.783
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-30",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 6,
+              "z": -36
+            },
+            {
+              "x": 6,
+              "z": -39.768
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-31",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -30,
+              "z": -24
+            },
+            {
+              "x": -30,
+              "z": -27.7845
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-32",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 24,
+              "z": -27.48
+            },
+            {
+              "x": 24,
+              "z": -25.48
+            },
+            {
+              "x": 30,
+              "z": -25.48
+            },
+            {
+              "x": 30,
+              "z": -27.48
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-33",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -42.219,
+              "z": 0
+            },
+            {
+              "x": -42.219,
+              "z": -3.858
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-34",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 41.9955,
+              "z": 0
+            },
+            {
+              "x": 41.9955,
+              "z": -3.7695
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-35",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -42,
+              "z": 12
+            },
+            {
+              "x": -42,
+              "z": 8.097
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-36",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 42,
+              "z": 12
+            },
+            {
+              "x": 42,
+              "z": 8.6279
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-37",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -29.841,
+              "z": 36
+            },
+            {
+              "x": -29.841,
+              "z": 32.3925
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-38",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 30,
+              "z": 36
+            },
+            {
+              "x": 30,
+              "z": 32.697
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-39",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -12,
+              "z": 44.5785
+            },
+            {
+              "x": -12,
+              "z": 46.5785
+            },
+            {
+              "x": -6,
+              "z": 46.5785
+            },
+            {
+              "x": -6,
+              "z": 44.5785
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-40",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 6,
+              "z": 48
+            },
+            {
+              "x": 6,
+              "z": 44.307
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-41",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -18,
+              "z": -36
+            },
+            {
+              "x": -18,
+              "z": -39.1486
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-42",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 18,
+              "z": -36
+            },
+            {
+              "x": 18,
+              "z": -38.9447
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-43",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -42,
+              "z": -12
+            },
+            {
+              "x": -42,
+              "z": -15.2055
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-44",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 41.7555,
+              "z": -12
+            },
+            {
+              "x": 41.7555,
+              "z": -15.2565
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-45",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -48,
+              "z": 20.5921
+            },
+            {
+              "x": -48,
+              "z": 22.5921
+            },
+            {
+              "x": -42,
+              "z": 22.5921
+            },
+            {
+              "x": -42,
+              "z": 20.5921
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-46",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 42,
+              "z": 24
+            },
+            {
+              "x": 42,
+              "z": 20.622
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-47",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -18,
+              "z": 48
+            },
+            {
+              "x": -18,
+              "z": 44.5921
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-48",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 12,
+              "z": 45.1694
+            },
+            {
+              "x": 12,
+              "z": 47.1694
+            },
+            {
+              "x": 18,
+              "z": 47.1694
+            },
+            {
+              "x": 18,
+              "z": 45.1694
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-49",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -30,
+              "z": -36
+            },
+            {
+              "x": -30,
+              "z": -39.2612
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-50",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 30,
+              "z": -36
+            },
+            {
+              "x": 30,
+              "z": -38.9447
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-51",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -36,
+              "z": -27.8244
+            },
+            {
+              "x": -36,
+              "z": -25.8244
+            },
+            {
+              "x": -42.495,
+              "z": -25.8244
+            },
+            {
+              "x": -42.495,
+              "z": -27.8244
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-52",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 41.01,
+              "z": -24
+            },
+            {
+              "x": 41.01,
+              "z": -27.7794
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-53",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -42,
+              "z": 36
+            },
+            {
+              "x": -42,
+              "z": 33.1153
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-54",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 41.25,
+              "z": 36
+            },
+            {
+              "x": 41.25,
+              "z": 32.2935
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-55",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -30,
+              "z": 48
+            },
+            {
+              "x": -30,
+              "z": 44.9955
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-56",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 24,
+              "z": 44.325
+            },
+            {
+              "x": 24,
+              "z": 46.325
+            },
+            {
+              "x": 29.985,
+              "z": 46.325
+            },
+            {
+              "x": 29.985,
+              "z": 44.325
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-57",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -6,
+              "z": -48
+            },
+            {
+              "x": -6,
+              "z": -51.618
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-58",
+          "profileId": "shared-courtyard",
+          "approach": [
+            {
+              "x": 6,
+              "z": -48
+            },
+            {
+              "x": 6,
+              "z": -51.33
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-59",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": -53.685,
+              "z": 0
+            },
+            {
+              "x": -53.685,
+              "z": -2.8189
+            }
+          ]
+        },
+        {
+          "instanceId": "rural-60",
+          "profileId": "shared-home",
+          "approach": [
+            {
+              "x": 54,
+              "z": 0
+            },
+            {
+              "x": 54,
+              "z": -2.9745
+            }
+          ]
+        }
+      ]
+    },
+    "interiorsVersion": 1
+  },
+  "productionDeployed": false,
+  "scope": "synthetic ground exhibit; not special-environment placement support"
+}

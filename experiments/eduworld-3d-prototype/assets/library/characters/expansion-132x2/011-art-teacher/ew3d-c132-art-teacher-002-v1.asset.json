@@ -25,36 +25,36 @@
   "glb": "011-art-teacher/ew3d-c132-art-teacher-002-v1.glb",
   "preview": "011-art-teacher/ew3d-c132-art-teacher-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.6268,
-    "depth": 0.7452,
-    "height": 1.7819
+    "width": 0.6322,
+    "depth": 0.7099,
+    "height": 1.7677
   },
   "nominalBodyHeightGameUnits": 1.73,
-  "triangles": 1114,
-  "bytes": 150392,
+  "triangles": 3028,
+  "bytes": 391824,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.1697057126370456,
-        1.0980957876514712,
-        0.2642712163831161
+        -0.17620274399376912,
+        1.1401354023126233,
+        0.24245005791568955
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.1697057126370456,
-        1.0980957876514712,
-        0.2642712163831161
+        0.17620274399376912,
+        1.1401354023126233,
+        0.24245005791568955
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.05390652048470859,
-        1.5383323716099249,
-        0.1025516549289903
+        -0.04141800970582949,
+        1.5906961835719848,
+        0.027918034669628777
       ],
       "kind": "face-reference",
       "normal": [
@@ -65,9 +65,9 @@
     },
     "eye.right": {
       "position": [
-        0.05390652048470859,
-        1.5383323716099249,
-        0.1025516549289903
+        0.04141800970582949,
+        1.5906961835719848,
+        0.027918034669628777
       ],
       "kind": "face-reference",
       "normal": [
@@ -79,8 +79,8 @@
     "head": {
       "position": [
         0.0,
-        1.5173687247547605,
-        -0.07014886440165019
+        1.5754598286501706,
+        -0.10477299642497309
       ],
       "kind": "head-reference"
     },
@@ -88,31 +88,31 @@
       "position": [
         0.0,
         0.0,
-        -0.0352094529763761
+        -0.06849596089684415
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.13276976341604155,
+        -0.13785273500688994,
         0.0,
-        -0.09011424235894966
+        -0.12550273101247533
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.13276976341604155,
+        0.13785273500688994,
         0.0,
-        0.01969533640619746
+        -0.01148919078121298
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
         0.0,
-        1.0182342758222735,
-        0.5088470963600347
+        1.0572164639626145,
+        0.49638930661259206
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -125,7 +125,7 @@
       "position": [
         0.0,
         0.05,
-        0.3726243404547373
+        0.35495138438871066
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -142,7 +142,8 @@
     "both 정적 자세",
     "beret 머리 장비",
     "pouch 착용 소품",
-    "clay 역할 소품"
+    "clay 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "apron",
@@ -151,7 +152,7 @@
     "secondary": "pouch",
     "pose": "both"
   },
-  "visualSignature": "뒤로 묶은 머리 · apron 역할 의상 · both 정적 자세 · beret 머리 장비 · pouch 착용 소품 · clay 역할 소품",
+  "visualSignature": "뒤로 묶은 머리 · apron 역할 의상 · both 정적 자세 · beret 머리 장비 · pouch 착용 소품 · clay 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -159,13 +160,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "6ed46b0822662ae9731370d5ba1c2cd84533ba07647e429175b1860c8f648bc3",
-  "fileSHA256": "2b5ba3c960abfaa04fac8951980ea254205d1aecfef3cbfe285a4cdaf18932a1",
+  "geometrySHA256": "c471a054d561663e2269dc876f88c395cd50755bd67b4de28d6a2a75e6073cd1",
+  "fileSHA256": "1dfd7a66742e70b405f911ee1a3471bb6a1c40c1f7f922c98b61d9ce157078cb",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "011-art-teacher/ew3d-c132-art-teacher-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

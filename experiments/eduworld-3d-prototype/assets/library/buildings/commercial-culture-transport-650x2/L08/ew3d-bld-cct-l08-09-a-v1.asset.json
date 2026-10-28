@@ -1,0 +1,52 @@
+{
+  "number": 705,
+  "assetId": "ew3d-bld-cct-l08-09-a-v1",
+  "candidateId": "L08-09",
+  "groupId": "L08",
+  "domain": "문화·여가",
+  "family": "방송·음악·콘텐츠 제작",
+  "name": "지역미디어센터",
+  "koreanName": "지역미디어센터",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "studio",
+  "interiorType": "culture",
+  "assetUnit": "독립 건물/시설 내 공간",
+  "visualFocus": "차음 외피·촬영 높이·설비 반입",
+  "sourceRefs": [
+    "industry",
+    "bca"
+  ],
+  "glb": "L08/ew3d-bld-cct-l08-09-a-v1.glb",
+  "preview": "L08/ew3d-bld-cct-l08-09-a-v1-preview.png",
+  "rearPreview": "L08/ew3d-bld-cct-l08-09-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 9.11,
+    "depth": 8.85,
+    "height": 6.3
+  },
+  "dimensions": {
+    "width": 9.11,
+    "depth": 8.85,
+    "height": 6.3
+  },
+  "entrance": {
+    "x": -0.06,
+    "y": 0.18,
+    "z": 3.975,
+    "side": "+Z"
+  },
+  "triangles": 1164,
+  "bytes": 152956,
+  "geometrySHA256": "1c1b3b1c77b3a3f3118fe21cb50c78760633e073f398054a95ff4f1e4f776912",
+  "fileSHA256": "de4ebb453ffb113c7a0595c998b4261a04d235261e431b44f59bdc3d91707abc",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

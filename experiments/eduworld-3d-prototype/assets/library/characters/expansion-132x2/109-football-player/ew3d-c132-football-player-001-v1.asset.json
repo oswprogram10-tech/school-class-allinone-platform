@@ -21,36 +21,36 @@
   "glb": "109-football-player/ew3d-c132-football-player-001-v1.glb",
   "preview": "109-football-player/ew3d-c132-football-player-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.8198,
-    "depth": 0.5817,
+    "width": 0.847,
+    "depth": 0.5393,
     "height": 1.75
   },
   "nominalBodyHeightGameUnits": 1.75,
-  "triangles": 1626,
-  "bytes": 215772,
+  "triangles": 3836,
+  "bytes": 494472,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.29988079776316257,
-        0.9391229082515868,
-        0.08078476630121174
+        -0.31345242082665153,
+        0.9750763884728296,
+        0.05156976153480314
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.2757106621329713,
-        0.9391229082515868,
-        0.13632429313329483
+        0.28417504307605046,
+        0.9750763884728296,
+        0.1092355694552393
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.08176192874989079,
-        1.5561165608770915,
-        0.1898442008078476
+        -0.07226255802634002,
+        1.6090857348271521,
+        0.11764429271927379
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.027297505756745097,
-        1.5561165608770915,
-        0.1898442008078476
+        0.011531103228228312,
+        1.6090857348271521,
+        0.11764429271927379
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.027232211496572845,
-        1.5349105597230237,
-        0.015147143681477182
+        -0.030365727399055853,
+        1.593673237073872,
+        -0.01658073873480323
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.027232211496572845,
+        -0.030365727399055853,
         0.0,
-        0.05049047893825733
+        0.020115684487292514
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.14336031305456476,
+        -0.15093968941451327,
         0.0,
-        0.05049047893825733
+        0.020115684487292514
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.08889589006141908,
+        0.09020823461640157,
         0.0,
-        0.05049047893825733
+        0.020115684487292514
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.027232211496572845,
-        1.0300057703404502,
-        0.6008366993652624
+        -0.030365727399055853,
+        1.0694386196153616,
+        0.591531417517069
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.027232211496572845,
+        -0.030365727399055853,
         0.05,
-        0.2908251586843624
+        0.2696513623975435
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -136,7 +136,8 @@
     "뒤로 묶은 머리",
     "sport 역할 의상",
     "single 정적 자세",
-    "football 역할 소품"
+    "football 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "sport",
@@ -145,7 +146,7 @@
     "secondary": "none",
     "pose": "single"
   },
-  "visualSignature": "뒤로 묶은 머리 · sport 역할 의상 · single 정적 자세 · football 역할 소품",
+  "visualSignature": "뒤로 묶은 머리 · sport 역할 의상 · single 정적 자세 · football 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -153,13 +154,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "8f7aba8caac663aad92ac196fc9350dc7f83f9a2310830d240417a6c2e08cc82",
-  "fileSHA256": "c5a5765c9ef79eecb5e74030ed5b59947d0adda18580e2fed7c729ac01911086",
+  "geometrySHA256": "042f516279f155867598bb71c5a71eaf94cb14badbe25cb6655e4e425026258a",
+  "fileSHA256": "4bd182480f42186e21f1055d82764f3744bc583a8586a701d48818c886878b05",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "109-football-player/ew3d-c132-football-player-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

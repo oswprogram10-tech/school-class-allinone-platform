@@ -1,0 +1,193 @@
+{
+  "candidateId": "SKY-13",
+  "assetId": "ew3d-landmark-sky-13-v1",
+  "koreanName": "상하이 세계금융센터",
+  "englishName": "Shanghai World Financial Center",
+  "group": "마천루·고층",
+  "glb": "SKY-13/ew3d-landmark-sky-13-v1.glb",
+  "preview": "SKY-13/ew3d-landmark-sky-13-v1-preview.png",
+  "sidePreview": "SKY-13/ew3d-landmark-sky-13-v1-side.png",
+  "rearPreview": "SKY-13/ew3d-landmark-sky-13-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.3,
+    "depth": 3.8,
+    "height": 30.001
+  },
+  "triangles": 4664,
+  "bytes": 596764,
+  "geometrySHA256": "346517badcf8cf9e6ff56d21a721c9f6a7f4e46bdef83d8b9e57ccf19e9158e8",
+  "fileSHA256": "f514822b07846bc206c67d7ae3f0e5e4d543bc636f9c0ede6b2037c517e0f70e",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 1.70678,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "office",
+  "collisionRecommendation": "blocking box footprint; authored ground entrance; shared single-floor educational interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "위로 좁아지는 판형",
+    "정상 관통 구멍",
+    "모서리 프레임"
+  ],
+  "landmarkStructure": {
+    "topOpening": true,
+    "openingBottom": 24.7,
+    "openingTop": 28.8
+  },
+  "openingProbes": [
+    {
+      "name": "sky-portal",
+      "origin": [
+        0.0,
+        26.5,
+        5.0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ],
+      "maxDistance": 10
+    }
+  ],
+  "sourceReferences": [
+    "https://www.kpf.com/project/shanghai-world-financial-center"
+  ],
+  "sourceScope": "본체 한 동",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "phase": 1,
+  "entryDesign": {
+    "styleId": "sky-13-rect",
+    "description": "판형 저층부에 밀착한 넓은 금속 양개문",
+    "kind": "rect",
+    "canopy": "flat",
+    "surround": "silver",
+    "leafMaterial": "blueframe",
+    "leafWidth": 1.5,
+    "leafHeight": 1.85,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.105,
+      1.5867833333333332
+    ],
+    "portalBounds": {
+      "min": [
+        -0.9299999999999999,
+        0.18,
+        1.2152916666666664
+      ],
+      "max": [
+        0.9299999999999999,
+        2.2500000000000004,
+        1.5117833333333333
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.5700000000000001,
+        0.34,
+        1.3917833333333332
+      ],
+      [
+        -0.5700000000000001,
+        0.65,
+        1.3842916666666665
+      ],
+      [
+        -0.5700000000000001,
+        1.05,
+        1.374625
+      ],
+      [
+        -0.5700000000000001,
+        1.5,
+        1.36375
+      ],
+      [
+        -0.5700000000000001,
+        1.85,
+        1.3552916666666666
+      ],
+      [
+        0.0,
+        0.34,
+        1.3917833333333332
+      ],
+      [
+        0.0,
+        0.65,
+        1.3842916666666665
+      ],
+      [
+        0.0,
+        1.05,
+        1.374625
+      ],
+      [
+        0.0,
+        1.5,
+        1.36375
+      ],
+      [
+        0.0,
+        1.85,
+        1.3552916666666666
+      ],
+      [
+        0.5700000000000001,
+        0.34,
+        1.3917833333333332
+      ],
+      [
+        0.5700000000000001,
+        0.65,
+        1.3842916666666665
+      ],
+      [
+        0.5700000000000001,
+        1.05,
+        1.374625
+      ],
+      [
+        0.5700000000000001,
+        1.5,
+        1.36375
+      ],
+      [
+        0.5700000000000001,
+        1.85,
+        1.3552916666666666
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 4544,
+      "matchedOriginalBodyTriangles": 4544,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      1.53
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "number": 10,
+  "researchId": "MF-020",
+  "assetId": "ew3d-fac-mf-020-v1",
+  "name": "희토류 분리 정제동",
+  "field": "산업·제작",
+  "family": "industry",
+  "group": "building.facility.industry",
+  "features": "분리 공정동·용액 탱크",
+  "drawnFunctionalFeatures": [
+    "tank",
+    "room"
+  ],
+  "assetUnit": "독립 건물+부속 설비",
+  "catalogueCategory": "building",
+  "glb": "industry/ew3d-fac-mf-020-v1.glb",
+  "gamePath": "assets/library/buildings/facility-expansion-20261027/industry/ew3d-fac-mf-020-v1.glb",
+  "dimensions": {
+    "width": 6.3023,
+    "depth": 6.34,
+    "height": 2.98
+  },
+  "entrance": {
+    "x": -1.82495,
+    "y": 0.0,
+    "z": 3.245,
+    "side": "+Z"
+  },
+  "interiorType": "workshop",
+  "triangles": 1220,
+  "bytes": 159200,
+  "geometrySHA256": "af60956fa29f13c5e916fb50bfea72e563487bef654e70af354c02a32c7853b8",
+  "fileSHA256": "eca38054d5a5ea96d2741ed0040741c0e3b6b11c13a8c09ebbcd6d31c3c8782c",
+  "preview": "industry/ew3d-fac-mf-020-v1-oblique.png",
+  "frontPreview": "industry/ew3d-fac-mf-020-v1-front.png",
+  "sidePreview": "industry/ew3d-fac-mf-020-v1-side.png",
+  "sourceRefs": [
+    "epa",
+    "doeindustry"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": false,
+  "koreanName": "희토류 분리 정제동",
+  "dimensionsGameUnits": {
+    "width": 6.3023,
+    "depth": 6.34,
+    "height": 2.98
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": true,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "단일 주동과 최소 부속설비. 캠퍼스·대규모 단지 확장은 별도 계획.",
+  "comparison": {
+    "name": "대장간 공방",
+    "id": "model:ew3d-bld-ind-blacksmith-001",
+    "assetId": "ew3d-bld-ind-blacksmith-001",
+    "path": "assets/library/ew3d-bld-ind-blacksmith-001-v1.glb"
+  },
+  "differences": "보유 명세의 ‘대장간 공방’와 비교해 분리 공정동·용액 탱크의 전용 구성은 명시되지 않았다. 별도 공정·장치와 배치 단위를 가진 후보로 분류했다. 메시를 직접 대조하면 일부가 이미 표현되어 있을 수 있다."
+}

@@ -1,0 +1,124 @@
+{
+  "number": 79,
+  "typeNumber": 22,
+  "family": "linked-towers",
+  "typeName": "연결된 복수 타워 주거",
+  "groupNumber": 3,
+  "group": "저층~고층 공동주택",
+  "variant": 3,
+  "variantName": "스카이브리지",
+  "name": "연결된 복수 타워 주거 · 스카이브리지",
+  "features": "스카이브리지",
+  "assetId": "ew3d-bld-res-urban-linked-towers-003-v1",
+  "glb": "22-linked-towers/ew3d-bld-res-urban-linked-towers-003-v1.glb",
+  "dimensions": {
+    "width": 10.8,
+    "depth": 6.52,
+    "height": 21.89
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 3.18,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 18524,
+  "bytes": 2340760,
+  "geometrySHA256": "ed2d26eae88e535091abe3446ed474474e6a8981bd2e535021caad3832af8db9",
+  "fileSHA256": "d4e33ab0299d6ad74608fc9549a0e4a196387b87ccce06e6104a1ea5ae9b0fad",
+  "preview": "22-linked-towers/ew3d-bld-res-urban-linked-towers-003-v1-oblique.png",
+  "frontPreview": "22-linked-towers/ew3d-bld-res-urban-linked-towers-003-v1-front.png",
+  "sidePreview": "22-linked-towers/ew3d-bld-res-urban-linked-towers-003-v1-side.png",
+  "koreanName": "연결된 복수 타워 주거",
+  "englishName": "urban linked-towers structure 3",
+  "dimensionsGameUnits": {
+    "width": 10.8,
+    "depth": 6.52,
+    "height": 21.89
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        0.985,
+        -0.26
+      ],
+      "size": [
+        10.4,
+        1.65,
+        5.6
+      ],
+      "rotation": 0,
+      "floors": 1
+    },
+    {
+      "center": [
+        -3.2,
+        10.06,
+        -0.46
+      ],
+      "size": [
+        3.8,
+        16.5,
+        4.3
+      ],
+      "rotation": 0,
+      "floors": 10
+    },
+    {
+      "center": [
+        3.2,
+        11.71,
+        -0.46
+      ],
+      "size": [
+        3.8,
+        19.799999999999997,
+        4.3
+      ],
+      "rotation": 0,
+      "floors": 12
+    },
+    {
+      "center": [
+        0.0,
+        12.535,
+        -0.26
+      ],
+      "size": [
+        4.2,
+        1.65,
+        2
+      ],
+      "rotation": 0,
+      "floors": 1
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 22,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

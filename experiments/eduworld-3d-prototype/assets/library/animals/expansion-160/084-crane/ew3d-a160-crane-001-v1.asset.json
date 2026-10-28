@@ -30,15 +30,15 @@
     "depth": 1.1316,
     "height": 1.8136
   },
-  "triangles": 1132,
-  "bytes": 152744,
+  "triangles": 2152,
+  "bytes": 282164,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.1017475525986412,
-        1.6949998834112312,
-        0.31809412417525684
+        -0.10437288206446182,
+        1.6985199696291158,
+        0.31564488927462225
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.1017475525986412,
-        1.6949998834112312,
-        0.31809412417525684
+        0.10013137934446181,
+        1.6985199696291158,
+        0.32130022623462223
       ],
       "kind": "eye-reference",
       "normal": [
@@ -123,9 +123,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "긴 정강이·종별 길이의 목·물가 관찰 부리"
+    "긴 정강이·종별 길이의 목·물가 관찰 부리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 84,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.12,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "legCount": 2,
     "wingCount": 2,
@@ -136,12 +144,22 @@
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "b7c5d9ec279e288f0cbb6ff961224e579c7f446d076f3f573cabac5726adc64a",
-  "fileSHA256": "0eb8543a40908a65aa5738feefc91a77462907249a9d8f797972a694233f7dbb",
+  "geometrySHA256": "442ab2a4d7400d77307d616a05b950f678dc2bd39d36a1d2dfc9159ea8de6e85",
+  "fileSHA256": "a58abd2a05e85af0ce336c095bee72c8f69ab9ab1fbeeb04cc9517183111cdd7",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "084-crane/ew3d-a160-crane-001-v1-side.png",
+  "visualSignature": "긴 정강이·종별 길이의 목·물가 관찰 부리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 84,
+    "face": "작은 눈과 붉은 머리 표식을 분리",
+    "identity": "곧고 긴 부리·붉은 머리 표식 유지",
+    "caution": "붉은 정수리 무늬가 눈을 가리지 않게 함"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

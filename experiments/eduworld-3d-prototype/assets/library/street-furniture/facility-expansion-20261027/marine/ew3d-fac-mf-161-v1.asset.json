@@ -1,0 +1,68 @@
+{
+  "number": 91,
+  "researchId": "MF-161",
+  "assetId": "ew3d-fac-mf-161-v1",
+  "name": "항만 갑문",
+  "field": "해양·항만",
+  "family": "marine",
+  "group": "equipment.facility.marine",
+  "features": "쌍문 수로·측면 조작 데크",
+  "drawnFunctionalFeatures": [
+    "pool",
+    "platform"
+  ],
+  "assetUnit": "옥외 고정 설비",
+  "catalogueCategory": "outdoor-equipment",
+  "glb": "../../street-furniture/facility-expansion-20261027/marine/ew3d-fac-mf-161-v1.glb",
+  "gamePath": "assets/library/street-furniture/facility-expansion-20261027/marine/ew3d-fac-mf-161-v1.glb",
+  "dimensions": {
+    "width": 5.0,
+    "depth": 3.0,
+    "height": 1.135
+  },
+  "entrance": null,
+  "interiorType": null,
+  "triangles": 196,
+  "bytes": 29316,
+  "geometrySHA256": "d45de5f6ec96bd8ad7901d786a4949858451b0427a10a9436af019e60829fb1c",
+  "fileSHA256": "42a2aac939bccc076442ffb07e8383858f4ce64d72c5bdaa98f6260a9295cee1",
+  "preview": "../../street-furniture/facility-expansion-20261027/marine/ew3d-fac-mf-161-v1-oblique.png",
+  "frontPreview": "../../street-furniture/facility-expansion-20261027/marine/ew3d-fac-mf-161-v1-front.png",
+  "sidePreview": "../../street-furniture/facility-expansion-20261027/marine/ew3d-fac-mf-161-v1-side.png",
+  "sourceRefs": [
+    "port"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": false,
+  "koreanName": "항만 갑문",
+  "dimensionsGameUnits": {
+    "width": 5.0,
+    "depth": 3.0,
+    "height": 1.135
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": false,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "정해진 부지 경계와 고정 설비만. 차량·선박·크레인 애니메이션·실제 운영 기능은 별도 작업.",
+  "comparison": {
+    "name": "등대 관리동 · A · 기본형",
+    "id": "model:ew3d-bld-cct-t13-12-a-v1",
+    "assetId": "ew3d-bld-cct-t13-12-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/T13/ew3d-bld-cct-t13-12-a-v1.glb"
+  },
+  "differences": "보유 명세의 ‘등대 관리동’와 비교해 쌍문 수로·측면 조작 데크의 전용 구성은 명시되지 않았다. 별도 공정·장치와 배치 단위를 가진 후보로 분류했다. 메시를 직접 대조하면 일부가 이미 표현되어 있을 수 있다.",
+  "collisionRecommendation": "blocking conservative equipment footprint; no runtime operation"
+}

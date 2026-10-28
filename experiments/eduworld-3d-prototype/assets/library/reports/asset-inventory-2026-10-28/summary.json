@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-28",
+  "selectableAssets": 6049,
+  "glbAssets": 6044,
+  "builtInNonGlb": 5,
+  "groups": {
+    "거리 시설물": 156,
+    "건물": 1985,
+    "계절 보상 소품": 24,
+    "교육용 소품": 203,
+    "기타 소품": 2,
+    "길 모듈": 24,
+    "동물": 172,
+    "실내 가구·소품": 752,
+    "이동 수단": 312,
+    "인물": 276,
+    "임무 소품": 24,
+    "자연물": 2069,
+    "지형 요소": 26,
+    "테마 소품": 24
+  },
+  "sourceGlbs": 6070,
+  "generatedCatalogueRows": 6031,
+  "note": "Counts are selection entries, not placed scene instances. Source GLBs include private interiors and other source files not exposed as separate selections. Legacy English family labels are merged into corresponding Korean families."
+}

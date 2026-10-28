@@ -137,7 +137,7 @@ def build(destination):
           'libraryGroup':family,'subcategory':str(catalog_category)[:80],'category':category,'legacyType':legacy,
           'dimensions':dims,'anchor':{'x':0,'y':0,'z':0},'rotationAxis':'y',
           'collision':{'type':'box','width':round(collider_width,6),'depth':round(collider_depth,6),'height':dims['height'],'blocking':not disabled},
-          'entrance':entrance,'interiorType':meta.get('interiorType') or extra.get('interiorType'),'materials':{'source':'glb-pbr-vertex-color','license':license_name,'textures':[]},
+          'entrance':entrance,'interiorType':meta.get('interiorType') or extra.get('interiorType'),'walkSurface':meta.get('walkSurface') or extra.get('walkSurface'),'materials':{'source':'glb-pbr-vertex-color','license':license_name,'textures':[]},
           'package':{'path':relative,'format':'glb','unitSystem':'EduWorld game units','metersPerGameUnit':None},
           'license':{'author':author,'license':license_name,'notes':'기존 GLB 및 동봉 메타데이터 기준'},
           'preview':{'color':'#84927d','icon':category},'glb':{'url':relative,'unitSystem':'EduWorld game units','metersPerGameUnit':None},
@@ -152,10 +152,10 @@ def build(destination):
         if spec['id'] in seen:raise ValueError('Catalog ID collision: '+spec['id'])
         seen[spec['id']]=True
     candidates.sort(key=lambda x:(x['libraryGroup'],x['name'].casefold(),x['id']))
-    fields=['id','assetId','name','englishName','libraryGroup','subcategory','category','legacyType','width','depth','height','collisionWidth','collisionDepth','blocking','modelScale','path','author','license','collisionRecommendation','entranceX','entranceZ','entranceNormalX','entranceNormalZ','entranceSource','interiorType']
+    fields=['id','assetId','name','englishName','libraryGroup','subcategory','category','legacyType','width','depth','height','collisionWidth','collisionDepth','blocking','modelScale','path','author','license','collisionRecommendation','entranceX','entranceZ','entranceNormalX','entranceNormalZ','entranceSource','interiorType','walkSurface']
     rows=[[s['id'],s['assetId'],s['name'],s['englishName'],s['libraryGroup'],s['subcategory'],s['category'],s['legacyType'],
       s['dimensions']['width'],s['dimensions']['depth'],s['dimensions']['height'],s['collision']['width'],s['collision']['depth'],s['collision']['blocking'],s['modelScale'],s['package']['path'],s['license']['author'],s['license']['license'],s['collisionRecommendation'],
-      (s['entrance'] or {}).get('x'),(s['entrance'] or {}).get('z'),(s['entrance'] or {}).get('normalX'),(s['entrance'] or {}).get('normalZ'),(s['entrance'] or {}).get('source'),s['interiorType']] for s in candidates]
+      (s['entrance'] or {}).get('x'),(s['entrance'] or {}).get('z'),(s['entrance'] or {}).get('normalX'),(s['entrance'] or {}).get('normalZ'),(s['entrance'] or {}).get('source'),s['interiorType'],s['walkSurface']] for s in candidates]
     output={'schemaVersion':1,'fields':fields,'units':'EduWorld game units','metersPerGameUnit':None,'assetCount':len(candidates),
        'sourceGlbCount':sum(1 for _ in asset_root.rglob('*.glb')),'skippedAlreadyRegistered':skipped_existing,'skippedDuplicateFiles':skipped_duplicate,
        'skippedPrivateInteriors':skipped_internal,'families':dict(sorted(__import__('collections').Counter(x['libraryGroup'] for x in candidates).items())),

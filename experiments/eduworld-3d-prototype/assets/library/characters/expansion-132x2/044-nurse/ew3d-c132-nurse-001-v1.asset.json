@@ -21,36 +21,36 @@
   "glb": "044-nurse/ew3d-c132-nurse-001-v1.glb",
   "preview": "044-nurse/ew3d-c132-nurse-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.7135,
-    "depth": 0.6746,
-    "height": 1.7975
+    "width": 0.7182,
+    "depth": 0.6478,
+    "height": 1.7845
   },
   "nominalBodyHeightGameUnits": 1.75,
-  "triangles": 1286,
-  "bytes": 172088,
+  "triangles": 3200,
+  "bytes": 413488,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.24740334679746104,
-        1.0300057703404502,
-        0.1706578188113099
+        -0.2568749625546701,
+        1.0694386196153616,
+        0.15088520759690852
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.24740334679746104,
-        1.0300057703404502,
-        0.1706578188113099
+        0.2568749625546701,
+        1.0694386196153616,
+        0.15088520759690852
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.05452971725331794,
-        1.5561165608770915,
-        0.032313906520484714
+        -0.041896830627284165,
+        1.6090857348271521,
+        -0.039915223773290986
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.05452971725331794,
-        1.5561165608770915,
-        0.032313906520484714
+        0.041896830627284165,
+        1.6090857348271521,
+        -0.039915223773290986
       ],
       "kind": "face-reference",
       "normal": [
@@ -75,8 +75,8 @@
     "head": {
       "position": [
         0.0,
-        1.5349105597230237,
-        -0.14238315060588572
+        1.593673237073872,
+        -0.174140255227368
       ],
       "kind": "head-reference"
     },
@@ -84,31 +84,31 @@
       "position": [
         0.0,
         0.0,
-        -0.10703981534910556
+        -0.13744383200527227
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.11612810155799193,
+        -0.12057396201545742,
         0.0,
-        -0.10703981534910556
+        -0.13744383200527227
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.11612810155799193,
+        0.12057396201545742,
         0.0,
-        -0.10703981534910556
+        -0.13744383200527227
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
         0.0,
-        1.0300057703404502,
-        0.44330640507789953
+        1.0694386196153616,
+        0.4339719010245042
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -121,7 +121,7 @@
       "position": [
         0.0,
         0.05,
-        0.33727639930755915
+        0.32388263135821693
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "tray 정적 자세",
     "hairnet 머리 장비",
     "mask 착용 소품",
-    "testrack 역할 소품"
+    "testrack 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "medical",
@@ -147,7 +148,7 @@
     "secondary": "mask",
     "pose": "tray"
   },
-  "visualSignature": "짧은 머리 · medical 역할 의상 · tray 정적 자세 · hairnet 머리 장비 · mask 착용 소품 · testrack 역할 소품",
+  "visualSignature": "짧은 머리 · medical 역할 의상 · tray 정적 자세 · hairnet 머리 장비 · mask 착용 소품 · testrack 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "709018e191a85119f385713fca5f827c22ee66e969038d70f95b77f122bfbf4f",
-  "fileSHA256": "34171ae2b12a146442f545a8dadc44d79defa25faf509df2ca9cca463eae38c9",
+  "geometrySHA256": "ffaf054fe1e09bace71add0a7651e5b964662e88779f54e7aee78728925af294",
+  "fileSHA256": "1f73cf8b95f65849165e742152e937ad450ca1c34be831a04752c5cee4ef689a",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "044-nurse/ew3d-c132-nurse-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

@@ -27,18 +27,31 @@
   "preview": "107-bullfrog/ew3d-a160-bullfrog-001-v1-preview.png",
   "dimensionsGameUnits": {
     "width": 0.2191,
-    "depth": 0.1879,
+    "depth": 0.1912,
     "height": 0.1163
   },
-  "triangles": 1432,
-  "bytes": 191764,
+  "triangles": 2496,
+  "bytes": 328520,
   "frontAxis": "+Z",
   "anchors": {
+    "eye.left": {
+      "position": [
+        -0.03815278037504357,
+        0.11165953655469582,
+        0.09063692194855788
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.2193320543028929,
+        0.3589069979501884,
+        0.9072371337074207
+      ]
+    },
     "hind.-1.root": {
       "position": [
         -0.03966666666666667,
         0.06120000000000001,
-        -0.05156115215585428
+        -0.051878996383102866
       ],
       "kind": "limb-root"
     },
@@ -46,7 +59,7 @@
       "position": [
         -0.09973333333333334,
         0.0066300000000000005,
-        -0.08329448548918761
+        -0.0836123297164362
       ],
       "kind": "limb-tip"
     },
@@ -54,7 +67,7 @@
       "position": [
         -0.09973333333333334,
         0.0,
-        -0.08329448548918761
+        -0.0836123297164362
       ],
       "kind": "ground-contact"
     },
@@ -62,7 +75,7 @@
       "position": [
         -0.03966666666666667,
         0.06120000000000001,
-        0.030038847844145726
+        0.02972100361689714
       ],
       "kind": "limb-root"
     },
@@ -70,7 +83,7 @@
       "position": [
         -0.07026666666666667,
         0.0066300000000000005,
-        0.06177218117747906
+        0.061454336950230476
       ],
       "kind": "limb-tip"
     },
@@ -78,15 +91,28 @@
       "position": [
         -0.07026666666666667,
         0.0,
-        0.06177218117747906
+        0.061454336950230476
       ],
       "kind": "ground-contact"
+    },
+    "eye.right": {
+      "position": [
+        0.034007247204687764,
+        0.11165953655469582,
+        0.09163913875897356
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.2193320543028929,
+        0.3589069979501884,
+        0.9072371337074207
+      ]
     },
     "hind.1.root": {
       "position": [
         0.03966666666666667,
         0.06120000000000001,
-        -0.05156115215585428
+        -0.051878996383102866
       ],
       "kind": "limb-root"
     },
@@ -94,7 +120,7 @@
       "position": [
         0.09973333333333334,
         0.0066300000000000005,
-        -0.08329448548918761
+        -0.0836123297164362
       ],
       "kind": "limb-tip"
     },
@@ -102,7 +128,7 @@
       "position": [
         0.09973333333333334,
         0.0,
-        -0.08329448548918761
+        -0.0836123297164362
       ],
       "kind": "ground-contact"
     },
@@ -110,7 +136,7 @@
       "position": [
         0.03966666666666667,
         0.06120000000000001,
-        0.030038847844145726
+        0.02972100361689714
       ],
       "kind": "limb-root"
     },
@@ -118,7 +144,7 @@
       "position": [
         0.07026666666666667,
         0.0066300000000000005,
-        0.06177218117747906
+        0.061454336950230476
       ],
       "kind": "limb-tip"
     },
@@ -126,7 +152,7 @@
       "position": [
         0.07026666666666667,
         0.0,
-        0.06177218117747906
+        0.061454336950230476
       ],
       "kind": "ground-contact"
     },
@@ -142,7 +168,7 @@
       "position": [
         0.0,
         0.058140000000000004,
-        0.09392634712301959
+        0.09558853323906258
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -161,9 +187,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "넓고 큰 머리·두꺼운 뒷다리·낮은 몸"
+    "넓고 큰 머리·두꺼운 뒷다리·낮은 몸",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 107,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.12,
+    "eyeStyle": "small rounded eye; species position retained",
     "legCount": 4,
     "frontDigitsPerFoot": 4,
     "hindDigitsPerFoot": 5,
@@ -172,12 +206,22 @@
   },
   "recommendedDisplayScale": 1.369546162835995,
   "appliedScale": 1.0,
-  "geometrySHA256": "12279a7e6cc7fc2bcb204be286985736c80c54ff79b4eeb03e35899afd178171",
-  "fileSHA256": "65a59257c37a1f32fd5bdfb47c1e11fb2525be80cc4eaf5b237162d3186352b2",
+  "geometrySHA256": "6a7ad63fc2596be16b3a7848609bd107e9bd9a888cd41f6afcefbf3c58d25a84",
+  "fileSHA256": "e4fa4204177cb40b8e5d70e6d21e2084d9e61a9a9bce1c48899e51662c78f113",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "107-bullfrog/ew3d-a160-bullfrog-001-v1-side.png",
+  "visualSignature": "넓고 큰 머리·두꺼운 뒷다리·낮은 몸 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 107,
+    "face": "큰 머리 위 눈을 선명하게 정리",
+    "identity": "넓은 입과 큰 머리·두꺼운 뒷다리 유지",
+    "caution": "머리와 입을 지나치게 작게 만들지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

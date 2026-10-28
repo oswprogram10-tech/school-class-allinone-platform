@@ -1,0 +1,66 @@
+{
+  "number": 24,
+  "family": "dry",
+  "group": "고온·건조",
+  "name": "연속 볼트 주택",
+  "slug": "vault",
+  "features": "세 개의 반원통 지붕·좁은 채광창",
+  "assetId": "ew3d-bld-res-rural-dry-004-v1",
+  "glb": "03-dry/ew3d-bld-res-rural-dry-004-v1.glb",
+  "dimensions": {
+    "width": 5.17,
+    "depth": 4.125,
+    "height": 2.83
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.7625,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 806,
+  "bytes": 107672,
+  "geometrySHA256": "fec3618caf0444e0b1912425d3ad70dfba297ed8e08b7d7ff00b0e9ae2f939ee",
+  "fileSHA256": "ed4254d75a1485fa791d21b6f1add1a63d8efe2f6e905d35842ea1fa2b205221",
+  "preview": "03-dry/ew3d-bld-res-rural-dry-004-v1-preview.png",
+  "rearPreview": "03-dry/ew3d-bld-res-rural-dry-004-v1-rear.png",
+  "koreanName": "연속 볼트 주택",
+  "englishName": "rural dry vault",
+  "dimensionsGameUnits": {
+    "width": 5.17,
+    "depth": 4.125,
+    "height": 2.83
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.08,
+        -0.1275
+      ],
+      "size": [
+        4.8,
+        1.8,
+        3.5
+      ],
+      "rotation": 0
+    }
+  ]
+}

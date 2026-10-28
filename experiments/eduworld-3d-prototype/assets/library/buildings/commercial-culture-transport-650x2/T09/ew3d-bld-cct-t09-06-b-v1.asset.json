@@ -1,0 +1,52 @@
+{
+  "number": 1148,
+  "assetId": "ew3d-bld-cct-t09-06-b-v1",
+  "candidateId": "T09-06",
+  "groupId": "T09",
+  "domain": "교통",
+  "family": "자전거·소형 이동",
+  "name": "공유 이동수단 정비동",
+  "koreanName": "공유 이동수단 정비동",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "mobility",
+  "interiorType": "workshop",
+  "assetUnit": "독립 건물/점포/부속동",
+  "visualFocus": "수리대·보관랙·짧은 승하차 구간",
+  "sourceRefs": [
+    "industry",
+    "transport"
+  ],
+  "glb": "T09/ew3d-bld-cct-t09-06-b-v1.glb",
+  "preview": "T09/ew3d-bld-cct-t09-06-b-v1-preview.png",
+  "rearPreview": "T09/ew3d-bld-cct-t09-06-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.2182,
+    "depth": 5.0718,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 6.2182,
+    "depth": 5.0718,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 2.1109,
+    "side": "+Z"
+  },
+  "triangles": 906,
+  "bytes": 120504,
+  "geometrySHA256": "86488f0fbbe7b17871084095adb4d3a2f0c4732c5a472fb15275ec23f4b457ef",
+  "fileSHA256": "816ecd092b84209c8a65bc7c112612201bf04a8cf964264c6d7e8c2822e478b3",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

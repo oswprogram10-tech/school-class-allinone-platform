@@ -25,36 +25,36 @@
   "glb": "001-preschool-learner/ew3d-c132-preschool-learner-002-v1.glb",
   "preview": "001-preschool-learner/ew3d-c132-preschool-learner-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.4628,
-    "depth": 0.5122,
-    "height": 1.1033
+    "width": 0.4577,
+    "depth": 0.5215,
+    "height": 1.0993
   },
   "nominalBodyHeightGameUnits": 1.065,
-  "triangles": 1262,
-  "bytes": 169972,
+  "triangles": 3176,
+  "bytes": 411344,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.12529411764705883,
-        0.5984636678200691,
-        0.2089463667820069
+        -0.1275503015273629,
+        0.609240263765992,
+        0.2127088851941611
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.12529411764705883,
-        0.5984636678200691,
-        0.2089463667820069
+        0.1275503015273629,
+        0.609240263765992,
+        0.2127088851941611
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.039799307958477505,
-        0.9234913494809688,
-        0.08954844290657436
+        -0.03727469988164346,
+        0.9382300061996278,
+        0.08077685566138759
       ],
       "kind": "face-reference",
       "normal": [
@@ -65,9 +65,9 @@
     },
     "eye.right": {
       "position": [
-        0.039799307958477505,
-        0.9234913494809688,
-        0.08954844290657436
+        0.03727469988164346,
+        0.9382300061996278,
+        0.08077685566138759
       ],
       "kind": "face-reference",
       "normal": [
@@ -79,8 +79,8 @@
     "head": {
       "position": [
         0.0,
-        0.9080138408304498,
-        -0.037956747404844296
+        0.9243645381277122,
+        -0.03864023840387758
       ],
       "kind": "head-reference"
     },
@@ -88,31 +88,31 @@
       "position": [
         0.0,
         0.0,
-        -0.012160899653979242
+        -0.012379882207067566
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.0980242214532872,
+        -0.09978935354787803,
         0.0,
-        -0.052697231833910035
+        -0.05364615623062615
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.0980242214532872,
+        0.09978935354787803,
         0.0,
-        0.028375432525951552
+        0.02888639181649101
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
         0.0,
-        0.5395017301038062,
-        0.38951730103806226
+        0.5492165924589979,
+        0.3965313785718311
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -125,7 +125,7 @@
       "position": [
         0.0,
         0.05,
-        0.2561159169550173
+        0.2607278222397565
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -144,7 +144,8 @@
     "등에 붙은 schoolbag",
     "schoolbag 착용 소품",
     "schedule 역할 소품",
-    "어린이의 짧은 다리·큰 상대 머리 비율"
+    "어린이의 짧은 다리·큰 상대 머리 비율",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "shirt",
@@ -153,7 +154,7 @@
     "secondary": "schoolbag",
     "pose": "both"
   },
-  "visualSignature": "둥근 곱슬 머리 · shirt 역할 의상 · both 정적 자세 · cap 머리 장비 · 등에 붙은 schoolbag · schoolbag 착용 소품 · schedule 역할 소품 · 어린이의 짧은 다리·큰 상대 머리 비율",
+  "visualSignature": "둥근 곱슬 머리 · shirt 역할 의상 · both 정적 자세 · cap 머리 장비 · 등에 붙은 schoolbag · schoolbag 착용 소품 · schedule 역할 소품 · 어린이의 짧은 다리·큰 상대 머리 비율 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -161,13 +162,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "041ef2c732fd248fa660296b9cd444946c260a01c028c7ab97ce0181efb71533",
-  "fileSHA256": "d5531fc163cfb0217a193a69a71a96b12bf1186cf4f10276cb857bab81f42f98",
+  "geometrySHA256": "bd1c6c79a4de40d4f1c336515f97391c0e1f60a7cb82e4a43c449d872d60a960",
+  "fileSHA256": "d84df6d797ef3fcc618973b035487f50cb1699efcfb02548560ee1ffd2c80600",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "001-preschool-learner/ew3d-c132-preschool-learner-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

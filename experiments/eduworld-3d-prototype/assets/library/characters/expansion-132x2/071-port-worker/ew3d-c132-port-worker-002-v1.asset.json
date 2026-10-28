@@ -21,36 +21,36 @@
   "glb": "071-port-worker/ew3d-c132-port-worker-002-v1.glb",
   "preview": "071-port-worker/ew3d-c132-port-worker-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.8854,
-    "depth": 0.5171,
-    "height": 1.7819
+    "width": 0.9165,
+    "depth": 0.4577,
+    "height": 1.7677
   },
   "nominalBodyHeightGameUnits": 1.73,
-  "triangles": 1122,
-  "bytes": 152296,
+  "triangles": 3036,
+  "bytes": 393684,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.38879675775287936,
-        1.2178880553952682,
-        0.16371609924985572
+        -0.40509917293155145,
+        1.264513809837637,
+        0.1457278600265386
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.3399395376885517,
-        0.9283900750144258,
-        0.16371609924985572
+        0.3515361395122805,
+        0.9639326583188546,
+        0.1457278600265386
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.013447652155649137,
-        1.5383323716099249,
-        0.21662435083669934
+        -0.0008278890060826674,
+        1.5906961835719848,
+        0.154040483596127
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.09436538881376805,
-        1.5383323716099249,
-        0.21662435083669934
+        0.08200813040557631,
+        1.5906961835719848,
+        0.154040483596127
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        0.040458868329059455,
-        1.5173687247547605,
-        0.04392383150605886
+        0.04059012069974682,
+        1.5754598286501706,
+        0.021349452501525118
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        0.040458868329059455,
+        0.04059012069974682,
         0.0,
-        0.07886324293133296
+        0.057626488029654054
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.09231089508698209,
+        -0.09726261430714311,
         0.0,
-        0.023958453548759383
+        0.0006197179140228735
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.173228631745101,
+        0.17844285570663676,
         0.0,
-        0.1337680323139065
+        0.11463325814528523
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        0.040458868329059455,
-        1.0182342758222735,
-        0.6229197922677437
+        0.04059012069974682,
+        1.0572164639626145,
+        0.6225117555390902
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        0.040458868329059455,
+        0.04059012069974682,
         0.05,
-        0.2585516445470283
+        0.22882893546221247
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "single 정적 자세",
     "helmet 머리 장비",
     "radio 착용 소품",
-    "hook 역할 소품"
+    "hook 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "vest",
@@ -147,7 +148,7 @@
     "secondary": "radio",
     "pose": "single"
   },
-  "visualSignature": "뒤로 묶은 머리 · vest 역할 의상 · single 정적 자세 · helmet 머리 장비 · radio 착용 소품 · hook 역할 소품",
+  "visualSignature": "뒤로 묶은 머리 · vest 역할 의상 · single 정적 자세 · helmet 머리 장비 · radio 착용 소품 · hook 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "1bc40e98da5bb3716bf105ca860043f27648da3630c116a25c8a6b78abfdeeb7",
-  "fileSHA256": "168d015acbcd2c1e30a4cf4a470642895a4135a8c3152fbcfd1182c20bb48287",
+  "geometrySHA256": "585e8ef6de07f0174c0b00a7102461df18a1b909adc584e2245b188b44078fd3",
+  "fileSHA256": "b6e8c9678b454b20066c8f8d10347e968450baf1c3767ddf6e4a0149bb162535",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "071-port-worker/ew3d-c132-port-worker-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

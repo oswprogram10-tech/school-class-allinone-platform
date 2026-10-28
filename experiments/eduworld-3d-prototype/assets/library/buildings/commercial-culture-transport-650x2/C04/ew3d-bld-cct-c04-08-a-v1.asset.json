@@ -1,0 +1,52 @@
+{
+  "number": 87,
+  "assetId": "ew3d-bld-cct-c04-08-a-v1",
+  "candidateId": "C04-08",
+  "groupId": "C04",
+  "domain": "상업·생활",
+  "family": "세계 음식점",
+  "name": "멕시코요리점",
+  "koreanName": "멕시코요리점",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "restaurant",
+  "interiorType": "cafe",
+  "assetUnit": "점포 유형",
+  "visualFocus": "외부 테라스·오픈 주방·입면 장식",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C04/ew3d-bld-cct-c04-08-a-v1.glb",
+  "preview": "C04/ew3d-bld-cct-c04-08-a-v1-preview.png",
+  "rearPreview": "C04/ew3d-bld-cct-c04-08-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.08,
+    "depth": 4.7,
+    "height": 3.53
+  },
+  "dimensions": {
+    "width": 6.08,
+    "depth": 4.7,
+    "height": 3.53
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.1,
+    "side": "+Z"
+  },
+  "triangles": 708,
+  "bytes": 95440,
+  "geometrySHA256": "406e0d0dd3864b75897d37f654077ad9c5aaa1fd187500c563bc820a5c0e5924",
+  "fileSHA256": "3581c92e364a54fb06ceafa5733a8d81c0358c19cc8aef2813e44c377591ed9d",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

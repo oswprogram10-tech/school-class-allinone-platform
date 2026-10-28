@@ -8,7 +8,7 @@
  function readDraft(){
   draft.title=$('#lesson-title').value;draft.subject=$('#subject').value;draft.seed=Core.parseSeed($('#lesson-seed').value.trim());
   draft.curriculum={grades:$('#grades').value.split(',').map(Number),standardCode:$('#standard-code').value.trim(),source:$('#source-url').value.trim(),reviewed:$('#reviewed').checked,notes:$('#review-notes').value};
-  return Lessons.validate(draft);
+  return Lessons.validateDraft(draft);
  }
  function fill(){
   $('#lesson-title').value=draft.title;$('#subject').value=draft.subject;$('#lesson-seed').value=draft.seed;
@@ -50,7 +50,7 @@
  $('#save-lesson').addEventListener('click',safe(save));
  $('#publish-lesson').addEventListener('click',safe(async()=>{await save();record=await api.request('lessons/'+record.id+'/publish',{method:'POST',data:{expectedVersion:record.version}});draft=Lessons.clone(record.draft);fill();await refresh();notice('변하지 않는 수업 판본을 저장했습니다.');}));
  $('#export-lesson').addEventListener('click',safe(async()=>api.download('eduworld-lesson.json',readDraft())));
- $('#import-lesson').addEventListener('change',safe(async event=>{const file=event.target.files[0];if(!file)return;if(file.size>64000)throw Error('수업 파일은 64KB 이하로 준비해 주세요.');draft=Lessons.validate(JSON.parse(await file.text()));record=null;fill();event.target.value='';notice('수업 파일을 불러왔습니다. 초안 저장으로 내 자료실에 보관하세요.');}));
+ $('#import-lesson').addEventListener('change',safe(async event=>{const file=event.target.files[0];if(!file)return;if(file.size>64000)throw Error('수업 파일은 64KB 이하로 준비해 주세요.');draft=Lessons.validateDraft(JSON.parse(await file.text()));record=null;fill();event.target.value='';notice('수업 파일을 불러왔습니다. 초안 저장으로 내 자료실에 보관하세요.');}));
  $('#class-form').addEventListener('submit',safe(async event=>{event.preventDefault();const row=await api.request('classes',{method:'POST',data:{title:$('#class-title').value,names:$('#roster').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean)}});await refresh();$('#class-list').value=row.id;$('#run-class').value=row.id;showCodes();notice('학급을 만들었습니다.');}));
  $('#show-codes').addEventListener('click',showCodes);$('#run-lesson').addEventListener('change',revisions);
  $('#start-run').addEventListener('click',safe(async()=>{await api.request('start',{method:'POST',data:{classId:$('#run-class').value,lessonId:$('#run-lesson').value,revisionId:$('#run-revision').value||null,practice:$('#practice').checked,mode:$('#run-mode')?.value||'lesson'}});await live();notice('수업을 시작했습니다. 학생은 각자 입장 코드로 들어오면 됩니다.');}));

@@ -1,0 +1,66 @@
+{
+  "number": 56,
+  "family": "terrain",
+  "group": "경사·특수 지형",
+  "name": "암반 그늘 주택",
+  "slug": "rock-shelter",
+  "features": "자립 암반 캐노피·안쪽 주거 정면",
+  "assetId": "ew3d-bld-res-rural-terrain-006-v1",
+  "glb": "06-terrain/ew3d-bld-res-rural-terrain-006-v1.glb",
+  "dimensions": {
+    "width": 5.15,
+    "depth": 4.25,
+    "height": 3.15
+  },
+  "entrance": {
+    "x": -0.025,
+    "y": 0.18,
+    "z": 1.565,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "rock",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 670,
+  "bytes": 90556,
+  "geometrySHA256": "8213157e8cb90b20f6ae42e89eba74137cfb8a588715ad84cabc88a5884e3015",
+  "fileSHA256": "6c81f3c2bf66453ef6f663aab139527fa48728caf9f1f857c1be9027f13ade7c",
+  "preview": "06-terrain/ew3d-bld-res-rural-terrain-006-v1-preview.png",
+  "rearPreview": "06-terrain/ew3d-bld-res-rural-terrain-006-v1-rear.png",
+  "koreanName": "암반 그늘 주택",
+  "englishName": "rural terrain rock-shelter",
+  "dimensionsGameUnits": {
+    "width": 5.15,
+    "depth": 4.25,
+    "height": 3.15
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        -0.025,
+        1.08,
+        0.125
+      ],
+      "size": [
+        3.6,
+        1.8,
+        2.6
+      ],
+      "rotation": 0
+    }
+  ]
+}

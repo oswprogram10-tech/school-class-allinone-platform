@@ -1,0 +1,53 @@
+{
+  "number": 1243,
+  "assetId": "ew3d-bld-cct-t14-02-a-v1",
+  "candidateId": "T14-02",
+  "groupId": "T14",
+  "domain": "교통",
+  "family": "화물·물류·환적",
+  "name": "대형 택배 허브",
+  "koreanName": "대형 택배 허브",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "warehouse",
+  "interiorType": "workshop",
+  "assetUnit": "독립 건물/복합시설 후보",
+  "visualFocus": "하역 도크·트럭 회차·크로스도킹",
+  "sourceRefs": [
+    "industry",
+    "transport",
+    "port"
+  ],
+  "glb": "T14/ew3d-bld-cct-t14-02-a-v1.glb",
+  "preview": "T14/ew3d-bld-cct-t14-02-a-v1-preview.png",
+  "rearPreview": "T14/ew3d-bld-cct-t14-02-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 9.33,
+    "depth": 8.285,
+    "height": 4.3
+  },
+  "dimensions": {
+    "width": 9.33,
+    "depth": 8.285,
+    "height": 4.3
+  },
+  "entrance": {
+    "x": -3.9474,
+    "y": 0.18,
+    "z": 3.4725,
+    "side": "+Z"
+  },
+  "triangles": 880,
+  "bytes": 116492,
+  "geometrySHA256": "7902b9ee4a190ea28e102a63a7563c2e77ad04bba8ac0fb3f207dba076568720",
+  "fileSHA256": "936607ad9e4396a71a2a298fe471bbe7331de248ebc880e6bb35d2cf8ed12d02",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

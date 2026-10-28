@@ -27,58 +27,84 @@
   "preview": "153-ant/ew3d-a160-ant-001-v1-preview.png",
   "dimensionsGameUnits": {
     "width": 0.0072,
-    "depth": 0.0105,
-    "height": 0.0043
+    "depth": 0.0103,
+    "height": 0.0044
   },
-  "triangles": 968,
-  "bytes": 131520,
+  "triangles": 2080,
+  "bytes": 274328,
   "frontAxis": "+Z",
   "anchors": {
+    "eye.left": {
+      "position": [
+        -0.0016419277369723805,
+        0.002887822855283476,
+        0.0033195037430627542
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.8575365629190411,
+        0.10088665446106367,
+        0.5044332723053183
+      ]
+    },
     "leg.-1.0": {
       "position": [
         -0.0035555555555555557,
-        3.0947724241496934e-05,
-        0.00276887069257734
+        2.479104781967159e-05,
+        0.0027061542410064484
       ],
       "kind": "limb-tip"
     },
     "leg.-1.1": {
       "position": [
         -0.0035555555555555557,
-        3.0947724241496934e-05,
-        0.00043553735924400656
+        2.479104781967159e-05,
+        0.0003728209076731148
       ],
       "kind": "limb-tip"
     },
     "leg.-1.2": {
       "position": [
         -0.0035555555555555557,
-        3.0947724241496934e-05,
-        -0.0018977959740893266
+        2.479104781967159e-05,
+        -0.001960512425660218
       ],
       "kind": "limb-tip"
+    },
+    "eye.right": {
+      "position": [
+        0.001508074423559645,
+        0.002887822855283476,
+        0.003547054375864406
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.8575365629190411,
+        0.10088665446106367,
+        0.5044332723053183
+      ]
     },
     "leg.1.0": {
       "position": [
         0.0035555555555555557,
-        3.0947724241496934e-05,
-        0.00276887069257734
+        2.479104781967159e-05,
+        0.0027061542410064484
       ],
       "kind": "limb-tip"
     },
     "leg.1.1": {
       "position": [
         0.0035555555555555557,
-        3.0947724241496934e-05,
-        0.00043553735924400656
+        2.479104781967159e-05,
+        0.0003728209076731148
       ],
       "kind": "limb-tip"
     },
     "leg.1.2": {
       "position": [
         0.0035555555555555557,
-        3.0947724241496934e-05,
-        -0.0018977959740893266
+        2.479104781967159e-05,
+        -0.001960512425660218
       ],
       "kind": "limb-tip"
     },
@@ -101,8 +127,8 @@
     "front-direction": {
       "position": [
         0.0,
-        0.0021599183065651928,
-        0.00523112930742266
+        0.002196604063318917,
+        0.005167305979091088
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -121,23 +147,41 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "뚜렷한 잘록허리·둥근 배·꺾인 더듬이·여섯 다리"
+    "뚜렷한 잘록허리·둥근 배·꺾인 더듬이·여섯 다리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 153,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.1,
+    "eyeStyle": "faceted compound eye with small reflection",
     "bodyPlan": "adult-insect",
     "legCount": 6,
     "antennaCount": 2,
     "visibleBodyRegions": 3,
     "wingCountRepresented": 0
   },
-  "recommendedDisplayScale": 28.674496687963522,
+  "recommendedDisplayScale": 29.028666118661796,
   "appliedScale": 1.0,
-  "geometrySHA256": "d714997eaaa71c6ed740d16a357d86e5093fe360075a3fcb42799887080f41ea",
-  "fileSHA256": "a4be5d787926afe3b41c590d70cac1520cf1b2d9d0c33b0f09b56879911ef85e",
+  "geometrySHA256": "a387af01f3c741c6502c823a127027fe93fee0cf99c464553068ff6764195903",
+  "fileSHA256": "f6132b0ea8a6e003213fa6910117dfa918f4ae46c655dd325651324d013353c8",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "153-ant/ew3d-a160-ant-001-v1-side.png",
+  "visualSignature": "뚜렷한 잘록허리·둥근 배·꺾인 더듬이·여섯 다리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 153,
+    "face": "작은 겹눈을 얼굴에서 읽히도록 대비 조절",
+    "identity": "꺾인 더듬이와 잘록한 허리·세 몸 구역 유지",
+    "caution": "눈·귀·사람 입을 과장해 개미 체형을 지우지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

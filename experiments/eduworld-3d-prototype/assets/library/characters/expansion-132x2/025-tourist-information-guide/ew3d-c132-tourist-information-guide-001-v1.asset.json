@@ -21,36 +21,36 @@
   "glb": "025-tourist-information-guide/ew3d-c132-tourist-information-guide-001-v1.glb",
   "preview": "025-tourist-information-guide/ew3d-c132-tourist-information-guide-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.6053,
-    "depth": 0.6575,
-    "height": 1.7283
+    "width": 0.6132,
+    "depth": 0.6207,
+    "height": 1.7146
   },
   "nominalBodyHeightGameUnits": 1.678,
-  "triangles": 1102,
-  "bytes": 149000,
+  "triangles": 3016,
+  "bytes": 390384,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.16460473167916906,
-        1.002152336987882,
-        0.26481996537795727
+        -0.17090647654424543,
+        1.0405188424899645,
+        0.24397981779903544
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.16460473167916906,
-        1.002152336987882,
-        0.26481996537795727
+        0.17090647654424543,
+        1.0405188424899645,
+        0.24397981779903544
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.052286208886324285,
-        1.4920934795152911,
-        0.13216791690709748
+        -0.04017307531004734,
+        1.5428833503085495,
+        0.061029461319495576
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.052286208886324285,
-        1.4920934795152911,
-        0.13216791690709748
+        0.04017307531004734,
+        1.5428833503085495,
+        0.061029461319495576
       ],
       "kind": "face-reference",
       "normal": [
@@ -75,8 +75,8 @@
     "head": {
       "position": [
         0.0,
-        1.4717599538372763,
-        -0.03534160415464513
+        1.5281049667485471,
+        -0.06767316884047087
       ],
       "kind": "head-reference"
     },
@@ -84,31 +84,31 @@
       "position": [
         0.0,
         0.0,
-        -0.0014523946912867944
+        -0.03248654131665563
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.11135025966532025,
+        -0.11561320472110719,
         0.0,
-        -0.0014523946912867944
+        -0.03248654131665563
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.11135025966532025,
+        0.11561320472110719,
         0.0,
-        -0.0014523946912867944
+        -0.03248654131665563
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
         0.0,
-        0.9876283900750144,
-        0.5262510098095786
+        1.0254388592654724,
+        0.5154195158398958
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -121,7 +121,7 @@
       "position": [
         0.0,
         0.05,
-        0.32872533179457586
+        0.3103317439868013
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "both 정적 자세",
     "cap 머리 장비",
     "badge 착용 소품",
-    "map 역할 소품"
+    "map 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "vest",
@@ -147,7 +148,7 @@
     "secondary": "badge",
     "pose": "both"
   },
-  "visualSignature": "뒤로 묶은 머리 · vest 역할 의상 · both 정적 자세 · cap 머리 장비 · badge 착용 소품 · map 역할 소품",
+  "visualSignature": "뒤로 묶은 머리 · vest 역할 의상 · both 정적 자세 · cap 머리 장비 · badge 착용 소품 · map 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "cf42ccee30f897afb83593d43a9b7ab8efcd520164eaa5df4818de58caba63fe",
-  "fileSHA256": "6947cfa7b60d8b40d3d6383861578f5941fad3bf7bbdbb3dfb32d1790a2be958",
+  "geometrySHA256": "6f9a39812dc29a76aefbff7cd0dfc483d31a5fda2ee993fe5c3b509a809960af",
+  "fileSHA256": "0bff2cc6792ffa0d1cccf047718f45dd35678cffc65d129dc51374b7e2a3ae74",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "025-tourist-information-guide/ew3d-c132-tourist-information-guide-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

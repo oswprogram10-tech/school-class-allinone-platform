@@ -1,0 +1,79 @@
+{
+  "number": 10,
+  "family": "farm",
+  "group": "농촌 생활",
+  "name": "현대 채광 농가",
+  "slug": "modern-farm",
+  "features": "엇갈린 두 박공·큰 창·태양광 캐노피",
+  "assetId": "ew3d-bld-res-rural-farm-010-v1",
+  "glb": "01-farm/ew3d-bld-res-rural-farm-010-v1.glb",
+  "dimensions": {
+    "width": 5.3,
+    "depth": 4.97,
+    "height": 3.7483
+  },
+  "entrance": {
+    "x": -1.05,
+    "y": 0.18,
+    "z": 1.5,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 1784,
+  "bytes": 230932,
+  "geometrySHA256": "8bb512bc03ea00af3e217eee3be4d89f5edfa81dfedbd7595c7c836733ff3b1b",
+  "fileSHA256": "8e0c69676613e871a5f121e3c1183cfa7cd3a3682635418c22df1c1fdaf7682d",
+  "preview": "01-farm/ew3d-bld-res-rural-farm-010-v1-preview.png",
+  "rearPreview": "01-farm/ew3d-bld-res-rural-farm-010-v1-rear.png",
+  "koreanName": "현대 채광 농가",
+  "englishName": "rural farm modern-farm",
+  "dimensionsGameUnits": {
+    "width": 5.3,
+    "depth": 4.97,
+    "height": 3.7483
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        -1.05,
+        1.43,
+        -0.44
+      ],
+      "size": [
+        2.8,
+        2.5,
+        3.6
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        1.15,
+        1.13,
+        0.06
+      ],
+      "size": [
+        2.6,
+        1.9,
+        3.3
+      ],
+      "rotation": 0
+    }
+  ]
+}

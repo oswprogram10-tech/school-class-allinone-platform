@@ -27,11 +27,11 @@
   "preview": "137-jellyfish/ew3d-a160-jellyfish-001-v1-preview.png",
   "dimensionsGameUnits": {
     "width": 0.448,
-    "depth": 0.4368,
-    "height": 0.5448
+    "depth": 0.448,
+    "height": 0.5049
   },
-  "triangles": 1164,
-  "bytes": 153920,
+  "triangles": 2880,
+  "bytes": 370836,
   "frontAxis": "+Z",
   "anchors": {
     "bounds-bottom": {
@@ -45,7 +45,7 @@
     "swim-centre": {
       "position": [
         0.0,
-        0.2724038750354352,
+        0.25246132390581716,
         0.0
       ],
       "kind": "swim-centre"
@@ -53,8 +53,8 @@
     "front-direction": {
       "position": [
         0.0,
-        0.2724038750354352,
-        0.21838385232872856
+        0.25246132390581716,
+        0.22400000000000003
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -73,19 +73,35 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "불투명 밝은 우산·열두 가는 촉수·네 구완"
+    "불투명 밝은 우산·열두 가는 촉수·네 구완",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 137,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 0,
     "bodyPlan": "jellyfish"
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "80a1da2195ce07756d48ebe39bbff985d85512b65a8fe6c9aaee33d67ab1a343",
-  "fileSHA256": "fb5990174554e7d63a96ceba7f60690345695f0943425df9ed51345c704197e3",
+  "geometrySHA256": "c4b161678fef850d083378de9870db7eb8aef4beb2a6e58569d386db917d40b5",
+  "fileSHA256": "f3cc7998dbb95d90239386f98052b660a1d50628701574e36dc9b170787bcc19",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "137-jellyfish/ew3d-a160-jellyfish-001-v1-side.png",
+  "visualSignature": "불투명 밝은 우산·열두 가는 촉수·네 구완 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 137,
+    "face": "우산 모양 가장자리와 색을 부드럽게 표현",
+    "identity": "우산·촉수·구완을 구별해 유지",
+    "caution": "사람처럼 두 눈과 웃는 입을 우산 전면에 넣지 않음; 종류별 감각기관은 별도 근거 확인"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

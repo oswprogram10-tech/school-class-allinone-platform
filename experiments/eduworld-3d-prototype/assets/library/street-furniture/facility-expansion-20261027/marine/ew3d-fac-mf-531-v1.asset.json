@@ -1,0 +1,74 @@
+{
+  "number": 410,
+  "researchId": "MF-531",
+  "assetId": "ew3d-fac-mf-531-v1",
+  "name": "선박 화재진압 훈련 모형",
+  "field": "해양·항만",
+  "family": "marine",
+  "group": "equipment.facility.marine",
+  "features": "금속 갑판·선실 외형·소화 배관",
+  "drawnFunctionalFeatures": [
+    "개별 고정장치 선박 화재진압 훈련 모형",
+    "금속 갑판·선실 외형·소화 배관"
+  ],
+  "assetUnit": "옥외 고정 설비",
+  "catalogueCategory": "outdoor-equipment",
+  "glb": "../../street-furniture/facility-expansion-20261027/marine/ew3d-fac-mf-531-v1.glb",
+  "gamePath": "assets/library/street-furniture/facility-expansion-20261027/marine/ew3d-fac-mf-531-v1.glb",
+  "dimensions": {
+    "width": 5.0,
+    "depth": 3.0,
+    "height": 2.2
+  },
+  "entrance": null,
+  "interiorType": null,
+  "triangles": 112,
+  "bytes": 18112,
+  "geometrySHA256": "d8e18c965a3bb82351885081d416f02af38b6d8d08cd021c6ef6e749a27d92ea",
+  "fileSHA256": "086c27b7e89ba13346a7309a2016e1ae04ad48014d2ffcceb85b7c7b653a01ab",
+  "preview": "../../street-furniture/facility-expansion-20261027/marine/ew3d-fac-mf-531-v1-oblique.png",
+  "frontPreview": "../../street-furniture/facility-expansion-20261027/marine/ew3d-fac-mf-531-v1-front.png",
+  "sidePreview": "../../street-furniture/facility-expansion-20261027/marine/ew3d-fac-mf-531-v1-side.png",
+  "sourceRefs": [
+    "cavotec",
+    "trelleborg",
+    "survitec",
+    "seasim",
+    "noaa",
+    "hf",
+    "seabin"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": true,
+  "koreanName": "선박 화재진압 훈련 모형",
+  "dimensionsGameUnits": {
+    "width": 5.0,
+    "depth": 3.0,
+    "height": 2.2
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": false,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "하나의 시설/설비/실내 모듈. 캠퍼스 배치 세트는 포함하지 않는다.",
+  "comparison": {
+    "name": "컨테이너화물 집하장 건물 · A · 기본형",
+    "id": "model:ew3d-bld-cct-t14-07-a-v1",
+    "assetId": "ew3d-bld-cct-t14-07-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/T14/ew3d-bld-cct-t14-07-a-v1.glb"
+  },
+  "differences": "기존 보유 시설의 일반 기능과 구분되는 전용 장치/공간을 제작한다. 이름의 차이만으로 신규를 확정하지 않고 실제 형상을 비교한다.",
+  "collisionRecommendation": "blocking conservative equipment footprint; no runtime operation"
+}

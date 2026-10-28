@@ -1,0 +1,52 @@
+{
+  "number": 334,
+  "assetId": "ew3d-bld-cct-c15-07-b-v1",
+  "candidateId": "C15-07",
+  "groupId": "C15",
+  "domain": "상업·생활",
+  "family": "동네 의료·건강",
+  "name": "정형외과 의원",
+  "koreanName": "정형외과 의원",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "clinic",
+  "interiorType": "clinic",
+  "assetUnit": "독립 건물/점포 유형",
+  "visualFocus": "무장애 진입·대기 홀·진료실 창",
+  "sourceRefs": [
+    "industry",
+    "bca"
+  ],
+  "glb": "C15/ew3d-bld-cct-c15-07-b-v1.glb",
+  "preview": "C15/ew3d-bld-cct-c15-07-b-v1-preview.png",
+  "rearPreview": "C15/ew3d-bld-cct-c15-07-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.1286,
+    "depth": 5.1817,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 6.1286,
+    "depth": 5.1817,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 2.69085,
+    "side": "+Z"
+  },
+  "triangles": 952,
+  "bytes": 126284,
+  "geometrySHA256": "b7b4d06d8d1b5a75396c77c0c5395161b5b40d5db8121142cdb91bfe8ccd1c3c",
+  "fileSHA256": "a795dfd9112dd9d58c50c68b638b0fd9feb722a01124792e42b2644d6e39dadc",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

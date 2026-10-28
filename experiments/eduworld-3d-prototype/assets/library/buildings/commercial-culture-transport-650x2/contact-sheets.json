@@ -1,0 +1,482 @@
+[
+  {
+    "groupId": "C01",
+    "path": "C01/overview-01.jpg"
+  },
+  {
+    "groupId": "C01",
+    "path": "C01/overview-02.jpg"
+  },
+  {
+    "groupId": "C02",
+    "path": "C02/overview-01.jpg"
+  },
+  {
+    "groupId": "C02",
+    "path": "C02/overview-02.jpg"
+  },
+  {
+    "groupId": "C03",
+    "path": "C03/overview-01.jpg"
+  },
+  {
+    "groupId": "C03",
+    "path": "C03/overview-02.jpg"
+  },
+  {
+    "groupId": "C04",
+    "path": "C04/overview-01.jpg"
+  },
+  {
+    "groupId": "C04",
+    "path": "C04/overview-02.jpg"
+  },
+  {
+    "groupId": "C05",
+    "path": "C05/overview-01.jpg"
+  },
+  {
+    "groupId": "C05",
+    "path": "C05/overview-02.jpg"
+  },
+  {
+    "groupId": "C06",
+    "path": "C06/overview-01.jpg"
+  },
+  {
+    "groupId": "C06",
+    "path": "C06/overview-02.jpg"
+  },
+  {
+    "groupId": "C07",
+    "path": "C07/overview-01.jpg"
+  },
+  {
+    "groupId": "C07",
+    "path": "C07/overview-02.jpg"
+  },
+  {
+    "groupId": "C08",
+    "path": "C08/overview-01.jpg"
+  },
+  {
+    "groupId": "C08",
+    "path": "C08/overview-02.jpg"
+  },
+  {
+    "groupId": "C09",
+    "path": "C09/overview-01.jpg"
+  },
+  {
+    "groupId": "C09",
+    "path": "C09/overview-02.jpg"
+  },
+  {
+    "groupId": "C10",
+    "path": "C10/overview-01.jpg"
+  },
+  {
+    "groupId": "C10",
+    "path": "C10/overview-02.jpg"
+  },
+  {
+    "groupId": "C11",
+    "path": "C11/overview-01.jpg"
+  },
+  {
+    "groupId": "C11",
+    "path": "C11/overview-02.jpg"
+  },
+  {
+    "groupId": "C12",
+    "path": "C12/overview-01.jpg"
+  },
+  {
+    "groupId": "C12",
+    "path": "C12/overview-02.jpg"
+  },
+  {
+    "groupId": "C13",
+    "path": "C13/overview-01.jpg"
+  },
+  {
+    "groupId": "C13",
+    "path": "C13/overview-02.jpg"
+  },
+  {
+    "groupId": "C14",
+    "path": "C14/overview-01.jpg"
+  },
+  {
+    "groupId": "C14",
+    "path": "C14/overview-02.jpg"
+  },
+  {
+    "groupId": "C15",
+    "path": "C15/overview-01.jpg"
+  },
+  {
+    "groupId": "C15",
+    "path": "C15/overview-02.jpg"
+  },
+  {
+    "groupId": "C16",
+    "path": "C16/overview-01.jpg"
+  },
+  {
+    "groupId": "C16",
+    "path": "C16/overview-02.jpg"
+  },
+  {
+    "groupId": "C17",
+    "path": "C17/overview-01.jpg"
+  },
+  {
+    "groupId": "C17",
+    "path": "C17/overview-02.jpg"
+  },
+  {
+    "groupId": "C18",
+    "path": "C18/overview-01.jpg"
+  },
+  {
+    "groupId": "C18",
+    "path": "C18/overview-02.jpg"
+  },
+  {
+    "groupId": "C19",
+    "path": "C19/overview-01.jpg"
+  },
+  {
+    "groupId": "C19",
+    "path": "C19/overview-02.jpg"
+  },
+  {
+    "groupId": "C20",
+    "path": "C20/overview-01.jpg"
+  },
+  {
+    "groupId": "C20",
+    "path": "C20/overview-02.jpg"
+  },
+  {
+    "groupId": "C21",
+    "path": "C21/overview-01.jpg"
+  },
+  {
+    "groupId": "C21",
+    "path": "C21/overview-02.jpg"
+  },
+  {
+    "groupId": "C22",
+    "path": "C22/overview-01.jpg"
+  },
+  {
+    "groupId": "C22",
+    "path": "C22/overview-02.jpg"
+  },
+  {
+    "groupId": "C23",
+    "path": "C23/overview-01.jpg"
+  },
+  {
+    "groupId": "C23",
+    "path": "C23/overview-02.jpg"
+  },
+  {
+    "groupId": "C24",
+    "path": "C24/overview-01.jpg"
+  },
+  {
+    "groupId": "C24",
+    "path": "C24/overview-02.jpg"
+  },
+  {
+    "groupId": "L01",
+    "path": "L01/overview-01.jpg"
+  },
+  {
+    "groupId": "L01",
+    "path": "L01/overview-02.jpg"
+  },
+  {
+    "groupId": "L02",
+    "path": "L02/overview-01.jpg"
+  },
+  {
+    "groupId": "L02",
+    "path": "L02/overview-02.jpg"
+  },
+  {
+    "groupId": "L03",
+    "path": "L03/overview-01.jpg"
+  },
+  {
+    "groupId": "L03",
+    "path": "L03/overview-02.jpg"
+  },
+  {
+    "groupId": "L04",
+    "path": "L04/overview-01.jpg"
+  },
+  {
+    "groupId": "L04",
+    "path": "L04/overview-02.jpg"
+  },
+  {
+    "groupId": "L05",
+    "path": "L05/overview-01.jpg"
+  },
+  {
+    "groupId": "L05",
+    "path": "L05/overview-02.jpg"
+  },
+  {
+    "groupId": "L06",
+    "path": "L06/overview-01.jpg"
+  },
+  {
+    "groupId": "L06",
+    "path": "L06/overview-02.jpg"
+  },
+  {
+    "groupId": "L07",
+    "path": "L07/overview-01.jpg"
+  },
+  {
+    "groupId": "L07",
+    "path": "L07/overview-02.jpg"
+  },
+  {
+    "groupId": "L08",
+    "path": "L08/overview-01.jpg"
+  },
+  {
+    "groupId": "L08",
+    "path": "L08/overview-02.jpg"
+  },
+  {
+    "groupId": "L09",
+    "path": "L09/overview-01.jpg"
+  },
+  {
+    "groupId": "L09",
+    "path": "L09/overview-02.jpg"
+  },
+  {
+    "groupId": "L10",
+    "path": "L10/overview-01.jpg"
+  },
+  {
+    "groupId": "L10",
+    "path": "L10/overview-02.jpg"
+  },
+  {
+    "groupId": "L11",
+    "path": "L11/overview-01.jpg"
+  },
+  {
+    "groupId": "L11",
+    "path": "L11/overview-02.jpg"
+  },
+  {
+    "groupId": "L12",
+    "path": "L12/overview-01.jpg"
+  },
+  {
+    "groupId": "L12",
+    "path": "L12/overview-02.jpg"
+  },
+  {
+    "groupId": "L13",
+    "path": "L13/overview-01.jpg"
+  },
+  {
+    "groupId": "L13",
+    "path": "L13/overview-02.jpg"
+  },
+  {
+    "groupId": "L14",
+    "path": "L14/overview-01.jpg"
+  },
+  {
+    "groupId": "L14",
+    "path": "L14/overview-02.jpg"
+  },
+  {
+    "groupId": "L15",
+    "path": "L15/overview-01.jpg"
+  },
+  {
+    "groupId": "L15",
+    "path": "L15/overview-02.jpg"
+  },
+  {
+    "groupId": "L16",
+    "path": "L16/overview-01.jpg"
+  },
+  {
+    "groupId": "L16",
+    "path": "L16/overview-02.jpg"
+  },
+  {
+    "groupId": "L17",
+    "path": "L17/overview-01.jpg"
+  },
+  {
+    "groupId": "L17",
+    "path": "L17/overview-02.jpg"
+  },
+  {
+    "groupId": "L18",
+    "path": "L18/overview-01.jpg"
+  },
+  {
+    "groupId": "L18",
+    "path": "L18/overview-02.jpg"
+  },
+  {
+    "groupId": "L19",
+    "path": "L19/overview-01.jpg"
+  },
+  {
+    "groupId": "L19",
+    "path": "L19/overview-02.jpg"
+  },
+  {
+    "groupId": "L20",
+    "path": "L20/overview-01.jpg"
+  },
+  {
+    "groupId": "L20",
+    "path": "L20/overview-02.jpg"
+  },
+  {
+    "groupId": "T01",
+    "path": "T01/overview-01.jpg"
+  },
+  {
+    "groupId": "T01",
+    "path": "T01/overview-02.jpg"
+  },
+  {
+    "groupId": "T02",
+    "path": "T02/overview-01.jpg"
+  },
+  {
+    "groupId": "T02",
+    "path": "T02/overview-02.jpg"
+  },
+  {
+    "groupId": "T03",
+    "path": "T03/overview-01.jpg"
+  },
+  {
+    "groupId": "T03",
+    "path": "T03/overview-02.jpg"
+  },
+  {
+    "groupId": "T04",
+    "path": "T04/overview-01.jpg"
+  },
+  {
+    "groupId": "T04",
+    "path": "T04/overview-02.jpg"
+  },
+  {
+    "groupId": "T05",
+    "path": "T05/overview-01.jpg"
+  },
+  {
+    "groupId": "T05",
+    "path": "T05/overview-02.jpg"
+  },
+  {
+    "groupId": "T06",
+    "path": "T06/overview-01.jpg"
+  },
+  {
+    "groupId": "T06",
+    "path": "T06/overview-02.jpg"
+  },
+  {
+    "groupId": "T07",
+    "path": "T07/overview-01.jpg"
+  },
+  {
+    "groupId": "T07",
+    "path": "T07/overview-02.jpg"
+  },
+  {
+    "groupId": "T08",
+    "path": "T08/overview-01.jpg"
+  },
+  {
+    "groupId": "T08",
+    "path": "T08/overview-02.jpg"
+  },
+  {
+    "groupId": "T09",
+    "path": "T09/overview-01.jpg"
+  },
+  {
+    "groupId": "T09",
+    "path": "T09/overview-02.jpg"
+  },
+  {
+    "groupId": "T10",
+    "path": "T10/overview-01.jpg"
+  },
+  {
+    "groupId": "T10",
+    "path": "T10/overview-02.jpg"
+  },
+  {
+    "groupId": "T11",
+    "path": "T11/overview-01.jpg"
+  },
+  {
+    "groupId": "T11",
+    "path": "T11/overview-02.jpg"
+  },
+  {
+    "groupId": "T12",
+    "path": "T12/overview-01.jpg"
+  },
+  {
+    "groupId": "T12",
+    "path": "T12/overview-02.jpg"
+  },
+  {
+    "groupId": "T13",
+    "path": "T13/overview-01.jpg"
+  },
+  {
+    "groupId": "T13",
+    "path": "T13/overview-02.jpg"
+  },
+  {
+    "groupId": "T14",
+    "path": "T14/overview-01.jpg"
+  },
+  {
+    "groupId": "T14",
+    "path": "T14/overview-02.jpg"
+  },
+  {
+    "groupId": "T15",
+    "path": "T15/overview-01.jpg"
+  },
+  {
+    "groupId": "T15",
+    "path": "T15/overview-02.jpg"
+  },
+  {
+    "groupId": "T16",
+    "path": "T16/overview-01.jpg"
+  },
+  {
+    "groupId": "T16",
+    "path": "T16/overview-02.jpg"
+  }
+]

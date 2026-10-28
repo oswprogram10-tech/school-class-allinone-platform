@@ -27,11 +27,11 @@
   "preview": "144-bristle-worm/ew3d-a160-bristle-worm-001-v1-preview.png",
   "dimensionsGameUnits": {
     "width": 0.0578,
-    "depth": 0.165,
+    "depth": 0.1659,
     "height": 0.0125
   },
-  "triangles": 2688,
-  "bytes": 345972,
+  "triangles": 4032,
+  "bytes": 516020,
   "frontAxis": "+Z",
   "anchors": {
     "bounds-bottom": {
@@ -54,7 +54,7 @@
       "position": [
         0.0,
         0.00625,
-        0.08247964607176052
+        0.08296857496869714
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -73,19 +73,35 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "연결된 분절 몸·좌우 강모 다발·다리와 구별"
+    "연결된 분절 몸·좌우 강모 다발·다리와 구별",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 144,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 0,
     "bodyPlan": "bristle-worm"
   },
-  "recommendedDisplayScale": 1.8186305002993604,
+  "recommendedDisplayScale": 1.8079134185032448,
   "appliedScale": 1.0,
-  "geometrySHA256": "6ce67374e3228f73cbe1bfcfe43870c3687e333606b4c1eb9b330c1d24570159",
-  "fileSHA256": "e12d04e1b20f59b1e34869ab945bc349709f4dc07347eb169e8e73e2b2ee5609",
+  "geometrySHA256": "1f869c6a920984d3d202d5440a4065f00ecbcd3f24f11baac59d8c6ccd9ff821",
+  "fileSHA256": "cdf4d59befaff30dae2bfdde8a8c5f35fac9869a4b977bc7ea8b46dbcea2468a",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "144-bristle-worm/ew3d-a160-bristle-worm-001-v1-side.png",
+  "visualSignature": "연결된 분절 몸·좌우 강모 다발·다리와 구별 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 144,
+    "face": "머리 방향을 가볍게 구분하고 분절 가장자리를 둥글게",
+    "identity": "분절 몸과 좌우 강모를 유지",
+    "caution": "사람 얼굴과 큰 귀를 임의로 추가하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

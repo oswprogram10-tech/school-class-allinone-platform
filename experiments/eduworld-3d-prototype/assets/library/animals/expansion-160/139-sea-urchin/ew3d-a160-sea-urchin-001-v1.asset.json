@@ -30,8 +30,8 @@
     "depth": 0.278,
     "height": 0.18
   },
-  "triangles": 2000,
-  "bytes": 259244,
+  "triangles": 4728,
+  "bytes": 603684,
   "frontAxis": "+Z",
   "anchors": {
     "bounds-bottom": {
@@ -45,7 +45,7 @@
     "swim-centre": {
       "position": [
         0.0,
-        0.0899917578471653,
+        0.08998096356827542,
         0.0
       ],
       "kind": "swim-centre"
@@ -53,7 +53,7 @@
     "front-direction": {
       "position": [
         0.0,
-        0.0899917578471653,
+        0.08998096356827542,
         0.13898455988590255
       ],
       "kind": "orientation-reference",
@@ -73,19 +73,35 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "낮은 반구 껍질·방사형 가시"
+    "낮은 반구 껍질·방사형 가시",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 139,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 0,
     "bodyPlan": "sea-urchin"
   },
   "recommendedDisplayScale": 1.0635901298010606,
   "appliedScale": 1.0,
-  "geometrySHA256": "95916040edf8f184d650b688fbc41ddbb0be2cbd4cf6eb8bf1404697b78e8638",
-  "fileSHA256": "66f97251bd3da56a894a5afcf626cf4e1322ea4a21c45d3255f0c6a6b063d6f5",
+  "geometrySHA256": "b5ef8890aec62c1017bc6d6f56f7f84d7868648446b1b6583e4e0465b27d2621",
+  "fileSHA256": "a2ead0845a256990d9b662c0b9d4d9b2c6d09e9baf101fdd307f01b9aee5e424",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "139-sea-urchin/ew3d-a160-sea-urchin-001-v1-side.png",
+  "visualSignature": "낮은 반구 껍질·방사형 가시 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 139,
+    "face": "몸통의 둥근 실루엣과 가시 끝을 부드럽게",
+    "identity": "방사형 가시와 낮은 몸 유지",
+    "caution": "몸통 전면에 두 눈과 웃는 입을 임의로 추가하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

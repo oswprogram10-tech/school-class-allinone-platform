@@ -21,36 +21,36 @@
   "glb": "026-museum-docent/ew3d-c132-museum-docent-002-v1.glb",
   "preview": "026-museum-docent/ew3d-c132-museum-docent-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.7217,
-    "depth": 0.5908,
+    "width": 0.7411,
+    "depth": 0.5687,
     "height": 1.73
   },
   "nominalBodyHeightGameUnits": 1.73,
-  "triangles": 858,
-  "bytes": 118320,
+  "triangles": 2772,
+  "bytes": 359732,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.2181359547974014,
-        1.0481823427582226,
-        0.21305572201899764
+        -0.23062866215325625,
+        1.088311065843868,
+        0.19883739890051025
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.19115429332723793,
-        1.118061165608771,
-        0.23302109997629705
+        0.1943308968905398,
+        1.160865136900126,
+        0.21956713348801246
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.10233676264506439,
-        1.5383323716099249,
-        0.056327505054196675
+        -0.09584392786531662,
+        1.5906961835719848,
+        -0.010512190698674984
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.005476278324352796,
-        1.5383323716099249,
-        0.056327505054196675
+        -0.013007908453657645,
+        1.5906961835719848,
+        -0.010512190698674984
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.048430242160355796,
-        1.5173687247547605,
-        -0.11637301427644381
+        -0.054425918159487136,
+        1.5754598286501706,
+        -0.14320322179327685
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.048430242160355796,
+        -0.054425918159487136,
         0.0,
-        -0.08143360285116971
+        -0.10692618626514791
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.18120000557639734,
+        -0.19227865316637707,
         0.0,
-        -0.13633839223374328
+        -0.1639329563807791
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.08433952125568575,
+        0.0834268168474028,
         0.0,
-        -0.02652881346859616
+        -0.04991941614951674
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.048430242160355796,
-        1.0182342758222735,
-        0.4626229464852411
+        -0.054425918159487136,
+        1.0572164639626145,
+        0.4579590812442883
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.048430242160355796,
+        -0.054425918159487136,
         0.05,
-        0.295412906092858
+        0.28434755407395707
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,7 +137,8 @@
     "suit 역할 의상",
     "work 정적 자세",
     "pouch 착용 소품",
-    "board 역할 소품"
+    "board 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "suit",
@@ -146,7 +147,7 @@
     "secondary": "pouch",
     "pose": "work"
   },
-  "visualSignature": "짧은 머리 · suit 역할 의상 · work 정적 자세 · pouch 착용 소품 · board 역할 소품",
+  "visualSignature": "짧은 머리 · suit 역할 의상 · work 정적 자세 · pouch 착용 소품 · board 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -154,13 +155,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "81eb6eb0732804f994656b60bf553fac3c391cd8d873d45d19771dff08ae3a48",
-  "fileSHA256": "dd77d4531a65a23f71ce0da52c8d7547356134c7522394345a9c5a8ce369a198",
+  "geometrySHA256": "c2fce8858d51e1530cce93d59b5897411f890d60d9e90082ed16bfd7ed9e63fa",
+  "fileSHA256": "87e87ff3c0f84effbce664b759e52d6750e0c0bd4f36a44003843ea178f564b7",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "026-museum-docent/ew3d-c132-museum-docent-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

@@ -21,36 +21,36 @@
   "glb": "055-patrol-police-officer/ew3d-c132-patrol-police-officer-002-v1.glb",
   "preview": "055-patrol-police-officer/ew3d-c132-patrol-police-officer-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.869,
-    "depth": 0.5512,
-    "height": 1.7634
+    "width": 0.8936,
+    "depth": 0.4529,
+    "height": 1.7493
   },
   "nominalBodyHeightGameUnits": 1.712,
-  "triangles": 1054,
-  "bytes": 143776,
+  "triangles": 2968,
+  "bytes": 385164,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.38113921770230047,
-        1.205216387766878,
-        0.1422550490478938
+        -0.39423671944715044,
+        1.251357018752621,
+        0.14421161639620467
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.3400148503877167,
-        0.9187305251009809,
-        0.1422550490478938
+        0.35452608685564746,
+        0.9539033011802768,
+        0.14421161639620467
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.009695478521688852,
-        1.5223266012694747,
-        0.19461281015579915
+        0.005828273662908841,
+        1.574145587442334,
+        0.15243775024079154
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.0969958082642315,
-        1.5223266012694747,
-        0.19461281015579915
+        0.08780241541594941,
+        1.574145587442334,
+        0.15243775024079154
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        0.043650164871271324,
-        1.5015810732833235,
-        0.023709174841315628
+        0.04681534453942912,
+        1.5590677610688395,
+        0.02112731946971734
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        0.043650164871271324,
+        0.04681534453942912,
         0.0,
-        0.05828505481823427
+        0.057026906073276144
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.08773817904101949,
+        -0.08960308455409433,
         0.0,
-        0.003951529140219269
+        0.0006132699819694568
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.17503850878356214,
+        0.18323377363295257,
         0.0,
-        0.11261858049624926
+        0.11344054216458282
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        0.043650164871271324,
-        1.0076399307559145,
-        0.5966809001731102
+        0.04681534453942912,
+        1.0462165238751422,
+        0.616034754614406
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        0.043650164871271324,
+        0.04681534453942912,
         0.05,
-        0.27561915753029426
+        0.22644805636491777
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "single 정적 자세",
     "cap 머리 장비",
     "badge 착용 소품",
-    "radio 역할 소품"
+    "radio 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "suit",
@@ -147,7 +148,7 @@
     "secondary": "badge",
     "pose": "single"
   },
-  "visualSignature": "뒤로 묶은 머리 · suit 역할 의상 · single 정적 자세 · cap 머리 장비 · badge 착용 소품 · radio 역할 소품",
+  "visualSignature": "뒤로 묶은 머리 · suit 역할 의상 · single 정적 자세 · cap 머리 장비 · badge 착용 소품 · radio 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "99b5c509f42520ecfd2c27ea6b8f20f4740b0856bc25ec3da4099cbec6c49920",
-  "fileSHA256": "61b2a32e3db9c924136a41769a3fc9a854f9e075162570ce49c165e3b3925991",
+  "geometrySHA256": "405b8e6d070d662df7d9673a97fcb25e27bb1a038cbb3086cbb1183c8fe5575b",
+  "fileSHA256": "000cdfeed5e3f461a2924e00ab6e6c534f1786bda4131c926ebea09e072f06cb",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "055-patrol-police-officer/ew3d-c132-patrol-police-officer-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

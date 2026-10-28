@@ -30,15 +30,15 @@
     "depth": 0.9916,
     "height": 1.1676
   },
-  "triangles": 1340,
-  "bytes": 178980,
+  "triangles": 2360,
+  "bytes": 308392,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.1017475525986412,
-        0.744999883411231,
-        0.38809412417525685
+        -0.10509376404882366,
+        0.748864742087905,
+        0.3858699627628937
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.1017475525986412,
-        0.744999883411231,
-        0.38809412417525685
+        0.10054929684882365,
+        0.748864742087905,
+        0.3919292523628937
       ],
       "kind": "eye-reference",
       "normal": [
@@ -123,9 +123,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "부채 꼬리·노출된 목과 턱살"
+    "부채 꼬리·노출된 목과 턱살",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 68,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "sexRepresentation": "adult-male-display",
     "legCount": 2,
@@ -137,12 +145,22 @@
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "bb68b5ec9e8803a3b8da63b0649c2fcdd7a690fd009d618377ea3b8c38a6fbb4",
-  "fileSHA256": "f83514e20a474540f4ac1633694b355e1d003550af4cfa025b4e1aba18ada5f2",
+  "geometrySHA256": "0e2f2cf57c176916523fb9df6d2fcdd875fe98a27fabd1b77d4732adbb2b5951",
+  "fileSHA256": "200946eda1c1bdb642730ba66a848bfdcab424ca4f2eccd41138ff321a5117e1",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "068-turkey/ew3d-a160-turkey-001-v1-side.png",
+  "visualSignature": "부채 꼬리·노출된 목과 턱살 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 68,
+    "face": "작은 옆눈을 볏·피부색에서 구별",
+    "identity": "짧은 부리와 노출된 목·턱살, 부채꼬리 유지",
+    "caution": "얼굴 장식이 눈을 가리지 않게 함"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

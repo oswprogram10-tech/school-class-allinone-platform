@@ -21,36 +21,36 @@
   "glb": "089-robotics-technician/ew3d-c132-robotics-technician-001-v1.glb",
   "preview": "089-robotics-technician/ew3d-c132-robotics-technician-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.6313,
-    "depth": 0.7008,
+    "width": 0.6395,
+    "depth": 0.663,
     "height": 1.75
   },
   "nominalBodyHeightGameUnits": 1.75,
-  "triangles": 1098,
-  "bytes": 148472,
+  "triangles": 3012,
+  "bytes": 389868,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.17166762839007502,
-        1.0451529140219271,
-        0.26860934795152913
+        -0.17823976993589358,
+        1.0851656581391167,
+        0.24658503922936906
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.17166762839007502,
-        1.0451529140219271,
-        0.26860934795152913
+        0.17823976993589358,
+        1.0851656581391167,
+        0.24658503922936906
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.05452971725331794,
-        1.5561165608770915,
-        0.13026543566070395
+        -0.041896830627284165,
+        1.6090857348271521,
+        0.055784607859169555
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.05452971725331794,
-        1.5561165608770915,
-        0.13026543566070395
+        0.041896830627284165,
+        1.6090857348271521,
+        0.055784607859169555
       ],
       "kind": "face-reference",
       "normal": [
@@ -75,8 +75,8 @@
     "head": {
       "position": [
         0.0,
-        1.5349105597230237,
-        -0.04443162146566648
+        1.593673237073872,
+        -0.07844042359490747
       ],
       "kind": "head-reference"
     },
@@ -84,31 +84,31 @@
       "position": [
         0.0,
         0.0,
-        -0.009088286208886333
+        -0.04174400037281172
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.11612810155799193,
+        -0.12057396201545742,
         0.0,
-        -0.009088286208886333
+        -0.04174400037281172
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.11612810155799193,
+        0.12057396201545742,
         0.0,
-        -0.009088286208886333
+        -0.04174400037281172
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
         0.0,
-        1.0300057703404502,
-        0.5412579342181187
+        1.0694386196153616,
+        0.5296717326569648
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -121,7 +121,7 @@
       "position": [
         0.0,
         0.05,
-        0.35040392383150604
+        0.3315110472576478
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,7 +137,8 @@
     "coverall 역할 의상",
     "both 정적 자세",
     "utility 착용 소품",
-    "controller 역할 소품"
+    "controller 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "coverall",
@@ -146,7 +147,7 @@
     "secondary": "utility",
     "pose": "both"
   },
-  "visualSignature": "뒤로 묶은 머리 · coverall 역할 의상 · both 정적 자세 · utility 착용 소품 · controller 역할 소품",
+  "visualSignature": "뒤로 묶은 머리 · coverall 역할 의상 · both 정적 자세 · utility 착용 소품 · controller 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -154,13 +155,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "c7b48ed24b6f4c45117d841229404a4a339f70ee9e838203291fd3e457539dfd",
-  "fileSHA256": "c3369168d336be8df5e26a33539f4226b21529f9f64a279bc931e0eb750ecb01",
+  "geometrySHA256": "762637849aa69bc1416541e0052a9cd918f98be5579b929196ca9ff7e684ff10",
+  "fileSHA256": "b1ad4215beaa7fe8e0235f5f0148112e0c0a479bc352297324e18f845db1fc02",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "089-robotics-technician/ew3d-c132-robotics-technician-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

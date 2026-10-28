@@ -21,36 +21,36 @@
   "glb": "068-aquaculture-worker/ew3d-c132-aquaculture-worker-001-v1.glb",
   "preview": "068-aquaculture-worker/ew3d-c132-aquaculture-worker-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.8435,
-    "depth": 0.4547,
-    "height": 1.784
+    "width": 0.8716,
+    "depth": 0.428,
+    "height": 1.7698
   },
   "nominalBodyHeightGameUnits": 1.732,
-  "triangles": 1166,
-  "bytes": 157928,
+  "triangles": 3080,
+  "bytes": 399340,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.3128350860930019,
-        0.9294633583381419,
-        0.037478361223312176
+        -0.3268811455275298,
+        0.965047031334252,
+        0.0272392307231442
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.25683600450134303,
-        0.9294633583381419,
-        0.0924466243508367
+        0.264599293032173,
+        0.965047031334252,
+        0.08431190461925586
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.09695972544672382,
-        1.5401107905366413,
-        0.1454160415464512
+        -0.08817209274459288,
+        1.5925351386975013,
+        0.09263413815828889
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.01097795487641523,
-        1.5401107905366413,
-        0.1454160415464512
+        -0.0052403091486429715,
+        1.5925351386975013,
+        0.09263413815828889
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.042990885285154296,
-        1.5191229082515867,
-        -0.027484131563762254
+        -0.046706200946617926,
+        1.5772811694925406,
+        -0.0402102929722605
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.042990885285154296,
+        -0.046706200946617926,
         0.0,
-        0.007495672244662445
+        -0.0038913186747348907
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.15792452636997828,
+        -0.16603997363848777,
         0.0,
-        0.007495672244662445
+        -0.0038913186747348907
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.0719427557996697,
+        0.07262757174525193,
         0.0,
-        0.007495672244662445
+        -0.0038913186747348907
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.042990885285154296,
-        1.0194114252740911,
-        0.5521811886901326
+        -0.046706200946617926,
+        1.058438679527889,
+        0.5616469953867352
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.042990885285154296,
+        -0.046706200946617926,
         0.05,
-        0.22736872475476053
+        0.21402252711041878
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "single 정적 자세",
     "cap 머리 장비",
     "lifevest 착용 소품",
-    "feedbasket 역할 소품"
+    "feedbasket 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "rain",
@@ -147,7 +148,7 @@
     "secondary": "lifevest",
     "pose": "single"
   },
-  "visualSignature": "짧은 머리 · rain 역할 의상 · single 정적 자세 · cap 머리 장비 · lifevest 착용 소품 · feedbasket 역할 소품",
+  "visualSignature": "짧은 머리 · rain 역할 의상 · single 정적 자세 · cap 머리 장비 · lifevest 착용 소품 · feedbasket 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "c62bd578b4f9b7e7cf7a2060b1677e24a408b2ca8791c739f22b463be640224b",
-  "fileSHA256": "fc42be27171293bc3bbe2c3e53673743f1ca20f7532a8e6c5038421c5e5ca7f1",
+  "geometrySHA256": "484f60c6d51f35a35d0a71412cb69ba24e9b9a7c52a6a50ebf263d1508e7f596",
+  "fileSHA256": "b00cd45542a8b7037a24840e7b99f93ef0968aad1743c4af00fb15171367d48c",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "068-aquaculture-worker/ew3d-c132-aquaculture-worker-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

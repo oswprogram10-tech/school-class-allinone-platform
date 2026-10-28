@@ -21,36 +21,36 @@
   "glb": "078-road-construction-worker/ew3d-c132-road-construction-worker-002-v1.glb",
   "preview": "078-road-construction-worker/ew3d-c132-road-construction-worker-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.8964,
-    "depth": 0.4586,
-    "height": 1.819
+    "width": 0.9218,
+    "depth": 0.3958,
+    "height": 1.8045
   },
   "nominalBodyHeightGameUnits": 1.766,
-  "triangles": 998,
-  "bytes": 136768,
+  "triangles": 2912,
+  "bytes": 378172,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.393161132279359,
-        1.2432313906520482,
-        0.13247547605308713
+        -0.40667175615868445,
+        1.2908273920076687,
+        0.11306604423776535
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.35073961786489943,
-        0.9477091748413157,
-        0.13247547605308713
+        0.3657085685672158,
+        0.9839913725960099,
+        0.11306604423776535
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.010001293848891639,
-        1.570343912290825,
-        0.18648470859780725
+        0.006012109397603375,
+        1.6237973758312862,
+        0.12155164725735675
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.1000552554875192,
-        1.570343912290825,
-        0.18648470859780725
+        0.09057188412649919,
+        1.6237973758312862,
+        0.12155164725735675
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        0.04502698081931378,
-        1.548944027697634,
-        0.010190421234852864
+        0.04829199676205129,
+        1.6082439638128334,
+        -0.01390058448430044
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        0.04502698081931378,
+        0.04829199676205129,
         0.0,
-        0.04585689555683786
+        0.02313134889296875
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.0905056216042292,
+        -0.09242935007157163,
         0.0,
-        -0.010190421234852844
+        -0.0350616892713114
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.18055958324285676,
+        0.1890133435956742,
         0.0,
-        0.10190421234852856
+        0.0813243870572489
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        0.04502698081931378,
-        1.0394229659549914,
-        0.6012348528563185
+        0.04829199676205129,
+        1.0792163441375593,
+        0.5997714543390175
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        0.04502698081931378,
+        0.04829199676205129,
         0.05,
-        0.22928447778418926
+        0.19789639060736075
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -139,7 +139,8 @@
     "helmet 머리 장비",
     "radio 착용 소품",
     "shovel 손 도구",
-    "shovel 역할 소품"
+    "shovel 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "vest",
@@ -148,7 +149,7 @@
     "secondary": "radio",
     "pose": "single"
   },
-  "visualSignature": "짧은 머리 · vest 역할 의상 · single 정적 자세 · helmet 머리 장비 · radio 착용 소품 · shovel 손 도구 · shovel 역할 소품",
+  "visualSignature": "짧은 머리 · vest 역할 의상 · single 정적 자세 · helmet 머리 장비 · radio 착용 소품 · shovel 손 도구 · shovel 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -156,13 +157,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "e0083f9e39a30c35008666a8ae618f2a5353a02f9a7ee656baadefd06e2dfd61",
-  "fileSHA256": "75617070b9ee3a4e274d9c154589f63cabf9d61817390560a5eb8a967966ee0f",
+  "geometrySHA256": "6d1cd31656b8e76482d336f2e0a84c7b8ed8c7e3425f88adb0a068463349b5b0",
+  "fileSHA256": "b78bc2e1e90d9a0a53816d25505a74ca2e3129c1f5b57ad4c099963d62fbcdd6",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "078-road-construction-worker/ew3d-c132-road-construction-worker-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

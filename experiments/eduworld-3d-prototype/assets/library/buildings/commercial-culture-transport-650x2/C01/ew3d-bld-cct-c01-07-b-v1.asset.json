@@ -1,0 +1,52 @@
+{
+  "number": 14,
+  "assetId": "ew3d-bld-cct-c01-07-b-v1",
+  "candidateId": "C01-07",
+  "groupId": "C01",
+  "domain": "상업·생활",
+  "family": "신선 식재료 판매",
+  "name": "달걀 판매점",
+  "koreanName": "달걀 판매점",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "shop",
+  "interiorType": "shop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "개방 진열대·냉장 쇼케이스·하역문",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C01/ew3d-bld-cct-c01-07-b-v1.glb",
+  "preview": "C01/ew3d-bld-cct-c01-07-b-v1-preview.png",
+  "rearPreview": "C01/ew3d-bld-cct-c01-07-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.935,
+    "depth": 5.202,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 6.935,
+    "depth": 5.202,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 2.176,
+    "side": "+Z"
+  },
+  "triangles": 1070,
+  "bytes": 141120,
+  "geometrySHA256": "4d39bff2b0e9788c6c381ff5c4182fcc5d3e35bda69e9cda51b80b6514f84d92",
+  "fileSHA256": "31d916ba1944f14e7153b407497c685a794d4f1278184031b658d96d6ca5c2d5",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

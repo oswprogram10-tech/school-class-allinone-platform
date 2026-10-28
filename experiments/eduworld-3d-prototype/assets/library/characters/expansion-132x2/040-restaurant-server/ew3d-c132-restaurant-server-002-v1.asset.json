@@ -21,36 +21,36 @@
   "glb": "040-restaurant-server/ew3d-c132-restaurant-server-002-v1.glb",
   "preview": "040-restaurant-server/ew3d-c132-restaurant-server-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.7023,
-    "depth": 0.6777,
+    "width": 0.7026,
+    "depth": 0.654,
     "height": 1.712
   },
   "nominalBodyHeightGameUnits": 1.712,
-  "triangles": 1226,
-  "bytes": 164564,
+  "triangles": 3140,
+  "bytes": 405952,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.24203115983843043,
-        1.0718522792844776,
-        0.17584304673975765
+        -0.25129710622491164,
+        1.1128871847103228,
+        0.15777355461026898
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.24203115983843043,
-        1.0718522792844776,
-        0.17584304673975765
+        0.25129710622491164,
+        1.1128871847103228,
+        0.15777355461026898
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.053345643392960176,
-        1.5223266012694747,
-        0.015806116560877076
+        -0.04098707087652028,
+        1.574145587442334,
+        -0.05452634353843391
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.053345643392960176,
-        1.5223266012694747,
-        0.015806116560877076
+        0.04098707087652028,
+        1.574145587442334,
+        -0.05452634353843391
       ],
       "kind": "face-reference",
       "normal": [
@@ -75,8 +75,8 @@
     "head": {
       "position": [
         0.0,
-        1.5015810732833235,
-        -0.15509751875360644
+        1.5590677610688395,
+        -0.18583677430950812
       ],
       "kind": "head-reference"
     },
@@ -84,31 +84,31 @@
       "position": [
         0.0,
         0.0,
-        -0.12052163877668781
+        -0.14993718770594933
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.13138834391229082,
+        -0.13641842909352345,
         0.0,
-        -0.1748551644547028
+        -0.206350823797256
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.13138834391229082,
+        0.13641842909352345,
         0.0,
-        -0.06618811309867281
+        -0.09352355161464264
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
         0.0,
-        1.0076399307559145,
-        0.4178742065781881
+        1.0462165238751422,
+        0.40907066083518057
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -121,7 +121,7 @@
       "position": [
         0.0,
         0.05,
-        0.3388436237738026
+        0.32701446288418906
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,7 +137,8 @@
     "apron 역할 의상",
     "tray 정적 자세",
     "bowtie 착용 소품",
-    "servingtray 역할 소품"
+    "servingtray 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "apron",
@@ -146,7 +147,7 @@
     "secondary": "bowtie",
     "pose": "tray"
   },
-  "visualSignature": "턱선 길이 머리 · apron 역할 의상 · tray 정적 자세 · bowtie 착용 소품 · servingtray 역할 소품",
+  "visualSignature": "턱선 길이 머리 · apron 역할 의상 · tray 정적 자세 · bowtie 착용 소품 · servingtray 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -154,13 +155,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "bcc3c076ac4da467f22e4228a7cd19d45d2568bca2b05194ea8f8d632c806ee4",
-  "fileSHA256": "38c21d4c4a3259676bf49881f3ed341ee0d3873e67eb5c1921c4c50c9d4e38a9",
+  "geometrySHA256": "577c1421d2578c2fbd1298fe16920fa0efd23fe16a946ee48d847b6073ceb769",
+  "fileSHA256": "e966ce801836bff138813522d5419465c8d22368aea7287ebad58fd24e58760e",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "040-restaurant-server/ew3d-c132-restaurant-server-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

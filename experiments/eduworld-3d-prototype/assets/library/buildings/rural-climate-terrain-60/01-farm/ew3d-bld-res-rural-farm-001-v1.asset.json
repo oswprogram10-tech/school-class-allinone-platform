@@ -1,0 +1,66 @@
+{
+  "number": 1,
+  "family": "farm",
+  "group": "농촌 생활",
+  "name": "긴 처마 농가",
+  "slug": "long-farm",
+  "features": "긴 주거동·작업 처마·장작 보관",
+  "assetId": "ew3d-bld-res-rural-farm-001-v1",
+  "glb": "01-farm/ew3d-bld-res-rural-farm-001-v1.glb",
+  "dimensions": {
+    "width": 6.1,
+    "depth": 4.07,
+    "height": 3.2483
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.05,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 1040,
+  "bytes": 137156,
+  "geometrySHA256": "aa40acbb6ad068b19242db834c825b7278e7bb2da2974a9a842036dc94faf4b7",
+  "fileSHA256": "70cee620ca09348ef5303ded66ac0af280896de2f3541eafbe124f4ed1db569e",
+  "preview": "01-farm/ew3d-bld-res-rural-farm-001-v1-preview.png",
+  "rearPreview": "01-farm/ew3d-bld-res-rural-farm-001-v1-rear.png",
+  "koreanName": "긴 처마 농가",
+  "englishName": "rural farm long-farm",
+  "dimensionsGameUnits": {
+    "width": 6.1,
+    "depth": 4.07,
+    "height": 3.2483
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.18,
+        -0.44
+      ],
+      "size": [
+        5.7,
+        2,
+        2.7
+      ],
+      "rotation": 0
+    }
+  ]
+}

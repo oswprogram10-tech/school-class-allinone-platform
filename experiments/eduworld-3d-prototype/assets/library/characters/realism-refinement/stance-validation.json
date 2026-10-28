@@ -1,0 +1,2288 @@
+{
+  "allPassed": true,
+  "modifiedModels": 57,
+  "unchangedModels": 391,
+  "checks": [
+    {
+      "path": "assets/library/animals/ew3d-animals-farmanimal-001-v1.glb",
+      "assetId": "ew3d-animals-farmanimal-001",
+      "koreanName": "농장 동물",
+      "posture": "ungulate-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.00739372469635632,
+            0.003943319838056707
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.00739372469635632,
+            0.003943319838056707
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.024645748987854245,
+            0.019716599190283214
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.024645748987854245,
+            0.019716599190283214
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/ew3d-animals-farmanimal-002-v1.glb",
+      "assetId": "ew3d-animals-farmanimal-002",
+      "koreanName": "농장 동물",
+      "posture": "ungulate-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.007304999999999914,
+            0.0038960000000000457
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.007304999999999914,
+            0.0038960000000000457
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.024350000000000028,
+            0.019480000000000015
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.024350000000000028,
+            0.019480000000000015
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/ew3d-animals-farmanimal-003-v1.glb",
+      "assetId": "ew3d-animals-farmanimal-003",
+      "koreanName": "농장 동물",
+      "posture": "ungulate-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.00721837944664037,
+            0.0038498023715415235
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.00721837944664037,
+            0.0038498023715415235
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.024061264822134387,
+            0.019249011857707454
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.024061264822134387,
+            0.019249011857707454
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/ew3d-animals-forestanimal-001-v1.glb",
+      "assetId": "ew3d-animals-forestanimal-001",
+      "koreanName": "숲의 동물",
+      "posture": "folded-hind-rest",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.00591497975708504,
+            0.0019716599190283467
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.00591497975708504,
+            0.0019716599190283467
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.18969443852546342,
+            0.6126466226294481
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.18969443852546342,
+            0.6126466226294481
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/ew3d-animals-forestanimal-002-v1.glb",
+      "assetId": "ew3d-animals-forestanimal-002",
+      "koreanName": "숲의 동물",
+      "posture": "digitigrade-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.02775900000000023,
+            0.013635999999999827
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.02775900000000023,
+            0.013635999999999827
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.09252999999999999,
+            0.06817999999999998
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.09252999999999999,
+            0.06817999999999998
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/ew3d-animals-forestanimal-003-v1.glb",
+      "assetId": "ew3d-animals-forestanimal-003",
+      "koreanName": "숲의 동물",
+      "posture": "ungulate-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.007218379446640298,
+            0.003849802371541464
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.007218379446640298,
+            0.003849802371541464
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.024061264822134408,
+            0.019249011857707502
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.024061264822134408,
+            0.019249011857707502
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/001-sheep/ew3d-a160-sheep-001-v1.glb",
+      "assetId": "ew3d-a160-sheep-001-v1",
+      "koreanName": "양",
+      "posture": "ungulate-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.007500000000000032,
+            0.004000000000000029
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.007500000000000032,
+            0.004000000000000029
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.024999999999999956,
+            0.019999999999999962
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.024999999999999956,
+            0.019999999999999962
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/002-goat/ew3d-a160-goat-001-v1.glb",
+      "assetId": "ew3d-a160-goat-001-v1",
+      "koreanName": "염소",
+      "posture": "ungulate-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.007499999999999991,
+            0.004000000000000042
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.007499999999999991,
+            0.004000000000000042
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.025,
+            0.020000000000000035
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.025,
+            0.020000000000000035
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/003-cattle/ew3d-a160-cattle-001-v1.glb",
+      "assetId": "ew3d-a160-cattle-001-v1",
+      "koreanName": "소",
+      "posture": "ungulate-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.007500000000000008,
+            0.0039999999999999975
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.007500000000000008,
+            0.0039999999999999975
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.025000000000000012,
+            0.019999999999999987
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.025000000000000012,
+            0.019999999999999987
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/004-pig/ew3d-a160-pig-001-v1.glb",
+      "assetId": "ew3d-a160-pig-001-v1",
+      "koreanName": "돼지",
+      "posture": "ungulate-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.007499999999999937,
+            0.004000000000000036
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.007499999999999937,
+            0.004000000000000036
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.025000000000000036,
+            0.020000000000000028
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.025000000000000036,
+            0.020000000000000028
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/005-horse/ew3d-a160-horse-001-v1.glb",
+      "assetId": "ew3d-a160-horse-001-v1",
+      "koreanName": "말",
+      "posture": "ungulate-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.007499999999999982,
+            0.003999999999999987
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.007499999999999982,
+            0.003999999999999987
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.025000000000000012,
+            0.019999999999999987
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.025000000000000012,
+            0.019999999999999987
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/006-donkey/ew3d-a160-donkey-001-v1.glb",
+      "assetId": "ew3d-a160-donkey-001-v1",
+      "koreanName": "당나귀",
+      "posture": "ungulate-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.007499999999999981,
+            0.004000000000000015
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.007499999999999981,
+            0.004000000000000015
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.025,
+            0.020000000000000014
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.025,
+            0.020000000000000014
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/007-alpaca/ew3d-a160-alpaca-001-v1.glb",
+      "assetId": "ew3d-a160-alpaca-001-v1",
+      "koreanName": "알파카",
+      "posture": "ungulate-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.007499999999999982,
+            0.003999999999999977
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.007499999999999982,
+            0.003999999999999977
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.025000000000000015,
+            0.020000000000000025
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.025000000000000015,
+            0.020000000000000025
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/008-llama/ew3d-a160-llama-001-v1.glb",
+      "assetId": "ew3d-a160-llama-001-v1",
+      "koreanName": "라마",
+      "posture": "ungulate-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.00750000000000001,
+            0.004000000000000005
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.00750000000000001,
+            0.004000000000000005
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.024999999999999967,
+            0.020000000000000025
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.024999999999999967,
+            0.020000000000000025
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/009-dog/ew3d-a160-dog-001-v1.glb",
+      "assetId": "ew3d-a160-dog-001-v1",
+      "koreanName": "개",
+      "posture": "digitigrade-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.02850000000000004,
+            0.01400000000000006
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.02850000000000004,
+            0.01400000000000006
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.095,
+            0.06999999999999997
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.095,
+            0.06999999999999997
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/010-cat/ew3d-a160-cat-001-v1.glb",
+      "assetId": "ew3d-a160-cat-001-v1",
+      "koreanName": "고양이",
+      "posture": "digitigrade-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.02850000000000023,
+            0.014000000000000122
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.02850000000000023,
+            0.014000000000000122
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.09500000000000007,
+            0.07000000000000003
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.09500000000000007,
+            0.07000000000000003
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/011-rabbit/ew3d-a160-rabbit-001-v1.glb",
+      "assetId": "ew3d-a160-rabbit-001-v1",
+      "koreanName": "토끼",
+      "posture": "folded-hind-rest",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.006000000000000014,
+            0.001999999999999977
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.006000000000000014,
+            0.001999999999999977
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.19242105263157883,
+            0.6214526315789475
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.19242105263157883,
+            0.6214526315789475
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/012-hamster/ew3d-a160-hamster-001-v1.glb",
+      "assetId": "ew3d-a160-hamster-001-v1",
+      "koreanName": "햄스터",
+      "posture": "compact-rest",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.017999999999999943,
+            0.007999999999999959
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.017999999999999943,
+            0.007999999999999959
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.06000000000000003,
+            0.04000000000000006
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.06000000000000003,
+            0.04000000000000006
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/013-guinea-pig/ew3d-a160-guinea-pig-001-v1.glb",
+      "assetId": "ew3d-a160-guinea-pig-001-v1",
+      "koreanName": "기니피그",
+      "posture": "compact-rest",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.01800000000000011,
+            0.008000000000000144
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.01800000000000011,
+            0.008000000000000144
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.060000000000000095,
+            0.040000000000000265
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.060000000000000095,
+            0.040000000000000265
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/014-chinchilla/ew3d-a160-chinchilla-001-v1.glb",
+      "assetId": "ew3d-a160-chinchilla-001-v1",
+      "koreanName": "친칠라",
+      "posture": "folded-hind-rest",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.0060000000000000105,
+            0.002000000000000078
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.0060000000000000105,
+            0.002000000000000078
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.18703389830508477,
+            0.6352796610169492
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.18703389830508477,
+            0.6352796610169492
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/015-ferret/ew3d-a160-ferret-001-v1.glb",
+      "assetId": "ew3d-a160-ferret-001-v1",
+      "koreanName": "페럿",
+      "posture": "low-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.017999999999999926,
+            0.007999999999999608
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.017999999999999926,
+            0.007999999999999608
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.05999999999999997,
+            0.04000000000000002
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.05999999999999997,
+            0.04000000000000002
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/016-house-mouse/ew3d-a160-house-mouse-001-v1.glb",
+      "assetId": "ew3d-a160-house-mouse-001-v1",
+      "koreanName": "집쥐",
+      "posture": "compact-rest",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.018000000000000082,
+            0.007999999999999572
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.018000000000000082,
+            0.007999999999999572
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.06000000000000002,
+            0.039999999999999945
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.06000000000000002,
+            0.039999999999999945
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/017-chipmunk/ew3d-a160-chipmunk-001-v1.glb",
+      "assetId": "ew3d-a160-chipmunk-001-v1",
+      "koreanName": "다람쥐",
+      "posture": "folded-hind-rest",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.006000000000000061,
+            0.0019999999999999727
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.006000000000000061,
+            0.0019999999999999727
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.1775,
+            0.6597500000000001
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.1775,
+            0.6597500000000001
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/018-tree-squirrel/ew3d-a160-tree-squirrel-001-v1.glb",
+      "assetId": "ew3d-a160-tree-squirrel-001-v1",
+      "koreanName": "청설모",
+      "posture": "folded-hind-rest",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.00599999999999995,
+            0.0019999999999999836
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.00599999999999995,
+            0.0019999999999999836
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.190735294117647,
+            0.625779411764706
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.190735294117647,
+            0.625779411764706
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/019-hedgehog/ew3d-a160-hedgehog-001-v1.glb",
+      "assetId": "ew3d-a160-hedgehog-001-v1",
+      "koreanName": "고슴도치",
+      "posture": "compact-rest",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.017999999999999985,
+            0.007999999999999952
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.017999999999999985,
+            0.007999999999999952
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.06000000000000002,
+            0.04000000000000014
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.06000000000000002,
+            0.04000000000000014
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/020-mole/ew3d-a160-mole-001-v1.glb",
+      "assetId": "ew3d-a160-mole-001-v1",
+      "koreanName": "두더지",
+      "posture": "compact-rest",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.017999999999999874,
+            0.008000000000000094
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.017999999999999874,
+            0.008000000000000094
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.059999999999999894,
+            0.03999999999999966
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.059999999999999894,
+            0.03999999999999966
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/021-raccoon-dog/ew3d-a160-raccoon-dog-001-v1.glb",
+      "assetId": "ew3d-a160-raccoon-dog-001-v1",
+      "koreanName": "너구리",
+      "posture": "plantigrade-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.015000000000000025,
+            0.006999999999999714
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.015000000000000025,
+            0.006999999999999714
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.05000000000000005,
+            0.035000000000000024
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.05000000000000005,
+            0.035000000000000024
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/022-badger/ew3d-a160-badger-001-v1.glb",
+      "assetId": "ew3d-a160-badger-001-v1",
+      "koreanName": "오소리",
+      "posture": "plantigrade-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.015000000000000058,
+            0.006999999999999996
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.015000000000000058,
+            0.006999999999999996
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.05000000000000004,
+            0.034999999999999976
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.05000000000000004,
+            0.034999999999999976
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/023-otter/ew3d-a160-otter-001-v1.glb",
+      "assetId": "ew3d-a160-otter-001-v1",
+      "koreanName": "수달",
+      "posture": "plantigrade-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.01500000000000017,
+            0.006999999999999805
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.01500000000000017,
+            0.006999999999999805
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.05000000000000007,
+            0.03500000000000005
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.05000000000000007,
+            0.03500000000000005
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/024-beaver/ew3d-a160-beaver-001-v1.glb",
+      "assetId": "ew3d-a160-beaver-001-v1",
+      "koreanName": "비버",
+      "posture": "plantigrade-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.014500117575045551,
+            0.006766721535021272
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.014500117575045551,
+            0.006766721535021272
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.04833372525015169,
+            0.03383360767510625
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.04833372525015169,
+            0.03383360767510625
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/025-deer/ew3d-a160-deer-001-v1.glb",
+      "assetId": "ew3d-a160-deer-001-v1",
+      "koreanName": "사슴",
+      "posture": "ungulate-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.007499999999999976,
+            0.003999999999999991
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.007499999999999976,
+            0.003999999999999991
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.024999999999999963,
+            0.02000000000000002
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.024999999999999963,
+            0.02000000000000002
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/026-roe-deer/ew3d-a160-roe-deer-001-v1.glb",
+      "assetId": "ew3d-a160-roe-deer-001-v1",
+      "koreanName": "노루",
+      "posture": "ungulate-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.0075000000000000075,
+            0.004000000000000015
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.0075000000000000075,
+            0.004000000000000015
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.02499999999999997,
+            0.019999999999999993
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.02499999999999997,
+            0.019999999999999993
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/027-water-deer/ew3d-a160-water-deer-001-v1.glb",
+      "assetId": "ew3d-a160-water-deer-001-v1",
+      "koreanName": "고라니",
+      "posture": "ungulate-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.007499999999999985,
+            0.004000000000000009
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.007499999999999985,
+            0.004000000000000009
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.025000000000000033,
+            0.01999999999999996
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.025000000000000033,
+            0.01999999999999996
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/028-reindeer/ew3d-a160-reindeer-001-v1.glb",
+      "assetId": "ew3d-a160-reindeer-001-v1",
+      "koreanName": "순록",
+      "posture": "ungulate-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.00750000000000007,
+            0.004000000000000002
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.00750000000000007,
+            0.004000000000000002
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.025000000000000053,
+            0.020000000000000007
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.025000000000000053,
+            0.020000000000000007
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/029-moose/ew3d-a160-moose-001-v1.glb",
+      "assetId": "ew3d-a160-moose-001-v1",
+      "koreanName": "무스",
+      "posture": "ungulate-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.00749999999999997,
+            0.00399999999999999
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.00749999999999997,
+            0.00399999999999999
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.025000000000000036,
+            0.01999999999999995
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.025000000000000036,
+            0.01999999999999995
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/030-wild-boar/ew3d-a160-wild-boar-001-v1.glb",
+      "assetId": "ew3d-a160-wild-boar-001-v1",
+      "koreanName": "멧돼지",
+      "posture": "ungulate-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.006216423637759029,
+            0.00331542594013818
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.006216423637759029,
+            0.00331542594013818
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.02072141212586337,
+            0.016577129700690713
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.02072141212586337,
+            0.016577129700690713
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/031-bison/ew3d-a160-bison-001-v1.glb",
+      "assetId": "ew3d-a160-bison-001-v1",
+      "koreanName": "들소",
+      "posture": "ungulate-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.007499999999999952,
+            0.004000000000000007
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.007499999999999952,
+            0.004000000000000007
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.02499999999999997,
+            0.020000000000000035
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.02499999999999997,
+            0.020000000000000035
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/032-goral/ew3d-a160-goral-001-v1.glb",
+      "assetId": "ew3d-a160-goral-001-v1",
+      "koreanName": "산양",
+      "posture": "ungulate-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.00749999999999998,
+            0.003999999999999995
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.00749999999999998,
+            0.003999999999999995
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.02499999999999999,
+            0.019999999999999976
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.02499999999999999,
+            0.019999999999999976
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/033-fox/ew3d-a160-fox-001-v1.glb",
+      "assetId": "ew3d-a160-fox-001-v1",
+      "koreanName": "여우",
+      "posture": "digitigrade-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.02850000000000015,
+            0.013999999999999953
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.02850000000000015,
+            0.013999999999999953
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.095,
+            0.06999999999999998
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.095,
+            0.06999999999999998
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/034-wolf/ew3d-a160-wolf-001-v1.glb",
+      "assetId": "ew3d-a160-wolf-001-v1",
+      "koreanName": "늑대",
+      "posture": "digitigrade-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.028499999999999862,
+            0.013999999999999891
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.028499999999999862,
+            0.013999999999999891
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.09499999999999999,
+            0.07000000000000002
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.09499999999999999,
+            0.07000000000000002
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/035-brown-bear/ew3d-a160-brown-bear-001-v1.glb",
+      "assetId": "ew3d-a160-brown-bear-001-v1",
+      "koreanName": "불곰",
+      "posture": "plantigrade-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.015000000000000046,
+            0.006999999999999991
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.015000000000000046,
+            0.006999999999999991
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.05,
+            0.03500000000000014
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.05,
+            0.03500000000000014
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/036-polar-bear/ew3d-a160-polar-bear-001-v1.glb",
+      "assetId": "ew3d-a160-polar-bear-001-v1",
+      "koreanName": "북극곰",
+      "posture": "plantigrade-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.014999999999999994,
+            0.007000000000000003
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.014999999999999994,
+            0.007000000000000003
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.049999999999999926,
+            0.03500000000000002
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.049999999999999926,
+            0.03500000000000002
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/037-tiger/ew3d-a160-tiger-001-v1.glb",
+      "assetId": "ew3d-a160-tiger-001-v1",
+      "koreanName": "호랑이",
+      "posture": "digitigrade-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.028499999999999887,
+            0.013999999999999837
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.028499999999999887,
+            0.013999999999999837
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.09499999999999988,
+            0.06999999999999992
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.09499999999999988,
+            0.06999999999999992
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/038-lion/ew3d-a160-lion-001-v1.glb",
+      "assetId": "ew3d-a160-lion-001-v1",
+      "koreanName": "사자",
+      "posture": "digitigrade-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.02849999999999999,
+            0.013999999999999914
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.02849999999999999,
+            0.013999999999999914
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.0949999999999999,
+            0.07000000000000003
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.0949999999999999,
+            0.07000000000000003
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/039-leopard/ew3d-a160-leopard-001-v1.glb",
+      "assetId": "ew3d-a160-leopard-001-v1",
+      "koreanName": "표범",
+      "posture": "digitigrade-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.02849999999999998,
+            0.014000000000000325
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.02849999999999998,
+            0.014000000000000325
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.09499999999999996,
+            0.06999999999999991
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.09499999999999996,
+            0.06999999999999991
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/040-cheetah/ew3d-a160-cheetah-001-v1.glb",
+      "assetId": "ew3d-a160-cheetah-001-v1",
+      "koreanName": "치타",
+      "posture": "digitigrade-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.02850000000000031,
+            0.014000000000000084
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.02850000000000031,
+            0.014000000000000084
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.09499999999999999,
+            0.07000000000000009
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.09499999999999999,
+            0.07000000000000009
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/041-elephant/ew3d-a160-elephant-001-v1.glb",
+      "assetId": "ew3d-a160-elephant-001-v1",
+      "koreanName": "코끼리",
+      "posture": "columnar-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.001200000000000005,
+            0.0008000000000000802
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.001200000000000005,
+            0.0008000000000000802
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.0039999999999999975,
+            0.0039999999999999975
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.0039999999999999975,
+            0.0039999999999999975
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/042-giraffe/ew3d-a160-giraffe-001-v1.glb",
+      "assetId": "ew3d-a160-giraffe-001-v1",
+      "koreanName": "기린",
+      "posture": "ungulate-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.007500000000000034,
+            0.004000000000000004
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.007500000000000034,
+            0.004000000000000004
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.02500000000000008,
+            0.019999999999999987
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.02500000000000008,
+            0.019999999999999987
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/043-zebra/ew3d-a160-zebra-001-v1.glb",
+      "assetId": "ew3d-a160-zebra-001-v1",
+      "koreanName": "얼룩말",
+      "posture": "ungulate-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.007499999999999986,
+            0.004000000000000007
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.007499999999999986,
+            0.004000000000000007
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.02499999999999999,
+            0.019999999999999928
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.02499999999999999,
+            0.019999999999999928
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/044-rhinoceros/ew3d-a160-rhinoceros-001-v1.glb",
+      "assetId": "ew3d-a160-rhinoceros-001-v1",
+      "koreanName": "코뿔소",
+      "posture": "columnar-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.0012000000000000658,
+            0.0008000000000000438
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.0012000000000000658,
+            0.0008000000000000438
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.003999999999999943,
+            0.003999999999999943
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.003999999999999943,
+            0.003999999999999943
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/045-hippopotamus/ew3d-a160-hippopotamus-001-v1.glb",
+      "assetId": "ew3d-a160-hippopotamus-001-v1",
+      "koreanName": "하마",
+      "posture": "columnar-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.0011999999999999587,
+            0.0007999999999999084
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.0011999999999999587,
+            0.0007999999999999084
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.003999999999999734,
+            0.003999999999999926
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.003999999999999734,
+            0.003999999999999926
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/046-dromedary/ew3d-a160-dromedary-001-v1.glb",
+      "assetId": "ew3d-a160-dromedary-001-v1",
+      "koreanName": "단봉낙타",
+      "posture": "ungulate-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.007499999999999991,
+            0.004000000000000042
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.007499999999999991,
+            0.004000000000000042
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.025,
+            0.020000000000000035
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.025,
+            0.020000000000000035
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/047-bactrian-camel/ew3d-a160-bactrian-camel-001-v1.glb",
+      "assetId": "ew3d-a160-bactrian-camel-001-v1",
+      "koreanName": "쌍봉낙타",
+      "posture": "ungulate-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.007499999999999967,
+            0.004000000000000036
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.007499999999999967,
+            0.004000000000000036
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.024999999999999977,
+            0.02
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.024999999999999977,
+            0.02
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/048-yak/ew3d-a160-yak-001-v1.glb",
+      "assetId": "ew3d-a160-yak-001-v1",
+      "koreanName": "야크",
+      "posture": "ungulate-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.007499999999999999,
+            0.004000000000000015
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.007499999999999999,
+            0.004000000000000015
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.024999999999999977,
+            0.020000000000000073
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.024999999999999977,
+            0.020000000000000073
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/052-armadillo/ew3d-a160-armadillo-001-v1.glb",
+      "assetId": "ew3d-a160-armadillo-001-v1",
+      "koreanName": "아르마딜로",
+      "posture": "compact-rest",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.01800000000000001,
+            0.007999999999999835
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.01800000000000001,
+            0.007999999999999835
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.06000000000000013,
+            0.04000000000000006
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.06000000000000013,
+            0.04000000000000006
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/053-anteater/ew3d-a160-anteater-001-v1.glb",
+      "assetId": "ew3d-a160-anteater-001-v1",
+      "koreanName": "개미핥기",
+      "posture": "low-standing",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.01799999999999991,
+            0.00800000000000005
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.01799999999999991,
+            0.00800000000000005
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.059999999999999984,
+            0.039999999999999925
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.059999999999999984,
+            0.039999999999999925
+          ],
+          "contact": "pass"
+        }
+      ]
+    },
+    {
+      "path": "assets/library/animals/expansion-160/054-porcupine/ew3d-a160-porcupine-001-v1.glb",
+      "assetId": "ew3d-a160-porcupine-001-v1",
+      "koreanName": "호저",
+      "posture": "compact-rest",
+      "limbs": [
+        {
+          "limb": "front.left",
+          "relativeSagittalOffsets": [
+            0.017999999999999933,
+            0.008000000000000163
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "front.right",
+          "relativeSagittalOffsets": [
+            0.017999999999999933,
+            0.008000000000000163
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.left",
+          "relativeSagittalOffsets": [
+            0.060000000000000005,
+            0.040000000000000056
+          ],
+          "contact": "pass"
+        },
+        {
+          "limb": "hind.right",
+          "relativeSagittalOffsets": [
+            0.060000000000000005,
+            0.040000000000000056
+          ],
+          "contact": "pass"
+        }
+      ]
+    }
+  ],
+  "method": "Actual exported joint nodes: deviation from root-to-foot support line, folded-hind ordering and ground contact. Art-directed thresholds, not clinical anatomical measurements."
+}

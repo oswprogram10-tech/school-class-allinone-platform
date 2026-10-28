@@ -1,0 +1,52 @@
+{
+  "number": 794,
+  "assetId": "ew3d-bld-cct-l12-09-b-v1",
+  "candidateId": "L12-09",
+  "groupId": "L12",
+  "domain": "문화·여가",
+  "family": "실내 구기·라켓 운동",
+  "name": "실내크리켓 훈련관",
+  "koreanName": "실내크리켓 훈련관",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "sports",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물",
+  "visualFocus": "큰 무주공간·코트 채광·관람석",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L12/ew3d-bld-cct-l12-09-b-v1.glb",
+  "preview": "L12/ew3d-bld-cct-l12-09-b-v1-preview.png",
+  "rearPreview": "L12/ew3d-bld-cct-l12-09-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 11.6612,
+    "depth": 10.0663,
+    "height": 4.8983
+  },
+  "dimensions": {
+    "width": 11.6612,
+    "depth": 10.0663,
+    "height": 4.8983
+  },
+  "entrance": {
+    "x": -1.88259,
+    "y": 0.18,
+    "z": 4.58315,
+    "side": "+Z"
+  },
+  "triangles": 1064,
+  "bytes": 140428,
+  "geometrySHA256": "8e7070794cf89431db39fb08d880bcc3cf0dd945a2e5549fbf896f3553b83a81",
+  "fileSHA256": "37fc9a83377f32bfbb212dd1c9982af50a34d02f8cfd32f37fb2f7c24019bae4",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

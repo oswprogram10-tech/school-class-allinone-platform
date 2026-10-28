@@ -1,0 +1,79 @@
+{
+  "number": 16,
+  "family": "cold",
+  "group": "한랭·적설",
+  "name": "바람막이 ㄱ자 주택",
+  "slug": "windbreak",
+  "features": "낮은 바람막이 날개·안쪽 출입",
+  "assetId": "ew3d-bld-res-rural-cold-006-v1",
+  "glb": "02-cold/ew3d-bld-res-rural-cold-006-v1.glb",
+  "dimensions": {
+    "width": 5.0,
+    "depth": 4.89,
+    "height": 3.7983
+  },
+  "entrance": {
+    "x": 0.35,
+    "y": 0.18,
+    "z": 0.74,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 1196,
+  "bytes": 156820,
+  "geometrySHA256": "1e3f8ff9feec870bd7d691f74dc271a2a785cb197aa05584d1d7f1d6082dacb6",
+  "fileSHA256": "2a558e5aac53e2d2f24c4a757b79c21d7f2e47a6058b8daad860f90c33ca67e3",
+  "preview": "02-cold/ew3d-bld-res-rural-cold-006-v1-preview.png",
+  "rearPreview": "02-cold/ew3d-bld-res-rural-cold-006-v1-rear.png",
+  "koreanName": "바람막이 ㄱ자 주택",
+  "englishName": "rural cold windbreak",
+  "dimensionsGameUnits": {
+    "width": 5.0,
+    "depth": 4.89,
+    "height": 3.7983
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.35,
+        1.305,
+        -0.8
+      ],
+      "size": [
+        3.9,
+        2.25,
+        2.8
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -1.65,
+        1.03,
+        0.7
+      ],
+      "size": [
+        1.3,
+        1.7,
+        3
+      ],
+      "rotation": 0
+    }
+  ]
+}

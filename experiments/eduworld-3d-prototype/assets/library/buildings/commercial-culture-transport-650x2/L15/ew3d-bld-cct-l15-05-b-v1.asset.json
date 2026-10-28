@@ -1,0 +1,52 @@
+{
+  "number": 838,
+  "assetId": "ew3d-bld-cct-l15-05-b-v1",
+  "candidateId": "L15-05",
+  "groupId": "L15",
+  "domain": "문화·여가",
+  "family": "경기장·야외 운동 부속",
+  "name": "럭비경기장 클럽하우스",
+  "koreanName": "럭비경기장 클럽하우스",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "lodge",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "관람석·선수 출입·장비 반입",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L15/ew3d-bld-cct-l15-05-b-v1.glb",
+  "preview": "L15/ew3d-bld-cct-l15-05-b-v1-preview.png",
+  "rearPreview": "L15/ew3d-bld-cct-l15-05-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.96,
+    "depth": 5.751,
+    "height": 4.43
+  },
+  "dimensions": {
+    "width": 7.96,
+    "depth": 5.751,
+    "height": 4.43
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.6505,
+    "side": "+Z"
+  },
+  "triangles": 1718,
+  "bytes": 222804,
+  "geometrySHA256": "d0b07e5808d736b946c0da77b3b128d8e23a7005ed342b5758484893f74d5e9b",
+  "fileSHA256": "9a91af1cb7c79c3dcc4274adc4c9d937547ac7d1ec9add483f0b618712f3ab91",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

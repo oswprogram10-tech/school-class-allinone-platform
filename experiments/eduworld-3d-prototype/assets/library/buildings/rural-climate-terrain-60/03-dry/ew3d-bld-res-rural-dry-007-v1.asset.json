@@ -1,0 +1,66 @@
+{
+  "number": 27,
+  "family": "dry",
+  "group": "고온·건조",
+  "name": "깊은 벽체 창 주택",
+  "slug": "slit",
+  "features": "좁고 깊은 세로창·높은 벽체",
+  "assetId": "ew3d-bld-res-rural-dry-007-v1",
+  "glb": "03-dry/ew3d-bld-res-rural-dry-007-v1.glb",
+  "dimensions": {
+    "width": 4.6,
+    "depth": 3.89,
+    "height": 3.26
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.645,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 536,
+  "bytes": 72944,
+  "geometrySHA256": "41d009ffb969d99dae753501d24779cd225f5869f07c725217a437164d82964c",
+  "fileSHA256": "197f6510212398a416d9cb450527a0c9d7c0b59c7296737fb179b7a88926184a",
+  "preview": "03-dry/ew3d-bld-res-rural-dry-007-v1-preview.png",
+  "rearPreview": "03-dry/ew3d-bld-res-rural-dry-007-v1-rear.png",
+  "koreanName": "깊은 벽체 창 주택",
+  "englishName": "rural dry slit",
+  "dimensionsGameUnits": {
+    "width": 4.6,
+    "depth": 3.89,
+    "height": 3.26
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.58,
+        -0.095
+      ],
+      "size": [
+        4.1,
+        2.8,
+        3.2
+      ],
+      "rotation": 0
+    }
+  ]
+}

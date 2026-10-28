@@ -25,36 +25,36 @@
   "glb": "009-physical-education-teacher/ew3d-c132-physical-education-teacher-001-v1.glb",
   "preview": "009-physical-education-teacher/ew3d-c132-physical-education-teacher-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.7822,
-    "depth": 0.5635,
-    "height": 1.8025
+    "width": 0.802,
+    "depth": 0.4601,
+    "height": 1.7882
   },
   "nominalBodyHeightGameUnits": 1.75,
-  "triangles": 1124,
-  "bytes": 152684,
+  "triangles": 3334,
+  "bytes": 431376,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.281060414688202,
-        0.9391229082515868,
-        0.08987305251009807
+        -0.2909502126894733,
+        0.9750763884728296,
+        0.09114947515292068
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.2945310452079319,
-        0.9391229082515868,
-        0.14541257934218116
+        0.30667725121322864,
+        0.9750763884728296,
+        0.14881528307335684
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.0629415456749302,
-        1.5561165608770915,
-        0.19893248701673394
+        -0.04976034988916181,
+        1.6090857348271521,
+        0.15722400633739134
       ],
       "kind": "face-reference",
       "normal": [
@@ -65,9 +65,9 @@
     },
     "eye.right": {
       "position": [
-        0.046117888831705686,
-        1.5561165608770915,
-        0.19893248701673394
+        0.03403331136540652,
+        1.6090857348271521,
+        0.15722400633739134
       ],
       "kind": "face-reference",
       "normal": [
@@ -78,41 +78,41 @@
     },
     "head": {
       "position": [
-        -0.008411828421612255,
-        1.5349105597230237,
-        0.024235429890363508
+        -0.007863519261877644,
+        1.593673237073872,
+        0.022998974883314316
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.008411828421612255,
+        -0.007863519261877644,
         0.0,
-        0.05957876514714366
+        0.05969539810541006
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.12453992997960418,
+        -0.12843748127733506,
         0.0,
-        0.05957876514714366
+        0.05969539810541006
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.10771627313637967,
+        0.11271044275357978,
         0.0,
-        0.05957876514714366
+        0.05969539810541006
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.008411828421612255,
-        1.0300057703404502,
-        0.6099249855741488
+        -0.007863519261877644,
+        1.0694386196153616,
+        0.6311111311351865
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -123,9 +123,9 @@
     },
     "front-direction": {
       "position": [
-        -0.008411828421612255,
+        -0.007863519261877644,
         0.05,
-        0.2817368724754761
+        0.23007164877942599
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -143,7 +143,8 @@
     "cap 머리 장비",
     "pouch 착용 소품",
     "baton 손 도구",
-    "whistle 역할 소품"
+    "whistle 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "sport",
@@ -152,7 +153,7 @@
     "secondary": "pouch",
     "pose": "single"
   },
-  "visualSignature": "뒤로 묶은 머리 · sport 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · baton 손 도구 · whistle 역할 소품",
+  "visualSignature": "뒤로 묶은 머리 · sport 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · baton 손 도구 · whistle 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -160,13 +161,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "59f425042cd5a6583b08278f6aec697a66b480a295456057623669a3b159cb69",
-  "fileSHA256": "14bdc384d65c7092eb612b00482c0747b9a320d8cffcb2ca122489064f2b1434",
+  "geometrySHA256": "f3ac18522e7a748d4539df66d2f3419ed1657460cc5824fffd9ad1b47d00b0e3",
+  "fileSHA256": "40baa14a38844f711387f631bb2815dc367f50cf07c76b5c84cf834a3f3406fb",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "009-physical-education-teacher/ew3d-c132-physical-education-teacher-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

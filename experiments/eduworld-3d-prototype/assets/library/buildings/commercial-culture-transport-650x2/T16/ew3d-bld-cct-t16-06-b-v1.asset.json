@@ -1,0 +1,53 @@
+{
+  "number": 1292,
+  "assetId": "ew3d-bld-cct-t16-06-b-v1",
+  "candidateId": "T16-06",
+  "groupId": "T16",
+  "domain": "교통",
+  "family": "통합환승·교통 지원",
+  "name": "운전면허시험장 본관",
+  "koreanName": "운전면허시험장 본관",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "office",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/복합시설 후보",
+  "visualFocus": "보행 환승·대기·종합 안내·관제",
+  "sourceRefs": [
+    "rail",
+    "transport",
+    "industry"
+  ],
+  "glb": "T16/ew3d-bld-cct-t16-06-b-v1.glb",
+  "preview": "T16/ew3d-bld-cct-t16-06-b-v1-preview.png",
+  "rearPreview": "T16/ew3d-bld-cct-t16-06-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.3912,
+    "depth": 4.4213,
+    "height": 5.2
+  },
+  "dimensions": {
+    "width": 6.3912,
+    "depth": 4.4213,
+    "height": 5.2
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.35065,
+    "side": "+Z"
+  },
+  "triangles": 1636,
+  "bytes": 212476,
+  "geometrySHA256": "046ac013531f726bb1cd743e82129c5ebf8eac15d7671b119c472bb5586dae2e",
+  "fileSHA256": "c915228bb14c8b39dce639734672bd063e94f9f017322abe796544cee808b739",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

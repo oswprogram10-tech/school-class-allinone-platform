@@ -1,0 +1,52 @@
+{
+  "number": 351,
+  "assetId": "ew3d-bld-cct-c16-04-a-v1",
+  "candidateId": "C16-04",
+  "groupId": "C16",
+  "domain": "상업·생활",
+  "family": "돌봄·반려·생활 지원",
+  "name": "장애인주간이용센터",
+  "koreanName": "장애인주간이용센터",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "care",
+  "interiorType": "learning",
+  "assetUnit": "독립 건물/점포 유형",
+  "visualFocus": "차량 승하차부·안전 출입·돌봄 공간",
+  "sourceRefs": [
+    "industry",
+    "bca"
+  ],
+  "glb": "C16/ew3d-bld-cct-c16-04-a-v1.glb",
+  "preview": "C16/ew3d-bld-cct-c16-04-a-v1-preview.png",
+  "rearPreview": "C16/ew3d-bld-cct-c16-04-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 4.88,
+    "depth": 5.09,
+    "height": 3.33
+  },
+  "dimensions": {
+    "width": 4.88,
+    "depth": 5.09,
+    "height": 3.33
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.645,
+    "side": "+Z"
+  },
+  "triangles": 704,
+  "bytes": 94968,
+  "geometrySHA256": "ca8938e281f9ecaff07d9226d7027210e79d6621a478566f05f80d6f171d9e75",
+  "fileSHA256": "20f9f4330a246bcfed04a382a47421d29e87e0678a5085bdc9221b3e1227bbfd",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

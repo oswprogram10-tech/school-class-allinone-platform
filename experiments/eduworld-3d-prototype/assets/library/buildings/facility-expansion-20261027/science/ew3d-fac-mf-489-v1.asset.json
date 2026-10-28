@@ -1,0 +1,75 @@
+{
+  "number": 368,
+  "researchId": "MF-489",
+  "assetId": "ew3d-fac-mf-489-v1",
+  "name": "용융염 열교환 시험동",
+  "field": "과학·환경",
+  "family": "science",
+  "group": "building.facility.science",
+  "features": "보온 용융염 루프·열교환기",
+  "drawnFunctionalFeatures": [
+    "reactor",
+    "machine"
+  ],
+  "assetUnit": "독립 건물+부속 설비",
+  "catalogueCategory": "building",
+  "glb": "science/ew3d-fac-mf-489-v1.glb",
+  "gamePath": "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-489-v1.glb",
+  "dimensions": {
+    "width": 7.18,
+    "depth": 6.24,
+    "height": 3.84
+  },
+  "entrance": {
+    "x": -2.38,
+    "y": 0.0,
+    "z": 3.195,
+    "side": "+Z"
+  },
+  "interiorType": "learning",
+  "triangles": 1760,
+  "bytes": 227212,
+  "geometrySHA256": "3e0caf3924ec680a7b9699afefe70c7884fab94e0a9dd3dc23c6d80ca32433e6",
+  "fileSHA256": "1148f6971f795874ea6c72b1d51004312063f05098d1105e0d4951a906a55d7c",
+  "preview": "science/ew3d-fac-mf-489-v1-oblique.png",
+  "frontPreview": "science/ew3d-fac-mf-489-v1-front.png",
+  "sidePreview": "science/ew3d-fac-mf-489-v1-side.png",
+  "sourceRefs": [
+    "nasaenv",
+    "jaxaenv",
+    "nist",
+    "energy"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": true,
+  "koreanName": "용융염 열교환 시험동",
+  "dimensionsGameUnits": {
+    "width": 7.18,
+    "depth": 6.24,
+    "height": 3.84
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": true,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "하나의 시설/설비/실내 모듈. 캠퍼스 배치 세트는 포함하지 않는다.",
+  "comparison": {
+    "name": "시민천문대 · A · 기본형",
+    "id": "model:ew3d-bld-cct-l03-11-a-v1",
+    "assetId": "ew3d-bld-cct-l03-11-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/L03/ew3d-bld-cct-l03-11-a-v1.glb"
+  },
+  "differences": "기존 보유 시설의 일반 기능과 구분되는 전용 장치/공간을 제작한다. 이름의 차이만으로 신규를 확정하지 않고 실제 형상을 비교한다."
+}

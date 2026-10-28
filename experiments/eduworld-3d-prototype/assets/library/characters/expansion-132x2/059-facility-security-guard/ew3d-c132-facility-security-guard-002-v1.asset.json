@@ -21,36 +21,36 @@
   "glb": "059-facility-security-guard/ew3d-c132-facility-security-guard-002-v1.glb",
   "preview": "059-facility-security-guard/ew3d-c132-facility-security-guard-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.9055,
-    "depth": 0.5744,
-    "height": 1.8375
+    "width": 0.9312,
+    "depth": 0.4719,
+    "height": 1.8229
   },
   "nominalBodyHeightGameUnits": 1.784,
-  "triangles": 1274,
-  "bytes": 171548,
+  "triangles": 3188,
+  "bytes": 412936,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.39716843713837846,
-        1.2559030582804382,
-        0.1482377380265435
+        -0.41081676839586245,
+        1.3039841830926848,
+        0.15027659091754036
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.3543145403572936,
-        0.9573687247547604,
-        0.1482377380265435
+        0.36943606247107186,
+        0.9940207297345877,
+        0.15027659091754036
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.010103232291292598,
-        1.5863496826312748,
-        0.20279746105020188
+        0.0060733879758349055,
+        1.640347971960937,
+        0.15884868366213328
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.10107507122861506,
-        1.5863496826312748,
-        0.20279746105020188
+        0.09149504036334916,
+        1.640347971960937,
+        0.15884868366213328
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        0.045485919468661234,
-        1.5647316791690709,
-        0.024706289671090564
+        0.04878421416959203,
+        1.6246360313941646,
+        0.022015851596948438
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        0.045485919468661234,
+        0.04878421416959203,
         0.0,
-        0.06073629544143101
+        0.05942523389878776
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.09142810245863248,
+        -0.09337143857739738,
         0.0,
-        0.004117714945181743
+        0.000639061710183117
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.18239994139595495,
+        0.19093986691658144,
         0.0,
-        0.11735487593768028
+        0.11821140608739239
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        0.045485919468661234,
-        1.0500173110213502,
-        0.6217749567224464
+        0.04878421416959203,
+        1.0902162842250316,
+        0.6419427583131427
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        0.045485919468661234,
+        0.04878421416959203,
         0.05,
-        0.2872106174264281
+        0.23597157275409655
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -139,7 +139,8 @@
     "cap 머리 장비",
     "keys 착용 소품",
     "torch 손 도구",
-    "torch 역할 소품"
+    "torch 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "suit",
@@ -148,7 +149,7 @@
     "secondary": "keys",
     "pose": "single"
   },
-  "visualSignature": "뒤로 묶은 머리 · suit 역할 의상 · single 정적 자세 · cap 머리 장비 · keys 착용 소품 · torch 손 도구 · torch 역할 소품",
+  "visualSignature": "뒤로 묶은 머리 · suit 역할 의상 · single 정적 자세 · cap 머리 장비 · keys 착용 소품 · torch 손 도구 · torch 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -156,13 +157,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "f917567037201ebacfd29fb0b53a15b11349de528b2f931b34d87aff697c9558",
-  "fileSHA256": "95bd3ff4c2b2ea6696c092625360410fbc9a7f437921211a71d3a723075ab1ea",
+  "geometrySHA256": "7550fef4a751dffa1c60cc183a6ae5a7c7e6e42146f28f48ef36f9621a7a4153",
+  "fileSHA256": "95d76c282b5354dc185e17bb3dc3cf933e5df5060a66eb84ccb54351e1985adb",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "059-facility-security-guard/ew3d-c132-facility-security-guard-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

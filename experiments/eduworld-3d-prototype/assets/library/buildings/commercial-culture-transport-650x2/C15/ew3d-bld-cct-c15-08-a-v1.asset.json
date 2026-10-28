@@ -1,0 +1,52 @@
+{
+  "number": 335,
+  "assetId": "ew3d-bld-cct-c15-08-a-v1",
+  "candidateId": "C15-08",
+  "groupId": "C15",
+  "domain": "상업·생활",
+  "family": "동네 의료·건강",
+  "name": "피부과의원",
+  "koreanName": "피부과의원",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "clinic",
+  "interiorType": "clinic",
+  "assetUnit": "독립 건물/점포 유형",
+  "visualFocus": "무장애 진입·대기 홀·진료실 창",
+  "sourceRefs": [
+    "industry",
+    "bca"
+  ],
+  "glb": "C15/ew3d-bld-cct-c15-08-a-v1.glb",
+  "preview": "C15/ew3d-bld-cct-c15-08-a-v1-preview.png",
+  "rearPreview": "C15/ew3d-bld-cct-c15-08-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.2,
+    "depth": 5.65,
+    "height": 3.33
+  },
+  "dimensions": {
+    "width": 5.2,
+    "depth": 5.65,
+    "height": 3.33
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.925,
+    "side": "+Z"
+  },
+  "triangles": 634,
+  "bytes": 86108,
+  "geometrySHA256": "36f164553c210837dd9b696956065b14b2ce06ff1add7885dcb6641d11b2758f",
+  "fileSHA256": "265c71fb15c33c2d29a02772673cdcfe729976ab0ccb6f3d01a24940c4359242",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

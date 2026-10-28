@@ -1,0 +1,138 @@
+{
+  "candidateId": "INF-06",
+  "assetId": "ew3d-landmark-inf-06-v1",
+  "phase": 3,
+  "koreanName": "리에주 기유맹역",
+  "englishName": "Liege Guillemins Station",
+  "group": "교통·인프라",
+  "glb": "INF-06/ew3d-landmark-inf-06-v1.glb",
+  "preview": "INF-06/ew3d-landmark-inf-06-v1-preview.png",
+  "sidePreview": "INF-06/ew3d-landmark-inf-06-v1-side.png",
+  "rearPreview": "INF-06/ew3d-landmark-inf-06-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 14.4,
+    "depth": 12.94,
+    "height": 6.0432
+  },
+  "triangles": 18576,
+  "bytes": 2349276,
+  "fileSHA256": "1df24eb1990111980b60d7c5e365a7c98e87c7448512d87e9d161528cf81a255",
+  "geometrySHA256": "a54afe7b3b23d145c9969bdf9f9ef831288765f4bc2be554ba5b1907d640e7b9",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 6.245,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "transport",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "반복 지붕 리브·입구",
+    "리브 공통 모듈과 승강장 연결점 설계",
+    "역사 지붕·입구 범위 지정; 선로 별도"
+  ],
+  "landmarkStructure": {
+    "archedStationRoof": true,
+    "repeatedStructuralRibs": 19,
+    "scope": "station roof and entry; no railway network"
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.calatrava.ch/index.php/projects/guillemins-tgv-railway-station-liege.html"
+  ],
+  "sourceScope": "역사 지붕·입구 범위 지정; 선로 별도",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "inf-06-ribs",
+    "description": "역사 지붕과 이어지는 반복 흰 리브 현관",
+    "kind": "ribs",
+    "canopy": "ribs",
+    "surround": "white",
+    "leafMaterial": "glassdeep",
+    "leafWidth": 1.85,
+    "leafHeight": 2.05,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.2049999999999998,
+      6.125
+    ],
+    "portalBounds": {
+      "min": [
+        -1.105,
+        0.18,
+        5.279609475540811
+      ],
+      "max": [
+        1.105,
+        5.4799999999999995,
+        6.050000000000001
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.7030000000000001,
+        0.34,
+        5.93
+      ],
+      [
+        -0.7030000000000001,
+        5.35,
+        5.7906762745781215
+      ],
+      [
+        0.0,
+        0.34,
+        5.93
+      ],
+      [
+        0.0,
+        5.35,
+        5.7906762745781215
+      ],
+      [
+        0.0,
+        5.4,
+        5.4196094755408115
+      ],
+      [
+        0.7030000000000001,
+        0.34,
+        5.93
+      ],
+      [
+        0.7030000000000001,
+        5.35,
+        5.7906762745781215
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 17208,
+      "matchedOriginalBodyTriangles": 17208,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.10600000000000032
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.06999999999999984
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      6.4190000000000005
+    ]
+  }
+}

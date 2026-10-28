@@ -1,0 +1,52 @@
+{
+  "number": 121,
+  "assetId": "ew3d-bld-cct-c06-01-a-v1",
+  "candidateId": "C06-01",
+  "groupId": "C06",
+  "domain": "상업·생활",
+  "family": "간편식·식음 영업 형태",
+  "name": "햄버거가게",
+  "koreanName": "햄버거가게",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "restaurant",
+  "interiorType": "cafe",
+  "assetUnit": "점포 유형",
+  "visualFocus": "주문창·회차 동선·포장 픽업문",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C06/ew3d-bld-cct-c06-01-a-v1.glb",
+  "preview": "C06/ew3d-bld-cct-c06-01-a-v1-preview.png",
+  "rearPreview": "C06/ew3d-bld-cct-c06-01-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.92,
+    "depth": 4.49,
+    "height": 3.53
+  },
+  "dimensions": {
+    "width": 5.92,
+    "depth": 4.49,
+    "height": 3.53
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.995,
+    "side": "+Z"
+  },
+  "triangles": 696,
+  "bytes": 93960,
+  "geometrySHA256": "aaf05c964c5f83c3f9a41243d988ccc0ce183cc628495a4d934f928f54ef607d",
+  "fileSHA256": "7b64e4def4c5a18b2743bed9e06c11edd2836aa5f995710806a05d2664c4bb92",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

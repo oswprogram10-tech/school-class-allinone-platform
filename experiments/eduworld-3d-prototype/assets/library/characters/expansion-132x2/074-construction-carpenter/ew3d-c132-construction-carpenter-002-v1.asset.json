@@ -21,36 +21,36 @@
   "glb": "074-construction-carpenter/ew3d-c132-construction-carpenter-002-v1.glb",
   "preview": "074-construction-carpenter/ew3d-c132-construction-carpenter-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.7092,
-    "depth": 0.6506,
-    "height": 1.8375
+    "width": 0.7279,
+    "depth": 0.5974,
+    "height": 1.8229
   },
   "nominalBodyHeightGameUnits": 1.784,
-  "triangles": 1042,
-  "bytes": 141664,
+  "triangles": 2956,
+  "bytes": 383048,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.20744453423359255,
-        1.0809001731102135,
-        0.2563277553375649
+        -0.21965720448145706,
+        1.1222814690551794,
+        0.23990162316140545
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.21462124764753837,
-        1.1529601846508943,
-        0.2769163300634737
+        0.21856698819723205,
+        1.1971002336588583,
+        0.2612784130481708
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.08803080082332135,
-        1.5863496826312748,
-        0.0947074437391806
+        -0.08066531663770893,
+        1.640347971960937,
+        0.02401742209496245
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.02314750269658631,
-        1.5863496826312748,
-        0.0947074437391806
+        0.004756335749805322,
+        1.640347971960937,
+        0.02401742209496245
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.03244164906336752,
-        1.5647316791690709,
-        -0.08338372763993072
+        -0.0379544904439518,
+        1.6246360313941646,
+        -0.1128154099702224
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.03244164906336752,
+        -0.0379544904439518,
         0.0,
-        -0.047353721869590276
+        -0.07540602766838307
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.16935567099066123,
+        -0.1801101431909412,
         0.0,
-        -0.10397230236583954
+        -0.13419219985698772
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.10447237286392619,
+        0.10420116230303761,
         0.0,
-        0.00926485862665899
+        -0.016619855479778442
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.03244164906336752,
-        1.0500173110213502,
-        0.5136849394114251
+        -0.0379544904439518,
+        1.0902162842250316,
+        0.5071114967459719
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.03244164906336752,
+        -0.0379544904439518,
         0.05,
-        0.32529948066935943
+        0.2986865980356469
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -139,7 +139,8 @@
     "helmet 머리 장비",
     "toolbelt 착용 소품",
     "square 손 도구",
-    "square 역할 소품"
+    "square 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "coverall",
@@ -148,7 +149,7 @@
     "secondary": "toolbelt",
     "pose": "work"
   },
-  "visualSignature": "짧은 머리 · coverall 역할 의상 · work 정적 자세 · helmet 머리 장비 · toolbelt 착용 소품 · square 손 도구 · square 역할 소품",
+  "visualSignature": "짧은 머리 · coverall 역할 의상 · work 정적 자세 · helmet 머리 장비 · toolbelt 착용 소품 · square 손 도구 · square 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -156,13 +157,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "58be1e81b9ffa761ee06377d2f2f957b020ac30c614315c866f1262ed1f5a723",
-  "fileSHA256": "368d5fb57f86e8fa843d3076742d179129184aec1d8b2e2f88e02de77baea68f",
+  "geometrySHA256": "42da8e32f7e7293305bf85038a2d3bae2b6ce017149d38e4c75fdfa6849c6811",
+  "fileSHA256": "6039b9aa8ebe09ac9e614fbf14b9bba0d8972fb19e192890a809da7db393d7ce",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "074-construction-carpenter/ew3d-c132-construction-carpenter-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

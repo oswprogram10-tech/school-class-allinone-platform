@@ -21,36 +21,36 @@
   "glb": "124-water-quality-technician/ew3d-c132-water-quality-technician-001-v1.glb",
   "preview": "124-water-quality-technician/ew3d-c132-water-quality-technician-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.8231,
-    "depth": 0.4595,
-    "height": 1.8025
+    "width": 0.8505,
+    "depth": 0.353,
+    "height": 1.7882
   },
   "nominalBodyHeightGameUnits": 1.75,
-  "triangles": 1070,
-  "bytes": 145164,
+  "triangles": 2984,
+  "bytes": 386552,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.30152882435181017,
-        0.9391229082515868,
-        0.03786785920369301
+        -0.31516354063860186,
+        0.9750763884728296,
+        0.046814151339044985
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.2740626355443237,
-        0.9391229082515868,
-        0.0934073860357761
+        0.2824639232641002,
+        0.9750763884728296,
+        0.10447995925948114
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.08340995533853839,
-        1.5561165608770915,
-        0.14692729371032887
+        -0.07397367783829031,
+        1.6090857348271521,
+        0.11288868252351564
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.025649479168097497,
-        1.5561165608770915,
-        0.14692729371032887
+        0.009819983416278016,
+        1.6090857348271521,
+        0.11288868252351564
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.028880238085220444,
-        1.5349105597230237,
-        -0.02776976341604155
+        -0.03207684721100615,
+        1.593673237073872,
+        -0.021336348930561383
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.028880238085220444,
+        -0.03207684721100615,
         0.0,
-        0.007573571840738598
+        0.01536007429153436
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.14500833964321236,
+        -0.15265080922646357,
         0.0,
-        0.007573571840738598
+        0.01536007429153436
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.08724786347277148,
+        0.08849711480445127,
         0.0,
-        0.007573571840738598
+        0.01536007429153436
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.028880238085220444,
-        1.0300057703404502,
-        0.5579197922677437
+        -0.03207684721100615,
+        1.0694386196153616,
+        0.5867758073213108
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.028880238085220444,
+        -0.03207684721100615,
         0.05,
-        0.229731679169071
+        0.17650979569828049
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "single 정적 자세",
     "cap 머리 장비",
     "pouch 착용 소품",
-    "testkit 역할 소품"
+    "testkit 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "coat",
@@ -147,7 +148,7 @@
     "secondary": "pouch",
     "pose": "single"
   },
-  "visualSignature": "짧은 머리 · coat 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · testkit 역할 소품",
+  "visualSignature": "짧은 머리 · coat 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · testkit 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "9c2ec77f1e17d6612d7231124e33df8498cd6498bc11d1f7f3fcbda6cf4b5420",
-  "fileSHA256": "5a32da0a05de8ffa06a0423378922f565c70da3ab713fc39d483391adc17d8b4",
+  "geometrySHA256": "9b61db97d5eb2c62276e5bd713493227e70b9110dd4376024dd453c19494666f",
+  "fileSHA256": "d13bcc95e2e12d4c87701599a109958587ae063b894efae984e151b9755d8f8e",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "124-water-quality-technician/ew3d-c132-water-quality-technician-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

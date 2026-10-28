@@ -21,36 +21,36 @@
   "glb": "018-school-facilities-worker/ew3d-c132-school-facilities-worker-002-v1.glb",
   "preview": "018-school-facilities-worker/ew3d-c132-school-facilities-worker-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.6799,
-    "depth": 0.6084,
-    "height": 1.819
+    "width": 0.6824,
+    "depth": 0.5639,
+    "height": 1.8045
   },
   "nominalBodyHeightGameUnits": 1.766,
-  "triangles": 1126,
-  "bytes": 152888,
+  "triangles": 3040,
+  "bytes": 394320,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.1942562423955391,
-        1.06999422965955,
-        0.23590825158684364
+        -0.19838535737822777,
+        1.1109580013180758,
+        0.22377927573955952
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.22355102823342798,
-        1.14132717830352,
-        0.2562890940565493
+        0.23541729075549703,
+        1.1850218680726141,
+        0.24494038052657047
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.07604735607124596,
-        1.570343912290825,
-        0.07591863819965378
+        -0.06079585405308247,
+        1.6237973758312862,
+        0.01007327849553577
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.034009193265164876,
-        1.570343912290825,
-        0.07591863819965378
+        0.02376392067581335,
+        1.6237973758312862,
+        0.01007327849553577
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.02101908140304054,
-        1.548944027697634,
-        -0.1003756491633006
+        -0.01851596668863456,
+        1.6082439638128334,
+        -0.12537895324612142
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.02101908140304054,
+        -0.01851596668863456,
         0.0,
-        -0.06470917484131561
+        -0.08834701986885223
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.15655168382658352,
+        -0.15923731352225748,
         0.0,
-        -0.12075649163300631
+        -0.1465400580331324
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.11451352102050244,
+        0.12220538014498836,
         0.0,
-        -0.00866185804962491
+        -0.030153981704572078
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.02101908140304054,
-        1.0394229659549914,
-        0.490668782458165
+        -0.01851596668863456,
+        1.0792163441375593,
+        0.4882930855771965
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.02101908140304054,
+        -0.01851596668863456,
         0.05,
-        0.30418407386035773
+        0.2819711286700025
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -139,7 +139,8 @@
     "cap 머리 장비",
     "keys 착용 소품",
     "wrench 손 도구",
-    "wrench 역할 소품"
+    "wrench 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "coverall",
@@ -148,7 +149,7 @@
     "secondary": "keys",
     "pose": "work"
   },
-  "visualSignature": "짧은 머리 · coverall 역할 의상 · work 정적 자세 · cap 머리 장비 · keys 착용 소품 · wrench 손 도구 · wrench 역할 소품",
+  "visualSignature": "짧은 머리 · coverall 역할 의상 · work 정적 자세 · cap 머리 장비 · keys 착용 소품 · wrench 손 도구 · wrench 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -156,13 +157,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "6d2b3915052c2aee96f2c838579bf5162449c1c54099168e4589a00beea09d36",
-  "fileSHA256": "b08e064abf38904aa183752494da65ddbbb237d31da95b31d09126f999a42903",
+  "geometrySHA256": "b092b63a2ff7e3ee31df84428e7a3a9db996203ded45305677fcf16ffb1c36e1",
+  "fileSHA256": "503eb2d54a6bb8df74c8861ce107f059388723be3986017e3402f2c970858163",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "018-school-facilities-worker/ew3d-c132-school-facilities-worker-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

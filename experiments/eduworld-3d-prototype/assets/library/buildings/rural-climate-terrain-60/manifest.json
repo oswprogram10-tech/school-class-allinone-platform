@@ -1,0 +1,2195 @@
+{
+  "title": "농촌·기후·지형 주거 60종",
+  "count": 60,
+  "groups": 6,
+  "createdDate": "2026-10-26",
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "sources": [
+    {
+      "title": "YourHome – Design for climate",
+      "url": "https://www.yourhome.gov.au/passive-design/design-climate"
+    },
+    {
+      "title": "YourHome – Passive cooling",
+      "url": "https://www.yourhome.gov.au/passive-design/passive-cooling"
+    },
+    {
+      "title": "FEMA – Coastal construction manual",
+      "url": "https://www.fema.gov/sites/default/files/2020-08/fema55_volii_combined_rev.pdf"
+    }
+  ],
+  "scope": "60 independent exterior assets; common indoor portals; special water/terrain traversal pending",
+  "assets": [
+    {
+      "number": 1,
+      "family": "farm",
+      "group": "농촌 생활",
+      "name": "긴 처마 농가",
+      "slug": "long-farm",
+      "features": "긴 주거동·작업 처마·장작 보관",
+      "assetId": "ew3d-bld-res-rural-farm-001-v1",
+      "glb": "01-farm/ew3d-bld-res-rural-farm-001-v1.glb",
+      "dimensions": {
+        "width": 6.1,
+        "depth": 4.07,
+        "height": 3.2483
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.18,
+        "z": 1.05,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 1040,
+      "bytes": 137156,
+      "geometrySHA256": "aa40acbb6ad068b19242db834c825b7278e7bb2da2974a9a842036dc94faf4b7",
+      "fileSHA256": "70cee620ca09348ef5303ded66ac0af280896de2f3541eafbe124f4ed1db569e",
+      "preview": "01-farm/ew3d-bld-res-rural-farm-001-v1-preview.png",
+      "rearPreview": "01-farm/ew3d-bld-res-rural-farm-001-v1-rear.png"
+    },
+    {
+      "number": 2,
+      "family": "farm",
+      "group": "농촌 생활",
+      "name": "ㄱ자 작업마당 농가",
+      "slug": "l-farm",
+      "features": "연결된 직각 날개·열린 작업마당",
+      "assetId": "ew3d-bld-res-rural-farm-002-v1",
+      "glb": "01-farm/ew3d-bld-res-rural-farm-002-v1.glb",
+      "dimensions": {
+        "width": 6.1,
+        "depth": 4.89,
+        "height": 3.2483
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.18,
+        "z": 0.34,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 1172,
+      "bytes": 153800,
+      "geometrySHA256": "b22954e357bca4fb52125d925dc6c86c2fef2dd4bbcb91fb5950546ebaead7e5",
+      "fileSHA256": "00f8efbd16ebd38bb55ee0cb22f7ada2ae422d779151c768b6be887826ea328a",
+      "preview": "01-farm/ew3d-bld-res-rural-farm-002-v1-preview.png",
+      "rearPreview": "01-farm/ew3d-bld-res-rural-farm-002-v1-rear.png"
+    },
+    {
+      "number": 3,
+      "family": "farm",
+      "group": "농촌 생활",
+      "name": "ㄷ자 안마당 농가",
+      "slug": "u-farm",
+      "features": "연결된 세 날개·보호된 안마당",
+      "assetId": "ew3d-bld-res-rural-farm-003-v1",
+      "glb": "01-farm/ew3d-bld-res-rural-farm-003-v1.glb",
+      "dimensions": {
+        "width": 6.1,
+        "depth": 4.89,
+        "height": 3.2483
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.18,
+        "z": 0.34,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "courtyard",
+      "triangles": 1640,
+      "bytes": 212772,
+      "geometrySHA256": "62805c823ea788d2785ed384e123cff53a4e9f6ba653197cde6a69360bb40000",
+      "fileSHA256": "552921e63054fb2c93b3fb8822ae30d8240d69d1c6e01cbc508240656777f092",
+      "preview": "01-farm/ew3d-bld-res-rural-farm-003-v1-preview.png",
+      "rearPreview": "01-farm/ew3d-bld-res-rural-farm-003-v1-rear.png"
+    },
+    {
+      "number": 4,
+      "family": "farm",
+      "group": "농촌 생활",
+      "name": "헛간 전환 주택",
+      "slug": "barn-home",
+      "features": "높은 꺾임지붕·다락 채광·큰 미닫이문",
+      "assetId": "ew3d-bld-res-rural-farm-004-v1",
+      "glb": "01-farm/ew3d-bld-res-rural-farm-004-v1.glb",
+      "dimensions": {
+        "width": 4.8,
+        "depth": 4.34,
+        "height": 4.03
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.18,
+        "z": 1.87,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 786,
+      "bytes": 105136,
+      "geometrySHA256": "baab1ad070cb9e83b4585dc36c08f4f7121cd8b5b4a5b65bb8f3eda3f7d39b81",
+      "fileSHA256": "b45c6b2029ae8fcdd3cb851953ae937528b3f75bca6e7cfdfbe6dac2444b71f5",
+      "preview": "01-farm/ew3d-bld-res-rural-farm-004-v1-preview.png",
+      "rearPreview": "01-farm/ew3d-bld-res-rural-farm-004-v1-rear.png"
+    },
+    {
+      "number": 5,
+      "family": "farm",
+      "group": "농촌 생활",
+      "name": "과수원 베란다 주택",
+      "slug": "orchard",
+      "features": "측면 긴 베란다·과실 선반·낮은 지붕",
+      "assetId": "ew3d-bld-res-rural-farm-005-v1",
+      "glb": "01-farm/ew3d-bld-res-rural-farm-005-v1.glb",
+      "dimensions": {
+        "width": 5.0,
+        "depth": 3.685,
+        "height": 3.2483
+      },
+      "entrance": {
+        "x": -0.3,
+        "y": 0.18,
+        "z": 1.5425,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 776,
+      "bytes": 103924,
+      "geometrySHA256": "453db56056bb6ef892dc2e341331b8fa74349a994153d86ba3548300c11fef02",
+      "fileSHA256": "301b91ba186cfe0ba05fb9cf54895dabe2e016d10d8fa1e6a347a1ea8653e527",
+      "preview": "01-farm/ew3d-bld-res-rural-farm-005-v1-preview.png",
+      "rearPreview": "01-farm/ew3d-bld-res-rural-farm-005-v1-rear.png"
+    },
+    {
+      "number": 6,
+      "family": "farm",
+      "group": "농촌 생활",
+      "name": "축사 연결 농가",
+      "slug": "dairy",
+      "features": "높은 거주동·낮은 연결 작업동·환기탑",
+      "assetId": "ew3d-bld-res-rural-farm-006-v1",
+      "glb": "01-farm/ew3d-bld-res-rural-farm-006-v1.glb",
+      "dimensions": {
+        "width": 5.6,
+        "depth": 3.79,
+        "height": 3.9483
+      },
+      "entrance": {
+        "x": -0.95,
+        "y": 0.18,
+        "z": 1.49,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 1748,
+      "bytes": 226384,
+      "geometrySHA256": "3bbdc7ddb01839e38cf1deb776df9332d17e498404ef8f192d9ac596cd83b861",
+      "fileSHA256": "98e97e27f064b5f31c21ed00d5104fd337403aaf7f40bd99dcc102849288bad2",
+      "preview": "01-farm/ew3d-bld-res-rural-farm-006-v1-preview.png",
+      "rearPreview": "01-farm/ew3d-bld-res-rural-farm-006-v1-rear.png"
+    },
+    {
+      "number": 7,
+      "family": "farm",
+      "group": "농촌 생활",
+      "name": "포도밭 테라스 주택",
+      "slug": "vineyard",
+      "features": "돌기단·그늘 퍼걸러·긴 테라스",
+      "assetId": "ew3d-bld-res-rural-farm-007-v1",
+      "glb": "01-farm/ew3d-bld-res-rural-farm-007-v1.glb",
+      "dimensions": {
+        "width": 4.9,
+        "depth": 5.135,
+        "height": 3.5183
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.5775,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 836,
+      "bytes": 111476,
+      "geometrySHA256": "9fa4d2d18e270545555488d615e6528b3f06de7a219a7ff5af1258a2b2ed15b1",
+      "fileSHA256": "af08b66cbd0127a5d02f9bcddfc6f0ca2ecfc1c0c66ef7df3a8da01bc498ec9c",
+      "preview": "01-farm/ew3d-bld-res-rural-farm-007-v1-preview.png",
+      "rearPreview": "01-farm/ew3d-bld-res-rural-farm-007-v1-rear.png"
+    },
+    {
+      "number": 8,
+      "family": "farm",
+      "group": "농촌 생활",
+      "name": "온실 연결 농가",
+      "slug": "greenhouse",
+      "features": "주거동 옆 투명색 온실·반복 프레임",
+      "assetId": "ew3d-bld-res-rural-farm-008-v1",
+      "glb": "01-farm/ew3d-bld-res-rural-farm-008-v1.glb",
+      "dimensions": {
+        "width": 5.15,
+        "depth": 4.085,
+        "height": 3.2483
+      },
+      "entrance": {
+        "x": -0.725,
+        "y": 0.18,
+        "z": 1.7425,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 920,
+      "bytes": 122076,
+      "geometrySHA256": "69618bbba0b9a760984766b0729c15764e19fd1e4430d2dd8b62d97301787486",
+      "fileSHA256": "d0e95145266990f8cb2d2b3ecae72bb5624e315d16c70a8b428a66264f56a2ec",
+      "preview": "01-farm/ew3d-bld-res-rural-farm-008-v1-preview.png",
+      "rearPreview": "01-farm/ew3d-bld-res-rural-farm-008-v1-rear.png"
+    },
+    {
+      "number": 9,
+      "family": "farm",
+      "group": "농촌 생활",
+      "name": "저장 다락 농가",
+      "slug": "granary",
+      "features": "돌출 저장 다락·외부 적재 처마",
+      "assetId": "ew3d-bld-res-rural-farm-009-v1",
+      "glb": "01-farm/ew3d-bld-res-rural-farm-009-v1.glb",
+      "dimensions": {
+        "width": 4.7,
+        "depth": 4.325,
+        "height": 4.43
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.18,
+        "z": 1.3775,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 1126,
+      "bytes": 147996,
+      "geometrySHA256": "57b6fc8d6896dad05bd92bae8fb0c18432eff95163c5fba30371ea8a084f7ae0",
+      "fileSHA256": "ce7e6233e1aead7adca44d9e005ff29067b49ea0fb86c1357635d82035e54231",
+      "preview": "01-farm/ew3d-bld-res-rural-farm-009-v1-preview.png",
+      "rearPreview": "01-farm/ew3d-bld-res-rural-farm-009-v1-rear.png"
+    },
+    {
+      "number": 10,
+      "family": "farm",
+      "group": "농촌 생활",
+      "name": "현대 채광 농가",
+      "slug": "modern-farm",
+      "features": "엇갈린 두 박공·큰 창·태양광 캐노피",
+      "assetId": "ew3d-bld-res-rural-farm-010-v1",
+      "glb": "01-farm/ew3d-bld-res-rural-farm-010-v1.glb",
+      "dimensions": {
+        "width": 5.3,
+        "depth": 4.97,
+        "height": 3.7483
+      },
+      "entrance": {
+        "x": -1.05,
+        "y": 0.18,
+        "z": 1.5,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 1784,
+      "bytes": 230932,
+      "geometrySHA256": "8bb512bc03ea00af3e217eee3be4d89f5edfa81dfedbd7595c7c836733ff3b1b",
+      "fileSHA256": "8e0c69676613e871a5f121e3c1183cfa7cd3a3682635418c22df1c1fdaf7682d",
+      "preview": "01-farm/ew3d-bld-res-rural-farm-010-v1-preview.png",
+      "rearPreview": "01-farm/ew3d-bld-res-rural-farm-010-v1-rear.png"
+    },
+    {
+      "number": 11,
+      "family": "cold",
+      "group": "한랭·적설",
+      "name": "이중 현관 한랭 주택",
+      "slug": "vestibule",
+      "features": "작은 외피·돌출 방풍실·굴뚝",
+      "assetId": "ew3d-bld-res-rural-cold-001-v1",
+      "glb": "02-cold/ew3d-bld-res-rural-cold-001-v1.glb",
+      "dimensions": {
+        "width": 4.0,
+        "depth": 4.485,
+        "height": 3.7
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.18,
+        "z": 1.9425,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 1312,
+      "bytes": 171440,
+      "geometrySHA256": "027d061024f45205fb4ccc3651a395d77208f675da5be10d6e52089b95b7f50e",
+      "fileSHA256": "45960f9e22eca5c580312ab0fa7f95be0c127cf2863732d7cdd9f6f724f9dd52",
+      "preview": "02-cold/ew3d-bld-res-rural-cold-001-v1-preview.png",
+      "rearPreview": "02-cold/ew3d-bld-res-rural-cold-001-v1-rear.png"
+    },
+    {
+      "number": 12,
+      "family": "cold",
+      "group": "한랭·적설",
+      "name": "급경사 적설 주택",
+      "slug": "snow-gable",
+      "features": "급한 지붕·지붕창·덮인 현관",
+      "assetId": "ew3d-bld-res-rural-cold-002-v1",
+      "glb": "02-cold/ew3d-bld-res-rural-cold-002-v1.glb",
+      "dimensions": {
+        "width": 4.25,
+        "depth": 3.785,
+        "height": 4.8183
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.18,
+        "z": 1.5925,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 1648,
+      "bytes": 213800,
+      "geometrySHA256": "e36e2b78021b8df6a0cc79ce6ae309a747ca62751b1570b1743135261b42399f",
+      "fileSHA256": "3d6ed6faa6aa47a4d6336a25723638bd5619a25e36de20e87032f52fc601abd0",
+      "preview": "02-cold/ew3d-bld-res-rural-cold-002-v1-preview.png",
+      "rearPreview": "02-cold/ew3d-bld-res-rural-cold-002-v1-rear.png"
+    },
+    {
+      "number": 13,
+      "family": "cold",
+      "group": "한랭·적설",
+      "name": "설원 A프레임 주택",
+      "slug": "a-frame",
+      "features": "지면 가까이 내려오는 삼각 지붕·전면 채광",
+      "assetId": "ew3d-bld-res-rural-cold-003-v1",
+      "glb": "02-cold/ew3d-bld-res-rural-cold-003-v1.glb",
+      "dimensions": {
+        "width": 4.29,
+        "depth": 4.425,
+        "height": 4.0183
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.18,
+        "z": 2.1725,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 881,
+      "bytes": 117184,
+      "geometrySHA256": "3c5210dd6b26e4323bbc5b87fc0dfd41899e0d583e222759d7710d1d21335c34",
+      "fileSHA256": "da9dc73a5389f27e7d9cdec972d8eecebdf540903045d405b902ff9f4fee0e48",
+      "preview": "02-cold/ew3d-bld-res-rural-cold-003-v1-preview.png",
+      "rearPreview": "02-cold/ew3d-bld-res-rural-cold-003-v1-rear.png"
+    },
+    {
+      "number": 14,
+      "family": "cold",
+      "group": "한랭·적설",
+      "name": "다락형 꺾임지붕 주택",
+      "slug": "gambrel",
+      "features": "두 단계 경사·넓은 다락·측면 창",
+      "assetId": "ew3d-bld-res-rural-cold-004-v1",
+      "glb": "02-cold/ew3d-bld-res-rural-cold-004-v1.glb",
+      "dimensions": {
+        "width": 4.4,
+        "depth": 4.04,
+        "height": 3.83
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.18,
+        "z": 1.72,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 658,
+      "bytes": 89004,
+      "geometrySHA256": "69d4e29b4ccaf70a6874d9810c6c6b97ad03ce5f708f4c04c1771af371c1935f",
+      "fileSHA256": "150d7fd6df17387810064998eb8717d5dbd43b031f71f39150d6185b0542964e",
+      "preview": "02-cold/ew3d-bld-res-rural-cold-004-v1-preview.png",
+      "rearPreview": "02-cold/ew3d-bld-res-rural-cold-004-v1-rear.png"
+    },
+    {
+      "number": 15,
+      "family": "cold",
+      "group": "한랭·적설",
+      "name": "높인 현관 산촌 주택",
+      "slug": "split-foyer",
+      "features": "높인 기단·현관 계단·긴 장작 처마",
+      "assetId": "ew3d-bld-res-rural-cold-005-v1",
+      "glb": "02-cold/ew3d-bld-res-rural-cold-005-v1.glb",
+      "dimensions": {
+        "width": 4.25,
+        "depth": 4.1138,
+        "height": 4.1183
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.13811,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 932,
+      "bytes": 123608,
+      "geometrySHA256": "01f2c10133884551966386eaf3fa1fa74771ed2b906cdeaff4f32198187700ed",
+      "fileSHA256": "8d4ebf8bc2b2d69a6e559edb618bb51a7887ecbaf1635eddc6d0c11edb0f2f35",
+      "preview": "02-cold/ew3d-bld-res-rural-cold-005-v1-preview.png",
+      "rearPreview": "02-cold/ew3d-bld-res-rural-cold-005-v1-rear.png"
+    },
+    {
+      "number": 16,
+      "family": "cold",
+      "group": "한랭·적설",
+      "name": "바람막이 ㄱ자 주택",
+      "slug": "windbreak",
+      "features": "낮은 바람막이 날개·안쪽 출입",
+      "assetId": "ew3d-bld-res-rural-cold-006-v1",
+      "glb": "02-cold/ew3d-bld-res-rural-cold-006-v1.glb",
+      "dimensions": {
+        "width": 5.0,
+        "depth": 4.89,
+        "height": 3.7983
+      },
+      "entrance": {
+        "x": 0.35,
+        "y": 0.18,
+        "z": 0.74,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 1196,
+      "bytes": 156820,
+      "geometrySHA256": "1e3f8ff9feec870bd7d691f74dc271a2a785cb197aa05584d1d7f1d6082dacb6",
+      "fileSHA256": "2a558e5aac53e2d2f24c4a757b79c21d7f2e47a6058b8daad860f90c33ca67e3",
+      "preview": "02-cold/ew3d-bld-res-rural-cold-006-v1-preview.png",
+      "rearPreview": "02-cold/ew3d-bld-res-rural-cold-006-v1-rear.png"
+    },
+    {
+      "number": 17,
+      "family": "cold",
+      "group": "한랭·적설",
+      "name": "일사 확보 온실 현관집",
+      "slug": "sunroom",
+      "features": "돌출 유리색 현관·낮은 겨울 햇빛 창",
+      "assetId": "ew3d-bld-res-rural-cold-007-v1",
+      "glb": "02-cold/ew3d-bld-res-rural-cold-007-v1.glb",
+      "dimensions": {
+        "width": 4.2,
+        "depth": 5.035,
+        "height": 4.0983
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.18,
+        "z": 2.2275,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 922,
+      "bytes": 122328,
+      "geometrySHA256": "f417da1c7e29dc87bc39e81a0c806cd0c34619cdeb25895ec29caf00de8c24f6",
+      "fileSHA256": "730f9fd74eecab46c439ebc7817572a74a49008b75672ca4bc529cdc71b77cea",
+      "preview": "02-cold/ew3d-bld-res-rural-cold-007-v1-preview.png",
+      "rearPreview": "02-cold/ew3d-bld-res-rural-cold-007-v1-rear.png"
+    },
+    {
+      "number": 18,
+      "family": "cold",
+      "group": "한랭·적설",
+      "name": "잔디 외피 다락집",
+      "slug": "turf-loft",
+      "features": "두꺼운 식생 외피·작은 돌출 박공",
+      "assetId": "ew3d-bld-res-rural-cold-008-v1",
+      "glb": "02-cold/ew3d-bld-res-rural-cold-008-v1.glb",
+      "dimensions": {
+        "width": 3.9,
+        "depth": 4.392,
+        "height": 4.0683
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.18,
+        "z": 1.789,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 1312,
+      "bytes": 171456,
+      "geometrySHA256": "b178c12571791155fad2f7adbed567e30045c4619b5d8713314d35165e82f985",
+      "fileSHA256": "490bb30d046da0c8705a680c32db4a8b5e128263d7a210b8eceb2ec84f08f71d",
+      "preview": "02-cold/ew3d-bld-res-rural-cold-008-v1-preview.png",
+      "rearPreview": "02-cold/ew3d-bld-res-rural-cold-008-v1-rear.png"
+    },
+    {
+      "number": 19,
+      "family": "cold",
+      "group": "한랭·적설",
+      "name": "석조 산악 주택",
+      "slug": "alpine-stone",
+      "features": "두꺼운 돌기단·넓은 목재 발코니",
+      "assetId": "ew3d-bld-res-rural-cold-009-v1",
+      "glb": "02-cold/ew3d-bld-res-rural-cold-009-v1.glb",
+      "dimensions": {
+        "width": 5.0,
+        "depth": 4.6775,
+        "height": 4.8183
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.3,
+        "z": 1.64625,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 1340,
+      "bytes": 174996,
+      "geometrySHA256": "be229fa53c2b7f1c9aeca8cc771488b56854945ad4968de998870d2e99bc1999",
+      "fileSHA256": "e0c376a8f58106be4c22dfff3aab8a5172518b748cf77e3ec63db1a38ca9b8a2",
+      "preview": "02-cold/ew3d-bld-res-rural-cold-009-v1-preview.png",
+      "rearPreview": "02-cold/ew3d-bld-res-rural-cold-009-v1-rear.png"
+    },
+    {
+      "number": 20,
+      "family": "cold",
+      "group": "한랭·적설",
+      "name": "한랭지 모임지붕 주택",
+      "slug": "compact-hip",
+      "features": "작은 개구부·모임지붕·방풍 출입실",
+      "assetId": "ew3d-bld-res-rural-cold-010-v1",
+      "glb": "02-cold/ew3d-bld-res-rural-cold-010-v1.glb",
+      "dimensions": {
+        "width": 4.1,
+        "depth": 4.79,
+        "height": 3.7
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.18,
+        "z": 2.095,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 1282,
+      "bytes": 167672,
+      "geometrySHA256": "66a2d3dfd46040629d19a83b8fa33deb5e8ffea9494a0dc3fa883c014f7144ea",
+      "fileSHA256": "b5f4cfa68b136978596795f6f99f3cc3f9b03d20795e964e907031ad8df038a7",
+      "preview": "02-cold/ew3d-bld-res-rural-cold-010-v1-preview.png",
+      "rearPreview": "02-cold/ew3d-bld-res-rural-cold-010-v1-rear.png"
+    },
+    {
+      "number": 21,
+      "family": "dry",
+      "group": "고온·건조",
+      "name": "두꺼운 흙벽 주택",
+      "slug": "adobe",
+      "features": "깊은 창턱·낮은 평지붕·흙벽 버트레스",
+      "assetId": "ew3d-bld-res-rural-dry-001-v1",
+      "glb": "03-dry/ew3d-bld-res-rural-dry-001-v1.glb",
+      "dimensions": {
+        "width": 4.6,
+        "depth": 3.89,
+        "height": 2.46
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.18,
+        "z": 1.645,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 704,
+      "bytes": 94804,
+      "geometrySHA256": "245a0796fbbbf912e1078f80e298fe58308a9de8180efb8724043025870e7bc1",
+      "fileSHA256": "646629949aa5d78810f526c32795fb557b8ca729d1dfebe38aa95231ec5e8e98",
+      "preview": "03-dry/ew3d-bld-res-rural-dry-001-v1-preview.png",
+      "rearPreview": "03-dry/ew3d-bld-res-rural-dry-001-v1-rear.png"
+    },
+    {
+      "number": 22,
+      "family": "dry",
+      "group": "고온·건조",
+      "name": "그늘 중정 주택",
+      "slug": "court",
+      "features": "세 면의 연결 거주동·중정 회랑",
+      "assetId": "ew3d-bld-res-rural-dry-002-v1",
+      "glb": "03-dry/ew3d-bld-res-rural-dry-002-v1.glb",
+      "dimensions": {
+        "width": 6.3,
+        "depth": 5.3,
+        "height": 2.43
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.15,
+        "z": 2.5,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "courtyard",
+      "triangles": 1156,
+      "bytes": 151740,
+      "geometrySHA256": "9325a7199ed7769d3f9a00319a10bdeb7cf79600cc6d1747a79487a40f8d3dc3",
+      "fileSHA256": "2ff3ff9289a6d55d59181067b3672c5a81edbc92576913532b25ce8456ed88f4",
+      "preview": "03-dry/ew3d-bld-res-rural-dry-002-v1-preview.png",
+      "rearPreview": "03-dry/ew3d-bld-res-rural-dry-002-v1-rear.png"
+    },
+    {
+      "number": 23,
+      "family": "dry",
+      "group": "고온·건조",
+      "name": "쌍 바람탑 주택",
+      "slug": "windtower",
+      "features": "높이가 다른 두 환기탑·평지붕",
+      "assetId": "ew3d-bld-res-rural-dry-003-v1",
+      "glb": "03-dry/ew3d-bld-res-rural-dry-003-v1.glb",
+      "dimensions": {
+        "width": 4.6,
+        "depth": 3.89,
+        "height": 4.42
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.18,
+        "z": 1.645,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 824,
+      "bytes": 109904,
+      "geometrySHA256": "41ed1cf4d5d7723c6f463c48e9e7143f49b79deb2d83e830687ac174222bb208",
+      "fileSHA256": "661ab156544e174de1d9f1fa8ce718ea61993c0fe51899add5068a8835e84d12",
+      "preview": "03-dry/ew3d-bld-res-rural-dry-003-v1-preview.png",
+      "rearPreview": "03-dry/ew3d-bld-res-rural-dry-003-v1-rear.png"
+    },
+    {
+      "number": 24,
+      "family": "dry",
+      "group": "고온·건조",
+      "name": "연속 볼트 주택",
+      "slug": "vault",
+      "features": "세 개의 반원통 지붕·좁은 채광창",
+      "assetId": "ew3d-bld-res-rural-dry-004-v1",
+      "glb": "03-dry/ew3d-bld-res-rural-dry-004-v1.glb",
+      "dimensions": {
+        "width": 5.17,
+        "depth": 4.125,
+        "height": 2.83
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.18,
+        "z": 1.7625,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 806,
+      "bytes": 107672,
+      "geometrySHA256": "fec3618caf0444e0b1912425d3ad70dfba297ed8e08b7d7ff00b0e9ae2f939ee",
+      "fileSHA256": "ed4254d75a1485fa791d21b6f1add1a63d8efe2f6e905d35842ea1fa2b205221",
+      "preview": "03-dry/ew3d-bld-res-rural-dry-004-v1-preview.png",
+      "rearPreview": "03-dry/ew3d-bld-res-rural-dry-004-v1-rear.png"
+    },
+    {
+      "number": 25,
+      "family": "dry",
+      "group": "고온·건조",
+      "name": "돔 거주 주택",
+      "slug": "dome",
+      "features": "둥근 돔 지붕·직사각 현관동",
+      "assetId": "ew3d-bld-res-rural-dry-005-v1",
+      "glb": "03-dry/ew3d-bld-res-rural-dry-005-v1.glb",
+      "dimensions": {
+        "width": 3.9,
+        "depth": 4.765,
+        "height": 3.1
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.18,
+        "z": 2.0675,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 876,
+      "bytes": 116452,
+      "geometrySHA256": "7641e2dad27862dad325f22df4171a0b17c1d6a3d3d3947d5264dcbe4bce7d8c",
+      "fileSHA256": "a2c5dd2ffbbb31d833cdb65b02edd3de63b5d53d05264b361773808db5ed5341",
+      "preview": "03-dry/ew3d-bld-res-rural-dry-005-v1-preview.png",
+      "rearPreview": "03-dry/ew3d-bld-res-rural-dry-005-v1-rear.png"
+    },
+    {
+      "number": 26,
+      "family": "dry",
+      "group": "고온·건조",
+      "name": "차양 격자 주택",
+      "slug": "pergola",
+      "features": "전면 깊은 퍼걸러·두꺼운 기둥",
+      "assetId": "ew3d-bld-res-rural-dry-006-v1",
+      "glb": "03-dry/ew3d-bld-res-rural-dry-006-v1.glb",
+      "dimensions": {
+        "width": 4.6,
+        "depth": 5.24,
+        "height": 2.46
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.18,
+        "z": 0.97,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 824,
+      "bytes": 109896,
+      "geometrySHA256": "be3ba36f7554035573fe17d023aca9b63132516134e037b35ff27d0a97282cc9",
+      "fileSHA256": "8be032391d44fe97c7ef17d3b70ac58f06b0819ef960d5d227321284d5b1e65a",
+      "preview": "03-dry/ew3d-bld-res-rural-dry-006-v1-preview.png",
+      "rearPreview": "03-dry/ew3d-bld-res-rural-dry-006-v1-rear.png"
+    },
+    {
+      "number": 27,
+      "family": "dry",
+      "group": "고온·건조",
+      "name": "깊은 벽체 창 주택",
+      "slug": "slit",
+      "features": "좁고 깊은 세로창·높은 벽체",
+      "assetId": "ew3d-bld-res-rural-dry-007-v1",
+      "glb": "03-dry/ew3d-bld-res-rural-dry-007-v1.glb",
+      "dimensions": {
+        "width": 4.6,
+        "depth": 3.89,
+        "height": 3.26
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.18,
+        "z": 1.645,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 536,
+      "bytes": 72944,
+      "geometrySHA256": "41d009ffb969d99dae753501d24779cd225f5869f07c725217a437164d82964c",
+      "fileSHA256": "197f6510212398a416d9cb450527a0c9d7c0b59c7296737fb179b7a88926184a",
+      "preview": "03-dry/ew3d-bld-res-rural-dry-007-v1-preview.png",
+      "rearPreview": "03-dry/ew3d-bld-res-rural-dry-007-v1-rear.png"
+    },
+    {
+      "number": 28,
+      "family": "dry",
+      "group": "고온·건조",
+      "name": "오아시스 회랑 주택",
+      "slug": "oasis",
+      "features": "ㄱ자 거주동·그늘 회랑·물 저장조",
+      "assetId": "ew3d-bld-res-rural-dry-008-v1",
+      "glb": "03-dry/ew3d-bld-res-rural-dry-008-v1.glb",
+      "dimensions": {
+        "width": 7.0,
+        "depth": 5.3,
+        "height": 2.43
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.15,
+        "z": 2.5,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "courtyard",
+      "triangles": 1284,
+      "bytes": 167884,
+      "geometrySHA256": "55b90a4228d93f16e645f73c2e93e0fc55396706b295624e3d6cfa7a4fc79f7a",
+      "fileSHA256": "e9e497a1446bbfce86263d8da13cf35f9f45e448fc39e1cc1c5168f7e5828b23",
+      "preview": "03-dry/ew3d-bld-res-rural-dry-008-v1-preview.png",
+      "rearPreview": "03-dry/ew3d-bld-res-rural-dry-008-v1-rear.png"
+    },
+    {
+      "number": 29,
+      "family": "dry",
+      "group": "고온·건조",
+      "name": "계단 옥상 주택",
+      "slug": "terraced",
+      "features": "물러선 상층·옥상 그늘막",
+      "assetId": "ew3d-bld-res-rural-dry-009-v1",
+      "glb": "03-dry/ew3d-bld-res-rural-dry-009-v1.glb",
+      "dimensions": {
+        "width": 5.3,
+        "depth": 3.89,
+        "height": 4.28
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.18,
+        "z": 1.645,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 1388,
+      "bytes": 180968,
+      "geometrySHA256": "0119cd29fe08a0bd5d93d2441be0c591574ccadcb66d2523e1afe1e51bb5f509",
+      "fileSHA256": "4192f939159e2c03178aeff4675ec3ad21640d700ade3285f80ca15d45b7e890",
+      "preview": "03-dry/ew3d-bld-res-rural-dry-009-v1-preview.png",
+      "rearPreview": "03-dry/ew3d-bld-res-rural-dry-009-v1-rear.png"
+    },
+    {
+      "number": 30,
+      "family": "dry",
+      "group": "고온·건조",
+      "name": "흙둑 단열 주택",
+      "slug": "berm-dry",
+      "features": "측면 흙둑·노출 정면·환기 굴뚝",
+      "assetId": "ew3d-bld-res-rural-dry-010-v1",
+      "glb": "03-dry/ew3d-bld-res-rural-dry-010-v1.glb",
+      "dimensions": {
+        "width": 4.95,
+        "depth": 3.94,
+        "height": 3.05
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.18,
+        "z": 1.67,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 716,
+      "bytes": 96308,
+      "geometrySHA256": "aa0f731d33fb5c2108fea7f16073e37f9cf43d7165f804f64ba2effddd30cbfe",
+      "fileSHA256": "9eb1cb4aa65fdc711bfcc173b96d8011d74b882335a3ed035eea922650b0a235",
+      "preview": "03-dry/ew3d-bld-res-rural-dry-010-v1-preview.png",
+      "rearPreview": "03-dry/ew3d-bld-res-rural-dry-010-v1-rear.png"
+    },
+    {
+      "number": 31,
+      "family": "tropical",
+      "group": "열대·다우",
+      "name": "바람길 연결 주택",
+      "slug": "breezeway",
+      "features": "두 연결 거주동·가운데 덮인 통풍 통로",
+      "assetId": "ew3d-bld-res-rural-tropical-001-v1",
+      "glb": "04-tropical/ew3d-bld-res-rural-tropical-001-v1.glb",
+      "dimensions": {
+        "width": 5.5,
+        "depth": 3.885,
+        "height": 3.1983
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.6225,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 1388,
+      "bytes": 181084,
+      "geometrySHA256": "a36f351769ff05181bc35b459aa9750568a58cd191df93dc3ad9d530f843c1d2",
+      "fileSHA256": "949a8860f815db476ff8e301e1a8edb5eb715d843dafcab2274bf43173bce601",
+      "preview": "04-tropical/ew3d-bld-res-rural-tropical-001-v1-preview.png",
+      "rearPreview": "04-tropical/ew3d-bld-res-rural-tropical-001-v1-rear.png"
+    },
+    {
+      "number": 32,
+      "family": "tropical",
+      "group": "열대·다우",
+      "name": "둘레 베란다 주택",
+      "slug": "wrap-veranda",
+      "features": "사방 처마·둘레 마루·가벼운 기둥",
+      "assetId": "ew3d-bld-res-rural-tropical-002-v1",
+      "glb": "04-tropical/ew3d-bld-res-rural-tropical-002-v1.glb",
+      "dimensions": {
+        "width": 5.65,
+        "depth": 4.9,
+        "height": 3.35
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.23,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 788,
+      "bytes": 105428,
+      "geometrySHA256": "75e9b9af980c74b3109147a22212173855f0136922d39aff4214735f78f6d5a7",
+      "fileSHA256": "acdf33304a8c3204a47869c9c19105fd879cd183a7d37a473cd467021a909728",
+      "preview": "04-tropical/ew3d-bld-res-rural-tropical-002-v1-preview.png",
+      "rearPreview": "04-tropical/ew3d-bld-res-rural-tropical-002-v1-rear.png"
+    },
+    {
+      "number": 33,
+      "family": "tropical",
+      "group": "열대·다우",
+      "name": "빗물 집수 나비지붕 주택",
+      "slug": "butterfly",
+      "features": "가운데 낮은 두 지붕·빗물통",
+      "assetId": "ew3d-bld-res-rural-tropical-003-v1",
+      "glb": "04-tropical/ew3d-bld-res-rural-tropical-003-v1.glb",
+      "dimensions": {
+        "width": 5.63,
+        "depth": 3.64,
+        "height": 2.9
+      },
+      "entrance": {
+        "x": -0.365,
+        "y": 0.18,
+        "z": 1.52,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 752,
+      "bytes": 100892,
+      "geometrySHA256": "5bcf860abdb09a1150c387b7ea6abee39af888d3915d8ea07b630bdd88afc339",
+      "fileSHA256": "bf4323464af0740eefba831210b2f7ae7bc989aa7e6b19c644d0fcfd8f37305e",
+      "preview": "04-tropical/ew3d-bld-res-rural-tropical-003-v1-preview.png",
+      "rearPreview": "04-tropical/ew3d-bld-res-rural-tropical-003-v1-rear.png"
+    },
+    {
+      "number": 34,
+      "family": "tropical",
+      "group": "열대·다우",
+      "name": "높은 환기창 주택",
+      "slug": "clerestory",
+      "features": "단차 지붕·띠 환기창·그늘 포치",
+      "assetId": "ew3d-bld-res-rural-tropical-004-v1",
+      "glb": "04-tropical/ew3d-bld-res-rural-tropical-004-v1.glb",
+      "dimensions": {
+        "width": 3.985,
+        "depth": 3.935,
+        "height": 3.2983
+      },
+      "entrance": {
+        "x": -0.0075,
+        "y": 0.18,
+        "z": 1.6675,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 860,
+      "bytes": 114560,
+      "geometrySHA256": "b696da1402d342580d7d9b24247492b3a346f8ab279428846a7b2687a244724c",
+      "fileSHA256": "af944524bd4556023877d8cf114e88f151a4644736f0cdf49456a35f38e2417d",
+      "preview": "04-tropical/ew3d-bld-res-rural-tropical-004-v1-preview.png",
+      "rearPreview": "04-tropical/ew3d-bld-res-rural-tropical-004-v1-rear.png"
+    },
+    {
+      "number": 35,
+      "family": "tropical",
+      "group": "열대·다우",
+      "name": "루버 외피 주택",
+      "slug": "louver",
+      "features": "외부 수평 루버·엇갈린 차양판",
+      "assetId": "ew3d-bld-res-rural-tropical-005-v1",
+      "glb": "04-tropical/ew3d-bld-res-rural-tropical-005-v1.glb",
+      "dimensions": {
+        "width": 4.35,
+        "depth": 3.49,
+        "height": 3.28
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.18,
+        "z": 1.445,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 842,
+      "bytes": 112220,
+      "geometrySHA256": "bdd237b142159e1395c22fc7b844b761be64a28360fb212c6f7d491d24f8eb6a",
+      "fileSHA256": "20b421c4823849e9848fe6ce38214361c56b95886d5f8037ffcb92061306b4ec",
+      "preview": "04-tropical/ew3d-bld-res-rural-tropical-005-v1-preview.png",
+      "rearPreview": "04-tropical/ew3d-bld-res-rural-tropical-005-v1-rear.png"
+    },
+    {
+      "number": 36,
+      "family": "tropical",
+      "group": "열대·다우",
+      "name": "고상 통풍 주택",
+      "slug": "raised-hip",
+      "features": "짧은 기둥·높은 마루·큰 모임지붕",
+      "assetId": "ew3d-bld-res-rural-tropical-006-v1",
+      "glb": "04-tropical/ew3d-bld-res-rural-tropical-006-v1.glb",
+      "dimensions": {
+        "width": 4.3,
+        "depth": 5.1402,
+        "height": 3.5
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.62989,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 1034,
+      "bytes": 136456,
+      "geometrySHA256": "efec89e3e9f4e08c7b9ddc41ae501aa27fdcbe789e86526e388d25abd4307d5b",
+      "fileSHA256": "c2b7d5d3a40a0788efa4ad63c9654e6ff51dd4a07b7fe1bef369f696a85657db",
+      "preview": "04-tropical/ew3d-bld-res-rural-tropical-006-v1-preview.png",
+      "rearPreview": "04-tropical/ew3d-bld-res-rural-tropical-006-v1-rear.png"
+    },
+    {
+      "number": 37,
+      "family": "tropical",
+      "group": "열대·다우",
+      "name": "우기 집수 주택",
+      "slug": "rain-catch",
+      "features": "긴 비막이 처마·빗물받이·저수통",
+      "assetId": "ew3d-bld-res-rural-tropical-007-v1",
+      "glb": "04-tropical/ew3d-bld-res-rural-tropical-007-v1.glb",
+      "dimensions": {
+        "width": 5.33,
+        "depth": 4.475,
+        "height": 3.28
+      },
+      "entrance": {
+        "x": 0.265,
+        "y": 0.18,
+        "z": 0.9525,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 934,
+      "bytes": 123852,
+      "geometrySHA256": "d6df0ac439fcc47c8f50dd817e11b7d0060b5fb2f2c412f3a1aba22c738b2846",
+      "fileSHA256": "cdf35a5fdf984a970dda4a62253c40dc074fa30d32c8cc75899143b1eff17ae9",
+      "preview": "04-tropical/ew3d-bld-res-rural-tropical-007-v1-preview.png",
+      "rearPreview": "04-tropical/ew3d-bld-res-rural-tropical-007-v1-rear.png"
+    },
+    {
+      "number": 38,
+      "family": "tropical",
+      "group": "열대·다우",
+      "name": "십자 통풍 주택",
+      "slug": "cross-wing",
+      "features": "직교하는 연결 거주동·네 방향 창",
+      "assetId": "ew3d-bld-res-rural-tropical-008-v1",
+      "glb": "04-tropical/ew3d-bld-res-rural-tropical-008-v1.glb",
+      "dimensions": {
+        "width": 4.35,
+        "depth": 5.49,
+        "height": 3.28
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.18,
+        "z": 2.7,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 1354,
+      "bytes": 176756,
+      "geometrySHA256": "7338a5f614ced1ecca9fb2913069612f8dec0caee5a813b283c9f9930939915b",
+      "fileSHA256": "ee76c577e15567e89cf95cf23386cdcbe3b250e481827a05dde8efd3b18a088b",
+      "preview": "04-tropical/ew3d-bld-res-rural-tropical-008-v1-preview.png",
+      "rearPreview": "04-tropical/ew3d-bld-res-rural-tropical-008-v1-rear.png"
+    },
+    {
+      "number": 39,
+      "family": "tropical",
+      "group": "열대·다우",
+      "name": "깊은 박공 처마 주택",
+      "slug": "deep-eave",
+      "features": "길게 뻗은 지붕·열린 현관·통풍 격자",
+      "assetId": "ew3d-bld-res-rural-tropical-009-v1",
+      "glb": "04-tropical/ew3d-bld-res-rural-tropical-009-v1.glb",
+      "dimensions": {
+        "width": 5.0,
+        "depth": 4.995,
+        "height": 3.6683
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.5475,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 794,
+      "bytes": 106220,
+      "geometrySHA256": "809f8f42969a4be038b6b05da514fe86689dc5a2ab149387a7928f3b6c6c37c6",
+      "fileSHA256": "78d4b28e0094358e0f6f8f8d5df22937e805301e502fc1260ae582fc5e9abee2",
+      "preview": "04-tropical/ew3d-bld-res-rural-tropical-009-v1-preview.png",
+      "rearPreview": "04-tropical/ew3d-bld-res-rural-tropical-009-v1-rear.png"
+    },
+    {
+      "number": 40,
+      "family": "tropical",
+      "group": "열대·다우",
+      "name": "이중 통기지붕 주택",
+      "slug": "double-roof",
+      "features": "띄운 상부 지붕·사이 환기층",
+      "assetId": "ew3d-bld-res-rural-tropical-010-v1",
+      "glb": "04-tropical/ew3d-bld-res-rural-tropical-010-v1.glb",
+      "dimensions": {
+        "width": 4.6,
+        "depth": 4.19,
+        "height": 4.2483
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.18,
+        "z": 1.69,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 812,
+      "bytes": 108452,
+      "geometrySHA256": "1762439fcd0aea9deed943d5896aed5168139c74a3af475f1d42916b189e6efb",
+      "fileSHA256": "fccd746597acf26e60decc47c31de0d4970eba6b79f4685f05c8978b3f394adb",
+      "preview": "04-tropical/ew3d-bld-res-rural-tropical-010-v1-preview.png",
+      "rearPreview": "04-tropical/ew3d-bld-res-rural-tropical-010-v1-rear.png"
+    },
+    {
+      "number": 41,
+      "family": "water",
+      "group": "수변·홍수",
+      "name": "홍수 대응 말뚝 주택",
+      "slug": "flood-piles",
+      "features": "긴 기둥·개방 하부·외부 계단",
+      "assetId": "ew3d-bld-res-rural-water-001-v1",
+      "glb": "05-water/ew3d-bld-res-rural-water-001-v1.glb",
+      "dimensions": {
+        "width": 4.0,
+        "depth": 5.8852,
+        "height": 4.4183
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.00239,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground-raised",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 1100,
+      "bytes": 144780,
+      "geometrySHA256": "dd47ffc24303abd1e6e9e60aecd6d490581a162fc101b4a51f0af839665d5fb0",
+      "fileSHA256": "3ff177991f779246c74e8ebd38dfd995a5719c6c1d2374f257eada6af3c19c98",
+      "preview": "05-water/ew3d-bld-res-rural-water-001-v1-preview.png",
+      "rearPreview": "05-water/ew3d-bld-res-rural-water-001-v1-rear.png"
+    },
+    {
+      "number": 42,
+      "family": "water",
+      "group": "수변·홍수",
+      "name": "해안 가새 주택",
+      "slug": "coast-brace",
+      "features": "교차 가새·높인 생활층·짧은 처마",
+      "assetId": "ew3d-bld-res-rural-water-002-v1",
+      "glb": "05-water/ew3d-bld-res-rural-water-002-v1.glb",
+      "dimensions": {
+        "width": 4.25,
+        "depth": 6.5658,
+        "height": 4.8683
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.3421,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground-raised",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 1244,
+      "bytes": 162924,
+      "geometrySHA256": "dd2ac769d75de0ac8f0bb0a9a43b956242e964cef3555cf7a2d30f896241a08a",
+      "fileSHA256": "43382c4c593c160c36f0559820c0028e7f7cf08944950e5dfc187f33c689915f",
+      "preview": "05-water/ew3d-bld-res-rural-water-002-v1-preview.png",
+      "rearPreview": "05-water/ew3d-bld-res-rural-water-002-v1-rear.png"
+    },
+    {
+      "number": 43,
+      "family": "water",
+      "group": "수변·홍수",
+      "name": "강변 높은 베란다집",
+      "slug": "river-veranda",
+      "features": "넓은 높은 마루·측면 계단",
+      "assetId": "ew3d-bld-res-rural-water-003-v1",
+      "glb": "05-water/ew3d-bld-res-rural-water-003-v1.glb",
+      "dimensions": {
+        "width": 4.9,
+        "depth": 5.695,
+        "height": 4.2183
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.90751,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground-raised",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 1136,
+      "bytes": 149308,
+      "geometrySHA256": "3ee46793e67809c3134ac7ac3da160903baeca9c8bef44218e5cc4fc0e80cfe8",
+      "fileSHA256": "afde0612a8865e2c720d2a859871309d628aaa3fe223299c38c7862e5749ce6d",
+      "preview": "05-water/ew3d-bld-res-rural-water-003-v1-preview.png",
+      "rearPreview": "05-water/ew3d-bld-res-rural-water-003-v1-rear.png"
+    },
+    {
+      "number": 44,
+      "family": "water",
+      "group": "수변·홍수",
+      "name": "호숫가 접안 주택",
+      "slug": "lake-jetty",
+      "features": "연결 데크·접안 말뚝·낮은 몸체",
+      "assetId": "ew3d-bld-res-rural-water-004-v1",
+      "glb": "05-water/ew3d-bld-res-rural-water-004-v1.glb",
+      "dimensions": {
+        "width": 5.215,
+        "depth": 5.645,
+        "height": 3.3683
+      },
+      "entrance": {
+        "x": -0.4075,
+        "y": 0.0,
+        "z": 2.1825,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "water",
+        "runtime": "land-display-only",
+        "needs": [
+          "water-level anchoring",
+          "shore connection",
+          "walkable deck"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 1100,
+      "bytes": 144852,
+      "geometrySHA256": "865d76766475e300560879b595c8d8b2a056d25329bf5f4bc6f1dcbe448bf2d5",
+      "fileSHA256": "86ce2af8ccf2eb552e6bd832c473084d41cb2f9a2705133f9bb38415e8730ebd",
+      "preview": "05-water/ew3d-bld-res-rural-water-004-v1-preview.png",
+      "rearPreview": "05-water/ew3d-bld-res-rural-water-004-v1-rear.png"
+    },
+    {
+      "number": 45,
+      "family": "water",
+      "group": "수변·홍수",
+      "name": "폰툰 수상 주택",
+      "slug": "pontoon",
+      "features": "두 부력체·둘레 데크·접근 경사판",
+      "assetId": "ew3d-bld-res-rural-water-005-v1",
+      "glb": "05-water/ew3d-bld-res-rural-water-005-v1.glb",
+      "dimensions": {
+        "width": 4.1,
+        "depth": 5.0797,
+        "height": 3.25
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.57015,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "water",
+        "runtime": "land-display-only",
+        "needs": [
+          "water-level anchoring",
+          "shore connection",
+          "walkable deck"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 998,
+      "bytes": 131960,
+      "geometrySHA256": "d713e66411b6d9b535144215fa9b3e0efb46c38ea45ff8cf4c761d559462dc4c",
+      "fileSHA256": "26a95375ec0fd529970cab6f336a836cc6e35f94dc6e2fb3ecfdcde1c35a012a",
+      "preview": "05-water/ew3d-bld-res-rural-water-005-v1-preview.png",
+      "rearPreview": "05-water/ew3d-bld-res-rural-water-005-v1-rear.png"
+    },
+    {
+      "number": 46,
+      "family": "water",
+      "group": "수변·홍수",
+      "name": "정박형 주거선",
+      "slug": "houseboat",
+      "features": "평저 선체·선수 데크·좁고 긴 거주실",
+      "assetId": "ew3d-bld-res-rural-water-006-v1",
+      "glb": "05-water/ew3d-bld-res-rural-water-006-v1.glb",
+      "dimensions": {
+        "width": 3.1,
+        "depth": 5.0,
+        "height": 2.85
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": -0.05,
+        "z": 2.62,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "water",
+        "runtime": "land-display-only",
+        "needs": [
+          "water-level anchoring",
+          "shore connection",
+          "walkable deck"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 766,
+      "bytes": 102688,
+      "geometrySHA256": "41fbfdd5926b4de66047fb6e3d76bb463eead9d636303bba77506ef945a5ac7f",
+      "fileSHA256": "71e07203ddd8c6a83014070ba3ca844a51f615640e70f3e1a2a552c5fb03dff2",
+      "preview": "05-water/ew3d-bld-res-rural-water-006-v1-preview.png",
+      "rearPreview": "05-water/ew3d-bld-res-rural-water-006-v1-rear.png"
+    },
+    {
+      "number": 47,
+      "family": "water",
+      "group": "수변·홍수",
+      "name": "가이드 기둥 수륙 주택",
+      "slug": "amphibious",
+      "features": "부력 기초·상승 유도 기둥·분리형 경사판",
+      "assetId": "ew3d-bld-res-rural-water-007-v1",
+      "glb": "05-water/ew3d-bld-res-rural-water-007-v1.glb",
+      "dimensions": {
+        "width": 4.13,
+        "depth": 5.0797,
+        "height": 3.6
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.57015,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "water",
+        "runtime": "land-display-only",
+        "needs": [
+          "water-level anchoring",
+          "shore connection",
+          "walkable deck"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 1046,
+      "bytes": 138060,
+      "geometrySHA256": "3b3606523187111ca9b04ad98e5183cc879bb9843848339652b1da03c58187f6",
+      "fileSHA256": "87e7db9b3a9a723f74a7c41656d6f6d1c4f2667af3d92e94860509a02ce7b40b",
+      "preview": "05-water/ew3d-bld-res-rural-water-007-v1-preview.png",
+      "rearPreview": "05-water/ew3d-bld-res-rural-water-007-v1-rear.png"
+    },
+    {
+      "number": 48,
+      "family": "water",
+      "group": "수변·홍수",
+      "name": "하구 교각 주택",
+      "slug": "estuary",
+      "features": "반복 교각·가벼운 상부·긴 출입 데크",
+      "assetId": "ew3d-bld-res-rural-water-008-v1",
+      "glb": "05-water/ew3d-bld-res-rural-water-008-v1.glb",
+      "dimensions": {
+        "width": 4.25,
+        "depth": 6.9453,
+        "height": 5.1183
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.53235,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "water",
+        "runtime": "land-display-only",
+        "needs": [
+          "water-level anchoring",
+          "shore connection",
+          "walkable deck"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 1268,
+      "bytes": 166012,
+      "geometrySHA256": "06e7cea00b60b0c3d4e79a0a5dfb7a5715d80118cea00e33d5c027093fd7e3be",
+      "fileSHA256": "28787edf2a3db1b0650ccf97172270e08c72715d46136d080408bd3797d4b420",
+      "preview": "05-water/ew3d-bld-res-rural-water-008-v1-preview.png",
+      "rearPreview": "05-water/ew3d-bld-res-rural-water-008-v1-rear.png"
+    },
+    {
+      "number": 49,
+      "family": "water",
+      "group": "수변·홍수",
+      "name": "해안 소형 방풍 주택",
+      "slug": "storm",
+      "features": "낮은 모임지붕·덧문·높인 콘크리트 기둥",
+      "assetId": "ew3d-bld-res-rural-water-009-v1",
+      "glb": "05-water/ew3d-bld-res-rural-water-009-v1.glb",
+      "dimensions": {
+        "width": 4.6,
+        "depth": 5.5105,
+        "height": 4.05
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.81473,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground-raised",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 1094,
+      "bytes": 144032,
+      "geometrySHA256": "6fdcc562c4ebd1f3bd4c8439a65764f72b0e5045fd36eca78e92b277af6dad4d",
+      "fileSHA256": "f5b3de4b9dc91627f743c269e86e2361bae3785988c7139059def408b840fb6d",
+      "preview": "05-water/ew3d-bld-res-rural-water-009-v1-preview.png",
+      "rearPreview": "05-water/ew3d-bld-res-rural-water-009-v1-rear.png"
+    },
+    {
+      "number": 50,
+      "family": "water",
+      "group": "수변·홍수",
+      "name": "계절 침수 대응 주택",
+      "slug": "wet-season",
+      "features": "긴 기둥·큰 지붕·높은 저장 다락",
+      "assetId": "ew3d-bld-res-rural-water-010-v1",
+      "glb": "05-water/ew3d-bld-res-rural-water-010-v1.glb",
+      "dimensions": {
+        "width": 4.0,
+        "depth": 6.5655,
+        "height": 5.9183
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.34223,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ground-raised",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 1712,
+      "bytes": 221900,
+      "geometrySHA256": "4b5b6fdb10b52ba148f871b3e8efb403f16f0cec88b119e93b51ec5164bbe6dd",
+      "fileSHA256": "d6a70160e930cfa72e74c2b3a9d5beb11b57ecffcf30f6726a5122e9ef3fd601",
+      "preview": "05-water/ew3d-bld-res-rural-water-010-v1-preview.png",
+      "rearPreview": "05-water/ew3d-bld-res-rural-water-010-v1-rear.png"
+    },
+    {
+      "number": 51,
+      "family": "terrain",
+      "group": "경사·특수 지형",
+      "name": "경사지 단차 주택",
+      "slug": "split-level",
+      "features": "높이가 다른 두 연결 생활동·단차 기초",
+      "assetId": "ew3d-bld-res-rural-terrain-001-v1",
+      "glb": "06-terrain/ew3d-bld-res-rural-terrain-001-v1.glb",
+      "dimensions": {
+        "width": 3.75,
+        "depth": 3.752,
+        "height": 3.6183
+      },
+      "entrance": {
+        "x": -0.825,
+        "y": 0.2,
+        "z": 1.869,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "slope",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 1052,
+      "bytes": 138732,
+      "geometrySHA256": "f52506a73bd5873473f509bc64b01077e6cf62e86dbe03a9cf9f905fefd4f701",
+      "fileSHA256": "f9996c3c5cd3f7362188a4f89c17c7d1a2db57f251d1640497123d99e1e40473",
+      "preview": "06-terrain/ew3d-bld-res-rural-terrain-001-v1-preview.png",
+      "rearPreview": "06-terrain/ew3d-bld-res-rural-terrain-001-v1-rear.png"
+    },
+    {
+      "number": 52,
+      "family": "terrain",
+      "group": "경사·특수 지형",
+      "name": "계단식 경사지 주택",
+      "slug": "slope-step",
+      "features": "세 단계 테라스·뒤로 물러선 지붕",
+      "assetId": "ew3d-bld-res-rural-terrain-002-v1",
+      "glb": "06-terrain/ew3d-bld-res-rural-terrain-002-v1.glb",
+      "dimensions": {
+        "width": 5.4,
+        "depth": 3.902,
+        "height": 4.1683
+      },
+      "entrance": {
+        "x": -1.65,
+        "y": 0.2,
+        "z": 1.944,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "slope",
+        "runtime": "land-display-only",
+        "needs": [
+          "terrain shaping / height-aware exterior traversal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 1532,
+      "bytes": 199252,
+      "geometrySHA256": "47d1d721148f79282ffb3b9802793095e4373c2376d36a636491766586d216dd",
+      "fileSHA256": "069f177b85ba83cd13c22967784618e537c4d5778397ecf0c94189a4b1d0166c",
+      "preview": "06-terrain/ew3d-bld-res-rural-terrain-002-v1-preview.png",
+      "rearPreview": "06-terrain/ew3d-bld-res-rural-terrain-002-v1-rear.png"
+    },
+    {
+      "number": 53,
+      "family": "terrain",
+      "group": "경사·특수 지형",
+      "name": "경사지 긴기둥 주택",
+      "slug": "slope-piers",
+      "features": "뒤쪽 짧고 앞쪽 긴 기둥·상부 마루",
+      "assetId": "ew3d-bld-res-rural-terrain-003-v1",
+      "glb": "06-terrain/ew3d-bld-res-rural-terrain-003-v1.glb",
+      "dimensions": {
+        "width": 4.6,
+        "depth": 6.7655,
+        "height": 4.8183
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.44223,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "slope",
+        "runtime": "land-display-only",
+        "needs": [
+          "terrain shaping / height-aware exterior traversal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 1280,
+      "bytes": 167524,
+      "geometrySHA256": "f9a80dc0572037ff1b189ff3b312082796d9967e3011635712f11c3f99b545ef",
+      "fileSHA256": "fa9d17b8f54e29eca974929fe12b5041823724cd184b52f1567cb2d7a8298a88",
+      "preview": "06-terrain/ew3d-bld-res-rural-terrain-003-v1-preview.png",
+      "rearPreview": "06-terrain/ew3d-bld-res-rural-terrain-003-v1-rear.png"
+    },
+    {
+      "number": 54,
+      "family": "terrain",
+      "group": "경사·특수 지형",
+      "name": "절벽 돌출 주택",
+      "slug": "cantilever",
+      "features": "후면 지지동·돌출 거주동·사선 지지",
+      "assetId": "ew3d-bld-res-rural-terrain-004-v1",
+      "glb": "06-terrain/ew3d-bld-res-rural-terrain-004-v1.glb",
+      "dimensions": {
+        "width": 5.2,
+        "depth": 4.145,
+        "height": 4.2483
+      },
+      "entrance": {
+        "x": -1.25,
+        "y": 0.18,
+        "z": 1.4125,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "cliff",
+        "runtime": "land-display-only",
+        "needs": [
+          "terrain shaping / height-aware exterior traversal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 1676,
+      "bytes": 217404,
+      "geometrySHA256": "9621b96883191ce61d9200c8c53eb20ab75c342eba8d6461a8371dc1c12c0935",
+      "fileSHA256": "75a60b49193a317e36955182b566ead78cae299c2413f579454378129a1491e2",
+      "preview": "06-terrain/ew3d-bld-res-rural-terrain-004-v1-preview.png",
+      "rearPreview": "06-terrain/ew3d-bld-res-rural-terrain-004-v1-rear.png"
+    },
+    {
+      "number": 55,
+      "family": "terrain",
+      "group": "경사·특수 지형",
+      "name": "능선형 좁은 주택",
+      "slug": "ridge",
+      "features": "좁고 긴 몸체·분절 지붕·바람막이 벽",
+      "assetId": "ew3d-bld-res-rural-terrain-005-v1",
+      "glb": "06-terrain/ew3d-bld-res-rural-terrain-005-v1.glb",
+      "dimensions": {
+        "width": 3.1,
+        "depth": 6.485,
+        "height": 3.7183
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.18,
+        "z": 2.9425,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "ridge",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 824,
+      "bytes": 109984,
+      "geometrySHA256": "495adf3287e83dade168ef5b802e1e61aaf90d9f2bb2b0f05bda2eab201c6c44",
+      "fileSHA256": "35283cd64bb84a46084e3b48860948351c6f3f2efe5e51c92b86de1d358d8a94",
+      "preview": "06-terrain/ew3d-bld-res-rural-terrain-005-v1-preview.png",
+      "rearPreview": "06-terrain/ew3d-bld-res-rural-terrain-005-v1-rear.png"
+    },
+    {
+      "number": 56,
+      "family": "terrain",
+      "group": "경사·특수 지형",
+      "name": "암반 그늘 주택",
+      "slug": "rock-shelter",
+      "features": "자립 암반 캐노피·안쪽 주거 정면",
+      "assetId": "ew3d-bld-res-rural-terrain-006-v1",
+      "glb": "06-terrain/ew3d-bld-res-rural-terrain-006-v1.glb",
+      "dimensions": {
+        "width": 5.15,
+        "depth": 4.25,
+        "height": 3.15
+      },
+      "entrance": {
+        "x": -0.025,
+        "y": 0.18,
+        "z": 1.565,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "rock",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 670,
+      "bytes": 90556,
+      "geometrySHA256": "8213157e8cb90b20f6ae42e89eba74137cfb8a588715ad84cabc88a5884e3015",
+      "fileSHA256": "6c81f3c2bf66453ef6f663aab139527fa48728caf9f1f857c1be9027f13ade7c",
+      "preview": "06-terrain/ew3d-bld-res-rural-terrain-006-v1-preview.png",
+      "rearPreview": "06-terrain/ew3d-bld-res-rural-terrain-006-v1-rear.png"
+    },
+    {
+      "number": 57,
+      "family": "terrain",
+      "group": "경사·특수 지형",
+      "name": "흙덮개 주택",
+      "slug": "earth-berm",
+      "features": "자체 흙둑 외피·잔디 지붕·정면 출입",
+      "assetId": "ew3d-bld-res-rural-terrain-007-v1",
+      "glb": "06-terrain/ew3d-bld-res-rural-terrain-007-v1.glb",
+      "dimensions": {
+        "width": 4.65,
+        "depth": 4.44,
+        "height": 2.7183
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.18,
+        "z": 1.92,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "earth-berm",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 764,
+      "bytes": 102416,
+      "geometrySHA256": "b441fe4edee1a23e84aab5439f0e25a2fdafd5ab6cc938e912e95284fef6bc1b",
+      "fileSHA256": "d858aa8c56a66a56edb50f4d8e4d17c1051902c43f7a0b03c7b80f366ea4e486",
+      "preview": "06-terrain/ew3d-bld-res-rural-terrain-007-v1-preview.png",
+      "rearPreview": "06-terrain/ew3d-bld-res-rural-terrain-007-v1-rear.png"
+    },
+    {
+      "number": 58,
+      "family": "terrain",
+      "group": "경사·특수 지형",
+      "name": "선큰마당 주택",
+      "slug": "sunken",
+      "features": "낮은 거주동·둘레 흙벽·개방 채광마당",
+      "assetId": "ew3d-bld-res-rural-terrain-008-v1",
+      "glb": "06-terrain/ew3d-bld-res-rural-terrain-008-v1.glb",
+      "dimensions": {
+        "width": 6.3,
+        "depth": 5.4,
+        "height": 2.13
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.15,
+        "z": 2.6,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "sunken",
+        "runtime": "land-display-only",
+        "needs": [
+          "terrain shaping / height-aware exterior traversal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "courtyard",
+      "triangles": 1192,
+      "bytes": 156376,
+      "geometrySHA256": "ad3ced4b670119ded9bd1d8d4e6244292fddeb2df04ed00545eb07f18cd83aad",
+      "fileSHA256": "627d147d139c2d6982e9117426ab636fb12df6d640ad827326284bbc45323fd3",
+      "preview": "06-terrain/ew3d-bld-res-rural-terrain-008-v1-preview.png",
+      "rearPreview": "06-terrain/ew3d-bld-res-rural-terrain-008-v1-rear.png"
+    },
+    {
+      "number": 59,
+      "family": "terrain",
+      "group": "경사·특수 지형",
+      "name": "수목 플랫폼 주택",
+      "slug": "tree-platform",
+      "features": "자체 지지 줄기·높은 마루·계단",
+      "assetId": "ew3d-bld-res-rural-terrain-009-v1",
+      "glb": "06-terrain/ew3d-bld-res-rural-terrain-009-v1.glb",
+      "dimensions": {
+        "width": 4.85,
+        "depth": 6.9842,
+        "height": 7.15
+      },
+      "entrance": {
+        "x": 0.525,
+        "y": 0.0,
+        "z": 3.55181,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "tree-supported",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 1332,
+      "bytes": 174036,
+      "geometrySHA256": "d9eff299c8efe9b2e6075aceb8cad5e002a21263c8f5acb520e262fd045ae95c",
+      "fileSHA256": "1d4b36074d9b5c5e9e56a3aead27de078581ca5631c4038a89a7a914afe445d6",
+      "preview": "06-terrain/ew3d-bld-res-rural-terrain-009-v1-preview.png",
+      "rearPreview": "06-terrain/ew3d-bld-res-rural-terrain-009-v1-rear.png"
+    },
+    {
+      "number": 60,
+      "family": "terrain",
+      "group": "경사·특수 지형",
+      "name": "현수 플랫폼 주택",
+      "slug": "suspended",
+      "features": "독립 지지 프레임·현수 케이블·높은 생활층",
+      "assetId": "ew3d-bld-res-rural-terrain-010-v1",
+      "glb": "06-terrain/ew3d-bld-res-rural-terrain-010-v1.glb",
+      "dimensions": {
+        "width": 5.0,
+        "depth": 6.465,
+        "height": 5.28
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.29251,
+        "side": "+Z"
+      },
+      "placement": {
+        "mode": "suspended",
+        "runtime": "ground-supported",
+        "needs": [
+          "ground entrance portal"
+        ],
+        "simulation": false
+      },
+      "interiorType": "home",
+      "triangles": 1256,
+      "bytes": 164452,
+      "geometrySHA256": "864afd77ef08027bfa63b2a04b0405e95d3c2e2bb18d3300021e5191f6d48bba",
+      "fileSHA256": "8b80ca0dd6ffd47b5736ba962ac3352a2d04064f5ad1f7ba825d4a118fe29fd4",
+      "preview": "06-terrain/ew3d-bld-res-rural-terrain-010-v1-preview.png",
+      "rearPreview": "06-terrain/ew3d-bld-res-rural-terrain-010-v1-rear.png"
+    }
+  ]
+}

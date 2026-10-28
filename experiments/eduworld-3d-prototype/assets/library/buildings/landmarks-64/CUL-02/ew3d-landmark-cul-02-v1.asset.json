@@ -1,0 +1,179 @@
+{
+  "candidateId": "CUL-02",
+  "assetId": "ew3d-landmark-cul-02-v1",
+  "phase": 4,
+  "koreanName": "빌바오 구겐하임 미술관",
+  "englishName": "Guggenheim Museum Bilbao",
+  "group": "현대 문화건축",
+  "glb": "CUL-02/ew3d-landmark-cul-02-v1.glb",
+  "preview": "CUL-02/ew3d-landmark-cul-02-v1-preview.png",
+  "sidePreview": "CUL-02/ew3d-landmark-cul-02-v1-side.png",
+  "rearPreview": "CUL-02/ew3d-landmark-cul-02-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 14.4,
+    "depth": 12.6,
+    "height": 6.88
+  },
+  "triangles": 10868,
+  "bytes": 1378520,
+  "fileSHA256": "1d975cd8c32130cc76bcaf2f6f581cb336ca985ccda81adabfd56cd7149498bd",
+  "geometrySHA256": "ffd1266354e2d65d53259520542d9a3ad84664bc58bc5b2a0f0f801cc2ef7c93",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 5.36984,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "culture",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "곡면 띠 매스 5~8덩어리",
+    "대표 곡면 덩어리를 먼저 만들고 패널은 축약",
+    "미술관 본체; 외부 작품은 별도"
+  ],
+  "landmarkStructure": {
+    "connectedCurvingMasses": 6,
+    "glazedAtrium": true,
+    "titaniumRibbonInterpretation": true,
+    "scope": "museum core; outdoor sculptures excluded"
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.guggenheim-bilbao.eus/en/the-building/the-construction"
+  ],
+  "sourceScope": "미술관 본체; 외부 작품은 별도",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "cul-02-ribbon",
+    "description": "금속 곡면 매스를 잇는 리본형 유리 입구",
+    "kind": "ribbon",
+    "canopy": "wave",
+    "surround": "silver",
+    "leafMaterial": "glassdeep",
+    "leafWidth": 1.65,
+    "leafHeight": 1.9,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.13,
+      5.249843465246439
+    ],
+    "portalBounds": {
+      "min": [
+        -1.005,
+        0.18,
+        4.352475134522622
+      ],
+      "max": [
+        1.005,
+        2.3000000000000003,
+        5.174843465246439
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.627,
+        0.34,
+        5.054843465246439
+      ],
+      [
+        -0.627,
+        0.65,
+        5.054386371031917
+      ],
+      [
+        -0.627,
+        1.05,
+        5.052650170085854
+      ],
+      [
+        -0.627,
+        1.5,
+        5.049678473583423
+      ],
+      [
+        -0.627,
+        1.85,
+        5.04658846220402
+      ],
+      [
+        0.0,
+        0.34,
+        4.920764543245489
+      ],
+      [
+        0.0,
+        0.65,
+        4.921979970027731
+      ],
+      [
+        0.0,
+        1.05,
+        4.926666959980259
+      ],
+      [
+        0.0,
+        1.5,
+        4.934705325727526
+      ],
+      [
+        0.0,
+        1.85,
+        4.943137670868481
+      ],
+      [
+        0.627,
+        0.34,
+        4.492475134522621
+      ],
+      [
+        0.627,
+        0.65,
+        4.498008929117506
+      ],
+      [
+        0.627,
+        1.05,
+        4.518203976545249
+      ],
+      [
+        0.627,
+        1.5,
+        4.5534918091161485
+      ],
+      [
+        0.627,
+        1.85,
+        4.589826987979858
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 10400,
+      "matchedOriginalBodyTriangles": 10400,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.10600000000000032
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      6.318999999999999
+    ]
+  }
+}

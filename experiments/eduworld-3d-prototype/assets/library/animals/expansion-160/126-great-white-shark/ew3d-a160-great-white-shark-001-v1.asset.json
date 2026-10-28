@@ -27,18 +27,18 @@
   "preview": "126-great-white-shark/ew3d-a160-great-white-shark-001-v1-preview.png",
   "dimensionsGameUnits": {
     "width": 2.1437,
-    "depth": 3.5543,
-    "height": 1.606
+    "depth": 3.5537,
+    "height": 1.4841
   },
-  "triangles": 836,
-  "bytes": 114668,
+  "triangles": 1352,
+  "bytes": 180580,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.25916384198551656,
-        0.6536935165033579,
-        1.6079600713045825
+        -0.29655283984877845,
+        0.5495306716489702,
+        1.5761185579748984
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.25916384198551634,
-        0.6536935165033579,
-        1.6079600713045825
+        0.28401763902592114,
+        0.5495306716489702,
+        1.592832159072041
       ],
       "kind": "eye-reference",
       "normal": [
@@ -63,8 +63,8 @@
     "swim-centre": {
       "position": [
         -1.1102230246251565e-16,
-        0.6098901098901097,
-        0.27617098420819786
+        0.48791208791208784,
+        0.2764423632885581
       ],
       "kind": "swim-centre"
     },
@@ -79,8 +79,8 @@
     "front-direction": {
       "position": [
         0.0,
-        0.8030219780219778,
-        1.7771257190885053
+        0.742032967032967,
+        1.776854340008145
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -99,9 +99,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "유선형 몸·삼각 등지느러미·다섯 아가미 틈"
+    "유선형 몸·삼각 등지느러미·다섯 아가미 틈",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 126,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.17,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "bodyPlan": "fish",
     "pectoralFinCount": 2,
@@ -109,12 +117,22 @@
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "f7e0064f1ebf39519ad32119e966676dc292bb4fdc82f2c2a5de5a7238e8713c",
-  "fileSHA256": "d69d5380798a8292a24bc2ba68d56fda0e1470ae0fdf3f8373056b9a47dd2286",
+  "geometrySHA256": "6cf8a5950424c0f7c3e305a27828dcf4e3af329ff7ca2555461332b44ed609c2",
+  "fileSHA256": "8f3b44433559502f4f2ce186c4a9e081d0ee2daa691eabe7505aa0f68d4eb357",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "126-great-white-shark/ew3d-a160-great-white-shark-001-v1-side.png",
+  "visualSignature": "유선형 몸·삼각 등지느러미·다섯 아가미 틈 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 126,
+    "face": "옆눈을 약간 선명하게, 눈가를 부드럽게",
+    "identity": "뾰족한 주둥이·아가미 틈·상어 꼬리를 유지",
+    "caution": "큰 미소나 과장된 이빨로 공포/희화화를 만들지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

@@ -21,36 +21,36 @@
   "glb": "102-theatre-actor/ew3d-c132-theatre-actor-002-v1.glb",
   "preview": "102-theatre-actor/ew3d-c132-theatre-actor-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.7141,
-    "depth": 0.6274,
-    "height": 1.8005
+    "width": 0.7331,
+    "depth": 0.5969,
+    "height": 1.7861
   },
   "nominalBodyHeightGameUnits": 1.748,
-  "triangles": 942,
-  "bytes": 128936,
+  "triangles": 2856,
+  "bytes": 370348,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.21284066111840913,
-        1.0590882862088864,
-        0.22089555683785345
+        -0.22517373434785215,
+        1.0996345335809719,
+        0.20212329998202624
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.2007080982583941,
-        1.1296941719561455,
-        0.241068667051356
+        0.20420736924090827,
+        1.1729435024863701,
+        0.22306871966928285
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.09583662188009405,
-        1.554338141950375,
-        0.06253664166185804
+        -0.08898661554130971,
+        1.6072467797016357,
+        -0.009404493439578221
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.013098173272819966,
-        1.554338141950375,
-        0.06253664166185804
+        -0.005288718471032301,
+        1.6072467797016357,
+        -0.009404493439578221
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.04136922430363704,
-        1.5331563762261973,
-        -0.1119607616849394
+        -0.047137667006171,
+        1.591851896231502,
+        -0.14347612485770775
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.04136922430363704,
+        -0.047137667006171,
         0.0,
-        -0.07665781881130986
+        -0.10682164040500869
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.17552040722342932,
+        -0.18642470792642743,
         0.0,
-        -0.132133871898442
+        -0.16442154454496435
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.09278195861615524,
+        0.09214937391408543,
         0.0,
-        -0.021181765724177723
+        -0.04922173626505302
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.04136922430363704,
-        1.0288286208886324,
-        0.4730594345066359
+        -0.047137667006171,
+        1.068216404050087,
+        0.4639410460727338
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.04136922430363704,
+        -0.047137667006171,
         0.05,
-        0.3136918638199654
+        0.29847223054340666
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "work 정적 자세",
     "beret 머리 장비",
     "utility 착용 소품",
-    "script 역할 소품"
+    "script 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "suit",
@@ -147,7 +148,7 @@
     "secondary": "utility",
     "pose": "work"
   },
-  "visualSignature": "짧은 머리 · suit 역할 의상 · work 정적 자세 · beret 머리 장비 · utility 착용 소품 · script 역할 소품",
+  "visualSignature": "짧은 머리 · suit 역할 의상 · work 정적 자세 · beret 머리 장비 · utility 착용 소품 · script 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "23b9e179546a009e204b4d6a8449410ea92010500c41511d508e10b1f6dd6fd4",
-  "fileSHA256": "347eb59bb0bd9d27f2868b9883eafee813fc359c62da5e9c65df41d59478757b",
+  "geometrySHA256": "8b2a0d4676960f8130b0054426cfda4812836bd0cb488fc6a666a5721afa4d43",
+  "fileSHA256": "6e5aa760e5c693a38abd99b949f8eb952df90c78542cce77f70e78e14a6231bc",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "102-theatre-actor/ew3d-c132-theatre-actor-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

@@ -1,0 +1,52 @@
+{
+  "number": 980,
+  "assetId": "ew3d-bld-cct-t01-06-b-v1",
+  "candidateId": "T01-06",
+  "groupId": "T01",
+  "domain": "교통",
+  "family": "버스·도로 여객",
+  "name": "공항버스 터미널",
+  "koreanName": "공항버스 터미널",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "terminal",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/승하차 구조물",
+  "visualFocus": "버스 회차·승강장 캐노피·매표 홀",
+  "sourceRefs": [
+    "transport",
+    "industry"
+  ],
+  "glb": "T01/ew3d-bld-cct-t01-06-b-v1.glb",
+  "preview": "T01/ew3d-bld-cct-t01-06-b-v1-preview.png",
+  "rearPreview": "T01/ew3d-bld-cct-t01-06-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 10.414,
+    "depth": 7.126,
+    "height": 4.0983
+  },
+  "dimensions": {
+    "width": 10.414,
+    "depth": 7.126,
+    "height": 4.0983
+  },
+  "entrance": {
+    "x": 0.075,
+    "y": 0.18,
+    "z": 3.713,
+    "side": "+Z"
+  },
+  "triangles": 852,
+  "bytes": 113648,
+  "geometrySHA256": "186b8b202e18208db3bf2404174e8baaf8e7c0ea7ffc71c304d26297c7747c5a",
+  "fileSHA256": "0c1005667e3ce33c8bafe49a846f41a4fcb97d8ce43781579cf316ed7cb087b1",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

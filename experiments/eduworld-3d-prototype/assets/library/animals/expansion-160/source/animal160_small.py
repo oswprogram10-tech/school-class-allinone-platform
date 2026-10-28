@@ -19,7 +19,7 @@ def arthropod(n):
             m.feature('대부분 몸통 마디당 두 쌍의 짧은 다리·둥근 분절·더듬이');m.anatomy.update({'bodyPlan':'millipede','trunkSegmentsRepresented':17,'legPairPattern':'simplified: first 3 leg-bearing rings one pair; remaining middle rings two pairs; terminal rings legless'})
         scale_model(m,.18 if n==159 else .13);return m
     if n in(157,158):
-        spider=n==157;bc=vec((0,.18,-.10));m.ell(bc,(.16,.13,.20 if spider else .28),col);hc=vec((0,.18,.17));m.ell(hc,(.13,.10,.15),col)
+        spider=n==157;bc=vec((0,.18,-.10));m.ell(bc,(.16,.13,.20 if spider else .28),col);hc=vec((0,.18,.17));m.head(hc,(.13,.10,.15),col)
         for s in(-1,1):
             for j in range(4):
                 z=.22-j*.10;root=vec((s*.08,.18,z));mid=root+[s*.22,.08,.09-j*.06];end=root+[s*.35,-.16,.17-j*.11];tube(m,[root,mid,end],[.016,.012,.007],col)
@@ -31,7 +31,7 @@ def arthropod(n):
                 rod(m,hc+[s*.05,0,.12],hc+[s*.09,-.02,.23],.015,col)
         if spider:
             for j in range(4):
-                for s in(-1,1):m.ell(hc+[s*(.025+j*.018),.05,.115-j*.013],(.009,.009,.009),DARK,rings=3,sides=6)
+                for s in(-1,1):m.eye(hc+[s*(.025+j*.018),.05,.115-j*.013],(.009,.009,.009),(s*.35,.20,.92),name='eye.'+str(s)+'.'+str(j))
             m.feature('머리가슴·큰 배·여덟 보행 다리·더듬이 없음');m.anatomy.update({'bodyPlan':'spider','walkingLegCount':8,'antennaCount':0,'eyeCountRepresented':8})
         else:
             pts=[(0,.19,-.30),(0,.27,-.48),(0,.47,-.54),(0,.65,-.43),(0,.63,-.27)]
@@ -47,9 +47,9 @@ def arthropod(n):
     if n in(151,152):ar=vec((.07,.07,.38))
     if n in(153,154,155):ar=vec((.11,.10,.23))
     if n==149:ar=vec((.19,.17,.22))
-    m.ell(abd,ar,col,rings=6,sides=12);m.ell(thor,(.12,.12,.14),col);m.ell(head,(.12,.10,.12),col)
+    m.ell(abd,ar,col,rings=6,sides=12);m.ell(thor,(.12,.12,.14),col);m.head(head,(.12,.10,.12),col)
     for s in(-1,1):
-        m.ell(head+[s*.09,.025,.045],(.045,.05,.035),DARK,rings=4,sides=8)
+        m.eye(head+[s*.09,.025,.045],(.045,.05,.035),(s*.85,.10,.50),compound=True)
         antenna=head+[s*.055,.06,.07];tube(m,[antenna,antenna+[s*.065,.11,.08],antenna+[s*.10,.11,.16]],[.008,.006,.004],col)
         for j in range(3):
             root=thor+[s*.08,-.02,.09-j*.09];mid=root+[s*.16,.01,.10-j*.08];end=root+[s*.24,-.17,.15-j*.12]
@@ -66,8 +66,13 @@ def arthropod(n):
         m.feature('세 몸 구역·여섯 다리·두 쌍의 밝은 불투명 날개·배의 줄')
     elif n in(147,148):
         for s in(-1,1):
-            sheet(m,[(s*.07,.30,.09),(s*.45,.32,.44),(s*.64,.31,.13),(s*.41,.30,-.20)],.012,col)
-            sheet(m,[(s*.08,.30,-.03),(s*.37,.30,-.17),(s*.38,.30,-.43),(s*.15,.30,-.39)],.012,'D8C4C5' if n==147 else 'D0C4AF')
+            # Lobed fore/hindwing outlines replace the rectangular kite silhouettes.
+            fore=[(.07,.09),(.20,.33),(.38,.46),(.52,.43),(.61,.31),(.62,.16),(.54,.02),(.38,-.14),(.10,-.07)]
+            hind=[(.08,-.03),(.30,-.12),(.43,-.24),(.43,-.38),(.33,-.46),(.20,-.44),(.11,-.30)]
+            if n==148:fore=[(x*.94,z*.77) for x,z in fore]
+            sheet(m,[(s*x,.30+.024*x,z) for x,z in fore],.009,col)
+            sheet(m,[(s*x,.30-.016*x,z) for x,z in hind],.009,'D8C4C5' if n==147 else 'D0C4AF')
+            for x,z in fore[2:6]:rod(m,(s*.10,.314,.04),(s*x,.32,z),.0035,CREAM,sides=6)
             for j in range(3):m.ell((s*(.23+j*.10),.32,.20-j*.08),(.042,.009,.05),CREAM,rings=3,sides=8)
         m.feature('넓은 앞·뒷날개 네 장·가는 더듬이' if n==147 else '넓게 편 네 날개·굵은 몸·털 같은 짧은 더듬이')
     elif n in(149,150,156):
@@ -90,7 +95,7 @@ def arthropod(n):
     elif n==152:
         ell_between(m,thor,head,.055,.055,col);m.feature('길게 선 앞가슴·접힌 낫 앞다리·네 보행 다리·긴 배')
     elif n==153:
-        m.ell((0,.19,-.095),(.05,.055,.06),col);m.feature('뚜렷한 잘록허리·둥근 배·꺾인 더듬이·여섯 다리')
+        m.ell((0,.19,-.095),(.035,.045,.052),col);m.feature('뚜렷한 잘록허리·둥근 배·꺾인 더듬이·여섯 다리')
     elif n in(154,155):
         for s in(-1,1):flipper(m,thor+[s*.07,.09,0],abd+[s*.07,.05,-.13],.13,col)
         if n==155:

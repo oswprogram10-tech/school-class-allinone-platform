@@ -17,7 +17,7 @@ test('EduWorld keeps relative HTML and receives a class-, actor-, role-, method-
   const html = '<!doctype html><head></head><script src="./src/app.js"></script>';
   const engine = {id:'eduworld-3d', instance:'instance-a', port:13866,
     scope:{class_id:'class-a'}, secret:'synthetic-secret-for-eduworld'};
-  assert.equal(rewriteHtml(html, engine, 'https://school.invalid', 'https://school.invalid'), html);
+  assert.equal(rewriteHtml(html, engine, 'https://school.invalid', 'https://school.invalid', {role:'student'}), html);
 
   const headers = childHeaders({method:'POST', headers:{cookie:'private', authorization:'bearer', 'x-forwarded-host':'forged'}},
     engine, {role:'student', actor_id:'student-a', display_name:'합성 학생'}, '/api/connect');

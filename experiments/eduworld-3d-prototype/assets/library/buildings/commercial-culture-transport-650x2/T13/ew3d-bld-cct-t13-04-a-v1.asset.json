@@ -1,0 +1,52 @@
+{
+  "number": 1223,
+  "assetId": "ew3d-bld-cct-t13-04-a-v1",
+  "candidateId": "T13-04",
+  "groupId": "T13",
+  "domain": "교통",
+  "family": "항만 운영·정비",
+  "name": "예선 승무원동",
+  "koreanName": "예선 승무원동",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "office",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "해상 시야·작업동·장비 반입",
+  "sourceRefs": [
+    "port",
+    "industry"
+  ],
+  "glb": "T13/ew3d-bld-cct-t13-04-a-v1.glb",
+  "preview": "T13/ew3d-bld-cct-t13-04-a-v1-preview.png",
+  "rearPreview": "T13/ew3d-bld-cct-t13-04-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.28,
+    "depth": 4.66,
+    "height": 3.68
+  },
+  "dimensions": {
+    "width": 5.28,
+    "depth": 4.66,
+    "height": 3.68
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.47,
+    "side": "+Z"
+  },
+  "triangles": 1096,
+  "bytes": 144324,
+  "geometrySHA256": "689750fc3f87e71b7ec908e3ae9b4f30b8dc7b5239bc37ce1060a77a443eedbe",
+  "fileSHA256": "8b4cd08d52a690bf5ec2d65d40c066bdb5f8b7e449e2e383418ab5ee40c4a428",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

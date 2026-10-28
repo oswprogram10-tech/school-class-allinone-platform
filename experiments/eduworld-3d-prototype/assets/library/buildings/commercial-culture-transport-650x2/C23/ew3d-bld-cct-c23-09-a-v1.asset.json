@@ -1,0 +1,52 @@
+{
+  "number": 509,
+  "assetId": "ew3d-bld-cct-c23-09-a-v1",
+  "candidateId": "C23-09",
+  "groupId": "C23",
+  "domain": "상업·생활",
+  "family": "대여·재사용·무인 영업",
+  "name": "무인 문구점",
+  "koreanName": "무인 문구점",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "shop",
+  "interiorType": "shop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "공유 반납창·보관함·가변 진열",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C23/ew3d-bld-cct-c23-09-a-v1.glb",
+  "preview": "C23/ew3d-bld-cct-c23-09-a-v1-preview.png",
+  "rearPreview": "C23/ew3d-bld-cct-c23-09-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.6,
+    "depth": 5.045,
+    "height": 3.33
+  },
+  "dimensions": {
+    "width": 5.6,
+    "depth": 5.045,
+    "height": 3.33
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.2775,
+    "side": "+Z"
+  },
+  "triangles": 576,
+  "bytes": 78820,
+  "geometrySHA256": "4419c66446b239696e010ba73415d30d4f7f3246193290b2bb1d54799946316b",
+  "fileSHA256": "a3fa9c5d8b2a78364c491d8126157dd5bdf0ac1458d12735a8d7aeed9642c82c",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

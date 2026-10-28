@@ -1,0 +1,53 @@
+{
+  "candidateId": "INF-02",
+  "assetId": "ew3d-landmark-inf-02-v1",
+  "phase": 3,
+  "koreanName": "타워 브리지",
+  "englishName": "Tower Bridge London",
+  "group": "교통·인프라",
+  "glb": "INF-02/ew3d-landmark-inf-02-v1.glb",
+  "preview": "INF-02/ew3d-landmark-inf-02-v1-preview.png",
+  "sidePreview": "INF-02/ew3d-landmark-inf-02-v1-side.png",
+  "rearPreview": "INF-02/ew3d-landmark-inf-02-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 27.0,
+    "depth": 5.8,
+    "height": 10.6
+  },
+  "triangles": 2604,
+  "bytes": 334312,
+  "fileSHA256": "ae1c7559e6facd7107194e847e675fcea1fa5475fa5db1105c9513e10d6f4834",
+  "geometrySHA256": "f7518caa7da141a94f66b9652cfc1adf8dbb529247a1bd02ffb2e0f9f0542ea8",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 0.0,
+    "side": "+Z",
+    "source": "authored ground approach"
+  },
+  "interiorType": "none",
+  "collisionRecommendation": "non-blocking decorative open structure; no indoor portal",
+  "recommendedDisplayScale": 0.8,
+  "designFeatures": [
+    "두 탑·상부 연결·닫힌 가동 상판",
+    "타워와 가동부를 분리; 개폐는 별도 기능",
+    "교량 연결체; 동작 구현 별도"
+  ],
+  "landmarkStructure": {
+    "stoneTowers": 2,
+    "upperWalkways": true,
+    "bascules": "closed static"
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.towerbridge.org.uk/stories/engineering"
+  ],
+  "sourceScope": "교량 연결체; 동작 구현 별도",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "phase 3 ready for user review"
+}

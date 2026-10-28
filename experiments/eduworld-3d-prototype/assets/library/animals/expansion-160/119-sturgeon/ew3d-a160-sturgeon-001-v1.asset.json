@@ -30,15 +30,15 @@
     "depth": 1.319,
     "height": 0.3396
   },
-  "triangles": 732,
-  "bytes": 101500,
+  "triangles": 1516,
+  "bytes": 201184,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.054965664669133926,
-        0.1589305093616773,
-        0.39382580529260547
+        -0.06272563005027043,
+        0.16288736104685647,
+        0.4112279989040228
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.05496566466913387,
-        0.1589305093616773,
-        0.39382580529260547
+        0.06007423622169893,
+        0.16288736104685647,
+        0.4147631906754514
       ],
       "kind": "eye-reference",
       "normal": [
@@ -99,9 +99,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "등 갑판·긴 주둥이·상어형 꼬리"
+    "등 갑판·긴 주둥이·상어형 꼬리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 119,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.17,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "bodyPlan": "fish",
     "pectoralFinCount": 2,
@@ -109,12 +117,22 @@
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "5f93fe59dd796c2c3c016306ebcbcc7eb225743830191a55bf850a5eb5f82cb6",
-  "fileSHA256": "a7fabf65c5204066a8891143148f1369aae0dca52e4a40149ce6cb3715a9dfc3",
+  "geometrySHA256": "9e757558b7c578c3730d13ed93779e0ae62d68fbdda3f51e041221cd8b742230",
+  "fileSHA256": "9401daa40d3065942e1aaec1d9d4664454d7674a1bb7e26052300d607841f11f",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "119-sturgeon/ew3d-a160-sturgeon-001-v1-side.png",
+  "visualSignature": "등 갑판·긴 주둥이·상어형 꼬리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 119,
+    "face": "작은 옆눈을 긴 주둥이와 분리",
+    "identity": "긴 주둥이와 몸의 등판을 유지",
+    "caution": "주둥이를 둥글게 잘라 일반 물고기와 같게 하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

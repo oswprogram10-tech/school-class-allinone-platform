@@ -1,0 +1,124 @@
+{
+  "number": 78,
+  "typeNumber": 22,
+  "family": "linked-towers",
+  "typeName": "연결된 복수 타워 주거",
+  "groupNumber": 3,
+  "group": "저층~고층 공동주택",
+  "variant": 2,
+  "variantName": "공유 저층 연결부",
+  "name": "연결된 복수 타워 주거 · 공유 저층 연결부",
+  "features": "공유 저층 연결부",
+  "assetId": "ew3d-bld-res-urban-linked-towers-002-v1",
+  "glb": "22-linked-towers/ew3d-bld-res-urban-linked-towers-002-v1.glb",
+  "dimensions": {
+    "width": 10.8,
+    "depth": 6.52,
+    "height": 20.24
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 3.18,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 18248,
+  "bytes": 2306000,
+  "geometrySHA256": "f5ac93bae0ae516da89996f6c309ca23e9d4c3929a8dfb5eae5775a76e8602f3",
+  "fileSHA256": "153b7c5cb3eca7123758ca4e4362b68af812c579d66a397284a1b30ff2e89fb7",
+  "preview": "22-linked-towers/ew3d-bld-res-urban-linked-towers-002-v1-oblique.png",
+  "frontPreview": "22-linked-towers/ew3d-bld-res-urban-linked-towers-002-v1-front.png",
+  "sidePreview": "22-linked-towers/ew3d-bld-res-urban-linked-towers-002-v1-side.png",
+  "koreanName": "연결된 복수 타워 주거",
+  "englishName": "urban linked-towers structure 2",
+  "dimensionsGameUnits": {
+    "width": 10.8,
+    "depth": 6.52,
+    "height": 20.24
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        0.985,
+        -0.26
+      ],
+      "size": [
+        10.4,
+        1.65,
+        5.6
+      ],
+      "rotation": 0,
+      "floors": 1
+    },
+    {
+      "center": [
+        -3.2,
+        10.06,
+        -0.46
+      ],
+      "size": [
+        3.8,
+        16.5,
+        4.3
+      ],
+      "rotation": 0,
+      "floors": 10
+    },
+    {
+      "center": [
+        3.2,
+        10.885,
+        -0.46
+      ],
+      "size": [
+        3.8,
+        18.15,
+        4.3
+      ],
+      "rotation": 0,
+      "floors": 11
+    },
+    {
+      "center": [
+        0.0,
+        4.285,
+        -0.26
+      ],
+      "size": [
+        3.4,
+        4.949999999999999,
+        2.5
+      ],
+      "rotation": 0,
+      "floors": 3
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 22,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

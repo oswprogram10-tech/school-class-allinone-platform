@@ -1,0 +1,110 @@
+{
+  "number": 40,
+  "typeNumber": 12,
+  "family": "mews",
+  "typeName": "미우스·골목 주택",
+  "groupNumber": 2,
+  "group": "연결·다세대 주거",
+  "variant": 3,
+  "variantName": "작은 안뜰",
+  "name": "미우스·골목 주택 · 작은 안뜰",
+  "features": "작은 안뜰",
+  "assetId": "ew3d-bld-res-urban-mews-003-v1",
+  "glb": "12-mews/ew3d-bld-res-urban-mews-003-v1.glb",
+  "dimensions": {
+    "width": 6.3,
+    "depth": 4.9,
+    "height": 3.74
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 2.8,
+    "side": "+Z"
+  },
+  "interiorType": "courtyard",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 3096,
+  "bytes": 396696,
+  "geometrySHA256": "92d332dca3f828c265d4f5998c00368a92fa01b2a06fbefcd1ae3de4c8ab6ea9",
+  "fileSHA256": "3a309dd16d8d16fc79d5d3cfab6cfd341808e1fd4e73d43c3e0e375892cf3711",
+  "preview": "12-mews/ew3d-bld-res-urban-mews-003-v1-oblique.png",
+  "frontPreview": "12-mews/ew3d-bld-res-urban-mews-003-v1-front.png",
+  "sidePreview": "12-mews/ew3d-bld-res-urban-mews-003-v1-side.png",
+  "koreanName": "미우스·골목 주택",
+  "englishName": "urban mews structure 3",
+  "dimensionsGameUnits": {
+    "width": 6.3,
+    "depth": 4.9,
+    "height": 3.74
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.81,
+        -1.475
+      ],
+      "size": [
+        5.9,
+        3.3,
+        1.55
+      ],
+      "rotation": 0,
+      "floors": 2
+    },
+    {
+      "center": [
+        -2.175,
+        1.81,
+        0.775
+      ],
+      "size": [
+        1.55,
+        3.3,
+        2.95
+      ],
+      "rotation": 0,
+      "floors": 2
+    },
+    {
+      "center": [
+        2.175,
+        1.81,
+        0.775
+      ],
+      "size": [
+        1.55,
+        3.3,
+        2.95
+      ],
+      "rotation": 0,
+      "floors": 2
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 12,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

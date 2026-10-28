@@ -1,0 +1,52 @@
+{
+  "number": 130,
+  "assetId": "ew3d-bld-cct-c06-05-b-v1",
+  "candidateId": "C06-05",
+  "groupId": "C06",
+  "domain": "상업·생활",
+  "family": "간편식·식음 영업 형태",
+  "name": "샐러드가게",
+  "koreanName": "샐러드가게",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "restaurant",
+  "interiorType": "cafe",
+  "assetUnit": "점포 유형",
+  "visualFocus": "주문창·회차 동선·포장 픽업문",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C06/ew3d-bld-cct-c06-05-b-v1.glb",
+  "preview": "C06/ew3d-bld-cct-c06-05-b-v1-preview.png",
+  "rearPreview": "C06/ew3d-bld-cct-c06-05-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.0246,
+    "depth": 5.2671,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 7.0246,
+    "depth": 5.2671,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 2.20855,
+    "side": "+Z"
+  },
+  "triangles": 1038,
+  "bytes": 137152,
+  "geometrySHA256": "4ea25f8fa2c4b875f68c712909a628f4c2ae24ffe21917ca93e881d72c3c3b41",
+  "fileSHA256": "08bd3f3bb378af871dc587bd3c8f90fb754fc1e4e79fafd42e70e762a77c2118",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

@@ -1,0 +1,52 @@
+{
+  "number": 942,
+  "assetId": "ew3d-bld-cct-l19-09-b-v1",
+  "candidateId": "L19-09",
+  "groupId": "L19",
+  "domain": "문화·여가",
+  "family": "휴양·치유·야외 레저",
+  "name": "서핑클럽하우스",
+  "koreanName": "서핑클럽하우스",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "lodge",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "접수·탈의·장비대여·지형 연결",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L19/ew3d-bld-cct-l19-09-b-v1.glb",
+  "preview": "L19/ew3d-bld-cct-l19-09-b-v1-preview.png",
+  "rearPreview": "L19/ew3d-bld-cct-l19-09-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.9744,
+    "depth": 6.1416,
+    "height": 4.43
+  },
+  "dimensions": {
+    "width": 6.9744,
+    "depth": 6.1416,
+    "height": 4.43
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.8458,
+    "side": "+Z"
+  },
+  "triangles": 1694,
+  "bytes": 219780,
+  "geometrySHA256": "ef3d150c0eaa7f1d1a2ae06c8dced4f7f8bc9d46447b4b487103d3240fbaaf78",
+  "fileSHA256": "9193c89b08128a106576f5c25dab96a9d647afff9bdd76ac1bdfb10ef8805598",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

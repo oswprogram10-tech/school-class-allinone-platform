@@ -21,36 +21,36 @@
   "glb": "112-athletics-runner/ew3d-c132-athletics-runner-001-v1.glb",
   "preview": "112-athletics-runner/ew3d-c132-athletics-runner-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.7661,
-    "depth": 0.3571,
+    "width": 0.7855,
+    "depth": 0.3037,
     "height": 1.714
   },
   "nominalBodyHeightGameUnits": 1.714,
-  "triangles": 878,
-  "bytes": 120852,
+  "triangles": 3088,
+  "bytes": 399560,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.2752786004431875,
-        0.9198038084246971,
-        0.06311031400603438
+        -0.28496495117128995,
+        0.9550176741956744,
+        0.05120089561269475
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.2884721208493687,
-        0.9198038084246971,
-        0.11750731342900032
+        0.3003684620454137,
+        0.9550176741956744,
+        0.10768043548448193
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.06164674816390305,
-        1.5241050201961914,
-        0.1699262401456766
+        -0.04873670840572764,
+        1.575984542567851,
+        0.11591617929851346
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.04516917797573918,
-        1.5241050201961914,
-        0.1699262401456766
+        0.03333319753160386,
+        1.575984542567851,
+        0.11591617929851346
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.008238785094081935,
-        1.50333525678015,
-        -0.0011770489483799301
+        -0.007701755437061891,
+        1.5608891019112097,
+        -0.0155476515085083
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.008238785094081935,
+        -0.007701755437061891,
         0.0,
-        0.03343922341168932
+        0.020393873864447187
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.12197796570573802,
+        -0.12579533880534421,
         0.0,
-        0.03343922341168932
+        0.020393873864447187
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.10550039551757415,
+        0.11039182793122043,
         0.0,
-        0.03343922341168932
+        0.020393873864447187
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.008238785094081935,
-        1.0088170802077323,
-        0.5724640358756247
+        -0.007701755437061891,
+        1.047438739440417,
+        0.5800547689576111
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.008238785094081935,
+        -0.007701755437061891,
         0.05,
-        0.17856108049365965
+        0.1518371666569701
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,7 +137,8 @@
     "sport 역할 의상",
     "single 정적 자세",
     "baton 손 도구",
-    "baton 역할 소품"
+    "baton 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "sport",
@@ -146,7 +147,7 @@
     "secondary": "none",
     "pose": "single"
   },
-  "visualSignature": "짧은 머리 · sport 역할 의상 · single 정적 자세 · baton 손 도구 · baton 역할 소품",
+  "visualSignature": "짧은 머리 · sport 역할 의상 · single 정적 자세 · baton 손 도구 · baton 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -154,13 +155,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "8ec9468f26090d37d07ff048b12c6b389385ad5d896ee872888b14cc1bccbc46",
-  "fileSHA256": "ec1b157cd24a69f80732cb8cc1ca3f4acb1b35b9a6ae42ab273b02e1c03bfd93",
+  "geometrySHA256": "d7ffc745141b642f25f7fe83366ce2a56f6387851c702c9b1084e0e181baa51c",
+  "fileSHA256": "5742437f583287217995412a572e5818e3e83d20306037bbaf179b84aa99aa1e",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "112-athletics-runner/ew3d-c132-athletics-runner-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

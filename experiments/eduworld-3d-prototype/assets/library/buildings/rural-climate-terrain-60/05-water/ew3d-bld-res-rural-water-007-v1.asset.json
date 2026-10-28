@@ -1,0 +1,68 @@
+{
+  "number": 47,
+  "family": "water",
+  "group": "수변·홍수",
+  "name": "가이드 기둥 수륙 주택",
+  "slug": "amphibious",
+  "features": "부력 기초·상승 유도 기둥·분리형 경사판",
+  "assetId": "ew3d-bld-res-rural-water-007-v1",
+  "glb": "05-water/ew3d-bld-res-rural-water-007-v1.glb",
+  "dimensions": {
+    "width": 4.13,
+    "depth": 5.0797,
+    "height": 3.6
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 2.57015,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "water",
+    "runtime": "land-display-only",
+    "needs": [
+      "water-level anchoring",
+      "shore connection",
+      "walkable deck"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 1046,
+  "bytes": 138060,
+  "geometrySHA256": "3b3606523187111ca9b04ad98e5183cc879bb9843848339652b1da03c58187f6",
+  "fileSHA256": "87e7db9b3a9a723f74a7c41656d6f6d1c4f2667af3d92e94860509a02ce7b40b",
+  "preview": "05-water/ew3d-bld-res-rural-water-007-v1-preview.png",
+  "rearPreview": "05-water/ew3d-bld-res-rural-water-007-v1-rear.png",
+  "koreanName": "가이드 기둥 수륙 주택",
+  "englishName": "rural water amphibious",
+  "dimensionsGameUnits": {
+    "width": 4.13,
+    "depth": 5.0797,
+    "height": 3.6
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.55,
+        -0.3899
+      ],
+      "size": [
+        3.2,
+        1.8,
+        2.9
+      ],
+      "rotation": 0
+    }
+  ]
+}

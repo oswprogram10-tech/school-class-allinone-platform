@@ -1,0 +1,52 @@
+{
+  "number": 377,
+  "assetId": "ew3d-bld-cct-c17-07-a-v1",
+  "candidateId": "C17-07",
+  "groupId": "C17",
+  "domain": "상업·생활",
+  "family": "숙박·방문객 체류",
+  "name": "게스트하우스",
+  "koreanName": "게스트하우스",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "hotel",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물",
+  "visualFocus": "객실 반복·로비·차양·서비스 출입",
+  "sourceRefs": [
+    "hotel",
+    "industry"
+  ],
+  "glb": "C17/ew3d-bld-cct-c17-07-a-v1.glb",
+  "preview": "C17/ew3d-bld-cct-c17-07-a-v1-preview.png",
+  "rearPreview": "C17/ew3d-bld-cct-c17-07-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.24,
+    "depth": 6.17,
+    "height": 7.25
+  },
+  "dimensions": {
+    "width": 6.24,
+    "depth": 6.17,
+    "height": 7.25
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.235,
+    "side": "+Z"
+  },
+  "triangles": 592,
+  "bytes": 80828,
+  "geometrySHA256": "8de46f6852e7024f21be99235f7c403139de1cc7e1f35282800fcd124beebc36",
+  "fileSHA256": "2a82e3ed61fa40f6180afc5eef0ce360509a1c79e9b28897d68eaff1922fc0b6",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

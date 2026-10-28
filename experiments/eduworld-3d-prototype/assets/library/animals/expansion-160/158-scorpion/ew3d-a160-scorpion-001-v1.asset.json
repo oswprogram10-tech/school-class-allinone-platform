@@ -26,75 +26,75 @@
   "glb": "158-scorpion/ew3d-a160-scorpion-001-v1.glb",
   "preview": "158-scorpion/ew3d-a160-scorpion-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.1308,
-    "depth": 0.1781,
-    "height": 0.0992
+    "width": 0.1309,
+    "depth": 0.1782,
+    "height": 0.0991
   },
-  "triangles": 1216,
-  "bytes": 163204,
+  "triangles": 2452,
+  "bytes": 319704,
   "frontAxis": "+Z",
   "anchors": {
     "walking-leg.-1.0": {
       "position": [
         -0.0645,
-        0.000563498804212199,
-        0.05563488485212212
+        0.00046909148728572136,
+        0.05556613097009711
       ],
       "kind": "limb-tip"
     },
     "walking-leg.-1.1": {
       "position": [
         -0.0645,
-        0.000563498804212199,
-        0.02413488485212212
+        0.00046909148728572136,
+        0.024066130970097115
       ],
       "kind": "limb-tip"
     },
     "walking-leg.-1.2": {
       "position": [
         -0.0645,
-        0.000563498804212199,
-        -0.007365115147877878
+        0.00046909148728572136,
+        -0.007433869029902884
       ],
       "kind": "limb-tip"
     },
     "walking-leg.-1.3": {
       "position": [
         -0.0645,
-        0.000563498804212199,
-        -0.03886511514787788
+        0.00046909148728572136,
+        -0.03893386902990289
       ],
       "kind": "limb-tip"
     },
     "walking-leg.1.0": {
       "position": [
         0.0645,
-        0.000563498804212199,
-        0.05563488485212212
+        0.00046909148728572136,
+        0.05556613097009711
       ],
       "kind": "limb-tip"
     },
     "walking-leg.1.1": {
       "position": [
         0.0645,
-        0.000563498804212199,
-        0.02413488485212212
+        0.00046909148728572136,
+        0.024066130970097115
       ],
       "kind": "limb-tip"
     },
     "walking-leg.1.2": {
       "position": [
         0.0645,
-        0.000563498804212199,
-        -0.007365115147877878
+        0.00046909148728572136,
+        -0.007433869029902884
       ],
       "kind": "limb-tip"
     },
     "walking-leg.1.3": {
       "position": [
         0.0645,
-        0.000563498804212199,
-        -0.03886511514787788
+        0.00046909148728572136,
+        -0.03893386902990289
       ],
       "kind": "limb-tip"
     },
@@ -117,8 +117,8 @@
     "front-direction": {
       "position": [
         0.0,
-        0.0496155329432048,
-        0.08903737708807209
+        0.04956832928474156,
+        0.08910613097009709
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,22 +137,38 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "여덟 보행 다리·집게 한 쌍·등으로 굽은 분절 꼬리"
+    "여덟 보행 다리·집게 한 쌍·등으로 굽은 분절 꼬리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 158,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 0,
     "bodyPlan": "scorpion",
     "walkingLegCount": 8,
     "pedipalpPairCount": 1,
     "antennaCount": 0
   },
-  "recommendedDisplayScale": 1.6846857455338806,
+  "recommendedDisplayScale": 1.6833858497384218,
   "appliedScale": 1.0,
-  "geometrySHA256": "dae36da8ab87f027eff236833a9c7dd9dfe6726c46f871938bd43968ee01bfbd",
-  "fileSHA256": "c4dafc6a253bbab751bdc9f04f88fcf87260e94e0625a14c0793d857759a024c",
+  "geometrySHA256": "d5a4bb1bd8723788c381feb57907a4fd6a1bbe2083fb6c8839a892cbfcc1b082",
+  "fileSHA256": "2aae7591bde1a6d42b1b228b93df14878c7f9397bdcc03dc2fcadeb671c1a289",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "158-scorpion/ew3d-a160-scorpion-001-v1-side.png",
+  "visualSignature": "여덟 보행 다리·집게 한 쌍·등으로 굽은 분절 꼬리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 158,
+    "face": "작은 눈이 머리가슴에서 읽히게 명도만 조정",
+    "identity": "집게·여덟 보행 다리·굽은 꼬리 유지",
+    "caution": "집게를 눈·귀로 바꾸지 않고 눈 수를 근거 없이 단정하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

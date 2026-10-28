@@ -1,0 +1,52 @@
+{
+  "number": 1103,
+  "assetId": "ew3d-bld-cct-t07-06-a-v1",
+  "candidateId": "T07-06",
+  "groupId": "T07",
+  "domain": "교통",
+  "family": "도로 운영·유지",
+  "name": "터널 환기건물",
+  "koreanName": "터널 환기건물",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "vent-building",
+  "interiorType": "none",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "관제창·차고·설비실·도로 접속",
+  "sourceRefs": [
+    "transport",
+    "industry"
+  ],
+  "glb": "T07/ew3d-bld-cct-t07-06-a-v1.glb",
+  "preview": "T07/ew3d-bld-cct-t07-06-a-v1-preview.png",
+  "rearPreview": "T07/ew3d-bld-cct-t07-06-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 3.503,
+    "depth": 2.979,
+    "height": 5.26
+  },
+  "dimensions": {
+    "width": 3.503,
+    "depth": 2.979,
+    "height": 5.26
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 1.2495,
+    "side": "+Z"
+  },
+  "triangles": 356,
+  "bytes": 50360,
+  "geometrySHA256": "9be766c12c113c52b211aa694acf4801ecc853676081d0e9134d17445e410454",
+  "fileSHA256": "3a821729512ed5764d9d74a03ef81e19e9e3ff287300cf0a2b7e546e1271b0a0",
+  "collisionRecommendation": "non-blocking decorative open structure; no indoor portal",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

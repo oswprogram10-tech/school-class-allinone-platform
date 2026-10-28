@@ -1,0 +1,52 @@
+{
+  "number": 1040,
+  "assetId": "ew3d-bld-cct-t04-04-b-v1",
+  "candidateId": "T04-04",
+  "groupId": "T04",
+  "domain": "교통",
+  "family": "도시철도·노면전차",
+  "name": "도시철도 환승통로 출입동",
+  "koreanName": "도시철도 환승통로 출입동",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "entrance",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/승하차 구조물",
+  "visualFocus": "지상·고가·지하 전환·수직 출입",
+  "sourceRefs": [
+    "rail",
+    "transport"
+  ],
+  "glb": "T04/ew3d-bld-cct-t04-04-b-v1.glb",
+  "preview": "T04/ew3d-bld-cct-t04-04-b-v1-preview.png",
+  "rearPreview": "T04/ew3d-bld-cct-t04-04-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 3.6886,
+    "depth": 3.3126,
+    "height": 4.4
+  },
+  "dimensions": {
+    "width": 3.6886,
+    "depth": 3.3126,
+    "height": 4.4
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.4163,
+    "side": "+Z"
+  },
+  "triangles": 480,
+  "bytes": 66808,
+  "geometrySHA256": "01fe56686ac75be7a3451ac066e071f936292c983b0a1ff4356c047c9ad62d14",
+  "fileSHA256": "461c89d70c430f62958f964407c191918b5fbff4a8d3b61aeb6566c79e3c9b0a",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

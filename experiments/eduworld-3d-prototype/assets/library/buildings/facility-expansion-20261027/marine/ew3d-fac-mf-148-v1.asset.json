@@ -1,0 +1,75 @@
+{
+  "number": 78,
+  "researchId": "MF-148",
+  "assetId": "ew3d-fac-mf-148-v1",
+  "name": "어류 백신·검역 사육동",
+  "field": "해양·항만",
+  "family": "marine",
+  "group": "building.facility.marine",
+  "features": "분리 수조·위생 전실",
+  "drawnFunctionalFeatures": [
+    "pool",
+    "room",
+    "cleanroom"
+  ],
+  "assetUnit": "독립 건물+부속 설비",
+  "catalogueCategory": "building",
+  "glb": "marine/ew3d-fac-mf-148-v1.glb",
+  "gamePath": "assets/library/buildings/facility-expansion-20261027/marine/ew3d-fac-mf-148-v1.glb",
+  "dimensions": {
+    "width": 7.1827,
+    "depth": 6.2666,
+    "height": 3.379
+  },
+  "entrance": {
+    "x": -1.92955,
+    "y": 0.0,
+    "z": 2.0817,
+    "side": "+Z"
+  },
+  "interiorType": "transport",
+  "triangles": 776,
+  "bytes": 103280,
+  "geometrySHA256": "c34ae3649dfc114e11aabc0cea9af4119756b55408738f8e20efb53aa4e69ec7",
+  "fileSHA256": "e075904249f8d228de84a11ae47f08fc0e1029b57ba787b13310e47af34f6458",
+  "preview": "marine/ew3d-fac-mf-148-v1-oblique.png",
+  "frontPreview": "marine/ew3d-fac-mf-148-v1-front.png",
+  "sidePreview": "marine/ew3d-fac-mf-148-v1-side.png",
+  "sourceRefs": [
+    "port",
+    "epa",
+    "hatchery"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": false,
+  "koreanName": "어류 백신·검역 사육동",
+  "dimensionsGameUnits": {
+    "width": 7.1827,
+    "depth": 6.2666,
+    "height": 3.379
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": true,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "단일 주동과 최소 부속설비. 캠퍼스·대규모 단지 확장은 별도 계획.",
+  "comparison": {
+    "name": "수산물 위판장 · A · 기본형",
+    "id": "model:ew3d-bld-cct-c19-04-a-v1",
+    "assetId": "ew3d-bld-cct-c19-04-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/C19/ew3d-bld-cct-c19-04-a-v1.glb"
+  },
+  "differences": "보유 명세의 ‘수산물 위판장’와 비교해 분리 수조·위생 전실의 전용 구성은 명시되지 않았다. 별도 공정·장치와 배치 단위를 가진 후보로 분류했다. 메시를 직접 대조하면 일부가 이미 표현되어 있을 수 있다."
+}

@@ -1,0 +1,52 @@
+{
+  "number": 222,
+  "assetId": "ew3d-bld-cct-c10-05-b-v1",
+  "candidateId": "C10-05",
+  "groupId": "C10",
+  "domain": "상업·생활",
+  "family": "전자·통신·광학",
+  "name": "음향기기가게",
+  "koreanName": "음향기기가게",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "shop",
+  "interiorType": "shop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "전자제품 진열·상담창구·작업실",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C10/ew3d-bld-cct-c10-05-b-v1.glb",
+  "preview": "C10/ew3d-bld-cct-c10-05-b-v1-preview.png",
+  "rearPreview": "C10/ew3d-bld-cct-c10-05-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.6662,
+    "depth": 5.202,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 6.6662,
+    "depth": 5.202,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 2.176,
+    "side": "+Z"
+  },
+  "triangles": 952,
+  "bytes": 126252,
+  "geometrySHA256": "986840cf07deab038d35c06a324c2c34b80f6109abe8307a7b95005e02137000",
+  "fileSHA256": "b9238af1bd038cccba09f6ac2e83fdf8f6aa76007e2b9960ab2fa091acffd85d",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

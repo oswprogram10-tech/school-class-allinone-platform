@@ -1,0 +1,92 @@
+{
+  "number": 22,
+  "family": "dry",
+  "group": "고온·건조",
+  "name": "그늘 중정 주택",
+  "slug": "court",
+  "features": "세 면의 연결 거주동·중정 회랑",
+  "assetId": "ew3d-bld-res-rural-dry-002-v1",
+  "glb": "03-dry/ew3d-bld-res-rural-dry-002-v1.glb",
+  "dimensions": {
+    "width": 6.3,
+    "depth": 5.3,
+    "height": 2.43
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.15,
+    "z": 2.5,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "courtyard",
+  "triangles": 1156,
+  "bytes": 151740,
+  "geometrySHA256": "9325a7199ed7769d3f9a00319a10bdeb7cf79600cc6d1747a79487a40f8d3dc3",
+  "fileSHA256": "2ff3ff9289a6d55d59181067b3672c5a81edbc92576913532b25ce8456ed88f4",
+  "preview": "03-dry/ew3d-bld-res-rural-dry-002-v1-preview.png",
+  "rearPreview": "03-dry/ew3d-bld-res-rural-dry-002-v1-rear.png",
+  "koreanName": "그늘 중정 주택",
+  "englishName": "rural dry court",
+  "dimensionsGameUnits": {
+    "width": 6.3,
+    "depth": 5.3,
+    "height": 2.43
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.15,
+        -1.7
+      ],
+      "size": [
+        5.8,
+        2,
+        1.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -2.2,
+        1.15,
+        0.7
+      ],
+      "size": [
+        1.4,
+        2,
+        3.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        2.2,
+        1.15,
+        0.7
+      ],
+      "size": [
+        1.4,
+        2,
+        3.4
+      ],
+      "rotation": 0
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "number": 34,
+  "family": "tropical",
+  "group": "열대·다우",
+  "name": "높은 환기창 주택",
+  "slug": "clerestory",
+  "features": "단차 지붕·띠 환기창·그늘 포치",
+  "assetId": "ew3d-bld-res-rural-tropical-004-v1",
+  "glb": "04-tropical/ew3d-bld-res-rural-tropical-004-v1.glb",
+  "dimensions": {
+    "width": 3.985,
+    "depth": 3.935,
+    "height": 3.2983
+  },
+  "entrance": {
+    "x": -0.0075,
+    "y": 0.18,
+    "z": 1.6675,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 860,
+  "bytes": 114560,
+  "geometrySHA256": "b696da1402d342580d7d9b24247492b3a346f8ab279428846a7b2687a244724c",
+  "fileSHA256": "af944524bd4556023877d8cf114e88f151a4644736f0cdf49456a35f38e2417d",
+  "preview": "04-tropical/ew3d-bld-res-rural-tropical-004-v1-preview.png",
+  "rearPreview": "04-tropical/ew3d-bld-res-rural-tropical-004-v1-rear.png",
+  "koreanName": "높은 환기창 주택",
+  "englishName": "rural tropical clerestory",
+  "dimensionsGameUnits": {
+    "width": 3.985,
+    "depth": 3.935,
+    "height": 3.2983
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        -0.0075,
+        1.205,
+        -0.0225
+      ],
+      "size": [
+        3.6,
+        2.05,
+        3.0999999999999996
+      ],
+      "rotation": 0
+    }
+  ]
+}

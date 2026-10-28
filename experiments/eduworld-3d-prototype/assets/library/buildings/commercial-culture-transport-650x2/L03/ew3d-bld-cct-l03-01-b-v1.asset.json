@@ -1,0 +1,52 @@
+{
+  "number": 582,
+  "assetId": "ew3d-bld-cct-l03-01-b-v1",
+  "candidateId": "L03-01",
+  "groupId": "L03",
+  "domain": "문화·여가",
+  "family": "과학·자연사 전시",
+  "name": "종합과학관",
+  "koreanName": "종합과학관",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "museum",
+  "interiorType": "culture",
+  "assetUnit": "독립 건물",
+  "visualFocus": "큰 전시 홀·돔·체험 실험실",
+  "sourceRefs": [
+    "museums",
+    "bca"
+  ],
+  "glb": "L03/ew3d-bld-cct-l03-01-b-v1.glb",
+  "preview": "L03/ew3d-bld-cct-l03-01-b-v1-preview.png",
+  "rearPreview": "L03/ew3d-bld-cct-l03-01-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 9.212,
+    "depth": 8.451,
+    "height": 5.35
+  },
+  "dimensions": {
+    "width": 9.212,
+    "depth": 8.451,
+    "height": 5.35
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 4.14548,
+    "side": "+Z"
+  },
+  "triangles": 895,
+  "bytes": 119076,
+  "geometrySHA256": "ef0b182f071558e9bc5315fddbcdd3c1cb155c8bdf11a06105c827cdb52bf3d7",
+  "fileSHA256": "ec6e37172a06089f798232dc928f516e8ce6d1f4af4ef96ad208650abcfdacf7",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

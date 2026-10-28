@@ -1,0 +1,178 @@
+{
+  "candidateId": "SKY-15",
+  "assetId": "ew3d-landmark-sky-15-v1",
+  "koreanName": "터닝 토르소",
+  "englishName": "Turning Torso",
+  "group": "마천루·고층",
+  "glb": "SKY-15/ew3d-landmark-sky-15-v1.glb",
+  "preview": "SKY-15/ew3d-landmark-sky-15-v1-preview.png",
+  "sidePreview": "SKY-15/ew3d-landmark-sky-15-v1-side.png",
+  "rearPreview": "SKY-15/ew3d-landmark-sky-15-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.6,
+    "depth": 5.6,
+    "height": 23.9986
+  },
+  "triangles": 5015,
+  "bytes": 640788,
+  "geometrySHA256": "59509b743ddea7785a314eb79d93d15523d00fc0faffa3f514dc6121262164c1",
+  "fileSHA256": "ae8486f0d1d0165c630e0aa060939ae934181ee4bd73e4c23faec75a5a09f9fd",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 1.8439,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "office",
+  "collisionRecommendation": "blocking box footprint; authored ground entrance; shared single-floor educational interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "9개 층군",
+    "90도 회전",
+    "외부 지지 구조"
+  ],
+  "landmarkStructure": {
+    "boxUnits": 9,
+    "totalTwistDegrees": 90,
+    "externalSpine": true
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://calatrava.com/projects/turning-torso-malmoe.html"
+  ],
+  "sourceScope": "본체 한 동",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "phase": 1,
+  "entryDesign": {
+    "styleId": "sky-15-asym",
+    "description": "회전 모서리와 이어지는 비대칭 흰 현관",
+    "kind": "asym",
+    "canopy": "sloped",
+    "surround": "white",
+    "leafMaterial": "blueframe",
+    "leafWidth": 1.25,
+    "leafHeight": 1.9,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.13,
+      1.7239000538366283
+    ],
+    "portalBounds": {
+      "min": [
+        -0.8049999999999999,
+        0.18,
+        1.2008336334651046
+      ],
+      "max": [
+        0.8049999999999999,
+        2.3000000000000003,
+        1.6489000538366283
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.475,
+        0.34,
+        1.4404339200231009
+      ],
+      [
+        -0.475,
+        0.65,
+        1.3792284399339898
+      ],
+      [
+        -0.475,
+        1.05,
+        1.3408336334651048
+      ],
+      [
+        -0.475,
+        1.5,
+        1.3741847034283545
+      ],
+      [
+        -0.475,
+        1.85,
+        1.48921754233547
+      ],
+      [
+        0.0,
+        0.34,
+        1.4846669869298645
+      ],
+      [
+        0.0,
+        0.65,
+        1.4310466217521718
+      ],
+      [
+        0.0,
+        1.05,
+        1.3926518152832865
+      ],
+      [
+        0.0,
+        1.5,
+        1.349457658005791
+      ],
+      [
+        0.0,
+        1.85,
+        1.4882741566159072
+      ],
+      [
+        0.475,
+        0.34,
+        1.5289000538366284
+      ],
+      [
+        0.475,
+        0.65,
+        1.4828648035703536
+      ],
+      [
+        0.475,
+        1.05,
+        1.4444699971014683
+      ],
+      [
+        0.475,
+        1.5,
+        1.4012758398239729
+      ],
+      [
+        0.475,
+        1.85,
+        1.4873307708963441
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 4872,
+      "matchedOriginalBodyTriangles": 4872,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      1.82
+    ]
+  }
+}

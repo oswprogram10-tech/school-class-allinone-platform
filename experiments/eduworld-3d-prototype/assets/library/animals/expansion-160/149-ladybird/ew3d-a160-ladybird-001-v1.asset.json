@@ -27,58 +27,84 @@
   "preview": "149-ladybird/ew3d-a160-ladybird-001-v1-preview.png",
   "dimensionsGameUnits": {
     "width": 0.008,
-    "depth": 0.0114,
+    "depth": 0.0113,
     "height": 0.0048
   },
-  "triangles": 1183,
-  "bytes": 158596,
+  "triangles": 2324,
+  "bytes": 305072,
   "frontAxis": "+Z",
   "anchors": {
+    "eye.left": {
+      "position": [
+        -0.0018061205106696184,
+        0.003176605140811823,
+        0.0035933689575164554
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.8575365629190411,
+        0.10088665446106367,
+        0.5044332723053183
+      ]
+    },
     "leg.-1.0": {
       "position": [
         -0.003911111111111111,
-        3.4042496665646636e-05,
-        0.0029846466507239626
+        2.727015260163875e-05,
+        0.002918684505254519
       ],
       "kind": "limb-tip"
     },
     "leg.-1.1": {
       "position": [
         -0.003911111111111111,
-        3.4042496665646636e-05,
-        0.0004179799840572961
+        2.727015260163875e-05,
+        0.00035201783858785263
       ],
       "kind": "limb-tip"
     },
     "leg.-1.2": {
       "position": [
         -0.003911111111111111,
-        3.4042496665646636e-05,
-        -0.00214868668260937
+        2.727015260163875e-05,
+        -0.0022146488280788135
       ],
       "kind": "limb-tip"
+    },
+    "eye.right": {
+      "position": [
+        0.001658881865915609,
+        0.003176605140811823,
+        0.003843674653598272
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.8575365629190411,
+        0.10088665446106367,
+        0.5044332723053183
+      ]
     },
     "leg.1.0": {
       "position": [
         0.003911111111111111,
-        3.4042496665646636e-05,
-        0.0029846466507239626
+        2.727015260163875e-05,
+        0.002918684505254519
       ],
       "kind": "limb-tip"
     },
     "leg.1.1": {
       "position": [
         0.003911111111111111,
-        3.4042496665646636e-05,
-        0.0004179799840572961
+        2.727015260163875e-05,
+        0.00035201783858785263
       ],
       "kind": "limb-tip"
     },
     "leg.1.2": {
       "position": [
         0.003911111111111111,
-        3.4042496665646636e-05,
-        -0.00214868668260937
+        2.727015260163875e-05,
+        -0.0022146488280788135
       ],
       "kind": "limb-tip"
     },
@@ -101,8 +127,8 @@
     "front-direction": {
       "position": [
         0.0,
-        0.002375910137221712,
-        0.005693131127053814
+        0.0024162644696508083,
+        0.0056259514171476226
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -121,23 +147,41 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "둥근 딱지날개·좌우 검은 반점·여섯 다리"
+    "둥근 딱지날개·좌우 검은 반점·여섯 다리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 149,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.1,
+    "eyeStyle": "faceted compound eye with small reflection",
     "bodyPlan": "adult-insect",
     "legCount": 6,
     "antennaCount": 2,
     "visibleBodyRegions": 3,
     "wingCountRepresented": 0
   },
-  "recommendedDisplayScale": 26.347539983261328,
+  "recommendedDisplayScale": 26.662157007400985,
   "appliedScale": 1.0,
-  "geometrySHA256": "1f01634186c45c275f4bb8b3a8f25ee25d42684eb83a2bc675258dd5a20d7b40",
-  "fileSHA256": "789a2385e62313e3de7485a2a1d8860436ed189fb434f20db82fa8972932d0f8",
+  "geometrySHA256": "2afbdefc35b20375f150c477d38d28d4924645c6c9957980a498a38cecd4cc38",
+  "fileSHA256": "78abfc951d091575a19d180cc303755a34f81b4a4d3f1f75d7780140767e2eb5",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "149-ladybird/ew3d-a160-ladybird-001-v1-side.png",
+  "visualSignature": "둥근 딱지날개·좌우 검은 반점·여섯 다리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 149,
+    "face": "작은 겹눈을 머리에서 드러내고 머리를 둥글게",
+    "identity": "딱지날개의 검은 점과 둥근 몸 유지",
+    "caution": "날개 점을 눈으로 사용하거나 다리 수를 바꾸지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

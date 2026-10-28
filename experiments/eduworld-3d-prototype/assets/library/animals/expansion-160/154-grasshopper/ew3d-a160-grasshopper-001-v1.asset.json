@@ -27,58 +27,84 @@
   "preview": "154-grasshopper/ew3d-a160-grasshopper-001-v1-preview.png",
   "dimensionsGameUnits": {
     "width": 0.0447,
-    "depth": 0.0624,
-    "height": 0.0238
+    "depth": 0.0617,
+    "height": 0.0242
   },
-  "triangles": 1080,
-  "bytes": 145628,
+  "triangles": 2152,
+  "bytes": 283404,
   "frontAxis": "+Z",
   "anchors": {
+    "eye.left": {
+      "position": [
+        -0.009030602553348092,
+        0.015917526064358464,
+        0.020701715031289588
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.8575365629190411,
+        0.10088665446106367,
+        0.5044332723053183
+      ]
+    },
     "leg.-1.0": {
       "position": [
         -0.019555555555555555,
-        0.00020475237834922813,
-        0.017673233253619816
+        0.00017085112330754323,
+        0.01732829276997991
       ],
       "kind": "limb-tip"
     },
     "leg.-1.1": {
       "position": [
         -0.019555555555555555,
-        0.00020475237834922813,
-        0.004839899920286482
+        0.00017085112330754323,
+        0.0044949594366465746
       ],
       "kind": "limb-tip"
     },
     "leg.-1.2": {
       "position": [
         -0.022000000000000002,
-        0.00020475237834922813,
-        -0.023882322301935738
+        0.00017085112330754323,
+        -0.024227262785575646
       ],
       "kind": "limb-tip"
+    },
+    "eye.right": {
+      "position": [
+        0.008294409329578046,
+        0.015917526064358464,
+        0.021953243511698674
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.8575365629190411,
+        0.10088665446106367,
+        0.5044332723053183
+      ]
     },
     "leg.1.0": {
       "position": [
         0.019555555555555555,
-        0.00020475237834922813,
-        0.017673233253619816
+        0.00017085112330754323,
+        0.01732829276997991
       ],
       "kind": "limb-tip"
     },
     "leg.1.1": {
       "position": [
         0.019555555555555555,
-        0.00020475237834922813,
-        0.004839899920286482
+        0.00017085112330754323,
+        0.0044949594366465746
       ],
       "kind": "limb-tip"
     },
     "leg.1.2": {
       "position": [
         0.022000000000000002,
-        0.00020475237834922813,
-        -0.023882322301935738
+        0.00017085112330754323,
+        -0.024227262785575646
       ],
       "kind": "limb-tip"
     },
@@ -101,8 +127,8 @@
     "front-direction": {
       "position": [
         0.0,
-        0.011896820633619059,
-        0.031215655635269075
+        0.012098572528403718,
+        0.030864627329445428
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -121,23 +147,41 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "크게 접힌 뒷다리·길쭉한 몸·두 접힌 날개"
+    "크게 접힌 뒷다리·길쭉한 몸·두 접힌 날개",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 154,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.1,
+    "eyeStyle": "faceted compound eye with small reflection",
     "bodyPlan": "adult-insect",
     "legCount": 6,
     "antennaCount": 2,
     "visibleBodyRegions": 3,
     "wingCountRepresented": 2
   },
-  "recommendedDisplayScale": 4.805281098453757,
+  "recommendedDisplayScale": 4.859932323138637,
   "appliedScale": 1.0,
-  "geometrySHA256": "56a4a14da4e4617f13a83705bc2808e42b665695176a195e86783850984a86b0",
-  "fileSHA256": "87f15f9d3545b406419df9fa9d22117fc41e0f10ce79cb26aef1d335b7c0a647",
+  "geometrySHA256": "f27324105bfd6ea1c367614c08cba3dd3529eb45ad81ea98b03b82ad238a17f8",
+  "fileSHA256": "b7fc6d3a043739b5bae6241c4b530ab03fea4a3324a9b63fbd9e9b9b45de728f",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "154-grasshopper/ew3d-a160-grasshopper-001-v1-side.png",
+  "visualSignature": "크게 접힌 뒷다리·길쭉한 몸·두 접힌 날개 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 154,
+    "face": "옆 겹눈을 조금 키우고 머리를 부드럽게",
+    "identity": "짧은 더듬이와 큰 뒷다리, 접힌 날개 유지",
+    "caution": "귀뚜라미처럼 긴 더듬이로 통일하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

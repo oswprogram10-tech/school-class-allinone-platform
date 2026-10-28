@@ -1,0 +1,6274 @@
+[
+  {
+    "path": "assets/library/characters/ew3d-characters-student-001-v1.glb",
+    "triangles": 2910,
+    "min": [
+      -0.33934205841871845,
+      0.0,
+      -0.20361588163327723
+    ],
+    "max": [
+      0.33934205841871845,
+      1.37821,
+      0.20361588163327723
+    ]
+  },
+  {
+    "path": "assets/library/characters/ew3d-characters-student-002-v1.glb",
+    "triangles": 2822,
+    "min": [
+      -0.39741617854388533,
+      0.0,
+      -0.22632943034921923
+    ],
+    "max": [
+      0.39741617854388533,
+      1.430265,
+      0.22632943034921923
+    ]
+  },
+  {
+    "path": "assets/library/characters/ew3d-characters-student-003-v1.glb",
+    "triangles": 2958,
+    "min": [
+      -0.2705828827037774,
+      0.0,
+      -0.3007659428047102
+    ],
+    "max": [
+      0.2705828827037774,
+      1.40368,
+      0.3007659428047102
+    ]
+  },
+  {
+    "path": "assets/library/characters/ew3d-characters-teacher-001-v1.glb",
+    "triangles": 2834,
+    "min": [
+      -0.4025882140075489,
+      0.0,
+      -0.15563309582339435
+    ],
+    "max": [
+      0.4025882140075489,
+      1.669436,
+      0.15563309582339435
+    ]
+  },
+  {
+    "path": "assets/library/characters/ew3d-characters-teacher-002-v1.glb",
+    "triangles": 2846,
+    "min": [
+      -0.32738162243125035,
+      0.0,
+      -0.34477774572144665
+    ],
+    "max": [
+      0.32738162243125035,
+      1.7182839999999997,
+      0.34477774572144665
+    ]
+  },
+  {
+    "path": "assets/library/characters/ew3d-characters-teacher-003-v1.glb",
+    "triangles": 2834,
+    "min": [
+      -0.3210137876700018,
+      0.0,
+      -0.2514166713958692
+    ],
+    "max": [
+      0.3210137876700018,
+      1.700288,
+      0.2514166713958692
+    ]
+  },
+  {
+    "path": "assets/library/characters/ew3d-characters-occupationnpc-001-v1.glb",
+    "triangles": 3250,
+    "min": [
+      -0.31427137439338565,
+      0.0,
+      -0.2652002304817298
+    ],
+    "max": [
+      0.31427137439338565,
+      1.634372,
+      0.2652002304817298
+    ]
+  },
+  {
+    "path": "assets/library/characters/ew3d-characters-occupationnpc-002-v1.glb",
+    "triangles": 3004,
+    "min": [
+      -0.33075282906955844,
+      0.0,
+      -0.34643020205519004
+    ],
+    "max": [
+      0.33075282906955844,
+      1.7359779999999998,
+      0.34643020205519004
+    ]
+  },
+  {
+    "path": "assets/library/characters/ew3d-characters-occupationnpc-003-v1.glb",
+    "triangles": 3098,
+    "min": [
+      -0.38022541729075543,
+      0.0,
+      -0.17906162303037562
+    ],
+    "max": [
+      0.38022541729075543,
+      1.7556135594032711,
+      0.17906162303037562
+    ]
+  },
+  {
+    "path": "assets/library/characters/ew3d-characters-mascot-001-v1.glb",
+    "triangles": 1334,
+    "min": [
+      -0.4099429830265064,
+      0.0,
+      -0.18834375
+    ],
+    "max": [
+      0.4099429830265064,
+      1.2321099999999998,
+      0.18834375
+    ]
+  },
+  {
+    "path": "assets/library/characters/ew3d-characters-mascot-002-v1.glb",
+    "triangles": 1874,
+    "min": [
+      -0.251125,
+      0.0,
+      -0.2977625
+    ],
+    "max": [
+      0.251125,
+      1.2975599999999998,
+      0.2977625
+    ]
+  },
+  {
+    "path": "assets/library/characters/ew3d-characters-mascot-003-v1.glb",
+    "triangles": 1646,
+    "min": [
+      -0.4150679830265063,
+      0.0,
+      -0.32287499999999997
+    ],
+    "max": [
+      0.4150679830265063,
+      1.1606400000000001,
+      0.32287499999999997
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/001-preschool-learner/ew3d-c132-preschool-learner-001-v1.glb",
+    "triangles": 2954,
+    "min": [
+      -0.22023086569351297,
+      0.0,
+      -0.24479724398354283
+    ],
+    "max": [
+      0.22023086569351297,
+      1.0580440173589585,
+      0.24479724398354283
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/001-preschool-learner/ew3d-c132-preschool-learner-002-v1.glb",
+    "triangles": 3090,
+    "min": [
+      -0.22882524094008905,
+      0.0,
+      -0.2607278222397565
+    ],
+    "max": [
+      0.22882524094008905,
+      1.0993335399876005,
+      0.2607278222397565
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/002-early-primary-learner/ew3d-c132-early-primary-learner-001-v1.glb",
+    "triangles": 2942,
+    "min": [
+      -0.2367288068436471,
+      0.0,
+      -0.2600306587075276
+    ],
+    "max": [
+      0.2367288068436471,
+      1.1949999999999998,
+      0.2600306587075276
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/002-early-primary-learner/ew3d-c132-early-primary-learner-002-v1.glb",
+    "triangles": 2774,
+    "min": [
+      -0.24465278364176077,
+      0.0,
+      -0.28197079628198213
+    ],
+    "max": [
+      0.24465278364176077,
+      1.2349999999999997,
+      0.28197079628198213
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/003-upper-primary-learner/ew3d-c132-upper-primary-learner-001-v1.glb",
+    "triangles": 2958,
+    "min": [
+      -0.2639833001988072,
+      0.0,
+      -0.2934301881021563
+    ],
+    "max": [
+      0.2639833001988072,
+      1.415,
+      0.2934301881021563
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/003-upper-primary-learner/ew3d-c132-upper-primary-learner-002-v1.glb",
+    "triangles": 2882,
+    "min": [
+      -0.27144572564612324,
+      0.0,
+      -0.3086228781159198
+    ],
+    "max": [
+      0.27144572564612324,
+      1.4549999999999998,
+      0.3086228781159198
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/004-middle-school-learner/ew3d-c132-middle-school-learner-001-v1.glb",
+    "triangles": 2810,
+    "min": [
+      -0.28230429572823684,
+      0.0,
+      -0.3093980288778384
+    ],
+    "max": [
+      0.28230429572823684,
+      1.545,
+      0.3093980288778384
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/004-middle-school-learner/ew3d-c132-middle-school-learner-002-v1.glb",
+    "triangles": 3126,
+    "min": [
+      -0.28961314480857947,
+      0.0,
+      -0.33806242885387333
+    ],
+    "max": [
+      0.28961314480857947,
+      1.5849999999999997,
+      0.33806242885387333
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/005-high-school-learner/ew3d-c132-high-school-learner-001-v1.glb",
+    "triangles": 2782,
+    "min": [
+      -0.3042308429692649,
+      0.0,
+      -0.3109201359664959
+    ],
+    "max": [
+      0.3042308429692649,
+      1.6649999999999998,
+      0.3109201359664959
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/005-high-school-learner/ew3d-c132-high-school-learner-002-v1.glb",
+    "triangles": 2858,
+    "min": [
+      -0.3115396920496076,
+      0.0,
+      -0.3019455430692305
+    ],
+    "max": [
+      0.3115396920496076,
+      1.7049999999999996,
+      0.3019455430692305
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/006-adult-learner/ew3d-c132-adult-learner-001-v1.glb",
+    "triangles": 3118,
+    "min": [
+      -0.31519411658977897,
+      0.0,
+      -0.2636125756395663
+    ],
+    "max": [
+      0.31519411658977897,
+      1.7249999999999999,
+      0.2636125756395663
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/006-adult-learner/ew3d-c132-adult-learner-002-v1.glb",
+    "triangles": 2962,
+    "min": [
+      -0.3225029656701216,
+      0.0,
+      -0.3125711926787048
+    ],
+    "max": [
+      0.3225029656701216,
+      1.7649999999999997,
+      0.3125711926787048
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/007-homeroom-teacher/ew3d-c132-homeroom-teacher-001-v1.glb",
+    "triangles": 2846,
+    "min": [
+      -0.31318418309268475,
+      0.0,
+      -0.2594050175946012
+    ],
+    "max": [
+      0.31318418309268475,
+      1.714,
+      0.2594050175946012
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/007-homeroom-teacher/ew3d-c132-homeroom-teacher-002-v1.glb",
+    "triangles": 2810,
+    "min": [
+      -0.37438890419986826,
+      0.0,
+      -0.34422306479388876
+    ],
+    "max": [
+      0.37438890419986826,
+      1.7479999999999998,
+      0.34422306479388876
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/008-science-teacher/ew3d-c132-science-teacher-001-v1.glb",
+    "triangles": 3322,
+    "min": [
+      -0.3553863519261877,
+      0.0,
+      -0.3153105795351744
+    ],
+    "max": [
+      0.3553863519261877,
+      1.7319999999999995,
+      0.3153105795351744
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/008-science-teacher/ew3d-c132-science-teacher-002-v1.glb",
+    "triangles": 3578,
+    "min": [
+      -0.36236275837277576,
+      0.0,
+      -0.3373291714097418
+    ],
+    "max": [
+      0.36236275837277576,
+      1.7659999999999998,
+      0.3373291714097418
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/009-physical-education-teacher/ew3d-c132-physical-education-teacher-001-v1.glb",
+    "triangles": 3248,
+    "min": [
+      -0.40101851297106217,
+      0.0,
+      -0.23007164877942599
+    ],
+    "max": [
+      0.40101851297106217,
+      1.7881642801509794,
+      0.23007164877942599
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/009-physical-education-teacher/ew3d-c132-physical-education-teacher-002-v1.glb",
+    "triangles": 3934,
+    "min": [
+      -0.488549634066901,
+      0.0,
+      -0.22499071355820505
+    ],
+    "max": [
+      0.488549634066901,
+      1.822905757593913,
+      0.22499071355820505
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/010-music-teacher/ew3d-c132-music-teacher-001-v1.glb",
+    "triangles": 2830,
+    "min": [
+      -0.30660621892037626,
+      0.0,
+      -0.2612054160925049
+    ],
+    "max": [
+      0.30660621892037626,
+      1.678,
+      0.2612054160925049
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/010-music-teacher/ew3d-c132-music-teacher-002-v1.glb",
+    "triangles": 2706,
+    "min": [
+      -0.4468187955010252,
+      0.0,
+      -0.17249825771480382
+    ],
+    "max": [
+      0.4468187955010252,
+      1.7119999999999997,
+      0.17249825771480382
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/011-art-teacher/ew3d-c132-art-teacher-001-v1.glb",
+    "triangles": 3138,
+    "min": [
+      -0.37658473185386654,
+      0.0,
+      -0.19832759929346894
+    ],
+    "max": [
+      0.37658473185386654,
+      1.732986639506321,
+      0.19832759929346894
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/011-art-teacher/ew3d-c132-art-teacher-002-v1.glb",
+    "triangles": 2942,
+    "min": [
+      -0.3161077227248218,
+      0.0,
+      -0.35495138438871066
+    ],
+    "max": [
+      0.3161077227248218,
+      1.767728116949254,
+      0.35495138438871066
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/012-special-education-teacher/ew3d-c132-special-education-teacher-001-v1.glb",
+    "triangles": 2674,
+    "min": [
+      -0.31318418309268475,
+      0.0,
+      -0.2601751931383074
+    ],
+    "max": [
+      0.31318418309268475,
+      1.714,
+      0.2601751931383074
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/012-special-education-teacher/ew3d-c132-special-education-teacher-002-v1.glb",
+    "triangles": 2794,
+    "min": [
+      -0.319396704810976,
+      0.0,
+      -0.285192834461686
+    ],
+    "max": [
+      0.319396704810976,
+      1.7479999999999998,
+      0.285192834461686
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/013-school-administrator/ew3d-c132-school-administrator-001-v1.glb",
+    "triangles": 2794,
+    "min": [
+      -0.3164731651788389,
+      0.0,
+      -0.31850263327865164
+    ],
+    "max": [
+      0.3164731651788389,
+      1.7319999999999995,
+      0.31850263327865164
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/013-school-administrator/ew3d-c132-school-administrator-002-v1.glb",
+    "triangles": 2934,
+    "min": [
+      -0.37824416751542755,
+      0.0,
+      -0.2921162096715271
+    ],
+    "max": [
+      0.37824416751542755,
+      1.7659999999999998,
+      0.2921162096715271
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/014-school-office-staff/ew3d-c132-school-office-staff-001-v1.glb",
+    "triangles": 2950,
+    "min": [
+      -0.31976214726499314,
+      0.0,
+      -0.26743304775028454
+    ],
+    "max": [
+      0.31976214726499314,
+      1.7499999999999996,
+      0.26743304775028454
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/014-school-office-staff/ew3d-c132-school-office-staff-002-v1.glb",
+    "triangles": 2818,
+    "min": [
+      -0.38209943083098685,
+      0.0,
+      -0.293223142467017
+    ],
+    "max": [
+      0.38209943083098685,
+      1.7839999999999998,
+      0.293223142467017
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/015-school-librarian/ew3d-c132-school-librarian-001-v1.glb",
+    "triangles": 3250,
+    "min": [
+      -0.30660621892037626,
+      0.0,
+      -0.2587319321772974
+    ],
+    "max": [
+      0.30660621892037626,
+      1.678,
+      0.2587319321772974
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/015-school-librarian/ew3d-c132-school-librarian-002-v1.glb",
+    "triangles": 3174,
+    "min": [
+      -0.31281874063866755,
+      0.0,
+      -0.3325181414551523
+    ],
+    "max": [
+      0.31281874063866755,
+      1.7119999999999997,
+      0.3325181414551523
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/016-school-counsellor/ew3d-c132-school-counsellor-001-v1.glb",
+    "triangles": 3010,
+    "min": [
+      -0.3098952010065305,
+      0.0,
+      -0.25744289822787003
+    ],
+    "max": [
+      0.3098952010065305,
+      1.696,
+      0.25744289822787003
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/016-school-counsellor/ew3d-c132-school-counsellor-002-v1.glb",
+    "triangles": 3166,
+    "min": [
+      -0.37053364088430896,
+      0.0,
+      -0.2858837696962435
+    ],
+    "max": [
+      0.37053364088430896,
+      1.7299999999999998,
+      0.2858837696962435
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/017-school-kitchen-worker/ew3d-c132-school-kitchen-worker-001-v1.glb",
+    "triangles": 3138,
+    "min": [
+      -0.3516929602779942,
+      0.0,
+      -0.3678212218758942
+    ],
+    "max": [
+      0.3516929602779942,
+      1.7477850338505783,
+      0.3678212218758942
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/017-school-kitchen-worker/ew3d-c132-school-kitchen-worker-002-v1.glb",
+    "triangles": 3274,
+    "min": [
+      -0.3586693667245821,
+      0.0,
+      -0.33660336708405725
+    ],
+    "max": [
+      0.3586693667245821,
+      1.782455215385537,
+      0.33660336708405725
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/018-school-facilities-worker/ew3d-c132-school-facilities-worker-001-v1.glb",
+    "triangles": 3098,
+    "min": [
+      -0.37095162662512726,
+      0.0,
+      -0.1746942663710982
+    ],
+    "max": [
+      0.37095162662512726,
+      1.7697717332694265,
+      0.1746942663710982
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/018-school-facilities-worker/ew3d-c132-school-facilities-worker-002-v1.glb",
+    "triangles": 2954,
+    "min": [
+      -0.3412016535857648,
+      0.0,
+      -0.2819711286700025
+    ],
+    "max": [
+      0.3412016535857648,
+      1.80451321071236,
+      0.2819711286700025
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/019-caregiver-with-infant/ew3d-c132-caregiver-with-infant-001-v1.glb",
+    "triangles": 3134,
+    "min": [
+      -0.31976214726499314,
+      0.0,
+      -0.3360338025431094
+    ],
+    "max": [
+      0.31976214726499314,
+      1.7499999999999996,
+      0.3360338025431094
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/019-caregiver-with-infant/ew3d-c132-caregiver-with-infant-002-v1.glb",
+    "triangles": 3046,
+    "min": [
+      -0.3259746689832845,
+      0.0,
+      -0.355922952957461
+    ],
+    "max": [
+      0.3259746689832845,
+      1.7839999999999998,
+      0.355922952957461
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/020-shopping-resident/ew3d-c132-shopping-resident-001-v1.glb",
+    "triangles": 2714,
+    "min": [
+      -0.4096628242765562,
+      0.0,
+      -0.17528935833510695
+    ],
+    "max": [
+      0.4096628242765562,
+      1.678,
+      0.17528935833510695
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/020-shopping-resident/ew3d-c132-shopping-resident-002-v1.glb",
+    "triangles": 2886,
+    "min": [
+      -0.47247161438545393,
+      0.0,
+      -0.18136471152117906
+    ],
+    "max": [
+      0.47247161438545393,
+      1.7119999999999997,
+      0.18136471152117906
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/021-pet-walking-resident/ew3d-c132-pet-walking-resident-001-v1.glb",
+    "triangles": 3468,
+    "min": [
+      -0.3977698854225893,
+      0.0,
+      -0.3396994216953691
+    ],
+    "max": [
+      0.3977698854225893,
+      1.732986639506321,
+      0.3396994216953691
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/021-pet-walking-resident/ew3d-c132-pet-walking-resident-002-v1.glb",
+    "triangles": 3556,
+    "min": [
+      -0.46082525827876875,
+      0.0,
+      -0.29812025767879313
+    ],
+    "max": [
+      0.46082525827876875,
+      1.767728116949254,
+      0.29812025767879313
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/022-older-walking-resident/ew3d-c132-older-walking-resident-001-v1.glb",
+    "triangles": 3286,
+    "min": [
+      -0.3927689892756575,
+      0.0,
+      -0.2203728955724642
+    ],
+    "max": [
+      0.3927689892756575,
+      1.7513791863878738,
+      0.2203728955724642
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/022-older-walking-resident/ew3d-c132-older-walking-resident-002-v1.glb",
+    "triangles": 3162,
+    "min": [
+      -0.319396704810976,
+      0.0,
+      -0.3262249116290217
+    ],
+    "max": [
+      0.319396704810976,
+      1.7861206638308071,
+      0.3262249116290217
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/023-teen-neighbourhood-visitor/ew3d-c132-teen-neighbourhood-visitor-001-v1.glb",
+    "triangles": 3368,
+    "min": [
+      -0.38552776945659334,
+      0.0,
+      -0.256626548187305
+    ],
+    "max": [
+      0.38552776945659334,
+      1.5599999999999998,
+      0.256626548187305
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/023-teen-neighbourhood-visitor/ew3d-c132-teen-neighbourhood-visitor-002-v1.glb",
+    "triangles": 3280,
+    "min": [
+      -0.4463552586517672,
+      0.0,
+      -0.2632067160895436
+    ],
+    "max": [
+      0.4463552586517672,
+      1.5999999999999999,
+      0.2632067160895436
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/024-family-outing-visitor/ew3d-c132-family-outing-visitor-001-v1.glb",
+    "triangles": 3010,
+    "min": [
+      -0.4417260634815925,
+      0.0,
+      -0.28361092804505417
+    ],
+    "max": [
+      0.4417260634815925,
+      1.7881642801509794,
+      0.28361092804505417
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/024-family-outing-visitor/ew3d-c132-family-outing-visitor-002-v1.glb",
+    "triangles": 3186,
+    "min": [
+      -0.5071086802349354,
+      0.0,
+      -0.289121083218501
+    ],
+    "max": [
+      0.5071086802349354,
+      1.822905757593913,
+      0.289121083218501
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/025-tourist-information-guide/ew3d-c132-tourist-information-guide-001-v1.glb",
+    "triangles": 2930,
+    "min": [
+      -0.30660621892037626,
+      0.0,
+      -0.3103317439868013
+    ],
+    "max": [
+      0.30660621892037626,
+      1.7145940926247678,
+      0.3103317439868013
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/025-tourist-information-guide/ew3d-c132-tourist-information-guide-002-v1.glb",
+    "triangles": 3030,
+    "min": [
+      -0.36667837756874966,
+      0.0,
+      -0.28924809777724525
+    ],
+    "max": [
+      0.36667837756874966,
+      1.7493355700677011,
+      0.28924809777724525
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/026-museum-docent/ew3d-c132-museum-docent-001-v1.glb",
+    "triangles": 2818,
+    "min": [
+      -0.3098952010065305,
+      0.0,
+      -0.25918082799113296
+    ],
+    "max": [
+      0.3098952010065305,
+      1.696,
+      0.25918082799113296
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/026-museum-docent/ew3d-c132-museum-docent-002-v1.glb",
+    "triangles": 2686,
+    "min": [
+      -0.37053364088430896,
+      0.0,
+      -0.28434755407395707
+    ],
+    "max": [
+      0.37053364088430896,
+      1.7299999999999998,
+      0.28434755407395707
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/027-public-service-officer/ew3d-c132-public-service-officer-001-v1.glb",
+    "triangles": 3038,
+    "min": [
+      -0.31318418309268475,
+      0.0,
+      -0.2594050175946012
+    ],
+    "max": [
+      0.31318418309268475,
+      1.714,
+      0.2594050175946012
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/027-public-service-officer/ew3d-c132-public-service-officer-002-v1.glb",
+    "triangles": 2962,
+    "min": [
+      -0.319396704810976,
+      0.0,
+      -0.33453580818853257
+    ],
+    "max": [
+      0.319396704810976,
+      1.7479999999999998,
+      0.33453580818853257
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/028-postal-carrier/ew3d-c132-postal-carrier-001-v1.glb",
+    "triangles": 2858,
+    "min": [
+      -0.42284625247139174,
+      0.0,
+      -0.18885866634713316
+    ],
+    "max": [
+      0.42284625247139174,
+      1.7697717332694265,
+      0.18885866634713316
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/028-postal-carrier/ew3d-c132-postal-carrier-002-v1.glb",
+    "triangles": 3002,
+    "min": [
+      -0.4873743405401353,
+      0.0,
+      -0.1925660535617998
+    ],
+    "max": [
+      0.4873743405401353,
+      1.80451321071236,
+      0.1925660535617998
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/029-community-event-staff/ew3d-c132-community-event-staff-001-v1.glb",
+    "triangles": 2986,
+    "min": [
+      -0.40101851297106217,
+      0.0,
+      -0.21250978909456586
+    ],
+    "max": [
+      0.40101851297106217,
+      1.7903660655443052,
+      0.21250978909456586
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/029-community-event-staff/ew3d-c132-community-event-staff-002-v1.glb",
+    "triangles": 3074,
+    "min": [
+      -0.4656102401716291,
+      0.0,
+      -0.1797528573383236
+    ],
+    "max": [
+      0.4656102401716291,
+      1.8251503205320234,
+      0.1797528573383236
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/030-evacuation-guide/ew3d-c132-evacuation-guide-001-v1.glb",
+    "triangles": 3002,
+    "min": [
+      -0.4096628242765562,
+      0.0,
+      -0.16934821161104785
+    ],
+    "max": [
+      0.4096628242765562,
+      1.7145940926247678,
+      0.16934821161104785
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/030-evacuation-guide/ew3d-c132-evacuation-guide-002-v1.glb",
+    "triangles": 2858,
+    "min": [
+      -0.47247161438545393,
+      0.0,
+      -0.19184519859558413
+    ],
+    "max": [
+      0.47247161438545393,
+      1.7493355700677011,
+      0.19184519859558413
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/031-grocery-shop-clerk/ew3d-c132-grocery-shop-clerk-001-v1.glb",
+    "triangles": 3014,
+    "min": [
+      -0.4140573003415014,
+      0.0,
+      -0.17716969710151453
+    ],
+    "max": [
+      0.4140573003415014,
+      1.696,
+      0.17716969710151453
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/031-grocery-shop-clerk/ew3d-c132-grocery-shop-clerk-002-v1.glb",
+    "triangles": 2954,
+    "min": [
+      -0.4774391897703477,
+      0.0,
+      -0.23702976075438092
+    ],
+    "max": [
+      0.4774391897703477,
+      1.7299999999999998,
+      0.23702976075438092
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/032-bookshop-clerk/ew3d-c132-bookshop-clerk-001-v1.glb",
+    "triangles": 2718,
+    "min": [
+      -0.31318418309268475,
+      0.0,
+      -0.2642827960380737
+    ],
+    "max": [
+      0.31318418309268475,
+      1.714,
+      0.2642827960380737
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/032-bookshop-clerk/ew3d-c132-bookshop-clerk-002-v1.glb",
+    "triangles": 2874,
+    "min": [
+      -0.319396704810976,
+      0.0,
+      -0.285192834461686
+    ],
+    "max": [
+      0.319396704810976,
+      1.7479999999999998,
+      0.285192834461686
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/033-florist/ew3d-c132-florist-001-v1.glb",
+    "triangles": 3294,
+    "min": [
+      -0.4126307051636848,
+      0.0,
+      -0.20980513163105713
+    ],
+    "max": [
+      0.4126307051636848,
+      1.7319999999999995,
+      0.20980513163105713
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/033-florist/ew3d-c132-florist-002-v1.glb",
+    "triangles": 3554,
+    "min": [
+      -0.5060547761664956,
+      0.0,
+      -0.17793920743244368
+    ],
+    "max": [
+      0.5060547761664956,
+      1.7659999999999998,
+      0.17793920743244368
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/034-hairdresser/ew3d-c132-hairdresser-001-v1.glb",
+    "triangles": 2946,
+    "min": [
+      -0.40101851297106217,
+      0.0,
+      -0.1576058953927266
+    ],
+    "max": [
+      0.40101851297106217,
+      1.7499999999999996,
+      0.1576058953927266
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/034-hairdresser/ew3d-c132-hairdresser-002-v1.glb",
+    "triangles": 3034,
+    "min": [
+      -0.4656102401716291,
+      0.0,
+      -0.1797528573383236
+    ],
+    "max": [
+      0.4656102401716291,
+      1.7839999999999998,
+      0.1797528573383236
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/035-tailor/ew3d-c132-tailor-001-v1.glb",
+    "triangles": 2914,
+    "min": [
+      -0.39206951051464856,
+      0.0,
+      -0.148648054638504
+    ],
+    "max": [
+      0.39206951051464856,
+      1.678,
+      0.148648054638504
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/035-tailor/ew3d-c132-tailor-002-v1.glb",
+    "triangles": 2838,
+    "min": [
+      -0.4545218210836745,
+      0.0,
+      -0.22644805636491777
+    ],
+    "max": [
+      0.4545218210836745,
+      1.7119999999999997,
+      0.22644805636491777
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/036-guestroom-attendant/ew3d-c132-guestroom-attendant-001-v1.glb",
+    "triangles": 2662,
+    "min": [
+      -0.3962752621173087,
+      0.0,
+      -0.15024261064773708
+    ],
+    "max": [
+      0.3962752621173087,
+      1.696,
+      0.15024261064773708
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/036-guestroom-attendant/ew3d-c132-guestroom-attendant-002-v1.glb",
+    "triangles": 2806,
+    "min": [
+      -0.4593006720062832,
+      0.0,
+      -0.1750707581959389
+    ],
+    "max": [
+      0.4593006720062832,
+      1.7299999999999998,
+      0.1750707581959389
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/037-chef/ew3d-c132-chef-001-v1.glb",
+    "triangles": 3322,
+    "min": [
+      -0.528843604337667,
+      0.0,
+      -0.24459313488290396
+    ],
+    "max": [
+      0.528843604337667,
+      1.862797915044036,
+      0.24459313488290396
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/037-chef/ew3d-c132-chef-002-v1.glb",
+    "triangles": 3410,
+    "min": [
+      -0.5949883959742458,
+      0.0,
+      -0.1986558811622463
+    ],
+    "max": [
+      0.5949883959742458,
+      1.8997495656341743,
+      0.1986558811622463
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/038-baker/ew3d-c132-baker-001-v1.glb",
+    "triangles": 3390,
+    "min": [
+      -0.3553863519261877,
+      0.0,
+      -0.3213597182854584
+    ],
+    "max": [
+      0.3553863519261877,
+      1.8823605535917558,
+      0.3213597182854584
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/038-baker/ew3d-c132-baker-002-v1.glb",
+    "triangles": 3294,
+    "min": [
+      -0.36236275837277576,
+      0.0,
+      -0.34089385590303634
+    ],
+    "max": [
+      0.36236275837277576,
+      1.9193122041818946,
+      0.34089385590303634
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/039-barista/ew3d-c132-barista-001-v1.glb",
+    "triangles": 3042,
+    "min": [
+      -0.4455889401473848,
+      0.0,
+      -0.17180178643410854
+    ],
+    "max": [
+      0.4455889401473848,
+      1.7499999999999996,
+      0.17180178643410854
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/039-barista/ew3d-c132-barista-002-v1.glb",
+    "triangles": 2954,
+    "min": [
+      -0.5110466070759487,
+      0.0,
+      -0.23597157275409655
+    ],
+    "max": [
+      0.5110466070759487,
+      1.7839999999999998,
+      0.23597157275409655
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/040-restaurant-server/ew3d-c132-restaurant-server-001-v1.glb",
+    "triangles": 2862,
+    "min": [
+      -0.34430617698160687,
+      0.0,
+      -0.3054798801732233
+    ],
+    "max": [
+      0.34430617698160687,
+      1.678,
+      0.3054798801732233
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/040-restaurant-server/ew3d-c132-restaurant-server-002-v1.glb",
+    "triangles": 3054,
+    "min": [
+      -0.35128258342819485,
+      0.0,
+      -0.32701446288418906
+    ],
+    "max": [
+      0.35128258342819485,
+      1.7119999999999997,
+      0.32701446288418906
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/041-market-food-vendor/ew3d-c132-market-food-vendor-001-v1.glb",
+    "triangles": 2914,
+    "min": [
+      -0.3886442274279552,
+      0.0,
+      -0.21850138257786386
+    ],
+    "max": [
+      0.3886442274279552,
+      1.732986639506321,
+      0.21850138257786386
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/041-market-food-vendor/ew3d-c132-market-food-vendor-002-v1.glb",
+    "triangles": 3002,
+    "min": [
+      -0.45151665666867613,
+      0.0,
+      -0.18043975945410198
+    ],
+    "max": [
+      0.45151665666867613,
+      1.767728116949254,
+      0.18043975945410198
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/042-food-inspection-worker/ew3d-c132-food-inspection-worker-001-v1.glb",
+    "triangles": 3214,
+    "min": [
+      -0.3516929602779942,
+      0.0,
+      -0.3172199029417051
+    ],
+    "max": [
+      0.3516929602779942,
+      1.7477850338505783,
+      0.3172199029417051
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/042-food-inspection-worker/ew3d-c132-food-inspection-worker-002-v1.glb",
+    "triangles": 3150,
+    "min": [
+      -0.3586693667245821,
+      0.0,
+      -0.33660336708405725
+    ],
+    "max": [
+      0.3586693667245821,
+      1.782455215385537,
+      0.33660336708405725
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/043-doctor/ew3d-c132-doctor-001-v1.glb",
+    "triangles": 3080,
+    "min": [
+      -0.3164731651788389,
+      0.0,
+      -0.26212922431379765
+    ],
+    "max": [
+      0.3164731651788389,
+      1.7319999999999995,
+      0.26212922431379765
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/043-doctor/ew3d-c132-doctor-002-v1.glb",
+    "triangles": 3004,
+    "min": [
+      -0.32268568689713023,
+      0.0,
+      -0.33798068493189276
+    ],
+    "max": [
+      0.32268568689713023,
+      1.7659999999999998,
+      0.33798068493189276
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/044-nurse/ew3d-c132-nurse-001-v1.glb",
+    "triangles": 3114,
+    "min": [
+      -0.3590797435743814,
+      0.0,
+      -0.32388263135821693
+    ],
+    "max": [
+      0.3590797435743814,
+      1.7844946378287698,
+      0.32388263135821693
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/044-nurse/ew3d-c132-nurse-002-v1.glb",
+    "triangles": 3338,
+    "min": [
+      -0.3660561500209694,
+      0.0,
+      -0.34353570187526217
+    ],
+    "max": [
+      0.3660561500209694,
+      1.819164819363729,
+      0.34353570187526217
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/045-paramedic/ew3d-c132-paramedic-001-v1.glb",
+    "triangles": 2998,
+    "min": [
+      -0.4096628242765562,
+      0.0,
+      -0.23191583121944165
+    ],
+    "max": [
+      0.4096628242765562,
+      1.7145940926247678,
+      0.23191583121944165
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/045-paramedic/ew3d-c132-paramedic-002-v1.glb",
+    "triangles": 3086,
+    "min": [
+      -0.47247161438545393,
+      0.0,
+      -0.2020121023305973
+    ],
+    "max": [
+      0.47247161438545393,
+      1.7493355700677011,
+      0.2020121023305973
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/046-dental-care-worker/ew3d-c132-dental-care-worker-001-v1.glb",
+    "triangles": 3106,
+    "min": [
+      -0.3886442274279552,
+      0.0,
+      -0.15537436942064586
+    ],
+    "max": [
+      0.3886442274279552,
+      1.7294302318614823,
+      0.15537436942064586
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/046-dental-care-worker/ew3d-c132-dental-care-worker-002-v1.glb",
+    "triangles": 2962,
+    "min": [
+      -0.45151665666867613,
+      0.0,
+      -0.17775525882502047
+    ],
+    "max": [
+      0.45151665666867613,
+      1.764100413396441,
+      0.17775525882502047
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/047-rehabilitation-therapist/ew3d-c132-rehabilitation-therapist-001-v1.glb",
+    "triangles": 3212,
+    "min": [
+      -0.3670964711521179,
+      0.0,
+      -0.15286349221464196
+    ],
+    "max": [
+      0.3670964711521179,
+      1.714,
+      0.15286349221464196
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/047-rehabilitation-therapist/ew3d-c132-rehabilitation-therapist-002-v1.glb",
+    "triangles": 3124,
+    "min": [
+      -0.33772394703732544,
+      0.0,
+      -0.3279897779596094
+    ],
+    "max": [
+      0.33772394703732544,
+      1.7479999999999998,
+      0.3279897779596094
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/048-care-support-worker/ew3d-c132-care-support-worker-001-v1.glb",
+    "triangles": 2826,
+    "min": [
+      -0.42284625247139174,
+      0.0,
+      -0.18300574459418828
+    ],
+    "max": [
+      0.42284625247139174,
+      1.7319999999999995,
+      0.18300574459418828
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/048-care-support-worker/ew3d-c132-care-support-worker-002-v1.glb",
+    "triangles": 2970,
+    "min": [
+      -0.4873743405401353,
+      0.0,
+      -0.18920143790066501
+    ],
+    "max": [
+      0.4873743405401353,
+      1.7659999999999998,
+      0.18920143790066501
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/049-structural-firefighter/ew3d-c132-structural-firefighter-001-v1.glb",
+    "triangles": 3282,
+    "min": [
+      -0.48988600950403316,
+      0.0,
+      -0.22699358935953506
+    ],
+    "max": [
+      0.48988600950403316,
+      1.7881642801509794,
+      0.22699358935953506
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/049-structural-firefighter/ew3d-c132-structural-firefighter-002-v1.glb",
+    "triangles": 3370,
+    "min": [
+      -0.5562043052086693,
+      0.0,
+      -0.25127119231424
+    ],
+    "max": [
+      0.5562043052086693,
+      1.822905757593913,
+      0.25127119231424
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/050-wildland-firefighter/ew3d-c132-wildland-firefighter-001-v1.glb",
+    "triangles": 3078,
+    "min": [
+      -0.38451946558025285,
+      0.0,
+      -0.23072374333473128
+    ],
+    "max": [
+      0.38451946558025285,
+      1.7145940926247678,
+      0.23072374333473128
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/050-wildland-firefighter/ew3d-c132-wildland-firefighter-002-v1.glb",
+    "triangles": 2934,
+    "min": [
+      -0.4468187955010252,
+      0.0,
+      -0.2544643346569346
+    ],
+    "max": [
+      0.4468187955010252,
+      1.7493355700677011,
+      0.2544643346569346
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/051-mountain-rescuer/ew3d-c132-mountain-rescuer-001-v1.glb",
+    "triangles": 4302,
+    "min": [
+      -0.419235744676367,
+      0.0,
+      -0.2443760110239051
+    ],
+    "max": [
+      0.419235744676367,
+      1.732986639506321,
+      0.2443760110239051
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/051-mountain-rescuer/ew3d-c132-mountain-rescuer-002-v1.glb",
+    "triangles": 4418,
+    "min": [
+      -0.4827214472581528,
+      0.0,
+      -0.26854113145098657
+    ],
+    "max": [
+      0.4827214472581528,
+      1.767728116949254,
+      0.26854113145098657
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/052-water-lifeguard/ew3d-c132-water-lifeguard-001-v1.glb",
+    "triangles": 3330,
+    "min": [
+      -0.4543164888957603,
+      0.0,
+      -0.18817955784554552
+    ],
+    "max": [
+      0.4543164888957603,
+      1.7513791863878738,
+      0.18817955784554552
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/052-water-lifeguard/ew3d-c132-water-lifeguard-002-v1.glb",
+    "triangles": 3474,
+    "min": [
+      -0.5189829130148216,
+      0.0,
+      -0.19252805945347418
+    ],
+    "max": [
+      0.5189829130148216,
+      1.7861206638308071,
+      0.19252805945347418
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/053-urban-search-rescuer/ew3d-c132-urban-search-rescuer-001-v1.glb",
+    "triangles": 2918,
+    "min": [
+      -0.39689375112335984,
+      0.0,
+      -0.21291818657084505
+    ],
+    "max": [
+      0.39689375112335984,
+      1.7697717332694265,
+      0.21291818657084505
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/053-urban-search-rescuer/ew3d-c132-urban-search-rescuer-002-v1.glb",
+    "triangles": 3006,
+    "min": [
+      -0.4609123790039781,
+      0.0,
+      -0.19789639060736075
+    ],
+    "max": [
+      0.4609123790039781,
+      1.80451321071236,
+      0.19789639060736075
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/054-incident-coordinator/ew3d-c132-incident-coordinator-001-v1.glb",
+    "triangles": 2978,
+    "min": [
+      -0.31976214726499314,
+      0.0,
+      -0.2864417949793302
+    ],
+    "max": [
+      0.31976214726499314,
+      1.7881642801509794,
+      0.2864417949793302
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/054-incident-coordinator/ew3d-c132-incident-coordinator-002-v1.glb",
+    "triangles": 2846,
+    "min": [
+      -0.38209943083098685,
+      0.0,
+      -0.3133837397399797
+    ],
+    "max": [
+      0.38209943083098685,
+      1.822905757593913,
+      0.3133837397399797
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/055-patrol-police-officer/ew3d-c132-patrol-police-officer-001-v1.glb",
+    "triangles": 2970,
+    "min": [
+      -0.38451946558025285,
+      0.0,
+      -0.16924767838955124
+    ],
+    "max": [
+      0.38451946558025285,
+      1.7145940926247678,
+      0.16924767838955124
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/055-patrol-police-officer/ew3d-c132-patrol-police-officer-002-v1.glb",
+    "triangles": 2882,
+    "min": [
+      -0.4468187955010252,
+      0.0,
+      -0.22644805636491777
+    ],
+    "max": [
+      0.4468187955010252,
+      1.7493355700677011,
+      0.22644805636491777
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/056-traffic-police-officer/ew3d-c132-traffic-police-officer-001-v1.glb",
+    "triangles": 2818,
+    "min": [
+      -0.3886442274279552,
+      0.0,
+      -0.17106320771673358
+    ],
+    "max": [
+      0.3886442274279552,
+      1.732986639506321,
+      0.17106320771673358
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/056-traffic-police-officer/ew3d-c132-traffic-police-officer-002-v1.glb",
+    "triangles": 2962,
+    "min": [
+      -0.45151665666867613,
+      0.0,
+      -0.18043975945410198
+    ],
+    "max": [
+      0.45151665666867613,
+      1.767728116949254,
+      0.18043975945410198
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/057-school-safety-support/ew3d-c132-school-safety-support-001-v1.glb",
+    "triangles": 2914,
+    "min": [
+      -0.4184517764064466,
+      0.0,
+      -0.22082038310050628
+    ],
+    "max": [
+      0.4184517764064466,
+      1.7513791863878738,
+      0.22082038310050628
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/057-school-safety-support/ew3d-c132-school-safety-support-002-v1.glb",
+    "triangles": 3002,
+    "min": [
+      -0.4824067651552415,
+      0.0,
+      -0.18231716735593656
+    ],
+    "max": [
+      0.4824067651552415,
+      1.7861206638308071,
+      0.18231716735593656
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/058-construction-traffic-marshal/ew3d-c132-construction-traffic-marshal-001-v1.glb",
+    "triangles": 2942,
+    "min": [
+      -0.4825131388173266,
+      0.0,
+      -0.17479803486909112
+    ],
+    "max": [
+      0.4825131388173266,
+      1.7697717332694265,
+      0.17479803486909112
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/058-construction-traffic-marshal/ew3d-c132-construction-traffic-marshal-002-v1.glb",
+    "triangles": 2798,
+    "min": [
+      -0.5482125168027918,
+      0.0,
+      -0.19789639060736075
+    ],
+    "max": [
+      0.5482125168027918,
+      1.80451321071236,
+      0.19789639060736075
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/059-facility-security-guard/ew3d-c132-facility-security-guard-001-v1.glb",
+    "triangles": 3190,
+    "min": [
+      -0.40101851297106217,
+      0.0,
+      -0.17650979569828049
+    ],
+    "max": [
+      0.40101851297106217,
+      1.7881642801509794,
+      0.17650979569828049
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/059-facility-security-guard/ew3d-c132-facility-security-guard-002-v1.glb",
+    "triangles": 3102,
+    "min": [
+      -0.4656102401716291,
+      0.0,
+      -0.23597157275409655
+    ],
+    "max": [
+      0.4656102401716291,
+      1.822905757593913,
+      0.23597157275409655
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/060-railway-safety-worker/ew3d-c132-railway-safety-worker-001-v1.glb",
+    "triangles": 2826,
+    "min": [
+      -0.4674694266371098,
+      0.0,
+      -0.16934821161104785
+    ],
+    "max": [
+      0.4674694266371098,
+      1.7145940926247678,
+      0.16934821161104785
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/060-railway-safety-worker/ew3d-c132-railway-safety-worker-002-v1.glb",
+    "triangles": 2970,
+    "min": [
+      -0.531449506662729,
+      0.0,
+      -0.19184519859558413
+    ],
+    "max": [
+      0.531449506662729,
+      1.7493355700677011,
+      0.19184519859558413
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/061-field-crop-farmer/ew3d-c132-field-crop-farmer-001-v1.glb",
+    "triangles": 2934,
+    "min": [
+      -0.3886543885926547,
+      0.0,
+      -0.22790045992493713
+    ],
+    "max": [
+      0.3886543885926547,
+      1.732986639506321,
+      0.22790045992493713
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/061-field-crop-farmer/ew3d-c132-field-crop-farmer-002-v1.glb",
+    "triangles": 3022,
+    "min": [
+      -0.4515270215359699,
+      0.0,
+      -0.2224300521238991
+    ],
+    "max": [
+      0.4515270215359699,
+      1.767728116949254,
+      0.2224300521238991
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/062-orchard-worker/ew3d-c132-orchard-worker-001-v1.glb",
+    "triangles": 3162,
+    "min": [
+      -0.43263912731854265,
+      0.0,
+      -0.2397813192738602
+    ],
+    "max": [
+      0.43263912731854265,
+      1.7513791863878738,
+      0.2397813192738602
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/062-orchard-worker/ew3d-c132-orchard-worker-002-v1.glb",
+    "triangles": 3050,
+    "min": [
+      -0.4968755454319882,
+      0.0,
+      -0.24453777484872086
+    ],
+    "max": [
+      0.4968755454319882,
+      1.7861206638308071,
+      0.24453777484872086
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/063-livestock-carer/ew3d-c132-livestock-carer-001-v1.glb",
+    "triangles": 3092,
+    "min": [
+      -0.41246940267209864,
+      0.0,
+      -0.20131088610628478
+    ],
+    "max": [
+      0.41246940267209864,
+      1.7697717332694265,
+      0.20131088610628478
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/063-livestock-carer/ew3d-c132-livestock-carer-002-v1.glb",
+    "triangles": 3004,
+    "min": [
+      -0.4767937881466298,
+      0.0,
+      -0.2546588348330371
+    ],
+    "max": [
+      0.4767937881466298,
+      1.80451321071236,
+      0.2546588348330371
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/064-greenhouse-grower/ew3d-c132-greenhouse-grower-001-v1.glb",
+    "triangles": 3054,
+    "min": [
+      -0.3590797435743814,
+      0.0,
+      -0.32659816667665204
+    ],
+    "max": [
+      0.3590797435743814,
+      1.7881642801509794,
+      0.32659816667665204
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/064-greenhouse-grower/ew3d-c132-greenhouse-grower-002-v1.glb",
+    "triangles": 3286,
+    "min": [
+      -0.3660561500209694,
+      0.0,
+      -0.34630399616559826
+    ],
+    "max": [
+      0.3660561500209694,
+      1.822905757593913,
+      0.34630399616559826
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/065-forestry-worker/ew3d-c132-forestry-worker-001-v1.glb",
+    "triangles": 3098,
+    "min": [
+      -0.42008018075701037,
+      0.0,
+      -0.23373973997962974
+    ],
+    "max": [
+      0.42008018075701037,
+      1.7145940926247678,
+      0.23373973997962974
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/065-forestry-worker/ew3d-c132-forestry-worker-002-v1.glb",
+    "triangles": 3186,
+    "min": [
+      -0.48310004960269914,
+      0.0,
+      -0.2544643346569346
+    ],
+    "max": [
+      0.48310004960269914,
+      1.7493355700677011,
+      0.2544643346569346
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/066-landscape-gardener/ew3d-c132-landscape-gardener-001-v1.glb",
+    "triangles": 3090,
+    "min": [
+      -0.39373497094242405,
+      0.0,
+      -0.21805859445209994
+    ],
+    "max": [
+      0.39373497094242405,
+      1.732986639506321,
+      0.21805859445209994
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/066-landscape-gardener/ew3d-c132-landscape-gardener-002-v1.glb",
+    "triangles": 2946,
+    "min": [
+      -0.45670945518284545,
+      0.0,
+      -0.2224300521238991
+    ],
+    "max": [
+      0.45670945518284545,
+      1.767728116949254,
+      0.2224300521238991
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/067-coastal-fisher/ew3d-c132-coastal-fisher-001-v1.glb",
+    "triangles": 3198,
+    "min": [
+      -0.4082504152491171,
+      0.0,
+      -0.18817955784554552
+    ],
+    "max": [
+      0.4082504152491171,
+      1.7513791863878738,
+      0.18817955784554552
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/067-coastal-fisher/ew3d-c132-coastal-fisher-002-v1.glb",
+    "triangles": 3110,
+    "min": [
+      -0.4720030432748378,
+      0.0,
+      -0.23120981455950718
+    ],
+    "max": [
+      0.4720030432748378,
+      1.7861206638308071,
+      0.23120981455950718
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/068-aquaculture-worker/ew3d-c132-aquaculture-worker-001-v1.glb",
+    "triangles": 2994,
+    "min": [
+      -0.435817314720508,
+      0.0,
+      -0.21402252711041878
+    ],
+    "max": [
+      0.435817314720508,
+      1.7697717332694265,
+      0.21402252711041878
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/068-aquaculture-worker/ew3d-c132-aquaculture-worker-002-v1.glb",
+    "triangles": 3166,
+    "min": [
+      -0.5006000310320171,
+      0.0,
+      -0.21822389311605056
+    ],
+    "max": [
+      0.5006000310320171,
+      1.80451321071236,
+      0.21822389311605056
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/069-commercial-diver/ew3d-c132-commercial-diver-001-v1.glb",
+    "triangles": 3174,
+    "min": [
+      -0.40101851297106217,
+      0.0,
+      -0.23066323168174463
+    ],
+    "max": [
+      0.40101851297106217,
+      1.7698160685399316,
+      0.23066323168174463
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/069-commercial-diver/ew3d-c132-commercial-diver-002-v1.glb",
+    "triangles": 3262,
+    "min": [
+      -0.4656102401716291,
+      0.0,
+      -0.25127119231424
+    ],
+    "max": [
+      0.4656102401716291,
+      1.8042010664429933,
+      0.25127119231424
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/070-marine-field-researcher/ew3d-c132-marine-field-researcher-001-v1.glb",
+    "triangles": 3150,
+    "min": [
+      -0.4096628242765562,
+      0.0,
+      -0.2573650470313342
+    ],
+    "max": [
+      0.4096628242765562,
+      1.7145940926247678,
+      0.2573650470313342
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/070-marine-field-researcher/ew3d-c132-marine-field-researcher-002-v1.glb",
+    "triangles": 3046,
+    "min": [
+      -0.47247161438545393,
+      0.0,
+      -0.2625798334431729
+    ],
+    "max": [
+      0.47247161438545393,
+      1.7493355700677011,
+      0.2625798334431729
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/071-port-worker/ew3d-c132-port-worker-001-v1.glb",
+    "triangles": 3038,
+    "min": [
+      -0.3952296495986432,
+      0.0,
+      -0.17116481936372896
+    ],
+    "max": [
+      0.3952296495986432,
+      1.732986639506321,
+      0.17116481936372896
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/071-port-worker/ew3d-c132-port-worker-002-v1.glb",
+    "triangles": 2950,
+    "min": [
+      -0.4582340979158992,
+      0.0,
+      -0.22882893546221247
+    ],
+    "max": [
+      0.4582340979158992,
+      1.767728116949254,
+      0.22882893546221247
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/072-fish-market-vendor/ew3d-c132-fish-market-vendor-001-v1.glb",
+    "triangles": 3014,
+    "min": [
+      -0.3516929602779942,
+      0.0,
+      -0.3172199029417051
+    ],
+    "max": [
+      0.3516929602779942,
+      1.7477850338505783,
+      0.3172199029417051
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/072-fish-market-vendor/ew3d-c132-fish-market-vendor-002-v1.glb",
+    "triangles": 3218,
+    "min": [
+      -0.3586693667245821,
+      0.0,
+      -0.33660336708405725
+    ],
+    "max": [
+      0.3586693667245821,
+      1.782455215385537,
+      0.33660336708405725
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/073-construction-site-technician/ew3d-c132-construction-site-technician-001-v1.glb",
+    "triangles": 2990,
+    "min": [
+      -0.3164731651788389,
+      0.0,
+      -0.3203185819935279
+    ],
+    "max": [
+      0.3164731651788389,
+      1.7697717332694265,
+      0.3203185819935279
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/073-construction-site-technician/ew3d-c132-construction-site-technician-002-v1.glb",
+    "triangles": 3102,
+    "min": [
+      -0.32268568689713023,
+      0.0,
+      -0.3041379785513151
+    ],
+    "max": [
+      0.32268568689713023,
+      1.80451321071236,
+      0.3041379785513151
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/074-construction-carpenter/ew3d-c132-construction-carpenter-001-v1.glb",
+    "triangles": 3002,
+    "min": [
+      -0.4094167515427475,
+      0.0,
+      -0.17766252460889337
+    ],
+    "max": [
+      0.4094167515427475,
+      1.7881642801509794,
+      0.17766252460889337
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/074-construction-carpenter/ew3d-c132-construction-carpenter-002-v1.glb",
+    "triangles": 2870,
+    "min": [
+      -0.36392915942723625,
+      0.0,
+      -0.2986865980356469
+    ],
+    "max": [
+      0.36392915942723625,
+      1.822905757593913,
+      0.2986865980356469
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/075-electrical-technician/ew3d-c132-electrical-technician-001-v1.glb",
+    "triangles": 3046,
+    "min": [
+      -0.4096628242765562,
+      0.0,
+      -0.19598951530765082
+    ],
+    "max": [
+      0.4096628242765562,
+      1.7145940926247678,
+      0.19598951530765082
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/075-electrical-technician/ew3d-c132-electrical-technician-002-v1.glb",
+    "triangles": 2958,
+    "min": [
+      -0.47247161438545393,
+      0.0,
+      -0.23456355515115612
+    ],
+    "max": [
+      0.47247161438545393,
+      1.7493355700677011,
+      0.23456355515115612
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/076-plumbing-technician/ew3d-c132-plumbing-technician-001-v1.glb",
+    "triangles": 2858,
+    "min": [
+      -0.3886442274279552,
+      0.0,
+      -0.17116481936372896
+    ],
+    "max": [
+      0.3886442274279552,
+      1.732986639506321,
+      0.17116481936372896
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/076-plumbing-technician/ew3d-c132-plumbing-technician-002-v1.glb",
+    "triangles": 3014,
+    "min": [
+      -0.45151665666867613,
+      0.0,
+      -0.1938622625995097
+    ],
+    "max": [
+      0.45151665666867613,
+      1.767728116949254,
+      0.1938622625995097
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/077-painting-worker/ew3d-c132-painting-worker-001-v1.glb",
+    "triangles": 2938,
+    "min": [
+      -0.45952780540411003,
+      0.0,
+      -0.22082038310050628
+    ],
+    "max": [
+      0.45952780540411003,
+      1.7513791863878738,
+      0.22082038310050628
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/077-painting-worker/ew3d-c132-painting-worker-002-v1.glb",
+    "triangles": 3026,
+    "min": [
+      -0.5242976045297547,
+      0.0,
+      -0.18231716735593656
+    ],
+    "max": [
+      0.5242976045297547,
+      1.7861206638308071,
+      0.18231716735593656
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/078-road-construction-worker/ew3d-c132-road-construction-worker-001-v1.glb",
+    "triangles": 2970,
+    "min": [
+      -0.39689375112335984,
+      0.0,
+      -0.17479803486909112
+    ],
+    "max": [
+      0.39689375112335984,
+      1.7697717332694265,
+      0.17479803486909112
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/078-road-construction-worker/ew3d-c132-road-construction-worker-002-v1.glb",
+    "triangles": 2826,
+    "min": [
+      -0.4609123790039781,
+      0.0,
+      -0.19789639060736075
+    ],
+    "max": [
+      0.4609123790039781,
+      1.80451321071236,
+      0.19789639060736075
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/079-mechanical-maintenance-worker/ew3d-c132-mechanical-maintenance-worker-001-v1.glb",
+    "triangles": 3018,
+    "min": [
+      -0.37480678209813667,
+      0.0,
+      -0.17650979569828049
+    ],
+    "max": [
+      0.37480678209813667,
+      1.7881642801509794,
+      0.17650979569828049
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/079-mechanical-maintenance-worker/ew3d-c132-mechanical-maintenance-worker-002-v1.glb",
+    "triangles": 2942,
+    "min": [
+      -0.3446793601342041,
+      0.0,
+      -0.33474471617845714
+    ],
+    "max": [
+      0.3446793601342041,
+      1.822905757593913,
+      0.33474471617845714
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/080-vehicle-mechanic/ew3d-c132-vehicle-mechanic-001-v1.glb",
+    "triangles": 2814,
+    "min": [
+      -0.4096628242765562,
+      0.0,
+      -0.1829704631238392
+    ],
+    "max": [
+      0.4096628242765562,
+      1.7145940926247678,
+      0.1829704631238392
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/080-vehicle-mechanic/ew3d-c132-vehicle-mechanic-002-v1.glb",
+    "triangles": 2958,
+    "min": [
+      -0.47247161438545393,
+      0.0,
+      -0.18667785033850576
+    ],
+    "max": [
+      0.47247161438545393,
+      1.7493355700677011,
+      0.18667785033850576
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/081-welder/ew3d-c132-welder-001-v1.glb",
+    "triangles": 2992,
+    "min": [
+      -0.4051175876183279,
+      0.0,
+      -0.20544428593895667
+    ],
+    "max": [
+      0.4051175876183279,
+      1.8361224612066385,
+      0.20544428593895667
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/081-welder/ew3d-c132-welder-002-v1.glb",
+    "triangles": 3092,
+    "min": [
+      -0.4683202611081483,
+      0.0,
+      -0.17431190762068377
+    ],
+    "max": [
+      0.4683202611081483,
+      1.872931519980828,
+      0.17431190762068377
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/082-parcel-sorting-worker/ew3d-c132-parcel-sorting-worker-001-v1.glb",
+    "triangles": 2902,
+    "min": [
+      -0.3927689892756575,
+      0.0,
+      -0.1889497333892517
+    ],
+    "max": [
+      0.3927689892756575,
+      1.7513791863878738,
+      0.1889497333892517
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/082-parcel-sorting-worker/ew3d-c132-parcel-sorting-worker-002-v1.glb",
+    "triangles": 2758,
+    "min": [
+      -0.4562145178363271,
+      0.0,
+      -0.19269786112276077
+    ],
+    "max": [
+      0.4562145178363271,
+      1.7861206638308071,
+      0.19269786112276077
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/083-parcel-courier/ew3d-c132-parcel-courier-001-v1.glb",
+    "triangles": 2998,
+    "min": [
+      -0.32945460427775447,
+      0.0,
+      -0.3045605416092505
+    ],
+    "max": [
+      0.32945460427775447,
+      1.7697717332694265,
+      0.3045605416092505
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/083-parcel-courier/ew3d-c132-parcel-courier-002-v1.glb",
+    "triangles": 2910,
+    "min": [
+      -0.33592195794140556,
+      0.0,
+      -0.37316102164029846
+    ],
+    "max": [
+      0.33592195794140556,
+      1.80451321071236,
+      0.37316102164029846
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/084-warehouse-controller/ew3d-c132-warehouse-controller-001-v1.glb",
+    "triangles": 2974,
+    "min": [
+      -0.31976214726499314,
+      0.0,
+      -0.2864417949793302
+    ],
+    "max": [
+      0.31976214726499314,
+      1.7881642801509794,
+      0.2864417949793302
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/084-warehouse-controller/ew3d-c132-warehouse-controller-002-v1.glb",
+    "triangles": 3130,
+    "min": [
+      -0.3259746689832845,
+      0.0,
+      -0.3053674435324427
+    ],
+    "max": [
+      0.3259746689832845,
+      1.822905757593913,
+      0.3053674435324427
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/085-laboratory-researcher/ew3d-c132-laboratory-researcher-001-v1.glb",
+    "triangles": 3430,
+    "min": [
+      -0.34430617698160687,
+      0.0,
+      -0.3600956886276257
+    ],
+    "max": [
+      0.34430617698160687,
+      1.678,
+      0.3600956886276257
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/085-laboratory-researcher/ew3d-c132-laboratory-researcher-002-v1.glb",
+    "triangles": 3598,
+    "min": [
+      -0.35128258342819485,
+      0.0,
+      -0.3262635078640522
+    ],
+    "max": [
+      0.35128258342819485,
+      1.7119999999999997,
+      0.3262635078640522
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/086-ecological-field-researcher/ew3d-c132-ecological-field-researcher-001-v1.glb",
+    "triangles": 3250,
+    "min": [
+      -0.3886442274279552,
+      0.0,
+      -0.255654903840393
+    ],
+    "max": [
+      0.3886442274279552,
+      1.732986639506321,
+      0.255654903840393
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/086-ecological-field-researcher/ew3d-c132-ecological-field-researcher-002-v1.glb",
+    "triangles": 3106,
+    "min": [
+      -0.45151665666867613,
+      0.0,
+      -0.2607800611107782
+    ],
+    "max": [
+      0.45151665666867613,
+      1.767728116949254,
+      0.2607800611107782
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/087-astronomy-observer/ew3d-c132-astronomy-observer-001-v1.glb",
+    "triangles": 3342,
+    "min": [
+      -0.31318418309268475,
+      0.0,
+      -0.26904798993469536
+    ],
+    "max": [
+      0.31318418309268475,
+      1.7513791863878738,
+      0.26904798993469536
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/087-astronomy-observer/ew3d-c132-astronomy-observer-002-v1.glb",
+    "triangles": 3266,
+    "min": [
+      -0.319396704810976,
+      0.0,
+      -0.3363685324111675
+    ],
+    "max": [
+      0.319396704810976,
+      1.7861206638308071,
+      0.3363685324111675
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/088-software-developer/ew3d-c132-software-developer-001-v1.glb",
+    "triangles": 2962,
+    "min": [
+      -0.3164731651788389,
+      0.0,
+      -0.29196266748676514
+    ],
+    "max": [
+      0.3164731651788389,
+      1.7319999999999995,
+      0.29196266748676514
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/088-software-developer/ew3d-c132-software-developer-002-v1.glb",
+    "triangles": 3106,
+    "min": [
+      -0.38353444371218026,
+      0.0,
+      -0.32145834281948354
+    ],
+    "max": [
+      0.38353444371218026,
+      1.7659999999999998,
+      0.32145834281948354
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/089-robotics-technician/ew3d-c132-robotics-technician-001-v1.glb",
+    "triangles": 2926,
+    "min": [
+      -0.31976214726499314,
+      0.0,
+      -0.3315110472576478
+    ],
+    "max": [
+      0.31976214726499314,
+      1.7499999999999996,
+      0.3315110472576478
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/089-robotics-technician/ew3d-c132-robotics-technician-002-v1.glb",
+    "triangles": 3066,
+    "min": [
+      -0.38209943083098685,
+      0.0,
+      -0.3031099077896459
+    ],
+    "max": [
+      0.38209943083098685,
+      1.7839999999999998,
+      0.3031099077896459
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/090-survey-mapping-technician/ew3d-c132-survey-mapping-technician-001-v1.glb",
+    "triangles": 3254,
+    "min": [
+      -0.38451946558025285,
+      0.0,
+      -0.23072374333473128
+    ],
+    "max": [
+      0.38451946558025285,
+      1.7145940926247678,
+      0.23072374333473128
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/090-survey-mapping-technician/ew3d-c132-survey-mapping-technician-002-v1.glb",
+    "triangles": 3110,
+    "min": [
+      -0.4468187955010252,
+      0.0,
+      -0.2544643346569346
+    ],
+    "max": [
+      0.4468187955010252,
+      1.7493355700677011,
+      0.2544643346569346
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/091-painter-artist/ew3d-c132-painter-artist-001-v1.glb",
+    "triangles": 3174,
+    "min": [
+      -0.37658473185386654,
+      0.0,
+      -0.19832759929346894
+    ],
+    "max": [
+      0.37658473185386654,
+      1.732986639506321,
+      0.19832759929346894
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/091-painter-artist/ew3d-c132-painter-artist-002-v1.glb",
+    "triangles": 3098,
+    "min": [
+      -0.3342462404888862,
+      0.0,
+      -0.35434135530039834
+    ],
+    "max": [
+      0.3342462404888862,
+      1.767728116949254,
+      0.35434135530039834
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/092-sculptor/ew3d-c132-sculptor-001-v1.glb",
+    "triangles": 2786,
+    "min": [
+      -0.31318418309268475,
+      0.0,
+      -0.28304479582883507
+    ],
+    "max": [
+      0.31318418309268475,
+      1.714,
+      0.28304479582883507
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/092-sculptor/ew3d-c132-sculptor-002-v1.glb",
+    "triangles": 2942,
+    "min": [
+      -0.319396704810976,
+      0.0,
+      -0.30432700927746825
+    ],
+    "max": [
+      0.319396704810976,
+      1.7479999999999998,
+      0.30432700927746825
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/093-ceramic-artist/ew3d-c132-ceramic-artist-001-v1.glb",
+    "triangles": 2918,
+    "min": [
+      -0.40372582351903685,
+      0.0,
+      -0.24381059746756917
+    ],
+    "max": [
+      0.40372582351903685,
+      1.7661398358396738,
+      0.24381059746756917
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/093-ceramic-artist/ew3d-c132-ceramic-artist-002-v1.glb",
+    "triangles": 3006,
+    "min": [
+      -0.3587483952695506,
+      0.0,
+      -0.3181365887975464
+    ],
+    "max": [
+      0.3587483952695506,
+      1.800810017374633,
+      0.3181365887975464
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/094-woodcraft-artist/ew3d-c132-woodcraft-artist-001-v1.glb",
+    "triangles": 2910,
+    "min": [
+      -0.31976214726499314,
+      0.0,
+      -0.29495536516685633
+    ],
+    "max": [
+      0.31976214726499314,
+      1.7499999999999996,
+      0.29495536516685633
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/094-woodcraft-artist/ew3d-c132-woodcraft-artist-002-v1.glb",
+    "triangles": 2778,
+    "min": [
+      -0.3259746689832845,
+      0.0,
+      -0.31326388298585944
+    ],
+    "max": [
+      0.3259746689832845,
+      1.7839999999999998,
+      0.31326388298585944
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/095-textile-craftsperson/ew3d-c132-textile-craftsperson-001-v1.glb",
+    "triangles": 3154,
+    "min": [
+      -0.4344246257713117,
+      0.0,
+      -0.16222003954054703
+    ],
+    "max": [
+      0.4344246257713117,
+      1.678,
+      0.16222003954054703
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/095-textile-craftsperson/ew3d-c132-textile-craftsperson-002-v1.glb",
+    "triangles": 3114,
+    "min": [
+      -0.5252832297272048,
+      0.0,
+      -0.24943624102977335
+    ],
+    "max": [
+      0.5252832297272048,
+      1.7119999999999997,
+      0.24943624102977335
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/096-metal-jewellery-craftsperson/ew3d-c132-metal-jewellery-craftsperson-001-v1.glb",
+    "triangles": 3266,
+    "min": [
+      -0.3886442274279552,
+      0.0,
+      -0.15024261064773708
+    ],
+    "max": [
+      0.3886442274279552,
+      1.696,
+      0.15024261064773708
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/096-metal-jewellery-craftsperson/ew3d-c132-metal-jewellery-craftsperson-002-v1.glb",
+    "triangles": 3410,
+    "min": [
+      -0.45151665666867613,
+      0.0,
+      -0.1750707581959389
+    ],
+    "max": [
+      0.45151665666867613,
+      1.7299999999999998,
+      0.1750707581959389
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/097-violin-player/ew3d-c132-violin-player-001-v1.glb",
+    "triangles": 2966,
+    "min": [
+      -0.3572811338523502,
+      0.0,
+      -0.3161550326822498
+    ],
+    "max": [
+      0.3572811338523502,
+      1.714,
+      0.3161550326822498
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/097-violin-player/ew3d-c132-violin-player-002-v1.glb",
+    "triangles": 3054,
+    "min": [
+      -0.3643683908832603,
+      0.0,
+      -0.26734222903973603
+    ],
+    "max": [
+      0.3643683908832603,
+      1.7479999999999998,
+      0.26734222903973603
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/098-flute-player/ew3d-c132-flute-player-001-v1.glb",
+    "triangles": 2954,
+    "min": [
+      -0.4072809777724522,
+      0.0,
+      -0.2504135581490066
+    ],
+    "max": [
+      0.4072809777724522,
+      1.7319999999999995,
+      0.2504135581490066
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/098-flute-player/ew3d-c132-flute-player-002-v1.glb",
+    "triangles": 2810,
+    "min": [
+      -0.3513178020844414,
+      0.0,
+      -0.17793920743244368
+    ],
+    "max": [
+      0.3513178020844414,
+      1.7659999999999998,
+      0.17793920743244368
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/099-percussion-player/ew3d-c132-percussion-player-001-v1.glb",
+    "triangles": 3118,
+    "min": [
+      -0.37480678209813667,
+      0.0,
+      -0.3449463782876999
+    ],
+    "max": [
+      0.37480678209813667,
+      1.7881642801509794,
+      0.3449463782876999
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/099-percussion-player/ew3d-c132-percussion-player-002-v1.glb",
+    "triangles": 3030,
+    "min": [
+      -0.3446793601342041,
+      0.0,
+      -0.4015477832317804
+    ],
+    "max": [
+      0.3446793601342041,
+      1.822905757593913,
+      0.4015477832317804
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/100-choir-singer/ew3d-c132-choir-singer-001-v1.glb",
+    "triangles": 2686,
+    "min": [
+      -0.30660621892037626,
+      0.0,
+      -0.2587319321772974
+    ],
+    "max": [
+      0.30660621892037626,
+      1.678,
+      0.2587319321772974
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/100-choir-singer/ew3d-c132-choir-singer-002-v1.glb",
+    "triangles": 2842,
+    "min": [
+      -0.31281874063866755,
+      0.0,
+      -0.27931929782517523
+    ],
+    "max": [
+      0.31281874063866755,
+      1.7119999999999997,
+      0.27931929782517523
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/101-dancer/ew3d-c132-dancer-001-v1.glb",
+    "triangles": 3106,
+    "min": [
+      -0.5742436203572623,
+      0.0,
+      -0.20641060168134123
+    ],
+    "max": [
+      0.5742436203572623,
+      1.696,
+      0.20641060168134123
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/101-dancer/ew3d-c132-dancer-002-v1.glb",
+    "triangles": 3194,
+    "min": [
+      -0.5541975736289908,
+      0.0,
+      -0.17431190762068377
+    ],
+    "max": [
+      0.5541975736289908,
+      1.7967497453717574,
+      0.17431190762068377
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/102-theatre-actor/ew3d-c132-theatre-actor-001-v1.glb",
+    "triangles": 2902,
+    "min": [
+      -0.31318418309268475,
+      0.0,
+      -0.2721286921095201
+    ],
+    "max": [
+      0.31318418309268475,
+      1.7513791863878738,
+      0.2721286921095201
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/102-theatre-actor/ew3d-c132-theatre-actor-002-v1.glb",
+    "triangles": 2770,
+    "min": [
+      -0.366534371817147,
+      0.0,
+      -0.29847223054340666
+    ],
+    "max": [
+      0.366534371817147,
+      1.7861206638308071,
+      0.29847223054340666
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/103-photographer/ew3d-c132-photographer-001-v1.glb",
+    "triangles": 3084,
+    "min": [
+      -0.31128474027919234,
+      0.0,
+      -0.3699346953447965
+    ],
+    "max": [
+      0.31128474027919234,
+      1.7697717332694265,
+      0.3699346953447965
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/103-photographer/ew3d-c132-photographer-002-v1.glb",
+    "triangles": 3008,
+    "min": [
+      -0.31739541070037747,
+      0.0,
+      -0.3214750231980242
+    ],
+    "max": [
+      0.31739541070037747,
+      1.80451321071236,
+      0.3214750231980242
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/104-video-camera-operator/ew3d-c132-video-camera-operator-001-v1.glb",
+    "triangles": 2974,
+    "min": [
+      -0.314519801090408,
+      0.0,
+      -0.36576859489375746
+    ],
+    "max": [
+      0.314519801090408,
+      1.7903660655443052,
+      0.36576859489375746
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/104-video-camera-operator/ew3d-c132-video-camera-operator-002-v1.glb",
+    "triangles": 3118,
+    "min": [
+      -0.32063047151159313,
+      0.0,
+      -0.26931548738841293
+    ],
+    "max": [
+      0.32063047151159313,
+      1.8251503205320234,
+      0.26931548738841293
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/105-field-reporter/ew3d-c132-field-reporter-001-v1.glb",
+    "triangles": 2810,
+    "min": [
+      -0.38451946558025285,
+      0.0,
+      -0.20778785806025407
+    ],
+    "max": [
+      0.38451946558025285,
+      1.678,
+      0.20778785806025407
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/105-field-reporter/ew3d-c132-field-reporter-002-v1.glb",
+    "triangles": 2898,
+    "min": [
+      -0.4468187955010252,
+      0.0,
+      -0.17249825771480382
+    ],
+    "max": [
+      0.4468187955010252,
+      1.7119999999999997,
+      0.17249825771480382
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/106-sound-technician/ew3d-c132-sound-technician-001-v1.glb",
+    "triangles": 3090,
+    "min": [
+      -0.45978254148942543,
+      0.0,
+      -0.20964515008088194
+    ],
+    "max": [
+      0.45978254148942543,
+      1.735120484093224,
+      0.20964515008088194
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/106-sound-technician/ew3d-c132-sound-technician-002-v1.glb",
+    "triangles": 2946,
+    "min": [
+      -0.5240810925922278,
+      0.0,
+      -0.21308909142941804
+    ],
+    "max": [
+      0.5240810925922278,
+      1.769904739080942,
+      0.21308909142941804
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/107-stage-lighting-technician/ew3d-c132-stage-lighting-technician-001-v1.glb",
+    "triangles": 3170,
+    "min": [
+      -0.31318418309268475,
+      0.0,
+      -0.2900481097597508
+    ],
+    "max": [
+      0.31318418309268475,
+      1.7513791863878738,
+      0.2900481097597508
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/107-stage-lighting-technician/ew3d-c132-stage-lighting-technician-002-v1.glb",
+    "triangles": 3146,
+    "min": [
+      -0.319396704810976,
+      0.0,
+      -0.34422306479388876
+    ],
+    "max": [
+      0.319396704810976,
+      1.7861206638308071,
+      0.34422306479388876
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/108-archive-records-worker/ew3d-c132-archive-records-worker-001-v1.glb",
+    "triangles": 3070,
+    "min": [
+      -0.3164731651788389,
+      0.0,
+      -0.2945568799365884
+    ],
+    "max": [
+      0.3164731651788389,
+      1.7319999999999995,
+      0.2945568799365884
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/108-archive-records-worker/ew3d-c132-archive-records-worker-002-v1.glb",
+    "triangles": 3214,
+    "min": [
+      -0.32268568689713023,
+      0.0,
+      -0.31616806662273084
+    ],
+    "max": [
+      0.32268568689713023,
+      1.7659999999999998,
+      0.31616806662273084
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/109-football-player/ew3d-c132-football-player-001-v1.glb",
+    "triangles": 3750,
+    "min": [
+      -0.4235207211082404,
+      0.0,
+      -0.2696513623975435
+    ],
+    "max": [
+      0.4235207211082404,
+      1.7499999999999996,
+      0.2696513623975435
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/109-football-player/ew3d-c132-football-player-002-v1.glb",
+    "triangles": 3838,
+    "min": [
+      -0.488549634066901,
+      0.0,
+      -0.21867158773692288
+    ],
+    "max": [
+      0.488549634066901,
+      1.7839999999999998,
+      0.21867158773692288
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/110-basketball-player/ew3d-c132-basketball-player-001-v1.glb",
+    "triangles": 3786,
+    "min": [
+      -0.40609586858264424,
+      0.0,
+      -0.2064148103768498
+    ],
+    "max": [
+      0.40609586858264424,
+      1.678,
+      0.2064148103768498
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/110-basketball-player/ew3d-c132-basketball-player-002-v1.glb",
+    "triangles": 3642,
+    "min": [
+      -0.46883238426151036,
+      0.0,
+      -0.20984627702108294
+    ],
+    "max": [
+      0.46883238426151036,
+      1.7119999999999997,
+      0.20984627702108294
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/111-baseball-player/ew3d-c132-baseball-player-001-v1.glb",
+    "triangles": 3336,
+    "min": [
+      -0.3886442274279552,
+      0.0,
+      -0.17106320771673358
+    ],
+    "max": [
+      0.3886442274279552,
+      1.732986639506321,
+      0.17106320771673358
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/111-baseball-player/ew3d-c132-baseball-player-002-v1.glb",
+    "triangles": 3248,
+    "min": [
+      -0.473648140733318,
+      0.0,
+      -0.22882893546221247
+    ],
+    "max": [
+      0.473648140733318,
+      1.767728116949254,
+      0.22882893546221247
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/112-athletics-runner/ew3d-c132-athletics-runner-001-v1.glb",
+    "triangles": 3002,
+    "min": [
+      -0.3927689892756575,
+      0.0,
+      -0.1518371666569701
+    ],
+    "max": [
+      0.3927689892756575,
+      1.714,
+      0.1518371666569701
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/112-athletics-runner/ew3d-c132-athletics-runner-002-v1.glb",
+    "triangles": 3146,
+    "min": [
+      -0.4562145178363271,
+      0.0,
+      -0.1768923036569371
+    ],
+    "max": [
+      0.4562145178363271,
+      1.7479999999999998,
+      0.1768923036569371
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/113-swimmer/ew3d-c132-swimmer-001-v1.glb",
+    "triangles": 3170,
+    "min": [
+      -0.4046867653226289,
+      0.0,
+      -0.20575487465399278
+    ],
+    "max": [
+      0.4046867653226289,
+      1.7516122461206636,
+      0.20575487465399278
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/113-swimmer/ew3d-c132-swimmer-002-v1.glb",
+    "triangles": 3258,
+    "min": [
+      -0.4688583738515007,
+      0.0,
+      -0.18223717306497267
+    ],
+    "max": [
+      0.4688583738515007,
+      1.7859972440237253,
+      0.18223717306497267
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/114-hiking-guide/ew3d-c132-hiking-guide-001-v1.glb",
+    "triangles": 3070,
+    "min": [
+      -0.40101851297106217,
+      0.0,
+      -0.2637948595051225
+    ],
+    "max": [
+      0.40101851297106217,
+      1.7881642801509794,
+      0.2637948595051225
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/114-hiking-guide/ew3d-c132-hiking-guide-002-v1.glb",
+    "triangles": 2926,
+    "min": [
+      -0.4656102401716291,
+      0.0,
+      -0.26892001677550775
+    ],
+    "max": [
+      0.4656102401716291,
+      1.822905757593913,
+      0.26892001677550775
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/115-bus-driver/ew3d-c132-bus-driver-001-v1.glb",
+    "triangles": 2966,
+    "min": [
+      -0.30660621892037626,
+      0.0,
+      -0.26163770894494043
+    ],
+    "max": [
+      0.30660621892037626,
+      1.7145940926247678,
+      0.26163770894494043
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/115-bus-driver/ew3d-c132-bus-driver-002-v1.glb",
+    "triangles": 2890,
+    "min": [
+      -0.36667837756874966,
+      0.0,
+      -0.33533882325971764
+    ],
+    "max": [
+      0.36667837756874966,
+      1.7493355700677011,
+      0.33533882325971764
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/116-train-driver/ew3d-c132-train-driver-001-v1.glb",
+    "triangles": 3110,
+    "min": [
+      -0.3886442274279552,
+      0.0,
+      -0.17106320771673358
+    ],
+    "max": [
+      0.3886442274279552,
+      1.732986639506321,
+      0.17106320771673358
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/116-train-driver/ew3d-c132-train-driver-002-v1.glb",
+    "triangles": 3254,
+    "min": [
+      -0.45151665666867613,
+      0.0,
+      -0.18043975945410198
+    ],
+    "max": [
+      0.45151665666867613,
+      1.767728116949254,
+      0.18043975945410198
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/117-aircraft-pilot/ew3d-c132-aircraft-pilot-001-v1.glb",
+    "triangles": 2890,
+    "min": [
+      -0.31318418309268475,
+      0.0,
+      -0.3200703381661105
+    ],
+    "max": [
+      0.31318418309268475,
+      1.7513791863878738,
+      0.3200703381661105
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/117-aircraft-pilot/ew3d-c132-aircraft-pilot-002-v1.glb",
+    "triangles": 2990,
+    "min": [
+      -0.319396704810976,
+      0.0,
+      -0.2906176981606854
+    ],
+    "max": [
+      0.319396704810976,
+      1.7861206638308071,
+      0.2906176981606854
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/118-cabin-attendant/ew3d-c132-cabin-attendant-001-v1.glb",
+    "triangles": 2934,
+    "min": [
+      -0.42284625247139174,
+      0.0,
+      -0.1829646156611347
+    ],
+    "max": [
+      0.42284625247139174,
+      1.7319999999999995,
+      0.1829646156611347
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/118-cabin-attendant/ew3d-c132-cabin-attendant-002-v1.glb",
+    "triangles": 2790,
+    "min": [
+      -0.4873743405401353,
+      0.0,
+      -0.18578165811679698
+    ],
+    "max": [
+      0.4873743405401353,
+      1.7659999999999998,
+      0.18578165811679698
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/119-ship-captain/ew3d-c132-ship-captain-001-v1.glb",
+    "triangles": 3006,
+    "min": [
+      -0.31976214726499314,
+      0.0,
+      -0.2746989395482595
+    ],
+    "max": [
+      0.31976214726499314,
+      1.7881642801509794,
+      0.2746989395482595
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/119-ship-captain/ew3d-c132-ship-captain-002-v1.glb",
+    "triangles": 2930,
+    "min": [
+      -0.3259746689832845,
+      0.0,
+      -0.3432960307903449
+    ],
+    "max": [
+      0.3259746689832845,
+      1.822905757593913,
+      0.3432960307903449
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/120-traveller/ew3d-c132-traveller-001-v1.glb",
+    "triangles": 2866,
+    "min": [
+      -0.4096628242765562,
+      0.0,
+      -0.25686238092385116
+    ],
+    "max": [
+      0.4096628242765562,
+      1.678,
+      0.25686238092385116
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/120-traveller/ew3d-c132-traveller-002-v1.glb",
+    "triangles": 3010,
+    "min": [
+      -0.47247161438545393,
+      0.0,
+      -0.26206698220597924
+    ],
+    "max": [
+      0.47247161438545393,
+      1.7119999999999997,
+      0.26206698220597924
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/121-street-cleaning-worker/ew3d-c132-street-cleaning-worker-001-v1.glb",
+    "triangles": 2882,
+    "min": [
+      -0.39373497094242405,
+      0.0,
+      -0.21850138257786386
+    ],
+    "max": [
+      0.39373497094242405,
+      1.732986639506321,
+      0.21850138257786386
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/121-street-cleaning-worker/ew3d-c132-street-cleaning-worker-002-v1.glb",
+    "triangles": 2970,
+    "min": [
+      -0.45670945518284545,
+      0.0,
+      -0.18043975945410198
+    ],
+    "max": [
+      0.45670945518284545,
+      1.767728116949254,
+      0.18043975945410198
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/122-recycling-sorter/ew3d-c132-recycling-sorter-001-v1.glb",
+    "triangles": 2918,
+    "min": [
+      -0.3927689892756575,
+      0.0,
+      -0.15702338985081782
+    ],
+    "max": [
+      0.3927689892756575,
+      1.7477850338505783,
+      0.15702338985081782
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/122-recycling-sorter/ew3d-c132-recycling-sorter-002-v1.glb",
+    "triangles": 2774,
+    "min": [
+      -0.4562145178363271,
+      0.0,
+      -0.17960473550643685
+    ],
+    "max": [
+      0.4562145178363271,
+      1.782455215385537,
+      0.17960473550643685
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/123-park-keeper/ew3d-c132-park-keeper-001-v1.glb",
+    "triangles": 3226,
+    "min": [
+      -0.40209255287280565,
+      0.0,
+      -0.1746942663710982
+    ],
+    "max": [
+      0.40209255287280565,
+      1.7697717332694265,
+      0.1746942663710982
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/123-park-keeper/ew3d-c132-park-keeper-002-v1.glb",
+    "triangles": 3138,
+    "min": [
+      -0.46621323575312434,
+      0.0,
+      -0.23359069365680185
+    ],
+    "max": [
+      0.46621323575312434,
+      1.80451321071236,
+      0.23359069365680185
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/124-water-quality-technician/ew3d-c132-water-quality-technician-001-v1.glb",
+    "triangles": 2898,
+    "min": [
+      -0.42523184092019073,
+      0.0,
+      -0.17650979569828049
+    ],
+    "max": [
+      0.42523184092019073,
+      1.7881642801509794,
+      0.17650979569828049
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/124-water-quality-technician/ew3d-c132-water-quality-technician-002-v1.glb",
+    "triangles": 3082,
+    "min": [
+      -0.511670788379106,
+      0.0,
+      -0.18607198315960577
+    ],
+    "max": [
+      0.511670788379106,
+      1.822905757593913,
+      0.18607198315960577
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/125-wildlife-care-worker/ew3d-c132-wildlife-care-worker-001-v1.glb",
+    "triangles": 3014,
+    "min": [
+      -0.30660621892037626,
+      0.0,
+      -0.369962255107543
+    ],
+    "max": [
+      0.30660621892037626,
+      1.7145940926247678,
+      0.369962255107543
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/125-wildlife-care-worker/ew3d-c132-wildlife-care-worker-002-v1.glb",
+    "triangles": 3102,
+    "min": [
+      -0.31281874063866755,
+      0.0,
+      -0.39027979150440356
+    ],
+    "max": [
+      0.31281874063866755,
+      1.7493355700677011,
+      0.39027979150440356
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/126-weather-observer/ew3d-c132-weather-observer-001-v1.glb",
+    "triangles": 3074,
+    "min": [
+      -0.3954535723713669,
+      0.0,
+      -0.18164709327945378
+    ],
+    "max": [
+      0.3954535723713669,
+      1.732986639506321,
+      0.18164709327945378
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/126-weather-observer/ew3d-c132-weather-observer-002-v1.glb",
+    "triangles": 2930,
+    "min": [
+      -0.4584625097064723,
+      0.0,
+      -0.1852886034041598
+    ],
+    "max": [
+      0.4584625097064723,
+      1.767728116949254,
+      0.1852886034041598
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/127-small-guide-robot/ew3d-c132-small-guide-robot-001-v1.glb",
+    "triangles": 1334,
+    "min": [
+      -0.3999443736843965,
+      0.0,
+      -0.18375000000000002
+    ],
+    "max": [
+      0.3999443736843965,
+      1.265,
+      0.18375000000000002
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/127-small-guide-robot/ew3d-c132-small-guide-robot-002-v1.glb",
+    "triangles": 1394,
+    "min": [
+      -0.3999443736843965,
+      0.0,
+      -0.19825
+    ],
+    "max": [
+      0.3999443736843965,
+      1.265,
+      0.19825
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/128-rabbit-guide-mascot/ew3d-c132-rabbit-guide-mascot-001-v1.glb",
+    "triangles": 1822,
+    "min": [
+      -0.245,
+      0.0,
+      -0.29600000000000004
+    ],
+    "max": [
+      0.245,
+      1.41,
+      0.29600000000000004
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/128-rabbit-guide-mascot/ew3d-c132-rabbit-guide-mascot-002-v1.glb",
+    "triangles": 1874,
+    "min": [
+      -0.245,
+      0.0,
+      -0.29050000000000004
+    ],
+    "max": [
+      0.245,
+      1.3199999999999998,
+      0.29050000000000004
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/129-expedition-helper-mascot/ew3d-c132-expedition-helper-mascot-001-v1.glb",
+    "triangles": 1646,
+    "min": [
+      -0.40494437368439645,
+      0.0,
+      -0.315
+    ],
+    "max": [
+      0.40494437368439645,
+      1.1700000000000002,
+      0.315
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/129-expedition-helper-mascot/ew3d-c132-expedition-helper-mascot-002-v1.glb",
+    "triangles": 1666,
+    "min": [
+      -0.4537524765465426,
+      0.0,
+      -0.315
+    ],
+    "max": [
+      0.4537524765465426,
+      1.1700000000000002,
+      0.315
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/130-book-fairy-mascot/ew3d-c132-book-fairy-mascot-001-v1.glb",
+    "triangles": 1490,
+    "min": [
+      -0.53,
+      0.0,
+      -0.13780432356015448
+    ],
+    "max": [
+      0.53,
+      1.01,
+      0.13780432356015448
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/130-book-fairy-mascot/ew3d-c132-book-fairy-mascot-002-v1.glb",
+    "triangles": 1462,
+    "min": [
+      -0.53,
+      0.0,
+      -0.13780432356015448
+    ],
+    "max": [
+      0.53,
+      1.01,
+      0.13780432356015448
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/131-seedling-mascot/ew3d-c132-seedling-mascot-001-v1.glb",
+    "triangles": 1402,
+    "min": [
+      -0.3849443736843965,
+      0.0,
+      -0.23
+    ],
+    "max": [
+      0.3849443736843965,
+      1.17,
+      0.23
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/131-seedling-mascot/ew3d-c132-seedling-mascot-002-v1.glb",
+    "triangles": 1346,
+    "min": [
+      -0.3849443736843965,
+      0.0,
+      -0.21475
+    ],
+    "max": [
+      0.3849443736843965,
+      1.17,
+      0.21475
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/132-cloud-mascot/ew3d-c132-cloud-mascot-001-v1.glb",
+    "triangles": 1534,
+    "min": [
+      -0.5849443736843964,
+      0.0,
+      -0.20175
+    ],
+    "max": [
+      0.5849443736843964,
+      0.84,
+      0.20175
+    ]
+  },
+  {
+    "path": "assets/library/characters/expansion-132x2/132-cloud-mascot/ew3d-c132-cloud-mascot-002-v1.glb",
+    "triangles": 1610,
+    "min": [
+      -0.6077697300754801,
+      0.0,
+      -0.20175
+    ],
+    "max": [
+      0.6077697300754801,
+      1.08,
+      0.20175
+    ]
+  },
+  {
+    "path": "assets/library/animals/ew3d-animals-farmanimal-001-v1.glb",
+    "triangles": 4240,
+    "min": [
+      -0.3008607591310411,
+      0.0,
+      -0.7196703621256635
+    ],
+    "max": [
+      0.3008607591310411,
+      1.128633896,
+      0.7196703621256635
+    ]
+  },
+  {
+    "path": "assets/library/animals/ew3d-animals-farmanimal-002-v1.glb",
+    "triangles": 3012,
+    "min": [
+      -0.22236379249251984,
+      0.0,
+      -0.8643055742288352
+    ],
+    "max": [
+      0.22236379249251984,
+      1.3552714656780591,
+      0.8643055742288352
+    ]
+  },
+  {
+    "path": "assets/library/animals/ew3d-animals-farmanimal-003-v1.glb",
+    "triangles": 3862,
+    "min": [
+      -0.4097439499297918,
+      0.0,
+      -1.4871002164259688
+    ],
+    "max": [
+      0.4097439499297918,
+      1.9032532200000003,
+      1.4871002164259688
+    ]
+  },
+  {
+    "path": "assets/library/animals/ew3d-animals-forestanimal-001-v1.glb",
+    "triangles": 3136,
+    "min": [
+      -0.15880800000000003,
+      0.0,
+      -0.2527554898403061
+    ],
+    "max": [
+      0.15880800000000003,
+      0.42919377339315246,
+      0.2527554898403061
+    ]
+  },
+  {
+    "path": "assets/library/animals/ew3d-animals-forestanimal-002-v1.glb",
+    "triangles": 3540,
+    "min": [
+      -0.14453646512013787,
+      0.0,
+      -0.7076014215567298
+    ],
+    "max": [
+      0.14453646512013787,
+      0.5874502191385249,
+      0.7076014215567298
+    ]
+  },
+  {
+    "path": "assets/library/animals/ew3d-animals-forestanimal-003-v1.glb",
+    "triangles": 3392,
+    "min": [
+      -0.2725857842948144,
+      0.0,
+      -0.9376917813156974
+    ],
+    "max": [
+      0.2725857842948144,
+      2.3204643577682953,
+      0.9376917813156974
+    ]
+  },
+  {
+    "path": "assets/library/animals/ew3d-animals-bird-001-v1.glb",
+    "triangles": 2304,
+    "min": [
+      -0.04416733308719147,
+      0.0,
+      -0.10411793931707317
+    ],
+    "max": [
+      0.04416733308719147,
+      0.15060489239575614,
+      0.10411793931707317
+    ]
+  },
+  {
+    "path": "assets/library/animals/ew3d-animals-bird-002-v1.glb",
+    "triangles": 1856,
+    "min": [
+      -0.1428749008094985,
+      0.0,
+      -0.35000034331707314
+    ],
+    "max": [
+      0.1428749008094985,
+      0.5029036493088401,
+      0.35000034331707314
+    ]
+  },
+  {
+    "path": "assets/library/animals/ew3d-animals-bird-003-v1.glb",
+    "triangles": 1920,
+    "min": [
+      -0.18239349039510444,
+      0.0,
+      -0.49881937121951214
+    ],
+    "max": [
+      0.18239349039510444,
+      1.5878741732456958,
+      0.49881937121951214
+    ]
+  },
+  {
+    "path": "assets/library/animals/ew3d-animals-aquaticlife-001-v1.glb",
+    "triangles": 760,
+    "min": [
+      -0.07338486212417598,
+      0.0,
+      -0.12904750769230772
+    ],
+    "max": [
+      0.07338486212417598,
+      0.10887386269024976,
+      0.12904750769230772
+    ]
+  },
+  {
+    "path": "assets/library/animals/ew3d-animals-aquaticlife-002-v1.glb",
+    "triangles": 1200,
+    "min": [
+      -0.8065787531349264,
+      0.0,
+      -0.7188302498876936
+    ],
+    "max": [
+      0.8065787531349264,
+      0.48631578947368426,
+      0.7188302498876936
+    ]
+  },
+  {
+    "path": "assets/library/animals/ew3d-animals-aquaticlife-003-v1.glb",
+    "triangles": 2316,
+    "min": [
+      -0.11071220624738032,
+      0.0,
+      -0.041069687370338566
+    ],
+    "max": [
+      0.11071220624738032,
+      0.06161697775984052,
+      0.041069687370338566
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/001-sheep/ew3d-a160-sheep-001-v1.glb",
+    "triangles": 4240,
+    "min": [
+      -0.29554102075740774,
+      0.0,
+      -0.738881275283022
+    ],
+    "max": [
+      0.29554102075740774,
+      1.142342,
+      0.738881275283022
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/002-goat/ew3d-a160-goat-001-v1.glb",
+    "triangles": 3012,
+    "min": [
+      -0.21843201620090358,
+      0.0,
+      -0.8873773862719048
+    ],
+    "max": [
+      0.21843201620090358,
+      1.3552714656780591,
+      0.8873773862719048
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/003-cattle/ew3d-a160-cattle-001-v1.glb",
+    "triangles": 3862,
+    "min": [
+      -0.4024989684968485,
+      0.0,
+      -1.5267969367823089
+    ],
+    "max": [
+      0.4024989684968485,
+      1.8806850000000004,
+      1.5267969367823089
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/004-pig/ew3d-a160-pig-001-v1.glb",
+    "triangles": 3360,
+    "min": [
+      -0.3249865584940287,
+      0.0,
+      -1.0557861426877113
+    ],
+    "max": [
+      0.3249865584940287,
+      0.8577676130273245,
+      1.0557861426877113
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/005-horse/ew3d-a160-horse-001-v1.glb",
+    "triangles": 2844,
+    "min": [
+      -0.3112656230862876,
+      0.0,
+      -1.545722321684679
+    ],
+    "max": [
+      0.3112656230862876,
+      1.9787907105880698,
+      1.545722321684679
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/006-donkey/ew3d-a160-donkey-001-v1.glb",
+    "triangles": 2844,
+    "min": [
+      -0.26211841944108427,
+      0.0,
+      -1.1784218573477432
+    ],
+    "max": [
+      0.26211841944108427,
+      1.8378902981152767,
+      1.1784218573477432
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/007-alpaca/ew3d-a160-alpaca-001-v1.glb",
+    "triangles": 2656,
+    "min": [
+      -0.27304002025112944,
+      0.0,
+      -0.7387194988545918
+    ],
+    "max": [
+      0.27304002025112944,
+      2.0712321293426896,
+      0.7387194988545918
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/008-llama/ew3d-a160-llama-001-v1.glb",
+    "triangles": 2656,
+    "min": [
+      -0.26211841944108427,
+      0.0,
+      -0.8986513177683619
+    ],
+    "max": [
+      0.26211841944108427,
+      2.2722683610181464,
+      0.8986513177683619
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/009-dog/ew3d-a160-dog-001-v1.glb",
+    "triangles": 3568,
+    "min": [
+      -0.16928481255570027,
+      0.0,
+      -0.6334088877828633
+    ],
+    "max": [
+      0.16928481255570027,
+      0.752,
+      0.6334088877828633
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/010-cat/ew3d-a160-cat-001-v1.glb",
+    "triangles": 3492,
+    "min": [
+      -0.13105920972054214,
+      0.0,
+      -0.5332006564470849
+    ],
+    "max": [
+      0.13105920972054214,
+      0.4896102888203594,
+      0.5332006564470849
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/011-rabbit/ew3d-a160-rabbit-001-v1.glb",
+    "triangles": 3136,
+    "min": [
+      -0.15600000000000003,
+      0.0,
+      -0.2595025563042157
+    ],
+    "max": [
+      0.15600000000000003,
+      0.43440665323193567,
+      0.2595025563042157
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/012-hamster/ew3d-a160-hamster-001-v1.glb",
+    "triangles": 3060,
+    "min": [
+      -0.06401250394579353,
+      0.0,
+      -0.12190331307845303
+    ],
+    "max": [
+      0.06401250394579353,
+      0.141984,
+      0.12190331307845303
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/013-guinea-pig/ew3d-a160-guinea-pig-001-v1.glb",
+    "triangles": 2920,
+    "min": [
+      -0.08370865900603769,
+      0.0,
+      -0.15960373519999305
+    ],
+    "max": [
+      0.08370865900603769,
+      0.189312,
+      0.15960373519999305
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/014-chinchilla/ew3d-a160-chinchilla-001-v1.glb",
+    "triangles": 3300,
+    "min": [
+      -0.11400000000000002,
+      0.0,
+      -0.26835743461146383
+    ],
+    "max": [
+      0.11400000000000002,
+      0.2813130000000001,
+      0.26835743461146383
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/015-ferret/ew3d-a160-ferret-001-v1.glb",
+    "triangles": 3060,
+    "min": [
+      -0.07651000506278237,
+      0.0,
+      -0.48307281195283097
+    ],
+    "max": [
+      0.07651000506278237,
+      0.24462000000000003,
+      0.48307281195283097
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/016-house-mouse/ew3d-a160-house-mouse-001-v1.glb",
+    "triangles": 3060,
+    "min": [
+      -0.0369302907379578,
+      0.0,
+      -0.15821893553916477
+    ],
+    "max": [
+      0.0369302907379578,
+      0.10057200000000002,
+      0.15821893553916477
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/017-chipmunk/ew3d-a160-chipmunk-001-v1.glb",
+    "triangles": 3284,
+    "min": [
+      -0.06390900455650413,
+      0.0,
+      -0.21262394691958236
+    ],
+    "max": [
+      0.06390900455650413,
+      0.22015800000000002,
+      0.21262394691958236
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/018-tree-squirrel/ew3d-a160-tree-squirrel-001-v1.glb",
+    "triangles": 3204,
+    "min": [
+      -0.08737280648036144,
+      0.0,
+      -0.2714321222912929
+    ],
+    "max": [
+      0.08737280648036144,
+      0.5346104686977632,
+      0.2714321222912929
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/019-hedgehog/ew3d-a160-hedgehog-001-v1.glb",
+    "triangles": 6252,
+    "min": [
+      -0.12523345006680647,
+      0.0,
+      -0.17604319282207614
+    ],
+    "max": [
+      0.12523345006680647,
+      0.20114400000000004,
+      0.17604319282207614
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/020-mole/ew3d-a160-mole-001-v1.glb",
+    "triangles": 3124,
+    "min": [
+      -0.1313,
+      0.0,
+      -0.14209507011002592
+    ],
+    "max": [
+      0.1313,
+      0.132,
+      0.14209507011002592
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/021-raccoon-dog/ew3d-a160-raccoon-dog-001-v1.glb",
+    "triangles": 3876,
+    "min": [
+      -0.17102301164439945,
+      0.0,
+      -0.6651156825544188
+    ],
+    "max": [
+      0.17102301164439945,
+      0.5626260000000002,
+      0.6651156825544188
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/022-badger/ew3d-a160-badger-001-v1.glb",
+    "triangles": 3876,
+    "min": [
+      -0.17357151088498207,
+      0.0,
+      -0.49501526733376794
+    ],
+    "max": [
+      0.17357151088498207,
+      0.5259330000000001,
+      0.49501526733376794
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/023-otter/ew3d-a160-otter-001-v1.glb",
+    "triangles": 3636,
+    "min": [
+      -0.13306750885986912,
+      0.0,
+      -0.6680300336402787
+    ],
+    "max": [
+      0.13306750885986912,
+      0.42808500000000005,
+      0.6680300336402787
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/024-beaver/ew3d-a160-beaver-001-v1.glb",
+    "triangles": 2936,
+    "min": [
+      -0.19203751183738058,
+      0.0,
+      -0.6287706160026614
+    ],
+    "max": [
+      0.19203751183738058,
+      0.5587722720210899,
+      0.6287706160026614
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/025-deer/ew3d-a160-deer-001-v1.glb",
+    "triangles": 3392,
+    "min": [
+      -0.2677659963603285,
+      0.0,
+      -0.9627225680859317
+    ],
+    "max": [
+      0.2677659963603285,
+      2.292948970126774,
+      0.9627225680859317
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/026-roe-deer/ew3d-a160-roe-deer-001-v1.glb",
+    "triangles": 3392,
+    "min": [
+      -0.20219423265771083,
+      0.0,
+      -0.6548595390752506
+    ],
+    "max": [
+      0.20219423265771083,
+      1.738803982897249,
+      0.6548595390752506
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/027-water-deer/ew3d-a160-water-deer-001-v1.glb",
+    "triangles": 2668,
+    "min": [
+      -0.212971215795881,
+      0.0,
+      -0.5852727281503576
+    ],
+    "max": [
+      0.212971215795881,
+      1.2402986822260573,
+      0.5852727281503576
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/028-reindeer/ew3d-a160-reindeer-001-v1.glb",
+    "triangles": 3416,
+    "min": [
+      -0.49070875640060546,
+      0.0,
+      -1.0590571798292971
+    ],
+    "max": [
+      0.49070875640060546,
+      2.499499661838627,
+      1.0590571798292971
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/029-moose/ew3d-a160-moose-001-v1.glb",
+    "triangles": 3416,
+    "min": [
+      -0.6208023013690801,
+      0.0,
+      -1.4119640686789723
+    ],
+    "max": [
+      0.6208023013690801,
+      3.6120768831374512,
+      1.4119640686789723
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/030-wild-boar/ew3d-a160-wild-boar-001-v1.glb",
+    "triangles": 2996,
+    "min": [
+      -0.3255460232887989,
+      0.0,
+      -1.1554138981055309
+    ],
+    "max": [
+      0.3255460232887989,
+      1.1262917884471286,
+      1.1554138981055309
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/031-bison/ew3d-a160-bison-001-v1.glb",
+    "triangles": 3248,
+    "min": [
+      -0.4863833802083749,
+      0.0,
+      -1.8569151933838888
+    ],
+    "max": [
+      0.4863833802083749,
+      2.117512,
+      1.8569151933838888
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/032-goral/ew3d-a160-goral-001-v1.glb",
+    "triangles": 3012,
+    "min": [
+      -0.1965888145808132,
+      0.0,
+      -0.6803890713332847
+    ],
+    "max": [
+      0.1965888145808132,
+      1.338488977275599,
+      0.6803890713332847
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/033-fox/ew3d-a160-fox-001-v1.glb",
+    "triangles": 3540,
+    "min": [
+      -0.1419808105305873,
+      0.0,
+      -0.7264901658693325
+    ],
+    "max": [
+      0.1419808105305873,
+      0.5874502191385249,
+      0.7264901658693325
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/034-wolf/ew3d-a160-wolf-001-v1.glb",
+    "triangles": 3492,
+    "min": [
+      -0.21843201620090358,
+      0.0,
+      -1.1261429322795418
+    ],
+    "max": [
+      0.21843201620090358,
+      1.0645701238834075,
+      1.1261429322795418
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/035-brown-bear/ew3d-a160-brown-bear-001-v1.glb",
+    "triangles": 3636,
+    "min": [
+      -0.425755027845303,
+      0.0,
+      -1.1089825586586208
+    ],
+    "max": [
+      0.425755027845303,
+      1.2265000000000001,
+      1.1089825586586208
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/036-polar-bear/ew3d-a160-polar-bear-001-v1.glb",
+    "triangles": 3636,
+    "min": [
+      -0.4347620313892507,
+      0.0,
+      -1.3139570110953702
+    ],
+    "max": [
+      0.4347620313892507,
+      1.3825999999999998,
+      1.3139570110953702
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/037-tiger/ew3d-a160-tiger-001-v1.glb",
+    "triangles": 4948,
+    "min": [
+      -0.27304002025112944,
+      0.0,
+      -1.6706838257825227
+    ],
+    "max": [
+      0.27304002025112944,
+      1.1007900000000004,
+      1.6706838257825227
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/038-lion/ew3d-a160-lion-001-v1.glb",
+    "triangles": 4756,
+    "min": [
+      -0.32164702379507715,
+      0.0,
+      -1.6708448540618335
+    ],
+    "max": [
+      0.32164702379507715,
+      1.1700487668141457,
+      1.6708448540618335
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/039-leopard/ew3d-a160-leopard-001-v1.glb",
+    "triangles": 7368,
+    "min": [
+      -0.212971215795881,
+      0.0,
+      -1.1876706694737449
+    ],
+    "max": [
+      0.212971215795881,
+      0.843939,
+      1.1876706694737449
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/040-cheetah/ew3d-a160-cheetah-001-v1.glb",
+    "triangles": 4826,
+    "min": [
+      -0.19112801417579062,
+      0.0,
+      -1.2379247033996719
+    ],
+    "max": [
+      0.19112801417579062,
+      0.9540180000000001,
+      1.2379247033996719
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/041-elephant/ew3d-a160-elephant-001-v1.glb",
+    "triangles": 3704,
+    "min": [
+      -0.988,
+      0.0,
+      -3.6286052212448077
+    ],
+    "max": [
+      0.988,
+      3.1225499999999995,
+      3.6286052212448077
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/042-giraffe/ew3d-a160-giraffe-001-v1.glb",
+    "triangles": 3842,
+    "min": [
+      -0.398638429566649,
+      0.0,
+      -1.5020380675371903
+    ],
+    "max": [
+      0.398638429566649,
+      4.88835,
+      1.5020380675371903
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/043-zebra/ew3d-a160-zebra-001-v1.glb",
+    "triangles": 4156,
+    "min": [
+      -0.3221872238963328,
+      0.0,
+      -1.5192242247415129
+    ],
+    "max": [
+      0.3221872238963328,
+      1.9370533243915147,
+      1.5192242247415129
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/044-rhinoceros/ew3d-a160-rhinoceros-001-v1.glb",
+    "triangles": 3100,
+    "min": [
+      -0.5657863386290294,
+      0.0,
+      -1.7094153592759764
+    ],
+    "max": [
+      0.5657863386290294,
+      1.6632988133521103,
+      1.7094153592759764
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/045-hippopotamus/ew3d-a160-hippopotamus-001-v1.glb",
+    "triangles": 3168,
+    "min": [
+      -0.6332654432361614,
+      0.0,
+      -1.527339942027067
+    ],
+    "max": [
+      0.6332654432361614,
+      1.1930500000000002,
+      1.527339942027067
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/046-dromedary/ew3d-a160-dromedary-001-v1.glb",
+    "triangles": 2968,
+    "min": [
+      -0.4204816311867393,
+      0.0,
+      -1.7991444984786127
+    ],
+    "max": [
+      0.4204816311867393,
+      3.015332,
+      1.7991444984786127
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/047-bactrian-camel/ew3d-a160-bactrian-camel-001-v1.glb",
+    "triangles": 3088,
+    "min": [
+      -0.48055043564198785,
+      0.0,
+      -1.8156504113086918
+    ],
+    "max": [
+      0.48055043564198785,
+      2.945208,
+      1.8156504113086918
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/048-yak/ew3d-a160-yak-001-v1.glb",
+    "triangles": 3488,
+    "min": [
+      -0.5085215091316736,
+      0.0,
+      -1.6010735445176638
+    ],
+    "max": [
+      0.5085215091316736,
+      1.8110300000000001,
+      1.6010735445176638
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/049-kangaroo/ew3d-a160-kangaroo-001-v1.glb",
+    "triangles": 1660,
+    "min": [
+      -0.33494419822276855,
+      0.0,
+      -0.6801438104248265
+    ],
+    "max": [
+      0.33494419822276855,
+      1.5248095559858978,
+      0.6801438104248265
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/050-koala/ew3d-a160-koala-001-v1.glb",
+    "triangles": 1784,
+    "min": [
+      -0.3118100318229481,
+      0.0,
+      -0.2925
+    ],
+    "max": [
+      0.3118100318229481,
+      1.004,
+      0.2925
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/051-sloth/ew3d-a160-sloth-001-v1.glb",
+    "triangles": 2912,
+    "min": [
+      -0.3448438495968064,
+      0.0,
+      -0.3670646875661602
+    ],
+    "max": [
+      0.3448438495968064,
+      0.8356830460211783,
+      0.3670646875661602
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/052-armadillo/ew3d-a160-armadillo-001-v1.glb",
+    "triangles": 3108,
+    "min": [
+      -0.19,
+      0.0,
+      -0.7661061163110865
+    ],
+    "max": [
+      0.19,
+      0.40399900000000005,
+      0.7661061163110865
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/053-anteater/ew3d-a160-anteater-001-v1.glb",
+    "triangles": 2536,
+    "min": [
+      -0.23,
+      0.0,
+      -1.2171719414383082
+    ],
+    "max": [
+      0.23,
+      0.752274,
+      1.2171719414383082
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/054-porcupine/ew3d-a160-porcupine-001-v1.glb",
+    "triangles": 6532,
+    "min": [
+      -0.40229380831522193,
+      0.0,
+      -0.7151988585441085
+    ],
+    "max": [
+      0.40229380831522193,
+      0.6818471196293305,
+      0.7151988585441085
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/055-bat/ew3d-a160-bat-001-v1.glb",
+    "triangles": 1176,
+    "min": [
+      -0.5237219300596769,
+      0.0,
+      -0.17265694938256493
+    ],
+    "max": [
+      0.5237219300596769,
+      0.5127262470809292,
+      0.17265694938256493
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/056-monkey/ew3d-a160-monkey-001-v1.glb",
+    "triangles": 1868,
+    "min": [
+      -0.3172767566191708,
+      0.0,
+      -0.456950617570418
+    ],
+    "max": [
+      0.3172767566191708,
+      1.0312000000000001,
+      0.456950617570418
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/057-bottlenose-dolphin/ew3d-a160-bottlenose-dolphin-001-v1.glb",
+    "triangles": 796,
+    "min": [
+      -0.5195821509324039,
+      0.0,
+      -1.2110918610053552
+    ],
+    "max": [
+      0.5195821509324039,
+      0.7132739541345756,
+      1.2110918610053552
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/058-orca/ew3d-a160-orca-001-v1.glb",
+    "triangles": 1156,
+    "min": [
+      -1.2469971622377694,
+      0.0,
+      -2.7806662679395697
+    ],
+    "max": [
+      1.2469971622377694,
+      2.0782697036634397,
+      2.7806662679395697
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/059-beluga/ew3d-a160-beluga-001-v1.glb",
+    "triangles": 788,
+    "min": [
+      -0.8313314414918463,
+      0.0,
+      -1.769808046310858
+    ],
+    "max": [
+      0.8313314414918463,
+      1.0343680976076872,
+      1.769808046310858
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/060-humpback-whale/ew3d-a160-humpback-whale-001-v1.glb",
+    "triangles": 956,
+    "min": [
+      -3.6219088280281007,
+      0.0,
+      -5.5613325358791394
+    ],
+    "max": [
+      3.6219088280281007,
+      3.4255865294482026,
+      5.5613325358791394
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/061-blue-whale/ew3d-a160-blue-whale-001-v1.glb",
+    "triangles": 956,
+    "min": [
+      -4.572322928205155,
+      0.0,
+      -10.195776315778424
+    ],
+    "max": [
+      4.572322928205155,
+      6.276810796384265,
+      10.195776315778424
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/062-seal/ew3d-a160-seal-001-v1.glb",
+    "triangles": 640,
+    "min": [
+      -0.5919343969567492,
+      0.0,
+      -0.8045999308326215
+    ],
+    "max": [
+      0.5919343969567492,
+      0.7687403034898315,
+      0.8045999308326215
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/063-sea-lion/ew3d-a160-sea-lion-001-v1.glb",
+    "triangles": 672,
+    "min": [
+      -0.5918877645799288,
+      0.0,
+      -1.0175090069688848
+    ],
+    "max": [
+      0.5918877645799288,
+      1.0690331648271973,
+      1.0175090069688848
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/064-sea-otter/ew3d-a160-sea-otter-001-v1.glb",
+    "triangles": 1060,
+    "min": [
+      -0.2941832997826692,
+      0.0,
+      -0.6759863939238322
+    ],
+    "max": [
+      0.2941832997826692,
+      0.44668906128152086,
+      0.6759863939238322
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/065-chicken/ew3d-a160-chicken-001-v1.glb",
+    "triangles": 2176,
+    "min": [
+      -0.11944563876562177,
+      0.0,
+      -0.28980926829268294
+    ],
+    "max": [
+      0.11944563876562177,
+      0.5339295803080929,
+      0.28980926829268294
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/066-domestic-duck/ew3d-a160-domestic-duck-001-v1.glb",
+    "triangles": 1856,
+    "min": [
+      -0.1403486255496056,
+      0.0,
+      -0.3593432682926829
+    ],
+    "max": [
+      0.1403486255496056,
+      0.5029036493088401,
+      0.3593432682926829
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/067-goose/ew3d-a160-goose-001-v1.glb",
+    "triangles": 1856,
+    "min": [
+      -0.20007144493241646,
+      0.0,
+      -0.49671728048780495
+    ],
+    "max": [
+      0.20007144493241646,
+      1.0502703523074062,
+      0.49671728048780495
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/068-turkey/ew3d-a160-turkey-001-v1.glb",
+    "triangles": 2168,
+    "min": [
+      -0.5858216644090609,
+      0.0,
+      -0.4958240243902438
+    ],
+    "max": [
+      0.5858216644090609,
+      1.1676235267947281,
+      0.4958240243902438
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/069-peafowl/ew3d-a160-peafowl-001-v1.glb",
+    "triangles": 5168,
+    "min": [
+      -0.9417925100042379,
+      0.0,
+      -0.45397945121951216
+    ],
+    "max": [
+      0.9417925100042379,
+      1.5732098165176756,
+      0.45397945121951216
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/070-pigeon/ew3d-a160-pigeon-001-v1.glb",
+    "triangles": 1840,
+    "min": [
+      -0.0955565110124974,
+      0.0,
+      -0.22641326829268293
+    ],
+    "max": [
+      0.0955565110124974,
+      0.3805869632870433,
+      0.22641326829268293
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/071-sparrow/ew3d-a160-sparrow-001-v1.glb",
+    "triangles": 2304,
+    "min": [
+      -0.04338637827818416,
+      0.0,
+      -0.10689726829268292
+    ],
+    "max": [
+      0.04338637827818416,
+      0.1524341016151378,
+      0.10689726829268292
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/072-magpie/ew3d-a160-magpie-001-v1.glb",
+    "triangles": 1912,
+    "min": [
+      -0.1224317797347623,
+      0.0,
+      -0.4445780704545146
+    ],
+    "max": [
+      0.1224317797347623,
+      0.47797733670970954,
+      0.4445780704545146
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/073-brown-eared-bulbul/ew3d-a160-brown-eared-bulbul-001-v1.glb",
+    "triangles": 2096,
+    "min": [
+      -0.07765837827818416,
+      0.0,
+      -0.19074126829268293
+    ],
+    "max": [
+      0.07765837827818416,
+      0.31447598883779815,
+      0.19074126829268293
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/074-great-tit/ew3d-a160-great-tit-001-v1.glb",
+    "triangles": 2184,
+    "min": [
+      -0.04624237827818416,
+      0.0,
+      -0.11175926829268293
+    ],
+    "max": [
+      0.04624237827818416,
+      0.16478910161513777,
+      0.11175926829268293
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/075-white-eye/ew3d-a160-white-eye-001-v1.glb",
+    "triangles": 2152,
+    "min": [
+      -0.03767437827818416,
+      0.0,
+      -0.08967326829268292
+    ],
+    "max": [
+      0.03767437827818416,
+      0.13272410161513776,
+      0.08967326829268292
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/076-woodpecker/ew3d-a160-woodpecker-001-v1.glb",
+    "triangles": 1960,
+    "min": [
+      -0.06785414391400134,
+      0.0,
+      -0.1980172682926829
+    ],
+    "max": [
+      0.06785414391400134,
+      0.2790081016151378,
+      0.1980172682926829
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/077-cuckoo/ew3d-a160-cuckoo-001-v1.glb",
+    "triangles": 2808,
+    "min": [
+      -0.08199042389608494,
+      0.0,
+      -0.2123272682926829
+    ],
+    "max": [
+      0.08199042389608494,
+      0.3031162652275245,
+      0.2123272682926829
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/078-starling/ew3d-a160-starling-001-v1.glb",
+    "triangles": 2574,
+    "min": [
+      -0.06623437827818415,
+      0.0,
+      -0.1627932682926829
+    ],
+    "max": [
+      0.06623437827818415,
+      0.25627410161513775,
+      0.1627932682926829
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/079-oriole/ew3d-a160-oriole-001-v1.glb",
+    "triangles": 1840,
+    "min": [
+      -0.07194637827818416,
+      0.0,
+      -0.1780172682926829
+    ],
+    "max": [
+      0.07194637827818416,
+      0.28098410161513776,
+      0.1780172682926829
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/080-crow/ew3d-a160-crow-001-v1.glb",
+    "triangles": 1840,
+    "min": [
+      -0.12840406167304338,
+      0.0,
+      -0.31889526829268294
+    ],
+    "max": [
+      0.12840406167304338,
+      0.5029528142847682,
+      0.31889526829268294
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/081-grey-heron/ew3d-a160-grey-heron-001-v1.glb",
+    "triangles": 1920,
+    "min": [
+      -0.17916845814843266,
+      0.0,
+      -0.5121348780487804
+    ],
+    "max": [
+      0.17916845814843266,
+      1.5690456257368535,
+      0.5121348780487804
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/082-egret/ew3d-a160-egret-001-v1.glb",
+    "triangles": 1920,
+    "min": [
+      -0.15229318942616776,
+      0.0,
+      -0.43481464634146344
+    ],
+    "max": [
+      0.15229318942616776,
+      1.3728543553099466,
+      0.43481464634146344
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/083-stork/ew3d-a160-stork-001-v1.glb",
+    "triangles": 1960,
+    "min": [
+      -0.19708530396327592,
+      0.0,
+      -0.5653483658536586
+    ],
+    "max": [
+      0.19708530396327592,
+      1.623644593544305,
+      0.5653483658536586
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/084-crane/ew3d-a160-crane-001-v1.glb",
+    "triangles": 1960,
+    "min": [
+      -0.20902986783983807,
+      0.0,
+      -0.5658240243902438
+    ],
+    "max": [
+      0.20902986783983807,
+      1.8135635267947279,
+      0.5658240243902438
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/085-mallard/ew3d-a160-mallard-001-v1.glb",
+    "triangles": 1856,
+    "min": [
+      -0.12840406167304338,
+      0.0,
+      -0.32889526829268295
+    ],
+    "max": [
+      0.12840406167304338,
+      0.5029528142847682,
+      0.32889526829268295
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/086-whooper-swan/ew3d-a160-whooper-swan-001-v1.glb",
+    "triangles": 1936,
+    "min": [
+      -0.2717388281917895,
+      0.0,
+      -0.659571231707317
+    ],
+    "max": [
+      0.2717388281917895,
+      1.5163626433052204,
+      0.659571231707317
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/087-gull/ew3d-a160-gull-001-v1.glb",
+    "triangles": 1856,
+    "min": [
+      -0.13139020264218393,
+      0.0,
+      -0.33025726829268287
+    ],
+    "max": [
+      0.13139020264218393,
+      0.5404405370429177,
+      0.33025726829268287
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/088-shorebird/ew3d-a160-shorebird-001-v1.glb",
+    "triangles": 1840,
+    "min": [
+      -0.06623437827818415,
+      0.0,
+      -0.23029326829268293
+    ],
+    "max": [
+      0.06623437827818415,
+      0.3362741016151377,
+      0.23029326829268293
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/089-ostrich/ew3d-a160-ostrich-001-v1.glb",
+    "triangles": 1744,
+    "min": [
+      -0.2968618796237559,
+      0.0,
+      -0.6894760365853659
+    ],
+    "max": [
+      0.2968618796237559,
+      2.4653863605325683,
+      0.6894760365853659
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/090-penguin/ew3d-a160-penguin-001-v1.glb",
+    "triangles": 1976,
+    "min": [
+      -0.16423775330272994,
+      0.0,
+      -0.3436303048780488
+    ],
+    "max": [
+      0.16423775330272994,
+      0.7246558247663226,
+      0.3436303048780488
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/091-eagle/ew3d-a160-eagle-001-v1.glb",
+    "triangles": 1972,
+    "min": [
+      -0.2239605726855408,
+      0.0,
+      -0.5485426134252773
+    ],
+    "max": [
+      0.2239605726855408,
+      0.8488118521210509,
+      0.5485426134252773
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/092-falcon/ew3d-a160-falcon-001-v1.glb",
+    "triangles": 1972,
+    "min": [
+      -0.11347335682734068,
+      0.0,
+      -0.2757171804993185
+    ],
+    "max": [
+      0.11347335682734068,
+      0.45551402769897165,
+      0.2757171804993185
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/093-owl/ew3d-a160-owl-001-v1.glb",
+    "triangles": 2336,
+    "min": [
+      -0.11944563876562177,
+      0.0,
+      -0.24042926829268293
+    ],
+    "max": [
+      0.11944563876562177,
+      0.5200895803080928,
+      0.24042926829268293
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/094-parrot/ew3d-a160-parrot-001-v1.glb",
+    "triangles": 1972,
+    "min": [
+      -0.09329944788175185,
+      0.0,
+      -0.372255293246358
+    ],
+    "max": [
+      0.09329944788175185,
+      0.36806881790118434,
+      0.372255293246358
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/095-toucan/ew3d-a160-toucan-001-v1.glb",
+    "triangles": 1840,
+    "min": [
+      -0.1403486255496056,
+      0.0,
+      -0.44434326829268295
+    ],
+    "max": [
+      0.1403486255496056,
+      0.6029036493088402,
+      0.44434326829268295
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/096-flamingo/ew3d-a160-flamingo-001-v1.glb",
+    "triangles": 2172,
+    "min": [
+      -0.17319617621015157,
+      0.0,
+      -0.44434704878048775
+    ],
+    "max": [
+      0.17319617621015157,
+      1.6744097873081212,
+      0.44434704878048775
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/097-sea-turtle/ew3d-a160-sea-turtle-001-v1.glb",
+    "triangles": 1200,
+    "min": [
+      -0.7923170463014995,
+      0.0,
+      -0.7380187370510202
+    ],
+    "max": [
+      0.7923170463014995,
+      0.48631578947368426,
+      0.7380187370510202
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/098-freshwater-turtle/ew3d-a160-freshwater-turtle-001-v1.glb",
+    "triangles": 2368,
+    "min": [
+      -0.14703211897608465,
+      0.0,
+      -0.2178912461769678
+    ],
+    "max": [
+      0.14703211897608465,
+      0.1696842105263158,
+      0.2178912461769678
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/099-tortoise/ew3d-a160-tortoise-001-v1.glb",
+    "triangles": 2368,
+    "min": [
+      -0.20394777793456903,
+      0.0,
+      -0.30223624469708443
+    ],
+    "max": [
+      0.20394777793456903,
+      0.2896842105263158,
+      0.30223624469708443
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/100-crocodile/ew3d-a160-crocodile-001-v1.glb",
+    "triangles": 2628,
+    "min": [
+      -0.4353852737563455,
+      0.0,
+      -1.6535174958663925
+    ],
+    "max": [
+      0.4353852737563455,
+      0.44956274026902887,
+      1.6535174958663925
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/101-iguana/ew3d-a160-iguana-001-v1.glb",
+    "triangles": 2636,
+    "min": [
+      -0.20250477849132353,
+      0.0,
+      -0.5090165491259808
+    ],
+    "max": [
+      0.20250477849132353,
+      0.30914699025776193,
+      0.5090165491259808
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/102-chameleon/ew3d-a160-chameleon-001-v1.glb",
+    "triangles": 3636,
+    "min": [
+      -0.13162810601936029,
+      0.0,
+      -0.1704324142045207
+    ],
+    "max": [
+      0.13162810601936029,
+      0.278371257855308,
+      0.1704324142045207
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/103-gecko/ew3d-a160-gecko-001-v1.glb",
+    "triangles": 2732,
+    "min": [
+      -0.0764475,
+      0.0,
+      -0.11323695513339005
+    ],
+    "max": [
+      0.0764475,
+      0.07050000000000001,
+      0.11323695513339005
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/104-cobra/ew3d-a160-cobra-001-v1.glb",
+    "triangles": 2568,
+    "min": [
+      -0.3124419189176131,
+      0.0,
+      -0.3103256887102217
+    ],
+    "max": [
+      0.3124419189176131,
+      0.91,
+      0.3103256887102217
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/105-tree-frog/ew3d-a160-tree-frog-001-v1.glb",
+    "triangles": 3088,
+    "min": [
+      -0.04238,
+      0.0,
+      -0.03695623498716877
+    ],
+    "max": [
+      0.04238,
+      0.04446,
+      0.03695623498716877
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/106-pond-frog/ew3d-a160-pond-frog-001-v1.glb",
+    "triangles": 2848,
+    "min": [
+      -0.057984,
+      0.0,
+      -0.051170171520695217
+    ],
+    "max": [
+      0.057984,
+      0.06156,
+      0.051170171520695217
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/107-bullfrog/ew3d-a160-bullfrog-001-v1.glb",
+    "triangles": 2224,
+    "min": [
+      -0.10952533333333335,
+      0.0,
+      -0.09665476842797986
+    ],
+    "max": [
+      0.10952533333333335,
+      0.11628000000000001,
+      0.09665476842797986
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/108-toad/ew3d-a160-toad-001-v1.glb",
+    "triangles": 3170,
+    "min": [
+      -0.077312,
+      0.0,
+      -0.06822689536092695
+    ],
+    "max": [
+      0.077312,
+      0.08208,
+      0.06822689536092695
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/109-narrow-mouthed-toad/ew3d-a160-narrow-mouthed-toad-001-v1.glb",
+    "triangles": 3166,
+    "min": [
+      -0.03543466666666667,
+      0.0,
+      -0.03127066037375819
+    ],
+    "max": [
+      0.03543466666666667,
+      0.03762,
+      0.03127066037375819
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/110-salamander/ew3d-a160-salamander-001-v1.glb",
+    "triangles": 2060,
+    "min": [
+      -0.07845333333333335,
+      0.0,
+      -0.11608105940472169
+    ],
+    "max": [
+      0.07845333333333335,
+      0.08,
+      0.11608105940472169
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/111-newt/ew3d-a160-newt-001-v1.glb",
+    "triangles": 2072,
+    "min": [
+      -0.054917333333333346,
+      0.0,
+      -0.0812567415833052
+    ],
+    "max": [
+      0.054917333333333346,
+      0.05600000000000001,
+      0.0812567415833052
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/112-axolotl/ew3d-a160-axolotl-001-v1.glb",
+    "triangles": 2828,
+    "min": [
+      -0.09022133333333335,
+      0.0,
+      -0.13349321831542993
+    ],
+    "max": [
+      0.09022133333333335,
+      0.09477702876345497,
+      0.13349321831542993
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/113-crucian-carp/ew3d-a160-crucian-carp-001-v1.glb",
+    "triangles": 760,
+    "min": [
+      -0.07208729088818859,
+      0.0,
+      -0.13249230769230771
+    ],
+    "max": [
+      0.07208729088818859,
+      0.11019621729782365,
+      0.13249230769230771
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/114-common-carp/ew3d-a160-common-carp-001-v1.glb",
+    "triangles": 1064,
+    "min": [
+      -0.15243924281620394,
+      0.0,
+      -0.2877360868311241
+    ],
+    "max": [
+      0.15243924281620394,
+      0.28171900471593136,
+      0.2877360868311241
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/115-goldfish/ew3d-a160-goldfish-001-v1.glb",
+    "triangles": 776,
+    "min": [
+      -0.04827565974932445,
+      0.0,
+      -0.08922885219340124
+    ],
+    "max": [
+      0.04827565974932445,
+      0.07832967032967031,
+      0.08922885219340124
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/116-catfish/ew3d-a160-catfish-001-v1.glb",
+    "triangles": 1184,
+    "min": [
+      -0.17782056843962418,
+      0.0,
+      -0.33134347772103073
+    ],
+    "max": [
+      0.17782056843962418,
+      0.16964285714285715,
+      0.33134347772103073
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/117-loach/ew3d-a160-loach-001-v1.glb",
+    "triangles": 728,
+    "min": [
+      -0.03509310131152164,
+      0.0,
+      -0.08044175824175825
+    ],
+    "max": [
+      0.03509310131152164,
+      0.03181576651148353,
+      0.08044175824175825
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/118-trout/ew3d-a160-trout-001-v1.glb",
+    "triangles": 1808,
+    "min": [
+      -0.1184216219650957,
+      0.0,
+      -0.22712967032967035
+    ],
+    "max": [
+      0.1184216219650957,
+      0.1654945054945055,
+      0.22712967032967035
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/119-sturgeon/ew3d-a160-sturgeon-001-v1.glb",
+    "triangles": 1332,
+    "min": [
+      -0.2960540549127393,
+      0.0,
+      -0.659500805710594
+    ],
+    "max": [
+      0.2960540549127393,
+      0.33956043956043946,
+      0.659500805710594
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/120-pale-chub/ew3d-a160-pale-chub-001-v1.glb",
+    "triangles": 728,
+    "min": [
+      -0.0285813640751809,
+      0.0,
+      -0.061514285714285716
+    ],
+    "max": [
+      0.0285813640751809,
+      0.034330165032424004,
+      0.061514285714285716
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/121-clownfish/ew3d-a160-clownfish-001-v1.glb",
+    "triangles": 1112,
+    "min": [
+      -0.030092711582090245,
+      0.0,
+      -0.05205054945054945
+    ],
+    "max": [
+      0.030092711582090245,
+      0.0406456043956044,
+      0.05205054945054945
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/122-butterflyfish/ew3d-a160-butterflyfish-001-v1.glb",
+    "triangles": 1408,
+    "min": [
+      -0.03957419641178894,
+      0.0,
+      -0.08517362637362638
+    ],
+    "max": [
+      0.03957419641178894,
+      0.09543956043956042,
+      0.08517362637362638
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/123-pufferfish/ew3d-a160-pufferfish-001-v1.glb",
+    "triangles": 1808,
+    "min": [
+      -0.082421878416408,
+      0.0,
+      -0.07811868131868131
+    ],
+    "max": [
+      0.082421878416408,
+      0.09494505494505497,
+      0.07811868131868131
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/124-filefish/ew3d-a160-filefish-001-v1.glb",
+    "triangles": 804,
+    "min": [
+      -0.05180231280030387,
+      0.0,
+      -0.10883296703296705
+    ],
+    "max": [
+      0.05180231280030387,
+      0.1287091149152954,
+      0.10883296703296705
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/125-manta-ray/ew3d-a160-manta-ray-001-v1.glb",
+    "triangles": 804,
+    "min": [
+      -1.700411030981154,
+      0.0,
+      -1.4898736772241032
+    ],
+    "max": [
+      1.700411030981154,
+      0.25185185185185177,
+      1.4898736772241032
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/126-great-white-shark/ew3d-a160-great-white-shark-001-v1.glb",
+    "triangles": 1168,
+    "min": [
+      -1.071842522726301,
+      0.0,
+      -1.7914505494505493
+    ],
+    "max": [
+      1.071842522726301,
+      1.606043956043956,
+      1.7914505494505493
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/127-tuna/ew3d-a160-tuna-001-v1.glb",
+    "triangles": 1228,
+    "min": [
+      -0.5117663287593887,
+      0.0,
+      -0.8517362637362638
+    ],
+    "max": [
+      0.5117663287593887,
+      0.9148351648351649,
+      0.8517362637362638
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/128-seahorse/ew3d-a160-seahorse-001-v1.glb",
+    "triangles": 2732,
+    "min": [
+      -0.020171366143516188,
+      0.0,
+      -0.057716298092571665
+    ],
+    "max": [
+      0.020171366143516188,
+      0.16010901247529613,
+      0.057716298092571665
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/129-crab/ew3d-a160-crab-001-v1.glb",
+    "triangles": 2316,
+    "min": [
+      -0.1087546230327901,
+      0.0,
+      -0.042166003460306536
+    ],
+    "max": [
+      0.1087546230327901,
+      0.06088634165992146,
+      0.042166003460306536
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/130-lobster/ew3d-a160-lobster-001-v1.glb",
+    "triangles": 3524,
+    "min": [
+      -0.12965261172880385,
+      0.0,
+      -0.17421302607303718
+    ],
+    "max": [
+      0.12965261172880385,
+      0.0958240103402608,
+      0.17421302607303718
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/131-shrimp/ew3d-a160-shrimp-001-v1.glb",
+    "triangles": 2900,
+    "min": [
+      -0.03124581113028213,
+      0.0,
+      -0.07173477544183883
+    ],
+    "max": [
+      0.03124581113028213,
+      0.03650750145266726,
+      0.07173477544183883
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/132-barnacle/ew3d-a160-barnacle-001-v1.glb",
+    "triangles": 304,
+    "min": [
+      -0.022474633118155774,
+      0.0,
+      -0.019716088054162667
+    ],
+    "max": [
+      0.022474633118155774,
+      0.02956530397838631,
+      0.019716088054162667
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/133-octopus/ew3d-a160-octopus-001-v1.glb",
+    "triangles": 3064,
+    "min": [
+      -0.3101047279933068,
+      0.0,
+      -0.3101047279933068
+    ],
+    "max": [
+      0.3101047279933068,
+      0.42803613849401445,
+      0.3101047279933068
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/134-squid/ew3d-a160-squid-001-v1.glb",
+    "triangles": 3504,
+    "min": [
+      -0.23842886456196102,
+      0.0,
+      -0.2362479342459807
+    ],
+    "max": [
+      0.23842886456196102,
+      0.7292246138582561,
+      0.2362479342459807
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/135-snail/ew3d-a160-snail-001-v1.glb",
+    "triangles": 2764,
+    "min": [
+      -0.033600000000000005,
+      0.0,
+      -0.06031840793029272
+    ],
+    "max": [
+      0.033600000000000005,
+      0.07560000000000001,
+      0.06031840793029272
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/136-bivalve/ew3d-a160-bivalve-001-v1.glb",
+    "triangles": 896,
+    "min": [
+      -0.04039769680322329,
+      0.0,
+      -0.0714
+    ],
+    "max": [
+      0.04039769680322329,
+      0.0672,
+      0.0714
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/137-jellyfish/ew3d-a160-jellyfish-001-v1.glb",
+    "triangles": 2624,
+    "min": [
+      -0.22400000000000003,
+      0.0,
+      -0.22400000000000003
+    ],
+    "max": [
+      0.22400000000000003,
+      0.5049226478116342,
+      0.22400000000000003
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/138-sea-star/ew3d-a160-sea-star-001-v1.glb",
+    "triangles": 996,
+    "min": [
+      -0.12210864712030894,
+      0.0,
+      -0.12839262969984572
+    ],
+    "max": [
+      0.12210864712030894,
+      0.030150000000000003,
+      0.12839262969984572
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/139-sea-urchin/ew3d-a160-sea-urchin-001-v1.glb",
+    "triangles": 4680,
+    "min": [
+      -0.141031771353554,
+      0.0,
+      -0.13898455988590255
+    ],
+    "max": [
+      0.141031771353554,
+      0.17996192713655085,
+      0.13898455988590255
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/140-sea-cucumber/ew3d-a160-sea-cucumber-001-v1.glb",
+    "triangles": 1320,
+    "min": [
+      -0.04504634820128514,
+      0.0,
+      -0.14850000000000002
+    ],
+    "max": [
+      0.04504634820128514,
+      0.08630981951774595,
+      0.14850000000000002
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/141-sea-anemone/ew3d-a160-sea-anemone-001-v1.glb",
+    "triangles": 2568,
+    "min": [
+      -0.09604668897056363,
+      0.0,
+      -0.0945999046412225
+    ],
+    "max": [
+      0.09604668897056363,
+      0.1658027087180108,
+      0.0945999046412225
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/142-coral/ew3d-a160-coral-001-v1.glb",
+    "triangles": 2076,
+    "min": [
+      -0.19812745886683625,
+      0.0,
+      -0.19599259525748886
+    ],
+    "max": [
+      0.19812745886683625,
+      0.4537540245118747,
+      0.19599259525748886
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/143-sponge/ew3d-a160-sponge-001-v1.glb",
+    "triangles": 900,
+    "min": [
+      -0.10423640714835158,
+      0.0,
+      -0.091325
+    ],
+    "max": [
+      0.10423640714835158,
+      0.2190033320996791,
+      0.091325
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/144-bristle-worm/ew3d-a160-bristle-worm-001-v1.glb",
+    "triangles": 3276,
+    "min": [
+      -0.028918366364310232,
+      0.0,
+      -0.08296857496869714
+    ],
+    "max": [
+      0.028918366364310232,
+      0.012500000000000002,
+      0.08296857496869714
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/145-honeybee/ew3d-a160-honeybee-001-v1.glb",
+    "triangles": 2360,
+    "min": [
+      -0.0117,
+      0.0,
+      -0.013951726143545938
+    ],
+    "max": [
+      0.0117,
+      0.01246812156187593,
+      0.013951726143545938
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/146-bumblebee/ew3d-a160-bumblebee-001-v1.glb",
+    "triangles": 2360,
+    "min": [
+      -0.014733333333333334,
+      0.0,
+      -0.017748376277544928
+    ],
+    "max": [
+      0.014733333333333334,
+      0.015700597522362286,
+      0.017748376277544928
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/147-butterfly/ew3d-a160-butterfly-001-v1.glb",
+    "triangles": 2352,
+    "min": [
+      -0.0405899197717253,
+      0.0,
+      -0.030779927229364425
+    ],
+    "max": [
+      0.0405899197717253,
+      0.02585234012983033,
+      0.030779927229364425
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/148-moth/ew3d-a160-moth-001-v1.glb",
+    "triangles": 2352,
+    "min": [
+      -0.02916971935613777,
+      0.0,
+      -0.023537591410690444
+    ],
+    "max": [
+      0.02916971935613777,
+      0.019769436569870256,
+      0.023537591410690444
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/149-ladybird/ew3d-a160-ladybird-001-v1.glb",
+    "triangles": 2052,
+    "min": [
+      -0.0039799555818523695,
+      0.0,
+      -0.0056259514171476226
+    ],
+    "max": [
+      0.0039799555818523695,
+      0.004832528939301617,
+      0.0056259514171476226
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/150-stag-beetle/ew3d-a160-stag-beetle-001-v1.glb",
+    "triangles": 2520,
+    "min": [
+      -0.023517919347309464,
+      0.0,
+      -0.04390396284675313
+    ],
+    "max": [
+      0.023517919347309464,
+      0.028555852823145923,
+      0.04390396284675313
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/151-dragonfly/ew3d-a160-dragonfly-001-v1.glb",
+    "triangles": 2736,
+    "min": [
+      -0.041965954086302576,
+      0.0,
+      -0.03546731511781776
+    ],
+    "max": [
+      0.041965954086302576,
+      0.02433161423984031,
+      0.03546731511781776
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/152-praying-mantis/ew3d-a160-praying-mantis-001-v1.glb",
+    "triangles": 2376,
+    "min": [
+      -0.027136060785357068,
+      0.0,
+      -0.04802865588871155
+    ],
+    "max": [
+      0.027136060785357068,
+      0.03417793492627608,
+      0.04802865588871155
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/153-ant/ew3d-a160-ant-001-v1.glb",
+    "triangles": 1808,
+    "min": [
+      -0.0036181414380476095,
+      0.0,
+      -0.005167305979091088
+    ],
+    "max": [
+      0.0036181414380476095,
+      0.004393208126637834,
+      0.005167305979091088
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/154-grasshopper/ew3d-a160-grasshopper-001-v1.glb",
+    "triangles": 1880,
+    "min": [
+      -0.022356473934265913,
+      0.0,
+      -0.030864627329445428
+    ],
+    "max": [
+      0.022356473934265913,
+      0.024197145056807434,
+      0.030864627329445428
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/155-cricket/ew3d-a160-cricket-001-v1.glb",
+    "triangles": 2032,
+    "min": [
+      -0.014226847049078308,
+      0.0,
+      -0.021627498163222125
+    ],
+    "max": [
+      0.014226847049078308,
+      0.015398183217968367,
+      0.021627498163222125
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/156-rhinoceros-beetle/ew3d-a160-rhinoceros-beetle-001-v1.glb",
+    "triangles": 2176,
+    "min": [
+      -0.027136060785357068,
+      0.0,
+      -0.04197484338069937
+    ],
+    "max": [
+      0.027136060785357068,
+      0.04850206981167207,
+      0.04197484338069937
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/157-spider/ew3d-a160-spider-001-v1.glb",
+    "triangles": 1808,
+    "min": [
+      -0.07854808204802795,
+      0.0,
+      -0.06347732841709094
+    ],
+    "max": [
+      0.07854808204802795,
+      0.052762909784742865,
+      0.06347732841709094
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/158-scorpion/ew3d-a160-scorpion-001-v1.glb",
+    "triangles": 2404,
+    "min": [
+      -0.06545673504002329,
+      0.0,
+      -0.08910613097009709
+    ],
+    "max": [
+      0.06545673504002329,
+      0.09913665856948313,
+      0.08910613097009709
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/159-earthworm/ew3d-a160-earthworm-001-v1.glb",
+    "triangles": 2320,
+    "min": [
+      -0.015300435120788734,
+      0.0,
+      -0.07848309976683737
+    ],
+    "max": [
+      0.015300435120788734,
+      0.014400000000000001,
+      0.07848309976683737
+    ]
+  },
+  {
+    "path": "assets/library/animals/expansion-160/160-millipede/ew3d-a160-millipede-001-v1.glb",
+    "triangles": 6672,
+    "min": [
+      -0.013561027742436452,
+      0.0,
+      -0.03987043489451994
+    ],
+    "max": [
+      0.013561027742436452,
+      0.01052150279376337,
+      0.03987043489451994
+    ]
+  }
+]

@@ -27,18 +27,44 @@
   "preview": "061-blue-whale/ew3d-a160-blue-whale-001-v1-preview.png",
   "dimensionsGameUnits": {
     "width": 9.1446,
-    "depth": 20.1911,
-    "height": 6.2768
+    "depth": 20.3206,
+    "height": 5.1852
   },
-  "triangles": 688,
-  "bytes": 94588,
+  "triangles": 1404,
+  "bytes": 187512,
   "frontAxis": "+Z",
   "anchors": {
+    "eye.left": {
+      "position": [
+        -1.962103061330302,
+        3.42976085965077,
+        7.644460339112147
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.9488147219339523,
+        0.09987523388778446,
+        0.2996257016633534
+      ]
+    },
+    "eye.right": {
+      "position": [
+        1.9380713989412814,
+        3.42976085965077,
+        7.720560603344043
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.9488147219339523,
+        0.09987523388778446,
+        0.2996257016633534
+      ]
+    },
     "swim-centre": {
       "position": [
         -4.440892098500626e-16,
         3.002001636078922,
-        1.3952425878144714
+        1.2595419847328237
       ],
       "kind": "swim-centre"
     },
@@ -46,7 +72,7 @@
       "position": [
         -4.440892098500626e-16,
         4.849329880353731,
-        6.013563198501495
+        5.877862595419847
       ],
       "kind": "anatomical-reference"
     },
@@ -61,8 +87,8 @@
     "front-direction": {
       "position": [
         0.0,
-        3.1384053981921323,
-        10.09554668496375
+        2.5926038714745756,
+        10.16030534351145
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -81,21 +107,40 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "수평 꼬리지느러미·한 쌍 가슴지느러미·종별 머리와 등지느러미"
+    "수평 꼬리지느러미·한 쌍 가슴지느러미·종별 머리와 등지느러미",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 61,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.1,
+    "eyeStyle": "small rounded eye; species position retained",
     "pectoralFinCount": 2,
     "tailFlukePlane": "horizontal-XZ",
-    "dorsalFinCount": 1
+    "dorsalFinCount": 1,
+    "blowholeCountRepresented": 2
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "ef7e32ea849e37f451bab2d8a80e115f9fed741b3d4671b706a59c0b696b8fe5",
-  "fileSHA256": "5ca609c99c9fbb047d969cc47c55ee1d3ef425f7b225b7eae7355f650f193750",
+  "geometrySHA256": "e1546fa340af2ef8ace9411c824489be25f7bb6bbd73470d0914f1e4f0118a9f",
+  "fileSHA256": "be43710534bb66a4fd324b6361445813232f7fe9e86cc9160a7a0d431f6d7c98",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "061-blue-whale/ew3d-a160-blue-whale-001-v1-side.png",
+  "visualSignature": "수평 꼬리지느러미·한 쌍 가슴지느러미·종별 머리와 등지느러미 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 61,
+    "face": "작은 옆눈을 주변과 분리하고 반사점 최소화",
+    "identity": "넓고 긴 머리와 낮은 입선을 유지",
+    "caution": "범고래의 흰 눈 뒤 무늬를 추가하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

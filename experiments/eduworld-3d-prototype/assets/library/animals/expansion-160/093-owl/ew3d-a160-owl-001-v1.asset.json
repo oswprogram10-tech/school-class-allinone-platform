@@ -30,36 +30,10 @@
     "depth": 0.4809,
     "height": 0.5201
   },
-  "triangles": 1316,
-  "bytes": 175920,
+  "triangles": 2272,
+  "bytes": 297268,
   "frontAxis": "+Z",
   "anchors": {
-    "eye.left": {
-      "position": [
-        -0.04636871872071031,
-        0.4287233141320042,
-        0.20140558573612358
-      ],
-      "kind": "eye-reference",
-      "normal": [
-        -0.4000062001441537,
-        0.08000124002883074,
-        0.9130141518290309
-      ]
-    },
-    "eye.right": {
-      "position": [
-        0.04636871872071031,
-        0.4287233141320042,
-        0.20140558573612358
-      ],
-      "kind": "eye-reference",
-      "normal": [
-        0.4000062001441537,
-        0.08000124002883074,
-        0.9130141518290309
-      ]
-    },
     "foot.-1": {
       "position": [
         -0.068,
@@ -75,6 +49,32 @@
         0.05382926829268293
       ],
       "kind": "ground-contact"
+    },
+    "eye.left": {
+      "position": [
+        -0.05025320524601009,
+        0.4321528575298951,
+        0.20181285826327425
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.4000062001441537,
+        0.08000124002883074,
+        0.9130141518290309
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.04403471086566569,
+        0.4321528575298951,
+        0.2045372807738304
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.4000062001441537,
+        0.08000124002883074,
+        0.9130141518290309
+      ]
     },
     "body-centre": {
       "position": [
@@ -123,9 +123,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "정면 눈·둥근 얼굴판·짧은 갈고리 부리"
+    "정면 눈·둥근 얼굴판·짧은 갈고리 부리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 93,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.28,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "legCount": 2,
     "wingCount": 2,
@@ -136,12 +144,22 @@
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "04363edc1604ec55d2d13336cce301269aab371d2fe89fc12906456955f7c8f7",
-  "fileSHA256": "c2157c28813cfcf041e958baec01aa68c3303eff11cca3c0a240abbac0e97d68",
+  "geometrySHA256": "a0b5477287294736eafac13e234d0ff2f7be59343186b67d2283445fc461e2d1",
+  "fileSHA256": "3a7b5d39648a435d10d65b7c58bff2833155b8cc3537bb81942d31e43ce4ddd0",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "093-owl/ew3d-a160-owl-001-v1-side.png",
+  "visualSignature": "정면 눈·둥근 얼굴판·짧은 갈고리 부리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 93,
+    "face": "정면 눈을 둥글게 강조하고 얼굴판과 분리",
+    "identity": "양쪽 얼굴판·짧은 부리의 중심 위치 유지",
+    "caution": "얼굴판이 실제 눈을 가리지 않게 함"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

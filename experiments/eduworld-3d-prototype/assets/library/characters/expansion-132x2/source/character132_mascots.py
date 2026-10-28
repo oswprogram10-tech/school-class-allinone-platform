@@ -11,13 +11,15 @@ def face(m,p,spread=.065):
 
 def feet(m,w=.13,spacing=.11,y=.05):
     for s in(-1,1):
-        m.box((s*spacing,y,.055),(w,y*2,.22),DARK)
+        m.ell((s*spacing,y,.055),(w*.55,y,.115),DARK,rings=5,sides=12)
         rod(m,(s*spacing,y*1.6,0),(s*spacing,.36,0),.037,FRAME)
     m.anchor('feet',(0,0,.055),kind='ground-contact')
 
 def arms(m,shoulders,hands):
     for i,(a,b) in enumerate(zip(shoulders,hands)):
-        rod(m,a,b,.033,FRAME);m.ell(b,(.047,.055,.043),IVORY,rings=4,sides=8)
+        a,b=vec(a),vec(b);elbow=(a+b)/2+vec(((-1 if i==0 else 1)*.025,-.045,0))
+        limb(m,a,elbow,.067,FRAME);limb(m,elbow,b,.054,FRAME)
+        m.ell(b,(.042,.055,.035),IVORY,rings=5,sides=10)
         m.anchor('grip.'+('left' if i==0 else 'right'),list(b),kind='hand-grip-reference')
 
 def mascot(m,k):

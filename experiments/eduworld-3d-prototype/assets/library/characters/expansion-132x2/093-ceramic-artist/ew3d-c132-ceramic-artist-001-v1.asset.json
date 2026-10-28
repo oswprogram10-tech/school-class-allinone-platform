@@ -21,36 +21,36 @@
   "glb": "093-ceramic-artist/ew3d-c132-ceramic-artist-001-v1.glb",
   "preview": "093-ceramic-artist/ew3d-c132-ceramic-artist-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.7835,
-    "depth": 0.5312,
-    "height": 1.779
+    "width": 0.8075,
+    "depth": 0.4876,
+    "height": 1.7661
   },
   "nominalBodyHeightGameUnits": 1.732,
-  "triangles": 1090,
-  "bytes": 147564,
+  "triangles": 3004,
+  "bytes": 388972,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.2909893847911405,
-        0.9494518176572416,
-        0.16713299305959473
+        -0.3051665041253516,
+        0.9858007309328379,
+        0.14155606145687807
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.25869324648410463,
-        0.9294633583381419,
-        0.15713876340004485
+        0.2655602348357651,
+        0.965047031334252,
+        0.13117921165758503
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.09510248346396222,
-        1.5401107905366413,
-        0.21010818059565933
+        -0.08721115094100083,
+        1.5925351386975013,
+        0.13950144519661806
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.012835196859176834,
-        1.5401107905366413,
-        0.21010818059565933
+        -0.0042793673450509245,
+        1.5925351386975013,
+        0.13950144519661806
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.04113364330239269,
-        1.5191229082515867,
-        0.03720800748544588
+        -0.04574525914302588,
+        1.5772811694925406,
+        0.006657014066068667
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.04113364330239269,
+        -0.04574525914302588,
         0.0,
-        0.07218781129387059
+        0.04297598836359428
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.15606728438721668,
+        -0.16507903183489575,
         0.0,
-        0.07218781129387059
+        0.04297598836359428
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.0737999977824313,
+        0.07358851354884398,
         0.0,
-        0.07218781129387059
+        0.04297598836359428
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.04113364330239269,
-        1.0194114252740911,
-        0.6168733277393407
+        -0.04574525914302588,
+        1.058438679527889,
+        0.6085143024250644
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.04113364330239269,
+        -0.04574525914302588,
         0.05,
-        0.26561715119891643
+        0.24381059746756917
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,7 +137,8 @@
     "apron 역할 의상",
     "work 정적 자세",
     "hairnet 머리 장비",
-    "clay 역할 소품"
+    "clay 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "apron",
@@ -146,7 +147,7 @@
     "secondary": "none",
     "pose": "work"
   },
-  "visualSignature": "뒤로 묶은 머리 · apron 역할 의상 · work 정적 자세 · hairnet 머리 장비 · clay 역할 소품",
+  "visualSignature": "뒤로 묶은 머리 · apron 역할 의상 · work 정적 자세 · hairnet 머리 장비 · clay 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -154,13 +155,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "7a2a0ce1c58d3edd6c9e5ab41ee73d4ddfd9d279b3f9c33d2e6ea558f13e6422",
-  "fileSHA256": "bcdf210e5ba454b0cee041596a1c7b5a928eabecac6d93b19bbb6f5c0356a609",
+  "geometrySHA256": "8e9bb3f80356a58c8caba88e980d3c6ad4a35c65feff95446b27aefcb367691c",
+  "fileSHA256": "b5caae59565c9fb43e257bb3db9b911086bba9885cdf537686bc3e6392021199",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "093-ceramic-artist/ew3d-c132-ceramic-artist-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

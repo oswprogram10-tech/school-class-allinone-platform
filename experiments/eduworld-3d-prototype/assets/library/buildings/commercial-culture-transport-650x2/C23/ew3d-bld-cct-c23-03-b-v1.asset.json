@@ -1,0 +1,52 @@
+{
+  "number": 498,
+  "assetId": "ew3d-bld-cct-c23-03-b-v1",
+  "candidateId": "C23-03",
+  "groupId": "C23",
+  "domain": "상업·생활",
+  "family": "대여·재사용·무인 영업",
+  "name": "가전대여점",
+  "koreanName": "가전대여점",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "shop",
+  "interiorType": "shop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "공유 반납창·보관함·가변 진열",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C23/ew3d-bld-cct-c23-03-b-v1.glb",
+  "preview": "C23/ew3d-bld-cct-c23-03-b-v1-preview.png",
+  "rearPreview": "C23/ew3d-bld-cct-c23-03-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.0246,
+    "depth": 4.6161,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 7.0246,
+    "depth": 4.6161,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 1.88305,
+    "side": "+Z"
+  },
+  "triangles": 906,
+  "bytes": 120484,
+  "geometrySHA256": "af0fe2b84b008fd806e2f679fc6ed2b7ebd23f96c200c90e5d80e2932b7705fa",
+  "fileSHA256": "8ca1c57231d6c1fca54fd0d4549822e1bd78d0afbbe836e275a389240a7127ae",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

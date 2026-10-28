@@ -27,18 +27,44 @@
   "preview": "060-humpback-whale/ew3d-a160-humpback-whale-001-v1-preview.png",
   "dimensionsGameUnits": {
     "width": 7.2438,
-    "depth": 11.0133,
-    "height": 3.4256
+    "depth": 11.084,
+    "height": 3.0592
   },
-  "triangles": 688,
-  "bytes": 94604,
+  "triangles": 1404,
+  "bytes": 187532,
   "frontAxis": "+Z",
   "anchors": {
+    "eye.left": {
+      "position": [
+        -1.0398369059855819,
+        1.869450081640072,
+        4.160105283473407
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.9488147219339523,
+        0.09987523388778446,
+        0.2996257016633534
+      ]
+    },
+    "eye.right": {
+      "position": [
+        1.0267287265006615,
+        1.869450081640072,
+        4.201614518508987
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.9488147219339523,
+        0.09987523388778446,
+        0.2996257016633534
+      ]
+    },
     "swim-centre": {
       "position": [
         -2.220446049250313e-16,
         1.6393269874634697,
-        0.761041411535166
+        0.6870229007633584
       ],
       "kind": "swim-centre"
     },
@@ -46,7 +72,7 @@
       "position": [
         -2.220446049250313e-16,
         2.646960575249729,
-        3.280125381000815
+        3.206106870229007
       ],
       "kind": "anatomical-reference"
     },
@@ -61,8 +87,8 @@
     "front-direction": {
       "position": [
         0.0,
-        1.7127932647241013,
-        5.506661828162045
+        1.529587157853872,
+        5.541984732824426
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -81,21 +107,40 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "수평 꼬리지느러미·한 쌍 가슴지느러미·종별 머리와 등지느러미"
+    "수평 꼬리지느러미·한 쌍 가슴지느러미·종별 머리와 등지느러미",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 60,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.1,
+    "eyeStyle": "small rounded eye; species position retained",
     "pectoralFinCount": 2,
     "tailFlukePlane": "horizontal-XZ",
-    "dorsalFinCount": 1
+    "dorsalFinCount": 1,
+    "blowholeCountRepresented": 2
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "f452b05017dde7f7d9c26d6a41703567d7441a9330069de6601eb282189f93ab",
-  "fileSHA256": "1169d8a6e1e8821e808dfabb4e6f107c06f692b2b9f4ae78e8a367f342ed685b",
+  "geometrySHA256": "d0115321ebc718dd1ae1579523b51451f40b8bf5fedeac4db3362b50c941cbfc",
+  "fileSHA256": "770c4fd2e863bab08ef551f28b3a44fea60e80c7fc9b5f6c39ceb5fadef18145",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "060-humpback-whale/ew3d-a160-humpback-whale-001-v1-side.png",
+  "visualSignature": "수평 꼬리지느러미·한 쌍 가슴지느러미·종별 머리와 등지느러미 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 60,
+    "face": "작은 옆눈을 또렷하게 하고 얼굴선은 절제",
+    "identity": "넓은 머리와 입선을 유지하고 돌기는 참고자료 확인 후 계획",
+    "caution": "작은 고래 눈을 사람 눈처럼 크게 만들지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

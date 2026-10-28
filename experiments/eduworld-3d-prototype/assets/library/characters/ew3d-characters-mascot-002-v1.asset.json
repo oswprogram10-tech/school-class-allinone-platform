@@ -10,26 +10,98 @@
   "glb": "characters/ew3d-characters-mascot-002-v1.glb",
   "preview": "characters/ew3d-characters-mascot-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.3424,
-    "depth": 0.8979,
-    "height": 0.92
+    "width": 0.5022,
+    "depth": 0.5955,
+    "height": 1.2976
   },
-  "triangles": 764,
-  "bytes": 102052,
-  "geometrySHA256": "6095085edf6c9b3a1891445281d009b0472daa502ae807b7d0a0d49ebef10bd5",
-  "fileSHA256": "1eb358b61ba7d15601c81c949ce6d11d4106def6937188c098f9fd9c43fedbae",
+  "triangles": 1874,
+  "bytes": 246164,
+  "geometrySHA256": "14941d449f4bca80a6615023163a08e51e76d657304cd37d67f8ad78dd12eac3",
+  "fileSHA256": "f8c5275c081a0690c3731dfb3e8c6d58a710c5399e673668a605721a62ef6cf4",
   "anchors": {
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        0.055862499999999995
+      ],
+      "kind": "ground-contact"
+    },
+    "eye.left": {
+      "position": [
+        -0.07482499999999999,
+        0.84538,
+        0.23933749999999995
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.07482499999999999,
+        0.84538,
+        0.23933749999999995
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "grip.left": {
+      "position": [
+        -0.17425,
+        0.5406500000000001,
+        0.24036249999999995
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.17425,
+        0.5406500000000001,
+        0.24036249999999995
+      ],
+      "kind": "hand-grip-reference"
+    },
     "interaction": {
       "position": [
         0.0,
-        0.5,
-        0.5715225424859374
+        0.66844,
+        0.6144874999999999
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.04915,
+        0.2977625
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
       ]
     }
   },
   "regions": [],
   "notes": [
-    "Static species silhouette; no gait, feeding or AI behavior included."
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "rule": "높이0.8~1.3. 학습 안내 역할이 분명한 눈·손·표식 하나를 두고 표지판보다 복잡한 장식은 줄입니다.",
   "validation": {
@@ -39,5 +111,22 @@
     "unitMetadata": "pass"
   },
   "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
-  "animation": "static; none"
+  "animation": "static; none",
+  "sidePreview": "characters/ew3d-characters-mascot-002-v1-side.png",
+  "designFeatures": [
+    "지도를 든 짧아진 귀 안내자",
+    "독자 창작 정적 마스코트",
+    "마스코트 고유 형태 유지·둥근 손발·분절 팔 연결 보강"
+  ],
+  "visualSignature": "지도를 든 짧아진 귀 안내자 · 독자 창작 정적 마스코트 · 마스코트 고유 형태 유지·둥근 손발·분절 팔 연결 보강",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "frontAxis": "+Z",
+  "nominalBodyHeightGameUnits": null,
+  "roleConfiguration": {
+    "wear": "fictional-mascot",
+    "headgear": "integrated",
+    "primary": "integrated",
+    "secondary": "integrated",
+    "pose": "role-pose"
+  }
 }

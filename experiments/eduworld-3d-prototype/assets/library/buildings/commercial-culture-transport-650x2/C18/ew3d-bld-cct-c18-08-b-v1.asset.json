@@ -1,0 +1,52 @@
+{
+  "number": 404,
+  "assetId": "ew3d-bld-cct-c18-08-b-v1",
+  "candidateId": "C18-08",
+  "groupId": "C18",
+  "domain": "상업·생활",
+  "family": "대규모 판매·복합 상업",
+  "name": "가구전문 쇼핑센터",
+  "koreanName": "가구전문 쇼핑센터",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "mall",
+  "interiorType": "shop",
+  "assetUnit": "복합시설 후보",
+  "visualFocus": "큰 아트리움·서비스 야드·다중 입구",
+  "sourceRefs": [
+    "commercial",
+    "industry"
+  ],
+  "glb": "C18/ew3d-bld-cct-c18-08-b-v1.glb",
+  "preview": "C18/ew3d-bld-cct-c18-08-b-v1-preview.png",
+  "rearPreview": "C18/ew3d-bld-cct-c18-08-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 11.26,
+    "depth": 7.5911,
+    "height": 7.4
+  },
+  "dimensions": {
+    "width": 11.26,
+    "depth": 7.5911,
+    "height": 7.4
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.99555,
+    "side": "+Z"
+  },
+  "triangles": 430,
+  "bytes": 60460,
+  "geometrySHA256": "94dc3f63440469e91ca51f1a8fc549a16d79ddea9fe75e03ffc3cedd85b02312",
+  "fileSHA256": "f4855b7661fce9bca289ff63b248dc34dc5b8978634f89b08d36b4c8c70fc0ea",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

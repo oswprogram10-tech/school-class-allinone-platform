@@ -1,0 +1,96 @@
+{
+  "number": 90,
+  "typeNumber": 26,
+  "family": "live-work",
+  "typeName": "작업실·공방 결합 주거",
+  "groupNumber": 4,
+  "group": "상업·작업·전환 주거",
+  "variant": 1,
+  "variantName": "상부 거주 작업실",
+  "name": "작업실·공방 결합 주거 · 상부 거주 작업실",
+  "features": "상부 거주 작업실",
+  "assetId": "ew3d-bld-res-urban-live-work-001-v1",
+  "glb": "26-live-work/ew3d-bld-res-urban-live-work-001-v1.glb",
+  "dimensions": {
+    "width": 4.78,
+    "depth": 5.015,
+    "height": 4.2283
+  },
+  "entrance": {
+    "x": 1.6,
+    "y": 0.0,
+    "z": 2.4275,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 1088,
+  "bytes": 143812,
+  "geometrySHA256": "7745c2d7fdaa4d5663b6e6607ddd037833a6fc22f68636e7307b2c79a6d8abf5",
+  "fileSHA256": "4037babb4891fea4a86d7efa7653ea77c97ad6495f32e45f136242f4b8d66877",
+  "preview": "26-live-work/ew3d-bld-res-urban-live-work-001-v1-oblique.png",
+  "frontPreview": "26-live-work/ew3d-bld-res-urban-live-work-001-v1-front.png",
+  "sidePreview": "26-live-work/ew3d-bld-res-urban-live-work-001-v1-side.png",
+  "koreanName": "작업실·공방 결합 주거",
+  "englishName": "urban live-work structure 1",
+  "dimensionsGameUnits": {
+    "width": 4.78,
+    "depth": 5.015,
+    "height": 4.2283
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        0.985,
+        -0.3125
+      ],
+      "size": [
+        4.7,
+        1.65,
+        4.2
+      ],
+      "rotation": 0,
+      "floors": 1
+    },
+    {
+      "center": [
+        0.0,
+        2.635,
+        -0.5625
+      ],
+      "size": [
+        4.2,
+        1.65,
+        3.5
+      ],
+      "rotation": 0,
+      "floors": 1
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 26,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

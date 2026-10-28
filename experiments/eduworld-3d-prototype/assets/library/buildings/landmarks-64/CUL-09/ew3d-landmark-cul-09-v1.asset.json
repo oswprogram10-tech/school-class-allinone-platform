@@ -1,0 +1,178 @@
+{
+  "candidateId": "CUL-09",
+  "assetId": "ew3d-landmark-cul-09-v1",
+  "phase": 2,
+  "koreanName": "엘프필하모니",
+  "englishName": "Elbphilharmonie",
+  "group": "현대 문화건축",
+  "glb": "CUL-09/ew3d-landmark-cul-09-v1.glb",
+  "preview": "CUL-09/ew3d-landmark-cul-09-v1-preview.png",
+  "sidePreview": "CUL-09/ew3d-landmark-cul-09-v1-side.png",
+  "rearPreview": "CUL-09/ew3d-landmark-cul-09-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 13.8,
+    "depth": 9.0,
+    "height": 12.2498
+  },
+  "triangles": 6244,
+  "bytes": 795108,
+  "fileSHA256": "d538cc116d49d9ac77fc42736c3230b4aeea99487c96ca73f8082d695026e9d1",
+  "geometrySHA256": "114488458e315141284df8b375bc75fb0e80163eecb4bb98689d3a7d9a9a9ac0",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 4.415,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "culture",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "벽돌 기단·물결 유리 상부",
+    "구건물과 신건물의 재질·실루엣 대비 강조",
+    "연결 공연장 본체"
+  ],
+  "landmarkStructure": {
+    "brickWarehouseBase": true,
+    "waveRoofPeaks": 3,
+    "glazedUpperVolume": true
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.elbphilharmonie.de/en/the-halls"
+  ],
+  "sourceScope": "연결 공연장 본체",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "cul-09-brickarch",
+    "description": "벽돌 기단의 둥근 아치와 청동색 문",
+    "kind": "brickarch",
+    "canopy": "arch",
+    "surround": "brick",
+    "leafMaterial": "bronze",
+    "leafWidth": 1.65,
+    "leafHeight": 1.9,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.13,
+      4.295
+    ],
+    "portalBounds": {
+      "min": [
+        -1.005,
+        0.18,
+        3.9599999999999995
+      ],
+      "max": [
+        1.005,
+        2.3000000000000003,
+        4.22
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.627,
+        0.34,
+        4.1
+      ],
+      [
+        -0.627,
+        0.65,
+        4.1
+      ],
+      [
+        -0.627,
+        1.05,
+        4.1
+      ],
+      [
+        -0.627,
+        1.5,
+        4.1
+      ],
+      [
+        -0.627,
+        1.85,
+        4.1
+      ],
+      [
+        0.0,
+        0.34,
+        4.1
+      ],
+      [
+        0.0,
+        0.65,
+        4.1
+      ],
+      [
+        0.0,
+        1.05,
+        4.1
+      ],
+      [
+        0.0,
+        1.5,
+        4.1
+      ],
+      [
+        0.0,
+        1.85,
+        4.1
+      ],
+      [
+        0.627,
+        0.34,
+        4.1
+      ],
+      [
+        0.627,
+        0.65,
+        4.1
+      ],
+      [
+        0.627,
+        1.05,
+        4.1
+      ],
+      [
+        0.627,
+        1.5,
+        4.1
+      ],
+      [
+        0.627,
+        1.85,
+        4.1
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 6056,
+      "matchedOriginalBodyTriangles": 6056,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.10600000000000032
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      4.519
+    ]
+  }
+}

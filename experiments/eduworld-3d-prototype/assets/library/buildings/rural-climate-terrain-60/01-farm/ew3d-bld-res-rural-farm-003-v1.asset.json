@@ -1,0 +1,92 @@
+{
+  "number": 3,
+  "family": "farm",
+  "group": "농촌 생활",
+  "name": "ㄷ자 안마당 농가",
+  "slug": "u-farm",
+  "features": "연결된 세 날개·보호된 안마당",
+  "assetId": "ew3d-bld-res-rural-farm-003-v1",
+  "glb": "01-farm/ew3d-bld-res-rural-farm-003-v1.glb",
+  "dimensions": {
+    "width": 6.1,
+    "depth": 4.89,
+    "height": 3.2483
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 0.34,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "courtyard",
+  "triangles": 1640,
+  "bytes": 212772,
+  "geometrySHA256": "62805c823ea788d2785ed384e123cff53a4e9f6ba653197cde6a69360bb40000",
+  "fileSHA256": "552921e63054fb2c93b3fb8822ae30d8240d69d1c6e01cbc508240656777f092",
+  "preview": "01-farm/ew3d-bld-res-rural-farm-003-v1-preview.png",
+  "rearPreview": "01-farm/ew3d-bld-res-rural-farm-003-v1-rear.png",
+  "koreanName": "ㄷ자 안마당 농가",
+  "englishName": "rural farm u-farm",
+  "dimensionsGameUnits": {
+    "width": 6.1,
+    "depth": 4.89,
+    "height": 3.2483
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.18,
+        -1.0
+      ],
+      "size": [
+        5.7,
+        2,
+        2.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -2.0,
+        1.08,
+        0.6
+      ],
+      "size": [
+        1.7,
+        1.8,
+        3.2
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        2.0,
+        1.08,
+        0.6
+      ],
+      "size": [
+        1.7,
+        1.8,
+        3.2
+      ],
+      "rotation": 0
+    }
+  ]
+}

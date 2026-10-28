@@ -1,0 +1,52 @@
+{
+  "number": 830,
+  "assetId": "ew3d-bld-cct-l15-01-b-v1",
+  "candidateId": "L15-01",
+  "groupId": "L15",
+  "domain": "문화·여가",
+  "family": "경기장·야외 운동 부속",
+  "name": "종합경기장 본관",
+  "koreanName": "종합경기장 본관",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "grandstand",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "관람석·선수 출입·장비 반입",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L15/ew3d-bld-cct-l15-01-b-v1.glb",
+  "preview": "L15/ew3d-bld-cct-l15-01-b-v1-preview.png",
+  "rearPreview": "L15/ew3d-bld-cct-l15-01-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 11.5808,
+    "depth": 5.337,
+    "height": 5.2683
+  },
+  "dimensions": {
+    "width": 11.5808,
+    "depth": 5.337,
+    "height": 5.2683
+  },
+  "entrance": {
+    "x": -4.39232,
+    "y": 0.18,
+    "z": 2.04781,
+    "side": "+Z"
+  },
+  "triangles": 1652,
+  "bytes": 214532,
+  "geometrySHA256": "88a05beb8ac8e02f0f1f50c96e17ba17ff90a685c28083bfd0411f6523c58af6",
+  "fileSHA256": "942256b2c90d45b9dd685f47dbd3fe5a763b96d602d8f8dab5628ecd93ca74c0",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

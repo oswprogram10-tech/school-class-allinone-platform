@@ -1,0 +1,53 @@
+{
+  "candidateId": "HER-04",
+  "assetId": "ew3d-landmark-her-04-v1",
+  "phase": 3,
+  "koreanName": "파르테논",
+  "englishName": "Parthenon Athens",
+  "group": "역사·문화유산",
+  "glb": "HER-04/ew3d-landmark-her-04-v1.glb",
+  "preview": "HER-04/ew3d-landmark-her-04-v1-preview.png",
+  "sidePreview": "HER-04/ew3d-landmark-her-04-v1-side.png",
+  "rearPreview": "HER-04/ew3d-landmark-her-04-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 11.6,
+    "depth": 21.0,
+    "height": 6.8
+  },
+  "triangles": 2900,
+  "bytes": 371080,
+  "fileSHA256": "84d7f3bbbf987bf9ba4930057c52da88a7d5b6380beb567af68a0b20cbd59f9b",
+  "geometrySHA256": "674436ced54ce4372b96f6cdb97de6d3a0192bba69edd3c7eb754c7ae3287c62",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 0.0,
+    "side": "+Z",
+    "source": "authored ground approach"
+  },
+  "interiorType": "none",
+  "collisionRecommendation": "non-blocking decorative open structure; no indoor portal",
+  "recommendedDisplayScale": 0.65,
+  "designFeatures": [
+    "열주 모듈·현존 유적 기준",
+    "현존 유적형과 복원 추정형을 별도 버전으로 구분",
+    "신전 본체; 아크로폴리스 전체 제외"
+  ],
+  "landmarkStructure": {
+    "ruinInterpretation": true,
+    "outerColumnPositions": 46,
+    "completeRoofIncluded": false
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.theacropolismuseum.gr/sites/default/files/inline-files/EN_Body_round_02_for_Web_Final.pdf"
+  ],
+  "sourceScope": "신전 본체; 아크로폴리스 전체 제외",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "phase 3 ready for user review"
+}

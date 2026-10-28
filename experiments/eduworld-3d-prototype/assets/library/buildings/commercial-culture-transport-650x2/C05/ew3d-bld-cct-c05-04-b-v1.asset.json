@@ -1,0 +1,52 @@
+{
+  "number": 104,
+  "assetId": "ew3d-bld-cct-c05-04-b-v1",
+  "candidateId": "C05-04",
+  "groupId": "C05",
+  "domain": "상업·생활",
+  "family": "카페·베이커리·디저트",
+  "name": "베이커리",
+  "koreanName": "베이커리",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "restaurant",
+  "interiorType": "cafe",
+  "assetUnit": "점포 유형",
+  "visualFocus": "큰 쇼윈도·진열대·정원 좌석",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C05/ew3d-bld-cct-c05-04-b-v1.glb",
+  "preview": "C05/ew3d-bld-cct-c05-04-b-v1-preview.png",
+  "rearPreview": "C05/ew3d-bld-cct-c05-04-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.3078,
+    "depth": 5.3322,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 6.3078,
+    "depth": 5.3322,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 2.2411,
+    "side": "+Z"
+  },
+  "triangles": 1026,
+  "bytes": 135624,
+  "geometrySHA256": "6deb32c17cec50d5131fda645618c7d10b4a8679cf60288dcc79752403ad3917",
+  "fileSHA256": "f42ce37b73095135f5f8bcafcfb4d65469df369ad1365dd9d92f0076cb9e211a",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

@@ -27,18 +27,18 @@
   "preview": "127-tuna/ew3d-a160-tuna-001-v1-preview.png",
   "dimensionsGameUnits": {
     "width": 1.0235,
-    "depth": 1.6381,
+    "depth": 1.6912,
     "height": 0.9148
   },
-  "triangles": 676,
-  "bytes": 94360,
+  "triangles": 1412,
+  "bytes": 188004,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.12092446227209461,
-        0.3971144987250844,
-        0.7630436668243818
+        -0.13799638611059487,
+        0.40631321970312895,
+        0.7618571845917241
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.12092446227209461,
-        0.3971144987250844,
-        0.7630436668243818
+        0.13216331968773773,
+        0.40631321970312895,
+        0.7696346064888671
       ],
       "kind": "eye-reference",
       "normal": [
@@ -64,7 +64,7 @@
       "position": [
         0.0,
         0.3708791208791209,
-        0.17983710242959322
+        0.15328626503350423
       ],
       "kind": "swim-centre"
     },
@@ -80,7 +80,7 @@
       "position": [
         0.0,
         0.45741758241758246,
-        0.8190639964715056
+        0.8456148338675946
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -99,9 +99,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "굵은 방추 몸·잔 부지느러미·큰 꼬리"
+    "굵은 방추 몸·잔 부지느러미·큰 꼬리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 127,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.17,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "bodyPlan": "fish",
     "pectoralFinCount": 2,
@@ -109,12 +117,22 @@
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "ff4ba87cfbd2ad812e5979b3b07a227f2dfe1f6f4027e261560268c40f1b819e",
-  "fileSHA256": "9e7ebbad852ea04ffe1f8c5fdf8114aa966cb0559a5bf7ea4657a9f363d1a48a",
+  "geometrySHA256": "9c9a17df8aa0ac51143ae61af9c1debd0a10d34b328a5915b019f1a89b2f31b6",
+  "fileSHA256": "be13066077105893330e4c80183bc326dfd74ab41e734db0108a655413f4db88",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "127-tuna/ew3d-a160-tuna-001-v1-side.png",
+  "visualSignature": "굵은 방추 몸·잔 부지느러미·큰 꼬리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 127,
+    "face": "작은 옆눈을 유선형 머리에서 구별",
+    "identity": "뾰족한 머리와 작은 부지느러미·꼬리 유지",
+    "caution": "상어처럼 큰 삼각 이빨을 추가하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

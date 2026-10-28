@@ -30,8 +30,8 @@
     "depth": 0.2568,
     "height": 0.0302
   },
-  "triangles": 516,
-  "bytes": 72336,
+  "triangles": 1076,
+  "bytes": 143600,
   "frontAxis": "+Z",
   "anchors": {
     "bounds-bottom": {
@@ -73,20 +73,36 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "중앙 원반과 연결된 다섯 팔·등쪽 돌기"
+    "중앙 원반과 연결된 다섯 팔·등쪽 돌기",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 138,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 0,
     "bodyPlan": "sea-star",
     "armCount": 5
   },
   "recommendedDisplayScale": 1.1682913602647413,
   "appliedScale": 1.0,
-  "geometrySHA256": "2111572103c848242cb599014b4e78eaf7e5182879ccaad2221dce94826818c5",
-  "fileSHA256": "e5d839f34aea545dc8ecd0ae38b2aedd6af2c1f2c5699b0dc9afead3c59ae01b",
+  "geometrySHA256": "26d4efb11864e1ab34bdbc49b42883f579057433891c9429a43d8dac82150cdb",
+  "fileSHA256": "bfdbed4cb986340680631acb87a38de4d5f12aaede8c40ff23f2012472d07d44",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "138-sea-star/ew3d-a160-sea-star-001-v1-side.png",
+  "visualSignature": "중앙 원반과 연결된 다섯 팔·등쪽 돌기 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 138,
+    "face": "중앙 원반과 다섯 팔의 윤곽을 부드럽게",
+    "identity": "팔의 비율과 표면 돌기 유지",
+    "caution": "중앙에 사람 얼굴을 추가하지 않음; 감각점은 종별 근거 없이 과장하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

@@ -21,36 +21,36 @@
   "glb": "037-chef/ew3d-c132-chef-002-v1.glb",
   "preview": "037-chef/ew3d-c132-chef-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 1.1489,
-    "depth": 0.4338,
-    "height": 1.9568
+    "width": 1.19,
+    "depth": 0.3973,
+    "height": 1.8997
   },
   "nominalBodyHeightGameUnits": 1.748,
-  "triangles": 1582,
-  "bytes": 210156,
+  "triangles": 3496,
+  "bytes": 451556,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.5199619157530295,
-        1.2305597230236585,
-        0.10091883411667424
+        -0.5413006220594252,
+        1.2776706009226528,
+        0.07821971796052087
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.2163566070398153,
-        0.9380496249278708,
-        0.10091883411667424
+        0.22320719652544097,
+        0.9739620154574322,
+        0.07821971796052087
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.14070744373918065,
-        1.554338141950375,
-        0.15437757618245612
+        -0.13282304731854683,
+        1.6072467797016357,
+        0.08661883125511076
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        -0.03177264858626662,
-        1.554338141950375,
-        0.15437757618245612
+        -0.04912515024826942,
+        1.6072467797016357,
+        0.08661883125511076
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.08624004616272363,
-        1.5331563762261973,
-        -0.02011982716434134
+        -0.09097409878340812,
+        1.591851896231502,
+        -0.04745280016301877
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.08624004616272363,
+        -0.09097409878340812,
         0.0,
-        0.015183115709288209
+        -0.010798315710319702
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.2203912290825159,
+        -0.23026113970366455,
         0.0,
-        -0.04029293737784393
+        -0.06839821985027537
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.04791113675706865,
+        0.04831294213684831,
         0.0,
-        0.07065916879642034
+        0.04680158842963596
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.08624004616272363,
-        1.0288286208886324,
-        0.564900369027234
+        -0.09097409878340812,
+        1.068216404050087,
+        0.5599643707674228
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.08624004616272363,
+        -0.09097409878340812,
         0.05,
-        0.21691421784431414
+        0.1986558811622463
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,7 +137,8 @@
     "chef 역할 의상",
     "single 정적 자세",
     "chef 머리 장비",
-    "pan 역할 소품"
+    "pan 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "chef",
@@ -146,7 +147,7 @@
     "secondary": "none",
     "pose": "single"
   },
-  "visualSignature": "둥근 곱슬 머리 · chef 역할 의상 · single 정적 자세 · chef 머리 장비 · pan 역할 소품",
+  "visualSignature": "둥근 곱슬 머리 · chef 역할 의상 · single 정적 자세 · chef 머리 장비 · pan 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -154,13 +155,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "8e92f6e4b8aa580851e62241ed05053a7a01daad6a8a33a344ed1c7f7da7cd47",
-  "fileSHA256": "3fc348d828c6b95dac0acbb1b2edead052a84a1b4945880ec7c96d2b04a8b2bd",
+  "geometrySHA256": "f15261fe686281d724a5f3acab9d727e5813e313002675132f2be45d5c0f02a6",
+  "fileSHA256": "292f656680add22e019e6b20835e6cd9b31e72b69f9b977aa94573495d02f7b5",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "037-chef/ew3d-c132-chef-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

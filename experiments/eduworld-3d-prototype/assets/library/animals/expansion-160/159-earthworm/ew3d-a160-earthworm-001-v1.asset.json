@@ -30,8 +30,8 @@
     "depth": 0.1579,
     "height": 0.0144
   },
-  "triangles": 1392,
-  "bytes": 182628,
+  "triangles": 3480,
+  "bytes": 446424,
   "frontAxis": "+Z",
   "anchors": {
     "bounds-bottom": {
@@ -73,20 +73,36 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "다리 없는 고리 분절·도톰한 환대"
+    "다리 없는 고리 분절·도톰한 환대",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 159,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 0,
     "bodyPlan": "earthworm",
     "legCount": 0
   },
   "recommendedDisplayScale": 1.9004180919802356,
   "appliedScale": 1.0,
-  "geometrySHA256": "e44049a56e601878ce73e677d71c4e7cda3dd7808cdf3d5ab2dbc466acea7285",
-  "fileSHA256": "96b20bd61275ad475219a8ebf0c795f52cbd3e562fb7a50b8192a4cbf4eb70ab",
+  "geometrySHA256": "c5c989fd8afe048fe0f6a011def5417c60cfed73594f4ca990fe093e2c64d76f",
+  "fileSHA256": "c6325b0628a9ffa101f9c6a3d78e3a4c994810ab1059582ac79dc8a92c50e9c4",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "159-earthworm/ew3d-a160-earthworm-001-v1-side.png",
+  "visualSignature": "다리 없는 고리 분절·도톰한 환대 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 159,
+    "face": "앞쪽 끝의 완만한 윤곽과 분절로 친근함 표현",
+    "identity": "다리 없는 고리 분절과 환대 유지",
+    "caution": "큰 눈·귀·사람 입을 임의로 추가하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

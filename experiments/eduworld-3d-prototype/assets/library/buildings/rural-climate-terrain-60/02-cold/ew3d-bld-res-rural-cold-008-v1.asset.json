@@ -1,0 +1,79 @@
+{
+  "number": 18,
+  "family": "cold",
+  "group": "한랭·적설",
+  "name": "잔디 외피 다락집",
+  "slug": "turf-loft",
+  "features": "두꺼운 식생 외피·작은 돌출 박공",
+  "assetId": "ew3d-bld-res-rural-cold-008-v1",
+  "glb": "02-cold/ew3d-bld-res-rural-cold-008-v1.glb",
+  "dimensions": {
+    "width": 3.9,
+    "depth": 4.392,
+    "height": 4.0683
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.789,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 1312,
+  "bytes": 171456,
+  "geometrySHA256": "b178c12571791155fad2f7adbed567e30045c4619b5d8713314d35165e82f985",
+  "fileSHA256": "490bb30d046da0c8705a680c32db4a8b5e128263d7a210b8eceb2ec84f08f71d",
+  "preview": "02-cold/ew3d-bld-res-rural-cold-008-v1-preview.png",
+  "rearPreview": "02-cold/ew3d-bld-res-rural-cold-008-v1-rear.png",
+  "koreanName": "잔디 외피 다락집",
+  "englishName": "rural cold turf-loft",
+  "dimensionsGameUnits": {
+    "width": 3.9,
+    "depth": 4.392,
+    "height": 4.0683
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.13,
+        -0.151
+      ],
+      "size": [
+        3.4,
+        1.9,
+        3.6
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        0.4,
+        2.7,
+        1.149
+      ],
+      "size": [
+        1.2,
+        0.8,
+        1.6
+      ],
+      "rotation": 0
+    }
+  ]
+}

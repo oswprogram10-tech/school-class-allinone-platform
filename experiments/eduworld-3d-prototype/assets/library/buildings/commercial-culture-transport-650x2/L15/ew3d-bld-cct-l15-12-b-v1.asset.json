@@ -1,0 +1,52 @@
+{
+  "number": 852,
+  "assetId": "ew3d-bld-cct-l15-12-b-v1",
+  "candidateId": "L15-12",
+  "groupId": "L15",
+  "domain": "문화·여가",
+  "family": "경기장·야외 운동 부속",
+  "name": "테니스센터 본관",
+  "koreanName": "테니스센터 본관",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "sports",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "관람석·선수 출입·장비 반입",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L15/ew3d-bld-cct-l15-12-b-v1.glb",
+  "preview": "L15/ew3d-bld-cct-l15-12-b-v1-preview.png",
+  "rearPreview": "L15/ew3d-bld-cct-l15-12-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 11.3924,
+    "depth": 10.4569,
+    "height": 4.8983
+  },
+  "dimensions": {
+    "width": 11.3924,
+    "depth": 10.4569,
+    "height": 4.8983
+  },
+  "entrance": {
+    "x": -1.83958,
+    "y": 0.18,
+    "z": 4.77845,
+    "side": "+Z"
+  },
+  "triangles": 1064,
+  "bytes": 140432,
+  "geometrySHA256": "50aba50a4f6bfe4cee57593d65de9497ca1d930063566eec2d5ebd7637957808",
+  "fileSHA256": "ff9bb8346a448857fe289cb782d1de7a55836f8632a9a2060d43e6f2c280df28",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

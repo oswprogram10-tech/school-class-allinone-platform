@@ -1,0 +1,69 @@
+{
+  "number": 101,
+  "researchId": "MF-181",
+  "assetId": "ew3d-fac-mf-181-v1",
+  "name": "권역 응급의료센터",
+  "field": "의료·돌봄",
+  "family": "healthcare",
+  "group": "interior.facility.healthcare",
+  "features": "구급차 캐노피·응급 전용 입구",
+  "drawnFunctionalFeatures": [
+    "gate",
+    "platform",
+    "loading"
+  ],
+  "assetUnit": "부속동/실내 모듈",
+  "catalogueCategory": "interior-module",
+  "glb": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-181-v1.glb",
+  "gamePath": "assets/library/interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-181-v1.glb",
+  "dimensions": {
+    "width": 3.728,
+    "depth": 3.0,
+    "height": 2.4
+  },
+  "entrance": null,
+  "interiorType": null,
+  "triangles": 400,
+  "bytes": 55076,
+  "geometrySHA256": "ffa74a6138ab303024f0d683623ce7dc97a30befc3f16d935c00883306dec78c",
+  "fileSHA256": "6d6644f7c6ed671a679b1e4f4f36175f2dc50bcbeb9afebc13d44ed13d21af6f",
+  "preview": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-181-v1-oblique.png",
+  "frontPreview": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-181-v1-front.png",
+  "sidePreview": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-181-v1-side.png",
+  "sourceRefs": [
+    "hbn"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": false,
+  "koreanName": "권역 응급의료센터",
+  "dimensionsGameUnits": {
+    "width": 3.728,
+    "depth": 3.0,
+    "height": 2.4
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": false,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "실내 입실 기능과 연동할 부속 구역. 독립 외관을 억지로 만들지 않음.",
+  "comparison": {
+    "name": "내과 의원 · A · 기본형",
+    "id": "model:ew3d-bld-cct-c15-02-a-v1",
+    "assetId": "ew3d-bld-cct-c15-02-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/C15/ew3d-bld-cct-c15-02-a-v1.glb"
+  },
+  "differences": "보유 명세의 ‘내과 의원’와 비교해 구급차 캐노피·응급 전용 입구의 전용 구성은 명시되지 않았다. 별도 공정·장치와 배치 단위를 가진 후보로 분류했다. 메시를 직접 대조하면 일부가 이미 표현되어 있을 수 있다.",
+  "collisionRecommendation": "nonblocking interior display module"
+}

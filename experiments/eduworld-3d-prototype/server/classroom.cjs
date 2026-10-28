@@ -1,6 +1,6 @@
 'use strict';
 const crypto=require('node:crypto');
-const Core=require('../src/core.js'),Lessons=require('../src/lessons.js'),Tasks=require('./tasks.cjs');
+const Core=require('../src/core.js'),Lessons=require('../src/lessons.js'),Tasks=require('./tasks.cjs'),MapModule=require('../src/map.js');
 const SpacesRuntime=require('./spaces.cjs'),Spaces=require('../src/spaces.js');
 const id=()=>crypto.randomUUID(),hash=value=>crypto.createHash('sha256').update(value).digest('hex');
 class Fault extends Error{constructor(code,status=400){super(code);this.code=code;this.status=status;}}
@@ -62,13 +62,13 @@ class Classroom{
   return {tabId,recovered:recover};
  }
  tab(actor,tabId){if(actor.role==='teacher')return;const connection=this.connections.get(actor.id);need(connection,'CONNECT_REQUIRED',409);need(connection.tabId===tabId,'TAB_REPLACED',409);connection.seen=this.now();}
- createLesson(actor,input){this.teacher(actor);let lesson;try{lesson=Lessons.validate(input);}catch(e){throw new Fault(e.message);}
+ createLesson(actor,input){this.teacher(actor);let lesson;try{lesson=Lessons.validateDraft(input);}catch(e){throw new Fault(e.message);}
   const row={id:id(),ownerId:actor.id,version:1,draft:lesson,revisions:[]};this.data.lessons[row.id]=row;this.save();return clone(row);
  }
- saveLesson(actor,lessonId,input,expectedVersion){const row=this.lessonOwner(actor,lessonId);need(row.version===expectedVersion,'EDIT_CONFLICT',409);let lesson;try{lesson=Lessons.validate(input);}catch(e){throw new Fault(e.message);}
+ saveLesson(actor,lessonId,input,expectedVersion){const row=this.lessonOwner(actor,lessonId);need(row.version===expectedVersion,'EDIT_CONFLICT',409);let lesson;try{lesson=Lessons.validateDraft(input);}catch(e){throw new Fault(e.message);}
   row.draft=lesson;row.version++;this.save();return clone(row);
  }
- publish(actor,lessonId,expectedVersion){const row=this.lessonOwner(actor,lessonId);need(row.version===expectedVersion,'EDIT_CONFLICT',409);need(row.draft.curriculum.reviewed&&row.draft.curriculum.standardCode.trim(),'CURRICULUM_REVIEW_REQUIRED',409);need(row.revisions.length<50,'REVISION_LIMIT',409);
+ publish(actor,lessonId,expectedVersion){const row=this.lessonOwner(actor,lessonId);need(row.version===expectedVersion,'EDIT_CONFLICT',409);try{Lessons.validate(row.draft);}catch(e){throw new Fault(e.message,400);}need(row.draft.curriculum.reviewed&&row.draft.curriculum.standardCode.trim(),'CURRICULUM_REVIEW_REQUIRED',409);need(row.revisions.length<50,'REVISION_LIMIT',409);
   const revision={id:id(),number:row.revisions.length+1,lesson:clone(row.draft),createdAt:this.now()};row.revisions.push(revision);row.version++;this.save();return clone(row);
  }
  library(actor){this.teacher(actor);return Object.values(this.data.lessons).filter(l=>l.ownerId===actor.id).map(clone);}
@@ -78,7 +78,7 @@ class Classroom{
   need(row.students.length>=2,'NEED_TWO_STUDENTS',409);need(Object.keys(this.data.runs).length<200,'RUN_ARCHIVE_LIMIT',409);
   const revision=revisionId?record.revisions.find(r=>r.id===revisionId):null;need(!revisionId||revision,'REVISION_NOT_FOUND',404);
   need(revision||(practice&&!this.proxy),'PUBLISHED_REVISION_REQUIRED',409);
-  const lesson=clone(revision?revision.lesson:record.draft);need(!this.proxy||lesson.curriculum.reviewed,'CURRICULUM_REVIEW_REQUIRED',409);
+  const lesson=clone(revision?revision.lesson:record.draft);try{Lessons.validate(lesson);}catch(e){throw new Fault(e.message,400);}need(!this.proxy||lesson.curriculum.reviewed,'CURRICULUM_REVIEW_REQUIRED',409);
   need(['lesson','explore'].includes(mode),'RUN_MODE_INVALID');need(mode!=='explore'||Spaces.bindingList(lesson).length||Spaces.hasWalkSurfaces(lesson),'INTERIOR_NOT_READY');
   const run={id:id(),classId,ownerId:actor.id,lessonId,revisionId:revision?.id||null,practice:!revision,lesson,status:'running',frozen:false,process:null,processResponses:{},createdAt:this.now(),pairs:[],actors:{},receipts:{},results:{}};
   row.students.forEach(s=>{run.actors[s.id]={id:s.id,name:s.name,x:0,y:Lessons.heightAt(lesson,0,0),z:0,heading:Math.PI,lastSeq:0,help:false};});
@@ -139,9 +139,21 @@ class Classroom{
     const now=this.now(),key=run.id+':'+actor.id,last=this.moves.get(key)??now-100,dt=Math.min(Math.max((now-last)/1000,0),.25);this.moves.set(key,now);
     const dx=Number(input.x),dz=Number(input.z);need(Number.isFinite(dx)&&Number.isFinite(dz)&&Math.abs(dx)<=1&&Math.abs(dz)<=1,'MOVEMENT_INVALID');
     const length=Math.max(1,Math.hypot(dx,dz));let remaining=dt;
-    const world=Lessons.worldFor(run.lesson),advance=to=>{if(run.lesson.schema===2&&Spaces.nearWalkSurface(run.lesson,world,a,to))Spaces.moveActor(run.lesson,world,a,to);else if(Lessons.canStep(run.lesson,a,to)){a.x=to.x;a.z=to.z;a.y=Lessons.heightAt(run.lesson,a.x,a.z);}};
-    while(remaining>0){const step=Math.min(.025,remaining),x=a.x+dx/length*Core.SPEED*step,z=a.z+dz/length*Core.SPEED*step;advance({x,z:a.z});advance({x:a.x,z});remaining-=step;}
-    a.y=run.lesson.schema===2?Spaces.surfaceHeight(run.lesson,world,a):Lessons.heightAt(run.lesson,a.x,a.z);if(dx||dz)a.heading=Math.atan2(dx,dz);a.lastSeq=input.seq;this.dirty=true;
+    const world=Lessons.worldFor(run.lesson),advance=to=>{
+      if(run.lesson.schema===2&&Spaces.nearWalkSurface(run.lesson,world,a,to))Spaces.moveActor(run.lesson,world,a,to);
+      else if(Lessons.canStep(run.lesson,a,to)){
+        a.x=to.x;a.z=to.z;
+        const surf=MapModule.roadSurfaceAt(world,to.x,to.z,a.y,run.lesson.closures);
+        a.y=surf?surf.height:Lessons.heightAt(run.lesson,to.x,to.z);
+        a.surfaceId=surf?surf.surfaceId:'ground';
+      }
+     };
+     while(remaining>0){const step=Math.min(.025,remaining),x=a.x+dx/length*Core.SPEED*step,z=a.z+dz/length*Core.SPEED*step;advance({x,z:a.z});advance({x:a.x,z});remaining-=step;}
+     const surf=MapModule.roadSurfaceAt(world,a.x,a.z,a.y,run.lesson.closures);
+     if(surf){a.y=surf.height;a.surfaceId=surf.surfaceId;}
+     else if(run.lesson.schema===2&&Spaces.nearWalkSurface(run.lesson,world,a,a)){a.y=Spaces.surfaceHeight(run.lesson,world,a);}
+     else{a.y=Lessons.heightAt(run.lesson,a.x,a.z);a.surfaceId='ground';}
+     if(dx||dz)a.heading=Math.atan2(dx,dz);a.lastSeq=input.seq;this.dirty=true;
     if(task.kind==='route'&&pair.phase==='checkpoint'&&Math.hypot(a.x-task.checkpoint.x,a.z-task.checkpoint.z)<1.25){pair.phase='guide';this.save();}
     if(['route','facility'].includes(task.kind)&&pair.phase==='travel'&&Math.hypot(a.x-task.target.x,a.z-task.target.z)<1.25)this.finish(run,pair);
    }
@@ -164,7 +176,7 @@ class Classroom{
   if(input.action!=='move'){run.receipts[receiptKey]=clone(result);if(Object.keys(run.receipts).length>5000)delete run.receipts[Object.keys(run.receipts)[0]];this.save();}
   return result;
  }
- control(actor,{classId,runId,action,studentId,partnerId,x,z,processId,stepIndex}){
+ control(actor,{classId,runId,action,studentId,partnerId,x,z,processId,stepIndex,dx,dz,seq}){
   this.owner(actor,classId);const run=this.runFor(actor,classId,runId);
   if(action==='freeze'){run.frozen=true;if(run.mode==='explore')for(const a of Object.values(run.actors)){delete a.pendingEntry;a.spaceEpoch=(a.spaceEpoch||0)+1;this.moves.delete(run.id+':'+a.id);}}else if(action==='resume')run.frozen=false;else if(action==='end'){run.status='ended';if(run.mode==='explore')for(const a of Object.values(run.actors))SpacesRuntime.reset(this,run,a);}
   else if(action==='gather'){for(const a of Object.values(run.actors)){if(run.mode==='explore')SpacesRuntime.reset(this,run,a);else{a.x=0;a.y=Lessons.heightAt(run.lesson,0,0);a.z=0;}}}
@@ -195,13 +207,77 @@ class Classroom{
   else if(action==='process_end'){
    run.process=null;
   }
+  else if(action==='demo_start'){
+   const world=Lessons.worldFor(run.lesson);
+   const x0=Number.isFinite(Number(x))?Number(x):0, z0=Number.isFinite(Number(z))?Number(z):0;
+   const surf0=MapModule.roadSurfaceAt(world,x0,z0,null,run.lesson.closures);
+   const y0=surf0?surf0.height:Lessons.heightAt(run.lesson,x0,z0);
+   run.teacherDemo={active:true,x:x0,y:y0,z:z0,surfaceId:surf0?surf0.surfaceId:'ground',heading:Math.PI,lastSeq:0,lastSeen:this.now()};
+   this.moves.set(run.id+':teacher_demo',this.now()-100);
+  }
+  else if(action==='demo_move'){
+   need(run.teacherDemo&&run.teacherDemo.active,'DEMO_NOT_ACTIVE',409);
+   need(Number.isInteger(seq)&&seq>0,'SEQUENCE_INVALID');
+   if(seq>run.teacherDemo.lastSeq){
+    const now=this.now(),key=run.id+':teacher_demo',last=this.moves.get(key)??now-100,dt=Math.min(Math.max((now-last)/1000,.016),.25);
+    this.moves.set(key,now);
+    const mdx=Number(dx),mdz=Number(dz);
+    need(Number.isFinite(mdx)&&Number.isFinite(mdz)&&Math.abs(mdx)<=1&&Math.abs(mdz)<=1,'MOVEMENT_INVALID');
+    const length=Math.max(1,Math.hypot(mdx,mdz));let remaining=dt;
+    const world=Lessons.worldFor(run.lesson);
+    const advance=to=>{
+     if(run.lesson.schema===2&&Spaces.nearWalkSurface(run.lesson,world,run.teacherDemo,to)){
+      Spaces.moveActor(run.lesson,world,run.teacherDemo,to);
+     }else if(Lessons.canStep(run.lesson,run.teacherDemo,to)){
+      run.teacherDemo.x=to.x;run.teacherDemo.z=to.z;
+      const surf=MapModule.roadSurfaceAt(world,to.x,to.z,run.teacherDemo.y,run.lesson.closures);
+      run.teacherDemo.y=surf?surf.height:Lessons.heightAt(run.lesson,to.x,to.z);
+      run.teacherDemo.surfaceId=surf?surf.surfaceId:'ground';
+     }
+    };
+    while(remaining>0){
+     const step=Math.min(.025,remaining),nx=run.teacherDemo.x+mdx/length*Core.SPEED*step,nz=run.teacherDemo.z+mdz/length*Core.SPEED*step;
+     advance({x:nx,z:run.teacherDemo.z});advance({x:run.teacherDemo.x,z:nz});remaining-=step;
+    }
+    const surf=MapModule.roadSurfaceAt(world,run.teacherDemo.x,run.teacherDemo.z,run.teacherDemo.y,run.lesson.closures);
+    if(surf){run.teacherDemo.y=surf.height;run.teacherDemo.surfaceId=surf.surfaceId;}
+    else if(run.lesson.schema===2&&Spaces.nearWalkSurface(run.lesson,world,run.teacherDemo,run.teacherDemo)){
+     run.teacherDemo.y=Spaces.surfaceHeight(run.lesson,world,run.teacherDemo);
+    }else{
+     run.teacherDemo.y=Lessons.heightAt(run.lesson,run.teacherDemo.x,run.teacherDemo.z);run.teacherDemo.surfaceId='ground';
+    }
+    if(mdx||mdz)run.teacherDemo.heading=Math.atan2(mdx,mdz);
+    run.teacherDemo.lastSeq=seq;
+    run.teacherDemo.lastSeen=this.now();
+    this.dirty=true;
+   }
+  }
+  else if(action==='demo_ping'||action==='demo_keepalive'){
+   need(run.teacherDemo&&run.teacherDemo.active,'DEMO_NOT_ACTIVE',409);
+   run.teacherDemo.lastSeen=this.now();
+   this.dirty=true;
+  }
+  else if(action==='demo_reset'){
+   need(run.teacherDemo&&run.teacherDemo.active,'DEMO_NOT_ACTIVE',409);
+   const world=Lessons.worldFor(run.lesson);
+   const surf=MapModule.roadSurfaceAt(world,0,0,null,run.lesson.closures);
+   run.teacherDemo.x=0;run.teacherDemo.z=0;run.teacherDemo.y=surf?surf.height:Lessons.heightAt(run.lesson,0,0);
+   run.teacherDemo.surfaceId=surf?surf.surfaceId:'ground';
+   run.teacherDemo.heading=Math.PI;run.teacherDemo.lastSeen=this.now();
+   this.dirty=true;
+  }
+  else if(action==='demo_stop'){
+   if(run.teacherDemo)run.teacherDemo.active=false;
+   this.dirty=true;
+  }
   else throw new Fault('CONTROL_INVALID');this.save();return {ok:true};
  }
  snapshot(actor,classId){
   const row=this.classFor(actor,classId),run=this.data.runs[row.currentRun];
   if(run?.mode==='explore')for(const a of Object.values(run.actors))SpacesRuntime.recover(this,run,a);
   if(!run)return {actor:{id:actor.id,name:actor.name,role:actor.role},class:{id:row.id,title:row.title},run:null};
-  const common={actor:{id:actor.id,name:actor.name,role:actor.role},class:{id:row.id,title:row.title},run:{id:run.id,status:run.status,frozen:run.frozen,practice:run.practice,lesson:clone(run.lesson),layers:{sea:true,cave:true},hash:run.worldHash||Lessons.worldFor(run.lesson).fingerprint,players:Object.values(run.actors).map(a=>({id:a.id,name:a.name,x:a.x,y:a.y??Lessons.heightAt(run.lesson,a.x,a.z),z:a.z,heading:a.heading,help:a.help,online:(this.connections.get(a.id)?.seen||0)>this.now()-15000})),completedRounds:Object.keys(run.results).length,totalRounds:Object.keys(run.results).length+run.pairs.filter(p=>p.members.length===2&&p.status==='active').reduce((sum,p)=>sum+2-p.round,0),process:run.process?clone(run.process):null,processLessons:clone(run.lesson.processLessons||[])}};
+  const common={actor:{id:actor.id,name:actor.name,role:actor.role},class:{id:row.id,title:row.title},run:{id:run.id,status:run.status,frozen:run.frozen,practice:run.practice,lesson:clone(run.lesson),layers:{sea:true,cave:true},hash:run.worldHash||Lessons.worldFor(run.lesson).fingerprint,players:Object.values(run.actors).map(a=>({id:a.id,name:a.name,x:a.x,y:a.y??Lessons.heightAt(run.lesson,a.x,a.z),z:a.z,heading:a.heading,help:a.help,online:(this.connections.get(a.id)?.seen||0)>this.now()-15000})),completedRounds:Object.keys(run.results).length,totalRounds:Object.keys(run.results).length+run.pairs.filter(p=>p.members.length===2&&p.status==='active').reduce((sum,p)=>sum+2-p.round,0),process:run.process?clone(run.process):null,processLessons:clone(run.lesson.processLessons||[]),teacherDemo:(run.teacherDemo&&run.teacherDemo.active&&((run.teacherDemo.lastSeen||0)>this.now()-15000))?clone(run.teacherDemo):null}};
+   if(run.teacherDemo&&run.teacherDemo.active&&((run.teacherDemo.lastSeen||0)<=this.now()-15000)){run.teacherDemo.active=false;this.dirty=true;}
   if(run.mode==='explore'){common.run.mode='explore';common.run.totalRounds=0;common.run.completedRounds=0;common.run.players=common.run.players.map(p=>({...p,...SpacesRuntime.location(run,run.actors[p.id])}));if(actor.role==='student')common.run.selfSequence=run.actors[actor.id].lastSeq;}
   if(actor.role==='teacher'){common.run.pairs=run.pairs.map(p=>({...clone(p),task:this.task(run,p)}));common.run.results=Object.values(run.results).map(clone);common.run.processResponses=Object.values(run.processResponses||{}).map(clone);return common;}
   common.run.lesson.curriculum.notes='';common.run.myProcessResponse=(run.process&&run.processResponses)?(clone(run.processResponses[actor.id+':'+run.process.processId+':'+run.process.step.id]||null)):null;const pair=this.pairFor(run,actor.id),role=this.role(pair,actor.id),task=this.task(run,pair);

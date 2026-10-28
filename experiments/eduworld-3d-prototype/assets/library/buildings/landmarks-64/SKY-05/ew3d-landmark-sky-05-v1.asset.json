@@ -1,0 +1,177 @@
+{
+  "candidateId": "SKY-05",
+  "assetId": "ew3d-landmark-sky-05-v1",
+  "phase": 2,
+  "koreanName": "원 월드 트레이드 센터",
+  "englishName": "One World Trade Center",
+  "group": "마천루·고층",
+  "glb": "SKY-05/ew3d-landmark-sky-05-v1.glb",
+  "preview": "SKY-05/ew3d-landmark-sky-05-v1-preview.png",
+  "sidePreview": "SKY-05/ew3d-landmark-sky-05-v1-side.png",
+  "rearPreview": "SKY-05/ew3d-landmark-sky-05-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.318,
+    "depth": 7.318,
+    "height": 33.4
+  },
+  "triangles": 3997,
+  "bytes": 512268,
+  "fileSHA256": "85d80f359a23223c0a1d886dd110bc5dfc97514a55e1b6140e900f47b81032a4",
+  "geometrySHA256": "88c6a2121405161da95f3aaadc7e1de6559fbe03e7c9c69b8bc3cac0a03d5f94",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 3.315,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "office",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "정사각→절삭 팔각 단면",
+    "삼각 면의 명암과 상단 안테나로 구분",
+    "본체 한 동"
+  ],
+  "landmarkStructure": {
+    "triangularFacadePanels": 8,
+    "squareToDiamond": true
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.som.com/projects/one-world-trade-center/"
+  ],
+  "sourceScope": "본체 한 동",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "sky-05-faceted",
+    "description": "석조 기단에 붙는 다면 스테인리스 로비",
+    "kind": "faceted",
+    "canopy": "faceted",
+    "surround": "silver",
+    "leafMaterial": "glassdeep",
+    "leafWidth": 1.6,
+    "leafHeight": 1.95,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.155,
+      3.1950000000000003
+    ],
+    "portalBounds": {
+      "min": [
+        -0.98,
+        0.18,
+        2.86
+      ],
+      "max": [
+        0.98,
+        2.35,
+        3.12
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.6080000000000001,
+        0.34,
+        3.0
+      ],
+      [
+        -0.6080000000000001,
+        0.65,
+        3.0
+      ],
+      [
+        -0.6080000000000001,
+        1.05,
+        3.0
+      ],
+      [
+        -0.6080000000000001,
+        1.5,
+        3.0
+      ],
+      [
+        -0.6080000000000001,
+        1.85,
+        3.0
+      ],
+      [
+        0.0,
+        0.34,
+        3.0
+      ],
+      [
+        0.0,
+        0.65,
+        3.0
+      ],
+      [
+        0.0,
+        1.05,
+        3.0
+      ],
+      [
+        0.0,
+        1.5,
+        3.0
+      ],
+      [
+        0.0,
+        1.85,
+        3.0
+      ],
+      [
+        0.6080000000000001,
+        0.34,
+        3.0
+      ],
+      [
+        0.6080000000000001,
+        0.65,
+        3.0
+      ],
+      [
+        0.6080000000000001,
+        1.05,
+        3.0
+      ],
+      [
+        0.6080000000000001,
+        1.5,
+        3.0
+      ],
+      [
+        0.6080000000000001,
+        1.85,
+        3.0
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 3834,
+      "matchedOriginalBodyTriangles": 3834,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.1060000000000001
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      3.6780156019412074
+    ]
+  }
+}

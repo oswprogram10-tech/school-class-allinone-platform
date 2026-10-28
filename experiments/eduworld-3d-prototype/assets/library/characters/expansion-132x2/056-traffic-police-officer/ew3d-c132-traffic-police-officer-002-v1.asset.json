@@ -21,36 +21,36 @@
   "glb": "056-traffic-police-officer/ew3d-c132-traffic-police-officer-002-v1.glb",
   "preview": "056-traffic-police-officer/ew3d-c132-traffic-police-officer-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.8781,
-    "depth": 0.4542,
-    "height": 1.7819
+    "width": 0.903,
+    "depth": 0.3609,
+    "height": 1.7677
   },
   "nominalBodyHeightGameUnits": 1.73,
-  "triangles": 1134,
-  "bytes": 153876,
+  "triangles": 3048,
+  "bytes": 395280,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.38514652256132,
-        1.2178880553952682,
-        0.09233987305251007
+        -0.39838173168432844,
+        1.264513809837637,
+        0.0973386840184281
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.343589772880111,
-        0.9283900750144258,
-        0.09233987305251007
+        0.35825358075950353,
+        0.9639326583188546,
+        0.0973386840184281
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.009797416964089783,
-        1.5383323716099249,
-        0.1452481246393537
+        0.005889552241140371,
+        1.5906961835719848,
+        0.1056513075880165
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.0980156240053274,
-        1.5383323716099249,
-        0.1452481246393537
+        0.08872557165279935,
+        1.5906961835719848,
+        0.1056513075880165
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        0.04410910352061881,
-        1.5173687247547605,
-        -0.027452394691286797
+        0.04730756194696986,
+        1.5754598286501706,
+        -0.027039723506585372
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        0.04410910352061881,
+        0.04730756194696986,
         0.0,
-        0.007487016733987294
+        0.009237312021543563
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.08866065989542274,
+        -0.09054517305992008,
         0.0,
-        -0.04741777264858627
+        -0.04776945809408761
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.17687886693666036,
+        0.1851602969538598,
         0.0,
-        0.06239180611656085
+        0.06624408213717474
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        0.04410910352061881,
-        1.0182342758222735,
-        0.5515435660703981
+        0.04730756194696986,
+        1.0572164639626145,
+        0.5741225795309798
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        0.04410910352061881,
+        0.04730756194696986,
         0.05,
-        0.2271061742642816
+        0.18043975945410198
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -139,7 +139,8 @@
     "cap 머리 장비",
     "radio 착용 소품",
     "baton 손 도구",
-    "baton 역할 소품"
+    "baton 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "vest",
@@ -148,7 +149,7 @@
     "secondary": "radio",
     "pose": "single"
   },
-  "visualSignature": "턱선 길이 머리 · vest 역할 의상 · single 정적 자세 · cap 머리 장비 · radio 착용 소품 · baton 손 도구 · baton 역할 소품",
+  "visualSignature": "턱선 길이 머리 · vest 역할 의상 · single 정적 자세 · cap 머리 장비 · radio 착용 소품 · baton 손 도구 · baton 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -156,13 +157,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "7c5d1850db6c94c012fe19adb4fe7d5af3fc4a588482eac608d412a2018578ee",
-  "fileSHA256": "d116cdc458b875a74f985456e65e5b12613fc1a9424a4cf2014ffb49bd4c246c",
+  "geometrySHA256": "90f6bbd92fc85b346bb60a1e089a12e4758504dd42eb65b1d22a934eb60814bc",
+  "fileSHA256": "27bc76b93614f0551b897d2b81a4a052b7838c809be38955583e1d222d4e1f69",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "056-traffic-police-officer/ew3d-c132-traffic-police-officer-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

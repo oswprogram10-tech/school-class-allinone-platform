@@ -1,0 +1,96 @@
+{
+  "number": 24,
+  "typeNumber": 8,
+  "family": "semi",
+  "typeName": "반분리 주택",
+  "groupNumber": 2,
+  "group": "연결·다세대 주거",
+  "variant": 2,
+  "variantName": "엇갈린 두 세대",
+  "name": "반분리 주택 · 엇갈린 두 세대",
+  "features": "엇갈린 두 세대",
+  "assetId": "ew3d-bld-res-urban-semi-002-v1",
+  "glb": "08-semi/ew3d-bld-res-urban-semi-002-v1.glb",
+  "dimensions": {
+    "width": 6.52,
+    "depth": 4.742,
+    "height": 4.3283
+  },
+  "entrance": {
+    "x": -1.55,
+    "y": 0.0,
+    "z": 1.864,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 2484,
+  "bytes": 319644,
+  "geometrySHA256": "cbe44f0ca131541c5e1092851c7d1a5e225c845f716a8dd6f06e5a05920ea074",
+  "fileSHA256": "02d59024363993abfb81984adfd720f798199b07092222968de681194e12abc8",
+  "preview": "08-semi/ew3d-bld-res-urban-semi-002-v1-oblique.png",
+  "frontPreview": "08-semi/ew3d-bld-res-urban-semi-002-v1-front.png",
+  "sidePreview": "08-semi/ew3d-bld-res-urban-semi-002-v1-side.png",
+  "koreanName": "반분리 주택",
+  "englishName": "urban semi structure 2",
+  "dimensionsGameUnits": {
+    "width": 6.52,
+    "depth": 4.742,
+    "height": 4.3283
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        -1.55,
+        1.81,
+        -0.476
+      ],
+      "size": [
+        3.06,
+        3.3,
+        3.4
+      ],
+      "rotation": 0,
+      "floors": 2
+    },
+    {
+      "center": [
+        1.55,
+        1.81,
+        0.424
+      ],
+      "size": [
+        3.06,
+        3.3,
+        3.4
+      ],
+      "rotation": 0,
+      "floors": 2
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 8,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

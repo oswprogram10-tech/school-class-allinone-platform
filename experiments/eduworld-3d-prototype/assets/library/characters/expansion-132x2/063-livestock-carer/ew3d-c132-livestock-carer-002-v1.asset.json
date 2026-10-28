@@ -21,36 +21,36 @@
   "glb": "063-livestock-carer/ew3d-c132-livestock-carer-002-v1.glb",
   "preview": "063-livestock-carer/ew3d-c132-livestock-carer-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.9212,
-    "depth": 0.5686,
-    "height": 1.819
+    "width": 0.9536,
+    "depth": 0.5093,
+    "height": 1.8045
   },
   "nominalBodyHeightGameUnits": 1.766,
-  "triangles": 1176,
-  "bytes": 159136,
+  "triangles": 3090,
+  "bytes": 400556,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.40557876514714364,
-        1.2432313906520482,
-        0.1467420657818811
+        -0.42255316530133613,
+        1.2908273920076687,
+        0.12769220611097126
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.3383219849971148,
-        0.9477091748413157,
-        0.1467420657818811
+        0.34982715942456405,
+        0.9839913725960099,
+        0.12769220611097126
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.022418926716676273,
-        1.570343912290825,
-        0.2007512983266012
+        -0.009869299745048334,
+        1.6237973758312862,
+        0.13617780913056265
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.08763762261973457,
-        1.570343912290825,
-        0.2007512983266012
+        0.07469047498384748,
+        1.6237973758312862,
+        0.13617780913056265
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        0.032609347951529144,
-        1.548944027697634,
-        0.02445701096364683
+        0.03241058761939958,
+        1.6082439638128334,
+        0.0007255773889054684
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        0.032609347951529144,
+        0.03241058761939958,
         0.0,
-        0.06012348528563183
+        0.03775751076617466
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.10292325447201384,
+        -0.10831075921422334,
         0.0,
-        0.004076168493941122
+        -0.02043552739810549
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.16814195037507212,
+        0.1731319344530225,
         0.0,
-        0.11617080207732253
+        0.09595054893045481
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        0.032609347951529144,
-        1.0394229659549914,
-        0.6155014425851124
+        0.03241058761939958,
+        1.0792163441375593,
+        0.6143976162122233
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        0.032609347951529144,
+        0.03241058761939958,
         0.05,
-        0.2843127524523947
+        0.2546588348330371
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "single 정적 자세",
     "cap 머리 장비",
     "pouch 착용 소품",
-    "feedbucket 역할 소품"
+    "feedbucket 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "coverall",
@@ -147,7 +148,7 @@
     "secondary": "pouch",
     "pose": "single"
   },
-  "visualSignature": "뒤로 묶은 머리 · coverall 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · feedbucket 역할 소품",
+  "visualSignature": "뒤로 묶은 머리 · coverall 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · feedbucket 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "309a8caf561013fdea3528b929617c835e1d65a2aa8559c187fea7fbaa9db74b",
-  "fileSHA256": "c8798dc2ded47877d0717b2e61f69153dbc3db357d90a07009e42a2b9b0fcc3c",
+  "geometrySHA256": "6ba3b6d572955fb6034c54f4d93d7cb1a79e0f1bd3363afa01478b4204bd574e",
+  "fileSHA256": "2056a42696fd2f72bf62c396e90750e4fddf10c6bbb372f15c8b1ecfa0420375",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "063-livestock-carer/ew3d-c132-livestock-carer-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

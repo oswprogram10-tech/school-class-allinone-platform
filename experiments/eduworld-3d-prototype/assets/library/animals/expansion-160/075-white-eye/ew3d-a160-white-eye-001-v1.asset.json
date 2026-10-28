@@ -30,15 +30,15 @@
     "depth": 0.1793,
     "height": 0.1327
   },
-  "triangles": 1364,
-  "bytes": 182692,
+  "triangles": 2344,
+  "bytes": 307056,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.017442437588338494,
-        0.11434290560653827,
-        0.06234814254154231
+        -0.0180160738369412,
+        0.11500545280825385,
+        0.06196685772799435
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.017442437588338494,
-        0.11434290560653827,
-        0.06234814254154231
+        0.017237022316941204,
+        0.11500545280825385,
+        0.06300559308799436
       ],
       "kind": "eye-reference",
       "normal": [
@@ -123,9 +123,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "올리브색 몸·흰 눈테"
+    "올리브색 몸·흰 눈테",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 75,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "legCount": 2,
     "wingCount": 2,
@@ -136,12 +144,22 @@
   },
   "recommendedDisplayScale": 1.6727392996362949,
   "appliedScale": 1.0,
-  "geometrySHA256": "1f78fc4c06dbb1ae3d461b173cd470b4241adb59bfb1b7e5def202a488b5e7e2",
-  "fileSHA256": "d1f40082a1f7c9b5e9e83ea663e4b94ef69889b32c16ed9b4b54868d3a73a0f2",
+  "geometrySHA256": "e9462fce1e00a8dcf3de89d264f56b87a70c70dc4fd6cf11e58a3ab807227a0c",
+  "fileSHA256": "d4050e9f256a10df3989683313796c2e30ca6dddb5ab725590dc424b6d558e03",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "075-white-eye/ew3d-a160-white-eye-001-v1-side.png",
+  "visualSignature": "올리브색 몸·흰 눈테 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 75,
+    "face": "눈 자체는 소폭 키우고 흰 눈테를 깔끔하게",
+    "identity": "올리브빛 머리·흰 눈테·작은 부리 유지",
+    "caution": "눈테와 흰 눈동자를 겹쳐 큰 흰 덩어리로 만들지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

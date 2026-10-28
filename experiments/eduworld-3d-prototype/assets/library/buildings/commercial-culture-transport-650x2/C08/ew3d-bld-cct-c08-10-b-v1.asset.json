@@ -1,0 +1,52 @@
+{
+  "number": 188,
+  "assetId": "ew3d-bld-cct-c08-10-b-v1",
+  "candidateId": "C08-10",
+  "groupId": "C08",
+  "domain": "상업·생활",
+  "family": "미용·개인 서비스",
+  "name": "화장품가게",
+  "koreanName": "화장품가게",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "shop",
+  "interiorType": "shop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "예약 입구·반투명 창·작업 좌석",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C08/ew3d-bld-cct-c08-10-b-v1.glb",
+  "preview": "C08/ew3d-bld-cct-c08-10-b-v1-preview.png",
+  "rearPreview": "C08/ew3d-bld-cct-c08-10-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.7558,
+    "depth": 4.6161,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 6.7558,
+    "depth": 4.6161,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 1.88305,
+    "side": "+Z"
+  },
+  "triangles": 1288,
+  "bytes": 168612,
+  "geometrySHA256": "17290a6ba6d8580dcba9a31503aa952125c3757bff0a5c9f760c2483fccdfb40",
+  "fileSHA256": "c4679da33ab3161c42a70bc8d4567ff89a57d408e0bd4fe958aed2c21da671c1",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

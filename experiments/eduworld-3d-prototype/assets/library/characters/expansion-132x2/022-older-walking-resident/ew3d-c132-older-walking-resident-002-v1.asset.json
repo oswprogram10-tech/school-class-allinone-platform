@@ -21,36 +21,36 @@
   "glb": "022-older-walking-resident/ew3d-c132-older-walking-resident-002-v1.glb",
   "preview": "022-older-walking-resident/ew3d-c132-older-walking-resident-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.6333,
-    "depth": 0.7071,
-    "height": 1.8005
+    "width": 0.6388,
+    "depth": 0.6524,
+    "height": 1.7861
   },
   "nominalBodyHeightGameUnits": 1.748,
-  "triangles": 1334,
-  "bytes": 178864,
+  "triangles": 3248,
+  "bytes": 420268,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.1714714368147721,
-        1.1095210617426428,
-        0.2869624927870744
+        -0.17803606734168115,
+        1.1519980827991132,
+        0.2571050266610748
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.1714714368147721,
-        1.1095210617426428,
-        0.2869624927870744
+        0.17803606734168115,
+        1.1519980827991132,
+        0.2571050266610748
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.05446739757645701,
-        1.554338141950375,
-        0.12356030005770338
+        -0.0418489485351387,
+        1.6072467797016357,
+        0.040340878317656204
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.05446739757645701,
-        1.554338141950375,
-        0.12356030005770338
+        0.0418489485351387,
+        1.6072467797016357,
+        0.040340878317656204
       ],
       "kind": "face-reference",
       "normal": [
@@ -75,8 +75,8 @@
     "head": {
       "position": [
         0.0,
-        1.5331563762261973,
-        -0.050937103289094066
+        1.591851896231502,
+        -0.09373075310047332
       ],
       "kind": "head-reference"
     },
@@ -84,31 +84,31 @@
       "position": [
         0.0,
         0.0,
-        -0.015634160415464518
+        -0.05707626864777426
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.13415118291979228,
+        -0.13928704092025643,
         0.0,
-        -0.07111021350259666
+        -0.11467617278772993
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.13415118291979228,
+        0.13928704092025643,
         0.0,
-        0.039841892671667614
+        0.0005236354921814013
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
         0.0,
-        1.0288286208886324,
-        0.5340830929024812
+        1.068216404050087,
+        0.5136864178299683
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -121,7 +121,7 @@
       "position": [
         0.0,
         0.05,
-        0.353533756491633
+        0.3262249116290217
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "both 정적 자세",
     "straw 머리 장비",
     "glasses 착용 소품",
-    "map 역할 소품"
+    "map 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "shirt",
@@ -147,7 +148,7 @@
     "secondary": "glasses",
     "pose": "both"
   },
-  "visualSignature": "짧은 머리 · shirt 역할 의상 · both 정적 자세 · straw 머리 장비 · glasses 착용 소품 · map 역할 소품",
+  "visualSignature": "짧은 머리 · shirt 역할 의상 · both 정적 자세 · straw 머리 장비 · glasses 착용 소품 · map 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "2f4576be4434d0037ef56d401b5ca4de4097306b556e724444bd229957e6d584",
-  "fileSHA256": "bd370866098a18b3558d372fdec0d607d213fac9a0bb1682dd5f9a42cbf1f304",
+  "geometrySHA256": "94dacf7d8dd6a2d8ed75e12bc659528378f472eecac9e59fd498aa3b95e974f8",
+  "fileSHA256": "cb9e1857bbf3ce96e7075c2183167709e85426e13ddd0468a65075e31360d676",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "022-older-walking-resident/ew3d-c132-older-walking-resident-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

@@ -1,0 +1,192 @@
+{
+  "candidateId": "SKY-04",
+  "assetId": "ew3d-landmark-sky-04-v1",
+  "koreanName": "롯데월드타워",
+  "englishName": "Lotte World Tower",
+  "group": "마천루·고층",
+  "glb": "SKY-04/ew3d-landmark-sky-04-v1.glb",
+  "preview": "SKY-04/ew3d-landmark-sky-04-v1-preview.png",
+  "sidePreview": "SKY-04/ew3d-landmark-sky-04-v1-side.png",
+  "rearPreview": "SKY-04/ew3d-landmark-sky-04-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.0,
+    "depth": 4.8,
+    "height": 33.0014
+  },
+  "triangles": 16547,
+  "bytes": 2094024,
+  "geometrySHA256": "090787c1a52a463c8cf47cf78781997b2a350ad9c0b4c8862e033bcbf1ae137b",
+  "fileSHA256": "707b31d39844e6ecde30ad9ca517bada4a1c8b1d20f71822ce1c6c7f1a8b6e1d",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 2.23247,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "office",
+  "collisionRecommendation": "blocking box footprint; authored ground entrance; shared single-floor educational interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "곡선 테이퍼",
+    "세로 창 리듬",
+    "갈라진 정상부"
+  ],
+  "landmarkStructure": {
+    "crownEars": 2,
+    "taper": true
+  },
+  "openingProbes": [
+    {
+      "name": "crown-slit",
+      "origin": [
+        0.0,
+        31.0,
+        4.0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ],
+      "maxDistance": 8
+    }
+  ],
+  "sourceReferences": [
+    "https://www.kpf.com/project/lotte-world-tower"
+  ],
+  "sourceScope": "타워 본체; 몰은 별도",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "phase": 1,
+  "entryDesign": {
+    "styleId": "sky-04-chevron",
+    "description": "테이퍼와 세로선을 잇는 긴 V형 유리문",
+    "kind": "chevron",
+    "canopy": "chevron",
+    "surround": "silver",
+    "leafMaterial": "glassdeep",
+    "leafWidth": 1.2,
+    "leafHeight": 2.1,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.23,
+      2.1124674021225447
+    ],
+    "portalBounds": {
+      "min": [
+        -0.78,
+        0.18,
+        1.699008327516966
+      ],
+      "max": [
+        0.78,
+        2.5000000000000004,
+        2.0374674021225445
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.45599999999999996,
+        0.34,
+        1.865201106068938
+      ],
+      [
+        -0.45599999999999996,
+        0.65,
+        1.860144537514456
+      ],
+      [
+        -0.45599999999999996,
+        1.05,
+        1.8536199329280274
+      ],
+      [
+        -0.45599999999999996,
+        1.5,
+        1.8716766906817084
+      ],
+      [
+        -0.45599999999999996,
+        1.85,
+        1.8390083275200224
+      ],
+      [
+        0.0,
+        0.34,
+        1.9174674021225444
+      ],
+      [
+        0.0,
+        0.65,
+        1.912410833567892
+      ],
+      [
+        0.0,
+        1.05,
+        1.9058862289812437
+      ],
+      [
+        0.0,
+        1.5,
+        1.898546048821264
+      ],
+      [
+        0.0,
+        1.85,
+        1.8912769947028705
+      ],
+      [
+        0.45599999999999996,
+        0.34,
+        1.8652011060657867
+      ],
+      [
+        0.45599999999999996,
+        0.65,
+        1.860144537511323
+      ],
+      [
+        0.45599999999999996,
+        1.05,
+        1.8536199329249181
+      ],
+      [
+        0.45599999999999996,
+        1.5,
+        1.8716766906785787
+      ],
+      [
+        0.45599999999999996,
+        1.85,
+        1.8390083275169662
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 16404,
+      "matchedOriginalBodyTriangles": 16404,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      2.2
+    ]
+  }
+}

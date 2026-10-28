@@ -1,0 +1,5772 @@
+{
+  "count": 121,
+  "unitSystem": "raw EduWorld game units; metersPerGameUnit=null",
+  "sets": [
+    {
+      "researchId": "MF-001",
+      "name": "고로 제철 설비",
+      "field": "산업·제작",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 14
+      },
+      "components": [
+        {
+          "component": "수직 고로",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 3,
+            "depth": 3,
+            "height": 8
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "열풍로",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "원료 벨트",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 8,
+            "depth": 2,
+            "height": 2
+          },
+          "proposedCenter": {
+            "x": 0,
+            "z": 4
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-002",
+      "name": "전기로 제강동",
+      "field": "산업·제작",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 14
+      },
+      "components": [
+        {
+          "component": "집진관",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "장스팬 용해동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-003",
+      "name": "연속주조동",
+      "field": "산업·제작",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 14
+      },
+      "components": [
+        {
+          "component": "긴 주조 라인",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "증기 배출 지붕",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-004",
+      "name": "열간압연 공장",
+      "field": "산업·제작",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 14
+      },
+      "components": [
+        {
+          "component": "매우 긴 작업동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "롤 반출문",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-005",
+      "name": "냉간압연 공장",
+      "field": "산업·제작",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 14
+      },
+      "components": [
+        {
+          "component": "코일 적치장",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "채광 지붕",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-006",
+      "name": "강관 제조 공장",
+      "field": "산업·제작",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 14
+      },
+      "components": [
+        {
+          "component": "관재 랙",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "직선 출하동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-007",
+      "name": "금속 단조 공장",
+      "field": "산업·제작",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 14
+      },
+      "components": [
+        {
+          "component": "높은 프레스동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "소형 가열로",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-008",
+      "name": "철 주물 공장",
+      "field": "산업·제작",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 14
+      },
+      "components": [
+        {
+          "component": "주형 반입문",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "모래 사일로",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 3,
+            "depth": 3,
+            "height": 8
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-009",
+      "name": "정밀 주조 공장",
+      "field": "산업·제작",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 14
+      },
+      "components": [
+        {
+          "component": "왁스",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "주형 구역이 분리된 동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-010",
+      "name": "표면 도금 공장",
+      "field": "산업·제작",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 14
+      },
+      "components": [
+        {
+          "component": "처리조동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "국소 배기 덕트",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-031",
+      "name": "정유 증류 설비",
+      "field": "산업·제작",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 14
+      },
+      "components": [
+        {
+          "component": "분별탑",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 3,
+            "depth": 3,
+            "height": 8
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "열교환기",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "배관랙",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 8,
+            "depth": 2,
+            "height": 2
+          },
+          "proposedCenter": {
+            "x": 0,
+            "z": 4
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-032",
+      "name": "석유화학 분해 설비",
+      "field": "산업·제작",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 14
+      },
+      "components": [
+        {
+          "component": "가열로",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "분해탑",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 3,
+            "depth": 3,
+            "height": 8
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-033",
+      "name": "비료 제조 공장",
+      "field": "산업·제작",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 14
+      },
+      "components": [
+        {
+          "component": "반응탑",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 3,
+            "depth": 3,
+            "height": 8
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "비료 포장동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-034",
+      "name": "산업용 가스 분리 공장",
+      "field": "산업·제작",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 14
+      },
+      "components": [
+        {
+          "component": "극저온 분리탑",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 3,
+            "depth": 3,
+            "height": 8
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "저장탱크",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-035",
+      "name": "수지 중합 공장",
+      "field": "산업·제작",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 14
+      },
+      "components": [
+        {
+          "component": "반응기동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "펠릿 사일로",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 3,
+            "depth": 3,
+            "height": 8
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-036",
+      "name": "플라스틱 사출 공장",
+      "field": "산업·제작",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 14
+      },
+      "components": [
+        {
+          "component": "성형동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "금형 반입문",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-037",
+      "name": "고무 타이어 제조 공장",
+      "field": "산업·제작",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 14
+      },
+      "components": [
+        {
+          "component": "혼련동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "타이어 적치",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-038",
+      "name": "도료 제조 공장",
+      "field": "산업·제작",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 14
+      },
+      "components": [
+        {
+          "component": "배합동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "안료 투입구",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-039",
+      "name": "세제 제조 공장",
+      "field": "산업·제작",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 14
+      },
+      "components": [
+        {
+          "component": "혼합탱크",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "충전 라인",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-040",
+      "name": "화장품 제조 공장",
+      "field": "산업·제작",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 14
+      },
+      "components": [
+        {
+          "component": "청정 제조동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "소형 충전동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-081",
+      "name": "폐전기전자 분해 공장",
+      "field": "산업·제작",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 14
+      },
+      "components": [
+        {
+          "component": "분해동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "회수 소재 빈",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-082",
+      "name": "폐배터리 재활용 공장",
+      "field": "산업·제작",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 14
+      },
+      "components": [
+        {
+          "component": "전처리동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "폐액 탱크",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-083",
+      "name": "폐타이어 파쇄 공장",
+      "field": "산업·제작",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 14
+      },
+      "components": [
+        {
+          "component": "타이어 야적",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "파쇄 차양",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-084",
+      "name": "폐유 재정제 공장",
+      "field": "산업·제작",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 14
+      },
+      "components": [
+        {
+          "component": "정제탑",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 3,
+            "depth": 3,
+            "height": 8
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "폐유 탱크",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-085",
+      "name": "폐플라스틱 재생펠릿 공장",
+      "field": "산업·제작",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 14
+      },
+      "components": [
+        {
+          "component": "세척동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "펠릿 사일로",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 3,
+            "depth": 3,
+            "height": 8
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-086",
+      "name": "폐유리 선별 공장",
+      "field": "산업·제작",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 14
+      },
+      "components": [
+        {
+          "component": "색상별 컬릿 빈",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-087",
+      "name": "금속 스크랩 파쇄장",
+      "field": "산업·제작",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 14
+      },
+      "components": [
+        {
+          "component": "차폐벽",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "파쇄동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "분류 빈",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 0,
+            "z": 4
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-088",
+      "name": "폐자동차 해체장",
+      "field": "산업·제작",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 14
+      },
+      "components": [
+        {
+          "component": "액체 회수동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "차체 랙",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-089",
+      "name": "재생 섬유 해체 공장",
+      "field": "산업·제작",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 14
+      },
+      "components": [
+        {
+          "component": "의류 압축 베일",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "해체동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-090",
+      "name": "산업기계 재제조 공장",
+      "field": "산업·제작",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 14
+      },
+      "components": [
+        {
+          "component": "분해 세척동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "재조립 베이",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-101",
+      "name": "안벽 컨테이너 크레인 구역",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "해측 캔틸레버",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "레일",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 8,
+            "depth": 2,
+            "height": 2
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-102",
+      "name": "자동화 컨테이너 야드",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "규칙적인 블록",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "자동 문형 크레인",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 3,
+            "depth": 3,
+            "height": 8
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-103",
+      "name": "컨테이너 수리 세척동",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "컨테이너 관통 베이",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "오수받이",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-104",
+      "name": "냉동컨테이너 전원장",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "플러그 랙",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "점검 통로",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-105",
+      "name": "컨테이너 계근 게이트",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "계근대",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "인식 포털",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-106",
+      "name": "빈 컨테이너 검사장",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "검사 차양",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "분리 적치",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-107",
+      "name": "중량물 전용 부두",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "강화 안벽",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "대형 리프팅 구역",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-108",
+      "name": "프로젝트 화물 조립장",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "넓은 평탄장",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "임시 지지대",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-109",
+      "name": "RoRo 자동차 하역 램프",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "선박 연결 경사 램프",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 8,
+            "depth": 2,
+            "height": 2
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-110",
+      "name": "항만 목재 하역장",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "목재 적치",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "넓은 하역 차양",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-111",
+      "name": "항만 곡물 엘리베이터",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "수직 사일로",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 3,
+            "depth": 3,
+            "height": 8
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "선적 갤러리",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 8,
+            "depth": 2,
+            "height": 2
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-112",
+      "name": "석탄 하역 야드",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "방진벽",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "스태커 벨트",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 8,
+            "depth": 2,
+            "height": 2
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-113",
+      "name": "철광석 하역 야드",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "광석 더미",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "리클레이머 레일",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 8,
+            "depth": 2,
+            "height": 2
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-114",
+      "name": "항만 시멘트 터미널",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "분체 사일로",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 3,
+            "depth": 3,
+            "height": 8
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "밀폐 배관",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 8,
+            "depth": 2,
+            "height": 2
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-115",
+      "name": "항만 비료 터미널",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "밀폐 창고",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "벌크 이송통로",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-116",
+      "name": "항만 목재칩 터미널",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "칩 야적",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "대형 호퍼",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-117",
+      "name": "항만 골재 터미널",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "골재 칸막이",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "선적 벨트",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 8,
+            "depth": 2,
+            "height": 2
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-118",
+      "name": "벌크 화물 샘플링동",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "컨베이어 분기",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "시험 부속동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-119",
+      "name": "항만 사일로 집진 설비",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "필터 탑",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 3,
+            "depth": 3,
+            "height": 8
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "밀폐 로딩 벨로즈",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-120",
+      "name": "건화물 선적기 부두",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "길게 돌출한 선적 붐",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 8,
+            "depth": 2,
+            "height": 2
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-121",
+      "name": "원유 탱크 터미널",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "대형 부유지붕 탱크",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "방유제",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-122",
+      "name": "석유제품 탱크 터미널",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "여러 소형 탱크",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "분리 배관",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 8,
+            "depth": 2,
+            "height": 2
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-123",
+      "name": "LNG 수입 터미널",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "원통 저온 탱크",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "기화 설비",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-124",
+      "name": "LPG 저장 터미널",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "구형 저장탱크",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "냉각 배관",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 8,
+            "depth": 2,
+            "height": 2
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-125",
+      "name": "액체화학품 터미널",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "재료별 탱크",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "독립 로딩암",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-126",
+      "name": "식물성 유지 터미널",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "보온 탱크",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "가열 배관",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 8,
+            "depth": 2,
+            "height": 2
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-127",
+      "name": "항만 액체 혼합 충전동",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "배합 탱크",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "드럼 충전 베이",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-128",
+      "name": "선박 연료 벙커링 부두",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "해측 로딩암",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "비상 차단실",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-129",
+      "name": "항만 파이프라인 펌프동",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "펌프 쉘터",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "배관 매니폴드",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 8,
+            "depth": 2,
+            "height": 2
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-130",
+      "name": "선박 육상전원 공급소",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "전력 변환동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "케이블 릴",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-131",
+      "name": "건식 도크",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "직사각 함몰 수조",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "도크 게이트",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-132",
+      "name": "부유식 도크 정박장",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "양측 벽체",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "접속 부교",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-133",
+      "name": "선박 인양 슬립웨이",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "물속으로 이어진 경사 레일",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 8,
+            "depth": 2,
+            "height": 2
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-134",
+      "name": "보트 트래블리프트 상하가장",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "수직 인양 통로",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "개방 수로",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 8,
+            "depth": 2,
+            "height": 2
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-135",
+      "name": "선체 블록 조립동",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "블록 반출문",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "대형 크레인",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 3,
+            "depth": 3,
+            "height": 8
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-136",
+      "name": "선체 도장 블라스팅동",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "밀폐 고층 작업동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "집진탑",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 3,
+            "depth": 3,
+            "height": 8
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-137",
+      "name": "선박 의장 부두",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "긴 접안면",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "설비 접속함",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-138",
+      "name": "선박 프로펠러 가공동",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "원형 부품 적치",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "중량 반입문",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-139",
+      "name": "선박 해체 작업장",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "차폐 처리 구역",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "선체 인양대",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-140",
+      "name": "해양플랜트 제작 야드",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "대형 모듈 적치",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "해측 출하",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-171",
+      "name": "해상풍력 조립 항만",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "터빈 부품 랙",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 3,
+            "depth": 3,
+            "height": 8
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "넓은 조립장",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-172",
+      "name": "해상풍력 운영정비기지",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "해측 작업선 데크",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "부품고",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-173",
+      "name": "해저케이블 육양국",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "케이블 관로",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "육상 접속동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-174",
+      "name": "해저케이블 적재장",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "원형 케이블 캐러셀",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-175",
+      "name": "해저배관 접안 기지",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "파이프 랙",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "해측 반출구",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-176",
+      "name": "ROV 정비 시험동",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "수조",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "대형 작업문",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-177",
+      "name": "파력발전 실증 육상부",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "유압 모듈동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "해측 배관",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 8,
+            "depth": 2,
+            "height": 2
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-178",
+      "name": "조류발전 정비기지",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "터빈 인양대",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 3,
+            "depth": 3,
+            "height": 8
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "수변 차양",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-179",
+      "name": "해양 계측부이 조립동",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "부이 세로 조립 베이",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-180",
+      "name": "해수온도차 발전 실증동",
+      "field": "해양·항만",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 22,
+        "depth": 16
+      },
+      "components": [
+        {
+          "component": "대구경 취배수관",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "열교환동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-190",
+      "name": "재난의료 이동병원 전개장",
+      "field": "의료·돌봄",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 14,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "텐트 베이",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "임시 구급차 동선",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-261",
+      "name": "전파망원경 관측소",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "거대 접시",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "수신동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-262",
+      "name": "태양 관측 타워",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "높은 태양망원경",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "관측동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-263",
+      "name": "간섭계 망원경 배열",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "반복 소형 망원경",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "연결 통로",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-264",
+      "name": "중력파 관측소",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "긴 직교 관측 팔",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "중앙동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-265",
+      "name": "중성미자 검출 관측소",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "검출 수조동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "작업 지원동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-266",
+      "name": "우주전파 지상국",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "안테나 군",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 3,
+            "depth": 3,
+            "height": 8
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "수신 처리동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-267",
+      "name": "위성 조립 청정동",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "높은 청정 홀",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "이송문",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-268",
+      "name": "위성 환경시험동",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "진공 챔버",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "진동 시험 베이",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-269",
+      "name": "우주추적 레이더 기지",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "레이더 면",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "전자장비동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-270",
+      "name": "로켓 엔진 시험대",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "수직 시험탑",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 3,
+            "depth": 3,
+            "height": 8
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "차염 수로",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 8,
+            "depth": 2,
+            "height": 2
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-301",
+      "name": "정수장 응집·침전지",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "수로",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 8,
+            "depth": 2,
+            "height": 2
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "직사각 침전조",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-302",
+      "name": "급속여과동",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "반복 여과 셀",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "세척 배관",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 8,
+            "depth": 2,
+            "height": 2
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-303",
+      "name": "정수장 오존 처리동",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "오존 발생실",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "접촉조",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-304",
+      "name": "활성탄 흡착 처리동",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "흡착조",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "탄 반출구",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-305",
+      "name": "막여과 정수동",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "멤브레인 랙",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "세정 설비",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-306",
+      "name": "해수담수화 플랜트",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "압력관 랙",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "전처리동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-307",
+      "name": "배수지 관리동",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "매설 저수조",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "상부 점검구",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-308",
+      "name": "상수도 가압장",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "펌프동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "대구경 송수관",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-309",
+      "name": "빗물저류·재이용동",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "저류조",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "여과 모듈",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-310",
+      "name": "물재이용 실증 플랜트",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "모듈형 처리열",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "계측실",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-311",
+      "name": "하수 유입 스크린동",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "바 스크린",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "협잡물 배출",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-312",
+      "name": "하수 폭기조",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "다연식 개방 수조",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "송풍동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-313",
+      "name": "하수 최종침전지",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "원형 조",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "방사형 교량",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-314",
+      "name": "하수 소화조",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "달걀형 탱크",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "가스 배관",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 8,
+            "depth": 2,
+            "height": 2
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-315",
+      "name": "슬러지 탈수동",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "탈수기동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "케이크 출하",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-316",
+      "name": "하수 자외선 소독동",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "수로형 소독실",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 8,
+            "depth": 2,
+            "height": 2
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "전기실",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-317",
+      "name": "폐기물 소각장",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "높은 굴뚝",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "폐기물 피트동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-318",
+      "name": "음식물 바이오가스 시설",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "밀폐 투입동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "소화탱크",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-319",
+      "name": "퇴비화 처리장",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "발효 베이",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "통기 지붕",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-320",
+      "name": "매립지 침출수 처리장",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "침출수 조",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "가스 포집관",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-331",
+      "name": "수소 수전해 실증동",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "전해조",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "기체 처리 설비",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-332",
+      "name": "연료전지 시험동",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "시험 스택",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "안전 배기",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-333",
+      "name": "배터리 안전성 시험동",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "격리 시험 셀",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "방폭 배기",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-334",
+      "name": "태양전지 성능시험장",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "다양한 패널 랙",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "계측동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-335",
+      "name": "풍력 드라이브트레인 시험동",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "대형 구동축",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "중량 반입",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-336",
+      "name": "핵융합 토카막 실험동",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "원형 장치홀",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "전원동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-337",
+      "name": "지열 시추 실증장",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "시추기 기초",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "열교환동",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-338",
+      "name": "태양열 집열 실증장",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "반사경 열",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "수열 설비",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-339",
+      "name": "마이크로그리드 실증단지",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "전력 모듈",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "계측 배전실",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    },
+    {
+      "researchId": "MF-340",
+      "name": "열에너지 저장 시험동",
+      "field": "과학·환경",
+      "status": "awaiting separate placement-set scope approval",
+      "maximumFootprintGameUnits": {
+        "width": 18,
+        "depth": 12
+      },
+      "components": [
+        {
+          "component": "축열 탱크",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 6,
+            "depth": 4,
+            "height": 3
+          },
+          "proposedCenter": {
+            "x": -4,
+            "z": -3
+          },
+          "staticOnly": true
+        },
+        {
+          "component": "순환 배관",
+          "quantity": 1,
+          "maximumDimensionsGameUnits": {
+            "width": 8,
+            "depth": 2,
+            "height": 2
+          },
+          "proposedCenter": {
+            "x": 4,
+            "z": -3
+          },
+          "staticOnly": true
+        }
+      ],
+      "objectsAreCountedAs": "one placement set, not independent building count",
+      "excludes": [
+        "surrounding city/landscape",
+        "operating vehicles/ships",
+        "animated machinery",
+        "functional cargo/medical/production simulation",
+        "automatic road/bridge connection"
+      ]
+    }
+  ]
+}

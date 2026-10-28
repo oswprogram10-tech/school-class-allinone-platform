@@ -1,0 +1,8 @@
+{
+  "status": "applied",
+  "revision": "2026-10-27-cute-faces-r4",
+  "models": 172,
+  "types": 160,
+  "legacyModels": 12,
+  "comparison": "../../../characters/realism-refinement/face-gallery.html"
+}

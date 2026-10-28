@@ -1,0 +1,52 @@
+{
+  "number": 1137,
+  "assetId": "ew3d-bld-cct-t09-01-a-v1",
+  "candidateId": "T09-01",
+  "groupId": "T09",
+  "domain": "교통",
+  "family": "자전거·소형 이동",
+  "name": "자전거 판매수리점",
+  "koreanName": "자전거 판매수리점",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "mobility",
+  "interiorType": "shop",
+  "assetUnit": "독립 건물/점포/부속동",
+  "visualFocus": "수리대·보관랙·짧은 승하차 구간",
+  "sourceRefs": [
+    "industry",
+    "transport"
+  ],
+  "glb": "T09/ew3d-bld-cct-t09-01-a-v1.glb",
+  "preview": "T09/ew3d-bld-cct-t09-01-a-v1-preview.png",
+  "rearPreview": "T09/ew3d-bld-cct-t09-01-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 4.88,
+    "depth": 5.1,
+    "height": 3.33
+  },
+  "dimensions": {
+    "width": 4.88,
+    "depth": 5.1,
+    "height": 3.33
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.32,
+    "side": "+Z"
+  },
+  "triangles": 588,
+  "bytes": 80316,
+  "geometrySHA256": "054a31a84b2af617e615f996c10772710d605fe8eb766469daf0bb33a190c393",
+  "fileSHA256": "f9a9cbea92f596e9875731e0ae8c00856bbdc3631dc355d01f21ba37a2c42e79",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

@@ -30,15 +30,15 @@
     "depth": 1.3191,
     "height": 1.5164
   },
-  "triangles": 1068,
-  "bytes": 144676,
+  "triangles": 2128,
+  "bytes": 279136,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.1322718183782336,
-        1.3769719069066744,
-        0.48952236142783406
+        -0.13568474668380043,
+        1.3815480189899245,
+        0.48633835605700915
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.1322718183782336,
-        1.3769719069066744,
-        0.48952236142783406
+        0.13017079314780045,
+        1.3815480189899245,
+        0.4936902941050092
       ],
       "kind": "eye-reference",
       "normal": [
@@ -123,9 +123,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "굽은 긴 목·큰 흰 몸·물갈퀴"
+    "굽은 긴 목·큰 흰 몸·물갈퀴",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 86,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.12,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "legCount": 2,
     "wingCount": 2,
@@ -136,12 +144,22 @@
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "e18db55c9272dd1d23a60e71b21f3b1de7fb6c5ac6b24ae290f4334c094aa5c2",
-  "fileSHA256": "e29129b1bdb11dbfaf0ba7d62f32692dae30dc5709ab2725b389e71638342644",
+  "geometrySHA256": "d5c60f86c2495081780c3bf95245c646c2a651a6de6fd5d31b6f4f0824ede594",
+  "fileSHA256": "cfa679ac52e09e3e94665f9cbcd7002dacd4c05e7aabaea3ea512546f3624e16",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "086-whooper-swan/ew3d-a160-whooper-swan-001-v1-side.png",
+  "visualSignature": "굽은 긴 목·큰 흰 몸·물갈퀴 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 86,
+    "face": "눈을 작고 둥글게 유지하며 검은 얼굴 경계 정리",
+    "identity": "긴 목과 긴 부리의 현재 대표형 유지",
+    "caution": "큰 오리 눈과 둥근 짧은 부리로 단순화하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

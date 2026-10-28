@@ -26,19 +26,19 @@
   "glb": "076-woodpecker/ew3d-a160-woodpecker-001-v1.glb",
   "preview": "076-woodpecker/ew3d-a160-woodpecker-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.137,
+    "width": 0.1357,
     "depth": 0.396,
     "height": 0.279
   },
-  "triangles": 1132,
-  "bytes": 152992,
+  "triangles": 2152,
+  "bytes": 282420,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.03539145716207536,
-        0.23922170959793881,
-        0.1053670167904017
+        -0.03635575323363965,
+        0.24054680400136996,
+        0.10460444716330577
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.034378293191278615,
-        0.23922170959793881,
-        0.1053670167904017
+        0.03415043907412516,
+        0.24054680400136996,
+        0.10668191788330578
       ],
       "kind": "eye-reference",
       "normal": [
@@ -62,7 +62,7 @@
     },
     "foot.-1": {
       "position": [
-        -0.041306581985398376,
+        -0.04112360555975725,
         0.0,
         0.008177268292682924
       ],
@@ -70,7 +70,7 @@
     },
     "foot.1": {
       "position": [
-        0.04029341801460163,
+        0.04047639444024276,
         0.0,
         0.008177268292682924
       ],
@@ -78,7 +78,7 @@
     },
     "body-centre": {
       "position": [
-        -0.000506581985398373,
+        -0.00032360555975724514,
         0.16566410161513778,
         -0.003822731707317076
       ],
@@ -86,7 +86,7 @@
     },
     "head": {
       "position": [
-        -0.000506581985398373,
+        -0.00032360555975724514,
         0.23278410161513777,
         0.07777726829268293
       ],
@@ -123,9 +123,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "긴 끌형 부리·꼬리 지지 깃·머리의 붉은 표식"
+    "긴 끌형 부리·꼬리 지지 깃·머리의 붉은 표식",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 76,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "legCount": 2,
     "wingCount": 2,
@@ -136,12 +144,22 @@
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "82c489c1206ccb9b8e4784336dda3e73ec8a6f6c543103c6d7a66d2c31dd0296",
-  "fileSHA256": "a9833e51285ec802d86752753332b9dd84af04a0e6428cb8350eb7dca73fbbba",
+  "geometrySHA256": "9b1e5879968268d2112ff0993653e12cf72a8564762c562d04f563623724184b",
+  "fileSHA256": "fac403a99022556054d902a14aeb51817220c5d2fd773878aea33c3a4233deab",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "076-woodpecker/ew3d-a160-woodpecker-001-v1-side.png",
+  "visualSignature": "긴 끌형 부리·꼬리 지지 깃·머리의 붉은 표식 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 76,
+    "face": "눈을 붉은 머리 표식과 분리",
+    "identity": "긴 끌 모양 부리와 머리 표식 유지",
+    "caution": "부리를 짧은 원뿔로 대체하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

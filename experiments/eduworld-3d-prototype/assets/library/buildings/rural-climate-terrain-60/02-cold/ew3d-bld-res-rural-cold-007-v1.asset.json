@@ -1,0 +1,79 @@
+{
+  "number": 17,
+  "family": "cold",
+  "group": "한랭·적설",
+  "name": "일사 확보 온실 현관집",
+  "slug": "sunroom",
+  "features": "돌출 유리색 현관·낮은 겨울 햇빛 창",
+  "assetId": "ew3d-bld-res-rural-cold-007-v1",
+  "glb": "02-cold/ew3d-bld-res-rural-cold-007-v1.glb",
+  "dimensions": {
+    "width": 4.2,
+    "depth": 5.035,
+    "height": 4.0983
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.2275,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 922,
+  "bytes": 122328,
+  "geometrySHA256": "f417da1c7e29dc87bc39e81a0c806cd0c34619cdeb25895ec29caf00de8c24f6",
+  "fileSHA256": "730f9fd74eecab46c439ebc7817572a74a49008b75672ca4bc529cdc71b77cea",
+  "preview": "02-cold/ew3d-bld-res-rural-cold-007-v1-preview.png",
+  "rearPreview": "02-cold/ew3d-bld-res-rural-cold-007-v1-rear.png",
+  "koreanName": "일사 확보 온실 현관집",
+  "englishName": "rural cold sunroom",
+  "dimensionsGameUnits": {
+    "width": 4.2,
+    "depth": 5.035,
+    "height": 4.0983
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.38,
+        -0.6225
+      ],
+      "size": [
+        3.8,
+        2.4,
+        3.3
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        0.0,
+        0.93,
+        1.5275
+      ],
+      "size": [
+        2,
+        1.5,
+        1.1
+      ],
+      "rotation": 0
+    }
+  ]
+}

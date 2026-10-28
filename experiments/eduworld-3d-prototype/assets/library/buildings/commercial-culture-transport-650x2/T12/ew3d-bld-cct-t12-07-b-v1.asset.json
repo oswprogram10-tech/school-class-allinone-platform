@@ -1,0 +1,52 @@
+{
+  "number": 1210,
+  "assetId": "ew3d-bld-cct-t12-07-b-v1",
+  "candidateId": "T12-07",
+  "groupId": "T12",
+  "domain": "교통",
+  "family": "항만·수상 여객",
+  "name": "수상택시 승하차동",
+  "koreanName": "수상택시 승하차동",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "ferry",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/승하차 구조물",
+  "visualFocus": "수변 높이·대합실·갱웨이·검표",
+  "sourceRefs": [
+    "port",
+    "industry"
+  ],
+  "glb": "T12/ew3d-bld-cct-t12-07-b-v1.glb",
+  "preview": "T12/ew3d-bld-cct-t12-07-b-v1-preview.png",
+  "rearPreview": "T12/ew3d-bld-cct-t12-07-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 10.414,
+    "depth": 7.6117,
+    "height": 4.0983
+  },
+  "dimensions": {
+    "width": 10.414,
+    "depth": 7.6117,
+    "height": 4.0983
+  },
+  "entrance": {
+    "x": 0.075,
+    "y": 0.18,
+    "z": 3.92585,
+    "side": "+Z"
+  },
+  "triangles": 1014,
+  "bytes": 134088,
+  "geometrySHA256": "b1bd26afa4d8c8494594e1697b2e148afee888e01eb4ee05c95ad4a87463a368",
+  "fileSHA256": "859d0404c02f5065bf6e89399e99994dbb352c225d94bd1ba2750008012a934c",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

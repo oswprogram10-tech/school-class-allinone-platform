@@ -1,0 +1,52 @@
+{
+  "number": 956,
+  "assetId": "ew3d-bld-cct-l20-06-b-v1",
+  "candidateId": "L20-06",
+  "groupId": "L20",
+  "domain": "문화·여가",
+  "family": "행사·관광·기억 공간",
+  "name": "기념관",
+  "koreanName": "기념관",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "museum",
+  "interiorType": "culture",
+  "assetUnit": "독립 건물/복합시설 후보",
+  "visualFocus": "집회 홀·전시·안내·서비스 동선",
+  "sourceRefs": [
+    "commercial",
+    "culture"
+  ],
+  "glb": "L20/ew3d-bld-cct-l20-06-b-v1.glb",
+  "preview": "L20/ew3d-bld-cct-l20-06-b-v1-preview.png",
+  "rearPreview": "L20/ew3d-bld-cct-l20-06-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 8.764,
+    "depth": 8.9618,
+    "height": 5.35
+  },
+  "dimensions": {
+    "width": 8.764,
+    "depth": 8.9618,
+    "height": 5.35
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.9253,
+    "side": "+Z"
+  },
+  "triangles": 619,
+  "bytes": 84280,
+  "geometrySHA256": "77adc703b4c036248f3cec262617a52af3b2436875acfcdd93c11ad56ec6d7e8",
+  "fileSHA256": "8bac3ca90609d0725e36ecacdac4bf29b4845c18b03c28bbc6dd593046671ad8",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

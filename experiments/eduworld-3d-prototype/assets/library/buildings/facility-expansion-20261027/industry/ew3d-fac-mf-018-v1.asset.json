@@ -1,0 +1,73 @@
+{
+  "number": 8,
+  "researchId": "MF-018",
+  "assetId": "ew3d-fac-mf-018-v1",
+  "name": "금속 재용해 공장",
+  "field": "산업·제작",
+  "family": "industry",
+  "group": "building.facility.industry",
+  "features": "스크랩 장입구·용해로",
+  "drawnFunctionalFeatures": [
+    "kiln",
+    "gate"
+  ],
+  "assetUnit": "독립 건물+부속 설비",
+  "catalogueCategory": "building",
+  "glb": "industry/ew3d-fac-mf-018-v1.glb",
+  "gamePath": "assets/library/buildings/facility-expansion-20261027/industry/ew3d-fac-mf-018-v1.glb",
+  "dimensions": {
+    "width": 7.6756,
+    "depth": 5.74,
+    "height": 3.75
+  },
+  "entrance": {
+    "x": -2.3219,
+    "y": 0.0,
+    "z": 2.945,
+    "side": "+Z"
+  },
+  "interiorType": "workshop",
+  "triangles": 636,
+  "bytes": 85580,
+  "geometrySHA256": "f1f875f0d106a7fb578a38b13e3b4eae02b428760b8c9ab137b7c4c585f5541b",
+  "fileSHA256": "10fda087f865aed8616af05fc8db6fb8ee618930c39cd1a61631ac83e930d1f9",
+  "preview": "industry/ew3d-fac-mf-018-v1-oblique.png",
+  "frontPreview": "industry/ew3d-fac-mf-018-v1-front.png",
+  "sidePreview": "industry/ew3d-fac-mf-018-v1-side.png",
+  "sourceRefs": [
+    "epa",
+    "doeindustry"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": false,
+  "koreanName": "금속 재용해 공장",
+  "dimensionsGameUnits": {
+    "width": 7.6756,
+    "depth": 5.74,
+    "height": 3.75
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": true,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "단일 주동과 최소 부속설비. 캠퍼스·대규모 단지 확장은 별도 계획.",
+  "comparison": {
+    "name": "대장간 공방",
+    "id": "model:ew3d-bld-ind-blacksmith-001",
+    "assetId": "ew3d-bld-ind-blacksmith-001",
+    "path": "assets/library/ew3d-bld-ind-blacksmith-001-v1.glb"
+  },
+  "differences": "보유 명세의 ‘대장간 공방’와 비교해 스크랩 장입구·용해로의 전용 구성은 명시되지 않았다. 별도 공정·장치와 배치 단위를 가진 후보로 분류했다. 메시를 직접 대조하면 일부가 이미 표현되어 있을 수 있다."
+}

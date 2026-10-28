@@ -26,77 +26,181 @@
   "glb": "157-spider/ew3d-a160-spider-001-v1.glb",
   "preview": "157-spider/ew3d-a160-spider-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.157,
-    "depth": 0.1235,
-    "height": 0.0529
+    "width": 0.1571,
+    "depth": 0.127,
+    "height": 0.0528
   },
-  "triangles": 928,
-  "bytes": 126932,
+  "triangles": 3008,
+  "bytes": 395128,
   "frontAxis": "+Z",
   "anchors": {
     "walking-leg.-1.0": {
       "position": [
         -0.0774,
-        0.0006761985650546392,
-        0.059003824532283575
+        0.0005629097847428661,
+        0.06072267158290905
       ],
       "kind": "limb-tip"
     },
     "walking-leg.-1.1": {
       "position": [
         -0.0774,
-        0.0006761985650546392,
-        0.021203824532283578
+        0.0005629097847428661,
+        0.022922671582909053
       ],
       "kind": "limb-tip"
     },
     "walking-leg.-1.2": {
       "position": [
         -0.0774,
-        0.0006761985650546392,
-        -0.01659617546771642
+        0.0005629097847428661,
+        -0.014877328417090944
       ],
       "kind": "limb-tip"
     },
     "walking-leg.-1.3": {
       "position": [
         -0.0774,
-        0.0006761985650546392,
-        -0.054396175467716426
+        0.0005629097847428661,
+        -0.052677328417090954
       ],
       "kind": "limb-tip"
     },
     "walking-leg.1.0": {
       "position": [
         0.0774,
-        0.0006761985650546392,
-        0.059003824532283575
+        0.0005629097847428661,
+        0.06072267158290905
       ],
       "kind": "limb-tip"
     },
     "walking-leg.1.1": {
       "position": [
         0.0774,
-        0.0006761985650546392,
-        0.021203824532283578
+        0.0005629097847428661,
+        0.022922671582909053
       ],
       "kind": "limb-tip"
     },
     "walking-leg.1.2": {
       "position": [
         0.0774,
-        0.0006761985650546392,
-        -0.01659617546771642
+        0.0005629097847428661,
+        -0.014877328417090944
       ],
       "kind": "limb-tip"
     },
     "walking-leg.1.3": {
       "position": [
         0.0774,
-        0.0006761985650546392,
-        -0.054396175467716426
+        0.0005629097847428661,
+        -0.052677328417090954
       ],
       "kind": "limb-tip"
+    },
+    "eye.-1.0": {
+      "position": [
+        -0.005979155131189288,
+        0.03951371631698176,
+        0.044551682806015076
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.34845281980220766,
+        0.19911589702983296,
+        0.9159331263372317
+      ]
+    },
+    "eye.1.0": {
+      "position": [
+        0.0052087654331843735,
+        0.03951371631698176,
+        0.04484476584329954
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.34845281980220766,
+        0.19911589702983296,
+        0.9159331263372317
+      ]
+    },
+    "eye.-1.1": {
+      "position": [
+        -0.009367782815450436,
+        0.039598646422273835,
+        0.04260236129035866
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.34845281980220766,
+        0.19911589702983296,
+        0.9159331263372317
+      ]
+    },
+    "eye.1.1": {
+      "position": [
+        0.008597393117445519,
+        0.039598646422273835,
+        0.042895444327643126
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.34845281980220766,
+        0.19911589702983296,
+        0.9159331263372317
+      ]
+    },
+    "eye.-1.2": {
+      "position": [
+        -0.012756410499711579,
+        0.03968357652756592,
+        0.040653039774702235
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.34845281980220766,
+        0.19911589702983296,
+        0.9159331263372317
+      ]
+    },
+    "eye.1.2": {
+      "position": [
+        0.011986020801706665,
+        0.03968357652756592,
+        0.04094612281198671
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.34845281980220766,
+        0.19911589702983296,
+        0.9159331263372317
+      ]
+    },
+    "eye.-1.3": {
+      "position": [
+        -0.015587068961601554,
+        0.03944966707721734,
+        0.03723705630309876
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.34845281980220766,
+        0.19911589702983296,
+        0.9159331263372317
+      ]
+    },
+    "eye.1.3": {
+      "position": [
+        0.01481667926359664,
+        0.03944966707721734,
+        0.037530139340383226
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.34845281980220766,
+        0.19911589702983296,
+        0.9159331263372317
+      ]
     },
     "bounds-bottom": {
       "position": [
@@ -117,8 +221,8 @@
     "front-direction": {
       "position": [
         0.0,
-        0.02643809928252732,
-        0.06175848136646547
+        0.026381454892371432,
+        0.06347732841709094
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,22 +241,40 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "머리가슴·큰 배·여덟 보행 다리·더듬이 없음"
+    "머리가슴·큰 배·여덟 보행 다리·더듬이 없음",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 157,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 8,
+    "faceEyeScaleFactor": 1.06,
+    "eyeStyle": "small rounded eye; species position retained",
     "bodyPlan": "spider",
     "walkingLegCount": 8,
     "antennaCount": 0,
     "eyeCountRepresented": 8
   },
-  "recommendedDisplayScale": 1.9106525553407996,
+  "recommendedDisplayScale": 1.9096583403307419,
   "appliedScale": 1.0,
-  "geometrySHA256": "3bacc107b264ca861e612800aaf1c1cea9d0e790383dd62647ea7731b1fcfd40",
-  "fileSHA256": "c4bf4cb0b5a385199c3756fef4f3540eafbe23688eced19c9a41fe27ca7af5a2",
+  "geometrySHA256": "3cc660ff904b77d81309cab1ab70295ae7a82ced46c5ca7304958d073d776cac",
+  "fileSHA256": "d7f12028376e227c55cb035f3c397b1149f6b84751d971246017b9752ba1fbaa",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "157-spider/ew3d-a160-spider-001-v1-side.png",
+  "visualSignature": "머리가슴·큰 배·여덟 보행 다리·더듬이 없음 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 157,
+    "face": "기존 여러 작은 눈의 배열을 유지하며 대비만 조정",
+    "identity": "몸 두 구역과 여덟 다리 유지",
+    "caution": "두 개의 큰 사람 눈으로 바꾸거나 더듬이를 추가하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

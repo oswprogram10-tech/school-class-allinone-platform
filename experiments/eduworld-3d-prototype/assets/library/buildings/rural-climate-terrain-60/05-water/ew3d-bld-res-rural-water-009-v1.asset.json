@@ -1,0 +1,66 @@
+{
+  "number": 49,
+  "family": "water",
+  "group": "수변·홍수",
+  "name": "해안 소형 방풍 주택",
+  "slug": "storm",
+  "features": "낮은 모임지붕·덧문·높인 콘크리트 기둥",
+  "assetId": "ew3d-bld-res-rural-water-009-v1",
+  "glb": "05-water/ew3d-bld-res-rural-water-009-v1.glb",
+  "dimensions": {
+    "width": 4.6,
+    "depth": 5.5105,
+    "height": 4.05
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 2.81473,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground-raised",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 1094,
+  "bytes": 144032,
+  "geometrySHA256": "6fdcc562c4ebd1f3bd4c8439a65764f72b0e5045fd36eca78e92b277af6dad4d",
+  "fileSHA256": "f5b3de4b9dc91627f743c269e86e2361bae3785988c7139059def408b840fb6d",
+  "preview": "05-water/ew3d-bld-res-rural-water-009-v1-preview.png",
+  "rearPreview": "05-water/ew3d-bld-res-rural-water-009-v1-rear.png",
+  "koreanName": "해안 소형 방풍 주택",
+  "englishName": "rural water storm",
+  "dimensionsGameUnits": {
+    "width": 4.6,
+    "depth": 5.5105,
+    "height": 4.05
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        2.3,
+        -1.1053
+      ],
+      "size": [
+        4.1,
+        1.8,
+        2.8
+      ],
+      "rotation": 0
+    }
+  ]
+}

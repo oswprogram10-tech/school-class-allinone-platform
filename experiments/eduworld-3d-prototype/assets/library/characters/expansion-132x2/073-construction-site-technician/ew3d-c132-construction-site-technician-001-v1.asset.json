@@ -21,36 +21,36 @@
   "glb": "073-construction-site-technician/ew3d-c132-construction-site-technician-001-v1.glb",
   "preview": "073-construction-site-technician/ew3d-c132-construction-site-technician-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.6248,
-    "depth": 0.6786,
-    "height": 1.784
+    "width": 0.6329,
+    "depth": 0.6406,
+    "height": 1.7698
   },
   "nominalBodyHeightGameUnits": 1.732,
-  "triangles": 1162,
-  "bytes": 156640,
+  "triangles": 3076,
+  "bytes": 398052,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.16990190421234852,
-        1.034402769763416,
-        0.27334218118869014
+        -0.17640644658798155,
+        1.0740039542268287,
+        0.25183137331819394
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.16990190421234852,
-        1.034402769763416,
-        0.27334218118869014
+        0.17640644658798155,
+        1.0740039542268287,
+        0.25183137331819394
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.053968840161569526,
-        1.5401107905366413,
-        0.1364212348528563
+        -0.041465891797974955,
+        1.5925351386975013,
+        0.06299346067065933
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.053968840161569526,
-        1.5401107905366413,
-        0.1364212348528563
+        0.041465891797974955,
+        1.5925351386975013,
+        0.06299346067065933
       ],
       "kind": "face-reference",
       "normal": [
@@ -75,8 +75,8 @@
     "head": {
       "position": [
         0.0,
-        1.5191229082515867,
-        -0.03647893825735718
+        1.5772811694925406,
+        -0.06985097045989005
       ],
       "kind": "head-reference"
     },
@@ -84,31 +84,31 @@
       "position": [
         0.0,
         0.0,
-        -0.0014991344489324807
+        -0.03353199616236444
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.114933641084824,
+        -0.11933377269186986,
         0.0,
-        -0.0014991344489324807
+        -0.03353199616236444
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.114933641084824,
+        0.11933377269186986,
         0.0,
-        -0.0014991344489324807
+        -0.03353199616236444
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
         0.0,
-        1.0194114252740911,
-        0.5431863819965377
+        1.058438679527889,
+        0.5320063178991057
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -121,7 +121,7 @@
       "position": [
         0.0,
         0.05,
-        0.3393040969417195
+        0.3203185819935279
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -139,7 +139,8 @@
     "helmet 머리 장비",
     "toolbelt 착용 소품",
     "넓은 정보 도판",
-    "plans 역할 소품"
+    "plans 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "vest",
@@ -148,7 +149,7 @@
     "secondary": "toolbelt",
     "pose": "both"
   },
-  "visualSignature": "뒤로 묶은 머리 · vest 역할 의상 · both 정적 자세 · helmet 머리 장비 · toolbelt 착용 소품 · 넓은 정보 도판 · plans 역할 소품",
+  "visualSignature": "뒤로 묶은 머리 · vest 역할 의상 · both 정적 자세 · helmet 머리 장비 · toolbelt 착용 소품 · 넓은 정보 도판 · plans 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -156,13 +157,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "f0822cdec198512c661405e268525c17de59f3e9357db32dbc2b277efbe886db",
-  "fileSHA256": "f88898be7041d0da9a96b20cf37885c535990c1fd778071bb9fc00bdeaf7b4a4",
+  "geometrySHA256": "714c5cfdf1d82b2b1425c887411cfa5b1cbd114c10b3b07c6f912a6d76c69266",
+  "fileSHA256": "8e3c90f94f0ebb47fe57936c63bfee674be58048d382e45f0edf10842acbc96e",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "073-construction-site-technician/ew3d-c132-construction-site-technician-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

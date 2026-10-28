@@ -1,0 +1,74 @@
+{
+  "number": 404,
+  "researchId": "MF-525",
+  "assetId": "ew3d-fac-mf-525-v1",
+  "name": "선박 육상 통신 접속함",
+  "field": "해양·항만",
+  "family": "marine",
+  "group": "equipment.facility.marine",
+  "features": "데이터 케이블 릴·분리 접속 캐비닛",
+  "drawnFunctionalFeatures": [
+    "개별 고정장치 선박 육상 통신 접속함",
+    "데이터 케이블 릴·분리 접속 캐비닛"
+  ],
+  "assetUnit": "옥외 고정 설비",
+  "catalogueCategory": "outdoor-equipment",
+  "glb": "../../street-furniture/facility-expansion-20261027/marine/ew3d-fac-mf-525-v1.glb",
+  "gamePath": "assets/library/street-furniture/facility-expansion-20261027/marine/ew3d-fac-mf-525-v1.glb",
+  "dimensions": {
+    "width": 5.0,
+    "depth": 3.0,
+    "height": 1.58
+  },
+  "entrance": null,
+  "interiorType": null,
+  "triangles": 260,
+  "bytes": 37420,
+  "geometrySHA256": "1975ddb366de2f472a2fae8e4df13e43a6f346c42b565824eb6d80a385fe2e9b",
+  "fileSHA256": "5934fa21aa7e6608cd00820d0a76da51b0c1b16442165e743bf4d099a3eaf97a",
+  "preview": "../../street-furniture/facility-expansion-20261027/marine/ew3d-fac-mf-525-v1-oblique.png",
+  "frontPreview": "../../street-furniture/facility-expansion-20261027/marine/ew3d-fac-mf-525-v1-front.png",
+  "sidePreview": "../../street-furniture/facility-expansion-20261027/marine/ew3d-fac-mf-525-v1-side.png",
+  "sourceRefs": [
+    "cavotec",
+    "trelleborg",
+    "survitec",
+    "seasim",
+    "noaa",
+    "hf",
+    "seabin"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": true,
+  "koreanName": "선박 육상 통신 접속함",
+  "dimensionsGameUnits": {
+    "width": 5.0,
+    "depth": 3.0,
+    "height": 1.58
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": false,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "하나의 시설/설비/실내 모듈. 캠퍼스 배치 세트는 포함하지 않는다.",
+  "comparison": {
+    "name": "컨테이너화물 집하장 건물 · A · 기본형",
+    "id": "model:ew3d-bld-cct-t14-07-a-v1",
+    "assetId": "ew3d-bld-cct-t14-07-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/T14/ew3d-bld-cct-t14-07-a-v1.glb"
+  },
+  "differences": "기존 보유 시설의 일반 기능과 구분되는 전용 장치/공간을 제작한다. 이름의 차이만으로 신규를 확정하지 않고 실제 형상을 비교한다.",
+  "collisionRecommendation": "blocking conservative equipment footprint; no runtime operation"
+}

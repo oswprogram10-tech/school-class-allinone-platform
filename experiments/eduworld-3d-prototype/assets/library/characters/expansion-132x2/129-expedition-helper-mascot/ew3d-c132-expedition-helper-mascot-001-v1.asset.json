@@ -23,13 +23,13 @@
   "glb": "129-expedition-helper-mascot/ew3d-c132-expedition-helper-mascot-001-v1.glb",
   "preview": "129-expedition-helper-mascot/ew3d-c132-expedition-helper-mascot-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.824,
+    "width": 0.8099,
     "depth": 0.63,
     "height": 1.17
   },
   "nominalBodyHeightGameUnits": null,
-  "triangles": 830,
-  "bytes": 113984,
+  "triangles": 1646,
+  "bytes": 216996,
   "frontAxis": "+Z",
   "anchors": {
     "feet": {
@@ -112,7 +112,8 @@
   "regions": [],
   "designFeatures": [
     "배낭·별 표식 도우미",
-    "독자 창작 정적 마스코트"
+    "독자 창작 정적 마스코트",
+    "마스코트 고유 형태 유지·둥근 손발·분절 팔 연결 보강"
   ],
   "roleConfiguration": {
     "wear": "fictional-mascot",
@@ -121,7 +122,7 @@
     "secondary": "integrated",
     "pose": "role-pose"
   },
-  "visualSignature": "배낭·별 표식 도우미 · 독자 창작 정적 마스코트",
+  "visualSignature": "배낭·별 표식 도우미 · 독자 창작 정적 마스코트 · 마스코트 고유 형태 유지·둥근 손발·분절 팔 연결 보강",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -129,13 +130,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "1cf673784fedeff7589cc56b5c395272835c147b9ee2d2f809a33ce59dece3e3",
-  "fileSHA256": "698e0bf2ed4bde9896f463634ce268c9ec1f392ead610b8a7f31bd90f54045aa",
+  "geometrySHA256": "461e203d73f59907e4a16f52965f0dfb58e1564fcbdd79c2fb05814f56254a7d",
+  "fileSHA256": "ee4ecd4736260bfb2235f8884592dc4b1ba9bab96be069e8572c0510e66fb38d",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "fictional-mascot"
+  "characterKind": "fictional-mascot",
+  "sidePreview": "129-expedition-helper-mascot/ew3d-c132-expedition-helper-mascot-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

@@ -1,0 +1,178 @@
+{
+  "candidateId": "CUL-04",
+  "assetId": "ew3d-landmark-cul-04-v1",
+  "phase": 4,
+  "koreanName": "헤이다르 알리예프 센터",
+  "englishName": "Heydar Aliyev Centre",
+  "group": "현대 문화건축",
+  "glb": "CUL-04/ew3d-landmark-cul-04-v1.glb",
+  "preview": "CUL-04/ew3d-landmark-cul-04-v1-preview.png",
+  "sidePreview": "CUL-04/ew3d-landmark-cul-04-v1-side.png",
+  "rearPreview": "CUL-04/ew3d-landmark-cul-04-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 14.4,
+    "depth": 11.455,
+    "height": 6.7219
+  },
+  "triangles": 11312,
+  "bytes": 1433984,
+  "fileSHA256": "6295a22954201bbf49290a4af257e52cbdfefc8255c4094cfef94dd70379a028",
+  "geometrySHA256": "14f08cb6bf75845e01174adbb1d8135b661b835cc63621ed1a981a8b62b62e04",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 5.5875,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "culture",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "바닥에서 지붕으로 이어지는 큰 능선",
+    "주요 능선과 큰 접힘을 우선하고 작은 주름 축약",
+    "센터 본체; 광장 범위 분리"
+  ],
+  "landmarkStructure": {
+    "continuousGroundToRoofRidge": true,
+    "foldedWhiteSurface": true,
+    "scope": "centre core; broad plaza excluded"
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://azerbaijan.travel/heydar-aliyev-centre-baku"
+  ],
+  "sourceScope": "센터 본체; 광장 범위 분리",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "cul-04-flow",
+    "description": "흰 지붕의 흐름을 이어받은 부드러운 문두",
+    "kind": "flow",
+    "canopy": "wave",
+    "surround": "white",
+    "leafMaterial": "blueframe",
+    "leafWidth": 1.75,
+    "leafHeight": 1.9,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.13,
+      5.4675
+    ],
+    "portalBounds": {
+      "min": [
+        -1.055,
+        0.18,
+        5.1325
+      ],
+      "max": [
+        1.055,
+        2.3000000000000003,
+        5.3925
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.665,
+        0.34,
+        5.2725
+      ],
+      [
+        -0.665,
+        0.65,
+        5.2725
+      ],
+      [
+        -0.665,
+        1.05,
+        5.2725
+      ],
+      [
+        -0.665,
+        1.5,
+        5.2725
+      ],
+      [
+        -0.665,
+        1.85,
+        5.2725
+      ],
+      [
+        0.0,
+        0.34,
+        5.2725
+      ],
+      [
+        0.0,
+        0.65,
+        5.2725
+      ],
+      [
+        0.0,
+        1.05,
+        5.2725
+      ],
+      [
+        0.0,
+        1.5,
+        5.2725
+      ],
+      [
+        0.0,
+        1.85,
+        5.2725
+      ],
+      [
+        0.665,
+        0.34,
+        5.2725
+      ],
+      [
+        0.665,
+        0.65,
+        5.2725
+      ],
+      [
+        0.665,
+        1.05,
+        5.2725
+      ],
+      [
+        0.665,
+        1.5,
+        5.2725
+      ],
+      [
+        0.665,
+        1.85,
+        5.2725
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 10844,
+      "matchedOriginalBodyTriangles": 10844,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.10600000000000032
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.1275000000000004
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      5.619
+    ]
+  }
+}

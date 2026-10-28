@@ -21,36 +21,36 @@
   "glb": "083-parcel-courier/ew3d-c132-parcel-courier-002-v1.glb",
   "preview": "083-parcel-courier/ew3d-c132-parcel-courier-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.6562,
-    "depth": 0.7816,
-    "height": 1.819
+    "width": 0.6718,
+    "depth": 0.7463,
+    "height": 1.8045
   },
   "nominalBodyHeightGameUnits": 1.766,
-  "triangles": 1082,
-  "bytes": 147268,
+  "triangles": 2996,
+  "bytes": 388696,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.16505955444445103,
-        1.1209463358338139,
-        0.25934622042700517
+        -0.16663311964531785,
+        1.1638607632856028,
+        0.23667189576407777
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.18141476754054608,
-        1.1209463358338139,
-        0.25934622042700517
+        0.19310566173386856,
+        1.1638607632856028,
+        0.23667189576407777
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.04685066812015789,
-        1.570343912290825,
-        0.09426139642238887
+        -0.029043616320172556,
+        1.6237973758312862,
+        0.01767562232330125
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.06320588121625295,
-        1.570343912290825,
-        0.09426139642238887
+        0.055516158408723267,
+        1.6237973758312862,
+        0.01767562232330125
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        0.008177606548047528,
-        1.548944027697634,
-        -0.08203289094056551
+        0.013236271044275355,
+        1.6082439638128334,
+        -0.11777660941835594
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        0.008177606548047528,
+        0.013236271044275355,
         0.0,
-        -0.046366416618580514
+        -0.08074467604108675
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.12735499587549545,
+        -0.12748507578934756,
         0.0,
-        -0.10241373341027121
+        -0.1389377142053669
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.1437102089715905,
+        0.15395761787789827,
         0.0,
-        0.009680900173110185
+        -0.0225516378768066
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        0.008177606548047528,
-        1.0394229659549914,
-        0.5090115406809
+        0.013236271044275355,
+        1.0792163441375593,
+        0.49589542940496195
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        0.008177606548047528,
+        0.013236271044275355,
         0.05,
-        0.390802654356607
+        0.37316102164029846
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "both 정적 자세",
     "cap 머리 장비",
     "mailbag 착용 소품",
-    "parcel 역할 소품"
+    "parcel 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "vest",
@@ -147,7 +148,7 @@
     "secondary": "mailbag",
     "pose": "both"
   },
-  "visualSignature": "뒤로 묶은 머리 · vest 역할 의상 · both 정적 자세 · cap 머리 장비 · mailbag 착용 소품 · parcel 역할 소품",
+  "visualSignature": "뒤로 묶은 머리 · vest 역할 의상 · both 정적 자세 · cap 머리 장비 · mailbag 착용 소품 · parcel 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "d4392bbb5f910a716e26b0606aa250affa44d4fe0e78b432e4b55f41bca2d447",
-  "fileSHA256": "858eee3a40d6b52dfe4ec4ba7bc84da0f849442b61f76308040d46c0bfe8a4a6",
+  "geometrySHA256": "77016cb63c2888e4407d9d44ef9bc33a8d69e0deabbbba9f29db236213bafdca",
+  "fileSHA256": "0a3e612aed459e131e387d48c2070835b4a4a839a7fdfc948109a30346ef2777",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "083-parcel-courier/ew3d-c132-parcel-courier-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

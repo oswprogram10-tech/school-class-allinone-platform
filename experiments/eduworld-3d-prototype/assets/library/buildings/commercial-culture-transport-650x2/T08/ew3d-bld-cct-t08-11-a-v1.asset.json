@@ -1,0 +1,52 @@
+{
+  "number": 1133,
+  "assetId": "ew3d-bld-cct-t08-11-a-v1",
+  "candidateId": "T08-11",
+  "groupId": "T08",
+  "domain": "교통",
+  "family": "자동차 에너지·정비·판매",
+  "name": "배터리 교환소",
+  "koreanName": "배터리 교환소",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "fuel",
+  "interiorType": "shop",
+  "assetUnit": "독립 건물",
+  "visualFocus": "캐노피·정비베이·차량 진출입",
+  "sourceRefs": [
+    "transport",
+    "industry"
+  ],
+  "glb": "T08/ew3d-bld-cct-t08-11-a-v1.glb",
+  "preview": "T08/ew3d-bld-cct-t08-11-a-v1-preview.png",
+  "rearPreview": "T08/ew3d-bld-cct-t08-11-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.84,
+    "depth": 6.51,
+    "height": 2.93
+  },
+  "dimensions": {
+    "width": 6.84,
+    "depth": 6.51,
+    "height": 2.93
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.405,
+    "side": "+Z"
+  },
+  "triangles": 488,
+  "bytes": 67720,
+  "geometrySHA256": "5713c5ecaf7d19d163c52cdbe49cd1698c637fd9237ae9bd5ef58175c3e813e5",
+  "fileSHA256": "8f3fc396bfeb547bde08f5f87e40fa0ac3b83cbe753d1e0f4766f58bfab1f0a8",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

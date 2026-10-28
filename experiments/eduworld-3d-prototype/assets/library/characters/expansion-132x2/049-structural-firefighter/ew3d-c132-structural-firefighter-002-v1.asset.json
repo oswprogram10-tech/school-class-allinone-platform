@@ -21,36 +21,36 @@
   "glb": "049-structural-firefighter/ew3d-c132-structural-firefighter-002-v1.glb",
   "preview": "049-structural-firefighter/ew3d-c132-structural-firefighter-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 1.0742,
-    "depth": 0.4993,
-    "height": 1.8375
+    "width": 1.1124,
+    "depth": 0.5025,
+    "height": 1.8229
   },
   "nominalBodyHeightGameUnits": 1.784,
-  "triangles": 1542,
-  "bytes": 205296,
+  "triangles": 3456,
+  "bytes": 446688,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.481514549309477,
-        1.2559030582804382,
-        0.1518407386035776
+        -0.5014108334329026,
+        1.3039841830926848,
+        0.1655762104776838
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.26996842818619515,
-        0.9573687247547604,
-        0.1518407386035776
+        0.2788419974340317,
+        0.9940207297345877,
+        0.1655762104776838
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.09444934446239109,
-        1.5863496826312748,
-        0.20640046162723596
+        -0.08452067706120528,
+        1.640347971960937,
+        0.17414830322227673
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.01672895905751657,
-        1.5863496826312748,
-        0.20640046162723596
+        0.0009009753263089712,
+        1.640347971960937,
+        0.17414830322227673
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.03886019270243726,
-        1.5647316791690709,
-        0.02830929024812466
+        -0.04180985086744815,
+        1.6246360313941646,
+        0.037315471157091884
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.03886019270243726,
+        -0.04180985086744815,
         0.0,
-        0.06433929601846511
+        0.0747248534589312
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.17577421462973097,
+        -0.18396550361443756,
         0.0,
-        0.0077207155222158395
+        0.015938681270326563
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.09805382922485645,
+        0.10034580187954126,
         0.0,
-        0.12095787651471437
+        0.13351102564753584
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.03886019270243726,
-        1.0500173110213502,
-        0.6253779572994805
+        -0.04180985086744815,
+        1.0902162842250316,
+        0.6572423778732862
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.03886019270243726,
+        -0.04180985086744815,
         0.05,
-        0.2496364685516445
+        0.25127119231424
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "single 정적 자세",
     "fire 머리 장비",
     "oxygen 착용 소품",
-    "firehose 역할 소품"
+    "firehose 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "fire",
@@ -147,7 +148,7 @@
     "secondary": "oxygen",
     "pose": "single"
   },
-  "visualSignature": "둥근 곱슬 머리 · fire 역할 의상 · single 정적 자세 · fire 머리 장비 · oxygen 착용 소품 · firehose 역할 소품",
+  "visualSignature": "둥근 곱슬 머리 · fire 역할 의상 · single 정적 자세 · fire 머리 장비 · oxygen 착용 소품 · firehose 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "1ff8e9afa59adc46931ef21e49f7233106d48db1538e97d1d2910123a1bb9a57",
-  "fileSHA256": "2f5b738997ceb8400849d2fa9fa67e43963268cb208a70fddce82e00279bb17e",
+  "geometrySHA256": "ac6538615684abebb24ecf1967b717e51fe805f9fac35d1c6ee459e72c23ded3",
+  "fileSHA256": "fcc53735f03ec0f6a621b090d269a2df528d3bf443923622400196b2bcfee03c",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "049-structural-firefighter/ew3d-c132-structural-firefighter-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

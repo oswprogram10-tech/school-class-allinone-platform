@@ -27,18 +27,18 @@
   "preview": "091-eagle/ew3d-a160-eagle-001-v1-preview.png",
   "dimensionsGameUnits": {
     "width": 0.4479,
-    "depth": 1.0917,
+    "depth": 1.0971,
     "height": 0.8488
   },
-  "triangles": 1108,
-  "bytes": 149724,
+  "triangles": 2164,
+  "bytes": 283676,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.1090152349271156,
-        0.7339293770673042,
-        0.40119009466894545
+        -0.11279684386002414,
+        0.7378384679785476,
+        0.39592176595172646
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.1090152349271156,
-        0.7339293770673042,
-        0.40119009466894545
+        0.10758693682002415,
+        0.7378384679785476,
+        0.4028683086717264
       ],
       "kind": "eye-reference",
       "normal": [
@@ -64,7 +64,7 @@
       "position": [
         -0.1275,
         0.0,
-        0.09747213061357426
+        0.09479458169667385
       ],
       "kind": "ground-contact"
     },
@@ -72,7 +72,7 @@
       "position": [
         0.1275,
         0.0,
-        0.09747213061357426
+        0.09479458169667385
       ],
       "kind": "ground-contact"
     },
@@ -80,7 +80,7 @@
       "position": [
         0.0,
         0.502186852121051,
-        0.05997213061357426
+        0.05729458169667384
       ],
       "kind": "body-reference"
     },
@@ -88,7 +88,7 @@
       "position": [
         0.0,
         0.7138118521210509,
-        0.31497213061357426
+        0.31229458169667385
       ],
       "kind": "head-reference"
     },
@@ -104,7 +104,7 @@
       "position": [
         0.0,
         0.4244059260605255,
-        0.5458650645083769
+        0.5485426134252773
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -123,9 +123,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "굽은 갈고리 부리·튼튼한 발톱·접힌 맹금 날개"
+    "굽은 갈고리 부리·튼튼한 발톱·접힌 맹금 날개",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 91,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "legCount": 2,
     "wingCount": 2,
@@ -136,12 +144,22 @@
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "0a3f8cdffe1bbd17eff6eae4ec87d147811bfbb6cf79a10426b0af1d0f8a0b7e",
-  "fileSHA256": "04cb7d7c2480ebe96409b3d2d37a55a0f53dd5fb2d79ffc250333d0a7e6b325b",
+  "geometrySHA256": "edefb1ed9d41403b56ee26f0b20a82fe6afc0b72589408792ecea791c237d557",
+  "fileSHA256": "2181ecd60a4e3b9a35ef6e79e58721ef53d9e430a4643e8796809d624ddc7c63",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "091-eagle/ew3d-a160-eagle-001-v1-side.png",
+  "visualSignature": "굽은 갈고리 부리·튼튼한 발톱·접힌 맹금 날개 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 91,
+    "face": "앞쪽을 향하는 눈매를 약간 부드럽게",
+    "identity": "굽은 부리·눈 위 윤곽·넓은 얼굴 유지",
+    "caution": "부리를 없애거나 지나치게 둥글려 맹금 특징을 잃지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

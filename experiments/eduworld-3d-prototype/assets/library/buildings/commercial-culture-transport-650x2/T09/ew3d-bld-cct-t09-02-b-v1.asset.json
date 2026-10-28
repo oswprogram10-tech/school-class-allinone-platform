@@ -1,0 +1,52 @@
+{
+  "number": 1140,
+  "assetId": "ew3d-bld-cct-t09-02-b-v1",
+  "candidateId": "T09-02",
+  "groupId": "T09",
+  "domain": "교통",
+  "family": "자전거·소형 이동",
+  "name": "공공자전거 운영센터",
+  "koreanName": "공공자전거 운영센터",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "control",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/점포/부속동",
+  "visualFocus": "수리대·보관랙·짧은 승하차 구간",
+  "sourceRefs": [
+    "industry",
+    "transport"
+  ],
+  "glb": "T09/ew3d-bld-cct-t09-02-b-v1.glb",
+  "preview": "T09/ew3d-bld-cct-t09-02-b-v1-preview.png",
+  "rearPreview": "T09/ew3d-bld-cct-t09-02-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.0424,
+    "depth": 3.6515,
+    "height": 10.0
+  },
+  "dimensions": {
+    "width": 6.0424,
+    "depth": 3.6515,
+    "height": 10.0
+  },
+  "entrance": {
+    "x": -0.36839,
+    "y": 0.18,
+    "z": 1.04038,
+    "side": "+Z"
+  },
+  "triangles": 422,
+  "bytes": 59504,
+  "geometrySHA256": "8464ce305c8ff04eac2470a37520da0721cdea1f002e0696ed74f848105ef932",
+  "fileSHA256": "5134487c1334c4fbd8ead2269eed279d67d2c7bc25b12bedef76a3e2aae8f716",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

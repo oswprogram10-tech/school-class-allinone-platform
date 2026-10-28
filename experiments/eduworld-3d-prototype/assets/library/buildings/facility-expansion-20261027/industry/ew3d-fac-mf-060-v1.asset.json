@@ -1,0 +1,71 @@
+{
+  "number": 40,
+  "researchId": "MF-060",
+  "assetId": "ew3d-fac-mf-060-v1",
+  "name": "풍력 블레이드 제조 공장",
+  "field": "산업·제작",
+  "family": "industry",
+  "group": "building.facility.industry",
+  "features": "매우 긴 금형동·블레이드 야적",
+  "drawnFunctionalFeatures": [
+    "panel"
+  ],
+  "assetUnit": "독립 건물+부속 설비",
+  "catalogueCategory": "building",
+  "glb": "industry/ew3d-fac-mf-060-v1.glb",
+  "gamePath": "assets/library/buildings/facility-expansion-20261027/industry/ew3d-fac-mf-060-v1.glb",
+  "dimensions": {
+    "width": 14.0,
+    "depth": 4.54,
+    "height": 3.45
+  },
+  "entrance": {
+    "x": -4.76,
+    "y": 0.0,
+    "z": 2.345,
+    "side": "+Z"
+  },
+  "interiorType": "workshop",
+  "triangles": 752,
+  "bytes": 100172,
+  "geometrySHA256": "3071763a3db2717eae05316fdf57121bc2bbf5cc44f034b0f6b73e139bc85b13",
+  "fileSHA256": "3d82527b2ba5dbbf13045463a18bdaec4a70f97899e71fa327e87000a3908e87",
+  "preview": "industry/ew3d-fac-mf-060-v1-oblique.png",
+  "frontPreview": "industry/ew3d-fac-mf-060-v1-front.png",
+  "sidePreview": "industry/ew3d-fac-mf-060-v1-side.png",
+  "sourceRefs": [
+    "epa"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": false,
+  "koreanName": "풍력 블레이드 제조 공장",
+  "dimensionsGameUnits": {
+    "width": 14.0,
+    "depth": 4.54,
+    "height": 3.45
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": true,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "단일 주동과 최소 부속설비. 캠퍼스·대규모 단지 확장은 별도 계획.",
+  "comparison": {
+    "name": "자동차 정비공장 · A · 기본형",
+    "id": "model:ew3d-bld-cct-t08-05-a-v1",
+    "assetId": "ew3d-bld-cct-t08-05-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/T08/ew3d-bld-cct-t08-05-a-v1.glb"
+  },
+  "differences": "보유 명세의 ‘자동차 정비공장’와 비교해 매우 긴 금형동·블레이드 야적의 전용 구성은 명시되지 않았다. 별도 공정·장치와 배치 단위를 가진 후보로 분류했다. 메시를 직접 대조하면 일부가 이미 표현되어 있을 수 있다."
+}

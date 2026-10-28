@@ -1,0 +1,323 @@
+{
+  "schema": 2,
+  "title": "랜드마크 합성 검토 지도",
+  "subject": "english",
+  "seed": 731204,
+  "generatorVersion": "0.4.0",
+  "landmarks": [
+    {
+      "id": "park",
+      "name": "공원",
+      "x": -60,
+      "z": 0
+    },
+    {
+      "id": "library",
+      "name": "도서관",
+      "x": -36,
+      "z": 0
+    },
+    {
+      "id": "museum",
+      "name": "박물관",
+      "x": -12,
+      "z": 0
+    },
+    {
+      "id": "pond",
+      "name": "연못",
+      "x": 12,
+      "z": 0
+    },
+    {
+      "id": "shelter",
+      "name": "집결지",
+      "x": 36,
+      "z": 0
+    }
+  ],
+  "assets": [
+    {
+      "id": "landmark-0",
+      "type": "building",
+      "assetId": "model:ew3d-landmark-sky-01-v1",
+      "x": -66,
+      "z": -18,
+      "rotation": 0,
+      "scale": 1
+    },
+    {
+      "id": "landmark-1",
+      "type": "building",
+      "assetId": "model:ew3d-landmark-sky-04-v1",
+      "x": -22,
+      "z": -18,
+      "rotation": 0,
+      "scale": 1
+    },
+    {
+      "id": "landmark-2",
+      "type": "building",
+      "assetId": "model:ew3d-landmark-sky-13-v1",
+      "x": 22,
+      "z": -18,
+      "rotation": 0,
+      "scale": 1
+    },
+    {
+      "id": "landmark-3",
+      "type": "building",
+      "assetId": "model:ew3d-landmark-sky-15-v1",
+      "x": 66,
+      "z": -18,
+      "rotation": 0,
+      "scale": 1
+    },
+    {
+      "id": "landmark-4",
+      "type": "building",
+      "assetId": "model:ew3d-landmark-twr-01-v1",
+      "x": -66,
+      "z": 18,
+      "rotation": 180,
+      "scale": 1
+    },
+    {
+      "id": "landmark-5",
+      "type": "building",
+      "assetId": "model:ew3d-landmark-cul-03-v1",
+      "x": -22,
+      "z": 18,
+      "rotation": 180,
+      "scale": 1
+    },
+    {
+      "id": "landmark-6",
+      "type": "building",
+      "assetId": "model:ew3d-landmark-her-09-v1",
+      "x": 22,
+      "z": 18,
+      "rotation": 180,
+      "scale": 1
+    },
+    {
+      "id": "landmark-7",
+      "type": "building",
+      "assetId": "model:ew3d-landmark-her-10-v1",
+      "x": 66,
+      "z": 18,
+      "rotation": 180,
+      "scale": 1
+    }
+  ],
+  "closures": [],
+  "curriculum": {
+    "grades": [
+      5,
+      6
+    ],
+    "source": "https://ncic.re.kr/",
+    "standardCode": "",
+    "reviewed": false,
+    "notes": "제안 학년 5~6. 친구에게 길을 안내하고 방향 표현을 듣고 수행하는 연습 자료입니다. 실제 수업 전 해당 학년 영어 성취기준 원문과 표현 난이도를 대조하세요."
+  },
+  "map": {
+    "version": "0.4.0",
+    "width": 20,
+    "depth": 20,
+    "cellSize": 12,
+    "shape": "rectangle",
+    "terrain": "standard",
+    "relief": "flat",
+    "elevation": 0,
+    "layout": "town",
+    "roadMode": "manual",
+    "cellEdits": [],
+    "heightEdits": [],
+    "roadGraph": {
+      "version": 1,
+      "nodes": [
+        {
+          "id": "east",
+          "x": 96,
+          "z": 0
+        },
+        {
+          "id": "spawn",
+          "x": 0,
+          "z": 0
+        },
+        {
+          "id": "west",
+          "x": -96,
+          "z": 0
+        }
+      ],
+      "segments": [
+        {
+          "id": "east-road",
+          "from": "spawn",
+          "to": "east",
+          "width": 6.4
+        },
+        {
+          "id": "west-road",
+          "from": "west",
+          "to": "spawn",
+          "width": 6.4
+        }
+      ]
+    }
+  },
+  "seafloorVersion": 1,
+  "seafloor": {
+    "version": 1,
+    "maxDepth": 14,
+    "contourInterval": 3,
+    "spots": []
+  },
+  "featuresVersion": 1,
+  "features": [],
+  "processLessonsVersion": 1,
+  "processLessons": [
+    {
+      "id": "river_development",
+      "kind": "alluvial_fan_to_floodplain",
+      "title": "선상지에서 범람원으로 이어지는 하천 발달",
+      "focus": {
+        "x": 0,
+        "z": -12
+      },
+      "steps": [
+        {
+          "id": "step_1",
+          "title": "1단계: 원래 지형",
+          "guide": "산지 골짜기 입구와 하류 평지를 관찰하세요. 경사가 급한 골짜기를 빠져나오는 물길의 모습을 살펴봅니다.",
+          "question": "경사가 급한 산지에서 평지로 이어지는 골짜기 입구의 지형 경사는 어떻게 달라지나요?",
+          "progress": 0
+        },
+        {
+          "id": "step_2",
+          "title": "2단계: 선상지 퇴적",
+          "guide": "골짜기 입구에 부채꼴 모양으로 모래와 자갈이 쌓이고 물길이 여러 갈래로 갈라지는 모습을 관찰하세요.",
+          "question": "골짜기를 빠져나온 하천의 유속이 급격히 느려지면서 어떤 지형이 형성되나요?",
+          "progress": 0.5
+        },
+        {
+          "id": "step_3",
+          "title": "3단계: 범람원 형성",
+          "guide": "하류의 넓고 평평한 평야와 굽이치는 하천, 하천 주변에 형성된 평야를 관찰하세요.",
+          "question": "하류 평야에서 하천이 곡류하고 홍수 시 퇴적이 반복되면서 어떤 지형이 발달하나요?",
+          "progress": 1
+        }
+      ]
+    },
+    {
+      "id": "meander_oxbow",
+      "kind": "meander_oxbow",
+      "title": "곡류 절단과 우각호 형성",
+      "focus": {
+        "x": 0,
+        "z": 12
+      },
+      "steps": [
+        {
+          "id": "step_1",
+          "title": "1단계: 곡류 하천",
+          "guide": "평야를 크게 굽이쳐 흐르는 곡류 하천의 바깥쪽(공격사면)과 안쪽(포인트바)을 관찰하세요.",
+          "question": "굽이치는 하천의 바깥쪽과 안쪽에서는 각각 어떤 작용(침식/퇴적)이 활발할까요?",
+          "progress": 0
+        },
+        {
+          "id": "step_2",
+          "title": "2단계: 목 좁아짐",
+          "guide": "공격사면의 계속된 침식으로 굽이치는 물길 사이의 좁은 목(neck)이 점점 더 가까워집니다.",
+          "question": "침식이 계속되면 마주 보는 하천의 굴곡부 사이의 거리는 어떻게 변하나요?",
+          "progress": 0.5
+        },
+        {
+          "id": "step_3",
+          "title": "3단계: 절단된 하천과 우각호",
+          "guide": "홍수 등으로 물길이 직선으로 곧게 뚫리고, 남겨진 곡류 하도가 소뿔 모양의 호수로 분리됩니다.",
+          "question": "하천이 곧게 뚫린 후 원래의 물길이 분리되어 남은 호수를 무엇이라고 부를까요?",
+          "progress": 1
+        }
+      ]
+    }
+  ],
+  "interiors": {
+    "bindings": [
+      {
+        "instanceId": "landmark-0",
+        "profileId": "shared-office",
+        "approach": [
+          {
+            "x": -66,
+            "z": 0
+          },
+          {
+            "x": -66,
+            "z": -13.068
+          }
+        ]
+      },
+      {
+        "instanceId": "landmark-1",
+        "profileId": "shared-office",
+        "approach": [
+          {
+            "x": -22,
+            "z": 0
+          },
+          {
+            "x": -22,
+            "z": -14.55
+          }
+        ]
+      },
+      {
+        "instanceId": "landmark-2",
+        "profileId": "shared-office",
+        "approach": [
+          {
+            "x": 22,
+            "z": 0
+          },
+          {
+            "x": 22,
+            "z": -15.05
+          }
+        ]
+      },
+      {
+        "instanceId": "landmark-3",
+        "profileId": "shared-office",
+        "approach": [
+          {
+            "x": 66,
+            "z": 0
+          },
+          {
+            "x": 66,
+            "z": -14.15
+          }
+        ]
+      },
+      {
+        "instanceId": "landmark-5",
+        "profileId": "shared-culture",
+        "approach": [
+          {
+            "x": -22,
+            "z": 0
+          },
+          {
+            "x": -22,
+            "z": 9.9175
+          }
+        ]
+      }
+    ]
+  },
+  "interiorsVersion": 1
+}

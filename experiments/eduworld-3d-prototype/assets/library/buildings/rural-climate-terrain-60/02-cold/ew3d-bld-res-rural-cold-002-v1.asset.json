@@ -1,0 +1,79 @@
+{
+  "number": 12,
+  "family": "cold",
+  "group": "한랭·적설",
+  "name": "급경사 적설 주택",
+  "slug": "snow-gable",
+  "features": "급한 지붕·지붕창·덮인 현관",
+  "assetId": "ew3d-bld-res-rural-cold-002-v1",
+  "glb": "02-cold/ew3d-bld-res-rural-cold-002-v1.glb",
+  "dimensions": {
+    "width": 4.25,
+    "depth": 3.785,
+    "height": 4.8183
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.5925,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 1648,
+  "bytes": 213800,
+  "geometrySHA256": "e36e2b78021b8df6a0cc79ce6ae309a747ca62751b1570b1743135261b42399f",
+  "fileSHA256": "3d6ed6faa6aa47a4d6336a25723638bd5619a25e36de20e87032f52fc601abd0",
+  "preview": "02-cold/ew3d-bld-res-rural-cold-002-v1-preview.png",
+  "rearPreview": "02-cold/ew3d-bld-res-rural-cold-002-v1-rear.png",
+  "koreanName": "급경사 적설 주택",
+  "englishName": "rural cold snow-gable",
+  "dimensionsGameUnits": {
+    "width": 4.25,
+    "depth": 3.785,
+    "height": 4.8183
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.58,
+        -0.0975
+      ],
+      "size": [
+        3.85,
+        2.8,
+        3.0999999999999996
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        0.7,
+        3.425,
+        0.0025
+      ],
+      "size": [
+        1.2,
+        0.85,
+        1.4
+      ],
+      "rotation": 0
+    }
+  ]
+}

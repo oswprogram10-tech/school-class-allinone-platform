@@ -1,0 +1,96 @@
+{
+  "number": 114,
+  "typeNumber": 34,
+  "family": "senior-independent",
+  "typeName": "고령자 독립생활 주거",
+  "groupNumber": 5,
+  "group": "생활 목적별 독립 주거",
+  "variant": 1,
+  "variantName": "낮은 연결동",
+  "name": "고령자 독립생활 주거 · 낮은 연결동",
+  "features": "낮은 연결동",
+  "assetId": "ew3d-bld-res-urban-senior-independent-001-v1",
+  "glb": "34-senior-independent/ew3d-bld-res-urban-senior-independent-001-v1.glb",
+  "dimensions": {
+    "width": 9.0,
+    "depth": 6.34,
+    "height": 4.01
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 2.57,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 2618,
+  "bytes": 336584,
+  "geometrySHA256": "4439fe689e87169989afa612cb9be0b07a684b4d4e7cddd2e2c626c9d8ceca74",
+  "fileSHA256": "facd9a25899885fc315f91562d2766f39bbdb63733bcf968e7f654e3554daeac",
+  "preview": "34-senior-independent/ew3d-bld-res-urban-senior-independent-001-v1-oblique.png",
+  "frontPreview": "34-senior-independent/ew3d-bld-res-urban-senior-independent-001-v1-front.png",
+  "sidePreview": "34-senior-independent/ew3d-bld-res-urban-senior-independent-001-v1-side.png",
+  "koreanName": "고령자 독립생활 주거",
+  "englishName": "urban senior-independent structure 1",
+  "dimensionsGameUnits": {
+    "width": 9.0,
+    "depth": 6.34,
+    "height": 4.01
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.81,
+        -1.07
+      ],
+      "size": [
+        8.6,
+        3.3,
+        3.8
+      ],
+      "rotation": 0,
+      "floors": 2
+    },
+    {
+      "center": [
+        0.0,
+        0.985,
+        0.93
+      ],
+      "size": [
+        2.5,
+        1.65,
+        2
+      ],
+      "rotation": 0,
+      "floors": 1
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 34,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

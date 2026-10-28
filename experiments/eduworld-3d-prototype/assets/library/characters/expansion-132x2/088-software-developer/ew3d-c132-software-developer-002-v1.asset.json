@@ -21,36 +21,36 @@
   "glb": "088-software-developer/ew3d-c132-software-developer-002-v1.glb",
   "preview": "088-software-developer/ew3d-c132-software-developer-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.7469,
-    "depth": 0.6685,
+    "width": 0.7671,
+    "depth": 0.6429,
     "height": 1.766
   },
   "nominalBodyHeightGameUnits": 1.766,
-  "triangles": 1278,
-  "bytes": 171980,
+  "triangles": 3192,
+  "bytes": 413416,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.22777041071697024,
-        1.06999422965955,
-        0.1915799192152337
+        -0.2407181475046432,
+        1.1109580013180758,
+        0.17333060931040684
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.19003685991199684,
-        1.14132717830352,
-        0.21196076168493938
+        0.19308450062908158,
+        1.1850218680726141,
+        0.19449171409741778
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.1095615243926771,
-        1.570343912290825,
-        0.03159030582804384
+        -0.10312864417949791,
+        1.6237973758312862,
+        -0.04037538793361692
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.0004950249437337337,
-        1.570343912290825,
-        0.03159030582804384
+        -0.018568869450602092,
+        1.6237973758312862,
+        -0.04037538793361692
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.05453324972447168,
-        1.548944027697634,
-        -0.14470398153491054
+        -0.060848756815050004,
+        1.6082439638128334,
+        -0.1758276196752741
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.05453324972447168,
+        -0.060848756815050004,
         0.0,
-        -0.10903750721292554
+        -0.13879568629800493
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.19006585214801466,
+        -0.20157010364867292,
         0.0,
-        -0.16508482400461624
+        -0.19698872446228508
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.0809993526990713,
+        0.07987259001857291,
         0.0,
-        -0.052990190421234845
+        -0.08060264813372477
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.05453324972447168,
-        1.0394229659549914,
-        0.44634045008655504
+        -0.060848756815050004,
+        1.0792163441375593,
+        0.4378444191480438
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.05453324972447168,
+        -0.060848756815050004,
         0.05,
-        0.33424581650317364
+        0.32145834281948354
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,7 +137,8 @@
     "shirt 역할 의상",
     "work 정적 자세",
     "glasses 착용 소품",
-    "laptop 역할 소품"
+    "laptop 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "shirt",
@@ -146,7 +147,7 @@
     "secondary": "glasses",
     "pose": "work"
   },
-  "visualSignature": "턱선 길이 머리 · shirt 역할 의상 · work 정적 자세 · glasses 착용 소품 · laptop 역할 소품",
+  "visualSignature": "턱선 길이 머리 · shirt 역할 의상 · work 정적 자세 · glasses 착용 소품 · laptop 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -154,13 +155,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "88c48de7a03b2c09cd382950710fda12ffa806b65583da88e7e154a33e95e1e6",
-  "fileSHA256": "a00bc79247ccc7c18738589d6b5087c588c48bb2a32c76444693527634ef82b7",
+  "geometrySHA256": "56af9fa5b86a8875177a7d79ef0489c9246e5df1d749fc4bb4f4f1711635109a",
+  "fileSHA256": "d9d8ba0a98e338ce33d2727ae651de73a35beee24578db183a745927d1d78886",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "088-software-developer/ew3d-c132-software-developer-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

@@ -1,0 +1,82 @@
+{
+  "number": 94,
+  "typeNumber": 27,
+  "family": "loft",
+  "typeName": "창고 전환 로프트 주거",
+  "groupNumber": 4,
+  "group": "상업·작업·전환 주거",
+  "variant": 2,
+  "variantName": "톱니지붕 활용",
+  "name": "창고 전환 로프트 주거 · 톱니지붕 활용",
+  "features": "톱니지붕 활용",
+  "assetId": "ew3d-bld-res-urban-loft-002-v1",
+  "glb": "27-loft/ew3d-bld-res-urban-loft-002-v1.glb",
+  "dimensions": {
+    "width": 6.86,
+    "depth": 6.015,
+    "height": 4.4283
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 2.9275,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 2288,
+  "bytes": 294976,
+  "geometrySHA256": "8da951779fc175a4d10f19e88c295b19cbde7fb80e139e43aafa8acc79d89e6c",
+  "fileSHA256": "f27a8d5344979a3bf4e4de81044aed49ccc60e95a224af4004f1d53ae4c3ae04",
+  "preview": "27-loft/ew3d-bld-res-urban-loft-002-v1-oblique.png",
+  "frontPreview": "27-loft/ew3d-bld-res-urban-loft-002-v1-front.png",
+  "sidePreview": "27-loft/ew3d-bld-res-urban-loft-002-v1-side.png",
+  "koreanName": "창고 전환 로프트 주거",
+  "englishName": "urban loft structure 2",
+  "dimensionsGameUnits": {
+    "width": 6.86,
+    "depth": 6.015,
+    "height": 4.4283
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.81,
+        -0.2625
+      ],
+      "size": [
+        6.5,
+        3.3,
+        5.1
+      ],
+      "rotation": 0,
+      "floors": 2
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 27,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

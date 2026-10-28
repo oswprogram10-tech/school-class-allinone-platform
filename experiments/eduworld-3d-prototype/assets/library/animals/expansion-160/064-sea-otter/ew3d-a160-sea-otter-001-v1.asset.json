@@ -27,18 +27,18 @@
   "preview": "064-sea-otter/ew3d-a160-sea-otter-001-v1-preview.png",
   "dimensionsGameUnits": {
     "width": 0.5884,
-    "depth": 1.3586,
-    "height": 0.4476
+    "depth": 1.355,
+    "height": 0.4467
   },
-  "triangles": 564,
-  "bytes": 80140,
+  "triangles": 1236,
+  "bytes": 165712,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.07738679950468855,
-        0.2646773475006493,
-        0.6701808830994127
+        -0.08399042659769818,
+        0.2705075712770638,
+        0.6726565224781743
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.07738679950468855,
-        0.2646773475006493,
-        0.6701808830994127
+        0.0734189861511127,
+        0.2705075712770638,
+        0.6772880407461198
       ],
       "kind": "eye-reference",
       "normal": [
@@ -64,7 +64,7 @@
       "position": [
         0.0,
         0.21,
-        0.02267565474825145
+        0.02445893083085693
       ],
       "kind": "waterline"
     },
@@ -79,8 +79,8 @@
     "front-direction": {
       "position": [
         0.0,
-        0.2238048714009375,
-        0.6792971330994129
+        0.2233445306407604,
+        0.6775138570168073
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -99,19 +99,37 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "배를 위로 향한 부유 자세·가슴에 모은 앞발·넓은 뒷발"
+    "배를 위로 향한 부유 자세·가슴에 모은 앞발·넓은 뒷발",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 64,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.28,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "e6aa0089958fc39e2ffa5b58cfed119ef87243e1f61f99d44e342e5f9fd9bd6c",
-  "fileSHA256": "5b7ae66ea06e68542dd658959fd656764f5afbd3ab3c61a0fa9b99d650d75a5e",
+  "geometrySHA256": "d045b523fb722cbb4f380293b6abd8a8dafa4c936ea3a967f1beef2647830604",
+  "fileSHA256": "a8b5d24715efdda2a2058b83bca83ec530b088d95daca70dd7b14105014d3fb7",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "064-sea-otter/ew3d-a160-sea-otter-001-v1-side.png",
+  "visualSignature": "배를 위로 향한 부유 자세·가슴에 모은 앞발·넓은 뒷발 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 64,
+    "face": "밝은 얼굴에서 작은 눈·코를 분명히",
+    "identity": "둥근 귀·짧은 주둥이·가느다란 수염 유지",
+    "caution": "수달과 같은 색으로 얼굴 대비가 사라지지 않게"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

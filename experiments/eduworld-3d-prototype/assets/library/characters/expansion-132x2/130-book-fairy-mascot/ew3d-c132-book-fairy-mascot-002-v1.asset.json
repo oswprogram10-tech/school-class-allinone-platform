@@ -26,8 +26,8 @@
     "height": 1.01
   },
   "nominalBodyHeightGameUnits": null,
-  "triangles": 646,
-  "bytes": 90764,
+  "triangles": 1462,
+  "bytes": 193764,
   "frontAxis": "+Z",
   "anchors": {
     "feet": {
@@ -110,7 +110,8 @@
   "regions": [],
   "designFeatures": [
     "닫힌 책 몸통·겹친 페이지 날개",
-    "독자 창작 정적 마스코트"
+    "독자 창작 정적 마스코트",
+    "마스코트 고유 형태 유지·둥근 손발·분절 팔 연결 보강"
   ],
   "roleConfiguration": {
     "wear": "fictional-mascot",
@@ -119,7 +120,7 @@
     "secondary": "integrated",
     "pose": "role-pose"
   },
-  "visualSignature": "닫힌 책 몸통·겹친 페이지 날개 · 독자 창작 정적 마스코트",
+  "visualSignature": "닫힌 책 몸통·겹친 페이지 날개 · 독자 창작 정적 마스코트 · 마스코트 고유 형태 유지·둥근 손발·분절 팔 연결 보강",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -127,13 +128,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "d43528bda7ea30c579fcf12443b53e85faa2adea1e9ebd3c986a1ec2b6027b9c",
-  "fileSHA256": "2fbfde4543f00b2f576181fed14cd68ad5e9e3f95dbd7414f83bab8c79200dce",
+  "geometrySHA256": "c73d125cfbdaa294778d65c1e6b8ef3e163cbbe5ca84831e13f473f904e93c05",
+  "fileSHA256": "ea977bc908213744cf1d36176cbeb26e4efeaca351008065e932c578c873091a",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "fictional-mascot"
+  "characterKind": "fictional-mascot",
+  "sidePreview": "130-book-fairy-mascot/ew3d-c132-book-fairy-mascot-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

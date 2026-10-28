@@ -1,0 +1,53 @@
+﻿후보ID,건물,설계,문틀,문재료,캐노피,문X,문Z,실내,상태
+SKY-01,부르즈 할리파,세 갈래 날개에 연결되는 금색 세로살 유리 로비,silver,glassdeep,trefoil,0.0,3.742,office,새개별디자인
+SKY-04,롯데월드타워,테이퍼와 세로선을 잇는 긴 V형 유리문,silver,glassdeep,chevron,0.0,2.23247,office,새개별디자인
+SKY-13,상하이 세계금융센터,판형 저층부에 밀착한 넓은 금속 양개문,silver,blueframe,flat,0.0,1.70678,office,새개별디자인
+SKY-15,터닝 토르소,회전 모서리와 이어지는 비대칭 흰 현관,white,blueframe,sloped,0.0,1.8439,office,새개별디자인
+CUL-03,루브르 피라미드,기존 피라미드 개구부에 연결된 유리 전실·양개문 유지,silver,blueframe,glazed vestibule,0.0,7.0325,culture,기존연결전실유지
+SKY-03,타이베이 101,옥색 수평 처마와 층단 문틀,jade,glassdeep,stepped,0.0,3.215,office,새개별디자인
+SKY-05,원 월드 트레이드 센터,석조 기단에 붙는 다면 스테인리스 로비,silver,glassdeep,faceted,0.0,3.315,office,새개별디자인
+SKY-06,엠파이어 스테이트 빌딩,석재 층단과 청동 세로살의 아르데코 입구,cream,bronze,stepped,0.0,3.332,office,새개별디자인
+SKY-07,크라이슬러 빌딩,은색 방사형 상인방과 금속 양개문,silver,glassdeep,fan,0.0,3.341,office,새개별디자인
+SKY-09,더 샤드,뾰족한 유리 단면과 삼각 상부 프레임,silver,glassdeep,chevron,0.0,2.44469,office,새개별디자인
+SKY-10,거킨,둥근 외피에 끼워지는 육각 유리 현관,silver,glassdeep,round,0.0,2.40639,office,새개별디자인
+SKY-11,리든홀 빌딩,쐐기형 본체와 같은 경사 캐노피,silver,blueframe,sloped,0.0,3.03,office,새개별디자인
+SKY-12,홍콩 중국은행 타워,중국은행 대각 프레임을 잇는 X형 문살,white,glassdeep,faceted,0.0,2.98,office,새개별디자인
+SKY-18,킹 파워 마하나콘,픽셀 홈과 같은 사각 층단 입구,silver,glassdeep,pixel,0.0,3.065,office,새개별디자인
+SKY-20,중국존,아래로 벌어진 기둥과 유리 양개문,silver,glassdeep,flare,0.0,3.24858,office,새개별디자인
+SKY-21,56 레너드 스트리트,엇갈린 두 장의 층판 캐노피,white,blueframe,offset,0.0,2.865,office,새개별디자인
+SKY-23,CCTV 본사,오른쪽 경사 탑에 붙인 대각 격자 입구,silver,glassdeep,faceted,3.25,3.20339,office,새개별디자인
+TWR-02,N서울타워,기존 원형 탑 기단에 붙는 흰 로비,white,blueframe,round,0.0,1.415,office,새개별디자인
+TWR-05,CN 타워,콘크리트 축의 테이퍼를 잇는 로비 문틀,white,glassdeep,flare,0.0,1.665,office,새개별디자인
+TWR-06,동방명주,구체의 색과 방사선으로 꾸민 기단 현관,pearl,glassdeep,round,0.0,1.565,office,새개별디자인
+CUL-08,워터 큐브,다각형 거품 패널로 둘러싼 유리 양개문,white,blueframe,bubble,0.0,6.27699,culture,새개별디자인
+CUL-09,엘프필하모니,벽돌 기단의 둥근 아치와 청동색 문,brick,bronze,arch,0.0,4.415,culture,새개별디자인
+HER-01,타지마할,대칭 대리석 첨두 아치와 짙은 목재 양개문,marble,bronze,pointed,0.0,3.865,culture,새개별디자인
+HER-03,판테온,주랑 안쪽 본당 외벽의 청동문과 고전식 문틀,cream,bronze,pediment,0.0,6.59696,culture,새개별디자인
+SKY-02,상하이 타워,회전 외피에 맞춘 비대칭 은색 유리 전실,silver,blueframe,sloped,0.0,3.72666,office,새개별디자인
+SKY-08,페트로나스 트윈 타워,오른쪽 별형 탑의 기하학 유리 전실,silver,blueframe,faceted,3.5,2.937,office,새개별디자인
+SKY-14,진마오 타워,후퇴층을 축약한 삼단 금속 처마,silver,glassdeep,stepped,0.0,3.465,office,새개별디자인
+SKY-16,카얀 타워,비틀린 층판을 따르는 휜 흰 캐노피,white,glassdeep,wave,0.0,3.20838,office,새개별디자인
+SKY-22,마리나 베이 샌즈,중앙 호텔 탑에 붙는 밝은 곡선 로비,cream,glassdeep,boat,0.0,2.19684,office,새개별디자인
+SKY-24,더 보우,활형 평면을 잇는 삼각 격자 곡면 현관,silver,blueframe,bow,0.0,2.55747,office,새개별디자인
+TWR-03,도쿄 스카이트리,삼각 격자 다리에 연결하는 유리 전실,white,blueframe,faceted,-0.11055,3.64876,office,새개별디자인
+CUL-01,시드니 오페라하우스,공연장 기단에 붙는 작은 돛형 캐노피,white,blueframe,shell,-3.2,5.54134,culture,새개별디자인
+CUL-05,로터스 템플,꽃잎과 닮은 뾰족한 흰 석재 입구,white,bronze,petal,0.0,6.115,culture,새개별디자인
+CUL-06,미래박물관,토러스 아래쪽 외피에 맞춘 타원 문틀,silver,glassdeep,ellipse,0.0,1.44872,culture,새개별디자인
+CUL-07,베이징 국가체육장,경기장 외벽 격자와 겹쳐 연결한 넓은 게이트,silver,glassdeep,weave,0.0,6.82486,culture,새개별디자인
+CUL-10,오디 도서관,목재 세로살과 얇은 처마를 잇는 입구,lightwood,glassdeep,flat,0.0,3.93,culture,새개별디자인
+HER-05,아야 소피아,벽돌과 밝은 석재 띠의 깊은 둥근 아치,brick,walnut,arch,0.0,5.815,culture,새개별디자인
+HER-06,성 바실리 대성당,붉은 벽돌과 흰 아치 띠의 성당 문,brick,walnut,pointed,0.0,5.515,culture,새개별디자인
+HER-07,노이슈반슈타인성,오른쪽 성채 본관 석벽에 붙는 첨두 아치 목재문,cream,walnut,pointed,3.8,1.13167,culture,새개별디자인
+INF-04,주얼 창이,돔의 격자와 이어지는 곡선 유리 전실,silver,blueframe,round,0.0,7.03884,transport,새개별디자인
+INF-05,TWA 플라이트 센터,나비형 지붕을 축약한 날개 캐노피,white,blueframe,shell,0.0,3.915,transport,새개별디자인
+INF-06,리에주 기유맹역,역사 지붕과 이어지는 반복 흰 리브 현관,white,glassdeep,ribs,0.0,6.245,transport,새개별디자인
+SKY-17,아쿠아 타워,물결 발코니와 이어지는 얇은 곡선 문두,white,glassdeep,wave,0.0,2.63923,office,새개별디자인
+SKY-19,알 함라 타워,큰 석재 절삭면을 잇는 두꺼운 곡선 문틀,cream,blueframe,sloped,0.0,3.60468,office,새개별디자인
+TWR-07,광저우타워,비틀린 격자와 이어지는 곡선 유리 전실,white,blueframe,wave,0.0,3.7504,office,새개별디자인
+CUL-02,빌바오 구겐하임 미술관,금속 곡면 매스를 잇는 리본형 유리 입구,silver,glassdeep,wave,0.0,5.36984,culture,새개별디자인
+CUL-04,헤이다르 알리예프 센터,흰 지붕의 흐름을 이어받은 부드러운 문두,white,blueframe,wave,0.0,5.5875,culture,새개별디자인
+CUL-11,동대문디자인플라자,은빛 곡면에 매립하는 둥근 테두리 현관,silver,blueframe,wave,0.0,6.29239,culture,새개별디자인
+CUL-12,카타르 국립박물관,사막장미 원반 세 장이 교차하는 입구,sand,walnut,discs,0.0,6.07904,culture,새개별디자인
+HER-08,몽생미셸 수도원,수도원 석재 부벽과 이어지는 고딕 문틀,stone,walnut,pointed,0.0,6.695,culture,새개별디자인
+HER-13,사그라다 파밀리아,가지처럼 갈라지는 돌기둥과 유기적 문두,sand,walnut,branch,0.0,6.30399,culture,새개별디자인
+HER-14,앙코르와트,층단 기단에 맞춘 돌 상인방과 격자 목재문,stone,walnut,stepped,0.0,7.235,culture,새개별디자인

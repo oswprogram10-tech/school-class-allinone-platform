@@ -1,0 +1,52 @@
+{
+  "number": 1278,
+  "assetId": "ew3d-bld-cct-t15-07-b-v1",
+  "candidateId": "T15-07",
+  "groupId": "T15",
+  "domain": "교통",
+  "family": "관광·산악 교통",
+  "name": "관광모노레일 역사",
+  "koreanName": "관광모노레일 역사",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "station",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/승하차 구조물",
+  "visualFocus": "경사 대응·케이블실·승하차 데크",
+  "sourceRefs": [
+    "industry",
+    "transport"
+  ],
+  "glb": "T15/ew3d-bld-cct-t15-07-b-v1.glb",
+  "preview": "T15/ew3d-bld-cct-t15-07-b-v1-preview.png",
+  "rearPreview": "T15/ew3d-bld-cct-t15-07-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 11.0412,
+    "depth": 7.4515,
+    "height": 5.95
+  },
+  "dimensions": {
+    "width": 11.0412,
+    "depth": 7.4515,
+    "height": 5.95
+  },
+  "entrance": {
+    "x": 0.075,
+    "y": 0.18,
+    "z": 3.87575,
+    "side": "+Z"
+  },
+  "triangles": 1018,
+  "bytes": 134596,
+  "geometrySHA256": "b2136a0a27337ec226334c3c7039b4f0a19756cea76ed96a6a20c6dc9b2bf36c",
+  "fileSHA256": "7afa9916ed6279ac2d7e2ac3bb6d610688a5a041d5f1b5a1779877f302260173",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}
