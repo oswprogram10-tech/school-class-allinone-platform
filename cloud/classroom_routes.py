@@ -6,7 +6,7 @@ from .classroom_data import ROSTER_IMPORT_MAX_BYTES
 
 def dispatch_classroom_route(handler, path, *, settings, identity_provider, classroom_data_provider):
     reads = {"/api/essay/classes", "/api/essay/students"}
-    writes = {"/api/essay/class", "/api/essay/student",
+    writes = {"/api/essay/class", "/api/essay/student", "/api/essay/class-academic-profile",
               "/api/essay/roster-import-preview", "/api/essay/roster-import-apply"}
     if (handler.command == "GET" and path not in reads) or (handler.command == "POST" and path not in writes):
         return False
@@ -34,6 +34,8 @@ def dispatch_classroom_route(handler, path, *, settings, identity_provider, clas
             result = data.list_students(actor, query.get("class_id", [""])[0])
         elif path == "/api/essay/class":
             result = data.create_class(actor, payload)
+        elif path == "/api/essay/class-academic-profile":
+            result = data.save_academic_profile(actor, payload)
         elif path == "/api/essay/roster-import-preview":
             result = data.preview_roster_import(actor, payload)
         elif path == "/api/essay/roster-import-apply":

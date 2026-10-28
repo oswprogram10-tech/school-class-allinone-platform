@@ -30,7 +30,7 @@ RUNTIME = f"think-grow-api-sa@{PROJECT}.iam.gserviceaccount.com"
 BUILDER = f"think-grow-build-sa@{PROJECT}.iam.gserviceaccount.com"
 STATE = ROOT / "cloud/deployment-state.json"
 SOURCE_FILES = (".dockerignore", "version.json", "cloud/Dockerfile", "cloud/requirements.txt",
-                 "cloud/__init__.py", "cloud/config.py", "cloud/admin_application_bridge.py", "cloud/admin_directory_routes.py", "cloud/internal_service_auth.py", "cloud/school_enrollment.py", "cloud/school_admin.py", "cloud/school_admin_routes.py", "cloud/api_server.py", "cloud/identity.py", "cloud/identity_routes.py", "cloud/guardian_portal.py", "cloud/guardian_routes.py", "cloud/guardian_engagement.py", "cloud/attendance.py", "cloud/attendance_routes.py", "cloud/evaluation_materials_routes.py", "cloud/account_setup_routes.py", "cloud/network_diagnostics_routes.py", "cloud/assessment_routes.py", "cloud/backup_routes.py", "cloud/classroom_routes.py", "cloud/curriculum_routes.py", "cloud/teacher_tools_routes.py",
+                 "cloud/__init__.py", "cloud/config.py", "cloud/admin_application_bridge.py", "cloud/admin_directory_routes.py", "cloud/internal_service_auth.py", "cloud/school_enrollment.py", "cloud/school_admin.py", "cloud/school_admin_routes.py", "cloud/api_server.py", "cloud/oidc_provider.py", "cloud/identity.py", "cloud/identity_routes.py", "cloud/guardian_portal.py", "cloud/guardian_routes.py", "cloud/guardian_engagement.py", "cloud/attendance.py", "cloud/attendance_routes.py", "cloud/evaluation_materials_routes.py", "cloud/account_setup_routes.py", "cloud/network_diagnostics_routes.py", "cloud/assessment_routes.py", "cloud/backup_routes.py", "cloud/classroom_routes.py", "cloud/curriculum_routes.py", "cloud/teacher_tools_routes.py",
                 "cloud/account_setup.py", "cloud/teacher_tools.py", "cloud/classroom_data.py", "cloud/assessment_data.py",
                 "cloud/curriculum_data.py", "cloud/evaluation_materials.py", "cloud/vote_service.py",
                 "cloud/game_service.py", "cloud/minigame_service.py", "cloud/game_package.py", "cloud/game_routes.py", "cloud/game_content.py", "cloud/game_content_routes.py", "cloud/rate_limiter.py", "cloud/learning_extensions.py", "cloud/class_point_store.py", "cloud/seating_chart.py", "cloud/wellbeing.py",
@@ -146,7 +146,8 @@ class Client:
     def request(self, host, path, method="GET", payload=None, raw=None, content_type="application/json", _retry=0):
         if not host.endswith(".googleapis.com"):
             raise ValueError("Cloud API host refused")
-        headers = {"Authorization": "Bearer " + self.access_token(), "Content-Type": content_type}
+        headers = {"Authorization": "Bearer " + self.access_token(), "Content-Type": content_type,
+                   "x-goog-user-project": PROJECT}
         if host == "billingbudgets.googleapis.com":
             headers["x-goog-user-project"] = PROJECT
         data = json.dumps(payload).encode() if payload is not None else raw

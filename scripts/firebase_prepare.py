@@ -89,6 +89,9 @@ def essay_bundle(root, teacher):
     modules.append({"path": "/cloud-learning-ui.js", "source": (root / "cloud/site/cloud-learning-ui.js").read_text(encoding="utf-8")})
     modules.append({"path": "/cloud-class-points-ui.js", "source": (root / "cloud/site/cloud-class-points-ui.js").read_text(encoding="utf-8")})
     modules.append({"path": "/cloud-external-links-ui.js", "source": (root / "cloud/site/cloud-external-links-ui.js").read_text(encoding="utf-8")})
+    modules.append({"path": "/cloud-app-launcher-ui.js", "source": (root / "cloud/site/cloud-app-launcher-ui.js").read_text(encoding="utf-8")})
+    if teacher:
+        modules.append({"path": "/cloud-class-academic-ui.js", "source": (root / "cloud/site/cloud-class-academic-ui.js").read_text(encoding="utf-8")})
     modules.append({"path": "/cloud-seating-ui.js", "source": (root / "cloud/site/cloud-seating-ui.js").read_text(encoding="utf-8")})
     modules.append({"path": "/cloud-wellbeing-ui.js", "source": (root / "cloud/site/cloud-wellbeing-ui.js").read_text(encoding="utf-8")})
     modules.append({"path": "/cloud-adaptive-diagnostics-ui.js", "source": (root / "cloud/site/cloud-adaptive-diagnostics-ui.js").read_text(encoding="utf-8")})
