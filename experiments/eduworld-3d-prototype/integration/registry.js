@@ -23,8 +23,9 @@ function addRuntime(source){
   if(!updated.includes(needle))throw Error('GATEWAY_BASELINE_CHANGED');
   updated=updated.replace(needle,"'edu-runner-3d':{port:13001,file:'교사용_프로그램/edu-runner-3d/server.js'},'eduworld-3d':{port:13866,file:'experiments/eduworld-3d-prototype/server.cjs'}};");
  }
- if(!updated.includes("if(engine.id==='eduworld-3d')return raw;"))
-  updated=updated.replace('function rewriteHtml(raw,engine,origin,hostingOrigin){',"function rewriteHtml(raw,engine,origin,hostingOrigin){\n if(engine.id==='eduworld-3d')return raw; // Relative URLs and signed identity; no legacy inline bootstrap required.");
+ if(!updated.includes("if(engine.id==='eduworld-3d')return raw;")){
+  updated=updated.replace(/function rewriteHtml\(raw,engine,origin,hostingOrigin(?:,ctx)?\)\{/,"function rewriteHtml(raw,engine,origin,hostingOrigin){\n if(engine.id==='eduworld-3d')return raw; // Relative URLs and signed identity; no legacy inline bootstrap required.");
+ }
  return updated;
 }
 module.exports={runtimeFiles,addRuntime,findGlb};

@@ -25,36 +25,36 @@
   "glb": "012-special-education-teacher/ew3d-c132-special-education-teacher-002-v1.glb",
   "preview": "012-special-education-teacher/ew3d-c132-special-education-teacher-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.6333,
-    "depth": 0.5981,
+    "width": 0.6388,
+    "depth": 0.5704,
     "height": 1.748
   },
   "nominalBodyHeightGameUnits": 1.748,
-  "triangles": 966,
-  "bytes": 131788,
+  "triangles": 2880,
+  "bytes": 373188,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.1714714368147721,
-        1.1095210617426428,
-        0.22644316214656662
+        -0.17803606734168115,
+        1.1519980827991132,
+        0.20978932358756217
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.1714714368147721,
-        1.1095210617426428,
-        0.22644316214656662
+        0.17803606734168115,
+        1.1519980827991132,
+        0.20978932358756217
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.05446739757645701,
-        1.554338141950375,
-        0.06304096941719557
+        -0.0418489485351387,
+        1.6072467797016357,
+        -0.006974824755856479
       ],
       "kind": "face-reference",
       "normal": [
@@ -65,9 +65,9 @@
     },
     "eye.right": {
       "position": [
-        0.05446739757645701,
-        1.554338141950375,
-        0.06304096941719557
+        0.0418489485351387,
+        1.6072467797016357,
+        -0.006974824755856479
       ],
       "kind": "face-reference",
       "normal": [
@@ -79,8 +79,8 @@
     "head": {
       "position": [
         0.0,
-        1.5331563762261973,
-        -0.11145643392960188
+        1.591851896231502,
+        -0.141046456173986
       ],
       "kind": "head-reference"
     },
@@ -88,31 +88,31 @@
       "position": [
         0.0,
         0.0,
-        -0.07615349105597233
+        -0.10439197172128695
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.13415118291979228,
+        -0.13928704092025643,
         0.0,
-        -0.13162954414310446
+        -0.1619918758612426
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.13415118291979228,
+        0.13928704092025643,
         0.0,
-        -0.020677437968840195
+        -0.04679206758133128
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
         0.0,
-        1.0288286208886324,
-        0.47356376226197344
+        1.068216404050087,
+        0.46637071475645553
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -125,7 +125,7 @@
       "position": [
         0.0,
         0.05,
-        0.299066358915176
+        0.285192834461686
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -141,7 +141,8 @@
     "shirt 역할 의상",
     "both 정적 자세",
     "pouch 착용 소품",
-    "book 역할 소품"
+    "book 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "shirt",
@@ -150,7 +151,7 @@
     "secondary": "pouch",
     "pose": "both"
   },
-  "visualSignature": "턱선 길이 머리 · shirt 역할 의상 · both 정적 자세 · pouch 착용 소품 · book 역할 소품",
+  "visualSignature": "턱선 길이 머리 · shirt 역할 의상 · both 정적 자세 · pouch 착용 소품 · book 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -158,13 +159,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "edfd3fe7a6f71cfe9b5a449d5ca1901afeaa7b4c4f1a270a5bc55767498dff7e",
-  "fileSHA256": "6ff20c06dd14f505dd696fb65c5596bc8e2fa3c5074a52214e832a442a718b97",
+  "geometrySHA256": "042f168f06085c7b6df2a58b69db1f397ae46e6a5c41c37b489d07cf3256df0a",
+  "fileSHA256": "30ae8efc182760aebded5cceb1599d01942d866fa50a23d2e4ac6e6236e7486b",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "012-special-education-teacher/ew3d-c132-special-education-teacher-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

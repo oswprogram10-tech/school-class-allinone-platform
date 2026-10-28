@@ -26,19 +26,19 @@
   "glb": "090-penguin/ew3d-a160-penguin-001-v1.glb",
   "preview": "090-penguin/ew3d-a160-penguin-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.3285,
+    "width": 0.4756,
     "depth": 0.6873,
     "height": 0.7247
   },
-  "triangles": 1148,
-  "bytes": 154872,
+  "triangles": 2192,
+  "bytes": 287304,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.07994450561321811,
-        0.640408676393575,
-        0.21755681185198764
+        -0.0825736717526472,
+        0.6434453510681047,
+        0.21580925645655943
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.07994450561321811,
-        0.640408676393575,
-        0.21755681185198764
+        0.0790030189526472,
+        0.6434453510681047,
+        0.22057012685655944
       ],
       "kind": "eye-reference",
       "normal": [
@@ -123,9 +123,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "곧게 선 몸·밝은 배·짧은 다리·지느러미형 날개"
+    "곧게 선 몸·밝은 배·짧은 다리·지느러미형 날개",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 90,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "legCount": 2,
     "wingCount": 2,
@@ -136,12 +144,22 @@
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "82699bb6f0adf5f485bd676a88f2d35b3f13d003392fbc6a26e8a9ff833d1690",
-  "fileSHA256": "0a1aeb0497227b25ba1350f4fc6f794175a816c97e96e304e6d86af9c3a6bb2b",
+  "geometrySHA256": "bc780dd98d93ae8cf865e110734e962c99fe8234db78bf6628a2f8b5af7b632c",
+  "fileSHA256": "8532e1d0ac3af11be86cb5f7c65445da3de0c637afc444c5f82cba05966621fe",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "090-penguin/ew3d-a160-penguin-001-v1-side.png",
+  "visualSignature": "곧게 선 몸·밝은 배·짧은 다리·지느러미형 날개 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 90,
+    "face": "작은 옆눈을 어두운 머리와 분리",
+    "identity": "짧은 부리와 밝은 배, 지느러미형 날개 유지",
+    "caution": "부리를 둥근 포유류 코로 바꾸지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

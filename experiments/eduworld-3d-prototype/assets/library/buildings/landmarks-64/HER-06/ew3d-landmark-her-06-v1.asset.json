@@ -1,0 +1,178 @@
+{
+  "candidateId": "HER-06",
+  "assetId": "ew3d-landmark-her-06-v1",
+  "phase": 3,
+  "koreanName": "성 바실리 대성당",
+  "englishName": "Saint Basil's Cathedral",
+  "group": "역사·문화유산",
+  "glb": "HER-06/ew3d-landmark-her-06-v1.glb",
+  "preview": "HER-06/ew3d-landmark-her-06-v1-preview.png",
+  "sidePreview": "HER-06/ew3d-landmark-her-06-v1-side.png",
+  "rearPreview": "HER-06/ew3d-landmark-her-06-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 13.4,
+    "depth": 13.4,
+    "height": 11.4
+  },
+  "triangles": 9553,
+  "bytes": 1212484,
+  "fileSHA256": "e3ec0b49351f2d1985991b6d1d7c9c8d51e0baacd5ae7991ecbdd62e662eba23",
+  "geometrySHA256": "2dffe29f3431d51bb4c12e349218a1fa7fcca108f0c1f67de8a3bfa28aac9470",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 5.515,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "culture",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "다양한 구근 돔·큰 색무늬",
+    "돔의 윤곽과 큰 무늬를 우선하고 작은 장식 생략",
+    "연결 성당 본체"
+  ],
+  "landmarkStructure": {
+    "connectedOnionDomeChurch": true,
+    "majorDomes": 9,
+    "largeSpiralPatterns": true
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://en.shm.ru/museum/hvb/"
+  ],
+  "sourceScope": "연결 성당 본체",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "her-06-onion",
+    "description": "붉은 벽돌과 흰 아치 띠의 성당 문",
+    "kind": "onion",
+    "canopy": "pointed",
+    "surround": "brick",
+    "leafMaterial": "walnut",
+    "leafWidth": 1.45,
+    "leafHeight": 2.05,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.2049999999999998,
+      5.3950000000000005
+    ],
+    "portalBounds": {
+      "min": [
+        -0.905,
+        0.18,
+        4.467768327132425
+      ],
+      "max": [
+        0.905,
+        2.45,
+        5.32
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.5509999999999999,
+        0.34,
+        5.2
+      ],
+      [
+        -0.5509999999999999,
+        0.65,
+        5.2
+      ],
+      [
+        -0.5509999999999999,
+        1.05,
+        5.2
+      ],
+      [
+        -0.5509999999999999,
+        1.5,
+        4.607768327132424
+      ],
+      [
+        -0.5509999999999999,
+        1.85,
+        4.607768327132424
+      ],
+      [
+        0.0,
+        0.34,
+        5.2
+      ],
+      [
+        0.0,
+        0.65,
+        5.2
+      ],
+      [
+        0.0,
+        1.05,
+        5.2
+      ],
+      [
+        0.0,
+        1.5,
+        4.836
+      ],
+      [
+        0.0,
+        1.85,
+        4.836
+      ],
+      [
+        0.5509999999999999,
+        0.34,
+        5.2
+      ],
+      [
+        0.5509999999999999,
+        0.65,
+        5.2
+      ],
+      [
+        0.5509999999999999,
+        1.05,
+        5.2
+      ],
+      [
+        0.5509999999999999,
+        1.5,
+        4.607768327132424
+      ],
+      [
+        0.5509999999999999,
+        1.85,
+        4.607768327132424
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 8808,
+      "matchedOriginalBodyTriangles": 8808,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.10600000000000032
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      6.718999999999999
+    ]
+  }
+}

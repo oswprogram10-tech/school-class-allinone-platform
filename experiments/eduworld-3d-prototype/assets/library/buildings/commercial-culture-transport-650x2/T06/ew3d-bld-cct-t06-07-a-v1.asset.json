@@ -1,0 +1,52 @@
+{
+  "number": 1085,
+  "assetId": "ew3d-bld-cct-t06-07-a-v1",
+  "candidateId": "T06-07",
+  "groupId": "T06",
+  "domain": "교통",
+  "family": "주차·보관",
+  "name": "캠핑카 보관동",
+  "koreanName": "캠핑카 보관동",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "garage",
+  "interiorType": "workshop",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "차량 경사로·층간 통풍·출입 차로",
+  "sourceRefs": [
+    "transport",
+    "industry"
+  ],
+  "glb": "T06/ew3d-bld-cct-t06-07-a-v1.glb",
+  "preview": "T06/ew3d-bld-cct-t06-07-a-v1-preview.png",
+  "rearPreview": "T06/ew3d-bld-cct-t06-07-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.82,
+    "depth": 7.372,
+    "height": 4.1983
+  },
+  "dimensions": {
+    "width": 7.82,
+    "depth": 7.372,
+    "height": 4.1983
+  },
+  "entrance": {
+    "x": -3.26,
+    "y": 0.18,
+    "z": 3.639,
+    "side": "+Z"
+  },
+  "triangles": 512,
+  "bytes": 70740,
+  "geometrySHA256": "ab1a780e8f1f011042c98770627bd27ef65bb9c369ee7d67fc8d1eaadec4c099",
+  "fileSHA256": "5f451c74a5492cdf0c6d5d8cdcd6acebdeb349570e7685454cd41a38238db246",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

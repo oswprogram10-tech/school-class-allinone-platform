@@ -21,36 +21,36 @@
   "glb": "085-laboratory-researcher/ew3d-c132-laboratory-researcher-002-v1.glb",
   "preview": "085-laboratory-researcher/ew3d-c132-laboratory-researcher-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.7023,
-    "depth": 0.6711,
+    "width": 0.7026,
+    "depth": 0.6525,
     "height": 1.712
   },
   "nominalBodyHeightGameUnits": 1.712,
-  "triangles": 1770,
-  "bytes": 233800,
+  "triangles": 3684,
+  "bytes": 475196,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.24203115983843043,
-        1.0718522792844776,
-        0.1725585187353535
+        -0.25129710622491164,
+        1.1128871847103228,
+        0.15702259959013212
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.24203115983843043,
-        1.0718522792844776,
-        0.1725585187353535
+        0.25129710622491164,
+        1.1128871847103228,
+        0.15702259959013212
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.053345643392960176,
-        1.5223266012694747,
-        0.012521588556472923
+        -0.04098707087652028,
+        1.574145587442334,
+        -0.055277298558570775
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.053345643392960176,
-        1.5223266012694747,
-        0.012521588556472923
+        0.04098707087652028,
+        1.574145587442334,
+        -0.055277298558570775
       ],
       "kind": "face-reference",
       "normal": [
@@ -75,8 +75,8 @@
     "head": {
       "position": [
         0.0,
-        1.5015810732833235,
-        -0.1583820467580106
+        1.5590677610688395,
+        -0.18658772932964499
       ],
       "kind": "head-reference"
     },
@@ -84,31 +84,31 @@
       "position": [
         0.0,
         0.0,
-        -0.12380616678109196
+        -0.1506881427260862
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.13138834391229082,
+        -0.13641842909352345,
         0.0,
-        -0.17813969245910696
+        -0.20710177881739286
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.13138834391229082,
+        0.13641842909352345,
         0.0,
-        -0.06947264110307697
+        -0.0942745066347795
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
         0.0,
-        1.0076399307559145,
-        0.4145896785737839
+        1.0462165238751422,
+        0.40831970581504373
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -121,7 +121,7 @@
       "position": [
         0.0,
         0.05,
-        0.33555909576939846
+        0.3262635078640522
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,7 +137,8 @@
     "coat 역할 의상",
     "tray 정적 자세",
     "goggles 착용 소품",
-    "testrack 역할 소품"
+    "testrack 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "coat",
@@ -146,7 +147,7 @@
     "secondary": "goggles",
     "pose": "tray"
   },
-  "visualSignature": "둥근 곱슬 머리 · coat 역할 의상 · tray 정적 자세 · goggles 착용 소품 · testrack 역할 소품",
+  "visualSignature": "둥근 곱슬 머리 · coat 역할 의상 · tray 정적 자세 · goggles 착용 소품 · testrack 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -154,13 +155,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "1edca3215133c2b29dd463dd0faf5494a90fd5c16b02d095f2159dfe32fed181",
-  "fileSHA256": "05d21736ee90e1b7660759550251807fe0b99afc969a469c24c7005fcecd2993",
+  "geometrySHA256": "a1150fd7f319554ec9518b817572ec48aa2ee8965d436cd4ac5e4e10e9632a03",
+  "fileSHA256": "966247c4572dfef4716792d5da9d064e238fbac62739f3dab93a873ddf91ca4c",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "085-laboratory-researcher/ew3d-c132-laboratory-researcher-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

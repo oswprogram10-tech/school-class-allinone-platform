@@ -1,0 +1,52 @@
+{
+  "number": 513,
+  "assetId": "ew3d-bld-cct-c24-01-a-v1",
+  "candidateId": "C24-01",
+  "groupId": "C24",
+  "domain": "상업·생활",
+  "family": "생활 공공·위생·지역 지원",
+  "name": "우체국 영업소",
+  "koreanName": "우체국 영업소",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "civic",
+  "interiorType": "office",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "안내 입구·대기·위생 구역 분리",
+  "sourceRefs": [
+    "bca",
+    "industry"
+  ],
+  "glb": "C24/ew3d-bld-cct-c24-01-a-v1.glb",
+  "preview": "C24/ew3d-bld-cct-c24-01-a-v1-preview.png",
+  "rearPreview": "C24/ew3d-bld-cct-c24-01-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.92,
+    "depth": 6.15,
+    "height": 4.28
+  },
+  "dimensions": {
+    "width": 7.92,
+    "depth": 6.15,
+    "height": 4.28
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.275,
+    "side": "+Z"
+  },
+  "triangles": 491,
+  "bytes": 68124,
+  "geometrySHA256": "4aa85df540d3ec49bff66111b46a435d229273cfec0f921ff93815634ea4450d",
+  "fileSHA256": "af73904bed4dad94163d2d11426fdf1a3f3ec96845009186414b5957efbba753",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

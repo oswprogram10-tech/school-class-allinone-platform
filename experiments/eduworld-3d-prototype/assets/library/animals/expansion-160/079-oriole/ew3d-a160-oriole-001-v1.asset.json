@@ -30,15 +30,15 @@
     "depth": 0.356,
     "height": 0.281
   },
-  "triangles": 1052,
-  "bytes": 142648,
+  "triangles": 2032,
+  "bytes": 267020,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.03488487517667699,
-        0.24422170959793882,
-        0.1253670167904017
+        -0.0360321476738824,
+        0.24554680400136997,
+        0.12460444716330578
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.03488487517667699,
-        0.24422170959793882,
-        0.1253670167904017
+        0.03447404463388241,
+        0.24554680400136997,
+        0.1266819178833058
       ],
       "kind": "eye-reference",
       "normal": [
@@ -123,9 +123,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "노란 몸·어두운 날개·긴 부리"
+    "노란 몸·어두운 날개·긴 부리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 79,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "legCount": 2,
     "wingCount": 2,
@@ -136,12 +144,22 @@
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "3a16a43d03ab2c178d6beb3ca2f00993a18f48b3945d008573120dc136309fe1",
-  "fileSHA256": "d4dbe8d24abb0c4959a3887f9ea5cd535ad32aa24ec989e8bcb788085a43d711",
+  "geometrySHA256": "36db6cb533612509676512d09f5c0362b70f0490e0967c21b9e6ae3f974f6e98",
+  "fileSHA256": "2e5091342ec718e54947d2ee56b8f102a8875dcda5f024763c06aa1d4d0262f6",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "079-oriole/ew3d-a160-oriole-001-v1-side.png",
+  "visualSignature": "노란 몸·어두운 날개·긴 부리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 79,
+    "face": "옆눈을 어두운 점으로 선명하게",
+    "identity": "노란 얼굴과 비교적 긴 부리, 어두운 날개 유지",
+    "caution": "눈과 노란 머리의 대비를 잃지 않게 함"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

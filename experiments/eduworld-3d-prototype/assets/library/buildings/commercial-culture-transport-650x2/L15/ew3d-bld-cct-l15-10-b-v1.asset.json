@@ -1,0 +1,52 @@
+{
+  "number": 848,
+  "assetId": "ew3d-bld-cct-l15-10-b-v1",
+  "candidateId": "L15-10",
+  "groupId": "L15",
+  "domain": "문화·여가",
+  "family": "경기장·야외 운동 부속",
+  "name": "조정경기장 보트하우스",
+  "koreanName": "조정경기장 보트하우스",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "garage",
+  "interiorType": "workshop",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "관람석·선수 출입·장비 반입",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L15/ew3d-bld-cct-l15-10-b-v1.glb",
+  "preview": "L15/ew3d-bld-cct-l15-10-b-v1-preview.png",
+  "rearPreview": "L15/ew3d-bld-cct-l15-10-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 9.3744,
+    "depth": 6.8264,
+    "height": 4.73
+  },
+  "dimensions": {
+    "width": 9.3744,
+    "depth": 6.8264,
+    "height": 4.73
+  },
+  "entrance": {
+    "x": 3.7372,
+    "y": 0.18,
+    "z": 2.51865,
+    "side": "+Z"
+  },
+  "triangles": 926,
+  "bytes": 123036,
+  "geometrySHA256": "2dcecabbc01f990c0604b730ffe682d90edfe555d7f75773d425698e73c45946",
+  "fileSHA256": "f69df7739431391f69c3f29f85fe09e0c75efbb996ec800c9033ae948f364575",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

@@ -21,36 +21,36 @@
   "glb": "070-marine-field-researcher/ew3d-c132-marine-field-researcher-002-v1.glb",
   "preview": "070-marine-field-researcher/ew3d-c132-marine-field-researcher-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.9128,
-    "depth": 0.5443,
-    "height": 1.7634
+    "width": 0.9449,
+    "depth": 0.5252,
+    "height": 1.7493
   },
   "nominalBodyHeightGameUnits": 1.712,
-  "triangles": 1218,
-  "bytes": 164508,
+  "triangles": 3132,
+  "bytes": 405892,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.4030559723023658,
-        1.205216387766878,
-        0.13879746105020194
+        -0.41988953833157916,
+        1.251357018752621,
+        0.1641123959019831
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.31809809578765136,
-        0.9187305251009809,
-        0.13879746105020194
+        0.32887326797121874,
+        0.9539033011802768,
+        0.1641123959019831
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.031612233121754194,
-        1.5223266012694747,
-        0.1911552221581073
+        -0.019824545221519878,
+        1.574145587442334,
+        0.17233852974657
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.07507905366416616,
-        1.5223266012694747,
-        0.1911552221581073
+        0.06214959653152068,
+        1.574145587442334,
+        0.17233852974657
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        0.021733410271205983,
-        1.5015810732833235,
-        0.02025158684362377
+        0.021162525655000403,
+        1.5590677610688395,
+        0.04102809897549578
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        0.021733410271205983,
+        0.021162525655000403,
         0.0,
-        0.05482746682054241
+        0.07692768557905458
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.10965493364108483,
+        -0.11525590343852304,
         0.0,
-        0.0004939411425274112
+        0.020514049487747897
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.1531217541834968,
+        0.15758095474852385,
         0.0,
-        0.1091609924985574
+        0.13334132167036128
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        0.021733410271205983,
-        1.0076399307559145,
-        0.5932233121754182
+        0.021162525655000403,
+        1.0462165238751422,
+        0.6359355341201844
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        0.021733410271205983,
+        0.021162525655000403,
         0.05,
-        0.2721615695326024
+        0.2625798334431729
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -139,7 +139,8 @@
     "cap 머리 장비",
     "등에 붙은 fieldpack",
     "fieldpack 착용 소품",
-    "samples 역할 소품"
+    "samples 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "rain",
@@ -148,7 +149,7 @@
     "secondary": "fieldpack",
     "pose": "single"
   },
-  "visualSignature": "짧은 머리 · rain 역할 의상 · single 정적 자세 · cap 머리 장비 · 등에 붙은 fieldpack · fieldpack 착용 소품 · samples 역할 소품",
+  "visualSignature": "짧은 머리 · rain 역할 의상 · single 정적 자세 · cap 머리 장비 · 등에 붙은 fieldpack · fieldpack 착용 소품 · samples 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -156,13 +157,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "d363ab11d80d310686e03e7b536be68df057352a39cc0a79157d8a28187b053b",
-  "fileSHA256": "26ffacba82692dfebded210076311414afa81681973bac9f2720a9696f2397e1",
+  "geometrySHA256": "037be2ac8595ba0c5e4b25de479c6fdaa77e93b038f819c49783a692b219e706",
+  "fileSHA256": "aae15fa843f66631ddfd5cf86e6814d709d81604000acf847bd5a421fae0d149",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "070-marine-field-researcher/ew3d-c132-marine-field-researcher-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

@@ -3,21 +3,49 @@ import math
 import numpy as np
 from world_common import Asset,vec,norm,TAU
 from build_educational_props import hex_to_lin_rgba
+import animal_face_style as face_style
 
 CREAM='E8E2D3';DARK='56636B';BROWN='B69A7A';GREY='A1ADB0';GREEN='99B593';PINK='D6B1AB';GOLD='CDB784';BLUE='9EBAC7'
 
 class Animal(Asset):
     def __init__(self,n):
-        super().__init__(0);self.number=n;self.design=[];self.anatomy={};self.placement_mode='ground';self.size_notes=[]
+        super().__init__(0);self.number=n;self.design=[];self.anatomy={'faceStyleRevision':face_style.REV,'facePlanNumber':n,'humanFaceAdded':False,'faceEyeCountRepresented':0};self.placement_mode='ground';self.size_notes=[];self.face_eye_names=set()
     def feature(self,s):
         if s not in self.design:self.design.append(s)
+    def ell(self,p,r,color,mat=0,rings=5,sides=10):
+        # Slightly richer contours without abandoning the faceted game style.
+        soft_body=self.number in(136,139,140,144,159,160)
+        super().ell(p,r,color,mat,min(rings+(2 if soft_body else 1),9),min(sides+(4 if soft_body else 2),18))
     def ref(self,name,p,kind,**kw):self.anchor(name,vec(p).tolist(),kind=kind,**kw)
+    def head(self,p,r,color,mat=0,rings=5,sides=10):
+        self.ell(p,r,color,mat,rings=min(rings+1,8),sides=min(sides+2,16))
+    def eye(self,p,r,normal=None,name=None,color=DARK,compound=False):
+        p=vec(p)
+        if normal is None:normal=norm(((-1 if p[0]<0 else 1)*.80,.10,.60))
+        face_style.eye(self,p,r,normal,name or ('eye.left' if p[0]<0 else 'eye.right'),color,compound)
 
 def rod(m,a,b,r=.025,color=BROWN,r1=None,sides=8):m.cyl(a,b,r,color,0,sides,r1=r1)
 
 def tube(m,points,radii,color=BROWN,sides=8):
     if isinstance(radii,(int,float)):radii=[radii]*len(points)
-    for i,(a,b) in enumerate(zip(points,points[1:])):rod(m,a,b,radii[i],color,radii[i+1],sides)
+    # One connected swept surface: old individually capped rods made angular,
+    # disconnected-looking tails, necks and tentacles at every change of direction.
+    pts=list(map(vec,points));samples=[];rs=[]
+    for i in range(len(pts)-1):
+        a,b=pts[i:i+2];ta=(b-(pts[i-1] if i else a))*.5;tb=((pts[i+2] if i+2<len(pts) else b)-a)*.5
+        for t in np.linspace(0,1,4,endpoint=False):
+            samples.append((2*t**3-3*t*t+1)*a+(t**3-2*t*t+t)*ta+(-2*t**3+3*t*t)*b+(t**3-t*t)*tb)
+            rs.append(float(radii[i]*(1-t)+radii[i+1]*t))
+    samples.append(pts[-1]);rs.append(float(radii[-1]));rings=[];previous=None
+    for i,(p,r) in enumerate(zip(samples,rs)):
+        tangent=norm(samples[min(i+1,len(samples)-1)]-samples[max(0,i-1)])
+        if previous is None:u=norm(np.cross(tangent,(0,1,0) if abs(tangent[1])<.9 else (1,0,0)))
+        else:u=norm(previous-tangent*float(previous@tangent))
+        previous=u;v=np.cross(tangent,u)
+        rings.append([p+max(r,1e-6)*(u*math.cos(j*TAU/sides)+v*math.sin(j*TAU/sides)) for j in range(sides)])
+    for i,(a,b) in enumerate(zip(rings,rings[1:])):
+        for j in range(sides):m.face([a[j],a[(j+1)%sides],b[(j+1)%sides],b[j]],color,0,(samples[i]+samples[i+1])/2)
+    m.face(rings[0],color,0,samples[0]+(samples[1]-samples[0]));m.face(rings[-1],color,0,samples[-1]+(samples[-2]-samples[-1]))
 
 def ell_between(m,a,b,rx,rz,color=BROWN,rings=5,sides=10):
     a,b=vec(a),vec(b);d=b-a;length=float(np.linalg.norm(d));assert length>1e-7
@@ -34,13 +62,11 @@ def sheet(m,points,thickness=.015,color=CREAM):
         for t in ts:m.add_tri(mat,*(p0+u*p[0]+n*p[1]+v*p[2] for p in map(vec,t[:3])),t[4])
 
 def eyes(m,c,r,color=DARK,front=False):
-    c,r=vec(c),vec(r);er=min(r[0],r[1])*.11
+    c,r=vec(c),vec(r);er=min(r[0],r[1])*.085
     for s in(-1,1):
         unit=norm((s*.8,.14,.60)) if not front else norm((s*.40,.08,.913))
         pos=c+r*unit
-        m.ell(pos,(er*1.2,er*1.3,er),CREAM,2,rings=3,sides=7)
-        pupil=pos+unit*er*.72;m.ell(pupil,(er*.65,er*.85,er*.65),color,2,rings=3,sides=6)
-        m.ref('eye.'+('left' if s<0 else 'right'),pupil,'eye-reference',normal=unit.tolist())
+        m.eye(pos,(er*1.3,er,er*.75),unit,'eye.'+('left' if s<0 else 'right'),color)
     m.anatomy['eyeCountRepresented']=2
 
 def ear(m,p,size=(.09,.17,.055),color=BROWN,kind='point'):
@@ -51,13 +77,50 @@ def ear(m,p,size=(.09,.17,.055),color=BROWN,kind='point'):
         q=[p+[-w,-h*.4,0],p+[w,-h*.4,0],p+[0,h,d*.15]];sheet(m,q,d,color)
         sheet(m,[p+[-w*.52,-h*.25,d*.53],p+[w*.52,-h*.25,d*.53],p+[0,h*.62,d*.55]],d*.12,PINK)
 
+def leg_posture_for(n):
+    """Art-directed resting poses, not a single skeletal zigzag for all mammals."""
+    if n in(41,44,45):return 'columnar-standing'
+    if n in(1,2,3,4,5,6,7,8,25,26,27,28,29,30,31,32,42,43,46,47,48):return 'ungulate-standing'
+    if n in(9,10,33,34,37,38,39,40):return 'digitigrade-standing'
+    if n in(11,14,17,18):return 'folded-hind-rest'
+    if n in(12,13,16,19,20,52,54):return 'compact-rest'
+    if n in(15,53):return 'low-standing'
+    return 'plantigrade-standing'
+
 def leg(m,name,root,knee,foot,width=.065,color=BROWN,hoof=False,toes=0):
     root,knee,foot=map(vec,(root,knee,foot));fh=max(width*.65,.018)
-    end=foot+[0,fh,0];tube(m,[root,knee,end],[width,width*.75,width*.62],color)
+    end=foot+[0,fh,0]
+    posture=getattr(m,'leg_posture',None)
+    mammal=posture is not None
+    if mammal:
+        high=float(root[1]-foot[1]);hind=name.startswith('hind')
+        # Work from the weight-bearing root-to-foot line. Offsets below are
+        # silhouette choices in game units, not measured anatomical constants.
+        def along(t):return root*(1-t)+end*t
+        if posture=='folded-hind-rest' and hind:
+            knee=root+vec((0,-high*.30,high*.38))
+            hock=root+vec((0,-high*.77,-high*.14))
+        else:
+            bend={'columnar-standing':(.004,.004),'ungulate-standing':(.025,.020),
+                  'digitigrade-standing':(.095,.070),'plantigrade-standing':(.050,.035),
+                  'compact-rest':(.060,.040),'low-standing':(.060,.040),
+                  'folded-hind-rest':(.020,.010)}[posture]
+            knee=along(.36)+vec((0,0,high*(bend[0] if hind else -bend[0]*.30)))
+            hock=along(.78)+vec((0,0,-high*(bend[1] if hind else bend[1]*.20)))
+        ell_between(m,root,knee,width*(1.42 if hind else 1.12),width*(1.30 if hind else 1.04),color,rings=5,sides=10)
+        tube(m,[root,knee,hock,end],[width*1.10,width*.77,width*.46,width*.43],color,sides=10)
+        m.ref(name+'.knee',knee,'joint-reference',anatomicalJoint='stifle' if hind else 'elbow')
+        m.ref(name+'.hock',hock,'joint-reference',anatomicalJoint='hock' if hind else 'carpus')
+        m.anatomy.update({'legPosture':posture,'legPostureRevision':'2026-10-27-species-stance-r3'})
+    else:tube(m,[root,knee,end],[width,width*.75,width*.62],color)
     if hoof:
-        m.box(foot+[0,fh*.52,.015],(width*1.6,fh*1.04,width*2.0),DARK)
-        m.box(foot+[0,fh*.55,width*.84],(width*.10,fh*.85,width*.22),color)
-    else:m.ell(foot+[0,fh*.57,width*.30],(width*.98,fh*.57,width*1.55),color,rings=3,sides=8)
+        m.ell(foot+[0,fh*.60,width*.15],(width*.90,fh*.60,width*1.13),DARK,rings=4,sides=10)
+        if getattr(m,'number',0) not in(5,6,43):
+            rod(m,foot+[0,fh*.22,width*1.24],foot+[0,fh*.83,width*1.13],width*.045,color,sides=6)
+    else:
+        m.ell(foot+[0,fh*.57,width*.30],(width*.98,fh*.57,width*1.55),color,rings=4,sides=10)
+        if mammal and getattr(m,'number',0) in(9,10,21,22,23,33,34,35,36,37,38,39,40):
+            for j in range(3):m.ell(foot+[(j-1)*width*.51,fh*.37,width*1.27],(width*.31,fh*.35,width*.43),color,rings=3,sides=6)
     if toes:
         for j in range(toes):
             x=(j-(toes-1)/2)*width*.42

@@ -27,18 +27,18 @@
   "preview": "063-sea-lion/ew3d-a160-sea-lion-001-v1-preview.png",
   "dimensionsGameUnits": {
     "width": 1.1838,
-    "depth": 2.014,
+    "depth": 2.0241,
     "height": 1.069
   },
-  "triangles": 440,
-  "bytes": 64484,
+  "triangles": 848,
+  "bytes": 116800,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.1624540755776625,
-        0.8816220633893204,
-        0.9476797804016475
+        -0.1676528926230917,
+        0.8877240365210166,
+        0.9390263251417086
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.1624540755776624,
-        0.8816220633893204,
-        0.9476797804016475
+        0.16045748622309158,
+        0.8877240365210166,
+        0.9486202003417086
       ],
       "kind": "eye-reference",
       "normal": [
@@ -80,7 +80,7 @@
       "position": [
         0.0,
         0.5345165824135987,
-        1.007004941659507
+        1.0120622947035178
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -99,21 +99,39 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "귀바퀴·세운 가슴·긴 앞지느러미"
+    "귀바퀴·세운 가슴·긴 앞지느러미",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 63,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.19,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "foreFlipperCount": 2,
     "hindFlipperCount": 2
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "95cc2ab2390240409fc2ae42daaf8e90cc2c84e8ad81bbcadb8bf272098b302e",
-  "fileSHA256": "e6c83f5289f7524375faa7c18a03cb187f548b2c2d969bd3c2982ee04087a70e",
+  "geometrySHA256": "176056508806aba77d6f163eafe6666301e4aa6552b45b6d4ce3431272d1b78a",
+  "fileSHA256": "557d901c21419d3b59514ba3d2c3674557b3e62ecfaa6f8d9464d631f7de5011",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "063-sea-lion/ew3d-a160-sea-lion-001-v1-side.png",
+  "visualSignature": "귀바퀴·세운 가슴·긴 앞지느러미 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 63,
+    "face": "동그란 눈과 넓은 코 주변을 부드럽게",
+    "identity": "작은 귀바퀴와 길쭉한 주둥이를 유지",
+    "caution": "바다표범과 얼굴·귀 구조를 완전히 동일하게 하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

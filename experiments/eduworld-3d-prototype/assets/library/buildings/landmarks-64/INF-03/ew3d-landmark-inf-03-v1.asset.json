@@ -1,0 +1,53 @@
+{
+  "candidateId": "INF-03",
+  "assetId": "ew3d-landmark-inf-03-v1",
+  "phase": 3,
+  "koreanName": "미요 대교",
+  "englishName": "Millau Viaduct",
+  "group": "교통·인프라",
+  "glb": "INF-03/ew3d-landmark-inf-03-v1.glb",
+  "preview": "INF-03/ew3d-landmark-inf-03-v1-preview.png",
+  "sidePreview": "INF-03/ew3d-landmark-inf-03-v1-side.png",
+  "rearPreview": "INF-03/ew3d-landmark-inf-03-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 48.02,
+    "depth": 4.0,
+    "height": 14.0
+  },
+  "triangles": 1764,
+  "bytes": 227792,
+  "fileSHA256": "553ec1b44ab56aea3902fa53f319733159d262d57e9bf94e54a5881aa2d2574f",
+  "geometrySHA256": "d4f47bee8fd0b90751b5398fd4fc17790cc3ea27dbddd2e14e6ba1a59480d342",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 0.0,
+    "side": "+Z",
+    "source": "authored ground approach"
+  },
+  "interiorType": "none",
+  "collisionRecommendation": "non-blocking decorative open structure; no indoor portal",
+  "recommendedDisplayScale": 0.55,
+  "designFeatures": [
+    "반복 교각·주탑·사장 케이블",
+    "교각 한 구간 모듈과 긴 전체형을 구분",
+    "교량 구조물; 지형·도로 연결 별도"
+  ],
+  "landmarkStructure": {
+    "piers": 7,
+    "cableStayed": true,
+    "staticWholeSpan": true
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.greisch.com/en/projet/millau-viaduct/"
+  ],
+  "sourceScope": "교량 구조물; 지형·도로 연결 별도",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "phase 3 ready for user review"
+}

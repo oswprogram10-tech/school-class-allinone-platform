@@ -27,18 +27,31 @@
   "preview": "106-pond-frog/ew3d-a160-pond-frog-001-v1-preview.png",
   "dimensionsGameUnits": {
     "width": 0.116,
-    "depth": 0.0995,
+    "depth": 0.1012,
     "height": 0.0616
   },
-  "triangles": 1978,
-  "bytes": 260064,
+  "triangles": 3120,
+  "bytes": 406632,
   "frontAxis": "+Z",
   "anchors": {
+    "eye.left": {
+      "position": [
+        -0.02019853078678777,
+        0.05911387229366249,
+        0.04798425279629534
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.2193320543028929,
+        0.3589069979501884,
+        0.9072371337074207
+      ]
+    },
     "hind.-1.root": {
       "position": [
         -0.020999999999999998,
         0.0324,
-        -0.027297080553099318
+        -0.027465351026348568
       ],
       "kind": "limb-root"
     },
@@ -46,7 +59,7 @@
       "position": [
         -0.0528,
         0.0035099999999999997,
-        -0.04409708055309931
+        -0.04426535102634857
       ],
       "kind": "limb-tip"
     },
@@ -54,7 +67,7 @@
       "position": [
         -0.0528,
         0.0,
-        -0.04409708055309931
+        -0.04426535102634857
       ],
       "kind": "ground-contact"
     },
@@ -62,7 +75,7 @@
       "position": [
         -0.020999999999999998,
         0.0324,
-        0.015902919446900678
+        0.015734648973651427
       ],
       "kind": "limb-root"
     },
@@ -70,7 +83,7 @@
       "position": [
         -0.0372,
         0.0035099999999999997,
-        0.03270291944690068
+        0.03253464897365142
       ],
       "kind": "limb-tip"
     },
@@ -78,15 +91,28 @@
       "position": [
         -0.0372,
         0.0,
-        0.03270291944690068
+        0.03253464897365142
       ],
       "kind": "ground-contact"
+    },
+    "eye.right": {
+      "position": [
+        0.01800383675542293,
+        0.05911387229366249,
+        0.0485148381665154
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.2193320543028929,
+        0.3589069979501884,
+        0.9072371337074207
+      ]
     },
     "hind.1.root": {
       "position": [
         0.020999999999999998,
         0.0324,
-        -0.027297080553099318
+        -0.027465351026348568
       ],
       "kind": "limb-root"
     },
@@ -94,7 +120,7 @@
       "position": [
         0.0528,
         0.0035099999999999997,
-        -0.04409708055309931
+        -0.04426535102634857
       ],
       "kind": "limb-tip"
     },
@@ -102,7 +128,7 @@
       "position": [
         0.0528,
         0.0,
-        -0.04409708055309931
+        -0.04426535102634857
       ],
       "kind": "ground-contact"
     },
@@ -110,7 +136,7 @@
       "position": [
         0.020999999999999998,
         0.0324,
-        0.015902919446900678
+        0.015734648973651427
       ],
       "kind": "limb-root"
     },
@@ -118,7 +144,7 @@
       "position": [
         0.0372,
         0.0035099999999999997,
-        0.03270291944690068
+        0.03253464897365142
       ],
       "kind": "limb-tip"
     },
@@ -126,7 +152,7 @@
       "position": [
         0.0372,
         0.0,
-        0.03270291944690068
+        0.03253464897365142
       ],
       "kind": "ground-contact"
     },
@@ -142,7 +168,7 @@
       "position": [
         0.0,
         0.03078,
-        0.04972571318277508
+        0.050605694067739
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -161,9 +187,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "등 반점·강한 접힌 뒷다리·넓은 입"
+    "등 반점·강한 접힌 뒷다리·넓은 입",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 106,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.12,
+    "eyeStyle": "small rounded eye; species position retained",
     "legCount": 4,
     "frontDigitsPerFoot": 4,
     "hindDigitsPerFoot": 5,
@@ -172,12 +206,22 @@
   },
   "recommendedDisplayScale": 2.5869205298013243,
   "appliedScale": 1.0,
-  "geometrySHA256": "084015ffd76d8552e2ef2f4931dea535330794beb847dc429a0424695538463d",
-  "fileSHA256": "353a883271c81c3abb6a485e8037b51ef5c50eb70440c6090c22a7e977a46c94",
+  "geometrySHA256": "db94521d6396543332e1101731192fe1466f3af285cad2628db723299893033e",
+  "fileSHA256": "2a6dad1dabcc94e27cad92bc3a7678387bdb7824f59b38bb813010dec386890f",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "106-pond-frog/ew3d-a160-pond-frog-001-v1-side.png",
+  "visualSignature": "등 반점·강한 접힌 뒷다리·넓은 입 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 106,
+    "face": "위쪽 눈과 눈동자를 부드럽게 키움",
+    "identity": "넓은 입과 등 반점, 접힌 뒷다리 유지",
+    "caution": "반점을 지우거나 두꺼비처럼 피부 돌기를 추가하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

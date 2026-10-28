@@ -1,0 +1,52 @@
+{
+  "number": 937,
+  "assetId": "ew3d-bld-cct-l19-07-a-v1",
+  "candidateId": "L19-07",
+  "groupId": "L19",
+  "domain": "문화·여가",
+  "family": "휴양·치유·야외 레저",
+  "name": "해수욕장 편의동",
+  "koreanName": "해수욕장 편의동",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "lodge",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "접수·탈의·장비대여·지형 연결",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L19/ew3d-bld-cct-l19-07-a-v1.glb",
+  "preview": "L19/ew3d-bld-cct-l19-07-a-v1-preview.png",
+  "rearPreview": "L19/ew3d-bld-cct-l19-07-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.53,
+    "depth": 5.78,
+    "height": 3.8983
+  },
+  "dimensions": {
+    "width": 6.53,
+    "depth": 5.78,
+    "height": 3.8983
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.065,
+    "side": "+Z"
+  },
+  "triangles": 1244,
+  "bytes": 163024,
+  "geometrySHA256": "88545e4a6373c1bf0ad37dd36908c92e8cf4808faee6209f4d8dbf485b60cd6b",
+  "fileSHA256": "839bfd521d0a32841fb46f060b14c32db7c1db0b35ea52595a658642387a5926",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

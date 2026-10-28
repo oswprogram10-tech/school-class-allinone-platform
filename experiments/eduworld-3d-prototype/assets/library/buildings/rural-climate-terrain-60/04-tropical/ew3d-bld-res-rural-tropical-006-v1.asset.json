@@ -1,0 +1,66 @@
+{
+  "number": 36,
+  "family": "tropical",
+  "group": "열대·다우",
+  "name": "고상 통풍 주택",
+  "slug": "raised-hip",
+  "features": "짧은 기둥·높은 마루·큰 모임지붕",
+  "assetId": "ew3d-bld-res-rural-tropical-006-v1",
+  "glb": "04-tropical/ew3d-bld-res-rural-tropical-006-v1.glb",
+  "dimensions": {
+    "width": 4.3,
+    "depth": 5.1402,
+    "height": 3.5
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 2.62989,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 1034,
+  "bytes": 136456,
+  "geometrySHA256": "efec89e3e9f4e08c7b9ddc41ae501aa27fdcbe789e86526e388d25abd4307d5b",
+  "fileSHA256": "c2b7d5d3a40a0788efa4ad63c9654e6ff51dd4a07b7fe1bef369f696a85657db",
+  "preview": "04-tropical/ew3d-bld-res-rural-tropical-006-v1-preview.png",
+  "rearPreview": "04-tropical/ew3d-bld-res-rural-tropical-006-v1-rear.png",
+  "koreanName": "고상 통풍 주택",
+  "englishName": "rural tropical raised-hip",
+  "dimensionsGameUnits": {
+    "width": 4.3,
+    "depth": 5.1402,
+    "height": 3.5
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.75,
+        -0.8201
+      ],
+      "size": [
+        3.8,
+        1.8,
+        3
+      ],
+      "rotation": 0
+    }
+  ]
+}

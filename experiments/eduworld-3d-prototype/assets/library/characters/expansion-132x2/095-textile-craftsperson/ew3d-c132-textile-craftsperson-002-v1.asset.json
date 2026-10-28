@@ -21,36 +21,36 @@
   "glb": "095-textile-craftsperson/ew3d-c132-textile-craftsperson-002-v1.glb",
   "preview": "095-textile-craftsperson/ew3d-c132-textile-craftsperson-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 1.0118,
-    "depth": 0.5414,
+    "width": 1.0506,
+    "depth": 0.4989,
     "height": 1.712
   },
   "nominalBodyHeightGameUnits": 1.712,
-  "triangles": 1286,
-  "bytes": 172944,
+  "triangles": 3200,
+  "bytes": 414348,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.3379747482617872,
-        1.205216387766878,
-        0.1471944604731679
+        -0.3509138090813476,
+        1.251357018752621,
+        0.12122343173134904
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.38317931982823,
-        0.9187305251009809,
-        0.1471944604731679
+        0.3978489972214503,
+        0.9539033011802768,
+        0.12122343173134904
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        0.03346899091882442,
-        1.5223266012694747,
-        0.19955222158107325
+        0.04915118402871172,
+        1.574145587442334,
+        0.12944956557593595
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.14016027770474476,
-        1.5223266012694747,
-        0.19955222158107325
+        0.1311253257817523,
+        1.574145587442334,
+        0.12944956557593595
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        0.0868146343117846,
-        1.5015810732833235,
-        0.028648586266589726
+        0.090138254905232,
+        1.5590677610688395,
+        -0.0018608651951382699
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        0.0868146343117846,
+        0.090138254905232,
         0.0,
-        0.06322446624350836
+        0.034038721408420534
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.04457370960050622,
+        -0.046280174188291445,
         0.0,
-        0.008890940565493367
+        -0.022374914682886153
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.21820297822407542,
+        0.22655668399875545,
         0.0,
-        0.11755799192152336
+        0.09045235749972722
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        0.0868146343117846,
-        1.0076399307559145,
-        0.6016203115983842
+        0.090138254905232,
+        1.0462165238751422,
+        0.5930465699495504
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        0.0868146343117846,
+        0.090138254905232,
         0.05,
-        0.27067974610502016
+        0.24943624102977335
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,7 +137,8 @@
     "apron 역할 의상",
     "single 정적 자세",
     "pouch 착용 소품",
-    "knitting 역할 소품"
+    "knitting 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "apron",
@@ -146,7 +147,7 @@
     "secondary": "pouch",
     "pose": "single"
   },
-  "visualSignature": "뒤로 묶은 머리 · apron 역할 의상 · single 정적 자세 · pouch 착용 소품 · knitting 역할 소품",
+  "visualSignature": "뒤로 묶은 머리 · apron 역할 의상 · single 정적 자세 · pouch 착용 소품 · knitting 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -154,13 +155,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "b76a7b379bd97f0f515455b3761af304ed67a2af6b333ff0773d4315201bf40f",
-  "fileSHA256": "5f8de820d1f4fb392e90fcb92f9213ea181563cf04988ada221c188c236178bf",
+  "geometrySHA256": "982b348b55052b7438daae154f3134f8865752a8c4507ed6a9d3af64ad336073",
+  "fileSHA256": "0ffb776784b9e2fcfdf936cbdaa1a836e4ce227994d0b2e340236f25069da70a",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "095-textile-craftsperson/ew3d-c132-textile-craftsperson-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

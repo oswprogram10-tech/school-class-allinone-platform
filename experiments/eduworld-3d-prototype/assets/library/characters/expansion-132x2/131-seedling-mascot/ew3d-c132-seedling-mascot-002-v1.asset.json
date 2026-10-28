@@ -21,13 +21,13 @@
   "glb": "131-seedling-mascot/ew3d-c132-seedling-mascot-002-v1.glb",
   "preview": "131-seedling-mascot/ew3d-c132-seedling-mascot-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.784,
+    "width": 0.7699,
     "depth": 0.4295,
     "height": 1.17
   },
   "nominalBodyHeightGameUnits": null,
-  "triangles": 530,
-  "bytes": 76312,
+  "triangles": 1346,
+  "bytes": 179328,
   "frontAxis": "+Z",
   "anchors": {
     "feet": {
@@ -110,7 +110,8 @@
   "regions": [],
   "designFeatures": [
     "씨앗 몸통 새싹 친구",
-    "독자 창작 정적 마스코트"
+    "독자 창작 정적 마스코트",
+    "마스코트 고유 형태 유지·둥근 손발·분절 팔 연결 보강"
   ],
   "roleConfiguration": {
     "wear": "fictional-mascot",
@@ -119,7 +120,7 @@
     "secondary": "integrated",
     "pose": "role-pose"
   },
-  "visualSignature": "씨앗 몸통 새싹 친구 · 독자 창작 정적 마스코트",
+  "visualSignature": "씨앗 몸통 새싹 친구 · 독자 창작 정적 마스코트 · 마스코트 고유 형태 유지·둥근 손발·분절 팔 연결 보강",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -127,13 +128,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "7af9e24ce5a6cc61072dc2a94caeef765297c82ae2f9caa95d25a897253144e3",
-  "fileSHA256": "3b95e5180fdb3f2b7367947bf02c90a31b08fb2382c6f8a5b58b803084eebd09",
+  "geometrySHA256": "a01e2bed8de91c97436e294e3a6717c5a9709819977a141f0b718e32dc5c8029",
+  "fileSHA256": "f28cc20a3d5272625235b3750388e1a3fd25b61414560a34f503ca0be7629ac9",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "fictional-mascot"
+  "characterKind": "fictional-mascot",
+  "sidePreview": "131-seedling-mascot/ew3d-c132-seedling-mascot-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

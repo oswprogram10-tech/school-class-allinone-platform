@@ -1,0 +1,52 @@
+{
+  "number": 819,
+  "assetId": "ew3d-bld-cct-l14-04-a-v1",
+  "candidateId": "L14-04",
+  "groupId": "L14",
+  "domain": "문화·여가",
+  "family": "수영·물놀이",
+  "name": "수중잠수 훈련관",
+  "koreanName": "수중잠수 훈련관",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "aquatic",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물/복합시설 후보",
+  "visualFocus": "장스팬 지붕·수조·탈의·설비동",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L14/ew3d-bld-cct-l14-04-a-v1.glb",
+  "preview": "L14/ew3d-bld-cct-l14-04-a-v1-preview.png",
+  "rearPreview": "L14/ew3d-bld-cct-l14-04-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 11.025,
+    "depth": 10.615,
+    "height": 4.68
+  },
+  "dimensions": {
+    "width": 11.025,
+    "depth": 10.615,
+    "height": 4.68
+  },
+  "entrance": {
+    "x": -0.0225,
+    "y": 0.18,
+    "z": 4.8575,
+    "side": "+Z"
+  },
+  "triangles": 900,
+  "bytes": 119688,
+  "geometrySHA256": "4c4d468c5105e65191e9019723f268654aae5c6be936f5dd0d621372957beb32",
+  "fileSHA256": "5af7d7c64844ff38793fbe73f29405d39ebaa1ee230c7e8e10eb9badd6d6bfb1",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

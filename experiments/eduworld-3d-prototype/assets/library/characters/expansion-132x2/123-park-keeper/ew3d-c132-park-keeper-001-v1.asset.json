@@ -21,36 +21,36 @@
   "glb": "123-park-keeper/ew3d-c132-park-keeper-001-v1.glb",
   "preview": "123-park-keeper/ew3d-c132-park-keeper-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.7785,
-    "depth": 0.4547,
-    "height": 1.784
+    "width": 0.8042,
+    "depth": 0.3494,
+    "height": 1.7698
   },
   "nominalBodyHeightGameUnits": 1.732,
-  "triangles": 1398,
-  "bytes": 187144,
+  "triangles": 3312,
+  "bytes": 428556,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.2803538396994648,
-        0.9294633583381419,
-        0.037478361223312176
+        -0.29315638367982744,
+        0.965047031334252,
+        0.04633263435384338
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.28931725089488025,
-        0.9294633583381419,
-        0.0924466243508367
+        0.29832405487987534,
+        0.965047031334252,
+        0.10340530824995504
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.06447847905318665,
-        1.5401107905366413,
-        0.1454160415464512
+        -0.054447330896890536,
+        1.5925351386975013,
+        0.11172754178898807
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.0434592012699524,
-        1.5401107905366413,
-        0.1454160415464512
+        0.028484452699059373,
+        1.5925351386975013,
+        0.11172754178898807
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.010509638891617129,
-        1.5191229082515867,
-        -0.027484131563762254
+        -0.012981439098915581,
+        1.5772811694925406,
+        -0.02111688934156132
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.010509638891617129,
+        -0.012981439098915581,
         0.0,
-        0.007495672244662445
+        0.015202084955964291
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.1254432799764411,
+        -0.13231521179078543,
         0.0,
-        0.007495672244662445
+        0.015202084955964291
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.10442400219320687,
+        0.10635233359295428,
         0.0,
-        0.007495672244662445
+        0.015202084955964291
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.010509638891617129,
-        1.0194114252740911,
-        0.5521811886901326
+        -0.012981439098915581,
+        1.058438679527889,
+        0.5807403990174345
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.010509638891617129,
+        -0.012981439098915581,
         0.05,
-        0.22736872475476053
+        0.1746942663710982
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -139,7 +139,8 @@
     "cap 머리 장비",
     "keys 착용 소품",
     "picker 손 도구",
-    "picker 역할 소품"
+    "picker 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "vest",
@@ -148,7 +149,7 @@
     "secondary": "keys",
     "pose": "single"
   },
-  "visualSignature": "둥근 곱슬 머리 · vest 역할 의상 · single 정적 자세 · cap 머리 장비 · keys 착용 소품 · picker 손 도구 · picker 역할 소품",
+  "visualSignature": "둥근 곱슬 머리 · vest 역할 의상 · single 정적 자세 · cap 머리 장비 · keys 착용 소품 · picker 손 도구 · picker 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -156,13 +157,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "799c028b1dbc9e0e6991c5a4777df60207224cdbefd45cf01fcfbf16b8573010",
-  "fileSHA256": "a881042ebc78ef000637a73f4ad7382942746b1fbc61b7a68879e1f1987803c2",
+  "geometrySHA256": "e906f0934ced07ed6297f52227403316cbe80bff78d3218691d52a2823f1c333",
+  "fileSHA256": "c04c329a8ebc05c943bd6c8d4013ff5a4eacb0179a1d336a9160a280d26a1dcf",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "123-park-keeper/ew3d-c132-park-keeper-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

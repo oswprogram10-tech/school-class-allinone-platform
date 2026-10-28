@@ -1,0 +1,68 @@
+{
+  "number": 164,
+  "researchId": "MF-245",
+  "assetId": "ew3d-fac-mf-245-v1",
+  "name": "언어치료실",
+  "field": "의료·돌봄",
+  "family": "healthcare",
+  "group": "interior.facility.healthcare",
+  "features": "소규모 치료 부스·관찰창",
+  "drawnFunctionalFeatures": [
+    "table",
+    "room"
+  ],
+  "assetUnit": "부속동/실내 모듈",
+  "catalogueCategory": "interior-module",
+  "glb": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-245-v1.glb",
+  "gamePath": "assets/library/interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-245-v1.glb",
+  "dimensions": {
+    "width": 2.648,
+    "depth": 2.3,
+    "height": 1.65
+  },
+  "entrance": null,
+  "interiorType": null,
+  "triangles": 312,
+  "bytes": 43972,
+  "geometrySHA256": "111ec0fec6cc8f83ad435a5bc0a011d8a9fb1cdc75d310b39fdaf2943e3723c4",
+  "fileSHA256": "ecda67f3ff837bfed54f58982bf4e3ec2c456414ef987e3eedc0952cf9d794ae",
+  "preview": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-245-v1-oblique.png",
+  "frontPreview": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-245-v1-front.png",
+  "sidePreview": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-245-v1-side.png",
+  "sourceRefs": [
+    "hbn"
+  ],
+  "status": "기존 모델의 세분화·보강 후보",
+  "supplement": false,
+  "koreanName": "언어치료실",
+  "dimensionsGameUnits": {
+    "width": 2.648,
+    "depth": 2.3,
+    "height": 1.65
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": false,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "실내 입실 기능과 연동할 부속 구역. 독립 외관을 억지로 만들지 않음.",
+  "comparison": {
+    "name": "재활치료센터 · A · 기본형",
+    "id": "model:ew3d-bld-cct-c15-11-a-v1",
+    "assetId": "ew3d-bld-cct-c15-11-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/C15/ew3d-bld-cct-c15-11-a-v1.glb"
+  },
+  "differences": "보유 명세의 ‘재활치료센터’와 비교해 소규모 치료 부스·관찰창의 전용 구성은 명시되지 않았다. 동일 기능군의 전용 구역·설비를 분리하는 보강안이며 완전히 새로운 건물 유형으로 합산하면 안 된다.",
+  "collisionRecommendation": "nonblocking interior display module"
+}

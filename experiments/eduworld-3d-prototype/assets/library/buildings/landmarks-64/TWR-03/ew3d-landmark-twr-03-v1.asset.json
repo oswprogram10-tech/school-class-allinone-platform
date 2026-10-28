@@ -1,0 +1,138 @@
+{
+  "candidateId": "TWR-03",
+  "assetId": "ew3d-landmark-twr-03-v1",
+  "phase": 3,
+  "koreanName": "도쿄 스카이트리",
+  "englishName": "Tokyo Skytree",
+  "group": "전망·기념탑",
+  "glb": "TWR-03/ew3d-landmark-twr-03-v1.glb",
+  "preview": "TWR-03/ew3d-landmark-twr-03-v1-preview.png",
+  "sidePreview": "TWR-03/ew3d-landmark-twr-03-v1-side.png",
+  "rearPreview": "TWR-03/ew3d-landmark-twr-03-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.8211,
+    "depth": 7.6,
+    "height": 36.0
+  },
+  "triangles": 13295,
+  "bytes": 1683988,
+  "fileSHA256": "5b6e4e8b442cf77e8bd5747c8c5e15d9526a79ff9c2be7b2d7336f4d27050b86",
+  "geometrySHA256": "e23c54ea3596fb88ba98f5093fe95688d711c6520273e52bfb0d9717b193b155",
+  "entrance": {
+    "x": -0.11055,
+    "y": 0,
+    "z": 3.64876,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "office",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "삼각→원형 단면 전환·전망층",
+    "단면 전환과 두 전망층의 높이 차이 강조",
+    "타워 본체; 상업단지는 별도"
+  ],
+  "landmarkStructure": {
+    "triangularBaseToRoundShaft": true,
+    "observationHeads": 2,
+    "openLattice": true
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.tokyo-skytree.jp/about/design/"
+  ],
+  "sourceScope": "타워 본체; 상업단지는 별도",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "twr-03-lattice",
+    "description": "삼각 격자 다리에 연결하는 유리 전실",
+    "kind": "lattice",
+    "canopy": "faceted",
+    "surround": "white",
+    "leafMaterial": "blueframe",
+    "leafWidth": 1.45,
+    "leafHeight": 1.95,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      -0.11054949415112869,
+      1.155,
+      3.5287570955247882
+    ],
+    "portalBounds": {
+      "min": [
+        -1.0155494941511287,
+        0.18,
+        2.7169700721808105
+      ],
+      "max": [
+        0.7944505058488713,
+        2.35,
+        3.453757095524788
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.6615494941511286,
+        1.05,
+        3.2501338996766953
+      ],
+      [
+        -0.11054949415112869,
+        0.34,
+        3.333757095524788
+      ],
+      [
+        -0.11054949415112869,
+        0.65,
+        3.300819595524788
+      ],
+      [
+        -0.11054949415112869,
+        1.05,
+        3.258319595524788
+      ],
+      [
+        -0.11054949415112869,
+        1.5,
+        3.210507095524788
+      ],
+      [
+        -0.11054949415112869,
+        1.85,
+        3.173319595524788
+      ],
+      [
+        0.44045050584887124,
+        0.65,
+        2.8569700721808107
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 13132,
+      "matchedOriginalBodyTriangles": 13132,
+      "sourceToPreviousOffset": [
+        0.11054949415112869,
+        0.0,
+        0.10599999999999987
+      ],
+      "sourceToCurrentOffset": [
+        0.11054949415112869,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      -0.11054949415112869,
+      0.86,
+      3.819
+    ]
+  }
+}

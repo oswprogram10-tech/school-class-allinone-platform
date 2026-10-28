@@ -21,36 +21,36 @@
   "glb": "014-school-office-staff/ew3d-c132-school-office-staff-002-v1.glb",
   "preview": "014-school-office-staff/ew3d-c132-school-office-staff-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.7442,
-    "depth": 0.6093,
+    "width": 0.7642,
+    "depth": 0.5864,
     "height": 1.784
   },
   "nominalBodyHeightGameUnits": 1.784,
-  "triangles": 990,
-  "bytes": 135680,
+  "triangles": 2904,
+  "bytes": 377072,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.22494482275061506,
-        1.0809001731102135,
-        0.21970601623230734
+        -0.2378274758852076,
+        1.1222814690551794,
+        0.20504388418410996
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.19712095913051586,
-        1.1529601846508943,
-        0.24029459095821615
+        0.2003967167934815,
+        1.1971002336588583,
+        0.2264206740708753
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.10553108934034386,
-        1.5863496826312748,
-        0.05808570463392303
+        -0.09883558804145948,
+        1.640347971960937,
+        -0.010840316882333029
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.005647214179563799,
-        1.5863496826312748,
-        0.05808570463392303
+        -0.013413935653945226,
+        1.640347971960937,
+        -0.010840316882333029
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.04994193758039003,
-        1.5647316791690709,
-        -0.12000546674518829
+        -0.05612476184770235,
+        1.6246360313941646,
+        -0.14767314894751787
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.04994193758039003,
+        -0.05612476184770235,
         0.0,
-        -0.08397546097484784
+        -0.11026376664567855
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.18685595950768374,
+        -0.19828041459469176,
         0.0,
-        -0.1405940414710971
+        -0.1690499388342832
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.08697208434690368,
+        0.08603089089928706,
         0.0,
-        -0.027356880478598578
+        -0.05147759445707392
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.04994193758039003,
-        1.0500173110213502,
-        0.47706320030616756
+        -0.05612476184770235,
+        1.0902162842250316,
+        0.47225375776867645
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.04994193758039003,
+        -0.05612476184770235,
         0.05,
-        0.30463388697668126
+        0.293223142467017
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,7 +137,8 @@
     "shirt 역할 의상",
     "work 정적 자세",
     "keys 착용 소품",
-    "inventory 역할 소품"
+    "inventory 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "shirt",
@@ -146,7 +147,7 @@
     "secondary": "keys",
     "pose": "work"
   },
-  "visualSignature": "짧은 머리 · shirt 역할 의상 · work 정적 자세 · keys 착용 소품 · inventory 역할 소품",
+  "visualSignature": "짧은 머리 · shirt 역할 의상 · work 정적 자세 · keys 착용 소품 · inventory 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -154,13 +155,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "9533c90b5d28fbb97a1b2dbc77c883b298f640a414ce3292e0be4b97bd1fd40f",
-  "fileSHA256": "5da5c452af2e3e6db0baff822e555db92d22dc881e84d025521bf666df4278fe",
+  "geometrySHA256": "b42679c7049ca949cb03b557e84ec46c48b34ee24ef6cb8a0ccfff033afdf3db",
+  "fileSHA256": "ea80f68867d2077b166c56340af3cf2afeeb019495fb49a390e7436389b1e147",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "014-school-office-staff/ew3d-c132-school-office-staff-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

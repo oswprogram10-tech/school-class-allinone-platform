@@ -1,0 +1,52 @@
+{
+  "number": 1087,
+  "assetId": "ew3d-bld-cct-t06-08-a-v1",
+  "candidateId": "T06-08",
+  "groupId": "T06",
+  "domain": "교통",
+  "family": "주차·보관",
+  "name": "대형버스 주차장 관리동",
+  "koreanName": "대형버스 주차장 관리동",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "office",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "차량 경사로·층간 통풍·출입 차로",
+  "sourceRefs": [
+    "transport",
+    "industry"
+  ],
+  "glb": "T06/ew3d-bld-cct-t06-08-a-v1.glb",
+  "preview": "T06/ew3d-bld-cct-t06-08-a-v1-preview.png",
+  "rearPreview": "T06/ew3d-bld-cct-t06-08-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.92,
+    "depth": 4.59,
+    "height": 3.68
+  },
+  "dimensions": {
+    "width": 5.92,
+    "depth": 4.59,
+    "height": 3.68
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.435,
+    "side": "+Z"
+  },
+  "triangles": 1130,
+  "bytes": 148632,
+  "geometrySHA256": "0458ae5674f920dba2d496c9fff08ea40343b6d93302af20ef96ffc7b8d30698",
+  "fileSHA256": "01a2c11571158914ab29fe91abd4e3366262cdbe52921adb11acc113dec7dae2",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

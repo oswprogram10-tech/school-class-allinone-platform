@@ -1,0 +1,52 @@
+{
+  "number": 263,
+  "assetId": "ew3d-bld-cct-c12-04-a-v1",
+  "candidateId": "C12-04",
+  "groupId": "C12",
+  "domain": "상업·생활",
+  "family": "원예·동물용품",
+  "name": "종자 판매점",
+  "koreanName": "종자 판매점",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "shop",
+  "interiorType": "shop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "식물 진열·온실형 부속부·세척 공간",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C12/ew3d-bld-cct-c12-04-a-v1.glb",
+  "preview": "C12/ew3d-bld-cct-c12-04-a-v1-preview.png",
+  "rearPreview": "C12/ew3d-bld-cct-c12-04-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.08,
+    "depth": 4.89,
+    "height": 3.33
+  },
+  "dimensions": {
+    "width": 6.08,
+    "depth": 4.89,
+    "height": 3.33
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.215,
+    "side": "+Z"
+  },
+  "triangles": 1174,
+  "bytes": 154160,
+  "geometrySHA256": "e10bfb4fc591cf24b36b84cd6471641bed261710998fdea35ad824016b98d1a9",
+  "fileSHA256": "6628f73e9f9ec1d552f1cb01f74e8c7ae79492931088a6594f145cf5c202c54d",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

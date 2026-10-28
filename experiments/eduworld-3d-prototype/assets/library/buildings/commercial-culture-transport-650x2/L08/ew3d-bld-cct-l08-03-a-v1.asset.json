@@ -1,0 +1,52 @@
+{
+  "number": 693,
+  "assetId": "ew3d-bld-cct-l08-03-a-v1",
+  "candidateId": "L08-03",
+  "groupId": "L08",
+  "domain": "문화·여가",
+  "family": "방송·음악·콘텐츠 제작",
+  "name": "음악녹음 스튜디오",
+  "koreanName": "음악녹음 스튜디오",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "studio",
+  "interiorType": "culture",
+  "assetUnit": "독립 건물/시설 내 공간",
+  "visualFocus": "차음 외피·촬영 높이·설비 반입",
+  "sourceRefs": [
+    "industry",
+    "bca"
+  ],
+  "glb": "L08/ew3d-bld-cct-l08-03-a-v1.glb",
+  "preview": "L08/ew3d-bld-cct-l08-03-a-v1-preview.png",
+  "rearPreview": "L08/ew3d-bld-cct-l08-03-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 8.63,
+    "depth": 8.22,
+    "height": 6.3
+  },
+  "dimensions": {
+    "width": 8.63,
+    "depth": 8.22,
+    "height": 6.3
+  },
+  "entrance": {
+    "x": -0.06,
+    "y": 0.18,
+    "z": 3.66,
+    "side": "+Z"
+  },
+  "triangles": 1164,
+  "bytes": 152952,
+  "geometrySHA256": "9e40fe5e2a2d066bb1d54fae4d00c341a900a796d45ee92c8d0054c92ccb4f36",
+  "fileSHA256": "55b7f8c2343ab4c3655e5f527315f4a8b3d34890295c6f22369a2fca329d6866",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

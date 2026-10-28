@@ -27,18 +27,18 @@
   "preview": "122-butterflyfish/ew3d-a160-butterflyfish-001-v1-preview.png",
   "dimensionsGameUnits": {
     "width": 0.0791,
-    "depth": 0.1638,
+    "depth": 0.1691,
     "height": 0.0954
   },
-  "triangles": 1052,
-  "bytes": 141904,
+  "triangles": 1604,
+  "bytes": 212344,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.005496566466913395,
-        0.05017504625184142,
-        0.07594132437539446
+        -0.006272563005027042,
+        0.0509272544491621,
+        0.07594935076704781
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.005496566466913388,
-        0.05017504625184142,
-        0.07594132437539446
+        0.006007423622169893,
+        0.0509272544491621,
+        0.07630286994419067
       ],
       "kind": "eye-reference",
       "normal": [
@@ -64,7 +64,7 @@
       "position": [
         -3.469446951953614e-18,
         0.04697802197802197,
-        0.017983710242959326
+        0.015328626503350429
       ],
       "kind": "swim-centre"
     },
@@ -80,7 +80,7 @@
       "position": [
         0.0,
         0.04771978021978021,
-        0.08190639964715057
+        0.08456148338675946
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -99,22 +99,40 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "옆으로 납작하고 높은 몸·긴 등선"
+    "옆으로 납작하고 높은 몸·긴 등선",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 122,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.17,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "bodyPlan": "fish",
     "pectoralFinCount": 2,
     "tailFinPlane": "vertical-YZ"
   },
-  "recommendedDisplayScale": 1.8313587295521947,
+  "recommendedDisplayScale": 1.7738572455492996,
   "appliedScale": 1.0,
-  "geometrySHA256": "3d590cfe2ab430ce6fb5a73d64c1f4c0f5ddd639a276a8049da79e732de57f99",
-  "fileSHA256": "c075deb0ac1fa9949ae8f1afd82f6e25a819569b9340a13f5d5009c22f2ebbc6",
+  "geometrySHA256": "33ee18728f363a8ace002dc40ca9a5764634d81896c73da70ff929463e22053e",
+  "fileSHA256": "7868ba544c67fe98064c7d6193a3d4be1a3bcd43247b4ed062dd44e4f5485863",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "122-butterflyfish/ew3d-a160-butterflyfish-001-v1-side.png",
+  "visualSignature": "옆으로 납작하고 높은 몸·긴 등선 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 122,
+    "face": "옆눈을 얼굴 무늬에서 구별",
+    "identity": "옆으로 납작한 몸과 작은 입, 줄무늬 유지",
+    "caution": "줄무늬가 눈동자를 완전히 가리지 않게 함"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

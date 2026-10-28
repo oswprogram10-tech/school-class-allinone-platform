@@ -25,36 +25,36 @@
   "glb": "007-homeroom-teacher/ew3d-c132-homeroom-teacher-002-v1.glb",
   "preview": "007-homeroom-teacher/ew3d-c132-homeroom-teacher-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.7292,
-    "depth": 0.7252,
+    "width": 0.7488,
+    "depth": 0.6884,
     "height": 1.748
   },
   "nominalBodyHeightGameUnits": 1.748,
-  "triangles": 982,
-  "bytes": 133948,
+  "triangles": 2896,
+  "bytes": 375340,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.2204055774484726,
-        1.0590882862088864,
-        0.275867282169648
+        -0.2330282667305734,
+        1.0996345335809719,
+        0.2541577601386853
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.19314318192833063,
-        1.1296941719561455,
-        0.29604039238315055
+        0.19635283685818702,
+        1.1729435024863701,
+        0.2751031798259419
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.10340153821015753,
-        1.554338141950375,
-        0.11750836699365261
+        -0.09684114792403095,
+        1.6072467797016357,
+        0.04262996671708083
       ],
       "kind": "face-reference",
       "normal": [
@@ -65,9 +65,9 @@
     },
     "eye.right": {
       "position": [
-        0.005533256942756484,
-        1.554338141950375,
-        0.11750836699365261
+        -0.013143250853753542,
+        1.6072467797016357,
+        0.04262996671708083
       ],
       "kind": "face-reference",
       "normal": [
@@ -78,41 +78,41 @@
     },
     "head": {
       "position": [
-        -0.048934140633700524,
-        1.5331563762261973,
-        -0.05698903635314484
+        -0.05499219938889224,
+        1.591851896231502,
+        -0.0914416647010487
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.048934140633700524,
+        -0.05499219938889224,
         0.0,
-        -0.021686093479515292
+        -0.05478718024834963
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.1830853235534928,
+        -0.19427924030914867,
         0.0,
-        -0.07716214656664744
+        -0.1123870843883053
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.08521704228609175,
+        0.08429484153136418,
         0.0,
-        0.03378995960761684
+        0.002812723891606028
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.048934140633700524,
-        1.0288286208886324,
-        0.5280311598384304
+        -0.05499219938889224,
+        1.068216404050087,
+        0.5159755062293929
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -123,9 +123,9 @@
     },
     "front-direction": {
       "position": [
-        -0.048934140633700524,
+        -0.05499219938889224,
         0.05,
-        0.3626116560877092
+        0.34422306479388876
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -141,7 +141,8 @@
     "shirt 역할 의상",
     "work 정적 자세",
     "badge 착용 소품",
-    "map 역할 소품"
+    "map 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "shirt",
@@ -150,7 +151,7 @@
     "secondary": "badge",
     "pose": "work"
   },
-  "visualSignature": "뒤로 묶은 머리 · shirt 역할 의상 · work 정적 자세 · badge 착용 소품 · map 역할 소품",
+  "visualSignature": "뒤로 묶은 머리 · shirt 역할 의상 · work 정적 자세 · badge 착용 소품 · map 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -158,13 +159,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "f94dc4a17ed04bc28ff1c174206e0d0ed7708e071f50d863cedf86fe3c21cc7e",
-  "fileSHA256": "6d0711c9a325a26cdb8a3407c094bd78139d9702624ea56caa39ed953170916c",
+  "geometrySHA256": "c874e1d16260e80b0e8b185de2882fa464b448137bf4269167e7922a222baf1e",
+  "fileSHA256": "fc1cc53fea2a32539fc109d4f5f33f0d25b97957af50c9e2cf433da35a21cff1",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "007-homeroom-teacher/ew3d-c132-homeroom-teacher-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

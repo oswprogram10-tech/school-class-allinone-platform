@@ -1,0 +1,3383 @@
+{
+  "count": 23,
+  "phase": 3,
+  "assets": [
+    {
+      "candidateId": "SKY-02",
+      "assetId": "ew3d-landmark-sky-02-v1",
+      "phase": 3,
+      "koreanName": "상하이 타워",
+      "englishName": "Shanghai Tower",
+      "group": "마천루·고층",
+      "glb": "SKY-02/ew3d-landmark-sky-02-v1.glb",
+      "preview": "SKY-02/ew3d-landmark-sky-02-v1-preview.png",
+      "sidePreview": "SKY-02/ew3d-landmark-sky-02-v1-side.png",
+      "rearPreview": "SKY-02/ew3d-landmark-sky-02-v1-rear.png",
+      "dimensionsGameUnits": {
+        "width": 7.6,
+        "depth": 7.6633,
+        "height": 34.7599
+      },
+      "triangles": 16265,
+      "bytes": 2058688,
+      "fileSHA256": "8dfa24eda8153fb5c53873af8caef6db49975090cf9c9cc9c2f1675b0148b57b",
+      "geometrySHA256": "d7f6f0da1a48bc8b2bbea02f6e66e1041be4784da4dbd460cc259268d9bf9e51",
+      "entrance": {
+        "x": 0.0,
+        "y": 0,
+        "z": 3.72666,
+        "side": "+Z",
+        "source": "individual facade-attached portal"
+      },
+      "interiorType": "office",
+      "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+      "recommendedDisplayScale": 1,
+      "designFeatures": [
+        "회전·축소 단면 연결",
+        "같은 단면의 회전과 점진적 축소로 실루엣 구현",
+        "본체 한 동"
+      ],
+      "landmarkStructure": {
+        "twistingRoundedTriangularShaft": true,
+        "rotationDegrees": 120,
+        "taperedCrown": true
+      },
+      "openingProbes": [],
+      "sourceReferences": [
+        "https://www.gensler.com/projects/shanghai-tower"
+      ],
+      "sourceScope": "본체 한 동",
+      "metersPerGameUnit": null,
+      "origin": "bottom-center",
+      "upAxis": "+Y",
+      "frontAxis": "+Z",
+      "unitSystem": "EduWorld game units; raw numbers preserved",
+      "license": "internal project asset; not assigned for public redistribution",
+      "reviewStatus": "individual attached doorway ready for user review",
+      "entryDesign": {
+        "styleId": "sky-02-twist",
+        "description": "회전 외피에 맞춘 비대칭 은색 유리 전실",
+        "kind": "twist",
+        "canopy": "sloped",
+        "surround": "silver",
+        "leafMaterial": "blueframe",
+        "leafWidth": 1.3,
+        "leafHeight": 1.9,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.13,
+          3.60666121144559
+        ],
+        "portalBounds": {
+          "min": [
+            -0.8300000000000001,
+            0.18,
+            2.970283673233232
+          ],
+          "max": [
+            0.8300000000000001,
+            2.3000000000000003,
+            3.5316612114455896
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.49400000000000005,
+            0.34,
+            3.4069310559404133
+          ],
+          [
+            -0.49400000000000005,
+            0.65,
+            3.3998654436969655
+          ],
+          [
+            -0.49400000000000005,
+            1.05,
+            3.4071254089589296
+          ],
+          [
+            -0.49400000000000005,
+            1.5,
+            3.399996420250055
+          ],
+          [
+            -0.49400000000000005,
+            1.85,
+            3.4116612114455895
+          ],
+          [
+            0.0,
+            0.34,
+            3.2950428283546414
+          ],
+          [
+            0.0,
+            0.65,
+            3.298806526021834
+          ],
+          [
+            0.0,
+            1.05,
+            3.3199305934287056
+          ],
+          [
+            0.0,
+            1.5,
+            3.332951522256181
+          ],
+          [
+            0.0,
+            1.85,
+            3.351469921773691
+          ],
+          [
+            0.49400000000000005,
+            0.34,
+            3.1102836732332326
+          ],
+          [
+            0.49400000000000005,
+            0.65,
+            3.123323667704696
+          ],
+          [
+            0.49400000000000005,
+            1.05,
+            3.1368725624514013
+          ],
+          [
+            0.49400000000000005,
+            1.5,
+            3.1347366878716
+          ],
+          [
+            0.49400000000000005,
+            1.85,
+            3.1331725549230987
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 16122,
+          "matchedOriginalBodyTriangles": 16122,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.10599999999999987
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.03166121144558942
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          3.819
+        ]
+      }
+    },
+    {
+      "candidateId": "SKY-08",
+      "assetId": "ew3d-landmark-sky-08-v1",
+      "phase": 3,
+      "koreanName": "페트로나스 트윈 타워",
+      "englishName": "Petronas Twin Towers",
+      "group": "마천루·고층",
+      "glb": "SKY-08/ew3d-landmark-sky-08-v1.glb",
+      "preview": "SKY-08/ew3d-landmark-sky-08-v1-preview.png",
+      "sidePreview": "SKY-08/ew3d-landmark-sky-08-v1-side.png",
+      "rearPreview": "SKY-08/ew3d-landmark-sky-08-v1-rear.png",
+      "dimensionsGameUnits": {
+        "width": 13.8,
+        "depth": 7.4,
+        "height": 30.2
+      },
+      "triangles": 10131,
+      "bytes": 1285352,
+      "fileSHA256": "20bfb1c0c9abe7d376e598400e142b52b2a8b9ff422a950bd3c336bc5ea2aaa6",
+      "geometrySHA256": "fc1d1aaf290250fcae4f3a07c415b52eada7aa9fe8bc3c04e79bddb5837d4080",
+      "entrance": {
+        "x": 3.5,
+        "y": 0,
+        "z": 2.937,
+        "side": "+Z",
+        "source": "individual facade-attached portal"
+      },
+      "interiorType": "office",
+      "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+      "recommendedDisplayScale": 1,
+      "designFeatures": [
+        "별형 단면 두 동·연결교",
+        "쌍둥이 비례와 연결 다리를 핵심으로 설계",
+        "연결된 두 타워; 제작 범위 계획"
+      ],
+      "landmarkStructure": {
+        "towers": 2,
+        "eightLobedStarPlan": true,
+        "skybridge": 1,
+        "scope": "two towers and connecting bridge only"
+      },
+      "openingProbes": [],
+      "sourceReferences": [
+        "https://www.malaysia.travel/index.php/explore/petronas-twin-tower"
+      ],
+      "sourceScope": "연결된 두 타워; 제작 범위 계획",
+      "metersPerGameUnit": null,
+      "origin": "bottom-center",
+      "upAxis": "+Y",
+      "frontAxis": "+Z",
+      "unitSystem": "EduWorld game units; raw numbers preserved",
+      "license": "internal project asset; not assigned for public redistribution",
+      "reviewStatus": "individual attached doorway ready for user review",
+      "entryDesign": {
+        "styleId": "sky-08-star",
+        "description": "오른쪽 별형 탑의 기하학 유리 전실",
+        "kind": "star",
+        "canopy": "faceted",
+        "surround": "silver",
+        "leafMaterial": "blueframe",
+        "leafWidth": 1.45,
+        "leafHeight": 1.95,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          3.5,
+          1.155,
+          2.817
+        ],
+        "portalBounds": {
+          "min": [
+            2.5949999999999998,
+            0.18,
+            1.8642231488818894
+          ],
+          "max": [
+            4.405,
+            2.35,
+            2.742
+          ]
+        },
+        "bodyContacts": [
+          [
+            2.949,
+            0.34,
+            2.004223148881891
+          ],
+          [
+            2.949,
+            0.65,
+            2.004223148881891
+          ],
+          [
+            2.949,
+            1.05,
+            2.0042231488818905
+          ],
+          [
+            2.949,
+            1.5,
+            2.0042231488818905
+          ],
+          [
+            2.949,
+            1.85,
+            2.0042231488818905
+          ],
+          [
+            3.5,
+            0.34,
+            2.622
+          ],
+          [
+            3.5,
+            0.65,
+            2.622
+          ],
+          [
+            3.5,
+            1.05,
+            2.622
+          ],
+          [
+            3.5,
+            1.5,
+            2.622
+          ],
+          [
+            3.5,
+            1.85,
+            2.622
+          ],
+          [
+            4.051,
+            0.34,
+            2.0042231488818896
+          ],
+          [
+            4.051,
+            0.65,
+            2.00422314888189
+          ],
+          [
+            4.051,
+            1.05,
+            2.00422314888189
+          ],
+          [
+            4.051,
+            1.5,
+            2.00422314888189
+          ],
+          [
+            4.051,
+            1.85,
+            2.00422314888189
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 9968,
+          "matchedOriginalBodyTriangles": 9968,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.1060000000000001
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          3.7190000000000003
+        ]
+      }
+    },
+    {
+      "candidateId": "SKY-14",
+      "assetId": "ew3d-landmark-sky-14-v1",
+      "phase": 3,
+      "koreanName": "진마오 타워",
+      "englishName": "Jin Mao Tower",
+      "group": "마천루·고층",
+      "glb": "SKY-14/ew3d-landmark-sky-14-v1.glb",
+      "preview": "SKY-14/ew3d-landmark-sky-14-v1-preview.png",
+      "sidePreview": "SKY-14/ew3d-landmark-sky-14-v1-side.png",
+      "rearPreview": "SKY-14/ew3d-landmark-sky-14-v1-rear.png",
+      "dimensionsGameUnits": {
+        "width": 7.5,
+        "depth": 7.5,
+        "height": 33.27
+      },
+      "triangles": 5336,
+      "bytes": 681032,
+      "fileSHA256": "83f27dfaa9461251efbbcc59413fcc4b60b0e9059456585a8d31ed32dbb8d2cb",
+      "geometrySHA256": "5f21dc8e0d0d20834c09f2b57dcb21268ed38d228f855a63541c5dbbde321ce5",
+      "entrance": {
+        "x": 0.0,
+        "y": 0,
+        "z": 3.465,
+        "side": "+Z",
+        "source": "individual facade-attached portal"
+      },
+      "interiorType": "office",
+      "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+      "recommendedDisplayScale": 1,
+      "designFeatures": [
+        "후퇴 층군·탑관",
+        "큰 층군부터 만들고 세부 처마는 축약",
+        "본체 한 동"
+      ],
+      "landmarkStructure": {
+        "steppedPagodaGroups": 12,
+        "metalCrown": true
+      },
+      "openingProbes": [],
+      "sourceReferences": [
+        "https://www.manntech.com/wp-content/uploads/2017/11/Case-study-Jin-Mao-Tower-Shanghai.pdf"
+      ],
+      "sourceScope": "본체 한 동",
+      "metersPerGameUnit": null,
+      "origin": "bottom-center",
+      "upAxis": "+Y",
+      "frontAxis": "+Z",
+      "unitSystem": "EduWorld game units; raw numbers preserved",
+      "license": "internal project asset; not assigned for public redistribution",
+      "reviewStatus": "individual attached doorway ready for user review",
+      "entryDesign": {
+        "styleId": "sky-14-tiered",
+        "description": "후퇴층을 축약한 삼단 금속 처마",
+        "kind": "tiered",
+        "canopy": "stepped",
+        "surround": "silver",
+        "leafMaterial": "glassdeep",
+        "leafWidth": 1.4,
+        "leafHeight": 1.9,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.13,
+          3.345
+        ],
+        "portalBounds": {
+          "min": [
+            -0.8799999999999999,
+            0.18,
+            3.01
+          ],
+          "max": [
+            0.8799999999999999,
+            2.3000000000000003,
+            3.27
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.5319999999999999,
+            0.34,
+            3.15
+          ],
+          [
+            -0.5319999999999999,
+            0.65,
+            3.15
+          ],
+          [
+            -0.5319999999999999,
+            1.05,
+            3.15
+          ],
+          [
+            -0.5319999999999999,
+            1.5,
+            3.15
+          ],
+          [
+            -0.5319999999999999,
+            1.85,
+            3.15
+          ],
+          [
+            0.0,
+            0.34,
+            3.15
+          ],
+          [
+            0.0,
+            0.65,
+            3.15
+          ],
+          [
+            0.0,
+            1.05,
+            3.15
+          ],
+          [
+            0.0,
+            1.5,
+            3.15
+          ],
+          [
+            0.0,
+            1.85,
+            3.15
+          ],
+          [
+            0.5319999999999999,
+            0.34,
+            3.15
+          ],
+          [
+            0.5319999999999999,
+            0.65,
+            3.15
+          ],
+          [
+            0.5319999999999999,
+            1.05,
+            3.15
+          ],
+          [
+            0.5319999999999999,
+            1.5,
+            3.15
+          ],
+          [
+            0.5319999999999999,
+            1.85,
+            3.15
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 5144,
+          "matchedOriginalBodyTriangles": 5144,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.1060000000000001
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          3.769
+        ]
+      }
+    },
+    {
+      "candidateId": "SKY-16",
+      "assetId": "ew3d-landmark-sky-16-v1",
+      "phase": 3,
+      "koreanName": "카얀 타워",
+      "englishName": "Cayan Tower",
+      "group": "마천루·고층",
+      "glb": "SKY-16/ew3d-landmark-sky-16-v1.glb",
+      "preview": "SKY-16/ew3d-landmark-sky-16-v1-preview.png",
+      "sidePreview": "SKY-16/ew3d-landmark-sky-16-v1-side.png",
+      "rearPreview": "SKY-16/ew3d-landmark-sky-16-v1-rear.png",
+      "dimensionsGameUnits": {
+        "width": 7.4,
+        "depth": 7.4,
+        "height": 25.147
+      },
+      "triangles": 5412,
+      "bytes": 691056,
+      "fileSHA256": "92d475e30c5662605a7def4eea99ee43d50728040ba90939cc838b01ce26c85e",
+      "geometrySHA256": "6ed234ceab092942826ef95c2c23aabe2bec18e6b70f77f995a5f5044acef6b2",
+      "entrance": {
+        "x": 0.0,
+        "y": 0,
+        "z": 3.20838,
+        "side": "+Z",
+        "source": "individual facade-attached portal"
+      },
+      "interiorType": "office",
+      "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+      "recommendedDisplayScale": 1,
+      "designFeatures": [
+        "연속 회전 직사각 단면",
+        "동일 단면 회전으로 제작하고 창은 띠로 정리",
+        "본체 한 동"
+      ],
+      "landmarkStructure": {
+        "rectangularTwistingShaft": true,
+        "quarterTurn": true
+      },
+      "openingProbes": [],
+      "sourceReferences": [
+        "https://www.cayan.net/projects/cayantower"
+      ],
+      "sourceScope": "본체 한 동",
+      "metersPerGameUnit": null,
+      "origin": "bottom-center",
+      "upAxis": "+Y",
+      "frontAxis": "+Z",
+      "unitSystem": "EduWorld game units; raw numbers preserved",
+      "license": "internal project asset; not assigned for public redistribution",
+      "reviewStatus": "individual attached doorway ready for user review",
+      "entryDesign": {
+        "styleId": "sky-16-twist",
+        "description": "비틀린 층판을 따르는 휜 흰 캐노피",
+        "kind": "twist",
+        "canopy": "wave",
+        "surround": "white",
+        "leafMaterial": "glassdeep",
+        "leafWidth": 1.3,
+        "leafHeight": 1.85,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.105,
+          3.088380348366156
+        ],
+        "portalBounds": {
+          "min": [
+            -0.8300000000000001,
+            0.18,
+            2.6428724552736664
+          ],
+          "max": [
+            0.8300000000000001,
+            2.2500000000000004,
+            3.0133803483661556
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.49400000000000005,
+            0.34,
+            2.8237303345264735
+          ],
+          [
+            -0.49400000000000005,
+            0.65,
+            2.8353313619865346
+          ],
+          [
+            -0.49400000000000005,
+            1.05,
+            2.8616327085839015
+          ],
+          [
+            -0.49400000000000005,
+            1.5,
+            2.880181961790545
+          ],
+          [
+            -0.49400000000000005,
+            1.85,
+            2.8933803483661555
+          ],
+          [
+            0.0,
+            0.34,
+            2.8237303345264735
+          ],
+          [
+            0.0,
+            0.65,
+            2.811062698200418
+          ],
+          [
+            0.0,
+            1.05,
+            2.8373640447977846
+          ],
+          [
+            0.0,
+            1.5,
+            2.8315272085321053
+          ],
+          [
+            0.0,
+            1.85,
+            2.8447255951077164
+          ],
+          [
+            0.49400000000000005,
+            0.34,
+            2.8237303345264735
+          ],
+          [
+            0.49400000000000005,
+            0.65,
+            2.7867940344143007
+          ],
+          [
+            0.49400000000000005,
+            1.05,
+            2.8130953810116677
+          ],
+          [
+            0.49400000000000005,
+            1.5,
+            2.7828724552736666
+          ],
+          [
+            0.49400000000000005,
+            1.85,
+            2.7960708418492772
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 4944,
+          "matchedOriginalBodyTriangles": 4944,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.1060000000000001
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          3.7190000000000003
+        ]
+      }
+    },
+    {
+      "candidateId": "SKY-22",
+      "assetId": "ew3d-landmark-sky-22-v1",
+      "phase": 3,
+      "koreanName": "마리나 베이 샌즈",
+      "englishName": "Marina Bay Sands",
+      "group": "마천루·고층",
+      "glb": "SKY-22/ew3d-landmark-sky-22-v1.glb",
+      "preview": "SKY-22/ew3d-landmark-sky-22-v1-preview.png",
+      "sidePreview": "SKY-22/ew3d-landmark-sky-22-v1-side.png",
+      "rearPreview": "SKY-22/ew3d-landmark-sky-22-v1-rear.png",
+      "dimensionsGameUnits": {
+        "width": 14.4,
+        "depth": 7.2,
+        "height": 14.815
+      },
+      "triangles": 5256,
+      "bytes": 671316,
+      "fileSHA256": "d27ff1454cbd1cfa421a0a383694b5875076deda36d8057675c7a598cfa18b41",
+      "geometrySHA256": "6a24e84249241f433e67b21eb71a6855c89419ab30c31d14331ee0ab39eaffe5",
+      "entrance": {
+        "x": 0.0,
+        "y": 0,
+        "z": 2.19684,
+        "side": "+Z",
+        "source": "individual facade-attached portal"
+      },
+      "interiorType": "office",
+      "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+      "recommendedDisplayScale": 1,
+      "designFeatures": [
+        "세 타워·상부 데크",
+        "세 지지 매스와 길게 돌출된 상부 데크 강조",
+        "연결 복합체; 단지 세트와 분리 계획"
+      ],
+      "landmarkStructure": {
+        "towers": 3,
+        "boatLikeSkyDeck": true,
+        "scope": "three connected towers and skydeck only",
+        "poolIsStaticColour": true
+      },
+      "openingProbes": [],
+      "sourceReferences": [
+        "https://www.safdiearchitects.com/projects/marina-bay-sands-integrated-resort"
+      ],
+      "sourceScope": "연결 복합체; 단지 세트와 분리 계획",
+      "metersPerGameUnit": null,
+      "origin": "bottom-center",
+      "upAxis": "+Y",
+      "frontAxis": "+Z",
+      "unitSystem": "EduWorld game units; raw numbers preserved",
+      "license": "internal project asset; not assigned for public redistribution",
+      "reviewStatus": "individual attached doorway ready for user review",
+      "entryDesign": {
+        "styleId": "sky-22-boat",
+        "description": "중앙 호텔 탑에 붙는 밝은 곡선 로비",
+        "kind": "boat",
+        "canopy": "boat",
+        "surround": "cream",
+        "leafMaterial": "glassdeep",
+        "leafWidth": 1.65,
+        "leafHeight": 1.9,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.13,
+          2.0768443410454402
+        ],
+        "portalBounds": {
+          "min": [
+            -1.005,
+            0.18,
+            1.5904923382126692
+          ],
+          "max": [
+            1.005,
+            2.3000000000000003,
+            2.00184434104544
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.627,
+            0.34,
+            1.88184434104544
+          ],
+          [
+            -0.627,
+            0.65,
+            1.850576261734809
+          ],
+          [
+            -0.627,
+            1.05,
+            1.8103358800639577
+          ],
+          [
+            -0.627,
+            1.5,
+            1.765256786578197
+          ],
+          [
+            -0.627,
+            1.85,
+            1.7304923382126693
+          ],
+          [
+            0.0,
+            0.34,
+            1.88184434104544
+          ],
+          [
+            0.0,
+            0.65,
+            1.850576261734809
+          ],
+          [
+            0.0,
+            1.05,
+            1.8103358800639577
+          ],
+          [
+            0.0,
+            1.5,
+            1.765256786578197
+          ],
+          [
+            0.0,
+            1.85,
+            1.7304923382126693
+          ],
+          [
+            0.627,
+            0.34,
+            1.88184434104544
+          ],
+          [
+            0.627,
+            0.65,
+            1.850576261734809
+          ],
+          [
+            0.627,
+            1.05,
+            1.8103358800639577
+          ],
+          [
+            0.627,
+            1.5,
+            1.7652567865781972
+          ],
+          [
+            0.627,
+            1.85,
+            1.7304923382126693
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 4788,
+          "matchedOriginalBodyTriangles": 4788,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.1060000000000001
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          3.6189999999999998
+        ]
+      }
+    },
+    {
+      "candidateId": "SKY-24",
+      "assetId": "ew3d-landmark-sky-24-v1",
+      "phase": 3,
+      "koreanName": "더 보우",
+      "englishName": "The Bow Calgary",
+      "group": "마천루·고층",
+      "glb": "SKY-24/ew3d-landmark-sky-24-v1.glb",
+      "preview": "SKY-24/ew3d-landmark-sky-24-v1-preview.png",
+      "sidePreview": "SKY-24/ew3d-landmark-sky-24-v1-side.png",
+      "rearPreview": "SKY-24/ew3d-landmark-sky-24-v1-rear.png",
+      "dimensionsGameUnits": {
+        "width": 10.0,
+        "depth": 7.4,
+        "height": 23.2
+      },
+      "triangles": 4000,
+      "bytes": 512944,
+      "fileSHA256": "f1805259f7acab7f2b31c2d8c0ba6dd6e19e4de62f4bfde37ea7c95704c150e6",
+      "geometrySHA256": "48143719ae27d2679ca75abb69b7af7cd84d9983ee5f3df798f61cabf94d6ee5",
+      "entrance": {
+        "x": 0.0,
+        "y": 0,
+        "z": 2.55747,
+        "side": "+Z",
+        "source": "individual facade-attached portal"
+      },
+      "interiorType": "office",
+      "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+      "recommendedDisplayScale": 1,
+      "designFeatures": [
+        "활형 평면·성긴 삼각 격자",
+        "완만한 곡면과 큰 삼각 격자에 집중",
+        "본체 한 동"
+      ],
+      "landmarkStructure": {
+        "bowedLensPlan": true,
+        "largeTriangularDiagrid": true
+      },
+      "openingProbes": [],
+      "sourceReferences": [
+        "https://projects.vitroglazings.com/the-bow"
+      ],
+      "sourceScope": "본체 한 동",
+      "metersPerGameUnit": null,
+      "origin": "bottom-center",
+      "upAxis": "+Y",
+      "frontAxis": "+Z",
+      "unitSystem": "EduWorld game units; raw numbers preserved",
+      "license": "internal project asset; not assigned for public redistribution",
+      "reviewStatus": "individual attached doorway ready for user review",
+      "entryDesign": {
+        "styleId": "sky-24-bow",
+        "description": "활형 평면을 잇는 삼각 격자 곡면 현관",
+        "kind": "bow",
+        "canopy": "bow",
+        "surround": "silver",
+        "leafMaterial": "blueframe",
+        "leafWidth": 1.5,
+        "leafHeight": 1.95,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.155,
+          2.437468794293528
+        ],
+        "portalBounds": {
+          "min": [
+            -0.9299999999999999,
+            0.18,
+            1.9796452376114395
+          ],
+          "max": [
+            0.9299999999999999,
+            2.35,
+            2.3624687942935276
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.5700000000000001,
+            0.34,
+            2.1196452376114396
+          ],
+          [
+            -0.5700000000000001,
+            0.65,
+            2.11964523761144
+          ],
+          [
+            -0.5700000000000001,
+            1.05,
+            2.148986864830704
+          ],
+          [
+            -0.5700000000000001,
+            1.5,
+            2.1196452376114396
+          ],
+          [
+            -0.5700000000000001,
+            1.85,
+            2.11964523761144
+          ],
+          [
+            0.0,
+            0.34,
+            2.2424687942935275
+          ],
+          [
+            0.0,
+            0.65,
+            2.15
+          ],
+          [
+            0.0,
+            1.05,
+            2.15
+          ],
+          [
+            0.0,
+            1.5,
+            2.15
+          ],
+          [
+            0.0,
+            1.85,
+            2.15
+          ],
+          [
+            0.5700000000000001,
+            0.34,
+            2.11964523761144
+          ],
+          [
+            0.5700000000000001,
+            0.65,
+            2.11964523761144
+          ],
+          [
+            0.5700000000000001,
+            1.05,
+            2.1508027558634537
+          ],
+          [
+            0.5700000000000001,
+            1.5,
+            2.11964523761144
+          ],
+          [
+            0.5700000000000001,
+            1.85,
+            2.11964523761144
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 3512,
+          "matchedOriginalBodyTriangles": 3512,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.1060000000000001
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          3.7190000000000003
+        ]
+      }
+    },
+    {
+      "candidateId": "TWR-03",
+      "assetId": "ew3d-landmark-twr-03-v1",
+      "phase": 3,
+      "koreanName": "도쿄 스카이트리",
+      "englishName": "Tokyo Skytree",
+      "group": "전망·기념탑",
+      "glb": "TWR-03/ew3d-landmark-twr-03-v1.glb",
+      "preview": "TWR-03/ew3d-landmark-twr-03-v1-preview.png",
+      "sidePreview": "TWR-03/ew3d-landmark-twr-03-v1-side.png",
+      "rearPreview": "TWR-03/ew3d-landmark-twr-03-v1-rear.png",
+      "dimensionsGameUnits": {
+        "width": 7.8211,
+        "depth": 7.6,
+        "height": 36.0
+      },
+      "triangles": 13295,
+      "bytes": 1683988,
+      "fileSHA256": "5b6e4e8b442cf77e8bd5747c8c5e15d9526a79ff9c2be7b2d7336f4d27050b86",
+      "geometrySHA256": "e23c54ea3596fb88ba98f5093fe95688d711c6520273e52bfb0d9717b193b155",
+      "entrance": {
+        "x": -0.11055,
+        "y": 0,
+        "z": 3.64876,
+        "side": "+Z",
+        "source": "individual facade-attached portal"
+      },
+      "interiorType": "office",
+      "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+      "recommendedDisplayScale": 1,
+      "designFeatures": [
+        "삼각→원형 단면 전환·전망층",
+        "단면 전환과 두 전망층의 높이 차이 강조",
+        "타워 본체; 상업단지는 별도"
+      ],
+      "landmarkStructure": {
+        "triangularBaseToRoundShaft": true,
+        "observationHeads": 2,
+        "openLattice": true
+      },
+      "openingProbes": [],
+      "sourceReferences": [
+        "https://www.tokyo-skytree.jp/about/design/"
+      ],
+      "sourceScope": "타워 본체; 상업단지는 별도",
+      "metersPerGameUnit": null,
+      "origin": "bottom-center",
+      "upAxis": "+Y",
+      "frontAxis": "+Z",
+      "unitSystem": "EduWorld game units; raw numbers preserved",
+      "license": "internal project asset; not assigned for public redistribution",
+      "reviewStatus": "individual attached doorway ready for user review",
+      "entryDesign": {
+        "styleId": "twr-03-lattice",
+        "description": "삼각 격자 다리에 연결하는 유리 전실",
+        "kind": "lattice",
+        "canopy": "faceted",
+        "surround": "white",
+        "leafMaterial": "blueframe",
+        "leafWidth": 1.45,
+        "leafHeight": 1.95,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          -0.11054949415112869,
+          1.155,
+          3.5287570955247882
+        ],
+        "portalBounds": {
+          "min": [
+            -1.0155494941511287,
+            0.18,
+            2.7169700721808105
+          ],
+          "max": [
+            0.7944505058488713,
+            2.35,
+            3.453757095524788
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.6615494941511286,
+            1.05,
+            3.2501338996766953
+          ],
+          [
+            -0.11054949415112869,
+            0.34,
+            3.333757095524788
+          ],
+          [
+            -0.11054949415112869,
+            0.65,
+            3.300819595524788
+          ],
+          [
+            -0.11054949415112869,
+            1.05,
+            3.258319595524788
+          ],
+          [
+            -0.11054949415112869,
+            1.5,
+            3.210507095524788
+          ],
+          [
+            -0.11054949415112869,
+            1.85,
+            3.173319595524788
+          ],
+          [
+            0.44045050584887124,
+            0.65,
+            2.8569700721808107
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 13132,
+          "matchedOriginalBodyTriangles": 13132,
+          "sourceToPreviousOffset": [
+            0.11054949415112869,
+            0.0,
+            0.10599999999999987
+          ],
+          "sourceToCurrentOffset": [
+            0.11054949415112869,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          -0.11054949415112869,
+          0.86,
+          3.819
+        ]
+      }
+    },
+    {
+      "candidateId": "TWR-04",
+      "assetId": "ew3d-landmark-twr-04-v1",
+      "phase": 3,
+      "koreanName": "도쿄타워",
+      "englishName": "Tokyo Tower",
+      "group": "전망·기념탑",
+      "glb": "TWR-04/ew3d-landmark-twr-04-v1.glb",
+      "preview": "TWR-04/ew3d-landmark-twr-04-v1-preview.png",
+      "sidePreview": "TWR-04/ew3d-landmark-twr-04-v1-side.png",
+      "rearPreview": "TWR-04/ew3d-landmark-twr-04-v1-rear.png",
+      "dimensionsGameUnits": {
+        "width": 9.4,
+        "depth": 9.4,
+        "height": 22.85
+      },
+      "triangles": 1628,
+      "bytes": 211268,
+      "fileSHA256": "c5669f5ca36f4c234ddc0a6f7ba4ed4f1a4c7386ecf629789019154e1ebbeb73",
+      "geometrySHA256": "4827bd2e490a5d4cf155dd0c78b0c9b20b4b924c59b8cd76c858f622496f1fb3",
+      "entrance": {
+        "x": 0.0,
+        "y": 0,
+        "z": 0.0,
+        "side": "+Z",
+        "source": "authored ground approach"
+      },
+      "interiorType": "none",
+      "collisionRecommendation": "non-blocking decorative open structure; no indoor portal",
+      "recommendedDisplayScale": 1,
+      "designFeatures": [
+        "벌어진 다리·전망층·색 구간",
+        "에펠형과 다른 층 비례·전망층 구성으로 구별",
+        "탑 구조물; 기단 상업부 범위 지정"
+      ],
+      "landmarkStructure": {
+        "splayedLatticeLegs": 4,
+        "observationHeads": 2,
+        "alternatingRedWhite": true
+      },
+      "openingProbes": [],
+      "sourceReferences": [
+        "https://en.tokyotower.co.jp/"
+      ],
+      "sourceScope": "탑 구조물; 기단 상업부 범위 지정",
+      "metersPerGameUnit": null,
+      "origin": "bottom-center",
+      "upAxis": "+Y",
+      "frontAxis": "+Z",
+      "unitSystem": "EduWorld game units; raw numbers preserved",
+      "license": "internal project asset; not assigned for public redistribution",
+      "reviewStatus": "phase 3 ready for user review"
+    },
+    {
+      "candidateId": "CUL-01",
+      "assetId": "ew3d-landmark-cul-01-v1",
+      "phase": 3,
+      "koreanName": "시드니 오페라하우스",
+      "englishName": "Sydney Opera House",
+      "group": "현대 문화건축",
+      "glb": "CUL-01/ew3d-landmark-cul-01-v1.glb",
+      "preview": "CUL-01/ew3d-landmark-cul-01-v1-preview.png",
+      "sidePreview": "CUL-01/ew3d-landmark-cul-01-v1-side.png",
+      "rearPreview": "CUL-01/ew3d-landmark-cul-01-v1-rear.png",
+      "dimensionsGameUnits": {
+        "width": 18.0,
+        "depth": 12.0527,
+        "height": 7.0239
+      },
+      "triangles": 14268,
+      "bytes": 1806828,
+      "fileSHA256": "f5c9bee5d8d3bc176ddb47da9c0add1be96da91ada27ad0938411ce83e1b2bc0",
+      "geometrySHA256": "4a0abdb68df31226ca14a5a4612cd9f97c3db9cc92c3c576dafdfd828ffaf29f",
+      "entrance": {
+        "x": -3.2,
+        "y": 0,
+        "z": 5.54134,
+        "side": "+Z",
+        "source": "individual facade-attached portal"
+      },
+      "interiorType": "culture",
+      "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+      "recommendedDisplayScale": 0.78,
+      "designFeatures": [
+        "방향과 높이가 다른 곡면 셸",
+        "대표 셸의 방향과 높이를 보존하고 타일은 생략",
+        "연결 공연장 본체; 수변 부지 별도"
+      ],
+      "landmarkStructure": {
+        "shellGroups": 2,
+        "orientedShells": 6,
+        "scope": "performance shells and podium only"
+      },
+      "openingProbes": [],
+      "sourceReferences": [
+        "https://www.sydneyoperahouse.com/our-story/the-spherical-solution"
+      ],
+      "sourceScope": "연결 공연장 본체; 수변 부지 별도",
+      "metersPerGameUnit": null,
+      "origin": "bottom-center",
+      "upAxis": "+Y",
+      "frontAxis": "+Z",
+      "unitSystem": "EduWorld game units; raw numbers preserved",
+      "license": "internal project asset; not assigned for public redistribution",
+      "reviewStatus": "individual attached doorway ready for user review",
+      "entryDesign": {
+        "styleId": "cul-01-shell",
+        "description": "공연장 기단에 붙는 작은 돛형 캐노피",
+        "kind": "shell",
+        "canopy": "shell",
+        "surround": "white",
+        "leafMaterial": "blueframe",
+        "leafWidth": 1.75,
+        "leafHeight": 1.85,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          -3.2,
+          1.105,
+          5.4213355846348215
+        ],
+        "portalBounds": {
+          "min": [
+            -4.255,
+            0.18,
+            4.479555005344011
+          ],
+          "max": [
+            -2.1450000000000005,
+            2.2500000000000004,
+            5.346335584634821
+          ]
+        },
+        "bodyContacts": [
+          [
+            -3.865,
+            0.34,
+            5.226335584634821
+          ],
+          [
+            -3.865,
+            0.65,
+            5.226335584634821
+          ],
+          [
+            -3.865,
+            1.05,
+            4.844350666092341
+          ],
+          [
+            -3.865,
+            1.5,
+            4.645747452228144
+          ],
+          [
+            -3.2,
+            0.34,
+            5.226335584634821
+          ],
+          [
+            -3.2,
+            0.65,
+            5.226335584634821
+          ],
+          [
+            -3.2,
+            1.05,
+            5.219141633395734
+          ],
+          [
+            -3.2,
+            1.5,
+            4.884459103382689
+          ],
+          [
+            -3.2,
+            1.85,
+            4.619555005344011
+          ],
+          [
+            -2.535,
+            0.34,
+            5.226335584634821
+          ],
+          [
+            -2.535,
+            0.65,
+            5.226335584634821
+          ],
+          [
+            -2.535,
+            1.05,
+            4.842255481657572
+          ],
+          [
+            -2.535,
+            1.5,
+            4.644854200972127
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 12144,
+          "matchedOriginalBodyTriangles": 12144,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.07966441536517932
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            -0.026335584634820997
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          6.04533558463482
+        ]
+      }
+    },
+    {
+      "candidateId": "CUL-05",
+      "assetId": "ew3d-landmark-cul-05-v1",
+      "phase": 3,
+      "koreanName": "로터스 템플",
+      "englishName": "Lotus Temple",
+      "group": "현대 문화건축",
+      "glb": "CUL-05/ew3d-landmark-cul-05-v1.glb",
+      "preview": "CUL-05/ew3d-landmark-cul-05-v1-preview.png",
+      "sidePreview": "CUL-05/ew3d-landmark-cul-05-v1-side.png",
+      "rearPreview": "CUL-05/ew3d-landmark-cul-05-v1-rear.png",
+      "dimensionsGameUnits": {
+        "width": 14.4,
+        "depth": 14.4,
+        "height": 7.16
+      },
+      "triangles": 1719,
+      "bytes": 224996,
+      "fileSHA256": "4d1d33e826486ff079ed01af50937e13aec8f2aec6cebaa967da5d886e9b33c8",
+      "geometrySHA256": "67a6956294c90d9da85684d48ff296c2518f38b101c259ff4309088aca3fb264",
+      "entrance": {
+        "x": 0.0,
+        "y": 0,
+        "z": 6.115,
+        "side": "+Z",
+        "source": "individual facade-attached portal"
+      },
+      "interiorType": "culture",
+      "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+      "recommendedDisplayScale": 1,
+      "designFeatures": [
+        "꽃잎 공통 모듈 회전 배치",
+        "꽃잎을 몇 개의 공통 모듈로 구성",
+        "예배당 본체; 부속동은 별도"
+      ],
+      "landmarkStructure": {
+        "petals": 27,
+        "ninefoldPetalRings": 3,
+        "scope": "main sanctuary and base only"
+      },
+      "openingProbes": [],
+      "sourceReferences": [
+        "https://bahaihouseofworship.in/architecture/"
+      ],
+      "sourceScope": "예배당 본체; 부속동은 별도",
+      "metersPerGameUnit": null,
+      "origin": "bottom-center",
+      "upAxis": "+Y",
+      "frontAxis": "+Z",
+      "unitSystem": "EduWorld game units; raw numbers preserved",
+      "license": "internal project asset; not assigned for public redistribution",
+      "reviewStatus": "individual attached doorway ready for user review",
+      "entryDesign": {
+        "styleId": "cul-05-petal",
+        "description": "꽃잎과 닮은 뾰족한 흰 석재 입구",
+        "kind": "petal",
+        "canopy": "petal",
+        "surround": "white",
+        "leafMaterial": "bronze",
+        "leafWidth": 1.5,
+        "leafHeight": 1.95,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.155,
+          5.995
+        ],
+        "portalBounds": {
+          "min": [
+            -0.9299999999999999,
+            0.18,
+            4.166154744429467
+          ],
+          "max": [
+            0.9299999999999999,
+            2.35,
+            5.92
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.5700000000000001,
+            0.34,
+            5.750131461790223
+          ],
+          [
+            -0.5700000000000001,
+            1.05,
+            5.240651882656661
+          ],
+          [
+            0.0,
+            0.34,
+            5.8
+          ],
+          [
+            0.0,
+            0.65,
+            5.681610496193702
+          ],
+          [
+            0.0,
+            1.05,
+            5.22184311975939
+          ],
+          [
+            0.5700000000000001,
+            0.34,
+            5.750131461790223
+          ],
+          [
+            0.5700000000000001,
+            1.05,
+            5.24075357609612
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 1020,
+          "matchedOriginalBodyTriangles": 1020,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.10600000000000032
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          7.218999999999999
+        ]
+      }
+    },
+    {
+      "candidateId": "CUL-06",
+      "assetId": "ew3d-landmark-cul-06-v1",
+      "phase": 3,
+      "koreanName": "미래박물관",
+      "englishName": "Museum of the Future",
+      "group": "현대 문화건축",
+      "glb": "CUL-06/ew3d-landmark-cul-06-v1.glb",
+      "preview": "CUL-06/ew3d-landmark-cul-06-v1-preview.png",
+      "sidePreview": "CUL-06/ew3d-landmark-cul-06-v1-side.png",
+      "rearPreview": "CUL-06/ew3d-landmark-cul-06-v1-rear.png",
+      "dimensionsGameUnits": {
+        "width": 15.4,
+        "depth": 4.5,
+        "height": 10.75
+      },
+      "triangles": 5320,
+      "bytes": 679444,
+      "fileSHA256": "6d8f761d1e82d69754bd50aa19befd9db31ca892f39b2b4ec26d4b7d45290057",
+      "geometrySHA256": "816352106e4a917b8de07c9d448920b1bc97952486e2fc8c50e0c8121683e342",
+      "entrance": {
+        "x": 0.0,
+        "y": 0,
+        "z": 1.44872,
+        "side": "+Z",
+        "source": "individual facade-attached portal"
+      },
+      "interiorType": "culture",
+      "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+      "recommendedDisplayScale": 0.9,
+      "designFeatures": [
+        "타원 고리 메시·관통부",
+        "고리의 관통부 보존; 세밀한 문자는 간소한 패턴으로",
+        "박물관 본체; 녹지 마운드 별도"
+      ],
+      "landmarkStructure": {
+        "ellipticalTorus": true,
+        "actualCentralVoid": true,
+        "patterns": "abstract nonliteral strokes"
+      },
+      "openingProbes": [
+        {
+          "name": "central-hole",
+          "origin": [
+            0.0,
+            5.5,
+            8.0
+          ],
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "maxDistance": 16
+        }
+      ],
+      "sourceReferences": [
+        "https://museumofthefuture.ae/en/the-building"
+      ],
+      "sourceScope": "박물관 본체; 녹지 마운드 별도",
+      "metersPerGameUnit": null,
+      "origin": "bottom-center",
+      "upAxis": "+Y",
+      "frontAxis": "+Z",
+      "unitSystem": "EduWorld game units; raw numbers preserved",
+      "license": "internal project asset; not assigned for public redistribution",
+      "reviewStatus": "individual attached doorway ready for user review",
+      "entryDesign": {
+        "styleId": "cul-06-ellipse",
+        "description": "토러스 아래쪽 외피에 맞춘 타원 문틀",
+        "kind": "ellipse",
+        "canopy": "ellipse",
+        "surround": "silver",
+        "leafMaterial": "glassdeep",
+        "leafWidth": 1.5,
+        "leafHeight": 1.8,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.08,
+          1.3287164245311367
+        ],
+        "portalBounds": {
+          "min": [
+            -0.9299999999999999,
+            0.18,
+            0.30376978601428706
+          ],
+          "max": [
+            0.9299999999999999,
+            2.2,
+            1.2537164245311367
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.5700000000000001,
+            0.65,
+            0.8424598671780822
+          ],
+          [
+            -0.5700000000000001,
+            1.05,
+            1.0766323783353138
+          ],
+          [
+            -0.5700000000000001,
+            1.5,
+            1.1337164245311366
+          ],
+          [
+            -0.5700000000000001,
+            1.85,
+            1.063971009607565
+          ],
+          [
+            0.0,
+            0.34,
+            0.44376978601428707
+          ],
+          [
+            0.0,
+            0.65,
+            0.8553835127292915
+          ],
+          [
+            0.0,
+            1.05,
+            1.0803806714171196
+          ],
+          [
+            0.0,
+            1.5,
+            1.1301087632620341
+          ],
+          [
+            0.0,
+            1.85,
+            1.0558371041050811
+          ],
+          [
+            0.5700000000000001,
+            0.65,
+            0.842503549271906
+          ],
+          [
+            0.5700000000000001,
+            1.05,
+            1.0766510481990141
+          ],
+          [
+            0.5700000000000001,
+            1.5,
+            1.1337062886587939
+          ],
+          [
+            0.5700000000000001,
+            1.85,
+            1.0639696963208778
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 5132,
+          "matchedOriginalBodyTriangles": 5132,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.1060000000000001
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          2.269
+        ]
+      }
+    },
+    {
+      "candidateId": "CUL-07",
+      "assetId": "ew3d-landmark-cul-07-v1",
+      "phase": 3,
+      "koreanName": "베이징 국가체육장",
+      "englishName": "Beijing National Stadium Bird's Nest",
+      "group": "현대 문화건축",
+      "glb": "CUL-07/ew3d-landmark-cul-07-v1.glb",
+      "preview": "CUL-07/ew3d-landmark-cul-07-v1-preview.png",
+      "sidePreview": "CUL-07/ew3d-landmark-cul-07-v1-side.png",
+      "rearPreview": "CUL-07/ew3d-landmark-cul-07-v1-rear.png",
+      "dimensionsGameUnits": {
+        "width": 18.0,
+        "depth": 14.0,
+        "height": 3.8397
+      },
+      "triangles": 14944,
+      "bytes": 1892152,
+      "fileSHA256": "439bc3bac137ee54a2544144f52adb57ef48466976bbdbb3152ef498abdbec1f",
+      "geometrySHA256": "7d66ddd53f15cb1e76b7a1f5bdc543dfe4f0a231024c59a108adf38b80e27264",
+      "entrance": {
+        "x": 0.0,
+        "y": 0,
+        "z": 6.82486,
+        "side": "+Z",
+        "source": "individual facade-attached portal"
+      },
+      "interiorType": "culture",
+      "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+      "recommendedDisplayScale": 0.78,
+      "designFeatures": [
+        "큰 불규칙 구조선·중앙 개방",
+        "큰 구조선만 남기고 내부 빈 공간 확보",
+        "경기장 본체"
+      ],
+      "landmarkStructure": {
+        "ellipticalStadium": true,
+        "irregularSteelWeave": true,
+        "openCentralArena": true
+      },
+      "openingProbes": [
+        {
+          "name": "arena",
+          "origin": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "direction": [
+            0,
+            -1,
+            0
+          ],
+          "maxDistance": 7
+        }
+      ],
+      "sourceReferences": [
+        "https://www.herzogdemeuron.com/projects/226-national-stadium/"
+      ],
+      "sourceScope": "경기장 본체",
+      "metersPerGameUnit": null,
+      "origin": "bottom-center",
+      "upAxis": "+Y",
+      "frontAxis": "+Z",
+      "unitSystem": "EduWorld game units; raw numbers preserved",
+      "license": "internal project asset; not assigned for public redistribution",
+      "reviewStatus": "individual attached doorway ready for user review",
+      "entryDesign": {
+        "styleId": "cul-07-weave",
+        "description": "경기장 외벽 격자와 겹쳐 연결한 넓은 게이트",
+        "kind": "weave",
+        "canopy": "weave",
+        "surround": "silver",
+        "leafMaterial": "glassdeep",
+        "leafWidth": 1.85,
+        "leafHeight": 1.9,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.13,
+          6.70486086573731
+        ],
+        "portalBounds": {
+          "min": [
+            -1.105,
+            0.18,
+            6.125025850305733
+          ],
+          "max": [
+            1.105,
+            2.3000000000000003,
+            6.62986086573731
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.7030000000000001,
+            0.34,
+            6.265025850305733
+          ],
+          [
+            -0.7030000000000001,
+            0.65,
+            6.265025850305733
+          ],
+          [
+            -0.7030000000000001,
+            1.05,
+            6.502617104439361
+          ],
+          [
+            -0.7030000000000001,
+            1.5,
+            6.265025850305733
+          ],
+          [
+            -0.7030000000000001,
+            1.85,
+            6.265025850305733
+          ],
+          [
+            0.0,
+            0.34,
+            6.50986086573731
+          ],
+          [
+            0.0,
+            0.65,
+            6.3
+          ],
+          [
+            0.0,
+            1.05,
+            6.3
+          ],
+          [
+            0.0,
+            1.5,
+            6.493081847630496
+          ],
+          [
+            0.0,
+            1.85,
+            6.3
+          ],
+          [
+            0.7030000000000001,
+            0.34,
+            6.502532757739874
+          ],
+          [
+            0.7030000000000001,
+            0.65,
+            6.265025850305733
+          ],
+          [
+            0.7030000000000001,
+            1.05,
+            6.265025850305733
+          ],
+          [
+            0.7030000000000001,
+            1.5,
+            6.265025850305733
+          ],
+          [
+            0.7030000000000001,
+            1.85,
+            6.265025850305733
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 14764,
+          "matchedOriginalBodyTriangles": 14764,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.10600000000000032
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          7.019
+        ]
+      }
+    },
+    {
+      "candidateId": "CUL-10",
+      "assetId": "ew3d-landmark-cul-10-v1",
+      "phase": 3,
+      "koreanName": "오디 도서관",
+      "englishName": "Oodi Helsinki Central Library",
+      "group": "현대 문화건축",
+      "glb": "CUL-10/ew3d-landmark-cul-10-v1.glb",
+      "preview": "CUL-10/ew3d-landmark-cul-10-v1-preview.png",
+      "sidePreview": "CUL-10/ew3d-landmark-cul-10-v1-side.png",
+      "rearPreview": "CUL-10/ew3d-landmark-cul-10-v1-rear.png",
+      "dimensionsGameUnits": {
+        "width": 14.4,
+        "depth": 7.95,
+        "height": 5.75
+      },
+      "triangles": 880,
+      "bytes": 119404,
+      "fileSHA256": "95952bed8a7fd3fe1c8b7ef268b042ddef96cc7959cb1ffe846d9fce9e978b5a",
+      "geometrySHA256": "5e5a949b43d6ce0edbcf07f57bc084eb728597e877017dafe762d58b8323a6f1",
+      "entrance": {
+        "x": 0.0,
+        "y": 0,
+        "z": 3.93,
+        "side": "+Z",
+        "source": "individual facade-attached portal"
+      },
+      "interiorType": "culture",
+      "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+      "recommendedDisplayScale": 1,
+      "designFeatures": [
+        "긴 저층 매스·처마 곡선",
+        "하부 처마 곡선과 긴 저층 비례를 표현",
+        "도서관 본체"
+      ],
+      "landmarkStructure": {
+        "longLowLibrary": true,
+        "curvedTimberEave": true,
+        "wavingWhiteRoof": true
+      },
+      "openingProbes": [],
+      "sourceReferences": [
+        "https://oodihelsinki.fi/en/what-is-oodi/architecture/"
+      ],
+      "sourceScope": "도서관 본체",
+      "metersPerGameUnit": null,
+      "origin": "bottom-center",
+      "upAxis": "+Y",
+      "frontAxis": "+Z",
+      "unitSystem": "EduWorld game units; raw numbers preserved",
+      "license": "internal project asset; not assigned for public redistribution",
+      "reviewStatus": "individual attached doorway ready for user review",
+      "entryDesign": {
+        "styleId": "cul-10-timber",
+        "description": "목재 세로살과 얇은 처마를 잇는 입구",
+        "kind": "timber",
+        "canopy": "flat",
+        "surround": "lightwood",
+        "leafMaterial": "glassdeep",
+        "leafWidth": 1.75,
+        "leafHeight": 1.9,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.13,
+          3.8100000000000005
+        ],
+        "portalBounds": {
+          "min": [
+            -1.055,
+            0.18,
+            3.285
+          ],
+          "max": [
+            1.055,
+            2.3000000000000003,
+            3.7350000000000003
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.665,
+            0.34,
+            3.425
+          ],
+          [
+            -0.665,
+            0.65,
+            3.425
+          ],
+          [
+            -0.665,
+            1.05,
+            3.425
+          ],
+          [
+            -0.665,
+            1.5,
+            3.425
+          ],
+          [
+            -0.665,
+            1.85,
+            3.425
+          ],
+          [
+            0.0,
+            0.34,
+            3.615
+          ],
+          [
+            0.0,
+            0.65,
+            3.615
+          ],
+          [
+            0.0,
+            1.05,
+            3.615
+          ],
+          [
+            0.0,
+            1.5,
+            3.615
+          ],
+          [
+            0.0,
+            1.85,
+            3.615
+          ],
+          [
+            0.665,
+            0.34,
+            3.425
+          ],
+          [
+            0.665,
+            0.65,
+            3.425
+          ],
+          [
+            0.665,
+            1.05,
+            3.425
+          ],
+          [
+            0.665,
+            1.5,
+            3.425
+          ],
+          [
+            0.665,
+            1.85,
+            3.425
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 688,
+          "matchedOriginalBodyTriangles": 688,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.1060000000000001
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.07499999999999996
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          3.9189999999999996
+        ]
+      }
+    },
+    {
+      "candidateId": "HER-04",
+      "assetId": "ew3d-landmark-her-04-v1",
+      "phase": 3,
+      "koreanName": "파르테논",
+      "englishName": "Parthenon Athens",
+      "group": "역사·문화유산",
+      "glb": "HER-04/ew3d-landmark-her-04-v1.glb",
+      "preview": "HER-04/ew3d-landmark-her-04-v1-preview.png",
+      "sidePreview": "HER-04/ew3d-landmark-her-04-v1-side.png",
+      "rearPreview": "HER-04/ew3d-landmark-her-04-v1-rear.png",
+      "dimensionsGameUnits": {
+        "width": 11.6,
+        "depth": 21.0,
+        "height": 6.8
+      },
+      "triangles": 2900,
+      "bytes": 371080,
+      "fileSHA256": "84d7f3bbbf987bf9ba4930057c52da88a7d5b6380beb567af68a0b20cbd59f9b",
+      "geometrySHA256": "674436ced54ce4372b96f6cdb97de6d3a0192bba69edd3c7eb754c7ae3287c62",
+      "entrance": {
+        "x": 0.0,
+        "y": 0,
+        "z": 0.0,
+        "side": "+Z",
+        "source": "authored ground approach"
+      },
+      "interiorType": "none",
+      "collisionRecommendation": "non-blocking decorative open structure; no indoor portal",
+      "recommendedDisplayScale": 0.65,
+      "designFeatures": [
+        "열주 모듈·현존 유적 기준",
+        "현존 유적형과 복원 추정형을 별도 버전으로 구분",
+        "신전 본체; 아크로폴리스 전체 제외"
+      ],
+      "landmarkStructure": {
+        "ruinInterpretation": true,
+        "outerColumnPositions": 46,
+        "completeRoofIncluded": false
+      },
+      "openingProbes": [],
+      "sourceReferences": [
+        "https://www.theacropolismuseum.gr/sites/default/files/inline-files/EN_Body_round_02_for_Web_Final.pdf"
+      ],
+      "sourceScope": "신전 본체; 아크로폴리스 전체 제외",
+      "metersPerGameUnit": null,
+      "origin": "bottom-center",
+      "upAxis": "+Y",
+      "frontAxis": "+Z",
+      "unitSystem": "EduWorld game units; raw numbers preserved",
+      "license": "internal project asset; not assigned for public redistribution",
+      "reviewStatus": "phase 3 ready for user review"
+    },
+    {
+      "candidateId": "HER-05",
+      "assetId": "ew3d-landmark-her-05-v1",
+      "phase": 3,
+      "koreanName": "아야 소피아",
+      "englishName": "Hagia Sophia",
+      "group": "역사·문화유산",
+      "glb": "HER-05/ew3d-landmark-her-05-v1.glb",
+      "preview": "HER-05/ew3d-landmark-her-05-v1-preview.png",
+      "sidePreview": "HER-05/ew3d-landmark-her-05-v1-side.png",
+      "rearPreview": "HER-05/ew3d-landmark-her-05-v1-rear.png",
+      "dimensionsGameUnits": {
+        "width": 14.4,
+        "depth": 13.8,
+        "height": 11.4
+      },
+      "triangles": 2470,
+      "bytes": 319624,
+      "fileSHA256": "8cdff98af86144dfe26e3e982a6913d5c54992f2d52be5e4b805e9b771360c02",
+      "geometrySHA256": "2c595879f3207b758f804da5165746021fd3348a34b508f704b5e01633038d5f",
+      "entrance": {
+        "x": 0.0,
+        "y": 0,
+        "z": 5.815,
+        "side": "+Z",
+        "source": "individual facade-attached portal"
+      },
+      "interiorType": "culture",
+      "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+      "recommendedDisplayScale": 1,
+      "designFeatures": [
+        "큰 돔·반돔·외곽 지지체",
+        "큰 돔군과 외곽 지지체를 적은 덩어리로 구성",
+        "본체와 첨탑 범위 계획"
+      ],
+      "landmarkStructure": {
+        "mainDome": true,
+        "halfDomes": 2,
+        "minarets": 4,
+        "buttresses": true,
+        "scope": "connected main sanctuary only"
+      },
+      "openingProbes": [],
+      "sourceReferences": [
+        "https://whc.unesco.org/en/list/356/"
+      ],
+      "sourceScope": "본체와 첨탑 범위 계획",
+      "metersPerGameUnit": null,
+      "origin": "bottom-center",
+      "upAxis": "+Y",
+      "frontAxis": "+Z",
+      "unitSystem": "EduWorld game units; raw numbers preserved",
+      "license": "internal project asset; not assigned for public redistribution",
+      "reviewStatus": "individual attached doorway ready for user review",
+      "entryDesign": {
+        "styleId": "her-05-byzantine",
+        "description": "벽돌과 밝은 석재 띠의 깊은 둥근 아치",
+        "kind": "byzantine",
+        "canopy": "arch",
+        "surround": "brick",
+        "leafMaterial": "walnut",
+        "leafWidth": 1.65,
+        "leafHeight": 2.1,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.23,
+          5.695
+        ],
+        "portalBounds": {
+          "min": [
+            -1.005,
+            0.18,
+            5.36
+          ],
+          "max": [
+            1.005,
+            2.5000000000000004,
+            5.62
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.627,
+            0.34,
+            5.5
+          ],
+          [
+            -0.627,
+            0.65,
+            5.5
+          ],
+          [
+            -0.627,
+            1.05,
+            5.5
+          ],
+          [
+            -0.627,
+            1.5,
+            5.5
+          ],
+          [
+            -0.627,
+            1.85,
+            5.5
+          ],
+          [
+            0.0,
+            0.34,
+            5.5
+          ],
+          [
+            0.0,
+            0.65,
+            5.5
+          ],
+          [
+            0.0,
+            1.05,
+            5.5
+          ],
+          [
+            0.0,
+            1.5,
+            5.5
+          ],
+          [
+            0.0,
+            1.85,
+            5.5
+          ],
+          [
+            0.627,
+            0.34,
+            5.5
+          ],
+          [
+            0.627,
+            0.65,
+            5.5
+          ],
+          [
+            0.627,
+            1.05,
+            5.5
+          ],
+          [
+            0.627,
+            1.5,
+            5.5
+          ],
+          [
+            0.627,
+            1.85,
+            5.5
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 2234,
+          "matchedOriginalBodyTriangles": 2234,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.10600000000000032
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          6.9190000000000005
+        ]
+      }
+    },
+    {
+      "candidateId": "HER-06",
+      "assetId": "ew3d-landmark-her-06-v1",
+      "phase": 3,
+      "koreanName": "성 바실리 대성당",
+      "englishName": "Saint Basil's Cathedral",
+      "group": "역사·문화유산",
+      "glb": "HER-06/ew3d-landmark-her-06-v1.glb",
+      "preview": "HER-06/ew3d-landmark-her-06-v1-preview.png",
+      "sidePreview": "HER-06/ew3d-landmark-her-06-v1-side.png",
+      "rearPreview": "HER-06/ew3d-landmark-her-06-v1-rear.png",
+      "dimensionsGameUnits": {
+        "width": 13.4,
+        "depth": 13.4,
+        "height": 11.4
+      },
+      "triangles": 9553,
+      "bytes": 1212484,
+      "fileSHA256": "e3ec0b49351f2d1985991b6d1d7c9c8d51e0baacd5ae7991ecbdd62e662eba23",
+      "geometrySHA256": "2dffe29f3431d51bb4c12e349218a1fa7fcca108f0c1f67de8a3bfa28aac9470",
+      "entrance": {
+        "x": 0.0,
+        "y": 0,
+        "z": 5.515,
+        "side": "+Z",
+        "source": "individual facade-attached portal"
+      },
+      "interiorType": "culture",
+      "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+      "recommendedDisplayScale": 1,
+      "designFeatures": [
+        "다양한 구근 돔·큰 색무늬",
+        "돔의 윤곽과 큰 무늬를 우선하고 작은 장식 생략",
+        "연결 성당 본체"
+      ],
+      "landmarkStructure": {
+        "connectedOnionDomeChurch": true,
+        "majorDomes": 9,
+        "largeSpiralPatterns": true
+      },
+      "openingProbes": [],
+      "sourceReferences": [
+        "https://en.shm.ru/museum/hvb/"
+      ],
+      "sourceScope": "연결 성당 본체",
+      "metersPerGameUnit": null,
+      "origin": "bottom-center",
+      "upAxis": "+Y",
+      "frontAxis": "+Z",
+      "unitSystem": "EduWorld game units; raw numbers preserved",
+      "license": "internal project asset; not assigned for public redistribution",
+      "reviewStatus": "individual attached doorway ready for user review",
+      "entryDesign": {
+        "styleId": "her-06-onion",
+        "description": "붉은 벽돌과 흰 아치 띠의 성당 문",
+        "kind": "onion",
+        "canopy": "pointed",
+        "surround": "brick",
+        "leafMaterial": "walnut",
+        "leafWidth": 1.45,
+        "leafHeight": 2.05,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.2049999999999998,
+          5.3950000000000005
+        ],
+        "portalBounds": {
+          "min": [
+            -0.905,
+            0.18,
+            4.467768327132425
+          ],
+          "max": [
+            0.905,
+            2.45,
+            5.32
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.5509999999999999,
+            0.34,
+            5.2
+          ],
+          [
+            -0.5509999999999999,
+            0.65,
+            5.2
+          ],
+          [
+            -0.5509999999999999,
+            1.05,
+            5.2
+          ],
+          [
+            -0.5509999999999999,
+            1.5,
+            4.607768327132424
+          ],
+          [
+            -0.5509999999999999,
+            1.85,
+            4.607768327132424
+          ],
+          [
+            0.0,
+            0.34,
+            5.2
+          ],
+          [
+            0.0,
+            0.65,
+            5.2
+          ],
+          [
+            0.0,
+            1.05,
+            5.2
+          ],
+          [
+            0.0,
+            1.5,
+            4.836
+          ],
+          [
+            0.0,
+            1.85,
+            4.836
+          ],
+          [
+            0.5509999999999999,
+            0.34,
+            5.2
+          ],
+          [
+            0.5509999999999999,
+            0.65,
+            5.2
+          ],
+          [
+            0.5509999999999999,
+            1.05,
+            5.2
+          ],
+          [
+            0.5509999999999999,
+            1.5,
+            4.607768327132424
+          ],
+          [
+            0.5509999999999999,
+            1.85,
+            4.607768327132424
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 8808,
+          "matchedOriginalBodyTriangles": 8808,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.10600000000000032
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          6.718999999999999
+        ]
+      }
+    },
+    {
+      "candidateId": "HER-07",
+      "assetId": "ew3d-landmark-her-07-v1",
+      "phase": 3,
+      "koreanName": "노이슈반슈타인성",
+      "englishName": "Neuschwanstein Castle",
+      "group": "역사·문화유산",
+      "glb": "HER-07/ew3d-landmark-her-07-v1.glb",
+      "preview": "HER-07/ew3d-landmark-her-07-v1-preview.png",
+      "sidePreview": "HER-07/ew3d-landmark-her-07-v1-side.png",
+      "rearPreview": "HER-07/ew3d-landmark-her-07-v1-rear.png",
+      "dimensionsGameUnits": {
+        "width": 14.4,
+        "depth": 13.8,
+        "height": 14.5
+      },
+      "triangles": 3533,
+      "bytes": 454288,
+      "fileSHA256": "4b9b3d5a01fd0032179d4fb3664939f54bbad61bf00405aff2d086a763bc4e5c",
+      "geometrySHA256": "9672a223e67507646bdaeecdbeec82de08b7842348528fd758c7b3c911a2bea1",
+      "entrance": {
+        "x": 3.8,
+        "y": 0,
+        "z": 1.13167,
+        "side": "+Z",
+        "source": "individual facade-attached portal"
+      },
+      "interiorType": "culture",
+      "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+      "recommendedDisplayScale": 1,
+      "designFeatures": [
+        "주요 탑·연결 본관",
+        "주요 탑과 본관을 먼저 만들고 산지는 분리",
+        "본관 연결동 범위 계획"
+      ],
+      "landmarkStructure": {
+        "connectedCastleWings": true,
+        "majorTurrets": 5,
+        "steepRoofs": true,
+        "scope": "main connected castle; no mountain estate"
+      },
+      "openingProbes": [],
+      "sourceReferences": [
+        "https://www.schloss.bayern.de/englisch/palace/objects/neuschw.htm"
+      ],
+      "sourceScope": "본관 연결동 범위 계획",
+      "metersPerGameUnit": null,
+      "origin": "bottom-center",
+      "upAxis": "+Y",
+      "frontAxis": "+Z",
+      "unitSystem": "EduWorld game units; raw numbers preserved",
+      "license": "internal project asset; not assigned for public redistribution",
+      "reviewStatus": "individual attached doorway ready for user review",
+      "entryDesign": {
+        "styleId": "her-07-gothic",
+        "description": "오른쪽 성채 본관 석벽에 붙는 첨두 아치 목재문",
+        "kind": "gothic",
+        "canopy": "pointed",
+        "surround": "cream",
+        "leafMaterial": "walnut",
+        "leafWidth": 1.55,
+        "leafHeight": 2.15,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          3.8,
+          1.255,
+          1.0116678011539209
+        ],
+        "portalBounds": {
+          "min": [
+            2.8449999999999998,
+            0.18,
+            0.060000000000000164
+          ],
+          "max": [
+            4.755,
+            2.5500000000000003,
+            0.9366678011539208
+          ]
+        },
+        "bodyContacts": [
+          [
+            3.211,
+            0.34,
+            0.20000000000000018
+          ],
+          [
+            3.211,
+            0.65,
+            0.20000000000000018
+          ],
+          [
+            3.211,
+            1.05,
+            0.20000000000000018
+          ],
+          [
+            3.211,
+            1.5,
+            0.20000000000000018
+          ],
+          [
+            3.211,
+            1.85,
+            0.20000000000000018
+          ],
+          [
+            3.8,
+            0.34,
+            0.20000000000000018
+          ],
+          [
+            3.8,
+            0.65,
+            0.20000000000000018
+          ],
+          [
+            3.8,
+            1.05,
+            0.20000000000000018
+          ],
+          [
+            3.8,
+            1.5,
+            0.20000000000000018
+          ],
+          [
+            3.8,
+            1.85,
+            0.20000000000000018
+          ],
+          [
+            4.389,
+            0.34,
+            0.8166678011539208
+          ],
+          [
+            4.389,
+            0.65,
+            0.8166678011539208
+          ],
+          [
+            4.389,
+            1.05,
+            0.8166678011539208
+          ],
+          [
+            4.389,
+            1.5,
+            0.8166678011539208
+          ],
+          [
+            4.389,
+            1.85,
+            0.8166678011539208
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 2788,
+          "matchedOriginalBodyTriangles": 2788,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.10600000000000032
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          6.9190000000000005
+        ]
+      }
+    },
+    {
+      "candidateId": "INF-01",
+      "assetId": "ew3d-landmark-inf-01-v1",
+      "phase": 3,
+      "koreanName": "금문교",
+      "englishName": "Golden Gate Bridge",
+      "group": "교통·인프라",
+      "glb": "INF-01/ew3d-landmark-inf-01-v1.glb",
+      "preview": "INF-01/ew3d-landmark-inf-01-v1-preview.png",
+      "sidePreview": "INF-01/ew3d-landmark-inf-01-v1-side.png",
+      "rearPreview": "INF-01/ew3d-landmark-inf-01-v1-rear.png",
+      "dimensionsGameUnits": {
+        "width": 42.0,
+        "depth": 4.5,
+        "height": 11.56
+      },
+      "triangles": 6960,
+      "bytes": 882584,
+      "fileSHA256": "c5ba63d84710fc055a3549942ddbce5a6939987bf23d3a4a611483580545a13c",
+      "geometrySHA256": "6f1ba1f826d26f9ed962f76ef0c04d74664325b025c0b40d193ffa2770d9f7f3",
+      "entrance": {
+        "x": 0.0,
+        "y": 0,
+        "z": 0.0,
+        "side": "+Z",
+        "source": "authored ground approach"
+      },
+      "interiorType": "none",
+      "collisionRecommendation": "non-blocking decorative open structure; no indoor portal",
+      "recommendedDisplayScale": 0.6,
+      "designFeatures": [
+        "두 교탑·상판·케이블·행어",
+        "교탑·상판·주케이블·행어를 별도 구성",
+        "교량 구조물; 도로 접속 별도"
+      ],
+      "landmarkStructure": {
+        "suspensionTowers": 2,
+        "mainCables": 2,
+        "verticalHangers": true,
+        "staticExhibit": true
+      },
+      "openingProbes": [],
+      "sourceReferences": [
+        "https://www.goldengate.org/exhibits/how-the-bridge-spans-the-golden-gate/"
+      ],
+      "sourceScope": "교량 구조물; 도로 접속 별도",
+      "metersPerGameUnit": null,
+      "origin": "bottom-center",
+      "upAxis": "+Y",
+      "frontAxis": "+Z",
+      "unitSystem": "EduWorld game units; raw numbers preserved",
+      "license": "internal project asset; not assigned for public redistribution",
+      "reviewStatus": "phase 3 ready for user review"
+    },
+    {
+      "candidateId": "INF-02",
+      "assetId": "ew3d-landmark-inf-02-v1",
+      "phase": 3,
+      "koreanName": "타워 브리지",
+      "englishName": "Tower Bridge London",
+      "group": "교통·인프라",
+      "glb": "INF-02/ew3d-landmark-inf-02-v1.glb",
+      "preview": "INF-02/ew3d-landmark-inf-02-v1-preview.png",
+      "sidePreview": "INF-02/ew3d-landmark-inf-02-v1-side.png",
+      "rearPreview": "INF-02/ew3d-landmark-inf-02-v1-rear.png",
+      "dimensionsGameUnits": {
+        "width": 27.0,
+        "depth": 5.8,
+        "height": 10.6
+      },
+      "triangles": 2604,
+      "bytes": 334312,
+      "fileSHA256": "ae1c7559e6facd7107194e847e675fcea1fa5475fa5db1105c9513e10d6f4834",
+      "geometrySHA256": "f7518caa7da141a94f66b9652cfc1adf8dbb529247a1bd02ffb2e0f9f0542ea8",
+      "entrance": {
+        "x": 0.0,
+        "y": 0,
+        "z": 0.0,
+        "side": "+Z",
+        "source": "authored ground approach"
+      },
+      "interiorType": "none",
+      "collisionRecommendation": "non-blocking decorative open structure; no indoor portal",
+      "recommendedDisplayScale": 0.8,
+      "designFeatures": [
+        "두 탑·상부 연결·닫힌 가동 상판",
+        "타워와 가동부를 분리; 개폐는 별도 기능",
+        "교량 연결체; 동작 구현 별도"
+      ],
+      "landmarkStructure": {
+        "stoneTowers": 2,
+        "upperWalkways": true,
+        "bascules": "closed static"
+      },
+      "openingProbes": [],
+      "sourceReferences": [
+        "https://www.towerbridge.org.uk/stories/engineering"
+      ],
+      "sourceScope": "교량 연결체; 동작 구현 별도",
+      "metersPerGameUnit": null,
+      "origin": "bottom-center",
+      "upAxis": "+Y",
+      "frontAxis": "+Z",
+      "unitSystem": "EduWorld game units; raw numbers preserved",
+      "license": "internal project asset; not assigned for public redistribution",
+      "reviewStatus": "phase 3 ready for user review"
+    },
+    {
+      "candidateId": "INF-03",
+      "assetId": "ew3d-landmark-inf-03-v1",
+      "phase": 3,
+      "koreanName": "미요 대교",
+      "englishName": "Millau Viaduct",
+      "group": "교통·인프라",
+      "glb": "INF-03/ew3d-landmark-inf-03-v1.glb",
+      "preview": "INF-03/ew3d-landmark-inf-03-v1-preview.png",
+      "sidePreview": "INF-03/ew3d-landmark-inf-03-v1-side.png",
+      "rearPreview": "INF-03/ew3d-landmark-inf-03-v1-rear.png",
+      "dimensionsGameUnits": {
+        "width": 48.02,
+        "depth": 4.0,
+        "height": 14.0
+      },
+      "triangles": 1764,
+      "bytes": 227792,
+      "fileSHA256": "553ec1b44ab56aea3902fa53f319733159d262d57e9bf94e54a5881aa2d2574f",
+      "geometrySHA256": "d4f47bee8fd0b90751b5398fd4fc17790cc3ea27dbddd2e14e6ba1a59480d342",
+      "entrance": {
+        "x": 0.0,
+        "y": 0,
+        "z": 0.0,
+        "side": "+Z",
+        "source": "authored ground approach"
+      },
+      "interiorType": "none",
+      "collisionRecommendation": "non-blocking decorative open structure; no indoor portal",
+      "recommendedDisplayScale": 0.55,
+      "designFeatures": [
+        "반복 교각·주탑·사장 케이블",
+        "교각 한 구간 모듈과 긴 전체형을 구분",
+        "교량 구조물; 지형·도로 연결 별도"
+      ],
+      "landmarkStructure": {
+        "piers": 7,
+        "cableStayed": true,
+        "staticWholeSpan": true
+      },
+      "openingProbes": [],
+      "sourceReferences": [
+        "https://www.greisch.com/en/projet/millau-viaduct/"
+      ],
+      "sourceScope": "교량 구조물; 지형·도로 연결 별도",
+      "metersPerGameUnit": null,
+      "origin": "bottom-center",
+      "upAxis": "+Y",
+      "frontAxis": "+Z",
+      "unitSystem": "EduWorld game units; raw numbers preserved",
+      "license": "internal project asset; not assigned for public redistribution",
+      "reviewStatus": "phase 3 ready for user review"
+    },
+    {
+      "candidateId": "INF-04",
+      "assetId": "ew3d-landmark-inf-04-v1",
+      "phase": 3,
+      "koreanName": "주얼 창이",
+      "englishName": "Jewel Changi Airport",
+      "group": "교통·인프라",
+      "glb": "INF-04/ew3d-landmark-inf-04-v1.glb",
+      "preview": "INF-04/ew3d-landmark-inf-04-v1-preview.png",
+      "sidePreview": "INF-04/ew3d-landmark-inf-04-v1-side.png",
+      "rearPreview": "INF-04/ew3d-landmark-inf-04-v1-rear.png",
+      "dimensionsGameUnits": {
+        "width": 14.4,
+        "depth": 14.5953,
+        "height": 5.0812
+      },
+      "triangles": 18344,
+      "bytes": 2320436,
+      "fileSHA256": "654ca4b4f09f1cf7bb5138cc565940d39b2401903e22ad0585f84f1af3f9fc44",
+      "geometrySHA256": "78fbc1423556dd0fe952df966da889f5d69495d0a1f47ab02a13a9f0c46f3837",
+      "entrance": {
+        "x": 0.0,
+        "y": 0,
+        "z": 7.03884,
+        "side": "+Z",
+        "source": "individual facade-attached portal"
+      },
+      "interiorType": "transport",
+      "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+      "recommendedDisplayScale": 1,
+      "designFeatures": [
+        "외관 돔·중앙 개구부",
+        "외관 돔과 중앙 개구부를 우선; 폭포 실내 별도",
+        "주얼 건물 본체; 공항 전체 제외"
+      ],
+      "landmarkStructure": {
+        "glazedDome": true,
+        "openCentralOculus": true,
+        "interior": "generic transport, no waterfall simulation"
+      },
+      "openingProbes": [
+        {
+          "name": "dome-oculus",
+          "origin": [
+            0.0,
+            9.0,
+            -0.09764147337499773
+          ],
+          "direction": [
+            0,
+            -1,
+            0
+          ],
+          "maxDistance": 8
+        }
+      ],
+      "sourceReferences": [
+        "https://www.safdiearchitects.com/projects/jewel-changi-airport"
+      ],
+      "sourceScope": "주얼 건물 본체; 공항 전체 제외",
+      "metersPerGameUnit": null,
+      "origin": "bottom-center",
+      "upAxis": "+Y",
+      "frontAxis": "+Z",
+      "unitSystem": "EduWorld game units; raw numbers preserved",
+      "license": "internal project asset; not assigned for public redistribution",
+      "reviewStatus": "individual attached doorway ready for user review",
+      "entryDesign": {
+        "styleId": "inf-04-dome",
+        "description": "돔의 격자와 이어지는 곡선 유리 전실",
+        "kind": "dome",
+        "canopy": "round",
+        "surround": "silver",
+        "leafMaterial": "blueframe",
+        "leafWidth": 1.65,
+        "leafHeight": 1.9,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.13,
+          6.9188430474692435
+        ],
+        "portalBounds": {
+          "min": [
+            -1.005,
+            0.18,
+            6.096246195657736
+          ],
+          "max": [
+            1.005,
+            2.3000000000000003,
+            6.843843047469244
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.627,
+            0.34,
+            6.647647310536334
+          ],
+          [
+            -0.627,
+            0.65,
+            6.624198454313614
+          ],
+          [
+            -0.627,
+            1.05,
+            6.539221965050341
+          ],
+          [
+            -0.627,
+            1.5,
+            6.3916665466025755
+          ],
+          [
+            -0.627,
+            1.85,
+            6.236246195657735
+          ],
+          [
+            0.0,
+            0.34,
+            6.723843047469243
+          ],
+          [
+            0.0,
+            0.65,
+            6.7003941912465255
+          ],
+          [
+            0.0,
+            1.05,
+            6.616221664975253
+          ],
+          [
+            0.0,
+            1.5,
+            6.4702975934534805
+          ],
+          [
+            0.0,
+            1.85,
+            6.317390893684443
+          ],
+          [
+            0.627,
+            0.34,
+            6.647647310536334
+          ],
+          [
+            0.627,
+            0.65,
+            6.624198454313614
+          ],
+          [
+            0.627,
+            1.05,
+            6.539221965050341
+          ],
+          [
+            0.627,
+            1.5,
+            6.3916665466025755
+          ],
+          [
+            0.627,
+            1.85,
+            6.236246195657735
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 17772,
+          "matchedOriginalBodyTriangles": 17772,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.10600000000000032
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.09764147337499773
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          7.218999999999999
+        ]
+      }
+    },
+    {
+      "candidateId": "INF-05",
+      "assetId": "ew3d-landmark-inf-05-v1",
+      "phase": 3,
+      "koreanName": "TWA 플라이트 센터",
+      "englishName": "TWA Flight Center",
+      "group": "교통·인프라",
+      "glb": "INF-05/ew3d-landmark-inf-05-v1.glb",
+      "preview": "INF-05/ew3d-landmark-inf-05-v1-preview.png",
+      "sidePreview": "INF-05/ew3d-landmark-inf-05-v1-side.png",
+      "rearPreview": "INF-05/ew3d-landmark-inf-05-v1-rear.png",
+      "dimensionsGameUnits": {
+        "width": 14.4,
+        "depth": 10.6,
+        "height": 4.825
+      },
+      "triangles": 3444,
+      "bytes": 442392,
+      "fileSHA256": "85b0385b279b42ace7a6056b64e0b4699e06808977a546dfb2798985cb27cfa3",
+      "geometrySHA256": "1097afe111955b960fc818f056d61c6d426278ba243c1c45f4c6be4029c5b632",
+      "entrance": {
+        "x": 0.0,
+        "y": 0,
+        "z": 3.915,
+        "side": "+Z",
+        "source": "individual facade-attached portal"
+      },
+      "interiorType": "transport",
+      "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+      "recommendedDisplayScale": 1,
+      "designFeatures": [
+        "큰 지붕 곡면·유리 정면",
+        "큰 지붕 곡선과 유리 정면을 대조",
+        "옛 터미널 본체; 현재 호텔 부속동 제외"
+      ],
+      "landmarkStructure": {
+        "originalFlightCentreOnly": true,
+        "butterflyConcreteShell": true,
+        "hotelAnnexIncluded": false
+      },
+      "openingProbes": [],
+      "sourceReferences": [
+        "https://www.twahotel.com/hotel"
+      ],
+      "sourceScope": "옛 터미널 본체; 현재 호텔 부속동 제외",
+      "metersPerGameUnit": null,
+      "origin": "bottom-center",
+      "upAxis": "+Y",
+      "frontAxis": "+Z",
+      "unitSystem": "EduWorld game units; raw numbers preserved",
+      "license": "internal project asset; not assigned for public redistribution",
+      "reviewStatus": "individual attached doorway ready for user review",
+      "entryDesign": {
+        "styleId": "inf-05-wing",
+        "description": "나비형 지붕을 축약한 날개 캐노피",
+        "kind": "wing",
+        "canopy": "shell",
+        "surround": "white",
+        "leafMaterial": "blueframe",
+        "leafWidth": 1.75,
+        "leafHeight": 1.85,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.105,
+          3.7950000000000004
+        ],
+        "portalBounds": {
+          "min": [
+            -1.055,
+            0.18,
+            3.46
+          ],
+          "max": [
+            1.055,
+            2.2500000000000004,
+            3.72
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.665,
+            0.34,
+            3.6
+          ],
+          [
+            -0.665,
+            0.65,
+            3.6
+          ],
+          [
+            -0.665,
+            1.05,
+            3.6
+          ],
+          [
+            -0.665,
+            1.5,
+            3.6
+          ],
+          [
+            -0.665,
+            1.85,
+            3.6
+          ],
+          [
+            0.0,
+            0.34,
+            3.6
+          ],
+          [
+            0.0,
+            0.65,
+            3.6
+          ],
+          [
+            0.0,
+            1.05,
+            3.6
+          ],
+          [
+            0.0,
+            1.5,
+            3.6
+          ],
+          [
+            0.0,
+            1.85,
+            3.6
+          ],
+          [
+            0.665,
+            0.34,
+            3.6
+          ],
+          [
+            0.665,
+            0.65,
+            3.6
+          ],
+          [
+            0.665,
+            1.05,
+            3.6
+          ],
+          [
+            0.665,
+            1.5,
+            3.6
+          ],
+          [
+            0.665,
+            1.85,
+            3.6
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 1320,
+          "matchedOriginalBodyTriangles": 1320,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.10600000000000032
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          5.318999999999999
+        ]
+      }
+    },
+    {
+      "candidateId": "INF-06",
+      "assetId": "ew3d-landmark-inf-06-v1",
+      "phase": 3,
+      "koreanName": "리에주 기유맹역",
+      "englishName": "Liege Guillemins Station",
+      "group": "교통·인프라",
+      "glb": "INF-06/ew3d-landmark-inf-06-v1.glb",
+      "preview": "INF-06/ew3d-landmark-inf-06-v1-preview.png",
+      "sidePreview": "INF-06/ew3d-landmark-inf-06-v1-side.png",
+      "rearPreview": "INF-06/ew3d-landmark-inf-06-v1-rear.png",
+      "dimensionsGameUnits": {
+        "width": 14.4,
+        "depth": 12.94,
+        "height": 6.0432
+      },
+      "triangles": 18576,
+      "bytes": 2349276,
+      "fileSHA256": "1df24eb1990111980b60d7c5e365a7c98e87c7448512d87e9d161528cf81a255",
+      "geometrySHA256": "a54afe7b3b23d145c9969bdf9f9ef831288765f4bc2be554ba5b1907d640e7b9",
+      "entrance": {
+        "x": 0.0,
+        "y": 0,
+        "z": 6.245,
+        "side": "+Z",
+        "source": "individual facade-attached portal"
+      },
+      "interiorType": "transport",
+      "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+      "recommendedDisplayScale": 1,
+      "designFeatures": [
+        "반복 지붕 리브·입구",
+        "리브 공통 모듈과 승강장 연결점 설계",
+        "역사 지붕·입구 범위 지정; 선로 별도"
+      ],
+      "landmarkStructure": {
+        "archedStationRoof": true,
+        "repeatedStructuralRibs": 19,
+        "scope": "station roof and entry; no railway network"
+      },
+      "openingProbes": [],
+      "sourceReferences": [
+        "https://www.calatrava.ch/index.php/projects/guillemins-tgv-railway-station-liege.html"
+      ],
+      "sourceScope": "역사 지붕·입구 범위 지정; 선로 별도",
+      "metersPerGameUnit": null,
+      "origin": "bottom-center",
+      "upAxis": "+Y",
+      "frontAxis": "+Z",
+      "unitSystem": "EduWorld game units; raw numbers preserved",
+      "license": "internal project asset; not assigned for public redistribution",
+      "reviewStatus": "individual attached doorway ready for user review",
+      "entryDesign": {
+        "styleId": "inf-06-ribs",
+        "description": "역사 지붕과 이어지는 반복 흰 리브 현관",
+        "kind": "ribs",
+        "canopy": "ribs",
+        "surround": "white",
+        "leafMaterial": "glassdeep",
+        "leafWidth": 1.85,
+        "leafHeight": 2.05,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.2049999999999998,
+          6.125
+        ],
+        "portalBounds": {
+          "min": [
+            -1.105,
+            0.18,
+            5.279609475540811
+          ],
+          "max": [
+            1.105,
+            5.4799999999999995,
+            6.050000000000001
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.7030000000000001,
+            0.34,
+            5.93
+          ],
+          [
+            -0.7030000000000001,
+            5.35,
+            5.7906762745781215
+          ],
+          [
+            0.0,
+            0.34,
+            5.93
+          ],
+          [
+            0.0,
+            5.35,
+            5.7906762745781215
+          ],
+          [
+            0.0,
+            5.4,
+            5.4196094755408115
+          ],
+          [
+            0.7030000000000001,
+            0.34,
+            5.93
+          ],
+          [
+            0.7030000000000001,
+            5.35,
+            5.7906762745781215
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 17208,
+          "matchedOriginalBodyTriangles": 17208,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.10600000000000032
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.06999999999999984
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          6.4190000000000005
+        ]
+      }
+    }
+  ]
+}

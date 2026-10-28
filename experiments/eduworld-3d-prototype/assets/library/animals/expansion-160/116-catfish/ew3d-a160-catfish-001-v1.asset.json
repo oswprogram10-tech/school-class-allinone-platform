@@ -27,18 +27,18 @@
   "preview": "116-catfish/ew3d-a160-catfish-001-v1-preview.png",
   "dimensionsGameUnits": {
     "width": 0.3556,
-    "depth": 0.6675,
+    "depth": 0.6627,
     "height": 0.1696
   },
-  "triangles": 628,
-  "bytes": 88392,
+  "triangles": 1368,
+  "bytes": 182544,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.039338864180010306,
-        0.0909134564055909,
-        0.2370571891283448
+        -0.044953789035536776,
+        0.09341988284618521,
+        0.24888160105151022
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.039338864180010334,
-        0.0909134564055909,
-        0.2370571891283448
+        0.04318517023553681,
+        0.09341988284618521,
+        0.2512397594515102
       ],
       "kind": "eye-reference",
       "normal": [
@@ -64,7 +64,7 @@
       "position": [
         1.3877787807814457e-17,
         0.08482142857142858,
-        0.026942236564683558
+        0.029370807993254977
       ],
       "kind": "swim-centre"
     },
@@ -80,7 +80,7 @@
       "position": [
         0.0,
         0.08482142857142858,
-        0.3337720491496021
+        0.33134347772103073
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -99,9 +99,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "납작한 넓은 머리·세 쌍 수염·긴 몸"
+    "납작한 넓은 머리·세 쌍 수염·긴 몸",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 116,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.17,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "bodyPlan": "fish",
     "pectoralFinCount": 2,
@@ -109,12 +117,22 @@
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "66760165ffbd7756cc265dfd2b6c206a4ec557daac7a7d5e40a701d9d2348d97",
-  "fileSHA256": "4e4826c6a4452efd75d252b86d58780682347f3701848db50f9087141de23924",
+  "geometrySHA256": "4644b82ffb542c57d6b22e3fa9fe2433393e099f9657d79e3d90b3f0881ddaf4",
+  "fileSHA256": "3d1cd54cce5f76a8d57582f626055e1e871c9a14f80e2ba2d8c041ea8702bbbf",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "116-catfish/ew3d-a160-catfish-001-v1-side.png",
+  "visualSignature": "납작한 넓은 머리·세 쌍 수염·긴 몸 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 116,
+    "face": "작은 옆눈을 어두운 머리에서 분리",
+    "identity": "넓고 납작한 머리와 여러 가는 수염 유지",
+    "caution": "눈·수염을 크게 만들어 잉어와 혼동하지 않게"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

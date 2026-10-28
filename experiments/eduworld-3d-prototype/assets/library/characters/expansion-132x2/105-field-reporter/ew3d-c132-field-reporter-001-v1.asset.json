@@ -21,36 +21,36 @@
   "glb": "105-field-reporter/ew3d-c132-field-reporter-001-v1.glb",
   "preview": "105-field-reporter/ew3d-c132-field-reporter-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.75,
-    "depth": 0.4693,
+    "width": 0.769,
+    "depth": 0.4156,
     "height": 1.678
   },
   "nominalBodyHeightGameUnits": 1.678,
-  "triangles": 982,
-  "bytes": 134700,
+  "triangles": 2896,
+  "bytes": 376112,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.2694967861981731,
-        0.9004847085978072,
-        0.12164746734133992
+        -0.2789796896531065,
+        0.9349589599185191,
+        0.10021731105887609
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.28241319649080554,
-        0.9004847085978072,
-        0.17490193935518872
+        0.2940596728775987,
+        0.9349589599185191,
+        0.1555105828820143
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.06035195065287593,
-        1.4920934795152911,
-        0.2262198851139885
+        -0.047713066922293476,
+        1.5428833503085495,
+        0.16357334724604283
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.04422046711977264,
-        1.4920934795152911,
-        0.2262198851139885
+        0.0326330836978012,
+        1.5428833503085495,
+        0.16357334724604283
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.008065741766551643,
-        1.4717599538372763,
-        0.058710364052245875
+        -0.0075399916122461386,
+        1.5281049667485471,
+        0.03487071708607638
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.008065741766551643,
+        -0.0075399916122461386,
         0.0,
-        0.09259957351560422
+        0.0700573446098916
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.1194160014318719,
+        -0.12315319633335332,
         0.0,
-        0.09259957351560422
+        0.0700573446098916
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.10328451789876861,
+        0.10807321310886105,
         0.0,
-        0.09259957351560422
+        0.0700573446098916
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.008065741766551643,
-        0.9876283900750144,
-        0.6203029780164696
+        -0.0075399916122461386,
+        1.0254388592654724,
+        0.617963401766443
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.008065741766551643,
+        -0.0075399916122461386,
         0.05,
-        0.2346733635876848
+        0.20778785806025407
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "single 정적 자세",
     "pouch 착용 소품",
     "microphone 손 도구",
-    "microphone 역할 소품"
+    "microphone 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "suit",
@@ -147,7 +148,7 @@
     "secondary": "pouch",
     "pose": "single"
   },
-  "visualSignature": "뒤로 묶은 머리 · suit 역할 의상 · single 정적 자세 · pouch 착용 소품 · microphone 손 도구 · microphone 역할 소품",
+  "visualSignature": "뒤로 묶은 머리 · suit 역할 의상 · single 정적 자세 · pouch 착용 소품 · microphone 손 도구 · microphone 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "6a74f09689286d5710a49207e8316c741f54c5524ae1fc93ecbe4f1bfe06bebb",
-  "fileSHA256": "24778d91b271f234779f4a86cf8e862c68d083b47084d869d3f896a8651a2226",
+  "geometrySHA256": "6dceba2d7230fd5217b276729aed880b4959e5efea7a3951977ed3b663dae8ca",
+  "fileSHA256": "c3bcea094c17f25704772d76f84672155c837e81fb5c45e2962f82fc291c2c74",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "105-field-reporter/ew3d-c132-field-reporter-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

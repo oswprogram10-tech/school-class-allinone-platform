@@ -1,0 +1,110 @@
+{
+  "number": 122,
+  "typeNumber": 36,
+  "family": "supported-home",
+  "typeName": "접근성·지원생활 주거",
+  "groupNumber": 5,
+  "group": "생활 목적별 독립 주거",
+  "variant": 3,
+  "variantName": "공용 지원공간",
+  "name": "접근성·지원생활 주거 · 공용 지원공간",
+  "features": "공용 지원공간",
+  "assetId": "ew3d-bld-res-urban-supported-home-003-v1",
+  "glb": "36-supported-home/ew3d-bld-res-urban-supported-home-003-v1.glb",
+  "dimensions": {
+    "width": 6.75,
+    "depth": 7.54,
+    "height": 3.74
+  },
+  "entrance": {
+    "x": -1.775,
+    "y": 0.0,
+    "z": 2.97,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 2612,
+  "bytes": 335844,
+  "geometrySHA256": "b1ef0e7753d495cdd55f32933e3c4175f7d622055480ebef6f51e9d723278401",
+  "fileSHA256": "d68dbfd0bf3eff75716d5390ea1dc9318ffd3a9d665348242232d836e498de43",
+  "preview": "36-supported-home/ew3d-bld-res-urban-supported-home-003-v1-oblique.png",
+  "frontPreview": "36-supported-home/ew3d-bld-res-urban-supported-home-003-v1-front.png",
+  "sidePreview": "36-supported-home/ew3d-bld-res-urban-supported-home-003-v1-side.png",
+  "koreanName": "접근성·지원생활 주거",
+  "englishName": "urban supported-home structure 3",
+  "dimensionsGameUnits": {
+    "width": 6.75,
+    "depth": 7.54,
+    "height": 3.74
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        -0.075,
+        1.81,
+        -1.32
+      ],
+      "size": [
+        6,
+        3.3,
+        4.5
+      ],
+      "rotation": 0,
+      "floors": 2
+    },
+    {
+      "center": [
+        -1.775,
+        0.985,
+        1.18
+      ],
+      "size": [
+        2.8,
+        1.65,
+        2.3
+      ],
+      "rotation": 0,
+      "floors": 1
+    },
+    {
+      "center": [
+        2.525,
+        1.81,
+        -0.12
+      ],
+      "size": [
+        1.3,
+        3.3,
+        2.5
+      ],
+      "rotation": 0,
+      "floors": 2
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 36,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

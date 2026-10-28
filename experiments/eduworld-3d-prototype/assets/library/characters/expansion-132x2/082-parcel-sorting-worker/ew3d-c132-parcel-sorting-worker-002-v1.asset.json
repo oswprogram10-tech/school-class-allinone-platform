@@ -21,36 +21,36 @@
   "glb": "082-parcel-sorting-worker/ew3d-c132-parcel-sorting-worker-002-v1.glb",
   "preview": "082-parcel-sorting-worker/ew3d-c132-parcel-sorting-worker-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.8872,
-    "depth": 0.4589,
-    "height": 1.8005
+    "width": 0.9124,
+    "depth": 0.3854,
+    "height": 1.7861
   },
   "nominalBodyHeightGameUnits": 1.748,
-  "triangles": 930,
-  "bytes": 127476,
+  "triangles": 2844,
+  "bytes": 368896,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.38915382742033955,
-        1.2305597230236585,
-        0.09330063473744953
+        -0.40252674392150645,
+        1.2776706009226528,
+        0.08797076268647774
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.3471646953725052,
-        0.9380496249278708,
-        0.09330063473744953
+        0.36198107466335966,
+        0.9739620154574322,
+        0.08797076268647774
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.009899355406490715,
-        1.554338141950375,
-        0.1467593768032314
+        0.005950830819371873,
+        1.6072467797016357,
+        0.09636987598106764
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.0990354397464233,
-        1.554338141950375,
-        0.1467593768032314
+        0.08964872788964928,
+        1.6072467797016357,
+        0.09636987598106764
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        0.04456804216996629,
-        1.5331563762261973,
-        -0.027738026543566052
+        0.047799779354510574,
+        1.591851896231502,
+        -0.03770175543706189
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        0.04456804216996629,
+        0.047799779354510574,
         0.0,
-        0.007564916330063495
+        -0.0010472709843628233
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.08958314074982598,
+        -0.09148726156574585,
         0.0,
-        -0.047911136757068644
+        -0.058647175124318496
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.17871922508975857,
+        0.187086820274767,
         0.0,
-        0.06304096941719563
+        0.056552633155592835
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        0.04456804216996629,
-        1.0288286208886324,
-        0.5572821696480093
+        0.047799779354510574,
+        1.068216404050087,
+        0.5697154154933797
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        0.04456804216996629,
+        0.047799779354510574,
         0.05,
-        0.22946912867859204
+        0.19269786112276077
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "single 정적 자세",
     "cap 머리 장비",
     "pouch 착용 소품",
-    "scanner 역할 소품"
+    "scanner 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "vest",
@@ -147,7 +148,7 @@
     "secondary": "pouch",
     "pose": "single"
   },
-  "visualSignature": "짧은 머리 · vest 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · scanner 역할 소품",
+  "visualSignature": "짧은 머리 · vest 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · scanner 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "7516ebc80aed94d4714d98e2ec368124f1971d7bbe75bdf649053b4de2668568",
-  "fileSHA256": "fbf97a8cdfb0707f148e77e0c23506599a4c06d67d61bea037e338b9bd8340a0",
+  "geometrySHA256": "f9a799f289507064c086478d364dc11a3f5b1f73c3255448c5c3e493b694d725",
+  "fileSHA256": "c237a146ee6783f3d4ef16e7aab2aa6297fbae722613ee2cd851e0532d2ca496",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "082-parcel-sorting-worker/ew3d-c132-parcel-sorting-worker-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

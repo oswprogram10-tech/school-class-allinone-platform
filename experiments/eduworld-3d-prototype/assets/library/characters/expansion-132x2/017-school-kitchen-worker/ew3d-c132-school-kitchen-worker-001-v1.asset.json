@@ -21,36 +21,36 @@
   "glb": "017-school-kitchen-worker/ew3d-c132-school-kitchen-worker-001-v1.glb",
   "preview": "017-school-kitchen-worker/ew3d-c132-school-kitchen-worker-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.6988,
-    "depth": 0.7695,
-    "height": 1.7605
+    "width": 0.7034,
+    "depth": 0.7356,
+    "height": 1.7478
   },
   "nominalBodyHeightGameUnits": 1.714,
-  "triangles": 1310,
-  "bytes": 175188,
+  "triangles": 3224,
+  "bytes": 416580,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.2423139065204847,
-        1.0088170802077323,
-        0.22154414310444318
+        -0.25159067761068843,
+        1.047438739440417,
+        0.19838260226053267
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.2423139065204847,
-        1.0088170802077323,
-        0.22154414310444318
+        0.25159067761068843,
+        1.047438739440417,
+        0.19838260226053267
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.05340796306982112,
-        1.5241050201961914,
-        0.08604616272360069
+        -0.04103495296866575,
+        1.575984542567851,
+        0.011507208335662947
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.05340796306982112,
-        1.5241050201961914,
-        0.08604616272360069
+        0.04103495296866575,
+        1.575984542567851,
+        0.011507208335662947
       ],
       "kind": "face-reference",
       "normal": [
@@ -75,8 +75,8 @@
     "head": {
       "position": [
         0.0,
-        1.50333525678015,
-        -0.08505712637045584
+        1.5608891019112097,
+        -0.11995662247135881
       ],
       "kind": "head-reference"
     },
@@ -84,31 +84,31 @@
       "position": [
         0.0,
         0.0,
-        -0.050440854010386595
+        -0.08401509709840332
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.11373918061165608,
+        -0.11809358336828232,
         0.0,
-        -0.050440854010386595
+        -0.08401509709840332
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.11373918061165608,
+        0.11809358336828232,
         0.0,
-        -0.050440854010386595
+        -0.08401509709840332
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
         0.0,
-        1.0088170802077323,
-        0.48858395845354874
+        1.047438739440417,
+        0.47564579799476064
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -121,7 +121,7 @@
       "position": [
         0.0,
         0.05,
-        0.38473514137334097
+        0.3678212218758942
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,7 +137,8 @@
     "chef 역할 의상",
     "tray 정적 자세",
     "hairnet 머리 장비",
-    "servingtray 역할 소품"
+    "servingtray 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "chef",
@@ -146,7 +147,7 @@
     "secondary": "none",
     "pose": "tray"
   },
-  "visualSignature": "뒤로 묶은 머리 · chef 역할 의상 · tray 정적 자세 · hairnet 머리 장비 · servingtray 역할 소품",
+  "visualSignature": "뒤로 묶은 머리 · chef 역할 의상 · tray 정적 자세 · hairnet 머리 장비 · servingtray 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -154,13 +155,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "bf2aae2e9b08462968d061237ee9fbd9b45bb10cd272d804abf9532332ece13f",
-  "fileSHA256": "7c0873f988040355c391f8376c347fe4e6dd508becb70a2e1b06a2c18bab5b0f",
+  "geometrySHA256": "824e09d8ad9ab3a811dd769245abda3eabe070e19eaccc94bdc2c26ff2a0933a",
+  "fileSHA256": "923b455c2e0c4b6fb196802748eeeac4ac70ec9f6b5816eda643bc7f27d4fc36",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "017-school-kitchen-worker/ew3d-c132-school-kitchen-worker-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

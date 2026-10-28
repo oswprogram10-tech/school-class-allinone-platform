@@ -21,36 +21,36 @@
   "glb": "081-welder/ew3d-c132-welder-001-v1.glb",
   "preview": "081-welder/ew3d-c132-welder-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.7843,
-    "depth": 0.4744,
-    "height": 1.8888
+    "width": 0.8102,
+    "depth": 0.4109,
+    "height": 1.8361
   },
   "nominalBodyHeightGameUnits": 1.696,
-  "triangles": 1164,
-  "bytes": 157624,
+  "triangles": 3078,
+  "bytes": 399040,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.2854895350534767,
-        0.9101442585112521,
-        0.12295238653808852
+        -0.29844568060257093,
+        0.9449883170570967,
+        0.10586487188347765
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.27234081693729073,
-        0.9101442585112521,
-        0.1767781222564959
+        0.2807407072711335,
+        0.9449883170570967,
+        0.16175127773094033
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.07410119114118585,
-        1.5080992498557413,
-        0.2286465584942339
+        -0.06469824785438327,
+        1.5594339464382003,
+        0.16990053181997036
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.031592980814959544,
-        1.5080992498557413,
-        0.2286465584942339
+        0.016509780424329816,
+        1.5594339464382003,
+        0.16990053181997036
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.021254105163113157,
-        1.487547605308713,
-        0.059340153416334335
+        -0.024094233715026725,
+        1.5444970343298785,
+        0.03981730133647626
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.021254105163113157,
+        -0.024094233715026725,
         0.0,
-        0.09359289432804813
+        0.07538137778486162
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.1337988253016013,
+        -0.14094762775972147,
         0.0,
-        0.09359289432804813
+        0.07538137778486162
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.09129061497537501,
+        0.09275916032966804,
         0.0,
-        0.09359289432804813
+        0.07538137778486162
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.021254105163113157,
-        0.9982227351413733,
-        0.6269570028104485
+        -0.024094233715026725,
+        1.0364387993529447,
+        0.6291648539097192
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.021254105163113157,
+        -0.024094233715026725,
         0.05,
-        0.2371907179050736
+        0.20544428593895667
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "single 정적 자세",
     "welder 머리 장비",
     "toolbelt 착용 소품",
-    "weldtorch 역할 소품"
+    "weldtorch 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "craft",
@@ -147,7 +148,7 @@
     "secondary": "toolbelt",
     "pose": "single"
   },
-  "visualSignature": "뒤로 묶은 머리 · craft 역할 의상 · single 정적 자세 · welder 머리 장비 · toolbelt 착용 소품 · weldtorch 역할 소품",
+  "visualSignature": "뒤로 묶은 머리 · craft 역할 의상 · single 정적 자세 · welder 머리 장비 · toolbelt 착용 소품 · weldtorch 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "db4192c1fc2667eb686a1416e21b4ba7485101636c646d019098d16f00cd088b",
-  "fileSHA256": "8d7dbc36dd3a94cead8075b7dd507200e13e14e325cbb29a2558b87a1e8ff3cb",
+  "geometrySHA256": "ef84d0ed36c96f08664c63994b881ea61a6dfa70f8e4dc536cfe601fa0a63f8e",
+  "fileSHA256": "da0ac7278832b2a5497f41d78e17279e289e3a9b9649f2407a71e2029d8eeecf",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "081-welder/ew3d-c132-welder-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

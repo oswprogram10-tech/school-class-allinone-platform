@@ -1,0 +1,178 @@
+{
+  "candidateId": "INF-05",
+  "assetId": "ew3d-landmark-inf-05-v1",
+  "phase": 3,
+  "koreanName": "TWA 플라이트 센터",
+  "englishName": "TWA Flight Center",
+  "group": "교통·인프라",
+  "glb": "INF-05/ew3d-landmark-inf-05-v1.glb",
+  "preview": "INF-05/ew3d-landmark-inf-05-v1-preview.png",
+  "sidePreview": "INF-05/ew3d-landmark-inf-05-v1-side.png",
+  "rearPreview": "INF-05/ew3d-landmark-inf-05-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 14.4,
+    "depth": 10.6,
+    "height": 4.825
+  },
+  "triangles": 3444,
+  "bytes": 442392,
+  "fileSHA256": "85b0385b279b42ace7a6056b64e0b4699e06808977a546dfb2798985cb27cfa3",
+  "geometrySHA256": "1097afe111955b960fc818f056d61c6d426278ba243c1c45f4c6be4029c5b632",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 3.915,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "transport",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "큰 지붕 곡면·유리 정면",
+    "큰 지붕 곡선과 유리 정면을 대조",
+    "옛 터미널 본체; 현재 호텔 부속동 제외"
+  ],
+  "landmarkStructure": {
+    "originalFlightCentreOnly": true,
+    "butterflyConcreteShell": true,
+    "hotelAnnexIncluded": false
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.twahotel.com/hotel"
+  ],
+  "sourceScope": "옛 터미널 본체; 현재 호텔 부속동 제외",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "inf-05-wing",
+    "description": "나비형 지붕을 축약한 날개 캐노피",
+    "kind": "wing",
+    "canopy": "shell",
+    "surround": "white",
+    "leafMaterial": "blueframe",
+    "leafWidth": 1.75,
+    "leafHeight": 1.85,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.105,
+      3.7950000000000004
+    ],
+    "portalBounds": {
+      "min": [
+        -1.055,
+        0.18,
+        3.46
+      ],
+      "max": [
+        1.055,
+        2.2500000000000004,
+        3.72
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.665,
+        0.34,
+        3.6
+      ],
+      [
+        -0.665,
+        0.65,
+        3.6
+      ],
+      [
+        -0.665,
+        1.05,
+        3.6
+      ],
+      [
+        -0.665,
+        1.5,
+        3.6
+      ],
+      [
+        -0.665,
+        1.85,
+        3.6
+      ],
+      [
+        0.0,
+        0.34,
+        3.6
+      ],
+      [
+        0.0,
+        0.65,
+        3.6
+      ],
+      [
+        0.0,
+        1.05,
+        3.6
+      ],
+      [
+        0.0,
+        1.5,
+        3.6
+      ],
+      [
+        0.0,
+        1.85,
+        3.6
+      ],
+      [
+        0.665,
+        0.34,
+        3.6
+      ],
+      [
+        0.665,
+        0.65,
+        3.6
+      ],
+      [
+        0.665,
+        1.05,
+        3.6
+      ],
+      [
+        0.665,
+        1.5,
+        3.6
+      ],
+      [
+        0.665,
+        1.85,
+        3.6
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 1320,
+      "matchedOriginalBodyTriangles": 1320,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.10600000000000032
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      5.318999999999999
+    ]
+  }
+}

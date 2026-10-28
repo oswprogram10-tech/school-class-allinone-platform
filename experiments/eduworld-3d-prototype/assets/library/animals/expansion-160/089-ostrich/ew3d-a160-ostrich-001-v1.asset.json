@@ -26,19 +26,19 @@
   "glb": "089-ostrich/ew3d-a160-ostrich-001-v1.glb",
   "preview": "089-ostrich/ew3d-a160-ostrich-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.5993,
+    "width": 0.5937,
     "depth": 1.379,
     "height": 2.4654
   },
-  "triangles": 956,
-  "bytes": 130744,
+  "triangles": 1936,
+  "bytes": 255128,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.1548376250840797,
-        2.304550895457323,
-        0.5078811862628856
+        -0.1579750974206307,
+        2.30983102478415,
+        0.5042073339119337
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.150405032711844,
-        2.304550895457323,
-        0.5078811862628856
+        0.1487812946927548,
+        2.30983102478415,
+        0.5126903393519338
       ],
       "kind": "eye-reference",
       "normal": [
@@ -62,7 +62,7 @@
     },
     "foot.-1": {
       "position": [
-        -0.18071629618611787,
+        -0.17991577432393796,
         0.0,
         0.08267603658536583
       ],
@@ -70,7 +70,7 @@
     },
     "foot.1": {
       "position": [
-        0.17628370381388217,
+        0.17708422567606208,
         0.0,
         0.08267603658536583
       ],
@@ -78,7 +78,7 @@
     },
     "body-centre": {
       "position": [
-        -0.00221629618611785,
+        -0.0014157743239379406,
         1.3529113605325687,
         0.03017603658536583
       ],
@@ -86,7 +86,7 @@
     },
     "head": {
       "position": [
-        -0.00221629618611785,
+        -0.0014157743239379406,
         2.2763863605325683,
         0.38717603658536587
       ],
@@ -123,9 +123,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "두 발가락·긴 맨다리·긴 목·큰 달리기 몸통"
+    "두 발가락·긴 맨다리·긴 목·큰 달리기 몸통",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 89,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.12,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "legCount": 2,
     "wingCount": 2,
@@ -136,12 +144,22 @@
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "46469347ac62d2ff9e3636fa7150d1d83bf8f9bf15d123270670f89f0ac09cb3",
-  "fileSHA256": "2855a0409ac91b646d7a7fd93401d83b01a34d3e0494f28a69a2b0aebd49c03f",
+  "geometrySHA256": "ecbaa81d7552cd2365cb890db8b0a9d252c96b160053234e769272fa9d2be1fc",
+  "fileSHA256": "82a2ef177be79135d97e6a0f4811da31446838aa4b0e612192a0fadd85019324",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "089-ostrich/ew3d-a160-ostrich-001-v1-side.png",
+  "visualSignature": "두 발가락·긴 맨다리·긴 목·큰 달리기 몸통 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 89,
+    "face": "큰 옆눈을 부드럽게 표현하고 눈가를 분리",
+    "identity": "작은 머리와 넓고 짧은 부리, 긴 목 유지",
+    "caution": "머리를 몸에 비해 과도하게 키우지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

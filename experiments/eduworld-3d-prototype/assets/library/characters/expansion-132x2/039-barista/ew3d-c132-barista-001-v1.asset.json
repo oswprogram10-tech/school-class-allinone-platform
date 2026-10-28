@@ -21,36 +21,36 @@
   "glb": "039-barista/ew3d-c132-barista-001-v1.glb",
   "preview": "039-barista/ew3d-c132-barista-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.8623,
-    "depth": 0.378,
+    "width": 0.8912,
+    "depth": 0.3436,
     "height": 1.75
   },
   "nominalBodyHeightGameUnits": 1.75,
-  "triangles": 1214,
-  "bytes": 163840,
+  "triangles": 3128,
+  "bytes": 405256,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.32113530693698594,
-        0.9391229082515868,
-        0.05773604726779884
+        -0.33552063986579594,
+        0.9750763884728296,
+        0.03550078589489582
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.2544561529591479,
-        0.9391229082515868,
-        0.11327557409988193
+        0.2621068240369061,
+        0.9750763884728296,
+        0.09316659381533197
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.10301643792371416,
-        1.5561165608770915,
-        0.1667954817744347
+        -0.0943307770654844,
+        1.6090857348271521,
+        0.10157531707936647
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.00604299658292172,
-        1.5561165608770915,
-        0.1667954817744347
+        -0.01053711581091607,
+        1.6090857348271521,
+        0.10157531707936647
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.04848672067039622,
-        1.5349105597230237,
-        -0.007901575351935725
+        -0.052433946438200235,
+        1.593673237073872,
+        -0.03264971437471055
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.04848672067039622,
+        -0.052433946438200235,
         0.0,
-        0.027441759904844425
+        0.004046708847385193
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.16461482222838814,
+        -0.17300790845365766,
         0.0,
-        0.027441759904844425
+        0.004046708847385193
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.0676413808875957,
+        0.06814001557725718,
         0.0,
-        0.027441759904844425
+        0.004046708847385193
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.04848672067039622,
-        1.0300057703404502,
-        0.5777879803318495
+        -0.052433946438200235,
+        1.0694386196153616,
+        0.5754624418771617
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.04848672067039622,
+        -0.052433946438200235,
         0.05,
-        0.18901129250726798
+        0.17180178643410854
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,7 +137,8 @@
     "apron 역할 의상",
     "single 정적 자세",
     "pouch 착용 소품",
-    "pitcher 역할 소품"
+    "pitcher 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "apron",
@@ -146,7 +147,7 @@
     "secondary": "pouch",
     "pose": "single"
   },
-  "visualSignature": "둥근 곱슬 머리 · apron 역할 의상 · single 정적 자세 · pouch 착용 소품 · pitcher 역할 소품",
+  "visualSignature": "둥근 곱슬 머리 · apron 역할 의상 · single 정적 자세 · pouch 착용 소품 · pitcher 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -154,13 +155,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "346ccffe826f1af47c9357c416b52504b177d79cdfafa9d4ecbc1010ce6e647e",
-  "fileSHA256": "b9152aa71b62e63556bf0c130e8051276b8ceb4a59a5c38afba09f99c0c55fa8",
+  "geometrySHA256": "535f62570a5b97d2a6b706212c8bb244fca1ef76bd6e13155c26075238f1aecc",
+  "fileSHA256": "5c36df4630d15ac1e3adc24c5e8ce5fb31eeae1648e78eeffcee71c1ca9d7564",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "039-barista/ew3d-c132-barista-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

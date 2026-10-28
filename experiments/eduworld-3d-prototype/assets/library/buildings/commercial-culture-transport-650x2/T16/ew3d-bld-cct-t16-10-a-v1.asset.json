@@ -1,0 +1,53 @@
+{
+  "number": 1299,
+  "assetId": "ew3d-bld-cct-t16-10-a-v1",
+  "candidateId": "T16-10",
+  "groupId": "T16",
+  "domain": "교통",
+  "family": "통합환승·교통 지원",
+  "name": "교통통합운영센터",
+  "koreanName": "교통통합운영센터",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "control",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/복합시설 후보",
+  "visualFocus": "보행 환승·대기·종합 안내·관제",
+  "sourceRefs": [
+    "rail",
+    "transport",
+    "industry"
+  ],
+  "glb": "T16/ew3d-bld-cct-t16-10-a-v1.glb",
+  "preview": "T16/ew3d-bld-cct-t16-10-a-v1-preview.png",
+  "rearPreview": "T16/ew3d-bld-cct-t16-10-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 4.88,
+    "depth": 3.54,
+    "height": 8.0
+  },
+  "dimensions": {
+    "width": 4.88,
+    "depth": 3.54,
+    "height": 8.0
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 0.975,
+    "side": "+Z"
+  },
+  "triangles": 338,
+  "bytes": 48828,
+  "geometrySHA256": "4fb3dbe2dc1a8b600fe6dc02cc054ee017b7ba31409d7f0c13af003ee2a4baf3",
+  "fileSHA256": "67fb37473bdec4bc3d20f86fc6b51b154e1a4b9e260c66ae1d3d8bf399889659",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

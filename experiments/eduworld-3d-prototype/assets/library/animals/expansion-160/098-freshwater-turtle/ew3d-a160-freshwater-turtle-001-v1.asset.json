@@ -26,19 +26,19 @@
   "glb": "098-freshwater-turtle/ew3d-a160-freshwater-turtle-001-v1.glb",
   "preview": "098-freshwater-turtle/ew3d-a160-freshwater-turtle-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.2905,
-    "depth": 0.4299,
+    "width": 0.2941,
+    "depth": 0.4327,
     "height": 0.1697
   },
-  "triangles": 1484,
-  "bytes": 200736,
+  "triangles": 2544,
+  "bytes": 335184,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.036066153144166134,
-        0.10375388383385366,
-        0.1975350069832129
+        -0.03716725058730446,
+        0.10502564626439123,
+        0.19537787497325926
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.036066153144166134,
-        0.10375388383385366,
-        0.1975350069832129
+        0.03567185757677815,
+        0.10502564626439123,
+        0.19737173232062766
       ],
       "kind": "eye-reference",
       "normal": [
@@ -64,7 +64,7 @@
       "position": [
         -0.08157894736842106,
         0.07505263157894737,
-        -0.08262220144637018
+        -0.08404745548604599
       ],
       "kind": "limb-root"
     },
@@ -72,7 +72,7 @@
       "position": [
         -0.12726315789473686,
         0.01378684210526316,
-        -0.11199062249900177
+        -0.11341587653867757
       ],
       "kind": "limb-tip"
     },
@@ -80,7 +80,7 @@
       "position": [
         -0.12726315789473686,
         0.0,
-        -0.11199062249900177
+        -0.11341587653867757
       ],
       "kind": "ground-contact"
     },
@@ -88,7 +88,7 @@
       "position": [
         -0.08157894736842106,
         0.07505263157894737,
-        0.06748306171152456
+        0.06605780767184875
       ],
       "kind": "limb-root"
     },
@@ -96,7 +96,7 @@
       "position": [
         -0.12726315789473686,
         0.01378684210526316,
-        0.09685148276415614
+        0.09542622872448034
       ],
       "kind": "limb-tip"
     },
@@ -104,7 +104,7 @@
       "position": [
         -0.12726315789473686,
         0.0,
-        0.09685148276415614
+        0.09542622872448034
       ],
       "kind": "ground-contact"
     },
@@ -112,7 +112,7 @@
       "position": [
         0.08157894736842106,
         0.07505263157894737,
-        -0.08262220144637018
+        -0.08404745548604599
       ],
       "kind": "limb-root"
     },
@@ -120,7 +120,7 @@
       "position": [
         0.12726315789473686,
         0.01378684210526316,
-        -0.11199062249900177
+        -0.11341587653867757
       ],
       "kind": "limb-tip"
     },
@@ -128,7 +128,7 @@
       "position": [
         0.12726315789473686,
         0.0,
-        -0.11199062249900177
+        -0.11341587653867757
       ],
       "kind": "ground-contact"
     },
@@ -136,7 +136,7 @@
       "position": [
         0.08157894736842106,
         0.07505263157894737,
-        0.06748306171152456
+        0.06605780767184875
       ],
       "kind": "limb-root"
     },
@@ -144,7 +144,7 @@
       "position": [
         0.12726315789473686,
         0.01378684210526316,
-        0.09685148276415614
+        0.09542622872448034
       ],
       "kind": "limb-tip"
     },
@@ -152,7 +152,7 @@
       "position": [
         0.12726315789473686,
         0.0,
-        0.09685148276415614
+        0.09542622872448034
       ],
       "kind": "ground-contact"
     },
@@ -168,7 +168,7 @@
       "position": [
         0.0,
         0.0848421052631579,
-        0.2149310095897795
+        0.21635626362945531
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -187,9 +187,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "낮은 등갑·짧은 발·긴 목"
+    "낮은 등갑·짧은 발·긴 목",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 98,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "limbCount": 4,
     "shellCount": 1,
@@ -197,12 +205,22 @@
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "e676c740a519fb62f3db74a6fc62a84e149397a956fbddfb6f575d33dcba7232",
-  "fileSHA256": "114903ac8672c4196608eccd8879eb2b90151d1c136dc63072c90a3eb330b588",
+  "geometrySHA256": "65f83187191985484a59b16329ec13977c2b2f44a42ebca85b3e22589b34cedb",
+  "fileSHA256": "3ff4c8be534c4c9421e3f0ddf627a3d924c06dfd7cd2ad9d265bf27ae912f5e2",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "098-freshwater-turtle/ew3d-a160-freshwater-turtle-001-v1-side.png",
+  "visualSignature": "낮은 등갑·짧은 발·긴 목 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 98,
+    "face": "작은 옆눈과 짧은 입선을 부드럽게 정리",
+    "identity": "낮은 등갑과 비교적 긴 목을 유지",
+    "caution": "바다거북의 긴 지느러미를 추가하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

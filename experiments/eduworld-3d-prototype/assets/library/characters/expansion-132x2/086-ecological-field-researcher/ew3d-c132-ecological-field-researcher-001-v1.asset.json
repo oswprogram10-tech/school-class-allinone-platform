@@ -21,36 +21,36 @@
   "glb": "086-ecological-field-researcher/ew3d-c132-ecological-field-researcher-001-v1.glb",
   "preview": "086-ecological-field-researcher/ew3d-c132-ecological-field-researcher-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.7581,
-    "depth": 0.5676,
-    "height": 1.7469
+    "width": 0.7773,
+    "depth": 0.5113,
+    "height": 1.733
   },
   "nominalBodyHeightGameUnits": 1.696,
-  "triangles": 1422,
-  "bytes": 190348,
+  "triangles": 3336,
+  "bytes": 431756,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.2723876933206803,
-        0.9101442585112521,
-        0.07339873052510099
+        -0.2819723204121982,
+        0.9449883170570967,
+        0.11116314181295311
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.2854426586700871,
-        0.9101442585112521,
-        0.12722446624350836
+        0.2972140674615062,
+        0.9449883170570967,
+        0.1670495476604158
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.060999349408389476,
-        1.5080992498557413,
-        0.17909290248124637
+        -0.048224887664010556,
+        1.5594339464382003,
+        0.17519880174944583
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.044694822547755926,
-        1.5080992498557413,
-        0.17909290248124637
+        0.032983140614702526,
+        1.5594339464382003,
+        0.17519880174944583
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.008152263430316775,
-        1.487547605308713,
-        0.009786497403346806
+        -0.007620873524654015,
+        1.5444970343298785,
+        0.045115571265951726
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.008152263430316775,
+        -0.007620873524654015,
         0.0,
-        0.0440392383150606
+        0.08067964771433708
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.12069698356880494,
+        -0.12447426756934878,
         0.0,
-        0.0440392383150606
+        0.08067964771433708
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.10439245670817139,
+        0.10923252052004075,
         0.0,
-        0.0440392383150606
+        0.08067964771433708
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.008152263430316775,
-        0.9982227351413733,
-        0.577403346797461
+        -0.007620873524654015,
+        1.0364387993529447,
+        0.6344631238391947
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.008152263430316775,
+        -0.007620873524654015,
         0.05,
-        0.2838084246970571
+        0.255654903840393
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -140,7 +140,8 @@
     "등에 붙은 fieldpack",
     "fieldpack 착용 소품",
     "magnifier 손 도구",
-    "magnifier 역할 소품"
+    "magnifier 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "vest",
@@ -149,7 +150,7 @@
     "secondary": "fieldpack",
     "pose": "single"
   },
-  "visualSignature": "턱선 길이 머리 · vest 역할 의상 · single 정적 자세 · straw 머리 장비 · 등에 붙은 fieldpack · fieldpack 착용 소품 · magnifier 손 도구 · magnifier 역할 소품",
+  "visualSignature": "턱선 길이 머리 · vest 역할 의상 · single 정적 자세 · straw 머리 장비 · 등에 붙은 fieldpack · fieldpack 착용 소품 · magnifier 손 도구 · magnifier 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -157,13 +158,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "5ba36d56bac80e2774b347257326c4883034777b7fce3d887650954393e58979",
-  "fileSHA256": "3260392caa1e83b6b29dc5c71f3defd69cd40b4afd28c4ad2fa145af9f423907",
+  "geometrySHA256": "73075acf55a6747b634346412597c29976f9f38431869a34576fa9d87c2f3335",
+  "fileSHA256": "6d5e4c46c9c031caa7912eadfde63a2d05be1d0a3e16f0cfb7e8a024d8ac9c2b",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "086-ecological-field-researcher/ew3d-c132-ecological-field-researcher-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

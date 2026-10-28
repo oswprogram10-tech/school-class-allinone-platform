@@ -21,36 +21,36 @@
   "glb": "119-ship-captain/ew3d-c132-ship-captain-001-v1.glb",
   "preview": "119-ship-captain/ew3d-c132-ship-captain-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.6313,
-    "depth": 0.5817,
-    "height": 1.8025
+    "width": 0.6395,
+    "depth": 0.5494,
+    "height": 1.7882
   },
   "nominalBodyHeightGameUnits": 1.75,
-  "triangles": 1178,
-  "bytes": 158532,
+  "triangles": 3092,
+  "bytes": 399948,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.17166762839007502,
-        1.0451529140219271,
-        0.22417772648586265
+        -0.17823976993589358,
+        1.0851656581391167,
+        0.20549997004373613
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.17166762839007502,
-        1.0451529140219271,
-        0.22417772648586265
+        0.17823976993589358,
+        1.0851656581391167,
+        0.20549997004373613
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.05452971725331794,
-        1.5561165608770915,
-        0.08583381419503748
+        -0.041896830627284165,
+        1.6090857348271521,
+        0.014699538673536627
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.05452971725331794,
-        1.5561165608770915,
-        0.08583381419503748
+        0.041896830627284165,
+        1.6090857348271521,
+        0.014699538673536627
       ],
       "kind": "face-reference",
       "normal": [
@@ -75,8 +75,8 @@
     "head": {
       "position": [
         0.0,
-        1.5349105597230237,
-        -0.08886324293133295
+        1.593673237073872,
+        -0.1195254927805404
       ],
       "kind": "head-reference"
     },
@@ -84,31 +84,31 @@
       "position": [
         0.0,
         0.0,
-        -0.0535199076745528
+        -0.08282906955844466
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.11612810155799193,
+        -0.12057396201545742,
         0.0,
-        -0.0535199076745528
+        -0.08282906955844466
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.11612810155799193,
+        0.12057396201545742,
         0.0,
-        -0.0535199076745528
+        -0.08282906955844466
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
         0.0,
-        1.0300057703404502,
-        0.49682631275245226
+        1.0694386196153616,
+        0.48858666347133184
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -121,7 +121,7 @@
       "position": [
         0.0,
         0.05,
-        0.2908251586843624
+        0.2746989395482595
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -139,7 +139,8 @@
     "cap 머리 장비",
     "badge 착용 소품",
     "넓은 정보 도판",
-    "chart 역할 소품"
+    "chart 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "suit",
@@ -148,7 +149,7 @@
     "secondary": "badge",
     "pose": "both"
   },
-  "visualSignature": "둥근 곱슬 머리 · suit 역할 의상 · both 정적 자세 · cap 머리 장비 · badge 착용 소품 · 넓은 정보 도판 · chart 역할 소품",
+  "visualSignature": "둥근 곱슬 머리 · suit 역할 의상 · both 정적 자세 · cap 머리 장비 · badge 착용 소품 · 넓은 정보 도판 · chart 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -156,13 +157,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "a91f376d9cd83eb91ca151b38a1395e996999488b55cf0bbc20f879f9b6a3dae",
-  "fileSHA256": "b5a0949808e391e479320889adaa4bd1ccd31d164c3ce6c4eea9e25547270bd9",
+  "geometrySHA256": "2e128f1bbdbf5f9ef401e6135a848f363de52183b55a8bd99e9931047678739e",
+  "fileSHA256": "c51b28d385f6aae7ab219142588503bb9c93891632e791240005d32c98636400",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "119-ship-captain/ew3d-c132-ship-captain-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

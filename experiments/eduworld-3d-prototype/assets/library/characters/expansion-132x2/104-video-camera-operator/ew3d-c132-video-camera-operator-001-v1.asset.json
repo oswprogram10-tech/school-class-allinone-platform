@@ -21,36 +21,36 @@
   "glb": "104-video-camera-operator/ew3d-c132-video-camera-operator-001-v1.glb",
   "preview": "104-video-camera-operator/ew3d-c132-video-camera-operator-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.6213,
-    "depth": 0.7517,
-    "height": 1.8055
+    "width": 0.629,
+    "depth": 0.7315,
+    "height": 1.7904
   },
   "nominalBodyHeightGameUnits": 1.75,
-  "triangles": 1146,
-  "bytes": 155272,
+  "triangles": 3060,
+  "bytes": 396660,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.16156953260242354,
-        1.0905943450663589,
-        0.1284227177813592
+        -0.16775507758672337,
+        1.1323467737103827,
+        0.1088936323390873
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.16156953260242354,
-        1.0905943450663589,
-        0.1284227177813592
+        0.16775507758672337,
+        1.1323467737103827,
+        0.1088936323390873
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.05452971725331794,
-        1.5561165608770915,
-        -0.020019290297117465
+        -0.041896830627284165,
+        1.6090857348271521,
+        -0.09239149138028241
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.05452971725331794,
-        1.5561165608770915,
-        -0.020019290297117465
+        0.041896830627284165,
+        1.6090857348271521,
+        -0.09239149138028241
       ],
       "kind": "face-reference",
       "normal": [
@@ -75,8 +75,8 @@
     "head": {
       "position": [
         0.0,
-        1.5349105597230237,
-        -0.1947163474234879
+        1.593673237073872,
+        -0.22661652283435943
       ],
       "kind": "head-reference"
     },
@@ -84,31 +84,31 @@
       "position": [
         0.0,
         0.0,
-        -0.15937301216670774
+        -0.1899200996122637
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.11612810155799193,
+        -0.12057396201545742,
         0.0,
-        -0.15937301216670774
+        -0.1899200996122637
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.11612810155799193,
+        0.12057396201545742,
         0.0,
-        -0.15937301216670774
+        -0.1899200996122637
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
         0.0,
-        1.0300057703404502,
-        0.39097320826029736
+        1.0694386196153616,
+        0.3814956334175128
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -121,7 +121,7 @@
       "position": [
         0.0,
         0.05,
-        0.3758260645788202
+        0.36576859489375746
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "camera 정적 자세",
     "headphones 머리 장비",
     "utility 착용 소품",
-    "videocamera 역할 소품"
+    "videocamera 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "coverall",
@@ -147,7 +148,7 @@
     "secondary": "utility",
     "pose": "camera"
   },
-  "visualSignature": "짧은 머리 · coverall 역할 의상 · camera 정적 자세 · headphones 머리 장비 · utility 착용 소품 · videocamera 역할 소품",
+  "visualSignature": "짧은 머리 · coverall 역할 의상 · camera 정적 자세 · headphones 머리 장비 · utility 착용 소품 · videocamera 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "a7d81e5a1dbf0a1fab318c5e20f50ccade413ed50746ce0e0d00b832485180e6",
-  "fileSHA256": "96ae6a094fea523aadbc5962818c8e550412dccc820bc2228cc9ea62fe01b55f",
+  "geometrySHA256": "56e7b9219132eaa3e4551046c989477d31a07d23223b4376427b77566404024b",
+  "fileSHA256": "cd130cc26b340d7784e15c9a9d536e4a8227bfc014b8bceb4b4d1be26c531761",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "104-video-camera-operator/ew3d-c132-video-camera-operator-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

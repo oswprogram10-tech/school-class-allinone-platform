@@ -1,0 +1,52 @@
+{
+  "number": 721,
+  "assetId": "ew3d-bld-cct-l09-07-a-v1",
+  "candidateId": "L09-07",
+  "groupId": "L09",
+  "domain": "문화·여가",
+  "family": "주민·청소년 문화",
+  "name": "다문화교류센터",
+  "koreanName": "다문화교류센터",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "community",
+  "interiorType": "learning",
+  "assetUnit": "독립 건물",
+  "visualFocus": "다목적실·열린 로비·작은 공연실",
+  "sourceRefs": [
+    "culture",
+    "bca"
+  ],
+  "glb": "L09/ew3d-bld-cct-l09-07-a-v1.glb",
+  "preview": "L09/ew3d-bld-cct-l09-07-a-v1-preview.png",
+  "rearPreview": "L09/ew3d-bld-cct-l09-07-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.2,
+    "depth": 5.8,
+    "height": 4.28
+  },
+  "dimensions": {
+    "width": 7.2,
+    "depth": 5.8,
+    "height": 4.28
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.1,
+    "side": "+Z"
+  },
+  "triangles": 507,
+  "bytes": 70116,
+  "geometrySHA256": "c7e9666838b4e5b575be001b1d514690af2ab069c88652b1f15359cc92687a81",
+  "fileSHA256": "61f6bdb2274fee48e179e40e674dfd7754c7caf5279aa90f5d228b30a093d43e",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

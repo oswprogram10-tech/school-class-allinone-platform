@@ -1,0 +1,52 @@
+{
+  "number": 1111,
+  "assetId": "ew3d-bld-cct-t07-10-a-v1",
+  "candidateId": "T07-10",
+  "groupId": "T07",
+  "domain": "교통",
+  "family": "도로 운영·유지",
+  "name": "도로 순찰대 운영동",
+  "koreanName": "도로 순찰대 운영동",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "office",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "관제창·차고·설비실·도로 접속",
+  "sourceRefs": [
+    "transport",
+    "industry"
+  ],
+  "glb": "T07/ew3d-bld-cct-t07-10-a-v1.glb",
+  "preview": "T07/ew3d-bld-cct-t07-10-a-v1-preview.png",
+  "rearPreview": "T07/ew3d-bld-cct-t07-10-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.28,
+    "depth": 4.52,
+    "height": 3.68
+  },
+  "dimensions": {
+    "width": 5.28,
+    "depth": 4.52,
+    "height": 3.68
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.4,
+    "side": "+Z"
+  },
+  "triangles": 1118,
+  "bytes": 147112,
+  "geometrySHA256": "098a14bbf8acf51e337a256ac3170f959b76fa6e52080de59bc16ad140d90afd",
+  "fileSHA256": "ef0119173ce6706ea9e515e6216493e7ab76d148375c70aca2d02b68b6ced388",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

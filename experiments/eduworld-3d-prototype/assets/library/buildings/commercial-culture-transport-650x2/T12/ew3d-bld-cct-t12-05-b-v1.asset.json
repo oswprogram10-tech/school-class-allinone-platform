@@ -1,0 +1,52 @@
+{
+  "number": 1206,
+  "assetId": "ew3d-bld-cct-t12-05-b-v1",
+  "candidateId": "T12-05",
+  "groupId": "T12",
+  "domain": "교통",
+  "family": "항만·수상 여객",
+  "name": "섬마을 선착장 대합동",
+  "koreanName": "섬마을 선착장 대합동",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "ferry",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/승하차 구조물",
+  "visualFocus": "수변 높이·대합실·갱웨이·검표",
+  "sourceRefs": [
+    "port",
+    "industry"
+  ],
+  "glb": "T12/ew3d-bld-cct-t12-05-b-v1.glb",
+  "preview": "T12/ew3d-bld-cct-t12-05-b-v1-preview.png",
+  "rearPreview": "T12/ew3d-bld-cct-t12-05-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 10.862,
+    "depth": 7.7419,
+    "height": 4.0983
+  },
+  "dimensions": {
+    "width": 10.862,
+    "depth": 7.7419,
+    "height": 4.0983
+  },
+  "entrance": {
+    "x": 0.075,
+    "y": 0.18,
+    "z": 3.99095,
+    "side": "+Z"
+  },
+  "triangles": 1050,
+  "bytes": 138628,
+  "geometrySHA256": "6cdc8639257892b7e2a6c091d5f651c75184bed36d8f0ac9c0544aca47589ff1",
+  "fileSHA256": "4a0eebe0f33053228b27a063b0843829499c6b520055ab46f8a21ce6574a722d",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

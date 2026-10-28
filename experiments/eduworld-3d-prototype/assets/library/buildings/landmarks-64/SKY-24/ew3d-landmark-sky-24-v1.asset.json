@@ -1,0 +1,177 @@
+{
+  "candidateId": "SKY-24",
+  "assetId": "ew3d-landmark-sky-24-v1",
+  "phase": 3,
+  "koreanName": "더 보우",
+  "englishName": "The Bow Calgary",
+  "group": "마천루·고층",
+  "glb": "SKY-24/ew3d-landmark-sky-24-v1.glb",
+  "preview": "SKY-24/ew3d-landmark-sky-24-v1-preview.png",
+  "sidePreview": "SKY-24/ew3d-landmark-sky-24-v1-side.png",
+  "rearPreview": "SKY-24/ew3d-landmark-sky-24-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 10.0,
+    "depth": 7.4,
+    "height": 23.2
+  },
+  "triangles": 4000,
+  "bytes": 512944,
+  "fileSHA256": "f1805259f7acab7f2b31c2d8c0ba6dd6e19e4de62f4bfde37ea7c95704c150e6",
+  "geometrySHA256": "48143719ae27d2679ca75abb69b7af7cd84d9983ee5f3df798f61cabf94d6ee5",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 2.55747,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "office",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "활형 평면·성긴 삼각 격자",
+    "완만한 곡면과 큰 삼각 격자에 집중",
+    "본체 한 동"
+  ],
+  "landmarkStructure": {
+    "bowedLensPlan": true,
+    "largeTriangularDiagrid": true
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://projects.vitroglazings.com/the-bow"
+  ],
+  "sourceScope": "본체 한 동",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "sky-24-bow",
+    "description": "활형 평면을 잇는 삼각 격자 곡면 현관",
+    "kind": "bow",
+    "canopy": "bow",
+    "surround": "silver",
+    "leafMaterial": "blueframe",
+    "leafWidth": 1.5,
+    "leafHeight": 1.95,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.155,
+      2.437468794293528
+    ],
+    "portalBounds": {
+      "min": [
+        -0.9299999999999999,
+        0.18,
+        1.9796452376114395
+      ],
+      "max": [
+        0.9299999999999999,
+        2.35,
+        2.3624687942935276
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.5700000000000001,
+        0.34,
+        2.1196452376114396
+      ],
+      [
+        -0.5700000000000001,
+        0.65,
+        2.11964523761144
+      ],
+      [
+        -0.5700000000000001,
+        1.05,
+        2.148986864830704
+      ],
+      [
+        -0.5700000000000001,
+        1.5,
+        2.1196452376114396
+      ],
+      [
+        -0.5700000000000001,
+        1.85,
+        2.11964523761144
+      ],
+      [
+        0.0,
+        0.34,
+        2.2424687942935275
+      ],
+      [
+        0.0,
+        0.65,
+        2.15
+      ],
+      [
+        0.0,
+        1.05,
+        2.15
+      ],
+      [
+        0.0,
+        1.5,
+        2.15
+      ],
+      [
+        0.0,
+        1.85,
+        2.15
+      ],
+      [
+        0.5700000000000001,
+        0.34,
+        2.11964523761144
+      ],
+      [
+        0.5700000000000001,
+        0.65,
+        2.11964523761144
+      ],
+      [
+        0.5700000000000001,
+        1.05,
+        2.1508027558634537
+      ],
+      [
+        0.5700000000000001,
+        1.5,
+        2.11964523761144
+      ],
+      [
+        0.5700000000000001,
+        1.85,
+        2.11964523761144
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 3512,
+      "matchedOriginalBodyTriangles": 3512,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.1060000000000001
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      3.7190000000000003
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "number": 575,
+  "assetId": "ew3d-bld-cct-l02-10-a-v1",
+  "candidateId": "L02-10",
+  "groupId": "L02",
+  "domain": "문화·여가",
+  "family": "역사·생활 박물관",
+  "name": "이민사박물관",
+  "koreanName": "이민사박물관",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "museum",
+  "interiorType": "culture",
+  "assetUnit": "독립 건물",
+  "visualFocus": "전시동·수장고·체험마당",
+  "sourceRefs": [
+    "museums",
+    "museum-building"
+  ],
+  "glb": "L02/ew3d-bld-cct-l02-10-a-v1.glb",
+  "preview": "L02/ew3d-bld-cct-l02-10-a-v1-preview.png",
+  "rearPreview": "L02/ew3d-bld-cct-l02-10-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 8.44,
+    "depth": 7.025,
+    "height": 4.08
+  },
+  "dimensions": {
+    "width": 8.44,
+    "depth": 7.025,
+    "height": 4.08
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.6875,
+    "side": "+Z"
+  },
+  "triangles": 463,
+  "bytes": 64592,
+  "geometrySHA256": "ab5471c9895fe35d60427da7e65bd2b931faacbdf6017572ad4b3fab97686fe2",
+  "fileSHA256": "791597594ca2ea01814a3edf1447d5bd91f8544618a16e334219b1e7af23ea4b",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

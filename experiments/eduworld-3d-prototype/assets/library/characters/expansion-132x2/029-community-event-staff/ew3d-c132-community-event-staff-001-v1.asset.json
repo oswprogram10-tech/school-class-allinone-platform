@@ -21,36 +21,36 @@
   "glb": "029-community-event-staff/ew3d-c132-community-event-staff-001-v1.glb",
   "preview": "029-community-event-staff/ew3d-c132-community-event-staff-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.7822,
-    "depth": 0.4895,
-    "height": 1.8055
+    "width": 0.802,
+    "depth": 0.425,
+    "height": 1.7904
   },
   "nominalBodyHeightGameUnits": 1.75,
-  "triangles": 1158,
-  "bytes": 156944,
+  "triangles": 3072,
+  "bytes": 398340,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.281060414688202,
-        0.9391229082515868,
-        0.12686714412833427
+        -0.2909502126894733,
+        0.9750763884728296,
+        0.1087113348377808
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.2945310452079319,
-        0.9391229082515868,
-        0.18240667096041735
+        0.30667725121322864,
+        0.9750763884728296,
+        0.16637714275821697
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.0629415456749302,
-        1.5561165608770915,
-        0.23592657863497013
+        -0.04976034988916181,
+        1.6090857348271521,
+        0.17478586602225143
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.046117888831705686,
-        1.5561165608770915,
-        0.23592657863497013
+        0.03403331136540652,
+        1.6090857348271521,
+        0.17478586602225143
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.008411828421612255,
-        1.5349105597230237,
-        0.0612295215085997
+        -0.007863519261877644,
+        1.593673237073872,
+        0.04056083456817443
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.008411828421612255,
+        -0.007863519261877644,
         0.0,
-        0.09657285676537986
+        0.07725725779027018
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.12453992997960418,
+        -0.12843748127733506,
         0.0,
-        0.09657285676537986
+        0.07725725779027018
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.10771627313637967,
+        0.11271044275357978,
         0.0,
-        0.09657285676537986
+        0.07725725779027018
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.008411828421612255,
-        1.0300057703404502,
-        0.646919077192385
+        -0.007863519261877644,
+        1.0694386196153616,
+        0.6486729908200466
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.008411828421612255,
+        -0.007863519261877644,
         0.05,
-        0.24474278085723986
+        0.21250978909456586
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "single 정적 자세",
     "headphones 머리 장비",
     "badge 착용 소품",
-    "radio 역할 소품"
+    "radio 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "vest",
@@ -147,7 +148,7 @@
     "secondary": "badge",
     "pose": "single"
   },
-  "visualSignature": "뒤로 묶은 머리 · vest 역할 의상 · single 정적 자세 · headphones 머리 장비 · badge 착용 소품 · radio 역할 소품",
+  "visualSignature": "뒤로 묶은 머리 · vest 역할 의상 · single 정적 자세 · headphones 머리 장비 · badge 착용 소품 · radio 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "9303e2e9d4962c7913ffc85de262d032ae6d2bd45e57eab9f127f890b16695ca",
-  "fileSHA256": "063950e4e19ca167783e528cef4b81b9a56a01ec297948914f66b8989818bf08",
+  "geometrySHA256": "849f410ca4e06aacd831886b2aa5fdcca759b4e47e260577a1252634b4099e8c",
+  "fileSHA256": "b2eadfc42297252f2ffcc19a43f11bf4515315b8ed4bd2f7511b621a32b9f3d3",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "029-community-event-staff/ew3d-c132-community-event-staff-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

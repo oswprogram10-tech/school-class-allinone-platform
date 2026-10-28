@@ -28,17 +28,17 @@
   "dimensionsGameUnits": {
     "width": 0.0403,
     "depth": 0.1154,
-    "height": 0.16
+    "height": 0.1601
   },
-  "triangles": 1708,
-  "bytes": 225156,
+  "triangles": 2908,
+  "bytes": 377264,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.014587266655355018,
-        0.14409266428919862,
-        0.021735487102218388
+        -0.015028936724918718,
+        0.14477676988807758,
+        0.021403997130119316
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.014632883882885746,
-        0.14409266428919862,
-        0.021735487102218388
+        0.014438321129148477,
+        0.14477676988807758,
+        0.022252307561187273
       ],
       "kind": "eye-reference",
       "normal": [
@@ -63,8 +63,8 @@
     "swim-centre": {
       "position": [
         2.2808613765364083e-05,
-        0.08229139961102969,
-        -0.00786284604865102
+        0.08243910956267478,
+        -0.007862846048651027
       ],
       "kind": "swim-centre"
     },
@@ -79,8 +79,8 @@
     "front-direction": {
       "position": [
         0.0,
-        0.07998065126182552,
-        0.05771629809257166
+        0.08005450623764807,
+        0.057716298092571665
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -99,20 +99,38 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "곧게 선 몸·말 모양 머리·가는 주둥이·말린 꼬리"
+    "곧게 선 몸·말 모양 머리·가는 주둥이·말린 꼬리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 128,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.17,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "bodyPlan": "seahorse"
   },
-  "recommendedDisplayScale": 1.8754535957572835,
+  "recommendedDisplayScale": 1.873723379852138,
   "appliedScale": 1.0,
-  "geometrySHA256": "1c977cc2dd96d0454b38be2f1b9764f7edfde5934fa90d2928c4d483be0872a7",
-  "fileSHA256": "2c42401b3c07056be85161d9d3c8905a447722fd5d248419d4c53eb8ea1be49d",
+  "geometrySHA256": "4eaadfef0673d0823b661280df1b9812dc4ad0b32400ebd4d8cf49b38ebfa9c7",
+  "fileSHA256": "33ddd29f2a47ef636e7ff5c1f68ad5d20d26130d57ba273f7739e91a408ecb14",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "128-seahorse/ew3d-a160-seahorse-001-v1-side.png",
+  "visualSignature": "곧게 선 몸·말 모양 머리·가는 주둥이·말린 꼬리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 128,
+    "face": "작은 옆눈을 부드럽게 키우고 둥근 머리 유지",
+    "identity": "길고 가는 주둥이와 말린 꼬리 유지",
+    "caution": "주둥이를 둥근 돌고래 입으로 바꾸지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

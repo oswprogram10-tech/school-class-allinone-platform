@@ -21,36 +21,36 @@
   "glb": "053-urban-search-rescuer/ew3d-c132-urban-search-rescuer-001-v1.glb",
   "preview": "053-urban-search-rescuer/ew3d-c132-urban-search-rescuer-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.7742,
-    "depth": 0.5177,
-    "height": 1.784
+    "width": 0.7938,
+    "depth": 0.4258,
+    "height": 1.7698
   },
   "nominalBodyHeightGameUnits": 1.732,
-  "triangles": 1090,
-  "bytes": 148372,
+  "triangles": 3004,
+  "bytes": 389760,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.27816950756569475,
-        0.9294633583381419,
-        0.10893710328909403
+        -0.2879575819303816,
+        0.965047031334252,
+        0.1049989486581975
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.29150158302865026,
-        0.9294633583381419,
-        0.16390536641661857
+        0.30352285662932116,
+        0.965047031334252,
+        0.16207162255430918
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.06229414691941662,
-        1.5401107905366413,
-        0.21687478361223306
+        -0.04924852914744472,
+        1.5925351386975013,
+        0.17039385609334218
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.04564353340372243,
-        1.5401107905366413,
-        0.21687478361223306
+        0.03368325444850519,
+        1.5925351386975013,
+        0.17039385609334218
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.008325306757847095,
-        1.5191229082515867,
-        0.043974610502019604
+        -0.007782637349469768,
+        1.5772811694925406,
+        0.0375494249627928
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.008325306757847095,
+        -0.007782637349469768,
         0.0,
-        0.07895441431044431
+        0.07386839926031841
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.1232589478426711,
+        -0.1271164100413396,
         0.0,
-        0.07895441431044431
+        0.07386839926031841
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.1066083343269769,
+        0.11155113534240009,
         0.0,
-        0.07895441431044431
+        0.07386839926031841
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.008325306757847095,
-        1.0194114252740911,
-        0.6236399307559144
+        -0.007782637349469768,
+        1.058438679527889,
+        0.6394067133217886
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.008325306757847095,
+        -0.007782637349469768,
         0.05,
-        0.2588505481823427
+        0.21291818657084505
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "single 정적 자세",
     "helmet 머리 장비",
     "radio 착용 소품",
-    "detector 역할 소품"
+    "detector 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "vest",
@@ -147,7 +148,7 @@
     "secondary": "radio",
     "pose": "single"
   },
-  "visualSignature": "뒤로 묶은 머리 · vest 역할 의상 · single 정적 자세 · helmet 머리 장비 · radio 착용 소품 · detector 역할 소품",
+  "visualSignature": "뒤로 묶은 머리 · vest 역할 의상 · single 정적 자세 · helmet 머리 장비 · radio 착용 소품 · detector 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "bef111bdb8f85d324398b0be100e0c88b45c45329ac7319912c1e9e96befae88",
-  "fileSHA256": "9aaf821a41923d6ad828859df8e1e67058af40a54eae9f8bc956d610afeda8b7",
+  "geometrySHA256": "4e970da05e76a1969df1d7a3a7c2686c32ff12d3971a524ab3bbf0e10e9ecfe1",
+  "fileSHA256": "acfc94448db32bb02d8964067a66cc86253d1db389393b8ccc041c7d546c348f",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "053-urban-search-rescuer/ew3d-c132-urban-search-rescuer-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

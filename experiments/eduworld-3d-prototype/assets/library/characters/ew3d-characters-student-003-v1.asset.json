@@ -10,47 +10,122 @@
   "glb": "characters/ew3d-characters-student-003-v1.glb",
   "preview": "characters/ew3d-characters-student-003-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.635,
-    "depth": 0.612,
-    "height": 1.465
+    "width": 0.5412,
+    "depth": 0.6015,
+    "height": 1.4037
   },
-  "triangles": 658,
-  "bytes": 89128,
-  "geometrySHA256": "e7c71ca773b850bb02198b1e187ef4b38dee36c7b158e6d16d0286d990c40ae5",
-  "fileSHA256": "1fc059161b034e635ded9243808853b0fa7d29d8b00bd3537e18ec5ace5b368b",
+  "triangles": 3044,
+  "bytes": 395028,
+  "geometrySHA256": "0dd43f7f678256e35f4df0ae79e25ffc3e1a56c64cb920af4c101d4fc5d37824",
+  "fileSHA256": "d4183eea6c264a405e0de335975c38d7af2811830633a3223e7119f0f977849a",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.11,
-        0.84,
-        0.259
-      ]
+        -0.15082657898761279,
+        0.8500646582046184,
+        0.2368864505276036
+      ],
+      "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.11,
-        0.84,
-        0.259
+        0.15082657898761279,
+        0.8500646582046184,
+        0.2368864505276036
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.03832769536626396,
+        1.2800342315338735,
+        0.08464032726716621
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
       ]
     },
-    "interaction": {
+    "eye.right": {
+      "position": [
+        0.03832769536626396,
+        1.2800342315338735,
+        0.08464032726716621
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
       "position": [
         0.0,
-        0.9,
-        0.48900000000000005
-      ]
+        1.2665104756078913,
+        -0.03815025233216091
+      ],
+      "kind": "head-reference"
     },
     "feet": {
       "position": [
         0.0,
         0.0,
-        -0.061
+        -0.0070977213641229804
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.10202974460926748,
+        0.0,
+        -0.0070977213641229804
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.10202974460926748,
+        0.0,
+        -0.0070977213641229804
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        0.8371848906560637,
+        0.47643454656675327
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.049600000000000005,
+        0.3007659428047102
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
       ]
     }
   },
   "regions": [],
   "notes": [
-    "Static posed character; no skeleton, skinning or walk cycle is included."
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "rule": "높이1.2~1.45 제안. 공통 신체 비율과 발바닥 피벗을 쓰고 배낭·머리·자세로 구별합니다. 기본형은 정적으로 제작합니다.",
   "validation": {
@@ -60,5 +135,27 @@
     "unitMetadata": "pass"
   },
   "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
-  "animation": "static; none"
+  "animation": "static; none",
+  "sidePreview": "characters/ew3d-characters-student-003-v1-side.png",
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "shirt 역할 의상",
+    "both 정적 자세",
+    "등에 붙은 schoolbag",
+    "schoolbag 착용 소품",
+    "book 역할 소품",
+    "어린이의 짧은 다리·큰 상대 머리 비율",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "visualSignature": "둥근 곱슬 머리 · shirt 역할 의상 · both 정적 자세 · 등에 붙은 schoolbag · schoolbag 착용 소품 · book 역할 소품 · 어린이의 짧은 다리·큰 상대 머리 비율 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "frontAxis": "+Z",
+  "nominalBodyHeightGameUnits": 1.415,
+  "roleConfiguration": {
+    "wear": "shirt",
+    "headgear": "none",
+    "primary": "book",
+    "secondary": "schoolbag",
+    "pose": "both"
+  }
 }

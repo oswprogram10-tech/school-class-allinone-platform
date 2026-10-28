@@ -1,0 +1,52 @@
+{
+  "number": 508,
+  "assetId": "ew3d-bld-cct-c23-08-b-v1",
+  "candidateId": "C23-08",
+  "groupId": "C23",
+  "domain": "상업·생활",
+  "family": "대여·재사용·무인 영업",
+  "name": "무인 식료품점",
+  "koreanName": "무인 식료품점",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "shop",
+  "interiorType": "shop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "공유 반납창·보관함·가변 진열",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C23/ew3d-bld-cct-c23-08-b-v1.glb",
+  "preview": "C23/ew3d-bld-cct-c23-08-b-v1-preview.png",
+  "rearPreview": "C23/ew3d-bld-cct-c23-08-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.8598,
+    "depth": 5.0067,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 5.8598,
+    "depth": 5.0067,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 2.07835,
+    "side": "+Z"
+  },
+  "triangles": 930,
+  "bytes": 123524,
+  "geometrySHA256": "5a3926d06e51c49bf82122345df252260a5c2078434aa0cc571607ac8bae3c92",
+  "fileSHA256": "ba6281d2bf8aa342baf31890b698f94f8662a55e15a5d8f72f50faa20ae1754f",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

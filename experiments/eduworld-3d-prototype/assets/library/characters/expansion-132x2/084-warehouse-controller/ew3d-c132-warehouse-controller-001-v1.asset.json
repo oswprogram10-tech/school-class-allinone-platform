@@ -21,36 +21,36 @@
   "glb": "084-warehouse-controller/ew3d-c132-warehouse-controller-001-v1.glb",
   "preview": "084-warehouse-controller/ew3d-c132-warehouse-controller-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.6313,
-    "depth": 0.6135,
-    "height": 1.8025
+    "width": 0.6395,
+    "depth": 0.5729,
+    "height": 1.7882
   },
   "nominalBodyHeightGameUnits": 1.75,
-  "triangles": 1146,
-  "bytes": 155188,
+  "triangles": 3060,
+  "bytes": 396596,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.17166762839007502,
-        1.0451529140219271,
-        0.24361656087709174
+        -0.17823976993589358,
+        1.0851656581391167,
+        0.22091246779701632
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.17166762839007502,
-        1.0451529140219271,
-        0.24361656087709174
+        0.17823976993589358,
+        1.0851656581391167,
+        0.22091246779701632
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.05452971725331794,
-        1.5561165608770915,
-        0.10527264858626656
+        -0.041896830627284165,
+        1.6090857348271521,
+        0.030112036426816813
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.05452971725331794,
-        1.5561165608770915,
-        0.10527264858626656
+        0.041896830627284165,
+        1.6090857348271521,
+        0.030112036426816813
       ],
       "kind": "face-reference",
       "normal": [
@@ -75,8 +75,8 @@
     "head": {
       "position": [
         0.0,
-        1.5349105597230237,
-        -0.06942440854010387
+        1.593673237073872,
+        -0.10411299502726021
       ],
       "kind": "head-reference"
     },
@@ -84,31 +84,31 @@
       "position": [
         0.0,
         0.0,
-        -0.03408107328332372
+        -0.06741657180516447
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.11612810155799193,
+        -0.12057396201545742,
         0.0,
-        -0.03408107328332372
+        -0.06741657180516447
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.11612810155799193,
+        0.12057396201545742,
         0.0,
-        -0.03408107328332372
+        -0.06741657180516447
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
         0.0,
-        1.0300057703404502,
-        0.5162651471436813
+        1.0694386196153616,
+        0.503999161224612
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -121,7 +121,7 @@
       "position": [
         0.0,
         0.05,
-        0.3067296595499135
+        0.2864417949793302
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "both 정적 자세",
     "helmet 머리 장비",
     "keys 착용 소품",
-    "inventory 역할 소품"
+    "inventory 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "vest",
@@ -147,7 +148,7 @@
     "secondary": "keys",
     "pose": "both"
   },
-  "visualSignature": "짧은 머리 · vest 역할 의상 · both 정적 자세 · helmet 머리 장비 · keys 착용 소품 · inventory 역할 소품",
+  "visualSignature": "짧은 머리 · vest 역할 의상 · both 정적 자세 · helmet 머리 장비 · keys 착용 소품 · inventory 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "d1bb6853b971b59fc85e5395e97ad9f5176e7aa750813df746f1ff6a73d2bcc7",
-  "fileSHA256": "65aa1e792ee314d281acf57d509cb1a884139b1147651ee4fb520dece80b6c5b",
+  "geometrySHA256": "d505cf112daff24b6ce4f8d191932d8709f8526f494c2b616913d653a3459c2c",
+  "fileSHA256": "1f02700d744ca1d0e49b837c31c0d984c4041395c3394a334e191b1e719f8dba",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "084-warehouse-controller/ew3d-c132-warehouse-controller-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

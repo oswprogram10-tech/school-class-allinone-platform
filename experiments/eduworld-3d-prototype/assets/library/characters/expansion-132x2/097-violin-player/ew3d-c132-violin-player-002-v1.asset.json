@@ -21,36 +21,36 @@
   "glb": "097-violin-player/ew3d-c132-violin-player-002-v1.glb",
   "preview": "097-violin-player/ew3d-c132-violin-player-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.7012,
-    "depth": 0.5668,
+    "width": 0.7287,
+    "depth": 0.5347,
     "height": 1.748
   },
   "nominalBodyHeightGameUnits": 1.748,
-  "triangles": 1226,
-  "bytes": 165408,
+  "triangles": 3140,
+  "bytes": 406808,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.11843911782618133,
-        1.2406462781304097,
-        0.19003574670296278
+        -0.12022738582206494,
+        1.2881433107662812,
+        0.17897924245243788
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.29510964155062186,
-        1.0893479515291402,
-        0.12951641606245498
+        0.3091537177666955,
+        1.1310526631118567,
+        0.11614298339066806
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.11238718476213054,
-        1.554338141950375,
-        0.07202305195397257
+        -0.09924007529543383,
+        1.6072467797016357,
+        0.009342288405346622
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        -0.0034523896092165246,
-        1.554338141950375,
-        0.07202305195397257
+        -0.015542178225156418,
+        1.6072467797016357,
+        0.009342288405346622
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.05791978718567353,
-        1.5331563762261973,
-        -0.10247435139282488
+        -0.05739112676029512,
+        1.591851896231502,
+        -0.1247293430127829
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.05791978718567353,
+        -0.05739112676029512,
         0.0,
-        -0.06717140851919533
+        -0.08807485856008385
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.1920709701054658,
+        -0.19667816768055155,
         0.0,
-        -0.12264746160632747
+        -0.1456747627000395
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.07623139573411875,
+        0.08189591415996131,
         0.0,
-        -0.011695355432063195
+        -0.03047495442012818
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.05791978718567353,
-        1.0288286208886324,
-        0.4825458447987504
+        -0.05739112676029512,
+        1.068216404050087,
+        0.48268782791765863
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.05791978718567353,
+        -0.05739112676029512,
         0.05,
-        0.28337708601426537
+        0.26734222903973603
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,7 +137,8 @@
     "suit 역할 의상",
     "violin 정적 자세",
     "bowtie 착용 소품",
-    "violin 역할 소품"
+    "violin 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "suit",
@@ -146,7 +147,7 @@
     "secondary": "bowtie",
     "pose": "violin"
   },
-  "visualSignature": "둥근 곱슬 머리 · suit 역할 의상 · violin 정적 자세 · bowtie 착용 소품 · violin 역할 소품",
+  "visualSignature": "둥근 곱슬 머리 · suit 역할 의상 · violin 정적 자세 · bowtie 착용 소품 · violin 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -154,13 +155,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "c021dfe3207886a6818fa477111653dc9d4ff8fd3fc84660551ddb21e98215dd",
-  "fileSHA256": "fd7e0a9faa83397d17017a9cbbca8b2a5b1ef8b818f8b9bd0d4aab6f4d405fa2",
+  "geometrySHA256": "17a56bef043a15d6249607ae43c2f5020327d890745cc35f34a527b9c00bd1d1",
+  "fileSHA256": "92af1ab0c06eb4c2a492f69c65eabc008e74fa7309bb807561aecab1c2a5a56a",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "097-violin-player/ew3d-c132-violin-player-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

@@ -26,19 +26,37 @@
   "glb": "041-elephant/ew3d-a160-elephant-001-v1.glb",
   "preview": "041-elephant/ew3d-a160-elephant-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 1.9276,
-    "depth": 7.2491,
-    "height": 3.2125
+    "width": 1.976,
+    "depth": 7.2572,
+    "height": 3.1225
   },
-  "triangles": 1424,
-  "bytes": 193096,
+  "triangles": 3960,
+  "bytes": 517248,
   "frontAxis": "+Z",
   "anchors": {
+    "hind.left.knee": {
+      "position": [
+        -0.36244000000000004,
+        1.2761879999999999,
+        -0.24571954235723203
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.left.hock": {
+      "position": [
+        -0.40612000000000004,
+        0.5163239999999999,
+        -0.261139542357232
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
     "hind.left.root": {
       "position": [
-        -0.42900000000000005,
-        1.8246999999999998,
-        -0.4087409888543203
+        -0.325,
+        1.9274999999999998,
+        -0.25342954235723203
       ],
       "kind": "limb-root"
     },
@@ -46,7 +64,7 @@
       "position": [
         -0.42900000000000005,
         0.11830000000000002,
-        -0.3059409888543203
+        -0.25342954235723203
       ],
       "kind": "limb-tip"
     },
@@ -54,15 +72,33 @@
       "position": [
         -0.42900000000000005,
         0.0,
-        -0.3059409888543203
+        -0.25342954235723203
       ],
       "kind": "ground-contact"
     },
+    "front.left.knee": {
+      "position": [
+        -0.36244000000000004,
+        1.2761879999999999,
+        1.1948374576427678
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.left.hock": {
+      "position": [
+        -0.40612000000000004,
+        0.5163239999999999,
+        1.1956084576427677
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
     "front.left.root": {
       "position": [
-        -0.42900000000000005,
-        1.8246999999999998,
-        1.3602590111456794
+        -0.325,
+        1.9274999999999998,
+        1.1971504576427678
       ],
       "kind": "limb-root"
     },
@@ -70,7 +106,7 @@
       "position": [
         -0.42900000000000005,
         0.11830000000000002,
-        1.4630590111456794
+        1.1971504576427678
       ],
       "kind": "limb-tip"
     },
@@ -78,15 +114,33 @@
       "position": [
         -0.42900000000000005,
         0.0,
-        1.4630590111456794
+        1.1971504576427678
       ],
       "kind": "ground-contact"
     },
+    "hind.right.knee": {
+      "position": [
+        0.36244000000000004,
+        1.2761879999999999,
+        -0.24571954235723203
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.right.hock": {
+      "position": [
+        0.40612000000000004,
+        0.5163239999999999,
+        -0.261139542357232
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
     "hind.right.root": {
       "position": [
-        0.42900000000000005,
-        1.8246999999999998,
-        -0.4087409888543203
+        0.325,
+        1.9274999999999998,
+        -0.25342954235723203
       ],
       "kind": "limb-root"
     },
@@ -94,7 +148,7 @@
       "position": [
         0.42900000000000005,
         0.11830000000000002,
-        -0.3059409888543203
+        -0.25342954235723203
       ],
       "kind": "limb-tip"
     },
@@ -102,15 +156,33 @@
       "position": [
         0.42900000000000005,
         0.0,
-        -0.3059409888543203
+        -0.25342954235723203
       ],
       "kind": "ground-contact"
     },
+    "front.right.knee": {
+      "position": [
+        0.36244000000000004,
+        1.2761879999999999,
+        1.1948374576427678
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.right.hock": {
+      "position": [
+        0.40612000000000004,
+        0.5163239999999999,
+        1.1956084576427677
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
     "front.right.root": {
       "position": [
-        0.42900000000000005,
-        1.8246999999999998,
-        1.3602590111456794
+        0.325,
+        1.9274999999999998,
+        1.1971504576427678
       ],
       "kind": "limb-root"
     },
@@ -118,7 +190,7 @@
       "position": [
         0.42900000000000005,
         0.11830000000000002,
-        1.4630590111456794
+        1.1971504576427678
       ],
       "kind": "limb-tip"
     },
@@ -126,15 +198,15 @@
       "position": [
         0.42900000000000005,
         0.0,
-        1.4630590111456794
+        1.1971504576427678
       ],
       "kind": "ground-contact"
     },
     "eye.left": {
       "position": [
-        -0.4446111542125499,
-        2.4077913129426607,
-        2.192319085089646
+        -0.4588394956000402,
+        2.4244914499346706,
+        2.178578567627352
       ],
       "kind": "eye-reference",
       "normal": [
@@ -145,9 +217,9 @@
     },
     "eye.right": {
       "position": [
-        0.4446111542125499,
-        2.4077913129426607,
-        2.192319085089646
+        0.43914680440004017,
+        2.4244914499346706,
+        2.204835489227352
       ],
       "kind": "eye-reference",
       "normal": [
@@ -160,7 +232,7 @@
       "position": [
         0.0,
         1.8760999999999999,
-        0.47575901114567953
+        0.47186045764276785
       ],
       "kind": "body-reference"
     },
@@ -168,7 +240,7 @@
       "position": [
         0.0,
         2.3129999999999997,
-        1.7872590111456794
+        1.7833604576427677
       ],
       "kind": "head-reference"
     },
@@ -183,8 +255,8 @@
     "front-direction": {
       "position": [
         0.0,
-        1.6062499999999997,
-        3.624547345210305
+        1.5612749999999997,
+        3.6286052212448077
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -203,22 +275,43 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "큰 부채 귀·연결된 긴 코·한 쌍 상아·기둥 다리"
+    "큰 부채 귀·연결된 긴 코·한 쌍 상아·기둥 다리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+    "곧은 기둥형 지지 다리"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 41,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "legPosture": "columnar-standing",
+    "legPostureRevision": "2026-10-27-species-stance-r3",
     "legCount": 4,
     "bodyPlan": "quadruped",
     "tailStyle": "thin",
+    "faceEyeScaleFactor": 1.19,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "988ed91046414c0da77b40ced27ecd93cb72813af567262119c698a5d8fc940f",
-  "fileSHA256": "8f748240d11b20b86f5db3a2175e0da201f20575a890ab2a8d5474b23ad26ef5",
+  "geometrySHA256": "d41d6fb3ca83cd5f95b34a0dee6b295c22d740295064f094161099e89288df68",
+  "fileSHA256": "e03937b1d5fa438eb794b74ce5eed5d84842568120c4efb88e0f52cd98937093",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "041-elephant/ew3d-a160-elephant-001-v1-side.png",
+  "visualSignature": "큰 부채 귀·연결된 긴 코·한 쌍 상아·기둥 다리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴 · 곧은 기둥형 지지 다리",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 41,
+    "face": "작은 눈을 귀·코와 분리해 부드럽게 표현",
+    "identity": "긴 코·큰 귀·현재 상아를 살리고 코 끝을 둥글게",
+    "caution": "코를 짧은 코뿔소 주둥이로 바꾸지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

@@ -27,18 +27,18 @@
   "preview": "111-newt/ew3d-a160-newt-001-v1-preview.png",
   "dimensionsGameUnits": {
     "width": 0.1098,
-    "depth": 0.1604,
+    "depth": 0.1614,
     "height": 0.056
   },
-  "triangles": 1196,
-  "bytes": 163868,
+  "triangles": 2248,
+  "bytes": 297296,
   "frontAxis": "+Z",
   "anchors": {
     "hind.-1.root": {
       "position": [
         -0.013066666666666667,
         0.03150000000000001,
-        0.005301177585612639
+        0.004805539107012615
       ],
       "kind": "limb-root"
     },
@@ -46,7 +46,7 @@
       "position": [
         -0.05133333333333334,
         0.0024266666666666672,
-        -0.011032155747720696
+        -0.01152779422632072
       ],
       "kind": "limb-tip"
     },
@@ -54,7 +54,7 @@
       "position": [
         -0.05133333333333334,
         0.0,
-        -0.011032155747720696
+        -0.01152779422632072
       ],
       "kind": "ground-contact"
     },
@@ -62,7 +62,7 @@
       "position": [
         -0.013066666666666667,
         0.03150000000000001,
-        0.04730117758561264
+        0.046805539107012614
       ],
       "kind": "limb-root"
     },
@@ -70,7 +70,7 @@
       "position": [
         -0.03616666666666667,
         0.0024266666666666672,
-        0.06363451091894598
+        0.06313887244034595
       ],
       "kind": "limb-tip"
     },
@@ -78,7 +78,7 @@
       "position": [
         -0.03616666666666667,
         0.0,
-        0.06363451091894598
+        0.06313887244034595
       ],
       "kind": "ground-contact"
     },
@@ -86,7 +86,7 @@
       "position": [
         0.013066666666666667,
         0.03150000000000001,
-        0.005301177585612639
+        0.004805539107012615
       ],
       "kind": "limb-root"
     },
@@ -94,7 +94,7 @@
       "position": [
         0.05133333333333334,
         0.0024266666666666672,
-        -0.011032155747720696
+        -0.01152779422632072
       ],
       "kind": "limb-tip"
     },
@@ -102,7 +102,7 @@
       "position": [
         0.05133333333333334,
         0.0,
-        -0.011032155747720696
+        -0.01152779422632072
       ],
       "kind": "ground-contact"
     },
@@ -110,7 +110,7 @@
       "position": [
         0.013066666666666667,
         0.03150000000000001,
-        0.04730117758561264
+        0.046805539107012614
       ],
       "kind": "limb-root"
     },
@@ -118,7 +118,7 @@
       "position": [
         0.03616666666666667,
         0.0024266666666666672,
-        0.06363451091894598
+        0.06313887244034595
       ],
       "kind": "limb-tip"
     },
@@ -126,15 +126,15 @@
       "position": [
         0.03616666666666667,
         0.0,
-        0.06363451091894598
+        0.06313887244034595
       ],
       "kind": "ground-contact"
     },
     "eye.left": {
       "position": [
-        -0.016884719371192704,
-        0.040126403404668595,
-        0.07418452889268456
+        -0.01736721046233729,
+        0.0407123750132377,
+        0.07332676273244298
       ],
       "kind": "eye-reference",
       "normal": [
@@ -145,9 +145,9 @@
     },
     "eye.right": {
       "position": [
-        0.016884719371192704,
-        0.040126403404668595,
-        0.07418452889268456
+        0.016672174302337295,
+        0.0407123750132377,
+        0.07425347761244298
       ],
       "kind": "eye-reference",
       "normal": [
@@ -168,7 +168,7 @@
       "position": [
         0.0,
         0.028000000000000004,
-        0.08018444927326832
+        0.08070794405959777
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -187,9 +187,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "길고 납작한 꼬리·낮은 몸·등 무늬"
+    "길고 납작한 꼬리·낮은 몸·등 무늬",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 111,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.17,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "legCount": 4,
     "frontDigitsPerFoot": 4,
@@ -197,14 +205,24 @@
     "externalGillPairs": 0,
     "bodyPlan": "salamander"
   },
-  "recommendedDisplayScale": 1.8706869144764033,
+  "recommendedDisplayScale": 1.8585531046266568,
   "appliedScale": 1.0,
-  "geometrySHA256": "7a07caca9b44fd48291a1f5ac72530bc4e3899f808e9181a60dc357a324ec28a",
-  "fileSHA256": "772e0e7235820c492e070358eb882e665989221a892d6c506ae7ee668da7e459",
+  "geometrySHA256": "3b541a3cde3adb2c6240ca272b0efe1a78f0694b4a70a0dd66d1dfb4b4050dc6",
+  "fileSHA256": "378a3eed53b5dd0688fac70686d8a4d124fb6fcfdbad5f298db1616ef1e5f512",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "111-newt/ew3d-a160-newt-001-v1-side.png",
+  "visualSignature": "길고 납작한 꼬리·낮은 몸·등 무늬 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 111,
+    "face": "작은 옆눈과 둥근 코를 부드럽게",
+    "identity": "길고 납작한 꼬리와 낮은 머리 형태 유지",
+    "caution": "외부 깃털 아가미를 임의로 추가하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

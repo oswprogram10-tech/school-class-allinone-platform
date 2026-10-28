@@ -26,19 +26,19 @@
   "glb": "056-monkey/ew3d-a160-monkey-001-v1.glb",
   "preview": "056-monkey/ew3d-a160-monkey-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.6139,
-    "depth": 0.9004,
+    "width": 0.6346,
+    "depth": 0.9139,
     "height": 1.0312
   },
-  "triangles": 948,
-  "bytes": 130188,
+  "triangles": 2044,
+  "bytes": 269344,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.0647530036793356,
-        0.8737506131361554,
-        0.4038981426074938
+        -0.0755677260577674,
+        0.8784663925419337,
+        0.4012348770648654
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.0647530036793356,
-        0.8737506131361554,
-        0.4038981426074938
+        0.05543221190091726,
+        0.8784663925419337,
+        0.40503416939403936
       ],
       "kind": "eye-reference",
       "normal": [
@@ -62,49 +62,49 @@
     },
     "hind.-1.root": {
       "position": [
-        -0.13299999999999998,
+        -0.13873181470775522,
         0.31799999999999995,
-        0.11522955322770057
+        0.1127609855523938
       ],
       "kind": "limb-root"
     },
     "hind.-1.tip": {
       "position": [
-        -0.19,
+        -0.19573181470775525,
         0.045500000000000006,
-        0.33522955322770054
+        0.3327609855523938
       ],
       "kind": "limb-tip"
     },
     "hind.-1.contact": {
       "position": [
-        -0.19,
+        -0.19573181470775525,
         0.0,
-        0.33522955322770054
+        0.3327609855523938
       ],
       "kind": "ground-contact"
     },
     "hind.1.root": {
       "position": [
-        0.13299999999999998,
+        0.12726818529224473,
         0.31799999999999995,
-        0.11522955322770057
+        0.1127609855523938
       ],
       "kind": "limb-root"
     },
     "hind.1.tip": {
       "position": [
-        0.19,
+        0.18426818529224476,
         0.045500000000000006,
-        0.33522955322770054
+        0.3327609855523938
       ],
       "kind": "limb-tip"
     },
     "hind.1.contact": {
       "position": [
-        0.19,
+        0.18426818529224476,
         0.0,
-        0.33522955322770054
+        0.3327609855523938
       ],
       "kind": "ground-contact"
     },
@@ -120,7 +120,7 @@
       "position": [
         0.0,
         0.5156000000000001,
-        0.45019330953831216
+        0.456950617570418
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -139,9 +139,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "긴 꼬리 원숭이 대표형·앉은 자세·손발"
+    "긴 꼬리 원숭이 대표형·앉은 자세·손발",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 56,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.19,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "forelimbCount": 2,
     "hindLegCount": 2,
@@ -149,12 +157,22 @@
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "977eb4a3b80d8ab2d4b6ef1ea9341824b5cdcfeb613a7d64f25a76a5665cea5c",
-  "fileSHA256": "5c2a8bb1a8574cb26bed68da88facc81297c1907ea989a9c4a73d252700bcaab",
+  "geometrySHA256": "3c5a82bd0e63c8383326e948764f71655e24e72d04471389476124bfe27a460d",
+  "fileSHA256": "49d808a016012ea404ebc863cb05661d55588e2ab94030bb177aec4676360047",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "056-monkey/ew3d-a160-monkey-001-v1-side.png",
+  "visualSignature": "긴 꼬리 원숭이 대표형·앉은 자세·손발 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 56,
+    "face": "앞쪽 눈을 부드럽게 정리하고 눈가 대비 조절",
+    "identity": "얼굴과 귀의 구분, 짧은 코를 유지",
+    "caution": "사람 얼굴 비율·입술·표정으로 바꾸지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

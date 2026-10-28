@@ -21,36 +21,36 @@
   "glb": "065-forestry-worker/ew3d-c132-forestry-worker-001-v1.glb",
   "preview": "065-forestry-worker/ew3d-c132-forestry-worker-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.813,
-    "depth": 0.5016,
-    "height": 1.7283
+    "width": 0.8402,
+    "depth": 0.4675,
+    "height": 1.7146
   },
   "nominalBodyHeightGameUnits": 1.678,
-  "triangles": 1270,
-  "bytes": 171072,
+  "triangles": 3184,
+  "bytes": 412468,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.3010115209075741,
-        0.9004847085978072,
-        0.10554068090017309
+        -0.31454040482986406,
+        0.9349589599185191,
+        0.12918518962315018
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.2508984617814045,
-        0.9004847085978072,
-        0.1587951529140219
+        0.25849895770084114,
+        0.9349589599185191,
+        0.18447846144628838
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.0918666853622769,
-        1.4920934795152911,
-        0.21011309867282163
+        -0.08327378209905102,
+        1.5428833503085495,
+        0.1925412258103169
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.012705732410371672,
-        1.4920934795152911,
-        0.21011309867282163
+        -0.002927631478956347,
+        1.5428833503085495,
+        0.1925412258103169
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.039580476475952614,
-        1.4717599538372763,
-        0.04260357761107904
+        -0.043100706789003684,
+        1.5281049667485471,
+        0.06383859565035047
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.039580476475952614,
+        -0.043100706789003684,
         0.0,
-        0.07649278707443738
+        0.0990252231741657
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.15093073614127286,
+        -0.15871391151011088,
         0.0,
-        0.07649278707443738
+        0.0990252231741657
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.07176978318936764,
+        0.0725124979321035,
         0.0,
-        0.07649278707443738
+        0.0990252231741657
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.039580476475952614,
-        0.9876283900750144,
-        0.6041961915753028
+        -0.043100706789003684,
+        1.0254388592654724,
+        0.6469312803307171
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.039580476475952614,
+        -0.043100706789003684,
         0.05,
-        0.2507801500288517
+        0.23373973997962974
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -139,7 +139,8 @@
     "helmet 머리 장비",
     "등에 붙은 fieldpack",
     "fieldpack 착용 소품",
-    "caliper 역할 소품"
+    "caliper 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "vest",
@@ -148,7 +149,7 @@
     "secondary": "fieldpack",
     "pose": "single"
   },
-  "visualSignature": "뒤로 묶은 머리 · vest 역할 의상 · single 정적 자세 · helmet 머리 장비 · 등에 붙은 fieldpack · fieldpack 착용 소품 · caliper 역할 소품",
+  "visualSignature": "뒤로 묶은 머리 · vest 역할 의상 · single 정적 자세 · helmet 머리 장비 · 등에 붙은 fieldpack · fieldpack 착용 소품 · caliper 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -156,13 +157,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "c256a9e540efbab2855327a363e61c8b79104621fc6b9f888c48a9e6c4e535ac",
-  "fileSHA256": "70100eab9917d6bb9127c192f3974954c1d5a80be1f0c52c8d10be4976a12e3e",
+  "geometrySHA256": "327649fed50fceb35a67706577b6e6e7be728f794c6acb07fc52160890d2f2f9",
+  "fileSHA256": "5b9d875823c5b1ea4d1724d14d808254beeb575c14fc99c57cb7d4ade96a592d",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "065-forestry-worker/ew3d-c132-forestry-worker-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

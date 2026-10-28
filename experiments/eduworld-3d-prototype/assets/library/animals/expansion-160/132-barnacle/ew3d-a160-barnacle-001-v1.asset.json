@@ -30,8 +30,8 @@
     "depth": 0.0394,
     "height": 0.0296
   },
-  "triangles": 96,
-  "bytes": 19360,
+  "triangles": 472,
+  "bytes": 67448,
   "frontAxis": "+Z",
   "anchors": {
     "bounds-bottom": {
@@ -73,19 +73,35 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "바닥에 붙는 원뿔 석회판·중앙 덮개"
+    "바닥에 붙는 원뿔 석회판·중앙 덮개",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 132,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 0,
     "bodyPlan": "single-barnacle"
   },
   "recommendedDisplayScale": 6.674191263163485,
   "appliedScale": 1.0,
-  "geometrySHA256": "bd9a007b50bd4cd3a12cfe0466aa938f4b9c16d1b856c233ddaadc6db24b98b6",
-  "fileSHA256": "e4289c28aad36b93be614d3ae9cffcf2f5d72907b58f5d2630e214e953df091c",
+  "geometrySHA256": "64e120508aec41a159c4940b5673c08bf7f2aa1cec859a1a4b7708d14bc0fd12",
+  "fileSHA256": "db6f27b7e6ae0c3a5bf5b5cf3bed1d1aa96b38328a776e4cba4c92f229ad679d",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "132-barnacle/ew3d-a160-barnacle-001-v1-side.png",
+  "visualSignature": "바닥에 붙는 원뿔 석회판·중앙 덮개 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 132,
+    "face": "사람 얼굴 대신 열린 껍질 입구를 부드럽게 정리",
+    "identity": "석회판과 윗부분의 닫힘 구조 유지",
+    "caution": "눈·입·웃음 표정을 임의로 추가하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

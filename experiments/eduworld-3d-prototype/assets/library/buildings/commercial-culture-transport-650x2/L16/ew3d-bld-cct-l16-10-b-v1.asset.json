@@ -1,0 +1,52 @@
+{
+  "number": 872,
+  "assetId": "ew3d-bld-cct-l16-10-b-v1",
+  "candidateId": "L16-10",
+  "groupId": "L16",
+  "domain": "문화·여가",
+  "family": "실내 놀이·가족 여가",
+  "name": "방탈출 체험관",
+  "koreanName": "방탈출 체험관",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "leisure",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물/점포 유형",
+  "visualFocus": "큰 입구·테마 실내·대기·보호 구역",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L16/ew3d-bld-cct-l16-10-b-v1.glb",
+  "preview": "L16/ew3d-bld-cct-l16-10-b-v1-preview.png",
+  "rearPreview": "L16/ew3d-bld-cct-l16-10-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 8.3196,
+    "depth": 6.722,
+    "height": 4.8983
+  },
+  "dimensions": {
+    "width": 8.3196,
+    "depth": 6.722,
+    "height": 4.8983
+  },
+  "entrance": {
+    "x": -1.34794,
+    "y": 0.18,
+    "z": 2.911,
+    "side": "+Z"
+  },
+  "triangles": 1172,
+  "bytes": 154008,
+  "geometrySHA256": "7654df557cccb7ce63f444bfbcc642903e64b3ff22945bde254e4380db966199",
+  "fileSHA256": "d0abdef48ed3c2a0889b2dbc69e9778086324a4671011c3c7d63ff4c7b3d39e8",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

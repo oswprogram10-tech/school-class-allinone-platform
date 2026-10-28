@@ -1,0 +1,548 @@
+{
+  "count": 60,
+  "totalTriangles": 65025,
+  "totalBytes": 8561700,
+  "pass": true,
+  "checks": [
+    {
+      "name": "긴 처마 농가",
+      "triangles": 1040,
+      "bytes": 137156,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "ㄱ자 작업마당 농가",
+      "triangles": 1172,
+      "bytes": 153800,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "ㄷ자 안마당 농가",
+      "triangles": 1640,
+      "bytes": 212772,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "헛간 전환 주택",
+      "triangles": 786,
+      "bytes": 105136,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "과수원 베란다 주택",
+      "triangles": 776,
+      "bytes": 103924,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "축사 연결 농가",
+      "triangles": 1748,
+      "bytes": 226384,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "포도밭 테라스 주택",
+      "triangles": 836,
+      "bytes": 111476,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "온실 연결 농가",
+      "triangles": 920,
+      "bytes": 122076,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "저장 다락 농가",
+      "triangles": 1126,
+      "bytes": 147996,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "현대 채광 농가",
+      "triangles": 1784,
+      "bytes": 230932,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "이중 현관 한랭 주택",
+      "triangles": 1312,
+      "bytes": 171440,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "급경사 적설 주택",
+      "triangles": 1648,
+      "bytes": 213800,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "설원 A프레임 주택",
+      "triangles": 881,
+      "bytes": 117184,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "다락형 꺾임지붕 주택",
+      "triangles": 658,
+      "bytes": 89004,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "높인 현관 산촌 주택",
+      "triangles": 932,
+      "bytes": 123608,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "바람막이 ㄱ자 주택",
+      "triangles": 1196,
+      "bytes": 156820,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "일사 확보 온실 현관집",
+      "triangles": 922,
+      "bytes": 122328,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "잔디 외피 다락집",
+      "triangles": 1312,
+      "bytes": 171456,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "석조 산악 주택",
+      "triangles": 1340,
+      "bytes": 174996,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "한랭지 모임지붕 주택",
+      "triangles": 1282,
+      "bytes": 167672,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "두꺼운 흙벽 주택",
+      "triangles": 704,
+      "bytes": 94804,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "그늘 중정 주택",
+      "triangles": 1156,
+      "bytes": 151740,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "쌍 바람탑 주택",
+      "triangles": 824,
+      "bytes": 109904,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "연속 볼트 주택",
+      "triangles": 806,
+      "bytes": 107672,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "돔 거주 주택",
+      "triangles": 876,
+      "bytes": 116452,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "차양 격자 주택",
+      "triangles": 824,
+      "bytes": 109896,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "깊은 벽체 창 주택",
+      "triangles": 536,
+      "bytes": 72944,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "오아시스 회랑 주택",
+      "triangles": 1284,
+      "bytes": 167884,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "계단 옥상 주택",
+      "triangles": 1388,
+      "bytes": 180968,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "흙둑 단열 주택",
+      "triangles": 716,
+      "bytes": 96308,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "바람길 연결 주택",
+      "triangles": 1388,
+      "bytes": 181084,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "둘레 베란다 주택",
+      "triangles": 788,
+      "bytes": 105428,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "빗물 집수 나비지붕 주택",
+      "triangles": 752,
+      "bytes": 100892,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "높은 환기창 주택",
+      "triangles": 860,
+      "bytes": 114560,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "루버 외피 주택",
+      "triangles": 842,
+      "bytes": 112220,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "고상 통풍 주택",
+      "triangles": 1034,
+      "bytes": 136456,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "우기 집수 주택",
+      "triangles": 934,
+      "bytes": 123852,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "십자 통풍 주택",
+      "triangles": 1354,
+      "bytes": 176756,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "깊은 박공 처마 주택",
+      "triangles": 794,
+      "bytes": 106220,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "이중 통기지붕 주택",
+      "triangles": 812,
+      "bytes": 108452,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "홍수 대응 말뚝 주택",
+      "triangles": 1100,
+      "bytes": 144780,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "해안 가새 주택",
+      "triangles": 1244,
+      "bytes": 162924,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "강변 높은 베란다집",
+      "triangles": 1136,
+      "bytes": 149308,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "호숫가 접안 주택",
+      "triangles": 1100,
+      "bytes": 144852,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "land-display-only"
+    },
+    {
+      "name": "폰툰 수상 주택",
+      "triangles": 998,
+      "bytes": 131960,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "land-display-only"
+    },
+    {
+      "name": "정박형 주거선",
+      "triangles": 766,
+      "bytes": 102688,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "land-display-only"
+    },
+    {
+      "name": "가이드 기둥 수륙 주택",
+      "triangles": 1046,
+      "bytes": 138060,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "land-display-only"
+    },
+    {
+      "name": "하구 교각 주택",
+      "triangles": 1268,
+      "bytes": 166012,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "land-display-only"
+    },
+    {
+      "name": "해안 소형 방풍 주택",
+      "triangles": 1094,
+      "bytes": 144032,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "계절 침수 대응 주택",
+      "triangles": 1712,
+      "bytes": 221900,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "경사지 단차 주택",
+      "triangles": 1052,
+      "bytes": 138732,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "계단식 경사지 주택",
+      "triangles": 1532,
+      "bytes": 199252,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "land-display-only"
+    },
+    {
+      "name": "경사지 긴기둥 주택",
+      "triangles": 1280,
+      "bytes": 167524,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "land-display-only"
+    },
+    {
+      "name": "절벽 돌출 주택",
+      "triangles": 1676,
+      "bytes": 217404,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "land-display-only"
+    },
+    {
+      "name": "능선형 좁은 주택",
+      "triangles": 824,
+      "bytes": 109984,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "암반 그늘 주택",
+      "triangles": 670,
+      "bytes": 90556,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "흙덮개 주택",
+      "triangles": 764,
+      "bytes": 102416,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "선큰마당 주택",
+      "triangles": 1192,
+      "bytes": 156376,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "land-display-only"
+    },
+    {
+      "name": "수목 플랫폼 주택",
+      "triangles": 1332,
+      "bytes": 174036,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    },
+    {
+      "name": "현수 플랫폼 주택",
+      "triangles": 1256,
+      "bytes": 164452,
+      "geometry": "pass",
+      "catalog": "pass",
+      "syntheticGroundEntry": "pass",
+      "specialEnvironment": "ground-supported"
+    }
+  ]
+}

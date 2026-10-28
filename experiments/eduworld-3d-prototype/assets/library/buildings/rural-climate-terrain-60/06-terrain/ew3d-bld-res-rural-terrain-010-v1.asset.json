@@ -1,0 +1,66 @@
+{
+  "number": 60,
+  "family": "terrain",
+  "group": "경사·특수 지형",
+  "name": "현수 플랫폼 주택",
+  "slug": "suspended",
+  "features": "독립 지지 프레임·현수 케이블·높은 생활층",
+  "assetId": "ew3d-bld-res-rural-terrain-010-v1",
+  "glb": "06-terrain/ew3d-bld-res-rural-terrain-010-v1.glb",
+  "dimensions": {
+    "width": 5.0,
+    "depth": 6.465,
+    "height": 5.28
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 3.29251,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "suspended",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 1256,
+  "bytes": 164452,
+  "geometrySHA256": "864afd77ef08027bfa63b2a04b0405e95d3c2e2bb18d3300021e5191f6d48bba",
+  "fileSHA256": "8b80ca0dd6ffd47b5736ba962ac3352a2d04064f5ad1f7ba825d4a118fe29fd4",
+  "preview": "06-terrain/ew3d-bld-res-rural-terrain-010-v1-preview.png",
+  "rearPreview": "06-terrain/ew3d-bld-res-rural-terrain-010-v1-rear.png",
+  "koreanName": "현수 플랫폼 주택",
+  "englishName": "rural terrain suspended",
+  "dimensionsGameUnits": {
+    "width": 5.0,
+    "depth": 6.465,
+    "height": 5.28
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        2.9,
+        -1.4875
+      ],
+      "size": [
+        3.2,
+        1.8,
+        3
+      ],
+      "rotation": 0
+    }
+  ]
+}

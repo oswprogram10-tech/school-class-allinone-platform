@@ -21,36 +21,36 @@
   "glb": "021-pet-walking-resident/ew3d-c132-pet-walking-resident-001-v1.glb",
   "preview": "021-pet-walking-resident/ew3d-c132-pet-walking-resident-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.7701,
-    "depth": 0.7147,
-    "height": 1.7469
+    "width": 0.7955,
+    "depth": 0.6794,
+    "height": 1.733
   },
   "nominalBodyHeightGameUnits": 1.696,
-  "triangles": 1344,
-  "bytes": 180752,
+  "triangles": 3554,
+  "bytes": 459432,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.2784127608267558,
-        0.9101442585112521,
-        0.002812898389481816
+        -0.2910979784068323,
+        0.9449883170570967,
+        -0.028390263872934793
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.2794175911640116,
-        0.9101442585112521,
-        0.05663863410788919
+        0.2880884094668721,
+        0.9449883170570967,
+        0.027496141974527905
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.06702441691446498,
-        1.5080992498557413,
-        0.1085070703456272
+        -0.05735054565864466,
+        1.5594339464382003,
+        0.03564539606355792
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.038669755041680416,
-        1.5080992498557413,
-        0.1085070703456272
+        0.02385748262006842,
+        1.5594339464382003,
+        0.03564539606355792
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.014177330936392285,
-        1.487547605308713,
-        -0.060799334732272364
+        -0.01674653151928812,
+        1.5444970343298785,
+        -0.09443783441993618
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.014177330936392285,
+        -0.01674653151928812,
         0.0,
-        -0.026546593820558573
+        -0.05887375797155082
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.12672205107488044,
+        -0.13359992556398287,
         0.0,
-        -0.026546593820558573
+        -0.05887375797155082
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.09836738920209588,
+        0.10010686252540664,
         0.0,
-        -0.026546593820558573
+        -0.05887375797155082
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.014177330936392285,
-        0.9982227351413733,
-        0.5068175146618418
+        -0.01674653151928812,
+        1.0364387993529447,
+        0.4949097181533068
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,17 +119,17 @@
     },
     "leash-clip": {
       "position": [
-        0.357709570390786,
-        0.2642354298903635,
-        0.3502335562082931
+        0.3693777270631815,
+        0.2743514468875442,
+        0.3323310829606881
       ],
       "kind": "accessory-attachment"
     },
     "front-direction": {
       "position": [
-        -0.014177330936392285,
+        -0.01674653151928812,
         0.05,
-        0.35733020605368027
+        0.3396994216953691
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -146,7 +146,8 @@
     "single 정적 자세",
     "cap 머리 장비",
     "pouch 착용 소품",
-    "leash 역할 소품"
+    "leash 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "sport",
@@ -155,7 +156,7 @@
     "secondary": "pouch",
     "pose": "single"
   },
-  "visualSignature": "뒤로 묶은 머리 · sport 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · leash 역할 소품",
+  "visualSignature": "뒤로 묶은 머리 · sport 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · leash 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -163,13 +164,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "01cd0aa15106a237b0f06409f132fac11c18766ac91e40dfc919ac6efafaae6e",
-  "fileSHA256": "087f11cf5b72a083179394d5e62335b5f7a6d2dd86ea52d346601d1ec1d500d9",
+  "geometrySHA256": "df10aa9c48d09b2d42349dd6ab7bd910a5b9197d8953f6b6d30fafee7d8a0361",
+  "fileSHA256": "bab11ca108f20d27c9ed0e1afbe7dab3c1bb63c4e844b1e3e503c6f753fbbf6c",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "021-pet-walking-resident/ew3d-c132-pet-walking-resident-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

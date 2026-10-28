@@ -25,36 +25,36 @@
   "glb": "008-science-teacher/ew3d-c132-science-teacher-002-v1.glb",
   "preview": "008-science-teacher/ew3d-c132-science-teacher-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.7245,
-    "depth": 0.6991,
+    "width": 0.7247,
+    "depth": 0.6747,
     "height": 1.766
   },
   "nominalBodyHeightGameUnits": 1.766,
-  "triangles": 1750,
-  "bytes": 231224,
+  "triangles": 3664,
+  "bytes": 472624,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.24966532025389496,
-        1.1056607039815347,
-        0.18138949798038087
+        -0.2592235336408843,
+        1.1479899346953448,
+        0.16275005691690136
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.24966532025389496,
-        1.1056607039815347,
-        0.18138949798038087
+        0.2592235336408843,
+        1.1479899346953448,
+        0.16275005691690136
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.05502827466820542,
-        1.570343912290825,
-        0.016304673975764544
+        -0.04227988736444791,
+        1.6237973758312862,
+        -0.05624621652387515
       ],
       "kind": "face-reference",
       "normal": [
@@ -65,9 +65,9 @@
     },
     "eye.right": {
       "position": [
-        0.05502827466820542,
-        1.570343912290825,
-        0.016304673975764544
+        0.04227988736444791,
+        1.6237973758312862,
+        -0.05624621652387515
       ],
       "kind": "face-reference",
       "normal": [
@@ -79,8 +79,8 @@
     "head": {
       "position": [
         0.0,
-        1.548944027697634,
-        -0.15998961338718984
+        1.6082439638128334,
+        -0.19169844826553234
       ],
       "kind": "head-reference"
     },
@@ -88,31 +88,31 @@
       "position": [
         0.0,
         0.0,
-        -0.12432313906520484
+        -0.15466651488826316
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.13553260242354298,
+        -0.14072134683362292,
         0.0,
-        -0.18037045585689554
+        -0.2128595530525433
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.13553260242354298,
+        0.14072134683362292,
         0.0,
-        -0.06827582227351414
+        -0.096473476723983
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
         0.0,
-        1.0394229659549914,
-        0.4310548182342757
+        1.0792163441375593,
+        0.42197359055778555
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -125,7 +125,7 @@
       "position": [
         0.0,
         0.05,
-        0.3495314483554529
+        0.3373291714097418
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -141,7 +141,8 @@
     "coat 역할 의상",
     "tray 정적 자세",
     "goggles 착용 소품",
-    "seedtray 역할 소품"
+    "seedtray 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "coat",
@@ -150,7 +151,7 @@
     "secondary": "goggles",
     "pose": "tray"
   },
-  "visualSignature": "턱선 길이 머리 · coat 역할 의상 · tray 정적 자세 · goggles 착용 소품 · seedtray 역할 소품",
+  "visualSignature": "턱선 길이 머리 · coat 역할 의상 · tray 정적 자세 · goggles 착용 소품 · seedtray 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -158,13 +159,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "f1778dde2deb140d8610ad3ff61eeae58a523ab939f5e501214dd6287fd1bb70",
-  "fileSHA256": "ead80c22f54e22d5df82547af52ea7eedb4d28929f5f0c10906a0f51c1b6b686",
+  "geometrySHA256": "e82237e5c71b8304f40575259a980487b8047cd5728c0c8187e2b7023851d695",
+  "fileSHA256": "1c7ed40746ccf5a43859dfff0bbd764b33482e38f210fb82df918e17ae8cac35",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "008-science-teacher/ew3d-c132-science-teacher-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

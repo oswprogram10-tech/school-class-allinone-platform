@@ -21,36 +21,36 @@
   "glb": "101-dancer/ew3d-c132-dancer-001-v1.glb",
   "preview": "101-dancer/ew3d-c132-dancer-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 1.1088,
-    "depth": 0.4744,
+    "width": 1.1485,
+    "depth": 0.4128,
     "height": 1.696
   },
   "nominalBodyHeightGameUnits": 1.696,
-  "triangles": 982,
-  "bytes": 133852,
+  "triangles": 3192,
+  "bytes": 412552,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.5015613218636479,
-        1.1254472013848815,
-        0.1474186300464555
+        -0.5221529655749191,
+        1.1685339404469475,
+        0.13030146788993974
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.3596504496308701,
-        1.3211771494518176,
-        0.10827264043306832
+        0.3599941929070305,
+        1.3775152277674596,
+        0.08818908530185168
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.09444302988442121,
-        1.5080992498557413,
-        0.2286465584942339
+        -0.08518223883595805,
+        1.5594339464382003,
+        0.1689342160775858
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.01125114207172418,
-        1.5080992498557413,
-        0.2286465584942339
+        -0.003974210557244957,
+        1.5594339464382003,
+        0.1689342160775858
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.04159594390634852,
-        1.487547605308713,
-        0.059340153416334335
+        -0.0445782246966015,
+        1.5444970343298785,
+        0.03885098559409168
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.04159594390634852,
+        -0.0445782246966015,
         0.0,
-        0.09359289432804813
+        0.07441506204247705
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.15414066404483667,
+        -0.16143161874129625,
         0.0,
-        0.09359289432804813
+        0.07441506204247705
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.07094877623213965,
+        0.07227516934809326,
         0.0,
-        0.09359289432804813
+        0.07441506204247705
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.04159594390634852,
-        0.9982227351413733,
-        0.6269570028104485
+        -0.0445782246966015,
+        1.0364387993529447,
+        0.6281985381673347
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.04159594390634852,
+        -0.0445782246966015,
         0.05,
-        0.2371907179050736
+        0.20641060168134123
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -136,7 +136,8 @@
     "뒤로 묶은 머리",
     "sport 역할 의상",
     "dance 정적 자세",
-    "scarf 역할 소품"
+    "scarf 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "sport",
@@ -145,7 +146,7 @@
     "secondary": "none",
     "pose": "dance"
   },
-  "visualSignature": "뒤로 묶은 머리 · sport 역할 의상 · dance 정적 자세 · scarf 역할 소품",
+  "visualSignature": "뒤로 묶은 머리 · sport 역할 의상 · dance 정적 자세 · scarf 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -153,13 +154,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "d4eb1ef88861c62114cc5b5b4e20d577d973a89fb6f622c62d8fcc3d2375eae1",
-  "fileSHA256": "0042dda78a7e69213957817aa28f69a709f8b7b6f5f30ae8d5a67dbfc620abd3",
+  "geometrySHA256": "72cc42c88edd247f3d0501a7bc60ae4c9fb256af5ca363786cf6eedb0eb6edc7",
+  "fileSHA256": "297ca0ed7c5b749950a5e28a1a4fd12191e39b4ee34a8b1800c5e3d345a936be",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "101-dancer/ew3d-c132-dancer-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

@@ -1,0 +1,96 @@
+{
+  "number": 124,
+  "typeNumber": 37,
+  "family": "residence",
+  "typeName": "장기체류형 레지던스",
+  "groupNumber": 5,
+  "group": "생활 목적별 독립 주거",
+  "variant": 2,
+  "variantName": "공용 생활시설",
+  "name": "장기체류형 레지던스 · 공용 생활시설",
+  "features": "공용 생활시설",
+  "assetId": "ew3d-bld-res-urban-residence-002-v1",
+  "glb": "37-residence/ew3d-bld-res-urban-residence-002-v1.glb",
+  "dimensions": {
+    "width": 7.15,
+    "depth": 6.07,
+    "height": 11.99
+  },
+  "entrance": {
+    "x": 2.225,
+    "y": 0.0,
+    "z": 2.955,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 6404,
+  "bytes": 813624,
+  "geometrySHA256": "fd1662b717c8e9200075ab373e421e45e016f961788f4cd277fe3464ab546119",
+  "fileSHA256": "0c4f163671a2fe08343bd44e92feab569dcda842b225896a6c4382c5f760a3fa",
+  "preview": "37-residence/ew3d-bld-res-urban-residence-002-v1-oblique.png",
+  "frontPreview": "37-residence/ew3d-bld-res-urban-residence-002-v1-front.png",
+  "sidePreview": "37-residence/ew3d-bld-res-urban-residence-002-v1-side.png",
+  "koreanName": "장기체류형 레지던스",
+  "englishName": "urban residence structure 2",
+  "dimensionsGameUnits": {
+    "width": 7.15,
+    "depth": 6.07,
+    "height": 11.99
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        -0.925,
+        5.935,
+        -0.635
+      ],
+      "size": [
+        4.9,
+        11.549999999999999,
+        4.4
+      ],
+      "rotation": 0,
+      "floors": 7
+    },
+    {
+      "center": [
+        2.225,
+        1.81,
+        0.165
+      ],
+      "size": [
+        2.3,
+        3.3,
+        4.3
+      ],
+      "rotation": 0,
+      "floors": 2
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 37,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

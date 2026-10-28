@@ -1,0 +1,52 @@
+{
+  "number": 996,
+  "assetId": "ew3d-bld-cct-t02-04-b-v1",
+  "candidateId": "T02-04",
+  "groupId": "T02",
+  "domain": "교통",
+  "family": "버스·택시 운영 정비",
+  "name": "버스 운전원 휴게동",
+  "koreanName": "버스 운전원 휴게동",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "office",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "큰 정비문·차량 통과·운영 사무",
+  "sourceRefs": [
+    "transport",
+    "industry"
+  ],
+  "glb": "T02/ew3d-bld-cct-t02-04-b-v1.glb",
+  "preview": "T02/ew3d-bld-cct-t02-04-b-v1-preview.png",
+  "rearPreview": "T02/ew3d-bld-cct-t02-04-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.5848,
+    "depth": 4.3562,
+    "height": 5.2
+  },
+  "dimensions": {
+    "width": 5.5848,
+    "depth": 4.3562,
+    "height": 5.2
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.3181,
+    "side": "+Z"
+  },
+  "triangles": 1648,
+  "bytes": 213980,
+  "geometrySHA256": "5f7c88c356285802f69162efe8e1a936879b82fb7f625d40e712d21eb689270a",
+  "fileSHA256": "51b9e8a7053b91858456656799a7d4c7effebd6162a90d1e53c3a50581a172a1",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

@@ -1,0 +1,52 @@
+{
+  "number": 124,
+  "assetId": "ew3d-bld-cct-c06-02-b-v1",
+  "candidateId": "C06-02",
+  "groupId": "C06",
+  "domain": "상업·생활",
+  "family": "간편식·식음 영업 형태",
+  "name": "피자가게",
+  "koreanName": "피자가게",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "restaurant",
+  "interiorType": "cafe",
+  "assetUnit": "점포 유형",
+  "visualFocus": "주문창·회차 동선·포장 픽업문",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C06/ew3d-bld-cct-c06-02-b-v1.glb",
+  "preview": "C06/ew3d-bld-cct-c06-02-b-v1-preview.png",
+  "rearPreview": "C06/ew3d-bld-cct-c06-02-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.6662,
+    "depth": 4.8114,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 6.6662,
+    "depth": 4.8114,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 1.9807,
+    "side": "+Z"
+  },
+  "triangles": 1038,
+  "bytes": 137136,
+  "geometrySHA256": "10555e6d11937a798622f0d02a36eb374587b35840011aff535152308c9c5769",
+  "fileSHA256": "9fb5b0d51bac0fc61e7d3cca7efb2122a36c4dd5a99fd836d3329538887c8dfe",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

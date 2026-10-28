@@ -21,36 +21,36 @@
   "glb": "080-vehicle-mechanic/ew3d-c132-vehicle-mechanic-001-v1.glb",
   "preview": "080-vehicle-mechanic/ew3d-c132-vehicle-mechanic-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.793,
-    "depth": 0.4406,
-    "height": 1.7283
+    "width": 0.8193,
+    "depth": 0.3659,
+    "height": 1.7146
   },
   "nominalBodyHeightGameUnits": 1.678,
-  "triangles": 986,
-  "bytes": 135232,
+  "triangles": 2900,
+  "bytes": 376648,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.29097827814847077,
-        0.9004847085978072,
-        0.036309867282169644
+        -0.30412304834940995,
+        0.9349589599185191,
+        0.031165298663950625
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.26093170454050785,
-        0.9004847085978072,
-        0.08956433929601845
+        0.26891631418129525,
+        0.9349589599185191,
+        0.08645857048708884
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.0818334426031736,
-        1.4920934795152911,
-        0.1408822850548182
+        -0.07285642561859688,
+        1.5428833503085495,
+        0.09452133485111736
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.022738975169474977,
-        1.4920934795152911,
-        0.1408822850548182
+        0.007489725001497791,
+        1.5428833503085495,
+        0.09452133485111736
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.029547233716849308,
-        1.4717599538372763,
-        -0.026627236006924404
+        -0.03268335030854955,
+        1.5281049667485471,
+        -0.034181295308849086
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.029547233716849308,
+        -0.03268335030854955,
         0.0,
-        0.00726197345643393
+        0.0010053322149661467
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.14089749338216956,
+        -0.14829655502965672,
         0.0,
-        0.00726197345643393
+        0.0010053322149661467
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.08180302594847094,
+        0.08292985441255764,
         0.0,
-        0.00726197345643393
+        0.0010053322149661467
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.029547233716849308,
-        0.9876283900750144,
-        0.5349653779572994
+        -0.03268335030854955,
+        1.0254388592654724,
+        0.5489113893715176
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.029547233716849308,
+        -0.03268335030854955,
         0.05,
-        0.22027986151182918
+        0.1829704631238392
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "single 정적 자세",
     "cap 머리 장비",
     "pouch 착용 소품",
-    "toolcase 역할 소품"
+    "toolcase 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "coverall",
@@ -147,7 +148,7 @@
     "secondary": "pouch",
     "pose": "single"
   },
-  "visualSignature": "짧은 머리 · coverall 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · toolcase 역할 소품",
+  "visualSignature": "짧은 머리 · coverall 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · toolcase 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "b9277dc8c223f5267b7ee9685b8997e8deca148f9403d7bc543c31332575f58d",
-  "fileSHA256": "da96c4859b2a4b5d89ea75e71d716a3bc736dde1ea0b07d4201943c5e9332a6e",
+  "geometrySHA256": "7815ca861c3a1197372208f3d23ab0ad9b93aacfeb85325179051213598f8914",
+  "fileSHA256": "498bbbfd87ed710ea5c353af86c07377cd228edfb1d4c6616e3a529697f7189d",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "080-vehicle-mechanic/ew3d-c132-vehicle-mechanic-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

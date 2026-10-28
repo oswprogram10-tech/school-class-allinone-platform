@@ -1,0 +1,53 @@
+{
+  "number": 1264,
+  "assetId": "ew3d-bld-cct-t14-12-b-v1",
+  "candidateId": "T14-12",
+  "groupId": "T14",
+  "domain": "교통",
+  "family": "화물·물류·환적",
+  "name": "화물자동차터미널",
+  "koreanName": "화물자동차터미널",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "warehouse",
+  "interiorType": "workshop",
+  "assetUnit": "독립 건물/복합시설 후보",
+  "visualFocus": "하역 도크·트럭 회차·크로스도킹",
+  "sourceRefs": [
+    "industry",
+    "transport",
+    "port"
+  ],
+  "glb": "T14/ew3d-bld-cct-t14-12-b-v1.glb",
+  "preview": "T14/ew3d-bld-cct-t14-12-b-v1-preview.png",
+  "rearPreview": "T14/ew3d-bld-cct-t14-12-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 9.9224,
+    "depth": 8.6572,
+    "height": 5.33
+  },
+  "dimensions": {
+    "width": 9.9224,
+    "depth": 8.6572,
+    "height": 5.33
+  },
+  "entrance": {
+    "x": -4.13763,
+    "y": 0.18,
+    "z": 3.6586,
+    "side": "+Z"
+  },
+  "triangles": 668,
+  "bytes": 89824,
+  "geometrySHA256": "7818f78279efa2a55801e7a9bbbe4c9b4d9bb7aeff1dee087818ceef63b50191",
+  "fileSHA256": "563dafd424d19e91443a899553e9e53d99696e54dd5f9681c034690d4ba620fc",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

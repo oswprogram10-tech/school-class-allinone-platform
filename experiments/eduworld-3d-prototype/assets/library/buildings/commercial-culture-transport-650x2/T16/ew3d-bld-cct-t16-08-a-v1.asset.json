@@ -1,0 +1,53 @@
+{
+  "number": 1295,
+  "assetId": "ew3d-bld-cct-t16-08-a-v1",
+  "candidateId": "T16-08",
+  "groupId": "T16",
+  "domain": "교통",
+  "family": "통합환승·교통 지원",
+  "name": "교통안전체험관",
+  "koreanName": "교통안전체험관",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "office",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/복합시설 후보",
+  "visualFocus": "보행 환승·대기·종합 안내·관제",
+  "sourceRefs": [
+    "rail",
+    "transport",
+    "industry"
+  ],
+  "glb": "T16/ew3d-bld-cct-t16-08-a-v1.glb",
+  "preview": "T16/ew3d-bld-cct-t16-08-a-v1-preview.png",
+  "rearPreview": "T16/ew3d-bld-cct-t16-08-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.36,
+    "depth": 4.94,
+    "height": 3.68
+  },
+  "dimensions": {
+    "width": 5.36,
+    "depth": 4.94,
+    "height": 3.68
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.61,
+    "side": "+Z"
+  },
+  "triangles": 1234,
+  "bytes": 161732,
+  "geometrySHA256": "04aae9056b91150f94181525825a191c9f94bce11d1868c70f8d017e2e35888c",
+  "fileSHA256": "b058d62403bf2dafbbbf28f0a38a4f1d4d3f69288ce5be649023bd4bf1632076",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

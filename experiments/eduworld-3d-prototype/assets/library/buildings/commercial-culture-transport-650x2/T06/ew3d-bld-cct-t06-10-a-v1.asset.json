@@ -1,0 +1,52 @@
+{
+  "number": 1091,
+  "assetId": "ew3d-bld-cct-t06-10-a-v1",
+  "candidateId": "T06-10",
+  "groupId": "T06",
+  "domain": "교통",
+  "family": "주차·보관",
+  "name": "오토바이 보관동",
+  "koreanName": "오토바이 보관동",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "parking",
+  "interiorType": "none",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "차량 경사로·층간 통풍·출입 차로",
+  "sourceRefs": [
+    "transport",
+    "industry"
+  ],
+  "glb": "T06/ew3d-bld-cct-t06-10-a-v1.glb",
+  "preview": "T06/ew3d-bld-cct-t06-10-a-v1-preview.png",
+  "rearPreview": "T06/ew3d-bld-cct-t06-10-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 8.18,
+    "depth": 6.37,
+    "height": 2.75
+  },
+  "dimensions": {
+    "width": 8.18,
+    "depth": 6.37,
+    "height": 2.75
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 3.125,
+    "side": "+Z"
+  },
+  "triangles": 504,
+  "bytes": 69612,
+  "geometrySHA256": "2676a33beb46171a22db764870db31ec27c6efc3c83c61e74380645775658fed",
+  "fileSHA256": "c518d524f59c17e0a966577f8da5e98fc18aacad28c24f80fc33280469d0df84",
+  "collisionRecommendation": "non-blocking decorative open structure; no indoor portal",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

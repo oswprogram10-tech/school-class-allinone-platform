@@ -1,0 +1,52 @@
+{
+  "number": 1279,
+  "assetId": "ew3d-bld-cct-t15-08-a-v1",
+  "candidateId": "T15-08",
+  "groupId": "T15",
+  "domain": "교통",
+  "family": "관광·산악 교통",
+  "name": "레일바이크 출발역사",
+  "koreanName": "레일바이크 출발역사",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "station",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/승하차 구조물",
+  "visualFocus": "경사 대응·케이블실·승하차 데크",
+  "sourceRefs": [
+    "industry",
+    "transport"
+  ],
+  "glb": "T15/ew3d-bld-cct-t15-08-a-v1.glb",
+  "preview": "T15/ew3d-bld-cct-t15-08-a-v1-preview.png",
+  "rearPreview": "T15/ew3d-bld-cct-t15-08-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 10.5,
+    "depth": 7.36,
+    "height": 4.0
+  },
+  "dimensions": {
+    "width": 10.5,
+    "depth": 7.36,
+    "height": 4.0
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.83,
+    "side": "+Z"
+  },
+  "triangles": 870,
+  "bytes": 115864,
+  "geometrySHA256": "176ae8f3aee6a91b589736d0cfcf1039850a9a841af19623cd42dee1b8257eb9",
+  "fileSHA256": "7aecc2cf3e2b5b5da295f51c5d0de69889aec64754428e9f4b672e0017ed7a3e",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

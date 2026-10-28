@@ -1,0 +1,52 @@
+{
+  "number": 758,
+  "assetId": "ew3d-bld-cct-l11-03-b-v1",
+  "candidateId": "L11-03",
+  "groupId": "L11",
+  "domain": "문화·여가",
+  "family": "운동·개인 훈련",
+  "name": "필라테스센터",
+  "koreanName": "필라테스센터",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "fitness",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물/점포 유형",
+  "visualFocus": "층고·기구실·보호 바닥·환기",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L11/ew3d-bld-cct-l11-03-b-v1.glb",
+  "preview": "L11/ew3d-bld-cct-l11-03-b-v1-preview.png",
+  "rearPreview": "L11/ew3d-bld-cct-l11-03-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.9756,
+    "depth": 6.3965,
+    "height": 4.8983
+  },
+  "dimensions": {
+    "width": 6.9756,
+    "depth": 6.3965,
+    "height": 4.8983
+  },
+  "entrance": {
+    "x": -1.1329,
+    "y": 0.18,
+    "z": 2.74825,
+    "side": "+Z"
+  },
+  "triangles": 1064,
+  "bytes": 140400,
+  "geometrySHA256": "df32d84f8e2a17be71e93f2ffe944efb53cb6c22789200d1b365c054a0d226f7",
+  "fileSHA256": "f2b497c55903b48000a232080a36aaedc673e9df186c89597d9d7e747e96e18a",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

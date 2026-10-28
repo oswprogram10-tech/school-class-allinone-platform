@@ -30,15 +30,15 @@
     "depth": 0.5796,
     "height": 0.5339
   },
-  "triangles": 1244,
-  "bytes": 166852,
+  "triangles": 2368,
+  "bytes": 309368,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.058141458627794976,
-        0.4192189269460946,
-        0.21539218245554756
+        -0.06005357945647066,
+        0.42142741761847985,
+        0.21412123307705433
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.058141458627794976,
-        0.4192189269460946,
-        0.21539218245554756
+        0.05745674105647067,
+        0.42142741761847985,
+        0.21758368427705432
       ],
       "kind": "eye-reference",
       "normal": [
@@ -123,9 +123,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "닭 볏·턱살·짧은 부리·접은 날개"
+    "닭 볏·턱살·짧은 부리·접은 날개",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 65,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "legCount": 2,
     "wingCount": 2,
@@ -136,12 +144,22 @@
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "babbdb68c4d1ba64655fe0df547e28315d7e2e1ad6c231e7c0fa4621d2f61bd9",
-  "fileSHA256": "7385790411d4c8d7601c3eaad42d5410c65dbb10fc65555a8b97146393bce750",
+  "geometrySHA256": "0b0811e2d0b448d6babf5036475517ef1979c1b627a16b13f34fa525a2734b56",
+  "fileSHA256": "66bebd0bd036635784a36ad2b43e6c07d2146c1a07237afeb43cab58db8ee9ca",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "065-chicken/ew3d-a160-chicken-001-v1-side.png",
+  "visualSignature": "닭 볏·턱살·짧은 부리·접은 날개 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 65,
+    "face": "옆눈을 조금 키우고 눈가를 부드럽게",
+    "identity": "짧은 부리·볏·턱살을 분리해 읽히게",
+    "caution": "볏이나 턱살이 눈과 부리를 가리지 않게"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

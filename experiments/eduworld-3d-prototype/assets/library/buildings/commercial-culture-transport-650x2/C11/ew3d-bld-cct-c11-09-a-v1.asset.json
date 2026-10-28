@@ -1,0 +1,52 @@
+{
+  "number": 249,
+  "assetId": "ew3d-bld-cct-c11-09-a-v1",
+  "candidateId": "C11-09",
+  "groupId": "C11",
+  "domain": "상업·생활",
+  "family": "취미·서적·문구",
+  "name": "보드게임 판매점",
+  "koreanName": "보드게임 판매점",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "shop",
+  "interiorType": "shop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "테마 진열·체험 테이블·작은 쇼윈도",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C11/ew3d-bld-cct-c11-09-a-v1.glb",
+  "preview": "C11/ew3d-bld-cct-c11-09-a-v1-preview.png",
+  "rearPreview": "C11/ew3d-bld-cct-c11-09-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.04,
+    "depth": 4.4,
+    "height": 3.33
+  },
+  "dimensions": {
+    "width": 5.04,
+    "depth": 4.4,
+    "height": 3.33
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.97,
+    "side": "+Z"
+  },
+  "triangles": 619,
+  "bytes": 84208,
+  "geometrySHA256": "e6928f9a8d5950490227ebd50f2a5c27ca930f0801f72da33f9e742e300195bf",
+  "fileSHA256": "18a9a37bfc95be1290f18682c2ce825198753cbc297964e847223c34fbe7653a",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

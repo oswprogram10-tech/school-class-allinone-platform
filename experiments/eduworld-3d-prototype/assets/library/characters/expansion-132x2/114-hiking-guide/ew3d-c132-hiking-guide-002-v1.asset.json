@@ -21,36 +21,36 @@
   "glb": "114-hiking-guide/ew3d-c132-hiking-guide-002-v1.glb",
   "preview": "114-hiking-guide/ew3d-c132-hiking-guide-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.9055,
-    "depth": 0.5971,
-    "height": 1.8375
+    "width": 0.9312,
+    "depth": 0.5378,
+    "height": 1.8229
   },
   "nominalBodyHeightGameUnits": 1.784,
-  "triangles": 1098,
-  "bytes": 149404,
+  "triangles": 3012,
+  "bytes": 390784,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.39716843713837846,
-        1.2559030582804382,
-        0.1338257357184074
+        -0.41081676839586245,
+        1.3039841830926848,
+        0.17571721286921096
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.3543145403572936,
-        0.9573687247547604,
-        0.1338257357184074
+        0.36943606247107186,
+        0.9940207297345877,
+        0.17571721286921096
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.010103232291292598,
-        1.5863496826312748,
-        0.18838545874206575
+        0.0060733879758349055,
+        1.640347971960937,
+        0.18428930561380388
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.10107507122861506,
-        1.5863496826312748,
-        0.18838545874206575
+        0.09149504036334916,
+        1.640347971960937,
+        0.18428930561380388
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        0.045485919468661234,
-        1.5647316791690709,
-        0.01029428736295443
+        0.04878421416959203,
+        1.6246360313941646,
+        0.04745647354861904
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        0.045485919468661234,
+        0.04878421416959203,
         0.0,
-        0.04632429313329488
+        0.08486585585045836
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.09142810245863248,
+        -0.09337143857739738,
         0.0,
-        -0.010294287362954391
+        0.026079683661853717
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.18239994139595495,
+        0.19093986691658144,
         0.0,
-        0.10294287362954414
+        0.143652028039063
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        0.045485919468661234,
-        1.0500173110213502,
-        0.6073629544143103
+        0.04878421416959203,
+        1.0902162842250316,
+        0.6673833802648134
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        0.045485919468661234,
+        0.04878421416959203,
         0.05,
-        0.29853433352567793
+        0.26892001677550775
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -140,7 +140,8 @@
     "등에 붙은 fieldpack",
     "fieldpack 착용 소품",
     "trekking 손 도구",
-    "trekking 역할 소품"
+    "trekking 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "vest",
@@ -149,7 +150,7 @@
     "secondary": "fieldpack",
     "pose": "single"
   },
-  "visualSignature": "짧은 머리 · vest 역할 의상 · single 정적 자세 · straw 머리 장비 · 등에 붙은 fieldpack · fieldpack 착용 소품 · trekking 손 도구 · trekking 역할 소품",
+  "visualSignature": "짧은 머리 · vest 역할 의상 · single 정적 자세 · straw 머리 장비 · 등에 붙은 fieldpack · fieldpack 착용 소품 · trekking 손 도구 · trekking 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -157,13 +158,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "56fbb2c6287e88e55bdc8788d2b3c650f1a5dc9978d9cccfc7b82cb2b35ff8a7",
-  "fileSHA256": "2da92318ce035012e5b71ca6adaf7edd9f7b201e7409faeaecedd7ba7fab8694",
+  "geometrySHA256": "caeb581a9f65709d2b0134aa94bd2108043fb7ae7370f69f808052e7252581cc",
+  "fileSHA256": "7701f5eb9e9dca6a8b1553d6a0f0476f58f3b6edf6fecf9706c5d8968d1b21dd",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "114-hiking-guide/ew3d-c132-hiking-guide-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

@@ -14,17 +14,33 @@ PROFILES=[(.40,.15,.04,'D0B896',.07),(.47,.12,.04,CREAM,.12),(.67,.26,.30,CREAM,
 def bird(n):
     j=n-65;L,legH,neck,col,beak=PROFILES[j];m=Animal(n)
     upright=n in(89,90,93);cy=legH+L*(.48 if upright else .38);br=vec((L*.25,L*(.43 if upright else .27),L*(.30 if upright else .47)));bc=vec((0,cy,0))
-    m.ell(bc,br,col,rings=6,sides=12)
+    m.ell(bc,br,col,rings=8,sides=16)
     hc=vec((0,cy+br[1]*.65+neck,L*.34));hr=vec((L*.17,L*.18,L*.18))
     if n==93:hr=vec((L*.27,L*.25,L*.22));hc[2]=L*.20
     if n==90:hc[2]=L*.22
     if neck:
-        tube(m,[bc+[0,br[1]*.25,br[2]*.45],hc+[0,-neck*.45,-L*.08],hc],[L*.12,L*(.065 if n in(81,82,83,84,86,89,96) else .10),L*.12],col)
-    m.ell(hc,hr,'9FB6A4' if n==85 else col,rings=5,sides=11);eyes(m,hc,hr,front=n==93)
+        if n in(81,82,86,96):
+            tube(m,[bc+[0,br[1]*.20,br[2]*.55],hc+[0,-neck*.78,-L*.06],hc+[0,-neck*.34,-L*.15],hc],[L*.12,L*.085,L*.066,L*.09],col,sides=10)
+        else:tube(m,[bc+[0,br[1]*.25,br[2]*.45],hc+[0,-neck*.45,-L*.08],hc],[L*.12,L*(.065 if n in(83,84,89) else .10),L*.10],col,sides=10)
+    m.head(hc,hr,'779C84' if n==85 else col,rings=7,sides=14)
+    if n in(71,72,74,76,80,93):
+        if n in(71,74):
+            paint_regions(m,hc,hr,[[(vec((0,-1,0)),-.30)]],'86705C' if n==71 else DARK)
+            for s in(-1,1):m.ell(hc+[s*hr[0]*.80,-hr[1]*.09,hr[2]*.36],hr*vec((.17,.38,.40)),CREAM,rings=4,sides=8)
+        if n==72:
+            paint_regions(m,bc,br,[[(vec((0,1,0)),-.06)]],CREAM)
+    if n!=93:eyes(m,hc,hr)
     # Beak is a solid tapered triangular wedge, not an unrelated floating cone.
     b0=hc+[0,-hr[1]*.12,hr[2]*.70];bw=L*(.12 if n in(66,67,85,86,95) else .07);bh=L*(.035 if n in(66,67,85,86) else .065)
     if n==95:bh=L*.15;bw=L*.14
-    if n==96:
+    if n==95:
+        sections=[]
+        for zz,ww,hh,dy in [(0,bw*.85,bh*.72,0),(beak*.30,bw,bh,beak*.02),(beak*.75,bw*.66,bh*.82,-beak*.01),(beak,bw*.12,bh*.20,-beak*.08)]:
+            sections.append([b0+vec((x,dy+y,zz)) for x,y in [(-ww,-hh*.5),(ww,-hh*.5),(ww,hh*.5),(-ww,hh*.5)]])
+        for aa,bb in zip(sections,sections[1:]):
+            for k in range(4):m.face([aa[k],aa[(k+1)%4],bb[(k+1)%4],bb[k]],'D6BB85',0,b0+[0,0,beak*.4])
+        m.face(sections[-1],'B99C72',0,b0)
+    elif n==96:
         tube(m,[b0,b0+[0,-beak*.15,beak*.60],b0+[0,-beak*.65,beak*.85]],[bw,bw*.75,bw*.25],PINK);m.ell(b0+[0,-beak*.55,beak*.81],(bw*.45,beak*.10,bw*.5),DARK)
     elif n in(91,92,94):
         tube(m,[b0,b0+[0,.01,beak*.65],b0+[0,-beak*.36,beak*.79]],[bw,bw*.65,bw*.13],GOLD)
@@ -32,8 +48,11 @@ def bird(n):
     # Resting folded wings and layered tail: exact span varies by bird profile.
     for s in(-1,1):
         wing=bc+vec((s*br[0]*.87,.02,-L*.07));wr=vec((L*.07,L*.19,L*.34))
-        m.ell(wing,wr,CREAM if n in(66,67,82,83,84,86,87) else ('8D9FA5' if n in(70,72,76,80,90) else col),rings=4,sides=9)
-        for k in range(3):rod(m,wing+[s*wr[0]*.45,-L*.06,-L*.02+k*L*.04],wing+[s*wr[0]*.75,-L*.13,-L*.24+k*L*.04],L*.008,CREAM)
+        if n==90:
+            ell_between(m,bc+[s*br[0]*.90,L*.16,0],bc+[s*L*.42,-L*.31,-L*.12],L*.055,L*.11,'8D9FA5',rings=6,sides=10)
+        else:
+            m.ell(wing,wr,CREAM if n in(66,67,82,83,84,86,87) else ('8D9FA5' if n in(70,72,76,80) else col),rings=4,sides=9)
+            for k in range(3):rod(m,wing+[s*wr[0]*.45,-L*.06,-L*.02+k*L*.04],wing+[s*wr[0]*.75,-L*.13,-L*.24+k*L*.04],L*.008,CREAM)
         foot=vec((s*L*.17,0,L*.05));hip=bc+[s*L*.13,-br[1]*.58,0];ankle=foot+[0,max(.018,L*.04),0]
         tube(m,[hip,(s*L*.17,legH*.53,-L*.07),ankle],[L*.042,L*.025,L*.02],PINK if n==96 else GOLD)
         toes_bird(m,foot,L*.17,n in(66,67,85,86,87,90),2 if n in(76,77,89,94) else 3,GOLD,rear=0 if n==89 else (2 if n in(76,77,94) else 1))

@@ -30,15 +30,15 @@
     "depth": 0.2235,
     "height": 0.1648
   },
-  "triangles": 1132,
-  "bytes": 152888,
+  "triangles": 2384,
+  "bytes": 311532,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.02180304698542312,
-        0.14181260660438844,
-        0.07810286110375717
+        -0.02380772524871195,
+        0.1428661263732266,
+        0.07859197980122376
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.02180304698542312,
-        0.14181260660438844,
-        0.07810286110375717
+        0.022833910848711947,
+        0.1428661263732266,
+        0.07989039900122377
       ],
       "kind": "eye-reference",
       "normal": [
@@ -123,9 +123,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "검은 머리와 턱·밝은 배·짧은 부리"
+    "검은 머리와 턱·밝은 배·짧은 부리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 74,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "legCount": 2,
     "wingCount": 2,
@@ -136,12 +144,22 @@
   },
   "recommendedDisplayScale": 1.3421705625986167,
   "appliedScale": 1.0,
-  "geometrySHA256": "6bcc0ece914a0997743985ac7b25056ba8ed3006791f8650eb4b17157ab5ced9",
-  "fileSHA256": "5f5a4cd0ae008a6fd15701cb9a59d09ed9b299aa891127aeed3d3de3ed180566",
+  "geometrySHA256": "a3dca2ec00e1920ac36b79212af8d2d684d29b2b48047a20ca4b1e324d909d1c",
+  "fileSHA256": "6850888da01b21150c54ff6bb8a29dcb99b8addc7519591a05f1a9fb2e831cdb",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "074-great-tit/ew3d-a160-great-tit-001-v1-side.png",
+  "visualSignature": "검은 머리와 턱·밝은 배·짧은 부리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 74,
+    "face": "작은 옆눈을 흰 뺨과 검은 머리 사이에서 드러냄",
+    "identity": "검은 머리·턱과 밝은 뺨, 짧은 부리 유지",
+    "caution": "눈을 흰 뺨 중앙의 큰 검은 점으로 옮기지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

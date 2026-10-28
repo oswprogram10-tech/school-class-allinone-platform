@@ -21,36 +21,36 @@
   "glb": "024-family-outing-visitor/ew3d-c132-family-outing-visitor-001-v1.glb",
   "preview": "024-family-outing-visitor/ew3d-c132-family-outing-visitor-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.8549,
-    "depth": 0.5564,
-    "height": 1.8025
+    "width": 0.8835,
+    "depth": 0.5672,
+    "height": 1.7882
   },
   "nominalBodyHeightGameUnits": 1.75,
-  "triangles": 1182,
-  "bytes": 159996,
+  "triangles": 3096,
+  "bytes": 401392,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.3174148640963201,
-        0.9391229082515868,
-        0.08633871898442007
+        -0.3316577632000036,
+        0.9750763884728296,
+        0.09488646575999041
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.2581765957998138,
-        0.9391229082515868,
-        0.14187824581650316
+        0.2659697007026984,
+        0.9750763884728296,
+        0.15255227368042656
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.0992959950830483,
-        1.5561165608770915,
-        0.19539815349105594
+        -0.0904679003996921,
+        1.6090857348271521,
+        0.16096099694446106
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.00976343942358758,
-        1.5561165608770915,
-        0.19539815349105594
+        -0.006674239145123773,
+        1.6090857348271521,
+        0.16096099694446106
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.04476627782973036,
-        1.5349105597230237,
-        0.020701096364685506
+        -0.04857106977240794,
+        1.593673237073872,
+        0.02673596549038404
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.04476627782973036,
+        -0.04857106977240794,
         0.0,
-        0.056044431621465655
+        0.06343238871247978
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.16089437938772227,
+        -0.16914503178786536,
         0.0,
-        0.056044431621465655
+        0.06343238871247978
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.07136182372826157,
+        0.07200289224304948,
         0.0,
-        0.056044431621465655
+        0.06343238871247978
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.04476627782973036,
-        1.0300057703404502,
-        0.6063906520484708
+        -0.04857106977240794,
+        1.0694386196153616,
+        0.6348481217422562
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.04476627782973036,
+        -0.04857106977240794,
         0.05,
-        0.2782025389497981
+        0.28361092804505417
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -139,7 +139,8 @@
     "cap 머리 장비",
     "등에 붙은 pack",
     "pack 착용 소품",
-    "fruitbasket 역할 소품"
+    "fruitbasket 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "shirt",
@@ -148,7 +149,7 @@
     "secondary": "pack",
     "pose": "single"
   },
-  "visualSignature": "짧은 머리 · shirt 역할 의상 · single 정적 자세 · cap 머리 장비 · 등에 붙은 pack · pack 착용 소품 · fruitbasket 역할 소품",
+  "visualSignature": "짧은 머리 · shirt 역할 의상 · single 정적 자세 · cap 머리 장비 · 등에 붙은 pack · pack 착용 소품 · fruitbasket 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -156,13 +157,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "ef7c2b098f24d4484201b38dcc846d46eda5aacaa20b1d7b50d153b9448930ca",
-  "fileSHA256": "55954f04b22f3c20b6887d5f4d07dd79be41cbe9cd5bfc0361e8b3e95552ef70",
+  "geometrySHA256": "72f575aed1e0c597e6e8b44114293f00465145b611c6d50584e5be37d119814e",
+  "fileSHA256": "0d184900ca54beb08b5b919a411a4b85fb425cb5dd8ff184cda640d9284160f8",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "024-family-outing-visitor/ew3d-c132-family-outing-visitor-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

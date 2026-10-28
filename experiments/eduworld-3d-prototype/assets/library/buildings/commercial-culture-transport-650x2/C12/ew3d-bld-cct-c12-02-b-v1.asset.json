@@ -1,0 +1,52 @@
+{
+  "number": 260,
+  "assetId": "ew3d-bld-cct-c12-02-b-v1",
+  "candidateId": "C12-02",
+  "groupId": "C12",
+  "domain": "상업·생활",
+  "family": "원예·동물용품",
+  "name": "분재 판매점",
+  "koreanName": "분재 판매점",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "shop",
+  "interiorType": "shop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "식물 진열·온실형 부속부·세척 공간",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C12/ew3d-bld-cct-c12-02-b-v1.glb",
+  "preview": "C12/ew3d-bld-cct-c12-02-b-v1-preview.png",
+  "rearPreview": "C12/ew3d-bld-cct-c12-02-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.591,
+    "depth": 4.6812,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 5.591,
+    "depth": 4.6812,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 1.9156,
+    "side": "+Z"
+  },
+  "triangles": 1516,
+  "bytes": 197336,
+  "geometrySHA256": "88efdaeaa053bd2adc27d31021d8d345303d007489c2b15487b098dc6fa3915a",
+  "fileSHA256": "316fe94a8d2c03947593ecd7d51d5c7363ee071948da4575ec9eab70213a5ed7",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

@@ -21,36 +21,36 @@
   "glb": "117-aircraft-pilot/ew3d-c132-aircraft-pilot-002-v1.glb",
   "preview": "117-aircraft-pilot/ew3d-c132-aircraft-pilot-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.6333,
-    "depth": 0.6123,
-    "height": 1.8005
+    "width": 0.6388,
+    "depth": 0.5812,
+    "height": 1.7861
   },
   "nominalBodyHeightGameUnits": 1.748,
-  "triangles": 1162,
-  "bytes": 156556,
+  "triangles": 3076,
+  "bytes": 397976,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.1714714368147721,
-        1.1095210617426428,
-        0.23350375072129254
+        -0.17803606734168115,
+        1.1519980827991132,
+        0.21521418728656164
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.1714714368147721,
-        1.1095210617426428,
-        0.23350375072129254
+        0.17803606734168115,
+        1.1519980827991132,
+        0.21521418728656164
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.05446739757645701,
-        1.554338141950375,
-        0.0701015579919215
+        -0.0418489485351387,
+        1.6072467797016357,
+        -0.0015499610568570077
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.05446739757645701,
-        1.554338141950375,
-        0.0701015579919215
+        0.0418489485351387,
+        1.6072467797016357,
+        -0.0015499610568570077
       ],
       "kind": "face-reference",
       "normal": [
@@ -75,8 +75,8 @@
     "head": {
       "position": [
         0.0,
-        1.5331563762261973,
-        -0.10439584535487595
+        1.591851896231502,
+        -0.13562159247498654
       ],
       "kind": "head-reference"
     },
@@ -84,31 +84,31 @@
       "position": [
         0.0,
         0.0,
-        -0.0690929024812464
+        -0.09896710802228748
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.13415118291979228,
+        -0.13928704092025643,
         0.0,
-        -0.12456895556837855
+        -0.15656701216224314
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.13415118291979228,
+        0.13928704092025643,
         0.0,
-        -0.01361684939411427
+        -0.04136720388233181
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
         0.0,
-        1.0288286208886324,
-        0.48062435083669935
+        1.068216404050087,
+        0.47179557845545506
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -121,7 +121,7 @@
       "position": [
         0.0,
         0.05,
-        0.30612694748990193
+        0.2906176981606854
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -139,7 +139,8 @@
     "pilot 머리 장비",
     "badge 착용 소품",
     "넓은 정보 도판",
-    "flightfolder 역할 소품"
+    "flightfolder 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "suit",
@@ -148,7 +149,7 @@
     "secondary": "badge",
     "pose": "both"
   },
-  "visualSignature": "둥근 곱슬 머리 · suit 역할 의상 · both 정적 자세 · pilot 머리 장비 · badge 착용 소품 · 넓은 정보 도판 · flightfolder 역할 소품",
+  "visualSignature": "둥근 곱슬 머리 · suit 역할 의상 · both 정적 자세 · pilot 머리 장비 · badge 착용 소품 · 넓은 정보 도판 · flightfolder 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -156,13 +157,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "3a42a2bf61c3dfadfc1644f57b6fa35a4bc96e745cc5e97832f7ad9856bdb50a",
-  "fileSHA256": "df8db89afdb0071b118b0db8276e5302ff1e8c255fcf9949f863241826d27f3f",
+  "geometrySHA256": "a3b0f5d246b8c176bad468e814b385a286974fe44a328b36c7c3699091f2a296",
+  "fileSHA256": "5e0776a8001b62d3eb131c3d1e5e97fc63d86517fffc2e728e94241ddd4cea92",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "117-aircraft-pilot/ew3d-c132-aircraft-pilot-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

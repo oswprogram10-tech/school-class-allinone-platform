@@ -1,0 +1,136 @@
+{
+  "candidateId": "HER-14",
+  "assetId": "ew3d-landmark-her-14-v1",
+  "phase": 4,
+  "koreanName": "앙코르와트",
+  "englishName": "Angkor Wat",
+  "group": "역사·문화유산",
+  "glb": "HER-14/ew3d-landmark-her-14-v1.glb",
+  "preview": "HER-14/ew3d-landmark-her-14-v1-preview.png",
+  "sidePreview": "HER-14/ew3d-landmark-her-14-v1-side.png",
+  "rearPreview": "HER-14/ew3d-landmark-her-14-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 14.4,
+    "depth": 14.46,
+    "height": 13.1169
+  },
+  "triangles": 10028,
+  "bytes": 1272216,
+  "fileSHA256": "1f3324a5c4190f338c2608bb097d504a37a39b729a795da436e63139a61945e6",
+  "geometrySHA256": "4c3c52f9cdc4203a202fe577f121fa57a3d59b1d156691ba98d437d3a400a873",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 7.235,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "culture",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "중앙 다섯 탑군·기단",
+    "중앙 탑군 우선; 외곽 회랑·해자는 별도 계획",
+    "중앙 탑군 범위 계획; 유적공원 전체 제외"
+  ],
+  "landmarkStructure": {
+    "centralLotusTowers": 5,
+    "quincunxPlan": true,
+    "terraces": 3,
+    "connectedInnerGallery": true,
+    "scope": "central tower group and shared terraces; no outer moat/park",
+    "stairsAreVisualOnly": true
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://whc.unesco.org/en/list/668"
+  ],
+  "sourceScope": "중앙 탑군 범위 계획; 유적공원 전체 제외",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "her-14-khmer",
+    "description": "층단 기단에 맞춘 돌 상인방과 격자 목재문",
+    "kind": "khmer",
+    "canopy": "stepped",
+    "surround": "stone",
+    "leafMaterial": "walnut",
+    "leafWidth": 1.55,
+    "leafHeight": 1.95,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.155,
+      7.115
+    ],
+    "portalBounds": {
+      "min": [
+        -0.9550000000000001,
+        0.18,
+        5.135000000000002
+      ],
+      "max": [
+        0.9550000000000001,
+        2.35,
+        7.040000000000001
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.5890000000000001,
+        0.34,
+        6.875000000000002
+      ],
+      [
+        -0.5890000000000001,
+        0.65,
+        6.92
+      ],
+      [
+        0.0,
+        0.34,
+        6.875000000000002
+      ],
+      [
+        0.0,
+        0.65,
+        6.92
+      ],
+      [
+        0.5890000000000001,
+        0.34,
+        6.875000000000002
+      ],
+      [
+        0.5890000000000001,
+        0.65,
+        6.92
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 9812,
+      "matchedOriginalBodyTriangles": 9812,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.10600000000000032
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.029999999999999805
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      7.218999999999999
+    ]
+  }
+}

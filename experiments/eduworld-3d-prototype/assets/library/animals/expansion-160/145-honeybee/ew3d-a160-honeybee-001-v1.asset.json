@@ -27,58 +27,84 @@
   "preview": "145-honeybee/ew3d-a160-honeybee-001-v1-preview.png",
   "dimensionsGameUnits": {
     "width": 0.0234,
-    "depth": 0.0282,
+    "depth": 0.0279,
     "height": 0.0125
   },
-  "triangles": 1512,
-  "bytes": 199808,
+  "triangles": 2632,
+  "bytes": 343612,
   "frontAxis": "+Z",
   "anchors": {
+    "eye.left": {
+      "position": [
+        -0.004433204889825427,
+        0.007797121709265384,
+        0.008962660106269435
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.8575365629190411,
+        0.10088665446106367,
+        0.5044332723053183
+      ]
+    },
     "leg.-1.0": {
       "position": [
         -0.0096,
-        8.355885545204171e-05,
-        0.007475950869958817
+        6.69358291131133e-05,
+        0.00730661645071741
       ],
       "kind": "limb-tip"
     },
     "leg.-1.1": {
       "position": [
         -0.0096,
-        8.355885545204171e-05,
-        0.0011759508699588175
+        6.69358291131133e-05,
+        0.0010066164507174101
       ],
       "kind": "limb-tip"
     },
     "leg.-1.2": {
       "position": [
         -0.0096,
-        8.355885545204171e-05,
-        -0.005124049130041181
+        6.69358291131133e-05,
+        -0.005293383549282589
       ],
       "kind": "limb-tip"
+    },
+    "eye.right": {
+      "position": [
+        0.00407180094361104,
+        0.007797121709265384,
+        0.009577046814833895
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.8575365629190411,
+        0.10088665446106367,
+        0.5044332723053183
+      ]
     },
     "leg.1.0": {
       "position": [
         0.0096,
-        8.355885545204171e-05,
-        0.007475950869958817
+        6.69358291131133e-05,
+        0.00730661645071741
       ],
       "kind": "limb-tip"
     },
     "leg.1.1": {
       "position": [
         0.0096,
-        8.355885545204171e-05,
-        0.0011759508699588175
+        6.69358291131133e-05,
+        0.0010066164507174101
       ],
       "kind": "limb-tip"
     },
     "leg.1.2": {
       "position": [
         0.0096,
-        8.355885545204171e-05,
-        -0.005124049130041181
+        6.69358291131133e-05,
+        -0.005293383549282589
       ],
       "kind": "limb-tip"
     },
@@ -101,8 +127,8 @@
     "front-direction": {
       "position": [
         0.0,
-        0.00624237229410743,
-        0.014124049130041182
+        0.006234060780937966,
+        0.013951726143545938
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -121,23 +147,41 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "세 몸 구역·여섯 다리·두 쌍의 밝은 불투명 날개·배의 줄"
+    "세 몸 구역·여섯 다리·두 쌍의 밝은 불투명 날개·배의 줄",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 145,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.1,
+    "eyeStyle": "faceted compound eye with small reflection",
     "bodyPlan": "adult-insect",
     "legCount": 6,
     "antennaCount": 2,
     "visibleBodyRegions": 3,
     "wingCountRepresented": 4
   },
-  "recommendedDisplayScale": 10.62018395850501,
+  "recommendedDisplayScale": 10.751357821726591,
   "appliedScale": 1.0,
-  "geometrySHA256": "f1331db7b656271e9a018700a74425e5ac0c2cfee6b07fa813c61823dcfb1679",
-  "fileSHA256": "b9b741004c4172729bc7c0403a6fbe876262579fab0ea61f7e3d6f3371a85c1f",
+  "geometrySHA256": "5b9447143d8969d4f1c8f472ff30bb6314a255e8860aedfa35c7eefbc68406fa",
+  "fileSHA256": "f94226cc1ea7a822854a0db1d74606784588068662d2213d6c9aa6ef428fea5a",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "145-honeybee/ew3d-a160-honeybee-001-v1-side.png",
+  "visualSignature": "세 몸 구역·여섯 다리·두 쌍의 밝은 불투명 날개·배의 줄 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 145,
+    "face": "머리 양옆의 겹눈을 조금 키우고 반사점은 작게",
+    "identity": "짧은 더듬이와 머리·가슴·배, 두 쌍 날개 유지",
+    "caution": "흰자·동공으로 겹눈을 사람 눈처럼 바꾸지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

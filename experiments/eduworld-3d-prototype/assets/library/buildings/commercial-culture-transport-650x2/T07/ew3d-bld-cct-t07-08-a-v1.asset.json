@@ -1,0 +1,52 @@
+{
+  "number": 1107,
+  "assetId": "ew3d-bld-cct-t07-08-a-v1",
+  "candidateId": "T07-08",
+  "groupId": "T07",
+  "domain": "교통",
+  "family": "도로 운영·유지",
+  "name": "도로 유지보수 차고동",
+  "koreanName": "도로 유지보수 차고동",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "garage",
+  "interiorType": "workshop",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "관제창·차고·설비실·도로 접속",
+  "sourceRefs": [
+    "transport",
+    "industry"
+  ],
+  "glb": "T07/ew3d-bld-cct-t07-08-a-v1.glb",
+  "preview": "T07/ew3d-bld-cct-t07-08-a-v1-preview.png",
+  "rearPreview": "T07/ew3d-bld-cct-t07-08-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 8.14,
+    "depth": 6.882,
+    "height": 4.1983
+  },
+  "dimensions": {
+    "width": 8.14,
+    "depth": 6.882,
+    "height": 4.1983
+  },
+  "entrance": {
+    "x": -3.42,
+    "y": 0.18,
+    "z": 3.394,
+    "side": "+Z"
+  },
+  "triangles": 483,
+  "bytes": 67108,
+  "geometrySHA256": "520a36d501fa682e7066436cb6877f9693680f788f253faa16d6df9465a9ac81",
+  "fileSHA256": "53e208f19613e5252abc182887ff6d0e91fd01dd6888ca279dc6fa1e76f9e61f",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

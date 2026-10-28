@@ -21,36 +21,36 @@
   "glb": "096-metal-jewellery-craftsperson/ew3d-c132-metal-jewellery-craftsperson-002-v1.glb",
   "preview": "096-metal-jewellery-craftsperson/ew3d-c132-metal-jewellery-craftsperson-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.9045,
-    "depth": 0.3978,
+    "width": 0.903,
+    "depth": 0.3501,
     "height": 1.73
   },
   "nominalBodyHeightGameUnits": 1.73,
-  "triangles": 1582,
-  "bytes": 210420,
+  "triangles": 3496,
+  "bytes": 451812,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.3719732140262464,
-        1.2178880553952682,
-        0.10656520484708597
+        -0.39838173168432844,
+        1.264513809837637,
+        0.09196968276026501
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.35676308141518454,
-        0.9283900750144258,
-        0.10656520484708597
+        0.35825358075950353,
+        0.9639326583188546,
+        0.09196968276026501
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        0.00337589157098378,
-        1.5383323716099249,
-        0.15947345643392957
+        0.005889552241140371,
+        1.5906961835719848,
+        0.10028230632985341
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.11118893254040096,
-        1.5383323716099249,
-        0.15947345643392957
+        0.08872557165279935,
+        1.5906961835719848,
+        0.10028230632985341
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        0.05728241205569237,
-        1.5173687247547605,
-        -0.013227062896710898
+        0.04730756194696986,
+        1.5754598286501706,
+        -0.03240872476474846
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        0.05728241205569237,
+        0.04730756194696986,
         0.0,
-        0.021712348528563193
+        0.0038683107633804767
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.07548735136034918,
+        -0.09054517305992008,
         0.0,
-        -0.03319244085401037
+        -0.0531384593522507
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.19005217547173392,
+        0.1851602969538598,
         0.0,
-        0.07661713791113675
+        0.06087508087901165
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        0.05728241205569237,
-        1.0182342758222735,
-        0.565768897864974
+        0.04730756194696986,
+        1.0572164639626145,
+        0.5687535782728167
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        0.05728241205569237,
+        0.04730756194696986,
         0.05,
-        0.19890507789959605
+        0.1750707581959389
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -139,7 +139,8 @@
     "glasses 착용 소품",
     "pliers 손 도구",
     "magnifier 손 도구",
-    "jeweler 역할 소품"
+    "jeweler 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "craft",
@@ -148,7 +149,7 @@
     "secondary": "glasses",
     "pose": "single"
   },
-  "visualSignature": "턱선 길이 머리 · craft 역할 의상 · single 정적 자세 · glasses 착용 소품 · pliers 손 도구 · magnifier 손 도구 · jeweler 역할 소품",
+  "visualSignature": "턱선 길이 머리 · craft 역할 의상 · single 정적 자세 · glasses 착용 소품 · pliers 손 도구 · magnifier 손 도구 · jeweler 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -156,13 +157,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "7a66c59c2e630f07861360d4aceaa82c5261a60287a2bd7c97a63af62b0f37f8",
-  "fileSHA256": "658161dcd9a2d05039a3b710a55d1b827af81c1a3b501c665d58c1e80b91c50e",
+  "geometrySHA256": "8fcffa1d5d74c6665c45b348bb80aa79150136c1dae088c03721047cb9853e88",
+  "fileSHA256": "5cb9b4ce3cd032b137b944a8f3fcec84fcbebf2bed1b83abefaf475cf2471ccc",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "096-metal-jewellery-craftsperson/ew3d-c132-metal-jewellery-craftsperson-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

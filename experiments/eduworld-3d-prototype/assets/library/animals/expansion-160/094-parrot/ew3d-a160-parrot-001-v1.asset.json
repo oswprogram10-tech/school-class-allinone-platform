@@ -26,19 +26,19 @@
   "glb": "094-parrot/ew3d-a160-parrot-001-v1.glb",
   "preview": "094-parrot/ew3d-a160-parrot-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.1884,
-    "depth": 0.7413,
+    "width": 0.1866,
+    "depth": 0.7445,
     "height": 0.3681
   },
-  "triangles": 1108,
-  "bytes": 149940,
+  "triangles": 2164,
+  "bytes": 283940,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.048663253597853624,
-        0.3175205288775358,
-        0.28909115709338945
+        -0.04998916069625451,
+        0.31934253368225357,
+        0.28644821860977765
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.04727015313800809,
-        0.3175205288775358,
-        0.28909115709338945
+        0.046956853726922106,
+        0.31934253368225357,
+        0.28930474084977764
       ],
       "kind": "eye-reference",
       "normal": [
@@ -62,33 +62,33 @@
     },
     "foot.-1": {
       "position": [
-        -0.05679655022992277,
+        -0.05654495764466621,
         0.0,
-        0.15545525290902612
+        0.1538608476626713
       ],
       "kind": "ground-contact"
     },
     "foot.1": {
       "position": [
-        0.05540344977007724,
+        0.0556550423553338,
         0.0,
-        0.15545525290902612
+        0.1538608476626713
       ],
       "kind": "ground-contact"
     },
     "body-centre": {
       "position": [
-        -0.0006965502299227655,
+        -0.00044495764466620513,
         0.22075381790118437,
-        0.13895525290902613
+        0.1373608476626713
       ],
       "kind": "body-reference"
     },
     "head": {
       "position": [
-        -0.0006965502299227655,
+        -0.00044495764466620513,
         0.30866881790118433,
-        0.2511552529090261
+        0.2495608476626713
       ],
       "kind": "head-reference"
     },
@@ -96,7 +96,7 @@
       "position": [
         0.0,
         0.0,
-        0.0
+        2.7755575615628914e-17
       ],
       "kind": "bounds-pivot-reference"
     },
@@ -104,7 +104,7 @@
       "position": [
         0.0,
         0.1840344089505922,
-        0.3706608880000032
+        0.372255293246358
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -123,9 +123,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "굵게 굽은 부리·긴 꼬리·발로 딛은 열대 조류"
+    "굵게 굽은 부리·긴 꼬리·발로 딛은 열대 조류",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 94,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "legCount": 2,
     "wingCount": 2,
@@ -136,12 +144,22 @@
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "05f7270018f7fe8a289793d00098578010bec17bce08a2295c86976dd0658686",
-  "fileSHA256": "d7b2db6a6b3935f25527f05b7eb9e70a7f35ed4e8a6fd701d7244af387c6f4eb",
+  "geometrySHA256": "260707083ea4d7e893e92527b97e7d0b7956901ec4a33691418796926978a319",
+  "fileSHA256": "0dd8398d4722ca5147f3d1b1298d81763fbece4272ebfb8f0cf3bb4b3eebb680",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "094-parrot/ew3d-a160-parrot-001-v1-side.png",
+  "visualSignature": "굵게 굽은 부리·긴 꼬리·발로 딛은 열대 조류 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 94,
+    "face": "옆눈을 살짝 키우고 주변을 밝게",
+    "identity": "굵게 굽은 부리와 긴 꼬리 유지",
+    "caution": "평평한 입술이나 곧은 참새 부리를 만들지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

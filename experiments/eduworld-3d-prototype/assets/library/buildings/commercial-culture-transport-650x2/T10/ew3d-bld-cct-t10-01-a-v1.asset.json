@@ -1,0 +1,52 @@
+{
+  "number": 1153,
+  "assetId": "ew3d-bld-cct-t10-01-a-v1",
+  "candidateId": "T10-01",
+  "groupId": "T10",
+  "domain": "교통",
+  "family": "항공 여객·출입",
+  "name": "국내선 여객터미널",
+  "koreanName": "국내선 여객터미널",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "airport",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/복합시설 후보",
+  "visualFocus": "체크인 홀·출도착 분리·탑승동",
+  "sourceRefs": [
+    "aviation",
+    "industry"
+  ],
+  "glb": "T10/ew3d-bld-cct-t10-01-a-v1.glb",
+  "preview": "T10/ew3d-bld-cct-t10-01-a-v1-preview.png",
+  "rearPreview": "T10/ew3d-bld-cct-t10-01-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 12.02,
+    "depth": 8.62,
+    "height": 3.6
+  },
+  "dimensions": {
+    "width": 12.02,
+    "depth": 8.62,
+    "height": 3.6
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 4.46,
+    "side": "+Z"
+  },
+  "triangles": 678,
+  "bytes": 91660,
+  "geometrySHA256": "6304c5bfb098dc951cb42152bf86ee137b06bf9d255179abd6f07f3a581ea842",
+  "fileSHA256": "34b11e51a0beb1651db070dad0fe0a0f7ad9eed34784ae754d80a7004b1a1129",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

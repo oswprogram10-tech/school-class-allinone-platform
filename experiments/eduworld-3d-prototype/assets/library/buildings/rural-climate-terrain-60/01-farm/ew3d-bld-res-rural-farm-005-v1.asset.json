@@ -1,0 +1,66 @@
+{
+  "number": 5,
+  "family": "farm",
+  "group": "농촌 생활",
+  "name": "과수원 베란다 주택",
+  "slug": "orchard",
+  "features": "측면 긴 베란다·과실 선반·낮은 지붕",
+  "assetId": "ew3d-bld-res-rural-farm-005-v1",
+  "glb": "01-farm/ew3d-bld-res-rural-farm-005-v1.glb",
+  "dimensions": {
+    "width": 5.0,
+    "depth": 3.685,
+    "height": 3.2483
+  },
+  "entrance": {
+    "x": -0.3,
+    "y": 0.18,
+    "z": 1.5425,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 776,
+  "bytes": 103924,
+  "geometrySHA256": "453db56056bb6ef892dc2e341331b8fa74349a994153d86ba3548300c11fef02",
+  "fileSHA256": "301b91ba186cfe0ba05fb9cf54895dabe2e016d10d8fa1e6a347a1ea8653e527",
+  "preview": "01-farm/ew3d-bld-res-rural-farm-005-v1-preview.png",
+  "rearPreview": "01-farm/ew3d-bld-res-rural-farm-005-v1-rear.png",
+  "koreanName": "과수원 베란다 주택",
+  "englishName": "rural farm orchard",
+  "dimensionsGameUnits": {
+    "width": 5.0,
+    "depth": 3.685,
+    "height": 3.2483
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        -0.3,
+        1.18,
+        -0.0975
+      ],
+      "size": [
+        4,
+        2,
+        3
+      ],
+      "rotation": 0
+    }
+  ]
+}

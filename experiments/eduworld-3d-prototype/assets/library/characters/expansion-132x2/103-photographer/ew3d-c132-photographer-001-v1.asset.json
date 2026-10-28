@@ -21,36 +21,36 @@
   "glb": "103-photographer/ew3d-c132-photographer-001-v1.glb",
   "preview": "103-photographer/ew3d-c132-photographer-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.6149,
-    "depth": 0.7646,
-    "height": 1.784
+    "width": 0.6226,
+    "depth": 0.7399,
+    "height": 1.7698
   },
   "nominalBodyHeightGameUnits": 1.732,
-  "triangles": 1256,
-  "bytes": 169032,
+  "triangles": 3170,
+  "bytes": 410432,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.1599076745527986,
-        1.0793768032313906,
-        0.13742065781881135
+        -0.1660295967886885,
+        1.1206997783236474,
+        0.11570187526211731
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.1599076745527986,
-        1.0793768032313906,
-        0.13742065781881135
+        0.1660295967886885,
+        1.1206997783236474,
+        0.11570187526211731
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.053968840161569526,
-        1.5401107905366413,
-        -0.009494518176572403
+        -0.041465891797974955,
+        1.5925351386975013,
+        -0.08351288718471031
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.053968840161569526,
-        1.5401107905366413,
-        -0.009494518176572403
+        0.041465891797974955,
+        1.5925351386975013,
+        -0.08351288718471031
       ],
       "kind": "face-reference",
       "normal": [
@@ -75,8 +75,8 @@
     "head": {
       "position": [
         0.0,
-        1.5191229082515867,
-        -0.18239469128678587
+        1.5772811694925406,
+        -0.2163573183152597
       ],
       "kind": "head-reference"
     },
@@ -84,31 +84,31 @@
       "position": [
         0.0,
         0.0,
-        -0.14741488747836118
+        -0.18003834401773408
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.114933641084824,
+        -0.11933377269186986,
         0.0,
-        -0.14741488747836118
+        -0.18003834401773408
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.114933641084824,
+        0.11933377269186986,
         0.0,
-        -0.14741488747836118
+        -0.18003834401773408
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
         0.0,
-        1.0194114252740911,
-        0.39727062896710896
+        1.058438679527889,
+        0.38549997004373604
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -121,7 +121,7 @@
       "position": [
         0.0,
         0.05,
-        0.38227928447778414
+        0.3699346953447965
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "camera 정적 자세",
     "cap 머리 장비",
     "camerastrap 착용 소품",
-    "camera 역할 소품"
+    "camera 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "vest",
@@ -147,7 +148,7 @@
     "secondary": "camerastrap",
     "pose": "camera"
   },
-  "visualSignature": "둥근 곱슬 머리 · vest 역할 의상 · camera 정적 자세 · cap 머리 장비 · camerastrap 착용 소품 · camera 역할 소품",
+  "visualSignature": "둥근 곱슬 머리 · vest 역할 의상 · camera 정적 자세 · cap 머리 장비 · camerastrap 착용 소품 · camera 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "e79f6a2bf84f48762167eec3791e72b66481dc82d8210f2db5389e2bc749d672",
-  "fileSHA256": "f5117c1dac8e46116629c3483fdbcf72fe786f2b009dfeb27c3836268104da93",
+  "geometrySHA256": "8311f5d59ae0360b2be85868ad052b30f4f2294d9e2adfd0371f7bf51c9ee1e0",
+  "fileSHA256": "f803cd17e9adcdd57579a7c0f473ffd49def2844e9d4760b58ec433eb20a7392",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "103-photographer/ew3d-c132-photographer-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

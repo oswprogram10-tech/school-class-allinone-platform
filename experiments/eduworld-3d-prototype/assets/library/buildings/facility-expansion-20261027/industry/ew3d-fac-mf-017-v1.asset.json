@@ -1,0 +1,72 @@
+{
+  "number": 7,
+  "researchId": "MF-017",
+  "assetId": "ew3d-fac-mf-017-v1",
+  "name": "금속 열처리 공장",
+  "field": "산업·제작",
+  "family": "industry",
+  "group": "building.facility.industry",
+  "features": "연속로·냉각조",
+  "drawnFunctionalFeatures": [
+    "machine"
+  ],
+  "assetUnit": "독립 건물+부속 설비",
+  "catalogueCategory": "building",
+  "glb": "industry/ew3d-fac-mf-017-v1.glb",
+  "gamePath": "assets/library/buildings/facility-expansion-20261027/industry/ew3d-fac-mf-017-v1.glb",
+  "dimensions": {
+    "width": 8.4398,
+    "depth": 5.14,
+    "height": 3.45
+  },
+  "entrance": {
+    "x": -2.8661,
+    "y": 0.0,
+    "z": 2.645,
+    "side": "+Z"
+  },
+  "interiorType": "workshop",
+  "triangles": 582,
+  "bytes": 78776,
+  "geometrySHA256": "0568e394d738aa4ea0cc7c5651be677fee38325b7e22eed1a28288526b0313e7",
+  "fileSHA256": "6eb6c7c05c3da0b269fe6ec82f6924ed547708677b1945d2b5ffb50ed1d9ce7b",
+  "preview": "industry/ew3d-fac-mf-017-v1-oblique.png",
+  "frontPreview": "industry/ew3d-fac-mf-017-v1-front.png",
+  "sidePreview": "industry/ew3d-fac-mf-017-v1-side.png",
+  "sourceRefs": [
+    "epa",
+    "doeindustry"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": false,
+  "koreanName": "금속 열처리 공장",
+  "dimensionsGameUnits": {
+    "width": 8.4398,
+    "depth": 5.14,
+    "height": 3.45
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": true,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "단일 주동과 최소 부속설비. 캠퍼스·대규모 단지 확장은 별도 계획.",
+  "comparison": {
+    "name": "대장간 공방",
+    "id": "model:ew3d-bld-ind-blacksmith-001",
+    "assetId": "ew3d-bld-ind-blacksmith-001",
+    "path": "assets/library/ew3d-bld-ind-blacksmith-001-v1.glb"
+  },
+  "differences": "보유 명세의 ‘대장간 공방’와 비교해 연속로·냉각조의 전용 구성은 명시되지 않았다. 별도 공정·장치와 배치 단위를 가진 후보로 분류했다. 메시를 직접 대조하면 일부가 이미 표현되어 있을 수 있다."
+}

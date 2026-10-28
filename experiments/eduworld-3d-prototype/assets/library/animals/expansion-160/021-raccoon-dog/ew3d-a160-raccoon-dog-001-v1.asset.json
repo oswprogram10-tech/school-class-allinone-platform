@@ -26,19 +26,37 @@
   "glb": "021-raccoon-dog/ew3d-a160-raccoon-dog-001-v1.glb",
   "preview": "021-raccoon-dog/ew3d-a160-raccoon-dog-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.33,
-    "depth": 1.3351,
-    "height": 0.5745
+    "width": 0.325,
+    "depth": 1.3302,
+    "height": 0.5626
   },
-  "triangles": 1232,
-  "bytes": 168724,
+  "triangles": 4324,
+  "bytes": 563028,
   "frontAxis": "+Z",
   "anchors": {
+    "hind.left.knee": {
+      "position": [
+        -0.092004,
+        0.16974000000000003,
+        0.002955489511393433
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.left.hock": {
+      "position": [
+        -0.10309200000000002,
+        0.07797000000000001,
+        -0.01815851048860659
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
     "hind.left.root": {
       "position": [
-        -0.10890000000000001,
-        0.23,
-        -0.049659697252156965
+        -0.0825,
+        0.24840000000000004,
+        -0.009464510488606581
       ],
       "kind": "limb-root"
     },
@@ -46,7 +64,7 @@
       "position": [
         -0.10890000000000001,
         0.029900000000000006,
-        -0.031259697252156965
+        -0.009464510488606581
       ],
       "kind": "limb-tip"
     },
@@ -54,15 +72,33 @@
       "position": [
         -0.10890000000000001,
         0.0,
-        -0.031259697252156965
+        -0.009464510488606581
       ],
       "kind": "ground-contact"
     },
+    "front.left.knee": {
+      "position": [
+        -0.092004,
+        0.16974000000000003,
+        0.32924148951139337
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.left.hock": {
+      "position": [
+        -0.10309200000000002,
+        0.07797000000000001,
+        0.3312286895113934
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
     "front.left.root": {
       "position": [
-        -0.10890000000000001,
-        0.23,
-        0.367940302747843
+        -0.0825,
+        0.24840000000000004,
+        0.3329674895113934
       ],
       "kind": "limb-root"
     },
@@ -70,7 +106,7 @@
       "position": [
         -0.10890000000000001,
         0.029900000000000006,
-        0.38634030274784303
+        0.3329674895113934
       ],
       "kind": "limb-tip"
     },
@@ -78,15 +114,33 @@
       "position": [
         -0.10890000000000001,
         0.0,
-        0.38634030274784303
+        0.3329674895113934
       ],
       "kind": "ground-contact"
     },
+    "hind.right.knee": {
+      "position": [
+        0.092004,
+        0.16974000000000003,
+        0.002955489511393433
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.right.hock": {
+      "position": [
+        0.10309200000000002,
+        0.07797000000000001,
+        -0.01815851048860659
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
     "hind.right.root": {
       "position": [
-        0.10890000000000001,
-        0.23,
-        -0.049659697252156965
+        0.0825,
+        0.24840000000000004,
+        -0.009464510488606581
       ],
       "kind": "limb-root"
     },
@@ -94,7 +148,7 @@
       "position": [
         0.10890000000000001,
         0.029900000000000006,
-        -0.031259697252156965
+        -0.009464510488606581
       ],
       "kind": "limb-tip"
     },
@@ -102,15 +156,33 @@
       "position": [
         0.10890000000000001,
         0.0,
-        -0.031259697252156965
+        -0.009464510488606581
       ],
       "kind": "ground-contact"
     },
+    "front.right.knee": {
+      "position": [
+        0.092004,
+        0.16974000000000003,
+        0.32924148951139337
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.right.hock": {
+      "position": [
+        0.10309200000000002,
+        0.07797000000000001,
+        0.3312286895113934
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
     "front.right.root": {
       "position": [
-        0.10890000000000001,
-        0.23,
-        0.367940302747843
+        0.0825,
+        0.24840000000000004,
+        0.3329674895113934
       ],
       "kind": "limb-root"
     },
@@ -118,7 +190,7 @@
       "position": [
         0.10890000000000001,
         0.029900000000000006,
-        0.38634030274784303
+        0.3329674895113934
       ],
       "kind": "limb-tip"
     },
@@ -126,15 +198,15 @@
       "position": [
         0.10890000000000001,
         0.0,
-        0.38634030274784303
+        0.3329674895113934
       ],
       "kind": "ground-contact"
     },
     "eye.left": {
       "position": [
-        -0.08377492565280314,
-        0.4681334069502124,
-        0.5826696187651199
+        -0.10284057478218281,
+        0.4737954457092132,
+        0.5962229750257051
       ],
       "kind": "eye-reference",
       "normal": [
@@ -145,9 +217,9 @@
     },
     "eye.right": {
       "position": [
-        0.08377492565280314,
-        0.4681334069502124,
-        0.5826696187651199
+        0.0996177901261828,
+        0.4737954457092132,
+        0.600520021233705
       ],
       "kind": "eye-reference",
       "normal": [
@@ -160,7 +232,7 @@
       "position": [
         0.0,
         0.2714,
-        0.15914030274784302
+        0.1617514895113934
       ],
       "kind": "body-reference"
     },
@@ -168,7 +240,7 @@
       "position": [
         0.0,
         0.4554000000000001,
-        0.510212302747843
+        0.5128234895113934
       ],
       "kind": "head-reference"
     },
@@ -183,8 +255,8 @@
     "front-direction": {
       "position": [
         0.0,
-        0.2872700000000001,
-        0.6675567127443123
+        0.2813130000000001,
+        0.6651156825544188
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -203,22 +275,43 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "눈 주변 마스크·낮고 튼튼한 몸"
+    "눈 주변 마스크·낮고 튼튼한 몸",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+    "완만한 발바닥 지지 자세"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 21,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "legPosture": "plantigrade-standing",
+    "legPostureRevision": "2026-10-27-species-stance-r3",
     "legCount": 4,
     "bodyPlan": "quadruped",
     "tailStyle": "bush",
+    "faceEyeScaleFactor": 1.19,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "c0e8134c815f6edc7388b752b1a7d4bb0df67ed480162cfd9eb737735a000a47",
-  "fileSHA256": "6a6930d66efd0c1421d2e39b61bd7dbb3ae3db118f4e4f5613c6ab8eec2582d5",
+  "geometrySHA256": "c9ca8aa51dd6b8b52d9c334e8f58c09cd3545f2e1e34656d3525d1a2ec97e362",
+  "fileSHA256": "89463d638f18d5dc7f92c8eab84e51faa1b0d139cf776a7d2a19b9c6e316284e",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "021-raccoon-dog/ew3d-a160-raccoon-dog-001-v1-side.png",
+  "visualSignature": "눈 주변 마스크·낮고 튼튼한 몸 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴 · 완만한 발바닥 지지 자세",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 21,
+    "face": "작은 눈을 눈가 무늬 안에서 잘 보이게",
+    "identity": "둥근 귀와 짧은 주둥이, 얼굴의 어두운 무늬 유지",
+    "caution": "마스크 색이 눈을 완전히 덮지 않게 함"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

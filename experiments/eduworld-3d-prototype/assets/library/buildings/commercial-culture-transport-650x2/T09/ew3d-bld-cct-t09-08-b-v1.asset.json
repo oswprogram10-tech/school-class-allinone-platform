@@ -1,0 +1,52 @@
+{
+  "number": 1152,
+  "assetId": "ew3d-bld-cct-t09-08-b-v1",
+  "candidateId": "T09-08",
+  "groupId": "T09",
+  "domain": "교통",
+  "family": "자전거·소형 이동",
+  "name": "자전거 안전교육센터",
+  "koreanName": "자전거 안전교육센터",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "mobility",
+  "interiorType": "workshop",
+  "assetUnit": "독립 건물/점포/부속동",
+  "visualFocus": "수리대·보관랙·짧은 승하차 구간",
+  "sourceRefs": [
+    "industry",
+    "transport"
+  ],
+  "glb": "T09/ew3d-bld-cct-t09-08-b-v1.glb",
+  "preview": "T09/ew3d-bld-cct-t09-08-b-v1-preview.png",
+  "rearPreview": "T09/ew3d-bld-cct-t09-08-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.6662,
+    "depth": 5.3322,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 6.6662,
+    "depth": 5.3322,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 2.2411,
+    "side": "+Z"
+  },
+  "triangles": 930,
+  "bytes": 123524,
+  "geometrySHA256": "99a09b817314b311a021d9cfadd58db8c0679c2d7b68209f20a0b2e63d03b099",
+  "fileSHA256": "5635263e833038558f90e36337bcd94a3737d0863154356133a7af3da57a3727",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

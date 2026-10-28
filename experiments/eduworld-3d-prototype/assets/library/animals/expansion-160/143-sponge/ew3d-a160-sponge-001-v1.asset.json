@@ -26,12 +26,12 @@
   "glb": "143-sponge/ew3d-a160-sponge-001-v1.glb",
   "preview": "143-sponge/ew3d-a160-sponge-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.2085,
-    "depth": 0.1826,
-    "height": 0.219
+    "width": 0.2089,
+    "depth": 0.1758,
+    "height": 0.2199
   },
-  "triangles": 900,
-  "bytes": 121304,
+  "triangles": 840,
+  "bytes": 113804,
   "frontAxis": "+Z",
   "anchors": {
     "bounds-bottom": {
@@ -53,8 +53,8 @@
     "front-direction": {
       "position": [
         0.0,
-        0.10950166604983955,
-        0.091325
+        0.10993125000000001,
+        0.08788000000000001
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -73,19 +73,35 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "열린 출수구가 있는 연결된 관상 해면"
+    "열린 출수구가 있는 연결된 관상 해면",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 143,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 0,
     "bodyPlan": "tube-sponge"
   },
-  "recommendedDisplayScale": 1.3698421714581739,
+  "recommendedDisplayScale": 1.364489169367218,
   "appliedScale": 1.0,
-  "geometrySHA256": "cbd9aee4201ec2ea593083651342676503de45c66e7b4700432dc3703bf4cd55",
-  "fileSHA256": "48a5d4f973048b79d4ec6cf37b432885d3408896f12bfa8488a5fc9759270486",
+  "geometrySHA256": "39b653e55dbc7d670bf71a237d5142e9db512712b96bd3647a8dd8a95bf7ab38",
+  "fileSHA256": "0ac87400bf1916c78d0444039995b62023737abc95915edb9a39137746161185",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "143-sponge/ew3d-a160-sponge-001-v1-side.png",
+  "visualSignature": "열린 출수구가 있는 연결된 관상 해면 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 143,
+    "face": "관의 열린 끝을 둥글게 정리하고 명도 차이 추가",
+    "identity": "관 모양과 윗부분 개구부 유지",
+    "caution": "개구부를 입으로, 점을 눈으로 의인화하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

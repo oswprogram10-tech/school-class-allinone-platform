@@ -27,18 +27,18 @@
   "preview": "115-goldfish/ew3d-a160-goldfish-001-v1-preview.png",
   "dimensionsGameUnits": {
     "width": 0.0966,
-    "depth": 0.1719,
+    "depth": 0.1772,
     "height": 0.0783
   },
-  "triangles": 484,
-  "bytes": 70272,
+  "triangles": 960,
+  "bytes": 131144,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.01044347628713544,
-        0.04110899912065399,
-        0.0802688319254521
+        -0.011917869709551372,
+        0.0418498310014903,
+        0.0801818523559161
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.010443476287135448,
-        0.04110899912065399,
-        0.0802688319254521
+        0.011414104882122808,
+        0.0418498310014903,
+        0.08085353879248752
       ],
       "kind": "eye-reference",
       "normal": [
@@ -63,8 +63,8 @@
     "swim-centre": {
       "position": [
         3.469446951953614e-18,
-        0.039164835164835154,
-        0.022038936062734174
+        0.03916483516483517,
+        0.019383852323125277
       ],
       "kind": "swim-centre"
     },
@@ -79,8 +79,8 @@
     "front-direction": {
       "position": [
         0.0,
-        0.03916483516483515,
-        0.08596162546692541
+        0.03916483516483517,
+        0.0886167092065343
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -99,22 +99,40 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "짧고 둥근 몸·넓은 장식 꼬리"
+    "짧고 둥근 몸·넓은 장식 꼬리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 115,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.17,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "bodyPlan": "fish",
     "pectoralFinCount": 2,
     "tailFinPlane": "vertical-YZ"
   },
-  "recommendedDisplayScale": 1.7449646767988813,
+  "recommendedDisplayScale": 1.6926830317113546,
   "appliedScale": 1.0,
-  "geometrySHA256": "78ee0a700310a7751d1f10d46d4f3737861ef9016762d52ad2e87cd2aee6a1ed",
-  "fileSHA256": "fe3a7857611c492c6412e6ab35420af36a15fc2cf7b67dd1af1a463c733aa9e1",
+  "geometrySHA256": "f4e820f888091e00a401af57985c5fb90bec035b963518b9eed4fbc3f7886163",
+  "fileSHA256": "1d7f74b71fc6353c2c40a353d2b1770e3e1e92994e12a82ccc11e0cc41a382c0",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "115-goldfish/ew3d-a160-goldfish-001-v1-side.png",
+  "visualSignature": "짧고 둥근 몸·넓은 장식 꼬리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 115,
+    "face": "둥근 눈을 약간 강조하고 짧은 입선을 정리",
+    "identity": "짧고 둥근 얼굴과 넓은 꼬리 유지",
+    "caution": "원래 없는 돌출 눈 품종으로 임의 변경하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

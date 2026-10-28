@@ -1,0 +1,66 @@
+{
+  "number": 53,
+  "family": "terrain",
+  "group": "경사·특수 지형",
+  "name": "경사지 긴기둥 주택",
+  "slug": "slope-piers",
+  "features": "뒤쪽 짧고 앞쪽 긴 기둥·상부 마루",
+  "assetId": "ew3d-bld-res-rural-terrain-003-v1",
+  "glb": "06-terrain/ew3d-bld-res-rural-terrain-003-v1.glb",
+  "dimensions": {
+    "width": 4.6,
+    "depth": 6.7655,
+    "height": 4.8183
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 3.44223,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "slope",
+    "runtime": "land-display-only",
+    "needs": [
+      "terrain shaping / height-aware exterior traversal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 1280,
+  "bytes": 167524,
+  "geometrySHA256": "f9a80dc0572037ff1b189ff3b312082796d9967e3011635712f11c3f99b545ef",
+  "fileSHA256": "fa9d17b8f54e29eca974929fe12b5041823724cd184b52f1567cb2d7a8298a88",
+  "preview": "06-terrain/ew3d-bld-res-rural-terrain-003-v1-preview.png",
+  "rearPreview": "06-terrain/ew3d-bld-res-rural-terrain-003-v1-rear.png",
+  "koreanName": "경사지 긴기둥 주택",
+  "englishName": "rural terrain slope-piers",
+  "dimensionsGameUnits": {
+    "width": 4.6,
+    "depth": 6.7655,
+    "height": 4.8183
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        3.0,
+        -1.4878
+      ],
+      "size": [
+        4.2,
+        1.8,
+        3.3
+      ],
+      "rotation": 0
+    }
+  ]
+}

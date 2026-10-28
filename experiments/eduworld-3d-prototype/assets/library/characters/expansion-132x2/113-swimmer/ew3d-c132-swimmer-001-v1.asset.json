@@ -21,36 +21,36 @@
   "glb": "113-swimmer/ew3d-c132-swimmer-001-v1.glb",
   "preview": "113-swimmer/ew3d-c132-swimmer-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.7835,
-    "depth": 0.4983,
-    "height": 1.759
+    "width": 0.8094,
+    "depth": 0.4115,
+    "height": 1.7516
   },
   "nominalBodyHeightGameUnits": 1.732,
-  "triangles": 1046,
-  "bytes": 142668,
+  "triangles": 3256,
+  "bytes": 421368,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.2828523971143522,
-        0.9294633583381419,
-        0.11863727409452288
+        -0.2957505961296507,
+        0.965047031334252,
+        0.11216226057504977
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.2868186934799928,
-        0.9294633583381419,
-        0.1736055372220474
+        0.29572984243005207,
+        0.965047031334252,
+        0.16923493447116145
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.0669770364680741,
-        1.5401107905366413,
-        0.2265749544176619
+        -0.05704154334671378,
+        1.5925351386975013,
+        0.17755716801019444
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.040960643855064954,
-        1.5401107905366413,
-        0.2265749544176619
+        0.025890240249236127,
+        1.5925351386975013,
+        0.17755716801019444
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.013008196306504571,
-        1.5191229082515867,
-        0.053674781307448446
+        -0.015575651548738828,
+        1.5772811694925406,
+        0.04471273687964507
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.013008196306504571,
+        -0.015575651548738828,
         0.0,
-        0.08865458511587315
+        0.08103171117717067
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.12794183739132858,
+        -0.1349094242406087,
         0.0,
-        0.08865458511587315
+        0.08103171117717067
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.10192544477831943,
+        0.10375812114313103,
         0.0,
-        0.08865458511587315
+        0.08103171117717067
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.013008196306504571,
-        1.0194114252740911,
-        0.6333401015613432
+        -0.015575651548738828,
+        1.058438679527889,
+        0.6465700252386408
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.013008196306504571,
+        -0.015575651548738828,
         0.05,
-        0.24915037737691387
+        0.20575487465399278
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,7 +137,8 @@
     "swim 역할 의상",
     "single 정적 자세",
     "swim 머리 장비",
-    "towel 역할 소품"
+    "towel 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "swim",
@@ -146,7 +147,7 @@
     "secondary": "none",
     "pose": "single"
   },
-  "visualSignature": "뒤로 묶은 머리 · swim 역할 의상 · single 정적 자세 · swim 머리 장비 · towel 역할 소품",
+  "visualSignature": "뒤로 묶은 머리 · swim 역할 의상 · single 정적 자세 · swim 머리 장비 · towel 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -154,13 +155,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "ae2728a4ac287a4d87405c938d0dcc730f82a308662be52823c5956a4f7a69b3",
-  "fileSHA256": "464b7c22903b941f2579e9f09c12c2170b5437342d58704723e9fb9e5c153242",
+  "geometrySHA256": "862c8969aa47f035709c80ce5ad15acc377147339941296595de1d8f6a98b43a",
+  "fileSHA256": "fd5298c58c8b883e7517c89007b9504aff2b021e5930f8321d68399be6a736eb",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "113-swimmer/ew3d-c132-swimmer-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

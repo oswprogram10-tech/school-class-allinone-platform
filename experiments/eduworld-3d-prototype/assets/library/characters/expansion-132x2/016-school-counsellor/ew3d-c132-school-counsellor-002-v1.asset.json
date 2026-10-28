@@ -21,36 +21,36 @@
   "glb": "016-school-counsellor/ew3d-c132-school-counsellor-002-v1.glb",
   "preview": "016-school-counsellor/ew3d-c132-school-counsellor-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.7217,
-    "depth": 0.599,
+    "width": 0.7411,
+    "depth": 0.5718,
     "height": 1.73
   },
   "nominalBodyHeightGameUnits": 1.73,
-  "triangles": 1338,
-  "bytes": 179540,
+  "triangles": 3252,
+  "bytes": 420948,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.2181359547974014,
-        1.0481823427582226,
-        0.2156260819388344
+        -0.23062866215325625,
+        1.088311065843868,
+        0.19881888442873405
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.19115429332723793,
-        1.118061165608771,
-        0.2355914598961338
+        0.1943308968905398,
+        1.160865136900126,
+        0.21954861901623626
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.10233676264506439,
-        1.5383323716099249,
-        0.05889786497403343
+        -0.09584392786531662,
+        1.5906961835719848,
+        -0.010530705170451182
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.005476278324352796,
-        1.5383323716099249,
-        0.05889786497403343
+        -0.013007908453657645,
+        1.5906961835719848,
+        -0.010530705170451182
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.048430242160355796,
-        1.5173687247547605,
-        -0.11380265435660705
+        -0.054425918159487136,
+        1.5754598286501706,
+        -0.14322173626505305
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.048430242160355796,
+        -0.054425918159487136,
         0.0,
-        -0.07886324293133296
+        -0.10694470073692411
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.18120000557639734,
+        -0.19227865316637707,
         0.0,
-        -0.13376803231390652
+        -0.1639514708525553
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.08433952125568575,
+        0.0834268168474028,
         0.0,
-        -0.023958453548759404
+        -0.04993793062129294
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.048430242160355796,
-        1.0182342758222735,
-        0.46519330640507783
+        -0.054425918159487136,
+        1.0572164639626145,
+        0.45794056677251205
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.048430242160355796,
+        -0.054425918159487136,
         0.05,
-        0.29948066935949225
+        0.2858837696962435
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,7 +137,8 @@
     "shirt 역할 의상",
     "work 정적 자세",
     "glasses 착용 소품",
-    "schedule 역할 소품"
+    "schedule 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "shirt",
@@ -146,7 +147,7 @@
     "secondary": "glasses",
     "pose": "work"
   },
-  "visualSignature": "턱선 길이 머리 · shirt 역할 의상 · work 정적 자세 · glasses 착용 소품 · schedule 역할 소품",
+  "visualSignature": "턱선 길이 머리 · shirt 역할 의상 · work 정적 자세 · glasses 착용 소품 · schedule 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -154,13 +155,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "b50b672e68c038e655ee6183c20240560792d6d689bc3447fd67b65ea3a98a23",
-  "fileSHA256": "f50e3b9365620ec5648184e9c64186d97849372bd76b37ea20e4dada9e62b58b",
+  "geometrySHA256": "6651fbc5324fd55bf2c8c5c3dd2a99a7f4c6ab908012348aa4ea9b1564cbdbd8",
+  "fileSHA256": "e7617de24f3f9908d49e00360e396f13808fc9e8a68809ec0a7c534cef2bea69",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "016-school-counsellor/ew3d-c132-school-counsellor-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

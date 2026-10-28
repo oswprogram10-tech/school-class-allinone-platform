@@ -1,0 +1,52 @@
+{
+  "number": 645,
+  "assetId": "ew3d-bld-cct-l05-09-a-v1",
+  "candidateId": "L05-09",
+  "groupId": "L05",
+  "domain": "문화·여가",
+  "family": "미술·디자인·전시",
+  "name": "미디어아트 전시관",
+  "koreanName": "미디어아트 전시관",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "gallery",
+  "interiorType": "culture",
+  "assetUnit": "독립 건물/점포 유형",
+  "visualFocus": "중립 전시벽·천창·조각 반입",
+  "sourceRefs": [
+    "bca",
+    "culture"
+  ],
+  "glb": "L05/ew3d-bld-cct-l05-09-a-v1.glb",
+  "preview": "L05/ew3d-bld-cct-l05-09-a-v1-preview.png",
+  "rearPreview": "L05/ew3d-bld-cct-l05-09-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.84,
+    "depth": 5.8,
+    "height": 4.28
+  },
+  "dimensions": {
+    "width": 7.84,
+    "depth": 5.8,
+    "height": 4.28
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.1,
+    "side": "+Z"
+  },
+  "triangles": 527,
+  "bytes": 72644,
+  "geometrySHA256": "ee2ae9bab0cffc4376bf835e40789699badfbd38fc473f968c438c625e3b9524",
+  "fileSHA256": "347d06f76cde7be94ab1beda34753dad9975c332dfd8a8fb33e8bd461d0dd579",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

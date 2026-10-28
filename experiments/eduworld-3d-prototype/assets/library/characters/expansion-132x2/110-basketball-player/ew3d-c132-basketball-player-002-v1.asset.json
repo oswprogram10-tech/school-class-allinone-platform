@@ -21,36 +21,36 @@
   "glb": "110-basketball-player/ew3d-c132-basketball-player-002-v1.glb",
   "preview": "110-basketball-player/ew3d-c132-basketball-player-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.9058,
-    "depth": 0.4469,
+    "width": 0.9377,
+    "depth": 0.4197,
     "height": 1.712
   },
   "nominalBodyHeightGameUnits": 1.712,
-  "triangles": 1518,
-  "bytes": 202156,
+  "triangles": 3728,
+  "bytes": 480848,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.39955092960191907,
-        1.205216387766878,
-        0.07228846680228944
+        -0.41625030820763564,
+        1.251357018752621,
+        0.05291379843981159
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.32160313848809813,
-        0.9187305251009809,
-        0.07228846680228944
+        0.33251249809516226,
+        0.9539033011802768,
+        0.05291379843981159
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.02810719042130745,
-        1.5223266012694747,
-        0.12464622791019479
+        -0.016185315097576335,
+        1.574145587442334,
+        0.061139932284398485
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.0785840963646129,
-        1.5223266012694747,
-        0.12464622791019479
+        0.06578882665546423,
+        1.574145587442334,
+        0.061139932284398485
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        0.025238452971652725,
-        1.5015810732833235,
-        -0.04625740740428873
+        0.024801755778943946,
+        1.5590677610688395,
+        -0.07017049848667573
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        0.025238452971652725,
+        0.024801755778943946,
         0.0,
-        -0.011681527427370088
+        -0.03427091188311692
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.10614989094063809,
+        -0.1116166733145795,
         0.0,
-        -0.06601505310538508
+        -0.0906845479744236
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.15662679688394354,
+        0.1612201848724674,
         0.0,
-        0.042651998250644904
+        0.02214272420818976
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        0.025238452971652725,
-        1.0076399307559145,
-        0.5267143179275058
+        0.024801755778943946,
+        1.0462165238751422,
+        0.524736936658013
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        0.025238452971652725,
+        0.024801755778943946,
         0.05,
-        0.2234344564156766
+        0.20984627702108294
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -136,7 +136,8 @@
     "짧은 머리",
     "sport 역할 의상",
     "single 정적 자세",
-    "basketball 역할 소품"
+    "basketball 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "sport",
@@ -145,7 +146,7 @@
     "secondary": "none",
     "pose": "single"
   },
-  "visualSignature": "짧은 머리 · sport 역할 의상 · single 정적 자세 · basketball 역할 소품",
+  "visualSignature": "짧은 머리 · sport 역할 의상 · single 정적 자세 · basketball 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -153,13 +154,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "26487ec90d9cf082840f3fd4c3f5040865b7c2ed37720fe84c1a6be3af67fad3",
-  "fileSHA256": "c345977badeb43fc229518472b7a04733fd243313b96a49d39601fff64c68872",
+  "geometrySHA256": "a7e56368f0f104a9a2296306eab49b9ca382f62fb5e6427d128a5127c36e14f6",
+  "fileSHA256": "62d08202b1b0cefa384a1e9b87931bb1e504503e81fd6d7a2ca53012b4f5d7db",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "110-basketball-player/ew3d-c132-basketball-player-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

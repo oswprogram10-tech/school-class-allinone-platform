@@ -1,0 +1,52 @@
+{
+  "number": 503,
+  "assetId": "ew3d-bld-cct-c23-06-a-v1",
+  "candidateId": "C23-06",
+  "groupId": "C23",
+  "domain": "상업·생활",
+  "family": "대여·재사용·무인 영업",
+  "name": "재사용 나눔매장",
+  "koreanName": "재사용 나눔매장",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "shop",
+  "interiorType": "shop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "공유 반납창·보관함·가변 진열",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C23/ew3d-bld-cct-c23-06-a-v1.glb",
+  "preview": "C23/ew3d-bld-cct-c23-06-a-v1-preview.png",
+  "rearPreview": "C23/ew3d-bld-cct-c23-06-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.84,
+    "depth": 4.415,
+    "height": 3.33
+  },
+  "dimensions": {
+    "width": 5.84,
+    "depth": 4.415,
+    "height": 3.33
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.9625,
+    "side": "+Z"
+  },
+  "triangles": 576,
+  "bytes": 78840,
+  "geometrySHA256": "204bcc462e51a7ffba33dfddbf55d14e5f8de45964bd652756271a1575427755",
+  "fileSHA256": "f6cc67d7049bdcdf742f835e3025c60658a4c12cb060f5b04255c02d5cc51d96",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

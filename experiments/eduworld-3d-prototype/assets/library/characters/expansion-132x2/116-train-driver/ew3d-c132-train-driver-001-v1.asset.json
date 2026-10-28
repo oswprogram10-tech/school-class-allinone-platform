@@ -21,36 +21,36 @@
   "glb": "116-train-driver/ew3d-c132-train-driver-001-v1.glb",
   "preview": "116-train-driver/ew3d-c132-train-driver-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.7581,
-    "depth": 0.4453,
-    "height": 1.7469
+    "width": 0.7773,
+    "depth": 0.3421,
+    "height": 1.733
   },
   "nominalBodyHeightGameUnits": 1.696,
-  "triangles": 1282,
-  "bytes": 172520,
+  "triangles": 3196,
+  "bytes": 413920,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.2723876933206803,
-        0.9101442585112521,
-        0.03669936526255049
+        -0.2819723204121982,
+        0.9449883170570967,
+        0.04536960038344018
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.2854426586700871,
-        0.9101442585112521,
-        0.09052510098095787
+        0.2972140674615062,
+        0.9449883170570967,
+        0.10125600623090288
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.060999349408389476,
-        1.5080992498557413,
-        0.14239353721869588
+        -0.048224887664010556,
+        1.5594339464382003,
+        0.10940526031993289
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.044694822547755926,
-        1.5080992498557413,
-        0.14239353721869588
+        0.032983140614702526,
+        1.5594339464382003,
+        0.10940526031993289
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.008152263430316775,
-        1.487547605308713,
-        -0.026912867859203687
+        -0.007620873524654015,
+        1.5444970343298785,
+        -0.02067797016356121
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.008152263430316775,
+        -0.007620873524654015,
         0.0,
-        0.007339873052510104
+        0.014886106284824153
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.12069698356880494,
+        -0.12447426756934878,
         0.0,
-        0.007339873052510104
+        0.014886106284824153
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.10439245670817139,
+        0.10923252052004075,
         0.0,
-        0.007339873052510104
+        0.014886106284824153
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.008152263430316775,
-        0.9982227351413733,
-        0.5407039815349105
+        -0.007620873524654015,
+        1.0364387993529447,
+        0.5686695824096818
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.008152263430316775,
+        -0.007620873524654015,
         0.05,
-        0.22264281592613963
+        0.17106320771673358
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "single 정적 자세",
     "railcap 머리 장비",
     "glasses 착용 소품",
-    "radio 역할 소품"
+    "radio 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "suit",
@@ -147,7 +148,7 @@
     "secondary": "glasses",
     "pose": "single"
   },
-  "visualSignature": "짧은 머리 · suit 역할 의상 · single 정적 자세 · railcap 머리 장비 · glasses 착용 소품 · radio 역할 소품",
+  "visualSignature": "짧은 머리 · suit 역할 의상 · single 정적 자세 · railcap 머리 장비 · glasses 착용 소품 · radio 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "753e795ba666369002b1ecfe3996950e971d254332f2e25b4183eead7eceb753",
-  "fileSHA256": "df9cb541dc57f92064be8e084c0b1dfa8ed8aa83c30f58ce74be533c86551959",
+  "geometrySHA256": "441ba519c626d657274da6159080aa3bcf38b1b3a1882d097f8af5b75de17157",
+  "fileSHA256": "cb984d55dd90b3716aca1ae9bb07861abf099d73a86c6a85df08ca92b945267d",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "116-train-driver/ew3d-c132-train-driver-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

@@ -21,36 +21,36 @@
   "glb": "092-sculptor/ew3d-c132-sculptor-001-v1.glb",
   "preview": "092-sculptor/ew3d-c132-sculptor-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.6183,
-    "depth": 0.5913,
+    "width": 0.6264,
+    "depth": 0.5661,
     "height": 1.714
   },
   "nominalBodyHeightGameUnits": 1.714,
-  "triangles": 958,
-  "bytes": 130676,
+  "triangles": 2872,
+  "bytes": 372100,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.16813618003462205,
-        1.0236526255049048,
-        0.18831714338328048
+        -0.17457312324006952,
+        1.0628422503145407,
+        0.17158394405151822
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.16813618003462205,
-        1.0236526255049048,
-        0.18831714338328048
+        0.17457312324006952,
+        1.0628422503145407,
+        0.17158394405151822
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.05340796306982112,
-        1.5241050201961914,
-        0.052819163002438
+        -0.04103495296866575,
+        1.575984542567851,
+        -0.015291449873351487
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.05340796306982112,
-        1.5241050201961914,
-        0.052819163002438
+        0.04103495296866575,
+        1.575984542567851,
+        -0.015291449873351487
       ],
       "kind": "face-reference",
       "normal": [
@@ -75,8 +75,8 @@
     "head": {
       "position": [
         0.0,
-        1.50333525678015,
-        -0.11828412609161854
+        1.5608891019112097,
+        -0.14675528068037325
       ],
       "kind": "head-reference"
     },
@@ -84,31 +84,31 @@
       "position": [
         0.0,
         0.0,
-        -0.08366785373154928
+        -0.11081375530741776
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.11373918061165608,
+        -0.11809358336828232,
         0.0,
-        -0.08366785373154928
+        -0.11081375530741776
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.11373918061165608,
+        0.11809358336828232,
         0.0,
-        -0.08366785373154928
+        -0.11081375530741776
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
         0.0,
-        1.0088170802077323,
-        0.455356958732386
+        1.047438739440417,
+        0.4488471397857462
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -121,7 +121,7 @@
       "position": [
         0.0,
         0.05,
-        0.29566815763689824
+        0.28304479582883507
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,7 +137,8 @@
     "craft 역할 의상",
     "both 정적 자세",
     "toolbelt 착용 소품",
-    "clay 역할 소품"
+    "clay 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "craft",
@@ -146,7 +147,7 @@
     "secondary": "toolbelt",
     "pose": "both"
   },
-  "visualSignature": "짧은 머리 · craft 역할 의상 · both 정적 자세 · toolbelt 착용 소품 · clay 역할 소품",
+  "visualSignature": "짧은 머리 · craft 역할 의상 · both 정적 자세 · toolbelt 착용 소품 · clay 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -154,13 +155,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "7c4971a1c57a20e600cbc5cb7e14d2122d888aaa921a1384a5a38ec861d10d2b",
-  "fileSHA256": "5dea4d535a96410fa3d9de664781f9df9eba3341082040411c12de2e2d0cc58f",
+  "geometrySHA256": "18549addcff014a81fd663ab7f2116c3aa45181fceec8f886def184c93ee2025",
+  "fileSHA256": "06cb7b77515870b64cd1b1c4e5e8b503191be85a0c1bb8daffd9461c06bf9d97",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "092-sculptor/ew3d-c132-sculptor-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

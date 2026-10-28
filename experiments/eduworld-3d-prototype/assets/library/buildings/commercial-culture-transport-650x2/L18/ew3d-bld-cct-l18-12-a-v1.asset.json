@@ -1,0 +1,52 @@
+{
+  "number": 923,
+  "assetId": "ew3d-bld-cct-l18-12-a-v1",
+  "candidateId": "L18-12",
+  "groupId": "L18",
+  "domain": "문화·여가",
+  "family": "동식물·환경 관람",
+  "name": "생태환경박물관",
+  "koreanName": "생태환경박물관",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "nature-museum",
+  "interiorType": "learning",
+  "assetUnit": "독립 건물/복합시설 후보",
+  "visualFocus": "온실·큰 수조·서식환경 전시",
+  "sourceRefs": [
+    "industry",
+    "museums"
+  ],
+  "glb": "L18/ew3d-bld-cct-l18-12-a-v1.glb",
+  "preview": "L18/ew3d-bld-cct-l18-12-a-v1-preview.png",
+  "rearPreview": "L18/ew3d-bld-cct-l18-12-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 8.6,
+    "depth": 7.025,
+    "height": 4.08
+  },
+  "dimensions": {
+    "width": 8.6,
+    "depth": 7.025,
+    "height": 4.08
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.6875,
+    "side": "+Z"
+  },
+  "triangles": 782,
+  "bytes": 104820,
+  "geometrySHA256": "096fcab4b429996fda047573762be5601e2446913e1b8907ed048c7e6fd91817",
+  "fileSHA256": "3ce2f151997bba62a2407e92e120a0ee9df221d97a8663056238b895eb760ddd",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

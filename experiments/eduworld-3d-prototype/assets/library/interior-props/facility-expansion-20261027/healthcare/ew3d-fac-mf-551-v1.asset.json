@@ -1,0 +1,68 @@
+{
+  "number": 430,
+  "researchId": "MF-551",
+  "assetId": "ew3d-fac-mf-551-v1",
+  "name": "경두개자기자극 치료실",
+  "field": "의료·돌봄",
+  "family": "healthcare",
+  "group": "interior.facility.healthcare",
+  "features": "환자 좌석·관절식 자극 코일·장비 카트",
+  "drawnFunctionalFeatures": [
+    "개별 고정장치 경두개자기자극 치료실",
+    "환자 좌석·관절식 자극 코일·장비 카트"
+  ],
+  "assetUnit": "부속동/실내 모듈",
+  "catalogueCategory": "interior-module",
+  "glb": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-551-v1.glb",
+  "gamePath": "assets/library/interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-551-v1.glb",
+  "dimensions": {
+    "width": 3.6,
+    "depth": 3.0,
+    "height": 1.77
+  },
+  "entrance": null,
+  "interiorType": null,
+  "triangles": 388,
+  "bytes": 53556,
+  "geometrySHA256": "57f33b09c8da7c40bf6e913799734ea0d30ec462d79037fc3db4224008f476b3",
+  "fileSHA256": "72e06310c43d2a93c7c7583ee6c449941eac3095e370c7e66db24dc9c87e7d88",
+  "preview": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-551-v1-oblique.png",
+  "frontPreview": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-551-v1-front.png",
+  "sidePreview": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-551-v1-side.png",
+  "sourceRefs": [
+    "tms"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": true,
+  "koreanName": "경두개자기자극 치료실",
+  "dimensionsGameUnits": {
+    "width": 3.6,
+    "depth": 3.0,
+    "height": 1.77
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": false,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "하나의 시설/설비/실내 모듈. 캠퍼스 배치 세트는 포함하지 않는다.",
+  "comparison": {
+    "name": "내과 의원 · A · 기본형",
+    "id": "model:ew3d-bld-cct-c15-02-a-v1",
+    "assetId": "ew3d-bld-cct-c15-02-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/C15/ew3d-bld-cct-c15-02-a-v1.glb"
+  },
+  "differences": "기존 보유 시설의 일반 기능과 구분되는 전용 장치/공간을 제작한다. 이름의 차이만으로 신규를 확정하지 않고 실제 형상을 비교한다.",
+  "collisionRecommendation": "nonblocking interior display module"
+}

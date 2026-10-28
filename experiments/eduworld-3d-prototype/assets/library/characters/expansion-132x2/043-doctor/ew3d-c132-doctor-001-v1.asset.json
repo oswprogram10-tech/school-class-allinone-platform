@@ -21,36 +21,36 @@
   "glb": "043-doctor/ew3d-c132-doctor-001-v1.glb",
   "preview": "043-doctor/ew3d-c132-doctor-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.6248,
-    "depth": 0.5515,
+    "width": 0.6329,
+    "depth": 0.5243,
     "height": 1.732
   },
   "nominalBodyHeightGameUnits": 1.732,
-  "triangles": 1252,
-  "bytes": 168416,
+  "triangles": 3166,
+  "bytes": 409836,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.16990190421234852,
-        1.034402769763416,
-        0.21330202921208313
+        -0.17640644658798155,
+        1.0740039542268287,
+        0.19727391306821618
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.16990190421234852,
-        1.034402769763416,
-        0.21330202921208313
+        0.17640644658798155,
+        1.0740039542268287,
+        0.19727391306821618
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.053968840161569526,
-        1.5401107905366413,
-        0.0763810828762493
+        -0.041465891797974955,
+        1.5925351386975013,
+        0.008436000420681614
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.053968840161569526,
-        1.5401107905366413,
-        0.0763810828762493
+        0.041465891797974955,
+        1.5925351386975013,
+        0.008436000420681614
       ],
       "kind": "face-reference",
       "normal": [
@@ -75,8 +75,8 @@
     "head": {
       "position": [
         0.0,
-        1.5191229082515867,
-        -0.09651909023396417
+        1.5772811694925406,
+        -0.12440843070986778
       ],
       "kind": "head-reference"
     },
@@ -84,31 +84,31 @@
       "position": [
         0.0,
         0.0,
-        -0.06153928642553947
+        -0.08808945641234217
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.114933641084824,
+        -0.11933377269186986,
         0.0,
-        -0.06153928642553947
+        -0.08808945641234217
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.114933641084824,
+        0.11933377269186986,
         0.0,
-        -0.06153928642553947
+        -0.08808945641234217
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
         0.0,
-        1.0194114252740911,
-        0.4831462300199307
+        1.058438679527889,
+        0.477448857649128
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -121,7 +121,7 @@
       "position": [
         0.0,
         0.05,
-        0.27576596458427016
+        0.26212922431379765
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,7 +137,8 @@
     "coat 역할 의상",
     "both 정적 자세",
     "stethoscope 착용 소품",
-    "board 역할 소품"
+    "board 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "coat",
@@ -146,7 +147,7 @@
     "secondary": "stethoscope",
     "pose": "both"
   },
-  "visualSignature": "둥근 곱슬 머리 · coat 역할 의상 · both 정적 자세 · stethoscope 착용 소품 · board 역할 소품",
+  "visualSignature": "둥근 곱슬 머리 · coat 역할 의상 · both 정적 자세 · stethoscope 착용 소품 · board 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -154,13 +155,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "7100bf3026e9e928db523dc0250a5f3b68a328216a5786d017fa5273101090b2",
-  "fileSHA256": "7378030c72c30ab2174f9d02030a4ebda36fcf9096cd1ebb791c5463645b73d9",
+  "geometrySHA256": "f121adb71b4ff7a144ad422fb909505136c834c79065ecbcf7053f6c6aec1ad2",
+  "fileSHA256": "f2e56dbf2e8a9052c996ea569181e1edd01476c384293ed8af5bf4b0ba6660a4",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "043-doctor/ew3d-c132-doctor-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

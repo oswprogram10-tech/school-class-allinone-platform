@@ -1,0 +1,52 @@
+{
+  "number": 1053,
+  "assetId": "ew3d-bld-cct-t05-03-a-v1",
+  "candidateId": "T05-03",
+  "groupId": "T05",
+  "domain": "교통",
+  "family": "철도 정비·운영",
+  "name": "고속열차 정비동",
+  "koreanName": "고속열차 정비동",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "rail-garage",
+  "interiorType": "workshop",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "다중 선로문·긴 정비베이·작업 피트",
+  "sourceRefs": [
+    "rail",
+    "transport"
+  ],
+  "glb": "T05/ew3d-bld-cct-t05-03-a-v1.glb",
+  "preview": "T05/ew3d-bld-cct-t05-03-a-v1-preview.png",
+  "rearPreview": "T05/ew3d-bld-cct-t05-03-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 8.14,
+    "depth": 7.022,
+    "height": 4.1983
+  },
+  "dimensions": {
+    "width": 8.14,
+    "depth": 7.022,
+    "height": 4.1983
+  },
+  "entrance": {
+    "x": -3.42,
+    "y": 0.18,
+    "z": 3.464,
+    "side": "+Z"
+  },
+  "triangles": 676,
+  "bytes": 91444,
+  "geometrySHA256": "077c3390b65fe960e304d6f2001463d10cb6235498dbc7ff5d47a29bcc7dd9b0",
+  "fileSHA256": "b3b9566e8f57dcc070f670f19f8c6d3254b948221b6bf5f995788f24ddd67706",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

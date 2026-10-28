@@ -1,0 +1,52 @@
+{
+  "number": 1122,
+  "assetId": "ew3d-bld-cct-t08-05-b-v1",
+  "candidateId": "T08-05",
+  "groupId": "T08",
+  "domain": "교통",
+  "family": "자동차 에너지·정비·판매",
+  "name": "자동차 정비공장",
+  "koreanName": "자동차 정비공장",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "garage",
+  "interiorType": "workshop",
+  "assetUnit": "독립 건물",
+  "visualFocus": "캐노피·정비베이·차량 진출입",
+  "sourceRefs": [
+    "transport",
+    "industry"
+  ],
+  "glb": "T08/ew3d-bld-cct-t08-05-b-v1.glb",
+  "preview": "T08/ew3d-bld-cct-t08-05-b-v1-preview.png",
+  "rearPreview": "T08/ew3d-bld-cct-t08-05-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 10.1808,
+    "depth": 6.8915,
+    "height": 4.73
+  },
+  "dimensions": {
+    "width": 10.1808,
+    "depth": 6.8915,
+    "height": 4.73
+  },
+  "entrance": {
+    "x": 4.1404,
+    "y": 0.18,
+    "z": 2.54306,
+    "side": "+Z"
+  },
+  "triangles": 919,
+  "bytes": 122136,
+  "geometrySHA256": "5482f43784230a3c48253ed10ea0132bc32b4f5a9bece31a5eccd7d0a65bad1f",
+  "fileSHA256": "c5b42ad557a2adaa02e07fb7c03d7e12392a21a8cae022a8bb205f5fd430bb8a",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

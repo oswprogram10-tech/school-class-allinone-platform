@@ -1,0 +1,69 @@
+{
+  "number": 279,
+  "researchId": "MF-400",
+  "assetId": "ew3d-fac-mf-400-v1",
+  "name": "활주로 시정관측 설비",
+  "field": "교통",
+  "family": "transport",
+  "group": "equipment.facility.transport",
+  "features": "광학 센서 쌍·계측함",
+  "drawnFunctionalFeatures": [
+    "고유 기능 조형 활주로 시정관측 설비",
+    "광학 센서 쌍·계측함"
+  ],
+  "assetUnit": "옥외 고정 설비",
+  "catalogueCategory": "outdoor-equipment",
+  "glb": "../../street-furniture/facility-expansion-20261027/transport/ew3d-fac-mf-400-v1.glb",
+  "gamePath": "assets/library/street-furniture/facility-expansion-20261027/transport/ew3d-fac-mf-400-v1.glb",
+  "dimensions": {
+    "width": 5.0,
+    "depth": 3.0,
+    "height": 1.85
+  },
+  "entrance": null,
+  "interiorType": null,
+  "triangles": 60,
+  "bytes": 11552,
+  "geometrySHA256": "ee276ee2e081bcad69218ff544ea1bcd991ab47a1a1078b9fc0a7db92ae595a9",
+  "fileSHA256": "0f214bbc5ff8173fe537d4c7197ebe4c9c94841f69dea2f8e9b57c597780fb3a",
+  "preview": "../../street-furniture/facility-expansion-20261027/transport/ew3d-fac-mf-400-v1-oblique.png",
+  "frontPreview": "../../street-furniture/facility-expansion-20261027/transport/ew3d-fac-mf-400-v1-front.png",
+  "sidePreview": "../../street-furniture/facility-expansion-20261027/transport/ew3d-fac-mf-400-v1-side.png",
+  "sourceRefs": [
+    "faa",
+    "faalights"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": false,
+  "koreanName": "활주로 시정관측 설비",
+  "dimensionsGameUnits": {
+    "width": 5.0,
+    "depth": 3.0,
+    "height": 1.85
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": false,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "정해진 부지 경계와 고정 설비만. 차량·선박·크레인 애니메이션·실제 운영 기능은 별도 작업.",
+  "comparison": {
+    "name": "항공관제탑 · A · 기본형",
+    "id": "model:ew3d-bld-cct-t11-04-a-v1",
+    "assetId": "ew3d-bld-cct-t11-04-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/T11/ew3d-bld-cct-t11-04-a-v1.glb"
+  },
+  "differences": "보유 명세의 ‘항공관제탑’와 비교해 광학 센서 쌍·계측함의 전용 구성은 명시되지 않았다. 별도 공정·장치와 배치 단위를 가진 후보로 분류했다. 메시를 직접 대조하면 일부가 이미 표현되어 있을 수 있다.",
+  "collisionRecommendation": "blocking conservative equipment footprint; no runtime operation"
+}

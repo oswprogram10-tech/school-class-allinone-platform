@@ -1,0 +1,52 @@
+{
+  "number": 728,
+  "assetId": "ew3d-bld-cct-l09-10-b-v1",
+  "candidateId": "L09-10",
+  "groupId": "L09",
+  "domain": "문화·여가",
+  "family": "주민·청소년 문화",
+  "name": "주민예술회관",
+  "koreanName": "주민예술회관",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "community",
+  "interiorType": "learning",
+  "assetUnit": "독립 건물",
+  "visualFocus": "다목적실·열린 로비·작은 공연실",
+  "sourceRefs": [
+    "culture",
+    "bca"
+  ],
+  "glb": "L09/ew3d-bld-cct-l09-10-b-v1.glb",
+  "preview": "L09/ew3d-bld-cct-l09-10-b-v1-preview.png",
+  "rearPreview": "L09/ew3d-bld-cct-l09-10-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 8.0328,
+    "depth": 5.6411,
+    "height": 5.17
+  },
+  "dimensions": {
+    "width": 8.0328,
+    "depth": 5.6411,
+    "height": 5.17
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.02055,
+    "side": "+Z"
+  },
+  "triangles": 591,
+  "bytes": 80788,
+  "geometrySHA256": "a2cac218fbc455239e64d5bea4b76d9292deae8ce6f5467a7d1907fd829f1bca",
+  "fileSHA256": "e6afd393b425f88364e75f2bf88d29698be765d9a4799fe25db78ebb88514c7e",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

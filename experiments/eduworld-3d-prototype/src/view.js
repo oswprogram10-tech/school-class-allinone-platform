@@ -2,21 +2,21 @@
  'use strict';const T=window.THREE,M=window.EduMap,X=window.EduTerrain;
  class WorldView{
   constructor(canvas,{editor=false,onAssetError=()=>{}}={}){
-   this.canvas=canvas;this.editor=editor;this.onAssetError=onAssetError;this.models=new Map();this.pendingModels=new Map();this.assetErrors=new Set();this.modelTimings=new Map();this.sharedMaterials=new Set();this.modelUseClock=0;this.disposed=false;this.low=false;this.overview=false;this.hash=null;this.layerKey='';this.processKey='none';this.positions=new Map();this.targets=[];this.frames=[];this.started=performance.now();this.firstFrame=null;this.raf=null;this.zoom=1;this.yaw=0;this.tilt=.72;this.drag=null;this.labels=[];
+   this.canvas=canvas;this.editor=editor;this.onAssetError=onAssetError;this.models=new Map();this.pendingModels=new Map();this.assetErrors=new Set();this.modelTimings=new Map();this.sharedMaterials=new Set();this.modelUseClock=0;this.disposed=false;this.low=false;this.overview=false;this.hash=null;this.layerKey='';this.processKey='none';this.positions=new Map();this.targets=[];this.frames=[];this.started=performance.now();this.firstFrame=null;this.raf=null;this.zoom=1;this.yaw=0;this.tilt=.72;this.drag=null;this.labels=[];this.followTeacher=false;this.editorWalk=false;this.editorWalkPos=null;
    this.box=new T.BoxGeometry(1,1,1);this.sphere=new T.SphereGeometry(1,10,8);this.tree=new T.IcosahedronGeometry(1,0);this.cone=new T.ConeGeometry(1,1,9);this.pyr=new T.ConeGeometry(1,1,4);this.geo=new Set([this.box,this.sphere,this.tree,this.cone,this.pyr]);
    this.renderer=new T.WebGLRenderer({canvas,antialias:true});this.renderer.outputEncoding=T.sRGBEncoding;this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=.95;
    this.camera=new T.OrthographicCamera(-30,30,30,-30,.1,1800);this.dummy=new T.Object3D();this.previous=null;this.frame=this.frame.bind(this);this.resize=this.resize.bind(this);window.addEventListener('resize',this.resize);
    this.wheel=event=>{event.preventDefault();this.zoom=Math.max(.22,Math.min(4,this.zoom*Math.exp(event.deltaY*.001)));};
-   this.down=event=>{this.drag={id:event.pointerId,x:event.clientX,y:event.clientY};canvas.setPointerCapture(event.pointerId);};
-   this.move=event=>{if(this.drag?.id!==event.pointerId)return;this.yaw-=(event.clientX-this.drag.x)*.007;this.tilt=Math.max(.35,Math.min(1.4,this.tilt+(event.clientY-this.drag.y)*.005));this.drag.x=event.clientX;this.drag.y=event.clientY;};
+   this.down=event=>{if(this.placementMode&&event.button===0&&!event.altKey)return;this.drag={id:event.pointerId,x:event.clientX,y:event.clientY,pan:event.button===1||event.button===2||event.shiftKey};canvas.setPointerCapture(event.pointerId);};
+   this.move=event=>{if(this.drag?.id!==event.pointerId)return;const dx=event.clientX-this.drag.x,dy=event.clientY-this.drag.y;if(this.drag.pan){const k=(this.camera.right-this.camera.left)/this.width;this.panX=(this.panX||0)+(-dx*Math.cos(this.yaw)-dy*Math.sin(this.yaw))*k;this.panZ=(this.panZ||0)+(dx*Math.sin(this.yaw)-dy*Math.cos(this.yaw))*k;}else{this.yaw-=dx*.007;this.tilt=Math.max(.35,Math.min(1.4,this.tilt+dy*.005));}this.drag.x=event.clientX;this.drag.y=event.clientY;};
    this.up=()=>{this.drag=null;};
    canvas.addEventListener('wheel',this.wheel,{passive:false});canvas.addEventListener('pointerdown',this.down);canvas.addEventListener('pointermove',this.move);for(const name of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(name,this.up);canvas.style.touchAction='none';
    this.observer=typeof ResizeObserver==='function'?new ResizeObserver(this.resize):null;this.observer?.observe(canvas);this.resize();this.raf=requestAnimationFrame(this.frame);
   }
   mat(color){return new T.MeshStandardMaterial({color:new T.Color(color).convertSRGBToLinear(),roughness:1});}
   resize(){const bounds=this.canvas.getBoundingClientRect();this.width=Math.max(1,bounds.width);this.height=Math.max(1,bounds.height);this.renderer.setPixelRatio(this.low?.8:Math.min(devicePixelRatio||1,1.5));this.renderer.setSize(this.width,this.height,false);}
-  disposeScene(){if(!this.scene)return;const mats=new Set(),geos=new Set();this.scene.traverse(item=>{if(item.material)mats.add(item.material);if(item.geometry&&!this.geo.has(item.geometry))geos.add(item.geometry);if(item.isInstancedMesh&&typeof item.dispose==='function')item.dispose();});mats.forEach(item=>{if(this.sharedMaterials.has(item))return;item.map?.dispose();item.dispose();});geos.forEach(item=>item.dispose());this.labels=[];}
-  mesh(positions,colors,material){const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));if(colors)geometry.setAttribute('color',new T.Float32BufferAttribute(colors,3));geometry.computeVertexNormals();this.scene.add(new T.Mesh(geometry,material));}
+  disposeScene(){this.hidePlacement();if(!this.scene)return;const mats=new Set(),geos=new Set();this.scene.traverse(item=>{if(item.material)mats.add(item.material);if(item.geometry&&!this.geo.has(item.geometry))geos.add(item.geometry);if(item.isInstancedMesh&&typeof item.dispose==='function')item.dispose();});mats.forEach(item=>{if(this.sharedMaterials.has(item))return;item.map?.dispose();item.dispose();});geos.forEach(item=>item.dispose());this.labels=[];}
+  mesh(positions,colors,material){const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));if(colors)geometry.setAttribute('color',new T.Float32BufferAttribute(colors,3));geometry.computeVertexNormals();const mesh=new T.Mesh(geometry,material);this.scene.add(mesh);return mesh;}
   terrain(world){
    const terrain=world.terrain,{minX,minZ}=world.bounds,w=terrain.width,h=terrain.depth,preset=world.map.terrain,vertices=[],colors=[],walls=[];const color=new T.Color();
    const point=(i,j)=>[minX+i*M.CELL,terrain.heights[j*(w+1)+i],minZ+j*M.CELL];
@@ -28,12 +28,96 @@
    const active=(i,j)=>i>=0&&j>=0&&i<w&&j<h&&terrain.cells[j*w+i];
    const wall=(a,b)=>{const floor=-.8;walls.push(...a,a[0],floor,a[2],...b,...b,a[0],floor,a[2],b[0],floor,b[2]);};
    for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(active(i,j)){const a=point(i,j),b=point(i+1,j),c=point(i,j+1),d=point(i+1,j+1),sandy=!active(i,j-1)||!active(i,j+1)||!active(i-1,j)||!active(i+1,j);append(a,c,b,sandy);append(b,c,d,sandy);if(!active(i,j-1))wall(b,a);if(!active(i,j+1))wall(c,d);if(!active(i-1,j))wall(a,c);if(!active(i+1,j))wall(d,b);}
-   this.mesh(vertices,colors,new T.MeshStandardMaterial({vertexColors:true,roughness:1}));this.mesh(walls,null,this.mat(0x9c9879));
+   this.groundMesh=this.mesh(vertices,colors,new T.MeshStandardMaterial({vertexColors:true,roughness:1}));this.mesh(walls,null,this.mat(0x9c9879));
    const waterMat=this.mat(0x94bcc0);waterMat.transparent=true;waterMat.opacity=.72;const water=new T.Mesh(new T.PlaneGeometry((w+5)*M.CELL,(h+5)*M.CELL),waterMat);water.rotation.x=-Math.PI/2;water.position.set((world.bounds.minX+world.bounds.maxX)/2,-.65,(world.bounds.minZ+world.bounds.maxZ)/2);this.scene.add(water);
    if(world.seafloor)this.buildSeafloor(world);
    this.buildCaveInterior(world);
-   const ribbon=(width,offset)=>{const positions=[];for(const edge of world.segments){const pts=(edge.points&&edge.points.length>=2)?edge.points:[edge.a,edge.b];const w=edge.width?(width*edge.width/6.4):width;for(let s=0;s+1<pts.length;s++){const pA=pts[s],pB=pts[s+1],length=Math.hypot(pB.x-pA.x,pB.z-pA.z);if(length<1e-6)continue;const dx=(pB.x-pA.x)/length,dz=(pB.z-pA.z)/length,n=Math.ceil(length/1.5);const p=(along,across)=>{const x=pA.x+dx*along-dz*across,z=pA.z+dz*along+dx*across;return [x,M.heightAt(world,x,z)+offset,z];};for(let i=0;i<n;i++)for(const [left,right]of [[-w/2,0],[0,w/2]]){const a=p(length*i/n,left),b=p(length*(i+1)/n,left),c=p(length*i/n,right),d=p(length*(i+1)/n,right);positions.push(...a,...c,...b,...b,...c,...d);}}}return positions;};
+   const ribbon=(width,offset)=>{const positions=[];for(const edge of world.segments){if(edge.type==='bridge'||edge.type==='ramp')continue;const pts=(edge.points&&edge.points.length>=2)?edge.points:[edge.a,edge.b];const w=edge.width?(width*edge.width/6.4):width;for(let s=0;s+1<pts.length;s++){const pA=pts[s],pB=pts[s+1],length=Math.hypot(pB.x-pA.x,pB.z-pA.z);if(length<1e-6)continue;const dx=(pB.x-pA.x)/length,dz=(pB.z-pA.z)/length,n=Math.ceil(length/1.5);const p=(along,across)=>{const x=pA.x+dx*along-dz*across,z=pA.z+dz*along+dx*across;return [x,M.heightAt(world,x,z)+offset,z];};for(let i=0;i<n;i++)for(const [left,right]of [[-w/2,0],[0,w/2]]){const a=p(length*i/n,left),b=p(length*(i+1)/n,left),c=p(length*i/n,right),d=p(length*(i+1)/n,right);positions.push(...a,...c,...b,...b,...c,...d);}}}return positions;};
    this.mesh(ribbon(6.4,.08),null,this.mat(0xd9d2bd));this.mesh(ribbon(4.6,.115),null,this.mat(0x7d897e));
+  }
+  buildBridgeStructures(world){
+   if(!world.segments||!world.segments.length)return;
+   const deckPositions=[],railingPositions=[],pillarPositions=[];
+   const addBox=(positions,cx,cy,cz,sx,sy,sz,rotY=0)=>{
+     const hx=sx/2,hy=sy/2,hz=sz/2,c=Math.cos(rotY),s=Math.sin(rotY);
+     const rot=(lx,lz)=>[cx+lx*c+lz*s,cz-lx*s+lz*c];
+     const p000=[...rot(-hx,-hz),cy-hy],p100=[...rot(hx,-hz),cy-hy],p010=[...rot(-hx,-hz),cy+hy],p110=[...rot(hx,-hz),cy+hy];
+     const p001=[...rot(-hx,hz),cy-hy],p101=[...rot(hx,hz),cy-hy],p011=[...rot(-hx,hz),cy+hy],p111=[...rot(hx,hz),cy+hy];
+     const v=(p,y)=>[p[0],y,p[1]];
+     const quad=(pA,pB,pC,pD)=>{positions.push(...pA,...pB,...pC,...pA,...pC,...pD);};
+     quad(v(p010,cy+hy),v(p110,cy+hy),v(p111,cy+hy),v(p011,cy+hy));
+     quad(v(p000,cy-hy),v(p001,cy-hy),v(p101,cy-hy),v(p100,cy-hy));
+     quad(v(p001,cy-hy),v(p011,cy+hy),v(p111,cy+hy),v(p101,cy-hy));
+     quad(v(p000,cy-hy),v(p100,cy-hy),v(p110,cy+hy),v(p010,cy+hy));
+     quad(v(p000,cy-hy),v(p010,cy+hy),v(p011,cy+hy),v(p001,cy-hy));
+     quad(v(p100,cy-hy),v(p101,cy-hy),v(p111,cy+hy),v(p110,cy+hy));
+   };
+   const elevatedRibbon=(width,offset)=>{
+     const positions=[];
+     for(const edge of world.segments){
+       if(edge.type!=='bridge'&&edge.type!=='ramp')continue;
+       const pts=(edge.points&&edge.points.length>=2)?edge.points:[edge.a,edge.b];
+       const w=edge.width?(width*edge.width/6.4):width;
+       for(let s=0;s+1<pts.length;s++){
+         const pA=pts[s],pB=pts[s+1],length=Math.hypot(pB.x-pA.x,pB.z-pA.z);
+         if(length<1e-6)continue;
+         const dx=(pB.x-pA.x)/length,dz=(pB.z-pA.z)/length,n=Math.ceil(length/1.5);
+         const yA=pA.y!==undefined?pA.y:M.heightAt(world,pA.x,pA.z);
+         const yB=pB.y!==undefined?pB.y:M.heightAt(world,pB.x,pB.z);
+         const p=(along,across)=>{
+           const x=pA.x+dx*along-dz*across,z=pA.z+dz*along+dx*across;
+           const t=along/length,y=yA+(yB-yA)*t+offset;
+           return [x,y,z];
+         };
+         for(let i=0;i<n;i++)for(const [left,right]of [[-w/2,0],[0,w/2]]){
+           const a=p(length*i/n,left),b=p(length*(i+1)/n,left),c=p(length*i/n,right),d=p(length*(i+1)/n,right);
+           positions.push(...a,...c,...b,...b,...c,...d);
+         }
+       }
+     }
+     return positions;
+   };
+   for(const edge of world.segments){
+     if(edge.type!=='bridge'&&edge.type!=='ramp')continue;
+     const pts=(edge.points&&edge.points.length>=2)?edge.points:[edge.a,edge.b];
+     const w=edge.width||6.4;
+     for(let s=0;s+1<pts.length;s++){
+       const pA=pts[s],pB=pts[s+1],dx=pB.x-pA.x,dz=pB.z-pA.z,len=Math.hypot(dx,dz);
+       if(len<1e-6)continue;
+       const angle=Math.atan2(dx,dz);
+       const yA=pA.y!==undefined?pA.y:M.heightAt(world,pA.x,pA.z);
+       const yB=pB.y!==undefined?pB.y:M.heightAt(world,pB.x,pB.z);
+       const cx=(pA.x+pB.x)/2,cz=(pA.z+pB.z)/2,cy=(yA+yB)/2;
+       addBox(deckPositions,cx,cy-0.2,cz,w+0.3,0.4,len,angle);
+       const nx=-Math.cos(angle)*(w/2+0.05),nz=Math.sin(angle)*(w/2+0.05);
+       addBox(railingPositions,cx+nx,cy+0.28,cz+nz,0.18,0.55,len,angle);
+       addBox(railingPositions,cx-nx,cy+0.28,cz-nz,0.18,0.55,len,angle);
+     }
+     if(edge.type==='bridge'){
+       const pts=(edge.points&&edge.points.length>=2)?edge.points:[edge.a,edge.b];
+       const pillarStep=12;
+       for(let s=0;s+1<pts.length;s++){
+         const pA=pts[s],pB=pts[s+1],len=Math.hypot(pB.x-pA.x,pB.z-pA.z);
+         const yA=pA.y!==undefined?pA.y:M.heightAt(world,pA.x,pA.z);
+         const yB=pB.y!==undefined?pB.y:M.heightAt(world,pB.x,pB.z);
+         const count=Math.max(1,Math.round(len/pillarStep));
+         for(let k=0;k<=count;k++){
+           const t=k/count,px=pA.x+(pB.x-pA.x)*t,pz=pA.z+(pB.z-pA.z)*t;
+           const topY=(yA+(yB-yA)*t)-0.4,bottomY=M.heightAt(world,px,pz);
+           const pillarHeight=topY-bottomY;
+           if(pillarHeight>0.6){
+             addBox(pillarPositions,px,bottomY+pillarHeight/2,pz,1.1,pillarHeight,1.1,0);
+           }
+         }
+       }
+     }
+   }
+   if(deckPositions.length)this.mesh(deckPositions,null,this.mat(0xb5a995));
+   const borderPos=elevatedRibbon(6.4,0.02),asphaltPos=elevatedRibbon(4.6,0.04);
+   if(borderPos.length)this.mesh(borderPos,null,this.mat(0xd9d2bd));
+   if(asphaltPos.length)this.mesh(asphaltPos,null,this.mat(0x7d897e));
+   if(railingPositions.length)this.mesh(railingPositions,null,this.mat(0x5a6358));
+   if(pillarPositions.length)this.mesh(pillarPositions,null,this.mat(0x9a8f7c));
   }
   buildSeafloor(world){
    // Depth field over water cells only; contour lines via marching squares on the
@@ -169,17 +253,18 @@
    }
    this.derived=derived;this.world=world;this.scene=new T.Scene();this.scene.background=new T.Color(0xdce5d4);this.scene.add(new T.HemisphereLight(0xfff5e0,0x8ca178,1.1));const sun=new T.DirectionalLight(0xffefd2,1.0);sun.position.set(-80,130,60);this.scene.add(sun);
    const batches=new Map(),glbBatches=new Map(),add=(shape,color,x,y,z,sx,sy,sz,rotation=0)=>{const key=shape+':'+color;if(!batches.has(key))batches.set(key,{shape,color,rows:[]});batches.get(key).rows.push({x,y,z,sx,sy,sz,rotation});};
-   const ground=(x,z)=>M.heightAt(world,x,z);if(world.terrain)this.terrain(world);else{add('box',0xb8ca9e,0,-.2,0,84,.2,84);for(const line of world.roads){add('box',0xd9d2bd,line,-.08,0,6.4,.1,84);add('box',0xd9d2bd,0,-.08,line,84,.1,6.4);add('box',0x7d897e,line,0,0,4.6,.08,84);add('box',0x7d897e,0,0,line,84,.08,4.6);}}
-   const foundation=(x,z,width,depth,base,rotation=0)=>{if(!world.terrain)return;const bottom=Math.min(...[-1,1].flatMap(dx=>[-1,1].map(dz=>ground(x+dx*width/2*Math.cos(rotation)-dz*depth/2*Math.sin(rotation),z+dx*width/2*Math.sin(rotation)+dz*depth/2*Math.cos(rotation)))));if(base-bottom>.03)add('box',0xb7af98,x,(base+bottom)/2,z,width,base-bottom+.08,depth,rotation);};
+   const ground=(x,z)=>M.heightAt(world,x,z);if(world.terrain){this.terrain(world);this.buildBridgeStructures(world);}else{add('box',0xb8ca9e,0,-.2,0,84,.2,84);for(const line of world.roads){add('box',0xd9d2bd,line,-.08,0,6.4,.1,84);add('box',0xd9d2bd,0,-.08,line,84,.1,6.4);add('box',0x7d897e,line,0,0,4.6,.08,84);add('box',0x7d897e,0,0,line,84,.08,4.6);}}
+   const foundation=(x,z,width,depth,base,rotation=0)=>{if(!world.terrain)return;const bottom=Math.min(...[-1,1].flatMap(dx=>[-1,1].map(dz=>ground(x+dx*width/2*Math.cos(rotation)+dz*depth/2*Math.sin(rotation),z-dx*width/2*Math.sin(rotation)+dz*depth/2*Math.cos(rotation)))));if(base-bottom>.03)add('box',0xb7af98,x,(base+bottom)/2,z,width,base-bottom+.08,depth,rotation);};
    for(const b of world.buildings){if(lesson.assets.some(a=>{if(a.type!=='building')return false;const spec=window.EduAssets?.get(a.assetId||'builtin:building'),width=spec?.collision?.width||4.5,depth=spec?.collision?.depth||4.5;return Math.abs(a.x-b.x)<(width+b.width)/2&&Math.abs(a.z-b.z)<(depth+b.depth)/2;}))continue;const base=b.baseY||0;foundation(b.x,b.z,b.width,b.depth,base);add('box',b.color,b.x,base+b.height/2,b.z,b.width,b.height,b.depth);add('box',0xe4ddca,b.x,base+b.height+.1,b.z,b.width+.2,.2,b.depth+.2);add('box',0x7f9c94,b.x,base+1.7,b.z+b.depth/2,.6*b.width,.7,.1);}
-   for(const item of [...world.trees,...lesson.assets.filter(a=>a.type==='tree').map(a=>({...a,baseY:ground(a.x,a.z),scale:.8*(a.scale||1),color:0x799969}))]){const base=item.baseY||0;add('box',0x9e805c,item.x,base+.5,item.z,.25,1,.25);add('tree',item.color,item.x,base+1.8*item.scale,item.z,1.3*item.scale,1.6*item.scale,1.3*item.scale);}
+   const cleared=new Set(lesson.clearedTrees||[]);const activeTrees=(world.trees||[]).filter(t=>!cleared.has(t.id));
+    for(const item of [...activeTrees,...lesson.assets.filter(a=>a.type==='tree').map(a=>({...a,baseY:ground(a.x,a.z),scale:.8*(a.scale||1),color:0x799969}))]){const base=item.baseY||0;add('box',0x9e805c,item.x,base+.5,item.z,.25,1,.25);add('tree',item.color,item.x,base+1.8*item.scale,item.z,1.3*item.scale,1.6*item.scale,1.3*item.scale);}
    for(const asset of lesson.assets){
     const scale=asset.scale||1,rotation=(asset.rotation||0)*Math.PI/180,groundY=ground(asset.x,asset.z),spec=window.EduAssets?.get(asset.assetId||'builtin:'+asset.type);
     if(spec?.glb){
      const model=this.models.get(spec.id);
      if(!model){this.requestModel(spec);continue;}
      const width=spec.collision.width*scale,depth=spec.collision.depth*scale,c=Math.cos(rotation),s=Math.sin(rotation);
-     const base=Math.max(...[-1,1].flatMap(dx=>[-1,1].map(dz=>ground(asset.x+dx*width/2*c-dz*depth/2*s,asset.z+dx*width/2*s+dz*depth/2*c))))+.02;
+     const base=Math.max(...[-1,1].flatMap(dx=>[-1,1].map(dz=>ground(asset.x+dx*width/2*c+dz*depth/2*s,asset.z-dx*width/2*s+dz*depth/2*c))))+.02;
      foundation(asset.x,asset.z,width,depth,base,rotation);
      model.lastUsed=++this.modelUseClock;const modelScale=scale*(spec.glb.modelScale||spec.modelScale||1),placement=new T.Matrix4().compose(new T.Vector3(asset.x,base,asset.z),new T.Quaternion().setFromEuler(new T.Euler(0,rotation,0)),new T.Vector3(modelScale,modelScale,modelScale));
      for(const mesh of model.meshes){if(!glbBatches.has(mesh))glbBatches.set(mesh,[]);const matrix=placement.clone().multiply(mesh.matrixWorld);if(spec.walkSurface?.roofNode===mesh.parent?.name)matrix.walkInstanceId=asset.id;glbBatches.get(mesh).push(matrix);}
@@ -299,8 +384,21 @@
    for(const b of window.EduSpaces?.bindingList(lesson)||[]){const r=window.EduSpaces.resolve(lesson,b.instanceId);if(r)this.label('출입 · '+r.spec.name,r.outside.x,ground(r.outside.x,r.outside.z)+3.1,r.outside.z);}
    for(const point of lesson.landmarks)this.label(point.name,point.x,ground(point.x,point.z)+3.5,point.z);
    this.bodies=new T.InstancedMesh(this.sphere,this.mat(0x4c805f),30);this.heads=new T.InstancedMesh(this.sphere,this.mat(0xd4ab7d),30);this.bodies.frustumCulled=this.heads.frustumCulled=false;this.scene.add(this.bodies,this.heads);
+    this.teacherGroup=new T.Group();
+    const tBody=new T.Mesh(this.sphere,this.mat(0x845ec2));tBody.position.set(0,1.2,0);tBody.scale.set(.48,.7,.38);
+    const tHead=new T.Mesh(this.sphere,this.mat(0xd4ab7d));tHead.position.set(0,2.1,0);tHead.scale.set(.35,.35,.35);
+    this.teacherGroup.add(tBody,tHead);
+    this.teacherGroup.visible=false;this.scene.add(this.teacherGroup);
+    this.teacherLabelSprite=this.createTeacherSprite();
+    this.teacherGroup.add(this.teacherLabelSprite);
    this.voxels=new T.InstancedMesh(this.box,this.mat(0xc8a16a),27);this.voxels.frustumCulled=false;this.scene.add(this.voxels);this.workBase=Math.max(...[-2,2].flatMap(x=>[4,8].map(z=>ground(x,z))))+.15;
    this.marker=new T.Mesh(new T.TorusGeometry(.8,.06,6,30),new T.MeshBasicMaterial({color:0xb28a31}));this.marker.rotation.x=Math.PI/2;this.scene.add(this.marker);this.me=new T.Mesh(new T.TorusGeometry(.6,.055,6,24),new T.MeshBasicMaterial({color:0x447f79}));this.me.rotation.x=Math.PI/2;this.scene.add(this.me);
+  }
+  createTeacherSprite(){
+   const canvas=document.createElement('canvas');canvas.width=256;canvas.height=64;
+   const ctx=canvas.getContext('2d');ctx.fillStyle='#fffdf0';ctx.fillRect(0,0,256,64);ctx.fillStyle='#65459a';ctx.font='700 28px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(this.editor?'걸어보기':'선생님',128,32);
+   const map=new T.CanvasTexture(canvas);map.encoding=T.sRGBEncoding;
+   const sprite=new T.Sprite(new T.SpriteMaterial({map,depthTest:false,depthWrite:false}));sprite.position.set(0,3,0);sprite.scale.set(3.2,.8,1);return sprite;
   }
   trimModels(lesson){
    const active=new Set((lesson.assets||[]).map(a=>window.EduAssets?.get(a.assetId)?.id).filter(Boolean));
@@ -313,7 +411,23 @@
   prepareInterior(profileId){if(!this.interiorView)this.interiorView=new window.EduInteriorView();return this.interiorView.prepare(profileId);}
   interiorError(profileId){return this.interiorView?.errors.get(profileId)||null;}
   setLow(value){this.low=value;this.resize();}
-  resetCamera(){this.zoom=1;this.yaw=0;this.tilt=.72;}
+  resetCamera(){this.zoom=1;this.yaw=0;this.tilt=.72;this.panX=0;this.panZ=0;}
+  pickGround(clientX,clientY){
+   if(!this.groundMesh||!this.camera)return null;
+   const r=this.canvas.getBoundingClientRect(),ray=new T.Raycaster();
+   this.scene.updateMatrixWorld(true);this.camera.updateMatrixWorld(true);
+   ray.setFromCamera(new T.Vector2((clientX-r.left)/r.width*2-1,-(clientY-r.top)/r.height*2+1),this.camera);
+   const hit=ray.intersectObject(this.groundMesh,false)[0];return hit?{x:hit.point.x,y:hit.point.y,z:hit.point.z}:null;
+  }
+  showPlacement(point,{width=2,depth=2,rotation=0,points=[],spec=null,scale=1}={}){
+   this.hidePlacement();if(!point||!this.scene)return;
+   const group=new T.Group(),material=new T.MeshBasicMaterial({color:0x68e7d0,transparent:true,opacity:.35,depthWrite:false,side:T.DoubleSide});
+   const box=new T.Mesh(new T.BoxGeometry(width,.25,depth),material);box.position.set(point.x,point.y+.3,point.z);box.rotation.y=rotation;group.add(box);
+   if(points.length>1){const positions=points.map(p=>new T.Vector3(p.x,p.y??M.heightAt(this.world,p.x,p.z)+.35,p.z));group.add(new T.Line(new T.BufferGeometry().setFromPoints(positions),new T.LineBasicMaterial({color:0x68ffe0,depthTest:false})));const ribbon=[];for(let i=1;i<positions.length;i++){const a=positions[i-1],b=positions[i],length=Math.hypot(b.x-a.x,b.z-a.z);if(length<.01)continue;const dx=-(b.z-a.z)/length*width/2,dz=(b.x-a.x)/length*width/2;const p=[a.x-dx,a.y,a.z-dz],q=[a.x+dx,a.y,a.z+dz],r=[b.x-dx,b.y,b.z-dz],s=[b.x+dx,b.y,b.z+dz];ribbon.push(...p,...q,...r,...q,...s,...r);}const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.Float32BufferAttribute(ribbon,3));group.add(new T.Mesh(geometry,new T.MeshBasicMaterial({color:0x53d8b9,transparent:true,opacity:.5,side:T.DoubleSide,depthWrite:false})));}
+   if(spec?.glb){this.requestModel(spec);const model=this.models.get(spec.id);if(model){const placement=new T.Matrix4().compose(new T.Vector3(point.x,point.y+.05,point.z),new T.Quaternion().setFromEuler(new T.Euler(0,rotation,0)),new T.Vector3(scale*(spec.glb.modelScale||spec.modelScale||1),scale*(spec.glb.modelScale||spec.modelScale||1),scale*(spec.glb.modelScale||spec.modelScale||1)));for(const source of model.meshes){const mesh=new T.Mesh(source.geometry,source.material.clone());mesh.material.transparent=true;mesh.material.opacity=.65;mesh.material.depthWrite=false;mesh.matrix.copy(placement).multiply(source.matrixWorld);mesh.matrixAutoUpdate=false;mesh.userData.sharedGeometry=true;group.add(mesh);}}}
+   this.placementPreview=group;this.scene.add(group);
+  }
+  hidePlacement(){if(!this.placementPreview)return;this.placementPreview.traverse(item=>{if(!item.userData.sharedGeometry)item.geometry?.dispose();item.material?.dispose();});this.placementPreview.parent?.remove(this.placementPreview);this.placementPreview=null;}
   frame(time){
    this.raf=requestAnimationFrame(this.frame);const rawDelta=this.previous===null?0:(time-this.previous)/1000,delta=Math.min(rawDelta,.1);this.previous=time;if(!this.scene||this.width<2||this.height<2)return;
    if(this.suspended)return;
@@ -322,13 +436,46 @@
    const focusId=this.state?.actor.role==='student'?window.EduSpaces?.walkFocus(this.lesson,this.world,this.targets.find(t=>t.id===this.selfId)):null;
    if(focusId!==this.walkRoofFocus){this.walkRoofFocus=focusId;for(const batch of this.walkRoofBatches||[]){const visible=batch.matrices.filter(m=>m.walkInstanceId!==focusId);batch.item.count=visible.length;visible.forEach((matrix,i)=>batch.item.setMatrixAt(i,matrix));batch.item.instanceMatrix.needsUpdate=true;}}
    this.bodies.count=this.heads.count=Math.min(this.targets.length,30);this.bodies.instanceMatrix.needsUpdate=this.heads.instanceMatrix.needsUpdate=true;
+    const teacherDemo=this.state?.run?.teacherDemo;
+    if(this.teacherGroup){
+      if(teacherDemo&&teacherDemo.active){
+        this.teacherGroup.visible=true;
+        const ty=Number.isFinite(teacherDemo.y)?teacherDemo.y:ground(teacherDemo.x,teacherDemo.z);
+        let curT=this.positions.get('teacher_demo');
+        if(!curT){curT=new T.Vector3(teacherDemo.x,ty,teacherDemo.z);this.positions.set('teacher_demo',curT);}
+        curT.lerp(new T.Vector3(teacherDemo.x,ty,teacherDemo.z),1-Math.exp(-18*delta));
+        this.teacherGroup.position.set(curT.x,curT.y,curT.z);
+        this.teacherGroup.rotation.set(0,teacherDemo.heading||0,0);
+      }else if(this.editorWalk&&this.editorWalkPos){
+        this.teacherGroup.visible=true;
+        this.teacherGroup.position.set(this.editorWalkPos.x,this.editorWalkPos.y,this.editorWalkPos.z);
+        this.teacherGroup.rotation.set(0,this.editorWalkPos.heading||0,0);
+      }else{
+        this.teacherGroup.visible=false;
+      }
+    }
    const self=this.positions.get(this.selfId)||new T.Vector3(0,ground(0,0),0);this.me.visible=!this.editor;this.me.position.set(self.x,self.y+.2,self.z);this.marker.visible=Boolean(this.goal);if(this.goal)this.marker.position.set(this.goal.x,ground(this.goal.x,this.goal.z)+.22,this.goal.z);
    const cells=this.work||[];this.voxels.count=cells.length;cells.forEach((cell,index)=>{const [x,y,z]=cell.split(',').map(Number);this.dummy.position.set((x-1)*1.15,this.workBase+.6+y*1.15,6+(z-1)*1.15);this.dummy.rotation.set(0,0,0);this.dummy.scale.set(1,1,1);this.dummy.updateMatrix();this.voxels.setMatrixAt(index,this.dummy.matrix);});this.voxels.instanceMatrix.needsUpdate=true;
    if(this.caveViewMode&&this.caveCamera()){for(const label of this.labels)label.scale.set(5.8,1.45,1);this.renderer.render(this.scene,this.camera);if(this.firstFrame===null){this.firstFrame=performance.now()-this.started;this.pageFirstFrame=performance.now();}if(rawDelta>0)this.frames.push(rawDelta*1000);if(this.frames.length>1800)this.frames.shift();return;}
    const bounds=this.world.bounds,extent=bounds?Math.max(bounds.maxX-bounds.minX,bounds.maxZ-bounds.minZ):84;
    const procFocus=this.state?.run?.process?.focus;
-   const focus=procFocus?new T.Vector3(procFocus.x,ground(procFocus.x,procFocus.z),procFocus.z):(this.overview?new T.Vector3(bounds?(bounds.minX+bounds.maxX)/2:0,ground(0,0),bounds?(bounds.minZ+bounds.maxZ)/2:0):new T.Vector3(self.x,self.y,self.z-2));
-   const size=(procFocus?34:(this.overview?extent*.50:21))*this.zoom,aspect=this.width/this.height,distance=procFocus?68:(this.overview?extent*1.4:62);
+   let focus;
+   const isFollowing=Boolean((this.editorWalk&&this.editorWalkPos)||(this.followTeacher&&teacherDemo&&teacherDemo.active));
+   if(this.editorWalk&&this.editorWalkPos){
+     focus=new T.Vector3(this.editorWalkPos.x,this.editorWalkPos.y,this.editorWalkPos.z);
+   }else if(this.followTeacher&&teacherDemo&&teacherDemo.active){
+     const curT=this.positions.get('teacher_demo');
+     const ty=Number.isFinite(teacherDemo.y)?teacherDemo.y:ground(teacherDemo.x,teacherDemo.z);
+     focus=curT?new T.Vector3(curT.x,curT.y,curT.z):new T.Vector3(teacherDemo.x,ty,teacherDemo.z);
+   }else if(procFocus){
+     focus=new T.Vector3(procFocus.x,ground(procFocus.x,procFocus.z),procFocus.z);
+   }else if(this.overview){
+     focus=new T.Vector3(bounds?(bounds.minX+bounds.maxX)/2:0,ground(0,0),bounds?(bounds.minZ+bounds.maxZ)/2:0);
+   }else{
+     focus=new T.Vector3(self.x,self.y,self.z-2);
+   }
+   if(!isFollowing){focus.x+=this.panX||0;focus.z+=this.panZ||0;}
+   const size=(procFocus?34:(this.overview&&!isFollowing?extent*.50:21))*this.zoom,aspect=this.width/this.height,distance=procFocus?68:(this.overview&&!isFollowing?extent*1.4:62);
    this.camera.position.set(focus.x+Math.sin(this.yaw)*Math.cos(this.tilt)*distance,focus.y+Math.sin(this.tilt)*distance,focus.z+Math.cos(this.yaw)*Math.cos(this.tilt)*distance);this.camera.lookAt(focus);Object.assign(this.camera,{left:-size*aspect,right:size*aspect,top:size,bottom:-size});this.camera.updateProjectionMatrix();
    const labelScale=Math.max(1,Math.min(2.5,size/35));for(const label of this.labels)label.scale.set(5.8*labelScale,1.45*labelScale,1);this.renderer.render(this.scene,this.camera);
    if(this.firstFrame===null){this.firstFrame=performance.now()-this.started;this.pageFirstFrame=performance.now();}if(rawDelta>0)this.frames.push(rawDelta*1000);if(this.frames.length>1800)this.frames.shift();

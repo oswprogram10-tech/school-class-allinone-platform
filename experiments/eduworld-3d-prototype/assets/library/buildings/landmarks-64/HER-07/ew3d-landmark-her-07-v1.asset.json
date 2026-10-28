@@ -1,0 +1,179 @@
+{
+  "candidateId": "HER-07",
+  "assetId": "ew3d-landmark-her-07-v1",
+  "phase": 3,
+  "koreanName": "노이슈반슈타인성",
+  "englishName": "Neuschwanstein Castle",
+  "group": "역사·문화유산",
+  "glb": "HER-07/ew3d-landmark-her-07-v1.glb",
+  "preview": "HER-07/ew3d-landmark-her-07-v1-preview.png",
+  "sidePreview": "HER-07/ew3d-landmark-her-07-v1-side.png",
+  "rearPreview": "HER-07/ew3d-landmark-her-07-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 14.4,
+    "depth": 13.8,
+    "height": 14.5
+  },
+  "triangles": 3533,
+  "bytes": 454288,
+  "fileSHA256": "4b9b3d5a01fd0032179d4fb3664939f54bbad61bf00405aff2d086a763bc4e5c",
+  "geometrySHA256": "9672a223e67507646bdaeecdbeec82de08b7842348528fd758c7b3c911a2bea1",
+  "entrance": {
+    "x": 3.8,
+    "y": 0,
+    "z": 1.13167,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "culture",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "주요 탑·연결 본관",
+    "주요 탑과 본관을 먼저 만들고 산지는 분리",
+    "본관 연결동 범위 계획"
+  ],
+  "landmarkStructure": {
+    "connectedCastleWings": true,
+    "majorTurrets": 5,
+    "steepRoofs": true,
+    "scope": "main connected castle; no mountain estate"
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.schloss.bayern.de/englisch/palace/objects/neuschw.htm"
+  ],
+  "sourceScope": "본관 연결동 범위 계획",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "her-07-gothic",
+    "description": "오른쪽 성채 본관 석벽에 붙는 첨두 아치 목재문",
+    "kind": "gothic",
+    "canopy": "pointed",
+    "surround": "cream",
+    "leafMaterial": "walnut",
+    "leafWidth": 1.55,
+    "leafHeight": 2.15,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      3.8,
+      1.255,
+      1.0116678011539209
+    ],
+    "portalBounds": {
+      "min": [
+        2.8449999999999998,
+        0.18,
+        0.060000000000000164
+      ],
+      "max": [
+        4.755,
+        2.5500000000000003,
+        0.9366678011539208
+      ]
+    },
+    "bodyContacts": [
+      [
+        3.211,
+        0.34,
+        0.20000000000000018
+      ],
+      [
+        3.211,
+        0.65,
+        0.20000000000000018
+      ],
+      [
+        3.211,
+        1.05,
+        0.20000000000000018
+      ],
+      [
+        3.211,
+        1.5,
+        0.20000000000000018
+      ],
+      [
+        3.211,
+        1.85,
+        0.20000000000000018
+      ],
+      [
+        3.8,
+        0.34,
+        0.20000000000000018
+      ],
+      [
+        3.8,
+        0.65,
+        0.20000000000000018
+      ],
+      [
+        3.8,
+        1.05,
+        0.20000000000000018
+      ],
+      [
+        3.8,
+        1.5,
+        0.20000000000000018
+      ],
+      [
+        3.8,
+        1.85,
+        0.20000000000000018
+      ],
+      [
+        4.389,
+        0.34,
+        0.8166678011539208
+      ],
+      [
+        4.389,
+        0.65,
+        0.8166678011539208
+      ],
+      [
+        4.389,
+        1.05,
+        0.8166678011539208
+      ],
+      [
+        4.389,
+        1.5,
+        0.8166678011539208
+      ],
+      [
+        4.389,
+        1.85,
+        0.8166678011539208
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 2788,
+      "matchedOriginalBodyTriangles": 2788,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.10600000000000032
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      6.9190000000000005
+    ]
+  }
+}

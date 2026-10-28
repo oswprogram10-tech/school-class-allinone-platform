@@ -27,18 +27,31 @@
   "preview": "109-narrow-mouthed-toad/ew3d-a160-narrow-mouthed-toad-001-v1-preview.png",
   "dimensionsGameUnits": {
     "width": 0.0709,
-    "depth": 0.0608,
+    "depth": 0.0619,
     "height": 0.0376
   },
-  "triangles": 2214,
-  "bytes": 290192,
+  "triangles": 3438,
+  "bytes": 447120,
   "frontAxis": "+Z",
   "anchors": {
+    "eye.left": {
+      "position": [
+        -0.01234354659192586,
+        0.03612514417946041,
+        0.029323710042180488
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.2193320543028929,
+        0.3589069979501884,
+        0.9072371337074207
+      ]
+    },
     "hind.-1.root": {
       "position": [
         -0.012833333333333332,
         0.0198,
-        -0.016681549226894028
+        -0.016784381182768572
       ],
       "kind": "limb-root"
     },
@@ -46,7 +59,7 @@
       "position": [
         -0.032266666666666666,
         0.0021449999999999998,
-        -0.026948215893560695
+        -0.02705104784943524
       ],
       "kind": "limb-tip"
     },
@@ -54,7 +67,7 @@
       "position": [
         -0.032266666666666666,
         0.0,
-        -0.026948215893560695
+        -0.02705104784943524
       ],
       "kind": "ground-contact"
     },
@@ -62,7 +75,7 @@
       "position": [
         -0.012833333333333332,
         0.0198,
-        0.00971845077310597
+        0.009615618817231428
       ],
       "kind": "limb-root"
     },
@@ -70,7 +83,7 @@
       "position": [
         -0.022733333333333335,
         0.0021449999999999998,
-        0.01998511743977264
+        0.019882285483898095
       ],
       "kind": "limb-tip"
     },
@@ -78,15 +91,28 @@
       "position": [
         -0.022733333333333335,
         0.0,
-        0.01998511743977264
+        0.019882285483898095
       ],
       "kind": "ground-contact"
+    },
+    "eye.right": {
+      "position": [
+        0.01100234468386957,
+        0.03612514417946041,
+        0.029647956657314973
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.2193320543028929,
+        0.3589069979501884,
+        0.9072371337074207
+      ]
     },
     "hind.1.root": {
       "position": [
         0.012833333333333332,
         0.0198,
-        -0.016681549226894028
+        -0.016784381182768572
       ],
       "kind": "limb-root"
     },
@@ -94,7 +120,7 @@
       "position": [
         0.032266666666666666,
         0.0021449999999999998,
-        -0.026948215893560695
+        -0.02705104784943524
       ],
       "kind": "limb-tip"
     },
@@ -102,7 +128,7 @@
       "position": [
         0.032266666666666666,
         0.0,
-        -0.026948215893560695
+        -0.02705104784943524
       ],
       "kind": "ground-contact"
     },
@@ -110,7 +136,7 @@
       "position": [
         0.012833333333333332,
         0.0198,
-        0.00971845077310597
+        0.009615618817231428
       ],
       "kind": "limb-root"
     },
@@ -118,7 +144,7 @@
       "position": [
         0.022733333333333335,
         0.0021449999999999998,
-        0.01998511743977264
+        0.019882285483898095
       ],
       "kind": "limb-tip"
     },
@@ -126,7 +152,7 @@
       "position": [
         0.022733333333333335,
         0.0,
-        0.01998511743977264
+        0.019882285483898095
       ],
       "kind": "ground-contact"
     },
@@ -142,7 +168,7 @@
       "position": [
         0.0,
         0.01881,
-        0.0303879358339181
+        0.03092570193028495
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -161,9 +187,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "작은 삼각 머리·둥근 몸·짧은 팔다리"
+    "작은 삼각 머리·둥근 몸·짧은 팔다리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 109,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.12,
+    "eyeStyle": "small rounded eye; species position retained",
     "legCount": 4,
     "frontDigitsPerFoot": 4,
     "hindDigitsPerFoot": 5,
@@ -172,12 +206,22 @@
   },
   "recommendedDisplayScale": 4.233142685129439,
   "appliedScale": 1.0,
-  "geometrySHA256": "86313f05226b57a8fa467242480b22343d253ae63a9ff4c7784a662f201efcc8",
-  "fileSHA256": "9d71a78e21ec705964822d79054268d1a456edc286b8fcd9540139c96aee6db2",
+  "geometrySHA256": "dbc5347ed3db8ba13a145f7d40ee1672f47e0622b6066e8d23fb645bb3a6a5b7",
+  "fileSHA256": "f636c03b982435534da8d8055dfef24201243c67a30968285866bf06d16b6627",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "109-narrow-mouthed-toad/ew3d-a160-narrow-mouthed-toad-001-v1-side.png",
+  "visualSignature": "작은 삼각 머리·둥근 몸·짧은 팔다리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 109,
+    "face": "작은 눈을 부드럽게 또렷하게",
+    "identity": "둥근 몸과 작은 삼각형 머리·좁은 입 유지",
+    "caution": "다른 개구리처럼 큰 넓은 주둥이로 통일하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

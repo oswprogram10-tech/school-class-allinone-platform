@@ -10,25 +10,79 @@
   "glb": "animals/ew3d-animals-aquaticlife-001-v1.glb",
   "preview": "animals/ew3d-animals-aquaticlife-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.4,
-    "depth": 0.7966,
-    "height": 0.49
+    "width": 0.1468,
+    "depth": 0.2562,
+    "height": 0.1089
   },
-  "triangles": 268,
-  "bytes": 39264,
-  "geometrySHA256": "2adeeaeda74a976499752e870c349992cf1f7c800458fc3008454a465c4d553f",
-  "fileSHA256": "747f2410a33ae40f2f53c3bba923451eef1dfc4dd8bbd2ec5d9cb578f71ab0f5",
+  "triangles": 944,
+  "bytes": 129276,
+  "geometrySHA256": "dff82e65e0f3747741f936cd2a55fcb9e0595da85186a79e4cdd91b88def56c6",
+  "fileSHA256": "2c665916446956d9f04c38bee705a6fc87237ca45476b23f8b472a7f67fa271b",
   "anchors": {
-    "swim": {
+    "eye.left": {
+      "position": [
+        -0.016886018390110794,
+        0.05863022250720793,
+        0.11528061049687265
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.01617225138748679,
+        0.05863022250720793,
+        0.11619116591344864
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "swim-centre": {
       "position": [
         0.0,
-        0.18,
-        0.08171101299219208
+        0.054153862690249764,
+        0.02322457233329849
+      ],
+      "kind": "swim-centre"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.054436931345124874,
+        0.1281200430513169
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
       ]
     }
   },
   "regions": [],
-  "notes": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
   "rule": "몸길이0.2~1.2. 지느러미·등딱지·집게의 종별 특징을 살리고 물속 기준점과 바닥 접지형을 구별합니다.",
   "validation": {
     "glbStructure": "pass",
@@ -37,5 +91,35 @@
     "unitMetadata": "pass"
   },
   "collisionRecommendation": "non-blocking decoration",
-  "animation": "static; none"
+  "animation": "static; none",
+  "sidePreview": "animals/ew3d-animals-aquaticlife-001-v1-side.png",
+  "designFeatures": [
+    "높은 등·작은 입·부채 꼬리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "visualSignature": "높은 등·작은 입·부채 꼬리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "frontAxis": "+Z",
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 113,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.17,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2,
+    "bodyPlan": "fish",
+    "pectoralFinCount": 2,
+    "tailFinPlane": "vertical-YZ"
+  },
+  "placement": "underwater",
+  "recommendedDisplayScale": 1.1403368007102637,
+  "faceDesignPlan": {
+    "number": 113,
+    "face": "작은 옆눈을 조금 키우고 얼굴과 분리",
+    "identity": "짧은 입과 둥근 머리, 높은 몸을 유지; 기존 모델의 색·크기와 개별 ID를 유지",
+    "caution": "고양이 수염이나 사람 입술을 추가하지 않음; 대응 유형을 참고하되 별도 파일로 작업"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

@@ -1,0 +1,73 @@
+{
+  "number": 72,
+  "researchId": "MF-142",
+  "assetId": "ew3d-fac-mf-142-v1",
+  "name": "어선 급수 보급소",
+  "field": "해양·항만",
+  "family": "marine",
+  "group": "building.facility.marine",
+  "features": "급수 헤더·부두 접속함",
+  "drawnFunctionalFeatures": [
+    "pipe"
+  ],
+  "assetUnit": "독립 건물+부속 설비",
+  "catalogueCategory": "building",
+  "glb": "marine/ew3d-fac-mf-142-v1.glb",
+  "gamePath": "assets/library/buildings/facility-expansion-20261027/marine/ew3d-fac-mf-142-v1.glb",
+  "dimensions": {
+    "width": 6.9108,
+    "depth": 5.14,
+    "height": 3.08
+  },
+  "entrance": {
+    "x": -2.0106,
+    "y": 0.0,
+    "z": 2.645,
+    "side": "+Z"
+  },
+  "interiorType": "transport",
+  "triangles": 560,
+  "bytes": 76008,
+  "geometrySHA256": "af04e13801f81cc9ef60645189bde6ccef148281d57534852f489984522a976d",
+  "fileSHA256": "40c4e64d3fd3443f68704470fa1343c036ed3d2cfdf47ef2d37fab474996a0ce",
+  "preview": "marine/ew3d-fac-mf-142-v1-oblique.png",
+  "frontPreview": "marine/ew3d-fac-mf-142-v1-front.png",
+  "sidePreview": "marine/ew3d-fac-mf-142-v1-side.png",
+  "sourceRefs": [
+    "port",
+    "epa",
+    "hatchery"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": false,
+  "koreanName": "어선 급수 보급소",
+  "dimensionsGameUnits": {
+    "width": 6.9108,
+    "depth": 5.14,
+    "height": 3.08
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": true,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "단일 주동과 최소 부속설비. 캠퍼스·대규모 단지 확장은 별도 계획.",
+  "comparison": {
+    "name": "수산물 위판장 · A · 기본형",
+    "id": "model:ew3d-bld-cct-c19-04-a-v1",
+    "assetId": "ew3d-bld-cct-c19-04-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/C19/ew3d-bld-cct-c19-04-a-v1.glb"
+  },
+  "differences": "보유 명세의 ‘수산물 위판장’와 비교해 급수 헤더·부두 접속함의 전용 구성은 명시되지 않았다. 별도 공정·장치와 배치 단위를 가진 후보로 분류했다. 메시를 직접 대조하면 일부가 이미 표현되어 있을 수 있다."
+}

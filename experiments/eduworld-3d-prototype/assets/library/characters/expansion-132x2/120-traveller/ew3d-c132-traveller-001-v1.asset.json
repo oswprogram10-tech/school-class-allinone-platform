@@ -21,36 +21,36 @@
   "glb": "120-traveller/ew3d-c132-traveller-001-v1.glb",
   "preview": "120-traveller/ew3d-c132-traveller-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.793,
-    "depth": 0.4948,
+    "width": 0.8193,
+    "depth": 0.5137,
     "height": 1.678
   },
   "nominalBodyHeightGameUnits": 1.678,
-  "triangles": 1038,
-  "bytes": 141716,
+  "triangles": 2952,
+  "bytes": 383112,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.29097827814847077,
-        0.9004847085978072,
-        0.10215175995383725
+        -0.30412304834940995,
+        0.9349589599185191,
+        0.10606254867892875
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.26093170454050785,
-        0.9004847085978072,
-        0.15540623196768605
+        0.26891631418129525,
+        0.9349589599185191,
+        0.16135582050206698
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.0818334426031736,
-        1.4920934795152911,
-        0.20672417772648582
+        -0.07285642561859688,
+        1.5428833503085495,
+        0.16941858486609548
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.022738975169474977,
-        1.4920934795152911,
-        0.20672417772648582
+        0.007489725001497791,
+        1.5428833503085495,
+        0.16941858486609548
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.029547233716849308,
-        1.4717599538372763,
-        0.039214656664743205
+        -0.03268335030854955,
+        1.5281049667485471,
+        0.04071595470612904
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.029547233716849308,
+        -0.03268335030854955,
         0.0,
-        0.07310386612810155
+        0.07590258222994428
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.14089749338216956,
+        -0.14829655502965672,
         0.0,
-        0.07310386612810155
+        0.07590258222994428
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.08180302594847094,
+        0.08292985441255764,
         0.0,
-        0.07310386612810155
+        0.07590258222994428
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.029547233716849308,
-        0.9876283900750144,
-        0.600807270628967
+        -0.03268335030854955,
+        1.0254388592654724,
+        0.6238086393864957
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.029547233716849308,
+        -0.03268335030854955,
         0.05,
-        0.24739122908251582
+        0.25686238092385116
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "single 정적 자세",
     "등에 붙은 pack",
     "pack 착용 소품",
-    "suitcase 역할 소품"
+    "suitcase 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "shirt",
@@ -147,7 +148,7 @@
     "secondary": "pack",
     "pose": "single"
   },
-  "visualSignature": "짧은 머리 · shirt 역할 의상 · single 정적 자세 · 등에 붙은 pack · pack 착용 소품 · suitcase 역할 소품",
+  "visualSignature": "짧은 머리 · shirt 역할 의상 · single 정적 자세 · 등에 붙은 pack · pack 착용 소품 · suitcase 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "f081187a8d9f3408d471506f1599c0b20ed4f5c7185e2a260ab6374254094c50",
-  "fileSHA256": "fd89bcd11f8dea213be63bc8cbf8c14cb7a5817cff625e545a25412fafb418c6",
+  "geometrySHA256": "2aaf4019e4918c5aac3f7ef5607d52de14c5e8140c094ded93914b67cc65691b",
+  "fileSHA256": "4faad620a5004e7359af35267d72d8ffaabe67ccb61eaf98ec72c8815f6b0b91",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "120-traveller/ew3d-c132-traveller-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

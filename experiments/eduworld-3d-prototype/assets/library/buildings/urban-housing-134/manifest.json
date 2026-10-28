@@ -1,0 +1,5133 @@
+{
+  "title": "도시 주거40유형134종",
+  "date": "2026-10-27",
+  "typeCount": 40,
+  "count": 134,
+  "groupCounts": {
+    "독립·소규모 주거": 22,
+    "연결·다세대 주거": 18,
+    "저층~고층 공동주택": 39,
+    "상업·작업·전환 주거": 16,
+    "생활 목적별 독립 주거": 30,
+    "소형·모듈·이동식 주거": 9
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "sources": [
+    {
+      "title": "UK National Model Design Code",
+      "url": "https://www.gov.uk/government/publications/national-model-design-code/national-model-design-code-part-2-guidance-notes-html-accessible-version"
+    },
+    {
+      "title": "NSW Housing Pattern Book",
+      "url": "https://www.planning.nsw.gov.au/government-architect-nsw/housing-design/nsw-housing-pattern-book/pattern-designs"
+    },
+    {
+      "title": "NSW Apartment Design Guide",
+      "url": "https://planning.nsw.gov.au/the-planning-system/housing/apartment-design-guide"
+    },
+    {
+      "title": "LSE residence layouts",
+      "url": "https://www.lse.ac.uk/student-life/accommodation/apply/types-of-contracts-halls-and-rooms"
+    },
+    {
+      "title": "LGA older people housing",
+      "url": "https://www.local.gov.uk/publications/housing-ageing-population"
+    }
+  ],
+  "scope": "134 independent original exterior assets with common single-floor interior portal metadata; no detached-building placement sets",
+  "assets": [
+    {
+      "number": 1,
+      "typeNumber": 1,
+      "family": "detached",
+      "typeName": "일반 단독주택",
+      "groupNumber": 1,
+      "group": "독립·소규모 주거",
+      "variant": 1,
+      "variantName": "정방형 박공",
+      "name": "일반 단독주택 · 정방형 박공",
+      "features": "정방형 박공",
+      "assetId": "ew3d-bld-res-urban-detached-001-v1",
+      "glb": "01-detached/ew3d-bld-res-urban-detached-001-v1.glb",
+      "dimensions": {
+        "width": 4.36,
+        "depth": 4.315,
+        "height": 2.8783
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.0775,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 788,
+      "bytes": 105940,
+      "geometrySHA256": "0e3b774fe8c601b0e94bf663530d7b2ec0ac65f9d35871828ce24fbf0d8f9005",
+      "fileSHA256": "75c2f06bf9ae347f0aedc690d329127898b2976d6395be7477870f231e8e268c",
+      "preview": "01-detached/ew3d-bld-res-urban-detached-001-v1-oblique.png",
+      "frontPreview": "01-detached/ew3d-bld-res-urban-detached-001-v1-front.png",
+      "sidePreview": "01-detached/ew3d-bld-res-urban-detached-001-v1-side.png"
+    },
+    {
+      "number": 2,
+      "typeNumber": 1,
+      "family": "detached",
+      "typeName": "일반 단독주택",
+      "groupNumber": 1,
+      "group": "독립·소규모 주거",
+      "variant": 2,
+      "variantName": "ㄱ자 연결 날개",
+      "name": "일반 단독주택 · ㄱ자 연결 날개",
+      "features": "ㄱ자 연결 날개",
+      "assetId": "ew3d-bld-res-urban-detached-002-v1",
+      "glb": "01-detached/ew3d-bld-res-urban-detached-002-v1.glb",
+      "dimensions": {
+        "width": 5.43,
+        "depth": 4.895,
+        "height": 2.5783
+      },
+      "entrance": {
+        "x": 0.415,
+        "y": 0.0,
+        "z": 2.3675,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 1046,
+      "bytes": 138492,
+      "geometrySHA256": "40a48ba7b8f525a77b03a35e071d4765fac20bf3e67f648128e463627537ff23",
+      "fileSHA256": "ebd42d7230c951cc4584dba7066b6b3eb0d2d53dd3821ead0105f44a5d66961f",
+      "preview": "01-detached/ew3d-bld-res-urban-detached-002-v1-oblique.png",
+      "frontPreview": "01-detached/ew3d-bld-res-urban-detached-002-v1-front.png",
+      "sidePreview": "01-detached/ew3d-bld-res-urban-detached-002-v1-side.png"
+    },
+    {
+      "number": 3,
+      "typeNumber": 1,
+      "family": "detached",
+      "typeName": "일반 단독주택",
+      "groupNumber": 1,
+      "group": "독립·소규모 주거",
+      "variant": 3,
+      "variantName": "다락과 지붕창",
+      "name": "일반 단독주택 · 다락과 지붕창",
+      "features": "다락과 지붕창",
+      "assetId": "ew3d-bld-res-urban-detached-003-v1",
+      "glb": "01-detached/ew3d-bld-res-urban-detached-003-v1.glb",
+      "dimensions": {
+        "width": 4.66,
+        "depth": 4.415,
+        "height": 4.0283
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.1275,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 1208,
+      "bytes": 158884,
+      "geometrySHA256": "9a96ffc1ddf4a7bb4ee6df92debf4aaec41c9b750bbf201819deccbb6d9d0069",
+      "fileSHA256": "a61c7e086ed143bac6ac67952e96f72f988e68a9b457ead6e259c7a09da37c08",
+      "preview": "01-detached/ew3d-bld-res-urban-detached-003-v1-oblique.png",
+      "frontPreview": "01-detached/ew3d-bld-res-urban-detached-003-v1-front.png",
+      "sidePreview": "01-detached/ew3d-bld-res-urban-detached-003-v1-side.png"
+    },
+    {
+      "number": 4,
+      "typeNumber": 1,
+      "family": "detached",
+      "typeName": "일반 단독주택",
+      "groupNumber": 1,
+      "group": "독립·소규모 주거",
+      "variant": 4,
+      "variantName": "2층 분절 몸체",
+      "name": "일반 단독주택 · 2층 분절 몸체",
+      "features": "2층 분절 몸체",
+      "assetId": "ew3d-bld-res-urban-detached-004-v1",
+      "glb": "01-detached/ew3d-bld-res-urban-detached-004-v1.glb",
+      "dimensions": {
+        "width": 5.23,
+        "depth": 4.32,
+        "height": 4.26
+      },
+      "entrance": {
+        "x": 1.485,
+        "y": 0.0,
+        "z": 2.08,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 1538,
+      "bytes": 200444,
+      "geometrySHA256": "51d9e65a0721a354ec5fd547fd20eb8a1d2382af7cb4551f7a1ceaf2c891e5ef",
+      "fileSHA256": "0c03a5de9a30f092ce90f279d0e3fc81c297f9e385a641140e9557cfccb4c89e",
+      "preview": "01-detached/ew3d-bld-res-urban-detached-004-v1-oblique.png",
+      "frontPreview": "01-detached/ew3d-bld-res-urban-detached-004-v1-front.png",
+      "sidePreview": "01-detached/ew3d-bld-res-urban-detached-004-v1-side.png"
+    },
+    {
+      "number": 5,
+      "typeNumber": 2,
+      "family": "bungalow",
+      "typeName": "단층 방갈로",
+      "groupNumber": 1,
+      "group": "독립·소규모 주거",
+      "variant": 1,
+      "variantName": "낮고 긴 몸체",
+      "name": "단층 방갈로 · 낮고 긴 몸체",
+      "features": "낮고 긴 몸체",
+      "assetId": "ew3d-bld-res-urban-bungalow-001-v1",
+      "glb": "02-bungalow/ew3d-bld-res-urban-bungalow-001-v1.glb",
+      "dimensions": {
+        "width": 6.2,
+        "depth": 3.62,
+        "height": 2.46
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.73,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 698,
+      "bytes": 94548,
+      "geometrySHA256": "bd85cd5045bba007d866f301a1c7cd84c60960749e5eae23913aa2e09bdc943c",
+      "fileSHA256": "fa0b91181860a26d9780409091ed9a897a65990c5878a0dc64984cf0e671bf9c",
+      "preview": "02-bungalow/ew3d-bld-res-urban-bungalow-001-v1-oblique.png",
+      "frontPreview": "02-bungalow/ew3d-bld-res-urban-bungalow-001-v1-front.png",
+      "sidePreview": "02-bungalow/ew3d-bld-res-urban-bungalow-001-v1-side.png"
+    },
+    {
+      "number": 6,
+      "typeNumber": 2,
+      "family": "bungalow",
+      "typeName": "단층 방갈로",
+      "groupNumber": 1,
+      "group": "독립·소규모 주거",
+      "variant": 2,
+      "variantName": "교차 생활 날개",
+      "name": "단층 방갈로 · 교차 생활 날개",
+      "features": "교차 생활 날개",
+      "assetId": "ew3d-bld-res-urban-bungalow-002-v1",
+      "glb": "02-bungalow/ew3d-bld-res-urban-bungalow-002-v1.glb",
+      "dimensions": {
+        "width": 5.76,
+        "depth": 4.765,
+        "height": 2.6783
+      },
+      "entrance": {
+        "x": 0.7,
+        "y": 0.0,
+        "z": 2.3025,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 1436,
+      "bytes": 187612,
+      "geometrySHA256": "df6608ae04e9012b18e71a83d6c0b947082f6ca114ca3ad711c51f042f2c9d94",
+      "fileSHA256": "5bf73f2bc19da05b71c23ff9c3e5571ca549291c47c62c2a95f55153b2fbc57f",
+      "preview": "02-bungalow/ew3d-bld-res-urban-bungalow-002-v1-oblique.png",
+      "frontPreview": "02-bungalow/ew3d-bld-res-urban-bungalow-002-v1-front.png",
+      "sidePreview": "02-bungalow/ew3d-bld-res-urban-bungalow-002-v1-side.png"
+    },
+    {
+      "number": 7,
+      "typeNumber": 2,
+      "family": "bungalow",
+      "typeName": "단층 방갈로",
+      "groupNumber": 1,
+      "group": "독립·소규모 주거",
+      "variant": 3,
+      "variantName": "넓은 전면 포치",
+      "name": "단층 방갈로 · 넓은 전면 포치",
+      "features": "넓은 전면 포치",
+      "assetId": "ew3d-bld-res-urban-bungalow-003-v1",
+      "glb": "02-bungalow/ew3d-bld-res-urban-bungalow-003-v1.glb",
+      "dimensions": {
+        "width": 5.0,
+        "depth": 4.425,
+        "height": 2.46
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.6375,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 902,
+      "bytes": 120300,
+      "geometrySHA256": "2aece8b327229284eb810768581203825c9af9c9a846401b3e32fa18d595a4d5",
+      "fileSHA256": "2a468b8502dfe46d95f8820a2d7abbb82d997f7e924e6dd50c0703ccec2233e1",
+      "preview": "02-bungalow/ew3d-bld-res-urban-bungalow-003-v1-oblique.png",
+      "frontPreview": "02-bungalow/ew3d-bld-res-urban-bungalow-003-v1-front.png",
+      "sidePreview": "02-bungalow/ew3d-bld-res-urban-bungalow-003-v1-side.png"
+    },
+    {
+      "number": 8,
+      "typeNumber": 3,
+      "family": "narrow",
+      "typeName": "도시 협소주택",
+      "groupNumber": 1,
+      "group": "독립·소규모 주거",
+      "variant": 1,
+      "variantName": "좁고 깊은 형",
+      "name": "도시 협소주택 · 좁고 깊은 형",
+      "features": "좁고 깊은 형",
+      "assetId": "ew3d-bld-res-urban-narrow-001-v1",
+      "glb": "03-narrow/ew3d-bld-res-urban-narrow-001-v1.glb",
+      "dimensions": {
+        "width": 2.86,
+        "depth": 6.015,
+        "height": 5.8783
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.9275,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 1952,
+      "bytes": 252612,
+      "geometrySHA256": "f8e03134f8cf5954cd9aab485e1f8f30e5b814876083f8868913a5355b3763f6",
+      "fileSHA256": "6cae705eb35f1bd99a34aa01d9c4aa147ea7777f50497c278014c45960215c82",
+      "preview": "03-narrow/ew3d-bld-res-urban-narrow-001-v1-oblique.png",
+      "frontPreview": "03-narrow/ew3d-bld-res-urban-narrow-001-v1-front.png",
+      "sidePreview": "03-narrow/ew3d-bld-res-urban-narrow-001-v1-side.png"
+    },
+    {
+      "number": 9,
+      "typeNumber": 3,
+      "family": "narrow",
+      "typeName": "도시 협소주택",
+      "groupNumber": 1,
+      "group": "독립·소규모 주거",
+      "variant": 2,
+      "variantName": "층별 어긋남",
+      "name": "도시 협소주택 · 층별 어긋남",
+      "features": "층별 어긋남",
+      "assetId": "ew3d-bld-res-urban-narrow-002-v1",
+      "glb": "03-narrow/ew3d-bld-res-urban-narrow-002-v1.glb",
+      "dimensions": {
+        "width": 3.4,
+        "depth": 5.32,
+        "height": 5.39
+      },
+      "entrance": {
+        "x": 0.1,
+        "y": 0.0,
+        "z": 2.58,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 1856,
+      "bytes": 240460,
+      "geometrySHA256": "34ca582865f7524993982ac58ca11e1e877e7ce5eaf49018e0713fd7c082ba97",
+      "fileSHA256": "0124be3d3af286a3cfe6af0026d1c26dc9be46b8444c8c5ef0ecb89887ebb884",
+      "preview": "03-narrow/ew3d-bld-res-urban-narrow-002-v1-oblique.png",
+      "frontPreview": "03-narrow/ew3d-bld-res-urban-narrow-002-v1-front.png",
+      "sidePreview": "03-narrow/ew3d-bld-res-urban-narrow-002-v1-side.png"
+    },
+    {
+      "number": 10,
+      "typeNumber": 3,
+      "family": "narrow",
+      "typeName": "도시 협소주택",
+      "groupNumber": 1,
+      "group": "독립·소규모 주거",
+      "variant": 3,
+      "variantName": "옆 채광마당",
+      "name": "도시 협소주택 · 옆 채광마당",
+      "features": "옆 채광마당",
+      "assetId": "ew3d-bld-res-urban-narrow-003-v1",
+      "glb": "03-narrow/ew3d-bld-res-urban-narrow-003-v1.glb",
+      "dimensions": {
+        "width": 3.525,
+        "depth": 5.97,
+        "height": 5.39
+      },
+      "entrance": {
+        "x": 0.9375,
+        "y": 0.0,
+        "z": 2.905,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 2024,
+      "bytes": 261692,
+      "geometrySHA256": "2beaa009b43cc60543c4608b96b56f349ab44d795d2decbb8bfae1a84a9fa05b",
+      "fileSHA256": "4fb3d133963f0f1a4fd34d2fb340296520c76268c1cba793bf296da3bc06c1cb",
+      "preview": "03-narrow/ew3d-bld-res-urban-narrow-003-v1-oblique.png",
+      "frontPreview": "03-narrow/ew3d-bld-res-urban-narrow-003-v1-front.png",
+      "sidePreview": "03-narrow/ew3d-bld-res-urban-narrow-003-v1-side.png"
+    },
+    {
+      "number": 11,
+      "typeNumber": 4,
+      "family": "courtyard-home",
+      "typeName": "중정형 단독주택",
+      "groupNumber": 1,
+      "group": "독립·소규모 주거",
+      "variant": 1,
+      "variantName": "ㄷ자 마당",
+      "name": "중정형 단독주택 · ㄷ자 마당",
+      "features": "ㄷ자 마당",
+      "assetId": "ew3d-bld-res-urban-courtyard-home-001-v1",
+      "glb": "04-courtyard-home/ew3d-bld-res-urban-courtyard-home-001-v1.glb",
+      "dimensions": {
+        "width": 6.4,
+        "depth": 5.9,
+        "height": 2.36
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.3,
+        "side": "+Z"
+      },
+      "interiorType": "courtyard",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 1914,
+      "bytes": 247820,
+      "geometrySHA256": "ee1a9d11fc50cbf625ba0b422543d634bfb25e596dd087d105464b6bc203b75a",
+      "fileSHA256": "15307029558b383d0700256841789528d1da0e265fc50ae414780025f26dd67d",
+      "preview": "04-courtyard-home/ew3d-bld-res-urban-courtyard-home-001-v1-oblique.png",
+      "frontPreview": "04-courtyard-home/ew3d-bld-res-urban-courtyard-home-001-v1-front.png",
+      "sidePreview": "04-courtyard-home/ew3d-bld-res-urban-courtyard-home-001-v1-side.png"
+    },
+    {
+      "number": 12,
+      "typeNumber": 4,
+      "family": "courtyard-home",
+      "typeName": "중정형 단독주택",
+      "groupNumber": 1,
+      "group": "독립·소규모 주거",
+      "variant": 2,
+      "variantName": "폐쇄형 중정",
+      "name": "중정형 단독주택 · 폐쇄형 중정",
+      "features": "폐쇄형 중정",
+      "assetId": "ew3d-bld-res-urban-courtyard-home-002-v1",
+      "glb": "04-courtyard-home/ew3d-bld-res-urban-courtyard-home-002-v1.glb",
+      "dimensions": {
+        "width": 6.7,
+        "depth": 6.25,
+        "height": 2.09
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.475,
+        "side": "+Z"
+      },
+      "interiorType": "courtyard",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 3080,
+      "bytes": 394780,
+      "geometrySHA256": "bfb5dea966a37af5de8c4af7c7b568d9065c67a8adc270897388d02db10986a4",
+      "fileSHA256": "6fbe2ce8bc218a321873437eac8f11354b037f3b22c5761c0a3a9e9af75a3f8e",
+      "preview": "04-courtyard-home/ew3d-bld-res-urban-courtyard-home-002-v1-oblique.png",
+      "frontPreview": "04-courtyard-home/ew3d-bld-res-urban-courtyard-home-002-v1-front.png",
+      "sidePreview": "04-courtyard-home/ew3d-bld-res-urban-courtyard-home-002-v1-side.png"
+    },
+    {
+      "number": 13,
+      "typeNumber": 4,
+      "family": "courtyard-home",
+      "typeName": "중정형 단독주택",
+      "groupNumber": 1,
+      "group": "독립·소규모 주거",
+      "variant": 3,
+      "variantName": "열린 앞마당",
+      "name": "중정형 단독주택 · 열린 앞마당",
+      "features": "열린 앞마당",
+      "assetId": "ew3d-bld-res-urban-courtyard-home-003-v1",
+      "glb": "04-courtyard-home/ew3d-bld-res-urban-courtyard-home-003-v1.glb",
+      "dimensions": {
+        "width": 7.0,
+        "depth": 6.6,
+        "height": 2.09
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.65,
+        "side": "+Z"
+      },
+      "interiorType": "courtyard",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 2664,
+      "bytes": 342336,
+      "geometrySHA256": "128bc141a41a0a2527349da0540d511ab841119c070cb0ceb5a03a9d94b595fe",
+      "fileSHA256": "78ca339e17ad8118d685b9087aa0da40b0a42c8202652f67b08bb7f2b2295078",
+      "preview": "04-courtyard-home/ew3d-bld-res-urban-courtyard-home-003-v1-oblique.png",
+      "frontPreview": "04-courtyard-home/ew3d-bld-res-urban-courtyard-home-003-v1-front.png",
+      "sidePreview": "04-courtyard-home/ew3d-bld-res-urban-courtyard-home-003-v1-side.png"
+    },
+    {
+      "number": 14,
+      "typeNumber": 5,
+      "family": "multigeneration",
+      "typeName": "다세대 가족 단독주택",
+      "groupNumber": 1,
+      "group": "독립·소규모 주거",
+      "variant": 1,
+      "variantName": "두 현관 연결 날개",
+      "name": "다세대 가족 단독주택 · 두 현관 연결 날개",
+      "features": "두 현관 연결 날개",
+      "assetId": "ew3d-bld-res-urban-multigeneration-001-v1",
+      "glb": "05-multigeneration/ew3d-bld-res-urban-multigeneration-001-v1.glb",
+      "dimensions": {
+        "width": 6.28,
+        "depth": 4.242,
+        "height": 4.2283
+      },
+      "entrance": {
+        "x": -1.41,
+        "y": 0.0,
+        "z": 2.014,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 1870,
+      "bytes": 242388,
+      "geometrySHA256": "739f7b67e849f1d13da5c956db9411fad1c8985cec00e35d75433469ba3c959a",
+      "fileSHA256": "a7af49f0b980b6b9524a2740a2d98facfe46a375eaddf1c13d51be2b3c511be5",
+      "preview": "05-multigeneration/ew3d-bld-res-urban-multigeneration-001-v1-oblique.png",
+      "frontPreview": "05-multigeneration/ew3d-bld-res-urban-multigeneration-001-v1-front.png",
+      "sidePreview": "05-multigeneration/ew3d-bld-res-urban-multigeneration-001-v1-side.png"
+    },
+    {
+      "number": 15,
+      "typeNumber": 5,
+      "family": "multigeneration",
+      "typeName": "다세대 가족 단독주택",
+      "groupNumber": 1,
+      "group": "독립·소규모 주거",
+      "variant": 2,
+      "variantName": "상하 분리 생활부",
+      "name": "다세대 가족 단독주택 · 상하 분리 생활부",
+      "features": "상하 분리 생활부",
+      "assetId": "ew3d-bld-res-urban-multigeneration-002-v1",
+      "glb": "05-multigeneration/ew3d-bld-res-urban-multigeneration-002-v1.glb",
+      "dimensions": {
+        "width": 5.6,
+        "depth": 5.3149,
+        "height": 4.16
+      },
+      "entrance": {
+        "x": -0.4,
+        "y": 0.0,
+        "z": 1.88253,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 1730,
+      "bytes": 224748,
+      "geometrySHA256": "871cd073ea464f52baa95922ac62c79b75600d648fc805702ec77159f7a56b49",
+      "fileSHA256": "2ad51a8123e8b35f69e30bfb386ff032b19f32501d5b3cbf738a6d5896f1bacb",
+      "preview": "05-multigeneration/ew3d-bld-res-urban-multigeneration-002-v1-oblique.png",
+      "frontPreview": "05-multigeneration/ew3d-bld-res-urban-multigeneration-002-v1-front.png",
+      "sidePreview": "05-multigeneration/ew3d-bld-res-urban-multigeneration-002-v1-side.png"
+    },
+    {
+      "number": 16,
+      "typeNumber": 5,
+      "family": "multigeneration",
+      "typeName": "다세대 가족 단독주택",
+      "groupNumber": 1,
+      "group": "독립·소규모 주거",
+      "variant": 3,
+      "variantName": "공용 중심 홀",
+      "name": "다세대 가족 단독주택 · 공용 중심 홀",
+      "features": "공용 중심 홀",
+      "assetId": "ew3d-bld-res-urban-multigeneration-003-v1",
+      "glb": "05-multigeneration/ew3d-bld-res-urban-multigeneration-003-v1.glb",
+      "dimensions": {
+        "width": 6.46,
+        "depth": 5.365,
+        "height": 4.2283
+      },
+      "entrance": {
+        "x": 0.05,
+        "y": 0.0,
+        "z": 2.6025,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 2024,
+      "bytes": 261772,
+      "geometrySHA256": "b7747fea4ff06cec2cb30cd9df8f46e96f190fd89fc161d0cf28fff46f2ce346",
+      "fileSHA256": "e8d27d0e9ec44429d55d22a5cc2e1d81b35d35ee35aad7c0f99f77ce69b15426",
+      "preview": "05-multigeneration/ew3d-bld-res-urban-multigeneration-003-v1-oblique.png",
+      "frontPreview": "05-multigeneration/ew3d-bld-res-urban-multigeneration-003-v1-front.png",
+      "sidePreview": "05-multigeneration/ew3d-bld-res-urban-multigeneration-003-v1-side.png"
+    },
+    {
+      "number": 17,
+      "typeNumber": 6,
+      "family": "villa",
+      "typeName": "대형 단독·빌라",
+      "groupNumber": 1,
+      "group": "독립·소규모 주거",
+      "variant": 1,
+      "variantName": "긴 단층 빌라",
+      "name": "대형 단독·빌라 · 긴 단층 빌라",
+      "features": "긴 단층 빌라",
+      "assetId": "ew3d-bld-res-urban-villa-001-v1",
+      "glb": "06-villa/ew3d-bld-res-urban-villa-001-v1.glb",
+      "dimensions": {
+        "width": 7.5,
+        "depth": 4.62,
+        "height": 2.61
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.23,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 1202,
+      "bytes": 158060,
+      "geometrySHA256": "7b2710780eb5c482b68e849afc435883f81839fc15fbf689e90fcb14bd678556",
+      "fileSHA256": "5a2380c16beb056c71a61cce9d2d2cb2cf5abb41513268b3e147f7511ff4ba22",
+      "preview": "06-villa/ew3d-bld-res-urban-villa-001-v1-oblique.png",
+      "frontPreview": "06-villa/ew3d-bld-res-urban-villa-001-v1-front.png",
+      "sidePreview": "06-villa/ew3d-bld-res-urban-villa-001-v1-side.png"
+    },
+    {
+      "number": 18,
+      "typeNumber": 6,
+      "family": "villa",
+      "typeName": "대형 단독·빌라",
+      "groupNumber": 1,
+      "group": "독립·소규모 주거",
+      "variant": 2,
+      "variantName": "중앙 홀형",
+      "name": "대형 단독·빌라 · 중앙 홀형",
+      "features": "중앙 홀형",
+      "assetId": "ew3d-bld-res-urban-villa-002-v1",
+      "glb": "06-villa/ew3d-bld-res-urban-villa-002-v1.glb",
+      "dimensions": {
+        "width": 7.2,
+        "depth": 5.52,
+        "height": 4.46
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.68,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 2626,
+      "bytes": 337472,
+      "geometrySHA256": "ce468c91bb874b765e5ad48ddbb63947173c8fc75dd03680d8154252a3ead5cb",
+      "fileSHA256": "d2b2982d5dc24f283460aeaae1c178df0f97a955c42883fdd361760f18e85d8e",
+      "preview": "06-villa/ew3d-bld-res-urban-villa-002-v1-oblique.png",
+      "frontPreview": "06-villa/ew3d-bld-res-urban-villa-002-v1-front.png",
+      "sidePreview": "06-villa/ew3d-bld-res-urban-villa-002-v1-side.png"
+    },
+    {
+      "number": 19,
+      "typeNumber": 6,
+      "family": "villa",
+      "typeName": "대형 단독·빌라",
+      "groupNumber": 1,
+      "group": "독립·소규모 주거",
+      "variant": 3,
+      "variantName": "분절된 2층 날개",
+      "name": "대형 단독·빌라 · 분절된 2층 날개",
+      "features": "분절된 2층 날개",
+      "assetId": "ew3d-bld-res-urban-villa-003-v1",
+      "glb": "06-villa/ew3d-bld-res-urban-villa-003-v1.glb",
+      "dimensions": {
+        "width": 7.45,
+        "depth": 5.3,
+        "height": 3.74
+      },
+      "entrance": {
+        "x": -0.075,
+        "y": 0.0,
+        "z": 2.14,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 2948,
+      "bytes": 378100,
+      "geometrySHA256": "e8568a2b1d0169a950200c7a5581ec55d1cf2e65ef25c2111886e765668a8d75",
+      "fileSHA256": "1d29ef5595326c03e6264a64edfec24d22e1e65edd282d25b6b3036c6165a526",
+      "preview": "06-villa/ew3d-bld-res-urban-villa-003-v1-oblique.png",
+      "frontPreview": "06-villa/ew3d-bld-res-urban-villa-003-v1-front.png",
+      "sidePreview": "06-villa/ew3d-bld-res-urban-villa-003-v1-side.png"
+    },
+    {
+      "number": 20,
+      "typeNumber": 7,
+      "family": "adu",
+      "typeName": "부속 주거동 ADU",
+      "groupNumber": 1,
+      "group": "독립·소규모 주거",
+      "variant": 1,
+      "variantName": "뒤뜰 별채",
+      "name": "부속 주거동 ADU · 뒤뜰 별채",
+      "features": "뒤뜰 별채",
+      "assetId": "ew3d-bld-res-urban-adu-001-v1",
+      "glb": "07-adu/ew3d-bld-res-urban-adu-001-v1.glb",
+      "dimensions": {
+        "width": 2.96,
+        "depth": 3.415,
+        "height": 2.5783
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.6275,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 488,
+      "bytes": 68088,
+      "geometrySHA256": "84559ca22f643b5147fa440cf6e8b6cf3308c55905e282392b521b760503752f",
+      "fileSHA256": "3184418f2384388a0f8e7486ad19b09a8bd95c922b2954a4cb3886472a5f57ea",
+      "preview": "07-adu/ew3d-bld-res-urban-adu-001-v1-oblique.png",
+      "frontPreview": "07-adu/ew3d-bld-res-urban-adu-001-v1-front.png",
+      "sidePreview": "07-adu/ew3d-bld-res-urban-adu-001-v1-side.png"
+    },
+    {
+      "number": 21,
+      "typeNumber": 7,
+      "family": "adu",
+      "typeName": "부속 주거동 ADU",
+      "groupNumber": 1,
+      "group": "독립·소규모 주거",
+      "variant": 2,
+      "variantName": "골목집",
+      "name": "부속 주거동 ADU · 골목집",
+      "features": "골목집",
+      "assetId": "ew3d-bld-res-urban-adu-002-v1",
+      "glb": "07-adu/ew3d-bld-res-urban-adu-002-v1.glb",
+      "dimensions": {
+        "width": 2.75,
+        "depth": 5.32,
+        "height": 3.74
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.58,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 1220,
+      "bytes": 160296,
+      "geometrySHA256": "4bfd2d6887cf72a69478eaeb1536831e647d13df7538034045dc65bb37a913fb",
+      "fileSHA256": "6f4471e82307ec7a68f66aa52bd51cf36b299d5625eba63b6ba0110bdc251231",
+      "preview": "07-adu/ew3d-bld-res-urban-adu-002-v1-oblique.png",
+      "frontPreview": "07-adu/ew3d-bld-res-urban-adu-002-v1-front.png",
+      "sidePreview": "07-adu/ew3d-bld-res-urban-adu-002-v1-side.png"
+    },
+    {
+      "number": 22,
+      "typeNumber": 7,
+      "family": "adu",
+      "typeName": "부속 주거동 ADU",
+      "groupNumber": 1,
+      "group": "독립·소규모 주거",
+      "variant": 3,
+      "variantName": "차고 위 주거",
+      "name": "부속 주거동 ADU · 차고 위 주거",
+      "features": "차고 위 주거",
+      "assetId": "ew3d-bld-res-urban-adu-003-v1",
+      "glb": "07-adu/ew3d-bld-res-urban-adu-003-v1.glb",
+      "dimensions": {
+        "width": 4.905,
+        "depth": 4.7599,
+        "height": 4.1283
+      },
+      "entrance": {
+        "x": 0.9775,
+        "y": 0.0,
+        "z": 1.66503,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 932,
+      "bytes": 124104,
+      "geometrySHA256": "e070de7ac685d37fdbf2a03165bc86774e16867e692b9a9f483b0fca60a24a32",
+      "fileSHA256": "568427333d2ba8c45c1aa9a13a69352b4786f93809672ee5ff6e0cdd1ac9af23",
+      "preview": "07-adu/ew3d-bld-res-urban-adu-003-v1-oblique.png",
+      "frontPreview": "07-adu/ew3d-bld-res-urban-adu-003-v1-front.png",
+      "sidePreview": "07-adu/ew3d-bld-res-urban-adu-003-v1-side.png"
+    },
+    {
+      "number": 23,
+      "typeNumber": 8,
+      "family": "semi",
+      "typeName": "반분리 주택",
+      "groupNumber": 2,
+      "group": "연결·다세대 주거",
+      "variant": 1,
+      "variantName": "좌우 대칭",
+      "name": "반분리 주택 · 좌우 대칭",
+      "features": "좌우 대칭",
+      "assetId": "ew3d-bld-res-urban-semi-001-v1",
+      "glb": "08-semi/ew3d-bld-res-urban-semi-001-v1.glb",
+      "dimensions": {
+        "width": 6.52,
+        "depth": 4.315,
+        "height": 4.3283
+      },
+      "entrance": {
+        "x": -1.55,
+        "y": 0.0,
+        "z": 2.0775,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 2484,
+      "bytes": 319628,
+      "geometrySHA256": "c0c25b464dc70a6e1e073d9604bfbcdd534f16cfc0a9ab89e9211eb3bce5d69b",
+      "fileSHA256": "3f37a8dbb20b2974e28248a501069b39572cad50e5461e75f203297fa4d80c13",
+      "preview": "08-semi/ew3d-bld-res-urban-semi-001-v1-oblique.png",
+      "frontPreview": "08-semi/ew3d-bld-res-urban-semi-001-v1-front.png",
+      "sidePreview": "08-semi/ew3d-bld-res-urban-semi-001-v1-side.png"
+    },
+    {
+      "number": 24,
+      "typeNumber": 8,
+      "family": "semi",
+      "typeName": "반분리 주택",
+      "groupNumber": 2,
+      "group": "연결·다세대 주거",
+      "variant": 2,
+      "variantName": "엇갈린 두 세대",
+      "name": "반분리 주택 · 엇갈린 두 세대",
+      "features": "엇갈린 두 세대",
+      "assetId": "ew3d-bld-res-urban-semi-002-v1",
+      "glb": "08-semi/ew3d-bld-res-urban-semi-002-v1.glb",
+      "dimensions": {
+        "width": 6.52,
+        "depth": 4.742,
+        "height": 4.3283
+      },
+      "entrance": {
+        "x": -1.55,
+        "y": 0.0,
+        "z": 1.864,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 2484,
+      "bytes": 319644,
+      "geometrySHA256": "cbe44f0ca131541c5e1092851c7d1a5e225c845f716a8dd6f06e5a05920ea074",
+      "fileSHA256": "02d59024363993abfb81984adfd720f798199b07092222968de681194e12abc8",
+      "preview": "08-semi/ew3d-bld-res-urban-semi-002-v1-oblique.png",
+      "frontPreview": "08-semi/ew3d-bld-res-urban-semi-002-v1-front.png",
+      "sidePreview": "08-semi/ew3d-bld-res-urban-semi-002-v1-side.png"
+    },
+    {
+      "number": 25,
+      "typeNumber": 8,
+      "family": "semi",
+      "typeName": "반분리 주택",
+      "groupNumber": 2,
+      "group": "연결·다세대 주거",
+      "variant": 3,
+      "variantName": "중앙 연결형",
+      "name": "반분리 주택 · 중앙 연결형",
+      "features": "중앙 연결형",
+      "assetId": "ew3d-bld-res-urban-semi-003-v1",
+      "glb": "08-semi/ew3d-bld-res-urban-semi-003-v1.glb",
+      "dimensions": {
+        "width": 6.56,
+        "depth": 4.32,
+        "height": 4.26
+      },
+      "entrance": {
+        "x": -1.55,
+        "y": 0.0,
+        "z": 2.08,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 2148,
+      "bytes": 277260,
+      "geometrySHA256": "b40a1bbfdfa4316d12fedbd32a70d532eafe65db268e7ab8acd65b7a37a0fa72",
+      "fileSHA256": "394239ed7d150323813695f7b518c62dc55e9b4bc0a6f2550d2683b0cb4d48be",
+      "preview": "08-semi/ew3d-bld-res-urban-semi-003-v1-oblique.png",
+      "frontPreview": "08-semi/ew3d-bld-res-urban-semi-003-v1-front.png",
+      "sidePreview": "08-semi/ew3d-bld-res-urban-semi-003-v1-side.png"
+    },
+    {
+      "number": 26,
+      "typeNumber": 9,
+      "family": "duplex",
+      "typeName": "상하 2세대 주택",
+      "groupNumber": 2,
+      "group": "연결·다세대 주거",
+      "variant": 1,
+      "variantName": "측면 외부 계단",
+      "name": "상하 2세대 주택 · 측면 외부 계단",
+      "features": "측면 외부 계단",
+      "assetId": "ew3d-bld-res-urban-duplex-001-v1",
+      "glb": "09-duplex/ew3d-bld-res-urban-duplex-001-v1.glb",
+      "dimensions": {
+        "width": 5.755,
+        "depth": 5.3099,
+        "height": 4.2283
+      },
+      "entrance": {
+        "x": -0.4475,
+        "y": 0.0,
+        "z": 1.98003,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 1652,
+      "bytes": 214876,
+      "geometrySHA256": "24d4df1526e8e2981caebbab2d78655e032227e0c25712dcfdba715b833091c5",
+      "fileSHA256": "f44e6585ba97368391962ea9a85355de70fdbb610652670c954ea8734bbbdbe2",
+      "preview": "09-duplex/ew3d-bld-res-urban-duplex-001-v1-oblique.png",
+      "frontPreview": "09-duplex/ew3d-bld-res-urban-duplex-001-v1-front.png",
+      "sidePreview": "09-duplex/ew3d-bld-res-urban-duplex-001-v1-side.png"
+    },
+    {
+      "number": 27,
+      "typeNumber": 9,
+      "family": "duplex",
+      "typeName": "상하 2세대 주택",
+      "groupNumber": 2,
+      "group": "연결·다세대 주거",
+      "variant": 2,
+      "variantName": "독립 앞 현관",
+      "name": "상하 2세대 주택 · 독립 앞 현관",
+      "features": "독립 앞 현관",
+      "assetId": "ew3d-bld-res-urban-duplex-002-v1",
+      "glb": "09-duplex/ew3d-bld-res-urban-duplex-002-v1.glb",
+      "dimensions": {
+        "width": 4.86,
+        "depth": 6.5099,
+        "height": 4.2283
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.38003,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 1764,
+      "bytes": 228940,
+      "geometrySHA256": "beb520361cb52569b9a64bac9e1a53c9d9eff5196fb7a7d633eb943b712e0f35",
+      "fileSHA256": "8500a4570c8a41e3c0ad0be60eb74ebc88dffb7f5dd307bac56580a73f689c42",
+      "preview": "09-duplex/ew3d-bld-res-urban-duplex-002-v1-oblique.png",
+      "frontPreview": "09-duplex/ew3d-bld-res-urban-duplex-002-v1-front.png",
+      "sidePreview": "09-duplex/ew3d-bld-res-urban-duplex-002-v1-side.png"
+    },
+    {
+      "number": 28,
+      "typeNumber": 9,
+      "family": "duplex",
+      "typeName": "상하 2세대 주택",
+      "groupNumber": 2,
+      "group": "연결·다세대 주거",
+      "variant": 3,
+      "variantName": "공용 계단실",
+      "name": "상하 2세대 주택 · 공용 계단실",
+      "features": "공용 계단실",
+      "assetId": "ew3d-bld-res-urban-duplex-003-v1",
+      "glb": "09-duplex/ew3d-bld-res-urban-duplex-003-v1.glb",
+      "dimensions": {
+        "width": 5.75,
+        "depth": 4.72,
+        "height": 4.16
+      },
+      "entrance": {
+        "x": -2.125,
+        "y": 0.0,
+        "z": 1.54,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 1738,
+      "bytes": 225628,
+      "geometrySHA256": "12cccf724fe7bcc19f461e7aaf4a1b8ff8435d98f430bbe368664f49e4b56e91",
+      "fileSHA256": "2e14d3cc4481f54ede19755ede600e5d9e5bc223f4891ee6bc0755ad8623a89e",
+      "preview": "09-duplex/ew3d-bld-res-urban-duplex-003-v1-oblique.png",
+      "frontPreview": "09-duplex/ew3d-bld-res-urban-duplex-003-v1-front.png",
+      "sidePreview": "09-duplex/ew3d-bld-res-urban-duplex-003-v1-side.png"
+    },
+    {
+      "number": 29,
+      "typeNumber": 10,
+      "family": "houseplex",
+      "typeName": "저층 소규모 다세대",
+      "groupNumber": 2,
+      "group": "연결·다세대 주거",
+      "variant": 1,
+      "variantName": "3세대형",
+      "name": "저층 소규모 다세대 · 3세대형",
+      "features": "3세대형",
+      "assetId": "ew3d-bld-res-urban-houseplex-001-v1",
+      "glb": "10-houseplex/ew3d-bld-res-urban-houseplex-001-v1.glb",
+      "dimensions": {
+        "width": 5.5,
+        "depth": 5.32,
+        "height": 4.16
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.58,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 1898,
+      "bytes": 245772,
+      "geometrySHA256": "5226769baad852c735ab559b3a3f3d1d77e03d674024afa0b133d2a63813bf7c",
+      "fileSHA256": "40f9eb6a7db824d02b578ffa6183860a5cab08e4b8f8b3a233a2674ed34f0a9c",
+      "preview": "10-houseplex/ew3d-bld-res-urban-houseplex-001-v1-oblique.png",
+      "frontPreview": "10-houseplex/ew3d-bld-res-urban-houseplex-001-v1-front.png",
+      "sidePreview": "10-houseplex/ew3d-bld-res-urban-houseplex-001-v1-side.png"
+    },
+    {
+      "number": 30,
+      "typeNumber": 10,
+      "family": "houseplex",
+      "typeName": "저층 소규모 다세대",
+      "groupNumber": 2,
+      "group": "연결·다세대 주거",
+      "variant": 2,
+      "variantName": "4세대형",
+      "name": "저층 소규모 다세대 · 4세대형",
+      "features": "4세대형",
+      "assetId": "ew3d-bld-res-urban-houseplex-002-v1",
+      "glb": "10-houseplex/ew3d-bld-res-urban-houseplex-002-v1.glb",
+      "dimensions": {
+        "width": 5.5,
+        "depth": 5.32,
+        "height": 4.16
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.58,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 1958,
+      "bytes": 253336,
+      "geometrySHA256": "bb9642bc0966c59453be02522ce6deb1e5d04d54426394bb28260e61eb8cf39e",
+      "fileSHA256": "aabcfbd689cc770792cb4d3e72a8a09fe6d0cc5c7cee3f87f444f0b8bc0ed1ff",
+      "preview": "10-houseplex/ew3d-bld-res-urban-houseplex-002-v1-oblique.png",
+      "frontPreview": "10-houseplex/ew3d-bld-res-urban-houseplex-002-v1-front.png",
+      "sidePreview": "10-houseplex/ew3d-bld-res-urban-houseplex-002-v1-side.png"
+    },
+    {
+      "number": 31,
+      "typeNumber": 10,
+      "family": "houseplex",
+      "typeName": "저층 소규모 다세대",
+      "groupNumber": 2,
+      "group": "연결·다세대 주거",
+      "variant": 3,
+      "variantName": "모퉁이형",
+      "name": "저층 소규모 다세대 · 모퉁이형",
+      "features": "모퉁이형",
+      "assetId": "ew3d-bld-res-urban-houseplex-003-v1",
+      "glb": "10-houseplex/ew3d-bld-res-urban-houseplex-003-v1.glb",
+      "dimensions": {
+        "width": 6.05,
+        "depth": 5.42,
+        "height": 4.16
+      },
+      "entrance": {
+        "x": 2.275,
+        "y": 0.0,
+        "z": 2.63,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 2138,
+      "bytes": 276044,
+      "geometrySHA256": "e2b1faab6d1e79614864ba38f368152e3c9fa9ffff4e9ab9b27db003654088b1",
+      "fileSHA256": "758389f4be5d4a98e8132a579c5fff1f0043c6d5b77b9c0b2ef260cd765f2299",
+      "preview": "10-houseplex/ew3d-bld-res-urban-houseplex-003-v1-oblique.png",
+      "frontPreview": "10-houseplex/ew3d-bld-res-urban-houseplex-003-v1-front.png",
+      "sidePreview": "10-houseplex/ew3d-bld-res-urban-houseplex-003-v1-side.png"
+    },
+    {
+      "number": 32,
+      "typeNumber": 10,
+      "family": "houseplex",
+      "typeName": "저층 소규모 다세대",
+      "groupNumber": 2,
+      "group": "연결·다세대 주거",
+      "variant": 4,
+      "variantName": "작은 공용 홀",
+      "name": "저층 소규모 다세대 · 작은 공용 홀",
+      "features": "작은 공용 홀",
+      "assetId": "ew3d-bld-res-urban-houseplex-004-v1",
+      "glb": "10-houseplex/ew3d-bld-res-urban-houseplex-004-v1.glb",
+      "dimensions": {
+        "width": 5.5,
+        "depth": 6.12,
+        "height": 4.16
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.98,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 2126,
+      "bytes": 274536,
+      "geometrySHA256": "e2a43b67ef9c4ef0030a2907bea6a8523a93bac4f8dbe9b86cdee26cbe0d1aac",
+      "fileSHA256": "3015a5c1be0a5e7a9824fa222f1e3b0892ae81278325d2c565462929e61a1c59",
+      "preview": "10-houseplex/ew3d-bld-res-urban-houseplex-004-v1-oblique.png",
+      "frontPreview": "10-houseplex/ew3d-bld-res-urban-houseplex-004-v1-front.png",
+      "sidePreview": "10-houseplex/ew3d-bld-res-urban-houseplex-004-v1-side.png"
+    },
+    {
+      "number": 33,
+      "typeNumber": 11,
+      "family": "row-townhouse",
+      "typeName": "연립·타운하우스",
+      "groupNumber": 2,
+      "group": "연결·다세대 주거",
+      "variant": 1,
+      "variantName": "일자 3세대",
+      "name": "연립·타운하우스 · 일자 3세대",
+      "features": "일자 3세대",
+      "assetId": "ew3d-bld-res-urban-row-townhouse-001-v1",
+      "glb": "11-row-townhouse/ew3d-bld-res-urban-row-townhouse-001-v1.glb",
+      "dimensions": {
+        "width": 5.94,
+        "depth": 4.165,
+        "height": 4.1783
+      },
+      "entrance": {
+        "x": -1.85,
+        "y": 0.0,
+        "z": 2.0025,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 2936,
+      "bytes": 376664,
+      "geometrySHA256": "312cf17d2203b955fa027587c6a0fd8b8cebc91e1764b79b93a5e8556129e46f",
+      "fileSHA256": "8ab077b31c8946e8bdf269bdbe5f863941c4e4763001a92ab78d5ca1374cd16b",
+      "preview": "11-row-townhouse/ew3d-bld-res-urban-row-townhouse-001-v1-oblique.png",
+      "frontPreview": "11-row-townhouse/ew3d-bld-res-urban-row-townhouse-001-v1-front.png",
+      "sidePreview": "11-row-townhouse/ew3d-bld-res-urban-row-townhouse-001-v1-side.png"
+    },
+    {
+      "number": 34,
+      "typeNumber": 11,
+      "family": "row-townhouse",
+      "typeName": "연립·타운하우스",
+      "groupNumber": 2,
+      "group": "연결·다세대 주거",
+      "variant": 2,
+      "variantName": "끝집 강조 4세대",
+      "name": "연립·타운하우스 · 끝집 강조 4세대",
+      "features": "끝집 강조 4세대",
+      "assetId": "ew3d-bld-res-urban-row-townhouse-002-v1",
+      "glb": "11-row-townhouse/ew3d-bld-res-urban-row-townhouse-002-v1.glb",
+      "dimensions": {
+        "width": 7.79,
+        "depth": 4.165,
+        "height": 5.71
+      },
+      "entrance": {
+        "x": -2.775,
+        "y": 0.0,
+        "z": 2.0025,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 5512,
+      "bytes": 701280,
+      "geometrySHA256": "950ef626f34f212fa650aa90cfe5c80819da10367e3d63b6e121665fef3e4de2",
+      "fileSHA256": "eda9980fcbd71826c25300b5ae2af1ea5f4ffee8960419f9de0ffe743c144214",
+      "preview": "11-row-townhouse/ew3d-bld-res-urban-row-townhouse-002-v1-oblique.png",
+      "frontPreview": "11-row-townhouse/ew3d-bld-res-urban-row-townhouse-002-v1-front.png",
+      "sidePreview": "11-row-townhouse/ew3d-bld-res-urban-row-townhouse-002-v1-side.png"
+    },
+    {
+      "number": 35,
+      "typeNumber": 11,
+      "family": "row-townhouse",
+      "typeName": "연립·타운하우스",
+      "groupNumber": 2,
+      "group": "연결·다세대 주거",
+      "variant": 3,
+      "variantName": "모퉁이 연결",
+      "name": "연립·타운하우스 · 모퉁이 연결",
+      "features": "모퉁이 연결",
+      "assetId": "ew3d-bld-res-urban-row-townhouse-003-v1",
+      "glb": "11-row-townhouse/ew3d-bld-res-urban-row-townhouse-003-v1.glb",
+      "dimensions": {
+        "width": 5.94,
+        "depth": 6.315,
+        "height": 4.1783
+      },
+      "entrance": {
+        "x": -1.85,
+        "y": 0.0,
+        "z": 3.0775,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 3656,
+      "bytes": 467392,
+      "geometrySHA256": "38e458874ac0a5ab9c298aa6bea8af68d4a5516b1d358b41f988721c1b41b6b4",
+      "fileSHA256": "b6fffe90568481566a91f6d554009846d98450aa15d2c928fb0f4c2330b7f0e4",
+      "preview": "11-row-townhouse/ew3d-bld-res-urban-row-townhouse-003-v1-oblique.png",
+      "frontPreview": "11-row-townhouse/ew3d-bld-res-urban-row-townhouse-003-v1-front.png",
+      "sidePreview": "11-row-townhouse/ew3d-bld-res-urban-row-townhouse-003-v1-side.png"
+    },
+    {
+      "number": 36,
+      "typeNumber": 11,
+      "family": "row-townhouse",
+      "typeName": "연립·타운하우스",
+      "groupNumber": 2,
+      "group": "연결·다세대 주거",
+      "variant": 4,
+      "variantName": "계단식 높이",
+      "name": "연립·타운하우스 · 계단식 높이",
+      "features": "계단식 높이",
+      "assetId": "ew3d-bld-res-urban-row-townhouse-004-v1",
+      "glb": "11-row-townhouse/ew3d-bld-res-urban-row-townhouse-004-v1.glb",
+      "dimensions": {
+        "width": 7.79,
+        "depth": 4.165,
+        "height": 5.8283
+      },
+      "entrance": {
+        "x": -2.775,
+        "y": 0.0,
+        "z": 2.0025,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 4612,
+      "bytes": 587868,
+      "geometrySHA256": "a425768a1f8d6657d7ee58ee0d295cd31fcd6a51b42e4512fc9fcd8776e355ab",
+      "fileSHA256": "613c5e16bb81f4637f1caebfdd6c63601be3a708bf74f1e5f7f0325e1a5e0400",
+      "preview": "11-row-townhouse/ew3d-bld-res-urban-row-townhouse-004-v1-oblique.png",
+      "frontPreview": "11-row-townhouse/ew3d-bld-res-urban-row-townhouse-004-v1-front.png",
+      "sidePreview": "11-row-townhouse/ew3d-bld-res-urban-row-townhouse-004-v1-side.png"
+    },
+    {
+      "number": 37,
+      "typeNumber": 11,
+      "family": "row-townhouse",
+      "typeName": "연립·타운하우스",
+      "groupNumber": 2,
+      "group": "연결·다세대 주거",
+      "variant": 5,
+      "variantName": "전면 후퇴",
+      "name": "연립·타운하우스 · 전면 후퇴",
+      "features": "전면 후퇴",
+      "assetId": "ew3d-bld-res-urban-row-townhouse-005-v1",
+      "glb": "11-row-townhouse/ew3d-bld-res-urban-row-townhouse-005-v1.glb",
+      "dimensions": {
+        "width": 7.83,
+        "depth": 4.17,
+        "height": 3.74
+      },
+      "entrance": {
+        "x": -2.775,
+        "y": 0.0,
+        "z": 2.005,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 3772,
+      "bytes": 481984,
+      "geometrySHA256": "2eec001df0ea1217f64a4d92c99af793d7be2a3d60e41e1953c0400bf1b8e27e",
+      "fileSHA256": "501731390db9fd396cfd7c15c8c226869e4f3a469e569d494970532a6ac3ec1b",
+      "preview": "11-row-townhouse/ew3d-bld-res-urban-row-townhouse-005-v1-oblique.png",
+      "frontPreview": "11-row-townhouse/ew3d-bld-res-urban-row-townhouse-005-v1-front.png",
+      "sidePreview": "11-row-townhouse/ew3d-bld-res-urban-row-townhouse-005-v1-side.png"
+    },
+    {
+      "number": 38,
+      "typeNumber": 12,
+      "family": "mews",
+      "typeName": "미우스·골목 주택",
+      "groupNumber": 2,
+      "group": "연결·다세대 주거",
+      "variant": 1,
+      "variantName": "좁은 골목 전면",
+      "name": "미우스·골목 주택 · 좁은 골목 전면",
+      "features": "좁은 골목 전면",
+      "assetId": "ew3d-bld-res-urban-mews-001-v1",
+      "glb": "12-mews/ew3d-bld-res-urban-mews-001-v1.glb",
+      "dimensions": {
+        "width": 5.06,
+        "depth": 3.415,
+        "height": 4.2283
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.6275,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 1160,
+      "bytes": 152820,
+      "geometrySHA256": "8a58161139d03b02c02f2015aaf891d1f143799c5e86c5b545f8d7d5b1fa5d32",
+      "fileSHA256": "db820469f30d18bd7117c773a9b05a67b9d7973e3e0912c89effc4d1ec5bc9ad",
+      "preview": "12-mews/ew3d-bld-res-urban-mews-001-v1-oblique.png",
+      "frontPreview": "12-mews/ew3d-bld-res-urban-mews-001-v1-front.png",
+      "sidePreview": "12-mews/ew3d-bld-res-urban-mews-001-v1-side.png"
+    },
+    {
+      "number": 39,
+      "typeNumber": 12,
+      "family": "mews",
+      "typeName": "미우스·골목 주택",
+      "groupNumber": 2,
+      "group": "연결·다세대 주거",
+      "variant": 2,
+      "variantName": "차고 결합",
+      "name": "미우스·골목 주택 · 차고 결합",
+      "features": "차고 결합",
+      "assetId": "ew3d-bld-res-urban-mews-002-v1",
+      "glb": "12-mews/ew3d-bld-res-urban-mews-002-v1.glb",
+      "dimensions": {
+        "width": 5.4,
+        "depth": 4.22,
+        "height": 4.16
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.03,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 1574,
+      "bytes": 204912,
+      "geometrySHA256": "723ae41d7932f42dbc2a78ca15ad5968024d111f685d9e7eb26eb44e0417d27f",
+      "fileSHA256": "eb371711f07dcdddb444c4a89df66da815bb2659455ab637201fe5e2a5928fe5",
+      "preview": "12-mews/ew3d-bld-res-urban-mews-002-v1-oblique.png",
+      "frontPreview": "12-mews/ew3d-bld-res-urban-mews-002-v1-front.png",
+      "sidePreview": "12-mews/ew3d-bld-res-urban-mews-002-v1-side.png"
+    },
+    {
+      "number": 40,
+      "typeNumber": 12,
+      "family": "mews",
+      "typeName": "미우스·골목 주택",
+      "groupNumber": 2,
+      "group": "연결·다세대 주거",
+      "variant": 3,
+      "variantName": "작은 안뜰",
+      "name": "미우스·골목 주택 · 작은 안뜰",
+      "features": "작은 안뜰",
+      "assetId": "ew3d-bld-res-urban-mews-003-v1",
+      "glb": "12-mews/ew3d-bld-res-urban-mews-003-v1.glb",
+      "dimensions": {
+        "width": 6.3,
+        "depth": 4.9,
+        "height": 3.74
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.8,
+        "side": "+Z"
+      },
+      "interiorType": "courtyard",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 3096,
+      "bytes": 396696,
+      "geometrySHA256": "92d332dca3f828c265d4f5998c00368a92fa01b2a06fbefcd1ae3de4c8ab6ea9",
+      "fileSHA256": "3a309dd16d8d16fc79d5d3cfab6cfd341808e1fd4e73d43c3e0e375892cf3711",
+      "preview": "12-mews/ew3d-bld-res-urban-mews-003-v1-oblique.png",
+      "frontPreview": "12-mews/ew3d-bld-res-urban-mews-003-v1-front.png",
+      "sidePreview": "12-mews/ew3d-bld-res-urban-mews-003-v1-side.png"
+    },
+    {
+      "number": 41,
+      "typeNumber": 13,
+      "family": "walkup",
+      "typeName": "계단식 저층 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 1,
+      "variantName": "중앙 계단실",
+      "name": "계단식 저층 아파트 · 중앙 계단실",
+      "features": "중앙 계단실",
+      "assetId": "ew3d-bld-res-urban-walkup-001-v1",
+      "glb": "13-walkup/ew3d-bld-res-urban-walkup-001-v1.glb",
+      "dimensions": {
+        "width": 6.0,
+        "depth": 4.97,
+        "height": 5.39
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.405,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 2728,
+      "bytes": 350368,
+      "geometrySHA256": "cb8b390e8ab2236af73c93fc00a52e6fcbe4489c4cbd3bc809aea964729572db",
+      "fileSHA256": "c00c28103e3698f98cac333f397b1bbec0553794b17bf5f989eb64bc3ffff5e1",
+      "preview": "13-walkup/ew3d-bld-res-urban-walkup-001-v1-oblique.png",
+      "frontPreview": "13-walkup/ew3d-bld-res-urban-walkup-001-v1-front.png",
+      "sidePreview": "13-walkup/ew3d-bld-res-urban-walkup-001-v1-side.png"
+    },
+    {
+      "number": 42,
+      "typeNumber": 13,
+      "family": "walkup",
+      "typeName": "계단식 저층 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 2,
+      "variantName": "외부 계단실",
+      "name": "계단식 저층 아파트 · 외부 계단실",
+      "features": "외부 계단실",
+      "assetId": "ew3d-bld-res-urban-walkup-002-v1",
+      "glb": "13-walkup/ew3d-bld-res-urban-walkup-002-v1.glb",
+      "dimensions": {
+        "width": 6.95,
+        "depth": 6.5854,
+        "height": 5.39
+      },
+      "entrance": {
+        "x": 1.625,
+        "y": 0.0,
+        "z": 1.0473,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 2840,
+      "bytes": 364528,
+      "geometrySHA256": "b1642cf96cf5c0e178398cec8970ea21eb2d12040b54db07dbafc22cd719b5ec",
+      "fileSHA256": "17e0900ed93b5b466b22e82d6a6659bd176a0a6e635369dea3ed7d2ab5c5812a",
+      "preview": "13-walkup/ew3d-bld-res-urban-walkup-002-v1-oblique.png",
+      "frontPreview": "13-walkup/ew3d-bld-res-urban-walkup-002-v1-front.png",
+      "sidePreview": "13-walkup/ew3d-bld-res-urban-walkup-002-v1-side.png"
+    },
+    {
+      "number": 43,
+      "typeNumber": 13,
+      "family": "walkup",
+      "typeName": "계단식 저층 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 3,
+      "variantName": "쌍 계단실",
+      "name": "계단식 저층 아파트 · 쌍 계단실",
+      "features": "쌍 계단실",
+      "assetId": "ew3d-bld-res-urban-walkup-003-v1",
+      "glb": "13-walkup/ew3d-bld-res-urban-walkup-003-v1.glb",
+      "dimensions": {
+        "width": 6.335,
+        "depth": 5.17,
+        "height": 7.04
+      },
+      "entrance": {
+        "x": -2.4575,
+        "y": 0.0,
+        "z": 2.505,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 3904,
+      "bytes": 498588,
+      "geometrySHA256": "4f55bcda6680bf3eb17af0be79f3f00867dd1eb1eddaabcd169ca17cc70a15ba",
+      "fileSHA256": "ecc72deeb4bf32bc18601c27123eceb7cf2764475c63227420343f6c3683721f",
+      "preview": "13-walkup/ew3d-bld-res-urban-walkup-003-v1-oblique.png",
+      "frontPreview": "13-walkup/ew3d-bld-res-urban-walkup-003-v1-front.png",
+      "sidePreview": "13-walkup/ew3d-bld-res-urban-walkup-003-v1-side.png"
+    },
+    {
+      "number": 44,
+      "typeNumber": 13,
+      "family": "walkup",
+      "typeName": "계단식 저층 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 4,
+      "variantName": "경사지 단차 외관",
+      "name": "계단식 저층 아파트 · 경사지 단차 외관",
+      "features": "경사지 단차 외관",
+      "assetId": "ew3d-bld-res-urban-walkup-004-v1",
+      "glb": "13-walkup/ew3d-bld-res-urban-walkup-004-v1.glb",
+      "dimensions": {
+        "width": 6.1,
+        "depth": 4.97,
+        "height": 7.04
+      },
+      "entrance": {
+        "x": -0.05,
+        "y": 0.0,
+        "z": 2.405,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 4228,
+      "bytes": 539416,
+      "geometrySHA256": "4629b79c6213016e045ac4349f5b0b194ac280893564c05961414d6088936a92",
+      "fileSHA256": "1090498f18e8e1f0338af91115fd23ffca7fffebca8aeb21c9915c2936a8a55f",
+      "preview": "13-walkup/ew3d-bld-res-urban-walkup-004-v1-oblique.png",
+      "frontPreview": "13-walkup/ew3d-bld-res-urban-walkup-004-v1-front.png",
+      "sidePreview": "13-walkup/ew3d-bld-res-urban-walkup-004-v1-side.png"
+    },
+    {
+      "number": 45,
+      "typeNumber": 14,
+      "family": "gallery",
+      "typeName": "외부 갤러리형 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 1,
+      "variantName": "일자 개방복도",
+      "name": "외부 갤러리형 아파트 · 일자 개방복도",
+      "features": "일자 개방복도",
+      "assetId": "ew3d-bld-res-urban-gallery-001-v1",
+      "glb": "14-gallery/ew3d-bld-res-urban-gallery-001-v1.glb",
+      "dimensions": {
+        "width": 7.75,
+        "depth": 4.62,
+        "height": 7.04
+      },
+      "entrance": {
+        "x": -3.125,
+        "y": 0.0,
+        "z": 2.23,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 4904,
+      "bytes": 624604,
+      "geometrySHA256": "0451645e562975f0cb52eaa9527c2e770dec80e11fa1db1c802ff35c2da45c91",
+      "fileSHA256": "811c230ff6870a1a26fd45c78b851ac5c36d3b1aae18e231afe83740d49058ef",
+      "preview": "14-gallery/ew3d-bld-res-urban-gallery-001-v1-oblique.png",
+      "frontPreview": "14-gallery/ew3d-bld-res-urban-gallery-001-v1-front.png",
+      "sidePreview": "14-gallery/ew3d-bld-res-urban-gallery-001-v1-side.png"
+    },
+    {
+      "number": 46,
+      "typeNumber": 14,
+      "family": "gallery",
+      "typeName": "외부 갤러리형 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 2,
+      "variantName": "꺾인 개방복도",
+      "name": "외부 갤러리형 아파트 · 꺾인 개방복도",
+      "features": "꺾인 개방복도",
+      "assetId": "ew3d-bld-res-urban-gallery-002-v1",
+      "glb": "14-gallery/ew3d-bld-res-urban-gallery-002-v1.glb",
+      "dimensions": {
+        "width": 6.9,
+        "depth": 5.8,
+        "height": 5.39
+      },
+      "entrance": {
+        "x": -2.05,
+        "y": 0.0,
+        "z": 0.96,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 4496,
+      "bytes": 573164,
+      "geometrySHA256": "e6b2880f1cc539ef3a27e541b54bee9a9b5e72d2cb03ab3a3d4e4c5d6b473b67",
+      "fileSHA256": "bac68e441334ff8bf492acfb60ca0f0d814f71e486d691d8ec55f50d6ebce4fd",
+      "preview": "14-gallery/ew3d-bld-res-urban-gallery-002-v1-oblique.png",
+      "frontPreview": "14-gallery/ew3d-bld-res-urban-gallery-002-v1-front.png",
+      "sidePreview": "14-gallery/ew3d-bld-res-urban-gallery-002-v1-side.png"
+    },
+    {
+      "number": 47,
+      "typeNumber": 14,
+      "family": "gallery",
+      "typeName": "외부 갤러리형 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 3,
+      "variantName": "중정 회랑",
+      "name": "외부 갤러리형 아파트 · 중정 회랑",
+      "features": "중정 회랑",
+      "assetId": "ew3d-bld-res-urban-gallery-003-v1",
+      "glb": "14-gallery/ew3d-bld-res-urban-gallery-003-v1.glb",
+      "dimensions": {
+        "width": 8.1,
+        "depth": 6.6,
+        "height": 5.39
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.65,
+        "side": "+Z"
+      },
+      "interiorType": "courtyard",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 6828,
+      "bytes": 866976,
+      "geometrySHA256": "1d2263561756e12d6a67a503e0753bf77d9e3f1d6e4cc34e691f21f7fdc0547d",
+      "fileSHA256": "3990a16e41b68ae99be4daa718ac99676210963cfdcfb36c6eaa142d86f7bf01",
+      "preview": "14-gallery/ew3d-bld-res-urban-gallery-003-v1-oblique.png",
+      "frontPreview": "14-gallery/ew3d-bld-res-urban-gallery-003-v1-front.png",
+      "sidePreview": "14-gallery/ew3d-bld-res-urban-gallery-003-v1-side.png"
+    },
+    {
+      "number": 48,
+      "typeNumber": 15,
+      "family": "corridor",
+      "typeName": "내부 복도형 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 1,
+      "variantName": "중앙 현관 홀",
+      "name": "내부 복도형 아파트 · 중앙 현관 홀",
+      "features": "중앙 현관 홀",
+      "assetId": "ew3d-bld-res-urban-corridor-001-v1",
+      "glb": "15-corridor/ew3d-bld-res-urban-corridor-001-v1.glb",
+      "dimensions": {
+        "width": 6.6,
+        "depth": 6.32,
+        "height": 8.69
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.08,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 5732,
+      "bytes": 728888,
+      "geometrySHA256": "6225bdbd6a8fd429d69dd52682021e7e9743b8ceee8855601f0fba4da3593a4d",
+      "fileSHA256": "67de6ebb8a37c115f5216a419472eedd1df9b8ad8191af12b2806ecb7f33f86c",
+      "preview": "15-corridor/ew3d-bld-res-urban-corridor-001-v1-oblique.png",
+      "frontPreview": "15-corridor/ew3d-bld-res-urban-corridor-001-v1-front.png",
+      "sidePreview": "15-corridor/ew3d-bld-res-urban-corridor-001-v1-side.png"
+    },
+    {
+      "number": 49,
+      "typeNumber": 15,
+      "family": "corridor",
+      "typeName": "내부 복도형 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 2,
+      "variantName": "끝 계단실",
+      "name": "내부 복도형 아파트 · 끝 계단실",
+      "features": "끝 계단실",
+      "assetId": "ew3d-bld-res-urban-corridor-002-v1",
+      "glb": "15-corridor/ew3d-bld-res-urban-corridor-002-v1.glb",
+      "dimensions": {
+        "width": 7.4,
+        "depth": 5.32,
+        "height": 8.69
+      },
+      "entrance": {
+        "x": 2.9,
+        "y": 0.0,
+        "z": 2.58,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 5516,
+      "bytes": 701656,
+      "geometrySHA256": "ca931f647fcb81dd50b64be1ede860dbc7a2dae24eef1795acf8c1425956f004",
+      "fileSHA256": "4ea04c5fc11f8e5ed2711a5468cb86261900c99e8f5978bdc81129854bcd9bbd",
+      "preview": "15-corridor/ew3d-bld-res-urban-corridor-002-v1-oblique.png",
+      "frontPreview": "15-corridor/ew3d-bld-res-urban-corridor-002-v1-front.png",
+      "sidePreview": "15-corridor/ew3d-bld-res-urban-corridor-002-v1-side.png"
+    },
+    {
+      "number": 50,
+      "typeNumber": 15,
+      "family": "corridor",
+      "typeName": "내부 복도형 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 3,
+      "variantName": "층별 공용 홀",
+      "name": "내부 복도형 아파트 · 층별 공용 홀",
+      "features": "층별 공용 홀",
+      "assetId": "ew3d-bld-res-urban-corridor-003-v1",
+      "glb": "15-corridor/ew3d-bld-res-urban-corridor-003-v1.glb",
+      "dimensions": {
+        "width": 6.6,
+        "depth": 5.72,
+        "height": 8.69
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.78,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 5504,
+      "bytes": 700160,
+      "geometrySHA256": "c14d826aa05e4cf10f75d3e3712cda7de9d5cbd3c8e9ce7a5705d427f572163f",
+      "fileSHA256": "249a443fa67303a4888811b3b6c4b297851324117d9a7a83ac4327ecd390322c",
+      "preview": "15-corridor/ew3d-bld-res-urban-corridor-003-v1-oblique.png",
+      "frontPreview": "15-corridor/ew3d-bld-res-urban-corridor-003-v1-front.png",
+      "sidePreview": "15-corridor/ew3d-bld-res-urban-corridor-003-v1-side.png"
+    },
+    {
+      "number": 51,
+      "typeNumber": 16,
+      "family": "slab",
+      "typeName": "판상형 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 1,
+      "variantName": "긴 일자형",
+      "name": "판상형 아파트 · 긴 일자형",
+      "features": "긴 일자형",
+      "assetId": "ew3d-bld-res-urban-slab-001-v1",
+      "glb": "16-slab/ew3d-bld-res-urban-slab-001-v1.glb",
+      "dimensions": {
+        "width": 8.4,
+        "depth": 4.75,
+        "height": 11.99
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.265,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 7484,
+      "bytes": 949600,
+      "geometrySHA256": "5e5e42dc1ced09b22dce482d197b1ba98fe61d86e3638ea94a3bdf4b1582e442",
+      "fileSHA256": "ba045845640df27e071c4d59a02c87f0a93d0002156bb51cdb11e8d99da77e22",
+      "preview": "16-slab/ew3d-bld-res-urban-slab-001-v1-oblique.png",
+      "frontPreview": "16-slab/ew3d-bld-res-urban-slab-001-v1-front.png",
+      "sidePreview": "16-slab/ew3d-bld-res-urban-slab-001-v1-side.png"
+    },
+    {
+      "number": 52,
+      "typeNumber": 16,
+      "family": "slab",
+      "typeName": "판상형 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 2,
+      "variantName": "짧은 고층동",
+      "name": "판상형 아파트 · 짧은 고층동",
+      "features": "짧은 고층동",
+      "assetId": "ew3d-bld-res-urban-slab-002-v1",
+      "glb": "16-slab/ew3d-bld-res-urban-slab-002-v1.glb",
+      "dimensions": {
+        "width": 5.4,
+        "depth": 4.75,
+        "height": 16.94
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.265,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 8216,
+      "bytes": 1041844,
+      "geometrySHA256": "58325d3a7e57aecfcc98e47abff97298d0ea936b0e4c7540b84226b62d619085",
+      "fileSHA256": "f0a0699f501188248a65530c8cfce3f2674de86cf92232e6bf7ccf56608e521e",
+      "preview": "16-slab/ew3d-bld-res-urban-slab-002-v1-oblique.png",
+      "frontPreview": "16-slab/ew3d-bld-res-urban-slab-002-v1-front.png",
+      "sidePreview": "16-slab/ew3d-bld-res-urban-slab-002-v1-side.png"
+    },
+    {
+      "number": 53,
+      "typeNumber": 16,
+      "family": "slab",
+      "typeName": "판상형 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 3,
+      "variantName": "분절 입면",
+      "name": "판상형 아파트 · 분절 입면",
+      "features": "분절 입면",
+      "assetId": "ew3d-bld-res-urban-slab-003-v1",
+      "glb": "16-slab/ew3d-bld-res-urban-slab-003-v1.glb",
+      "dimensions": {
+        "width": 7.9,
+        "depth": 4.72,
+        "height": 13.64
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.28,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 7904,
+      "bytes": 1002512,
+      "geometrySHA256": "d00184d06544ed3176833a203bfaa76d428c151c05f5c1740d032499c07fd5f0",
+      "fileSHA256": "84a17feeb777c89a80058c746a4bd26707f3d6d18a37780b5e736d93522834f6",
+      "preview": "16-slab/ew3d-bld-res-urban-slab-003-v1-oblique.png",
+      "frontPreview": "16-slab/ew3d-bld-res-urban-slab-003-v1-front.png",
+      "sidePreview": "16-slab/ew3d-bld-res-urban-slab-003-v1-side.png"
+    },
+    {
+      "number": 54,
+      "typeNumber": 16,
+      "family": "slab",
+      "typeName": "판상형 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 4,
+      "variantName": "발코니 강조",
+      "name": "판상형 아파트 · 발코니 강조",
+      "features": "발코니 강조",
+      "assetId": "ew3d-bld-res-urban-slab-004-v1",
+      "glb": "16-slab/ew3d-bld-res-urban-slab-004-v1.glb",
+      "dimensions": {
+        "width": 6.8,
+        "depth": 4.72,
+        "height": 15.29
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.28,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 9356,
+      "bytes": 1185484,
+      "geometrySHA256": "fc473abd420f1218d444cb74b7689746025fbde472c9642b7122cdb34b467ed2",
+      "fileSHA256": "ee2027e116d561835d07e310e2ac68010d4c12ddaf9c174b0e3e86d53a974217",
+      "preview": "16-slab/ew3d-bld-res-urban-slab-004-v1-oblique.png",
+      "frontPreview": "16-slab/ew3d-bld-res-urban-slab-004-v1-front.png",
+      "sidePreview": "16-slab/ew3d-bld-res-urban-slab-004-v1-side.png"
+    },
+    {
+      "number": 55,
+      "typeNumber": 16,
+      "family": "slab",
+      "typeName": "판상형 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 5,
+      "variantName": "층별 후퇴",
+      "name": "판상형 아파트 · 층별 후퇴",
+      "features": "층별 후퇴",
+      "assetId": "ew3d-bld-res-urban-slab-005-v1",
+      "glb": "16-slab/ew3d-bld-res-urban-slab-005-v1.glb",
+      "dimensions": {
+        "width": 8.4,
+        "depth": 4.72,
+        "height": 16.94
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.28,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 9236,
+      "bytes": 1170344,
+      "geometrySHA256": "d46a4427b84e69a6137e766706cc2d9815ee5626f7e0c6098256acc8e15acfc1",
+      "fileSHA256": "baa42edeae2c8bdf6ab0282242eb70d1f6998b05345b490748a344a1713bf365",
+      "preview": "16-slab/ew3d-bld-res-urban-slab-005-v1-oblique.png",
+      "frontPreview": "16-slab/ew3d-bld-res-urban-slab-005-v1-front.png",
+      "sidePreview": "16-slab/ew3d-bld-res-urban-slab-005-v1-side.png"
+    },
+    {
+      "number": 56,
+      "typeNumber": 17,
+      "family": "wing-apartment",
+      "typeName": "꺾인 동·날개형 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 1,
+      "variantName": "ㄱ자 연결동",
+      "name": "꺾인 동·날개형 아파트 · ㄱ자 연결동",
+      "features": "ㄱ자 연결동",
+      "assetId": "ew3d-bld-res-urban-wing-apartment-001-v1",
+      "glb": "17-wing-apartment/ew3d-bld-res-urban-wing-apartment-001-v1.glb",
+      "dimensions": {
+        "width": 7.4,
+        "depth": 6.7,
+        "height": 10.34
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.09,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 8348,
+      "bytes": 1058552,
+      "geometrySHA256": "b670f2bc9e09c92699c627f1dffde74ee5a108a28862fd873e6961e02a25a1bf",
+      "fileSHA256": "963e2bd2589014be55143c70b336e2cb3ba10975479a219e89e13860a47075f7",
+      "preview": "17-wing-apartment/ew3d-bld-res-urban-wing-apartment-001-v1-oblique.png",
+      "frontPreview": "17-wing-apartment/ew3d-bld-res-urban-wing-apartment-001-v1-front.png",
+      "sidePreview": "17-wing-apartment/ew3d-bld-res-urban-wing-apartment-001-v1-side.png"
+    },
+    {
+      "number": 57,
+      "typeNumber": 17,
+      "family": "wing-apartment",
+      "typeName": "꺾인 동·날개형 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 2,
+      "variantName": "V자 연결동",
+      "name": "꺾인 동·날개형 아파트 · V자 연결동",
+      "features": "V자 연결동",
+      "assetId": "ew3d-bld-res-urban-wing-apartment-002-v1",
+      "glb": "17-wing-apartment/ew3d-bld-res-urban-wing-apartment-002-v1.glb",
+      "dimensions": {
+        "width": 8.7275,
+        "depth": 7.2498,
+        "height": 11.99
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.03,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 10532,
+      "bytes": 1333824,
+      "geometrySHA256": "be0b6340434bdad1ed40bdf6748b3645c5664afd278b9739142fd0a2daf8be54",
+      "fileSHA256": "c1ffe49a7d543e913b07991df8e42a904ef9ad3ffbbc4658cd372d29790f77ef",
+      "preview": "17-wing-apartment/ew3d-bld-res-urban-wing-apartment-002-v1-oblique.png",
+      "frontPreview": "17-wing-apartment/ew3d-bld-res-urban-wing-apartment-002-v1-front.png",
+      "sidePreview": "17-wing-apartment/ew3d-bld-res-urban-wing-apartment-002-v1-side.png"
+    },
+    {
+      "number": 58,
+      "typeNumber": 17,
+      "family": "wing-apartment",
+      "typeName": "꺾인 동·날개형 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 3,
+      "variantName": "Y자 연결동",
+      "name": "꺾인 동·날개형 아파트 · Y자 연결동",
+      "features": "Y자 연결동",
+      "assetId": "ew3d-bld-res-urban-wing-apartment-003-v1",
+      "glb": "17-wing-apartment/ew3d-bld-res-urban-wing-apartment-003-v1.glb",
+      "dimensions": {
+        "width": 8.7612,
+        "depth": 8.1357,
+        "height": 13.64
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.98787,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 15044,
+      "bytes": 1902348,
+      "geometrySHA256": "75ec7f8d4d45b9f2a919e6df6e32473f448f73efdbd18597fef4f1943bf8da7e",
+      "fileSHA256": "5713a238ad994f0c308233368ac6440a8d66441f0b6a9bd2c8ce63c5b0125b1d",
+      "preview": "17-wing-apartment/ew3d-bld-res-urban-wing-apartment-003-v1-oblique.png",
+      "frontPreview": "17-wing-apartment/ew3d-bld-res-urban-wing-apartment-003-v1-front.png",
+      "sidePreview": "17-wing-apartment/ew3d-bld-res-urban-wing-apartment-003-v1-side.png"
+    },
+    {
+      "number": 59,
+      "typeNumber": 17,
+      "family": "wing-apartment",
+      "typeName": "꺾인 동·날개형 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 4,
+      "variantName": "다중 날개형",
+      "name": "꺾인 동·날개형 아파트 · 다중 날개형",
+      "features": "다중 날개형",
+      "assetId": "ew3d-bld-res-urban-wing-apartment-004-v1",
+      "glb": "17-wing-apartment/ew3d-bld-res-urban-wing-apartment-004-v1.glb",
+      "dimensions": {
+        "width": 8.8,
+        "depth": 9.16,
+        "height": 15.29
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 4.5,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 17432,
+      "bytes": 2203160,
+      "geometrySHA256": "3d7aaf5a487fd2913598be58a1619b3a3acd5aaba046f15c211a393ad0cf36e6",
+      "fileSHA256": "0020980a38452c389859e13670c297c9c329230441887ec81011207d211b72ca",
+      "preview": "17-wing-apartment/ew3d-bld-res-urban-wing-apartment-004-v1-oblique.png",
+      "frontPreview": "17-wing-apartment/ew3d-bld-res-urban-wing-apartment-004-v1-front.png",
+      "sidePreview": "17-wing-apartment/ew3d-bld-res-urban-wing-apartment-004-v1-side.png"
+    },
+    {
+      "number": 60,
+      "typeNumber": 18,
+      "family": "court-block",
+      "typeName": "중정·도시 블록형 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 1,
+      "variantName": "ㄷ자 블록",
+      "name": "중정·도시 블록형 아파트 · ㄷ자 블록",
+      "features": "ㄷ자 블록",
+      "assetId": "ew3d-bld-res-urban-court-block-001-v1",
+      "glb": "18-court-block/ew3d-bld-res-urban-court-block-001-v1.glb",
+      "dimensions": {
+        "width": 8.6,
+        "depth": 7.6,
+        "height": 7.04
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 4.15,
+        "side": "+Z"
+      },
+      "interiorType": "courtyard",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 8688,
+      "bytes": 1101364,
+      "geometrySHA256": "77049962c28f4af7ac55c28ddb86647beb18d72075c28cae0bfd99ddf7d02d28",
+      "fileSHA256": "54c0a6f467188176fc19e2b84fd08266b10aae951d511cb9ebc32fa983b5f287",
+      "preview": "18-court-block/ew3d-bld-res-urban-court-block-001-v1-oblique.png",
+      "frontPreview": "18-court-block/ew3d-bld-res-urban-court-block-001-v1-front.png",
+      "sidePreview": "18-court-block/ew3d-bld-res-urban-court-block-001-v1-side.png"
+    },
+    {
+      "number": 61,
+      "typeNumber": 18,
+      "family": "court-block",
+      "typeName": "중정·도시 블록형 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 2,
+      "variantName": "ㅁ자 중정",
+      "name": "중정·도시 블록형 아파트 · ㅁ자 중정",
+      "features": "ㅁ자 중정",
+      "assetId": "ew3d-bld-res-urban-court-block-002-v1",
+      "glb": "18-court-block/ew3d-bld-res-urban-court-block-002-v1.glb",
+      "dimensions": {
+        "width": 8.8,
+        "depth": 7.85,
+        "height": 7.04
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 4.275,
+        "side": "+Z"
+      },
+      "interiorType": "courtyard",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 11900,
+      "bytes": 1506112,
+      "geometrySHA256": "3d7765f65abd5ad0720a23e211a385b5e4330e9183b4529b223f5b7738752920",
+      "fileSHA256": "13149d445ffd30c90da1a23e48dd02f33b1e25f2817a25adc7d8953335a9cc81",
+      "preview": "18-court-block/ew3d-bld-res-urban-court-block-002-v1-oblique.png",
+      "frontPreview": "18-court-block/ew3d-bld-res-urban-court-block-002-v1-front.png",
+      "sidePreview": "18-court-block/ew3d-bld-res-urban-court-block-002-v1-side.png"
+    },
+    {
+      "number": 62,
+      "typeNumber": 18,
+      "family": "court-block",
+      "typeName": "중정·도시 블록형 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 3,
+      "variantName": "열린 모퉁이",
+      "name": "중정·도시 블록형 아파트 · 열린 모퉁이",
+      "features": "열린 모퉁이",
+      "assetId": "ew3d-bld-res-urban-court-block-003-v1",
+      "glb": "18-court-block/ew3d-bld-res-urban-court-block-003-v1.glb",
+      "dimensions": {
+        "width": 9.0,
+        "depth": 8.1,
+        "height": 8.69
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 4.4,
+        "side": "+Z"
+      },
+      "interiorType": "courtyard",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 14496,
+      "bytes": 1833196,
+      "geometrySHA256": "a0732fd4bb9c574baf976ee54ff5fca8a926277f6ad58fe736aec1220168d5af",
+      "fileSHA256": "14000d26c961f39445a58c4da937fcf7576dc534265234728c6d43f2ccb87af2",
+      "preview": "18-court-block/ew3d-bld-res-urban-court-block-003-v1-oblique.png",
+      "frontPreview": "18-court-block/ew3d-bld-res-urban-court-block-003-v1-front.png",
+      "sidePreview": "18-court-block/ew3d-bld-res-urban-court-block-003-v1-side.png"
+    },
+    {
+      "number": 63,
+      "typeNumber": 18,
+      "family": "court-block",
+      "typeName": "중정·도시 블록형 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 4,
+      "variantName": "가로변 폐쇄블록",
+      "name": "중정·도시 블록형 아파트 · 가로변 폐쇄블록",
+      "features": "가로변 폐쇄블록",
+      "assetId": "ew3d-bld-res-urban-court-block-004-v1",
+      "glb": "18-court-block/ew3d-bld-res-urban-court-block-004-v1.glb",
+      "dimensions": {
+        "width": 9.2,
+        "depth": 8.75,
+        "height": 10.34
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 4.325,
+        "side": "+Z"
+      },
+      "interiorType": "courtyard",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 20084,
+      "bytes": 2537348,
+      "geometrySHA256": "5b2cba6853a0515cbe8d3370f4d9f97e202a3f4444dea2f924b903235c227308",
+      "fileSHA256": "c83bb0feba3d2e4c29f22048cfe102df2847446b9fc7c4773e0f73ae9816a633",
+      "preview": "18-court-block/ew3d-bld-res-urban-court-block-004-v1-oblique.png",
+      "frontPreview": "18-court-block/ew3d-bld-res-urban-court-block-004-v1-front.png",
+      "sidePreview": "18-court-block/ew3d-bld-res-urban-court-block-004-v1-side.png"
+    },
+    {
+      "number": 64,
+      "typeNumber": 18,
+      "family": "court-block",
+      "typeName": "중정·도시 블록형 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 5,
+      "variantName": "내부 회랑",
+      "name": "중정·도시 블록형 아파트 · 내부 회랑",
+      "features": "내부 회랑",
+      "assetId": "ew3d-bld-res-urban-court-block-005-v1",
+      "glb": "18-court-block/ew3d-bld-res-urban-court-block-005-v1.glb",
+      "dimensions": {
+        "width": 9.4,
+        "depth": 8.6,
+        "height": 8.69
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 4.65,
+        "side": "+Z"
+      },
+      "interiorType": "courtyard",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 11988,
+      "bytes": 1517184,
+      "geometrySHA256": "2a23d03521c24bff6ea44d6945cc3578a47c2ff721ae498e67a1b693516b8b12",
+      "fileSHA256": "97d139cf44422e50a3eb392de6783677e8f69d67ac2e2a9d627d41ddf9dbf181",
+      "preview": "18-court-block/ew3d-bld-res-urban-court-block-005-v1-oblique.png",
+      "frontPreview": "18-court-block/ew3d-bld-res-urban-court-block-005-v1-front.png",
+      "sidePreview": "18-court-block/ew3d-bld-res-urban-court-block-005-v1-side.png"
+    },
+    {
+      "number": 65,
+      "typeNumber": 19,
+      "family": "terraced-apartment",
+      "typeName": "계단식 테라스 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 1,
+      "variantName": "한 방향 후퇴",
+      "name": "계단식 테라스 아파트 · 한 방향 후퇴",
+      "features": "한 방향 후퇴",
+      "assetId": "ew3d-bld-res-urban-terraced-apartment-001-v1",
+      "glb": "19-terraced-apartment/ew3d-bld-res-urban-terraced-apartment-001-v1.glb",
+      "dimensions": {
+        "width": 7.8,
+        "depth": 6.385,
+        "height": 7.04
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.1125,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 3956,
+      "bytes": 505212,
+      "geometrySHA256": "41d69fe0e4fb130c3bf31bce1438ba44ddcca2c188781031220ecbbc607d473a",
+      "fileSHA256": "9a9318dd958e22ddd4ba2cbada8b184a1ae9b4ab58b307f30b641dd9958e5bb7",
+      "preview": "19-terraced-apartment/ew3d-bld-res-urban-terraced-apartment-001-v1-oblique.png",
+      "frontPreview": "19-terraced-apartment/ew3d-bld-res-urban-terraced-apartment-001-v1-front.png",
+      "sidePreview": "19-terraced-apartment/ew3d-bld-res-urban-terraced-apartment-001-v1-side.png"
+    },
+    {
+      "number": 66,
+      "typeNumber": 19,
+      "family": "terraced-apartment",
+      "typeName": "계단식 테라스 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 2,
+      "variantName": "양쪽 후퇴",
+      "name": "계단식 테라스 아파트 · 양쪽 후퇴",
+      "features": "양쪽 후퇴",
+      "assetId": "ew3d-bld-res-urban-terraced-apartment-002-v1",
+      "glb": "19-terraced-apartment/ew3d-bld-res-urban-terraced-apartment-002-v1.glb",
+      "dimensions": {
+        "width": 8.1,
+        "depth": 5.22,
+        "height": 8.69
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.53,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 4640,
+      "bytes": 591356,
+      "geometrySHA256": "166c6621bf2e2df936742f707382765b55d2145c7317a61ed984129ba686218d",
+      "fileSHA256": "8b330289db4e639e9d4b36e4feb2a521aad0090d1f4e53323c2aa89ef85d3a01",
+      "preview": "19-terraced-apartment/ew3d-bld-res-urban-terraced-apartment-002-v1-oblique.png",
+      "frontPreview": "19-terraced-apartment/ew3d-bld-res-urban-terraced-apartment-002-v1-front.png",
+      "sidePreview": "19-terraced-apartment/ew3d-bld-res-urban-terraced-apartment-002-v1-side.png"
+    },
+    {
+      "number": 67,
+      "typeNumber": 19,
+      "family": "terraced-apartment",
+      "typeName": "계단식 테라스 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 3,
+      "variantName": "경사 대응 외관",
+      "name": "계단식 테라스 아파트 · 경사 대응 외관",
+      "features": "경사 대응 외관",
+      "assetId": "ew3d-bld-res-urban-terraced-apartment-003-v1",
+      "glb": "19-terraced-apartment/ew3d-bld-res-urban-terraced-apartment-003-v1.glb",
+      "dimensions": {
+        "width": 7.5,
+        "depth": 6.72,
+        "height": 8.69
+      },
+      "entrance": {
+        "x": -2.25,
+        "y": 0.0,
+        "z": 3.28,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 8876,
+      "bytes": 1125132,
+      "geometrySHA256": "50c0b4a016323f38f90f939b362b3de219fbd8a97dcaff92a2a482b43b92f442",
+      "fileSHA256": "88c0a2018c353cb1a58a3d688651cf221d8f64aefd65db4360704139e1955c81",
+      "preview": "19-terraced-apartment/ew3d-bld-res-urban-terraced-apartment-003-v1-oblique.png",
+      "frontPreview": "19-terraced-apartment/ew3d-bld-res-urban-terraced-apartment-003-v1-front.png",
+      "sidePreview": "19-terraced-apartment/ew3d-bld-res-urban-terraced-apartment-003-v1-side.png"
+    },
+    {
+      "number": 68,
+      "typeNumber": 19,
+      "family": "terraced-apartment",
+      "typeName": "계단식 테라스 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 4,
+      "variantName": "옥상 정원층",
+      "name": "계단식 테라스 아파트 · 옥상 정원층",
+      "features": "옥상 정원층",
+      "assetId": "ew3d-bld-res-urban-terraced-apartment-004-v1",
+      "glb": "19-terraced-apartment/ew3d-bld-res-urban-terraced-apartment-004-v1.glb",
+      "dimensions": {
+        "width": 7.6,
+        "depth": 5.78,
+        "height": 10.58
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.81,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 6512,
+      "bytes": 827252,
+      "geometrySHA256": "1328251a665601862296ef2fb92be417abf2e787ad353eab14cba3c37b3784bb",
+      "fileSHA256": "356f68d3503ae66bb8250e659189ef78340184bc439d844dd32aed2ec8124044",
+      "preview": "19-terraced-apartment/ew3d-bld-res-urban-terraced-apartment-004-v1-oblique.png",
+      "frontPreview": "19-terraced-apartment/ew3d-bld-res-urban-terraced-apartment-004-v1-front.png",
+      "sidePreview": "19-terraced-apartment/ew3d-bld-res-urban-terraced-apartment-004-v1-side.png"
+    },
+    {
+      "number": 69,
+      "typeNumber": 20,
+      "family": "tower",
+      "typeName": "타워형 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 1,
+      "variantName": "사각 타워",
+      "name": "타워형 아파트 · 사각 타워",
+      "features": "사각 타워",
+      "assetId": "ew3d-bld-res-urban-tower-001-v1",
+      "glb": "20-tower/ew3d-bld-res-urban-tower-001-v1.glb",
+      "dimensions": {
+        "width": 5.3,
+        "depth": 5.82,
+        "height": 21.05
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.83,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 10328,
+      "bytes": 1307952,
+      "geometrySHA256": "d39dc501f5e55cf90c9442fbe879a47791035ce0053cc937c456c8eeba1a6676",
+      "fileSHA256": "6aeea5b5d632ac6eb519374e4fb918425f9319055673da0a2313ba2c8f6b92e2",
+      "preview": "20-tower/ew3d-bld-res-urban-tower-001-v1-oblique.png",
+      "frontPreview": "20-tower/ew3d-bld-res-urban-tower-001-v1-front.png",
+      "sidePreview": "20-tower/ew3d-bld-res-urban-tower-001-v1-side.png"
+    },
+    {
+      "number": 70,
+      "typeNumber": 20,
+      "family": "tower",
+      "typeName": "타워형 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 2,
+      "variantName": "십자 타워",
+      "name": "타워형 아파트 · 십자 타워",
+      "features": "십자 타워",
+      "assetId": "ew3d-bld-res-urban-tower-002-v1",
+      "glb": "20-tower/ew3d-bld-res-urban-tower-002-v1.glb",
+      "dimensions": {
+        "width": 6.76,
+        "depth": 7.3,
+        "height": 24.35
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.57,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 22376,
+      "bytes": 2826016,
+      "geometrySHA256": "7e5e4011fe05f92312c2f0fc83c54b25290d350e9686af4c2ab7ef610011e2c0",
+      "fileSHA256": "0f79e0f04ee1fa6cf02e5bab08b8b204dd13bc9b4dc5bd647f4a9302c0cbc315",
+      "preview": "20-tower/ew3d-bld-res-urban-tower-002-v1-oblique.png",
+      "frontPreview": "20-tower/ew3d-bld-res-urban-tower-002-v1-front.png",
+      "sidePreview": "20-tower/ew3d-bld-res-urban-tower-002-v1-side.png"
+    },
+    {
+      "number": 71,
+      "typeNumber": 20,
+      "family": "tower",
+      "typeName": "타워형 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 3,
+      "variantName": "Y형 타워",
+      "name": "타워형 아파트 · Y형 타워",
+      "features": "Y형 타워",
+      "assetId": "ew3d-bld-res-urban-tower-003-v1",
+      "glb": "20-tower/ew3d-bld-res-urban-tower-003-v1.glb",
+      "dimensions": {
+        "width": 7.4756,
+        "depth": 7.144,
+        "height": 22.7
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.49202,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 24092,
+      "bytes": 3042288,
+      "geometrySHA256": "1e34e56797751f3ad8a726829207f304feeb76e3832d56fc0f5b90c4db86252f",
+      "fileSHA256": "8971b68039eef020fd7a9c8b88f6513da2b30d856d0503e16779ed8131974549",
+      "preview": "20-tower/ew3d-bld-res-urban-tower-003-v1-oblique.png",
+      "frontPreview": "20-tower/ew3d-bld-res-urban-tower-003-v1-front.png",
+      "sidePreview": "20-tower/ew3d-bld-res-urban-tower-003-v1-side.png"
+    },
+    {
+      "number": 72,
+      "typeNumber": 20,
+      "family": "tower",
+      "typeName": "타워형 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 4,
+      "variantName": "다각 타워",
+      "name": "타워형 아파트 · 다각 타워",
+      "features": "다각 타워",
+      "assetId": "ew3d-bld-res-urban-tower-004-v1",
+      "glb": "20-tower/ew3d-bld-res-urban-tower-004-v1.glb",
+      "dimensions": {
+        "width": 5.3689,
+        "depth": 5.8989,
+        "height": 19.4
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.86947,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 11040,
+      "bytes": 1397744,
+      "geometrySHA256": "ae9c4c8390decd92a3a13b944ce82f4f24c738ccfbf9e8f75f054febfe54c6b0",
+      "fileSHA256": "e9e98244e7f8a08520a00700602088240125605d869699c342365aa4259263a2",
+      "preview": "20-tower/ew3d-bld-res-urban-tower-004-v1-oblique.png",
+      "frontPreview": "20-tower/ew3d-bld-res-urban-tower-004-v1-front.png",
+      "sidePreview": "20-tower/ew3d-bld-res-urban-tower-004-v1-side.png"
+    },
+    {
+      "number": 73,
+      "typeNumber": 20,
+      "family": "tower",
+      "typeName": "타워형 아파트",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 5,
+      "variantName": "높이 분절 타워",
+      "name": "타워형 아파트 · 높이 분절 타워",
+      "features": "높이 분절 타워",
+      "assetId": "ew3d-bld-res-urban-tower-005-v1",
+      "glb": "20-tower/ew3d-bld-res-urban-tower-005-v1.glb",
+      "dimensions": {
+        "width": 5.9,
+        "depth": 5.92,
+        "height": 26.0
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.88,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 11588,
+      "bytes": 1466740,
+      "geometrySHA256": "273659ce4072357b24d63ac0435dc6ba5630d72b58948b6917b4f61c58865833",
+      "fileSHA256": "5bdffbdb23453d7e6d4ef79d4b4d353d121c8972890320b803c901d0463afb89",
+      "preview": "20-tower/ew3d-bld-res-urban-tower-005-v1-oblique.png",
+      "frontPreview": "20-tower/ew3d-bld-res-urban-tower-005-v1-front.png",
+      "sidePreview": "20-tower/ew3d-bld-res-urban-tower-005-v1-side.png"
+    },
+    {
+      "number": 74,
+      "typeNumber": 21,
+      "family": "podium",
+      "typeName": "단일 타워·포디움 주거",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 1,
+      "variantName": "넓은 저층부",
+      "name": "단일 타워·포디움 주거 · 넓은 저층부",
+      "features": "넓은 저층부",
+      "assetId": "ew3d-bld-res-urban-podium-001-v1",
+      "glb": "21-podium/ew3d-bld-res-urban-podium-001-v1.glb",
+      "dimensions": {
+        "width": 8.5,
+        "depth": 7.22,
+        "height": 20.24
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.53,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 11108,
+      "bytes": 1406280,
+      "geometrySHA256": "3b5450ea5402d59017e8fa1c65da84e34099a47c13b9c8d578564028b8d6b4db",
+      "fileSHA256": "c465de73669bf2029fe9ed5a7723f2a08fa616c6dc5e7a5df2fb9d3fd1e9ad7f",
+      "preview": "21-podium/ew3d-bld-res-urban-podium-001-v1-oblique.png",
+      "frontPreview": "21-podium/ew3d-bld-res-urban-podium-001-v1-front.png",
+      "sidePreview": "21-podium/ew3d-bld-res-urban-podium-001-v1-side.png"
+    },
+    {
+      "number": 75,
+      "typeNumber": 21,
+      "family": "podium",
+      "typeName": "단일 타워·포디움 주거",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 2,
+      "variantName": "공용 정원층",
+      "name": "단일 타워·포디움 주거 · 공용 정원층",
+      "features": "공용 정원층",
+      "assetId": "ew3d-bld-res-urban-podium-002-v1",
+      "glb": "21-podium/ew3d-bld-res-urban-podium-002-v1.glb",
+      "dimensions": {
+        "width": 8.5,
+        "depth": 7.22,
+        "height": 22.19
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.53,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 9788,
+      "bytes": 1239960,
+      "geometrySHA256": "73e95579240f9f394eebf64281e4422ac182094d54d3e58325c204a5da0afb55",
+      "fileSHA256": "f9a99250d50494bcba3974ec893abee3625c004da33c59d20533fbee9e805aaa",
+      "preview": "21-podium/ew3d-bld-res-urban-podium-002-v1-oblique.png",
+      "frontPreview": "21-podium/ew3d-bld-res-urban-podium-002-v1-front.png",
+      "sidePreview": "21-podium/ew3d-bld-res-urban-podium-002-v1-side.png"
+    },
+    {
+      "number": 76,
+      "typeNumber": 21,
+      "family": "podium",
+      "typeName": "단일 타워·포디움 주거",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 3,
+      "variantName": "편심 타워",
+      "name": "단일 타워·포디움 주거 · 편심 타워",
+      "features": "편심 타워",
+      "assetId": "ew3d-bld-res-urban-podium-003-v1",
+      "glb": "21-podium/ew3d-bld-res-urban-podium-003-v1.glb",
+      "dimensions": {
+        "width": 8.5,
+        "depth": 7.22,
+        "height": 23.54
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.53,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 13028,
+      "bytes": 1648188,
+      "geometrySHA256": "2389dc50456f4d7cf0a79cc5c235da74168820947d355a7f068065d2e0be94d4",
+      "fileSHA256": "eb30ae4d5f838456359be1570b0c137297efd4a092226162b3b6142d2e1e364d",
+      "preview": "21-podium/ew3d-bld-res-urban-podium-003-v1-oblique.png",
+      "frontPreview": "21-podium/ew3d-bld-res-urban-podium-003-v1-front.png",
+      "sidePreview": "21-podium/ew3d-bld-res-urban-podium-003-v1-side.png"
+    },
+    {
+      "number": 77,
+      "typeNumber": 22,
+      "family": "linked-towers",
+      "typeName": "연결된 복수 타워 주거",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 1,
+      "variantName": "공통 포디움",
+      "name": "연결된 복수 타워 주거 · 공통 포디움",
+      "features": "공통 포디움",
+      "assetId": "ew3d-bld-res-urban-linked-towers-001-v1",
+      "glb": "22-linked-towers/ew3d-bld-res-urban-linked-towers-001-v1.glb",
+      "dimensions": {
+        "width": 10.8,
+        "depth": 6.52,
+        "height": 20.24
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.18,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 17780,
+      "bytes": 2247004,
+      "geometrySHA256": "0ea3a44a9a8fe827b10bfce3ca624edce8c4ed1a93bfebd76e541ae7a91b1086",
+      "fileSHA256": "f92c276b458082cd9bae0aae274db80e20ebd23c10b5af5cb5f52e37ac19cee5",
+      "preview": "22-linked-towers/ew3d-bld-res-urban-linked-towers-001-v1-oblique.png",
+      "frontPreview": "22-linked-towers/ew3d-bld-res-urban-linked-towers-001-v1-front.png",
+      "sidePreview": "22-linked-towers/ew3d-bld-res-urban-linked-towers-001-v1-side.png"
+    },
+    {
+      "number": 78,
+      "typeNumber": 22,
+      "family": "linked-towers",
+      "typeName": "연결된 복수 타워 주거",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 2,
+      "variantName": "공유 저층 연결부",
+      "name": "연결된 복수 타워 주거 · 공유 저층 연결부",
+      "features": "공유 저층 연결부",
+      "assetId": "ew3d-bld-res-urban-linked-towers-002-v1",
+      "glb": "22-linked-towers/ew3d-bld-res-urban-linked-towers-002-v1.glb",
+      "dimensions": {
+        "width": 10.8,
+        "depth": 6.52,
+        "height": 20.24
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.18,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 18248,
+      "bytes": 2306000,
+      "geometrySHA256": "f5ac93bae0ae516da89996f6c309ca23e9d4c3929a8dfb5eae5775a76e8602f3",
+      "fileSHA256": "153b7c5cb3eca7123758ca4e4362b68af812c579d66a397284a1b30ff2e89fb7",
+      "preview": "22-linked-towers/ew3d-bld-res-urban-linked-towers-002-v1-oblique.png",
+      "frontPreview": "22-linked-towers/ew3d-bld-res-urban-linked-towers-002-v1-front.png",
+      "sidePreview": "22-linked-towers/ew3d-bld-res-urban-linked-towers-002-v1-side.png"
+    },
+    {
+      "number": 79,
+      "typeNumber": 22,
+      "family": "linked-towers",
+      "typeName": "연결된 복수 타워 주거",
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variant": 3,
+      "variantName": "스카이브리지",
+      "name": "연결된 복수 타워 주거 · 스카이브리지",
+      "features": "스카이브리지",
+      "assetId": "ew3d-bld-res-urban-linked-towers-003-v1",
+      "glb": "22-linked-towers/ew3d-bld-res-urban-linked-towers-003-v1.glb",
+      "dimensions": {
+        "width": 10.8,
+        "depth": 6.52,
+        "height": 21.89
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.18,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 18524,
+      "bytes": 2340760,
+      "geometrySHA256": "ed2d26eae88e535091abe3446ed474474e6a8981bd2e535021caad3832af8db9",
+      "fileSHA256": "d4e33ab0299d6ad74608fc9549a0e4a196387b87ccce06e6104a1ea5ae9b0fad",
+      "preview": "22-linked-towers/ew3d-bld-res-urban-linked-towers-003-v1-oblique.png",
+      "frontPreview": "22-linked-towers/ew3d-bld-res-urban-linked-towers-003-v1-front.png",
+      "sidePreview": "22-linked-towers/ew3d-bld-res-urban-linked-towers-003-v1-side.png"
+    },
+    {
+      "number": 80,
+      "typeNumber": 23,
+      "family": "shophouse",
+      "typeName": "소형 상가주택",
+      "groupNumber": 4,
+      "group": "상업·작업·전환 주거",
+      "variant": 1,
+      "variantName": "좁은 점포형",
+      "name": "소형 상가주택 · 좁은 점포형",
+      "features": "좁은 점포형",
+      "assetId": "ew3d-bld-res-urban-shophouse-001-v1",
+      "glb": "23-shophouse/ew3d-bld-res-urban-shophouse-001-v1.glb",
+      "dimensions": {
+        "width": 3.4,
+        "depth": 5.18,
+        "height": 5.39
+      },
+      "entrance": {
+        "x": 1.02,
+        "y": 0.0,
+        "z": 2.51,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 1364,
+      "bytes": 178496,
+      "geometrySHA256": "bc09d6ad55d602b78b8318fdb1dfc259069df1d11298e8836713144af2bbe31d",
+      "fileSHA256": "9ca1c7a010191988cf343c35a5aa4c84684e3bd86569193d6d1d901297ffa149",
+      "preview": "23-shophouse/ew3d-bld-res-urban-shophouse-001-v1-oblique.png",
+      "frontPreview": "23-shophouse/ew3d-bld-res-urban-shophouse-001-v1-front.png",
+      "sidePreview": "23-shophouse/ew3d-bld-res-urban-shophouse-001-v1-side.png"
+    },
+    {
+      "number": 81,
+      "typeNumber": 23,
+      "family": "shophouse",
+      "typeName": "소형 상가주택",
+      "groupNumber": 4,
+      "group": "상업·작업·전환 주거",
+      "variant": 2,
+      "variantName": "모퉁이 점포형",
+      "name": "소형 상가주택 · 모퉁이 점포형",
+      "features": "모퉁이 점포형",
+      "assetId": "ew3d-bld-res-urban-shophouse-002-v1",
+      "glb": "23-shophouse/ew3d-bld-res-urban-shophouse-002-v1.glb",
+      "dimensions": {
+        "width": 6.375,
+        "depth": 5.025,
+        "height": 5.39
+      },
+      "entrance": {
+        "x": 1.8845,
+        "y": 0.0,
+        "z": 2.3875,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 2252,
+      "bytes": 290472,
+      "geometrySHA256": "46931bcf95b99c98f83f76396fd469ac3d7ed08420d20cb8399683d573b9fa51",
+      "fileSHA256": "82394152e92db9f452519b54d8693a210c7feb42856a70a87e2f4bb9ba72adf7",
+      "preview": "23-shophouse/ew3d-bld-res-urban-shophouse-002-v1-oblique.png",
+      "frontPreview": "23-shophouse/ew3d-bld-res-urban-shophouse-002-v1-front.png",
+      "sidePreview": "23-shophouse/ew3d-bld-res-urban-shophouse-002-v1-side.png"
+    },
+    {
+      "number": 82,
+      "typeNumber": 23,
+      "family": "shophouse",
+      "typeName": "소형 상가주택",
+      "groupNumber": 4,
+      "group": "상업·작업·전환 주거",
+      "variant": 3,
+      "variantName": "긴 상가 전면",
+      "name": "소형 상가주택 · 긴 상가 전면",
+      "features": "긴 상가 전면",
+      "assetId": "ew3d-bld-res-urban-shophouse-003-v1",
+      "glb": "23-shophouse/ew3d-bld-res-urban-shophouse-003-v1.glb",
+      "dimensions": {
+        "width": 7.4,
+        "depth": 4.58,
+        "height": 3.74
+      },
+      "entrance": {
+        "x": 2.38,
+        "y": 0.0,
+        "z": 2.21,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 1376,
+      "bytes": 180012,
+      "geometrySHA256": "6aa1264ce99160ddb31315f7671e7e6f85948579692ec3e6d534bc56e06ddccf",
+      "fileSHA256": "c65b2c2f3c1343d36492e77a91ca3f08e097cde6292ba4688d9766a4d5e037e5",
+      "preview": "23-shophouse/ew3d-bld-res-urban-shophouse-003-v1-oblique.png",
+      "frontPreview": "23-shophouse/ew3d-bld-res-urban-shophouse-003-v1-front.png",
+      "sidePreview": "23-shophouse/ew3d-bld-res-urban-shophouse-003-v1-side.png"
+    },
+    {
+      "number": 83,
+      "typeNumber": 23,
+      "family": "shophouse",
+      "typeName": "소형 상가주택",
+      "groupNumber": 4,
+      "group": "상업·작업·전환 주거",
+      "variant": 4,
+      "variantName": "주거 별도 현관",
+      "name": "소형 상가주택 · 주거 별도 현관",
+      "features": "주거 별도 현관",
+      "assetId": "ew3d-bld-res-urban-shophouse-004-v1",
+      "glb": "23-shophouse/ew3d-bld-res-urban-shophouse-004-v1.glb",
+      "dimensions": {
+        "width": 5.08,
+        "depth": 5.525,
+        "height": 5.39
+      },
+      "entrance": {
+        "x": 1.7,
+        "y": 0.0,
+        "z": 2.6375,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 1952,
+      "bytes": 252636,
+      "geometrySHA256": "b1bc08a8b3aed86e9182d7774ee35e301b1466d590339fdbdea07d14423648c4",
+      "fileSHA256": "1b218823611dae648c186463f200a087a605f202c967cbaad6fea9a3665e8b4c",
+      "preview": "23-shophouse/ew3d-bld-res-urban-shophouse-004-v1-oblique.png",
+      "frontPreview": "23-shophouse/ew3d-bld-res-urban-shophouse-004-v1-front.png",
+      "sidePreview": "23-shophouse/ew3d-bld-res-urban-shophouse-004-v1-side.png"
+    },
+    {
+      "number": 84,
+      "typeNumber": 24,
+      "family": "shop-top",
+      "typeName": "중층 상업시설 위 주거",
+      "groupNumber": 4,
+      "group": "상업·작업·전환 주거",
+      "variant": 1,
+      "variantName": "연속 상가",
+      "name": "중층 상업시설 위 주거 · 연속 상가",
+      "features": "연속 상가",
+      "assetId": "ew3d-bld-res-urban-shop-top-001-v1",
+      "glb": "24-shop-top/ew3d-bld-res-urban-shop-top-001-v1.glb",
+      "dimensions": {
+        "width": 7.7,
+        "depth": 5.26,
+        "height": 10.34
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.55,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 5384,
+      "bytes": 685040,
+      "geometrySHA256": "8cb963bcb2577a80b764a78dc4a378235b59cd9d337b94465b9bfd91d3a9043e",
+      "fileSHA256": "a478bda02d99ef6ef437fa7a23341a03cf73fffe055bccc80ceff2c0740df39c",
+      "preview": "24-shop-top/ew3d-bld-res-urban-shop-top-001-v1-oblique.png",
+      "frontPreview": "24-shop-top/ew3d-bld-res-urban-shop-top-001-v1-front.png",
+      "sidePreview": "24-shop-top/ew3d-bld-res-urban-shop-top-001-v1-side.png"
+    },
+    {
+      "number": 85,
+      "typeNumber": 24,
+      "family": "shop-top",
+      "typeName": "중층 상업시설 위 주거",
+      "groupNumber": 4,
+      "group": "상업·작업·전환 주거",
+      "variant": 2,
+      "variantName": "공용 중앙현관",
+      "name": "중층 상업시설 위 주거 · 공용 중앙현관",
+      "features": "공용 중앙현관",
+      "assetId": "ew3d-bld-res-urban-shop-top-002-v1",
+      "glb": "24-shop-top/ew3d-bld-res-urban-shop-top-002-v1.glb",
+      "dimensions": {
+        "width": 7.7,
+        "depth": 6.2,
+        "height": 8.69
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.02,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 4676,
+      "bytes": 595844,
+      "geometrySHA256": "b3fdf9c4f7f1f7b4f9e7b7c6e01579e881c7986bc60d069249f615b6705d7fd9",
+      "fileSHA256": "2a457313d57a7d3c8fd56a155efdcd4da609b184ad34c4408edd95d46ac0b0de",
+      "preview": "24-shop-top/ew3d-bld-res-urban-shop-top-002-v1-oblique.png",
+      "frontPreview": "24-shop-top/ew3d-bld-res-urban-shop-top-002-v1-front.png",
+      "sidePreview": "24-shop-top/ew3d-bld-res-urban-shop-top-002-v1-side.png"
+    },
+    {
+      "number": 86,
+      "typeNumber": 24,
+      "family": "shop-top",
+      "typeName": "중층 상업시설 위 주거",
+      "groupNumber": 4,
+      "group": "상업·작업·전환 주거",
+      "variant": 3,
+      "variantName": "주거층 후퇴",
+      "name": "중층 상업시설 위 주거 · 주거층 후퇴",
+      "features": "주거층 후퇴",
+      "assetId": "ew3d-bld-res-urban-shop-top-003-v1",
+      "glb": "24-shop-top/ew3d-bld-res-urban-shop-top-003-v1.glb",
+      "dimensions": {
+        "width": 7.38,
+        "depth": 5.47,
+        "height": 10.34
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.655,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 4784,
+      "bytes": 609476,
+      "geometrySHA256": "6dd8f22c50ddf39bda1bf0a3f0838d3050a009648415a482659f339e7dd41c2f",
+      "fileSHA256": "c86be4f7b4d220930b0213714854c3fbb676dc0f72bc7114e6f09f974d371675",
+      "preview": "24-shop-top/ew3d-bld-res-urban-shop-top-003-v1-oblique.png",
+      "frontPreview": "24-shop-top/ew3d-bld-res-urban-shop-top-003-v1-front.png",
+      "sidePreview": "24-shop-top/ew3d-bld-res-urban-shop-top-003-v1-side.png"
+    },
+    {
+      "number": 87,
+      "typeNumber": 25,
+      "family": "mixed-highrise",
+      "typeName": "고층 주상복합",
+      "groupNumber": 4,
+      "group": "상업·작업·전환 주거",
+      "variant": 1,
+      "variantName": "상업 포디움",
+      "name": "고층 주상복합 · 상업 포디움",
+      "features": "상업 포디움",
+      "assetId": "ew3d-bld-res-urban-mixed-highrise-001-v1",
+      "glb": "25-mixed-highrise/ew3d-bld-res-urban-mixed-highrise-001-v1.glb",
+      "dimensions": {
+        "width": 8.9,
+        "depth": 7.12,
+        "height": 23.54
+      },
+      "entrance": {
+        "x": 2.0,
+        "y": 0.0,
+        "z": 3.48,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 10784,
+      "bytes": 1365488,
+      "geometrySHA256": "c89d046317a25dee8c751f5c422ab7e02b92bb125a79acba761b17c549dcc206",
+      "fileSHA256": "636e0e9cf8ffc946888b03144523f7523f43ac7615820ea27777e95969f0e077",
+      "preview": "25-mixed-highrise/ew3d-bld-res-urban-mixed-highrise-001-v1-oblique.png",
+      "frontPreview": "25-mixed-highrise/ew3d-bld-res-urban-mixed-highrise-001-v1-front.png",
+      "sidePreview": "25-mixed-highrise/ew3d-bld-res-urban-mixed-highrise-001-v1-side.png"
+    },
+    {
+      "number": 88,
+      "typeNumber": 25,
+      "family": "mixed-highrise",
+      "typeName": "고층 주상복합",
+      "groupNumber": 4,
+      "group": "상업·작업·전환 주거",
+      "variant": 2,
+      "variantName": "주거 타워",
+      "name": "고층 주상복합 · 주거 타워",
+      "features": "주거 타워",
+      "assetId": "ew3d-bld-res-urban-mixed-highrise-002-v1",
+      "glb": "25-mixed-highrise/ew3d-bld-res-urban-mixed-highrise-002-v1.glb",
+      "dimensions": {
+        "width": 8.9,
+        "depth": 7.175,
+        "height": 28.49
+      },
+      "entrance": {
+        "x": 2.0,
+        "y": 0.0,
+        "z": 3.4525,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 13040,
+      "bytes": 1649764,
+      "geometrySHA256": "f5d90882672e1b4f4babe461404da80264b42831153943aacbff7fe735d2bb0e",
+      "fileSHA256": "bae0d2d660d4e671bce5e023a1e61eae0cdef13a4f04f0d161cdaa53caecdfbe",
+      "preview": "25-mixed-highrise/ew3d-bld-res-urban-mixed-highrise-002-v1-oblique.png",
+      "frontPreview": "25-mixed-highrise/ew3d-bld-res-urban-mixed-highrise-002-v1-front.png",
+      "sidePreview": "25-mixed-highrise/ew3d-bld-res-urban-mixed-highrise-002-v1-side.png"
+    },
+    {
+      "number": 89,
+      "typeNumber": 25,
+      "family": "mixed-highrise",
+      "typeName": "고층 주상복합",
+      "groupNumber": 4,
+      "group": "상업·작업·전환 주거",
+      "variant": 3,
+      "variantName": "입체 공용층",
+      "name": "고층 주상복합 · 입체 공용층",
+      "features": "입체 공용층",
+      "assetId": "ew3d-bld-res-urban-mixed-highrise-003-v1",
+      "glb": "25-mixed-highrise/ew3d-bld-res-urban-mixed-highrise-003-v1.glb",
+      "dimensions": {
+        "width": 8.9,
+        "depth": 7.12,
+        "height": 23.54
+      },
+      "entrance": {
+        "x": 2.0,
+        "y": 0.0,
+        "z": 3.48,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 11480,
+      "bytes": 1453192,
+      "geometrySHA256": "93adbb46e3a72f115d9a4ec33d1b2797f1fb577b843d6788b16d689142d51717",
+      "fileSHA256": "b0e366f6d243d4bf30e71f906f57e073551dc0f9af9e00cd63422ddbbb28e8d9",
+      "preview": "25-mixed-highrise/ew3d-bld-res-urban-mixed-highrise-003-v1-oblique.png",
+      "frontPreview": "25-mixed-highrise/ew3d-bld-res-urban-mixed-highrise-003-v1-front.png",
+      "sidePreview": "25-mixed-highrise/ew3d-bld-res-urban-mixed-highrise-003-v1-side.png"
+    },
+    {
+      "number": 90,
+      "typeNumber": 26,
+      "family": "live-work",
+      "typeName": "작업실·공방 결합 주거",
+      "groupNumber": 4,
+      "group": "상업·작업·전환 주거",
+      "variant": 1,
+      "variantName": "상부 거주 작업실",
+      "name": "작업실·공방 결합 주거 · 상부 거주 작업실",
+      "features": "상부 거주 작업실",
+      "assetId": "ew3d-bld-res-urban-live-work-001-v1",
+      "glb": "26-live-work/ew3d-bld-res-urban-live-work-001-v1.glb",
+      "dimensions": {
+        "width": 4.78,
+        "depth": 5.015,
+        "height": 4.2283
+      },
+      "entrance": {
+        "x": 1.6,
+        "y": 0.0,
+        "z": 2.4275,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 1088,
+      "bytes": 143812,
+      "geometrySHA256": "7745c2d7fdaa4d5663b6e6607ddd037833a6fc22f68636e7307b2c79a6d8abf5",
+      "fileSHA256": "4037babb4891fea4a86d7efa7653ea77c97ad6495f32e45f136242f4b8d66877",
+      "preview": "26-live-work/ew3d-bld-res-urban-live-work-001-v1-oblique.png",
+      "frontPreview": "26-live-work/ew3d-bld-res-urban-live-work-001-v1-front.png",
+      "sidePreview": "26-live-work/ew3d-bld-res-urban-live-work-001-v1-side.png"
+    },
+    {
+      "number": 91,
+      "typeNumber": 26,
+      "family": "live-work",
+      "typeName": "작업실·공방 결합 주거",
+      "groupNumber": 4,
+      "group": "상업·작업·전환 주거",
+      "variant": 2,
+      "variantName": "측면 공방",
+      "name": "작업실·공방 결합 주거 · 측면 공방",
+      "features": "측면 공방",
+      "assetId": "ew3d-bld-res-urban-live-work-002-v1",
+      "glb": "26-live-work/ew3d-bld-res-urban-live-work-002-v1.glb",
+      "dimensions": {
+        "width": 5.93,
+        "depth": 4.6,
+        "height": 4.2283
+      },
+      "entrance": {
+        "x": -1.135,
+        "y": 0.0,
+        "z": 2.14,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 1436,
+      "bytes": 187608,
+      "geometrySHA256": "a9443e273316fe64e6d21923d5df1cb1fdb4a7da20f86c1e20ec7b78539641e6",
+      "fileSHA256": "14aabdc6736694c727235652f293ecb65fe7554f26403e873768494979817e5b",
+      "preview": "26-live-work/ew3d-bld-res-urban-live-work-002-v1-oblique.png",
+      "frontPreview": "26-live-work/ew3d-bld-res-urban-live-work-002-v1-front.png",
+      "sidePreview": "26-live-work/ew3d-bld-res-urban-live-work-002-v1-side.png"
+    },
+    {
+      "number": 92,
+      "typeNumber": 26,
+      "family": "live-work",
+      "typeName": "작업실·공방 결합 주거",
+      "groupNumber": 4,
+      "group": "상업·작업·전환 주거",
+      "variant": 3,
+      "variantName": "작은 공개 작업공간",
+      "name": "작업실·공방 결합 주거 · 작은 공개 작업공간",
+      "features": "작은 공개 작업공간",
+      "assetId": "ew3d-bld-res-urban-live-work-003-v1",
+      "glb": "26-live-work/ew3d-bld-res-urban-live-work-003-v1.glb",
+      "dimensions": {
+        "width": 5.2,
+        "depth": 5.67,
+        "height": 3.74
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.755,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 2420,
+      "bytes": 311632,
+      "geometrySHA256": "bc47b4400c24a831e9cc72cab5e240f4b6f4398e0d9430260e0c3dd6e1aa4928",
+      "fileSHA256": "84d7c58cd2d257aead3074b73416314ba7d1f13efde3fed0e1225e1488e4ae4b",
+      "preview": "26-live-work/ew3d-bld-res-urban-live-work-003-v1-oblique.png",
+      "frontPreview": "26-live-work/ew3d-bld-res-urban-live-work-003-v1-front.png",
+      "sidePreview": "26-live-work/ew3d-bld-res-urban-live-work-003-v1-side.png"
+    },
+    {
+      "number": 93,
+      "typeNumber": 27,
+      "family": "loft",
+      "typeName": "창고 전환 로프트 주거",
+      "groupNumber": 4,
+      "group": "상업·작업·전환 주거",
+      "variant": 1,
+      "variantName": "큰 공장창",
+      "name": "창고 전환 로프트 주거 · 큰 공장창",
+      "features": "큰 공장창",
+      "assetId": "ew3d-bld-res-urban-loft-001-v1",
+      "glb": "27-loft/ew3d-bld-res-urban-loft-001-v1.glb",
+      "dimensions": {
+        "width": 6.3,
+        "depth": 5.215,
+        "height": 5.9783
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.5275,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 812,
+      "bytes": 108948,
+      "geometrySHA256": "095edddd9d3968ac1c32bac78e98ce68d41f9628cfb9ca7c51637c661563bc50",
+      "fileSHA256": "7de0ed95ef9d2d25368c35d38460eb85a350ff6d969a4b1eb24be6ab26b3ad9b",
+      "preview": "27-loft/ew3d-bld-res-urban-loft-001-v1-oblique.png",
+      "frontPreview": "27-loft/ew3d-bld-res-urban-loft-001-v1-front.png",
+      "sidePreview": "27-loft/ew3d-bld-res-urban-loft-001-v1-side.png"
+    },
+    {
+      "number": 94,
+      "typeNumber": 27,
+      "family": "loft",
+      "typeName": "창고 전환 로프트 주거",
+      "groupNumber": 4,
+      "group": "상업·작업·전환 주거",
+      "variant": 2,
+      "variantName": "톱니지붕 활용",
+      "name": "창고 전환 로프트 주거 · 톱니지붕 활용",
+      "features": "톱니지붕 활용",
+      "assetId": "ew3d-bld-res-urban-loft-002-v1",
+      "glb": "27-loft/ew3d-bld-res-urban-loft-002-v1.glb",
+      "dimensions": {
+        "width": 6.86,
+        "depth": 6.015,
+        "height": 4.4283
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.9275,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 2288,
+      "bytes": 294976,
+      "geometrySHA256": "8da951779fc175a4d10f19e88c295b19cbde7fb80e139e43aafa8acc79d89e6c",
+      "fileSHA256": "f27a8d5344979a3bf4e4de81044aed49ccc60e95a224af4004f1d53ae4c3ae04",
+      "preview": "27-loft/ew3d-bld-res-urban-loft-002-v1-oblique.png",
+      "frontPreview": "27-loft/ew3d-bld-res-urban-loft-002-v1-front.png",
+      "sidePreview": "27-loft/ew3d-bld-res-urban-loft-002-v1-side.png"
+    },
+    {
+      "number": 95,
+      "typeNumber": 27,
+      "family": "loft",
+      "typeName": "창고 전환 로프트 주거",
+      "groupNumber": 4,
+      "group": "상업·작업·전환 주거",
+      "variant": 3,
+      "variantName": "보존벽과 새 주거층",
+      "name": "창고 전환 로프트 주거 · 보존벽과 새 주거층",
+      "features": "보존벽과 새 주거층",
+      "assetId": "ew3d-bld-res-urban-loft-003-v1",
+      "glb": "27-loft/ew3d-bld-res-urban-loft-003-v1.glb",
+      "dimensions": {
+        "width": 6.7,
+        "depth": 5.32,
+        "height": 7.04
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.58,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 3812,
+      "bytes": 486984,
+      "geometrySHA256": "233d509a24ee80d9d96e79f57bb9c2fecbec7c56a54b1d3075ea35b3699807e7",
+      "fileSHA256": "2bab56cfa079a54ca92ecd91e47a4aa68d1f889614a890bcad4812c29e55aef8",
+      "preview": "27-loft/ew3d-bld-res-urban-loft-003-v1-oblique.png",
+      "frontPreview": "27-loft/ew3d-bld-res-urban-loft-003-v1-front.png",
+      "sidePreview": "27-loft/ew3d-bld-res-urban-loft-003-v1-side.png"
+    },
+    {
+      "number": 96,
+      "typeNumber": 28,
+      "family": "student-corridor",
+      "typeName": "복도식 학생 기숙사",
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variant": 1,
+      "variantName": "식당 일체형",
+      "name": "복도식 학생 기숙사 · 식당 일체형",
+      "features": "식당 일체형",
+      "assetId": "ew3d-bld-res-urban-student-corridor-001-v1",
+      "glb": "28-student-corridor/ew3d-bld-res-urban-student-corridor-001-v1.glb",
+      "dimensions": {
+        "width": 7.9,
+        "depth": 6.02,
+        "height": 7.04
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.93,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 4436,
+      "bytes": 565648,
+      "geometrySHA256": "34116c199bf06cf242e90348ccf6bd13e30aa7854b914340279e345373348ecd",
+      "fileSHA256": "6a28f1906b3d3b58b79ad3f1c03f62e112517dad7eca622bbfeb4f9431a6a05a",
+      "preview": "28-student-corridor/ew3d-bld-res-urban-student-corridor-001-v1-oblique.png",
+      "frontPreview": "28-student-corridor/ew3d-bld-res-urban-student-corridor-001-v1-front.png",
+      "sidePreview": "28-student-corridor/ew3d-bld-res-urban-student-corridor-001-v1-side.png"
+    },
+    {
+      "number": 97,
+      "typeNumber": 28,
+      "family": "student-corridor",
+      "typeName": "복도식 학생 기숙사",
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variant": 2,
+      "variantName": "중앙 현관형",
+      "name": "복도식 학생 기숙사 · 중앙 현관형",
+      "features": "중앙 현관형",
+      "assetId": "ew3d-bld-res-urban-student-corridor-002-v1",
+      "glb": "28-student-corridor/ew3d-bld-res-urban-student-corridor-002-v1.glb",
+      "dimensions": {
+        "width": 8.1,
+        "depth": 5.27,
+        "height": 7.04
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.555,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 6512,
+      "bytes": 827236,
+      "geometrySHA256": "0dea0853deba6830a8cb71c12d79f736489c3ccc723633d22f1dfb2f74298643",
+      "fileSHA256": "fe6984ad99b8372e28df9f933a4f851e58683568dabc345379998d143285145e",
+      "preview": "28-student-corridor/ew3d-bld-res-urban-student-corridor-002-v1-oblique.png",
+      "frontPreview": "28-student-corridor/ew3d-bld-res-urban-student-corridor-002-v1-front.png",
+      "sidePreview": "28-student-corridor/ew3d-bld-res-urban-student-corridor-002-v1-side.png"
+    },
+    {
+      "number": 98,
+      "typeNumber": 28,
+      "family": "student-corridor",
+      "typeName": "복도식 학생 기숙사",
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variant": 3,
+      "variantName": "긴 학생실 날개",
+      "name": "복도식 학생 기숙사 · 긴 학생실 날개",
+      "features": "긴 학생실 날개",
+      "assetId": "ew3d-bld-res-urban-student-corridor-003-v1",
+      "glb": "28-student-corridor/ew3d-bld-res-urban-student-corridor-003-v1.glb",
+      "dimensions": {
+        "width": 10.05,
+        "depth": 5.62,
+        "height": 8.69
+      },
+      "entrance": {
+        "x": 2.825,
+        "y": 0.0,
+        "z": 2.73,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 6332,
+      "bytes": 804588,
+      "geometrySHA256": "46aa4ff6198d3ae3a3ed89b32a9671a598c45824b8e3b0b71771dba389e76df4",
+      "fileSHA256": "997642c7b55b841add12d3d263b3f7b1992d0d50fe5da18cbba574377d45b03f",
+      "preview": "28-student-corridor/ew3d-bld-res-urban-student-corridor-003-v1-oblique.png",
+      "frontPreview": "28-student-corridor/ew3d-bld-res-urban-student-corridor-003-v1-front.png",
+      "sidePreview": "28-student-corridor/ew3d-bld-res-urban-student-corridor-003-v1-side.png"
+    },
+    {
+      "number": 99,
+      "typeNumber": 29,
+      "family": "student-cluster",
+      "typeName": "아파트형 학생 기숙사",
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variant": 1,
+      "variantName": "작은 생활단위",
+      "name": "아파트형 학생 기숙사 · 작은 생활단위",
+      "features": "작은 생활단위",
+      "assetId": "ew3d-bld-res-urban-student-cluster-001-v1",
+      "glb": "29-student-cluster/ew3d-bld-res-urban-student-cluster-001-v1.glb",
+      "dimensions": {
+        "width": 7.2,
+        "depth": 6.77,
+        "height": 7.04
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.305,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 6368,
+      "bytes": 809096,
+      "geometrySHA256": "c17443d5896be0c584af12af6defdc2e663ce37902807f5697174d8c7bcbf1ef",
+      "fileSHA256": "797818c1a7262f0eac7b3f030164345d1e14e77e5c73d56e773c228ea9fa83f7",
+      "preview": "29-student-cluster/ew3d-bld-res-urban-student-cluster-001-v1-oblique.png",
+      "frontPreview": "29-student-cluster/ew3d-bld-res-urban-student-cluster-001-v1-front.png",
+      "sidePreview": "29-student-cluster/ew3d-bld-res-urban-student-cluster-001-v1-side.png"
+    },
+    {
+      "number": 100,
+      "typeNumber": 29,
+      "family": "student-cluster",
+      "typeName": "아파트형 학생 기숙사",
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variant": 2,
+      "variantName": "공동 허브",
+      "name": "아파트형 학생 기숙사 · 공동 허브",
+      "features": "공동 허브",
+      "assetId": "ew3d-bld-res-urban-student-cluster-002-v1",
+      "glb": "29-student-cluster/ew3d-bld-res-urban-student-cluster-002-v1.glb",
+      "dimensions": {
+        "width": 7.1,
+        "depth": 5.97,
+        "height": 8.69
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.905,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 5204,
+      "bytes": 662420,
+      "geometrySHA256": "6ce00a51a07f68bcd40c3e74147eb668465c2c94ca218d8e0ad2a47fecd53980",
+      "fileSHA256": "3138a0b056bbe42726408b7b3b14ecce231bc5bd5129801e0c49152054326435",
+      "preview": "29-student-cluster/ew3d-bld-res-urban-student-cluster-002-v1-oblique.png",
+      "frontPreview": "29-student-cluster/ew3d-bld-res-urban-student-cluster-002-v1-front.png",
+      "sidePreview": "29-student-cluster/ew3d-bld-res-urban-student-cluster-002-v1-side.png"
+    },
+    {
+      "number": 101,
+      "typeNumber": 29,
+      "family": "student-cluster",
+      "typeName": "아파트형 학생 기숙사",
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variant": 3,
+      "variantName": "계단실 중심형",
+      "name": "아파트형 학생 기숙사 · 계단실 중심형",
+      "features": "계단실 중심형",
+      "assetId": "ew3d-bld-res-urban-student-cluster-003-v1",
+      "glb": "29-student-cluster/ew3d-bld-res-urban-student-cluster-003-v1.glb",
+      "dimensions": {
+        "width": 7.4,
+        "depth": 5.32,
+        "height": 7.04
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.58,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 4940,
+      "bytes": 629160,
+      "geometrySHA256": "00fe833fd0d84d66f71ede32767e0d3043da212a62dbbec267f5c3b368d5a5dc",
+      "fileSHA256": "49674d96434d5cad393d4b601640eeee339942d06e894c4609e8a0ba969ac2f1",
+      "preview": "29-student-cluster/ew3d-bld-res-urban-student-cluster-003-v1-oblique.png",
+      "frontPreview": "29-student-cluster/ew3d-bld-res-urban-student-cluster-003-v1-front.png",
+      "sidePreview": "29-student-cluster/ew3d-bld-res-urban-student-cluster-003-v1-side.png"
+    },
+    {
+      "number": 102,
+      "typeNumber": 30,
+      "family": "worker-dorm",
+      "typeName": "근로자 기숙사",
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variant": 1,
+      "variantName": "생활관 날개",
+      "name": "근로자 기숙사 · 생활관 날개",
+      "features": "생활관 날개",
+      "assetId": "ew3d-bld-res-urban-worker-dorm-001-v1",
+      "glb": "30-worker-dorm/ew3d-bld-res-urban-worker-dorm-001-v1.glb",
+      "dimensions": {
+        "width": 8.6,
+        "depth": 5.2,
+        "height": 5.39
+      },
+      "entrance": {
+        "x": -2.05,
+        "y": 0.0,
+        "z": 1.84,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 4184,
+      "bytes": 533832,
+      "geometrySHA256": "9bcbcf4700adc43978bf0f0c4331c6635761d49a3bc9665b25fc9a1c778f5845",
+      "fileSHA256": "603abe3548a0f59e81308dd6234ef9053b3cfc4742dd90932db8faa20ff8eda4",
+      "preview": "30-worker-dorm/ew3d-bld-res-urban-worker-dorm-001-v1-oblique.png",
+      "frontPreview": "30-worker-dorm/ew3d-bld-res-urban-worker-dorm-001-v1-front.png",
+      "sidePreview": "30-worker-dorm/ew3d-bld-res-urban-worker-dorm-001-v1-side.png"
+    },
+    {
+      "number": 103,
+      "typeNumber": 30,
+      "family": "worker-dorm",
+      "typeName": "근로자 기숙사",
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variant": 2,
+      "variantName": "공동 식당부",
+      "name": "근로자 기숙사 · 공동 식당부",
+      "features": "공동 식당부",
+      "assetId": "ew3d-bld-res-urban-worker-dorm-002-v1",
+      "glb": "30-worker-dorm/ew3d-bld-res-urban-worker-dorm-002-v1.glb",
+      "dimensions": {
+        "width": 8.15,
+        "depth": 6.32,
+        "height": 7.04
+      },
+      "entrance": {
+        "x": 1.625,
+        "y": 0.0,
+        "z": 3.08,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 3956,
+      "bytes": 505136,
+      "geometrySHA256": "b5a77ba29b0ad0dc80e6671467eccd04a93813ec2e33e6cb6d95679b02f8a242",
+      "fileSHA256": "ebc9ccac48ccf5307a04814a27308d7d3072b2b83364f8edb93fcb58f24f2f2a",
+      "preview": "30-worker-dorm/ew3d-bld-res-urban-worker-dorm-002-v1-oblique.png",
+      "frontPreview": "30-worker-dorm/ew3d-bld-res-urban-worker-dorm-002-v1-front.png",
+      "sidePreview": "30-worker-dorm/ew3d-bld-res-urban-worker-dorm-002-v1-side.png"
+    },
+    {
+      "number": 104,
+      "typeNumber": 30,
+      "family": "worker-dorm",
+      "typeName": "근로자 기숙사",
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variant": 3,
+      "variantName": "휴게 중정형",
+      "name": "근로자 기숙사 · 휴게 중정형",
+      "features": "휴게 중정형",
+      "assetId": "ew3d-bld-res-urban-worker-dorm-003-v1",
+      "glb": "30-worker-dorm/ew3d-bld-res-urban-worker-dorm-003-v1.glb",
+      "dimensions": {
+        "width": 7.8,
+        "depth": 6.6,
+        "height": 5.39
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.65,
+        "side": "+Z"
+      },
+      "interiorType": "courtyard",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 6180,
+      "bytes": 785336,
+      "geometrySHA256": "49316842ce9a88648f0165764dfe09082dc94884757cc93d0b847eea5d085e06",
+      "fileSHA256": "69a813163dbd087980645535624c2af3bcda0382403d674a50ee634db27cf47e",
+      "preview": "30-worker-dorm/ew3d-bld-res-urban-worker-dorm-003-v1-oblique.png",
+      "frontPreview": "30-worker-dorm/ew3d-bld-res-urban-worker-dorm-003-v1-front.png",
+      "sidePreview": "30-worker-dorm/ew3d-bld-res-urban-worker-dorm-003-v1-side.png"
+    },
+    {
+      "number": 105,
+      "typeNumber": 31,
+      "family": "staff-home",
+      "typeName": "직원·가족 사택",
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variant": 1,
+      "variantName": "가족 세대형",
+      "name": "직원·가족 사택 · 가족 세대형",
+      "features": "가족 세대형",
+      "assetId": "ew3d-bld-res-urban-staff-home-001-v1",
+      "glb": "31-staff-home/ew3d-bld-res-urban-staff-home-001-v1.glb",
+      "dimensions": {
+        "width": 7.0,
+        "depth": 5.22,
+        "height": 5.81
+      },
+      "entrance": {
+        "x": -2.0,
+        "y": 0.0,
+        "z": 2.53,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 3770,
+      "bytes": 481680,
+      "geometrySHA256": "a839b6e7aa8d039edf5bf255fcd53c8a8c48fcce07acdcf6004377a37cb23033",
+      "fileSHA256": "489e1b30c1403df92544ab8317caf3d1837b2bf55bd7b2ee8da935e7c8918bbf",
+      "preview": "31-staff-home/ew3d-bld-res-urban-staff-home-001-v1-oblique.png",
+      "frontPreview": "31-staff-home/ew3d-bld-res-urban-staff-home-001-v1-front.png",
+      "sidePreview": "31-staff-home/ew3d-bld-res-urban-staff-home-001-v1-side.png"
+    },
+    {
+      "number": 106,
+      "typeNumber": 31,
+      "family": "staff-home",
+      "typeName": "직원·가족 사택",
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variant": 2,
+      "variantName": "소형 직원 세대형",
+      "name": "직원·가족 사택 · 소형 직원 세대형",
+      "features": "소형 직원 세대형",
+      "assetId": "ew3d-bld-res-urban-staff-home-002-v1",
+      "glb": "31-staff-home/ew3d-bld-res-urban-staff-home-002-v1.glb",
+      "dimensions": {
+        "width": 5.95,
+        "depth": 5.22,
+        "height": 8.69
+      },
+      "entrance": {
+        "x": 2.225,
+        "y": 0.0,
+        "z": 2.53,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 4916,
+      "bytes": 626124,
+      "geometrySHA256": "fe9e8aabe04be9fbcf11eea114ac16c65ac0d188c33b5a4c61304c2023b6b913",
+      "fileSHA256": "faa6aca6fabee6aee3bad207e2cd11f37d6e5bf166f804d09851aaa1cb15cb23",
+      "preview": "31-staff-home/ew3d-bld-res-urban-staff-home-002-v1-oblique.png",
+      "frontPreview": "31-staff-home/ew3d-bld-res-urban-staff-home-002-v1-front.png",
+      "sidePreview": "31-staff-home/ew3d-bld-res-urban-staff-home-002-v1-side.png"
+    },
+    {
+      "number": 107,
+      "typeNumber": 31,
+      "family": "staff-home",
+      "typeName": "직원·가족 사택",
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variant": 3,
+      "variantName": "공용 주거시설형",
+      "name": "직원·가족 사택 · 공용 주거시설형",
+      "features": "공용 주거시설형",
+      "assetId": "ew3d-bld-res-urban-staff-home-003-v1",
+      "glb": "31-staff-home/ew3d-bld-res-urban-staff-home-003-v1.glb",
+      "dimensions": {
+        "width": 7.2,
+        "depth": 6.32,
+        "height": 5.39
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.08,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 4184,
+      "bytes": 533860,
+      "geometrySHA256": "a870ea5f123b1e0870f269efb97223ca02c928b3fc894a4b9e6182d8a86da919",
+      "fileSHA256": "194537a581f63dd563e86fb1075925fdaec10883d35c08d71926bd7141714c99",
+      "preview": "31-staff-home/ew3d-bld-res-urban-staff-home-003-v1-oblique.png",
+      "frontPreview": "31-staff-home/ew3d-bld-res-urban-staff-home-003-v1-front.png",
+      "sidePreview": "31-staff-home/ew3d-bld-res-urban-staff-home-003-v1-side.png"
+    },
+    {
+      "number": 108,
+      "typeNumber": 32,
+      "family": "coliving",
+      "typeName": "코리빙 주거",
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variant": 1,
+      "variantName": "작은 개인실",
+      "name": "코리빙 주거 · 작은 개인실",
+      "features": "작은 개인실",
+      "assetId": "ew3d-bld-res-urban-coliving-001-v1",
+      "glb": "32-coliving/ew3d-bld-res-urban-coliving-001-v1.glb",
+      "dimensions": {
+        "width": 5.4,
+        "depth": 6.62,
+        "height": 11.99
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.23,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 6464,
+      "bytes": 821100,
+      "geometrySHA256": "417ad538b9c3cb7508d4bf462fe1f4bf75931048d6498810ca2becd9b6e3a3d2",
+      "fileSHA256": "620bd257808b0ebb68bb9902bc72ac4bb81af0aa48697c91665f90cfc0a0b025",
+      "preview": "32-coliving/ew3d-bld-res-urban-coliving-001-v1-oblique.png",
+      "frontPreview": "32-coliving/ew3d-bld-res-urban-coliving-001-v1-front.png",
+      "sidePreview": "32-coliving/ew3d-bld-res-urban-coliving-001-v1-side.png"
+    },
+    {
+      "number": 109,
+      "typeNumber": 32,
+      "family": "coliving",
+      "typeName": "코리빙 주거",
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variant": 2,
+      "variantName": "큰 공용층",
+      "name": "코리빙 주거 · 큰 공용층",
+      "features": "큰 공용층",
+      "assetId": "ew3d-bld-res-urban-coliving-002-v1",
+      "glb": "32-coliving/ew3d-bld-res-urban-coliving-002-v1.glb",
+      "dimensions": {
+        "width": 7.2,
+        "depth": 5.82,
+        "height": 10.34
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.83,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 6320,
+      "bytes": 802952,
+      "geometrySHA256": "e3b4c198d347806b5847d5e0bc592455d81a91adbe048f3dffb7d2dd8b1642c0",
+      "fileSHA256": "2df71b02d185e400f594a6cc44b77e17785b4da0a9f64d7569e36b0dafcd1b1a",
+      "preview": "32-coliving/ew3d-bld-res-urban-coliving-002-v1-oblique.png",
+      "frontPreview": "32-coliving/ew3d-bld-res-urban-coliving-002-v1-front.png",
+      "sidePreview": "32-coliving/ew3d-bld-res-urban-coliving-002-v1-side.png"
+    },
+    {
+      "number": 110,
+      "typeNumber": 32,
+      "family": "coliving",
+      "typeName": "코리빙 주거",
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variant": 3,
+      "variantName": "복층 라운지",
+      "name": "코리빙 주거 · 복층 라운지",
+      "features": "복층 라운지",
+      "assetId": "ew3d-bld-res-urban-coliving-003-v1",
+      "glb": "32-coliving/ew3d-bld-res-urban-coliving-003-v1.glb",
+      "dimensions": {
+        "width": 6.8,
+        "depth": 6.52,
+        "height": 10.34
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.18,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 6992,
+      "bytes": 887628,
+      "geometrySHA256": "adb853b5f4592e59a21f17b8b2953c8044e34062a2440647cc43f987dda4ce6c",
+      "fileSHA256": "97cfab4db1517912248405cfcb5072cd800fd8a2126e1052af17f0403357c5ca",
+      "preview": "32-coliving/ew3d-bld-res-urban-coliving-003-v1-oblique.png",
+      "frontPreview": "32-coliving/ew3d-bld-res-urban-coliving-003-v1-front.png",
+      "sidePreview": "32-coliving/ew3d-bld-res-urban-coliving-003-v1-side.png"
+    },
+    {
+      "number": 111,
+      "typeNumber": 33,
+      "family": "cohousing",
+      "typeName": "코하우징 독립동",
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variant": 1,
+      "variantName": "공용 식당 중심",
+      "name": "코하우징 독립동 · 공용 식당 중심",
+      "features": "공용 식당 중심",
+      "assetId": "ew3d-bld-res-urban-cohousing-001-v1",
+      "glb": "33-cohousing/ew3d-bld-res-urban-cohousing-001-v1.glb",
+      "dimensions": {
+        "width": 7.36,
+        "depth": 6.315,
+        "height": 4.2283
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.0775,
+        "side": "+Z"
+      },
+      "interiorType": "courtyard",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 2276,
+      "bytes": 293492,
+      "geometrySHA256": "af2452623fc8c6996af6c9ea59403f8f0e79c6e3603a27bdccb7ba0fc3b60479",
+      "fileSHA256": "3d6dba87ab5a309e7ac9c232b3a86fbc39a1ce5c774186ff5b35f975bf066670",
+      "preview": "33-cohousing/ew3d-bld-res-urban-cohousing-001-v1-oblique.png",
+      "frontPreview": "33-cohousing/ew3d-bld-res-urban-cohousing-001-v1-front.png",
+      "sidePreview": "33-cohousing/ew3d-bld-res-urban-cohousing-001-v1-side.png"
+    },
+    {
+      "number": 112,
+      "typeNumber": 33,
+      "family": "cohousing",
+      "typeName": "코하우징 독립동",
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variant": 2,
+      "variantName": "중정 중심",
+      "name": "코하우징 독립동 · 중정 중심",
+      "features": "중정 중심",
+      "assetId": "ew3d-bld-res-urban-cohousing-002-v1",
+      "glb": "33-cohousing/ew3d-bld-res-urban-cohousing-002-v1.glb",
+      "dimensions": {
+        "width": 7.9,
+        "depth": 6.4,
+        "height": 3.74
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.55,
+        "side": "+Z"
+      },
+      "interiorType": "courtyard",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 5780,
+      "bytes": 734920,
+      "geometrySHA256": "aadbd8e53566a84c6c3e807dfd7ad9582d9d0a709c4842ea00b9908bddeb37d8",
+      "fileSHA256": "d463db15a987cf69e0be5af6510aeddac3625f6484204bbd49d9e5443ac1dd01",
+      "preview": "33-cohousing/ew3d-bld-res-urban-cohousing-002-v1-oblique.png",
+      "frontPreview": "33-cohousing/ew3d-bld-res-urban-cohousing-002-v1-front.png",
+      "sidePreview": "33-cohousing/ew3d-bld-res-urban-cohousing-002-v1-side.png"
+    },
+    {
+      "number": 113,
+      "typeNumber": 33,
+      "family": "cohousing",
+      "typeName": "코하우징 독립동",
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variant": 3,
+      "variantName": "공동 작업공간 중심",
+      "name": "코하우징 독립동 · 공동 작업공간 중심",
+      "features": "공동 작업공간 중심",
+      "assetId": "ew3d-bld-res-urban-cohousing-003-v1",
+      "glb": "33-cohousing/ew3d-bld-res-urban-cohousing-003-v1.glb",
+      "dimensions": {
+        "width": 7.5,
+        "depth": 6.62,
+        "height": 3.74
+      },
+      "entrance": {
+        "x": 2.15,
+        "y": 0.0,
+        "z": 3.23,
+        "side": "+Z"
+      },
+      "interiorType": "courtyard",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 2360,
+      "bytes": 304060,
+      "geometrySHA256": "a1eb413d54c7f2bdfb9243d198a583c4cc78d4ee7daea289eca306ab7007f0b0",
+      "fileSHA256": "91f1923ba323d1709b798bf315300f403de97c3ed4bf72bf2f5b0acf957ac70a",
+      "preview": "33-cohousing/ew3d-bld-res-urban-cohousing-003-v1-oblique.png",
+      "frontPreview": "33-cohousing/ew3d-bld-res-urban-cohousing-003-v1-front.png",
+      "sidePreview": "33-cohousing/ew3d-bld-res-urban-cohousing-003-v1-side.png"
+    },
+    {
+      "number": 114,
+      "typeNumber": 34,
+      "family": "senior-independent",
+      "typeName": "고령자 독립생활 주거",
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variant": 1,
+      "variantName": "낮은 연결동",
+      "name": "고령자 독립생활 주거 · 낮은 연결동",
+      "features": "낮은 연결동",
+      "assetId": "ew3d-bld-res-urban-senior-independent-001-v1",
+      "glb": "34-senior-independent/ew3d-bld-res-urban-senior-independent-001-v1.glb",
+      "dimensions": {
+        "width": 9.0,
+        "depth": 6.34,
+        "height": 4.01
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.57,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 2618,
+      "bytes": 336584,
+      "geometrySHA256": "4439fe689e87169989afa612cb9be0b07a684b4d4e7cddd2e2c626c9d8ceca74",
+      "fileSHA256": "facd9a25899885fc315f91562d2766f39bbdb63733bcf968e7f654e3554daeac",
+      "preview": "34-senior-independent/ew3d-bld-res-urban-senior-independent-001-v1-oblique.png",
+      "frontPreview": "34-senior-independent/ew3d-bld-res-urban-senior-independent-001-v1-front.png",
+      "sidePreview": "34-senior-independent/ew3d-bld-res-urban-senior-independent-001-v1-side.png"
+    },
+    {
+      "number": 115,
+      "typeNumber": 34,
+      "family": "senior-independent",
+      "typeName": "고령자 독립생활 주거",
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variant": 2,
+      "variantName": "평탄한 공용출입",
+      "name": "고령자 독립생활 주거 · 평탄한 공용출입",
+      "features": "평탄한 공용출입",
+      "assetId": "ew3d-bld-res-urban-senior-independent-002-v1",
+      "glb": "34-senior-independent/ew3d-bld-res-urban-senior-independent-002-v1.glb",
+      "dimensions": {
+        "width": 8.4,
+        "depth": 6.34,
+        "height": 3.74
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.57,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 3440,
+      "bytes": 440184,
+      "geometrySHA256": "040bcdb433c52f43fb70bd33b35ce24d64158c62070ffa52be3c98b51cefc759",
+      "fileSHA256": "66e15999bebe3d1d246eb477682c0269332ce44c14297b4256a13fc2b4b99ec4",
+      "preview": "34-senior-independent/ew3d-bld-res-urban-senior-independent-002-v1-oblique.png",
+      "frontPreview": "34-senior-independent/ew3d-bld-res-urban-senior-independent-002-v1-front.png",
+      "sidePreview": "34-senior-independent/ew3d-bld-res-urban-senior-independent-002-v1-side.png"
+    },
+    {
+      "number": 116,
+      "typeNumber": 34,
+      "family": "senior-independent",
+      "typeName": "고령자 독립생활 주거",
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variant": 3,
+      "variantName": "정원과 큰 공용홀",
+      "name": "고령자 독립생활 주거 · 정원과 큰 공용홀",
+      "features": "정원과 큰 공용홀",
+      "assetId": "ew3d-bld-res-urban-senior-independent-003-v1",
+      "glb": "34-senior-independent/ew3d-bld-res-urban-senior-independent-003-v1.glb",
+      "dimensions": {
+        "width": 8.2,
+        "depth": 7.7,
+        "height": 3.74
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.25,
+        "side": "+Z"
+      },
+      "interiorType": "courtyard",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 4356,
+      "bytes": 555616,
+      "geometrySHA256": "c3718e0d00f344954ad35d8864cec344d2c3042ad66aff3ca7f9bcb73372e31d",
+      "fileSHA256": "ff1ac1e12d3f20fac0c944543b27b13398d66a85daecb84aa8923e0f61a78c56",
+      "preview": "34-senior-independent/ew3d-bld-res-urban-senior-independent-003-v1-oblique.png",
+      "frontPreview": "34-senior-independent/ew3d-bld-res-urban-senior-independent-003-v1-front.png",
+      "sidePreview": "34-senior-independent/ew3d-bld-res-urban-senior-independent-003-v1-side.png"
+    },
+    {
+      "number": 117,
+      "typeNumber": 35,
+      "family": "senior-care",
+      "typeName": "돌봄 결합 고령자 주거",
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variant": 1,
+      "variantName": "돌봄 공용부",
+      "name": "돌봄 결합 고령자 주거 · 돌봄 공용부",
+      "features": "돌봄 공용부",
+      "assetId": "ew3d-bld-res-urban-senior-care-001-v1",
+      "glb": "35-senior-care/ew3d-bld-res-urban-senior-care-001-v1.glb",
+      "dimensions": {
+        "width": 8.2,
+        "depth": 6.47,
+        "height": 3.74
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.155,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 3440,
+      "bytes": 440124,
+      "geometrySHA256": "fcd11f7a2af056e9ef262275535bef6f9bdf6c83ae3e7c0fa7634e2ea7da3cce",
+      "fileSHA256": "7173fb3038bccdf809fce5147332f2c9c1371c528e37530b47df4516fdefb619",
+      "preview": "35-senior-care/ew3d-bld-res-urban-senior-care-001-v1-oblique.png",
+      "frontPreview": "35-senior-care/ew3d-bld-res-urban-senior-care-001-v1-front.png",
+      "sidePreview": "35-senior-care/ew3d-bld-res-urban-senior-care-001-v1-side.png"
+    },
+    {
+      "number": 118,
+      "typeNumber": 35,
+      "family": "senior-care",
+      "typeName": "돌봄 결합 고령자 주거",
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variant": 2,
+      "variantName": "안전한 중정",
+      "name": "돌봄 결합 고령자 주거 · 안전한 중정",
+      "features": "안전한 중정",
+      "assetId": "ew3d-bld-res-urban-senior-care-002-v1",
+      "glb": "35-senior-care/ew3d-bld-res-urban-senior-care-002-v1.glb",
+      "dimensions": {
+        "width": 8.4,
+        "depth": 7.2,
+        "height": 3.74
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.95,
+        "side": "+Z"
+      },
+      "interiorType": "courtyard",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 5780,
+      "bytes": 734960,
+      "geometrySHA256": "be9380a69a0a22209ae681a5e2afc50a0f68333d4c64b1e2356bc394719d0b6c",
+      "fileSHA256": "111f6e94b08ad11cb057fa87e3ee73eed5285151f0b6f344d8c58bf4d4cdba14",
+      "preview": "35-senior-care/ew3d-bld-res-urban-senior-care-002-v1-oblique.png",
+      "frontPreview": "35-senior-care/ew3d-bld-res-urban-senior-care-002-v1-front.png",
+      "sidePreview": "35-senior-care/ew3d-bld-res-urban-senior-care-002-v1-side.png"
+    },
+    {
+      "number": 119,
+      "typeNumber": 35,
+      "family": "senior-care",
+      "typeName": "돌봄 결합 고령자 주거",
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variant": 3,
+      "variantName": "짧은 생활동선",
+      "name": "돌봄 결합 고령자 주거 · 짧은 생활동선",
+      "features": "짧은 생활동선",
+      "assetId": "ew3d-bld-res-urban-senior-care-003-v1",
+      "glb": "35-senior-care/ew3d-bld-res-urban-senior-care-003-v1.glb",
+      "dimensions": {
+        "width": 7.3,
+        "depth": 7.12,
+        "height": 5.39
+      },
+      "entrance": {
+        "x": -0.05,
+        "y": 0.0,
+        "z": 3.48,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 3764,
+      "bytes": 480964,
+      "geometrySHA256": "c4019df23b376d6895b1a29e9534fb122a3d2b5db5beaf6b0efaf94f24f2cd54",
+      "fileSHA256": "0025d0bb4873ccc2ab27aeaae361690cb7903560494d613c05ef39b3d08a9d9a",
+      "preview": "35-senior-care/ew3d-bld-res-urban-senior-care-003-v1-oblique.png",
+      "frontPreview": "35-senior-care/ew3d-bld-res-urban-senior-care-003-v1-front.png",
+      "sidePreview": "35-senior-care/ew3d-bld-res-urban-senior-care-003-v1-side.png"
+    },
+    {
+      "number": 120,
+      "typeNumber": 36,
+      "family": "supported-home",
+      "typeName": "접근성·지원생활 주거",
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variant": 1,
+      "variantName": "넓은 순환동선",
+      "name": "접근성·지원생활 주거 · 넓은 순환동선",
+      "features": "넓은 순환동선",
+      "assetId": "ew3d-bld-res-urban-supported-home-001-v1",
+      "glb": "36-supported-home/ew3d-bld-res-urban-supported-home-001-v1.glb",
+      "dimensions": {
+        "width": 7.4,
+        "depth": 7.25,
+        "height": 2.09
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.825,
+        "side": "+Z"
+      },
+      "interiorType": "courtyard",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 1884,
+      "bytes": 244104,
+      "geometrySHA256": "fe5bdb405ef9abd81368509bd234b980f2a6ab1e9e7e53fa893667b9585269be",
+      "fileSHA256": "63e021da04513e38772fd029e648d5dab703760dd31341441c86efcfe78c90c8",
+      "preview": "36-supported-home/ew3d-bld-res-urban-supported-home-001-v1-oblique.png",
+      "frontPreview": "36-supported-home/ew3d-bld-res-urban-supported-home-001-v1-front.png",
+      "sidePreview": "36-supported-home/ew3d-bld-res-urban-supported-home-001-v1-side.png"
+    },
+    {
+      "number": 121,
+      "typeNumber": 36,
+      "family": "supported-home",
+      "typeName": "접근성·지원생활 주거",
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variant": 2,
+      "variantName": "독립 세대부",
+      "name": "접근성·지원생활 주거 · 독립 세대부",
+      "features": "독립 세대부",
+      "assetId": "ew3d-bld-res-urban-supported-home-002-v1",
+      "glb": "36-supported-home/ew3d-bld-res-urban-supported-home-002-v1.glb",
+      "dimensions": {
+        "width": 7.4,
+        "depth": 6.59,
+        "height": 3.74
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.495,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 2960,
+      "bytes": 379664,
+      "geometrySHA256": "4e58dfd7948a2d43d63217520b1bed39828861e84a1c41396864072427c3ecae",
+      "fileSHA256": "9a5fd26bfeef100fdc226a13dca92e45073f1e20f2a0f8f30d31456a6e59fdf6",
+      "preview": "36-supported-home/ew3d-bld-res-urban-supported-home-002-v1-oblique.png",
+      "frontPreview": "36-supported-home/ew3d-bld-res-urban-supported-home-002-v1-front.png",
+      "sidePreview": "36-supported-home/ew3d-bld-res-urban-supported-home-002-v1-side.png"
+    },
+    {
+      "number": 122,
+      "typeNumber": 36,
+      "family": "supported-home",
+      "typeName": "접근성·지원생활 주거",
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variant": 3,
+      "variantName": "공용 지원공간",
+      "name": "접근성·지원생활 주거 · 공용 지원공간",
+      "features": "공용 지원공간",
+      "assetId": "ew3d-bld-res-urban-supported-home-003-v1",
+      "glb": "36-supported-home/ew3d-bld-res-urban-supported-home-003-v1.glb",
+      "dimensions": {
+        "width": 6.75,
+        "depth": 7.54,
+        "height": 3.74
+      },
+      "entrance": {
+        "x": -1.775,
+        "y": 0.0,
+        "z": 2.97,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 2612,
+      "bytes": 335844,
+      "geometrySHA256": "b1ef0e7753d495cdd55f32933e3c4175f7d622055480ebef6f51e9d723278401",
+      "fileSHA256": "d68dbfd0bf3eff75716d5390ea1dc9318ffd3a9d665348242232d836e498de43",
+      "preview": "36-supported-home/ew3d-bld-res-urban-supported-home-003-v1-oblique.png",
+      "frontPreview": "36-supported-home/ew3d-bld-res-urban-supported-home-003-v1-front.png",
+      "sidePreview": "36-supported-home/ew3d-bld-res-urban-supported-home-003-v1-side.png"
+    },
+    {
+      "number": 123,
+      "typeNumber": 37,
+      "family": "residence",
+      "typeName": "장기체류형 레지던스",
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variant": 1,
+      "variantName": "독립 주방 세대",
+      "name": "장기체류형 레지던스 · 독립 주방 세대",
+      "features": "독립 주방 세대",
+      "assetId": "ew3d-bld-res-urban-residence-001-v1",
+      "glb": "37-residence/ew3d-bld-res-urban-residence-001-v1.glb",
+      "dimensions": {
+        "width": 6.2,
+        "depth": 5.52,
+        "height": 10.34
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.68,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 6548,
+      "bytes": 831740,
+      "geometrySHA256": "ac7fcd61eba87afcc37ca915c65a29008a054ab5438b6d481e5070ace338990e",
+      "fileSHA256": "3a074dadc4e92d64548c3be2cda7bb6212a903b8a965fa0eec3236ab3c0a66db",
+      "preview": "37-residence/ew3d-bld-res-urban-residence-001-v1-oblique.png",
+      "frontPreview": "37-residence/ew3d-bld-res-urban-residence-001-v1-front.png",
+      "sidePreview": "37-residence/ew3d-bld-res-urban-residence-001-v1-side.png"
+    },
+    {
+      "number": 124,
+      "typeNumber": 37,
+      "family": "residence",
+      "typeName": "장기체류형 레지던스",
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variant": 2,
+      "variantName": "공용 생활시설",
+      "name": "장기체류형 레지던스 · 공용 생활시설",
+      "features": "공용 생활시설",
+      "assetId": "ew3d-bld-res-urban-residence-002-v1",
+      "glb": "37-residence/ew3d-bld-res-urban-residence-002-v1.glb",
+      "dimensions": {
+        "width": 7.15,
+        "depth": 6.07,
+        "height": 11.99
+      },
+      "entrance": {
+        "x": 2.225,
+        "y": 0.0,
+        "z": 2.955,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 6404,
+      "bytes": 813624,
+      "geometrySHA256": "fd1662b717c8e9200075ab373e421e45e016f961788f4cd277fe3464ab546119",
+      "fileSHA256": "0c4f163671a2fe08343bd44e92feab569dcda842b225896a6c4382c5f760a3fa",
+      "preview": "37-residence/ew3d-bld-res-urban-residence-002-v1-oblique.png",
+      "frontPreview": "37-residence/ew3d-bld-res-urban-residence-002-v1-front.png",
+      "sidePreview": "37-residence/ew3d-bld-res-urban-residence-002-v1-side.png"
+    },
+    {
+      "number": 125,
+      "typeNumber": 37,
+      "family": "residence",
+      "typeName": "장기체류형 레지던스",
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variant": 3,
+      "variantName": "도심형 현관",
+      "name": "장기체류형 레지던스 · 도심형 현관",
+      "features": "도심형 현관",
+      "assetId": "ew3d-bld-res-urban-residence-003-v1",
+      "glb": "37-residence/ew3d-bld-res-urban-residence-003-v1.glb",
+      "dimensions": {
+        "width": 5.2,
+        "depth": 6.62,
+        "height": 16.94
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 3.23,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 8732,
+      "bytes": 1106904,
+      "geometrySHA256": "c1a2a0945df5d2e82bee94257ea0cc856f8f2b0ea827d54ceb07147f4a23a0f6",
+      "fileSHA256": "8ac59d3f70230447cdf203f24cf958645d8057b4b8404e1111cac34d8c3c137e",
+      "preview": "37-residence/ew3d-bld-res-urban-residence-003-v1-oblique.png",
+      "frontPreview": "37-residence/ew3d-bld-res-urban-residence-003-v1-front.png",
+      "sidePreview": "37-residence/ew3d-bld-res-urban-residence-003-v1-side.png"
+    },
+    {
+      "number": 126,
+      "typeNumber": 38,
+      "family": "tiny",
+      "typeName": "소형 주택",
+      "groupNumber": 6,
+      "group": "소형·모듈·이동식 주거",
+      "variant": 1,
+      "variantName": "작은 단층",
+      "name": "소형 주택 · 작은 단층",
+      "features": "작은 단층",
+      "assetId": "ew3d-bld-res-urban-tiny-001-v1",
+      "glb": "38-tiny/ew3d-bld-res-urban-tiny-001-v1.glb",
+      "dimensions": {
+        "width": 2.8,
+        "depth": 3.52,
+        "height": 2.46
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.68,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 458,
+      "bytes": 64252,
+      "geometrySHA256": "ef5740a812b2fa4a35bb52e4e4671313b65a08e5851a8e5a805c9c4f4aef3b05",
+      "fileSHA256": "1b71bdf13743c08ce649b164fca0b086df9dc8ec250e39af9fa2e3d4077b9161",
+      "preview": "38-tiny/ew3d-bld-res-urban-tiny-001-v1-oblique.png",
+      "frontPreview": "38-tiny/ew3d-bld-res-urban-tiny-001-v1-front.png",
+      "sidePreview": "38-tiny/ew3d-bld-res-urban-tiny-001-v1-side.png"
+    },
+    {
+      "number": 127,
+      "typeNumber": 38,
+      "family": "tiny",
+      "typeName": "소형 주택",
+      "groupNumber": 6,
+      "group": "소형·모듈·이동식 주거",
+      "variant": 2,
+      "variantName": "다락형",
+      "name": "소형 주택 · 다락형",
+      "features": "다락형",
+      "assetId": "ew3d-bld-res-urban-tiny-002-v1",
+      "glb": "38-tiny/ew3d-bld-res-urban-tiny-002-v1.glb",
+      "dimensions": {
+        "width": 2.86,
+        "depth": 4.415,
+        "height": 3.1783
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.1275,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 680,
+      "bytes": 92264,
+      "geometrySHA256": "e1e00c6dd96cbbd331df51f97f060e3d4f0df696178052a28f0ffe63dffbc211",
+      "fileSHA256": "146dbf170dbc7d0980efca05539779ec251ef861f4cdd05ddea2c7503cfe34c8",
+      "preview": "38-tiny/ew3d-bld-res-urban-tiny-002-v1-oblique.png",
+      "frontPreview": "38-tiny/ew3d-bld-res-urban-tiny-002-v1-front.png",
+      "sidePreview": "38-tiny/ew3d-bld-res-urban-tiny-002-v1-side.png"
+    },
+    {
+      "number": 128,
+      "typeNumber": 38,
+      "family": "tiny",
+      "typeName": "소형 주택",
+      "groupNumber": 6,
+      "group": "소형·모듈·이동식 주거",
+      "variant": 3,
+      "variantName": "접힌 몸체와 외부공간",
+      "name": "소형 주택 · 접힌 몸체와 외부공간",
+      "features": "접힌 몸체와 외부공간",
+      "assetId": "ew3d-bld-res-urban-tiny-003-v1",
+      "glb": "38-tiny/ew3d-bld-res-urban-tiny-003-v1.glb",
+      "dimensions": {
+        "width": 3.88,
+        "depth": 4.37,
+        "height": 2.4783
+      },
+      "entrance": {
+        "x": 0.96,
+        "y": 0.0,
+        "z": 2.105,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 968,
+      "bytes": 128628,
+      "geometrySHA256": "0cc22cede36279882c0c29fcdac67bb9efe21a82add8d679b60aa30e21555ed3",
+      "fileSHA256": "cc3b52f7a50c73a96b66d5be4b2f8fbd7615d8622c2e380e1f63019fd8dfd5b1",
+      "preview": "38-tiny/ew3d-bld-res-urban-tiny-003-v1-oblique.png",
+      "frontPreview": "38-tiny/ew3d-bld-res-urban-tiny-003-v1-front.png",
+      "sidePreview": "38-tiny/ew3d-bld-res-urban-tiny-003-v1-side.png"
+    },
+    {
+      "number": 129,
+      "typeNumber": 39,
+      "family": "exposed-module",
+      "typeName": "외형에 모듈이 드러나는 주거",
+      "groupNumber": 6,
+      "group": "소형·모듈·이동식 주거",
+      "variant": 1,
+      "variantName": "수평 반복",
+      "name": "외형에 모듈이 드러나는 주거 · 수평 반복",
+      "features": "수평 반복",
+      "assetId": "ew3d-bld-res-urban-exposed-module-001-v1",
+      "glb": "39-exposed-module/ew3d-bld-res-urban-exposed-module-001-v1.glb",
+      "dimensions": {
+        "width": 7.32,
+        "depth": 4.72,
+        "height": 3.74
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.28,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 2624,
+      "bytes": 337328,
+      "geometrySHA256": "f343426936a64fad7577266ca3e4514a105de996cfac01294b19674e40172a94",
+      "fileSHA256": "57cf52a6d0178ed6bc8c52a9ea0e8da945d72b297620af13999cbd84b0cc300a",
+      "preview": "39-exposed-module/ew3d-bld-res-urban-exposed-module-001-v1-oblique.png",
+      "frontPreview": "39-exposed-module/ew3d-bld-res-urban-exposed-module-001-v1-front.png",
+      "sidePreview": "39-exposed-module/ew3d-bld-res-urban-exposed-module-001-v1-side.png"
+    },
+    {
+      "number": 130,
+      "typeNumber": 39,
+      "family": "exposed-module",
+      "typeName": "외형에 모듈이 드러나는 주거",
+      "groupNumber": 6,
+      "group": "소형·모듈·이동식 주거",
+      "variant": 2,
+      "variantName": "엇갈린 적층",
+      "name": "외형에 모듈이 드러나는 주거 · 엇갈린 적층",
+      "features": "엇갈린 적층",
+      "assetId": "ew3d-bld-res-urban-exposed-module-002-v1",
+      "glb": "39-exposed-module/ew3d-bld-res-urban-exposed-module-002-v1.glb",
+      "dimensions": {
+        "width": 5.68,
+        "depth": 5.12,
+        "height": 5.39
+      },
+      "entrance": {
+        "x": -1.425,
+        "y": 0.0,
+        "z": 2.48,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 3524,
+      "bytes": 450760,
+      "geometrySHA256": "81d95b9fc7905180e4e31dbd5b62510b36ed69c2d0bb04800bf7aba61053df23",
+      "fileSHA256": "8aa26cd0ff907a6c3d1b39caf85fca2168ce5f879dbd94c7f563d296771a2a01",
+      "preview": "39-exposed-module/ew3d-bld-res-urban-exposed-module-002-v1-oblique.png",
+      "frontPreview": "39-exposed-module/ew3d-bld-res-urban-exposed-module-002-v1-front.png",
+      "sidePreview": "39-exposed-module/ew3d-bld-res-urban-exposed-module-002-v1-side.png"
+    },
+    {
+      "number": 131,
+      "typeNumber": 39,
+      "family": "exposed-module",
+      "typeName": "외형에 모듈이 드러나는 주거",
+      "groupNumber": 6,
+      "group": "소형·모듈·이동식 주거",
+      "variant": 3,
+      "variantName": "모듈 날개와 공용부",
+      "name": "외형에 모듈이 드러나는 주거 · 모듈 날개와 공용부",
+      "features": "모듈 날개와 공용부",
+      "assetId": "ew3d-bld-res-urban-exposed-module-003-v1",
+      "glb": "39-exposed-module/ew3d-bld-res-urban-exposed-module-003-v1.glb",
+      "dimensions": {
+        "width": 7.1,
+        "depth": 5.22,
+        "height": 5.39
+      },
+      "entrance": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.53,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 4184,
+      "bytes": 533944,
+      "geometrySHA256": "b16e29812897022759bbcf2627a87110bb9072743211b41dcc6e1b8147cf1dcb",
+      "fileSHA256": "cbd2ce6577b71a04c3fba53410547dd6684a58456c5bebe25230d0952bd01e56",
+      "preview": "39-exposed-module/ew3d-bld-res-urban-exposed-module-003-v1-oblique.png",
+      "frontPreview": "39-exposed-module/ew3d-bld-res-urban-exposed-module-003-v1-front.png",
+      "sidePreview": "39-exposed-module/ew3d-bld-res-urban-exposed-module-003-v1-side.png"
+    },
+    {
+      "number": 132,
+      "typeNumber": 40,
+      "family": "mobile-home",
+      "typeName": "이동식 제조 주택",
+      "groupNumber": 6,
+      "group": "소형·모듈·이동식 주거",
+      "variant": 1,
+      "variantName": "단일 운반체",
+      "name": "이동식 제조 주택 · 단일 운반체",
+      "features": "단일 운반체",
+      "assetId": "ew3d-bld-res-urban-mobile-home-001-v1",
+      "glb": "40-mobile-home/ew3d-bld-res-urban-mobile-home-001-v1.glb",
+      "dimensions": {
+        "width": 6.0,
+        "depth": 3.43,
+        "height": 2.49
+      },
+      "entrance": {
+        "x": -0.6,
+        "y": 0.0,
+        "z": 1.635,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 1022,
+      "bytes": 135436,
+      "geometrySHA256": "30dbc80a82569675d2da9b1b89d6341b852623ec78b50dc2be29e0b0dce3d246",
+      "fileSHA256": "927a3263d5034c42be66f3b275d468a02cd3246c7f9e8de7f14f7a161ca695dc",
+      "preview": "40-mobile-home/ew3d-bld-res-urban-mobile-home-001-v1-oblique.png",
+      "frontPreview": "40-mobile-home/ew3d-bld-res-urban-mobile-home-001-v1-front.png",
+      "sidePreview": "40-mobile-home/ew3d-bld-res-urban-mobile-home-001-v1-side.png"
+    },
+    {
+      "number": 133,
+      "typeNumber": 40,
+      "family": "mobile-home",
+      "typeName": "이동식 제조 주택",
+      "groupNumber": 6,
+      "group": "소형·모듈·이동식 주거",
+      "variant": 2,
+      "variantName": "확장 생활부",
+      "name": "이동식 제조 주택 · 확장 생활부",
+      "features": "확장 생활부",
+      "assetId": "ew3d-bld-res-urban-mobile-home-002-v1",
+      "glb": "40-mobile-home/ew3d-bld-res-urban-mobile-home-002-v1.glb",
+      "dimensions": {
+        "width": 6.5,
+        "depth": 3.53,
+        "height": 2.49
+      },
+      "entrance": {
+        "x": -0.6,
+        "y": 0.0,
+        "z": 1.685,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 1706,
+      "bytes": 221632,
+      "geometrySHA256": "bb77b43975b82b0ac6f91d9c47af0f89ce5fa9482c507d3196221a3a0a989188",
+      "fileSHA256": "04bb02aed7ce5dbe560bf246a5d63f8023cf7a2297cb52fb4fb190634c7b4531",
+      "preview": "40-mobile-home/ew3d-bld-res-urban-mobile-home-002-v1-oblique.png",
+      "frontPreview": "40-mobile-home/ew3d-bld-res-urban-mobile-home-002-v1-front.png",
+      "sidePreview": "40-mobile-home/ew3d-bld-res-urban-mobile-home-002-v1-side.png"
+    },
+    {
+      "number": 134,
+      "typeNumber": 40,
+      "family": "mobile-home",
+      "typeName": "이동식 제조 주택",
+      "groupNumber": 6,
+      "group": "소형·모듈·이동식 주거",
+      "variant": 3,
+      "variantName": "현관 연결형",
+      "name": "이동식 제조 주택 · 현관 연결형",
+      "features": "현관 연결형",
+      "assetId": "ew3d-bld-res-urban-mobile-home-003-v1",
+      "glb": "40-mobile-home/ew3d-bld-res-urban-mobile-home-003-v1.glb",
+      "dimensions": {
+        "width": 6.2,
+        "depth": 4.095,
+        "height": 2.49
+      },
+      "entrance": {
+        "x": -0.6,
+        "y": 0.0,
+        "z": 1.3025,
+        "side": "+Z"
+      },
+      "interiorType": "home",
+      "placement": {
+        "mode": "ground",
+        "runtime": "ground-supported",
+        "simulation": false
+      },
+      "triangles": 1106,
+      "bytes": 146040,
+      "geometrySHA256": "d506d2671c5d43f038f5ca93be38a23b16d0158dd87923eb62ebd75236692640",
+      "fileSHA256": "e49bc9663934bb6a098d647f8392986e849304b9545b2eee56c7f44968c8c178",
+      "preview": "40-mobile-home/ew3d-bld-res-urban-mobile-home-003-v1-oblique.png",
+      "frontPreview": "40-mobile-home/ew3d-bld-res-urban-mobile-home-003-v1-front.png",
+      "sidePreview": "40-mobile-home/ew3d-bld-res-urban-mobile-home-003-v1-side.png"
+    }
+  ]
+}

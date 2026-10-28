@@ -1,0 +1,179 @@
+{
+  "candidateId": "SKY-19",
+  "assetId": "ew3d-landmark-sky-19-v1",
+  "phase": 4,
+  "koreanName": "알 함라 타워",
+  "englishName": "Al Hamra Tower",
+  "group": "마천루·고층",
+  "glb": "SKY-19/ew3d-landmark-sky-19-v1.glb",
+  "preview": "SKY-19/ew3d-landmark-sky-19-v1-preview.png",
+  "sidePreview": "SKY-19/ew3d-landmark-sky-19-v1-side.png",
+  "rearPreview": "SKY-19/ew3d-landmark-sky-19-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 8.2,
+    "depth": 8.2,
+    "height": 33.4517
+  },
+  "triangles": 16391,
+  "bytes": 2074580,
+  "fileSHA256": "5f2d5c4885f778894524b7f611bd1998c9c21425edd042b1fab65334b42f3485",
+  "geometrySHA256": "a33c2ccad2a7a6778ee223ff0a27f2ac18a5248be4eaf216ff8c4fb9a5d6b643",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 3.60468,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "office",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "비대칭 큰 절삭·곡면",
+    "큰 절삭면과 기울어진 정상부부터 구현",
+    "타워 본체; 쇼핑센터는 별도"
+  ],
+  "landmarkStructure": {
+    "asymmetricSculptedShaft": true,
+    "deepStoneCut": true,
+    "slopedCrown": true,
+    "scope": "tower only; shopping centre excluded"
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.alhamratower.com/"
+  ],
+  "sourceScope": "타워 본체; 쇼핑센터는 별도",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "sky-19-blade",
+    "description": "큰 석재 절삭면을 잇는 두꺼운 곡선 문틀",
+    "kind": "blade",
+    "canopy": "sloped",
+    "surround": "cream",
+    "leafMaterial": "blueframe",
+    "leafWidth": 1.3,
+    "leafHeight": 2.0,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.18,
+      3.484676145112824
+    ],
+    "portalBounds": {
+      "min": [
+        -0.8300000000000001,
+        0.18,
+        3.093738149222345
+      ],
+      "max": [
+        0.8300000000000001,
+        2.4000000000000004,
+        3.4096761451128237
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.49400000000000005,
+        0.34,
+        3.2533036194525504
+      ],
+      [
+        -0.49400000000000005,
+        0.65,
+        3.2475602589298838
+      ],
+      [
+        -0.49400000000000005,
+        1.05,
+        3.240149471158701
+      ],
+      [
+        -0.49400000000000005,
+        1.5,
+        3.2362999378959945
+      ],
+      [
+        -0.49400000000000005,
+        1.85,
+        3.233738149222345
+      ],
+      [
+        0.0,
+        0.34,
+        3.2896761451128236
+      ],
+      [
+        0.0,
+        0.65,
+        3.2840630981259973
+      ],
+      [
+        0.0,
+        1.05,
+        3.278401104897398
+      ],
+      [
+        0.0,
+        1.5,
+        3.275192464458416
+      ],
+      [
+        0.0,
+        1.85,
+        3.272696855228096
+      ],
+      [
+        0.49400000000000005,
+        0.34,
+        3.252683900542567
+      ],
+      [
+        0.49400000000000005,
+        0.65,
+        3.247096268007118
+      ],
+      [
+        0.49400000000000005,
+        1.05,
+        3.243624075984967
+      ],
+      [
+        0.49400000000000005,
+        1.5,
+        3.240439388383297
+      ],
+      [
+        0.49400000000000005,
+        1.85,
+        3.237962409137553
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 16248,
+      "matchedOriginalBodyTriangles": 16248,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.10600000000000032
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      4.119
+    ]
+  }
+}

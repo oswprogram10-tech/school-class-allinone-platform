@@ -21,36 +21,36 @@
   "glb": "052-water-lifeguard/ew3d-c132-water-lifeguard-001-v1.glb",
   "preview": "052-water-lifeguard/ew3d-c132-water-lifeguard-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.8791,
-    "depth": 0.45,
-    "height": 1.7654
+    "width": 0.9086,
+    "depth": 0.3764,
+    "height": 1.7514
   },
   "nominalBodyHeightGameUnits": 1.714,
-  "triangles": 1206,
-  "bytes": 162940,
+  "triangles": 3416,
+  "bytes": 441652,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.3317632504861291,
-        0.9198038084246971,
-        0.03708886324293133
+        -0.34651245079139276,
+        0.9550176741956744,
+        0.05057486070337308
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.23198747080642712,
-        0.9198038084246971,
-        0.09148586266589727
+        0.23882096242531092,
+        0.9550176741956744,
+        0.10705440057516026
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.11813139820684462,
-        1.5241050201961914,
-        0.14390478938257356
+        -0.11028420802583042,
+        1.575984542567851,
+        0.11529014438919179
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        -0.011315472067202383,
-        1.5241050201961914,
-        0.14390478938257356
+        -0.02821430208849892,
+        1.575984542567851,
+        0.11529014438919179
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.0647234351370235,
-        1.50333525678015,
-        -0.027198499711482985
+        -0.06924925505716467,
+        1.5608891019112097,
+        -0.01617368641782997
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.0647234351370235,
+        -0.06924925505716467,
         0.0,
-        0.007417772648586264
+        0.019767838955125516
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.17846261574867958,
+        -0.187342838425447,
         0.0,
-        0.007417772648586264
+        0.019767838955125516
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.04901574547463258,
+        0.04884432831111765,
         0.0,
-        0.007417772648586264
+        0.019767838955125516
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.0647234351370235,
-        1.0088170802077323,
-        0.5464425851125215
+        -0.06924925505716467,
+        1.047438739440417,
+        0.5794287340482894
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.0647234351370235,
+        -0.06924925505716467,
         0.05,
-        0.2250057703404501
+        0.18817955784554552
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "single 정적 자세",
     "cap 머리 장비",
     "lifevest 착용 소품",
-    "rescuering 역할 소품"
+    "rescuering 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "sport",
@@ -147,7 +148,7 @@
     "secondary": "lifevest",
     "pose": "single"
   },
-  "visualSignature": "짧은 머리 · sport 역할 의상 · single 정적 자세 · cap 머리 장비 · lifevest 착용 소품 · rescuering 역할 소품",
+  "visualSignature": "짧은 머리 · sport 역할 의상 · single 정적 자세 · cap 머리 장비 · lifevest 착용 소품 · rescuering 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "2542a8cd4966da0160484835d146de003ad1a5f499eba3340a2c905cda60ed55",
-  "fileSHA256": "5b2ec14ec4525f810a0f2567f5144332ece0ca191ae2cd67c4336facf90fcdf1",
+  "geometrySHA256": "4e7d5e2b860d8675b6b6dafa112ba9028289f60ec217fd3eef02649f78a6a993",
+  "fileSHA256": "23e2646a61c02a51cc94c0466fd3c8a3a43bc9b8432da088f4622bfe7f8eba09",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "052-water-lifeguard/ew3d-c132-water-lifeguard-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

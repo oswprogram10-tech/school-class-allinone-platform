@@ -1,0 +1,178 @@
+{
+  "candidateId": "SKY-18",
+  "assetId": "ew3d-landmark-sky-18-v1",
+  "phase": 2,
+  "koreanName": "킹 파워 마하나콘",
+  "englishName": "King Power Mahanakhon",
+  "group": "마천루·고층",
+  "glb": "SKY-18/ew3d-landmark-sky-18-v1.glb",
+  "preview": "SKY-18/ew3d-landmark-sky-18-v1-preview.png",
+  "sidePreview": "SKY-18/ew3d-landmark-sky-18-v1-side.png",
+  "rearPreview": "SKY-18/ew3d-landmark-sky-18-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.7,
+    "depth": 6.7,
+    "height": 27.74
+  },
+  "triangles": 9744,
+  "bytes": 1236200,
+  "fileSHA256": "6842e3d4f2fb9ea46f05422d1ff250e3cf34cba260b892a82ee96d25cef75a34",
+  "geometrySHA256": "95630912cf1cac1d0202abb282b866a7f095df6ce082330efbf10b5bddfb5b14",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 3.065,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "office",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "계단형 홈·테라스 조립",
+    "큰 계단형 홈과 돌출 테라스로 인지성 확보",
+    "타워 본체; 부속 상가는 별도"
+  ],
+  "landmarkStructure": {
+    "voxelGrid": 5,
+    "pixelRecessLevels": 17,
+    "realRemovedCells": true
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.kingpowermahanakhon.co.th/about-us/mahanakhon-tower"
+  ],
+  "sourceScope": "타워 본체; 부속 상가는 별도",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "sky-18-pixel",
+    "description": "픽셀 홈과 같은 사각 층단 입구",
+    "kind": "pixel",
+    "canopy": "pixel",
+    "surround": "silver",
+    "leafMaterial": "glassdeep",
+    "leafWidth": 1.35,
+    "leafHeight": 1.85,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.105,
+      2.9450000000000003
+    ],
+    "portalBounds": {
+      "min": [
+        -0.855,
+        0.18,
+        2.61
+      ],
+      "max": [
+        0.855,
+        2.2500000000000004,
+        2.87
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.513,
+        0.34,
+        2.75
+      ],
+      [
+        -0.513,
+        0.65,
+        2.75
+      ],
+      [
+        -0.513,
+        1.05,
+        2.75
+      ],
+      [
+        -0.513,
+        1.5,
+        2.75
+      ],
+      [
+        -0.513,
+        1.85,
+        2.75
+      ],
+      [
+        0.0,
+        0.34,
+        2.75
+      ],
+      [
+        0.0,
+        0.65,
+        2.75
+      ],
+      [
+        0.0,
+        1.05,
+        2.75
+      ],
+      [
+        0.0,
+        1.5,
+        2.75
+      ],
+      [
+        0.0,
+        1.85,
+        2.75
+      ],
+      [
+        0.513,
+        0.34,
+        2.75
+      ],
+      [
+        0.513,
+        0.65,
+        2.75
+      ],
+      [
+        0.513,
+        1.05,
+        2.75
+      ],
+      [
+        0.513,
+        1.5,
+        2.75
+      ],
+      [
+        0.513,
+        1.85,
+        2.75
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 9600,
+      "matchedOriginalBodyTriangles": 9600,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.1060000000000001
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      3.3689999999999998
+    ]
+  }
+}

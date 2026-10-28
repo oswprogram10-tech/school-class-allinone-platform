@@ -21,36 +21,36 @@
   "glb": "013-school-administrator/ew3d-c132-school-administrator-002-v1.glb",
   "preview": "013-school-administrator/ew3d-c132-school-administrator-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.7367,
-    "depth": 0.6067,
+    "width": 0.7565,
+    "depth": 0.5842,
     "height": 1.766
   },
   "nominalBodyHeightGameUnits": 1.766,
-  "triangles": 1106,
-  "bytes": 149584,
+  "triangles": 3020,
+  "bytes": 391016,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.22267520009954384,
-        1.06999422965955,
-        0.21570592777843822
+        -0.2354278713078905,
+        1.1109580013180758,
+        0.20112345908737994
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.19513207052942325,
-        1.14132717830352,
-        0.2360867702481439
+        0.1983747768258343,
+        1.1850218680726141,
+        0.22228456387439088
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.1044663137752507,
-        1.570343912290825,
-        0.05571631439124834
+        -0.0978383679827452,
+        1.6237973758312862,
+        -0.012582538156643813
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.005590235561160138,
-        1.570343912290825,
-        0.05571631439124834
+        -0.013278593253849384,
+        1.6237973758312862,
+        -0.012582538156643813
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.04943803910704528,
-        1.548944027697634,
-        -0.12057797297170604
+        -0.055558480618297296,
+        1.6082439638128334,
+        -0.148034769898301
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.04943803910704528,
+        -0.055558480618297296,
         0.0,
-        -0.08491149864972104
+        -0.11100283652103181
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.18497064153058826,
+        -0.1962798274519202,
         0.0,
-        -0.14095881544141176
+        -0.16919587468531197
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.0860945633164977,
+        0.08516286621532562,
         0.0,
-        -0.028864181858030344
+        -0.05280979835675166
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.04943803910704528,
-        1.0394229659549914,
-        0.47046645864975956
+        -0.055558480618297296,
+        1.0792163441375593,
+        0.4656372689250169
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.04943803910704528,
+        -0.055558480618297296,
         0.05,
-        0.3033435503981728
+        0.2921162096715271
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,7 +137,8 @@
     "suit 역할 의상",
     "work 정적 자세",
     "badge 착용 소품",
-    "map 역할 소품"
+    "map 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "suit",
@@ -146,7 +147,7 @@
     "secondary": "badge",
     "pose": "work"
   },
-  "visualSignature": "둥근 곱슬 머리 · suit 역할 의상 · work 정적 자세 · badge 착용 소품 · map 역할 소품",
+  "visualSignature": "둥근 곱슬 머리 · suit 역할 의상 · work 정적 자세 · badge 착용 소품 · map 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -154,13 +155,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "f06a5780d3970616cdd8faa15ca2a3f6ef7654ca52736ef98c36add79512393b",
-  "fileSHA256": "0309450af3fb7a9da7ed03a39d79221261ed6cb569dcc88dc19ce27b02871ea4",
+  "geometrySHA256": "af6316fc962721250586cd8c116bea9710d7fc39669a7f3124cb0b1c8b180978",
+  "fileSHA256": "84e4f35d630d3812185f0e86f5a91980826c11f745f1be3d08257cc978579f4e",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "013-school-administrator/ew3d-c132-school-administrator-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

@@ -1,0 +1,52 @@
+{
+  "number": 78,
+  "assetId": "ew3d-bld-cct-c04-03-b-v1",
+  "candidateId": "C04-03",
+  "groupId": "C04",
+  "domain": "상업·생활",
+  "family": "세계 음식점",
+  "name": "이탈리아요리점",
+  "koreanName": "이탈리아요리점",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "restaurant",
+  "interiorType": "cafe",
+  "assetUnit": "점포 유형",
+  "visualFocus": "외부 테라스·오픈 주방·입면 장식",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C04/ew3d-bld-cct-c04-03-b-v1.glb",
+  "preview": "C04/ew3d-bld-cct-c04-03-b-v1-preview.png",
+  "rearPreview": "C04/ew3d-bld-cct-c04-03-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.9494,
+    "depth": 4.9416,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 5.9494,
+    "depth": 4.9416,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 2.0458,
+    "side": "+Z"
+  },
+  "triangles": 1014,
+  "bytes": 134100,
+  "geometrySHA256": "d68b8c75738e31a3f2d4fa14e525814c2db14bdbdd36a471e607109cf59cb201",
+  "fileSHA256": "1e458011436d09ea84c6988405e6029aa688d2acf59c713f1708b595865b78b3",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

@@ -30,15 +30,15 @@
     "depth": 0.8887,
     "height": 0.6029
   },
-  "triangles": 1052,
-  "bytes": 142700,
+  "triangles": 2050,
+  "bytes": 269348,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.0683162138876591,
-        0.5309106316084923,
-        0.14915319243404884
+        -0.07007893510042437,
+        0.5332741180690721,
+        0.14750870614362283
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.0683162138876591,
-        0.5309106316084923,
-        0.14915319243404884
+        0.06723106898842438,
+        0.5332741180690721,
+        0.15130586095962284
       ],
       "kind": "eye-reference",
       "normal": [
@@ -123,9 +123,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "큰 부리·짧은 목·넓은 발·큰부리새 대표형"
+    "큰 부리·짧은 목·넓은 발·큰부리새 대표형",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 95,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.12,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "legCount": 2,
     "wingCount": 2,
@@ -136,12 +144,22 @@
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "9c615fe021ae1d24dbc3f2a8ed69600b629a204ac8d34d73f6cc490a01f472ab",
-  "fileSHA256": "b4247e12b8c8052deb856b442720b5c79f8981347bdfb3ebcc75277605667b8e",
+  "geometrySHA256": "0e65aeac20087ff04b40ee6d8cdfc20d4c6fb6fd6af021bb20aad43d6139c8bf",
+  "fileSHA256": "879dc4cb6ba46049e86624e9e81d407bb470cb077947a93171f4da7b1ab3327f",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "095-toucan/ew3d-a160-toucan-001-v1-side.png",
+  "visualSignature": "큰 부리·짧은 목·넓은 발·큰부리새 대표형 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 95,
+    "face": "옆눈을 큰 부리 위에서 보이게 정리",
+    "identity": "크고 두꺼운 부리의 색과 윤곽 유지",
+    "caution": "큰 부리를 줄여 정체성이 사라지지 않게 함"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

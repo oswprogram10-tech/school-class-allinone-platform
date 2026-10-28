@@ -21,36 +21,36 @@
   "glb": "023-teen-neighbourhood-visitor/ew3d-c132-teen-neighbourhood-visitor-002-v1.glb",
   "preview": "023-teen-neighbourhood-visitor/ew3d-c132-teen-neighbourhood-visitor-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.8623,
-    "depth": 0.5135,
+    "width": 0.8927,
+    "depth": 0.5264,
     "height": 1.6
   },
   "nominalBodyHeightGameUnits": 1.6,
-  "triangles": 1156,
-  "bytes": 156676,
+  "triangles": 3366,
+  "bytes": 435380,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.3813040969417195,
-        1.1263704558568954,
-        0.13380361810441016
+        -0.39721313149861326,
+        1.1694925408903003,
+        0.13557106834518173
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.29267166762839003,
-        0.8586266589728795,
-        0.13380361810441016
+        0.30256519214886146,
+        0.8914984123180159,
+        0.13557106834518173
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.03416041546451241,
-        1.422735141373341,
-        0.18273610512114413
+        -0.02332061457332414,
+        1.4711641004133964,
+        0.1432590439008704
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.06555106751298326,
-        1.422735141373341,
-        0.18273610512114413
+        0.05329073285942405,
+        1.4711641004133964,
+        0.1432590439008704
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        0.01569532602423543,
-        1.4033467974610503,
-        0.023013081462748303
+        0.014985059143049956,
+        1.4570726738961117,
+        0.02053901514285711
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        0.01569532602423543,
+        0.014985059143049956,
         0.0,
-        0.05532698798323302
+        0.05409003066020179
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.10709751875360647,
+        -0.11250879982285983,
         0.0,
-        0.004547992022471331
+        0.0013670062758030094
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.13848817080207732,
+        0.14247891810895974,
         0.0,
-        0.10610598394399469
+        0.10681305504460056
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        0.01569532602423543,
-        0.9417195614541258,
-        0.5585006752307805
+        0.014985059143049956,
+        0.9777724522197593,
+        0.576527272287426
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        0.01569532602423543,
+        0.014985059143049956,
         0.05,
-        0.25673302355744787
+        0.2632067160895436
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "single 정적 자세",
     "등에 붙은 pack",
     "pack 착용 소품",
-    "helmetcarry 역할 소품"
+    "helmetcarry 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "sport",
@@ -147,7 +148,7 @@
     "secondary": "pack",
     "pose": "single"
   },
-  "visualSignature": "뒤로 묶은 머리 · sport 역할 의상 · single 정적 자세 · 등에 붙은 pack · pack 착용 소품 · helmetcarry 역할 소품",
+  "visualSignature": "뒤로 묶은 머리 · sport 역할 의상 · single 정적 자세 · 등에 붙은 pack · pack 착용 소품 · helmetcarry 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "179f553f1955764acfc99542420fce2ba5d3d9592f66bbc8b17b39e76af0d76d",
-  "fileSHA256": "74248e666336c5d6b27867441ae2c40ca61ae4668559eabcaeb82f5e7de37f80",
+  "geometrySHA256": "c9b7d20a3d5feb9b4ccf783c5b78ae7f921f07253f412b17db01a414721f763a",
+  "fileSHA256": "a9731947b39b5a3959ea727afa17acbc14f361ad07f56f991b21fec8fa380331",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "023-teen-neighbourhood-visitor/ew3d-c132-teen-neighbourhood-visitor-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

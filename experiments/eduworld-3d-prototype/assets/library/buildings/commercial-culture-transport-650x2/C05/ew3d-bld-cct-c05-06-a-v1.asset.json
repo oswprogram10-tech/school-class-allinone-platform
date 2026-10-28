@@ -1,0 +1,52 @@
+{
+  "number": 107,
+  "assetId": "ew3d-bld-cct-c05-06-a-v1",
+  "candidateId": "C05-06",
+  "groupId": "C05",
+  "domain": "상업·생활",
+  "family": "카페·베이커리·디저트",
+  "name": "도넛가게",
+  "koreanName": "도넛가게",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "restaurant",
+  "interiorType": "cafe",
+  "assetUnit": "점포 유형",
+  "visualFocus": "큰 쇼윈도·진열대·정원 좌석",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C05/ew3d-bld-cct-c05-06-a-v1.glb",
+  "preview": "C05/ew3d-bld-cct-c05-06-a-v1-preview.png",
+  "rearPreview": "C05/ew3d-bld-cct-c05-06-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 4.88,
+    "depth": 4.63,
+    "height": 3.53
+  },
+  "dimensions": {
+    "width": 4.88,
+    "depth": 4.63,
+    "height": 3.53
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.065,
+    "side": "+Z"
+  },
+  "triangles": 684,
+  "bytes": 92440,
+  "geometrySHA256": "410c450b3f9802ae78c72037d9b87ccce3405ddee025d1dcac28077ffa72a94d",
+  "fileSHA256": "59e15cb4375ac2ef01feab7d5fd37918b8d55e49820ca06461e301b152ff65e2",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

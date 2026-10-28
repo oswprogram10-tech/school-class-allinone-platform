@@ -21,18 +21,18 @@
   "glb": "132-cloud-mascot/ew3d-c132-cloud-mascot-002-v1.glb",
   "preview": "132-cloud-mascot/ew3d-c132-cloud-mascot-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 1.2226,
+    "width": 1.2155,
     "depth": 0.4035,
     "height": 1.08
   },
   "nominalBodyHeightGameUnits": null,
-  "triangles": 794,
-  "bytes": 109592,
+  "triangles": 1610,
+  "bytes": 212596,
   "frontAxis": "+Z",
   "anchors": {
     "feet": {
       "position": [
-        -0.02429754323328187,
+        -0.02782535639108369,
         0.0,
         0.048249999999999994
       ],
@@ -40,7 +40,7 @@
     },
     "eye.left": {
       "position": [
-        -0.09929754323328187,
+        -0.10282535639108369,
         0.625,
         0.20425
       ],
@@ -53,7 +53,7 @@
     },
     "eye.right": {
       "position": [
-        0.050702456766718126,
+        0.04717464360891631,
         0.625,
         0.20425
       ],
@@ -66,7 +66,7 @@
     },
     "grip.left": {
       "position": [
-        -0.564297543233282,
+        -0.5678253563910838,
         0.48,
         0.013249999999999994
       ],
@@ -74,7 +74,7 @@
     },
     "grip.right": {
       "position": [
-        0.5257024567667181,
+        0.5221746436089163,
         0.72,
         0.013249999999999994
       ],
@@ -82,7 +82,7 @@
     },
     "interaction": {
       "position": [
-        -0.02429754323328187,
+        -0.02782535639108369,
         0.68,
         0.5932499999999999
       ],
@@ -95,7 +95,7 @@
     },
     "front-direction": {
       "position": [
-        -0.02429754323328187,
+        -0.02782535639108369,
         0.05,
         0.20175
       ],
@@ -110,7 +110,8 @@
   "regions": [],
   "designFeatures": [
     "별 지팡이 구름",
-    "독자 창작 정적 마스코트"
+    "독자 창작 정적 마스코트",
+    "마스코트 고유 형태 유지·둥근 손발·분절 팔 연결 보강"
   ],
   "roleConfiguration": {
     "wear": "fictional-mascot",
@@ -119,7 +120,7 @@
     "secondary": "integrated",
     "pose": "role-pose"
   },
-  "visualSignature": "별 지팡이 구름 · 독자 창작 정적 마스코트",
+  "visualSignature": "별 지팡이 구름 · 독자 창작 정적 마스코트 · 마스코트 고유 형태 유지·둥근 손발·분절 팔 연결 보강",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -127,13 +128,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "b8eeb1fb575902e24d5ab396f4202772458ce058d2cfe4c7d3774d6cb05b84a6",
-  "fileSHA256": "21b2b55fb59b6d6f95dc37c1bd0f6e93a64943abf6594abf3ed3f47183deb170",
+  "geometrySHA256": "51fc62cf795cd4caca4d2fb86a9d13da7b8758b3efed06af10889a50f841ff07",
+  "fileSHA256": "db1bb9141990f6d6b6b567dfdcd831f84036ddc57a848f6653d9088eb10febbc",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "fictional-mascot"
+  "characterKind": "fictional-mascot",
+  "sidePreview": "132-cloud-mascot/ew3d-c132-cloud-mascot-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

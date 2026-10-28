@@ -21,36 +21,36 @@
   "glb": "035-tailor/ew3d-c132-tailor-002-v1.glb",
   "preview": "035-tailor/ew3d-c132-tailor-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.8782,
-    "depth": 0.5093,
+    "width": 0.909,
+    "depth": 0.4529,
     "height": 1.712
   },
   "nominalBodyHeightGameUnits": 1.712,
-  "triangles": 1010,
-  "bytes": 137424,
+  "triangles": 2924,
+  "bytes": 378816,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.38576803231390644,
-        1.205216387766878,
-        0.16324754760530868
+        -0.4019397450297998,
+        1.251357018752621,
+        0.14421161639620467
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.3353860357761107,
-        0.9187305251009809,
-        0.16324754760530868
+        0.3468230612729981,
+        0.9539033011802768,
+        0.14421161639620467
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.01432429313329485,
-        1.5223266012694747,
-        0.21560530871321404
+        -0.0018747519197404791,
+        1.574145587442334,
+        0.15243775024079154
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.0923669936526255,
-        1.5223266012694747,
-        0.21560530871321404
+        0.08009938983330009,
+        1.574145587442334,
+        0.15243775024079154
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        0.03902135025966533,
-        1.5015810732833235,
-        0.04470167339873052
+        0.0391123189567798,
+        1.5590677610688395,
+        0.02112731946971734
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        0.03902135025966533,
+        0.0391123189567798,
         0.0,
-        0.07927755337564915
+        0.057026906073276144
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.09236699365262549,
+        -0.09730611013674365,
         0.0,
-        0.02494402769763416
+        0.0006132699819694568
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.17040969417195614,
+        0.17553074805030325,
         0.0,
-        0.13361107905366415
+        0.11344054216458282
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        0.03902135025966533,
-        1.0076399307559145,
-        0.6176733987305251
+        0.0391123189567798,
+        1.0462165238751422,
+        0.616034754614406
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        0.03902135025966533,
+        0.0391123189567798,
         0.05,
-        0.2546266589728794
+        0.22644805636491777
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,7 +137,8 @@
     "craft 역할 의상",
     "single 정적 자세",
     "toolbelt 착용 소품",
-    "cloth 역할 소품"
+    "cloth 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "craft",
@@ -146,7 +147,7 @@
     "secondary": "toolbelt",
     "pose": "single"
   },
-  "visualSignature": "뒤로 묶은 머리 · craft 역할 의상 · single 정적 자세 · toolbelt 착용 소품 · cloth 역할 소품",
+  "visualSignature": "뒤로 묶은 머리 · craft 역할 의상 · single 정적 자세 · toolbelt 착용 소품 · cloth 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -154,13 +155,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "f4dc039f8ccb0a8923576c7e9d64ec9444accda5c7d126ba7886abd4b6397b13",
-  "fileSHA256": "83dd182e4d62a70db59e76d85ff903209fd7c46b50e8fb474743c8e9ed5d0de1",
+  "geometrySHA256": "de5d80f72747a9735bb05341801473bac0af39f495be25fe79f65baf5a16894d",
+  "fileSHA256": "a3a29ed38b6e04d073f6577414db2da01d1cab855b7287e9e3ca4b0b1c17efab",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "035-tailor/ew3d-c132-tailor-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

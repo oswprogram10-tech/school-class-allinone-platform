@@ -1,0 +1,52 @@
+{
+  "number": 966,
+  "assetId": "ew3d-bld-cct-l20-11-b-v1",
+  "candidateId": "L20-11",
+  "groupId": "L20",
+  "domain": "문화·여가",
+  "family": "행사·관광·기억 공간",
+  "name": "공공 수장고",
+  "koreanName": "공공 수장고",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "museum",
+  "interiorType": "culture",
+  "assetUnit": "독립 건물/복합시설 후보",
+  "visualFocus": "집회 홀·전시·안내·서비스 동선",
+  "sourceRefs": [
+    "commercial",
+    "culture"
+  ],
+  "glb": "L20/ew3d-bld-cct-l20-11-b-v1.glb",
+  "preview": "L20/ew3d-bld-cct-l20-11-b-v1-preview.png",
+  "rearPreview": "L20/ew3d-bld-cct-l20-11-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 8.4056,
+    "depth": 7.4843,
+    "height": 5.35
+  },
+  "dimensions": {
+    "width": 8.4056,
+    "depth": 7.4843,
+    "height": 5.35
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.66214,
+    "side": "+Z"
+  },
+  "triangles": 907,
+  "bytes": 120608,
+  "geometrySHA256": "94be66182225c8264e673eb9490ccedd44e1dfeb5fa3213a1d984fc471ca6f45",
+  "fileSHA256": "fa34cbd4de0b56c7a5be2714ff7a0d2cba1c9e0d6a7b95fbd5bb632499743f5a",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

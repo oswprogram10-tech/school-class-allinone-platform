@@ -21,36 +21,36 @@
   "glb": "121-street-cleaning-worker/ew3d-c132-street-cleaning-worker-002-v1.glb",
   "preview": "121-street-cleaning-worker/ew3d-c132-street-cleaning-worker-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.8825,
-    "depth": 0.4542,
-    "height": 1.7819
+    "width": 0.9134,
+    "depth": 0.3609,
+    "height": 1.7677
   },
   "nominalBodyHeightGameUnits": 1.73,
-  "triangles": 1142,
-  "bytes": 154252,
+  "triangles": 3056,
+  "bytes": 395660,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.3873283323716099,
-        1.2178880553952682,
-        0.09233987305251007
+        -0.40357453019849776,
+        1.264513809837637,
+        0.0973386840184281
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.34140796306982113,
-        0.9283900750144258,
-        0.09233987305251007
+        0.3530607822453342,
+        0.9639326583188546,
+        0.0973386840184281
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.011979226774379681,
-        1.5383323716099249,
-        0.1452481246393537
+        0.0006967537269710541,
+        1.5906961835719848,
+        0.1056513075880165
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.0958338141950375,
-        1.5383323716099249,
-        0.1452481246393537
+        0.08353277313863003,
+        1.5906961835719848,
+        0.1056513075880165
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        0.04192729371032891,
-        1.5173687247547605,
-        -0.027452394691286797
+        0.042114763432800545,
+        1.5754598286501706,
+        -0.027039723506585372
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        0.04192729371032891,
+        0.042114763432800545,
         0.0,
-        0.007487016733987294
+        0.009237312021543563
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.09084246970571264,
+        -0.09573797157408939,
         0.0,
-        -0.04741777264858627
+        -0.04776945809408761
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.17469705712637046,
+        0.17996749843969048,
         0.0,
-        0.06239180611656085
+        0.06624408213717474
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        0.04192729371032891,
-        1.0182342758222735,
-        0.5515435660703981
+        0.042114763432800545,
+        1.0572164639626145,
+        0.5741225795309798
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        0.04192729371032891,
+        0.042114763432800545,
         0.05,
-        0.2271061742642816
+        0.18043975945410198
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -139,7 +139,8 @@
     "cap 머리 장비",
     "utility 착용 소품",
     "broom 손 도구",
-    "broom 역할 소품"
+    "broom 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "coverall",
@@ -148,7 +149,7 @@
     "secondary": "utility",
     "pose": "single"
   },
-  "visualSignature": "둥근 곱슬 머리 · coverall 역할 의상 · single 정적 자세 · cap 머리 장비 · utility 착용 소품 · broom 손 도구 · broom 역할 소품",
+  "visualSignature": "둥근 곱슬 머리 · coverall 역할 의상 · single 정적 자세 · cap 머리 장비 · utility 착용 소품 · broom 손 도구 · broom 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -156,13 +157,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "bbe1769c16cf0f115b1b04831fdeda9c80313f16463baf25e2dc1deac43bebc6",
-  "fileSHA256": "3954874a613e4b90bfe3350982b6a0a9d934abb7e3551e5a5a91db966a173fe0",
+  "geometrySHA256": "5754bcc4e7542973decd8e0ed85d4c3fcd9ec31fe30ed4d17c5731c496112164",
+  "fileSHA256": "3cc26bf5d85b2d0911c542acde6648dc850320f6e143b373ddaf73dbed5cab4e",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "121-street-cleaning-worker/ew3d-c132-street-cleaning-worker-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

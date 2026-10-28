@@ -1,0 +1,52 @@
+{
+  "number": 1130,
+  "assetId": "ew3d-bld-cct-t08-09-b-v1",
+  "candidateId": "T08-09",
+  "groupId": "T08",
+  "domain": "교통",
+  "family": "자동차 에너지·정비·판매",
+  "name": "자동차 판매전시장",
+  "koreanName": "자동차 판매전시장",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "showroom",
+  "interiorType": "shop",
+  "assetUnit": "독립 건물",
+  "visualFocus": "캐노피·정비베이·차량 진출입",
+  "sourceRefs": [
+    "transport",
+    "industry"
+  ],
+  "glb": "T08/ew3d-bld-cct-t08-09-b-v1.glb",
+  "preview": "T08/ew3d-bld-cct-t08-09-b-v1-preview.png",
+  "rearPreview": "T08/ew3d-bld-cct-t08-09-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 8.5328,
+    "depth": 6.3015,
+    "height": 4.36
+  },
+  "dimensions": {
+    "width": 8.5328,
+    "depth": 6.3015,
+    "height": 4.36
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.40075,
+    "side": "+Z"
+  },
+  "triangles": 448,
+  "bytes": 62776,
+  "geometrySHA256": "102f7cbea5f1944f100adfc02e4365ab462bc7069368d54ae38644cad0a590cc",
+  "fileSHA256": "fb599c7b8bb0980f7652883fbc6fc0a680c0407273dc6bed31b5e32a7977f233",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

@@ -26,45 +26,19 @@
   "glb": "102-chameleon/ew3d-a160-chameleon-001-v1.glb",
   "preview": "102-chameleon/ew3d-a160-chameleon-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.2609,
-    "depth": 0.3354,
-    "height": 0.2783
+    "width": 0.2633,
+    "depth": 0.3409,
+    "height": 0.2784
   },
-  "triangles": 1944,
-  "bytes": 257540,
+  "triangles": 3812,
+  "bytes": 493740,
   "frontAxis": "+Z",
   "anchors": {
-    "eye.left": {
-      "position": [
-        -0.04223805965019223,
-        0.1668814286227511,
-        0.15595979042276506
-      ],
-      "kind": "eye-reference",
-      "normal": [
-        -0.7922733973394641,
-        0.13864784453440623,
-        0.5942050480045981
-      ]
-    },
-    "eye.right": {
-      "position": [
-        0.04223805965019223,
-        0.1668814286227511,
-        0.15595979042276506
-      ],
-      "kind": "eye-reference",
-      "normal": [
-        0.7922733973394641,
-        0.13864784453440623,
-        0.5942050480045981
-      ]
-    },
     "leg.-1.-1.root": {
       "position": [
         -0.041600000000000005,
         0.14400000000000002,
-        -0.056081042633213826
+        -0.05546758579547931
       ],
       "kind": "limb-root"
     },
@@ -72,7 +46,7 @@
       "position": [
         -0.1183,
         0.018,
-        -0.07528104263321383
+        -0.07466758579547932
       ],
       "kind": "limb-tip"
     },
@@ -80,7 +54,7 @@
       "position": [
         -0.1183,
         0.0,
-        -0.07528104263321383
+        -0.07466758579547932
       ],
       "kind": "ground-contact"
     },
@@ -88,7 +62,7 @@
       "position": [
         -0.041600000000000005,
         0.14400000000000002,
-        0.07831895736678617
+        0.07893241420452068
       ],
       "kind": "limb-root"
     },
@@ -96,7 +70,7 @@
       "position": [
         -0.1183,
         0.018,
-        0.09751895736678617
+        0.0981324142045207
       ],
       "kind": "limb-tip"
     },
@@ -104,7 +78,7 @@
       "position": [
         -0.1183,
         0.0,
-        0.09751895736678617
+        0.0981324142045207
       ],
       "kind": "ground-contact"
     },
@@ -112,7 +86,7 @@
       "position": [
         0.041600000000000005,
         0.14400000000000002,
-        -0.056081042633213826
+        -0.05546758579547931
       ],
       "kind": "limb-root"
     },
@@ -120,7 +94,7 @@
       "position": [
         0.1183,
         0.018,
-        -0.07528104263321383
+        -0.07466758579547932
       ],
       "kind": "limb-tip"
     },
@@ -128,7 +102,7 @@
       "position": [
         0.1183,
         0.0,
-        -0.07528104263321383
+        -0.07466758579547932
       ],
       "kind": "ground-contact"
     },
@@ -136,7 +110,7 @@
       "position": [
         0.041600000000000005,
         0.14400000000000002,
-        0.07831895736678617
+        0.07893241420452068
       ],
       "kind": "limb-root"
     },
@@ -144,7 +118,7 @@
       "position": [
         0.1183,
         0.018,
-        0.09751895736678617
+        0.0981324142045207
       ],
       "kind": "limb-tip"
     },
@@ -152,9 +126,35 @@
       "position": [
         0.1183,
         0.0,
-        0.09751895736678617
+        0.0981324142045207
       ],
       "kind": "ground-contact"
+    },
+    "eye.left": {
+      "position": [
+        -0.061310520305798075,
+        0.17518087826090784,
+        0.16050055734404078
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.9016243871634687,
+        0.10018048746260763,
+        0.420758047342952
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.06026555340554625,
+        0.17518087826090784,
+        0.16273977213029467
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.9016243871634687,
+        0.10018048746260763,
+        0.420758047342952
+      ]
     },
     "bounds-bottom": {
       "position": [
@@ -167,8 +167,8 @@
     "front-direction": {
       "position": [
         0.0,
-        0.13916682221949087,
-        0.16770859515462935
+        0.139185628927654,
+        0.1704324142045207
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -187,21 +187,38 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "꼬인 꼬리·돌출 눈·투구형 머리·움켜쥐는 발"
+    "꼬인 꼬리·돌출 눈·투구형 머리·움켜쥐는 발",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
-    "eyeCountRepresented": 2,
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 102,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
     "legCount": 4,
     "bodyPlan": "sprawling-reptile"
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "d96d5ad5dfa49cc2d88bd95573f271d85bd0931c2c04f9d2c40d14c2b2d7f838",
-  "fileSHA256": "7e878c758b0211d2460007efc0ee5d805d689857c1a8ae7cea74c5c80643a24a",
+  "geometrySHA256": "256963d2bbe82f67acb1add5d95e9930f5444e176596f2252b5bfa28b52e1710",
+  "fileSHA256": "ec80bd012f5c885229d54751bcd1925950cb73c343505060ca5b1e91740d34a4",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "102-chameleon/ew3d-a160-chameleon-001-v1-side.png",
+  "visualSignature": "꼬인 꼬리·돌출 눈·투구형 머리·움켜쥐는 발 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 102,
+    "face": "양쪽의 돌출된 눈을 둥글게 강조",
+    "identity": "투구형 머리와 짧은 입, 말린 꼬리 유지",
+    "caution": "일반 도마뱀처럼 양눈을 얼굴 정면에 모으지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

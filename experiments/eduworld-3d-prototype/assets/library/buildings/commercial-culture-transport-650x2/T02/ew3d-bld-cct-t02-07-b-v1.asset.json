@@ -1,0 +1,52 @@
+{
+  "number": 1002,
+  "assetId": "ew3d-bld-cct-t02-07-b-v1",
+  "candidateId": "T02-07",
+  "groupId": "T02",
+  "domain": "교통",
+  "family": "버스·택시 운영 정비",
+  "name": "택시 정비고",
+  "koreanName": "택시 정비고",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "garage",
+  "interiorType": "workshop",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "큰 정비문·차량 통과·운영 사무",
+  "sourceRefs": [
+    "transport",
+    "industry"
+  ],
+  "glb": "T02/ew3d-bld-cct-t02-07-b-v1.glb",
+  "preview": "T02/ew3d-bld-cct-t02-07-b-v1-preview.png",
+  "rearPreview": "T02/ew3d-bld-cct-t02-07-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 10.0016,
+    "depth": 7.3221,
+    "height": 4.73
+  },
+  "dimensions": {
+    "width": 10.0016,
+    "depth": 7.3221,
+    "height": 4.73
+  },
+  "entrance": {
+    "x": 4.0508,
+    "y": 0.18,
+    "z": 2.66954,
+    "side": "+Z"
+  },
+  "triangles": 1052,
+  "bytes": 138872,
+  "geometrySHA256": "a28940afe7adb616a1157c7d5b3af1eee4b8f280c3b4799c86b905747a1710ab",
+  "fileSHA256": "54e4ee90ce2fc8155880420837eec71122e8472bc277e8e7a7b6e7a7cf657a43",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

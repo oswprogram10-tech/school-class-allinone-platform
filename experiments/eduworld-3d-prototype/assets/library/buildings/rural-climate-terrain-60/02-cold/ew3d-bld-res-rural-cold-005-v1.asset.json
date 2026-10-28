@@ -1,0 +1,66 @@
+{
+  "number": 15,
+  "family": "cold",
+  "group": "한랭·적설",
+  "name": "높인 현관 산촌 주택",
+  "slug": "split-foyer",
+  "features": "높인 기단·현관 계단·긴 장작 처마",
+  "assetId": "ew3d-bld-res-rural-cold-005-v1",
+  "glb": "02-cold/ew3d-bld-res-rural-cold-005-v1.glb",
+  "dimensions": {
+    "width": 4.25,
+    "depth": 4.1138,
+    "height": 4.1183
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 2.13811,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 932,
+  "bytes": 123608,
+  "geometrySHA256": "01f2c10133884551966386eaf3fa1fa74771ed2b906cdeaff4f32198187700ed",
+  "fileSHA256": "8d4ebf8bc2b2d69a6e559edb618bb51a7887ecbaf1635eddc6d0c11edb0f2f35",
+  "preview": "02-cold/ew3d-bld-res-rural-cold-005-v1-preview.png",
+  "rearPreview": "02-cold/ew3d-bld-res-rural-cold-005-v1-rear.png",
+  "koreanName": "높인 현관 산촌 주택",
+  "englishName": "rural cold split-foyer",
+  "dimensionsGameUnits": {
+    "width": 4.25,
+    "depth": 4.1138,
+    "height": 4.1183
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.85,
+        -0.4119
+      ],
+      "size": [
+        3.85,
+        2.2,
+        2.8
+      ],
+      "rotation": 0
+    }
+  ]
+}

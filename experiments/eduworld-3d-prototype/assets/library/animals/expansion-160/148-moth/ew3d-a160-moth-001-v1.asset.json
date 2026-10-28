@@ -26,59 +26,85 @@
   "glb": "148-moth/ew3d-a160-moth-001-v1.glb",
   "preview": "148-moth/ew3d-a160-moth-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.064,
+    "width": 0.0583,
     "depth": 0.0471,
-    "height": 0.0194
+    "height": 0.0198
   },
-  "triangles": 1128,
-  "bytes": 151368,
+  "triangles": 2624,
+  "bytes": 342588,
   "frontAxis": "+Z",
   "anchors": {
+    "eye.left": {
+      "position": [
+        -0.007388674816375712,
+        0.012995202848775643,
+        0.015222481348562942
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.8575365629190411,
+        0.10088665446106367,
+        0.5044332723053183
+      ]
+    },
     "leg.-1.0": {
       "position": [
         -0.016,
-        0.00013926475908673623,
-        0.012459918116598032
+        0.00011155971518852213,
+        0.012462408589309564
       ],
       "kind": "limb-tip"
     },
     "leg.-1.1": {
       "position": [
         -0.016,
-        0.00013926475908673623,
-        0.0019599181165980313
+        0.00011155971518852213,
+        0.0019624085893095635
       ],
       "kind": "limb-tip"
     },
     "leg.-1.2": {
       "position": [
         -0.016,
-        0.00013926475908673623,
-        -0.008540081883401968
+        0.00011155971518852213,
+        -0.008537591410690435
       ],
       "kind": "limb-tip"
+    },
+    "eye.right": {
+      "position": [
+        0.0067863349060184016,
+        0.012995202848775643,
+        0.016246459196170373
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.8575365629190411,
+        0.10088665446106367,
+        0.5044332723053183
+      ]
     },
     "leg.1.0": {
       "position": [
         0.016,
-        0.00013926475908673623,
-        0.012459918116598032
+        0.00011155971518852213,
+        0.012462408589309564
       ],
       "kind": "limb-tip"
     },
     "leg.1.1": {
       "position": [
         0.016,
-        0.00013926475908673623,
-        0.0019599181165980313
+        0.00011155971518852213,
+        0.0019624085893095635
       ],
       "kind": "limb-tip"
     },
     "leg.1.2": {
       "position": [
         0.016,
-        0.00013926475908673623,
-        -0.008540081883401968
+        0.00011155971518852213,
+        -0.008537591410690435
       ],
       "kind": "limb-tip"
     },
@@ -101,8 +127,8 @@
     "front-direction": {
       "position": [
         0.0,
-        0.00971963237954337,
-        0.023540081883401974
+        0.009884718284935127,
+        0.023537591410690444
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -121,23 +147,41 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "넓게 편 네 날개·굵은 몸·털 같은 짧은 더듬이"
+    "넓게 편 네 날개·굵은 몸·털 같은 짧은 더듬이",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 148,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.1,
+    "eyeStyle": "faceted compound eye with small reflection",
     "bodyPlan": "adult-insect",
     "legCount": 6,
     "antennaCount": 2,
     "visibleBodyRegions": 3,
     "wingCountRepresented": 4
   },
-  "recommendedDisplayScale": 4.686856903814592,
+  "recommendedDisplayScale": 5.142318929045083,
   "appliedScale": 1.0,
-  "geometrySHA256": "fe245778b5f78c0405d7841533b2ce67a65133b9d75782a4eacc803180e36d92",
-  "fileSHA256": "f62f3b77411e9bfe859e81b927d52a16f24f432fa431b1128c242328efb52a3b",
+  "geometrySHA256": "d03fc8bc96a50f40bb6dbff83d93ce98429fe5e82bf8f80e04463db23b6f0524",
+  "fileSHA256": "0d82a0839a3f842270bdc3ba840ca91b15773905b384c5d46c43d2a109e69be0",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "148-moth/ew3d-a160-moth-001-v1-side.png",
+  "visualSignature": "넓게 편 네 날개·굵은 몸·털 같은 짧은 더듬이 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 148,
+    "face": "작은 겹눈을 머리 털색과 분리",
+    "identity": "나비와 구분되는 몸·더듬이·날개 형태 유지",
+    "caution": "인공 속눈썹과 사람 입술을 넣지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

@@ -1,0 +1,52 @@
+{
+  "candidateId": "HER-11",
+  "assetId": "ew3d-landmark-her-11-v1",
+  "phase": 2,
+  "koreanName": "기자의 대피라미드",
+  "englishName": "Great Pyramid of Giza",
+  "group": "역사·문화유산",
+  "glb": "HER-11/ew3d-landmark-her-11-v1.glb",
+  "preview": "HER-11/ew3d-landmark-her-11-v1-preview.png",
+  "sidePreview": "HER-11/ew3d-landmark-her-11-v1-side.png",
+  "rearPreview": "HER-11/ew3d-landmark-her-11-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 18.4,
+    "depth": 18.4,
+    "height": 11.36
+  },
+  "triangles": 1020,
+  "bytes": 134716,
+  "fileSHA256": "84a7e414473b553a1ede81fbb58cf8b7b612e8353bc61ea4bfd5e8e26bba2655",
+  "geometrySHA256": "16a995c35fe8365aa2dc264ae93144682294b41e9b0a8dfbf47202bb8916ff58",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 0.0,
+    "side": "+Z",
+    "source": "authored ground approach"
+  },
+  "interiorType": "none",
+  "collisionRecommendation": "non-blocking decorative open structure; no indoor portal",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "사각뿔 비례·몇 줄 석재층",
+    "정확한 큰 비례와 일부 석재층으로 거대감 표현",
+    "대피라미드 한 기; 지구 전체 별도"
+  ],
+  "landmarkStructure": {
+    "singlePyramid": true,
+    "stoneCourseBands": 14
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://whc.unesco.org/en/list/86/"
+  ],
+  "sourceScope": "대피라미드 한 기; 지구 전체 별도",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "phase 2 ready for user review"
+}

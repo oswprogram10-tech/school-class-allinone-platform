@@ -1,0 +1,52 @@
+{
+  "number": 919,
+  "assetId": "ew3d-bld-cct-l18-10-a-v1",
+  "candidateId": "L18-10",
+  "groupId": "L18",
+  "domain": "문화·여가",
+  "family": "동식물·환경 관람",
+  "name": "야생동물 구조교육관",
+  "koreanName": "야생동물 구조교육관",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "nature-museum",
+  "interiorType": "learning",
+  "assetUnit": "독립 건물/복합시설 후보",
+  "visualFocus": "온실·큰 수조·서식환경 전시",
+  "sourceRefs": [
+    "industry",
+    "museums"
+  ],
+  "glb": "L18/ew3d-bld-cct-l18-10-a-v1.glb",
+  "preview": "L18/ew3d-bld-cct-l18-10-a-v1-preview.png",
+  "rearPreview": "L18/ew3d-bld-cct-l18-10-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 8.28,
+    "depth": 6.325,
+    "height": 4.08
+  },
+  "dimensions": {
+    "width": 8.28,
+    "depth": 6.325,
+    "height": 4.08
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.3375,
+    "side": "+Z"
+  },
+  "triangles": 718,
+  "bytes": 96780,
+  "geometrySHA256": "88d26bbf92e783af9672afa84dc38e420ef9217c9e722c4ba29a838f2897e573",
+  "fileSHA256": "a900c8e3f8d9fcad35e8adad1e7f4cc5a7f0a7a613ee9ef4b14fd5a2c7f7de28",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

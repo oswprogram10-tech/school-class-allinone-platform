@@ -1,0 +1,52 @@
+{
+  "number": 677,
+  "assetId": "ew3d-bld-cct-l07-03-a-v1",
+  "candidateId": "L07-03",
+  "groupId": "L07",
+  "domain": "문화·여가",
+  "family": "영화·영상 관람",
+  "name": "독립영화관",
+  "koreanName": "독립영화관",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "cinema",
+  "interiorType": "culture",
+  "assetUnit": "독립 건물/시설 내 공간",
+  "visualFocus": "차광 홀·스크린 공간·대기 로비",
+  "sourceRefs": [
+    "bca",
+    "industry"
+  ],
+  "glb": "L07/ew3d-bld-cct-l07-03-a-v1.glb",
+  "preview": "L07/ew3d-bld-cct-l07-03-a-v1-preview.png",
+  "rearPreview": "L07/ew3d-bld-cct-l07-03-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 8.71,
+    "depth": 9.06,
+    "height": 4.2983
+  },
+  "dimensions": {
+    "width": 8.71,
+    "depth": 9.06,
+    "height": 4.2983
+  },
+  "entrance": {
+    "x": -0.06,
+    "y": 0.18,
+    "z": 4.08,
+    "side": "+Z"
+  },
+  "triangles": 1232,
+  "bytes": 161500,
+  "geometrySHA256": "f35509c767015086091ec079e2dbd6a260f3cd822644868d48a9326ca253db47",
+  "fileSHA256": "c4f1721037d4414eadf06ff610506e130087b4f0d76e08dcb2f2d483db3f9d30",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

@@ -21,36 +21,36 @@
   "glb": "099-percussion-player/ew3d-c132-percussion-player-002-v1.glb",
   "preview": "099-percussion-player/ew3d-c132-percussion-player-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.6868,
-    "depth": 0.8369,
-    "height": 1.8375
+    "width": 0.6894,
+    "depth": 0.8031,
+    "height": 1.8229
   },
   "nominalBodyHeightGameUnits": 1.784,
-  "triangles": 1202,
-  "bytes": 162376,
+  "triangles": 3116,
+  "bytes": 403780,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.19623620409605988,
-        1.0809001731102135,
-        0.23316560877091744
+        -0.20040740518842487,
+        1.1222814690551794,
+        0.20915667425089243
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.22582957778507104,
-        1.1529601846508943,
-        0.2537541834968262
+        0.23781678749026425,
+        1.1971002336588583,
+        0.23053346413765777
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.07682247068578868,
-        1.5863496826312748,
-        0.0715452971725331
+        -0.06141551734467673,
+        1.640347971960937,
+        -0.006727526815550555
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.03435583283411898,
-        1.5863496826312748,
-        0.0715452971725331
+        0.024006135042837516,
+        1.640347971960937,
+        -0.006727526815550555
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.021233318925834854,
-        1.5647316791690709,
-        -0.10654587420657821
+        -0.018704691150919606,
+        1.6246360313941646,
+        -0.1435603588807354
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.021233318925834854,
+        -0.018704691150919606,
         0.0,
-        -0.07051586843623776
+        -0.10615097657889608
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.15814734085312857,
+        -0.16086034389790901,
         0.0,
-        -0.12713444893248704
+        -0.1649371487675007
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.11568070300145886,
+        0.1234509615960698,
         0.0,
-        -0.013897287939988498
+        -0.04736480439029145
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.021233318925834854,
-        1.0500173110213502,
-        0.4905227928447776
+        -0.018704691150919606,
+        1.0902162842250316,
+        0.47636654783545895
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.021233318925834854,
+        -0.018704691150919606,
         0.05,
-        0.41846278130409686
+        0.4015477832317804
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,7 +137,8 @@
     "suit 역할 의상",
     "work 정적 자세",
     "cap 머리 장비",
-    "drum 역할 소품"
+    "drum 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "suit",
@@ -146,7 +147,7 @@
     "secondary": "none",
     "pose": "work"
   },
-  "visualSignature": "뒤로 묶은 머리 · suit 역할 의상 · work 정적 자세 · cap 머리 장비 · drum 역할 소품",
+  "visualSignature": "뒤로 묶은 머리 · suit 역할 의상 · work 정적 자세 · cap 머리 장비 · drum 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -154,13 +155,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "6a755699bc13a240aef59e467044dfaf3ddb34311b8669a57f6b6e527157a1ef",
-  "fileSHA256": "8e11d77014993ac85c531e79f46b8a2e317691c7d198909a4192d942bc9d54e0",
+  "geometrySHA256": "9bc9e0a79943efaf59c029fca7cb8bff98739a36903349928de462e94620fa3b",
+  "fileSHA256": "5df6d39ff231a16b2585cf01abd3095d82d797dfe1cae997ca238cc132f8319b",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "099-percussion-player/ew3d-c132-percussion-player-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

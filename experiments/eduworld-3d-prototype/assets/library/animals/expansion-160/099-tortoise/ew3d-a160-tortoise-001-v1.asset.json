@@ -26,19 +26,19 @@
   "glb": "099-tortoise/ew3d-a160-tortoise-001-v1.glb",
   "preview": "099-tortoise/ew3d-a160-tortoise-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.403,
-    "depth": 0.5963,
+    "width": 0.4079,
+    "depth": 0.6002,
     "height": 0.2897
   },
-  "triangles": 1484,
-  "bytes": 200696,
+  "triangles": 2544,
+  "bytes": 335136,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.05002724468384335,
-        0.15296930915493792,
-        0.27400017097671464
+        -0.051554573395293284,
+        0.15473336671987714,
+        0.27100802012419833
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.05002724468384335,
-        0.15296930915493792,
-        0.27400017097671464
+        0.04948031857424066,
+        0.15473336671987714,
+        0.27377369321893513
       ],
       "kind": "eye-reference",
       "normal": [
@@ -64,7 +64,7 @@
       "position": [
         -0.11315789473684211,
         0.11315789473684212,
-        -0.11460498910302962
+        -0.11658195438387024
       ],
       "kind": "limb-root"
     },
@@ -72,7 +72,7 @@
       "position": [
         -0.1765263157894737,
         0.028176315789473695,
-        -0.15534183120829279
+        -0.1573187964891334
       ],
       "kind": "limb-tip"
     },
@@ -80,7 +80,7 @@
       "position": [
         -0.1765263157894737,
         0.0,
-        -0.15534183120829279
+        -0.1573187964891334
       ],
       "kind": "ground-contact"
     },
@@ -88,7 +88,7 @@
       "position": [
         -0.11315789473684211,
         0.11315789473684212,
-        0.09360553721275987
+        0.09162857193191924
       ],
       "kind": "limb-root"
     },
@@ -96,7 +96,7 @@
       "position": [
         -0.1765263157894737,
         0.028176315789473695,
-        0.13434237931802304
+        0.1323654140371824
       ],
       "kind": "limb-tip"
     },
@@ -104,7 +104,7 @@
       "position": [
         -0.1765263157894737,
         0.0,
-        0.13434237931802304
+        0.1323654140371824
       ],
       "kind": "ground-contact"
     },
@@ -112,7 +112,7 @@
       "position": [
         0.11315789473684211,
         0.11315789473684212,
-        -0.11460498910302962
+        -0.11658195438387024
       ],
       "kind": "limb-root"
     },
@@ -120,7 +120,7 @@
       "position": [
         0.1765263157894737,
         0.028176315789473695,
-        -0.15534183120829279
+        -0.1573187964891334
       ],
       "kind": "limb-tip"
     },
@@ -128,7 +128,7 @@
       "position": [
         0.1765263157894737,
         0.0,
-        -0.15534183120829279
+        -0.1573187964891334
       ],
       "kind": "ground-contact"
     },
@@ -136,7 +136,7 @@
       "position": [
         0.11315789473684211,
         0.11315789473684212,
-        0.09360553721275987
+        0.09162857193191924
       ],
       "kind": "limb-root"
     },
@@ -144,7 +144,7 @@
       "position": [
         0.1765263157894737,
         0.028176315789473695,
-        0.13434237931802304
+        0.1323654140371824
       ],
       "kind": "limb-tip"
     },
@@ -152,7 +152,7 @@
       "position": [
         0.1765263157894737,
         0.0,
-        0.13434237931802304
+        0.1323654140371824
       ],
       "kind": "ground-contact"
     },
@@ -168,7 +168,7 @@
       "position": [
         0.0,
         0.1448421052631579,
-        0.2981301100761458
+        0.30010707535698644
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -187,9 +187,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "높게 솟은 등갑·두꺼운 육상 다리"
+    "높게 솟은 등갑·두꺼운 육상 다리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 99,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "limbCount": 4,
     "shellCount": 1,
@@ -197,12 +205,22 @@
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "fd758afb5eec67df82b154d51d985ac9cc0d5e25f0563207090cbb004b60a7d8",
-  "fileSHA256": "bdbf51785edf44917943f2a22d01df66283a567428ba85e0c80f7f1ff20d87ba",
+  "geometrySHA256": "121f966952a99c6bfd1b7384828d69a0cab45aee1b5199f17a15efcfae8542e9",
+  "fileSHA256": "861e1e182c730a40cdf4f79af61cc9eb6f94bcb7707c58a4a0959034c3df9f2a",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "099-tortoise/ew3d-a160-tortoise-001-v1-side.png",
+  "visualSignature": "높게 솟은 등갑·두꺼운 육상 다리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 99,
+    "face": "작은 옆눈을 둥글게 하되 머리 옆 위치 유지",
+    "identity": "짧은 부리형 입과 높은 등갑을 살림",
+    "caution": "머리를 과도하게 키워 등갑과 분리하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

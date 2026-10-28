@@ -1,0 +1,52 @@
+{
+  "number": 939,
+  "assetId": "ew3d-bld-cct-l19-08-a-v1",
+  "candidateId": "L19-08",
+  "groupId": "L19",
+  "domain": "문화·여가",
+  "family": "휴양·치유·야외 레저",
+  "name": "수상레저 클럽하우스",
+  "koreanName": "수상레저 클럽하우스",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "lodge",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "접수·탈의·장비대여·지형 연결",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L19/ew3d-bld-cct-l19-08-a-v1.glb",
+  "preview": "L19/ew3d-bld-cct-l19-08-a-v1-preview.png",
+  "rearPreview": "L19/ew3d-bld-cct-l19-08-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.37,
+    "depth": 6.27,
+    "height": 3.8983
+  },
+  "dimensions": {
+    "width": 7.37,
+    "depth": 6.27,
+    "height": 3.8983
+  },
+  "entrance": {
+    "x": -0.06,
+    "y": 0.18,
+    "z": 3.31,
+    "side": "+Z"
+  },
+  "triangles": 1424,
+  "bytes": 185728,
+  "geometrySHA256": "07c9b78f0fff85a489df7f295b50411e4b277733f6dcf9bc5a405090767c451f",
+  "fileSHA256": "f649684e1cc2cf1c8581bb7bb0e8ca3d0b99b1f531ebcfaba32f7fcae1ebf280",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

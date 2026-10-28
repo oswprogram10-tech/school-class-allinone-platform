@@ -27,18 +27,44 @@
   "preview": "057-bottlenose-dolphin/ew3d-a160-bottlenose-dolphin-001-v1-preview.png",
   "dimensionsGameUnits": {
     "width": 1.0392,
-    "depth": 2.4012,
+    "depth": 2.4141,
     "height": 0.7133
   },
-  "triangles": 528,
-  "bytes": 74476,
+  "triangles": 1184,
+  "bytes": 159868,
   "frontAxis": "+Z",
   "anchors": {
+    "eye.left": {
+      "position": [
+        -0.20147079316446978,
+        0.38793718292887946,
+        0.809030666586326
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.9488147219339523,
+        0.09987523388778446,
+        0.2996257016633534
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.19851648756086085,
+        0.38793718292887946,
+        0.8183859676644208
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.9488147219339523,
+        0.09987523388778446,
+        0.2996257016633534
+      ]
+    },
     "swim-centre": {
       "position": [
         -5.551115123125783e-17,
         0.34113654955442296,
-        0.1051581995773403
+        0.09064885496183195
       ],
       "kind": "swim-centre"
     },
@@ -46,7 +72,7 @@
       "position": [
         -5.551115123125783e-17,
         0.5510602136765603,
-        0.6299673598826838
+        0.6154580152671755
       ],
       "kind": "anatomical-reference"
     },
@@ -62,7 +88,7 @@
       "position": [
         0.0,
         0.3566369770672878,
-        1.2006133086929118
+        1.20706106870229
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -81,21 +107,40 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "수평 꼬리지느러미·한 쌍 가슴지느러미·종별 머리와 등지느러미"
+    "수평 꼬리지느러미·한 쌍 가슴지느러미·종별 머리와 등지느러미",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 57,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.19,
+    "eyeStyle": "small rounded eye; species position retained",
     "pectoralFinCount": 2,
     "tailFlukePlane": "horizontal-XZ",
-    "dorsalFinCount": 1
+    "dorsalFinCount": 1,
+    "blowholeCountRepresented": 1
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "6a9b7ac97e6f6cb0e274d8a5fcf64838920c01489e5a2898b59d8d223cd8d927",
-  "fileSHA256": "071499c8ba0ef5e79147c48877532b616c2e9e668764c4c3eff895342df63aaa",
+  "geometrySHA256": "5ac0c60b7592f923765d3d79c4ffe3fd48f08f3c337f64e2e3e0401c8742aa85",
+  "fileSHA256": "30540fd47b78d6738fa13a62bf4e182ad0515353592d512d099c6c6dec6e91c6",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "057-bottlenose-dolphin/ew3d-a160-bottlenose-dolphin-001-v1-side.png",
+  "visualSignature": "수평 꼬리지느러미·한 쌍 가슴지느러미·종별 머리와 등지느러미 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 57,
+    "face": "작은 옆눈을 약간 또렷하게",
+    "identity": "긴 부리 모양 주둥이와 입선을 부드럽게",
+    "caution": "기존 입선이 항상 웃는 감정 표현이라는 식으로 과장하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

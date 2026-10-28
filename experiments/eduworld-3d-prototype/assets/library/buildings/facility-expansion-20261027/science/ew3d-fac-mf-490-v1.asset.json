@@ -1,0 +1,75 @@
+{
+  "number": 369,
+  "researchId": "MF-490",
+  "assetId": "ew3d-fac-mf-490-v1",
+  "name": "CO2 지중저장 주입정",
+  "field": "과학·환경",
+  "family": "science",
+  "group": "building.facility.science",
+  "features": "계측 정두장치·주입 배관",
+  "drawnFunctionalFeatures": [
+    "pipe",
+    "table"
+  ],
+  "assetUnit": "독립 건물+부속 설비",
+  "catalogueCategory": "building",
+  "glb": "science/ew3d-fac-mf-490-v1.glb",
+  "gamePath": "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-490-v1.glb",
+  "dimensions": {
+    "width": 6.6805,
+    "depth": 5.34,
+    "height": 3.74
+  },
+  "entrance": {
+    "x": -1.90825,
+    "y": 0.0,
+    "z": 2.745,
+    "side": "+Z"
+  },
+  "interiorType": "learning",
+  "triangles": 752,
+  "bytes": 100216,
+  "geometrySHA256": "6137db3373effbe891712cd3b9baf5a122469c48b6dbd2f3434c6b92c717c0f5",
+  "fileSHA256": "0af254c81146b93b559dcecd24520c58c1d032a8d8147fc44152b5c406f410a5",
+  "preview": "science/ew3d-fac-mf-490-v1-oblique.png",
+  "frontPreview": "science/ew3d-fac-mf-490-v1-front.png",
+  "sidePreview": "science/ew3d-fac-mf-490-v1-side.png",
+  "sourceRefs": [
+    "nasaenv",
+    "jaxaenv",
+    "nist",
+    "energy"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": true,
+  "koreanName": "CO2 지중저장 주입정",
+  "dimensionsGameUnits": {
+    "width": 6.6805,
+    "depth": 5.34,
+    "height": 3.74
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": true,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "하나의 시설/설비/실내 모듈. 캠퍼스 배치 세트는 포함하지 않는다.",
+  "comparison": {
+    "name": "시민천문대 · A · 기본형",
+    "id": "model:ew3d-bld-cct-l03-11-a-v1",
+    "assetId": "ew3d-bld-cct-l03-11-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/L03/ew3d-bld-cct-l03-11-a-v1.glb"
+  },
+  "differences": "기존 보유 시설의 일반 기능과 구분되는 전용 장치/공간을 제작한다. 이름의 차이만으로 신규를 확정하지 않고 실제 형상을 비교한다."
+}

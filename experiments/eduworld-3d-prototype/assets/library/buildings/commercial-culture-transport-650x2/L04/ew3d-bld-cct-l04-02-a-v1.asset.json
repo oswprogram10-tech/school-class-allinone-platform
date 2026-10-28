@@ -1,0 +1,52 @@
+{
+  "number": 607,
+  "assetId": "ew3d-bld-cct-l04-02-a-v1",
+  "candidateId": "L04-02",
+  "groupId": "L04",
+  "domain": "문화·여가",
+  "family": "산업·기술·매체 박물관",
+  "name": "자동차박물관",
+  "koreanName": "자동차박물관",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "museum",
+  "interiorType": "culture",
+  "assetUnit": "독립 건물",
+  "visualFocus": "대형 전시물 반입·긴 전시실·보존 구역",
+  "sourceRefs": [
+    "museums",
+    "industry"
+  ],
+  "glb": "L04/ew3d-bld-cct-l04-02-a-v1.glb",
+  "preview": "L04/ew3d-bld-cct-l04-02-a-v1-preview.png",
+  "rearPreview": "L04/ew3d-bld-cct-l04-02-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 8.28,
+    "depth": 7.095,
+    "height": 4.08
+  },
+  "dimensions": {
+    "width": 8.28,
+    "depth": 7.095,
+    "height": 4.08
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.7225,
+    "side": "+Z"
+  },
+  "triangles": 475,
+  "bytes": 66120,
+  "geometrySHA256": "1d0fba3a358dfba984740758c56003a14542bccad25199039e810cae9e76fb7d",
+  "fileSHA256": "84a45cb5069cb01734b767755f74f26df0c06c486a8479db56865974fa68c81b",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

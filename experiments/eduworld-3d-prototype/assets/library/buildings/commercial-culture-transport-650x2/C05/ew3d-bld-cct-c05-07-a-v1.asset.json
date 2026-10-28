@@ -1,0 +1,52 @@
+{
+  "number": 109,
+  "assetId": "ew3d-bld-cct-c05-07-a-v1",
+  "candidateId": "C05-07",
+  "groupId": "C05",
+  "domain": "상업·생활",
+  "family": "카페·베이커리·디저트",
+  "name": "아이스크림가게",
+  "koreanName": "아이스크림가게",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "restaurant",
+  "interiorType": "cafe",
+  "assetUnit": "점포 유형",
+  "visualFocus": "큰 쇼윈도·진열대·정원 좌석",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C05/ew3d-bld-cct-c05-07-a-v1.glb",
+  "preview": "C05/ew3d-bld-cct-c05-07-a-v1-preview.png",
+  "rearPreview": "C05/ew3d-bld-cct-c05-07-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.92,
+    "depth": 4.56,
+    "height": 3.53
+  },
+  "dimensions": {
+    "width": 5.92,
+    "depth": 4.56,
+    "height": 3.53
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.03,
+    "side": "+Z"
+  },
+  "triangles": 696,
+  "bytes": 93960,
+  "geometrySHA256": "6d5c1470d7acf95e8102e170f262c5da553ef5a727ec5a386468f5ab27341de7",
+  "fileSHA256": "c6a50d91c03971ec7802d91667b944d8abf6bcfb9d091b35595ecf274158d35b",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

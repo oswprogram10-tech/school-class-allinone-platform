@@ -21,36 +21,36 @@
   "glb": "115-bus-driver/ew3d-c132-bus-driver-001-v1.glb",
   "preview": "115-bus-driver/ew3d-c132-bus-driver-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.6053,
-    "depth": 0.5543,
-    "height": 1.7283
+    "width": 0.6132,
+    "depth": 0.5233,
+    "height": 1.7146
   },
   "nominalBodyHeightGameUnits": 1.678,
-  "triangles": 1138,
-  "bytes": 153468,
+  "triangles": 3052,
+  "bytes": 394856,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.16460473167916906,
-        1.002152336987882,
-        0.21664887478361217
+        -0.17090647654424543,
+        1.0405188424899645,
+        0.198804445509556
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.16460473167916906,
-        1.002152336987882,
-        0.21664887478361217
+        0.17090647654424543,
+        1.0405188424899645,
+        0.198804445509556
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.052286208886324285,
-        1.4920934795152911,
-        0.08399682631275242
+        -0.04017307531004734,
+        1.5428833503085495,
+        0.01585408903001613
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.052286208886324285,
-        1.4920934795152911,
-        0.08399682631275242
+        0.04017307531004734,
+        1.5428833503085495,
+        0.01585408903001613
       ],
       "kind": "face-reference",
       "normal": [
@@ -75,8 +75,8 @@
     "head": {
       "position": [
         0.0,
-        1.4717599538372763,
-        -0.08351269474899019
+        1.5281049667485471,
+        -0.11284854112995031
       ],
       "kind": "head-reference"
     },
@@ -84,31 +84,31 @@
       "position": [
         0.0,
         0.0,
-        -0.04962348528563185
+        -0.07766191360613509
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.11135025966532025,
+        -0.11561320472110719,
         0.0,
-        -0.04962348528563185
+        -0.07766191360613509
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.11135025966532025,
+        0.11561320472110719,
         0.0,
-        -0.04962348528563185
+        -0.07766191360613509
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
         0.0,
-        0.9876283900750144,
-        0.4780799192152336
+        1.0254388592654724,
+        0.4702441435504164
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -121,7 +121,7 @@
       "position": [
         0.0,
         0.05,
-        0.27716532025389495
+        0.26163770894494043
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "both 정적 자세",
     "cap 머리 장비",
     "badge 착용 소품",
-    "tickets 역할 소품"
+    "tickets 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "suit",
@@ -147,7 +148,7 @@
     "secondary": "badge",
     "pose": "both"
   },
-  "visualSignature": "둥근 곱슬 머리 · suit 역할 의상 · both 정적 자세 · cap 머리 장비 · badge 착용 소품 · tickets 역할 소품",
+  "visualSignature": "둥근 곱슬 머리 · suit 역할 의상 · both 정적 자세 · cap 머리 장비 · badge 착용 소품 · tickets 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "89c6b90c21a937c3c089c4401546b897ddd9aec4527fa38cf1552244f968914f",
-  "fileSHA256": "6a55e08e81a184c240b36ebdd43702ab99d03d6235e95e309bcdb6e3ae1cfcab",
+  "geometrySHA256": "f4dbc9934c69becc8582337432426c0b9e5df4cbf397d34b4666d8ecef4819af",
+  "fileSHA256": "8784c8802f1e15dbc99737c1b87456ddd295726116466c6be4ece509a6400bd8",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "115-bus-driver/ew3d-c132-bus-driver-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

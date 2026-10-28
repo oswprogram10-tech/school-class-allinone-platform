@@ -1,0 +1,53 @@
+{
+  "number": 1250,
+  "assetId": "ew3d-bld-cct-t14-05-b-v1",
+  "candidateId": "T14-05",
+  "groupId": "T14",
+  "domain": "교통",
+  "family": "화물·물류·환적",
+  "name": "공항 항공화물터미널",
+  "koreanName": "공항 항공화물터미널",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "warehouse",
+  "interiorType": "workshop",
+  "assetUnit": "독립 건물/복합시설 후보",
+  "visualFocus": "하역 도크·트럭 회차·크로스도킹",
+  "sourceRefs": [
+    "industry",
+    "transport",
+    "port"
+  ],
+  "glb": "T14/ew3d-bld-cct-t14-05-b-v1.glb",
+  "preview": "T14/ew3d-bld-cct-t14-05-b-v1-preview.png",
+  "rearPreview": "T14/ew3d-bld-cct-t14-05-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 10.012,
+    "depth": 8.1364,
+    "height": 5.33
+  },
+  "dimensions": {
+    "width": 10.012,
+    "depth": 8.1364,
+    "height": 5.33
+  },
+  "entrance": {
+    "x": -4.17616,
+    "y": 0.18,
+    "z": 3.3982,
+    "side": "+Z"
+  },
+  "triangles": 692,
+  "bytes": 92848,
+  "geometrySHA256": "5c097d721ff35799eeeb51bbcbd8fbfa01de3c82b07847674a06e715941265f2",
+  "fileSHA256": "413a51989d47b58ef94df758557fe7bacefb1fa429f61a7c9d1f90bdfd666f84",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

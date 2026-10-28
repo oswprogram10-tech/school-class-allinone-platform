@@ -1,0 +1,52 @@
+{
+  "number": 505,
+  "assetId": "ew3d-bld-cct-c23-07-a-v1",
+  "candidateId": "C23-07",
+  "groupId": "C23",
+  "domain": "상업·생활",
+  "family": "대여·재사용·무인 영업",
+  "name": "중고전자제품점",
+  "koreanName": "중고전자제품점",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "shop",
+  "interiorType": "shop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "공유 반납창·보관함·가변 진열",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C23/ew3d-bld-cct-c23-07-a-v1.glb",
+  "preview": "C23/ew3d-bld-cct-c23-07-a-v1-preview.png",
+  "rearPreview": "C23/ew3d-bld-cct-c23-07-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.2,
+    "depth": 4.485,
+    "height": 3.33
+  },
+  "dimensions": {
+    "width": 5.2,
+    "depth": 4.485,
+    "height": 3.33
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.9975,
+    "side": "+Z"
+  },
+  "triangles": 588,
+  "bytes": 80340,
+  "geometrySHA256": "a13d5a5c7295938a372355e7282734bd206e3b62e00f7894492e1eaf6e80c6dc",
+  "fileSHA256": "86c8d51b9be1145764a08a71640235c755217aa6da18ab3d7fcfc5c142f9b1e7",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

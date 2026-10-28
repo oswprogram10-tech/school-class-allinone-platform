@@ -1,0 +1,52 @@
+{
+  "number": 1176,
+  "assetId": "ew3d-bld-cct-t11-02-b-v1",
+  "candidateId": "T11-02",
+  "groupId": "T11",
+  "domain": "교통",
+  "family": "항공 정비·관제·지원",
+  "name": "항공기 중정비고",
+  "koreanName": "항공기 중정비고",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "hangar",
+  "interiorType": "workshop",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "초대형 격납문·시야 확보·특수 설비",
+  "sourceRefs": [
+    "aviation",
+    "industry"
+  ],
+  "glb": "T11/ew3d-bld-cct-t11-02-b-v1.glb",
+  "preview": "T11/ew3d-bld-cct-t11-02-b-v1-preview.png",
+  "rearPreview": "T11/ew3d-bld-cct-t11-02-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 12.6432,
+    "depth": 9.1472,
+    "height": 4.73
+  },
+  "dimensions": {
+    "width": 12.6432,
+    "depth": 9.1472,
+    "height": 4.73
+  },
+  "entrance": {
+    "x": 5.3716,
+    "y": 0.18,
+    "z": 3.38895,
+    "side": "+Z"
+  },
+  "triangles": 862,
+  "bytes": 114936,
+  "geometrySHA256": "fac98e8e949a1a329a0dca84c800476fe886e6e127c24c964f35eed675fec2af",
+  "fileSHA256": "360a50b62aff14a32e5f5d2c11fb95cfdf0cf14622e7a33275d20efdae8e4024",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

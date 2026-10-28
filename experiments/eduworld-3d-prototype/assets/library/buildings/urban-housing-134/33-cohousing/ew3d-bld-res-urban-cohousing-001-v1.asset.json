@@ -1,0 +1,96 @@
+{
+  "number": 111,
+  "typeNumber": 33,
+  "family": "cohousing",
+  "typeName": "코하우징 독립동",
+  "groupNumber": 5,
+  "group": "생활 목적별 독립 주거",
+  "variant": 1,
+  "variantName": "공용 식당 중심",
+  "name": "코하우징 독립동 · 공용 식당 중심",
+  "features": "공용 식당 중심",
+  "assetId": "ew3d-bld-res-urban-cohousing-001-v1",
+  "glb": "33-cohousing/ew3d-bld-res-urban-cohousing-001-v1.glb",
+  "dimensions": {
+    "width": 7.36,
+    "depth": 6.315,
+    "height": 4.2283
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 3.0775,
+    "side": "+Z"
+  },
+  "interiorType": "courtyard",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 2276,
+  "bytes": 293492,
+  "geometrySHA256": "af2452623fc8c6996af6c9ea59403f8f0e79c6e3603a27bdccb7ba0fc3b60479",
+  "fileSHA256": "3d6dba87ab5a309e7ac9c232b3a86fbc39a1ce5c774186ff5b35f975bf066670",
+  "preview": "33-cohousing/ew3d-bld-res-urban-cohousing-001-v1-oblique.png",
+  "frontPreview": "33-cohousing/ew3d-bld-res-urban-cohousing-001-v1-front.png",
+  "sidePreview": "33-cohousing/ew3d-bld-res-urban-cohousing-001-v1-side.png",
+  "koreanName": "코하우징 독립동",
+  "englishName": "urban cohousing structure 1",
+  "dimensionsGameUnits": {
+    "width": 7.36,
+    "depth": 6.315,
+    "height": 4.2283
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.81,
+        -1.1125
+      ],
+      "size": [
+        7,
+        3.3,
+        3.7
+      ],
+      "rotation": 0,
+      "floors": 2
+    },
+    {
+      "center": [
+        0.0,
+        0.985,
+        1.3875
+      ],
+      "size": [
+        4.3,
+        1.65,
+        2.1
+      ],
+      "rotation": 0,
+      "floors": 1
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 33,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

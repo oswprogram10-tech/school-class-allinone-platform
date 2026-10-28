@@ -1,0 +1,52 @@
+{
+  "number": 289,
+  "assetId": "ew3d-bld-cct-c13-07-a-v1",
+  "candidateId": "C13-07",
+  "groupId": "C13",
+  "domain": "상업·생활",
+  "family": "수선·세탁·생활 수리",
+  "name": "가전수리점",
+  "koreanName": "가전수리점",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "shop",
+  "interiorType": "workshop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "작업창·수리대·픽업 선반",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C13/ew3d-bld-cct-c13-07-a-v1.glb",
+  "preview": "C13/ew3d-bld-cct-c13-07-a-v1-preview.png",
+  "rearPreview": "C13/ew3d-bld-cct-c13-07-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.6,
+    "depth": 4.345,
+    "height": 3.33
+  },
+  "dimensions": {
+    "width": 5.6,
+    "depth": 4.345,
+    "height": 3.33
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.9275,
+    "side": "+Z"
+  },
+  "triangles": 588,
+  "bytes": 80332,
+  "geometrySHA256": "f51f4514f2b98f3065f12f9ddbe2eeb60806e3004cecfcc66f4279ac61ee4827",
+  "fileSHA256": "b452a40797bbff1698e377b15b63be6b77bc8580fb812ee244e5e563ef27a3be",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

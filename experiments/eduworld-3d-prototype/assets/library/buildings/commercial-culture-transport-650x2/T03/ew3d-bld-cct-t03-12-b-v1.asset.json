@@ -1,0 +1,52 @@
+{
+  "number": 1032,
+  "assetId": "ew3d-bld-cct-t03-12-b-v1",
+  "candidateId": "T03-12",
+  "groupId": "T03",
+  "domain": "교통",
+  "family": "일반·광역 철도 여객",
+  "name": "복합민자역사",
+  "koreanName": "복합민자역사",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "station",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물",
+  "visualFocus": "선로 횡단방식·대합실·승강장 연결",
+  "sourceRefs": [
+    "rail",
+    "industry"
+  ],
+  "glb": "T03/ew3d-bld-cct-t03-12-b-v1.glb",
+  "preview": "T03/ew3d-bld-cct-t03-12-b-v1-preview.png",
+  "rearPreview": "T03/ew3d-bld-cct-t03-12-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 9.966,
+    "depth": 7.5166,
+    "height": 5.95
+  },
+  "dimensions": {
+    "width": 9.966,
+    "depth": 7.5166,
+    "height": 5.95
+  },
+  "entrance": {
+    "x": 0.075,
+    "y": 0.18,
+    "z": 3.9083,
+    "side": "+Z"
+  },
+  "triangles": 1006,
+  "bytes": 133068,
+  "geometrySHA256": "e5524b168aa84db11f7ebac6eb70e99b97792781bc576ae428add7c6388f9a76",
+  "fileSHA256": "ab4a6921ebafc78e347cf73adde39d2fc84c03b3a9f67726c0b093683dc20329",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

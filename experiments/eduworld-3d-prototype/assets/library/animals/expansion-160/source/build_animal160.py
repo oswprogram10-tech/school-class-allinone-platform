@@ -127,7 +127,7 @@ def finalise(types):
 
 형태 참고: Smithsonian Ocean의 [두족류](https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives), AMNH의 [곤충 구조](https://www.amnh.org/explore/ology/entomology/what-is-entomology), Australian Museum의 [다지류 구분](https://australian.museum/learn/animals/centipedes/). 참고 문헌은 기본 구조 확인에 사용했으며 모델·이미지·텍스처를 복제하지 않았습니다.
 '''
-    files=['build_animal160.py','animal160_parts.py','animal160_mammals.py','animal160_birds.py','animal160_water.py','animal160_small.py','review_animal160_visual.py','asset_paths.py','collection_io.py','plant_geometry.py','world_common.py','build_educational_expansion.py','build_educational_props.py']
+    files=['build_animal160.py','animal_face_style.py','animal160_parts.py','animal160_mammals.py','animal160_birds.py','animal160_water.py','animal160_small.py','review_animal160_visual.py','asset_paths.py','collection_io.py','plant_geometry.py','world_common.py','build_educational_expansion.py','build_educational_props.py']
     rows=publish(OUT,types,TITLE,readme,files,review_fn=review);scale_sheets(rows)
     runpy.run_path(str(Path(__file__).parent/'review_animal160_visual.py'),run_name='animal_visual_review')
     page=(OUT/'gallery.html').read_text(encoding='utf-8').replace('수생식물의 water-surface 노드를 게임의 물 높이에 맞추면 매달린 뿌리가 물속에 들어갑니다. 식생·가구의 실제 상호작용 및 물리·바람은 게임에서 연결합니다.','동물은 정적 대표형입니다. 개별 미리보기는 확대 맞춤이므로 크기는 치수와 축척 비교를 확인하세요. 수중·부유·비행·매달림 기준점은 사양에 있습니다.').replace('번호·이름·학명·형태 검색','번호·이름·영문 통용명·형태 검색')

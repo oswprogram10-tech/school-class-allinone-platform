@@ -1,0 +1,178 @@
+{
+  "candidateId": "CUL-10",
+  "assetId": "ew3d-landmark-cul-10-v1",
+  "phase": 3,
+  "koreanName": "오디 도서관",
+  "englishName": "Oodi Helsinki Central Library",
+  "group": "현대 문화건축",
+  "glb": "CUL-10/ew3d-landmark-cul-10-v1.glb",
+  "preview": "CUL-10/ew3d-landmark-cul-10-v1-preview.png",
+  "sidePreview": "CUL-10/ew3d-landmark-cul-10-v1-side.png",
+  "rearPreview": "CUL-10/ew3d-landmark-cul-10-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 14.4,
+    "depth": 7.95,
+    "height": 5.75
+  },
+  "triangles": 880,
+  "bytes": 119404,
+  "fileSHA256": "95952bed8a7fd3fe1c8b7ef268b042ddef96cc7959cb1ffe846d9fce9e978b5a",
+  "geometrySHA256": "5e5a949b43d6ce0edbcf07f57bc084eb728597e877017dafe762d58b8323a6f1",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 3.93,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "culture",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "긴 저층 매스·처마 곡선",
+    "하부 처마 곡선과 긴 저층 비례를 표현",
+    "도서관 본체"
+  ],
+  "landmarkStructure": {
+    "longLowLibrary": true,
+    "curvedTimberEave": true,
+    "wavingWhiteRoof": true
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://oodihelsinki.fi/en/what-is-oodi/architecture/"
+  ],
+  "sourceScope": "도서관 본체",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "cul-10-timber",
+    "description": "목재 세로살과 얇은 처마를 잇는 입구",
+    "kind": "timber",
+    "canopy": "flat",
+    "surround": "lightwood",
+    "leafMaterial": "glassdeep",
+    "leafWidth": 1.75,
+    "leafHeight": 1.9,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.13,
+      3.8100000000000005
+    ],
+    "portalBounds": {
+      "min": [
+        -1.055,
+        0.18,
+        3.285
+      ],
+      "max": [
+        1.055,
+        2.3000000000000003,
+        3.7350000000000003
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.665,
+        0.34,
+        3.425
+      ],
+      [
+        -0.665,
+        0.65,
+        3.425
+      ],
+      [
+        -0.665,
+        1.05,
+        3.425
+      ],
+      [
+        -0.665,
+        1.5,
+        3.425
+      ],
+      [
+        -0.665,
+        1.85,
+        3.425
+      ],
+      [
+        0.0,
+        0.34,
+        3.615
+      ],
+      [
+        0.0,
+        0.65,
+        3.615
+      ],
+      [
+        0.0,
+        1.05,
+        3.615
+      ],
+      [
+        0.0,
+        1.5,
+        3.615
+      ],
+      [
+        0.0,
+        1.85,
+        3.615
+      ],
+      [
+        0.665,
+        0.34,
+        3.425
+      ],
+      [
+        0.665,
+        0.65,
+        3.425
+      ],
+      [
+        0.665,
+        1.05,
+        3.425
+      ],
+      [
+        0.665,
+        1.5,
+        3.425
+      ],
+      [
+        0.665,
+        1.85,
+        3.425
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 688,
+      "matchedOriginalBodyTriangles": 688,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.1060000000000001
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.07499999999999996
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      3.9189999999999996
+    ]
+  }
+}

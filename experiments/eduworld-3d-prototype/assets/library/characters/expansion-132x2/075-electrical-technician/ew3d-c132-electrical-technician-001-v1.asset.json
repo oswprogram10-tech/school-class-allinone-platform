@@ -21,36 +21,36 @@
   "glb": "075-electrical-technician/ew3d-c132-electrical-technician-001-v1.glb",
   "preview": "075-electrical-technician/ew3d-c132-electrical-technician-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.793,
-    "depth": 0.4367,
-    "height": 1.7283
+    "width": 0.8193,
+    "depth": 0.392,
+    "height": 1.7146
   },
   "nominalBodyHeightGameUnits": 1.678,
-  "triangles": 1218,
-  "bytes": 164532,
+  "triangles": 3132,
+  "bytes": 405936,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.29097827814847077,
-        0.9004847085978072,
-        0.07213560300057703
+        -0.30412304834940995,
+        0.9349589599185191,
+        0.04418435084776226
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.26093170454050785,
-        0.9004847085978072,
-        0.12539007501442584
+        0.26891631418129525,
+        0.9349589599185191,
+        0.09947762267090048
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.0818334426031736,
-        1.4920934795152911,
-        0.1767080207732256
+        -0.07285642561859688,
+        1.5428833503085495,
+        0.10754038703492899
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.022738975169474977,
-        1.4920934795152911,
-        0.1767080207732256
+        0.007489725001497791,
+        1.5428833503085495,
+        0.10754038703492899
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.029547233716849308,
-        1.4717599538372763,
-        0.009198499711482983
+        -0.03268335030854955,
+        1.5281049667485471,
+        -0.02116224312503745
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.029547233716849308,
+        -0.03268335030854955,
         0.0,
-        0.04308770917484132
+        0.014024384398777782
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.14089749338216956,
+        -0.14829655502965672,
         0.0,
-        0.04308770917484132
+        0.014024384398777782
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.08180302594847094,
+        0.08292985441255764,
         0.0,
-        0.04308770917484132
+        0.014024384398777782
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.029547233716849308,
-        0.9876283900750144,
-        0.5707911136757068
+        -0.03268335030854955,
+        1.0254388592654724,
+        0.5619304415553292
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.029547233716849308,
+        -0.03268335030854955,
         0.05,
-        0.21834333525678012
+        0.19598951530765082
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "single 정적 자세",
     "helmet 머리 장비",
     "utility 착용 소품",
-    "cablebag 역할 소품"
+    "cablebag 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "coverall",
@@ -147,7 +148,7 @@
     "secondary": "utility",
     "pose": "single"
   },
-  "visualSignature": "둥근 곱슬 머리 · coverall 역할 의상 · single 정적 자세 · helmet 머리 장비 · utility 착용 소품 · cablebag 역할 소품",
+  "visualSignature": "둥근 곱슬 머리 · coverall 역할 의상 · single 정적 자세 · helmet 머리 장비 · utility 착용 소품 · cablebag 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "ae27018b3785f8c1b489dfa716530fbe647641297bcbe3d7a7aa02edd969c1ed",
-  "fileSHA256": "297e7950d0f33d13f4eb2067a2efe74841e2dd30ab6e4b3d23a305506d5ecca0",
+  "geometrySHA256": "5ca5b13c53773929f9bc1066596898df0c00f0f47bda8c704bea3088f97e57e7",
+  "fileSHA256": "920c57d8f3b05d8e4abf5d71fb283c7593066f74962afdad59bcb7233151cf5a",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "075-electrical-technician/ew3d-c132-electrical-technician-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

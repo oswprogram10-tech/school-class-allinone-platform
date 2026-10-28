@@ -21,36 +21,36 @@
   "glb": "045-paramedic/ew3d-c132-paramedic-001-v1.glb",
   "preview": "045-paramedic/ew3d-c132-paramedic-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.793,
-    "depth": 0.5064,
-    "height": 1.7283
+    "width": 0.8193,
+    "depth": 0.4638,
+    "height": 1.7146
   },
   "nominalBodyHeightGameUnits": 1.678,
-  "triangles": 1170,
-  "bytes": 158384,
+  "triangles": 3084,
+  "bytes": 399784,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.29097827814847077,
-        0.9004847085978072,
-        0.10312002308136178
+        -0.30412304834940995,
+        0.9349589599185191,
+        0.07608933789968848
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.26093170454050785,
-        0.9004847085978072,
-        0.1563744950952106
+        0.26891631418129525,
+        0.9349589599185191,
+        0.1313826097228267
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.0818334426031736,
-        1.4920934795152911,
-        0.20769244085401034
+        -0.07285642561859688,
+        1.5428833503085495,
+        0.1394453740868552
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.022738975169474977,
-        1.4920934795152911,
-        0.20769244085401034
+        0.007489725001497791,
+        1.5428833503085495,
+        0.1394453740868552
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.029547233716849308,
-        1.4717599538372763,
-        0.040182919792267735
+        -0.03268335030854955,
+        1.5281049667485471,
+        0.010742743926888773
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.029547233716849308,
+        -0.03268335030854955,
         0.0,
-        0.07407212925562606
+        0.045929371450704005
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.14089749338216956,
+        -0.14829655502965672,
         0.0,
-        0.07407212925562606
+        0.045929371450704005
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.08180302594847094,
+        0.08292985441255764,
         0.0,
-        0.07407212925562606
+        0.045929371450704005
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.029547233716849308,
-        0.9876283900750144,
-        0.6017755337564915
+        -0.03268335030854955,
+        1.0254388592654724,
+        0.5938354286072555
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.029547233716849308,
+        -0.03268335030854955,
         0.05,
-        0.25320080784766297
+        0.23191583121944165
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "single 정적 자세",
     "helmet 머리 장비",
     "radio 착용 소품",
-    "firstaid 역할 소품"
+    "firstaid 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "vest",
@@ -147,7 +148,7 @@
     "secondary": "radio",
     "pose": "single"
   },
-  "visualSignature": "뒤로 묶은 머리 · vest 역할 의상 · single 정적 자세 · helmet 머리 장비 · radio 착용 소품 · firstaid 역할 소품",
+  "visualSignature": "뒤로 묶은 머리 · vest 역할 의상 · single 정적 자세 · helmet 머리 장비 · radio 착용 소품 · firstaid 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "c399d88dabbe08ea56a8b7f274f940f06b96adcb22bab44b58763af3eb373200",
-  "fileSHA256": "4f6bf7de3f6497d20ee151879cbd96894590e2b7c50afe84a03f432709e6547d",
+  "geometrySHA256": "ee8432cf9f319e4cf6eeefafde792becf55054f034b64965ffefcde0a83459bd",
+  "fileSHA256": "e3cae2fbd724278376123efdbc7a94130d0ab1d6a48919257d0525c20a55547e",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "045-paramedic/ew3d-c132-paramedic-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

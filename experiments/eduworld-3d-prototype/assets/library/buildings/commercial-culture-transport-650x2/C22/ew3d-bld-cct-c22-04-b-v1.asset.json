@@ -1,0 +1,52 @@
+{
+  "number": 480,
+  "assetId": "ew3d-bld-cct-c22-04-b-v1",
+  "candidateId": "C22-04",
+  "groupId": "C22",
+  "domain": "상업·생활",
+  "family": "농어촌 생활 상업",
+  "name": "어구 판매점",
+  "koreanName": "어구 판매점",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "shop",
+  "interiorType": "shop",
+  "assetUnit": "독립 건물/점포 유형",
+  "visualFocus": "큰 차양·저장부·작업 차량 진입",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C22/ew3d-bld-cct-c22-04-b-v1.glb",
+  "preview": "C22/ew3d-bld-cct-c22-04-b-v1-preview.png",
+  "rearPreview": "C22/ew3d-bld-cct-c22-04-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.3974,
+    "depth": 4.8114,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 6.3974,
+    "depth": 4.8114,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 1.9807,
+    "side": "+Z"
+  },
+  "triangles": 980,
+  "bytes": 129792,
+  "geometrySHA256": "a4c799fdd80d2c4f6089acc7901a0b08c55b6e68966de471a360840b0d9a6f2a",
+  "fileSHA256": "8119b7cb8669cc5755297c8bc7f474bf064b9718e7fbc4b7f4825031502efe78",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

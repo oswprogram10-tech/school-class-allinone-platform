@@ -1,0 +1,52 @@
+{
+  "number": 1190,
+  "assetId": "ew3d-bld-cct-t11-09-b-v1",
+  "candidateId": "T11-09",
+  "groupId": "T11",
+  "domain": "교통",
+  "family": "항공 정비·관제·지원",
+  "name": "공항 연료공급 관리동",
+  "koreanName": "공항 연료공급 관리동",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "utility",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "초대형 격납문·시야 확보·특수 설비",
+  "sourceRefs": [
+    "aviation",
+    "industry"
+  ],
+  "glb": "T11/ew3d-bld-cct-t11-09-b-v1.glb",
+  "preview": "T11/ew3d-bld-cct-t11-09-b-v1-preview.png",
+  "rearPreview": "T11/ew3d-bld-cct-t11-09-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.3746,
+    "depth": 3.666,
+    "height": 3.9
+  },
+  "dimensions": {
+    "width": 7.3746,
+    "depth": 3.666,
+    "height": 3.9
+  },
+  "entrance": {
+    "x": -0.31248,
+    "y": 0.18,
+    "z": 1.533,
+    "side": "+Z"
+  },
+  "triangles": 420,
+  "bytes": 59228,
+  "geometrySHA256": "fa7741ff273d74b2723349bbd893247c2e5f4bf3556dd353736713547dbf087a",
+  "fileSHA256": "6054daee2432736c5285a7f39b72fb649171e4fb410b86a60797574763c47d1e",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

@@ -21,36 +21,36 @@
   "glb": "061-field-crop-farmer/ew3d-c132-field-crop-farmer-002-v1.glb",
   "preview": "061-field-crop-farmer/ew3d-c132-field-crop-farmer-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.8781,
-    "depth": 0.579,
-    "height": 1.7819
+    "width": 0.9031,
+    "depth": 0.4449,
+    "height": 1.7677
   },
   "nominalBodyHeightGameUnits": 1.73,
-  "triangles": 1194,
-  "bytes": 160752,
+  "triangles": 3108,
+  "bytes": 402156,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.38514652256132,
-        1.2178880553952682,
-        0.12977495672244663
+        -0.39839209655162217,
+        1.264513809837637,
+        0.13204840932238932
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.343589772880111,
-        0.9283900750144258,
-        0.12977495672244663
+        0.3582432158922098,
+        0.9639326583188546,
+        0.13204840932238932
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.009797416964089783,
-        1.5383323716099249,
-        0.18268320830929025
+        0.005879187373846621,
+        1.5906961835719848,
+        0.1403610328919777
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.0980156240053274,
-        1.5383323716099249,
-        0.18268320830929025
+        0.0887152067855056,
+        1.5906961835719848,
+        0.1403610328919777
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        0.04410910352061881,
-        1.5173687247547605,
-        0.009982688978649762
+        0.04729719707967611,
+        1.5754598286501706,
+        0.0076700017973758555
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        0.04410910352061881,
+        0.04729719707967611,
         0.0,
-        0.04492210040392385
+        0.04394703732550479
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.08866065989542274,
+        -0.09055553792721383,
         0.0,
-        -0.009982688978649713
+        -0.013059732790126389
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.17687886693666036,
+        0.18514993208656605,
         0.0,
-        0.09982688978649741
+        0.10095380744113597
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        0.04410910352061881,
-        1.0182342758222735,
-        0.5889786497403346
+        0.04729719707967611,
+        1.0572164639626145,
+        0.608832304834941
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        0.04410910352061881,
+        0.04729719707967611,
         0.05,
-        0.2894979803808424
+        0.2224300521238991
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -139,7 +139,8 @@
     "straw 머리 장비",
     "pouch 착용 소품",
     "hoe 손 도구",
-    "hoe 역할 소품"
+    "hoe 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "coverall",
@@ -148,7 +149,7 @@
     "secondary": "pouch",
     "pose": "single"
   },
-  "visualSignature": "둥근 곱슬 머리 · coverall 역할 의상 · single 정적 자세 · straw 머리 장비 · pouch 착용 소품 · hoe 손 도구 · hoe 역할 소품",
+  "visualSignature": "둥근 곱슬 머리 · coverall 역할 의상 · single 정적 자세 · straw 머리 장비 · pouch 착용 소품 · hoe 손 도구 · hoe 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -156,13 +157,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "207706bf6b9131fc02641ee399ae908a2ba4490a3906f991fc25bc3ed64e3e77",
-  "fileSHA256": "327827eee23ace7acb501171f0a4bbaae5ac9b503495dd1b003fd6ab5928ba9d",
+  "geometrySHA256": "460a754722608e75df5425b9d61e9f3008fc4db727e33397d53e247e6bc0383c",
+  "fileSHA256": "4d9b54422dccf7f993946db6696326660e63e872cb1131e26bfb3608619dd3ea",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "061-field-crop-farmer/ew3d-c132-field-crop-farmer-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

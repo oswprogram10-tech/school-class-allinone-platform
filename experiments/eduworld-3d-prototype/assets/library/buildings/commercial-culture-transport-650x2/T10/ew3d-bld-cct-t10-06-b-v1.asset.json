@@ -1,0 +1,52 @@
+{
+  "number": 1164,
+  "assetId": "ew3d-bld-cct-t10-06-b-v1",
+  "candidateId": "T10-06",
+  "groupId": "T10",
+  "domain": "교통",
+  "family": "항공 여객·출입",
+  "name": "공항 위성탑승동",
+  "koreanName": "공항 위성탑승동",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "airport",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/복합시설 후보",
+  "visualFocus": "체크인 홀·출도착 분리·탑승동",
+  "sourceRefs": [
+    "aviation",
+    "industry"
+  ],
+  "glb": "T10/ew3d-bld-cct-t10-06-b-v1.glb",
+  "preview": "T10/ew3d-bld-cct-t10-06-b-v1-preview.png",
+  "rearPreview": "T10/ew3d-bld-cct-t10-06-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 12.7724,
+    "depth": 8.7864,
+    "height": 4.0983
+  },
+  "dimensions": {
+    "width": 12.7724,
+    "depth": 8.7864,
+    "height": 4.0983
+  },
+  "entrance": {
+    "x": 0.075,
+    "y": 0.18,
+    "z": 4.5432,
+    "side": "+Z"
+  },
+  "triangles": 732,
+  "bytes": 98544,
+  "geometrySHA256": "92aea752dd96aa7e7a880cdb1556ae188310474086986cf9a146fc7decf88f36",
+  "fileSHA256": "0d58df9beb48e8056f96e80496755dce142263d21f54905508523ec28a83a7e2",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

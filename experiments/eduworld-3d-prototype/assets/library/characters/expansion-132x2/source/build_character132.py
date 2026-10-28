@@ -36,13 +36,21 @@ def model_for(s,v):
         elif s['number']==23:body_height=1.56+v*.04
         else:body_height=1.69+(s['number']%5)*.018+(-.012 if not v else .022)
         leg_factor={1:.68,2:.83,3:.95}.get(s['number'],1.0)
-        scale=body_height/(1.733-.90*(1-leg_factor))
+        head_xy={1:(.92,.88),2:(.85,.81),3:(.80,.75)}.get(s['number'],(.74,.70))
+        scale=body_height/(1.52+(1.733-1.52)*head_xy[1]-.90*(1-leg_factor))
         if leg_factor<1:m.feature('어린이의 짧은 다리·큰 상대 머리 비율')
     else:
         mascot(m,s['number']-127);scale=1.0;leg_factor=1.0
         config={'wear':'fictional-mascot','headgear':'integrated','primary':'integrated','secondary':'integrated','pose':'role-pose'}
     def transform(p):
-        q=np.asarray(p,dtype=float).copy();q[1]=q[1]*leg_factor if q[1]<=.90 else q[1]-.90*(1-leg_factor)
+        q=np.asarray(p,dtype=float).copy()
+        if s['number']<=126:
+            # Smooth shared deformation keeps hair, hats, eyes, eyewear, high hands
+            # and their reference nodes aligned while reducing chibi proportions.
+            weight=float(np.clip((q[1]-1.34)/.09,0,1));hx,hy=head_xy
+            q[0]*=1-weight*(1-hx);q[2]*=1-weight*(1-hx)
+            q[1]+=weight*(1-hy)*(1.52-q[1])
+        q[1]=q[1]*leg_factor if q[1]<=.90 else q[1]-.90*(1-leg_factor)
         return q*scale
     original=m.tris;m.tris={}
     for mat,ts in original.items():

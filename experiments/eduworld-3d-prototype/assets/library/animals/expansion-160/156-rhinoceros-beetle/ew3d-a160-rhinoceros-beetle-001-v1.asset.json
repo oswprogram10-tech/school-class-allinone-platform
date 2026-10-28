@@ -26,59 +26,85 @@
   "glb": "156-rhinoceros-beetle/ew3d-a160-rhinoceros-beetle-001-v1.glb",
   "preview": "156-rhinoceros-beetle/ew3d-a160-rhinoceros-beetle-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.0542,
-    "depth": 0.084,
+    "width": 0.0543,
+    "depth": 0.0839,
     "height": 0.0485
   },
-  "triangles": 1176,
-  "bytes": 157736,
+  "triangles": 2448,
+  "bytes": 320736,
   "frontAxis": "+Z",
   "anchors": {
+    "eye.left": {
+      "position": [
+        -0.012314458027292852,
+        0.021658671414626067,
+        0.02262527788472292
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.8575365629190411,
+        0.10088665446106367,
+        0.5044332723053183
+      ]
+    },
     "leg.-1.0": {
       "position": [
         -0.026666666666666665,
-        0.0002321079318112271,
-        0.01799360182484076
+        0.00018593285864753695,
+        0.018025156619300625
       ],
       "kind": "limb-tip"
     },
     "leg.-1.1": {
       "position": [
         -0.026666666666666665,
-        0.0002321079318112271,
-        0.0004936018248407588
+        0.00018593285864753695,
+        0.0005251566193006244
       ],
       "kind": "limb-tip"
     },
     "leg.-1.2": {
       "position": [
         -0.026666666666666665,
-        0.0002321079318112271,
-        -0.01700639817515924
+        0.00018593285864753695,
+        -0.01697484338069937
       ],
       "kind": "limb-tip"
+    },
+    "eye.right": {
+      "position": [
+        0.011310558176697336,
+        0.021658671414626067,
+        0.024331907630735304
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.8575365629190411,
+        0.10088665446106367,
+        0.5044332723053183
+      ]
     },
     "leg.1.0": {
       "position": [
         0.026666666666666665,
-        0.0002321079318112271,
-        0.01799360182484076
+        0.00018593285864753695,
+        0.018025156619300625
       ],
       "kind": "limb-tip"
     },
     "leg.1.1": {
       "position": [
         0.026666666666666665,
-        0.0002321079318112271,
-        0.0004936018248407588
+        0.00018593285864753695,
+        0.0005251566193006244
       ],
       "kind": "limb-tip"
     },
     "leg.1.2": {
       "position": [
         0.026666666666666665,
-        0.0002321079318112271,
-        -0.01700639817515924
+        0.00018593285864753695,
+        -0.01697484338069937
       ],
       "kind": "limb-tip"
     },
@@ -101,8 +127,8 @@
     "front-direction": {
       "position": [
         0.0,
-        0.02424825191295975,
-        0.042006398175159235
+        0.024251034905836036,
+        0.04197484338069937
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -121,23 +147,41 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "수컷 대표형 머리뿔·가슴뿔·둥근 딱지날개"
+    "수컷 대표형 머리뿔·가슴뿔·둥근 딱지날개",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 156,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.1,
+    "eyeStyle": "faceted compound eye with small reflection",
     "bodyPlan": "adult-insect",
     "legCount": 6,
     "antennaCount": 2,
     "visibleBodyRegions": 3,
     "wingCountRepresented": 0
   },
-  "recommendedDisplayScale": 3.5708845917835323,
+  "recommendedDisplayScale": 3.573569021795853,
   "appliedScale": 1.0,
-  "geometrySHA256": "e6a3a47f3e306780111ad6e59ff42b886a24f3281da3b6edf169b01af636f2e7",
-  "fileSHA256": "39236593a4463540d3d72e204a05c31e0362d772a04bdc7ec5891211815fc998",
+  "geometrySHA256": "0bf7c04bb8836ffa190760a3c34082d06a0be46fe4efa0eaa5f380c07045c594",
+  "fileSHA256": "3b4bf89daad6101ffb21f9ac7287f2d3a980b4a633fd268f148ac6f4ba4f528a",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "156-rhinoceros-beetle/ew3d-a160-rhinoceros-beetle-001-v1-side.png",
+  "visualSignature": "수컷 대표형 머리뿔·가슴뿔·둥근 딱지날개 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 156,
+    "face": "겹눈을 머리뿔과 분리해 작은 반사점 추가",
+    "identity": "수컷 대표형 머리뿔과 가슴뿔·딱지날개 유지",
+    "caution": "뿔이 눈을 완전히 가리지 않게 함"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

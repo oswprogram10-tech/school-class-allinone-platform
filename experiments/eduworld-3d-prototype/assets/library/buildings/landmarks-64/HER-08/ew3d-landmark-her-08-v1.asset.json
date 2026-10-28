@@ -1,0 +1,184 @@
+{
+  "candidateId": "HER-08",
+  "assetId": "ew3d-landmark-her-08-v1",
+  "phase": 4,
+  "koreanName": "몽생미셸 수도원",
+  "englishName": "Mont Saint Michel Abbey",
+  "group": "역사·문화유산",
+  "glb": "HER-08/ew3d-landmark-her-08-v1.glb",
+  "preview": "HER-08/ew3d-landmark-her-08-v1-preview.png",
+  "sidePreview": "HER-08/ew3d-landmark-her-08-v1-side.png",
+  "rearPreview": "HER-08/ew3d-landmark-her-08-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 14.4,
+    "depth": 13.8,
+    "height": 19.15
+  },
+  "triangles": 5601,
+  "bytes": 714688,
+  "fileSHA256": "e92d41f1cb6ea7573700a7e07678c5582ed0d23c8d672049d3cf952595bf3012",
+  "geometrySHA256": "af216a8da6bfa3505146763ec9543e4ef1df83c422ce4b7dcb33ae2852417235",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 6.695,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "culture",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "수도원 탑·계단형 본체",
+    "수도원 본체 우선; 섬마을 전체는 별도 세트",
+    "수도원 본체; 섬 전체 세트 아님"
+  ],
+  "landmarkStructure": {
+    "terracedMonastery": true,
+    "churchAndSpire": true,
+    "buttresses": true,
+    "scope": "connected abbey core; no island village"
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.montsaintmichel.net/abbaye-mont-saint-michel.fr2023/en/Explore/The-Merveille/"
+  ],
+  "sourceScope": "수도원 본체; 섬 전체 세트 아님",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "her-08-gothic",
+    "description": "수도원 석재 부벽과 이어지는 고딕 문틀",
+    "kind": "gothic",
+    "canopy": "pointed",
+    "surround": "stone",
+    "leafMaterial": "walnut",
+    "leafWidth": 1.5,
+    "leafHeight": 2.1,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.23,
+      6.575
+    ],
+    "portalBounds": {
+      "min": [
+        -0.9299999999999999,
+        0.18,
+        5.86
+      ],
+      "max": [
+        0.9299999999999999,
+        2.5000000000000004,
+        6.5
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.5700000000000001,
+        0.34,
+        6.0
+      ],
+      [
+        -0.5700000000000001,
+        0.65,
+        6.0
+      ],
+      [
+        -0.5700000000000001,
+        1.05,
+        6.0
+      ],
+      [
+        -0.5700000000000001,
+        1.5,
+        6.0
+      ],
+      [
+        -0.5700000000000001,
+        1.85,
+        6.0
+      ],
+      [
+        0.0,
+        0.34,
+        6.0
+      ],
+      [
+        0.0,
+        0.65,
+        6.0
+      ],
+      [
+        0.0,
+        1.05,
+        6.0
+      ],
+      [
+        0.0,
+        1.5,
+        6.0
+      ],
+      [
+        0.0,
+        1.85,
+        6.0
+      ],
+      [
+        0.0,
+        2.22,
+        6.38
+      ],
+      [
+        0.5700000000000001,
+        0.34,
+        6.0
+      ],
+      [
+        0.5700000000000001,
+        0.65,
+        6.0
+      ],
+      [
+        0.5700000000000001,
+        1.05,
+        6.0
+      ],
+      [
+        0.5700000000000001,
+        1.5,
+        6.0
+      ],
+      [
+        0.5700000000000001,
+        1.85,
+        6.0
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 4856,
+      "matchedOriginalBodyTriangles": 4856,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.10600000000000032
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      6.9190000000000005
+    ]
+  }
+}

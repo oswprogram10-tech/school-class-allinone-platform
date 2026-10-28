@@ -1,0 +1,110 @@
+{
+  "number": 71,
+  "typeNumber": 20,
+  "family": "tower",
+  "typeName": "타워형 아파트",
+  "groupNumber": 3,
+  "group": "저층~고층 공동주택",
+  "variant": 3,
+  "variantName": "Y형 타워",
+  "name": "타워형 아파트 · Y형 타워",
+  "features": "Y형 타워",
+  "assetId": "ew3d-bld-res-urban-tower-003-v1",
+  "glb": "20-tower/ew3d-bld-res-urban-tower-003-v1.glb",
+  "dimensions": {
+    "width": 7.4756,
+    "depth": 7.144,
+    "height": 22.7
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 3.49202,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 24092,
+  "bytes": 3042288,
+  "geometrySHA256": "1e34e56797751f3ad8a726829207f304feeb76e3832d56fc0f5b90c4db86252f",
+  "fileSHA256": "8971b68039eef020fd7a9c8b88f6513da2b30d856d0503e16779ed8131974549",
+  "preview": "20-tower/ew3d-bld-res-urban-tower-003-v1-oblique.png",
+  "frontPreview": "20-tower/ew3d-bld-res-urban-tower-003-v1-front.png",
+  "sidePreview": "20-tower/ew3d-bld-res-urban-tower-003-v1-side.png",
+  "koreanName": "타워형 아파트",
+  "englishName": "urban tower structure 3",
+  "dimensionsGameUnits": {
+    "width": 7.4756,
+    "depth": 7.144,
+    "height": 22.7
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        10.885,
+        0.502
+      ],
+      "size": [
+        2.9,
+        21.45,
+        4.7
+      ],
+      "rotation": 0.0,
+      "floors": 13
+    },
+    {
+      "center": [
+        0.9093,
+        10.885,
+        -1.073
+      ],
+      "size": [
+        2.9,
+        21.45,
+        4.7
+      ],
+      "rotation": 2.0943951023931953,
+      "floors": 13
+    },
+    {
+      "center": [
+        -0.9093,
+        10.885,
+        -1.073
+      ],
+      "size": [
+        2.9,
+        21.45,
+        4.7
+      ],
+      "rotation": 4.1887902047863905,
+      "floors": 13
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 20,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

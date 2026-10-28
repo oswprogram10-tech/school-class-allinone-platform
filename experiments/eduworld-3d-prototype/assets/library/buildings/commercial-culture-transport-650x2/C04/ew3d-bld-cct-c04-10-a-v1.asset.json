@@ -1,0 +1,52 @@
+{
+  "number": 91,
+  "assetId": "ew3d-bld-cct-c04-10-a-v1",
+  "candidateId": "C04-10",
+  "groupId": "C04",
+  "domain": "상업·생활",
+  "family": "세계 음식점",
+  "name": "지중해요리점",
+  "koreanName": "지중해요리점",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "restaurant",
+  "interiorType": "cafe",
+  "assetUnit": "점포 유형",
+  "visualFocus": "외부 테라스·오픈 주방·입면 장식",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C04/ew3d-bld-cct-c04-10-a-v1.glb",
+  "preview": "C04/ew3d-bld-cct-c04-10-a-v1-preview.png",
+  "rearPreview": "C04/ew3d-bld-cct-c04-10-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.84,
+    "depth": 4.84,
+    "height": 3.53
+  },
+  "dimensions": {
+    "width": 5.84,
+    "depth": 4.84,
+    "height": 3.53
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.17,
+    "side": "+Z"
+  },
+  "triangles": 696,
+  "bytes": 93928,
+  "geometrySHA256": "bdbf895976bb7525a0ef1c20cf11aedd706b1806cd32b2373fa1b1a471d680b0",
+  "fileSHA256": "0d0478dded5f2d69e4f8373b4b6b3f897e7a58f909249c5d3fe15a902fa55d99",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

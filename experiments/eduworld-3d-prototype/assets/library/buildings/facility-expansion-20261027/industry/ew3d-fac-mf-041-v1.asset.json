@@ -1,0 +1,71 @@
+{
+  "number": 21,
+  "researchId": "MF-041",
+  "assetId": "ew3d-fac-mf-041-v1",
+  "name": "반도체 웨이퍼 팹",
+  "field": "산업·제작",
+  "family": "industry",
+  "group": "building.facility.industry",
+  "features": "무창 청정동·대형 공조층",
+  "drawnFunctionalFeatures": [
+    "cleanroom"
+  ],
+  "assetUnit": "독립 건물+부속 설비",
+  "catalogueCategory": "building",
+  "glb": "industry/ew3d-fac-mf-041-v1.glb",
+  "gamePath": "assets/library/buildings/facility-expansion-20261027/industry/ew3d-fac-mf-041-v1.glb",
+  "dimensions": {
+    "width": 8.6354,
+    "depth": 6.94,
+    "height": 3.379
+  },
+  "entrance": {
+    "x": -2.6603,
+    "y": 0.0,
+    "z": 3.545,
+    "side": "+Z"
+  },
+  "interiorType": "workshop",
+  "triangles": 644,
+  "bytes": 86596,
+  "geometrySHA256": "b854359aeab5140b01e8d4b15e1a0e66b83a5af12301bb86eab9ecc06baeda70",
+  "fileSHA256": "76d562104acfdc2d7f09bcd7fba14517e43c800fb0d39e90b22f3a0c453518af",
+  "preview": "industry/ew3d-fac-mf-041-v1-oblique.png",
+  "frontPreview": "industry/ew3d-fac-mf-041-v1-front.png",
+  "sidePreview": "industry/ew3d-fac-mf-041-v1-side.png",
+  "sourceRefs": [
+    "epa"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": false,
+  "koreanName": "반도체 웨이퍼 팹",
+  "dimensionsGameUnits": {
+    "width": 8.6354,
+    "depth": 6.94,
+    "height": 3.379
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": true,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "단일 주동과 최소 부속설비. 캠퍼스·대규모 단지 확장은 별도 계획.",
+  "comparison": {
+    "name": "로봇·AI 메이커스페이스",
+    "id": "model:ew3d-bld-sci-robotics-001",
+    "assetId": "ew3d-bld-sci-robotics-001",
+    "path": "assets/library/ew3d-bld-sci-robotics-001-v1.glb"
+  },
+  "differences": "보유 명세의 ‘로봇’와 비교해 무창 청정동·대형 공조층의 전용 구성은 명시되지 않았다. 별도 공정·장치와 배치 단위를 가진 후보로 분류했다. 메시를 직접 대조하면 일부가 이미 표현되어 있을 수 있다."
+}

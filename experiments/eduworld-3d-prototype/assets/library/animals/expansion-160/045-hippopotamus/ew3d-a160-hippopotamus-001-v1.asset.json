@@ -26,19 +26,37 @@
   "glb": "045-hippopotamus/ew3d-a160-hippopotamus-001-v1.glb",
   "preview": "045-hippopotamus/ew3d-a160-hippopotamus-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 1.22,
-    "depth": 3.0766,
-    "height": 1.2305
+    "width": 1.2015,
+    "depth": 3.0547,
+    "height": 1.1931
   },
-  "triangles": 1072,
-  "bytes": 148088,
+  "triangles": 3424,
+  "bytes": 449024,
   "frontAxis": "+Z",
   "anchors": {
+    "hind.left.knee": {
+      "position": [
+        -0.340136,
+        0.40975920000000005,
+        -0.7212111642209436
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.left.hock": {
+      "position": [
+        -0.381128,
+        0.2137116,
+        -0.7258335642209435
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
     "hind.left.root": {
       "position": [
-        -0.4026,
-        0.535,
-        -0.8547898377261742
+        -0.305,
+        0.5778000000000001,
+        -0.7235223642209435
       ],
       "kind": "limb-root"
     },
@@ -46,7 +64,7 @@
       "position": [
         -0.4026,
         0.11102000000000001,
-        -0.8119898377261742
+        -0.7235223642209435
       ],
       "kind": "limb-tip"
     },
@@ -54,15 +72,33 @@
       "position": [
         -0.4026,
         0.0,
-        -0.8119898377261742
+        -0.7235223642209435
       ],
       "kind": "ground-contact"
     },
+    "front.left.knee": {
+      "position": [
+        -0.340136,
+        0.40975920000000005,
+        0.36966427577905625
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.left.hock": {
+      "position": [
+        -0.381128,
+        0.2137116,
+        0.3698953957790563
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
     "front.left.root": {
       "position": [
-        -0.4026,
-        0.535,
-        0.4792101622738256
+        -0.305,
+        0.5778000000000001,
+        0.3703576357790562
       ],
       "kind": "limb-root"
     },
@@ -70,7 +106,7 @@
       "position": [
         -0.4026,
         0.11102000000000001,
-        0.5220101622738257
+        0.3703576357790562
       ],
       "kind": "limb-tip"
     },
@@ -78,15 +114,33 @@
       "position": [
         -0.4026,
         0.0,
-        0.5220101622738257
+        0.3703576357790562
       ],
       "kind": "ground-contact"
     },
+    "hind.right.knee": {
+      "position": [
+        0.340136,
+        0.40975920000000005,
+        -0.7212111642209436
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.right.hock": {
+      "position": [
+        0.381128,
+        0.2137116,
+        -0.7258335642209435
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
     "hind.right.root": {
       "position": [
-        0.4026,
-        0.535,
-        -0.8547898377261742
+        0.305,
+        0.5778000000000001,
+        -0.7235223642209435
       ],
       "kind": "limb-root"
     },
@@ -94,7 +148,7 @@
       "position": [
         0.4026,
         0.11102000000000001,
-        -0.8119898377261742
+        -0.7235223642209435
       ],
       "kind": "limb-tip"
     },
@@ -102,15 +156,33 @@
       "position": [
         0.4026,
         0.0,
-        -0.8119898377261742
+        -0.7235223642209435
       ],
       "kind": "ground-contact"
     },
+    "front.right.knee": {
+      "position": [
+        0.340136,
+        0.40975920000000005,
+        0.36966427577905625
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.right.hock": {
+      "position": [
+        0.381128,
+        0.2137116,
+        0.3698953957790563
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
     "front.right.root": {
       "position": [
-        0.4026,
-        0.535,
-        0.4792101622738256
+        0.305,
+        0.5778000000000001,
+        0.3703576357790562
       ],
       "kind": "limb-root"
     },
@@ -118,7 +190,7 @@
       "position": [
         0.4026,
         0.11102000000000001,
-        0.5220101622738257
+        0.3703576357790562
       ],
       "kind": "limb-tip"
     },
@@ -126,15 +198,15 @@
       "position": [
         0.4026,
         0.0,
-        0.5220101622738257
+        0.3703576357790562
       ],
       "kind": "ground-contact"
     },
     "eye.left": {
       "position": [
-        -0.3454201094124436,
-        0.8960256916472598,
-        1.1604667447111776
+        -0.35273949656850834,
+        0.9046166275037264,
+        1.1666112848334567
       ],
       "kind": "eye-reference",
       "normal": [
@@ -145,9 +217,9 @@
     },
     "eye.right": {
       "position": [
-        0.3454201094124436,
-        0.8960256916472598,
-        1.1604667447111776
+        0.34260912176850833,
+        0.9046166275037264,
+        1.1801184512334568
       ],
       "kind": "eye-reference",
       "normal": [
@@ -160,7 +232,7 @@
       "position": [
         0.0,
         0.6313,
-        -0.1877898377261743
+        -0.17658236422094364
       ],
       "kind": "body-reference"
     },
@@ -168,7 +240,7 @@
       "position": [
         0.0,
         0.8560000000000001,
-        0.8472101622738256
+        0.8584176357790563
       ],
       "kind": "head-reference"
     },
@@ -183,8 +255,8 @@
     "front-direction": {
       "position": [
         0.0,
-        0.6152500000000001,
-        1.53832362979304
+        0.5965250000000001,
+        1.527339942027067
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -203,22 +275,43 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "통통한 몸·짧은 다리·넓은 주둥이·위쪽 눈과 귀"
+    "통통한 몸·짧은 다리·넓은 주둥이·위쪽 눈과 귀",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+    "곧은 기둥형 지지 다리"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 45,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "legPosture": "columnar-standing",
+    "legPostureRevision": "2026-10-27-species-stance-r3",
     "legCount": 4,
     "bodyPlan": "quadruped",
     "tailStyle": "short",
+    "faceEyeScaleFactor": 1.19,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "5b8c281069b3eba34ce669361617478e304342faad57fdb46963b73b0cbd0fcf",
-  "fileSHA256": "211bdebfbbca911b38e2fa9a472ea84db942a91a5359014e59d59a6f22ae6f04",
+  "geometrySHA256": "f589192f326bee29ff83040b9fc7fcde6b62eba8fe1441b60405eebd67ff26ef",
+  "fileSHA256": "b918f91a8baf11fc6fc6cb2727d8de41277e6c90151dc33e28beb8a7792b0941",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "045-hippopotamus/ew3d-a160-hippopotamus-001-v1-side.png",
+  "visualSignature": "통통한 몸·짧은 다리·넓은 주둥이·위쪽 눈과 귀 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴 · 곧은 기둥형 지지 다리",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 45,
+    "face": "높은 위치의 작은 눈과 귀를 조금 또렷하게",
+    "identity": "큰 둥근 주둥이와 콧구멍을 강조",
+    "caution": "입을 작게 줄여 돼지처럼 만들지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

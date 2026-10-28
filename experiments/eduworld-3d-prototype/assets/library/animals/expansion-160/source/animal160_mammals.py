@@ -22,34 +22,65 @@ PROFILES=[
 
 HOOF=set(range(1,9))|set(range(25,33))|{42,43,46,47,48}
 
-def quadruped(n):
-    L,H,W,col,ek,tk=PROFILES[n-1];m=Animal(n)
-    low=n in(4,11,12,13,14,15,16,17,18,19,20,21,22,23,24,30,35,36,44,45)
+def quadruped(n,leg_posture=None,asset_number=None):
+    L,H,W,col,ek,tk=PROFILES[n-1];m=Animal(asset_number or n)
+    m.leg_posture=leg_posture or leg_posture_for(n)
+    low=n in(4,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,30,33,34,35,36,37,38,39,40,44,45)
     c=vec((0,H*(.59 if low else .73),0));r=vec((W/2,H*(.32 if low else .25),L*.43))
-    m.ell(c,r,col,rings=6,sides=12)
+    crouched=n in(12,13,15,16,19,20)
+    if crouched:c[1]=H*.49;r[1]=H*.43
+    m.ell(c,r,col,rings=8,sides=16)
     legw=min(W*.16,H*.10);footz=L*.29
     if n in(41,44,45):legw=W*.14
     for s in(-1,1):
         for front in(False,True):
             z=footz*(1 if front else -1);x=s*W*.33
-            leg(m,('front' if front else 'hind')+('.left' if s<0 else '.right'),(x,H*(.50 if low else .71),z),(x,H*(.23 if low else .34),z+H*(.035 if front else -.06)),(x,0,z+H*.04),legw,col,n in HOOF)
-            if n in(11,14) and not front:m.ell((x,H*.40,z),(W*.27,H*.32,L*.22),col)
+            root=(s*W*.25,H*(.43 if crouched else .54 if low else .75),z*.82)
+            # Neutral standing feet lie under the shoulders/hips, rather than
+            # ahead of an exaggerated S-shaped chain. Folded hind feet project
+            # forward from the heel, with their upper leg buried in the haunch.
+            foot_z=root[2]
+            if m.leg_posture=='folded-hind-rest' and not front:foot_z+=root[1]*.55
+            elif m.leg_posture=='digitigrade-standing' and not front:foot_z-=H*.015
+            elif m.leg_posture in('compact-rest','low-standing'):foot_z+=H*.010 if front else -H*.010
+            leg(m,('front' if front else 'hind')+('.left' if s<0 else '.right'),root,(x,H*(.23 if low else .34),z),(x,0,foot_z),legw,col,n in HOOF)
+            if n in(11,14,17,18) and not front:m.ell((x,H*.40,z),(W*.27,H*.32,L*.22),col)
     m.anatomy.update({'legCount':4,'bodyPlan':'quadruped','tailStyle':tk})
     # Long necked ungulates and heavy-headed species have different connected profiles.
     neck= .56 if n in(7,8) else (.95 if n==42 else (.48 if n in(46,47) else .12))
     headr=vec((W*.30,H*.185,L*.16));hc=vec((0,H*(1.04+neck),L*.43+headr[2]*.36))
     if low:hc[1]-=H*.17
     if n in(12,13,16,19,20):hc[1]=H*.78;headr=vec((W*.40,H*.32,L*.21))
+    if crouched:hc[1]=H*.64;headr=vec((W*.34,H*.28,L*.18))
     if n in(35,36,44,45):hc[1]=H*.80;headr=vec((W*.34,H*.25,L*.22));hc[2]=L*.45
     if n==41:hc=vec((0,H*.90,L*.43));headr=vec((W*.40,H*.25,L*.21))
+    if n in(5,6,43):headr=vec((W*.23,H*.145,L*.115))
     ell_between(m,c+[0,H*.04,L*.30],hc,W*(.22 if neck else .29),W*.26,col)
-    m.ell(hc,headr,col,rings=6,sides=12);eyes(m,hc,headr)
+    m.head(hc,headr,CREAM if n==22 else col,rings=6,sides=12)
+    if n==22:
+        regions=[[(vec((s,0,0)),.96),(vec((-s,0,0)),-.47),(vec((0,0,-1)),.1)] for s in(-1,1)]
+        paint_regions(m,hc,headr,regions,DARK)
+    if n==37:
+        regions=[]
+        for s in(-1,1):
+            for yy in(-.40,.12):regions.append([(vec((s,0,0)),.95),(vec((-s,0,0)),-.45),(vec((0,1,0)),yy+.065),(vec((0,-1,0)),-yy+.065),(vec((0,0,-1)),-.20)])
+        paint_regions(m,hc,headr,regions,DARK)
+    if n==39:spots(m,hc,headr,12,DARK)
     sn=hc+[0,-headr[1]*.38,headr[2]*.80];snr=vec((headr[0]*.79,headr[1]*.48,headr[2]*.54))
-    if n in(5,6,43):snr[2]*=1.40;sn[1]-=headr[1]*.28
-    m.ell(sn,snr,PINK if n in(4,45) else col,rings=4,sides=10)
-    if n not in HOOF and n!=41:m.ell(sn+[0,snr[1]*.25,snr[2]*.84],snr*.24,DARK,rings=3,sides=8)
+    if n in(5,6,43):
+        sn=hc+vec((0,-H*.235,L*.235));snr=vec((W*.22,H*.075,L*.075))
+        ell_between(m,hc+[0,H*.025,0],sn,W*.205,W*.17,col,rings=7,sides=12)
+    snr=snr*face_style.muzzle_factors(m.number)
+    m.ell(sn,snr,PINK if n in(4,45) else CREAM if n in(22,37) else col,rings=6,sides=12)
+    if n not in HOOF and n!=41:m.ell(sn+[0,snr[1]*.25,snr[2]*.84],snr*vec((.26,.24,.14)),DARK,rings=4,sides=8)
+    # A readable lower jaw and nostril pair make horse/cattle heads distinct
+    # from a generic round toy muzzle; shallow mouth lines sit on the surface.
     for s in(-1,1):
-        if ek!='none':ear(m,hc+[s*headr[0]*.85,headr[1]*.77,-headr[2]*.05],(headr[0]*.50,headr[1]*(1.8 if ek=='long' else .63),headr[0]*.28),col,'point' if ek=='long' else ek)
+        if n in HOOF or n in(4,44,45):
+            m.ell(sn+[s*snr[0]*.53,snr[1]*.23,snr[2]*.77],snr*vec((.10,.13,.065)),DARK,rings=3,sides=7)
+        rod(m,sn+[s*snr[0]*.67,-snr[1]*.27,snr[2]*.58],sn+[s*snr[0]*.48,-snr[1]*.34,snr[2]*.82],min(W,H)*.007,DARK,sides=6)
+    for s in(-1,1):
+        if ek!='none':ear(m,hc+[s*headr[0]*.85,headr[1]*.77,-headr[2]*.05],(headr[0]*.40,headr[1]*(1.45 if ek=='long' else .49),headr[0]*.22),col,'point' if ek=='long' else ek)
     root=c+[0,H*.05,-r[2]*.96]
     if tk=='ball':m.ell(root,(W*.20,W*.20,W*.20),CREAM)
     elif tk=='paddle':flipper(m,root,root+[0,-H*.55,-L*.44],W*.48,'A4988A')
@@ -60,6 +91,8 @@ def quadruped(n):
         length={'short':.17,'up':.43,'tuft':.52,'mane':.60,'cat':.79,'bush':.73,'thin':.93,'fox':.82,'long':.90,'otter':.74}.get(tk,.55)*L
         thick=W*({'bush':.21,'fox':.25,'otter':.20,'mane':.15}.get(tk,.07))
         pts=[root,root+[0,-H*.12,-length*.45],root+[L*.10,H*(.22 if tk in('up','cat') else -.32),-length]]
+        if tk in('mane','tuft') and n in HOOF:
+            pts=[root,root+[0,-H*.27,-L*.14],root+[L*.07,-H*.72,-L*.21]]
         tube(m,pts,[thick,thick*(1.05 if tk=='fox' else .85),thick*.15],col)
         if tk in('tuft','mane','fox'):
             ell_between(m,vec(pts[-1])+(vec(pts[-2])-pts[-1])*.23,vec(pts[-1])+(vec(pts[-1])-pts[-2])*.07,thick*(.8 if tk=='fox' else .68),thick*(.8 if tk=='fox' else .68),CREAM if tk=='fox' else DARK,4,8)
@@ -91,7 +124,7 @@ def quadruped(n):
         m.feature('등과 옆면의 짧은 방사형 가시')
     if n in(20,):
         for s in(-1,1):m.ell((s*W*.65,H*.18,L*.25),(W*.36,H*.10,L*.17),PINK);m.feature('낮은 원통 몸·넓은 굴파기 앞발·작은 눈')
-    if n in(21,22):
+    if n==21:
         for s in(-1,1):m.ell(hc+[s*headr[0]*.62,headr[1]*.15,headr[2]*.58],headr*vec((.38,.23,.42)),DARK)
         m.feature('눈 주변 마스크·낮고 튼튼한 몸')
     if n in(25,26,28,29):
@@ -130,6 +163,16 @@ def quadruped(n):
     if n in(46,47):
         for z in([-.05] if n==46 else [-L*.22,L*.18]):m.ell((0,H*.99,z),(W*.43,H*.35,L*(.28 if n==46 else .18)),col)
         m.anatomy['humpCount']=1 if n==46 else 2;m.feature('하나의 등혹' if n==46 else '분리된 두 등혹')
+    if n==40:
+        for s in(-1,1):
+            pp=[]
+            for unit in((s*.68,.10,.73),(s*.60,-.30,.74),(s*.52,-.60,.61)):
+                point=hc+headr*norm(unit);point=face_style.surface_point(m,point,(s*.15,0,.99),headr[2]*.95)
+                pp.append(point+vec((0,0,headr[2]*.008)))
+            tube(m,pp,headr[0]*.035,DARK,sides=6)
+        m.feature('얼굴의 검은 눈물선')
+    if n==48:m.ell(hc+[0,headr[1]*.72,0],headr*vec((.78,.32,.58)),'9E9385',rings=5,sides=10)
+    eyes(m,hc,headr)
     m.ref('body-centre',c,'body-reference');m.ref('head',hc,'head-reference')
     if not m.design:m.feature({'flop':'접힌 귀·연결된 네 다리','long':'긴 귀·종별 머리 비율'}.get(ek,'종별 몸 비율·귀·주둥이·꼬리'))
     return m
@@ -150,7 +193,7 @@ def special(n):
         m.feature('뒤로 뻗은 긴 가시·짧은 다리');return m
     m=Animal(n)
     if n==55:
-        m.placement_mode='flight';m.ell((0,.25,0),(.08,.18,.11),BROWN);hc=(0,.42,.08);m.ell(hc,(.08,.08,.07),BROWN);eyes(m,hc,(.08,.08,.07),front=True)
+        m.placement_mode='flight';m.ell((0,.25,0),(.08,.18,.11),BROWN);hc=(0,.42,.08);m.head(hc,(.08,.08,.07),BROWN);eyes(m,hc,(.08,.08,.07),front=True)
         for s in(-1,1):
             ear(m,vec(hc)+[s*.07,.07,0],(.035,.08,.02),BROWN)
             shoulder=vec((s*.04,.34,0));elbow=vec((s*.22,.35,-.04));wrist=vec((s*.35,.36,.09))
@@ -161,7 +204,7 @@ def special(n):
         m.anatomy.update({'wingCount':2,'hindLegCount':2,'bodyPlan':'bat-membrane-wings'});m.feature('손가락 지지 막날개·큰 귀·두 뒷다리');m.ref('flight-centre',(0,.26,0),'flight-centre');return m
     # Upright, seated or hanging body plans, independent of quadruped template.
     configs={49:('C3AE93',(.25,.45,.26),.68,(.13,.18,.16),1.17),50:('B8BEBD',(.25,.30,.22),.36,(.20,.20,.18),.79),51:('B5AEA1',(.20,.28,.30),.63,(.14,.14,.14),.52),56:('BAAA95',(.19,.28,.16),.43,(.15,.16,.14),.86)}
-    col,br,by,hr,hy=configs[n];m.ell((0,by,0),br,col);hc=vec((0,hy,.15));m.ell(hc,hr,col);eyes(m,hc,hr,front=True)
+    col,br,by,hr,hy=configs[n];m.ell((0,by,0),br,col);hc=vec((0,hy,.15));m.head(hc,hr,col);eyes(m,hc,hr,front=True)
     for s in(-1,1):
         ear(m,hc+[s*hr[0]*.92,hr[1]*.47,0],(hr[0]*.50,hr[1]*(1.5 if n==49 else .60),hr[0]*.25),col,'point' if n==49 else 'round')
         if n==51:
@@ -188,7 +231,7 @@ def special(n):
 def quadruped_proxy(n,L,H,W,col):
     # Explicit helper independent of the numbered 48-profile table.
     PROFILES.append((L,H,W,col,'round','thin'))
-    try:m=quadruped(len(PROFILES))
+    try:m=quadruped(len(PROFILES),leg_posture=leg_posture_for(n),asset_number=n)
     finally:PROFILES.pop()
     m.number=n;m.design=[];return m
 
@@ -197,14 +240,14 @@ def marine(n):
     if n in(62,63):
         sea_lion=n==63;L=1.7 if sea_lion else 1.3;c=vec((0,.34,0));r=vec((.29,.31,L*.43));m.ell(c,r,GREY if sea_lion else 'BBC4BF')
         hc=vec((0,.83 if sea_lion else .53,L*.40));hr=vec((.19,.22,.22))
-        ell_between(m,c+[0,.12,L*.22],hc,.19,.21,GREY);m.ell(hc,hr,GREY);eyes(m,hc,hr)
+        ell_between(m,c+[0,.12,L*.22],hc,.19,.21,GREY);m.head(hc,hr,GREY);eyes(m,hc,hr)
         for s in(-1,1):
             flipper(m,(s*.20,.28,L*.20),(s*.53,.035,L*.17),.22,GREY)
             flipper(m,(s*.07,.20,-L*.35),(s*.22,.02,-L*.62),.20,GREY)
             if sea_lion:ear(m,hc+[s*.18,.05,-.08],(.035,.065,.025),GREY)
         m.feature('귀바퀴·세운 가슴·긴 앞지느러미' if sea_lion else '귀바퀴 없는 둥근 머리·짧은 앞지느러미·뒤쪽 뒷지느러미');m.anatomy.update({'foreFlipperCount':2,'hindFlipperCount':2});return m
     if n==64:
-        m.placement_mode='water-surface';m.ell((0,.32,0),(.23,.21,.45),'B5A794');hc=vec((0,.36,.48));hr=(.18,.17,.17);m.ell(hc,hr,CREAM);eyes(m,hc,hr,front=True)
+        m.placement_mode='water-surface';m.ell((0,.32,0),(.23,.21,.45),'B5A794');hc=vec((0,.36,.48));hr=(.18,.17,.17);m.head(hc,hr,CREAM);eyes(m,hc,hr,front=True)
         for s in(-1,1):
             tube(m,[(s*.17,.36,.15),(s*.19,.48,.08),(s*.08,.52,.09)],[.07,.05,.04],BROWN)
             flipper(m,(s*.10,.27,-.32),(s*.22,.30,-.61),.16,BROWN)
@@ -212,23 +255,26 @@ def marine(n):
         tube(m,[(0,.29,-.40),(0,.24,-.70)],[.065,.012],BROWN);m.ref('water-surface',(0,.32,0),'waterline');m.feature('배를 위로 향한 부유 자세·가슴에 모은 앞발·넓은 뒷발');return m
     length={57:2.5,58:6,59:4,60:12,61:22}[n];col={57:'A7BDC4',58:'667780',59:CREAM,60:'99ACB4',61:'A6BCC8'}[n]
     # Design in a two-unit frame, then apply actual relative length once.
-    m.placement_mode='underwater';c=vec((0,.50,0));r=vec((.24,.26,.75));m.ell(c,r,col,rings=7,sides=14)
-    m.ell((0,.48,.57),(.23,.23,.38),col)
+    m.placement_mode='underwater';c=vec((0,.50,0));r=vec({57:(.24,.24,.75),58:(.29,.30,.80),59:(.25,.28,.74),60:(.28,.29,.87),61:(.25,.23,.95)}[n]);m.ell(c,r,col,rings=8,sides=16)
+    m.ell((0,.48,.57),(.26 if n in(60,61) else .23,.19 if n==61 else .23,.47 if n==61 else .38),col)
     if n==57:m.ell((0,.43,.94),(.10,.065,.23),col)
     elif n==59:m.ell((0,.60,.70),(.22,.22,.25),col)
     else:m.ell((0,.43,.81),(.21,.16,.25),col)
     for s in(-1,1):
-        eyeside=(s*.185,.54,.75);m.ell(eyeside,(.018,.018,.018),DARK,rings=3,sides=8)
+        eyeside=(s*.185,.54,.75);m.eye(eyeside,(.018,.018,.018),(s*.95,.10,.30))
         flipper(m,(s*.18,.43,.30),(s*(.70 if n==60 else .48),.19,-.02),.17,col)
     tube(m,[(0,.49,-.59),(0,.47,-.97),(0,.48,-1.13)],[.16,.09,.05],col)
-    for s in(-1,1):flipper(m,(0,.48,-1.08),(s*.38,.48,-1.26),.24,col)
-    if n!=59:sheet(m,[(0,.69,-.12),(0,1.05 if n==58 else .89,-.21),(0,.69,-.45)],.035,col)
+    for s in(-1,1):sheet(m,[(0,.48,-1.08),(s*.26,.48,-1.17),(s*.49,.48,-1.36),(s*.29,.48,-1.32),(s*.045,.48,-1.23)],.018,col)
+    if n!=59:
+        if n in(60,61):sheet(m,[(0,.67,-.45),(0,.81 if n==60 else .76,-.54),(0,.65,-.68)],.027,col)
+        else:sheet(m,[(0,.69,-.12),(0,1.17 if n==58 else .89,-.21),(0,.69,-.45)],.035,col)
+    for x in([-.022,.022] if n in(60,61) else [0]):m.ell((x,.704,.50),(.014,.005,.024),DARK,2,rings=3,sides=8)
     if n==58:
         m.ell((0,.31,.25),(.19,.08,.64),CREAM)
         for s in(-1,1):m.ell((s*.219,.59,.66),(.015,.061,.105),CREAM)
     if n in(60,61):
         for x in(-.10,-.05,0,.05,.10):rod(m,(x,.30,.70),(x,.25,.03),.005,CREAM)
-    m.anatomy.update({'pectoralFinCount':2,'tailFlukePlane':'horizontal-XZ','dorsalFinCount':0 if n==59 else 1})
+    m.anatomy.update({'pectoralFinCount':2,'tailFlukePlane':'horizontal-XZ','dorsalFinCount':0 if n==59 else 1,'blowholeCountRepresented':2 if n in(60,61) else 1})
     m.ref('swim-centre',c,'swim-centre');m.ref('blowhole',(0,.72,.55),'anatomical-reference');m.feature('수평 꼬리지느러미·한 쌍 가슴지느러미·종별 머리와 등지느러미')
     scale_model(m,length/2.62);return m
 

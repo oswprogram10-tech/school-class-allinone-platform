@@ -21,36 +21,36 @@
   "glb": "038-baker/ew3d-c132-baker-001-v1.glb",
   "preview": "038-baker/ew3d-c132-baker-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.7061,
-    "depth": 0.6697,
-    "height": 1.9389
+    "width": 0.7108,
+    "depth": 0.6427,
+    "height": 1.8824
   },
   "nominalBodyHeightGameUnits": 1.732,
-  "triangles": 1562,
-  "bytes": 206816,
+  "triangles": 3476,
+  "bytes": 448208,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.24485862665897284,
-        1.0194114252740911,
-        0.16995469954481263
+        -0.2542328200826793,
+        1.058438679527889,
+        0.15014169659712337
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.24485862665897284,
-        1.0194114252740911,
-        0.16995469954481263
+        0.2542328200826793,
+        1.058438679527889,
+        0.15014169659712337
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.053968840161569526,
-        1.5401107905366413,
-        0.033033753208978806
+        -0.041465891797974955,
+        1.5925351386975013,
+        -0.03869621605041121
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.053968840161569526,
-        1.5401107905366413,
-        0.033033753208978806
+        0.041465891797974955,
+        1.5925351386975013,
+        -0.03869621605041121
       ],
       "kind": "face-reference",
       "normal": [
@@ -75,8 +75,8 @@
     "head": {
       "position": [
         0.0,
-        1.5191229082515867,
-        -0.13986641990123466
+        1.5772811694925406,
+        -0.1715406471809606
       ],
       "kind": "head-reference"
     },
@@ -84,31 +84,31 @@
       "position": [
         0.0,
         0.0,
-        -0.10488661609280997
+        -0.13522167288343498
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.114933641084824,
+        -0.11933377269186986,
         0.0,
-        -0.10488661609280997
+        -0.13522167288343498
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.114933641084824,
+        0.11933377269186986,
         0.0,
-        -0.10488661609280997
+        -0.13522167288343498
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
         0.0,
-        1.0194114252740911,
-        0.43979890035266017
+        1.058438679527889,
+        0.43031664117803514
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -121,7 +121,7 @@
       "position": [
         0.0,
         0.05,
-        0.33485948892738615
+        0.3213597182854584
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,7 +137,8 @@
     "chef 역할 의상",
     "tray 정적 자세",
     "chef 머리 장비",
-    "breadtray 역할 소품"
+    "breadtray 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "chef",
@@ -146,7 +147,7 @@
     "secondary": "none",
     "pose": "tray"
   },
-  "visualSignature": "턱선 길이 머리 · chef 역할 의상 · tray 정적 자세 · chef 머리 장비 · breadtray 역할 소품",
+  "visualSignature": "턱선 길이 머리 · chef 역할 의상 · tray 정적 자세 · chef 머리 장비 · breadtray 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -154,13 +155,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "68eaab3cf2ad312f5249498d9ea461782dbb5157193ffd472c18c9e5fac97f08",
-  "fileSHA256": "b9559b4eea4d5112310ed306dfcc12efd23ed63c8ffe67512f129a1548e34cc2",
+  "geometrySHA256": "df0f59ecb88e5c758397a71feae888e44e58edb67362512b4ddca0b1b3d1b956",
+  "fileSHA256": "47f647f0fb2a561508f0c5b443dbaf75c43aaf444b52f681254e5705e61491bc",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "038-baker/ew3d-c132-baker-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

@@ -30,15 +30,15 @@
     "depth": 0.4528,
     "height": 0.3806
   },
-  "triangles": 1052,
-  "bytes": 142752,
+  "triangles": 2032,
+  "bytes": 267124,
   "frontAxis": "+Z",
   "anchors": {
     "eye.left": {
       "position": [
-        -0.04651316690223599,
-        0.33157044059744467,
-        0.17787959962297464
+        -0.048042863565176536,
+        0.33333723313535285,
+        0.17686284012018003
       ],
       "kind": "eye-reference",
       "normal": [
@@ -49,9 +49,9 @@
     },
     "eye.right": {
       "position": [
-        0.04651316690223599,
-        0.33157044059744467,
-        0.17787959962297464
+        0.045965392845176534,
+        0.33333723313535285,
+        0.17963280108018
       ],
       "kind": "eye-reference",
       "normal": [
@@ -123,9 +123,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "종별 목·부리·접은 날개·발 비율"
+    "종별 목·부리·접은 날개·발 비율",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 70,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
     "eyeCountRepresented": 2,
     "legCount": 2,
     "wingCount": 2,
@@ -136,12 +144,22 @@
   },
   "recommendedDisplayScale": 1.0,
   "appliedScale": 1.0,
-  "geometrySHA256": "0f0429c7207434a38949f271d832eb113ca03127c6dca8160343172494c37b71",
-  "fileSHA256": "b493a763a6c9cc5627e40b01c701724d5d453b6718479f3932ceb63e4ccb85f7",
+  "geometrySHA256": "fe401c57d21f99d18e42969b4f379a930c239102a99eea22a37b175f0c554271",
+  "fileSHA256": "556bb4703384ea46532bb94cd75c81903787d7e15e495085747bbbe78828be54",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "070-pigeon/ew3d-a160-pigeon-001-v1-side.png",
+  "visualSignature": "종별 목·부리·접은 날개·발 비율 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 70,
+    "face": "작고 둥근 옆눈과 짧은 부리의 경계를 정리",
+    "identity": "둥근 머리와 짧은 부리 형태 유지",
+    "caution": "입이나 눈을 사람 얼굴처럼 정면에 모으지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

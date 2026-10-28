@@ -1,0 +1,52 @@
+{
+  "number": 1168,
+  "assetId": "ew3d-bld-cct-t10-08-b-v1",
+  "candidateId": "T10-08",
+  "groupId": "T10",
+  "domain": "교통",
+  "family": "항공 여객·출입",
+  "name": "헬리포트 여객동",
+  "koreanName": "헬리포트 여객동",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "airport",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/복합시설 후보",
+  "visualFocus": "체크인 홀·출도착 분리·탑승동",
+  "sourceRefs": [
+    "aviation",
+    "industry"
+  ],
+  "glb": "T10/ew3d-bld-cct-t10-08-b-v1.glb",
+  "preview": "T10/ew3d-bld-cct-t10-08-b-v1-preview.png",
+  "rearPreview": "T10/ew3d-bld-cct-t10-08-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 12.6828,
+    "depth": 8.7213,
+    "height": 4.0983
+  },
+  "dimensions": {
+    "width": 12.6828,
+    "depth": 8.7213,
+    "height": 4.0983
+  },
+  "entrance": {
+    "x": 0.075,
+    "y": 0.18,
+    "z": 4.51065,
+    "side": "+Z"
+  },
+  "triangles": 756,
+  "bytes": 101580,
+  "geometrySHA256": "036131de22c0f4b456e2becbb2f73e5c8383a35878603564f8b86d37d25c1cd2",
+  "fileSHA256": "8c8dabae2a2e77253551dcb412fa645f37219f063e9fff4c9823e3895cae5337",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

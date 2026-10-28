@@ -21,36 +21,36 @@
   "glb": "076-plumbing-technician/ew3d-c132-plumbing-technician-001-v1.glb",
   "preview": "076-plumbing-technician/ew3d-c132-plumbing-technician-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.7581,
-    "depth": 0.4404,
-    "height": 1.7469
+    "width": 0.7773,
+    "depth": 0.3423,
+    "height": 1.733
   },
   "nominalBodyHeightGameUnits": 1.696,
-  "triangles": 1030,
-  "bytes": 140168,
+  "triangles": 2944,
+  "bytes": 381584,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.2723876933206803,
-        0.9101442585112521,
-        0.07339873052510099
+        -0.2819723204121982,
+        0.9449883170570967,
+        0.07158540530824996
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.2854426586700871,
-        0.9101442585112521,
-        0.12722446624350836
+        0.2972140674615062,
+        0.9449883170570967,
+        0.12747181115571266
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.060999349408389476,
-        1.5080992498557413,
-        0.17909290248124637
+        -0.048224887664010556,
+        1.5594339464382003,
+        0.13562106524474266
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.044694822547755926,
-        1.5080992498557413,
-        0.17909290248124637
+        0.032983140614702526,
+        1.5594339464382003,
+        0.13562106524474266
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.008152263430316775,
-        1.487547605308713,
-        0.009786497403346806
+        -0.007620873524654015,
+        1.5444970343298785,
+        0.0055378347612485695
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.008152263430316775,
+        -0.007620873524654015,
         0.0,
-        0.0440392383150606
+        0.04110191120963393
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.12069698356880494,
+        -0.12447426756934878,
         0.0,
-        0.0440392383150606
+        0.04110191120963393
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.10439245670817139,
+        0.10923252052004075,
         0.0,
-        0.0440392383150606
+        0.04110191120963393
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.008152263430316775,
-        0.9982227351413733,
-        0.577403346797461
+        -0.007620873524654015,
+        1.0364387993529447,
+        0.5948853873344916
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.008152263430316775,
+        -0.007620873524654015,
         0.05,
-        0.22019619157530293
+        0.17116481936372896
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -139,7 +139,8 @@
     "helmet 머리 장비",
     "toolbelt 착용 소품",
     "wrench 손 도구",
-    "wrench 역할 소품"
+    "wrench 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "coverall",
@@ -148,7 +149,7 @@
     "secondary": "toolbelt",
     "pose": "single"
   },
-  "visualSignature": "짧은 머리 · coverall 역할 의상 · single 정적 자세 · helmet 머리 장비 · toolbelt 착용 소품 · wrench 손 도구 · wrench 역할 소품",
+  "visualSignature": "짧은 머리 · coverall 역할 의상 · single 정적 자세 · helmet 머리 장비 · toolbelt 착용 소품 · wrench 손 도구 · wrench 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -156,13 +157,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "ea23e2e20f06172959819bbf1793f23579e54f730887e7b5731dc9430d5bbf48",
-  "fileSHA256": "1b7e959fa3bf5ec95dd702f8469568c01e168db982d6a57e6aac6feb1cd9e866",
+  "geometrySHA256": "2976b78b4b921589a68381c077c5439c5846098b2971bd0e399c1cb63bff800a",
+  "fileSHA256": "3724b64495c357e96d1d2cd329d98369005633325eca21803dff711bfc5d5725",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "076-plumbing-technician/ew3d-c132-plumbing-technician-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

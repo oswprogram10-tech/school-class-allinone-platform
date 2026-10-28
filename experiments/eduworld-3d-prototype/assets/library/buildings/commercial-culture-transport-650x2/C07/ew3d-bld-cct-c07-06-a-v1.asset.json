@@ -1,0 +1,52 @@
+{
+  "number": 155,
+  "assetId": "ew3d-bld-cct-c07-06-a-v1",
+  "candidateId": "C07-06",
+  "groupId": "C07",
+  "domain": "상업·생활",
+  "family": "의류·패션·잡화",
+  "name": "빈티지 의류점",
+  "koreanName": "빈티지 의류점",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "shop",
+  "interiorType": "shop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "유리 전면·마네킹 진열·넓은 간판부",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C07/ew3d-bld-cct-c07-06-a-v1.glb",
+  "preview": "C07/ew3d-bld-cct-c07-06-a-v1-preview.png",
+  "rearPreview": "C07/ew3d-bld-cct-c07-06-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.44,
+    "depth": 4.33,
+    "height": 3.33
+  },
+  "dimensions": {
+    "width": 5.44,
+    "depth": 4.33,
+    "height": 3.33
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.935,
+    "side": "+Z"
+  },
+  "triangles": 618,
+  "bytes": 84096,
+  "geometrySHA256": "cd89f4cd5ca7aec30497752143abe5f5042db162e96312ac6bbbd8151263352c",
+  "fileSHA256": "60073cbb79b00e31b8d4fcf79f6e4110db8a659f7367606e26822b50dcde9ca2",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

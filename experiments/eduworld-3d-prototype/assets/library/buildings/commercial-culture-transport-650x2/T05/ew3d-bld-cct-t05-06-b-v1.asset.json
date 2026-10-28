@@ -1,0 +1,52 @@
+{
+  "number": 1060,
+  "assetId": "ew3d-bld-cct-t05-06-b-v1",
+  "candidateId": "T05-06",
+  "groupId": "T05",
+  "domain": "교통",
+  "family": "철도 정비·운영",
+  "name": "철도 신호취급소",
+  "koreanName": "철도 신호취급소",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "utility",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "다중 선로문·긴 정비베이·작업 피트",
+  "sourceRefs": [
+    "rail",
+    "transport"
+  ],
+  "glb": "T05/ew3d-bld-cct-t05-06-b-v1.glb",
+  "preview": "T05/ew3d-bld-cct-t05-06-b-v1-preview.png",
+  "rearPreview": "T05/ew3d-bld-cct-t05-06-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.7832,
+    "depth": 4.1217,
+    "height": 3.9
+  },
+  "dimensions": {
+    "width": 6.7832,
+    "depth": 4.1217,
+    "height": 3.9
+  },
+  "entrance": {
+    "x": -0.2856,
+    "y": 0.18,
+    "z": 1.76085,
+    "side": "+Z"
+  },
+  "triangles": 458,
+  "bytes": 64012,
+  "geometrySHA256": "b071d7d79d0dd566d45d354f79aa88ca74a37498332cbf09e1c6e4b484634be2",
+  "fileSHA256": "29a4b085f8fd916215d91f4b9e58be02d03cdb7dc7e578839db14f7ad64b051f",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

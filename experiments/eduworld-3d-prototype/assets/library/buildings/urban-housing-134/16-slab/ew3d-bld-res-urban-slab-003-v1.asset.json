@@ -1,0 +1,82 @@
+{
+  "number": 53,
+  "typeNumber": 16,
+  "family": "slab",
+  "typeName": "판상형 아파트",
+  "groupNumber": 3,
+  "group": "저층~고층 공동주택",
+  "variant": 3,
+  "variantName": "분절 입면",
+  "name": "판상형 아파트 · 분절 입면",
+  "features": "분절 입면",
+  "assetId": "ew3d-bld-res-urban-slab-003-v1",
+  "glb": "16-slab/ew3d-bld-res-urban-slab-003-v1.glb",
+  "dimensions": {
+    "width": 7.9,
+    "depth": 4.72,
+    "height": 13.64
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 2.28,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 7904,
+  "bytes": 1002512,
+  "geometrySHA256": "d00184d06544ed3176833a203bfaa76d428c151c05f5c1740d032499c07fd5f0",
+  "fileSHA256": "84a17feeb777c89a80058c746a4bd26707f3d6d18a37780b5e736d93522834f6",
+  "preview": "16-slab/ew3d-bld-res-urban-slab-003-v1-oblique.png",
+  "frontPreview": "16-slab/ew3d-bld-res-urban-slab-003-v1-front.png",
+  "sidePreview": "16-slab/ew3d-bld-res-urban-slab-003-v1-side.png",
+  "koreanName": "판상형 아파트",
+  "englishName": "urban slab structure 3",
+  "dimensionsGameUnits": {
+    "width": 7.9,
+    "depth": 4.72,
+    "height": 13.64
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        6.76,
+        -0.26
+      ],
+      "size": [
+        7.5,
+        13.2,
+        3.8
+      ],
+      "rotation": 0,
+      "floors": 8
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 16,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

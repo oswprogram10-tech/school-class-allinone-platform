@@ -27,58 +27,84 @@
   "preview": "151-dragonfly/ew3d-a160-dragonfly-001-v1-preview.png",
   "dimensionsGameUnits": {
     "width": 0.0839,
-    "depth": 0.0721,
-    "height": 0.0239
+    "depth": 0.0709,
+    "height": 0.0243
   },
-  "triangles": 1792,
-  "bytes": 235308,
+  "triangles": 3008,
+  "bytes": 391232,
   "frontAxis": "+Z",
   "anchors": {
+    "eye.left": {
+      "position": [
+        -0.009093753620154722,
+        0.01599409581387771,
+        0.025233333502891604
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.8575365629190411,
+        0.10088665446106367,
+        0.5044332723053183
+      ]
+    },
     "leg.-1.0": {
       "position": [
         -0.019692307692307693,
-        0.00017140278041444463,
-        0.022412206912736033
+        0.00013730426484741194,
+        0.02183632087611822
       ],
       "kind": "limb-tip"
     },
     "leg.-1.1": {
       "position": [
         -0.019692307692307693,
-        0.00017140278041444463,
-        0.00948912998965911
+        0.00013730426484741194,
+        0.008913243953041296
       ],
       "kind": "limb-tip"
     },
     "leg.-1.2": {
       "position": [
         -0.019692307692307693,
-        0.00017140278041444463,
-        -0.003433946933417812
+        0.00013730426484741194,
+        -0.004009832970035626
       ],
       "kind": "limb-tip"
+    },
+    "eye.right": {
+      "position": [
+        0.008352412192022648,
+        0.01599409581387771,
+        0.026493613930716135
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.8575365629190411,
+        0.10088665446106367,
+        0.5044332723053183
+      ]
     },
     "leg.1.0": {
       "position": [
         0.019692307692307693,
-        0.00017140278041444463,
-        0.022412206912736033
+        0.00013730426484741194,
+        0.02183632087611822
       ],
       "kind": "limb-tip"
     },
     "leg.1.1": {
       "position": [
         0.019692307692307693,
-        0.00017140278041444463,
-        0.00948912998965911
+        0.00013730426484741194,
+        0.008913243953041296
       ],
       "kind": "limb-tip"
     },
     "leg.1.2": {
       "position": [
         0.019692307692307693,
-        0.00017140278041444463,
-        -0.003433946933417812
+        0.00013730426484741194,
+        -0.004009832970035626
       ],
       "kind": "limb-tip"
     },
@@ -101,8 +127,8 @@
     "front-direction": {
       "position": [
         0.0,
-        0.0119626244671303,
-        0.036049331548802424
+        0.012165807119920156,
+        0.03546731511781776
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -121,9 +147,17 @@
     "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "designFeatures": [
-    "네 가는 날개·큰 겹눈·길고 가는 분절 배"
+    "네 가는 날개·큰 겹눈·길고 가는 분절 배",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
   ],
   "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 151,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.1,
+    "eyeStyle": "faceted compound eye with small reflection",
     "bodyPlan": "adult-insect",
     "legCount": 6,
     "antennaCount": 2,
@@ -132,12 +166,22 @@
   },
   "recommendedDisplayScale": 3.5743259808064045,
   "appliedScale": 1.0,
-  "geometrySHA256": "9da094bdd6241fd6a78fa39d203fdf750c041521a0c4c75048fdcd55d53263cd",
-  "fileSHA256": "964e4d3671f598f00cca66888b9f2dbd7ff74dd7a790b4970b81d7e13f9ab36a",
+  "geometrySHA256": "66f3a9bf0ab5d73a437d192e475f2683c7b55946fc37c85daa541b72b52e3198",
+  "fileSHA256": "08552d6ee3de71557951f3e2b5b43c97f4d93f4927bb48b46059eb95418090e8",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
-  }
+  },
+  "sidePreview": "151-dragonfly/ew3d-a160-dragonfly-001-v1-side.png",
+  "visualSignature": "네 가는 날개·큰 겹눈·길고 가는 분절 배 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 151,
+    "face": "큰 겹눈의 둥근 윤곽을 강조하고 색 대비 조정",
+    "identity": "긴 배와 두 쌍의 가는 날개를 유지",
+    "caution": "겹눈을 작은 동공 두 개로 축소하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

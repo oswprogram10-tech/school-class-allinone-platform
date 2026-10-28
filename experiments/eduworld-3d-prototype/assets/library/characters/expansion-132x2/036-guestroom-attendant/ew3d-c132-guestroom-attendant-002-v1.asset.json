@@ -21,36 +21,36 @@
   "glb": "036-guestroom-attendant/ew3d-c132-guestroom-attendant-002-v1.glb",
   "preview": "036-guestroom-attendant/ew3d-c132-guestroom-attendant-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.8875,
-    "depth": 0.3978,
+    "width": 0.9186,
+    "depth": 0.3501,
     "height": 1.73
   },
   "nominalBodyHeightGameUnits": 1.73,
-  "triangles": 978,
-  "bytes": 133508,
+  "triangles": 2892,
+  "bytes": 374916,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.3898240046162723,
-        1.2178880553952682,
-        0.10656520484708597
+        -0.40616574702193553,
+        1.264513809837637,
+        0.09196968276026501
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.33891229082515867,
-        0.9283900750144258,
-        0.10656520484708597
+        0.35046956542189645,
+        0.9639326583188546,
+        0.09196968276026501
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.014474899019042115,
-        1.5383323716099249,
-        0.15947345643392957
+        -0.0018944630964667156,
+        1.5906961835719848,
+        0.10028230632985341
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.09333814195037507,
-        1.5383323716099249,
-        0.15947345643392957
+        0.08094155631519226,
+        1.5906961835719848,
+        0.10028230632985341
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        0.03943162146566648,
-        1.5173687247547605,
-        -0.013227062896710898
+        0.039523546609362775,
+        1.5754598286501706,
+        -0.03240872476474846
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        0.03943162146566648,
+        0.039523546609362775,
         0.0,
-        0.021712348528563193
+        0.0038683107633804767
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.09333814195037507,
+        -0.09832918839752716,
         0.0,
-        -0.03319244085401037
+        -0.0531384593522507
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.17220138488170803,
+        0.1773762816162527,
         0.0,
-        0.07661713791113675
+        0.06087508087901165
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        0.03943162146566648,
-        1.0182342758222735,
-        0.565768897864974
+        0.039523546609362775,
+        1.0572164639626145,
+        0.5687535782728167
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        0.03943162146566648,
+        0.039523546609362775,
         0.05,
-        0.19890507789959605
+        0.1750707581959389
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,7 +137,8 @@
     "coverall 역할 의상",
     "single 정적 자세",
     "pouch 착용 소품",
-    "towel 역할 소품"
+    "towel 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "coverall",
@@ -146,7 +147,7 @@
     "secondary": "pouch",
     "pose": "single"
   },
-  "visualSignature": "턱선 길이 머리 · coverall 역할 의상 · single 정적 자세 · pouch 착용 소품 · towel 역할 소품",
+  "visualSignature": "턱선 길이 머리 · coverall 역할 의상 · single 정적 자세 · pouch 착용 소품 · towel 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -154,13 +155,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "855cc14bef6336434a31d678f10fc74611f5b21b155d5fe64f78cb822c1c6557",
-  "fileSHA256": "d73782fc6f958cc0c6beb3e7bc9820302ce8f97323921eaad44fb05b5ef69f9f",
+  "geometrySHA256": "72ca051c3f2dbdcb434f575013c6334c93bce3273b7be05c48cf0c4e34634ba7",
+  "fileSHA256": "cb2a4b8b544018367e5c5b343a78d10217729f54d1ee23fcea2e020d8ea5ae26",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "036-guestroom-attendant/ew3d-c132-guestroom-attendant-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

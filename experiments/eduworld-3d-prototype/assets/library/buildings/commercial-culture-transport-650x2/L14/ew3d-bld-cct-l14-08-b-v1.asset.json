@@ -1,0 +1,52 @@
+{
+  "number": 828,
+  "assetId": "ew3d-bld-cct-l14-08-b-v1",
+  "candidateId": "L14-08",
+  "groupId": "L14",
+  "domain": "문화·여가",
+  "family": "수영·물놀이",
+  "name": "어린이 물놀이장 관리동",
+  "koreanName": "어린이 물놀이장 관리동",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "aquatic",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물/복합시설 후보",
+  "visualFocus": "장스팬 지붕·수조·탈의·설비동",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L14/ew3d-bld-cct-l14-08-b-v1.glb",
+  "preview": "L14/ew3d-bld-cct-l14-08-b-v1-preview.png",
+  "rearPreview": "L14/ew3d-bld-cct-l14-08-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 10.9444,
+    "depth": 10.5871,
+    "height": 4.8983
+  },
+  "dimensions": {
+    "width": 10.9444,
+    "depth": 10.5871,
+    "height": 4.8983
+  },
+  "entrance": {
+    "x": -1.7679,
+    "y": 0.18,
+    "z": 4.84355,
+    "side": "+Z"
+  },
+  "triangles": 1160,
+  "bytes": 152520,
+  "geometrySHA256": "f0866c8a7207e68950e22702569f1710d622edeb1d536f1de0e73b959a5490d2",
+  "fileSHA256": "f0b713b6c81752996d853485133c736748f145fd23d53e205acf1b835931fa80",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

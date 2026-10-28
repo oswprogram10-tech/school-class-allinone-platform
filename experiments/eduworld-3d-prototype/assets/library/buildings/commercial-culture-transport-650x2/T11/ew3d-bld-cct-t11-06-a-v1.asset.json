@@ -1,0 +1,52 @@
+{
+  "number": 1183,
+  "assetId": "ew3d-bld-cct-t11-06-a-v1",
+  "candidateId": "T11-06",
+  "groupId": "T11",
+  "domain": "교통",
+  "family": "항공 정비·관제·지원",
+  "name": "공항소방대 건물",
+  "koreanName": "공항소방대 건물",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "garage",
+  "interiorType": "workshop",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "초대형 격납문·시야 확보·특수 설비",
+  "sourceRefs": [
+    "aviation",
+    "industry"
+  ],
+  "glb": "T11/ew3d-bld-cct-t11-06-a-v1.glb",
+  "preview": "T11/ew3d-bld-cct-t11-06-a-v1-preview.png",
+  "rearPreview": "T11/ew3d-bld-cct-t11-06-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.1,
+    "depth": 7.302,
+    "height": 4.1983
+  },
+  "dimensions": {
+    "width": 7.1,
+    "depth": 7.302,
+    "height": 4.1983
+  },
+  "entrance": {
+    "x": -2.9,
+    "y": 0.18,
+    "z": 3.604,
+    "side": "+Z"
+  },
+  "triangles": 462,
+  "bytes": 64460,
+  "geometrySHA256": "85012be632c04e81dd704a770c04629a0ac1f468b70392c5e80c8275f71c06f2",
+  "fileSHA256": "88be75b619fda3591e1eb143dea79778e695e51f5d816f2ddf9d88209cd3a145",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

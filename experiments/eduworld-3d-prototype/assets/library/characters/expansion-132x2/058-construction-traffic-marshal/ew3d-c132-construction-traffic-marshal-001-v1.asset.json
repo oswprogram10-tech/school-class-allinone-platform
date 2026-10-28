@@ -21,36 +21,36 @@
   "glb": "058-construction-traffic-marshal/ew3d-c132-construction-traffic-marshal-001-v1.glb",
   "preview": "058-construction-traffic-marshal/ew3d-c132-construction-traffic-marshal-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.9334,
-    "depth": 0.4497,
-    "height": 1.784
+    "width": 0.965,
+    "depth": 0.3496,
+    "height": 1.7698
   },
   "nominalBodyHeightGameUnits": 1.732,
-  "triangles": 1114,
-  "bytes": 150792,
+  "triangles": 3028,
+  "bytes": 392176,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.3578091195609766,
-        0.9294633583381419,
-        0.07495672244662435
+        -0.3735769696243484,
+        0.965047031334252,
+        0.07310490683601939
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.21186197103336843,
-        0.9294633583381419,
-        0.1299249855741489
+        0.2179034689353544,
+        0.965047031334252,
+        0.13017758073213104
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.14193375891469845,
-        1.5401107905366413,
-        0.18289440276976338
+        -0.13486791684141147,
+        1.5925351386975013,
+        0.1384998142711641
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        -0.0339960785915594,
-        1.5401107905366413,
-        0.18289440276976338
+        -0.05193613324546158,
+        1.5925351386975013,
+        0.1384998142711641
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.08796491875312892,
-        1.5191229082515867,
-        0.009994229659549922
+        -0.09340202504343653,
+        1.5772811694925406,
+        0.0056553831406146865
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.08796491875312892,
+        -0.09340202504343653,
         0.0,
-        0.04497403346797462
+        0.0419743574381403
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.2028985598379529,
+        -0.21273579773530638,
         0.0,
-        0.04497403346797462
+        0.0419743574381403
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.026968722331695075,
+        0.025931747648433326,
         0.0,
-        0.04497403346797462
+        0.0419743574381403
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.08796491875312892,
-        1.0194114252740911,
-        0.5896595499134447
+        -0.09340202504343653,
+        1.058438679527889,
+        0.6075126714996104
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.08796491875312892,
+        -0.09340202504343653,
         0.05,
-        0.22487016733987303
+        0.17479803486909112
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -139,7 +139,8 @@
     "helmet 머리 장비",
     "utility 착용 소품",
     "flag 손 도구",
-    "flag 역할 소품"
+    "flag 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "vest",
@@ -148,7 +149,7 @@
     "secondary": "utility",
     "pose": "single"
   },
-  "visualSignature": "턱선 길이 머리 · vest 역할 의상 · single 정적 자세 · helmet 머리 장비 · utility 착용 소품 · flag 손 도구 · flag 역할 소품",
+  "visualSignature": "턱선 길이 머리 · vest 역할 의상 · single 정적 자세 · helmet 머리 장비 · utility 착용 소품 · flag 손 도구 · flag 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -156,13 +157,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "5c9be74e8c6d693db4837b0ba122cf5f9e8fdd42a1ca1935386633a2851daf96",
-  "fileSHA256": "f34ae03854e73924de9ac3087ade04604fbd870f1228a2207ca790d514c1dece",
+  "geometrySHA256": "fdb53390f2c6881765279fa15c58c84658705c132fa4da751b8b8c022c57ce0b",
+  "fileSHA256": "3dde6fcc4fbfa0a5da32eb70958b7da626a65d9a9fff37964cabab2348253251",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "058-construction-traffic-marshal/ew3d-c132-construction-traffic-marshal-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

@@ -1,0 +1,179 @@
+{
+  "candidateId": "CUL-11",
+  "assetId": "ew3d-landmark-cul-11-v1",
+  "phase": 4,
+  "koreanName": "동대문디자인플라자",
+  "englishName": "Dongdaemun Design Plaza DDP",
+  "group": "현대 문화건축",
+  "glb": "CUL-11/ew3d-landmark-cul-11-v1.glb",
+  "preview": "CUL-11/ew3d-landmark-cul-11-v1-preview.png",
+  "sidePreview": "CUL-11/ew3d-landmark-cul-11-v1-side.png",
+  "rearPreview": "CUL-11/ew3d-landmark-cul-11-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 14.4,
+    "depth": 13.2,
+    "height": 5.7907
+  },
+  "triangles": 14304,
+  "bytes": 1811136,
+  "fileSHA256": "74e654d6b5bb7d3cb9184d6a03ffa8f83370c10954e129cb3791c070c7ee0a39",
+  "geometrySHA256": "43840cf68d7b2f5a8d65418d99d15b753f486ebd0f227b39d42cd508f65be43a",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 6.29239,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "culture",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "연결된 큰 곡면 몸체·입구 틈",
+    "큰 매스의 연결과 입구 음영을 우선 표현",
+    "연결 본체 범위 지정; 공원 별도"
+  ],
+  "landmarkStructure": {
+    "connectedStreamlinedBodies": 3,
+    "silverPanelSeams": true,
+    "recessedEntry": true,
+    "scope": "connected exhibition core; park excluded"
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://english.seoul.go.kr/seoul-policy-archive/dongdaemun-design-plaza/"
+  ],
+  "sourceScope": "연결 본체 범위 지정; 공원 별도",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "cul-11-flow",
+    "description": "은빛 곡면에 매립하는 둥근 테두리 현관",
+    "kind": "flow",
+    "canopy": "wave",
+    "surround": "silver",
+    "leafMaterial": "blueframe",
+    "leafWidth": 1.75,
+    "leafHeight": 1.85,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.105,
+      6.172386197294411
+    ],
+    "portalBounds": {
+      "min": [
+        -1.055,
+        0.18,
+        5.785
+      ],
+      "max": [
+        1.055,
+        2.2500000000000004,
+        6.097386197294411
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.665,
+        0.34,
+        5.925
+      ],
+      [
+        -0.665,
+        0.65,
+        5.925
+      ],
+      [
+        -0.665,
+        1.05,
+        5.925
+      ],
+      [
+        -0.665,
+        1.5,
+        5.925
+      ],
+      [
+        -0.665,
+        1.85,
+        5.925
+      ],
+      [
+        0.0,
+        0.34,
+        5.977386197294411
+      ],
+      [
+        0.0,
+        0.65,
+        5.938890025448925
+      ],
+      [
+        0.0,
+        1.05,
+        5.925
+      ],
+      [
+        0.0,
+        1.5,
+        5.925
+      ],
+      [
+        0.0,
+        1.85,
+        5.925
+      ],
+      [
+        0.665,
+        0.34,
+        5.972363110164457
+      ],
+      [
+        0.665,
+        0.65,
+        5.950848146111617
+      ],
+      [
+        0.665,
+        1.05,
+        5.925
+      ],
+      [
+        0.665,
+        1.5,
+        5.925
+      ],
+      [
+        0.665,
+        1.85,
+        5.925
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 13836,
+      "matchedOriginalBodyTriangles": 13836,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.10600000000000032
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      6.619
+    ]
+  }
+}

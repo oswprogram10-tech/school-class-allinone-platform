@@ -1,0 +1,52 @@
+{
+  "number": 1201,
+  "assetId": "ew3d-bld-cct-t12-03-a-v1",
+  "candidateId": "T12-03",
+  "groupId": "T12",
+  "domain": "교통",
+  "family": "항만·수상 여객",
+  "name": "크루즈 터미널",
+  "koreanName": "크루즈 터미널",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "ferry",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/승하차 구조물",
+  "visualFocus": "수변 높이·대합실·갱웨이·검표",
+  "sourceRefs": [
+    "port",
+    "industry"
+  ],
+  "glb": "T12/ew3d-bld-cct-t12-03-a-v1.glb",
+  "preview": "T12/ew3d-bld-cct-t12-03-a-v1-preview.png",
+  "rearPreview": "T12/ew3d-bld-cct-t12-03-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 10.58,
+    "depth": 7.46,
+    "height": 3.23
+  },
+  "dimensions": {
+    "width": 10.58,
+    "depth": 7.46,
+    "height": 3.23
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.85,
+    "side": "+Z"
+  },
+  "triangles": 960,
+  "bytes": 127192,
+  "geometrySHA256": "ea0f143affa5b5eacf1bddd44664a3ea3ed2e3c989ad5cdc7a737636cb30ef17",
+  "fileSHA256": "f44d306bf2d5ff13ace3debe722b29f697677f86b73933bfe6dceab19b84d956",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

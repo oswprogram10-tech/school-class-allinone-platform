@@ -1,0 +1,177 @@
+{
+  "candidateId": "SKY-03",
+  "assetId": "ew3d-landmark-sky-03-v1",
+  "phase": 2,
+  "koreanName": "타이베이 101",
+  "englishName": "Taipei 101",
+  "group": "마천루·고층",
+  "glb": "SKY-03/ew3d-landmark-sky-03-v1.glb",
+  "preview": "SKY-03/ew3d-landmark-sky-03-v1-preview.png",
+  "sidePreview": "SKY-03/ew3d-landmark-sky-03-v1-side.png",
+  "rearPreview": "SKY-03/ew3d-landmark-sky-03-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.8,
+    "depth": 6.8,
+    "height": 33.0
+  },
+  "triangles": 3640,
+  "bytes": 467136,
+  "fileSHA256": "0770905a52e97d75364f88bf02ac5dcd181e1a3d7b5c40238bdae633eee881c0",
+  "geometrySHA256": "ad8499b7d7728469aa1daa1aecc6da9b74bc55ae656e978806b4b2466f40622f",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 3.215,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "office",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "벌어지는 층군 적층",
+    "단계별 덩어리와 모서리 장식을 우선 표현",
+    "본체 한 동"
+  ],
+  "landmarkStructure": {
+    "flaredGroups": 8,
+    "cornerOrnaments": true
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.cylee.com/project/Taipei-101"
+  ],
+  "sourceScope": "본체 한 동",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "sky-03-tiered",
+    "description": "옥색 수평 처마와 층단 문틀",
+    "kind": "tiered",
+    "canopy": "stepped",
+    "surround": "jade",
+    "leafMaterial": "glassdeep",
+    "leafWidth": 1.45,
+    "leafHeight": 1.9,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.13,
+      3.095
+    ],
+    "portalBounds": {
+      "min": [
+        -0.905,
+        0.18,
+        2.76
+      ],
+      "max": [
+        0.905,
+        2.3000000000000003,
+        3.02
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.5509999999999999,
+        0.34,
+        2.9
+      ],
+      [
+        -0.5509999999999999,
+        0.65,
+        2.9
+      ],
+      [
+        -0.5509999999999999,
+        1.05,
+        2.9
+      ],
+      [
+        -0.5509999999999999,
+        1.5,
+        2.9
+      ],
+      [
+        -0.5509999999999999,
+        1.85,
+        2.9
+      ],
+      [
+        0.0,
+        0.34,
+        2.9
+      ],
+      [
+        0.0,
+        0.65,
+        2.9
+      ],
+      [
+        0.0,
+        1.05,
+        2.9
+      ],
+      [
+        0.0,
+        1.5,
+        2.9
+      ],
+      [
+        0.0,
+        1.85,
+        2.9
+      ],
+      [
+        0.5509999999999999,
+        0.34,
+        2.9
+      ],
+      [
+        0.5509999999999999,
+        0.65,
+        2.9
+      ],
+      [
+        0.5509999999999999,
+        1.05,
+        2.9
+      ],
+      [
+        0.5509999999999999,
+        1.5,
+        2.9
+      ],
+      [
+        0.5509999999999999,
+        1.85,
+        2.9
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 3448,
+      "matchedOriginalBodyTriangles": 3448,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.1060000000000001
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      3.4189999999999996
+    ]
+  }
+}

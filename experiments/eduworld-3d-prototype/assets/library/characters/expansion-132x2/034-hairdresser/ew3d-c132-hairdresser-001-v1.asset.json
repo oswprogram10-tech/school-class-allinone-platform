@@ -21,36 +21,36 @@
   "glb": "034-hairdresser/ew3d-c132-hairdresser-001-v1.glb",
   "preview": "034-hairdresser/ew3d-c132-hairdresser-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.7822,
-    "depth": 0.3713,
+    "width": 0.802,
+    "depth": 0.3152,
     "height": 1.75
   },
   "nominalBodyHeightGameUnits": 1.75,
-  "triangles": 1118,
-  "bytes": 151100,
+  "triangles": 3032,
+  "bytes": 392492,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.281060414688202,
-        0.9391229082515868,
-        0.06779328377057316
+        -0.2909502126894733,
+        0.9750763884728296,
+        0.05485591037085852
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.2945310452079319,
-        0.9391229082515868,
-        0.12333281060265625
+        0.30667725121322864,
+        0.9750763884728296,
+        0.11252171829129468
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.0629415456749302,
-        1.5561165608770915,
-        0.17685271827720903
+        -0.04976034988916181,
+        1.6090857348271521,
+        0.12093044155532917
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.046117888831705686,
-        1.5561165608770915,
-        0.17685271827720903
+        0.03403331136540652,
+        1.6090857348271521,
+        0.12093044155532917
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        -0.008411828421612255,
-        1.5349105597230237,
-        0.0021556611508385948
+        -0.007863519261877644,
+        1.593673237073872,
+        -0.01329458989874785
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        -0.008411828421612255,
+        -0.007863519261877644,
         0.0,
-        0.037498996407618744
+        0.023401833323347894
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.12453992997960418,
+        -0.12843748127733506,
         0.0,
-        0.037498996407618744
+        0.023401833323347894
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.10771627313637967,
+        0.11271044275357978,
         0.0,
-        0.037498996407618744
+        0.023401833323347894
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        -0.008411828421612255,
-        1.0300057703404502,
-        0.5878452168346238
+        -0.007863519261877644,
+        1.0694386196153616,
+        0.5948175663531243
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        -0.008411828421612255,
+        -0.007863519261877644,
         0.05,
-        0.18566892049947875
+        0.1576058953927266
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,7 +137,8 @@
     "apron 역할 의상",
     "single 정적 자세",
     "toolbelt 착용 소품",
-    "comb 역할 소품"
+    "comb 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "apron",
@@ -146,7 +147,7 @@
     "secondary": "toolbelt",
     "pose": "single"
   },
-  "visualSignature": "턱선 길이 머리 · apron 역할 의상 · single 정적 자세 · toolbelt 착용 소품 · comb 역할 소품",
+  "visualSignature": "턱선 길이 머리 · apron 역할 의상 · single 정적 자세 · toolbelt 착용 소품 · comb 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -154,13 +155,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "7e302e35d13a53479c9c3bcaa9bf28b742207b1fce78338dfa319347e446a67b",
-  "fileSHA256": "bbeac80b2c9503459e6c6952405923db18553e1c4cef7fab1164b56dd33e45cb",
+  "geometrySHA256": "bbf4f2d378fe605e25da59f177bd33124befdeb815d06b704c25f19368a2da85",
+  "fileSHA256": "81264928ec5649da41c22b322c992c66fa6f7203990be65774e48a1e7caa90d9",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "034-hairdresser/ew3d-c132-hairdresser-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

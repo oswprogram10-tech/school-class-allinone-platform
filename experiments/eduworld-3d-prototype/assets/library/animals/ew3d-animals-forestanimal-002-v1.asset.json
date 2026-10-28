@@ -10,26 +10,254 @@
   "glb": "animals/ew3d-animals-forestanimal-002-v1.glb",
   "preview": "animals/ew3d-animals-forestanimal-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.5883,
-    "depth": 2.031,
-    "height": 1.2
+    "width": 0.2607,
+    "depth": 1.4152,
+    "height": 0.5875
   },
-  "triangles": 836,
-  "bytes": 111088,
-  "geometrySHA256": "762a71987b22e4e7460f3e08b1705be9f1d0c5d0f40b760a64cf6ca301627065",
-  "fileSHA256": "55367f367c97b5444081bf1788596462ae493619fc27340b97d53a5cb563ca83",
+  "triangles": 3796,
+  "bytes": 496188,
+  "geometrySHA256": "fdbfa7987cbc01c649d8dcda354334b2e45bfcc3c2b9209b2bb5c10c880ba410",
+  "fileSHA256": "e36175146cf7002218c3328aff18c45355f2e2c3cdef85268dcd3f45e99a5e22",
   "anchors": {
-    "interaction": {
+    "hind.left.knee": {
+      "position": [
+        -0.073792784,
+        0.1756224,
+        0.05376833964327015
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.left.hock": {
+      "position": [
+        -0.08268603199999999,
+        0.0781152,
+        0.009166931643270152
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
+    "hind.left.root": {
+      "position": [
+        -0.06617,
+        0.2592,
+        0.03230917164327016
+      ],
+      "kind": "limb-root"
+    },
+    "hind.left.tip": {
+      "position": [
+        -0.0873444,
+        0.027040000000000005,
+        0.025296371643270144
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.left.contact": {
+      "position": [
+        -0.0873444,
+        0.0,
+        0.025296371643270144
+      ],
+      "kind": "ground-contact"
+    },
+    "front.left.knee": {
+      "position": [
+        -0.073792784,
+        0.1756224,
+        0.3679074948432701
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.left.hock": {
+      "position": [
+        -0.08268603199999999,
+        0.0781152,
+        0.37156817644327017
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
+    "front.left.root": {
+      "position": [
+        -0.06617,
+        0.2592,
+        0.3751026276432701
+      ],
+      "kind": "limb-root"
+    },
+    "front.left.tip": {
+      "position": [
+        -0.0873444,
+        0.027040000000000005,
+        0.3751026276432701
+      ],
+      "kind": "limb-tip"
+    },
+    "front.left.contact": {
+      "position": [
+        -0.0873444,
+        0.0,
+        0.3751026276432701
+      ],
+      "kind": "ground-contact"
+    },
+    "hind.right.knee": {
+      "position": [
+        0.073792784,
+        0.1756224,
+        0.05376833964327015
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.right.hock": {
+      "position": [
+        0.08268603199999999,
+        0.0781152,
+        0.009166931643270152
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
+    "hind.right.root": {
+      "position": [
+        0.06617,
+        0.2592,
+        0.03230917164327016
+      ],
+      "kind": "limb-root"
+    },
+    "hind.right.tip": {
+      "position": [
+        0.0873444,
+        0.027040000000000005,
+        0.025296371643270144
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.right.contact": {
+      "position": [
+        0.0873444,
+        0.0,
+        0.025296371643270144
+      ],
+      "kind": "ground-contact"
+    },
+    "front.right.knee": {
+      "position": [
+        0.073792784,
+        0.1756224,
+        0.3679074948432701
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.right.hock": {
+      "position": [
+        0.08268603199999999,
+        0.0781152,
+        0.37156817644327017
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
+    "front.right.root": {
+      "position": [
+        0.06617,
+        0.2592,
+        0.3751026276432701
+      ],
+      "kind": "limb-root"
+    },
+    "front.right.tip": {
+      "position": [
+        0.0873444,
+        0.027040000000000005,
+        0.3751026276432701
+      ],
+      "kind": "limb-tip"
+    },
+    "front.right.contact": {
+      "position": [
+        0.0873444,
+        0.0,
+        0.3751026276432701
+      ],
+      "kind": "ground-contact"
+    },
+    "eye.left": {
+      "position": [
+        -0.0701860741170523,
+        0.4907328170808354,
+        0.6256878049666305
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.06696850499457549,
+        0.4907328170808354,
+        0.6297924707495937
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "body-centre": {
       "position": [
         0.0,
-        0.65,
-        0.9911127124296868
+        0.28319999999999995,
+        0.20370589964327013
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.47520000000000007,
+        0.5551484756432701
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.29372510956926245,
+        0.7076014215567298
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
       ]
     }
   },
   "regions": [],
   "notes": [
-    "Static species silhouette; no gait, feeding or AI behavior included."
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
   ],
   "rule": "몸길이0.4~1.8. 귀·꼬리·뿔을 단순하지만 명확하게 만들고 식생 사이에 배치해도 알아볼 수 있는 색 대비를 둡니다.",
   "validation": {
@@ -39,5 +267,38 @@
     "unitMetadata": "pass"
   },
   "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
-  "animation": "static; none"
+  "animation": "static; none",
+  "sidePreview": "animals/ew3d-animals-forestanimal-002-v1-side.png",
+  "designFeatures": [
+    "종별 몸 비율·귀·주둥이·꼬리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+    "완만한 앞다리·뒷다리 관절선"
+  ],
+  "visualSignature": "종별 몸 비율·귀·주둥이·꼬리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴 · 완만한 앞다리·뒷다리 관절선",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "frontAxis": "+Z",
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 33,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "legPosture": "digitigrade-standing",
+    "legPostureRevision": "2026-10-27-species-stance-r3",
+    "legCount": 4,
+    "bodyPlan": "quadruped",
+    "tailStyle": "fox",
+    "faceEyeScaleFactor": 1.19,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2
+  },
+  "placement": "ground",
+  "recommendedDisplayScale": 1.0,
+  "faceDesignPlan": {
+    "number": 33,
+    "face": "눈을 약간 키우되 길게 뻗은 눈매 유지",
+    "identity": "뾰족한 귀·가느다란 주둥이·작은 검은 코 강조; 기존 모델의 색·크기와 개별 ID를 유지",
+    "caution": "고양이처럼 납작하고 둥근 얼굴로 바꾸지 않음; 대응 유형을 참고하되 별도 파일로 작업"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
 }

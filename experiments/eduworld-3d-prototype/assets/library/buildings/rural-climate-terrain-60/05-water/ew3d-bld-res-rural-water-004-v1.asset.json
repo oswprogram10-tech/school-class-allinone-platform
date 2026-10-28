@@ -1,0 +1,68 @@
+{
+  "number": 44,
+  "family": "water",
+  "group": "수변·홍수",
+  "name": "호숫가 접안 주택",
+  "slug": "lake-jetty",
+  "features": "연결 데크·접안 말뚝·낮은 몸체",
+  "assetId": "ew3d-bld-res-rural-water-004-v1",
+  "glb": "05-water/ew3d-bld-res-rural-water-004-v1.glb",
+  "dimensions": {
+    "width": 5.215,
+    "depth": 5.645,
+    "height": 3.3683
+  },
+  "entrance": {
+    "x": -0.4075,
+    "y": 0.0,
+    "z": 2.1825,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "water",
+    "runtime": "land-display-only",
+    "needs": [
+      "water-level anchoring",
+      "shore connection",
+      "walkable deck"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 1100,
+  "bytes": 144852,
+  "geometrySHA256": "865d76766475e300560879b595c8d8b2a056d25329bf5f4bc6f1dcbe448bf2d5",
+  "fileSHA256": "86ce2af8ccf2eb552e6bd832c473084d41cb2f9a2705133f9bb38415e8730ebd",
+  "preview": "05-water/ew3d-bld-res-rural-water-004-v1-preview.png",
+  "rearPreview": "05-water/ew3d-bld-res-rural-water-004-v1-rear.png",
+  "koreanName": "호숫가 접안 주택",
+  "englishName": "rural water lake-jetty",
+  "dimensionsGameUnits": {
+    "width": 5.215,
+    "depth": 5.645,
+    "height": 3.3683
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        -0.4075,
+        1.55,
+        -1.0775
+      ],
+      "size": [
+        4,
+        1.8,
+        3
+      ],
+      "rotation": 0
+    }
+  ]
+}

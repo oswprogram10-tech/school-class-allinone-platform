@@ -1,0 +1,68 @@
+{
+  "number": 105,
+  "researchId": "MF-185",
+  "assetId": "ew3d-fac-mf-185-v1",
+  "name": "신생아 집중치료실",
+  "field": "의료·돌봄",
+  "family": "healthcare",
+  "group": "interior.facility.healthcare",
+  "features": "보육기 구역·모유 준비실",
+  "drawnFunctionalFeatures": [
+    "bed",
+    "room"
+  ],
+  "assetUnit": "부속동/실내 모듈",
+  "catalogueCategory": "interior-module",
+  "glb": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-185-v1.glb",
+  "gamePath": "assets/library/interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-185-v1.glb",
+  "dimensions": {
+    "width": 5.0,
+    "depth": 4.0,
+    "height": 1.65
+  },
+  "entrance": null,
+  "interiorType": null,
+  "triangles": 228,
+  "bytes": 32720,
+  "geometrySHA256": "867329d23f2df19ecf401c781a53a6212f85327aa1b510cd11da3508cace89bf",
+  "fileSHA256": "09af767eefeffcba904db572609eb32ced17ac9b84cb5a268cc5f52cc1068507",
+  "preview": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-185-v1-oblique.png",
+  "frontPreview": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-185-v1-front.png",
+  "sidePreview": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-185-v1-side.png",
+  "sourceRefs": [
+    "hbn"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": false,
+  "koreanName": "신생아 집중치료실",
+  "dimensionsGameUnits": {
+    "width": 5.0,
+    "depth": 4.0,
+    "height": 1.65
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": false,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "실내 입실 기능과 연동할 부속 구역. 독립 외관을 억지로 만들지 않음.",
+  "comparison": {
+    "name": "내과 의원 · A · 기본형",
+    "id": "model:ew3d-bld-cct-c15-02-a-v1",
+    "assetId": "ew3d-bld-cct-c15-02-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/C15/ew3d-bld-cct-c15-02-a-v1.glb"
+  },
+  "differences": "보유 명세의 ‘내과 의원’와 비교해 보육기 구역·모유 준비실의 전용 구성은 명시되지 않았다. 별도 공정·장치와 배치 단위를 가진 후보로 분류했다. 메시를 직접 대조하면 일부가 이미 표현되어 있을 수 있다.",
+  "collisionRecommendation": "nonblocking interior display module"
+}

@@ -21,36 +21,36 @@
   "glb": "028-postal-carrier/ew3d-c132-postal-carrier-002-v1.glb",
   "preview": "028-postal-carrier/ew3d-c132-postal-carrier-002-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.9416,
-    "depth": 0.4637,
-    "height": 1.819
+    "width": 0.9747,
+    "depth": 0.3851,
+    "height": 1.8045
   },
   "nominalBodyHeightGameUnits": 1.766,
-  "triangles": 1174,
-  "bytes": 158844,
+  "triangles": 3088,
+  "bytes": 400260,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.4157691863819965,
-        1.2432313906520482,
-        0.0942613964223889
+        -0.43313371769484166,
+        1.2908273920076687,
+        0.09099275058414714
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.32813156376226194,
-        0.9477091748413157,
-        0.0942613964223889
+        0.3392466070310586,
+        0.9839913725960099,
+        0.09099275058414714
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.03260934795152914,
-        1.570343912290825,
-        0.14827062896710902
+        -0.020449852138553833,
+        1.6237973758312862,
+        0.09947835360373854
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.0774472013848817,
-        1.570343912290825,
-        0.14827062896710902
+        0.06410992259034198,
+        1.6237973758312862,
+        0.09947835360373854
       ],
       "kind": "face-reference",
       "normal": [
@@ -74,41 +74,41 @@
     },
     "head": {
       "position": [
-        0.02241892671667628,
-        1.548944027697634,
-        -0.028023658395845363
+        0.02183003522589408,
+        1.6082439638128334,
+        -0.03597387813791865
       ],
       "kind": "head-reference"
     },
     "feet": {
       "position": [
-        0.02241892671667628,
+        0.02183003522589408,
         0.0,
-        0.0076428159261396345
+        0.0010580552393505416
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.1131136757068667,
+        -0.11889131160772884,
         0.0,
-        -0.04840450086555107
+        -0.057134982924929606
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.15795152914021926,
+        0.162551382059517,
         0.0,
-        0.06369013271783033
+        0.05925109340363069
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
-        0.02241892671667628,
-        1.0394229659549914,
-        0.5630207732256203
+        0.02183003522589408,
+        1.0792163441375593,
+        0.5776981606853993
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -119,9 +119,9 @@
     },
     "front-direction": {
       "position": [
-        0.02241892671667628,
+        0.02183003522589408,
         0.05,
-        0.23183208309290249
+        0.1925660535617998
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -138,7 +138,8 @@
     "single 정적 자세",
     "cap 머리 장비",
     "mailbag 착용 소품",
-    "bag 역할 소품"
+    "bag 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "vest",
@@ -147,7 +148,7 @@
     "secondary": "mailbag",
     "pose": "single"
   },
-  "visualSignature": "턱선 길이 머리 · vest 역할 의상 · single 정적 자세 · cap 머리 장비 · mailbag 착용 소품 · bag 역할 소품",
+  "visualSignature": "턱선 길이 머리 · vest 역할 의상 · single 정적 자세 · cap 머리 장비 · mailbag 착용 소품 · bag 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -155,13 +156,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "6a1ec45b47255f47bb843affe857937475101e13d2acdf73c548579c5fc6c304",
-  "fileSHA256": "6af96a8497036a0f0a20e7e8ce1586db450f789f12c86be29bcc8743b6dab216",
+  "geometrySHA256": "7cfba5cc7649292d067b4d74335ec8af4b57305933ec5498f9c90bf79fba6de9",
+  "fileSHA256": "22b9581872c3de0132cfd90057b9098154cf323de03a3774997f8ba871d1ea40",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "028-postal-carrier/ew3d-c132-postal-carrier-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }

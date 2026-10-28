@@ -1,0 +1,53 @@
+{
+  "candidateId": "TWR-04",
+  "assetId": "ew3d-landmark-twr-04-v1",
+  "phase": 3,
+  "koreanName": "도쿄타워",
+  "englishName": "Tokyo Tower",
+  "group": "전망·기념탑",
+  "glb": "TWR-04/ew3d-landmark-twr-04-v1.glb",
+  "preview": "TWR-04/ew3d-landmark-twr-04-v1-preview.png",
+  "sidePreview": "TWR-04/ew3d-landmark-twr-04-v1-side.png",
+  "rearPreview": "TWR-04/ew3d-landmark-twr-04-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 9.4,
+    "depth": 9.4,
+    "height": 22.85
+  },
+  "triangles": 1628,
+  "bytes": 211268,
+  "fileSHA256": "c5669f5ca36f4c234ddc0a6f7ba4ed4f1a4c7386ecf629789019154e1ebbeb73",
+  "geometrySHA256": "4827bd2e490a5d4cf155dd0c78b0c9b20b4b924c59b8cd76c858f622496f1fb3",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 0.0,
+    "side": "+Z",
+    "source": "authored ground approach"
+  },
+  "interiorType": "none",
+  "collisionRecommendation": "non-blocking decorative open structure; no indoor portal",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "벌어진 다리·전망층·색 구간",
+    "에펠형과 다른 층 비례·전망층 구성으로 구별",
+    "탑 구조물; 기단 상업부 범위 지정"
+  ],
+  "landmarkStructure": {
+    "splayedLatticeLegs": 4,
+    "observationHeads": 2,
+    "alternatingRedWhite": true
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://en.tokyotower.co.jp/"
+  ],
+  "sourceScope": "탑 구조물; 기단 상업부 범위 지정",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "phase 3 ready for user review"
+}

@@ -21,36 +21,36 @@
   "glb": "094-woodcraft-artist/ew3d-c132-woodcraft-artist-001-v1.glb",
   "preview": "094-woodcraft-artist/ew3d-c132-woodcraft-artist-001-v1-preview.png",
   "dimensionsGameUnits": {
-    "width": 0.6313,
-    "depth": 0.617,
+    "width": 0.6395,
+    "depth": 0.5899,
     "height": 1.75
   },
   "nominalBodyHeightGameUnits": 1.75,
-  "triangles": 1082,
-  "bytes": 146404,
+  "triangles": 2996,
+  "bytes": 387820,
   "frontAxis": "+Z",
   "anchors": {
     "grip.left": {
       "position": [
-        -0.17166762839007502,
-        1.0451529140219271,
-        0.19236872475476052
+        -0.17823976993589358,
+        1.0851656581391167,
+        0.17438140315139894
       ],
       "kind": "hand-grip-reference"
     },
     "grip.right": {
       "position": [
-        0.17166762839007502,
-        1.0451529140219271,
-        0.19236872475476052
+        0.17823976993589358,
+        1.0851656581391167,
+        0.17438140315139894
       ],
       "kind": "hand-grip-reference"
     },
     "eye.left": {
       "position": [
-        -0.05452971725331794,
-        1.5561165608770915,
-        0.05402481246393534
+        -0.041896830627284165,
+        1.6090857348271521,
+        -0.016419028218800563
       ],
       "kind": "face-reference",
       "normal": [
@@ -61,9 +61,9 @@
     },
     "eye.right": {
       "position": [
-        0.05452971725331794,
-        1.5561165608770915,
-        0.05402481246393534
+        0.041896830627284165,
+        1.6090857348271521,
+        -0.016419028218800563
       ],
       "kind": "face-reference",
       "normal": [
@@ -75,8 +75,8 @@
     "head": {
       "position": [
         0.0,
-        1.5349105597230237,
-        -0.12067224466243509
+        1.593673237073872,
+        -0.15064405967287758
       ],
       "kind": "head-reference"
     },
@@ -84,31 +84,31 @@
       "position": [
         0.0,
         0.0,
-        -0.08532890940565493
+        -0.11394763645078185
       ],
       "kind": "ground-contact"
     },
     "foot.left": {
       "position": [
-        -0.11612810155799193,
+        -0.12057396201545742,
         0.0,
-        -0.08532890940565493
+        -0.11394763645078185
       ],
       "kind": "ground-contact"
     },
     "foot.right": {
       "position": [
-        0.11612810155799193,
+        0.12057396201545742,
         0.0,
-        -0.08532890940565493
+        -0.11394763645078185
       ],
       "kind": "ground-contact"
     },
     "interaction": {
       "position": [
         0.0,
-        1.0300057703404502,
-        0.46501731102135013
+        1.0694386196153616,
+        0.4574680965789946
       ],
       "kind": "interaction-reference",
       "forward": [
@@ -121,7 +121,7 @@
       "position": [
         0.0,
         0.05,
-        0.30849682631275244
+        0.29495536516685633
       ],
       "kind": "orientation-reference",
       "forward": [
@@ -137,7 +137,8 @@
     "craft 역할 의상",
     "both 정적 자세",
     "toolbelt 착용 소품",
-    "woodcraft 역할 소품"
+    "woodcraft 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
   ],
   "roleConfiguration": {
     "wear": "craft",
@@ -146,7 +147,7 @@
     "secondary": "toolbelt",
     "pose": "both"
   },
-  "visualSignature": "턱선 길이 머리 · craft 역할 의상 · both 정적 자세 · toolbelt 착용 소품 · woodcraft 역할 소품",
+  "visualSignature": "턱선 길이 머리 · craft 역할 의상 · both 정적 자세 · toolbelt 착용 소품 · woodcraft 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
   "notes": [
     "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
     "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
@@ -154,13 +155,15 @@
     "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
   ],
   "appliedScale": 1.0,
-  "geometrySHA256": "88178721b03a8b810e04bbb2c131757770af76c12c05661a776c0d02943ae93e",
-  "fileSHA256": "5bf421ea4ded4a2094beabbb8f38478a23f7826f62b7ef7ac78e5b92ee096ccf",
+  "geometrySHA256": "dbb112efd8d885baa4a006a1e8fca0adceb5c510669a641e23e6403b78fd5216",
+  "fileSHA256": "2ac10ce87b5ad0bf0427ce1606fae544dda61405a95b7b6cdc94c535e36cfb06",
   "validation": {
     "glbStructure": "pass",
     "boundsAndGrounding": "pass",
     "normalsAndIndices": "pass",
     "unitMetadata": "pass"
   },
-  "characterKind": "human-role"
+  "characterKind": "human-role",
+  "sidePreview": "094-woodcraft-artist/ew3d-c132-woodcraft-artist-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
 }
