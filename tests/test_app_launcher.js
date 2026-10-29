@@ -90,7 +90,7 @@ function response(status, body) {
 }
 
 (async () => {
-  await test('catalog declares both apps with stable ids, empty URLs and planned readiness', () => {
+  await test('catalog declares deployed app URLs and available readiness', () => {
     const { context } = load();
     const catalog = context.THINK_GROW_APP_CATALOG;
     assert.equal(catalog.version, 1);
@@ -102,8 +102,8 @@ function response(status, body) {
     assert.equal(new Set(ids).size, 2);
     for (const app of catalog.apps) {
       assert.equal(Object.isFrozen(app), true);
-      assert.equal(app.status, 'planned');
-      assert.equal(app.entryUrl, '');
+      assert.equal(app.status, 'available');
+      assert.match(app.entryUrl, /^https:\/\//);
       assert.ok(app.name && app.summary && app.audience);
       assert.ok(Array.isArray(app.eligibleRoles) && app.eligibleRoles.length > 0);
       assert.ok(Array.isArray(app.audienceRoles) && app.audienceRoles.length > 0);
@@ -235,7 +235,7 @@ function response(status, body) {
     assert.equal(all(page.elements['apps-list'], 'article').length, 0);
   });
 
-  await test('booting a teacher session renders only B22 as 준비 중', async () => {
+  await test('booting a teacher session renders only the B22 link', async () => {
     const calls = [];
     const h = load({
       autoIds: ['apps-list', 'apps-status', 'apps-identity'],
@@ -255,11 +255,12 @@ function response(status, body) {
     const cards = all(h.page.elements['apps-list'], 'article');
     assert.equal(cards.length, 1);
     assert.equal(cards[0].getAttribute('data-app-id'), 'b22-transition-support');
+    assert.equal(all(cards[0], 'a')[0].getAttribute('href'), 'https://b22-transition-support-hsadavgjkq-uc.a.run.app/');
     assert.match(cards[0].textContent, /중학교 전환 지원/);
     assert.match(cards[0].textContent, /초등학교 6학년 2학기/);
   });
 
-  await test('booting a school admin session renders only B21', async () => {
+  await test('booting a school admin session renders only the B21 link', async () => {
     const h = load({
       autoIds: ['apps-list', 'apps-status', 'apps-identity'],
       fetchImpl: async url => {
@@ -274,6 +275,7 @@ function response(status, body) {
     const cards = all(h.page.elements['apps-list'], 'article');
     assert.equal(cards.length, 1);
     assert.equal(cards[0].getAttribute('data-app-id'), 'b21-school-operations');
+    assert.equal(all(cards[0], 'a')[0].getAttribute('href'), 'https://b21-school-operations-hsadavgjkq-uc.a.run.app/');
     assert.match(h.page.elements['apps-status'].textContent, /1개의 앱/);
   });
 
