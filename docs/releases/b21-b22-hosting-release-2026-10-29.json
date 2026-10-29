@@ -30,5 +30,7 @@
   "receipt": "docs/releases/b21-b22-signup-verification-2026-10-29-GoGK7a4j.json",
   "hosting_ui_deployed": true,
   "catalog_advertised": true,
-  "github_pushed": false
+  "github_pushed": true,
+  "github_branch": "codex/integrate-remote-main-20261019",
+  "github_commit": "20a04bdf"
 }
