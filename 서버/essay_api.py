@@ -107,6 +107,9 @@ def dispatch(handler):
         token=cookie_token(handler)
         user=service.authenticate(token)
         actor=user['id']
+        if action.startswith('direct-migration-'):
+            from .direct_migration import local_dispatch
+            return local_dispatch(handler,service,user,action,payload)
         query=parse_qs(parsed.query)
         q=lambda key: query.get(key,[''])[0]
         if local_game_content:

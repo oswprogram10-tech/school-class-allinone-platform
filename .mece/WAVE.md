@@ -1,6 +1,6 @@
 # Teacher and student navigation refresh
 
-Active cell: none — the stage 5–6 wave is complete as of 2026-10-25, and a follow-up audit wave closed the remaining A03/A04/A10/A12/A15/A17 gaps and revised A13/A16. The original wave completed `A11-VIDEO-TIMESTAMP-QUESTIONS-20261025`, `A12-WORKSHEET-ANNOTATIONS-20261025`, `A13-PAPER-CARD-SCAN-20261025`, and `A17-CO-TEACHER-LESSON-WORKSPACE-20261025`; implementation and synthetic/static verification are complete, but nothing was committed or deployed. `A05-CURRICULUM-GOVERNANCE-20261025` remains blocked and documented pending source selection, reuse/licensing permission, reviewer authority, and edition/errata governance; no official content was imported. A post-wave audit against the feature-gap reference fixed one A12 cross-folder defect (the attachment helper now uses the absolute `/학생용_프로그램/worksheet.html?...` path). The follow-up wave then implemented the previously partial A03 timetable/dated schedules and A17 owner-granted co-editor materials, plus A04 resume/launch, A10 public-safety hardening, A12 worksheet usability, and A15 publisher metadata; A13 and A16 were revised to their server-backed/approved-install forms.
+Active cell: none. `EW-CITY-EDITOR-20261028` and `EW-CITY-WORLD-ANTIGRAVITY-20261028` — teacher map editing improvements and full city-world/roads/bridges/draft/demo integration by Antigravity — are implemented and verified below. Earlier waves remain as documented; this work is scoped to the EduWorld 3D prototype and does not modify student or teacher records, deployment, or existing saved lessons.
 
 ## Follow-up audit wave (2026-10-25)
 
@@ -189,3 +189,90 @@ Completed: three pilot shared interiors, exploration mode, teacher controls, edi
 ## EduWorld 건물 출입 일괄 확장 · 2026-10-26
 
 `EW-BULK-ENTRY-20261026` 구현·합성 검증 완료. 사용자 승인으로 건물 175종 유형 매핑, 공통 실내 12종, 62종 입구 메타데이터, 새 배치 자동 연결·기존 지도 일괄 연결·입구 수정·실패 보고를 적용했다. 합성 69/69, 브라우저 7+4 점검 묶음, 격리 패키지 검증 통과. 운영 배포는 수행하지 않았다. 세부 결과는 해당 셀의 REPORT.md에 기록했다.
+
+
+## EduWorld 농촌·기후·지형 주거 첫 제작 · 2026-10-26
+
+EW-RURAL-HOUSING-20261026: 사용자 착수 승인에 따라 독립 모델 60종·미리보기 120개·게임 카탈로그 등록·60바인딩 육상 출입 체험 지도 제작. 실제 GLB/합성 출입 60/60 및 기존 회귀 14/14. 수상·특수 경사·지하·공중 전용 배치 기능은 후속 구현으로 명시. 결과는 해당 셀 REPORT.md. 운영 배포 없음.
+
+
+## 건물 용도 분류 조사 · 2026-10-26
+
+EW-BUILDING-TAXONOMY-20261026: 상업·생활 268개, 문화·여가 216개, 교통 166개 = 60군/650개 세부 후보 분류. 공식 기관의 분류/시설 안내를 참고한 게임용 편집 목록으로 점포·부속동·복합시설을 구분했다. 전체 표·검색 HTML·JSON 작성 및 필터/ID 수량 확인 완료. 신규 모델 제작이나 게임 코드/카탈로그 변경 없음. 셀 REPORT.md 참고.
+
+
+## 랜드마크·마천루 레퍼런스 · 2026-10-26
+
+EW-LANDMARK-REFERENCES-20261026: 구글 검색/이미지와 공식·참여기관 자료로 64개 후보 비교표 작성. 고층24·전망탑8·현대문화12·역사14·교통6. 형태 사실/게임 제안/난이도/추천/제작범위 분리 및 직접 출처·구글 이미지 링크 제공. 수량·ID·구문 확인. 게임/에셋 변경 없음. 셀 REPORT.md 참고.
+
+
+## 650개 세부 후보 × 2 제작 완료 · 2026-10-27
+
+EW-BUILDINGS-650X2-20261026: 상업·생활536, 문화·여가432, 교통332 = GLB1300개 제작 및 게임 등록. 각 입력 ID650개에 A/B 두 구조 변형 대응, 색 제외 형상1300개 고유. 닫힌1278개 공통 실내 연결, 열린/설비22개 명시적 제외. 실제 GLB·입력 대조·배치 검증1300/1300, 관련 회귀32/32. 실제 IAB에서 갤러리 검색/3D와 게임 배치/자동 출입/진입·퇴장 확인. 전체 선택 모델5416개. 세부 범위와 미구현 서비스 동작은 셀 REPORT.md. 운영 배포 없음.
+
+
+## 인물·동물 전체 형태 보강 · 2026-10-27
+
+EW-PEOPLE-ANIMALS-20261027: 인물276(사람261·마스코트15), 동물172 = 기존448 GLB 전량 형태 보강. 원본 ZIP 보존, 경로/선택ID 유지. 전체 구조·노드·해시·게임 로더·합성 배치448/448, 회귀10/10, 갤러리와 실제 게임 렌더링19표본 통과. 통합 전후/측면 갤러리·38시트·최신 보고서 갱신. 정적 저폴리곤 한계 및 용량 증가/미검증 동시배치 성능은 셀 REPORT.md. 운영 배포 없음.
+
+
+## 동물 다리 자세 재수정 · 2026-10-27
+
+EW-ANIMAL-STANCE-20261027: 과한 공통 관절 굴곡을 7가지 종류별 지지 자세로 교체. 네발 포유류 등 기존57 GLB 갱신, 다른391 GLB 해시 보존, 원본 별도 ZIP. 자세/접지57, 전체 파서·배치448, 회귀10 통과. 직전/수정 후 갤러리57개 및 실제3D24표본 확인. 경로/선택ID·전체수량 유지. 셀 REPORT.md 참고. 운영 배포 없음.
+
+
+## 동물별 얼굴 데포르메 계획 · 2026-10-27
+
+EW-ANIMAL-FACE-PLAN-20261027: 확장160유형과 기존12개, 총172개 동물 모델별 눈·얼굴, 구분 특징, 주의사항 계획. 검색·분류·현재 미리보기 표와 10개 대표 시안 제안. 구조가 다른 생물은 사람 얼굴 임의 추가 금지. 입력·ID·파일 링크 및 합성 브라우저 검증 통과. 계획만 작성, 모델/게임/배포 변경 없음. 셀 REPORT.md 참고.
+
+
+## 동물 얼굴 데포르메 적용 · 2026-10-27
+
+EW-ANIMAL-FACE-APPLY-20261027: 승인한172개 동물 얼굴/윤곽 계획을 기존 경로·ID에 적용. 인물276해시와 다리 상대 자세 보존, 직전 ZIP 보관. 324눈 기준점 가림·계획·크기 검사, 전체448 게임 파서/배치, 회귀10, 실제 게임35표본 통과. 직전/적용 후172개 갤러리·10개 얼굴 확대 제공. 셀 REPORT.md 참고. 운영 배포 없음.
+
+
+## 랜드마크 구현 계획 · 2026-10-27
+
+EW-LANDMARK-PLAN-20261027: 기존64개 후보별 제작법·범위·출입·경로·검토 기준 작성. 대표8개 시범 후23/23/10개 확장 제안. 복합체 범위 승인 및 교량 통행·다층 이동 별도 기능 명시. 기존 보유 대조는 제작 준비 단계에서 수행. 계획 문서만 작성, 모델·게임·배포 변경 없음. 셀 REPORT.md 참고.
+
+
+## 랜드마크 시범8개 · 2026-10-27
+
+EW-LANDMARK-PILOT-20261027: 승인 계획의 첫8개 GLB·자료카드·3방향·3D갤러리·동일축척판·게임체험본 제작/등록. 닫힌5공통실내, 열린3제외. 실제 파서/개방광선·64배치·기존5442해시/5403ID 보존, 회귀32 및 브라우저8·부하0/1/8/16 통과. 첫8개는 사용자 시각 검토 전이며 나머지56개 미제작. 셀 REPORT.md 참고. 운영 배포 없음.
+
+
+## 루브르 입구·경회루 계단 보강 · 2026-10-27
+
+EW-LANDMARK-ENTRANCES-20261027: 루브르 전실/양개문/진입부, 경회루 계단1개20단·마루 보행·인스턴스별 지붕 걷기 구현. 기존ID/다른5448GLB 보존.15회전/배율 보행·새5검사/기존50검사,8GLB/64배치와 실제 키보드 상승·난간·하강/5실내 출입 통과. 제한은 셀 REPORT.md·에셋 README 참고. 운영 배포 없음.
+
+
+## 랜드마크2차23개 · 2026-10-27
+
+EW-LANDMARK-PHASE2-20261027: 계획2차23개 독립 GLB·3방향·설계 카드와 통합31개 갤러리/3D·실제GLB축척·31개 체험 지도 제작·등록. 기존5450 GLB/5411ID 보존,31파서·248배치·24출입·기존50검사·실제31렌더/24진입퇴장/경회루 계단 통과. 전체선택5447. 다음3차23+4차10=33개 미제작. 셀 REPORT.md 참고. 운영 배포 없음.
+
+
+## 도시 주거134종·미보유 시설 조사 통합 · 2026-10-27
+
+EW-URBAN-HOUSING-134-20261027 보고서와 검증근거 확인: 사용자 명시 실행 승인한40유형134종 GLB/사양134·3뷰402·로컬3D/축척·게임출입체험 완료. 실제134파서/배치/저장복원/메모리서버출입,40대표3D·13대표UI출입,기존출입22회귀 통과. 공통단층실내만 지원하며 외관계단/상층 보행은 미포함. 부모 랜드마크3차 완료 후 최종 카탈로그 재생성으로 통합.
+
+EW-MISSING-FACILITIES-20261027 보고서·구조화자료430행/공식출처30개 확인: 산업100/해양80/의료80/과학90/교통80. 이름·명세상 미보유 후보160와 기존 세분화270을 구분. 독립건물210/한정부지세트121/옥외설비40/실내모듈49/부속옥외10. 전수메시 육안미확인,절대미보유나모두독립건물로판정하지않음. 조사스냅샷은도시134등록이전이므로 태그된고령자/공동생활중복은제작전재대조필요. 모델제작/게임등록은이조사에포함하지않음.
+
+
+## 랜드마크3차23개 · 2026-10-27
+
+EW-LANDMARK-PHASE3-20261027: 신규23개·통합54개GLB/갤러리/원본축척/별도23개체험등록. 실제파서54·432배치·새18UI출입·기존경회루계단·회귀50통과. 기존5473GLB/5568ID보존. 총선택5609/생성5591/GLB5630,도시134포함. 마지막4차10개남음. 교량정적/공통단층실내/실측복원아님. 셀REPORT참고. 운영배포없음.
+
+
+## 랜드마크 최종4차·64개 완료 · 2026-10-28
+
+EW-LANDMARK-PHASE4-20261028:마지막10개독립GLB/설계/3뷰/게임렌더/검토·축척/10개체험제작. 64/64제작·등록완료,사용자시각검토대기. 전체파서64/512배치/새10UI출입/경회루보행/기존50회귀통과,기존6060GLB/6021ID보존. 전체선택6049(GLB6044+내장5),생성6031,원본GLB6070. 공통단층52/외관전시12,교량정적. 상층이동/실측복원/운영배포없음. 셀REPORT와RUNsummary참고.
+
+
+## 랜드마크 개별 출입구 보강 · 2026-10-28
+
+EW-LANDMARK-DOORS-20261028: 공통문51개를 본체에 부착한 개별 디자인으로 교체. 루브르 전실1/열린12개 보존. 본체352488삼각형 원본일치(구 단독출입 아치 제외), 접촉점726/문면2499표본 통과. 전체64파서·512배치·52UI출입·64렌더/51입구렌더·경회루보행·기존50검사 통과. 다른6006GLB+보존13/기존6031ID 보존. 선택6049 유지. 갤러리/설계표/확대/전후비교/체험본 갱신. 공통단층실내, 실측복원·상층보행·운영배포 없음. 셀REPORT와RUNsummary 참고.
+
+
+## EduWorld 3D 도시형 월드·도로·교량·교사 체험 및 공유 시연 · 2026-10-28
+
+EW-CITY-WORLD-ANTIGRAVITY-20261028: 확정 요구사항(A~F) 전체 구현 완료. 새 맵 생성 모드(town/nature) 및 PRNG 난수 소비 순서 100% 보존, 자동 자연물(나무) 충돌 정리 및 clearedTrees 영구 유지(교량 하부 통과 보존), 미완성 초안 저장/검증(validateDraft)과 수업 시작/공개 엄격 검증(checkReadiness/validate) 분리, 시티즈 스타일 도로 도구(직선/곡선/연속/스냅4종/실시간미리보기/자동교차로 분할·병합/구획도구), 교량·고가 및 자동 경사로(최대 경사 55% 제약, roadGraph v2 및 v1 하위호환, 수면 위 교량 보행 허용, 3D 상판/난간/교각 렌더링), 교사 개인 체험(편집기/map-lab 직접 걸어보기) 및 교실 수업 공유 시연(교사 전용 보라색 아바타+라벨, 실시간 위치 동기화, 학생 30명 자리/과제 비침범, 학생 선택형 교사 따라 보기, 서버 속도·표면 검증 및 15초 단절 정리). 단위 및 통합 테스트 83개 PASS, Python local gateway 통과. 셀 REPORT.md 및 .mece/runs/EW-CITY-WORLD-ANTIGRAVITY-20261028/ 참고. 커밋·배포 없음.

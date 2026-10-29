@@ -77,17 +77,27 @@ class ClassroomDataService:
             raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
         return uid
 
-    def create_class(self, actor, payload):
+    def create_class(self, actor, payload, *, migration_id=None):
         uid = self._teacher_uid(actor)
         teacher_profile = self.identity._teacher_profile(uid)
         name = _text(payload.get("name"), "학급명", 100)
         grade = _text(payload.get("grade", ""), "학년", 30, False)
         section = _text(payload.get("section", ""), "반", 30, False)
-        class_id = uuid.uuid4().hex
+        class_id = _safe_id(migration_id, "이관 학급") if migration_id else uuid.uuid4().hex
+        if migration_id:
+            previous = self.db.collection("classes").document(class_id).get()
+            if previous.exists:
+                current = previous.to_dict() or {}
+                if current.get("owner_id") != actor["id"] or current.get("migration_id") != migration_id:
+                    raise IdentityError("기존 학급과 충돌했습니다.", 409, "MIGRATION_CONFLICT")
+                return {**current, "id": class_id}
         created = datetime.now(timezone.utc)
         document = {"id": class_id, "name": name, "grade": grade, "section": section,
                     "owner_id": actor["id"], "active": True, "status": "active",
                     "created_at": created}
+
+        if migration_id:
+            document["migration_id"] = migration_id
 
         # Stage 4: School affiliation verification
         client_school_id = payload.get("school_id")
@@ -233,7 +243,7 @@ class ClassroomDataService:
                            "period": period, "students": [{"id": s["id"], "name": s["name"]} for s in students]})
         return {"classes": result, "verified_at": datetime.now(timezone.utc).isoformat()}
 
-    def save_student(self, actor, payload):
+    def save_student(self, actor, payload, *, migration_id=None):
         uid = self._teacher_uid(actor)
         class_id = _safe_id(payload.get("class_id"), "학급")
         room = self.identity.authorize_teacher_class(uid, class_id, "assign")
@@ -267,7 +277,15 @@ class ClassroomDataService:
             update(transaction)
             return {"id": student_id}
 
-        student_id = uuid.uuid4().hex
+        student_id = _safe_id(migration_id, "이관 학생") if migration_id else uuid.uuid4().hex
+        if migration_id:
+            previous = self.db.collection("students").document(student_id).get()
+            if previous.exists:
+                student = previous.to_dict() or {}
+                member = self.db.collection("classMemberships").document(class_id + "__" + student_id).get()
+                if student.get("migration_id") != migration_id or not member.exists or (member.to_dict() or {}).get("active") is not True:
+                    raise IdentityError("기존 학생과 충돌했습니다.", 409, "MIGRATION_CONFLICT")
+                return {"id": student_id, "login": student.get("login")}
         login = "s-" + student_id[:16]
         code, credential_fields = self.identity.new_student_access_code(student_id)
         created = datetime.now(timezone.utc)
@@ -281,7 +299,7 @@ class ClassroomDataService:
             existing = login_ref.get(transaction=tx)
             if existing.exists:
                 raise IdentityError("학생 접속 ID를 안전하게 만들지 못했습니다. 다시 시도해 주세요.", 409, "STUDENT_LOGIN_CONFLICT")
-            tx.create(student_ref, {"uid": student_id, "login": login, **credential_fields, "name": name,
+            tx.create(student_ref, {"uid": student_id, "login": login, **credential_fields, "name": name, **({"migration_id": migration_id} if migration_id else {}),
                                      "active": True, "created_at": created})
             tx.create(login_ref, {"student_id": student_id, "created_at": created})
             tx.create(membership_ref, {"student_id": student_id, "class_id": class_id,

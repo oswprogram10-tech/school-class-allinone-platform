@@ -41,9 +41,9 @@
   if(selected?.runtime_type==='server'){
    const ticketRes=await api('games/server-sessions/ticket',{game_id:id,class_id:classId,room_code:code,version:selected.version});
    if(!ticketRes?.ticket)throw Error('게임 입장 티켓을 발급받지 못했습니다.');
-   const target=new URL('/game-server-entry.html',location.origin);
-   target.hash=new URLSearchParams({ticket:ticketRes.ticket,game_id:id,class_id:classId,room_code:code}).toString();
-   location.replace(target.pathname+target.hash);
+   try{sessionStorage.setItem('thinkgrow.serverGameTicket',JSON.stringify({ticket:ticketRes.ticket,game_id:id,class_id:classId}));}
+   catch(error){throw Error('브라우저 저장소를 사용할 수 없어 게임 입장 티켓을 전달하지 못했습니다.');}
+   location.replace('/game-server-entry.html');
    return;
   }
   const target=new URL(localModulePath(selected),location.origin);

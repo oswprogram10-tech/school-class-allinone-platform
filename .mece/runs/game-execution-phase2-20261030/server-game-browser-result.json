@@ -1,0 +1,163 @@
+{
+  "started_at": "2026-10-29T22:33:23.052Z",
+  "kind": "server-game-gateway-browser",
+  "scope": "synthetic ticket exchange + local HTTP/WS gateway + isolated Chromium/CDP",
+  "cloud_build_run_called": false,
+  "docker_started": false,
+  "uploaded_code_executed": false,
+  "checks": [
+    {
+      "name": "teacher parent page has synthetic auth cookie",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "teacher exchange presents the correct role and sandboxed iframe",
+      "ok": true,
+      "detail": "role=teacher, parent=blocked, sandbox=allow-scripts allow-forms"
+    },
+    {
+      "name": "teacher iframe cannot read the parent auth cookie",
+      "ok": true,
+      "detail": "cookie=blocked"
+    },
+    {
+      "name": "teacher game iframe source does not contain the one-time ticket",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "student parent page has synthetic auth cookie",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "student exchange presents the correct role and sandboxed iframe",
+      "ok": true,
+      "detail": "role=student, parent=blocked, sandbox=allow-scripts allow-forms"
+    },
+    {
+      "name": "student iframe cannot read the parent auth cookie",
+      "ok": true,
+      "detail": "cookie=blocked"
+    },
+    {
+      "name": "student game iframe source does not contain the one-time ticket",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "teacher and student use distinct one-time gateway sessions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "student UI move updates HTTP state and teacher WebSocket view",
+      "ok": true,
+      "detail": "moves=1, http=true, ws=2"
+    },
+    {
+      "name": "gateway strips browser cookie and Authorization before upstream HTTP",
+      "ok": true,
+      "detail": "status=200, isolated=true"
+    },
+    {
+      "name": "upstream HTTP/WS receives only scoped synthetic gateway context",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "launch screen exposes role-specific return destinations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "teacher UI stop is reflected to student through WebSocket",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "revoked student HTTP request is denied before reaching the upstream",
+      "ok": true,
+      "detail": "status=403, upstream_moves=1"
+    },
+    {
+      "name": "revoked student WebSocket is closed by gateway reauthorization",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "teacher and student UI return links reach role-specific destinations",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "environment": {
+    "browser": "Chrome",
+    "transport": "127.0.0.1 only",
+    "real_accounts": false,
+    "physical_devices": 0
+  },
+  "finished_at": "2026-10-29T22:33:48.750Z",
+  "status": "passed",
+  "transport_evidence": {
+    "http": [
+      {
+        "path": "/index.html",
+        "no_cookie": true,
+        "no_browser_authorization": true,
+        "gateway_token_only": true,
+        "role": "teacher",
+        "class_id": "synthetic-class-a"
+      },
+      {
+        "path": "/index.html",
+        "no_cookie": true,
+        "no_browser_authorization": true,
+        "gateway_token_only": true,
+        "role": "student",
+        "class_id": "synthetic-class-a"
+      },
+      {
+        "path": "/api/move",
+        "no_cookie": true,
+        "no_browser_authorization": true,
+        "gateway_token_only": true,
+        "role": "student",
+        "class_id": "synthetic-class-a"
+      },
+      {
+        "path": "/api/probe",
+        "no_cookie": true,
+        "no_browser_authorization": true,
+        "gateway_token_only": true,
+        "role": "student",
+        "class_id": "synthetic-class-a"
+      },
+      {
+        "path": "/api/stop",
+        "no_cookie": true,
+        "no_browser_authorization": true,
+        "gateway_token_only": true,
+        "role": "teacher",
+        "class_id": "synthetic-class-a"
+      }
+    ],
+    "websocket": [
+      {
+        "no_cookie": true,
+        "no_browser_authorization": true,
+        "gateway_token_only": true,
+        "role": "teacher",
+        "class_id": "synthetic-class-a"
+      },
+      {
+        "no_cookie": true,
+        "no_browser_authorization": true,
+        "gateway_token_only": true,
+        "role": "student",
+        "class_id": "synthetic-class-a"
+      }
+    ]
+  }
+}

@@ -5,8 +5,8 @@ Every operation revalidates the live ``guardianLinks`` row, its
 membership. A revoked or re-created link therefore loses access immediately,
 and content created for an older revision is never returned for the new one.
 
-This module deliberately has no attachment, e-mail, SMS, push, or background
-delivery path. Guardian messages stay as plain text inside the portal.
+Guardian messages stay as plain text inside the portal. Optional push and
+daily SMS notices contain only a generic event label, never message content.
 """
 import hashlib
 import re
@@ -85,11 +85,22 @@ def _language(value):
 class GuardianEngagementService:
     """B02/B03 service layered on the existing B01 guardian relationship."""
 
-    def __init__(self, identity, guardian_portal, evaluation_materials_provider=None):
+    def __init__(self, identity, guardian_portal, evaluation_materials_provider=None,
+                 notification_provider=None):
         self.identity = identity
         self.db = identity.db
         self.guardian_portal = guardian_portal
         self._materials_provider = evaluation_materials_provider
+        self._notification_provider = notification_provider
+
+    def _notify(self, callback, *args):
+        if not self._notification_provider:
+            return
+        try:
+            callback(self._notification_provider(), *args)
+        except Exception:
+            # Notification delivery is best-effort and must not undo a saved message.
+            pass
 
     # ------------------------------------------------------------------
     # Shared live authorization
@@ -248,13 +259,19 @@ class GuardianEngagementService:
         link = self._require_teacher_link(actor, payload.get("link_id"), action="assign")
         body = _text(payload.get("body"), "메시지", MESSAGE_MAX)
         translation = self._compose_translation(actor, link, payload.get("translation"), body)
-        return self._create_message(link, "teacher", actor["id"], body, translation=translation)
+        result = self._create_message(link, "teacher", actor["id"], body, translation=translation)
+        self._notify(lambda service, lid, role, eid: service.notify_link_message(lid, role, eid),
+                     link.get("id"), "teacher", result["message"]["id"])
+        return result
 
     def send_guardian_message(self, guardian, payload):
         _reject_media(payload)
         link = self._require_guardian_link(guardian, payload.get("link_id"))
         body = _text(payload.get("body"), "메시지", MESSAGE_MAX)
-        return self._create_message(link, "guardian", guardian["id"], body)
+        result = self._create_message(link, "guardian", guardian["id"], body)
+        self._notify(lambda service, lid, role, eid: service.notify_link_message(lid, role, eid),
+                     link.get("id"), "guardian", result["message"]["id"])
+        return result
 
     def _compose_translation(self, actor, link, value, body):
         """Validate an optional reviewed translation that travels with a message."""
@@ -657,6 +674,9 @@ class GuardianEngagementService:
             })
 
         publish(transaction)
+        self._notify(lambda service, nid, selected, current_version:
+                     service.notify_guardian_notice(nid, selected, current_version),
+                     notice_id, targets, version)
         return {"status": "published", "notice_id": notice_id, "version": version,
                 "version_id": version_id, "target_count": len(targets),
                 "message": ("가정통신문을 발행했습니다." if version == 1 else

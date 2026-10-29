@@ -234,8 +234,11 @@ class ClassGameReportTests(unittest.TestCase):
         self.assertEqual(checked["correct_count"], 1)
         self.assertEqual(checked["student_count"], 1)  # inactive s3 excluded
         self.assertEqual(self._student(checked, "s1")["answer_count"], 2)
-        self.assertTrue(any("직접 풀이했는지는 확인할 수 없습니다" in note
-                            for note in self._game(report, "fraction_blitz")["notes"]))
+        notes = self._game(report, "fraction_blitz")["notes"]
+        self.assertTrue(any("서버 정답표와 대조한 연습 기록" in note
+                            and "직접 풀이했는지는 확인할 수 없으며" in note
+                            and "공식 성적이나 학습 수준 판정이 아닙니다" in note
+                            for note in notes))
 
     def test_participation_is_roster_scoped_connection_record(self):
         part = self._game(self._report(), "fraction_blitz")["participation"]

@@ -69,7 +69,15 @@ LEASE_SECONDS = 120
 DEFAULT_USER_DEADLINE = 25
 DEFAULT_OPERATOR_DEADLINE = 40
 MAX_IDS_PER_SET = 5000
-MAX_TASKS = 140
+# The current scope has 152 included collections and 153 (collection, link)
+# pairs, so a plan needs at most 153 tasks once a synthetic class/student/media
+# set exists (a teacher with no classes needs only 44). The limit bounds plan
+# shape, not data volume: ids per task are capped by MAX_IDS_PER_SET, reads are
+# chunked by MAX_QUERY_CHUNK, and execution persists a cursor/deadline so a
+# request never has to finish every task. 160 keeps a small headroom above the
+# structural maximum; tests pin the invariant so new scope families are
+# reviewed instead of silently exceeding a guessed cap.
+MAX_TASKS = 160
 MAX_QUERY_CHUNK = 30
 MAX_GET_CHUNK = 300
 RETENTION_STATUSES = {"undecided", "confirmed"}

@@ -194,6 +194,7 @@ function teacherNavGroups(){
       {view:'classes', label:'학급·학생 관리', description:'학급과 학생 명부'},
       {view:'records', label:'자료·운영 설정', description:'자료와 운영 정책'},
       {view:'setup', label:'내 운영 설정', description:'계정과 운영 환경'},
+      ...(isCloudMode() ? [{href:'/notifications.html', label:'알림 설정', description:'푸시와 하루 1회 이메일 요약'}] : []),
       {utility:'settings', label:'화면 맞춤·접근성 설정', description:'글자, 고대비, 줄 간격'}
     ]}
   ];
@@ -220,6 +221,7 @@ function studentNavGroups(){
   if(typeof studentPortfolioView === 'function') records.push({utility:'portfolio', label:'내 성장 포트폴리오', description:'내 글과 피드백 기록'});
   if(typeof studentTasksView === 'function') records.push({utility:'tasks', label:'내 할 일·알림장', description:'할 일과 알림 확인'});
   if(typeof studentPrivacyView === 'function') records.push({utility:'privacy', label:'개인정보 안내·내 요청', description:'개인정보 안내와 요청'});
+  if(isCloudMode()) records.push({href:'/notifications.html', label:'알림 설정', description:'푸시와 하루 1회 이메일 요약'});
   if(typeof studentPicturePasswordView === 'function' && isCloudMode()) records.push({utility:'picture', label:'그림 비밀번호', description:'선택 로그인 설정과 해제'});
   if(typeof renderViewSettingsPanel === 'function') records.push({utility:'settings', label:'화면 맞춤·접근성 설정', description:'글자, 고대비, 줄 간격'});
   if(records.length) groups.push({id:'student-records', label:'내 기록·설정', items:records});
@@ -2659,6 +2661,7 @@ async function openReport(parent,id,preset='') {
   cleanup();let stopped=false;const timers=[];cleanup=()=>{stopped=true;timers.forEach(clearInterval);};
   parent.replaceChildren();
   const report=await api('submissions?assignment_id='+id),box=card(parent,report.problem.title+' · 제출 현황');
+  if(report.assignment.migration_origin)box.append(el('p','로컬에서 이관한 과거 기록입니다. 이관 시각: '+stamp(report.assignment.migration_imported_at)+' · 학생 열람은 이관 검토 화면에서, 점수·피드백 공개는 기존 결과 공개 기능에서 확인해 주세요.'));
   const filters=el('div',null,{className:'grid'}),search=field(filters,'학생 이름·번호','search'),submission=field(filters,'제출 상태','submission','','select'),grading=field(filters,'채점 상태','grading','','select');
   option(submission,'','전체');['not_started','draft','submitted','resubmission_complete','revision_allowed'].forEach(s=>option(submission,s,status(s)));
   option(grading,'','전체');['ungraded','grading','graded','published'].forEach(s=>option(grading,s,status(s)));
@@ -2823,8 +2826,8 @@ async function recordsView(parent) {
   const box=card(parent,'자료 다운로드·운영 설정');
   if(classId&&(typeof selectedClassPermission!=='function'||selectedClassPermission('export')))box.append(el('a','선택 학급 답안·평가 CSV 다운로드',{href:'/api/essay/export?class_id='+classId,className:'button'}));
   if(role==='teacher'&&!(typeof window!=='undefined'&&window.THINK_GROW_CLOUD===true)){
-    const migration=card(box,'온라인 이관 파일 만들기');
-    add(migration,el('p','선택한 학급의 명부, 교사 문제은행, 과제 설정을 새 온라인 계정으로 옮길 때 쓰는 파일입니다. 학생 답안·채점 이력·첨부 파일·게임 자료는 포함하지 않습니다. 계정·비밀번호·복구 코드·AI 키·학교 정책/승인 상태도 포함하지 않습니다. 과제는 온라인에서 비공개 초안으로 가져옵니다.'));
+    const migration=card(box,'온라인 자료 이관');
+    add(migration,el('p','직접 이관은 명부·문항·과제·답안·채점·첨부를 온라인 화면에서 사용할 수 있게 옮깁니다. 기존 파일 방식은 문항·과제를 초안으로 복사하고 추가 기록을 조회용 보관함에 보존하며, 첨부 바이너리는 포함하지 않습니다. 계정 비밀값과 학교 승인 상태는 이전하지 않습니다.'));
     const consent=field(migration,'학생 이름·번호가 이 파일에 포함될 수 있음을 확인합니다. 파일은 안전한 위치에 보관하고 필요한 경우에만 온라인으로 가져오겠습니다.','migrationConsent','','checkbox');
     const exportButton=button('선택한 학급 이관 파일 다운로드',async()=>{
       if(!classId)throw new Error('먼저 상단에서 이관할 학급을 선택해 주세요.');
@@ -2836,6 +2839,13 @@ async function recordsView(parent) {
       notice('이관 파일을 만들었습니다. 원본 자료는 변경되지 않았습니다.');
     });
     migration.append(exportButton);
+    migration.append(button('온라인으로 직접 이관',async()=>{
+      if(!classId)throw new Error('먼저 이관할 학급을 선택해 주세요.');
+      if(!window.ThinkGrowDirectMigration){
+        await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='/학생용_프로그램/direct-migration-ui.js';script.onload=resolve;script.onerror=()=>reject(new Error('이관 화면을 불러오지 못했습니다.'));document.head.append(script);});
+      }
+      window.ThinkGrowDirectMigration.open(classId);
+    }));
   }
   const current=field(box,'현재 비밀번호','currentPassword','','password'),next=field(box,'새 비밀번호 (12자 이상)','newPassword','','password');
   box.append(button('비밀번호 변경·모든 세션 종료',async()=>{await api('account',{action:'password',current_password:current.value,new_password:next.value});current.value=next.value='';cleanup();location.reload();}));

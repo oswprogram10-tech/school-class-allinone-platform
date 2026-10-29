@@ -52,6 +52,8 @@ body.game-console {
 .game-console .game-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; box-shadow: inset 2px 2px 4px var(--console-shadow), inset -2px -2px 4px var(--console-light); color: var(--console-accent); font-size: 12px; font-weight: 500; vertical-align: middle; }
 .game-console .room-state { margin-bottom: 11px; justify-self: start; align-self: start; }
 .game-console .room-state.is-live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #267247; }
+.game-console .room-state.is-blocked::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #b45309; }
+.game-console .room-state.is-blocked { color: #8a5a12; }
 .game-console .game-meta { color: var(--console-muted); }
 .game-console .game-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
 .game-console .game-actions > * { margin: 0; }

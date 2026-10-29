@@ -36,7 +36,7 @@ test('actual bundled engines: admission, role boundaries, snapshot and restart',
  });
  const backendPort=await listen(fixture);let gateway;
  const start=async()=>{gateway=createGateway({backendPort,secret,origin,hostingOrigin:'https://synthetic.invalid'});return 'http://127.0.0.1:'+await listen(gateway.server);};
- const entries={alley8:['/teacher/','/student/'],donut:['/teacher.html','/student.html'],pico:['/dashboard','/student.html'],'edu-runner-3d':['/teacher.html','/']};
+ const entries={alley8:['/teacher/','/student/'],donut:['/teacher.html','/student.html'],pico:['/dashboard','/student.html'],'edu-runner-3d':['/teacher.html','/'],'eduworld-3d':['/teacher.html','/student.html']};
  const classId='synthetic-class';
  const request=(base,id,path,role='teacher',extra={},cid=classId)=>fetch(base+'/play/'+id+'/class/'+cid+path,{headers:{cookie:'tg_engine_'+id+'_'+cid+'='+role+'-session',origin},...extra});
  const sockets=[];
@@ -55,9 +55,12 @@ test('actual bundled engines: admission, role boundaries, snapshot and restart',
   for(const [id,[teacher,student]]of Object.entries(entries)){
    assert.equal((await fetch(base+'/play/'+id+'/class/'+classId+teacher)).status,401,id+' anonymous');
    const response=await request(base,id,teacher);assert.equal(response.status,200,id+' teacher');
-   const html=await response.text();assert.match(html,/ClassroomGamePublicOrigin/,id+' bootstrap');assert.match(html,/"class_id":"synthetic-class"/,id+' class bootstrap');
-   const pupil=await request(base,id,student,'student');assert.equal(pupil.status,200,id+' student');await pupil.text();
-   if(id!=='edu-runner-3d')assert.equal((await request(base,id,teacher,'student')).status,403,id+' student teacher denial');
+   const html=await response.text();
+   if(id==='eduworld-3d'){assert.match(html,/id="thinkgrow-teacher-exit"/,id+' teacher exit');assert.match(html,/<script src="src\/teacher\.js"/);assert.match(html,/href="classroom\.css"/);}
+   else {assert.match(html,/ClassroomGamePublicOrigin/,id+' bootstrap');assert.match(html,/"class_id":"synthetic-class"/,id+' class bootstrap');}
+   const pupil=await request(base,id,student,'student');assert.equal(pupil.status,200,id+' student');
+   const pupilHtml=await pupil.text();if(id==='eduworld-3d')assert.match(pupilHtml,/id="thinkgrow-student-exit"/,id+' student exit');
+   if(!['edu-runner-3d','eduworld-3d'].includes(id))assert.equal((await request(base,id,teacher,'student')).status,403,id+' student teacher denial');
   }
   const created=await request(base,'donut','/api/room/create','teacher',{method:'POST',headers:{cookie:'tg_engine_donut_synthetic-class=teacher-session',origin,'Content-Type':'application/json'},body:JSON.stringify({title:'합성 복구 시험'})});
   const room=await created.json();assert.equal(created.status,200);assert.equal(room.success,true);

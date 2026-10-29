@@ -1402,7 +1402,8 @@ class ServerGameService:
             raise IdentityError("이미 사용한 게임 입장 티켓입니다. 다시 입장해 주세요.", 403, "GAME_TICKET_USED") from error
         _, runtime = self._live_runtime({"id": claims["actor_id"], "role": claims["role"]}, claims["game_id"], claims["class_id"], claims["room_code"], claims["run_id"])
         entry = runtime.get("endpoints", {}).get(claims["role"]) or "/"
-        return {"session_id": claims["ticket_id"], "session": session, "entry": entry, "ttl": 3600}
+        return {"session_id": claims["ticket_id"], "session": session, "entry": entry, "ttl": 3600,
+                "role": claims.get("role"), "class_id": claims.get("class_id")}
 
     def authorize_gateway(self, payload):
         if not self._is_server_games_enabled():

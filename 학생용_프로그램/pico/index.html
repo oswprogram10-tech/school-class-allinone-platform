@@ -232,6 +232,28 @@
       box-shadow: 0 8px 24px rgba(0,0,0,0.4);
       animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
+    .game-state-banner {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(2, 6, 23, .76);
+      text-align: center;
+    }
+    .game-state-banner.visible { display: flex; }
+    .game-state-card {
+      max-width: 480px;
+      padding: 24px 28px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #1e293b;
+      box-shadow: 0 18px 50px rgba(0,0,0,.45);
+    }
+    .game-state-card strong { display: block; margin-bottom: 8px; font-size: 22px; }
+    .game-state-card span { color: #cbd5e1; font-size: 14px; line-height: 1.6; }
     @keyframes popIn {
       from { opacity: 0; transform: translate(-50%, -10px); }
       to { opacity: 1; transform: translate(-50%, 0); }
@@ -350,6 +372,9 @@
     <div class="teacher-toast" id="teacherToast">💡 선생님 힌트 알림</div>
 
     <canvas id="gameCanvas"></canvas>
+    <div class="game-state-banner" id="gameStateBanner" role="status" aria-live="polite">
+      <div class="game-state-card"><strong id="gameStateTitle"></strong><span id="gameStateMessage"></span></div>
+    </div>
 
     <!-- 모바일 / 태블릿 가상 패드 터치 버튼 -->
     <div class="mobile-controls">
@@ -385,9 +410,12 @@
     let ws = null;
     let myName = '';
     let myGroupId = 1;
+    let joinCode = /^\d{4}$/.test(initialJoinCode || '') ? initialJoinCode : '';
     let currentStage = 1;
     let stageStartTime = 0;
+    let stageElapsedSeconds = 0;
     let isStageRunning = false;
+    let isSessionEnded = false;
 
     // ─── 1. 교사 서버 가동 여부 실시간 확인 (단독 플레이 방지) ───
     async function checkPicoServer() {
@@ -433,7 +461,7 @@
     function enterRoom() {
       const name = document.getElementById('inputStudentName').value.trim();
       const gid = parseInt(document.getElementById('selectGroup').value);
-      const joinCode = document.getElementById('inputJoinCode').value.trim();
+      joinCode = document.getElementById('inputJoinCode').value.trim();
       const errBox = document.getElementById('lobbyErrorText');
       errBox.style.display = 'none';
 
@@ -482,7 +510,7 @@
       };
 
       ws.onclose = () => {
-        if (isStageRunning) {
+        if (isStageRunning && !isSessionEnded) {
           showTeacherToast('⚠️ 서버와의 연결이 끊어졌습니다. 대시보드를 확인하세요.');
         }
       };
@@ -500,13 +528,32 @@
         errBox.innerText = msg.message || '모둠 코드가 맞지 않습니다.';
         errBox.style.display = 'block';
         switchScreen('Lobby');
+        if (ws && ws.readyState === WebSocket.OPEN) ws.close(1000, 'join rejected');
       } else if (msg.event === 'NEW_PLAYER_JOINED') {
         renderMemberList(msg.members || []);
       } else if (msg.event === 'STAGE_START_SIGNAL') {
         // 교사가 관제 대시보드에서 시작을 누른 순간 인게임 전환
         currentStage = msg.stageId || currentStage;
         document.getElementById('hudStagePill').innerText = `STAGE ${currentStage}`;
-        startGameEngine();
+        startGameEngine({ resume: Boolean(msg.resume), elapsedSeconds: Number(msg.elapsedSeconds) || 0 });
+      } else if (msg.event === 'STAGE_PAUSE_SIGNAL') {
+        isStageRunning = false;
+        stageElapsedSeconds = Math.max(0, Number(msg.elapsedSeconds) || 0);
+        if (engine) engine.clearInput();
+        showGameState('일시 정지', '선생님이 게임을 잠시 멈췄어요. 시작 안내가 올 때까지 기다려 주세요.');
+      } else if (msg.event === 'STAGE_END_SIGNAL') {
+        isStageRunning = false;
+        isSessionEnded = true;
+        if (engine) engine.clearInput();
+        const endMessage = `${msg.message || '선생님이 이 모둠의 게임을 종료했습니다.'} 다시 입장하려면 새 접속 안내를 받아 주세요.`;
+        if (document.getElementById('screenWaiting').classList.contains('active')) {
+          const errBox = document.getElementById('lobbyErrorText');
+          errBox.innerText = endMessage;
+          errBox.style.display = 'block';
+          switchScreen('Lobby');
+        } else {
+          showGameState('게임 종료', `${endMessage} ThinkGrow로 돌아가는 버튼을 눌러 나가세요.`);
+        }
       } else if (msg.event === 'TEACHER_COMMAND') {
         // 교사의 원격 힌트 또는 문 열기 개입
         if (msg.action === 'SEND_HINT') {
@@ -536,10 +583,20 @@
       setTimeout(() => { toast.style.display = 'none'; }, 6000);
     }
 
+    function showGameState(title, message) {
+      document.getElementById('gameStateTitle').innerText = title;
+      document.getElementById('gameStateMessage').innerText = message;
+      document.getElementById('gameStateBanner').classList.add('visible');
+    }
+
+    function hideGameState() {
+      document.getElementById('gameStateBanner').classList.remove('visible');
+    }
+
     // ─── 4. 인게임 2D 협동 물리 엔진 ───
     let engine = null;
 
-    function startGameEngine() {
+    function startGameEngine({ resume = false, elapsedSeconds = 0 } = {}) {
       switchScreen('game');
       const canvas = document.getElementById('gameCanvas');
       if (!engine) {
@@ -551,8 +608,11 @@
         }
         requestAnimationFrame(loop);
       }
-      engine.initStage();
+      if (!resume || !engine) engine.initStage();
+      isSessionEnded = false;
+      hideGameState();
       isStageRunning = true;
+      stageElapsedSeconds = resume ? Math.max(0, elapsedSeconds) : 0;
       stageStartTime = Date.now();
     }
 
@@ -619,8 +679,8 @@
         // 기본 바닥 (행 17)
         for (let c = 0; c < this.COLS; c++) this.grid[this.ROWS - 1][c] = 1;
 
-        // 3단 절벽 지형 (중앙)
-        for (let r = 12; r < this.ROWS - 1; r++) {
+        // 중앙 절벽은 현재 점프 물리로 넘을 수 있는 2칸 높이로 둔다.
+        for (let r = 15; r < this.ROWS - 1; r++) {
           for (let c = 10; c <= 12; c++) this.grid[r][c] = 2;
         }
 
@@ -661,7 +721,7 @@
         if (!isStageRunning) return;
 
         // HUD 타이머 갱신
-        const elapsed = (Date.now() - stageStartTime) / 1000;
+        const elapsed = stageElapsedSeconds + (Date.now() - stageStartTime) / 1000;
         const mins = Math.floor(elapsed / 60);
         const secs = Math.floor(elapsed % 60);
         const millis = Math.floor((elapsed % 1) * 100);
@@ -790,6 +850,8 @@
       onStageCleared(elapsed) {
         this.stageCleared = true;
         isStageRunning = false;
+        stageElapsedSeconds = elapsed;
+        this.clearInput();
         showTeacherToast('🎉 STAGE CLEAR! 기록이 선생님 대시보드로 전송되었습니다!');
 
         if (ws && ws.readyState === WebSocket.OPEN) {
@@ -798,6 +860,10 @@
             elapsedSeconds: elapsed
           }));
         }
+      }
+
+      clearInput() {
+        for (const code of Object.keys(this.keys)) this.keys[code] = false;
       }
 
       overlap(a, b) {

@@ -1,0 +1,163 @@
+{
+  "started_at": null,
+  "kind": "server-game-lifecycle",
+  "scope": "in-memory service + mock Cloud Build/Run; real isolated runtime not proven",
+  "package": {
+    "id": "phase2-synthetic-srv",
+    "version": "0.1.0",
+    "files": [
+      "manifest.json",
+      "package-lock.json",
+      "package.json",
+      "server.js"
+    ],
+    "behaviour": "synthetic HTTP counter + /healthz; never executed by this test"
+  },
+  "status": [
+    {
+      "stage": "real isolated runtime",
+      "result": "BLOCKED",
+      "scope": "real",
+      "evidence": "No local container runtime is configured or proven; Docker pulls/builds are forbidden in this phase. | Cloud Build/Run is forbidden and no real execution was attempted. | Non-root user, read-only rootfs, no host mount, private network namespace, CPU/memory/PID limits, and automatic teardown were not proven together."
+    },
+    {
+      "stage": "submit -> quarantine",
+      "result": "PASS",
+      "scope": "instance",
+      "evidence": "submission=sub-srv-d7bacae328ca4ad4a94507a724fa593f, bytes=1246, storage=server-game-quarantine/sub-srv-d7bacae328ca4ad4a94507a724fa593f/b44bea34e725ca252c280a263acfedb16dd872cf278b5c822c05628f7b706729/package.zip"
+    },
+    {
+      "stage": "reviewer separation",
+      "result": "PASS",
+      "scope": "instance",
+      "evidence": "author self-review denied; non-reviewer denied"
+    },
+    {
+      "stage": "independent review",
+      "result": "PASS",
+      "scope": "instance",
+      "evidence": "decision=approved_for_build"
+    },
+    {
+      "stage": "mock build",
+      "result": "MOCK_PASS",
+      "scope": "instance",
+      "evidence": "digest=us-central1-docker.pkg.dev/thinkgrow-phase2-synthetic/untrusted-games/g-b44bea34e725ca252c280a26@sha256:de32b2d2f0d9d3a51bb7c440c20b71900cbedabd31c98933b779c0edce71a150, requests=1 (in-memory mock only)"
+    },
+    {
+      "stage": "approval / digest binding",
+      "result": "PASS",
+      "scope": "instance",
+      "evidence": "approval digest == mock build digest (b779c0edce71a150)"
+    },
+    {
+      "stage": "mock deploy",
+      "result": "MOCK_PASS",
+      "scope": "instance",
+      "evidence": "service=tg-game-phase2-synthetic-934cbeffdd70f4c15db95e4d, no real Cloud Run call"
+    },
+    {
+      "stage": "approved-digest mismatch",
+      "result": "PASS",
+      "scope": "instance",
+      "evidence": "ticket issuance rejected with RUNTIME_IMAGE_MISMATCH"
+    },
+    {
+      "stage": "ticket issuance",
+      "result": "PASS",
+      "scope": "instance",
+      "evidence": "teacher and student tickets issued with class/game/version scope"
+    },
+    {
+      "stage": "ticket exchange",
+      "result": "PASS",
+      "scope": "instance",
+      "evidence": "teacher session=3c989e48…, student session=8cb660b2…"
+    },
+    {
+      "stage": "gateway authorize",
+      "result": "PASS",
+      "scope": "instance",
+      "evidence": "teacher/student origin=https://phase2-synthetic-srv-abc123.us-central1.run.app (mock id token)"
+    },
+    {
+      "stage": "ticket negative boundaries",
+      "result": "PASS",
+      "scope": "instance",
+      "evidence": "reuse, expiry, cross-class, cross-game, tamper, wrong session all denied"
+    },
+    {
+      "stage": "stop",
+      "result": "PASS",
+      "scope": "instance",
+      "evidence": "GAME_ROOM_CLOSED on HTTP ticket issue and gateway authorize"
+    },
+    {
+      "stage": "revocation",
+      "result": "PASS",
+      "scope": "instance",
+      "evidence": "GAME_REVOKED on ticket issue and gateway authorize after reviewer revoke"
+    },
+    {
+      "stage": "disabled flag",
+      "result": "PASS",
+      "scope": "instance",
+      "evidence": "SERVER_GAMES_DISABLED on issue and authorize"
+    },
+    {
+      "stage": "audit trail",
+      "result": "PASS",
+      "scope": "instance",
+      "evidence": "7 audit records in memory"
+    },
+    {
+      "stage": "static validation / valid synthetic package",
+      "result": "PASS",
+      "scope": "instance",
+      "evidence": "files=4, hash=b44bea34e725ca25…"
+    },
+    {
+      "stage": "manifest validation",
+      "result": "PASS",
+      "scope": "instance",
+      "evidence": "allowed engine node:20, port 3000"
+    },
+    {
+      "stage": "path traversal / zip slip",
+      "result": "PASS",
+      "scope": "instance",
+      "evidence": "ZIP_SLIP_DETECTED"
+    },
+    {
+      "stage": "symlink entry",
+      "result": "PASS",
+      "scope": "instance",
+      "evidence": "SYMLINK_REJECTED"
+    },
+    {
+      "stage": "prohibited binary extension",
+      "result": "PASS",
+      "scope": "instance",
+      "evidence": "금지된 바이너리/실행 파일 확장자입니다: helper.exe"
+    },
+    {
+      "stage": "secret scan",
+      "result": "PASS",
+      "scope": "instance",
+      "evidence": "잠재적 비밀키/자격증명이 감지되었습니다 (OPENAI_API_KEY): config.js"
+    },
+    {
+      "stage": "zip bomb / expansion cap",
+      "result": "PASS",
+      "scope": "instance",
+      "evidence": "ZIP_BOMB_DETECTED"
+    }
+  ],
+  "real_scope": {
+    "cloud_build_run_called": false,
+    "docker_started": false,
+    "uploaded_code_executed": false,
+    "production_flags_enabled": false,
+    "isolated_runtime": "BLOCKED / unverified"
+  }
+}

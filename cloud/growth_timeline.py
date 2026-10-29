@@ -110,6 +110,8 @@ class GrowthTimelineService:
 
             if allowed_subjects and subj not in allowed_subjects:
                 continue
+            if role == "student" and asgn.get("migration_job_id") and not asgn.get("migration_reviewed"):
+                continue
             if role == "student" and asgn.get("status") != "published":
                 continue
 

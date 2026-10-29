@@ -240,6 +240,7 @@ class Flows(Base):
         for days in (0, 366):
             with self.assertRaises(IdentityError):
                 self._create_link(days=days)
+        self.assertEqual(self._create_link(days=365)["host"], "classroom.google.com")
         with self.assertRaises(IdentityError):
             self._create_link(notice="짧음")
         with self.assertRaises(IdentityError):
@@ -273,7 +274,10 @@ class Flows(Base):
 
     def test_expired_link_is_blocked_purged_and_tombstoned(self):
         self.approve_host()
-        link = self._create_link(days=1)
+        # Create and validate under the same injected clock so the fixed NOW is
+        # the reference for both expiry computation and expiry checks.
+        with patch("cloud.external_links._now", return_value=NOW):
+            link = self._create_link(days=1)
         later = NOW + timedelta(days=2)
         with patch("cloud.external_links._now", return_value=later):
             listed = self.service.student_links(student(), "c1")
@@ -307,7 +311,8 @@ class Flows(Base):
 
     def test_teacher_cannot_revive_expired_link_by_editing(self):
         self.approve_host()
-        link = self._create_link(days=1)
+        with patch("cloud.external_links._now", return_value=NOW):
+            link = self._create_link(days=1)
         later = NOW + timedelta(days=2)
         with patch("cloud.external_links._now", return_value=later):
             with self.assertRaises(IdentityError) as error:
@@ -336,9 +341,10 @@ class Flows(Base):
     def test_expiry_boundary_blocks_and_purges_exactly_at_expiry(self):
         self.approve_host()
         expires = NOW + timedelta(hours=1)
-        link = self.service.create_link(teacher(), {
-            "class_id": "c1", "title": "경계 시각", "url": "https://classroom.google.com/c/boundary",
-            "notice": "만료 경계 시각을 확인하는 링크입니다.", "expires_at": expires.isoformat()})
+        with patch("cloud.external_links._now", return_value=NOW):
+            link = self.service.create_link(teacher(), {
+                "class_id": "c1", "title": "경계 시각", "url": "https://classroom.google.com/c/boundary",
+                "notice": "만료 경계 시각을 확인하는 링크입니다.", "expires_at": expires.isoformat()})
         with patch("cloud.external_links._now", return_value=expires - timedelta(microseconds=1)):
             self.assertEqual(len(self.service.student_links(student(), "c1")["links"]), 1)
             opened = self.service.open_link(student(), {"class_id": "c1", "link_id": link["id"]})
@@ -352,6 +358,55 @@ class Flows(Base):
         tombstone = self.db.collection(LINK_TOMBSTONES).document(link["id"]).get().to_dict()
         self.assertEqual(tombstone["reason"], "expired")
         self.assertNotIn("url", tombstone)
+
+    def test_extension_uses_the_same_clock_and_moves_the_boundary(self):
+        self.approve_host()
+        with patch("cloud.external_links._now", return_value=NOW):
+            link = self._create_link(days=1)
+        self.assertEqual(link["expires_at"].replace("Z", "+00:00"),
+                         (NOW + timedelta(days=1)).isoformat())
+        mid = NOW + timedelta(hours=12)
+        with patch("cloud.external_links._now", return_value=mid):
+            updated = self.service.update_link(teacher(), {
+                "class_id": "c1", "link_id": link["id"], "title": "연장된 탐구",
+                "url": "https://classroom.google.com/c/abc",
+                "notice": "만료 전에 연장한 합성 안내문입니다.", "expires_in_days": 30})
+            self.assertEqual(updated["expires_at"].replace("Z", "+00:00"),
+                             (mid + timedelta(days=30)).isoformat())
+        # The original boundary has passed, but the extended link is still open.
+        with patch("cloud.external_links._now", return_value=NOW + timedelta(days=2)):
+            self.assertEqual(len(self.service.student_links(student(), "c1")["links"]), 1)
+            self.service.open_link(student(), {"class_id": "c1", "link_id": link["id"]})
+        # The extension itself cannot exceed 365 days from the controlling clock.
+        with patch("cloud.external_links._now", return_value=mid):
+            with self.assertRaises(IdentityError):
+                self.service.update_link(teacher(), {
+                    "class_id": "c1", "link_id": link["id"], "title": "너무 긴 연장",
+                    "url": "https://classroom.google.com/c/abc",
+                    "notice": "최대 기간을 넘기는 합성 안내문입니다.", "expires_in_days": 366})
+        with patch("cloud.external_links._now", return_value=mid + timedelta(days=30)):
+            self.assertEqual(self.service.student_links(student(), "c1")["links"], [])
+            with self.assertRaises(IdentityError) as error:
+                self.service.open_link(student(), {"class_id": "c1", "link_id": link["id"]})
+            self.assertEqual(error.exception.code, "LINK_UNAVAILABLE")
+
+    def test_other_teacher_and_student_cannot_manage_a_link(self):
+        self.approve_host()
+        with patch("cloud.external_links._now", return_value=NOW):
+            link = self._create_link()
+            with self.assertRaises(IdentityError):
+                self.service.update_link(teacher("t2"), {
+                    "class_id": "c1", "link_id": link["id"], "title": "남의 링크",
+                    "url": "https://classroom.google.com/c/abc",
+                    "notice": "권한 없는 수정을 확인하는 안내문입니다.", "expires_in_days": 5})
+            with self.assertRaises(IdentityError):
+                self.service.revoke_link(teacher("t2"), {
+                    "class_id": "c1", "link_id": link["id"], "reason": "권한 없음"})
+            with self.assertRaises(IdentityError):
+                self.service.create_link(student(), {
+                    "class_id": "c1", "title": "학생 생성", "url": "https://classroom.google.com/c/abc",
+                    "notice": "학생은 링크를 만들 수 없습니다.", "expires_in_days": 1})
+        self.assertIn(link["id"], self.db.collection(CLASS_LINKS)._docs)
 
     def test_teacher_state_purges_revoked_host_and_hides_its_url(self):
         self.approve_host()

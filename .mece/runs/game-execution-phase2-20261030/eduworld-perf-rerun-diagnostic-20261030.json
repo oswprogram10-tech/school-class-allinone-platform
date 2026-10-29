@@ -1,0 +1,198 @@
+{
+  "started_at": "2026-10-29T22:13:15.968Z",
+  "kind": "eduworld-assets-perf",
+  "environment": {
+    "host": "LUDICERDEVICE",
+    "platform": "win32",
+    "node": "v24.16.0",
+    "scope": "loopback gateway + real eduworld-3d child + isolated Chrome profiles",
+    "transport": "http://127.0.0.1 only",
+    "cpu": "AMD Ryzen 5 5625U with Radeon Graphics         ",
+    "logical_cpus": 12,
+    "total_memory_bytes": 23460241408,
+    "production_cloud_calls": false,
+    "real_accounts": false,
+    "docker_or_cloud_build_started": false
+  },
+  "inventory": {
+    "total_files": 24679,
+    "total_bytes": 3393700349,
+    "by_extension": {
+      ".json": {
+        "files": 5918,
+        "bytes": 48472140
+      },
+      ".glb": {
+        "files": 6070,
+        "bytes": 1975664804
+      },
+      ".png": {
+        "files": 11030,
+        "bytes": 468069589
+      },
+      ".md": {
+        "files": 657,
+        "bytes": 2433933
+      },
+      ".py": {
+        "files": 139,
+        "bytes": 2846817
+      },
+      ".csv": {
+        "files": 28,
+        "bytes": 3459784
+      },
+      ".html": {
+        "files": 110,
+        "bytes": 780471094
+      },
+      ".jpg": {
+        "files": 658,
+        "bytes": 110513042
+      },
+      ".pyc": {
+        "files": 41,
+        "bytes": 1576377
+      },
+      ".cjs": {
+        "files": 27,
+        "bytes": 165594
+      },
+      ".tsv": {
+        "files": 1,
+        "bytes": 27175
+      }
+    },
+    "catalog_entries": 6031,
+    "by_catalog_category": {
+      "prop": {
+        "files": 1967,
+        "bytes": 329369712
+      },
+      "building": {
+        "files": 1971,
+        "bytes": 373995556
+      },
+      "nature": {
+        "files": 2068,
+        "bytes": 1265497424
+      },
+      "terrain": {
+        "files": 25,
+        "bytes": 1338276
+      }
+    },
+    "by_catalog_library_group": {
+      "거리 시설물": {
+        "files": 156,
+        "bytes": 8167548
+      },
+      "건물": {
+        "files": 1971,
+        "bytes": 373995556
+      },
+      "계절 보상 소품": {
+        "files": 24,
+        "bytes": 1383084
+      },
+      "교육용 소품": {
+        "files": 203,
+        "bytes": 39109616
+      },
+      "길 모듈": {
+        "files": 24,
+        "bytes": 612464
+      },
+      "동물": {
+        "files": 172,
+        "bytes": 65628084
+      },
+      "실내 가구·소품": {
+        "files": 752,
+        "bytes": 36507368
+      },
+      "이동 수단": {
+        "files": 312,
+        "bytes": 66791656
+      },
+      "인물": {
+        "files": 276,
+        "bytes": 109276664
+      },
+      "임무 소품": {
+        "files": 24,
+        "bytes": 849760
+      },
+      "자연물": {
+        "files": 2068,
+        "bytes": 1265497424
+      },
+      "지형 요소": {
+        "files": 25,
+        "bytes": 1338276
+      },
+      "테마 소품": {
+        "files": 24,
+        "bytes": 1043468
+      }
+    },
+    "disk_files_not_in_catalog": 18648,
+    "disk_bytes_not_in_catalog": 1423499381,
+    "catalog_entries_without_file": 0
+  },
+  "inclusion": {
+    "method": "scripts.firebase_deploy.build_source_files() filtered to experiments/eduworld-3d-prototype/",
+    "measured_in_ms": 13091,
+    "file_count": 6108,
+    "total_bytes": 1980166809,
+    "by_extension": {
+      ".json": {
+        "files": 1,
+        "bytes": 3252661
+      },
+      ".glb": {
+        "files": 6070,
+        "bytes": 1975664804
+      },
+      ".css": {
+        "files": 2,
+        "bytes": 44890
+      },
+      ".html": {
+        "files": 7,
+        "bytes": 25406
+      },
+      ".cjs": {
+        "files": 6,
+        "bytes": 56733
+      },
+      ".js": {
+        "files": 21,
+        "bytes": 1121216
+      },
+      ".txt": {
+        "files": 1,
+        "bytes": 1099
+      }
+    },
+    "included_asset_glb_files": 6070,
+    "included_asset_glb_bytes": 1975664804,
+    "included_asset_catalog_bytes": 3252661,
+    "included_runtime_files": 37,
+    "included_runtime_bytes": 1249344,
+    "excluded_from_assets_tree": "all non-.glb asset files (HTML/PNG/JPG/JSON/CSV/MD/PY/CJS) and asset-catalog.json is included alone",
+    "container_image_bytes": null,
+    "container_image_note": "unmeasured: Cloud Build/Run and Docker were not started"
+  },
+  "samples": {
+    "cold": [],
+    "warm": []
+  },
+  "limitations": [
+    "Loopback HTTP has no school Wi-Fi, CDN, TLS, or real device latency.",
+    "Chrome uses SwiftShader; physical GPU and tablet performance are not represented.",
+    "Container image size and Cloud Build/Run cold start are unmeasured because Cloud Build/Run is forbidden."
+  ],
+  "error": "timeout waiting for eduworld room navigation",
+  "finished_at": "2026-10-29T22:14:14.361Z"
+}

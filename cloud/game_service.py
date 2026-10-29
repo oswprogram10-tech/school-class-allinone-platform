@@ -292,6 +292,8 @@ BUILTIN_GAMES = {
     },
 }
 
+PLACEHOLDER_CATALOG_REASON = "게임 콘텐츠가 아직 구현되지 않아 설치할 수 없습니다."
+
 APPROVED_CATALOG = [
     {
         "id": "quiz-cards",
@@ -302,7 +304,8 @@ APPROVED_CATALOG = [
         "description": "다양한 교과 플래시 퀴즈를 직접 만들고 푸는 가벼운 정적 학습 게임",
         "runtime_type": "static",
         "signature_status": "static",
-        "can_install": True,
+        "can_install": False,
+        "unavailable_reason": PLACEHOLDER_CATALOG_REASON,
         "requires_operator_approval": False,
         "persists_data": False,
         "transports": ["http"],
@@ -335,7 +338,8 @@ APPROVED_CATALOG = [
         "description": "제한 시간 내 사칙연산 문제를 빠르게 맞추는 스피드 퀴즈 게임",
         "runtime_type": "static",
         "signature_status": "static",
-        "can_install": True,
+        "can_install": False,
+        "unavailable_reason": PLACEHOLDER_CATALOG_REASON,
         "requires_operator_approval": False,
         "persists_data": False,
         "transports": ["http"],
@@ -658,6 +662,8 @@ class GameService:
         if class_id:
             class_id = _safe_id(class_id, "학급 ID")
             self._verify_class_access(actor, class_id, required_role="teacher", action="read")
+        engine_configured = bool(os.environ.get("THINKGROW_ENGINE_ORIGIN") and os.environ.get("THINKGROW_ENGINE_BRIDGE_SECRET"))
+        server_games_enabled = os.environ.get("THINKGROW_SERVER_GAMES_ENABLED", "0") in {"1", "true", "True"}
 
         # Combine builtins and installed modules
         games_list = []
@@ -747,12 +753,19 @@ class GameService:
                 # mark an installed copy without exposing the publisher's id.
                 "shared": bool(shared_share_id),
                 "shared_share_id": shared_share_id,
-                "engine_configured": bool(os.environ.get("THINKGROW_ENGINE_ORIGIN") and os.environ.get("THINKGROW_ENGINE_BRIDGE_SECRET")),
+                "engine_configured": engine_configured,
+                "server_games_enabled": server_games_enabled,
             })
 
         return {
             "games": games_list,
             "scopeMode": "multiple-classes-per-engine",
+            "capabilities": {
+                "bundled_engine": engine_configured,
+                "server_games": server_games_enabled,
+                "static_games": True,
+                "content_games": True,
+            },
         }
 
     def get_participation(self, actor):
@@ -1471,6 +1484,7 @@ class GameService:
                 "runtime_type": item["runtime_type"],
                 "signature_status": item["signature_status"],
                 "can_install": item["can_install"],
+                "unavailable_reason": item.get("unavailable_reason"),
                 "requires_operator_approval": item["requires_operator_approval"],
                 "persists_data": item["persists_data"],
                 "transports": item["transports"],
@@ -2980,8 +2994,14 @@ class GameService:
     def install_module(self, actor, payload, *, assessment_override=None, extra_fields=None,
                        guard_ref=None, guard_ok=None):
         self._teacher_uid(actor)
+        requested_catalog = payload.get("catalog_id") if isinstance(payload, dict) else None
+        if requested_catalog and assessment_override is None:
+            for item in APPROVED_CATALOG:
+                if item["id"] == requested_catalog and item.get("can_install") is not True:
+                    raise IdentityError(
+                        item.get("unavailable_reason") or "현재 설치할 수 없는 카탈로그 항목입니다.",
+                        403, "CATALOG_GAME_UNAVAILABLE")
         if assessment_override is None:
-            requested_catalog = payload.get("catalog_id") if isinstance(payload, dict) else None
             assessment = self._assess_package_source(payload, catalog_id=requested_catalog)
         else:
             # Internal-only path used after a reviewer-approved submission has

@@ -27,6 +27,8 @@ class CloudServices:
         self._game = None
         self._inquiry = inquiry_service
         self._tasks_announcements = None
+        self._notifications = None
+        self._direct_migration = None
         self._classroom_toolkit = None
         self._classroom_diagnostics = None
         self._growth_timeline = None
@@ -112,7 +114,7 @@ class CloudServices:
     def assessment_data(self):
         def create():
             from .assessment_data import AssessmentDataService
-            return AssessmentDataService(self.identity())
+            return AssessmentDataService(self.identity(), notification_provider=self.notifications)
         return self._get("_assessment_data", create)
 
     def curriculum_data(self):
@@ -159,8 +161,15 @@ class CloudServices:
     def tasks_announcements(self):
         def create():
             from .tasks_announcements import TasksAnnouncementsService
-            return TasksAnnouncementsService(self.identity(), self.classroom_data())
+            return TasksAnnouncementsService(self.identity(), self.classroom_data(),
+                                             notification_provider=self.notifications)
         return self._get("_tasks_announcements", create)
+
+    def notifications(self):
+        def create():
+            from .notifications import NotificationService
+            return NotificationService(self.identity())
+        return self._get("_notifications", create)
 
     def classroom_toolkit(self):
         def create():
@@ -215,7 +224,8 @@ class CloudServices:
             from .guardian_engagement import GuardianEngagementService
             return GuardianEngagementService(
                 self.identity(), self.guardian_portal(),
-                evaluation_materials_provider=self.evaluation_materials)
+                evaluation_materials_provider=self.evaluation_materials,
+                notification_provider=self.notifications)
         return self._get("_guardian_engagement", create)
 
     def attendance(self):
@@ -241,3 +251,10 @@ class CloudServices:
             from .external_links import ExternalLinkService
             return ExternalLinkService(self.identity())
         return self._get("_external_links", create)
+
+    def direct_migration(self):
+        def create():
+            from .direct_migration import DirectMigrationService
+            return DirectMigrationService(self.identity(), self.classroom_data(),
+                                          self.assessment_data(), self.evaluation_materials())
+        return self._get("_direct_migration", create)

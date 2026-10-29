@@ -27,6 +27,8 @@ GAME_MODES = {
 }
 MAX_QUESTIONS = 30
 MAX_ATTEMPTS = 3
+ATTACHMENT_UNSUPPORTED = ("첨부 자료가 있는 문항은 게임 화면에 표시할 수 없습니다. "
+                          "첨부를 제거하거나 첨부가 없는 문항을 선택해 주세요.")
 
 
 def _safe_id(value, label):
@@ -76,6 +78,13 @@ class GameContentService:
         for problem in self.assessment.list_problems(actor):
             q_type = problem.get("question_type", "essay")
             supported = q_type in AUTOGRADED_TYPES
+            if supported and problem.get("attachments"):
+                supported = False
+                reason = ATTACHMENT_UNSUPPORTED
+            elif supported:
+                reason = None
+            else:
+                reason = self.capabilities()["unsupported"].get(q_type, "지원하지 않는 문항 유형입니다.")
             try:
                 self.identity.authorize_teacher_class(
                     self.assessment._teacher_uid(actor), class_id, action="game",
@@ -87,8 +96,8 @@ class GameContentService:
                 "id": problem["id"], "title": problem.get("title", ""),
                 "subject": problem.get("subject", ""), "grade": problem.get("grade", ""),
                 "version": int(problem.get("version", 1)), "question_type": q_type,
-                "eligible": supported,
-                "reason": None if supported else self.capabilities()["unsupported"].get(q_type, "지원하지 않는 문항 유형입니다."),
+                "eligible": supported, "reason": reason,
+                "attachment_count": len(problem.get("attachments") or []),
             })
         return {"problems": rows, "capabilities": self.capabilities()}
 
@@ -116,6 +125,8 @@ class GameContentService:
             q_type = source.get("question_type", "essay")
             if q_type not in AUTOGRADED_TYPES:
                 raise IdentityError("서술형 또는 지원하지 않는 문항은 게임 자동 채점 세트에 넣을 수 없습니다.", 409, "QUESTION_TYPE_UNSUPPORTED")
+            if source.get("attachments"):
+                raise IdentityError(ATTACHMENT_UNSUPPORTED, 409, "QUESTION_ATTACHMENT_UNSUPPORTED")
             self.identity.authorize_teacher_class(
                 self.assessment._teacher_uid(actor), class_id, action="game", subject=source.get("subject"),
             )

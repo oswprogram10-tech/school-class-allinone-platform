@@ -157,6 +157,37 @@ class GameContentTests(unittest.TestCase):
         with self.assertRaises(IdentityError):
             self.svc.create_set(self.teacher, {"class_id": "c1", "title": "essay", "problem_ids": ["q-essay"]})
 
+    def test_attached_problem_is_marked_ineligible_and_rejected(self):
+        # Content-game snapshots are plain text only: the renderer has no
+        # attachment viewer and the projector layout has no place for one. The
+        # library must say so, and create_set must reject instead of silently
+        # dropping the attachment and asking a student to answer an incomplete
+        # question.
+        attached = problem("q-attached", "true_false", {"correct_answer": True, "max_score": 2})
+        attached["attachments"] = [{"id": "file-1", "name": "자료.png", "size": 1024}]
+        self.assessment.problems.append(attached)
+
+        library = self.svc.library(self.teacher, "c1")
+        row = next(item for item in library["problems"] if item["id"] == "q-attached")
+        self.assertFalse(row["eligible"])
+        self.assertEqual(row["attachment_count"], 1)
+        self.assertIn("첨부", row["reason"])
+
+        with self.assertRaises(IdentityError) as error:
+            self.svc.create_set(self.teacher, {"class_id": "c1", "title": "첨부 포함",
+                                               "problem_ids": ["q-attached"]})
+        self.assertEqual(error.exception.status, 409)
+        self.assertEqual(error.exception.code, "QUESTION_ATTACHMENT_UNSUPPORTED")
+        self.assertIn("첨부", str(error.exception))
+
+        # A mix that includes an attached problem is rejected as a whole; no
+        # partial set is persisted.
+        with self.assertRaises(IdentityError) as error:
+            self.svc.create_set(self.teacher, {"class_id": "c1", "title": "일부 첨부",
+                                               "problem_ids": ["q-tf", "q-attached"]})
+        self.assertEqual(error.exception.code, "QUESTION_ATTACHMENT_UNSUPPORTED")
+        self.assertEqual(self.db.collection("gameContentSets").rows, {})
+
     def test_all_six_types_are_server_graded_in_both_modes_without_key_leaks(self):
         for game_id in ("question-quiz", "class-goal"):
             with self.subTest(game_id=game_id):

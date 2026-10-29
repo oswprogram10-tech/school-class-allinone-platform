@@ -129,6 +129,8 @@ class ClassShowcaseService:
                 or assignment.get("class_id") != class_id or assignment.get("status") == "archived"
                 or (assignment.get("student_id") and assignment.get("student_id") != student_id)):
             raise IdentityError("이 학급 학생의 작품만 선택할 수 있습니다.", 403, "SHOWCASE_SOURCE_DENIED")
+        if assignment.get("migration_job_id") and not assignment.get("migration_reviewed"):
+            raise IdentityError("먼저 이관 자료를 검토해 주세요.", 409, "MIGRATION_REVIEW_REQUIRED")
         self.identity.authorize_teacher_class(self._teacher_uid(actor), class_id, action="read",
                                               subject=(assignment.get("snapshot") or {}).get("subject"))
         title = _text((assignment.get("snapshot") or {}).get("title") or "학생 작품", "작품 제목", MAX_TITLE_LENGTH)

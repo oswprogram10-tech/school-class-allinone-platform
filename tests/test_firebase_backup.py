@@ -10,7 +10,9 @@ import sys
 import types
 import unittest
 import copy
+import json
 from datetime import datetime, timedelta, timezone
+from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
@@ -21,6 +23,7 @@ from cloud import backup_scope as S  # noqa: E402
 from cloud.backup_oidc import verify_scheduler_request  # noqa: E402
 from cloud.backup_routes import dispatch_backup_route  # noqa: E402
 from cloud.backup_service import BackupService, validate_restore_target  # noqa: E402
+from cloud import backup_service as BS  # noqa: E402
 from cloud.identity import IdentityError, _email_key  # noqa: E402
 
 NOW = datetime(2026, 10, 17, 12, 0, 0, tzinfo=timezone.utc)
@@ -409,6 +412,16 @@ class ScopeTests(unittest.TestCase):
     def test_coverage_has_no_omissions(self):
         self.assertTrue(S.validate_coverage())
         self.assertEqual(S.classified_collections(), set(S.KNOWN_COLLECTIONS))
+
+    def test_plan_task_limit_covers_the_structural_scope(self):
+        # A plan creates one task per (included rule, link) pair. The old 140
+        # cap was below the structural maximum here, so even one synthetic class
+        # could fail with BACKUP_TOO_LARGE before any real volume was read.
+        structural_links = sum(len(rule.links) for rule in S.included_rules())
+        self.assertEqual(structural_links, 153)
+        self.assertGreater(structural_links, 140)
+        self.assertLessEqual(structural_links, BS.MAX_TASKS)
+        self.assertGreaterEqual(BS.MAX_TASKS - structural_links, 4)
 
     def test_excluded_rules_never_link(self):
         for rule in S.excluded_rules():
@@ -991,6 +1004,47 @@ class EngineTests(unittest.TestCase):
         third = self.service.create_backup(self.actor, {"idempotency_key": "resume", "deadline_seconds": 55})
         self.assertEqual(third["run_id"], second["run_id"])
         self.assertEqual(third["status"], "complete")
+
+    def _plan(self, run_id):
+        run = self.db.collection("backupRuns").document(run_id).get().to_dict()
+        payload = self.backup.store[run["plan_object"]][0]
+        return json.loads(payload)
+
+    def test_plan_task_count_tracks_scope_not_document_volume(self):
+        # Task count is the number of link families that have at least one id,
+        # so it is bounded by the 153 structural pairs. Adding hundreds of
+        # documents grows the ID lists inside a task, not the task count.
+        plan = self._plan(self._complete_run("volume-1"))
+        tasks_before = len(plan["tasks"])
+        ids_before = sum(len(task["ids"]) for task in plan["tasks"])
+        self.assertLessEqual(tasks_before, sum(len(rule.links) for rule in S.included_rules()))
+        for i in range(240):
+            self.db.collection("assignments").document("bulk%03d" % i).set(
+                {"class_id": "c1", "author_id": "t1", "updated_at": NOW})
+            self.db.collection("answers").document("bulk%03d" % i).set(
+                {"assignment_id": "bulk%03d" % i, "student_id": "s1", "updated_at": NOW})
+        plan2 = self._plan(self._complete_run("volume-2"))
+        self.assertEqual(len(plan2["tasks"]), tasks_before)
+        self.assertGreater(sum(len(task["ids"]) for task in plan2["tasks"]), ids_before)
+
+    def test_id_set_limit_accepts_the_boundary_and_rejects_one_more(self):
+        for index in range(2, 5):
+            student_id = "s%d" % index
+            self.db.collection("students").document(student_id).set(
+                {"uid": "uid-s%d" % index, "login": "s%dlogin" % index, "active": True, "updated_at": NOW})
+            self.db.collection("uidMappings").document("uid-s%d" % index).set(
+                {"app_user_id": student_id, "role": "student", "active": True})
+            self.db.collection("classMemberships").document("c1__%s" % student_id).set(
+                {"class_id": "c1", "student_id": student_id})
+        with mock.patch.object(BS, "MAX_IDS_PER_SET", 3):
+            with self.assertRaises(IdentityError) as ctx:
+                self.service.create_backup(self.actor, {"idempotency_key": "boundary-too-many",
+                                                         "deadline_seconds": 55})
+            self.assertEqual(ctx.exception.code, "BACKUP_TOO_LARGE")
+        with mock.patch.object(BS, "MAX_IDS_PER_SET", 4):
+            result = self.service.create_backup(self.actor, {"idempotency_key": "boundary-ok",
+                                                              "deadline_seconds": 55})
+        self.assertEqual(result["status"], "complete")
 
     def test_concurrent_change_marks_run_stale(self):
         original = self.service._records_for_ids

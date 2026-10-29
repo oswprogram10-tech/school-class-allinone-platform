@@ -1,0 +1,167 @@
+{
+  "started_at": "2026-10-29T22:32:50.866Z",
+  "kind": "engine-capacity",
+  "environment": {
+    "host": "LUDICERDEVICE",
+    "platform": "win32",
+    "node": "v24.16.0",
+    "scope": "loopback synthetic gateway + real bundled engine child processes",
+    "production_cloud_calls": false,
+    "real_accounts": false
+  },
+  "checks": [
+    {
+      "name": "cap-a-teacher engine entry starts",
+      "ok": true,
+      "detail": "{\"status\":200,\"ms\":154,\"location\":\"/play/alley8/class/synthetic-class-a/teacher/\"}"
+    },
+    {
+      "name": "cap-f-teacher engine entry starts",
+      "ok": true,
+      "detail": "{\"status\":200,\"ms\":141,\"location\":\"/play/donut/class/synthetic-class-f/teacher.html\"}"
+    },
+    {
+      "name": "cap-b-teacher engine entry starts",
+      "ok": true,
+      "detail": "{\"status\":200,\"ms\":124,\"location\":\"/play/alley8/class/synthetic-class-b/teacher/\"}"
+    },
+    {
+      "name": "cap-c-teacher engine entry starts",
+      "ok": true,
+      "detail": "{\"status\":200,\"ms\":123,\"location\":\"/play/alley8/class/synthetic-class-c/teacher/\"}"
+    },
+    {
+      "name": "four concurrent class-scoped engine processes are running",
+      "ok": true,
+      "detail": "[\"alley8__synthetic-class-a\",\"donut__synthetic-class-f\",\"alley8__synthetic-class-b\",\"alley8__synthetic-class-c\"]"
+    },
+    {
+      "name": "all four processes are real child processes with pids",
+      "ok": true,
+      "detail": "[{\"key\":\"alley8__synthetic-class-a\",\"pid\":13776,\"ready\":true},{\"key\":\"donut__synthetic-class-f\",\"pid\":9688,\"ready\":true},{\"key\":\"alley8__synthetic-class-b\",\"pid\":19820,\"ready\":true},{\"key\":\"alley8__synthetic-class-c\",\"pid\":21760,\"ready\":true}]"
+    },
+    {
+      "name": "different engine types coexist as separate processes",
+      "ok": true,
+      "detail": "[\"alley8__synthetic-class-a\",\"donut__synthetic-class-f\",\"alley8__synthetic-class-b\",\"alley8__synthetic-class-c\"]"
+    },
+    {
+      "name": "same-type/same-class entry reuses the running engine (no new process)",
+      "ok": true,
+      "detail": "{\"before\":{\"instance\":\"af018ed6-e6c4-41d7-a8ac-c4a8833a9f11\",\"port\":49156,\"pid\":13776,\"ready\":true,\"exitCode\":null},\"after\":{\"instance\":\"af018ed6-e6c4-41d7-a8ac-c4a8833a9f11\",\"port\":49156,\"pid\":13776,\"ready\":true,\"exitCode\":null},\"count\":4}"
+    },
+    {
+      "name": "fifth concurrent entry is rejected, not queued",
+      "ok": true,
+      "detail": "{\"status\":429,\"body\":\"{\\\"error\\\":\\\"동시에 실행할 수 있는 게임 방 수에 도달했습니다. 다른 방을 닫고 다시 시도해 주세요.\\\",\\\"code\\\":\\\"GAME_RUNTIME_CAPACITY\\\"}\",\"engines\":[\"alley8__synthetic-class-a\",\"donut__synthetic-class-f\",\"alley8__synthetic-class-b\",\"alley8__synthetic-class-c\"]}"
+    },
+    {
+      "name": "fifth entry remains rejected on immediate retry (no queue drain)",
+      "ok": true,
+      "detail": "429"
+    },
+    {
+      "name": "class A engine cookie cannot open the class B engine path",
+      "ok": true,
+      "detail": "401 {\"error\":\"학생 또는 교사 화면에서 게임 입장을 눌러 주세요.\",\"code\":\"ENGINE_UNAVAILABLE\"}"
+    },
+    {
+      "name": "crashed engine slot is released without same-room re-entry",
+      "ok": true,
+      "detail": "{\"killed_pid\":13776,\"engine_still_in_map\":false,\"engines\":[\"donut__synthetic-class-f\",\"alley8__synthetic-class-b\",\"alley8__synthetic-class-c\"]}"
+    },
+    {
+      "name": "different class can claim the reclaimed slot",
+      "ok": true,
+      "detail": "{\"status\":200,\"new_class_engine\":{\"instance\":\"2f447501-f746-4704-b8f3-c19db3b38ab9\",\"port\":49168,\"pid\":19844,\"ready\":true,\"exitCode\":null},\"engines\":[\"donut__synthetic-class-f\",\"alley8__synthetic-class-b\",\"alley8__synthetic-class-c\",\"alley8__synthetic-class-e\"]}"
+    },
+    {
+      "name": "EduWorld checkpoint restore rejects a foreign class scope",
+      "ok": true,
+      "detail": "{\"foreign_rejected\":true,\"valid_accepted\":true,\"response\":{\"type\":\"thinkgrow-state\",\"error\":true},\"messages\":2}"
+    },
+    {
+      "name": "EduWorld checkpoint restore accepts the matching class scope",
+      "ok": true,
+      "detail": "{\"foreign_rejected\":true,\"valid_accepted\":true,\"response\":{\"type\":\"thinkgrow-state\",\"error\":true},\"messages\":2}"
+    }
+  ],
+  "gaps": [],
+  "raw": {
+    "documented_cap": 4,
+    "effective_cap": 4,
+    "first_entries": [
+      {
+        "token": "cap-a-teacher",
+        "status": 200,
+        "location": "/play/alley8/class/synthetic-class-a/teacher/",
+        "ms": 154
+      },
+      {
+        "token": "cap-f-teacher",
+        "status": 200,
+        "location": "/play/donut/class/synthetic-class-f/teacher.html",
+        "ms": 141
+      },
+      {
+        "token": "cap-b-teacher",
+        "status": 200,
+        "location": "/play/alley8/class/synthetic-class-b/teacher/",
+        "ms": 124
+      },
+      {
+        "token": "cap-c-teacher",
+        "status": 200,
+        "location": "/play/alley8/class/synthetic-class-c/teacher/",
+        "ms": 123
+      }
+    ],
+    "fifth": {
+      "status": 429,
+      "body": "{\"error\":\"동시에 실행할 수 있는 게임 방 수에 도달했습니다. 다른 방을 닫고 다시 시도해 주세요.\",\"code\":\"GAME_RUNTIME_CAPACITY\"}",
+      "engines": [
+        "alley8__synthetic-class-a",
+        "donut__synthetic-class-f",
+        "alley8__synthetic-class-b",
+        "alley8__synthetic-class-c"
+      ]
+    },
+    "after_crash": {
+      "killed_pid": 13776,
+      "engine_still_in_map": false,
+      "engines": [
+        "donut__synthetic-class-f",
+        "alley8__synthetic-class-b",
+        "alley8__synthetic-class-c"
+      ]
+    },
+    "different_class_recovery": {
+      "status": 200,
+      "new_class_engine": {
+        "instance": "2f447501-f746-4704-b8f3-c19db3b38ab9",
+        "port": 49168,
+        "pid": 19844,
+        "ready": true,
+        "exitCode": null
+      },
+      "engines": [
+        "donut__synthetic-class-f",
+        "alley8__synthetic-class-b",
+        "alley8__synthetic-class-c",
+        "alley8__synthetic-class-e"
+      ]
+    },
+    "snapshot_scope": {
+      "foreign_rejected": true,
+      "valid_accepted": true,
+      "response": {
+        "type": "thinkgrow-state",
+        "error": true
+      },
+      "messages": 2
+    }
+  },
+  "finished_at": "2026-10-29T22:33:00.904Z",
+  "passed": 15,
+  "failed": 0
+}

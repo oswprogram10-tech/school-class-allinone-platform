@@ -107,6 +107,11 @@ COLLECTION_RULES = (
                    note="migration receipt and idempotency ledger; no source identity map retained after completion"),
     CollectionRule("migrationRecords", ((WHERE_TEACHER, "owner_id"),), privacy="student_work",
                    note="teacher-private, imported historical student/extension records; never activated by restore"),
+    CollectionRule("migrationV3Jobs", ((WHERE_TEACHER, "owner_id"),), privacy="student_work", runtime=True,
+                   note="teacher-owned direct-migration job ledger with source/target class and student map; "
+                        "imported results also live in the authoritative collections; the job document is kept so a "
+                        "restored assignment stays reviewable, but an in-progress upload is never resumed by restore "
+                        "and its nested items/chunks/mappings staging is excluded"),
     CollectionRule("gameModules", ((WHERE_TEACHER, "owner_id"),), storage=True,
                    note="owner-scoped install metadata (install_id/source_module_id split) plus verified immutable package ZIP containing every serving file"),
     CollectionRule("gameModuleBackups", ((WHERE_TEACHER, "owner_id"),), storage=True,
@@ -392,6 +397,40 @@ EXCLUDED_RULES = (
                         "never restored so old backups cannot revive expired or revoked links"),
     CollectionRule("classExternalLinkTombstones", (),
                    note="B20 URL-free purge tombstones are operational revocation state; excluded and never restored"),
+    # Direct-migration staging and short-lived connectivity state. The job
+    # ledger itself is teacher-owned and included above; these are either nested
+    # under it, one-time capabilities, or expiring rate/pairing records.
+    CollectionRule("items", (), privacy="student_work",
+                   note="nested migrationV3Jobs upload staging; imported results live in the authoritative "
+                        "collections, so raw staging is never replayed by restore"),
+    CollectionRule("chunks", (),
+                   note="nested migrationV3Jobs file-chunk staging; transient upload queue, never replayed"),
+    CollectionRule("mappings", (),
+                   note="nested migrationV3Jobs source-to-target id map; deterministic staging data, never replayed"),
+    CollectionRule("migrationV3Pairs", (), runtime=True,
+                   note="short-lived device-pairing approvals for direct migration; never replayed"),
+    CollectionRule("migrationV3Rates", (), runtime=True,
+                   note="ephemeral direct-migration pairing rate limits; never replayed"),
+    CollectionRule("migrationV3Sources", (), runtime=True,
+                   note="direct-migration completion lock; operational mutual exclusion, never restored"),
+    CollectionRule("migrationV3Tokens", (), privacy="identity", runtime=True,
+                   note="15-minute direct-migration access capabilities; excluded so a backup cannot replay a connection"),
+    # Notification delivery state. Preferences are account-scoped (keyed by a
+    # role+id hash) and delivery rows are queues; restoring either could re-enable
+    # consent, resend e-mail/push, or revive a verified address.
+    CollectionRule("notificationSettings", (), privacy="identity",
+                   note="account-scoped opt-in e-mail/push preferences keyed by a role+id hash; never restored so a "
+                        "backup cannot re-enable consent or revive a verified address"),
+    CollectionRule("pushSubscriptions", (), privacy="identity", runtime=True,
+                   note="per-device push endpoints and keys; never restored so a backup cannot send pushes to a device"),
+    CollectionRule("notificationEmailChallenges", (), privacy="identity", runtime=True,
+                   note="short-lived e-mail verification OTP digest and attempt counter; never restored"),
+    CollectionRule("notificationRateLimits", (), runtime=True,
+                   note="ephemeral notification request-rate ledger with TTL; never replayed"),
+    CollectionRule("notificationJobs", (), runtime=True,
+                   note="queued deadline-notification deliveries; excluded so restore cannot resend notices"),
+    CollectionRule("notificationEmailDigests", (), runtime=True,
+                   note="queued daily e-mail digests and event ids; excluded so restore cannot resend e-mail"),
 )
 
 # These are document-level exclusions within included collections, not rules
@@ -435,6 +474,10 @@ KNOWN_COLLECTIONS = (
     "supportProfiles", "voiceFeedbacks", "peerReviewPairs", "peerReviews", "backupPolicies",
     "aiProposals", "aiRequestMetrics", "aiVirtualDeliberations", "answerMedia",
     "migrationImports", "migrationRecords",
+    "migrationV3Jobs", "items", "chunks", "mappings",
+    "migrationV3Pairs", "migrationV3Rates", "migrationV3Sources", "migrationV3Tokens",
+    "notificationSettings", "pushSubscriptions", "notificationEmailChallenges",
+    "notificationRateLimits", "notificationJobs", "notificationEmailDigests",
     "answerRevisions", "answers", "answerTranscripts", "answerVersionMedia",
     "answerVersions", "assignmentBundles", "assignmentExceptions", "assignments",
     "attachments", "auditLogs", "classes", "classMemberships", "classTeacherGrants",

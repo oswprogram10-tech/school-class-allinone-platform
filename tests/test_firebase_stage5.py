@@ -1149,11 +1149,15 @@ class FirebaseStage5Tests(unittest.TestCase):
         t1 = self.register_teacher("module-t")
         source_module_id = "quiz-cards"
 
-        # 1. Get Catalog
+        # 1. Get Catalog. quiz-cards is an intentionally unimplemented
+        # placeholder: it stays visible with a reason but cannot be installed.
         status, cat_res, _ = self.call("/api/games/catalog", cookie=t1["cookie"])
         self.assertEqual(status, 200, cat_res)
         catalog = cat_res["catalog"]
-        self.assertTrue(any(c["id"] == source_module_id for c in catalog))
+        entry = next((c for c in catalog if c["id"] == source_module_id), None)
+        self.assertIsNotNone(entry)
+        self.assertFalse(entry["can_install"])
+        self.assertTrue(entry["unavailable_reason"])
 
         # 2. Inspect valid package from catalog
         status, insp_ok, _ = self.call("/api/games/inspect", "POST", {"catalog_id": source_module_id}, cookie=t1["cookie"])
@@ -1173,9 +1177,19 @@ class FirebaseStage5Tests(unittest.TestCase):
         self.assertEqual(status, 400, insp_bad)
         self.assertEqual(insp_bad.get("code"), "ZIP_SLIP_DETECTED")
 
-        # 4. Install module from catalog (v1.0.0). The installation id is
+        # 4. Catalog installation is rejected for the placeholder, while the
+        # same package installed from a trusted signature still exercises the
+        # immutable install/upgrade/rollback path. The installation id is
         # deliberately different from the catalog/source game id.
-        status, inst_res, _ = self.call("/api/games/install", "POST", {"catalog_id": source_module_id},
+        status, blocked, _ = self.call("/api/games/install", "POST", {"catalog_id": source_module_id},
+                                       cookie=t1["cookie"])
+        self.assertEqual(status, 403, blocked)
+        self.assertEqual(blocked.get("code"), "CATALOG_GAME_UNAVAILABLE")
+
+        from cloud.game_service import APPROVED_CATALOG
+        catalog_item = next(item for item in APPROVED_CATALOG if item["id"] == source_module_id)
+        pkg_b64_v1 = _signed_zip(catalog_item["package_files"])
+        status, inst_res, _ = self.call("/api/games/install", "POST", {"package_base64": pkg_b64_v1},
                                         cookie=t1["cookie"])
         self.assertEqual(status, 200, inst_res)
         self.assertTrue(inst_res["success"])
@@ -1195,9 +1209,9 @@ class FirebaseStage5Tests(unittest.TestCase):
         self.assertEqual(first_module_doc["install_id"], install_id)
         self.assertRegex(first_module_doc["package_hash"], r"^[0-9a-f]{64}$")
         self.assertRegex(first_module_doc["content_hash"], r"^[0-9a-f]{64}$")
-        self.assertEqual(first_module_doc["source_type"], "approved_catalog")
+        self.assertEqual(first_module_doc["source_type"], "trusted_signature")
 
-        status, repeat, _ = self.call("/api/games/install", "POST", {"catalog_id": source_module_id},
+        status, repeat, _ = self.call("/api/games/install", "POST", {"package_base64": pkg_b64_v1},
                                       cookie=t1["cookie"])
         self.assertEqual(status, 200, repeat)
         self.assertTrue(repeat["already_installed"])
