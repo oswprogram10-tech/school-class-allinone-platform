@@ -189,7 +189,9 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
  async function launchTeacher(game,roomClassId){
   if(game.runtime_type==='server'){
    const ticket=await call('/api/games/server-sessions/ticket',{game_id:game.id,class_id:roomClassId});
-   const target=new URL('/game-server-entry.html',location.origin);target.hash=new URLSearchParams({ticket:ticket.ticket,game_id:game.id,class_id:roomClassId}).toString();location.assign(target.href);
+   try{sessionStorage.setItem('thinkgrow.serverGameTicket',JSON.stringify({ticket:ticket.ticket,game_id:game.id,class_id:roomClassId}));}
+   catch(error){throw Error('브라우저 저장소를 사용할 수 없어 게임 입장 티켓을 전달하지 못했습니다.');}
+   location.assign('/game-server-entry.html');
   }else{
    const ticket=await call('/api/games/'+encodeURIComponent(game.id)+'/engine-ticket',{class_id:roomClassId});const target=new URL(ticket.launch_url);
    if(target.protocol!=='https:'&&!(location.hostname==='127.0.0.1'&&target.hostname==='127.0.0.1'))throw Error('안전한 게임 실행 주소가 아닙니다.');
@@ -200,10 +202,15 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
   grid.replaceChildren();const activeGrid=document.getElementById('active-games');activeGrid.replaceChildren();
   const available=(status.games||[]).filter(game=>game.is_builtin||game.module_status==='installed');
   const roomClassId=classId;
+  const environmentIssue=game=>game.runtime_type==='bundled-engine'&&game.engine_configured!==true
+   ?'이 서버에 번들 게임 실행 환경(THINKGROW_ENGINE_ORIGIN·THINKGROW_ENGINE_BRIDGE_SECRET)이 설정되지 않았습니다.'
+   :game.runtime_type==='server'&&game.server_games_enabled!==true
+    ?'이 서버에서 서버형 게임 실행(THINKGROW_SERVER_GAMES_ENABLED)이 켜져 있지 않습니다.'
+    :'';
   for(const game of available){
-   const title=game.title||game.id,active=Boolean(roomClassId&&game.running);
+   const title=game.title||game.id,active=Boolean(roomClassId&&game.running),issue=environmentIssue(game);
    const box=node('section');box.className='card game-tile console-game';box.id='console-game-'+game.id;box.append(gameCover(title));
-   const state=node('span',active?'진행 중':'실행 준비');state.className='game-badge room-state'+(active?' is-live':'');box.append(state);
+   const state=node('span',active?'진행 중':issue?'실행 환경 미설정':'실행 준비');state.className='game-badge room-state'+(active?' is-live':issue?' is-blocked':'');box.append(state);
    const heading=node('h3',title);heading.className='game-title';box.append(heading);
    const meta=node('p',[game.is_builtin?'기본 제공':'내 설치 게임',game.content_mode?'문항 활동':(['bundled-engine','server'].includes(game.runtime_type)?'함께 하는 게임':'브라우저 게임'),game.version?'버전 '+game.version:null,active&&Number.isFinite(game.participant_count)?'참여 기록 '+game.participant_count+'명':null].filter(Boolean).join(' · '));meta.className='game-meta';box.append(meta);
    const buttons=node('div');buttons.className='game-actions';box.append(buttons);
@@ -212,7 +219,10 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
     more.append(node('p','불변 문항 세트를 서버에서 채점합니다. 서술형은 자동 채점에서 제외되며 공식 성적에 반영되지 않습니다.'));
     const manage=node('a','문항 세트 만들기 / 모드 시작');manage.className='button primary';manage.href='/game-content-teacher.html'+(roomClassId?'?class_id='+encodeURIComponent(roomClassId):'');buttons.append(manage);
    }else if(roomClassId){
-    if(active){
+    if(issue&&!game.content_mode){
+     const reason=node('p','실행할 수 없습니다: '+issue);reason.className='empty-state';buttons.append(reason);
+     buttons.append(action('실행 환경 다시 확인',async()=>{await refreshStatus();const current=(status.games||[]).find(item=>item.id===game.id);note(current&&!environmentIssue(current)?'실행 환경이 확인되었습니다. 게임 방을 열 수 있습니다.':(current&&environmentIssue(current))||issue);}));
+    }else if(active){
      if(game.runtime_type==='server'||engines.has(game.id))buttons.append(action('교사용 게임 화면 열기',()=>launchTeacher(game,roomClassId),'primary'));
     }else buttons.append(action('학급 방 열기 · QR/코드 만들기',async()=>{
      await call('/api/games/'+encodeURIComponent(game.id)+'/start',{class_id:roomClassId});await refreshStatus();
@@ -221,7 +231,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
     },'primary'));
    }else buttons.append(node('p','게임 방을 만들려면 학급을 선택해 주세요.'));
    if(active&&game.room_code)buttons.append(action('QR · 참여 정보',async()=>{openRoomInfo(game);}));
-   if(game.is_builtin&&!game.content_mode&&game.runtime_type!=='bundled-engine'&&String(game.studentPath||'').startsWith('/')){const preview=node('a','게임 미리 열기');preview.href=game.studentPath;more.append(preview);}
+   if(game.is_builtin&&!game.content_mode&&game.runtime_type!=='bundled-engine'&&String(game.studentPath||'').startsWith('/')){const preview=node('a','게임 미리 열기');const previewUrl=new URL(game.studentPath,location.origin);previewUrl.searchParams.set('return','console');if(roomClassId)previewUrl.searchParams.set('class_id',roomClassId);preview.href=previewUrl.pathname+previewUrl.search;preview.target='_blank';preview.rel='noopener';more.append(preview);}
    if(roomClassId){
     if(active&&!game.content_mode)more.append(action('학급 방 다시 열기 · QR 새로 만들기',async()=>{
      if(!window.confirm('참여 QR과 코드를 다시 발급할까요? 이전 참여 정보는 더 이상 사용할 수 없습니다.'))return;
@@ -275,7 +285,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
    const current=owned.get(item.id);if(current)box.append(node('p','내 계정 설치 상태: '+(current.module_status||'확인 필요')+(current.version?' · '+current.version:'')));
    const allowed=item.can_install===true&&item.requires_operator_approval!==true&&item.runtime_type==='static';
    if(current?.module_status==='installed')box.append(node('p','이미 설치되어 있습니다.'));
-   else if(!allowed)box.append(node('p',item.requires_operator_approval?'운영자 확인 후 이용할 수 있습니다.':'현재 온라인에서 설치할 수 없는 항목입니다.'));
+   else if(!allowed)box.append(node('p',item.unavailable_reason||(item.requires_operator_approval?'운영자 확인 후 이용할 수 있습니다.':'현재 온라인에서 설치할 수 없는 항목입니다.')));
    else box.append(action(current?'카탈로그에서 다시 설치':'내 계정에 설치',async()=>{
     await call('/api/games/install',{catalog_id:item.id});await refreshStatus();note(item.name+' 설치를 완료했습니다.');
    }));

@@ -4,6 +4,7 @@ Only demo-think-grow Auth/Firestore/Storage emulators are used. Every account,
 class, module, snapshot, signature fixture, and ZIP is synthetic and disposable.
 """
 import base64
+import copy
 import hashlib
 import io
 import json
@@ -349,6 +350,19 @@ class GameSharingEmulatorTests(unittest.TestCase):
             windows_device_names=WINDOWS_DEVICE_NAMES,
         )
         return base64.b64encode(inspected["_source_bytes"]).decode("ascii")
+
+    def _install_catalog_fixture(self, teacher, catalog_id, *, package_bytes=False):
+        """Enable one catalog entry only within this synthetic install request."""
+        from cloud import game_service
+        fixture = copy.deepcopy(game_service.APPROVED_CATALOG)
+        item = next(row for row in fixture if row["id"] == catalog_id)
+        item["can_install"] = True
+        item.pop("unavailable_reason", None)
+        with mock.patch.object(game_service, "APPROVED_CATALOG", fixture):
+            payload = ({"package_base64": self._approved_catalog_package_b64(catalog_id)}
+                       if package_bytes else {"catalog_id": catalog_id})
+            return self.call("/api/games/install", "POST", payload,
+                             cookie=teacher["cookie"])
 
     def _seed_module_storage(self, module_id, package_bytes, version):
         from cloud.game_service import _module_storage_prefix
@@ -808,11 +822,16 @@ class GameSharingEmulatorTests(unittest.TestCase):
         student2 = self.create_student(t2, class2["id"], "카탈로그 학생", "02")
         source_module_id = "quiz-cards"
 
-        status, installed1, _ = self.call("/api/games/install", "POST",
-                                          {"catalog_id": source_module_id}, cookie=t1["cookie"])
+        status, blocked, _ = self.call("/api/games/install", "POST",
+                                       {"catalog_id": source_module_id}, cookie=t1["cookie"])
+        self.assertEqual(status, 403, blocked)
+        self.assertEqual(blocked.get("code"), "CATALOG_GAME_UNAVAILABLE")
+
+        # The isolation/install lifecycle remains covered with a test-only
+        # installable catalog fixture; the shipped placeholder stays blocked.
+        status, installed1, _ = self._install_catalog_fixture(t1, source_module_id)
         self.assertEqual(status, 200, installed1)
-        status, installed2, _ = self.call("/api/games/install", "POST",
-                                          {"catalog_id": source_module_id}, cookie=t2["cookie"])
+        status, installed2, _ = self._install_catalog_fixture(t2, source_module_id)
         self.assertEqual(status, 200, installed2)
         install1, install2 = installed1["module_id"], installed2["module_id"]
         self.modules.extend([install1, install2])
@@ -822,8 +841,7 @@ class GameSharingEmulatorTests(unittest.TestCase):
         self.assertEqual(installed1["source_type"], "approved_catalog")
         self.assertEqual(installed1["signature_status"], "not_present")
 
-        status, repeated, _ = self.call("/api/games/install", "POST",
-                                        {"catalog_id": source_module_id}, cookie=t1["cookie"])
+        status, repeated, _ = self._install_catalog_fixture(t1, source_module_id)
         self.assertEqual(status, 200, repeated)
         self.assertTrue(repeated["already_installed"])
         self.assertEqual(repeated["module_id"], install1)
@@ -913,17 +931,19 @@ class GameSharingEmulatorTests(unittest.TestCase):
     def test_package_source_policy_allows_approved_or_trusted_only(self):
         t1 = self.register_teacher("source-policy")
 
-        status, approved, _ = self.call("/api/games/install", "POST",
-                                        {"catalog_id": "quiz-cards"}, cookie=t1["cookie"])
+        status, blocked, _ = self.call("/api/games/install", "POST",
+                                       {"catalog_id": "quiz-cards"}, cookie=t1["cookie"])
+        self.assertEqual(status, 403, blocked)
+        self.assertEqual(blocked.get("code"), "CATALOG_GAME_UNAVAILABLE")
+
+        status, approved, _ = self._install_catalog_fixture(t1, "quiz-cards")
         self.assertEqual(status, 200, approved)
         self.modules.append(approved["module_id"])
         self.assertEqual(approved["source_type"], "approved_catalog")
         self.assertEqual(approved["signature_status"], "not_present")
 
-        status, approved_bytes, _ = self.call(
-            "/api/games/install", "POST",
-            {"package_base64": self._approved_catalog_package_b64("speed-math")},
-            cookie=t1["cookie"])
+        status, approved_bytes, _ = self._install_catalog_fixture(
+            t1, "speed-math", package_bytes=True)
         self.assertEqual(status, 200, approved_bytes)
         self.modules.append(approved_bytes["module_id"])
         self.assertEqual(approved_bytes["source_module_id"], "speed-math")

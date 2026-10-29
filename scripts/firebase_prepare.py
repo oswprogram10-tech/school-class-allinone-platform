@@ -19,6 +19,24 @@ STORAGE_SHIM = ('<script>(function(){const values=new Map();const storage={'
     'Object.defineProperty(storage,"length",{get:()=>values.size});'
     'Object.defineProperty(window,"localStorage",{configurable:true,value:storage});'
     '})();</script>')
+GAME_EXIT = ('<a id="thinkgrow-game-exit" href="/학생용_프로그램/essay.html" '
+    'style="position:fixed;z-index:2147483647;bottom:12px;left:12px;display:inline-flex;'
+    'align-items:center;min-height:42px;padding:0 15px;border:1px solid rgba(255,255,255,.25);'
+    'border-radius:12px;background:#172033;color:#fff;font:600 14px/1.2 system-ui,sans-serif;'
+    'text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.24)" '
+    'aria-label="게임을 나가고 학생 배움터로 돌아가기">← 학생 배움터</a>'
+    '<script>(function(){var params;try{params=new URLSearchParams(location.search);}catch(error){return;}'
+    'if(params.get("return")!=="console")return;'
+    'var link=document.getElementById("thinkgrow-game-exit");if(!link)return;'
+    'var classId=params.get("class_id");link.href="/cloud-games.html"+(classId?"?class_id="+encodeURIComponent(classId):"");'
+    'link.textContent="← 게임 관제실";link.setAttribute("aria-label","게임 관제실로 돌아가기");})();</script>')
+
+
+def inject_game_exit(data):
+    if b'id="thinkgrow-game-exit"' in data:
+        return data
+    return re.sub(rb"<body(?:\s[^>]*)?>", lambda match: match.group(0) + GAME_EXIT.encode("utf-8"),
+                  data, count=1, flags=re.I)
 
 
 def web_files(directory):
@@ -218,7 +236,10 @@ def prepare(root, output):
                 data = canonical_cloud_page(data)
             add(folder + "/" + relative.as_posix(), data)
     for path, relative in web_files(root / "게임_서버" / "games"):
-        add("games/" + relative.as_posix(), path.read_bytes())
+        data = path.read_bytes()
+        if path.suffix == ".html":
+            data = inject_game_exit(data)
+        add("games/" + relative.as_posix(), data)
     for module_id in STATIC_MODULES:
         directory = root / "서버" / "installed_modules" / module_id
         manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8-sig"))
@@ -228,6 +249,7 @@ def prepare(root, output):
             data = path.read_bytes()
             if path.suffix == ".html":
                 data = re.sub(b"<head\\s*>", lambda match: match.group(0) + STORAGE_SHIM.encode("utf-8"), data, count=1, flags=re.I)
+                data = inject_game_exit(data)
             add("play/" + module_id + "/" + relative.as_posix(), data)
     for path, relative in web_files(root / "cloud" / "site"):
         if relative.as_posix() == "game-sdk-cloud.js":

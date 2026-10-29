@@ -46,8 +46,12 @@ function teacherExitLink(engine,hostingOrigin){
  const href=hostingOrigin.replace(/\/$/,'')+'/cloud-games.html?class_id='+encodeURIComponent(engine.scope.class_id);
  return '<style id="thinkgrow-teacher-exit-style">#thinkgrow-teacher-exit{position:fixed;z-index:2147483647;top:12px;left:12px;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 15px;border:1px solid rgba(255,255,255,.25);border-radius:12px;background:#172033;color:#fff;font:600 14px/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.24)}#thinkgrow-teacher-exit:hover{background:#263650}#thinkgrow-teacher-exit:focus-visible{outline:3px solid #f5c451;outline-offset:3px}@media(max-width:600px){#thinkgrow-teacher-exit{top:8px;left:8px;min-height:40px;padding:0 12px;font-size:13px}}</style><a id="thinkgrow-teacher-exit" href="'+href+'" aria-label="게임 방은 유지하고 게임 관제실로 돌아가기">← 게임 관제실</a>';
 }
-function rewriteHtml(raw,engine,origin,hostingOrigin,ctx){
- const exitLink=ctx.role==='teacher'?teacherExitLink(engine,hostingOrigin):'';
+function studentExitLink(hostingOrigin){
+ const href=hostingOrigin.replace(/\/$/,'')+'/학생용_프로그램/essay.html';
+ return '<style id="thinkgrow-student-exit-style">#thinkgrow-student-exit{position:fixed;z-index:2147483647;bottom:12px;left:12px;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 15px;border:1px solid rgba(255,255,255,.25);border-radius:12px;background:#172033;color:#fff;font:600 14px/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.24)}#thinkgrow-student-exit:hover{background:#263650}#thinkgrow-student-exit:focus-visible{outline:3px solid #f5c451;outline-offset:3px}@media(max-width:600px){#thinkgrow-student-exit{bottom:8px;left:8px;min-height:40px;padding:0 12px;font-size:13px}}</style><a id="thinkgrow-student-exit" href="'+href+'" aria-label="게임을 나가고 학생 배움터로 돌아가기">← 학생 배움터</a>';
+}
+function rewriteHtml(raw,engine,origin,hostingOrigin,ctx={}){
+ const exitLink=ctx.role==='teacher'?teacherExitLink(engine,hostingOrigin):ctx.role==='student'?studentExitLink(hostingOrigin):'';
  if(engine.id==='eduworld-3d')return exitLink?raw.replace(/<body(?:\s[^>]*)?>/i,match=>match+exitLink):raw; // Keep relative asset URLs and signed identity intact.
  const prefix='/play/'+engine.id+'/class/'+engine.scope.class_id;
  const boot='<script>window.ClassroomGamePublicOrigin='+JSON.stringify(origin).replace(/</g,'\\u003c')+';window.ClassroomGameModulePort='+engine.port+';window.ClassroomGameEntryInfo='+JSON.stringify({hosting_origin:hostingOrigin,class_id:engine.scope.class_id,room_code:engine.roomCode}).replace(/</g,'\\u003c')+';</script><script src="/game-gateway.js"></script>';
@@ -78,11 +82,16 @@ function createGateway(options){
    if(digest!==engine.lastDigest){await call('checkpoint',{game_id:engine.id,class_id:engine.scope.class_id,runtime_id:runtimeId,fence:engine.fence,state});engine.lastDigest=digest;}
   }finally{clearTimeout(timer);if(listener)engine.child.off('message',listener);engine.saving=false;}
  }
+ function releaseEngine(engine){
+  clearInterval(engine.timer);engine.timer=null;engine.ready=false;
+  for(const socket of engine.sockets)socket.destroy();
+  if(engines.get(engine.key)===engine)engines.delete(engine.key);
+ }
  async function stop(engine){
   if(engine.stopping)return engine.stopping;
   engine.stopping=(async()=>{clearInterval(engine.timer);for(const socket of engine.sockets)socket.destroy();try{await snapshot(engine);}catch{}engine.ready=false;
    if(engine.child.exitCode===null){const exited=new Promise(resolve=>engine.child.once('exit',resolve));engine.child.kill();await exited;}
-   if(engines.get(engine.key)===engine)engines.delete(engine.key);
+   releaseEngine(engine);
   })();return engine.stopping;
  }
  async function availablePort(){
@@ -111,6 +120,9 @@ function createGateway(options){
    env.PORT=String(port);env.PICO_PORT=String(port);env.CLASSROOM_GAME_PORT=String(port);
    for(const k of ['SYSTEMROOT','TEMP','TMP'])if(process.env[k])env[k]=process.env[k];
    engine.child=fork(path.join(ROOT,spec.file),[],{cwd:path.dirname(path.join(ROOT,spec.file)),env,stdio:['ignore','ignore','ignore','ipc']});engines.set(key,engine);
+   // A crashed child must release its process slot even when nobody requests
+   // that same room again. `stop()` is idempotent with this exit handler.
+   engine.child.once('exit',()=>releaseEngine(engine));
    try{
     const until=Date.now()+20000;
     while(true){if(engine.child.exitCode!==null)throw Error('Bundled engine exited');try{await new Promise((resolve,reject)=>{const r=http.get({host:'127.0.0.1',port,path:'/api/health',headers:childHeaders({headers:{},method:'GET'},engine,{role:'health'},'/api/health')},s=>{s.resume();s.statusCode===200?resolve():reject(Error('health'));});r.on('error',reject);r.setTimeout(1000,()=>r.destroy());});break;}catch(e){if(Date.now()>until)throw e;await new Promise(r=>setTimeout(r,100));}}
@@ -141,7 +153,12 @@ function createGateway(options){
    const engine=await engineFor(target.id,ctx,session);
    const upstream=http.request({host:'127.0.0.1',port:engine.port,path:target.upstream,method:req.method,headers:childHeaders(req,engine,ctx,target.upstream)},r=>{
     const headers={};for(const [k,v]of Object.entries(r.headers))if(!HOP.has(k)&&!['set-cookie','access-control-allow-origin','content-length'].includes(k))headers[k]=v;
-    headers['cache-control']='no-store';headers['referrer-policy']='no-referrer';
+    const upstreamCache=String(r.headers['cache-control']||'').trim();
+    const cacheableEduworldGlb=engine.id==='eduworld-3d'&&req.method==='GET'&&/^\/assets\/.*\.glb(?:\?|$)/i.test(target.upstream)&&/^public,\s*max-age=\d+,\s*immutable$/i.test(upstreamCache);
+    // Keep scoped/API/HTML responses private and uncached. EduWorld's bundled
+    // GLBs are immutable public library assets and its static server explicitly
+    // marks them immutable; preserve that exact policy through this proxy.
+    headers['cache-control']=cacheableEduworldGlb?upstreamCache:'no-store';headers['referrer-policy']='no-referrer';
     if((r.headers['content-type']||'').includes('text/html')){let chunks=[],length=0;r.on('data',c=>{length+=c.length;if(length>4*1024*1024)r.destroy();else chunks.push(c);});r.on('end',()=>{const html=rewriteHtml(Buffer.concat(chunks).toString('utf8'),engine,origin,hostingOrigin,ctx);res.writeHead(r.statusCode,headers);res.end(html);});}
     else {
      res.writeHead(r.statusCode,headers);r.pipe(res);r.on('error',()=>res.destroy());

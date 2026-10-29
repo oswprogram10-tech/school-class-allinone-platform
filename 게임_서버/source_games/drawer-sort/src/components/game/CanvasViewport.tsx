@@ -82,6 +82,11 @@ export const CanvasViewport: React.FC<CanvasViewportProps> = ({ children }) => {
         style={{
           width: `${VIRTUAL_WIDTH}px`,
           height: `${VIRTUAL_HEIGHT}px`,
+          // The fixed 1920x1080 stage must not flex-shrink before the CSS
+          // transform is applied. If it shrinks, getBoundingClientRect() no
+          // longer matches the virtual coordinate space and pointer input is
+          // mapped at roughly half speed on tablet-width screens.
+          flexShrink: 0,
           transform: `scale(${scale})`,
           transformOrigin: 'center center',
         }}

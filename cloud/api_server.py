@@ -37,7 +37,9 @@ from .evaluation_materials_routes import dispatch_evaluation_materials_route
 from .network_diagnostics_routes import dispatch_network_diagnostics_route
 from .guardian_routes import dispatch_guardian_route
 from .attendance_routes import dispatch_attendance_route
+from .notifications_routes import dispatch_notifications_route
 from .service_container import CloudServices
+from .direct_migration_routes import dispatch_direct_migration
 
 
 MAINTENANCE_POST_ALLOWLIST = frozenset({
@@ -47,6 +49,7 @@ MAINTENANCE_POST_ALLOWLIST = frozenset({
     "/api/essay/join-requests/status", "/api/essay/join-requests/withdraw",
     "/api/essay/guardian/register", "/api/essay/guardian/login",
     "/api/essay/guardian/password-reset", "/api/essay/guardian/logout",
+    "/api/essay/notifications/preferences", "/api/essay/notifications/push-unsubscribe",
     "/api/essay/school-admin/login", "/api/essay/school-admin/logout",
     "/api/essay/teacher-setup", "/api/essay/teacher-setup-save", "/api/essay/login-measurement",
     "/api/essay/policy", "/api/essay/policy-save", "/api/essay/ai-settings",
@@ -195,6 +198,12 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                 service_provider=services.guardian_portal, account_setup_provider=account_setup,
                 engagement_provider=services.guardian_engagement)
 
+        def notifications_route(self, path):
+            return dispatch_notifications_route(
+                self, path, settings=settings, identity_provider=identity,
+                guardian_provider=services.guardian_portal,
+                notification_provider=services.notifications)
+
         def attendance_route(self, path):
             return dispatch_attendance_route(
                 self, path, settings=settings, identity_provider=identity,
@@ -241,6 +250,23 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
             return dispatch_assessment_route(
                 self, path, settings=settings, identity_provider=identity,
                 assessment_data_provider=assessment_data)
+
+        def internal_notifications_run_due(self):
+            try:
+                if self.command != "POST":
+                    self.send_json(405, {"error": "Method not allowed"})
+                    return
+                from .backup_oidc import verify_scheduler_request
+                verify_scheduler_request(
+                    self.headers.get("Authorization", ""),
+                    os.environ.get("THINKGROW_NOTIFICATIONS_AUDIENCE", ""),
+                    os.environ.get("THINKGROW_NOTIFICATIONS_SCHEDULER_EMAIL", ""))
+                if settings.service_state != "active":
+                    self.send_json(503, {"error": "점검 중입니다.", "code": "MAINTENANCE_READ_ONLY"})
+                    return
+                self.send_json(200, services.notifications().run_due(limit=100))
+            except Exception as error:
+                self.identity_error(error)
 
         def curriculum_route(self, path):
             return dispatch_curriculum_route(
@@ -312,6 +338,9 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
             if any(part in {".", ".."} or "\\" in part for part in path.split("/")):
                 self.send_json(404, {"error": "Not found"})
                 return
+            if path.startswith("/api/migration/v3/"):
+                dispatch_direct_migration(self, path, services=services, settings=settings)
+                return
             if path.startswith("/api/oidc/"):
                 self.oidc_route(path)
                 return
@@ -365,6 +394,9 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                 except Exception as error:
                     self.identity_error(error)
                 return
+            if path == "/internal/notifications/run-due":
+                self.internal_notifications_run_due()
+                return
             identity_paths = {"/api/essay/session", "/api/essay/register", "/api/essay/login",
                               "/api/essay/recover", "/api/essay/lesson-login", "/api/essay/picture-login",
                               "/api/essay/picture-catalog", "/api/essay/picture-password",
@@ -384,6 +416,8 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                                      "code": "MAINTENANCE_READ_ONLY"})
                 return
             if self.guardian_route(path):
+                return
+            if self.notifications_route(path):
                 return
             if self.school_admin_route(path):
                 return
@@ -411,6 +445,8 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                     if self.external_link_route(path):
                         return
                     if self.attendance_route(path):
+                        return
+                    if self.notifications_route(path):
                         return
                     if self.assessment_route(path):
                         return
@@ -463,6 +499,8 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                 except Exception as error:
                     self.identity_error(error)
             elif path.startswith("/api/essay/") and self.identity_route(path):
+                return
+            elif path.startswith("/api/essay/notifications/") and self.notifications_route(path):
                 return
             elif path.startswith("/api/essay/") and self.classroom_route(path):
                 return

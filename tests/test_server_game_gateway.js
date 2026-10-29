@@ -6,7 +6,7 @@ const {createServerGameGateway,route}=require('../cloud/server_game_gateway');
 const listen=s=>new Promise(resolve=>s.listen(0,'127.0.0.1',()=>resolve(s.address().port)));
 test('remote game gateway proxies actual assets, JSON and WebSockets with scoped headers',{timeout:20000},async t=>{
   const id='a'.repeat(32),session='s'.repeat(43),prefix='/api/games/server-sessions/play/'+id+'/'+session;
-  let revoked=false,seen=0,serverGameOrigin;
+  let revoked=false,seen=0,serverGameOrigin,exchangeRole='student';
   const sockets=new Set();
   const runtime=http.createServer(async(req,res)=>{
     seen++;
@@ -34,7 +34,7 @@ test('remote game gateway proxies actual assets, JSON and WebSockets with scoped
   gateway.on('upgrade',(req,socket,head)=>handler.upgrade(req,socket,head));
   const origin='http://127.0.0.1:'+await listen(gateway),cookie='tg_server_'+id+'='+session;
   handler=createServerGameGateway({origin,hostingOrigin:'https://synthetic.invalid',allowLocalUpstream:true,call:async(action,p)=>{
-    if(action==='exchange'){assert.equal(p.ticket,'synthetic-ticket');return {session_id:id,session,entry:'/index.html',ttl:7200};}
+    if(action==='exchange'){assert.equal(p.ticket,'synthetic-ticket');return {session_id:id,session,entry:'/index.html',ttl:7200,role:exchangeRole,class_id:'synthetic-class'};}
     assert.equal(p.session_id,id);assert.equal(p.session,session);
     if(revoked){const e=Error('revoked');e.status=403;throw e;}
     return {origin:serverGameOrigin,id_token:'synthetic-id-token',context:{class_id:'synthetic-class',role:'student',actor_id:'synthetic-student'}};
@@ -45,7 +45,16 @@ test('remote game gateway proxies actual assets, JSON and WebSockets with scoped
   assert.equal((await fetch(origin+prefix+'/index.html',{method:'PROPFIND'})).status,405);
   const launched=await fetch(origin+'/server-game-launch',{method:'POST',headers:{Origin:'https://synthetic.invalid','Content-Type':'application/x-www-form-urlencoded'},body:'ticket=synthetic-ticket'});
   assert.equal(launched.status,200);assert.equal(launched.headers.get('set-cookie'),null);
-  assert.match(await launched.text(),/sandbox="allow-scripts allow-forms"/);
+  const launchHtml=await launched.text();
+  assert.match(launchHtml,/sandbox="allow-scripts allow-forms"/);
+  assert.ok(launchHtml.includes('https://synthetic.invalid/학생용_프로그램/essay.html'));
+  assert.ok(!launchHtml.includes('cloud-games.html'));
+  exchangeRole='teacher';
+  const teacherLaunch=await fetch(origin+'/server-game-launch',{method:'POST',headers:{Origin:'https://synthetic.invalid','Content-Type':'application/x-www-form-urlencoded'},body:'ticket=synthetic-ticket'});
+  const teacherHtml=await teacherLaunch.text();
+  assert.ok(teacherHtml.includes('https://synthetic.invalid/cloud-games.html?class_id=synthetic-class'));
+  assert.ok(teacherHtml.includes('게임 관제실'));
+  exchangeRole='student';
   const h={cookie:'__session=primary-secret; '+cookie,authorization:'Bearer primary-secret',origin:'null','x-thinkgrow-context':'forged'};
   const page=await fetch(origin+prefix+'/index.html',{headers:h});
   assert.equal(page.status,200);assert.equal(page.headers.get('set-cookie'),null);

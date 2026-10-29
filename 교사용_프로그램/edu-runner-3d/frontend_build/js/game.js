@@ -1,7 +1,7 @@
 import * as THREE from '../vendor/three/three.module.js';
 import './game-rules.js';
 const Rules = globalThis.EduRules;
-const GAME_BASE = location.pathname.match(/^\/play\/[a-z0-9][a-z0-9_-]*/)?.[0] || '';
+const GAME_BASE = location.pathname.match(/^\/play\/[a-z0-9][a-z0-9_-]*(?:\/class\/[A-Za-z0-9_-]{1,200})?/)?.[0] || '';
 const gamePath = path => `${GAME_BASE}/${String(path).replace(/^\/+/, '')}`;
 
 /* =============== 파라미터 / 상태 =============== */
@@ -1717,3 +1717,6 @@ camera.lookAt(0, 1.3, -8);
 updateRoad(0);
 boot();
 loop();
+
+// Read-only state accessor used by the synthetic browser verification harness.
+export function __thinkgrowDiagnostics(){return S?{state:S.state,x:S.x,lane:S.lane,d:S.d,score:S.score,lives:S.lives,answers:S.answers.length,time:S.time}:null;}

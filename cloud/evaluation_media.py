@@ -107,6 +107,27 @@ def validate_media_content(content, file_name, mime_type, media_type):
     return details
 
 
+def validate_attachment_content(content, name, mime):
+    if not isinstance(name, str) or not name or any(c in name for c in "/\\\r\n\x00") or name.startswith(".") or len(name)>150:
+        raise IdentityError("파일 이름을 확인해 주세요.", 400, "INVALID_REQUEST")
+    if not 0 < len(content) <= MAX_ATTACHMENT_BYTES:
+        raise IdentityError("첨부는 파일당 2MB 이내입니다.", 413, "REQUEST_TOO_LARGE")
+    mime = mime or ""
+    suffix = name.rsplit('.', 1)[-1].lower() if '.' in name else ''
+    valid = ((mime == 'image/png' and suffix == 'png' and content.startswith(b'\x89PNG\r\n\x1a\n') and len(content) >= 24) or
+             (mime == 'image/jpeg' and suffix in {'jpg', 'jpeg'} and content.startswith(b'\xff\xd8\xff') and content.endswith(b'\xff\xd9')) or
+             (mime == 'application/pdf' and suffix == 'pdf' and content.startswith(b'%PDF-')))
+    if mime == 'text/plain' and suffix == 'txt':
+        try:
+            content.decode('utf-8')
+            valid = True
+        except UnicodeError:
+            valid = False
+
+    if not valid:
+        raise IdentityError("PNG/JPEG/PDF/UTF-8 TXT만 첨부할 수 있습니다. 확장자와 실제 형식이 일치해야 합니다.", 400, "INVALID_REQUEST")
+
+
 class EvaluationMediaMixin:
     """Media operations that use the host evaluation service's auth and storage."""
 
@@ -124,20 +145,8 @@ class EvaluationMediaMixin:
         if not (0 < len(content) <= MAX_ATTACHMENT_BYTES):
             raise IdentityError("첨부는 파일당 2MB 이내입니다.", 413, "REQUEST_TOO_LARGE")
 
+        validate_attachment_content(content, name, payload.get("mime", ""))
         mime = payload.get("mime", "")
-        suffix = name.rsplit('.', 1)[-1].lower() if '.' in name else ''
-        valid = ((mime == 'image/png' and suffix == 'png' and content.startswith(b'\x89PNG\r\n\x1a\n') and len(content) >= 24) or
-                 (mime == 'image/jpeg' and suffix in {'jpg', 'jpeg'} and content.startswith(b'\xff\xd8\xff') and content.endswith(b'\xff\xd9')) or
-                 (mime == 'application/pdf' and suffix == 'pdf' and content.startswith(b'%PDF-')))
-        if mime == 'text/plain' and suffix == 'txt':
-            try:
-                content.decode('utf-8')
-                valid = True
-            except UnicodeError:
-                valid = False
-
-        if not valid:
-            raise IdentityError("PNG/JPEG/PDF/UTF-8 TXT만 첨부할 수 있습니다. 확장자와 실제 형식이 일치해야 합니다.", 400, "INVALID_REQUEST")
 
         problem_id = _text(payload.get("problem_id"), "문제 ID", 128)
         p_ref = self.db.collection("problems").document(problem_id)

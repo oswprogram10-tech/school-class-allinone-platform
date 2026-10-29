@@ -1,0 +1,88 @@
+{
+  "kind": "eduworld-assets-perf-summary",
+  "status": "completed_with_raw_trace_loss",
+  "measurement_run": {
+    "started_at": "2026-10-29T21:33:55.472Z",
+    "finished_at": "2026-10-29T21:37:41.690Z",
+    "scope": "loopback gateway + real eduworld-3d child + isolated Chrome profiles",
+    "transport": "127.0.0.1 only",
+    "production_cloud_calls": false,
+    "real_accounts": false,
+    "docker_or_cloud_build_started": false,
+    "cold_sample_count": 3,
+    "warm_sample_count": 3,
+    "all_six_samples_completed": true,
+    "raw_trace_preserved": false,
+    "provenance_note": "This summary transcribes the complete successful 3-cold/3-warm terminal result that was inspected earlier in this session. Later unsuccessful diagnostic retries overwrote the original raw JSON; their latest result is preserved separately as eduworld-perf-rerun-diagnostic-20261030.json. Raw per-request Chrome traces from the successful run could not be recovered."
+  },
+  "environment": {
+    "host": "LUDICERDEVICE",
+    "platform": "win32",
+    "node": "v24.16.0",
+    "cpu": "AMD Ryzen 5 5625U with Radeon Graphics",
+    "logical_cpus": 12,
+    "total_memory_bytes": 23460241408,
+    "browser": "isolated Chrome using SwiftShader"
+  },
+  "inventory": {
+    "files": 24679,
+    "bytes": 3393700349,
+    "glb_files": 6070,
+    "glb_bytes": 1975664804,
+    "png_files": 11030,
+    "png_bytes": 468069589,
+    "catalog_entries": 6031,
+    "catalog_entries_without_file": 0
+  },
+  "firebase_source_inclusion": {
+    "method": "scripts/firebase_deploy.build_source_files() filtered to experiments/eduworld-3d-prototype/",
+    "files": 6108,
+    "bytes": 1980166809,
+    "glb_files": 6070,
+    "glb_bytes": 1975664804,
+    "catalog_bytes": 3252661,
+    "runtime_files": 37,
+    "runtime_bytes": 1249344,
+    "container_image_bytes": null
+  },
+  "samples": {
+    "cold": [
+      {"label":"cold-1","usable_first_screen_ms":5988.4,"first_3d_frame_ms":5705.5,"transfer_bytes_before_screen":4218351,"glb_requests":0,"failed_requests":0,"cache_hits":0},
+      {"label":"cold-2","usable_first_screen_ms":2623.4,"first_3d_frame_ms":2583.8,"transfer_bytes_before_screen":4218259,"glb_requests":0,"failed_requests":0,"cache_hits":0},
+      {"label":"cold-3","usable_first_screen_ms":2115.0,"first_3d_frame_ms":1982.5,"transfer_bytes_before_screen":4218304,"glb_requests":0,"failed_requests":0,"cache_hits":0}
+    ],
+    "warm": [
+      {"label":"warm-1","usable_first_screen_ms":3663.0,"first_3d_frame_ms":2920.9,"transfer_bytes_before_screen":4218312,"glb_requests":0,"failed_requests":0,"cache_hits":0},
+      {"label":"warm-2","usable_first_screen_ms":3798.2,"first_3d_frame_ms":3228.0,"transfer_bytes_before_screen":4218362,"glb_requests":0,"failed_requests":0,"cache_hits":0},
+      {"label":"warm-3","usable_first_screen_ms":2381.4,"first_3d_frame_ms":2358.9,"transfer_bytes_before_screen":4218310,"glb_requests":0,"failed_requests":0,"cache_hits":0}
+    ]
+  },
+  "statistics": {
+    "cold": {
+      "usable_first_screen_ms": {"n":3,"median":2623.4,"p95":5988.4,"min":2115.0,"max":5988.4,"mean":3575.6},
+      "first_3d_frame_ms": {"n":3,"median":2583.8,"p95":5705.5,"min":1982.5,"max":5705.5,"mean":3423.93},
+      "transfer_bytes_before_screen": {"n":3,"median":4218304,"p95":4218351,"min":4218259,"max":4218351,"mean":4218304.67}
+    },
+    "warm": {
+      "usable_first_screen_ms": {"n":3,"median":3663.0,"p95":3798.2,"min":2381.4,"max":3798.2,"mean":3280.87},
+      "first_3d_frame_ms": {"n":3,"median":2920.9,"p95":3228.0,"min":2358.9,"max":3228.0,"mean":2835.93},
+      "transfer_bytes_before_screen": {"n":3,"median":4218312,"p95":4218362,"min":4218310,"max":4218362,"mean":4218328.0}
+    }
+  },
+  "cache_followup": {
+    "status": "PASS",
+    "passed": 3,
+    "failed": 0,
+    "public_glb_cache_control": "public, max-age=31536000, immutable",
+    "teacher_html_cache_control": "no-store",
+    "evidence": "eduworld-cache-result.json"
+  },
+  "limitations": [
+    "The sampled lesson requested no GLB, so the six first-screen samples do not measure model download or decode time.",
+    "The cache finding was verified separately with a direct GLB probe; the sampled warm reloads had zero cache hits on their non-GLB no-store responses.",
+    "A later cleanup/diagnostic rerun did not complete a sample; it is preserved in eduworld-perf-rerun-diagnostic-20261030.json.",
+    "The successful-run raw Chrome request traces were overwritten before this summary was reconstructed; this file is a summary, not the original raw result.",
+    "Loopback HTTP, SwiftShader, and three samples per group do not represent school Wi-Fi, physical GPU/tablets, or a robust population p95.",
+    "Container image size and Cloud Build/Run cold start remain unmeasured; no container build or cloud call was made."
+  ]
+}

@@ -368,6 +368,10 @@
           const json = await res.json();
           if (json.success && json.room) {
             currentQuizData = json.room.quizData;
+            // Under the class gateway the server assigns the canonical actor id.
+            // Use it so later /api/student/update calls are not rejected as a
+            // different student's record.
+            if (json.studentId) myStudentId = json.studentId;
             document.getElementById('waitRoomTitle').textContent = json.room.title || '퀴즈 배틀';
             connectSSE(currentPin);
             switchScreen('waiting');

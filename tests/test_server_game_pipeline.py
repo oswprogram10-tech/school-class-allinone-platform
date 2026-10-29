@@ -1277,6 +1277,8 @@ class ServerGamePipelineTests(unittest.TestCase):
         self.assertEqual(h_conn.sent_status, 410)
         self.assertEqual(h_conn.wfile.getvalue(), b"")
         session = self.service.exchange_gateway_ticket({"ticket": ticket})
+        self.assertEqual(session["role"], "student")
+        self.assertEqual(session["class_id"], self.class_id)
         authorized = self.service.authorize_gateway({"session_id": session["session_id"], "session": session["session"]})
         self.assertEqual(authorized["origin"], self.runtime_snapshot["cloud_run_url"])
         self.assertEqual(authorized["context"]["actor_id"], self.student["id"])

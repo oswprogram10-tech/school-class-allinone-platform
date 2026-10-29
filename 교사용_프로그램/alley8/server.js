@@ -35,6 +35,7 @@ let roomCode = generateRoomCode();
 let quizData = loadDefaultQuizzes();
 let students = new Map();
 let teacherSocket = null;
+let sessionEnded = false;
 
 function generateRoomCode() {
   return String(Math.floor(1000 + Math.random() * 9000));
@@ -217,15 +218,26 @@ function handleMessage(socket, raw, isTeacher) {
       broadcastStudents(JSON.stringify({ type: 'quiz_update', quizData }));
       wsSend(socket, JSON.stringify({ type: 'quiz_saved' }));
     } else if (type === 'new_room_code') {
+      if (sessionEnded) {
+        // A teacher-issued new code explicitly opens a fresh room after the
+        // previous session was closed; old student progress stays in the final
+        // stats the teacher already received, not in the new room roster.
+        students = new Map();
+        sessionEnded = false;
+      }
       roomCode = msg.code || generateRoomCode();
       wsSend(socket, JSON.stringify({ type: 'room_code_updated', roomCode }));
     } else if (type === 'end_session') {
+      sessionEnded = true;
       const stats = computeStats();
       wsSend(socket, JSON.stringify({ type: 'final_stats', stats }));
       broadcastStudents(JSON.stringify({ type: 'session_ended' }));
     }
   } else {
     if (type === 'student_join') {
+      if (sessionEnded) {
+        wsSend(socket, JSON.stringify({ type: 'join_error', reason: '선생님이 이 게임 세션을 종료했습니다. 새 룸 코드가 나오면 다시 접속해 주세요.' })); return;
+      }
       if (msg.roomCode !== roomCode) {
         wsSend(socket, JSON.stringify({ type: 'join_error', reason: '룸 코드가 올바르지 않습니다.' })); return;
       }
@@ -240,6 +252,9 @@ function handleMessage(socket, raw, isTeacher) {
       wsSend(socket, JSON.stringify({ type: 'join_ok', sessionId: id, quizData, progress:actor?{stage:state.stage,status:state.status,attempts:state.attempts}:undefined }));
       broadcastTeacher(JSON.stringify({ type: 'student_joined', id, name:state.name,stage:state.stage,status:state.status,attempts:state.attempts }));
     } else if (type === 'progress_update') {
+      if (sessionEnded) {
+        wsSend(socket, JSON.stringify({ type: 'session_ended' })); return;
+      }
       const id = socket._studentId;
       const s = students.get(id); if (!s) return;
       s.stage = msg.stage; s.status = msg.status || s.status; s.attempts = msg.attempts || s.attempts;
@@ -294,8 +309,8 @@ server.on('upgrade', (req, socket) => {
 });
 
 if(process.env.THINKGROW_CLOUD_RUNTIME==='1')require('../../cloud/engine_state').attach(
-  () => ({roomCode, quizData, students:[...students.entries()].map(([id,s])=>[id,{...s,socket:null}])}),
-  data => {if(data&&Array.isArray(data.quizData)&&Array.isArray(data.students)){roomCode=data.roomCode;quizData=data.quizData;students=new Map(data.students.map(([id,s])=>[id,{...s,socket:null}]));}}
+  () => ({roomCode, quizData, sessionEnded, students:[...students.entries()].map(([id,s])=>[id,{...s,socket:null}])}),
+  data => {if(data&&Array.isArray(data.quizData)&&Array.isArray(data.students)){roomCode=data.roomCode;quizData=data.quizData;sessionEnded=data.sessionEnded===true;students=new Map(data.students.map(([id,s])=>[id,{...s,socket:null}]));}}
 );
 server.listen(PORT, process.env.THINKGROW_CLOUD_RUNTIME==='1'?'127.0.0.1':'0.0.0.0', () => {
   const ip = getLocalIP();

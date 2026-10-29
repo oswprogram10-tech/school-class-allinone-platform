@@ -1,5 +1,17 @@
 # Codex review — UI navigation refresh
 
+## Teacher map editing — city-building workflow (2026-10-28)
+
+Cell `EW-CITY-EDITOR-20261028` is implemented in the EduWorld 3D prototype. Teachers can drag a hand-drawn spline road into the manual road graph, attach its endpoints to an existing road node or split a road segment at the chosen contact point, and choose a road width. Building placement now has an optional grid and a roadside alignment assist that uses the registered footprint and entrance direction; teachers can switch the assist off for unaligned free placement. A footprint and entrance marker previews the placement before the click. The editor, collision validator, and 3D foundation sampling now use the rendered model's Y-axis rotation convention for consistent orientation.
+
+Limits: the road graph remains capped at 100 nodes and 120 segments, lessons at 64 KB, and existing terrain, water, slope, spawn-connectivity, destination-reachability, and asset-collision rules still apply. Switching from generated roads to manual mode imports spawn-to-destination routes and nearby connected roads that fit the graph limits; it cannot retain every generated road in large layouts. A geometric road crossing only becomes a connected junction when the new stroke snaps to the existing road. Bridges and indoor access are outside this cell. Existing saved lessons are not batch-converted.
+
+Static source review only. No automated tests or browser/runtime validation were run. No commit, push, or deployment.
+
+Details: `.mece/cells/EW-CITY-EDITOR-20261028/REPORT.md`.
+
+# Codex review — UI navigation refresh
+
 Review date: 2026-10-23 (Asia/Seoul)
 
 Cell: `UI-NAV-REFRESH-20261023`
@@ -684,3 +696,94 @@ Cross-checked the cell scope and results: feature tests 14/14; an additional 30-
 ## EW-BULK-ENTRY-20261026 검토
 
 현재 건물 GLB 175종을 공통 실내 12종 및 기존 전용 3종에 연결했다. 새 배치 자동 연결과 기존 지도 일괄 연결을 실제 편집 흐름에 통합했으며, 입구 메타데이터 없는 외관은 추정 표시와 직접 수정 기능을 제공한다. 기존 v1 시범 연결의 문 앞 좌표와 별도 건물 인스턴스 공간 격리를 유지한다. 실제 런타임 GLB 파싱·출구 도달·서버 이동/출입·보존/저장 실패·입구 좌표 범위·JSON 왕복·실패 보고·되돌리기를 확인했다. 합성 69개, 브라우저 11개 점검 묶음, 격리 패키지 검증 통과. 모든 검증은 사용자의 명시적 승인 후 합성 자료로 수행했다. 전체 운영 배포, 실물 기기 성능, 다층 이동은 수행하지 않았으며 완료로 표시하지 않는다. 결과와 근거는 `.mece/cells/EW-BULK-ENTRY-20261026/REPORT.md` 및 `.mece/runs/EW-BULK-ENTRY-20261026/`에 있다.
+
+
+## 농촌 주거 첫 제작 검토 · 2026-10-26
+
+EW-RURAL-HOUSING-20261026의 산출물과 요청을 대조했다. 신규 독립 GLB 60개는 6군 각 10개이며 색을 제외한 형상 해시가 모두 다르다. 전체 60개의 실제 게임 GLB 로드·카탈로그·안전한 육상 출입 연결·JSON 복원을 확인했고, 기존 235종 출입 포함 14개 회귀가 통과했다. 별도 승인 조건의 세트 제작은 하지 않았다. 중요한 한계: 환경 대응 외형을 제작한 것으로 수면 고정·절벽 접지·지형 매립·높이별 실외 보행은 아직 미구현이다. 공통 단층 실내는 계단 아래 지상 포털로 연결한다. 세부 검증 및 브라우저 증거는 셀 REPORT.md와 .mece/runs/EW-RURAL-HOUSING-20261026/browser/에 있다.
+
+
+## 상업·문화·교통 건물 분류 검토 · 2026-10-26
+
+EW-BUILDING-TAXONOMY-20261026 산출물은 요청한 세 분야를 60개 중분류, 고유 명칭/ID 650개로 세분화했다. 상업·생활 268, 문화·여가 216, 교통 166. 공식 분류의 인용과 게임용 세분화를 명확히 구분하고, 점포 용도 수가 외형 모델 수를 의미하지 않음을 표기했다. 기존 보유 모델은 미대조. 범주별 출처와 외형 바리에이션·제작 규칙을 함께 제공했다. 검색/필터와 수량·ID 중복 없음은 브라우저 및 산출물 점검으로 확인했다. 게임/기존 에셋 변경 없음.
+
+
+## 랜드마크 레퍼런스 검토 · 2026-10-26
+
+EW-LANDMARK-REFERENCES-20261026의 64개 후보는 실루엣 차이와 게임 제작 효율을 기준으로 선정했다. 설계사·운영기관·문화유산 자료와 실제 구글 검색을 병행했으며 개별 이름/위치/형태와 제작 제안·정성 난이도를 구분했다. 원본 사진이나 메시를 복제하지 않았다. 복합단지는 본체와 전체 세트를 구분하고 기능 미구현을 완료로 표현하지 않았다. 후보/고유 ID 64, 직접 참조 링크64, 합계 및 HTML JS 구문 확인. 로컬 file:// UI 확인은 URL 정책 차단으로 생략하고 브라우저 기능 검증을 주장하지 않았다.
+
+
+## 1300개 건물/시설 에셋 제작 검토 · 2026-10-27
+
+EW-BUILDINGS-650X2-20261026 산출물은 조사 원본650개 ID 모두에 A/B 두 모델이 대응하며 GLB1300·사양1300·앞뒤PNG2600을 갖는다. 공통 건물 원형에 업종/기능 디테일과 구조 변형을 조합한 모델로 실측 복원·수작업1300종으로 표현하지 않았다. 초기 중복8개는 곡물 호퍼·레저 장비랙·보관대·냉각설비 등 용도 차이로 해소했다. 실제 GLB1300건 형상/재질/치수/등록/배치가 통과하고 닫힌1278개는 공통 실내 바인딩/JSON 복원, 열린22개는 자동 실내 제외를 확인했다. 기존 관련32검사도 통과했으며 전체1513개 출입 대상에 합성 연결이 가능했다. 실제 브라우저에서 검색·GPU뷰·게임자동출입과 진입/퇴장을 확인했다. 큰 건물은 축척0.4~0.6 또는 넓은 블록을 요구한다. 별도 서비스 업무/탑승/다층·수면·철도 연결은 미구현으로 명시했다. 운영/실제 기록/기존 에셋 변경 없이 새 컬렉션과 카탈로그·제외 규칙·문서를 갱신했다.
+
+
+## 인물·동물 전체 형태 보강 · 2026-10-27
+
+EW-PEOPLE-ANIMALS-20261027: 인물276(사람261·마스코트15), 동물172 = 기존448 GLB 전량 형태 보강. 원본 ZIP 보존, 경로/선택ID 유지. 전체 구조·노드·해시·게임 로더·합성 배치448/448, 회귀10/10, 갤러리와 실제 게임 렌더링19표본 통과. 통합 전후/측면 갤러리·38시트·최신 보고서 갱신. 정적 저폴리곤 한계 및 용량 증가/미검증 동시배치 성능은 셀 REPORT.md. 운영 배포 없음.
+
+
+## 동물 다리 자세 재수정 · 2026-10-27
+
+EW-ANIMAL-STANCE-20261027: 과한 공통 관절 굴곡을 7가지 종류별 지지 자세로 교체. 네발 포유류 등 기존57 GLB 갱신, 다른391 GLB 해시 보존, 원본 별도 ZIP. 자세/접지57, 전체 파서·배치448, 회귀10 통과. 직전/수정 후 갤러리57개 및 실제3D24표본 확인. 경로/선택ID·전체수량 유지. 셀 REPORT.md 참고. 운영 배포 없음.
+
+
+## 동물별 얼굴 데포르메 계획 · 2026-10-27
+
+EW-ANIMAL-FACE-PLAN-20261027: 확장160유형과 기존12개, 총172개 동물 모델별 눈·얼굴, 구분 특징, 주의사항 계획. 검색·분류·현재 미리보기 표와 10개 대표 시안 제안. 구조가 다른 생물은 사람 얼굴 임의 추가 금지. 입력·ID·파일 링크 및 합성 브라우저 검증 통과. 계획만 작성, 모델/게임/배포 변경 없음. 셀 REPORT.md 참고.
+
+
+## 동물 얼굴 데포르메 적용 · 2026-10-27
+
+EW-ANIMAL-FACE-APPLY-20261027: 승인한172개 동물 얼굴/윤곽 계획을 기존 경로·ID에 적용. 인물276해시와 다리 상대 자세 보존, 직전 ZIP 보관. 324눈 기준점 가림·계획·크기 검사, 전체448 게임 파서/배치, 회귀10, 실제 게임35표본 통과. 직전/적용 후172개 갤러리·10개 얼굴 확대 제공. 셀 REPORT.md 참고. 운영 배포 없음.
+
+
+## 랜드마크 구현 계획 · 2026-10-27
+
+EW-LANDMARK-PLAN-20261027: 기존64개 후보별 제작법·범위·출입·경로·검토 기준 작성. 대표8개 시범 후23/23/10개 확장 제안. 복합체 범위 승인 및 교량 통행·다층 이동 별도 기능 명시. 기존 보유 대조는 제작 준비 단계에서 수행. 계획 문서만 작성, 모델·게임·배포 변경 없음. 셀 REPORT.md 참고.
+
+
+## 랜드마크 시범8개 · 2026-10-27
+
+EW-LANDMARK-PILOT-20261027: 승인 계획의 첫8개 GLB·자료카드·3방향·3D갤러리·동일축척판·게임체험본 제작/등록. 닫힌5공통실내, 열린3제외. 실제 파서/개방광선·64배치·기존5442해시/5403ID 보존, 회귀32 및 브라우저8·부하0/1/8/16 통과. 첫8개는 사용자 시각 검토 전이며 나머지56개 미제작. 셀 REPORT.md 참고. 운영 배포 없음.
+
+
+## 루브르 입구·경회루 계단 보강 · 2026-10-27
+
+EW-LANDMARK-ENTRANCES-20261027: 루브르 전실/양개문/진입부, 경회루 계단1개20단·마루 보행·인스턴스별 지붕 걷기 구현. 기존ID/다른5448GLB 보존.15회전/배율 보행·새5검사/기존50검사,8GLB/64배치와 실제 키보드 상승·난간·하강/5실내 출입 통과. 제한은 셀 REPORT.md·에셋 README 참고. 운영 배포 없음.
+
+
+## 랜드마크2차23개 · 2026-10-27
+
+EW-LANDMARK-PHASE2-20261027: 계획2차23개 독립 GLB·3방향·설계 카드와 통합31개 갤러리/3D·실제GLB축척·31개 체험 지도 제작·등록. 기존5450 GLB/5411ID 보존,31파서·248배치·24출입·기존50검사·실제31렌더/24진입퇴장/경회루 계단 통과. 전체선택5447. 다음3차23+4차10=33개 미제작. 셀 REPORT.md 참고. 운영 배포 없음.
+
+
+## 도시 주거134종·미보유 시설 조사 통합 · 2026-10-27
+
+EW-URBAN-HOUSING-134-20261027 보고서와 검증근거 확인: 사용자 명시 실행 승인한40유형134종 GLB/사양134·3뷰402·로컬3D/축척·게임출입체험 완료. 실제134파서/배치/저장복원/메모리서버출입,40대표3D·13대표UI출입,기존출입22회귀 통과. 공통단층실내만 지원하며 외관계단/상층 보행은 미포함. 부모 랜드마크3차 완료 후 최종 카탈로그 재생성으로 통합.
+
+EW-MISSING-FACILITIES-20261027 보고서·구조화자료430행/공식출처30개 확인: 산업100/해양80/의료80/과학90/교통80. 이름·명세상 미보유 후보160와 기존 세분화270을 구분. 독립건물210/한정부지세트121/옥외설비40/실내모듈49/부속옥외10. 전수메시 육안미확인,절대미보유나모두독립건물로판정하지않음. 조사스냅샷은도시134등록이전이므로 태그된고령자/공동생활중복은제작전재대조필요. 모델제작/게임등록은이조사에포함하지않음.
+
+
+## 랜드마크3차23개 · 2026-10-27
+
+EW-LANDMARK-PHASE3-20261027: 신규23개·통합54개GLB/갤러리/원본축척/별도23개체험등록. 실제파서54·432배치·새18UI출입·기존경회루계단·회귀50통과. 기존5473GLB/5568ID보존. 총선택5609/생성5591/GLB5630,도시134포함. 마지막4차10개남음. 교량정적/공통단층실내/실측복원아님. 셀REPORT참고. 운영배포없음.
+
+
+## 랜드마크 최종4차·64개 완료 · 2026-10-28
+
+EW-LANDMARK-PHASE4-20261028:마지막10개독립GLB/설계/3뷰/게임렌더/검토·축척/10개체험제작. 64/64제작·등록완료,사용자시각검토대기. 전체파서64/512배치/새10UI출입/경회루보행/기존50회귀통과,기존6060GLB/6021ID보존. 전체선택6049(GLB6044+내장5),생성6031,원본GLB6070. 공통단층52/외관전시12,교량정적. 상층이동/실측복원/운영배포없음. 셀REPORT와RUNsummary참고.
+
+
+## 랜드마크 개별 출입구 보강 · 2026-10-28
+
+EW-LANDMARK-DOORS-20261028: 공통문51개를 본체에 부착한 개별 디자인으로 교체. 루브르 전실1/열린12개 보존. 본체352488삼각형 원본일치(구 단독출입 아치 제외), 접촉점726/문면2499표본 통과. 전체64파서·512배치·52UI출입·64렌더/51입구렌더·경회루보행·기존50검사 통과. 다른6006GLB+보존13/기존6031ID 보존. 선택6049 유지. 갤러리/설계표/확대/전후비교/체험본 갱신. 공통단층실내, 실측복원·상층보행·운영배포 없음. 셀REPORT와RUNsummary 참고.
+
+
+## B21/B22 OIDC·Firestore 운영 준비 · 2026-10-28
+
+APP-SSO-FIRESTORE-20261028: 사용자 선택(Cloud Run 앱별 origin, Seoul named DB, cloud `__session` Lax)을 반영해 ThinkGrow OIDC issuer, B21/B22 RP·전용 Firestore adapter, 역할 경계, 조건부 IAM/TTL/Secret Manager 배포 절차를 준비했다. 최종 B21 54/54, B22 36/36, ThinkGrow OIDC 정책 4/4, 앱 런처 27개 합성 시나리오 통과; JS/Python syntax와 diff whitespace 확인. 앱 런처 안내를 SSO 코드와 일치시켜 상시적인 “SSO 미연결/별도 로그인” 오안내를 제거했다. B21 식단 슬롯·삭제 감사 트랜잭션과 Docker 의존성 설치도 보강했다. 실제 GCP 자원·비밀·운영 데이터·서비스·카탈로그 공개·배포·push/commit은 변경하지 않았다. 운영 통합 검증은 별도 운영 승인과 비용 검토 후 남아 있다. 셀 REPORT 및 runs log 참고.
+
+## 전체 게임 실행 보완 2차 · 2026-10-30
+
+다섯 번들 게임의 최종 loopback 브라우저 묶음은 83/83 통과(Alley8 17, Donut 14, Pico 20, Edu-Runner 14, EduWorld 18), gap 0. 교사/학생 실제 UI 입력, 교사 상태 반영, 재접속, 종료, 학급 경계, 양쪽 복귀 동작을 확인했다. 엔진 슬롯 15/15(기본 4, 다섯 번째 429, 비정상 종료 후 회수·재사용), EduWorld 공개 immutable GLB/교사 HTML cache 3/3. 서버 게임 합성 정적·mock lifecycle 3 Python tests, 로컬 HTTP/WS 브라우저 17/17. 실제 업로드 패키지 격리 실행은 non-root/read-only/no-host-mount/private-network/자원 제한/teardown 경계를 입증할 런타임이 없어 차단·미검증으로 유지하며, Cloud Build/Run·Docker·운영·배포·push를 하지 않았다. EduWorld 3 cold/3 warm 성공 측정 수치는 보존 요약으로 재구성; 후속 진단이 원시 JSON을 덮어써 raw trace 분실을 명시했다. 컨테이너 이미지, 실물 태블릿·학교망·cloud cold start 미측정. 상세: `docs/game-modules/phase2-completion-report-2026-10-30.md` 및 셀 REPORT 3종.

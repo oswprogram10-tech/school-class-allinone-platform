@@ -1,10 +1,17 @@
 'use strict';
 (async () => {
-  const params = new URLSearchParams(window.location.hash.slice(1) || window.location.search);
+  // One-time ticket handoff: never place the ticket in the URL, history, or logs.
+  let pending = null;
+  try {
+    pending = JSON.parse(sessionStorage.getItem('thinkgrow.serverGameTicket') || 'null');
+    sessionStorage.removeItem('thinkgrow.serverGameTicket');
+  } catch (error) {
+    pending = null;
+  }
   history.replaceState(null, '', window.location.pathname);
-  const ticket = params.get('ticket');
-  const gameId = params.get('game_id') || params.get('game');
-  const classId = params.get('class_id');
+  const ticket = pending && pending.ticket;
+  const gameId = pending && pending.game_id;
+  const classId = pending && pending.class_id;
 
   const notice = document.getElementById('notice');
   const title = document.getElementById('server-game-title');
