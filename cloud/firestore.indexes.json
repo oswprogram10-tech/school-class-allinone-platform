@@ -31,7 +31,18 @@
     {"collectionGroup": "notificationEmailDigests", "queryScope": "COLLECTION", "fields": [{"fieldPath": "status", "order": "ASCENDING"}, {"fieldPath": "send_after", "order": "ASCENDING"}]},
     {"collectionGroup": "items", "queryScope": "COLLECTION", "fields": [{"fieldPath": "category", "order": "ASCENDING"}, {"fieldPath": "source_id", "order": "ASCENDING"}]},
     {"collectionGroup": "items", "queryScope": "COLLECTION", "fields": [{"fieldPath": "category", "order": "ASCENDING"}, {"fieldPath": "data.grading_id", "order": "ASCENDING"}]},
-    {"collectionGroup": "assignments", "queryScope": "COLLECTION", "fields": [{"fieldPath": "migration_job_id", "order": "ASCENDING"}, {"fieldPath": "id", "order": "ASCENDING"}]}
+    {"collectionGroup": "assignments", "queryScope": "COLLECTION", "fields": [{"fieldPath": "migration_job_id", "order": "ASCENDING"}, {"fieldPath": "id", "order": "ASCENDING"}]},
+    {"collectionGroup": "adminAuditLogs", "queryScope": "COLLECTION", "fields": [{"fieldPath": "admin_uid", "order": "ASCENDING"}, {"fieldPath": "timestamp", "order": "DESCENDING"}]},
+    {"collectionGroup": "adminAuditLogs", "queryScope": "COLLECTION", "fields": [{"fieldPath": "action", "order": "ASCENDING"}, {"fieldPath": "timestamp", "order": "DESCENDING"}]},
+    {"collectionGroup": "teacherJoinRequests", "queryScope": "COLLECTION", "fields": [{"fieldPath": "school_id", "order": "ASCENDING"}, {"fieldPath": "created_at", "order": "DESCENDING"}]},
+    {"collectionGroup": "schools", "queryScope": "COLLECTION", "fields": [{"fieldPath": "status", "order": "ASCENDING"}, {"fieldPath": "name_key", "order": "ASCENDING"}]},
+    {"collectionGroup": "schoolMemberships", "queryScope": "COLLECTION", "fields": [{"fieldPath": "school_id", "order": "ASCENDING"}, {"fieldPath": "state", "order": "ASCENDING"}, {"fieldPath": "joined_at", "order": "DESCENDING"}]},
+    {"collectionGroup": "teacherJoinRequests", "queryScope": "COLLECTION", "fields": [{"fieldPath": "status", "order": "ASCENDING"}, {"fieldPath": "created_at", "order": "DESCENDING"}]},
+    {"collectionGroup": "schoolInvites", "queryScope": "COLLECTION", "fields": [{"fieldPath": "school_id", "order": "ASCENDING"}, {"fieldPath": "generation", "order": "DESCENDING"}]},
+    {"collectionGroup": "schoolMemberships", "queryScope": "COLLECTION", "fields": [{"fieldPath": "school_id", "order": "ASCENDING"}, {"fieldPath": "joined_at", "order": "DESCENDING"}]},
+    {"collectionGroup": "teacherJoinRequests", "queryScope": "COLLECTION", "fields": [{"fieldPath": "school_id", "order": "ASCENDING"}, {"fieldPath": "status", "order": "ASCENDING"}, {"fieldPath": "created_at", "order": "DESCENDING"}]},
+    {"collectionGroup": "schools", "queryScope": "COLLECTION", "fields": [{"fieldPath": "status", "order": "ASCENDING"}, {"fieldPath": "created_at", "order": "DESCENDING"}]},
+    {"collectionGroup": "adminAuditLogs", "queryScope": "COLLECTION", "fields": [{"fieldPath": "target_type", "order": "ASCENDING"}, {"fieldPath": "timestamp", "order": "DESCENDING"}]}
   ],
   "fieldOverrides": [
     {"collectionGroup": "publicSignupRateLimits", "fieldPath": "delete_after", "ttl": true, "indexes": []},
