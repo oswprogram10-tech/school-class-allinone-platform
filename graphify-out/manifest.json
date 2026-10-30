@@ -45359,10 +45359,10 @@
     "semantic_hash": "3abb4314813a27020874ae9cc94934f9"
   },
   "scripts/live_school_signup_probe.py": {
-    "mtime": 1793318865.5859587,
-    "seen": 1793363765.4528625,
-    "ast_hash": "627089e32cea4e21be184478a1c57e07",
-    "semantic_hash": "627089e32cea4e21be184478a1c57e07"
+    "mtime": 1793392090.6193173,
+    "seen": 1793392351.1038337,
+    "ast_hash": "1f28296a3443e674709b7efa766b263f",
+    "semantic_hash": ""
   },
   "scripts/online_stage2_emulator.py": {
     "mtime": 1792613610.8023694,
@@ -46337,10 +46337,10 @@
     "semantic_hash": "421435d676bf658a6c2a60a97bbb3be8"
   },
   "tests/test_school_signup_release.py": {
-    "mtime": 1792663258.5287952,
-    "seen": 1793363765.491155,
-    "ast_hash": "41fcf86159784f53421f33c4d0d4e034",
-    "semantic_hash": "41fcf86159784f53421f33c4d0d4e034"
+    "mtime": 1793392090.8386037,
+    "seen": 1793392351.1773784,
+    "ast_hash": "d7e35da00ddc7c3f5dce8271c6ae0e4a",
+    "semantic_hash": ""
   },
   "tests/test_server_game_gateway.js": {
     "mtime": 1793268095.7404528,
@@ -127253,12 +127253,6 @@
     "mtime": 1793388287.8924892,
     "seen": 1793389592.8747635,
     "ast_hash": "38e84847f2e9b16e1871c2aa375e0893",
-    "semantic_hash": ""
-  },
-  "cloud/firebase.emulator.test.json": {
-    "mtime": 1793390604.515258,
-    "seen": 1793391130.396901,
-    "ast_hash": "9069878b77df414354f79cc8a61797c9",
     "semantic_hash": ""
   },
   "apps/b21-school-operations/package-lock.json": {

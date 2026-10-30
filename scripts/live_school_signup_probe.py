@@ -36,6 +36,16 @@ def field_values(doc):
     return {key: decode(value) for key, value in doc.get("fields", {}).items()}
 
 
+def _authorized_synthetic_school(name):
+    return isinstance(name, str) and (
+        name.startswith("합성 운영검증 학교 20261022-")
+        or name in {
+            "합성 운영검증 학교 20261030-출시검증",
+            "합성 운영검증 학교 20261031-게임공개검증",
+        }
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", required=True)
@@ -167,8 +177,7 @@ def _run_probe(args):
     # Verify fixture ownership before creating anything in production.
     school = document(REGISTRY, "schools", args.school_id)
     school_name = field_values(school).get("name", "") if school else ""
-    if not school or not (school_name.startswith("합성 운영검증 학교 20261022-")
-                          or school_name == "합성 운영검증 학교 20261030-출시검증"):
+    if not school or not _authorized_synthetic_school(school_name):
         raise RuntimeError("The school is not the authorized synthetic fixture")
     invite_id = args.invite_code.split(".")[1]
     invite = document(REGISTRY, "schoolInvites", invite_id)
