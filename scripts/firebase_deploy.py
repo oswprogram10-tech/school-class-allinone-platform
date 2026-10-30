@@ -492,7 +492,7 @@ def deploy(client, activate=False, runtime_policy=None):
         raise RuntimeError("Live Auth, direct-URL and Hosting image verification are required before activation")
     if existing:
         if not activate:
-            state["previous_ready_revision"] = existing.get("latestReadyRevision") or state.get("previous_ready_revision")
+            state["previous_ready_revision"] = current_traffic_revision(existing)
         op = client.request("run.googleapis.com", base + "?updateMask=description,ingress,scaling,template", "PATCH", body)
     else:
         op = client.request("run.googleapis.com", f"/v2/projects/{PROJECT}/locations/{REGION}/services?serviceId={SERVICE}", "POST", body)
@@ -518,6 +518,20 @@ def deploy(client, activate=False, runtime_policy=None):
                  service_state="active" if activate else "maintenance", production_ready=activate)
     save_state(state)
     log("Cloud Run deployed in " + state["service_state"] + " mode: " + deployed["uri"])
+
+
+def current_traffic_revision(service):
+    """Return the single revision actually serving all traffic, not merely latest ready."""
+    rows = [row for row in service.get("trafficStatuses", []) if int(row.get("percent", 0) or 0) > 0]
+    if len(rows) != 1 or int(rows[0].get("percent", 0) or 0) != 100:
+        raise RuntimeError("A settled 100% traffic revision is required before preserving a rollback target")
+    name = rows[0].get("revision") or rows[0].get("revisionName")
+    prefix = f"projects/{PROJECT}/locations/{REGION}/services/{SERVICE}/revisions/"
+    if isinstance(name, str) and name.startswith(SERVICE + "-") and "/" not in name:
+        name = prefix + name
+    if not isinstance(name, str) or not name.startswith(prefix):
+        raise RuntimeError("The active traffic revision is missing or outside the teacher service")
+    return name
 
 
 def configure_backup_scheduler(client):

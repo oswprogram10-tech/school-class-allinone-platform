@@ -1,0 +1,34 @@
+{
+  "base_url": "https://schoolclassscorecheck.web.app",
+  "school_id": "sch_fwqJJtZkE4j5eda5",
+  "checks": [
+    "unauthenticated classes blocked",
+    "school code preview",
+    "application pending",
+    "unapproved signup blocked",
+    "unapproved signup creates no Auth user"
+  ],
+  "started_at": "2026-10-30T20:43:29.964729+00:00",
+  "credentials_persisted": false,
+  "deployment_flags_changed": false,
+  "image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/api@sha256:84698783f1a2b1aabe381a4d1d0ac925ecfec8a771c3e856df54d9d667e707b5",
+  "maintenance_revision": "projects/schoolclassscorecheck/locations/us-central1/services/think-grow-api/revisions/think-grow-api-00053-p2b",
+  "request_id": "req_QjWj_vEjG-HPCZGtDIJRed3G",
+  "passed": false,
+  "error": "EOF when reading a line",
+  "rollback_target": "projects/schoolclassscorecheck/locations/us-central1/services/think-grow-api/revisions/think-grow-api-00052-zws",
+  "cloud_run_rollback_verified": true,
+  "active_revision_verified": "think-grow-api-00052-zws",
+  "hosting_rollback_release": "sites/schoolclassscorecheck/releases/1793393190888000",
+  "hosting_rollback_verified": true,
+  "ready_http_status_after_rollback": 200,
+  "cleanup_verified": true,
+  "removed_documents": [
+    "thinkgrow-school-registry/teacherJoinRequestEmailIndex/c9527788030083337005c537defc6f02b658ee1f11fa2cc300db016d80a60300",
+    "thinkgrow-school-registry/teacherJoinRequests/req_QjWj_vEjG-HPCZGtDIJRed3G",
+    "thinkgrow-school-registry/schoolInvites/inv_RMShrq_7aGhZ91Hn",
+    "thinkgrow-school-registry/schools/sch_fwqJJtZkE4j5eda5"
+  ],
+  "finished_at": "2026-10-30T20:44:07.766391+00:00",
+  "retained_records": "Admin audit/idempotency logs and hashed TTL rate-limit records"
+}
