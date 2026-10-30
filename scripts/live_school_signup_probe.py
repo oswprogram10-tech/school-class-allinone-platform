@@ -166,7 +166,9 @@ def _run_probe(args):
 
     # Verify fixture ownership before creating anything in production.
     school = document(REGISTRY, "schools", args.school_id)
-    if not school or not field_values(school).get("name", "").startswith("합성 운영검증 학교 20261022-"):
+    school_name = field_values(school).get("name", "") if school else ""
+    if not school or not (school_name.startswith("합성 운영검증 학교 20261022-")
+                          or school_name == "합성 운영검증 학교 20261030-출시검증"):
         raise RuntimeError("The school is not the authorized synthetic fixture")
     invite_id = args.invite_code.split(".")[1]
     invite = document(REGISTRY, "schoolInvites", invite_id)
