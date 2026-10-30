@@ -1,0 +1,20 @@
+{
+  "b21": {
+    "operation": "operations/build/schoolclassscorecheck/MWUyYjc4ZTktOTY0Zi00ODI0LTk2OGQtMTk4YjJmOGM0YTc2",
+    "image_tag": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/b21:32079e9913387238",
+    "source_sha256": "32079e99133872382f0b79659701bc552627f74a2636a93fc9d3e19469353329",
+    "source_files": 28,
+    "build_id": "1e2b78e9-964f-4824-968d-198b2f8c4a76",
+    "status": "SUCCESS",
+    "image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/b21@sha256:fcc5f81b0196a1e3179e27a5c7e0bff517a418eb642d2db8060aa0ed16038185"
+  },
+  "b22": {
+    "operation": "operations/build/schoolclassscorecheck/YzgxZDc3NjItMGU3NS00ZDMxLThiNDYtZGM5NzM1NTMzYzRm",
+    "image_tag": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/b22:2fd47bda0e4c6fa1",
+    "source_sha256": "2fd47bda0e4c6fa11fc9042cb1815622c403ac9279413351e47b7a147b59ac2e",
+    "source_files": 21,
+    "build_id": "c81d7762-0e75-4d31-8b46-dc9735533c4f",
+    "status": "SUCCESS",
+    "image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/b22@sha256:f30f305af459cc0aef2b9da0b81c56a62beea81873f828416d7233690a6420ce"
+  }
+}

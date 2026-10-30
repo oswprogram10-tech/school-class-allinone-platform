@@ -1,0 +1,59 @@
+{
+  "plannedCandidates": 551,
+  "completedModels": 430,
+  "newTypeModels": 220,
+  "refinementModels": 210,
+  "counts": {
+    "산업·제작": {
+      "new": 60,
+      "refined": 10,
+      "total": 70
+    },
+    "해양·항만": {
+      "new": 40,
+      "refined": 10,
+      "total": 50
+    },
+    "의료·돌봄": {
+      "new": 40,
+      "refined": 70,
+      "total": 110
+    },
+    "과학·환경": {
+      "new": 40,
+      "refined": 50,
+      "total": 90
+    },
+    "교통": {
+      "new": 40,
+      "refined": 70,
+      "total": 110
+    }
+  },
+  "buildings": 250,
+  "interiorModules": 80,
+  "outdoorEquipment": 100,
+  "pendingSeparateSetApproval": 121,
+  "threeViews": 1290,
+  "sources": 44,
+  "actualPositionUnique": 430,
+  "placementCases": 3440,
+  "memoryEntryExit": 250,
+  "gpuRendered": 430,
+  "actualUiEntryExit": 15,
+  "regression": {
+    "pass": 22,
+    "fail": 0
+  },
+  "preservedGlbs": 5630,
+  "preservedGeneratedIds": 5591,
+  "totalTriangles": 260988,
+  "totalGlbBytes": 35046416,
+  "generatedCatalogueCount": 6021,
+  "totalGlbCount": 6060,
+  "userVisualReview": "pending",
+  "deploymentPerformed": false,
+  "limitation": "static interpretive facility meshes; shared single-floor portals; no operation/multi-floor animation",
+  "totalSelectable": 6039,
+  "existingVisualComparisons": 42
+}

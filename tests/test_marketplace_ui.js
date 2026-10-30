@@ -52,3 +52,40 @@ test('A15 marketplace detail separates recorded "none" from unrecorded metadata'
   assert.match(script, /metadata_provenance/);
   assert.match(script, /standard_ids/);
 });
+
+const cloudGamesScript = fs.readFileSync(path.join(root, 'cloud', 'site', 'cloud-games.js'), 'utf8');
+
+test('Teacher submission and marketplace status badges distinguish all 8 states and visibility', () => {
+  // Submission visibility controls in cloud-games.js
+  assert.match(cloudGamesScript, /submission-visibility-select/);
+  assert.match(cloudGamesScript, /마켓플레이스 공개/);
+  assert.match(cloudGamesScript, /비공개 \(제출자·권한 있는 검토자만 열람\)/);
+  assert.doesNotMatch(cloudGamesScript, /비공개 \(본인 전용\)/);
+  assert.match(cloudGamesScript, /pkgVisibility/);
+  assert.match(cloudGamesScript, /let packageVisibility = 'private'/);
+  assert.match(cloudGamesScript, /radPrivate\.checked = true/);
+  assert.match(cloudGamesScript, /packageVisibility='private';radPrivate\.checked=true/);
+  assert.match(cloudGamesScript, /비공개 \(기본값/);
+  assert.doesNotMatch(cloudGamesScript, /마켓플레이스 공개 \(기본\)/);
+  assert.match(cloudGamesScript, /rights_confirmed/);
+  assert.match(cloudGamesScript, /serverSharePrivacyRe/);
+  assert.match(cloudGamesScript, /staticReSharePrivacy/);
+  assert.match(cloudGamesScript, /privacy_reviewed:privacy\.input\.checked/);
+
+  // Status badge distinctions in cloud-games.js
+  assert.match(cloudGamesScript, /검토 대기/);
+  assert.match(cloudGamesScript, /검토 거절/);
+  assert.match(cloudGamesScript, /빌드 대기·진행/);
+  assert.match(cloudGamesScript, /빌드 완료·최종 승인 대기/);
+  assert.match(cloudGamesScript, /배포 대기/);
+  assert.match(cloudGamesScript, /배포 실패/);
+  assert.match(cloudGamesScript, /비공개 승인 완료/);
+  assert.match(cloudGamesScript, /마켓플레이스 게시 완료/);
+  assert.match(cloudGamesScript, /게시 철회/);
+
+  // Marketplace detail distinguishes publication, downloadability, and ThinkGrow runnable status
+  assert.match(script, /공개 게시 상태/);
+  assert.match(script, /다운로드 가능 여부/);
+  assert.match(script, /ThinkGrow 서버 실행 가능 여부/);
+  assert.match(script, /실행 준비 미완료 사유/);
+});

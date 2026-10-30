@@ -1,0 +1,424 @@
+{
+  "allPassed": true,
+  "models": 8,
+  "placementScenarios": 64,
+  "entries": 5,
+  "openStructures": 3,
+  "priorModelsPreserved": 5442,
+  "stablePriorIDs": 5403,
+  "catalogueCount": 5411,
+  "triangles": 69248,
+  "bytes": 8780592,
+  "checks": [
+    {
+      "candidateId": "SKY-01",
+      "assetId": "model:ew3d-landmark-sky-01-v1",
+      "triangles": 6472,
+      "bytes": 821964,
+      "openingProbes": [],
+      "placementScenarios": [
+        {
+          "rotation": 0,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 0,
+          "scale": 1,
+          "pass": true
+        },
+        {
+          "rotation": 90,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 90,
+          "scale": 1,
+          "pass": true
+        },
+        {
+          "rotation": 180,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 180,
+          "scale": 1,
+          "pass": true
+        },
+        {
+          "rotation": 270,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 270,
+          "scale": 1,
+          "pass": true
+        }
+      ],
+      "interiorType": "office"
+    },
+    {
+      "candidateId": "SKY-04",
+      "assetId": "model:ew3d-landmark-sky-04-v1",
+      "triangles": 16496,
+      "bytes": 2084972,
+      "openingProbes": [
+        "crown-slit"
+      ],
+      "placementScenarios": [
+        {
+          "rotation": 0,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 0,
+          "scale": 1,
+          "pass": true
+        },
+        {
+          "rotation": 90,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 90,
+          "scale": 1,
+          "pass": true
+        },
+        {
+          "rotation": 180,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 180,
+          "scale": 1,
+          "pass": true
+        },
+        {
+          "rotation": 270,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 270,
+          "scale": 1,
+          "pass": true
+        }
+      ],
+      "interiorType": "office"
+    },
+    {
+      "candidateId": "SKY-13",
+      "assetId": "model:ew3d-landmark-sky-13-v1",
+      "triangles": 4636,
+      "bytes": 590728,
+      "openingProbes": [
+        "sky-portal"
+      ],
+      "placementScenarios": [
+        {
+          "rotation": 0,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 0,
+          "scale": 1,
+          "pass": true
+        },
+        {
+          "rotation": 90,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 90,
+          "scale": 1,
+          "pass": true
+        },
+        {
+          "rotation": 180,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 180,
+          "scale": 1,
+          "pass": true
+        },
+        {
+          "rotation": 270,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 270,
+          "scale": 1,
+          "pass": true
+        }
+      ],
+      "interiorType": "office"
+    },
+    {
+      "candidateId": "SKY-15",
+      "assetId": "model:ew3d-landmark-sky-15-v1",
+      "triangles": 4964,
+      "bytes": 631948,
+      "openingProbes": [],
+      "placementScenarios": [
+        {
+          "rotation": 0,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 0,
+          "scale": 1,
+          "pass": true
+        },
+        {
+          "rotation": 90,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 90,
+          "scale": 1,
+          "pass": true
+        },
+        {
+          "rotation": 180,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 180,
+          "scale": 1,
+          "pass": true
+        },
+        {
+          "rotation": 270,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 270,
+          "scale": 1,
+          "pass": true
+        }
+      ],
+      "interiorType": "office"
+    },
+    {
+      "candidateId": "TWR-01",
+      "assetId": "model:ew3d-landmark-twr-01-v1",
+      "triangles": 8996,
+      "bytes": 1139240,
+      "openingProbes": [
+        "under-tower"
+      ],
+      "placementScenarios": [
+        {
+          "rotation": 0,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 0,
+          "scale": 1,
+          "pass": true
+        },
+        {
+          "rotation": 90,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 90,
+          "scale": 1,
+          "pass": true
+        },
+        {
+          "rotation": 180,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 180,
+          "scale": 1,
+          "pass": true
+        },
+        {
+          "rotation": 270,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 270,
+          "scale": 1,
+          "pass": true
+        }
+      ],
+      "interiorType": "none"
+    },
+    {
+      "candidateId": "CUL-03",
+      "assetId": "model:ew3d-landmark-cul-03-v1",
+      "triangles": 2380,
+      "bytes": 306592,
+      "openingProbes": [],
+      "placementScenarios": [
+        {
+          "rotation": 0,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 0,
+          "scale": 1,
+          "pass": true
+        },
+        {
+          "rotation": 90,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 90,
+          "scale": 1,
+          "pass": true
+        },
+        {
+          "rotation": 180,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 180,
+          "scale": 1,
+          "pass": true
+        },
+        {
+          "rotation": 270,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 270,
+          "scale": 1,
+          "pass": true
+        }
+      ],
+      "interiorType": "culture"
+    },
+    {
+      "candidateId": "HER-09",
+      "assetId": "model:ew3d-landmark-her-09-v1",
+      "triangles": 10304,
+      "bytes": 1309264,
+      "openingProbes": [
+        "between-stone-columns"
+      ],
+      "placementScenarios": [
+        {
+          "rotation": 0,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 0,
+          "scale": 1,
+          "pass": true
+        },
+        {
+          "rotation": 90,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 90,
+          "scale": 1,
+          "pass": true
+        },
+        {
+          "rotation": 180,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 180,
+          "scale": 1,
+          "pass": true
+        },
+        {
+          "rotation": 270,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 270,
+          "scale": 1,
+          "pass": true
+        }
+      ],
+      "interiorType": "none"
+    },
+    {
+      "candidateId": "HER-10",
+      "assetId": "model:ew3d-landmark-her-10-v1",
+      "triangles": 15000,
+      "bytes": 1895884,
+      "openingProbes": [
+        "gate-tunnel"
+      ],
+      "placementScenarios": [
+        {
+          "rotation": 0,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 0,
+          "scale": 1,
+          "pass": true
+        },
+        {
+          "rotation": 90,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 90,
+          "scale": 1,
+          "pass": true
+        },
+        {
+          "rotation": 180,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 180,
+          "scale": 1,
+          "pass": true
+        },
+        {
+          "rotation": 270,
+          "scale": 0.6,
+          "pass": true
+        },
+        {
+          "rotation": 270,
+          "scale": 1,
+          "pass": true
+        }
+      ],
+      "interiorType": "none"
+    }
+  ]
+}

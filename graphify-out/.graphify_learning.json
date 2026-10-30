@@ -1,0 +1,86 @@
+{
+  "generated_at": "2026-10-30T19:29:19.287337+00:00",
+  "nodes": {
+    "cloud_marketplace_marketplaceservice": {
+      "code_fingerprint": "ec4b66b406ab14cb122f2fdd79dd32b258d2da81c1d6d84f4a98c59f4337a2d5",
+      "label": "MarketplaceService",
+      "last": "2026-10-30T12:54:53.157879+00:00",
+      "provenance": [
+        {
+          "date": "2026-10-30T12:54:53.157879+00:00",
+          "outcome": "useful",
+          "q": "아까 안티그래비티에게 지시한 거 완료했대. 확인해줘"
+        }
+      ],
+      "score": 0.993691238,
+      "source_file": "cloud/marketplace.py",
+      "status": "tentative",
+      "uses": 1
+    },
+    "docs_game_modules_online_game_execution_completion_plan_2026_10_30": {
+      "code_fingerprint": "70cbc490168231f8782718900543923861f897a13aed569acd071a53be604c6b",
+      "label": "online-game-execution-completion-plan-2026-10-30.md",
+      "last": "2026-10-30T19:24:47.892489+00:00",
+      "provenance": [
+        {
+          "date": "2026-10-30T19:24:47.892489+00:00",
+          "outcome": "useful",
+          "q": "그럼 다음 단계가 뭐야? 이전 대화를 살펴보고 봐줘"
+        }
+      ],
+      "score": 0.999927427,
+      "source_file": "docs/game-modules/online-game-execution-completion-plan-2026-10-30.md",
+      "status": "tentative",
+      "uses": 1
+    },
+    "docs_game_modules_phase2_completion_report_2026_10_30": {
+      "code_fingerprint": "feacae0ce6d3af31d61186594fccecef668f8a44a6e73ede4749aa677271c239",
+      "label": "phase2-completion-report-2026-10-30.md",
+      "last": "2026-10-30T19:24:47.892489+00:00",
+      "provenance": [
+        {
+          "date": "2026-10-30T19:24:47.892489+00:00",
+          "outcome": "useful",
+          "q": "그럼 다음 단계가 뭐야? 이전 대화를 살펴보고 봐줘"
+        }
+      ],
+      "score": 0.999927427,
+      "source_file": "docs/game-modules/phase2-completion-report-2026-10-30.md",
+      "status": "tentative",
+      "uses": 1
+    },
+    "tests_test_firebase_game_submissions_gamesubmissionemulatortests": {
+      "code_fingerprint": "581eab50aa66767e04c57465bda2ad876a2d64285f9370372996cd709bbdfacc",
+      "label": "GameSubmissionEmulatorTests",
+      "last": "2026-10-30T19:24:47.892489+00:00",
+      "provenance": [
+        {
+          "date": "2026-10-30T19:24:47.892489+00:00",
+          "outcome": "useful",
+          "q": "그럼 다음 단계가 뭐야? 이전 대화를 살펴보고 봐줘"
+        }
+      ],
+      "score": 0.999927427,
+      "source_file": "tests/test_firebase_game_submissions.py",
+      "status": "tentative",
+      "uses": 1
+    },
+    "tests_test_game_visibility_integration_gamevisibilityintegrationtests": {
+      "code_fingerprint": "eee2cfe979d78fd1ab3b91e39bbb62396218edbfe4e03e17ddd75490f168b4d6",
+      "label": "GameVisibilityIntegrationTests",
+      "last": "2026-10-30T12:54:53.157879+00:00",
+      "provenance": [
+        {
+          "date": "2026-10-30T12:54:53.157879+00:00",
+          "outcome": "useful",
+          "q": "아까 안티그래비티에게 지시한 거 완료했대. 확인해줘"
+        }
+      ],
+      "score": 0.993691238,
+      "source_file": "tests/test_game_visibility_integration.py",
+      "status": "tentative",
+      "uses": 1
+    }
+  },
+  "version": 1
+}

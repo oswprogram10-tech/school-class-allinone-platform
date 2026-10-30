@@ -1,6 +1,9 @@
 {
   "kind": "eduworld-assets-perf-summary",
-  "status": "completed_with_raw_trace_loss",
+  "status": "superseded",
+  "prior_status": "completed_with_raw_trace_loss",
+  "superseded_by": "eduworld-perf-result.json",
+  "superseded_note": "Superseded by the 2026-10-30 four-GLB measured lesson run in eduworld-perf-result.json/.md, whose raw Chrome trace is preserved. This file remains as the record of the earlier summary-only run whose raw trace was lost.",
   "measurement_run": {
     "started_at": "2026-10-29T21:33:55.472Z",
     "finished_at": "2026-10-29T21:37:41.690Z",

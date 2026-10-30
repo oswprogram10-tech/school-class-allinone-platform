@@ -1,0 +1,23 @@
+{
+  "project": "schoolclassscorecheck",
+  "database_location": "asia-northeast3",
+  "apps": {
+    "b21": {
+      "database": "b21-school-operations",
+      "service_account": "b21-app-runtime@schoolclassscorecheck.iam.gserviceaccount.com",
+      "deletion_protection": true,
+      "daily_backup_retention": "7d"
+    },
+    "b22": {
+      "database": "b22-transition-support",
+      "service_account": "b22-app-runtime@schoolclassscorecheck.iam.gserviceaccount.com",
+      "deletion_protection": true,
+      "daily_backup_retention": "7d"
+    }
+  },
+  "secret_versions": {
+    "thinkgrow-b21-client-secret": "1",
+    "thinkgrow-b22-client-secret": "1",
+    "thinkgrow-oidc-signing-key": "1"
+  }
+}

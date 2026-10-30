@@ -1,0 +1,2416 @@
+{
+  "allPassed": true,
+  "models": 172,
+  "charactersPreserved": 276,
+  "checks": [
+    {
+      "assetId": "ew3d-animals-farmanimal-001",
+      "path": "assets/library/animals/ew3d-animals-farmanimal-001-v1.glb",
+      "number": 1,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-animals-farmanimal-002",
+      "path": "assets/library/animals/ew3d-animals-farmanimal-002-v1.glb",
+      "number": 2,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-animals-farmanimal-003",
+      "path": "assets/library/animals/ew3d-animals-farmanimal-003-v1.glb",
+      "number": 3,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.999958435512698
+      ]
+    },
+    {
+      "assetId": "ew3d-animals-forestanimal-001",
+      "path": "assets/library/animals/ew3d-animals-forestanimal-001-v1.glb",
+      "number": 11,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-animals-forestanimal-002",
+      "path": "assets/library/animals/ew3d-animals-forestanimal-002-v1.glb",
+      "number": 33,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-animals-forestanimal-003",
+      "path": "assets/library/animals/ew3d-animals-forestanimal-003-v1.glb",
+      "number": 25,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9999466780420178
+      ]
+    },
+    {
+      "assetId": "ew3d-animals-bird-001",
+      "path": "assets/library/animals/ew3d-animals-bird-001-v1.glb",
+      "number": 71,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-animals-bird-002",
+      "path": "assets/library/animals/ew3d-animals-bird-002-v1.glb",
+      "number": 66,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-animals-bird-003",
+      "path": "assets/library/animals/ew3d-animals-bird-003-v1.glb",
+      "number": 81,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-animals-aquaticlife-001",
+      "path": "assets/library/animals/ew3d-animals-aquaticlife-001-v1.glb",
+      "number": 113,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9926385122045718
+      ]
+    },
+    {
+      "assetId": "ew3d-animals-aquaticlife-002",
+      "path": "assets/library/animals/ew3d-animals-aquaticlife-002-v1.glb",
+      "number": 97,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9929053349099256
+      ]
+    },
+    {
+      "assetId": "ew3d-animals-aquaticlife-003",
+      "path": "assets/library/animals/ew3d-animals-aquaticlife-003-v1.glb",
+      "number": 129,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0064935064935066,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-sheep-001-v1",
+      "path": "assets/library/animals/expansion-160/001-sheep/ew3d-a160-sheep-001-v1.glb",
+      "number": 1,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9999323318446339
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-goat-001-v1",
+      "path": "assets/library/animals/expansion-160/002-goat/ew3d-a160-goat-001-v1.glb",
+      "number": 2,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9999436556231688
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-cattle-001-v1",
+      "path": "assets/library/animals/expansion-160/003-cattle/ew3d-a160-cattle-001-v1.glb",
+      "number": 3,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9999595174479798
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-pig-001-v1",
+      "path": "assets/library/animals/expansion-160/004-pig/ew3d-a160-pig-001-v1.glb",
+      "number": 4,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9999526425459366
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-horse-001-v1",
+      "path": "assets/library/animals/expansion-160/005-horse/ew3d-a160-horse-001-v1.glb",
+      "number": 5,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9999604211192906
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-donkey-001-v1",
+      "path": "assets/library/animals/expansion-160/006-donkey/ew3d-a160-donkey-001-v1.glb",
+      "number": 6,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9999500474549177
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-alpaca-001-v1",
+      "path": "assets/library/animals/expansion-160/007-alpaca/ew3d-a160-alpaca-001-v1.glb",
+      "number": 7,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-llama-001-v1",
+      "path": "assets/library/animals/expansion-160/008-llama/ew3d-a160-llama-001-v1.glb",
+      "number": 8,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9999443609859233
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-dog-001-v1",
+      "path": "assets/library/animals/expansion-160/009-dog/ew3d-a160-dog-001-v1.glb",
+      "number": 9,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-cat-001-v1",
+      "path": "assets/library/animals/expansion-160/010-cat/ew3d-a160-cat-001-v1.glb",
+      "number": 10,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-rabbit-001-v1",
+      "path": "assets/library/animals/expansion-160/011-rabbit/ew3d-a160-rabbit-001-v1.glb",
+      "number": 11,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-hamster-001-v1",
+      "path": "assets/library/animals/expansion-160/012-hamster/ew3d-a160-hamster-001-v1.glb",
+      "number": 12,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-guinea-pig-001-v1",
+      "path": "assets/library/animals/expansion-160/013-guinea-pig/ew3d-a160-guinea-pig-001-v1.glb",
+      "number": 13,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-chinchilla-001-v1",
+      "path": "assets/library/animals/expansion-160/014-chinchilla/ew3d-a160-chinchilla-001-v1.glb",
+      "number": 14,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-ferret-001-v1",
+      "path": "assets/library/animals/expansion-160/015-ferret/ew3d-a160-ferret-001-v1.glb",
+      "number": 15,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-house-mouse-001-v1",
+      "path": "assets/library/animals/expansion-160/016-house-mouse/ew3d-a160-house-mouse-001-v1.glb",
+      "number": 16,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-chipmunk-001-v1",
+      "path": "assets/library/animals/expansion-160/017-chipmunk/ew3d-a160-chipmunk-001-v1.glb",
+      "number": 17,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-tree-squirrel-001-v1",
+      "path": "assets/library/animals/expansion-160/018-tree-squirrel/ew3d-a160-tree-squirrel-001-v1.glb",
+      "number": 18,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-hedgehog-001-v1",
+      "path": "assets/library/animals/expansion-160/019-hedgehog/ew3d-a160-hedgehog-001-v1.glb",
+      "number": 19,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-mole-001-v1",
+      "path": "assets/library/animals/expansion-160/020-mole/ew3d-a160-mole-001-v1.glb",
+      "number": 20,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-raccoon-dog-001-v1",
+      "path": "assets/library/animals/expansion-160/021-raccoon-dog/ew3d-a160-raccoon-dog-001-v1.glb",
+      "number": 21,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-badger-001-v1",
+      "path": "assets/library/animals/expansion-160/022-badger/ew3d-a160-badger-001-v1.glb",
+      "number": 22,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-otter-001-v1",
+      "path": "assets/library/animals/expansion-160/023-otter/ew3d-a160-otter-001-v1.glb",
+      "number": 23,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-beaver-001-v1",
+      "path": "assets/library/animals/expansion-160/024-beaver/ew3d-a160-beaver-001-v1.glb",
+      "number": 24,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-deer-001-v1",
+      "path": "assets/library/animals/expansion-160/025-deer/ew3d-a160-deer-001-v1.glb",
+      "number": 25,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-roe-deer-001-v1",
+      "path": "assets/library/animals/expansion-160/026-roe-deer/ew3d-a160-roe-deer-001-v1.glb",
+      "number": 26,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-water-deer-001-v1",
+      "path": "assets/library/animals/expansion-160/027-water-deer/ew3d-a160-water-deer-001-v1.glb",
+      "number": 27,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-reindeer-001-v1",
+      "path": "assets/library/animals/expansion-160/028-reindeer/ew3d-a160-reindeer-001-v1.glb",
+      "number": 28,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9999527878759265
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-moose-001-v1",
+      "path": "assets/library/animals/expansion-160/029-moose/ew3d-a160-moose-001-v1.glb",
+      "number": 29,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9999645879811607
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-wild-boar-001-v1",
+      "path": "assets/library/animals/expansion-160/030-wild-boar/ew3d-a160-wild-boar-001-v1.glb",
+      "number": 30,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9999465640696804
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-bison-001-v1",
+      "path": "assets/library/animals/expansion-160/031-bison/ew3d-a160-bison-001-v1.glb",
+      "number": 31,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9999667110519307
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-goral-001-v1",
+      "path": "assets/library/animals/expansion-160/032-goral/ew3d-a160-goral-001-v1.glb",
+      "number": 32,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9999265138154028
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-fox-001-v1",
+      "path": "assets/library/animals/expansion-160/033-fox/ew3d-a160-fox-001-v1.glb",
+      "number": 33,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-wolf-001-v1",
+      "path": "assets/library/animals/expansion-160/034-wolf/ew3d-a160-wolf-001-v1.glb",
+      "number": 34,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-brown-bear-001-v1",
+      "path": "assets/library/animals/expansion-160/035-brown-bear/ew3d-a160-brown-bear-001-v1.glb",
+      "number": 35,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-polar-bear-001-v1",
+      "path": "assets/library/animals/expansion-160/036-polar-bear/ew3d-a160-polar-bear-001-v1.glb",
+      "number": 36,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-tiger-001-v1",
+      "path": "assets/library/animals/expansion-160/037-tiger/ew3d-a160-tiger-001-v1.glb",
+      "number": 37,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-lion-001-v1",
+      "path": "assets/library/animals/expansion-160/038-lion/ew3d-a160-lion-001-v1.glb",
+      "number": 38,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-leopard-001-v1",
+      "path": "assets/library/animals/expansion-160/039-leopard/ew3d-a160-leopard-001-v1.glb",
+      "number": 39,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-cheetah-001-v1",
+      "path": "assets/library/animals/expansion-160/040-cheetah/ew3d-a160-cheetah-001-v1.glb",
+      "number": 40,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-elephant-001-v1",
+      "path": "assets/library/animals/expansion-160/041-elephant/ew3d-a160-elephant-001-v1.glb",
+      "number": 41,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-giraffe-001-v1",
+      "path": "assets/library/animals/expansion-160/042-giraffe/ew3d-a160-giraffe-001-v1.glb",
+      "number": 42,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9999588663567933
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-zebra-001-v1",
+      "path": "assets/library/animals/expansion-160/043-zebra/ew3d-a160-zebra-001-v1.glb",
+      "number": 43,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9999597795921652
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-rhinoceros-001-v1",
+      "path": "assets/library/animals/expansion-160/044-rhinoceros/ew3d-a160-rhinoceros-001-v1.glb",
+      "number": 44,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-hippopotamus-001-v1",
+      "path": "assets/library/animals/expansion-160/045-hippopotamus/ew3d-a160-hippopotamus-001-v1.glb",
+      "number": 45,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-dromedary-001-v1",
+      "path": "assets/library/animals/expansion-160/046-dromedary/ew3d-a160-dromedary-001-v1.glb",
+      "number": 46,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9999656156517552
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-bactrian-camel-001-v1",
+      "path": "assets/library/animals/expansion-160/047-bactrian-camel/ew3d-a160-bactrian-camel-001-v1.glb",
+      "number": 47,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9999659667154478
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-yak-001-v1",
+      "path": "assets/library/animals/expansion-160/048-yak/ew3d-a160-yak-001-v1.glb",
+      "number": 48,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9999614688090009
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-kangaroo-001-v1",
+      "path": "assets/library/animals/expansion-160/049-kangaroo/ew3d-a160-kangaroo-001-v1.glb",
+      "number": 49,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-koala-001-v1",
+      "path": "assets/library/animals/expansion-160/050-koala/ew3d-a160-koala-001-v1.glb",
+      "number": 50,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-sloth-001-v1",
+      "path": "assets/library/animals/expansion-160/051-sloth/ew3d-a160-sloth-001-v1.glb",
+      "number": 51,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-armadillo-001-v1",
+      "path": "assets/library/animals/expansion-160/052-armadillo/ew3d-a160-armadillo-001-v1.glb",
+      "number": 52,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-anteater-001-v1",
+      "path": "assets/library/animals/expansion-160/053-anteater/ew3d-a160-anteater-001-v1.glb",
+      "number": 53,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-porcupine-001-v1",
+      "path": "assets/library/animals/expansion-160/054-porcupine/ew3d-a160-porcupine-001-v1.glb",
+      "number": 54,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-bat-001-v1",
+      "path": "assets/library/animals/expansion-160/055-bat/ew3d-a160-bat-001-v1.glb",
+      "number": 55,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-monkey-001-v1",
+      "path": "assets/library/animals/expansion-160/056-monkey/ew3d-a160-monkey-001-v1.glb",
+      "number": 56,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-bottlenose-dolphin-001-v1",
+      "path": "assets/library/animals/expansion-160/057-bottlenose-dolphin/ew3d-a160-bottlenose-dolphin-001-v1.glb",
+      "number": 57,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-orca-001-v1",
+      "path": "assets/library/animals/expansion-160/058-orca/ew3d-a160-orca-001-v1.glb",
+      "number": 58,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-beluga-001-v1",
+      "path": "assets/library/animals/expansion-160/059-beluga/ew3d-a160-beluga-001-v1.glb",
+      "number": 59,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-humpback-whale-001-v1",
+      "path": "assets/library/animals/expansion-160/060-humpback-whale/ew3d-a160-humpback-whale-001-v1.glb",
+      "number": 60,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-blue-whale-001-v1",
+      "path": "assets/library/animals/expansion-160/061-blue-whale/ew3d-a160-blue-whale-001-v1.glb",
+      "number": 61,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-seal-001-v1",
+      "path": "assets/library/animals/expansion-160/062-seal/ew3d-a160-seal-001-v1.glb",
+      "number": 62,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9932264479244346
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-sea-lion-001-v1",
+      "path": "assets/library/animals/expansion-160/063-sea-lion/ew3d-a160-sea-lion-001-v1.glb",
+      "number": 63,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9946437346437345
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-sea-otter-001-v1",
+      "path": "assets/library/animals/expansion-160/064-sea-otter/ew3d-a160-sea-otter-001-v1.glb",
+      "number": 64,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0022189349112425
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-chicken-001-v1",
+      "path": "assets/library/animals/expansion-160/065-chicken/ew3d-a160-chicken-001-v1.glb",
+      "number": 65,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-domestic-duck-001-v1",
+      "path": "assets/library/animals/expansion-160/066-domestic-duck/ew3d-a160-domestic-duck-001-v1.glb",
+      "number": 66,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-goose-001-v1",
+      "path": "assets/library/animals/expansion-160/067-goose/ew3d-a160-goose-001-v1.glb",
+      "number": 67,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-turkey-001-v1",
+      "path": "assets/library/animals/expansion-160/068-turkey/ew3d-a160-turkey-001-v1.glb",
+      "number": 68,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-peafowl-001-v1",
+      "path": "assets/library/animals/expansion-160/069-peafowl/ew3d-a160-peafowl-001-v1.glb",
+      "number": 69,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-pigeon-001-v1",
+      "path": "assets/library/animals/expansion-160/070-pigeon/ew3d-a160-pigeon-001-v1.glb",
+      "number": 70,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-sparrow-001-v1",
+      "path": "assets/library/animals/expansion-160/071-sparrow/ew3d-a160-sparrow-001-v1.glb",
+      "number": 71,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-magpie-001-v1",
+      "path": "assets/library/animals/expansion-160/072-magpie/ew3d-a160-magpie-001-v1.glb",
+      "number": 72,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-brown-eared-bulbul-001-v1",
+      "path": "assets/library/animals/expansion-160/073-brown-eared-bulbul/ew3d-a160-brown-eared-bulbul-001-v1.glb",
+      "number": 73,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-great-tit-001-v1",
+      "path": "assets/library/animals/expansion-160/074-great-tit/ew3d-a160-great-tit-001-v1.glb",
+      "number": 74,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-white-eye-001-v1",
+      "path": "assets/library/animals/expansion-160/075-white-eye/ew3d-a160-white-eye-001-v1.glb",
+      "number": 75,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-woodpecker-001-v1",
+      "path": "assets/library/animals/expansion-160/076-woodpecker/ew3d-a160-woodpecker-001-v1.glb",
+      "number": 76,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-cuckoo-001-v1",
+      "path": "assets/library/animals/expansion-160/077-cuckoo/ew3d-a160-cuckoo-001-v1.glb",
+      "number": 77,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-starling-001-v1",
+      "path": "assets/library/animals/expansion-160/078-starling/ew3d-a160-starling-001-v1.glb",
+      "number": 78,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-oriole-001-v1",
+      "path": "assets/library/animals/expansion-160/079-oriole/ew3d-a160-oriole-001-v1.glb",
+      "number": 79,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-crow-001-v1",
+      "path": "assets/library/animals/expansion-160/080-crow/ew3d-a160-crow-001-v1.glb",
+      "number": 80,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-grey-heron-001-v1",
+      "path": "assets/library/animals/expansion-160/081-grey-heron/ew3d-a160-grey-heron-001-v1.glb",
+      "number": 81,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-egret-001-v1",
+      "path": "assets/library/animals/expansion-160/082-egret/ew3d-a160-egret-001-v1.glb",
+      "number": 82,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-stork-001-v1",
+      "path": "assets/library/animals/expansion-160/083-stork/ew3d-a160-stork-001-v1.glb",
+      "number": 83,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-crane-001-v1",
+      "path": "assets/library/animals/expansion-160/084-crane/ew3d-a160-crane-001-v1.glb",
+      "number": 84,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-mallard-001-v1",
+      "path": "assets/library/animals/expansion-160/085-mallard/ew3d-a160-mallard-001-v1.glb",
+      "number": 85,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-whooper-swan-001-v1",
+      "path": "assets/library/animals/expansion-160/086-whooper-swan/ew3d-a160-whooper-swan-001-v1.glb",
+      "number": 86,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-gull-001-v1",
+      "path": "assets/library/animals/expansion-160/087-gull/ew3d-a160-gull-001-v1.glb",
+      "number": 87,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-shorebird-001-v1",
+      "path": "assets/library/animals/expansion-160/088-shorebird/ew3d-a160-shorebird-001-v1.glb",
+      "number": 88,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-ostrich-001-v1",
+      "path": "assets/library/animals/expansion-160/089-ostrich/ew3d-a160-ostrich-001-v1.glb",
+      "number": 89,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-penguin-001-v1",
+      "path": "assets/library/animals/expansion-160/090-penguin/ew3d-a160-penguin-001-v1.glb",
+      "number": 90,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-eagle-001-v1",
+      "path": "assets/library/animals/expansion-160/091-eagle/ew3d-a160-eagle-001-v1.glb",
+      "number": 91,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-falcon-001-v1",
+      "path": "assets/library/animals/expansion-160/092-falcon/ew3d-a160-falcon-001-v1.glb",
+      "number": 92,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-owl-001-v1",
+      "path": "assets/library/animals/expansion-160/093-owl/ew3d-a160-owl-001-v1.glb",
+      "number": 93,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-parrot-001-v1",
+      "path": "assets/library/animals/expansion-160/094-parrot/ew3d-a160-parrot-001-v1.glb",
+      "number": 94,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-toucan-001-v1",
+      "path": "assets/library/animals/expansion-160/095-toucan/ew3d-a160-toucan-001-v1.glb",
+      "number": 95,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-flamingo-001-v1",
+      "path": "assets/library/animals/expansion-160/096-flamingo/ew3d-a160-flamingo-001-v1.glb",
+      "number": 96,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-sea-turtle-001-v1",
+      "path": "assets/library/animals/expansion-160/097-sea-turtle/ew3d-a160-sea-turtle-001-v1.glb",
+      "number": 97,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9929539295392954
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-freshwater-turtle-001-v1",
+      "path": "assets/library/animals/expansion-160/098-freshwater-turtle/ew3d-a160-freshwater-turtle-001-v1.glb",
+      "number": 98,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9928866452501146
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-tortoise-001-v1",
+      "path": "assets/library/animals/expansion-160/099-tortoise/ew3d-a160-tortoise-001-v1.glb",
+      "number": 99,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9928866832092638
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-crocodile-001-v1",
+      "path": "assets/library/animals/expansion-160/100-crocodile/ew3d-a160-crocodile-001-v1.glb",
+      "number": 100,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9934079225884488
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-iguana-001-v1",
+      "path": "assets/library/animals/expansion-160/101-iguana/ew3d-a160-iguana-001-v1.glb",
+      "number": 101,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9961689587426326
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-chameleon-001-v1",
+      "path": "assets/library/animals/expansion-160/102-chameleon/ew3d-a160-chameleon-001-v1.glb",
+      "number": 102,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-gecko-001-v1",
+      "path": "assets/library/animals/expansion-160/103-gecko/ew3d-a160-gecko-001-v1.glb",
+      "number": 103,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9960264900662251
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-cobra-001-v1",
+      "path": "assets/library/animals/expansion-160/104-cobra/ew3d-a160-cobra-001-v1.glb",
+      "number": 104,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-tree-frog-001-v1",
+      "path": "assets/library/animals/expansion-160/105-tree-frog/ew3d-a160-tree-frog-001-v1.glb",
+      "number": 105,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9891745602165088
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-pond-frog-001-v1",
+      "path": "assets/library/animals/expansion-160/106-pond-frog/ew3d-a160-pond-frog-001-v1.glb",
+      "number": 106,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.989247311827957
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-bullfrog-001-v1",
+      "path": "assets/library/animals/expansion-160/107-bullfrog/ew3d-a160-bullfrog-001-v1.glb",
+      "number": 107,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9891360579410243
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-toad-001-v1",
+      "path": "assets/library/animals/expansion-160/108-toad/ew3d-a160-toad-001-v1.glb",
+      "number": 108,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9882783882783881
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-narrow-mouthed-toad-001-v1",
+      "path": "assets/library/animals/expansion-160/109-narrow-mouthed-toad/ew3d-a160-narrow-mouthed-toad-001-v1.glb",
+      "number": 109,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9904
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-salamander-001-v1",
+      "path": "assets/library/animals/expansion-160/110-salamander/ew3d-a160-salamander-001-v1.glb",
+      "number": 110,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9931093884582257
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-newt-001-v1",
+      "path": "assets/library/animals/expansion-160/111-newt/ew3d-a160-newt-001-v1.glb",
+      "number": 111,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9932307692307691
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-axolotl-001-v1",
+      "path": "assets/library/animals/expansion-160/112-axolotl/ew3d-a160-axolotl-001-v1.glb",
+      "number": 112,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9932584269662921
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-crucian-carp-001-v1",
+      "path": "assets/library/animals/expansion-160/113-crucian-carp/ew3d-a160-crucian-carp-001-v1.glb",
+      "number": 113,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9928301886792452
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-common-carp-001-v1",
+      "path": "assets/library/animals/expansion-160/114-common-carp/ew3d-a160-common-carp-001-v1.glb",
+      "number": 114,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-goldfish-001-v1",
+      "path": "assets/library/animals/expansion-160/115-goldfish/ew3d-a160-goldfish-001-v1.glb",
+      "number": 115,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9927170868347339
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-catfish-001-v1",
+      "path": "assets/library/animals/expansion-160/116-catfish/ew3d-a160-catfish-001-v1.glb",
+      "number": 116,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-loach-001-v1",
+      "path": "assets/library/animals/expansion-160/117-loach/ew3d-a160-loach-001-v1.glb",
+      "number": 117,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.992541951522685
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-trout-001-v1",
+      "path": "assets/library/animals/expansion-160/118-trout/ew3d-a160-trout-001-v1.glb",
+      "number": 118,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9927360774818402
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-sturgeon-001-v1",
+      "path": "assets/library/animals/expansion-160/119-sturgeon/ew3d-a160-sturgeon-001-v1.glb",
+      "number": 119,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-pale-chub-001-v1",
+      "path": "assets/library/animals/expansion-160/120-pale-chub/ew3d-a160-pale-chub-001-v1.glb",
+      "number": 120,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9926829268292683
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-clownfish-001-v1",
+      "path": "assets/library/animals/expansion-160/121-clownfish/ew3d-a160-clownfish-001-v1.glb",
+      "number": 121,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9932756964457253
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-butterflyfish-001-v1",
+      "path": "assets/library/animals/expansion-160/122-butterflyfish/ew3d-a160-butterflyfish-001-v1.glb",
+      "number": 122,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9929536112742219
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-pufferfish-001-v1",
+      "path": "assets/library/animals/expansion-160/123-pufferfish/ew3d-a160-pufferfish-001-v1.glb",
+      "number": 123,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9897567221510882
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-filefish-001-v1",
+      "path": "assets/library/animals/expansion-160/124-filefish/ew3d-a160-filefish-001-v1.glb",
+      "number": 124,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9926504363803398
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-manta-ray-001-v1",
+      "path": "assets/library/animals/expansion-160/125-manta-ray/ew3d-a160-manta-ray-001-v1.glb",
+      "number": 125,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-great-white-shark-001-v1",
+      "path": "assets/library/animals/expansion-160/126-great-white-shark/ew3d-a160-great-white-shark-001-v1.glb",
+      "number": 126,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9918501772307349
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-tuna-001-v1",
+      "path": "assets/library/animals/expansion-160/127-tuna/ew3d-a160-tuna-001-v1.glb",
+      "number": 127,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9927795714705019
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-seahorse-001-v1",
+      "path": "assets/library/animals/expansion-160/128-seahorse/ew3d-a160-seahorse-001-v1.glb",
+      "number": 128,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-crab-001-v1",
+      "path": "assets/library/animals/expansion-160/129-crab/ew3d-a160-crab-001-v1.glb",
+      "number": 129,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.006568144499179,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-lobster-001-v1",
+      "path": "assets/library/animals/expansion-160/130-lobster/ew3d-a160-lobster-001-v1.glb",
+      "number": 130,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-shrimp-001-v1",
+      "path": "assets/library/animals/expansion-160/131-shrimp/ew3d-a160-shrimp-001-v1.glb",
+      "number": 131,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-barnacle-001-v1",
+      "path": "assets/library/animals/expansion-160/132-barnacle/ew3d-a160-barnacle-001-v1.glb",
+      "number": 132,
+      "eyeCount": 0,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-octopus-001-v1",
+      "path": "assets/library/animals/expansion-160/133-octopus/ew3d-a160-octopus-001-v1.glb",
+      "number": 133,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-squid-001-v1",
+      "path": "assets/library/animals/expansion-160/134-squid/ew3d-a160-squid-001-v1.glb",
+      "number": 134,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-snail-001-v1",
+      "path": "assets/library/animals/expansion-160/135-snail/ew3d-a160-snail-001-v1.glb",
+      "number": 135,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-bivalve-001-v1",
+      "path": "assets/library/animals/expansion-160/136-bivalve/ew3d-a160-bivalve-001-v1.glb",
+      "number": 136,
+      "eyeCount": 0,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        0.9747899159663864
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-jellyfish-001-v1",
+      "path": "assets/library/animals/expansion-160/137-jellyfish/ew3d-a160-jellyfish-001-v1.glb",
+      "number": 137,
+      "eyeCount": 0,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-sea-star-001-v1",
+      "path": "assets/library/animals/expansion-160/138-sea-star/ew3d-a160-sea-star-001-v1.glb",
+      "number": 138,
+      "eyeCount": 0,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-sea-urchin-001-v1",
+      "path": "assets/library/animals/expansion-160/139-sea-urchin/ew3d-a160-sea-urchin-001-v1.glb",
+      "number": 139,
+      "eyeCount": 0,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-sea-cucumber-001-v1",
+      "path": "assets/library/animals/expansion-160/140-sea-cucumber/ew3d-a160-sea-cucumber-001-v1.glb",
+      "number": 140,
+      "eyeCount": 0,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        0.9844617092119867,
+        1.0,
+        0.9505050505050505
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-sea-anemone-001-v1",
+      "path": "assets/library/animals/expansion-160/141-sea-anemone/ew3d-a160-sea-anemone-001-v1.glb",
+      "number": 141,
+      "eyeCount": 0,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-coral-001-v1",
+      "path": "assets/library/animals/expansion-160/142-coral/ew3d-a160-coral-001-v1.glb",
+      "number": 142,
+      "eyeCount": 0,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0171881886293521,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-sponge-001-v1",
+      "path": "assets/library/animals/expansion-160/143-sponge/ew3d-a160-sponge-001-v1.glb",
+      "number": 143,
+      "eyeCount": 0,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-bristle-worm-001-v1",
+      "path": "assets/library/animals/expansion-160/144-bristle-worm/ew3d-a160-bristle-worm-001-v1.glb",
+      "number": 144,
+      "eyeCount": 0,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-honeybee-001-v1",
+      "path": "assets/library/animals/expansion-160/145-honeybee/ew3d-a160-honeybee-001-v1.glb",
+      "number": 145,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-bumblebee-001-v1",
+      "path": "assets/library/animals/expansion-160/146-bumblebee/ew3d-a160-bumblebee-001-v1.glb",
+      "number": 146,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-butterfly-001-v1",
+      "path": "assets/library/animals/expansion-160/147-butterfly/ew3d-a160-butterfly-001-v1.glb",
+      "number": 147,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-moth-001-v1",
+      "path": "assets/library/animals/expansion-160/148-moth/ew3d-a160-moth-001-v1.glb",
+      "number": 148,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-ladybird-001-v1",
+      "path": "assets/library/animals/expansion-160/149-ladybird/ew3d-a160-ladybird-001-v1.glb",
+      "number": 149,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-stag-beetle-001-v1",
+      "path": "assets/library/animals/expansion-160/150-stag-beetle/ew3d-a160-stag-beetle-001-v1.glb",
+      "number": 150,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-dragonfly-001-v1",
+      "path": "assets/library/animals/expansion-160/151-dragonfly/ew3d-a160-dragonfly-001-v1.glb",
+      "number": 151,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-praying-mantis-001-v1",
+      "path": "assets/library/animals/expansion-160/152-praying-mantis/ew3d-a160-praying-mantis-001-v1.glb",
+      "number": 152,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-ant-001-v1",
+      "path": "assets/library/animals/expansion-160/153-ant/ew3d-a160-ant-001-v1.glb",
+      "number": 153,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-grasshopper-001-v1",
+      "path": "assets/library/animals/expansion-160/154-grasshopper/ew3d-a160-grasshopper-001-v1.glb",
+      "number": 154,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-cricket-001-v1",
+      "path": "assets/library/animals/expansion-160/155-cricket/ew3d-a160-cricket-001-v1.glb",
+      "number": 155,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-rhinoceros-beetle-001-v1",
+      "path": "assets/library/animals/expansion-160/156-rhinoceros-beetle/ew3d-a160-rhinoceros-beetle-001-v1.glb",
+      "number": 156,
+      "eyeCount": 2,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-spider-001-v1",
+      "path": "assets/library/animals/expansion-160/157-spider/ew3d-a160-spider-001-v1.glb",
+      "number": 157,
+      "eyeCount": 8,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-scorpion-001-v1",
+      "path": "assets/library/animals/expansion-160/158-scorpion/ew3d-a160-scorpion-001-v1.glb",
+      "number": 158,
+      "eyeCount": 0,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-earthworm-001-v1",
+      "path": "assets/library/animals/expansion-160/159-earthworm/ew3d-a160-earthworm-001-v1.glb",
+      "number": 159,
+      "eyeCount": 0,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.026143790849673,
+        1.0,
+        1.0057324840764332
+      ]
+    },
+    {
+      "assetId": "ew3d-a160-millipede-001-v1",
+      "path": "assets/library/animals/expansion-160/160-millipede/ew3d-a160-millipede-001-v1.glb",
+      "number": 160,
+      "eyeCount": 0,
+      "eyeExposure": "pass",
+      "humanFaceAdded": false,
+      "posturePreserved": true,
+      "envelopeRatios": [
+        1.0,
+        1.0,
+        1.0050188205771644
+      ]
+    }
+  ],
+  "scope": "172 changed GLBs and plan links, eye-node counts and no invented human faces, limb arrangement preservation, binary readback; visual sheets complement structure checks."
+}

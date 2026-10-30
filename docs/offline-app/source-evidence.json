@@ -1,0 +1,744 @@
+{
+  "date_kst": "2026-10-30",
+  "root": "C:\\Users\\oswtv\\Documents\\Codex\\thinkgrow-platform-integration",
+  "head": "6e0067037f4ff89fa22eeab7878badca28998944",
+  "branch": "codex/integrate-remote-main-20261019",
+  "route_files": 27,
+  "source_files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "c421b0dff3c46a305f2ce3d4661c9eb54da051483610f2620a69b17cf5e05083",
+      "bytes": 3048
+    },
+    {
+      "path": "README.md",
+      "sha256": "0758c2e23ecfe170a968e3a8d2c1384986d09db5d94e82a2b8c4ef8733d990ea",
+      "bytes": 9919
+    },
+    {
+      "path": "cloud/README.md",
+      "sha256": "113cad00337ec27ba526ccd09330195c95fe64b7facbc253c05cbdcae929e4fd",
+      "bytes": 19819
+    },
+    {
+      "path": "docs/architecture.md",
+      "sha256": "49012417bbd6be3fa8bd64a57fec217e2f3621d7951c77b41576b76b288fb2e4",
+      "bytes": 11847
+    },
+    {
+      "path": "START.bat",
+      "sha256": "b4842262bfc5a1de7e336f93e662566dcd13e31d81625a102af25b3d6b6b2c98",
+      "bytes": 769
+    },
+    {
+      "path": "launch.py",
+      "sha256": "6ba8bbf0d6fa160fcd24315bf7fbc581eb2bc4faf5ad0cd33bd844fef18a7c63",
+      "bytes": 8670,
+      "functions": [
+        "load_config",
+        "main"
+      ],
+      "declared_api_strings": []
+    },
+    {
+      "path": "scripts/firebase_prepare.py",
+      "sha256": "cf131f04e38cf05e71cc02515c39ee19f19262b15f2da70a8491773aa2c8f945",
+      "bytes": 22316,
+      "functions": [
+        "inject_game_exit",
+        "web_files",
+        "essay_bundle",
+        "cloud_teacher_page",
+        "cloud_student_page",
+        "canonical_cloud_page",
+        "prepare",
+        "add"
+      ],
+      "declared_api_strings": [
+        "/api/essay/media-download",
+        "/api/media-download"
+      ]
+    },
+    {
+      "path": "학생용_프로그램/essay-offline.js",
+      "sha256": "54303881d64e1bff539b51e76ab05aadc3a79ebea7881becc1cdec2d7e102859",
+      "bytes": 32261
+    },
+    {
+      "path": "학생용_프로그램/sw.js",
+      "sha256": "b1b28c11d90ae331e40abce98a09f6e0bd5893f8bf037eba913a0bfe2a712ad9",
+      "bytes": 3514
+    },
+    {
+      "path": "cloud/question_types.py",
+      "sha256": "b042ad50ff50da60d5849109f95305a7360bbc80afb07f8e4748c83b84992986",
+      "bytes": 37160,
+      "functions": [
+        "normalize_text",
+        "validate_question_config",
+        "_stable_shuffle",
+        "get_matching_student_id_maps",
+        "canonicalize_matching_pairs",
+        "project_matching_pairs_for_student",
+        "sanitize_question_for_student",
+        "auto_grade_answer",
+        "format_answer_body",
+        "sort_key",
+        "opaque_id"
+      ],
+      "declared_api_strings": []
+    },
+    {
+      "path": "서버/essay_questions.py",
+      "sha256": "955e5cabdccce6cb0b39175637e97890c8c7f8112aad6ae2a37cee1e7ee496e9",
+      "bytes": 37599,
+      "functions": [
+        "normalize_text",
+        "validate_question_config",
+        "_stable_shuffle",
+        "get_matching_student_id_maps",
+        "canonicalize_matching_pairs",
+        "project_matching_pairs_for_student",
+        "sanitize_question_for_student",
+        "auto_grade_answer",
+        "format_answer_body",
+        "sort_key",
+        "opaque_id"
+      ],
+      "declared_api_strings": []
+    },
+    {
+      "path": "cloud/evaluation_media.py",
+      "sha256": "fab6d1c0da49f9081d4e3fa5b785a1b80fffa49e564059920261f8e1556ee813",
+      "bytes": 23634,
+      "functions": [
+        "_parse_jpeg_dimensions",
+        "validate_media_content",
+        "validate_attachment_content",
+        "attachment_add",
+        "attachment",
+        "upload_answer_media",
+        "get_answer_media",
+        "_authorize_student_voice_media",
+        "verify_media_integrity",
+        "link_version_media"
+      ],
+      "declared_api_strings": []
+    },
+    {
+      "path": "cloud/inquiry_file_validation.py",
+      "sha256": "cd497821d293200d77ebd37b706ceaca7c77abf39d9f61db087e9693ee554f3e",
+      "bytes": 5380,
+      "functions": [
+        "_sanitize_pdf",
+        "_sanitize_pptx",
+        "_validate_file_upload"
+      ],
+      "declared_api_strings": []
+    },
+    {
+      "path": "cloud/direct_migration.py",
+      "sha256": "c395e9af4d275ee15dc836d3ce4e9baeb6eace3caf0d924ebed22d8a38ce2f31",
+      "bytes": 50512,
+      "functions": [
+        "now",
+        "digest",
+        "fail",
+        "identifier",
+        "row",
+        "__init__",
+        "__getitem__",
+        "__iter__",
+        "__init__",
+        "__getitem__",
+        "get",
+        "__init__",
+        "ref",
+        "teacher",
+        "authorize_job",
+        "rate",
+        "pair_start",
+        "approve",
+        "exchange",
+        "token_actor",
+        "items",
+        "upload",
+        "file_chunk",
+        "data",
+        "file_bytes",
+        "preview",
+        "validate_links",
+        "confirm",
+        "status",
+        "cancel",
+        "key",
+        "record_mapping",
+        "related",
+        "put",
+        "make_problem",
+        "step",
+        "restore",
+        "review",
+        "cleanup",
+        "reserve",
+        "approve",
+        "exchange",
+        "seal",
+        "require",
+        "confirm",
+        "cancel",
+        "put",
+        "claim",
+        "answer_id",
+        "publish_review",
+        "persist",
+        "advance"
+      ],
+      "declared_api_strings": []
+    },
+    {
+      "path": "서버/direct_migration.py",
+      "sha256": "d342b49bb488ab2dc629cbcc91f391052b29901645470a4b177c010616bc5879",
+      "bytes": 17926,
+      "functions": [
+        "digest",
+        "local_dispatch",
+        "redirect_request",
+        "__init__",
+        "request",
+        "path",
+        "read",
+        "write",
+        "snapshot",
+        "dispatch"
+      ],
+      "declared_api_strings": [
+        "/api/migration/v3/"
+      ]
+    },
+    {
+      "path": "docs/local-online-direct-migration-v3.md",
+      "sha256": "f041c0a9150c92912ad15124e3b9cf4522c8e31a9a8e15d7dd79b3a288036bb8",
+      "bytes": 14360
+    },
+    {
+      "path": "docs/research/b09-lesson-offline-2026-10-27.md",
+      "sha256": "b5de09366668032ac3d8e3f0c25234dde47d90f2a92c12cb2d56940496192c59",
+      "bytes": 22711
+    },
+    {
+      "path": "docs/game-modules/phase2-completion-report-2026-10-30.md",
+      "sha256": "4e795c4511b88abe9685912921147aaa19e4d814aa98ecbe66927b7bb05c9421",
+      "bytes": 8306
+    },
+    {
+      "path": "cloud/DEPLOYMENT_REPORT.md",
+      "sha256": "1726ba31028c604cacdf4501e18adb4f45ae0463691ac3ee3633b4ca4f39aa3f",
+      "bytes": 39990
+    },
+    {
+      "path": "cloud/account_setup_routes.py",
+      "sha256": "a995950e4a074b15ce43873078149e1f876fac40562f1661006e289a934f56a7",
+      "bytes": 1895,
+      "functions": [
+        "dispatch_account_setup_route"
+      ],
+      "declared_api_strings": [
+        "/api/essay/login-measurement",
+        "/api/essay/policy",
+        "/api/essay/policy-save",
+        "/api/essay/teacher-setup",
+        "/api/essay/teacher-setup-save"
+      ]
+    },
+    {
+      "path": "cloud/admin_directory_routes.py",
+      "sha256": "7482aedda6eb33b19ea2ee016e0ccd5907a3b1ca11859a28b2ec29542fcb34b1",
+      "bytes": 2566,
+      "functions": [
+        "dispatch_admin_directory_route"
+      ],
+      "declared_api_strings": [
+        "/api/internal/admin/teachers/"
+      ]
+    },
+    {
+      "path": "cloud/ai_authoring_routes.py",
+      "sha256": "b31e6087e2f6faadc74a9cd6d8c6a3660e984d0b8a492b013b94483268db87d6",
+      "bytes": 3299,
+      "functions": [
+        "dispatch_ai_authoring_route"
+      ],
+      "declared_api_strings": [
+        "/api/essay/ai-authoring-",
+        "/api/essay/ai-authoring-generate",
+        "/api/essay/ai-authoring-job",
+        "/api/essay/ai-authoring-job-delete",
+        "/api/essay/ai-authoring-jobs",
+        "/api/essay/ai-authoring-preview",
+        "/api/essay/ai-authoring/",
+        "/api/essay/ai-authoring/generate",
+        "/api/essay/ai-authoring/job",
+        "/api/essay/ai-authoring/job-delete",
+        "/api/essay/ai-authoring/jobs",
+        "/api/essay/ai-authoring/preview"
+      ]
+    },
+    {
+      "path": "cloud/assessment_routes.py",
+      "sha256": "3d2ca175a2ca5f73b74ecfe68dd9d68ded7bfa19764936656fcdb8a79db24751",
+      "bytes": 4195,
+      "functions": [
+        "dispatch_assessment_route"
+      ],
+      "declared_api_strings": [
+        "/api/essay/answer",
+        "/api/essay/assignment",
+        "/api/essay/assignment-state",
+        "/api/essay/assignments",
+        "/api/essay/bundle",
+        "/api/essay/detail",
+        "/api/essay/exception",
+        "/api/essay/grade",
+        "/api/essay/history",
+        "/api/essay/problem",
+        "/api/essay/problems",
+        "/api/essay/proxy-answer",
+        "/api/essay/publish",
+        "/api/essay/retake",
+        "/api/essay/revision-guidance",
+        "/api/essay/revision-history",
+        "/api/essay/revision-submit",
+        "/api/essay/self-reflection",
+        "/api/essay/submissions"
+      ]
+    },
+    {
+      "path": "cloud/attendance_routes.py",
+      "sha256": "f85075d4359bd79b42c731a19b8f54b8d824ffb1310bf3b1486989400d1aafe7",
+      "bytes": 1810,
+      "functions": [
+        "dispatch_attendance_route"
+      ],
+      "declared_api_strings": [
+        "/api/essay/attendance",
+        "/api/essay/attendance-save"
+      ]
+    },
+    {
+      "path": "cloud/backup_routes.py",
+      "sha256": "57a71e832b47b5bd87605536f33bb23b9fab7686ac0fc9c152a1b024308e0940",
+      "bytes": 2011,
+      "functions": [
+        "dispatch_backup_route"
+      ],
+      "declared_api_strings": [
+        "/api/essay/backup-create",
+        "/api/essay/backup-expiry-delete",
+        "/api/essay/backup-expiry-review",
+        "/api/essay/backup-policy",
+        "/api/essay/backup-policy-save",
+        "/api/essay/backup-preview",
+        "/api/essay/backup-rehearse",
+        "/api/essay/backup-restore",
+        "/api/essay/backup-runs"
+      ]
+    },
+    {
+      "path": "cloud/classroom_diagnostic_routes.py",
+      "sha256": "0de9e676c2ce637c230cbad8c0d3cfc47eded12b7f7cb492f6b9dd2958c1b22f",
+      "bytes": 4924,
+      "functions": [
+        "dispatch_classroom_diagnostic_route"
+      ],
+      "declared_api_strings": [
+        "/api/essay/",
+        "/api/message",
+        "/api/poll"
+      ]
+    },
+    {
+      "path": "cloud/classroom_routes.py",
+      "sha256": "6207b2a1fead4b23f763141874a15759dda38a19b3c6e88f512a2486aa0c04d2",
+      "bytes": 2404,
+      "functions": [
+        "dispatch_classroom_route"
+      ],
+      "declared_api_strings": [
+        "/api/essay/class",
+        "/api/essay/class-academic-profile",
+        "/api/essay/classes",
+        "/api/essay/roster-import-",
+        "/api/essay/roster-import-apply",
+        "/api/essay/roster-import-preview",
+        "/api/essay/student",
+        "/api/essay/students"
+      ]
+    },
+    {
+      "path": "cloud/classroom_toolkit_routes.py",
+      "sha256": "816d2c8f87359a09b003d98e081246ee53489755cb038a5499cc893d18e27058",
+      "bytes": 2133,
+      "functions": [
+        "dispatch_classroom_toolkit_route"
+      ],
+      "declared_api_strings": [
+        "/api/essay/"
+      ]
+    },
+    {
+      "path": "cloud/curriculum_routes.py",
+      "sha256": "44c4ee1305a814948db271593405d4bbe42b8dd6b896562b8adc03fab4005a1a",
+      "bytes": 2317,
+      "functions": [
+        "dispatch_curriculum_route"
+      ],
+      "declared_api_strings": [
+        "/api/essay/curriculum",
+        "/api/essay/curriculum-archive",
+        "/api/essay/curriculum-import",
+        "/api/essay/curriculum-preview"
+      ]
+    },
+    {
+      "path": "cloud/direct_migration_routes.py",
+      "sha256": "ee3b7e4ede36145240f1aac6b13eb5da8eccd87be929c6d369396318fa5f69ac",
+      "bytes": 4414,
+      "functions": [
+        "dispatch_direct_migration"
+      ],
+      "declared_api_strings": [
+        "/api/migration/v3/"
+      ]
+    },
+    {
+      "path": "cloud/evaluation_materials_routes.py",
+      "sha256": "8bff282773530a52e217fb4fea9b686e6102b62febe92f654e960badc4245647",
+      "bytes": 11016,
+      "functions": [
+        "dispatch_evaluation_materials_route"
+      ],
+      "declared_api_strings": [
+        "/api/essay/ai-account-save",
+        "/api/essay/ai-batch-preview",
+        "/api/essay/ai-batch-propose",
+        "/api/essay/ai-cost-observability",
+        "/api/essay/ai-deliberation-confirm",
+        "/api/essay/ai-deliberation-preview",
+        "/api/essay/ai-preview",
+        "/api/essay/ai-proposals",
+        "/api/essay/ai-propose",
+        "/api/essay/ai-provider-test",
+        "/api/essay/ai-providers",
+        "/api/essay/ai-review",
+        "/api/essay/ai-settings",
+        "/api/essay/attachment",
+        "/api/essay/attachment-add",
+        "/api/essay/education-office-csv-download",
+        "/api/essay/education-office-csv-preview",
+        "/api/essay/evidence-register",
+        "/api/essay/evidence-revoke",
+        "/api/essay/evidence-search",
+        "/api/essay/export",
+        "/api/essay/media-download",
+        "/api/essay/media-integrity",
+        "/api/essay/media-upload",
+        "/api/essay/observation-create",
+        "/api/essay/observations",
+        "/api/essay/ocr-available",
+        "/api/essay/ocr-recognize",
+        "/api/essay/portfolio",
+        "/api/essay/portfolio-save",
+        "/api/essay/processing-permissions",
+        "/api/essay/processing-save",
+        "/api/essay/retention-delete-execute",
+        "/api/essay/retention-delete-preview",
+        "/api/essay/retention-policy",
+        "/api/essay/retention-policy-confirm",
+        "/api/essay/retention-policy-save",
+        "/api/essay/school-record-draft",
+        "/api/essay/school-record-save",
+        "/api/essay/transcript-save",
+        "/api/essay/transcripts"
+      ]
+    },
+    {
+      "path": "cloud/external_link_routes.py",
+      "sha256": "5bb27a22af55e14552a8dc38ee52b8cc240c2f72666ee509ec116bf4fada51b3",
+      "bytes": 2437,
+      "functions": [
+        "dispatch_external_link_route"
+      ],
+      "declared_api_strings": [
+        "/api/essay/external-links",
+        "/api/essay/external-links-create",
+        "/api/essay/external-links-host-request",
+        "/api/essay/external-links-open",
+        "/api/essay/external-links-revoke",
+        "/api/essay/external-links-student",
+        "/api/essay/external-links-update"
+      ]
+    },
+    {
+      "path": "cloud/game_content_routes.py",
+      "sha256": "173e699b8bf63c9200bbb6c151fd602c7a32579d3bd7b1bff09d1a79eb458af5",
+      "bytes": 2384,
+      "functions": [
+        "dispatch_game_content_route"
+      ],
+      "declared_api_strings": [
+        "/api/games/"
+      ]
+    },
+    {
+      "path": "cloud/game_routes.py",
+      "sha256": "1266a97612037b9e649d581316bd4c5d0edcc80cee15346df7292b527f98991f",
+      "bytes": 17010,
+      "functions": [
+        "dispatch_game_route"
+      ],
+      "declared_api_strings": [
+        "/api/game-modules",
+        "/api/games",
+        "/api/games/catalog",
+        "/api/games/inspect",
+        "/api/games/install",
+        "/api/games/participation",
+        "/api/games/report",
+        "/api/games/reports",
+        "/api/games/server-sessions",
+        "/api/games/server-submissions",
+        "/api/games/status",
+        "/api/games/usage"
+      ]
+    },
+    {
+      "path": "cloud/growth_timeline_routes.py",
+      "sha256": "3908d80c02e9ef642976318785a3d3e9ffe32a325069067a22aa855330407f83",
+      "bytes": 1982,
+      "functions": [
+        "dispatch_growth_timeline_route"
+      ],
+      "declared_api_strings": [
+        "/api/essay/growth-timeline"
+      ]
+    },
+    {
+      "path": "cloud/guardian_routes.py",
+      "sha256": "2a7b580bfe787545df4aaeb4a47c4abd259a578b33b7d8321f0da334cf1b3a3f",
+      "bytes": 8665,
+      "functions": [
+        "dispatch_guardian_route",
+        "_engagement"
+      ],
+      "declared_api_strings": [
+        "/api/essay/guardian/",
+        "/api/essay/guardian/accept-invite",
+        "/api/essay/guardian/home",
+        "/api/essay/guardian/inbox",
+        "/api/essay/guardian/inbox-read",
+        "/api/essay/guardian/invite",
+        "/api/essay/guardian/link-decision",
+        "/api/essay/guardian/links",
+        "/api/essay/guardian/login",
+        "/api/essay/guardian/logout",
+        "/api/essay/guardian/message",
+        "/api/essay/guardian/message-reply",
+        "/api/essay/guardian/message-send",
+        "/api/essay/guardian/message-translate",
+        "/api/essay/guardian/message-translation-preview",
+        "/api/essay/guardian/message-translation-save",
+        "/api/essay/guardian/messages",
+        "/api/essay/guardian/messages-read",
+        "/api/essay/guardian/notice",
+        "/api/essay/guardian/notice-publish",
+        "/api/essay/guardian/notice-read",
+        "/api/essay/guardian/notice-reply",
+        "/api/essay/guardian/notice-revoke",
+        "/api/essay/guardian/notices",
+        "/api/essay/guardian/password-reset",
+        "/api/essay/guardian/portfolio",
+        "/api/essay/guardian/register",
+        "/api/essay/guardian/report",
+        "/api/essay/guardian/report-revoke",
+        "/api/essay/guardian/reports",
+        "/api/essay/guardian/session",
+        "/api/essay/guardian/wellbeing-summaries",
+        "/api/essay/guardian/wellbeing-summary",
+        "/api/essay/guardian/wellbeing-summary-revoke"
+      ]
+    },
+    {
+      "path": "cloud/identity_routes.py",
+      "sha256": "774540ad78c2cea43015c6cbb89e76a95090dc56282b5995ecf108c07d845022",
+      "bytes": 3926,
+      "functions": [
+        "dispatch_identity_route"
+      ],
+      "declared_api_strings": [
+        "/api/essay/account",
+        "/api/essay/join-requests",
+        "/api/essay/join-requests/status",
+        "/api/essay/join-requests/withdraw",
+        "/api/essay/lesson-login",
+        "/api/essay/login",
+        "/api/essay/logout",
+        "/api/essay/picture-catalog",
+        "/api/essay/picture-login",
+        "/api/essay/picture-password",
+        "/api/essay/recover",
+        "/api/essay/register",
+        "/api/essay/session",
+        "/api/essay/signup-school-preview"
+      ]
+    },
+    {
+      "path": "cloud/inquiry_routes.py",
+      "sha256": "773ef423c450474fc6584643e35a7d2a8656024f8106cfb08ee591396440d528",
+      "bytes": 23333,
+      "functions": [
+        "dispatch_inquiry_route"
+      ],
+      "declared_api_strings": [
+        "/api/inquiry/"
+      ]
+    },
+    {
+      "path": "cloud/learning_routes.py",
+      "sha256": "5ae61f85969a2b3478fb7ae90ce7a2230f6c1fd361b46830c5d7ccdfd7341936",
+      "bytes": 3370,
+      "functions": [
+        "dispatch_learning_route"
+      ],
+      "declared_api_strings": [
+        "/api/essay/"
+      ]
+    },
+    {
+      "path": "cloud/network_diagnostics_routes.py",
+      "sha256": "d92335d071b8489881893747ca5217bed589c5dbee637951a8318350047071d3",
+      "bytes": 1802,
+      "functions": [
+        "dispatch_network_diagnostics_route"
+      ],
+      "declared_api_strings": [
+        "/api/essay/network-test-close",
+        "/api/essay/network-test-create",
+        "/api/essay/network-test-join",
+        "/api/essay/network-test-ping",
+        "/api/essay/network-test-report",
+        "/api/essay/network-test-status"
+      ]
+    },
+    {
+      "path": "cloud/notifications_routes.py",
+      "sha256": "1e7589f8ef6ec60f26f3fad05e162617f6783c8839a1bc2882c408b411a5d485",
+      "bytes": 3229,
+      "functions": [
+        "dispatch_notifications_route",
+        "_session"
+      ],
+      "declared_api_strings": [
+        "/api/essay/notifications/email-request",
+        "/api/essay/notifications/email-verify",
+        "/api/essay/notifications/preferences",
+        "/api/essay/notifications/push-subscribe",
+        "/api/essay/notifications/push-unsubscribe",
+        "/api/essay/notifications/settings"
+      ]
+    },
+    {
+      "path": "cloud/school_admin_routes.py",
+      "sha256": "7cb58a32fbcefda3dfbb67233aaf962ada6761d766ed90d7aaa0697dd973f82b",
+      "bytes": 6367,
+      "functions": [
+        "dispatch_school_admin_route",
+        "_external_hosts",
+        "_provision"
+      ],
+      "declared_api_strings": [
+        "/api/essay/school-admin/dashboard",
+        "/api/essay/school-admin/external-hosts",
+        "/api/essay/school-admin/external-hosts/decision",
+        "/api/essay/school-admin/external-hosts/revoke",
+        "/api/essay/school-admin/login",
+        "/api/essay/school-admin/logout",
+        "/api/essay/school-admin/session",
+        "/api/internal/admin/school-admins"
+      ]
+    },
+    {
+      "path": "cloud/server_game_routes.py",
+      "sha256": "5c5b56b29039c58ad69123d1c1c3f5395f2eb4e3c646876659815a004a3af61b",
+      "bytes": 6434,
+      "functions": [
+        "dispatch_server_game_route"
+      ],
+      "declared_api_strings": []
+    },
+    {
+      "path": "cloud/tasks_announcements_routes.py",
+      "sha256": "d65a176dd9642b25f6f9d3afee21ccfde7c8a5b34bc514c98ca42448822311a7",
+      "bytes": 3691,
+      "functions": [
+        "dispatch_tasks_announcements_route"
+      ],
+      "declared_api_strings": [
+        "/api/essay/"
+      ]
+    },
+    {
+      "path": "cloud/teacher_tools_routes.py",
+      "sha256": "0e9e4fb68ca87f406b9ee4e6467706de71555eb89a79ab731658be5d809e6bb5",
+      "bytes": 1323,
+      "functions": [
+        "dispatch_teacher_tools_route"
+      ],
+      "declared_api_strings": [
+        "/api/essay/"
+      ]
+    },
+    {
+      "path": "cloud/vote_routes.py",
+      "sha256": "54657bf9026c1afbee1387e29aba15a6bed1e4ca2e1c05482982aa26562fedc1",
+      "bytes": 4611,
+      "functions": [
+        "dispatch_vote_route"
+      ],
+      "declared_api_strings": [
+        "/api/vote/",
+        "/api/vote/adjust",
+        "/api/vote/clear-voter-hashes",
+        "/api/vote/close",
+        "/api/vote/create",
+        "/api/vote/poll",
+        "/api/vote/poll/adjust",
+        "/api/vote/poll/close",
+        "/api/vote/poll/refresh-code",
+        "/api/vote/poll/reopen",
+        "/api/vote/poll/reset",
+        "/api/vote/poll/toggle-results",
+        "/api/vote/polls",
+        "/api/vote/refresh-code",
+        "/api/vote/reopen",
+        "/api/vote/reset",
+        "/api/vote/retention-policy",
+        "/api/vote/roulette-spin",
+        "/api/vote/run-auto-purge",
+        "/api/vote/server-info",
+        "/api/vote/submit",
+        "/api/vote/toggle-results",
+        "/api/vote/verify-code"
+      ]
+    }
+  ],
+  "document_link_errors": [],
+  "tracked_changes_observed": [
+    " M .mece/runs/game-execution-phase2-20261030/eduworld-perf-result.json",
+    " M .mece/runs/game-execution-phase2-20261030/eduworld-perf-result.md",
+    " M .mece/runs/game-execution-phase2-20261030/server-game-lifecycle-result.json",
+    " M .mece/runs/game-execution-phase2-20261030/server-game-lifecycle-result.md",
+    " M tests/run_eduworld_perf_phase2.js"
+  ],
+  "scope": "Static source/document inspection only. No product tests, native builds, live deployment or real device validation performed."
+}

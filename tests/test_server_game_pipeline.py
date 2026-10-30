@@ -1421,6 +1421,11 @@ class ServerGamePipelineTests(unittest.TestCase):
 
     def test_realistic_v2_contract_teacher_version_isolation_and_live_pin(self):
         first = self.publish("2.0.0")
+        # Cross-teacher installs now require an explicitly public marketplace
+        # scope; submissions without a scope default to private.
+        self.db.collection(SUBMISSION_COLLECTION).document(first["id"]).update({
+            "visibility": "public", "rights_confirmed": True,
+        })
         self.service.build_submission(self.teacher_reviewer, first["id"])
         self.service.approve_submission(self.teacher_reviewer, first["id"])
         self.service.deploy_submission(self.teacher_reviewer, first["id"])

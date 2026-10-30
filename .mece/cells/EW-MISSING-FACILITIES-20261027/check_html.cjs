@@ -1,0 +1,16 @@
+const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert');
+const root=path.resolve(__dirname,'../../..');
+const file=path.join(root,'experiments/eduworld-3d-prototype/assets/library/buildings/research/missing-facility-types-2026-10-27/index.html');
+const text=fs.readFileSync(file,'utf8');
+const data=JSON.parse(text.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+const code=[...text.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).join('\n');
+const nodes={};for(const id of ['data','query','field','status','unit','priority','summary','limits','sources','count','rows','reset'])nodes[id]={value:'',textContent:id==='data'?JSON.stringify(data):'',innerHTML:'',append(){},addEventListener(){}};
+const ctx={document:{getElementById:id=>nodes[id],createElement:()=>({})}};vm.createContext(ctx);vm.runInContext(code,ctx);
+assert.equal((nodes.rows.innerHTML.match(/<tr>/g)||[]).length,430);
+nodes.field.value='의료·돌봄';vm.runInContext('render()',ctx);assert.equal((nodes.rows.innerHTML.match(/<tr>/g)||[]).length,80);
+nodes.status.value='이름·명세 대조상 미보유 후보';vm.runInContext('render()',ctx);assert.equal((nodes.rows.innerHTML.match(/<tr>/g)||[]).length,10);
+nodes.reset.onclick();nodes.query.value='차륜 전삭';vm.runInContext('render()',ctx);assert.equal((nodes.rows.innerHTML.match(/<tr>/g)||[]).length,1);
+nodes.reset.onclick();nodes.unit.value='부속동/실내 모듈';vm.runInContext('render()',ctx);const units=data.types.filter(x=>x.assetUnit===nodes.unit.value).length;assert.equal((nodes.rows.innerHTML.match(/<tr>/g)||[]).length,units);
+const relative='../../../../../'+data.types[0].nearestExisting.path;assert(fs.existsSync(path.resolve(path.dirname(file),relative)));
+const log={syntheticDomOnly:true,realBrowserInspected:false,initialRows:430,healthcareRows:80,healthcareMissingRows:10,searchResults:1,interiorModuleRows:units,modelLinkResolves:true};
+fs.writeFileSync(path.join(root,'.mece/runs/EW-MISSING-FACILITIES-20261027/html-check.json'),JSON.stringify(log,null,2));console.log(JSON.stringify(log));

@@ -1,6 +1,6 @@
 # EduWorld first-screen measurements — prior successful run summary
 
-Status: all 3 cold and 3 warm samples completed in the original successful loopback run. The original raw JSON was later overwritten by diagnostic retries; this summary reconstructs the values from the complete terminal output inspected in this session. Raw per-request traces could not be recovered. The most recent failed diagnostic is preserved separately in `eduworld-perf-rerun-diagnostic-20261030.json`.
+Status: **superseded** by `eduworld-perf-result.json` / `.md` (2026-10-30 four-GLB measured lesson with preserved raw per-request trace). This file remains as the record of the earlier successful loopback run whose original raw JSON was later overwritten by diagnostic retries. In that original run all 3 cold and 3 warm samples completed, but the lesson requested no GLBs. The values below were reconstructed from the complete terminal output inspected in this session; raw per-request traces could not be recovered. The most recent failed diagnostic from that period is preserved separately in `eduworld-perf-rerun-diagnostic-20261030.json`.
 
 ## Scope and inventory
 

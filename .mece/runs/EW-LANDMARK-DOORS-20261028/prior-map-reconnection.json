@@ -1,0 +1,30 @@
+{
+  "allPassed": true,
+  "syntheticOnly": true,
+  "checks": [
+    {
+      "file": "pilot-lesson.json",
+      "models": 8,
+      "bindings": 5,
+      "valid": true
+    },
+    {
+      "file": "phase2-lesson.json",
+      "models": 31,
+      "bindings": 24,
+      "valid": true
+    },
+    {
+      "file": "phase3-lesson.json",
+      "models": 23,
+      "bindings": 18,
+      "valid": true
+    },
+    {
+      "file": "phase4-lesson.json",
+      "models": 10,
+      "bindings": 10,
+      "valid": true
+    }
+  ]
+}

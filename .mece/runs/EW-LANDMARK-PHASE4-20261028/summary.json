@@ -1,0 +1,62 @@
+{
+  "allPassed": true,
+  "completedLandmarks": 64,
+  "remainingLandmarks": 0,
+  "phaseCounts": {
+    "1": 8,
+    "2": 23,
+    "3": 23,
+    "4": 10
+  },
+  "newModels": 10,
+  "newTriangles": 102992,
+  "newBytes": 13041424,
+  "triangleRange": [
+    1676,
+    16724
+  ],
+  "totalTriangles": 424182,
+  "totalBytes": 53850680,
+  "preservedGLBs": 6060,
+  "preservedCatalogueIDs": 6021,
+  "parserModels": 64,
+  "placementCases": 512,
+  "interiors": 52,
+  "openStructures": 12,
+  "browserModels": 64,
+  "lastPhaseUIEntries": 10,
+  "regressions": 50,
+  "priorPavilionStairs": {
+    "ascended": true,
+    "descended": true,
+    "deckY": 4.26,
+    "roofRestored": true
+  },
+  "inventory": {
+    "date": "2026-10-28",
+    "selectableAssets": 6049,
+    "glbAssets": 6044,
+    "builtInNonGlb": 5,
+    "groups": {
+      "거리 시설물": 156,
+      "건물": 1985,
+      "계절 보상 소품": 24,
+      "교육용 소품": 203,
+      "기타 소품": 2,
+      "길 모듈": 24,
+      "동물": 172,
+      "실내 가구·소품": 752,
+      "이동 수단": 312,
+      "인물": 276,
+      "임무 소품": 24,
+      "자연물": 2069,
+      "지형 요소": 26,
+      "테마 소품": 24
+    },
+    "sourceGlbs": 6070,
+    "generatedCatalogueRows": 6031,
+    "note": "Counts are selection entries, not placed scene instances. Source GLBs include private interiors and other source files not exposed as separate selections. Legacy English family labels are merged into corresponding Korean families."
+  },
+  "productionDeployment": false,
+  "userVisualReview": "pending"
+}

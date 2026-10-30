@@ -1,0 +1,26 @@
+{
+  "revision": "2026-10-27-species-stance-r3",
+  "modifiedModels": 57,
+  "preservedModels": 391,
+  "postureCounts": {
+    "ungulate-standing": 25,
+    "folded-hind-rest": 5,
+    "digitigrade-standing": 9,
+    "compact-rest": 7,
+    "low-standing": 2,
+    "plantigrade-standing": 6,
+    "columnar-standing": 3
+  },
+  "all448ParserAndPlacementPassed": true,
+  "unchangedAssetIDs": true,
+  "affectedGLBBytes": 28246988,
+  "sourceReferences": [
+    "https://pressbooks.umn.edu/largeanimalanatomy/chapter/pelvic-limb/",
+    "https://ncstate.pressbooks.pub/unit2musculoskeletal/chapter/lab-6-ungulate-tl-highlights/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7606876/",
+    "https://zootaiping.gov.my/en/animal/157/details"
+  ],
+  "browserRenderedSamples": 24,
+  "regressionPassed": 10,
+  "allPassed": true
+}

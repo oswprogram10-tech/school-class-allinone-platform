@@ -24,7 +24,7 @@
       "stage": "submit -> quarantine",
       "result": "PASS",
       "scope": "instance",
-      "evidence": "submission=sub-srv-d7bacae328ca4ad4a94507a724fa593f, bytes=1246, storage=server-game-quarantine/sub-srv-d7bacae328ca4ad4a94507a724fa593f/b44bea34e725ca252c280a263acfedb16dd872cf278b5c822c05628f7b706729/package.zip"
+      "evidence": "submission=sub-srv-cff98cb410cf4bdaacaec1da9f9ac832, bytes=1246, storage=server-game-quarantine/sub-srv-cff98cb410cf4bdaacaec1da9f9ac832/52153f53e1e9517cc78f873fc876e4165cc2d566a60e06e508cd505dcfdd7e45/package.zip"
     },
     {
       "stage": "reviewer separation",
@@ -42,19 +42,19 @@
       "stage": "mock build",
       "result": "MOCK_PASS",
       "scope": "instance",
-      "evidence": "digest=us-central1-docker.pkg.dev/thinkgrow-phase2-synthetic/untrusted-games/g-b44bea34e725ca252c280a26@sha256:de32b2d2f0d9d3a51bb7c440c20b71900cbedabd31c98933b779c0edce71a150, requests=1 (in-memory mock only)"
+      "evidence": "digest=us-central1-docker.pkg.dev/thinkgrow-phase2-synthetic/untrusted-games/g-52153f53e1e9517cc78f873f@sha256:0061caeeacf958524f13d7462f9573acea8af55d0be9c4edf40a30cb0c578370, requests=1 (in-memory mock only)"
     },
     {
       "stage": "approval / digest binding",
       "result": "PASS",
       "scope": "instance",
-      "evidence": "approval digest == mock build digest (b779c0edce71a150)"
+      "evidence": "approval digest == mock build digest (f40a30cb0c578370)"
     },
     {
       "stage": "mock deploy",
       "result": "MOCK_PASS",
       "scope": "instance",
-      "evidence": "service=tg-game-phase2-synthetic-934cbeffdd70f4c15db95e4d, no real Cloud Run call"
+      "evidence": "service=tg-game-phase2-synthetic-49233a65c220f41f678d1ada, no real Cloud Run call"
     },
     {
       "stage": "approved-digest mismatch",
@@ -72,7 +72,7 @@
       "stage": "ticket exchange",
       "result": "PASS",
       "scope": "instance",
-      "evidence": "teacher session=3c989e48…, student session=8cb660b2…"
+      "evidence": "teacher session=2ba4d149…, student session=30dc97a2…"
     },
     {
       "stage": "gateway authorize",
@@ -114,7 +114,7 @@
       "stage": "static validation / valid synthetic package",
       "result": "PASS",
       "scope": "instance",
-      "evidence": "files=4, hash=b44bea34e725ca25…"
+      "evidence": "files=4, hash=52153f53e1e9517c…"
     },
     {
       "stage": "manifest validation",

@@ -1,0 +1,22 @@
+[
+  {
+    "file": "pilot-lesson.json",
+    "valid": false,
+    "error": "INTERIOR_ACCESS_INVALID"
+  },
+  {
+    "file": "phase2-lesson.json",
+    "valid": false,
+    "error": "INTERIOR_ACCESS_INVALID"
+  },
+  {
+    "file": "phase3-lesson.json",
+    "valid": false,
+    "error": "INTERIOR_ACCESS_INVALID"
+  },
+  {
+    "file": "phase4-lesson.json",
+    "valid": false,
+    "error": "INTERIOR_ACCESS_INVALID"
+  }
+]

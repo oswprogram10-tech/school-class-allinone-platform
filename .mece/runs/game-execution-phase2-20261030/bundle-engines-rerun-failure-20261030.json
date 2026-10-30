@@ -1,0 +1,418 @@
+{
+  "started_at": "2026-10-30T02:10:03.400Z",
+  "engines": {
+    "alley8": {
+      "status": "passed",
+      "checks": [
+        {
+          "name": "teacher launch redirects to class-scoped real page",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "teacher WebSocket server_info issues 4-digit room code",
+          "ok": true,
+          "detail": "2171"
+        },
+        {
+          "name": "student launch redirects to class-scoped real page",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "student WebSocket join appears on teacher roster",
+          "ok": true,
+          "detail": "합 합성 학생 현재 튜토리얼 | 시도: 0회 진행 중"
+        },
+        {
+          "name": "real WASD/Shift input moves the 3D player and clears tutorial corridor",
+          "ok": true,
+          "detail": "{\"before\":{\"x\":0,\"z\":-10,\"stage\":0},\"after\":{\"x\":-7.062363918693576e-15,\"z\":18.166450000000008,\"stage\":1}}"
+        },
+        {
+          "name": "progress_update reflected as stage 1 on teacher view",
+          "ok": true,
+          "detail": "합 합성 학생 현재 1번 골목 | 시도: 1회 진행 중"
+        },
+        {
+          "name": "engine cookie is issued to student browser",
+          "ok": true,
+          "detail": "tg_engine_alley8_synthetic-class-a=***"
+        },
+        {
+          "name": "student session cannot open the teacher page",
+          "ok": true,
+          "detail": "403 {\"error\":\"교사 PC의 localhost에서 교사용 화면을 열어주세요.\"}"
+        },
+        {
+          "name": "class A student cookie is rejected for class B",
+          "ok": true,
+          "detail": "401 {\"error\":\"학생 또는 교사 화면에서 게임 입장을 눌러 주세요.\",\"code\":\"ENGINE_UNAVAILABLE\"}"
+        },
+        {
+          "name": "reconnect re-joins the running engine session",
+          "ok": true,
+          "detail": "client stage after reconnect=1"
+        },
+        {
+          "name": "teacher UI stop ends the session on the student screen",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "student return link points to hosting student hub",
+          "ok": true,
+          "detail": "{\"href\":\"http://127.0.0.1:53119/학생용_프로그램/essay.html\",\"text\":\"← 학생 배움터\"}"
+        },
+        {
+          "name": "teacher return link points to hosting game console",
+          "ok": true,
+          "detail": "{\"href\":\"http://127.0.0.1:53119/cloud-games.html?class_id=synthetic-class-a\",\"text\":\"← 게임 관제실\"}"
+        },
+        {
+          "name": "teacher return link navigates to the game console",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "teacher-stopped room rejects a new join after reload",
+          "ok": true,
+          "detail": "{\"error\":\"입장 실패: 선생님이 이 게임 세션을 종료했습니다. 새 룸 코드가 나오면 다시 접속해 주세요.\",\"gameStarted\":false}"
+        },
+        {
+          "name": "return + stop flow leaves no uncaught page error",
+          "ok": true,
+          "detail": "{\"error\":\"입장 실패: 선생님이 이 게임 세션을 종료했습니다. 새 룸 코드가 나오면 다시 접속해 주세요.\",\"gameStarted\":false}"
+        },
+        {
+          "name": "student return link navigates to the student hub",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "gaps": [],
+      "duration_ms": 32317
+    },
+    "donut": {
+      "status": "passed",
+      "checks": [
+        {
+          "name": "teacher UI creates an HTTP room with 6-digit PIN",
+          "ok": true,
+          "detail": "594428"
+        },
+        {
+          "name": "student HTTP/SSE join shown in teacher lobby",
+          "ok": true,
+          "detail": "👤 합성 학생 준비완료"
+        },
+        {
+          "name": "student reload re-joins the same SSE room without a duplicate roster row",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "teacher start signal reaches student over SSE",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "real pointer movement moves the donut hole",
+          "ok": true,
+          "detail": "{\"target\":{\"x\":864.9803323157846,\"y\":420.8858646232641},\"moved\":{\"x\":863.8336619919528,\"y\":419.9851483921386}}"
+        },
+        {
+          "name": "swallowing a correct prop increments real game state",
+          "ok": true,
+          "detail": "{\"initial\":{\"correct\":0,\"wrong\":0,\"hud\":\"0 / 2개\"},\"after\":{\"correct\":2,\"wrong\":0}}"
+        },
+        {
+          "name": "student progress reflected on teacher leaderboard",
+          "ok": true,
+          "detail": "🥇 합성 학생 크기: 52px (Q2) 정답: 2개"
+        },
+        {
+          "name": "HTTP session cookie is issued",
+          "ok": true,
+          "detail": "tg_engine_donut_synthetic-class-a=***"
+        },
+        {
+          "name": "student cookie cannot load teacher page",
+          "ok": true,
+          "detail": "403"
+        },
+        {
+          "name": "class A cookie rejected for class B",
+          "ok": true,
+          "detail": "401 {\"error\":\"학생 또는 교사 화면에서 게임 입장을 눌러 주세요.\",\"code\":\"ENGINE_UNAVAILABLE\"}"
+        },
+        {
+          "name": "teacher UI end reaches student result overlay",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "student return link present",
+          "ok": true,
+          "detail": "http://127.0.0.1:53119/학생용_프로그램/essay.html"
+        },
+        {
+          "name": "return link reaches student hub",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "teacher return link reaches the game console",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "gaps": [],
+      "duration_ms": 8303
+    },
+    "pico": {
+      "status": "passed",
+      "checks": [
+        {
+          "name": "teacher dashboard registers over WebSocket",
+          "ok": true,
+          "detail": "6"
+        },
+        {
+          "name": "dashboard issues group join code",
+          "ok": true,
+          "detail": "2573"
+        },
+        {
+          "name": "student WebSocket join appears in teacher group card",
+          "ok": true,
+          "detail": "1모둠 (1명) 대기 Stage 1 00:00 합성 학생 1모둠 입장 코드 2573 QR을 찍거나 숫자 코드를 입력하세요. 누적 클리어 기록: 클리어 기록 없음 💡 힌트 🚪 문 열기 ⏸ 정지 ▶ 시작 ■ 종료 2"
+        },
+        {
+          "name": "student reload rejoins the waiting group over WebSocket without a duplicate roster row",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "teacher start command reaches student stage over WebSocket",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "teacher card shows running state",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "real ArrowRight input changes platformer player state",
+          "ok": true,
+          "detail": "{\"before\":{\"x\":144,\"y\":555.4,\"hud\":\"00:00.52\"},\"after\":{\"x\":308,\"y\":584,\"hud\":\"00:03.07\"}}"
+        },
+        {
+          "name": "in-game timer advances from teacher start",
+          "ok": true,
+          "detail": "00:03.07"
+        },
+        {
+          "name": "teacher dashboard pauses the active group",
+          "ok": true,
+          "detail": "1모둠 (1명) 일시 정지 Stage 1 00:00 합성 학생 1모둠 입장 코드 2573 QR을 찍거나 숫자 코드를 입력하세요. 누적 클리어 기록: 클리어 기록 없음 💡 힌트 🚪 문 열기 ⏸ 정지 ▶ 계속 ■ 종료 2모둠 (0명) 일시 정지 Stage 1 00:00 접속자 없음 2모둠 입장 코드 6400 QR을 찍거나"
+        },
+        {
+          "name": "teacher dashboard resumes the paused game",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "real KeyD input puts player two on the switch and holds the door open",
+          "ok": true,
+          "detail": "{\"p2x\":308,\"pressed\":true,\"doorOpen\":true}"
+        },
+        {
+          "name": "real movement and jump input clears the stage and updates teacher results",
+          "ok": true,
+          "detail": "{\"groups\":\"1모둠\\n(1명)\\n다음 단계 대기\\nStage 2\\n00:00\\n합성 학생\\n1모둠 입장 코드\\n2573\\nQR을 찍거나 숫자 코드를 입력하세요.\\n누적 클리어 기록:\\nStage 1\\n00:09\\n💡 힌트\\n🚪 문 열기\\n⏸ 정지\\n▶ 시작\\n■ 종료\\n2모둠\\n(0명)\\n진행 중\\nStage 1\\n00:00\\n접속자 없음\\n2모둠 입장 코드\\n6400\\nQR을 찍거나 숫자 코드를 입력하세요.\\n누적 클리어 기록:\\n클리어 기록 없음\\n💡 힌트\\n🚪 문 열기\\n⏸ 정지\\n▶ 시작\\n■ 종료\\n3모둠\\n"
+        },
+        {
+          "name": "engine session cookie is issued",
+          "ok": true,
+          "detail": "tg_engine_pico_synthetic-class-a=***"
+        },
+        {
+          "name": "student cookie cannot open teacher dashboard",
+          "ok": true,
+          "detail": "403"
+        },
+        {
+          "name": "class A cookie rejected for class B",
+          "ok": true,
+          "detail": "401 {\"error\":\"학생 또는 교사 화면에서 게임 입장을 눌러 주세요.\",\"code\":\"ENGINE_UNAVAILABLE\"}"
+        },
+        {
+          "name": "student return link present",
+          "ok": true,
+          "detail": "http://127.0.0.1:53119/학생용_프로그램/essay.html"
+        },
+        {
+          "name": "teacher dashboard ends the group and informs the student",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "ended group rejects re-entry using the old join code",
+          "ok": true,
+          "detail": "선생님이 이 모둠의 게임을 종료했습니다. 새 접속 안내를 받아 주세요."
+        },
+        {
+          "name": "student return link navigates to the student hub",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "teacher return link navigates to the game console",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "gaps": [],
+      "duration_ms": 18568
+    },
+    "edu-runner-3d": {
+      "status": "passed",
+      "checks": [
+        {
+          "name": "teacher entry authenticates through platform proxy",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "synthetic map created through authenticated teacher API",
+          "ok": true,
+          "detail": "200 {\"id\":\"5395863e-e47c-4197-805b-64be4085ed13\",\"shareSlug\":\"MAP-7A647F\",\"title\":\"합"
+        },
+        {
+          "name": "teacher UI creates a six-character room",
+          "ok": true,
+          "detail": "67USWL"
+        },
+        {
+          "name": "student Socket.IO join reflected in teacher room",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "student Socket.IO reconnect restores the same room session after a loopback network interruption",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "teacher start signal drives the 3D play page",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "real arrow input changes runner lane",
+          "ok": true,
+          "detail": "{\"before\":0,\"after\":-1.9999999999997926}"
+        },
+        {
+          "name": "runner reaches and answers a real O/X gate",
+          "ok": true,
+          "detail": "{\"state\":\"run\",\"x\":-2,\"lane\":-1,\"d\":67.40414399996281,\"score\":120,\"lives\":3,\"answers\":1,\"time\":5.603299999997017}"
+        },
+        {
+          "name": "teacher dashboard receives live player progress",
+          "ok": true,
+          "detail": "← 게임 관제실 🏃 에듀런 3DTeacher CMS 내 보관함 공유 허브 퀴즈 만들기 합성 교사 로그아웃 학생 입장 화면 ● 실시간 레이스 중 룸 코드: #67USWL 합성 OX 지도 게임 강제 종료 성적표 다운로드 (Excel) 실시간 학생 완주 / 러닝 현황 완주: 0명 (0%) "
+        },
+        {
+          "name": "teacher UI stop ends student run",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "both return links injected",
+          "ok": true,
+          "detail": "{\"studentExit\":\"http://127.0.0.1:53119/학생용_프로그램/essay.html\",\"teacherExit\":\"http://127.0.0.1:53119/cloud-games.html?class_id=synthetic-class-a\"}"
+        },
+        {
+          "name": "class A cookie rejected for class B",
+          "ok": true,
+          "detail": "401 {\"error\":\"학생 또는 교사 화면에서 게임 입장을 눌러 주세요.\",\"code\":\"ENGINE_UNAVAILABLE\"}"
+        },
+        {
+          "name": "student return link reaches the student hub",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "teacher return link reaches the game console",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "gaps": [],
+      "duration_ms": 25357
+    },
+    "eduworld-3d": {
+      "status": "failed",
+      "checks": [
+        {
+          "name": "teacher studio auto-enters with platform identity",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "two synthetic students enter the proxy class room",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "student reload reconnects to the class room and restores the live connection",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "teacher default lesson saved through authenticated API",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "teacher publishes a reviewed lesson revision",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "proxy-created class appears in teacher run selector",
+          "ok": true,
+          "detail": "Thinkgrow 학급"
+        },
+        {
+          "name": "teacher UI starts a lesson run",
+          "ok": true,
+          "detail": "영어 길 안내 연습 · 진행 중 · 완료 0/2회 · 검수 판본"
+        },
+        {
+          "name": "teacher assigns a pair and student B becomes runner",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "student room receives the started run over SSE",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "real movement input changes the student actor state",
+          "ok": false,
+          "detail": "{\"before\":{\"x\":0,\"z\":0,\"online\":true},\"after\":{\"x\":0,\"z\":0,\"online\":true}}"
+        }
+      ],
+      "gaps": [],
+      "error": "[eduworld-3d] real movement input changes the student actor state: {\"before\":{\"x\":0,\"z\":0,\"online\":true},\"after\":{\"x\":0,\"z\":0,\"online\":true}}",
+      "duration_ms": 191861
+    }
+  },
+  "environment": "local loopback windowed Chrome (THINKGROW_HEADLESS=0)",
+  "finished_at": "2026-10-30T02:14:39.825Z"
+}
