@@ -118,6 +118,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertTrue(_authorized_synthetic_school("합성 운영검증 학교 20261022-출시"))
         self.assertTrue(_authorized_synthetic_school("합성 운영검증 학교 20261030-출시검증"))
         self.assertTrue(_authorized_synthetic_school("합성 운영검증 학교 20261031-게임공개검증"))
+        self.assertTrue(_authorized_synthetic_school("합성 운영검증 학교 20261031_2-게임공개검증"))
         self.assertFalse(_authorized_synthetic_school("시범학교"))
         self.assertFalse(_authorized_synthetic_school("합성 운영검증 학교 20261101-기타"))
 
