@@ -4,7 +4,7 @@
 
 별도로 [온라인 시범 운영판](https://schoolclassscorecheck.web.app)을 배포했습니다. 온라인판은 핵심 평가 기능과 일부 학습 도구를 제공하지만 로컬판 전체 기능의 완전 이전은 아닙니다. 신규 교사는 운영자 초대 코드로 가입한 뒤 학교 확인·개인정보·개인 AI 설정을 진행합니다. [온라인 제공 기능·제한 안내](https://schoolclassscorecheck.web.app/online-scope.html)와 [온라인 배포 보고서](cloud/DEPLOYMENT_REPORT.md)를 확인하세요. 기존 로컬 데이터는 자동 이관하지 않았습니다.
 
-**2026-10-29 소스 추가:** 교사 확인 후 로컬 앱에서 직접 전송하는 [자료 이관 v3](docs/local-online-direct-migration-v3.md)를 구현했습니다. 답안·채점·첨부를 온라인 평가 구조로 복원하며, 아직 운영 배포나 실제 자료 이관은 수행하지 않았습니다.
+**2026-10-30 온라인 반영:** [자료 이관 v3](docs/local-online-direct-migration-v3.md), 푸시·이메일 알림 화면/API, 게임 실행·EduWorld 변경을 운영 Cloud Run과 Firebase Hosting에 배포했습니다. 이관 기능은 실제 교사 자료를 옮기지 않은 상태이며, 교사가 온라인 계정을 연결하고 검토·확정해야 합니다. 알림 발송은 운영 키 설정 전까지 비활성이고, 업로드 게임의 격리 실행은 검증 전까지 비활성입니다. 세부 범위와 증거는 [온라인 배포 보고서](cloud/DEPLOYMENT_REPORT.md)를 확인하세요.
 
 ## 사용 안내
 
