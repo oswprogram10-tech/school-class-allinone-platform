@@ -45358,9 +45358,9 @@
     "semantic_hash": "3abb4314813a27020874ae9cc94934f9"
   },
   "scripts/live_school_signup_probe.py": {
-    "mtime": 1793392090.6193173,
-    "seen": 1793392351.1038337,
-    "ast_hash": "1f28296a3443e674709b7efa766b263f",
+    "mtime": 1793394356.9596148,
+    "seen": 1793394633.8323293,
+    "ast_hash": "f2197778f583f056ee4faa63f740b9ca",
     "semantic_hash": ""
   },
   "scripts/online_stage2_emulator.py": {
@@ -46336,9 +46336,9 @@
     "semantic_hash": "421435d676bf658a6c2a60a97bbb3be8"
   },
   "tests/test_school_signup_release.py": {
-    "mtime": 1793393298.443386,
-    "seen": 1793393661.1787903,
-    "ast_hash": "5fdbaee0afd3150723f7ab1ae3698d97",
+    "mtime": 1793394357.188723,
+    "seen": 1793394633.9044392,
+    "ast_hash": "bd101d0e39d3ae4299d823b8d10422fe",
     "semantic_hash": ""
   },
   "tests/test_server_game_gateway.js": {
