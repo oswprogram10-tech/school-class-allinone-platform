@@ -21,7 +21,9 @@
   "hosting_rollback_release": "sites/schoolclassscorecheck/releases/1793394780263000",
   "hosting_rollback_verified": true,
   "followup_check": {
-    "old_eleven_seat_invite_remains_active": true,
+    "old_eleven_seat_invite_remains_active": false,
+    "old_eleven_seat_invite_deleted": true,
+    "old_eleven_seat_invite_cleanup_commit_time": "2026-10-30T21:30:15.122441Z",
     "old_school_record_exists": false,
     "old_invite_public_signup_allowed": false
   },
