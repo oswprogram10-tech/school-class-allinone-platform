@@ -25,6 +25,24 @@ class Client:
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_deploy_rollback_target_uses_active_traffic_not_latest_ready(self):
+        active = "projects/schoolclassscorecheck/locations/us-central1/services/think-grow-api/revisions/think-grow-api-00052-zws"
+        maintenance = "projects/schoolclassscorecheck/locations/us-central1/services/think-grow-api/revisions/think-grow-api-00053-p2b"
+        service = {
+            "latestReadyRevision": maintenance,
+            "trafficStatuses": [{"revision": active, "percent": 100}],
+        }
+        self.assertEqual(firebase_deploy.current_traffic_revision(service), active)
+
+    def test_deploy_refuses_ambiguous_rollback_target(self):
+        with self.assertRaisesRegex(RuntimeError, "100% traffic"):
+            firebase_deploy.current_traffic_revision({
+                "trafficStatuses": [
+                    {"revision": "think-grow-api-00052-zws", "percent": 50},
+                    {"revision": "think-grow-api-00053-p2b", "percent": 50},
+                ]
+            })
+
     def test_checks_actual_traffic_not_latest_revision(self):
         self.assertEqual(gate.checked_runtime(Client(), IMAGE), REV)
 

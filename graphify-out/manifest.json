@@ -1653,11 +1653,10 @@
     "semantic_hash": "9134ed7c11190b582276070b8e546cfb"
   },
   "cloud/deployment-state.json": {
-    "mtime": 1793319722.1800604,
-    "seen": 1793363765.2962847,
-    "ast_hash": "83fe6a6dd395b551d271bc751155b225",
-    "semantic_hash": "83fe6a6dd395b551d271bc751155b225",
-    "ast_empty": true
+    "mtime": 1793393402.8125842,
+    "seen": 1793393658.0452573,
+    "ast_hash": "36af64a6c0141beec07bf804fe6c8888",
+    "semantic_hash": ""
   },
   "cloud/direct_migration.py": {
     "mtime": 1793266155.4955983,
@@ -45317,10 +45316,10 @@
     "semantic_hash": "99f81b5ab325ccd188fecb35eff4b844"
   },
   "scripts/firebase_deploy.py": {
-    "mtime": 1793263519.5486307,
-    "seen": 1793363765.4508648,
-    "ast_hash": "64a63e88ad025b26d062e1960f789111",
-    "semantic_hash": "64a63e88ad025b26d062e1960f789111"
+    "mtime": 1793393298.2185326,
+    "seen": 1793393661.1002636,
+    "ast_hash": "4eb6c10fa63dae2cd60f6589dbbc9ad8",
+    "semantic_hash": ""
   },
   "scripts/firebase_email_verification_release.py": {
     "mtime": 1792662051.5251303,
@@ -46337,9 +46336,9 @@
     "semantic_hash": "421435d676bf658a6c2a60a97bbb3be8"
   },
   "tests/test_school_signup_release.py": {
-    "mtime": 1793392090.8386037,
-    "seen": 1793392351.1773784,
-    "ast_hash": "d7e35da00ddc7c3f5dce8271c6ae0e4a",
+    "mtime": 1793393298.443386,
+    "seen": 1793393661.1787903,
+    "ast_hash": "5fdbaee0afd3150723f7ab1ae3698d97",
     "semantic_hash": ""
   },
   "tests/test_server_game_gateway.js": {
@@ -127253,6 +127252,12 @@
     "mtime": 1793388287.8924892,
     "seen": 1793389592.8747635,
     "ast_hash": "38e84847f2e9b16e1871c2aa375e0893",
+    "semantic_hash": ""
+  },
+  "docs/live-school-signup-release-2026-10-31.json": {
+    "mtime": 1793393403.033808,
+    "seen": 1793393658.1036012,
+    "ast_hash": "9ee1eec5e28ae9bf29fe091c123a4605",
     "semantic_hash": ""
   },
   "apps/b21-school-operations/package-lock.json": {
