@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 from scripts import firebase_deploy, school_signup_release as gate
 from scripts.live_school_signup_probe import run_probe
+from scripts.live_school_signup_probe import _authorized_synthetic_school
 
 
 IMAGE = "test/image@sha256:" + "a" * 64
@@ -94,6 +95,13 @@ class ReleaseTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "School approval"):
                 firebase_deploy.verify_app(None)
             secret.assert_not_called()
+
+    def test_signup_probe_accepts_only_named_synthetic_fixtures(self):
+        self.assertTrue(_authorized_synthetic_school("합성 운영검증 학교 20261022-출시"))
+        self.assertTrue(_authorized_synthetic_school("합성 운영검증 학교 20261030-출시검증"))
+        self.assertTrue(_authorized_synthetic_school("합성 운영검증 학교 20261031-게임공개검증"))
+        self.assertFalse(_authorized_synthetic_school("시범학교"))
+        self.assertFalse(_authorized_synthetic_school("합성 운영검증 학교 20261101-기타"))
 
     def test_wrong_traffic_service_cannot_be_written(self):
         with self.assertRaises(RuntimeError):

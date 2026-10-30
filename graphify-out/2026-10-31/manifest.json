@@ -1800,9 +1800,9 @@
     "semantic_hash": "f9862c312a59e3c16938f1961ca46797"
   },
   "cloud/game_service.py": {
-    "mtime": 1793388789.614846,
-    "seen": 1793389589.1072855,
-    "ast_hash": "0fea464571fd1744a6813d49eed02600",
+    "mtime": 1793390563.4340396,
+    "seen": 1793391130.3999932,
+    "ast_hash": "3044aa89d8d9ac5afb5fa060343d2d68",
     "semantic_hash": ""
   },
   "cloud/games_runtime.js": {
@@ -127253,6 +127253,12 @@
     "mtime": 1793388287.8924892,
     "seen": 1793389592.8747635,
     "ast_hash": "38e84847f2e9b16e1871c2aa375e0893",
+    "semantic_hash": ""
+  },
+  "cloud/firebase.emulator.test.json": {
+    "mtime": 1793390604.515258,
+    "seen": 1793391130.396901,
+    "ast_hash": "9069878b77df414354f79cc8a61797c9",
     "semantic_hash": ""
   },
   "apps/b21-school-operations/package-lock.json": {
