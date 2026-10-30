@@ -1,0 +1,24 @@
+{
+  "reviewDate": "2026-10-28",
+  "scope": "Official architecture information reviewed; independently authored game silhouettes, no copied mesh or texture. Original plan links are retained in model metadata.",
+  "sources": {
+    "Aqua": "https://studiogang.com/projects/aqua-tower/",
+    "Al Hamra": "https://www.som.com/projects/al-hamra-tower/",
+    "Canton": "https://www.arup.com/globalassets/downloads/insights/a/arups-innovation-legacy/arup-innovation-legacy.pdf",
+    "Guggenheim": "https://www.guggenheim-bilbao.eus/en/the-building/the-construction",
+    "Heydar": "https://azerbaijan.travel/heydar-aliyev-centre-baku",
+    "DDP": "https://english.seoul.go.kr/seoul-policy-archive/dongdaemun-design-plaza/",
+    "Qatar": "https://nmoq.org.qa/en/about-us/architecture/",
+    "Abbey": "https://www.abbaye-mont-saint-michel.fr/en/content/download/9820429/file/2024_ABBAYE%20MONT-SAINT-MICHEL_EN_internet.pdf?inLanguage=eng-GB&version=35",
+    "Sagrada": "https://sagradafamilia.org/documents/20142/1693659/SF_Booklet_01_20260227_digital_AF.pdf/a44dfe77-d5af-412f-0657-e203984acd73",
+    "Angkor": "https://science.nasa.gov/earth/earth-observatory/angkor-wat-5112/"
+  },
+  "decisions": [
+    "Aqua six balcony patterns",
+    "Canton twisted narrow-waist lattice",
+    "Qatar intersecting discs only, no old palace",
+    "Abbey core only, no village or island",
+    "Angkor central five towers, no outer moat/park",
+    "Sagrada uses the architectural 18-tower scheme, not all-built construction status"
+  ]
+}

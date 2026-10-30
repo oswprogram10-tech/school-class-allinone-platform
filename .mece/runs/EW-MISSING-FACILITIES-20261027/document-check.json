@@ -1,0 +1,21 @@
+{
+  "total": 430,
+  "counts": {
+    "산업·제작": 100,
+    "해양·항만": 80,
+    "의료·돌봄": 80,
+    "과학·환경": 90,
+    "교통": 80
+  },
+  "statuses": {
+    "이름·명세 대조상 미보유 후보": 160,
+    "기존 모델의 세분화·보강 후보": 270
+  },
+  "exactExcluded": [],
+  "allNearestPathsExist": true,
+  "uniqueCandidateNames": 430,
+  "sourceCount": 30,
+  "groups": 43,
+  "htmlEmbeddedDataMatches": true,
+  "allRequiredValues": true
+}

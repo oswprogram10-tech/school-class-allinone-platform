@@ -1,0 +1,30 @@
+{
+  "completedDate": "2026-10-27",
+  "sourceGlbCount": 5442,
+  "sourceGlbBytes": 1690078704,
+  "sourceGiB": 1.574,
+  "collectionModels": 1300,
+  "candidates": 650,
+  "validationPass": true,
+  "closedBuildings": 1278,
+  "openStructures": 22,
+  "totalTriangles": 1160198,
+  "collectionBytes": 154327824,
+  "regression": {
+    "pass": 32,
+    "fail": 0
+  },
+  "browserReview": {
+    "overallVisibleModelCount": 5416,
+    "galleryTotal": 1300,
+    "cultureFilter": 432,
+    "transportFilter": 332,
+    "candidateABSearch": 2,
+    "variantBSearch": 1,
+    "actual3DView": "T16-10 B rendered",
+    "gameSearch": "C01-01 A/B visible",
+    "placementAndAutoEntry": "C01-01 A scale 0.6 at (-18,-30)",
+    "enterExit": "shared-shop entered and exited successfully",
+    "mode": "loopback fixture with memory store"
+  }
+}

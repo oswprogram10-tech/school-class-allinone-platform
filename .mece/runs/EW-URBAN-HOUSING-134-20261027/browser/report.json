@@ -1,0 +1,26 @@
+{
+  "pass": true,
+  "checks": [
+    "134 cards, original 40 type filter, name search",
+    "40 type representatives: actual GLB GPU render, opaque depth material, rotate/zoom, resource cleanup",
+    "pale near surface wins dark far surface in both GPU draw orders",
+    "390px gallery and 3D dialog",
+    "134-bound offline game exhibit; 13 representative rendered enter/return/exit flows"
+  ],
+  "errors": [],
+  "syntheticOnly": true,
+  "gpuDepthSamples": [
+    [
+      243,
+      232,
+      202,
+      255
+    ],
+    [
+      243,
+      232,
+      202,
+      255
+    ]
+  ]
+}

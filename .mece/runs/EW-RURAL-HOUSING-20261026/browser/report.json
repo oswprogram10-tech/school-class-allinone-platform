@@ -1,0 +1,11 @@
+{
+  "pass": true,
+  "checks": [
+    "60 gallery cards and filters",
+    "8 representative actual GLB views, GPU render and cleanup",
+    "portrait gallery and 3D dialog",
+    "60-binding offline exhibit loads; 7 representative enter and exit flows"
+  ],
+  "errors": [],
+  "syntheticOnly": true
+}

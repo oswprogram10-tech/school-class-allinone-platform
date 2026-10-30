@@ -476,6 +476,11 @@ class MarketplaceService:
             "source_type": share.get("source_type", ""),
             "ready_to_run": share.get("source_type") in {"approved_catalog", "trusted_signature",
                                                          "approved_submission"},
+            "is_published": True,
+            "can_download": True,
+            "can_run": share.get("source_type") in {"approved_catalog", "trusted_signature",
+                                                     "approved_submission"},
+            "not_ready_reason": None,
             "version": share.get("version", ""),
             "package_bytes": share.get("package_bytes"),
             "file_count": share.get("file_count"),
@@ -492,6 +497,8 @@ class MarketplaceService:
             "grade_band": share.get("grade_band", ""), "category": share.get("category", "서버형 게임"),
             "tags": share.get("tags", []), "runtime": "server",
             "source_type": "approved_server_submission", "ready_to_run": False,
+            "is_published": True, "can_download": True, "can_run": False,
+            "not_ready_reason": "게임 관제실에서 학급에 설치한 뒤 실행 가능",
             "version": share.get("version", ""), "package_bytes": share.get("package_bytes"),
             "file_count": share.get("file_count"),
             "published_at": _iso_text(share.get("published_at")),
@@ -844,6 +851,10 @@ class MarketplaceService:
                 detail["grade_band"] = share.get("grade_band", "")
                 detail["runtime"] = "static"
                 detail["ready_to_run"] = share.get("source_type") in READY_SOURCES
+                detail["is_published"] = True
+                detail["can_download"] = True
+                detail["can_run"] = detail["ready_to_run"]
+                detail["not_ready_reason"] = None
                 detail["fit"] = self._fit(share, "game")
                 return detail
             service = self._server_game_service()
@@ -866,6 +877,8 @@ class MarketplaceService:
                     "file_count": len(files), "package_hash": doc.get("package_hash"),
                     "content_sha256": doc.get("content_hash"), "source_type": "approved_server_submission",
                     "ready_to_run": False, "is_owner": doc.get("owner_id") == self._teacher(actor),
+                    "is_published": True, "can_download": True, "can_run": False,
+                    "not_ready_reason": "게임 관제실에서 학급에 설치한 뒤 실행 가능",
                     "problem_count": None,
                     "package": {"manifest": inspected.get("manifest", {}), "files": files,
                                 "files_truncated": False, "verification": {"sha256": "pinned",
@@ -962,11 +975,15 @@ class MarketplaceService:
                 bucket = getattr(self.games, "bucket", None)
                 if bucket is not None:
                     candidate = bucket.blob(prefix + "__package.zip")
+                    if not candidate.exists():
+                        candidate = bucket.blob(prefix + "package.zip")
                     if candidate.exists():
                         blob = candidate
                 if blob is None:
                     blobs = getattr(self.games, "blobs", None)
                     content = (blobs or {}).get(prefix + "__package.zip")
+                    if content is None:
+                        content = (blobs or {}).get(prefix + "package.zip")
                     if content is None:
                         raise IdentityError("게시된 게임 ZIP 원본을 찾을 수 없습니다.", 404,
                                             "SHARED_GAME_PACKAGE_UNAVAILABLE")

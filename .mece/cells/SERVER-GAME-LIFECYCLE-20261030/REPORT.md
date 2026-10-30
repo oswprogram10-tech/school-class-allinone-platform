@@ -14,7 +14,7 @@ The local browser run used one isolated Chrome process with separate teacher and
 - Synthetic build-isolation configuration is test-only input used to reach the mock build path; it does not prove real isolation.
 - The browser run used synthetic tickets, synthetic teacher/student sessions, a synthetic local HTTP/WS upstream, and disposable Chrome profile/tabs.
 - No Cloud Build, Cloud Run, Firebase, Docker, production account, or uploaded package was used.
-- Existing uncommitted changes to server-game production sources were preserved; this work changed tests and evidence only.
+- Server-game production changes included in the branch (commit `9d21b364`) were preserved; this cell's uncommitted delta is evidence only.
 
 ## Verification
 
@@ -49,4 +49,5 @@ The local browser run used one isolated Chrome process with separate teacher and
 
 ## Remaining limitation
 
-The exercise proves the mock lifecycle, gateway contract, browser isolation properties, and stop/revocation behavior for synthetic sessions. It does **not** prove that arbitrary submitted packages can be executed safely. Keep production execution disabled until the complete local/container isolation envelope is implemented and proven.
+- The Python lifecycle artifact records `started_at: null` because the test does not stamp a start time; only the file timestamp and captured test output identify when it ran.
+- The exercise proves the mock lifecycle, gateway contract, browser isolation properties, and stop/revocation behavior for synthetic sessions. It does **not** prove that arbitrary submitted packages can be executed safely. Keep production execution disabled until the complete local/container isolation envelope is implemented and proven.

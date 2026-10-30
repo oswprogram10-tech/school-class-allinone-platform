@@ -1,0 +1,13 @@
+✔ each rotation/scale climbs the real treads, reaches the deck and descends to ground (1972.754ms)
+✔ ground actors do not snap to the deck or enter a solid stair halfway up (2.4818ms)
+✔ upper edges and columns block movement, and actor height survives JSON restore (6.4999ms)
+✔ authoritative classroom movement ascends/descends, rejects forged height and retains shared world identity (431.7905ms)
+✔ other six pilot GLBs and existing catalogue IDs stay stable (106.702ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3338.8808

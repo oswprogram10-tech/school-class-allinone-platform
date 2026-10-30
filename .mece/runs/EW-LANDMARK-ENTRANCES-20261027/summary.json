@@ -1,0 +1,23 @@
+{
+  "allPassed": true,
+  "updatedModels": 2,
+  "unchangedModels": 5448,
+  "registeredModelCount": 5424,
+  "regressionPassed": 50,
+  "walkTestsPassed": 5,
+  "rotationScaleCases": 15,
+  "loaderModels": 8,
+  "placementCases": 64,
+  "stairs": {
+    "enteredByKeyboard": true,
+    "deckY": 4.26,
+    "renderY": 4.259999948357172,
+    "groundY": 0.8,
+    "edgeBlocked": true,
+    "roofHiddenOnlyForActiveInstance": true,
+    "roofRestored": true,
+    "spaceId": "outdoor"
+  },
+  "existingEntrances": 5,
+  "productionDeployed": false
+}

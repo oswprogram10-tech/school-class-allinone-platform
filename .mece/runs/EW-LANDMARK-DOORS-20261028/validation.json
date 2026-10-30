@@ -1,0 +1,593 @@
+{
+  "allPassed": true,
+  "models": 64,
+  "redesignedDoors": 51,
+  "preservedLandmarks": 13,
+  "newModels": 0,
+  "placementCases": 512,
+  "interiors": 52,
+  "openStructures": 12,
+  "priorModelsPreserved": 6006,
+  "stableOldIDs": 6031,
+  "catalogueCount": 6031,
+  "totalTriangles": 441649,
+  "totalBytes": 56179876,
+  "checks": [
+    {
+      "id": "SKY-01",
+      "phase": 1,
+      "triangles": 6848,
+      "bytes": 871748,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "office"
+    },
+    {
+      "id": "SKY-04",
+      "phase": 1,
+      "triangles": 16547,
+      "bytes": 2094024,
+      "openings": 1,
+      "placementCases": 8,
+      "interior": "office"
+    },
+    {
+      "id": "SKY-13",
+      "phase": 1,
+      "triangles": 4664,
+      "bytes": 596764,
+      "openings": 1,
+      "placementCases": 8,
+      "interior": "office"
+    },
+    {
+      "id": "SKY-15",
+      "phase": 1,
+      "triangles": 5015,
+      "bytes": 640788,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "office"
+    },
+    {
+      "id": "TWR-01",
+      "phase": 1,
+      "triangles": 8996,
+      "bytes": 1139240,
+      "openings": 1,
+      "placementCases": 8,
+      "interior": "none"
+    },
+    {
+      "id": "CUL-03",
+      "phase": 1,
+      "triangles": 2380,
+      "bytes": 306592,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "culture"
+    },
+    {
+      "id": "HER-09",
+      "phase": 1,
+      "triangles": 10304,
+      "bytes": 1309292,
+      "openings": 1,
+      "placementCases": 8,
+      "interior": "none"
+    },
+    {
+      "id": "HER-10",
+      "phase": 1,
+      "triangles": 15000,
+      "bytes": 1895884,
+      "openings": 1,
+      "placementCases": 8,
+      "interior": "none"
+    },
+    {
+      "id": "SKY-03",
+      "phase": 2,
+      "triangles": 3640,
+      "bytes": 467136,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "office"
+    },
+    {
+      "id": "SKY-05",
+      "phase": 2,
+      "triangles": 3997,
+      "bytes": 512268,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "office"
+    },
+    {
+      "id": "SKY-06",
+      "phase": 2,
+      "triangles": 2684,
+      "bytes": 346932,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "office"
+    },
+    {
+      "id": "SKY-07",
+      "phase": 2,
+      "triangles": 1762,
+      "bytes": 230620,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "office"
+    },
+    {
+      "id": "SKY-09",
+      "phase": 2,
+      "triangles": 3879,
+      "bytes": 497604,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "office"
+    },
+    {
+      "id": "SKY-10",
+      "phase": 2,
+      "triangles": 10168,
+      "bytes": 1290064,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "office"
+    },
+    {
+      "id": "SKY-11",
+      "phase": 2,
+      "triangles": 2395,
+      "bytes": 310884,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "office"
+    },
+    {
+      "id": "SKY-12",
+      "phase": 2,
+      "triangles": 2671,
+      "bytes": 345012,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "office"
+    },
+    {
+      "id": "SKY-18",
+      "phase": 2,
+      "triangles": 9744,
+      "bytes": 1236200,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "office"
+    },
+    {
+      "id": "SKY-20",
+      "phase": 2,
+      "triangles": 9223,
+      "bytes": 1171280,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "office"
+    },
+    {
+      "id": "SKY-21",
+      "phase": 2,
+      "triangles": 840,
+      "bytes": 114440,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "office"
+    },
+    {
+      "id": "SKY-23",
+      "phase": 2,
+      "triangles": 3183,
+      "bytes": 409984,
+      "openings": 1,
+      "placementCases": 8,
+      "interior": "office"
+    },
+    {
+      "id": "TWR-02",
+      "phase": 2,
+      "triangles": 1244,
+      "bytes": 165464,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "office"
+    },
+    {
+      "id": "TWR-05",
+      "phase": 2,
+      "triangles": 951,
+      "bytes": 128132,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "office"
+    },
+    {
+      "id": "TWR-06",
+      "phase": 2,
+      "triangles": 2256,
+      "bytes": 293044,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "office"
+    },
+    {
+      "id": "TWR-08",
+      "phase": 2,
+      "triangles": 828,
+      "bytes": 110448,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "none"
+    },
+    {
+      "id": "CUL-08",
+      "phase": 2,
+      "triangles": 10892,
+      "bytes": 1381392,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "culture"
+    },
+    {
+      "id": "CUL-09",
+      "phase": 2,
+      "triangles": 6244,
+      "bytes": 795108,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "culture"
+    },
+    {
+      "id": "HER-01",
+      "phase": 2,
+      "triangles": 3913,
+      "bytes": 501404,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "culture"
+    },
+    {
+      "id": "HER-02",
+      "phase": 2,
+      "triangles": 10870,
+      "bytes": 1374496,
+      "openings": 1,
+      "placementCases": 8,
+      "interior": "none"
+    },
+    {
+      "id": "HER-03",
+      "phase": 2,
+      "triangles": 2516,
+      "bytes": 325852,
+      "openings": 1,
+      "placementCases": 8,
+      "interior": "culture"
+    },
+    {
+      "id": "HER-11",
+      "phase": 2,
+      "triangles": 1020,
+      "bytes": 134716,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "none"
+    },
+    {
+      "id": "HER-12",
+      "phase": 2,
+      "triangles": 1608,
+      "bytes": 208204,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "none"
+    },
+    {
+      "id": "SKY-02",
+      "phase": 3,
+      "triangles": 16265,
+      "bytes": 2058688,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "office"
+    },
+    {
+      "id": "SKY-08",
+      "phase": 3,
+      "triangles": 10131,
+      "bytes": 1285352,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "office"
+    },
+    {
+      "id": "SKY-14",
+      "phase": 3,
+      "triangles": 5336,
+      "bytes": 681032,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "office"
+    },
+    {
+      "id": "SKY-16",
+      "phase": 3,
+      "triangles": 5412,
+      "bytes": 691056,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "office"
+    },
+    {
+      "id": "SKY-22",
+      "phase": 3,
+      "triangles": 5256,
+      "bytes": 671316,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "office"
+    },
+    {
+      "id": "SKY-24",
+      "phase": 3,
+      "triangles": 4000,
+      "bytes": 512944,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "office"
+    },
+    {
+      "id": "TWR-03",
+      "phase": 3,
+      "triangles": 13295,
+      "bytes": 1683988,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "office"
+    },
+    {
+      "id": "TWR-04",
+      "phase": 3,
+      "triangles": 1628,
+      "bytes": 211268,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "none"
+    },
+    {
+      "id": "CUL-01",
+      "phase": 3,
+      "triangles": 14268,
+      "bytes": 1806828,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "culture"
+    },
+    {
+      "id": "CUL-05",
+      "phase": 3,
+      "triangles": 1719,
+      "bytes": 224996,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "culture"
+    },
+    {
+      "id": "CUL-06",
+      "phase": 3,
+      "triangles": 5320,
+      "bytes": 679444,
+      "openings": 1,
+      "placementCases": 8,
+      "interior": "culture"
+    },
+    {
+      "id": "CUL-07",
+      "phase": 3,
+      "triangles": 14944,
+      "bytes": 1892152,
+      "openings": 1,
+      "placementCases": 8,
+      "interior": "culture"
+    },
+    {
+      "id": "CUL-10",
+      "phase": 3,
+      "triangles": 880,
+      "bytes": 119404,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "culture"
+    },
+    {
+      "id": "HER-04",
+      "phase": 3,
+      "triangles": 2900,
+      "bytes": 371080,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "none"
+    },
+    {
+      "id": "HER-05",
+      "phase": 3,
+      "triangles": 2470,
+      "bytes": 319624,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "culture"
+    },
+    {
+      "id": "HER-06",
+      "phase": 3,
+      "triangles": 9553,
+      "bytes": 1212484,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "culture"
+    },
+    {
+      "id": "HER-07",
+      "phase": 3,
+      "triangles": 3533,
+      "bytes": 454288,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "culture"
+    },
+    {
+      "id": "INF-01",
+      "phase": 3,
+      "triangles": 6960,
+      "bytes": 882584,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "none"
+    },
+    {
+      "id": "INF-02",
+      "phase": 3,
+      "triangles": 2604,
+      "bytes": 334312,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "none"
+    },
+    {
+      "id": "INF-03",
+      "phase": 3,
+      "triangles": 1764,
+      "bytes": 227792,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "none"
+    },
+    {
+      "id": "INF-04",
+      "phase": 3,
+      "triangles": 18344,
+      "bytes": 2320436,
+      "openings": 1,
+      "placementCases": 8,
+      "interior": "transport"
+    },
+    {
+      "id": "INF-05",
+      "phase": 3,
+      "triangles": 3444,
+      "bytes": 442392,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "transport"
+    },
+    {
+      "id": "INF-06",
+      "phase": 3,
+      "triangles": 18576,
+      "bytes": 2349276,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "transport"
+    },
+    {
+      "id": "SKY-17",
+      "phase": 4,
+      "triangles": 5964,
+      "bytes": 760284,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "office"
+    },
+    {
+      "id": "SKY-19",
+      "phase": 4,
+      "triangles": 16391,
+      "bytes": 2074580,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "office"
+    },
+    {
+      "id": "TWR-07",
+      "phase": 4,
+      "triangles": 17120,
+      "bytes": 2166136,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "office"
+    },
+    {
+      "id": "CUL-02",
+      "phase": 4,
+      "triangles": 10868,
+      "bytes": 1378520,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "culture"
+    },
+    {
+      "id": "CUL-04",
+      "phase": 4,
+      "triangles": 11312,
+      "bytes": 1433984,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "culture"
+    },
+    {
+      "id": "CUL-11",
+      "phase": 4,
+      "triangles": 14304,
+      "bytes": 1811136,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "culture"
+    },
+    {
+      "id": "CUL-12",
+      "phase": 4,
+      "triangles": 2076,
+      "bytes": 270776,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "culture"
+    },
+    {
+      "id": "HER-08",
+      "phase": 4,
+      "triangles": 5601,
+      "bytes": 714688,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "culture"
+    },
+    {
+      "id": "HER-13",
+      "phase": 4,
+      "triangles": 13101,
+      "bytes": 1659804,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "culture"
+    },
+    {
+      "id": "HER-14",
+      "phase": 4,
+      "triangles": 10028,
+      "bytes": 1272216,
+      "openings": 0,
+      "placementCases": 8,
+      "interior": "culture"
+    }
+  ]
+}

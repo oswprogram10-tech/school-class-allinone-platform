@@ -1,0 +1,44 @@
+[
+  {
+    "database": "(default)",
+    "collection": "oidcAuthorizationCodes",
+    "field": "expires_at",
+    "operation": "projects/schoolclassscorecheck/databases/(default)/operations/AyAzMTk3YzBlNTA0MjItMDllOC0xM2I0LTY0MjQtOTJlZWI5MDAkGnNlbmlsZXBpcAkKMxI",
+    "state": "REQUESTED"
+  },
+  {
+    "database": "(default)",
+    "collection": "oidcAccessTokens",
+    "field": "expires_at",
+    "operation": "projects/schoolclassscorecheck/databases/(default)/operations/AyAwOGFlOTE3ZjZkNTQtYmQ4OS0wZjQ0LTQ4MjUtMzRhZDJmN2UkGnNlbmlsZXBpcAkKMxI",
+    "state": "REQUESTED"
+  },
+  {
+    "database": "b21-school-operations",
+    "collection": "authFlows",
+    "field": "expiresAt",
+    "operation": "projects/schoolclassscorecheck/databases/b21-school-operations/operations/AyBlMGEyNTdmN2ZjM2ItYzZlOS1iMjI0LTQ3ZDAtMDY2ZmY1MTUkGnNlbmlsZXBpcAkKMxI",
+    "state": "REQUESTED"
+  },
+  {
+    "database": "b21-school-operations",
+    "collection": "sessions",
+    "field": "expiresAt",
+    "operation": "projects/schoolclassscorecheck/databases/b21-school-operations/operations/AyA5MTk2ZjQ2ZGE3ZDAtYjBhOC03Nzc0LTlkNmYtMDIyYmNjZDMkGnNlbmlsZXBpcAkKMxI",
+    "state": "REQUESTED"
+  },
+  {
+    "database": "b22-transition-support",
+    "collection": "authFlows",
+    "field": "expiresAt",
+    "operation": "projects/schoolclassscorecheck/databases/b22-transition-support/operations/AyA1NDE3ZTEyYTJiNzktMGIzOC0zOWI0LTc5MzctNTM1NGJlMWQkGnNlbmlsZXBpcAkKMxI",
+    "state": "REQUESTED"
+  },
+  {
+    "database": "b22-transition-support",
+    "collection": "authSessions",
+    "field": "expires_at",
+    "operation": "projects/schoolclassscorecheck/databases/b22-transition-support/operations/AyA0YjJiMWMyNjljOGUtOWMwOS1mOWY0LWJmNTEtZjg3NWI1NDEkGnNlbmlsZXBpcAkKMxI",
+    "state": "REQUESTED"
+  }
+]

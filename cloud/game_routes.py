@@ -51,7 +51,7 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
             or (submission_path and (
                 (len(parts) == 3)
                 or (len(parts) == 4 and parts[3] == "inspect")
-                or (len(parts) == 5 and parts[4] in {"approve", "reject", "revoke", "install"})
+                or (len(parts) == 5 and parts[4] in {"approve", "reject", "revoke", "install", "publish-share", "withdraw-share"})
             ))
             or (len(parts) == 4 and parts[0] == "api" and parts[1] == "games" and parts[3] in {"start", "stop", "release", "join", "sync", "leave", "rollback", "uninstall", "engine-ticket", "mini-score"})
         )
@@ -204,18 +204,20 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
                     result = svc.inspect_submission(actor, payload)
                     handler.send_json(200, result)
                     return True
-                if len(parts) == 5 and parts[4] in {"approve", "reject", "revoke", "install"}:
-                    payload = handler.read_json(max_bytes=64 * 1024)
-                    if payload is None:
-                        return True
+                if len(parts) == 5 and parts[4] in {"approve", "reject", "revoke", "install", "publish-share", "withdraw-share"}:
+                    payload = handler.read_json(max_bytes=64 * 1024) or {}
                     if parts[4] == "approve":
                         result = svc.approve_submission(actor, parts[3])
                     elif parts[4] == "reject":
                         result = svc.reject_submission(actor, parts[3], payload)
                     elif parts[4] == "revoke":
                         result = svc.revoke_submission(actor, parts[3], payload)
-                    else:
+                    elif parts[4] == "install":
                         result = svc.install_submission(actor, parts[3], payload)
+                    elif parts[4] == "publish-share":
+                        result = svc.publish_game_share(actor, {**payload, "submission_id": parts[3]})
+                    elif parts[4] == "withdraw-share":
+                        result = svc.withdraw_game_share(actor, {**payload, "submission_id": parts[3]})
                     handler.send_json(200, result)
                     return True
                 return False

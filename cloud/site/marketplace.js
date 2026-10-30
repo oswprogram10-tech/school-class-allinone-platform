@@ -248,11 +248,23 @@ function card(item) {
   for (const tag of (item.tags || []).slice(0, 4)) chips.push('#' + tag);
   for (const text of chips) { const chip = document.createElement('span'); chip.className = 'chip'; chip.textContent = text; meta.append(chip); }
   if (item.type === 'game') {
+    const pubChip = document.createElement('span');
+    pubChip.className = 'chip';
+    pubChip.textContent = '공개 게시됨';
+    meta.append(pubChip);
+
+    const dlChip = document.createElement('span');
+    dlChip.className = 'chip';
+    dlChip.textContent = item.can_download !== false ? 'ZIP 다운로드 가능' : '다운로드 불가';
+    meta.append(dlChip);
+
     const ready = document.createElement('span');
     ready.className = 'chip';
-    ready.textContent = item.runtime === 'server'
-      ? '서버형 승인 소스 · 파일만 제공'
-      : item.ready_to_run ? '온라인 실행 준비됨' : '소스 패키지만 제공';
+    if (item.runtime === 'server') {
+      ready.textContent = item.not_ready_reason || '게임 관제실에서 학급에 설치한 뒤 실행 가능';
+    } else {
+      ready.textContent = item.ready_to_run ? '온라인 실행 준비됨' : (item.not_ready_reason || '소스 패키지만 제공');
+    }
     meta.append(ready);
   }
   for (const text of fitChips(item)) {
@@ -396,7 +408,17 @@ function renderDetail(detail) {
     rows.push(['이용 범위', '생각쑥쑥 교사 간 재사용(게시 시점 스냅샷). 권리·개인정보 확인은 게시자가 완료했습니다.']);
   } else {
     rows.push(['분류', detail.category]);
+    rows.push(['공개 게시 상태', detail.is_published !== false ? '마켓플레이스 공개 게시 완료' : '미게시']);
+    rows.push(['다운로드 가능 여부', detail.can_download !== false ? 'ZIP 패키지 다운로드 가능' : '다운로드 불가']);
     rows.push(['실행 방식', detail.runtime === 'server' ? '서버형 게임(승인된 격리 실행 환경)' : '정적 게임(브라우저 실행)']);
+    rows.push(['ThinkGrow 서버 실행 가능 여부', detail.runtime === 'server'
+      ? (detail.not_ready_reason || '게임 관제실에서 학급에 설치한 뒤 실행 가능')
+      : (detail.can_run
+        ? '브라우저 직접 실행 가능 (정적 게임)'
+        : 'ThinkGrow 서버 직접 실행 미지원 (클라이언트 브라우저 정적 실행)')]);
+    if (detail.not_ready_reason && detail.runtime !== 'server') {
+      rows.push(['실행 준비 미완료 사유', detail.not_ready_reason]);
+    }
     rows.push(['검증·승인 출처', detail.source_type === 'approved_server_submission' ? '서버 게임 검토·불변 버전 승인 및 격리 배포 완료'
       : detail.source_type === 'approved_submission' ? '서버 검토자 승인 제출 패키지'
       : detail.source_type === 'approved_catalog' ? '승인 카탈로그와 일치'

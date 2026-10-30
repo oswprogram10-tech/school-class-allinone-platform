@@ -1619,13 +1619,22 @@ class GameService:
         }
 
     @staticmethod
-    def _submission_share_binding_matches(submission_id, submission, share):
+    def _submission_share_binding_matches(submission_id, submission, share, *, allow_private_source=False):
         """Return whether a shared snapshot still matches its current approval."""
         if (not submission or not share or share.get("status") != "published"
                 or share.get("source_type") != "approved_submission"
                 or share.get("source_submission_id") != submission_id
                 or submission.get("status") != "approved"):
             return False
+        # Legacy published shares have no visibility field. Preserve those
+        # share records, while an explicitly private new submission stays
+        # inaccessible unless the owner is performing the explicit publish
+        # action that changes its visibility in the transaction below.
+        if not allow_private_source:
+            if submission.get("visibility") not in (None, "public"):
+                return False
+            if submission.get("rights_confirmed") is False:
+                return False
         approval = submission.get("approval")
         if not isinstance(approval, dict):
             return False
@@ -1872,6 +1881,30 @@ class GameService:
         if payload.get("rights_confirmed") is not True or payload.get("privacy_reviewed") is not True:
             raise IdentityError("공유 권리와 개인정보·학생자료 없음 확인이 모두 필요합니다.",
                                 400, "SHARE_REVIEW_REQUIRED")
+        submission_id = payload.get("submission_id")
+        if submission_id:
+            snap, sub_doc = self._load_submission(submission_id)
+            if sub_doc.get("owner_id") != actor["id"]:
+                raise IdentityError("본인의 게임 제출물만 공유할 수 있습니다.", 403, "SUBMISSION_OWNER_REQUIRED")
+            if sub_doc.get("status") != "approved":
+                raise IdentityError("승인된 제출물만 마켓플레이스에 공개할 수 있습니다.", 409, "SUBMISSION_NOT_APPROVED")
+            raw = self._read_submission_archive(snap.id, sub_doc)
+            assessment = self._approved_submission_assessment(snap.id, sub_doc, raw)
+            share_record = self._publish_approved_game_share(
+                actor["id"], snap.id, sub_doc, raw, assessment, payload=payload)
+            now_iso = datetime.now(timezone.utc).isoformat()
+            snap.reference.update({
+                "visibility": "public",
+                "rights_confirmed": True,
+                "rights_confirmed_at": now_iso,
+                "marketplace_shared": True,
+                "marketplace_published_at": share_record["published_at"],
+                "marketplace_share_id": share_record["id"],
+                "withdrawn_at": None,
+                "updated_at": now_iso,
+            })
+            return {"id": share_record["id"], "status": "published", "title": share_record["title"],
+                    "version": share_record["version"], "source_type": share_record["source_type"]}
         module_id = _safe_id(payload.get("module_id"), "모듈 ID")
         if module_id in BUILTIN_GAMES:
             raise IdentityError("기본 내장 게임은 공유할 수 없습니다.", 400, "BUILTIN_CANNOT_BE_SHARED")
@@ -2102,7 +2135,8 @@ class GameService:
                 current_submission = (current_submission_snap.to_dict()
                                       if current_submission_snap.exists else None)
                 if not self._submission_share_binding_matches(
-                        source_submission_id, current_submission, record):
+                        source_submission_id, current_submission, record,
+                        allow_private_source=True):
                     raise IdentityError("승인이 철회되었거나 변경된 제출물은 공유할 수 없습니다.",
                                         409, "SHARED_GAME_SOURCE_APPROVAL_REQUIRED")
 
@@ -2115,6 +2149,13 @@ class GameService:
                 raise IdentityError("게시된 스냅샷은 수정할 수 없습니다.", 409,
                                     "SHARED_GAME_IMMUTABLE")
             if existing and existing.get("status") == "published":
+                if source_submission_id:
+                    transaction.update(current_submission_snap.reference, {
+                        "visibility": "public", "rights_confirmed": True,
+                        "marketplace_shared": True, "marketplace_published_at": now_iso,
+                        "marketplace_share_id": share_id, "withdrawn_at": None,
+                        "updated_at": now_iso,
+                    })
                 return {"id": share_id, "status": "published",
                         "title": existing.get("title", name),
                         "version": existing.get("version", version),
@@ -2123,6 +2164,13 @@ class GameService:
             if existing and existing.get("status") != "withdrawn":
                 raise IdentityError("기존 공유 게임 상태를 확인할 수 없습니다.", 409,
                                     "SHARED_GAME_STATE_INVALID")
+            if source_submission_id:
+                transaction.update(current_submission_snap.reference, {
+                    "visibility": "public", "rights_confirmed": True,
+                    "marketplace_shared": True, "marketplace_published_at": now_iso,
+                    "marketplace_share_id": share_id, "withdrawn_at": None,
+                    "updated_at": now_iso,
+                })
             if existing:
                 transaction.update(ref, {
                     "status": "published",
@@ -2170,10 +2218,17 @@ class GameService:
 
     def withdraw_game_share(self, actor, payload):
         self._teacher_uid(actor)
-        share_id = _safe_id(payload.get("id"), "공유 게임 ID")
+        raw_id = payload.get("id") or payload.get("submission_id") or payload.get("share_id")
+        share_id = _safe_id(raw_id, "공유 게임 ID")
         ref = self.db.collection("gameShares").document(share_id)
         snap = ref.get()
         share = snap.to_dict() if snap.exists else None
+        if not share:
+            for candidate in self.db.collection("gameShares").where("source_submission_id", "==", share_id).limit(1).stream():
+                share = candidate.to_dict() or {}
+                ref = candidate.reference
+                share_id = candidate.id
+                break
         if not share or share.get("owner_id") != actor["id"]:
             raise IdentityError("본인이 게시한 공유 게임만 철회할 수 있습니다.", 404,
                                 "SHARED_GAME_NOT_FOUND")
@@ -2181,12 +2236,20 @@ class GameService:
             return {"id": share_id, "status": "withdrawn", "already_withdrawn": True}
         now_iso = datetime.now(timezone.utc).isoformat()
         ref.update({"status": "withdrawn", "withdrawn_at": now_iso, "updated_at": now_iso})
+        sub_id = share.get("source_submission_id")
+        if sub_id:
+            try:
+                self.db.collection("gameSubmissions").document(sub_id).update({
+                    "marketplace_shared": False, "withdrawn_at": now_iso, "updated_at": now_iso
+                })
+            except Exception:
+                pass
         self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
             "actor_id": actor["id"],
             "action": "game_share_withdraw",
             "target_type": "game_share",
             "target_id": share_id,
-            "details": {},
+            "details": {"source_submission_id": sub_id},
             "created_at": now_iso,
         })
         return {"id": share_id, "status": "withdrawn"}
@@ -2542,8 +2605,16 @@ class GameService:
     def _submission_view(actor, submission_id, doc, *, reviewer_view=False, detail=False):
         is_owner = doc.get("owner_id") == actor["id"]
         status = doc.get("status")
+        visibility = doc.get("visibility") or ("public" if doc.get("marketplace_shared") else "private")
         item = {
             "id": submission_id,
+            "visibility": visibility,
+            "rights_confirmed": bool(doc.get("rights_confirmed")),
+            "marketplace_shared": bool(doc.get("marketplace_shared")),
+            "marketplace_published_at": doc.get("marketplace_published_at"),
+            "marketplace_share_id": doc.get("marketplace_share_id"),
+            "withdrawn_at": None if bool(doc.get("marketplace_shared")) else doc.get("withdrawn_at"),
+            "runtime_type": "static",
             "title": doc.get("title") or doc.get("source_module_id") or submission_id,
             "version": doc.get("version", ""),
             "category": doc.get("category", ""),
@@ -2585,6 +2656,17 @@ class GameService:
         if not isinstance(payload, dict) or payload.get("privacy_confirmed") is not True:
             raise IdentityError("학생 이름·답안·성적·학급 자료가 포함되지 않았음을 확인해야 제출할 수 있습니다.",
                                 400, "SUBMISSION_PRIVACY_REQUIRED")
+        visibility = payload.get("visibility")
+        if visibility is not None:
+            visibility = str(visibility).strip().lower()
+            if visibility not in {"public", "private"}:
+                raise IdentityError("올바른 공개 범위를 선택해 주세요 (public 또는 private).", 400, "INVALID_REQUEST")
+        else:
+            visibility = "private"
+        rights_confirmed = payload.get("rights_confirmed") is True
+        if visibility == "public" and not rights_confirmed:
+            raise IdentityError("마켓플레이스 공개 제출에는 자료 공유 권리 확인이 필요합니다.",
+                                400, "SUBMISSION_RIGHTS_REQUIRED")
         migration_key = payload.get("_migration_key")
         if migration_key is not None:
             if not isinstance(migration_key, str) or not re.fullmatch(r"[0-9a-f]{64}", migration_key):
@@ -2623,11 +2705,21 @@ class GameService:
             "id": submission_id,
             "owner_id": actor["id"],
             "status": "pending_review",
+            "visibility": visibility,
+            "rights_confirmed": rights_confirmed,
+            "rights_confirmed_at": now_iso if rights_confirmed else None,
+            "marketplace_shared": False,
+            "marketplace_published_at": None,
+            "marketplace_share_id": None,
+            "withdrawn_at": None,
             "source_module_id": data["source_module_id"],
             "title": data["title"],
             "version": data["version"],
             "category": data["category"],
-            "description": data["description"],
+            "description": _share_text(payload.get("description"), 1000, data["description"]),
+            "subject": _share_text(payload.get("subject"), 100, ""),
+            "grade_band": _share_text(payload.get("grade_band"), 40, ""),
+            "tags": [_share_text(tag, 30, "") for tag in (payload.get("tags") or []) if isinstance(tag, str)][:10],
             "entry_file": data["entry_file"],
             "manifest": data["manifest_summary"],
             "files": data["files"],
@@ -2784,6 +2876,130 @@ class GameService:
     def _kind_int(value):
         return value if type(value) is int else 0
 
+    def _publish_approved_game_share(self, owner_id, submission_id, sub_doc, source_bytes,
+                                    assessment, *, payload=None):
+        if not self.bucket and not hasattr(self, "blobs"):
+            raise IdentityError("모듈 파일 스토리지가 준비되지 않았습니다.", 503, "STORAGE_UNAVAILABLE")
+        package_hash = sub_doc["package_hash"]
+        source_module_id = sub_doc["source_module_id"]
+        version = sub_doc["version"]
+        entry_file = sub_doc.get("entry_file") or "index.html"
+        files, files_truncated, entry_preview, preview_truncated = self._share_file_index(
+            source_bytes, entry_file)
+        payload = payload or {}
+        description = _share_text(
+            payload.get("description") or sub_doc.get("description"), 1000, "")
+        subject = _share_text(
+            payload.get("subject") or sub_doc.get("subject"), 100, "")
+        grade_band = _share_text(
+            payload.get("grade_band") or sub_doc.get("grade_band"), 40, "")
+        raw_tags = payload.get("tags") if "tags" in payload else sub_doc.get("tags")
+        tag_fields = [_share_text(tag, 30, "") for tag in (raw_tags or []) if isinstance(tag, str)][:10]
+        title = sub_doc.get("title") or source_module_id
+        category = sub_doc.get("category") or "학습 게임"
+
+        manifest_summary = sub_doc.get("manifest") or {
+            "schema_version": "1.0",
+            "name": title,
+            "version": version,
+            "category": category,
+            "description": description,
+            "runtime_type": "static",
+            "entry_file": entry_file,
+            "persists_data": False,
+            "allowed_roles": ["teacher", "student"],
+        }
+        verification = {
+            "zip_inspection": "passed",
+            "manifest_identity": "matched",
+            "entry_file": "present",
+            "sha256": "pinned",
+            "content_hash": assessment["content_hash"],
+            "source": assessment["source_type"],
+            "catalog_id": assessment.get("catalog_id"),
+            "signature": assessment.get("signature_status"),
+            "signature_key_id": assessment.get("signature_key_id"),
+        }
+        share_id = _shared_game_id(owner_id, source_module_id, package_hash)
+        archive_ref = f"game-shares/{share_id}/{package_hash}/"
+        archive_path = archive_ref + "package.zip"
+
+        if self.bucket is not None:
+            archive_blob = self.bucket.blob(archive_path)
+            if not archive_blob.exists():
+                try:
+                    archive_blob.upload_from_string(
+                        source_bytes, content_type="application/zip", if_generation_match=0)
+                except Exception:
+                    pass
+            legacy_blob = self.bucket.blob(archive_ref + "__package.zip")
+            if not legacy_blob.exists():
+                try:
+                    legacy_blob.upload_from_string(
+                        source_bytes, content_type="application/zip", if_generation_match=0)
+                except Exception:
+                    pass
+        elif hasattr(self, "blobs"):
+            self.blobs[archive_path] = source_bytes
+            self.blobs[archive_ref + "__package.zip"] = source_bytes
+
+        now_iso = datetime.now(timezone.utc).isoformat()
+        share_doc = {
+            "id": share_id,
+            "owner_id": owner_id,
+            "source_module_id": source_module_id,
+            "status": "published",
+            "title": title,
+            "description": description,
+            "category": category,
+            "version": version,
+            "runtime_type": "static",
+            "entry_file": entry_file,
+            "package_hash": package_hash,
+            "package_bytes": len(source_bytes),
+            "unpacked_bytes": int(sub_doc.get("unpacked_bytes") or len(source_bytes)),
+            "file_count": int(sub_doc.get("file_count") or len(files)),
+            "files": files[:SHARED_GAME_MAX_PREVIEW_FILES],
+            "files_truncated": files_truncated,
+            "entry_preview": entry_preview,
+            "entry_preview_truncated": preview_truncated,
+            "manifest": manifest_summary,
+            "verification": verification,
+            "content_hash": assessment["content_hash"],
+            "source_type": assessment["source_type"],
+            "catalog_id": assessment.get("catalog_id"),
+            "source_submission_id": submission_id,
+            "submission_package_hash": package_hash,
+            "submission_content_hash": assessment["content_hash"],
+            "signature_status": assessment.get("signature_status"),
+            "signature_key_id": assessment.get("signature_key_id"),
+            "storage_layout": "share-archive-v1",
+            "storage_prefix": archive_ref,
+            "archive_object": archive_path,
+            "rights_confirmed": True,
+            "privacy_reviewed": True,
+            "rights_confirmed_at": sub_doc.get("rights_confirmed_at") or now_iso,
+            "privacy_reviewed_at": sub_doc.get("privacy_confirmed_at") or now_iso,
+            "terms_version": SHARED_GAME_TERMS_VERSION,
+            "created_at": now_iso,
+            "published_at": now_iso,
+            "updated_at": now_iso,
+            "withdrawn_at": None,
+            "subject": subject,
+            "grade_band": grade_band,
+            "tags": tag_fields,
+            "search_blob": search_blob_from_fields(
+                title, description, subject, grade_band, "", tag_fields, category),
+        }
+        self.db.collection("gameShares").document(share_id).set(share_doc)
+        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+            "actor_id": owner_id, "action": "game_share_publish",
+            "target_type": "game_share", "target_id": share_id,
+            "details": {"source_submission_id": submission_id, "package_hash": package_hash},
+            "created_at": now_iso,
+        })
+        return share_doc
+
     def approve_submission(self, actor, submission_id):
         reviewer_uid = self._reviewer_uid(actor)
         snap, doc = self._load_submission(submission_id)
@@ -2851,6 +3067,20 @@ class GameService:
         updated = {**doc, "status": "approved", "reviewer_uid": reviewer_uid,
                    "reviewed_at": now_iso, "approval": approval, "updated_at": now_iso,
                    "rejection_reason": None}
+        if doc.get("visibility") == "public" and doc.get("rights_confirmed") is True:
+            share_record = self._publish_approved_game_share(
+                doc["owner_id"], snap.id, updated, raw, assessment
+            )
+            updated.update({
+                "marketplace_shared": True,
+                "marketplace_published_at": share_record.get("published_at"),
+                "marketplace_share_id": share_record.get("id"),
+            })
+            snap.reference.update({
+                "marketplace_shared": True,
+                "marketplace_published_at": share_record.get("published_at"),
+                "marketplace_share_id": share_record.get("id"),
+            })
         return self._submission_view(actor, snap.id, updated, reviewer_view=True, detail=True)
 
     def reject_submission(self, actor, submission_id, payload):
@@ -2922,9 +3152,15 @@ class GameService:
             if current.get("owner_id") == actor["id"]:
                 raise IdentityError("본인이 제출한 게임의 승인을 직접 철회할 수 없습니다.", 403,
                                     "SUBMISSION_SELF_REVIEW_DENIED")
-            transaction.update(snap.reference, {
+            source_updates = {
                 "status": "revoked", "revoked_at": now_iso, "revoke_reason": reason,
-                "reviewer_uid": reviewer_uid, "updated_at": now_iso,
+                "reviewer_uid": reviewer_uid, "marketplace_shared": False,
+                "updated_at": now_iso,
+            }
+            if current.get("marketplace_shared") is True:
+                source_updates["withdrawn_at"] = now_iso
+            transaction.update(snap.reference, {
+                **source_updates,
             })
 
         _mark_revoked(self.db.transaction())
@@ -2947,6 +3183,8 @@ class GameService:
         })
         updated = {**doc, "status": "revoked", "revoked_at": now_iso,
                    "revoke_reason": reason, "reviewer_uid": reviewer_uid,
+                   "marketplace_shared": False,
+                   "withdrawn_at": now_iso if doc.get("marketplace_shared") is True else doc.get("withdrawn_at"),
                    "updated_at": now_iso}
         return self._submission_view(actor, snap.id, updated, reviewer_view=True, detail=True)
 

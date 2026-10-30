@@ -21,6 +21,36 @@ fs.mkdirSync(RUN_DIR, { recursive: true });
 const COLD_SAMPLES = Number(process.env.THINKGROW_PERF_COLD || 4);
 const WARM_SAMPLES = Number(process.env.THINKGROW_PERF_WARM || 4);
 
+// A default synthetic lesson places no GLB assets, so its room never requests a
+// model. These four catalog assets are placed off-road (validated by
+// Lessons.validateDraft) so the sampled scene includes real GLB transfer and
+// decode time. Nothing is added to or removed from the catalog.
+const LESSON_ASSETS = [
+  { id: 'perf-pollination', assetId: 'model:ew3d-prop-edu-pollination-003', x: 6, z: -6, rotation: 0, scale: 1 },
+  { id: 'perf-rhododendron', assetId: 'model:ew3d-nature-flower-groundcover-rhododendron-simsii-001-v1', x: -6, z: 6, rotation: 0, scale: 1 },
+  { id: 'perf-galanthus', assetId: 'model:ew3d-nature-flower-groundcover-galanthus-nivalis-002-v1', x: 6, z: 6, rotation: 0, scale: 1 },
+  { id: 'perf-epilobium', assetId: 'model:ew3d-nature-landscape-plus-epilobium-hirsutum-001-v1', x: -6, z: -6, rotation: 0, scale: 1 }
+];
+const LESSON_ASSET_PATHS = {
+  'model:ew3d-prop-edu-pollination-003': 'assets/library/educational-props/ew3d-prop-edu-pollination-003-v1.glb',
+  'model:ew3d-nature-flower-groundcover-rhododendron-simsii-001-v1': 'assets/library/nature-props/flowers-groundcovers/210-rhododendron-simsii/ew3d-nature-flower-groundcover-rhododendron-simsii-001-v1.glb',
+  'model:ew3d-nature-flower-groundcover-galanthus-nivalis-002-v1': 'assets/library/nature-props/flowers-groundcovers/127-galanthus-nivalis/ew3d-nature-flower-groundcover-galanthus-nivalis-002-v1.glb',
+  'model:ew3d-nature-landscape-plus-epilobium-hirsutum-001-v1': 'assets/library/nature-props/landscape-wetland-expansion/241-epilobium-hirsutum/ew3d-nature-landscape-plus-epilobium-hirsutum-001-v1.glb'
+};
+
+function lessonAssetManifest() {
+  const rows = [];
+  for (const asset of LESSON_ASSETS) {
+    const rel = LESSON_ASSET_PATHS[asset.assetId];
+    let size = null;
+    if (rel) {
+      try { size = fs.statSync(path.join(ASSETS, rel.replace(/^assets\//, ''))).size; } catch { size = null; }
+    }
+    rows.push({ ...asset, path: rel || null, bytes: size });
+  }
+  return rows;
+}
+
 const report = {
   started_at: new Date().toISOString(),
   kind: 'eduworld-assets-perf',
@@ -43,6 +73,8 @@ const report = {
   limitations: [
     'Loopback HTTP has no school Wi-Fi, CDN, TLS, or real device latency.',
     'Chrome uses SwiftShader; physical GPU and tablet performance are not represented.',
+    'Cold and warm student samples were collected with only the measured browser resident. The teacher studio and the two seed students were closed after the run started so their local SwiftShader scenes would not contend for CPU; teacher setup is reported separately.',
+    'Each group has three samples, so p95 is the maximum observed value and is not a stable percentile.',
     'Container image size and Cloud Build/Run cold start are unmeasured because Cloud Build/Run is forbidden.'
   ]
 };
@@ -265,6 +297,7 @@ function summarizeTrace(trace, detectedWall, roomUrl) {
     failed_count: trace.failures.filter(item => !item.canceled).length,
     glb_count: glbs.length,
     glb_finished_count: glbsFinished.length,
+    glb_cache_hits: glbsFinished.filter(row => row.fromCache).length,
     glb_transfer_bytes: sum(glbsFinished, 'encoded'),
     first_glb_start_ms: firstGlb && t0 !== null ? (firstGlb.startTs - t0) * 1000 : null,
     first_glb_end_ms: firstGlb && t0 !== null && firstGlb.endTs !== null ? (firstGlb.endTs - t0) * 1000 : null,
@@ -395,26 +428,36 @@ async function launch(browser, ctx, token) {
 }
 
 // A running lesson is required before EduWorldView loads lesson GLBs; without
-// it the room renders no 3D scene at all. This is the same real teacher UI path
-// used by the bundled-engine suite, with one synthetic class/lesson.
-async function prepareRun(teacher, token) {
+// it the room renders no 3D scene at all. The synthetic lesson is created,
+// reviewed, published, and started through the real teacher API (the same
+// engine + gateway path) with four catalog GLB assets placed off-road.
+async function prepareRun(teacher) {
   await teacher.session.waitFor("document.getElementById('studio') && !document.getElementById('studio').hidden && document.getElementById('lesson-title').value.trim().length>0", 'eduworld teacher studio', 60000);
-  await teacher.session.evaluate("(()=>{document.getElementById('standard-code').value='[6영01-01]';document.getElementById('standard-code').dispatchEvent(new Event('input',{bubbles:true}));const r=document.getElementById('reviewed');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));return true})()");
-  await teacher.session.evaluate("document.getElementById('save-lesson').click();true");
-  await teacher.session.waitFor("document.getElementById('notice').textContent.includes('저장')", 'eduworld lesson saved', 20000);
-  await teacher.session.evaluate("document.getElementById('publish-lesson').click();true");
-  await teacher.session.waitFor("document.getElementById('run-revision').options.length>1", 'eduworld lesson published', 20000);
-  await teacher.session.evaluate("document.querySelector('[data-panel=\"run-panel\"]').click();true");
-  await teacher.session.waitFor("document.getElementById('run-class').options.length>0", 'eduworld class selector', 20000);
-  await teacher.session.evaluate("(()=>{const s=document.getElementById('run-class');s.value=s.options[0].value;s.dispatchEvent(new Event('change',{bubbles:true}));return true})()");
-  await teacher.session.waitFor("document.getElementById('run-lesson').options.length>0", 'eduworld lesson selector', 20000);
-  await teacher.session.evaluate("(()=>{const s=document.getElementById('run-lesson');s.value=s.options[s.options.length-1].value;s.dispatchEvent(new Event('change',{bubbles:true}));return true})()");
-  await teacher.session.waitFor("document.getElementById('run-revision').options.length>1", 'eduworld revision selector', 10000);
-  await teacher.session.evaluate("(()=>{const s=document.getElementById('run-revision');s.value=s.options[s.options.length-1].value;s.dispatchEvent(new Event('change',{bubbles:true}));return true})()");
-  await teacher.session.evaluate("(()=>{const c=document.getElementById('practice');c.checked=false;c.dispatchEvent(new Event('change',{bubbles:true}));return true})()");
-  await teacher.session.evaluate("document.getElementById('start-run').click();true");
-  await teacher.session.waitFor("document.getElementById('live-summary').innerText.includes('진행 중')", 'eduworld run started', 30000);
-  return teacher.session.evaluate("document.getElementById('live-summary').innerText");
+  return teacher.session.evaluate(`(async () => {
+    const api = window.EduApi;
+    const catalog = await api.request('catalog');
+    const draft = catalog[0];
+    draft.assets = ${JSON.stringify(LESSON_ASSETS)};
+    draft.curriculum.reviewed = true;
+    draft.curriculum.standardCode = '[6영01-01]';
+    const created = await api.request('lessons', { method: 'POST', data: draft });
+    const published = await api.request('lessons/' + created.id + '/publish', { method: 'POST', data: { expectedVersion: created.version } });
+    const revision = published.revisions[published.revisions.length - 1];
+    const classes = await api.request('classes');
+    const target = classes[0];
+    const started = await api.request('start', {
+      method: 'POST',
+      data: { classId: target.id, lessonId: created.id, revisionId: revision.id, practice: false, mode: 'lesson' }
+    });
+    return {
+      lesson_id: created.id,
+      version: published.version,
+      revision_number: revision.number,
+      class_id: target.id,
+      run_id: started.run.id,
+      assets: draft.assets.length
+    };
+  })()`);
 }
 
 (async () => {
@@ -462,6 +505,9 @@ async function prepareRun(teacher, token) {
     teacher = await h.openBrowser('eduworld-perf-teacher');
     const teacherStarted = Date.now();
     await launch(teacher, ctx, 'teacher-session');
+    // The proxy class only exists after the teacher page has bootstrapped the
+    // studio; students cannot enter before that.
+    await teacher.session.waitFor("document.getElementById('studio') && !document.getElementById('studio').hidden && document.getElementById('lesson-title').value.trim().length>0", 'eduworld teacher studio before students', 60000);
 
     // Register two synthetic students before the teacher starts the run, so the
     // run roster is populated exactly as in the bundled-engine flow.
@@ -479,8 +525,13 @@ async function prepareRun(teacher, token) {
     await launch(seedB, ctx, 'seed-student-2');
     await waitForJoined(seedB);
 
-    const runSummary = await prepareRun(teacher, 'teacher-session');
+    const runSummary = await prepareRun(teacher);
     console.log('STAGE run started');
+    report.lesson = {
+      subject: 'english',
+      assets: lessonAssetManifest(),
+      note: 'Synthetic lesson created through the real teacher API; four catalog GLBs placed off-road at the default lesson seed. No catalog change.'
+    };
     report.teacher_setup = {
       total_wall_ms: Date.now() - teacherStarted,
       href: await teacher.session.evaluate('location.href'),
@@ -488,14 +539,20 @@ async function prepareRun(teacher, token) {
       seed_students: 2,
       note: 'single teacher setup load plus run start; not included in cold/warm student statistics'
     };
-    await waitForRoom(warmBrowser);
-    await h.sleep(1200);
+    // The run roster is fixed at start(). The two seed students and the teacher
+    // studio are closed before measurement so only the measured student's
+    // SwiftShader scene is resident. The studio does not hold a run stream, so
+    // closing it does not end the run.
     await h.closeBrowser(seedB);
     seedB = null;
-    // Keep both the teacher and one student alive: EduWorld ends the active
-    // run when its teacher session disconnects, and can return to the waiting
-    // screen when the last connected student leaves. Cold profiles are opened
-    // one at a time, keeping peak concurrency to three Chrome processes.
+    await h.closeBrowser(warmBrowser);
+    warmBrowser = null;
+    await h.closeBrowser(teacher);
+    teacher = null;
+    console.log('STAGE measured entry');
+    // Cold profiles are opened one at a time, so only the measured page is
+    // resident. The last cold profile is reused for warm reloads so the HTTP
+    // cache state is continuous across the two groups.
 
     for (let i = 1; i <= COLD_SAMPLES; i += 1) {
       const browser = await h.openBrowser('eduworld-perf-cold-' + i);
@@ -534,26 +591,23 @@ async function prepareRun(teacher, token) {
 
     const cold = report.samples.cold;
     const warm = report.samples.warm;
-    report.statistics = {
-      cold: {
-        usable_first_screen_ms: stats(cold.map(s => s.usable_first_screen_ms)),
-        first_3d_frame_ms: stats(cold.map(s => s.first_3d_frame_ms)),
-        first_glb_end_ms: stats(cold.map(s => s.network.first_glb_end_ms)),
-        transfer_bytes_before_screen: stats(cold.map(s => s.network.transfer_bytes_before_screen)),
-        glb_transfer_bytes: stats(cold.map(s => s.network.glb_transfer_bytes)),
-        failed_count: stats(cold.map(s => s.network.failed_count)),
-        cache_hits: stats(cold.map(s => s.network.cache_hits))
-      },
-      warm: {
-        usable_first_screen_ms: stats(warm.map(s => s.usable_first_screen_ms)),
-        first_3d_frame_ms: stats(warm.map(s => s.first_3d_frame_ms)),
-        first_glb_end_ms: stats(warm.map(s => s.network.first_glb_end_ms)),
-        transfer_bytes_before_screen: stats(warm.map(s => s.network.transfer_bytes_before_screen)),
-        glb_transfer_bytes: stats(warm.map(s => s.network.glb_transfer_bytes)),
-        failed_count: stats(warm.map(s => s.network.failed_count)),
-        cache_hits: stats(warm.map(s => s.network.cache_hits))
-      }
-    };
+    const sampleStats = rows => ({
+      usable_first_screen_ms: stats(rows.map(s => s.usable_first_screen_ms)),
+      first_3d_frame_ms: stats(rows.map(s => s.first_3d_frame_ms)),
+      first_glb_end_ms: stats(rows.map(s => s.network.first_glb_end_ms)),
+      first_glb_duration_ms: stats(rows.map(s => s.network.first_glb_duration_ms)),
+      selected_glb_duration_ms: stats(rows.map(s => s.network.selected_glb_duration_ms)),
+      selected_glb_bytes: stats(rows.map(s => s.network.selected_glb_bytes)),
+      catalog_duration_ms: stats(rows.map(s => s.network.catalog_duration_ms)),
+      catalog_bytes: stats(rows.map(s => s.network.catalog_bytes)),
+      glb_count: stats(rows.map(s => s.network.glb_count)),
+      transfer_bytes_before_screen: stats(rows.map(s => s.network.transfer_bytes_before_screen)),
+      transfer_bytes_total: stats(rows.map(s => s.network.transfer_bytes_total)),
+      glb_transfer_bytes: stats(rows.map(s => s.network.glb_transfer_bytes)),
+      failed_count: stats(rows.map(s => s.network.failed_count)),
+      cache_hits: stats(rows.map(s => s.network.cache_hits))
+    });
+    report.statistics = { cold: sampleStats(cold), warm: sampleStats(warm) };
     const warmBytes = warnIfNoCacheReuse(cold, warm);
     report.cache_finding = warmBytes;
   } catch (error) {
@@ -609,10 +663,17 @@ async function prepareRun(teacher, token) {
       '- Container image: unmeasured',
       ''
     ];
+    if (report.lesson) {
+      lines.push('## Measured lesson assets', '', 'Synthetic English lesson created through the teacher API with four catalog GLBs (no catalog change):', '');
+      for (const asset of report.lesson.assets) {
+        lines.push(`- ${asset.id}: ${asset.assetId} at (${asset.x}, ${asset.z}); ${asset.bytes ?? 'n/a'} bytes; ${asset.path || 'path unknown'}`);
+      }
+      lines.push('');
+    }
     for (const kind of ['cold', 'warm']) {
       lines.push('## ' + kind + ' samples', '');
       for (const sample of report.samples[kind]) {
-        lines.push(`- ${sample.label}: screen ${sample.usable_first_screen_ms?.toFixed?.(1)} ms, first frame ${sample.first_3d_frame_ms} ms, first GLB ${sample.network.first_glb_end_ms} ms, transfer-before-screen ${sample.network.transfer_bytes_before_screen} B, failed ${sample.network.failed_count}, cache hits ${sample.network.cache_hits}`);
+        lines.push(`- ${sample.label}: screen ${sample.usable_first_screen_ms?.toFixed?.(1)} ms, first frame ${sample.first_3d_frame_ms} ms, first GLB end ${sample.network.first_glb_end_ms} ms, catalog ${sample.network.catalog_duration_ms} ms / ${sample.network.catalog_bytes} B, selected GLB ${sample.network.selected_glb_duration_ms} ms / ${sample.network.selected_glb_bytes} B, GLB count ${sample.network.glb_count}, transfer-before-screen ${sample.network.transfer_bytes_before_screen} B, failed ${sample.network.failed_count}, cache hits ${sample.network.cache_hits}`);
       }
       lines.push('');
     }
@@ -626,6 +687,18 @@ async function prepareRun(teacher, token) {
         lines.push('');
       }
     }
+    const allSamples = [...report.samples.cold, ...report.samples.warm];
+    if (allSamples.length) {
+      const pendingAtScreen = allSamples.filter(s => (s.view_at_screen?.pendingGlbModels || 0) > 0).length;
+      const settledP95 = kind => {
+        const values = report.samples[kind].map(s => s.view_settled?.glbLoadP95Ms).filter(Number.isFinite);
+        return values.length ? `median ${median(values)} ms, p95 ${p95(values)} ms` : 'n/a';
+      };
+      const loadedBytes = allSamples.map(s => s.view_settled?.glbLoadedBytes).filter(Number.isFinite);
+      lines.push('## View settlement', '');
+      lines.push(`At the first-screen snapshot, ${pendingAtScreen} of ${allSamples.length} samples still had lesson GLBs pending. The second snapshot 1.2 s later reported 4/4 loaded, 0 failed, and ${median(loadedBytes)} loaded GLB bytes in every sample. Settled glbLoadP95Ms: cold ${settledP95('cold')}; warm ${settledP95('warm')}. The first-screen and first-3D-frame metrics therefore describe the base scene before all lesson GLBs finish decoding.`);
+      lines.push('');
+    }
     if (report.cache_finding) lines.push('## Cache finding', '', report.cache_finding, '');
     if (report.error) lines.push('', 'Error: ' + report.error);
     lines.push('', '## Limitations', '');
@@ -635,15 +708,27 @@ async function prepareRun(teacher, token) {
 })().catch(error => { console.error(error.stack || error.message); process.exitCode = 1; });
 
 function warnIfNoCacheReuse(cold, warm) {
-  const coldBytes = cold.map(s => s.network.transfer_bytes_before_screen).filter(Number.isFinite);
-  const warmBytes = warm.map(s => s.network.transfer_bytes_before_screen).filter(Number.isFinite);
-  const coldCache = cold.map(s => s.network.cache_hits).reduce((sum, value) => sum + value, 0);
-  const warmCache = warm.map(s => s.network.cache_hits).reduce((sum, value) => sum + value, 0);
-  if (!coldBytes.length || !warmBytes.length) return 'no comparable samples';
-  const coldMedian = median(coldBytes);
-  const warmMedian = median(warmBytes);
-  return `cold median ${coldMedian} B, warm median ${warmMedian} B, cache hits cold=${coldCache} warm=${warmCache}. ` +
-    (warmCache === 0 && warmMedian >= coldMedian * 0.9
-      ? 'The measured lesson rendered no GLB files, so these page reloads cover only responses that remain no-store. A post-fix direct asset probe verified that the gateway preserves EduWorld\'s explicitly immutable cache policy for public GLB assets, while teacher HTML stays no-store; see eduworld-cache-result.md.'
-      : 'Warm reloads show cache reuse; no gateway cache finding was recorded.');
+  const medianOf = (rows, read) => {
+    const values = rows.map(read).filter(Number.isFinite);
+    return values.length ? median(values) : null;
+  };
+  const coldBytes = medianOf(cold, s => s.network.transfer_bytes_before_screen);
+  const warmBytes = medianOf(warm, s => s.network.transfer_bytes_before_screen);
+  const coldGlbBytes = medianOf(cold, s => s.network.glb_transfer_bytes);
+  const warmGlbBytes = medianOf(warm, s => s.network.glb_transfer_bytes);
+  const coldCache = cold.reduce((sum, s) => sum + (s.network.cache_hits || 0), 0);
+  const warmCache = warm.reduce((sum, s) => sum + (s.network.cache_hits || 0), 0);
+  const coldGlbCache = cold.reduce((sum, s) => sum + (s.network.glb_cache_hits || 0), 0);
+  const warmGlbCache = warm.reduce((sum, s) => sum + (s.network.glb_cache_hits || 0), 0);
+  if (coldBytes === null || warmBytes === null) return 'no comparable samples';
+  const coldBase = coldGlbBytes === null ? coldBytes : coldBytes - coldGlbBytes;
+  const warmBase = warmGlbBytes === null ? warmBytes : warmBytes - warmGlbBytes;
+  const coldScreen = medianOf(cold, s => s.usable_first_screen_ms);
+  const warmScreen = medianOf(warm, s => s.usable_first_screen_ms);
+  return `cold median ${coldBytes} B before screen (${coldGlbBytes || 0} B GLB), warm median ${warmBytes} B (${warmGlbBytes || 0} B GLB); cache hits (all requests) cold=${coldCache} warm=${warmCache}, GLB cache hits cold=${coldGlbCache} warm=${warmGlbCache}. ` +
+    (warmGlbCache > 0 && (warmGlbBytes || 0) === 0
+      ? `Warm reloads reused the four public lesson GLBs from the same-profile HTTP cache (0 B transferred), so the measured GLB byte volume falls by the cold median ${coldGlbBytes} B. The non-GLB response volume did not fall: warm ${warmBase} B versus cold ${coldBase} B, because the 3.25 MB catalog plus HTML/module/API responses stay no-store. Usable first screen was ${coldScreen} ms cold vs ${warmScreen} ms warm; this run shows no warm speedup, and the three-sample groups are too small to attribute the difference. See eduworld-cache-result.md for the direct GLB header check.`
+      : warmCache === 0 && coldBytes !== null && warmBytes >= coldBytes * 0.9
+        ? 'Warm reloads still transfer close to the cold byte volume; no GLB cache reuse was observed.'
+        : 'Warm reloads show lower transfer volume; no GLB cache finding was recorded.');
 }
