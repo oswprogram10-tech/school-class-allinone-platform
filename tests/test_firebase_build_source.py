@@ -21,9 +21,11 @@ class RuntimeSourceTests(unittest.TestCase):
             self.assertIn(name, files)
         self.assertIn("cloud/game_package.py", files)
         self.assertIn("cloud/picture_password.py", files)
+        self.assertIn("cloud/marketplace_payments.py", files)
         docker_rules = set((ROOT / ".dockerignore").read_text(encoding="utf-8-sig").splitlines())
         self.assertIn("!cloud/picture_password.py", docker_rules)
-        for name in ("cloud/adaptive_diagnostics.py", "cloud/ai_tutoring.py", "cloud/interactive_materials.py", "cloud/class_showcase.py", "cloud/class_focus_mode.py"):
+        self.assertIn("!cloud/marketplace_payments.py", docker_rules)
+        for name in ("cloud/adaptive_diagnostics.py", "cloud/ai_tutoring.py", "cloud/interactive_materials.py", "cloud/class_showcase.py", "cloud/class_focus_mode.py", "cloud/direct_migration.py", "cloud/direct_migration_routes.py", "cloud/notifications.py", "cloud/notifications_routes.py"):
             self.assertIn(name, files)
             self.assertIn(f"!{name}", docker_rules)
         self.assertIn("cloud/site/cloud-classroom-diagnostics-ui.js", files)

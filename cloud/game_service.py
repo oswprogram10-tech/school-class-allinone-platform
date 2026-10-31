@@ -31,6 +31,7 @@ from firebase_admin import storage
 
 from .identity import IdentityError, _timestamp
 from .marketplace import search_blob_from_fields, shared_game_storage_prefix as _shared_game_storage_prefix
+from .marketplace_payments import require_marketplace_access
 from .game_package import (
     inspect_package as _inspect_game_package,
     inspect_package_signature as _inspect_package_signature,
@@ -1721,6 +1722,7 @@ class GameService:
         if (not share or share.get("status") != "published"
                 or not self._share_submission_is_current(share)):
             raise IdentityError("공유 중인 게임을 찾을 수 없습니다.", 404, "SHARED_GAME_NOT_FOUND")
+        require_marketplace_access(self.db, actor.get("id"), "game", share_id, share)
         item = self._share_public(actor, share_id, share)
         item["package"] = {
             "manifest": share.get("manifest", {}),
@@ -2269,6 +2271,7 @@ class GameService:
         if share.get("status") != "published":
             raise IdentityError("철회된 공유 게임은 새로 설치할 수 없습니다.", 409,
                                 "SHARED_GAME_WITHDRAWN")
+        require_marketplace_access(self.db, actor.get("id"), "game", share_id, share)
         package_hash = str(share.get("package_hash") or "")
         version = str(share.get("version") or "")
         source_module_id = _safe_id(share.get("source_module_id"), "원본 모듈 ID")

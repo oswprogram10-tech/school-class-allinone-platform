@@ -83,6 +83,7 @@
     <div class="head-actions">
       <button class="pill pill-solid" type="button" id="open-share">자료 공유하기</button>
       <button class="pill pill-ghost" type="button" id="open-collections">내 컬렉션</button>
+      <button class="pill pill-ghost" type="button" id="open-payment-orders">테스트 결제 내역</button>
       <button class="pill pill-ghost" type="button" id="open-mine">내 자료</button>
       <button class="pill pill-ghost" type="button" id="open-reports" hidden>자료 신고 검토</button>
     </div>
@@ -183,6 +184,13 @@
       <button class="pill pill-ghost" type="button" id="report-close">닫기</button>
     </div>
     <div class="dialog-body" id="report-body"></div>
+  </dialog>
+  <dialog id="payment-orders-dialog" class="market-dialog" aria-labelledby="payment-orders-title">
+    <div class="dialog-head">
+      <h2 id="payment-orders-title">테스트 결제 내역</h2>
+      <button class="pill pill-ghost" type="button" id="payment-orders-close">닫기</button>
+    </div>
+    <div class="dialog-body" id="payment-orders-body"></div>
   </dialog>
 </main>
 

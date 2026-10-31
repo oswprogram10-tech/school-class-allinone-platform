@@ -21,6 +21,8 @@ from urllib.parse import parse_qs, urlsplit
 
 from .assessment_data import REVIEW_KEYS
 from .identity import IdentityError
+from .marketplace_payments import (has_active_entitlement, require_marketplace_access,
+                                   test_price_krw)
 
 def shared_game_storage_prefix(share_id, package_hash):
     """Shared game ZIP location; mirrors the existing game-service storage contract."""
@@ -130,10 +132,12 @@ def _iso_text(value):
 class MarketplaceService:
     """Read-only unified view over existing published shares."""
 
-    def __init__(self, learning_service, game_service, server_game_service=None):
+    def __init__(self, learning_service, game_service, server_game_service=None,
+                 payment_service=None):
         self.learning = learning_service
         self.games = game_service
         self._server_games = server_game_service
+        self.payment_service = payment_service
 
     def _server_game_service(self):
         if self._server_games is None:
@@ -144,6 +148,36 @@ class MarketplaceService:
     def _teacher(self, actor):
         teacher_id = self.learning._teacher(actor)  # same guard as both share services
         return teacher_id
+
+    def _payment_info(self, actor, kind, share_id, share, owner_id=None):
+        teacher_id = self._teacher(actor)
+        owner = owner_id or (share.get("owner_id") if isinstance(share, dict) else None)
+        if self.payment_service is not None:
+            return self.payment_service.access_info(actor, kind, share_id, share, owner)
+        price = test_price_krw(share)
+        if price is None:
+            return {"payment_required": False, "can_access": True,
+                    "purchase_available": False, "price_krw": None,
+                    "payment_status": "free"}
+        entitled = owner == teacher_id or has_active_entitlement(
+            self.learning.db, teacher_id, kind, share_id)
+        return {"payment_required": owner != teacher_id, "can_access": entitled,
+                "purchase_available": False, "price_krw": price,
+                "payment_status": "owned" if owner == teacher_id else
+                "purchased" if entitled else "test_purchase_required"}
+
+    def _require_share_access(self, actor, kind, share_id):
+        teacher_id = self._teacher(actor)
+        share = None
+        if kind == "problem":
+            share = self._problem_share_doc(share_id)
+        elif kind == "game":
+            share = self._game_share_doc(actor, share_id)
+            if share is None:
+                snap = self.learning.db.collection("serverGameSubmissions").document(share_id).get()
+                share = snap.to_dict() if snap.exists else None
+        if share is not None:
+            require_marketplace_access(self.learning.db, teacher_id, kind, share_id, share)
 
     def _problem_share_doc(self, share_id):
         snap = self.learning.db.collection("problemShares").document(share_id).get()
@@ -607,6 +641,7 @@ class MarketplaceService:
                 "version": doc.get("version", ""), "package_hash": doc.get("package_hash", ""),
                 "package_bytes": doc.get("package_bytes"), "file_count": doc.get("file_count"),
                 "published_at": doc.get("marketplace_published_at"),
+                "test_price_krw": share_meta.get("test_price_krw"),
                 "search_blob": share_meta.get("search_blob", ""),
                 "source_type": "approved_server_submission", "runtime": "server",
                 "_share_current": share_current,
@@ -771,6 +806,8 @@ class MarketplaceService:
                 if key == "p":
                     row["question_type"] = (row.get("question_type")
                                             or self._problem_question_type(share))
+                row.update(self._payment_info(actor, row.get("type"), share_id, share,
+                                              row.get("owner_id")))
                 current = (self.games._share_submission_is_current(share) if key == "g"
                            else share.get("_share_current", False) if key == "s" else True)
                 matches = (current and (problem_matches(row, share) if key == "p"
@@ -833,18 +870,40 @@ class MarketplaceService:
 
     # ------------------------------------------------------------------ detail
     def item(self, actor, kind, share_id):
-        self._teacher(actor)
+        teacher_id = self._teacher(actor)
         if kind == "problem":
-            detail = self.learning.get_problem_share(actor, share_id)
             share = self._problem_share_doc(str(share_id or ""))
+            if not share:
+                raise IdentityError("공유 중인 문제를 찾을 수 없습니다.", 404, "SHARED_PROBLEM_NOT_FOUND")
+            payment = self._payment_info(actor, kind, share_id, share)
+            if not payment["can_access"]:
+                return {"id": share_id, "type": "problem", "title": share.get("title", ""),
+                        "description": share.get("description", ""), "subject": share.get("subject", ""),
+                        "unit": share.get("unit", ""), "grade_band": share.get("grade_band", ""),
+                        "tags": share.get("tags", []), "problem_count": share.get("problem_count", 1),
+                        "version": share.get("version", ""), "published_at": _iso_text(share.get("published_at")),
+                        "is_owner": share.get("owner_id") == teacher_id,
+                        "content_sha256": share.get("content_sha256", ""),
+                        "fit": self._fit(share, "problem"), **payment}
+            detail = self.learning.get_problem_share(actor, share_id)
             detail["type"] = "problem"
             detail["runtime"] = None
             detail["ready_to_run"] = None
             detail["fit"] = self._fit(share or {}, "problem")
+            detail.update(payment)
             return detail
         if kind == "game":
             share = self._game_share_doc(actor, str(share_id or ""))
             if share:
+                payment = self._payment_info(actor, kind, share_id, share)
+                if not payment["can_access"]:
+                    return {"id": share_id, "type": "game", "runtime": "static",
+                            "title": share.get("title", ""), "description": share.get("description", ""),
+                            "subject": share.get("subject", ""), "grade_band": share.get("grade_band", ""),
+                            "category": share.get("category", ""), "tags": share.get("tags", []),
+                            "version": share.get("version", ""), "published_at": _iso_text(share.get("published_at")),
+                            "is_owner": share.get("owner_id") == teacher_id, "is_published": True,
+                            "can_download": False, "can_run": False, **payment}
                 detail = self.games.get_game_share(actor, share_id)
                 detail["type"] = "game"
                 detail["subject"] = share.get("subject", "")
@@ -856,11 +915,24 @@ class MarketplaceService:
                 detail["can_run"] = detail["ready_to_run"]
                 detail["not_ready_reason"] = None
                 detail["fit"] = self._fit(share, "game")
+                detail.update(payment)
                 return detail
             service = self._server_game_service()
             if service is not None:
                 record = service.marketplace_share_record(actor, share_id)
                 doc, metadata = record["submission"], record["share"]
+                payment = self._payment_info(actor, kind, share_id,
+                                             {"marketplace_share": metadata,
+                                              "owner_id": doc.get("owner_id")}, doc.get("owner_id"))
+                if not payment["can_access"]:
+                    return {"id": share_id, "type": "game", "runtime": "server",
+                            "title": doc.get("title", ""), "description": metadata.get("description", ""),
+                            "subject": metadata.get("subject", ""), "grade_band": metadata.get("grade_band", ""),
+                            "category": doc.get("category", "서버형 게임"), "tags": metadata.get("tags", []),
+                            "version": doc.get("version", ""),
+                            "published_at": metadata.get("published_at"),
+                            "is_owner": doc.get("owner_id") == teacher_id, "is_published": True,
+                            "can_download": False, "can_run": False, **payment}
                 raw = service.read_marketplace_archive(share_id, doc)
                 from .server_game_package import inspect_server_package
                 inspected = inspect_server_package(raw)
@@ -887,6 +959,7 @@ class MarketplaceService:
                 }
                 server_share["fit"] = self._fit({**doc, **metadata,
                                                  "source_type": "approved_server_submission"}, "game")
+                server_share.update(payment)
                 return server_share
             raise IdentityError("공유 중인 게임을 찾을 수 없습니다.", 404, "SHARED_GAME_NOT_FOUND")
         raise IdentityError("자료 유형을 확인해 주세요.", 400, "INVALID_REQUEST")
@@ -949,6 +1022,7 @@ class MarketplaceService:
             share = self._problem_share_doc(share_id)
             if not share:
                 raise IdentityError("공유 중인 문제를 찾을 수 없습니다.", 404, "SHARED_PROBLEM_NOT_FOUND")
+            self._require_share_access(actor, kind, share_id)
             if expected_version and share.get("version") != expected_version:
                 raise IdentityError("요청한 버전이 현재 게시 버전과 다릅니다. 상세 화면을 새로 고쳐 주세요.",
                                     409, "VERSION_MISMATCH")
@@ -966,6 +1040,7 @@ class MarketplaceService:
         if kind == "game":
             share = self._game_share_doc(actor, share_id)
             if share:
+                self._require_share_access(actor, kind, share_id)
                 if expected_version and share.get("version") != expected_version:
                     raise IdentityError("요청한 버전이 현재 게시 버전과 다릅니다. 상세 화면을 새로 고쳐 주세요.",
                                         409, "VERSION_MISMATCH")
@@ -1003,6 +1078,7 @@ class MarketplaceService:
             if service is not None:
                 record = service.marketplace_share_record(actor, share_id)
                 doc, metadata = record["submission"], record["share"]
+                self._require_share_access(actor, kind, share_id)
                 if expected_version and doc.get("version") != expected_version:
                     raise IdentityError("요청한 버전이 현재 게시 버전과 다릅니다. 상세 화면을 새로 고쳐 주세요.",
                                         409, "VERSION_MISMATCH")
@@ -2031,6 +2107,7 @@ class MarketplaceService:
             raise IdentityError("복사할 자료 유형과 ID를 확인해 주세요.", 400, "INVALID_REQUEST")
         if not isinstance(payload.get("class_id"), str) or not payload["class_id"].strip():
             raise IdentityError("배정할 학급을 선택해 주세요.", 400, "INVALID_REQUEST")
+        self._require_share_access(actor, share_type, share_id)
         fingerprint = self._copy_fingerprint(payload)
         job = self._claim_copy_job(teacher_id, idempotency_key, fingerprint)
         if job.get("duplicate"):
@@ -2078,9 +2155,13 @@ def dispatch_marketplace_route(handler, path, *, settings, identity_provider,
             and parts[2] in {"delete", "items"})
         or (len(parts) == 4 and parts[0] == "collections" and parts[2] == "items"
             and parts[3] in {"remove", "reorder"})))
+    payment_post = handler.command == "POST" and action in {
+        "price", "payments/orders", "payments/complete", "payments/refund"}
+    webhook_post = handler.command == "POST" and action == "webhooks/portone"
     matched = ((is_get and action in {"search", "item", "download", "reports",
-                                      "collections", "collection"})
-               or report_post or collection_post)
+                                      "collections", "collection", "payments/config",
+                                      "payments/orders"})
+               or report_post or collection_post or payment_post or webhook_post)
     if not matched:
         return False
     try:
@@ -2088,6 +2169,29 @@ def dispatch_marketplace_route(handler, path, *, settings, identity_provider,
                 and handler.headers.get("Origin", "") != settings.public_origin):
             handler.send_json(403, {"error": "허용된 웹 주소에서만 요청할 수 있습니다.",
                                     "code": "ORIGIN_REJECTED"})
+            return True
+        if payment_post and handler.headers.get("Origin", "") != settings.public_origin:
+            handler.send_json(403, {"error": "결제 작업은 생각쑥쑥 사이트에서만 요청할 수 있습니다.",
+                                    "code": "ORIGIN_REJECTED"})
+            return True
+        if webhook_post:
+            try:
+                length = int(handler.headers.get("Content-Length", "0"))
+            except (TypeError, ValueError):
+                handler.send_json(400, {"error": "웹훅 요청 크기를 확인할 수 없습니다.",
+                                        "code": "PORTONE_WEBHOOK_INVALID"})
+                return True
+            if length <= 0 or length > 256 * 1024 or handler.headers.get("Transfer-Encoding"):
+                handler.send_json(413, {"error": "웹훅 요청 크기가 허용 범위를 넘었습니다.",
+                                        "code": "REQUEST_TOO_LARGE"})
+                return True
+            raw_body = handler.rfile.read(length)
+            service = marketplace_provider()
+            if service.payment_service is None:
+                raise IdentityError("결제 서비스가 준비되지 않았습니다.", 503,
+                                    "MARKETPLACE_TEST_PAYMENT_DISABLED")
+            headers = {key.lower(): value for key, value in handler.headers.items()}
+            handler.send_json(200, service.payment_service.handle_webhook(raw_body, headers))
             return True
         actor = identity_provider().session(handler.cookie_value())
         service = marketplace_provider()
@@ -2098,6 +2202,14 @@ def dispatch_marketplace_route(handler, path, *, settings, identity_provider,
                 return True
             if action == "copy-and-assign":
                 handler.send_json(200, service.copy_and_assign(actor, payload))
+            elif action == "price":
+                handler.send_json(200, service.payment_service.set_price(actor, payload))
+            elif action == "payments/orders":
+                handler.send_json(200, service.payment_service.create_order(actor, payload))
+            elif action == "payments/complete":
+                handler.send_json(200, service.payment_service.complete_order(actor, payload))
+            elif action == "payments/refund":
+                handler.send_json(200, service.payment_service.refund_order(actor, payload))
             elif action == "collections":
                 handler.send_json(200, service.create_collection(actor, payload))
             elif len(parts) == 2 and parts[0] == "collections":
@@ -2130,6 +2242,10 @@ def dispatch_marketplace_route(handler, path, *, settings, identity_provider,
         elif action == "collection":
             handler.send_json(200, service.get_collection(
                 actor, query.get("id", [""])[0]))
+        elif action == "payments/config":
+            handler.send_json(200, service.payment_service.public_config())
+        elif action == "payments/orders":
+            handler.send_json(200, service.payment_service.list_orders(actor))
         elif action == "item":
             handler.send_json(200, service.item(
                 actor, query.get("type", [""])[0], query.get("id", [""])[0]))

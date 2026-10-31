@@ -35,6 +35,7 @@
 .market-meta .chip { background: #f1f4f2; border-radius: 999px; padding: 1px 9px; }
 .market-meta .fit-chip { background: #eef4f1; color: #2d5a4b; }
 .market-meta .fit-chip:first-of-type { background: #e7ecf6; color: #2c4370; }
+.market-meta .payment-chip { background: #fff2d8; color: #785018; font-weight: 700; }
 .card-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 .card-foot .when { font-size: .78rem; color: var(--ink-soft, #51606a); }
 .mine-tag { font-size: .75rem; color: #24523f; font-weight: 700; }
@@ -53,6 +54,12 @@
 .dialog-body dd { margin: 0; }
 .dialog-body pre { background: #f4f6f4; border-radius: 10px; padding: 12px; overflow-x: auto; max-height: 260px; font-size: .82rem; }
 .dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.payment-notice { border-left: 4px solid #b7791f; background: #fff8e9; padding: 10px 12px; border-radius: 8px; line-height: 1.5; }
+.test-price-control { display: flex; align-items: end; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding: 12px; border: 1px dashed #b9a878; border-radius: 10px; }
+.test-price-control label { display: grid; gap: 5px; font-size: .9rem; }
+.test-price-control input { min-width: 150px; padding: 8px; border: 1px solid var(--line, #cfd9da); border-radius: 8px; font: inherit; }
+.payment-order { padding: 12px 0; border-bottom: 1px solid var(--line, #edf1ef); }
+.payment-order h3, .payment-order p { margin: 4px 0; }
 .file-list { margin: 6px 0 0; padding-left: 18px; }
 .file-list li { margin: 3px 0; font-size: .88rem; overflow-wrap: anywhere; }
 .share-cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }

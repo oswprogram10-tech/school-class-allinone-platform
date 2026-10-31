@@ -3,6 +3,8 @@
 !cloud/Dockerfile
 !cloud/__init__.py
 !cloud/config.py
+!cloud/direct_migration.py
+!cloud/direct_migration_routes.py
 !cloud/api_server.py
 !cloud/oidc_provider.py
 !cloud/identity.py
@@ -10,6 +12,8 @@
 !cloud/guardian_portal.py
 !cloud/guardian_routes.py
 !cloud/guardian_engagement.py
+!cloud/notifications.py
+!cloud/notifications_routes.py
 !cloud/attendance.py
 !cloud/attendance_routes.py
 !cloud/evaluation_materials_routes.py
@@ -88,6 +92,7 @@
 !cloud/server_game_routes.py
 !cloud/server_game_service.py
 !cloud/marketplace.py
+!cloud/marketplace_payments.py
 !cloud/tasks_announcements.py
 !cloud/tasks_announcements_routes.py
 !cloud/classroom_toolkit.py

@@ -431,6 +431,14 @@ EXCLUDED_RULES = (
                    note="queued deadline-notification deliveries; excluded so restore cannot resend notices"),
     CollectionRule("notificationEmailDigests", (), runtime=True,
                    note="queued daily e-mail digests and event ids; excluded so restore cannot resend e-mail"),
+    CollectionRule("marketplacePaymentOrders", (), privacy="audit",
+                   note="PortOne TEST-only order ledger; no real charges or settlement are supported; excluded from teacher data backup"),
+    CollectionRule("marketplaceEntitlements", (), privacy="identity", runtime=True,
+                   note="PortOne TEST-only access capabilities; never restored or reactivated from backup"),
+    CollectionRule("marketplacePaymentActiveOrders", (), runtime=True,
+                   note="ephemeral one-active-checkout-per-share guard; never replayed on restore"),
+    CollectionRule("marketplacePaymentWebhooks", (), privacy="audit", runtime=True,
+                   note="PortOne TEST webhook replay ledger; excluded from restore so event IDs are never replayed"),
 )
 
 # These are document-level exclusions within included collections, not rules
@@ -492,6 +500,8 @@ KNOWN_COLLECTIONS = (
     "studentLogins", "studentPortfolios", "studentProcessingPermissions", "students",
     "teacherAIAccounts", "teacherDrafts", "teacherEmails", "teacherLibraries",
     "teacherCollections", "teacherCollectionItems", "marketplaceCopyJobs",
+    "marketplacePaymentOrders", "marketplaceEntitlements", "marketplacePaymentActiveOrders",
+    "marketplacePaymentWebhooks",
     "teacherPolicies", "teacherRecovery", "teachers", "teacherSetups",
     "teacherVoiceFeedbacks", "uidMappings", "inquiryActivities", "inquiryExitTickets",
     "inquiryFiles", "inquiryGroupHistory", "inquiryGroupMembers", "inquiryGroupReflections",
