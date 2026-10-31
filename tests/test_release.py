@@ -18,7 +18,7 @@ class ReleaseTests(unittest.TestCase):
         response=request("/api/version",method="GET")
         self.assertEqual(response.status,200)
         self.assertEqual(json.loads(response.wfile.getvalue()),{"name":"생각쑥쑥","version":"4.0","tag":"v4.0","releaseName":"정식 버전 2.0"})
-        self.assertEqual(json.loads(request("/api/status",method="GET").wfile.getvalue())["version"],"3.1")
+        self.assertEqual(json.loads(request("/api/status",method="GET").wfile.getvalue())["version"],"4.0")
 
     def test_release_label_is_independent_and_bound_to_official_version(self):
         self.assertEqual(validate_release_identity(RELEASE), RELEASE)
