@@ -117,6 +117,7 @@ class ReleaseTests(unittest.TestCase):
     def test_signup_probe_accepts_only_named_synthetic_fixtures(self):
         self.assertTrue(_authorized_synthetic_school("합성 운영검증 학교 20261022-출시"))
         self.assertTrue(_authorized_synthetic_school("합성 운영검증 학교 20261030-출시검증"))
+        self.assertTrue(_authorized_synthetic_school("합성 운영검증 학교 20261031-PortOne-배포"))
         self.assertTrue(_authorized_synthetic_school("합성 운영검증 학교 20261031-게임공개검증"))
         self.assertTrue(_authorized_synthetic_school("합성 운영검증 학교 20261031_2-게임공개검증"))
         self.assertFalse(_authorized_synthetic_school("시범학교"))
