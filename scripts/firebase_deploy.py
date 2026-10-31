@@ -51,7 +51,7 @@ SOURCE_FILES = (".dockerignore", "version.json", "cloud/Dockerfile", "cloud/requ
                 "cloud/growth_timeline.py", "cloud/growth_timeline_routes.py",
                 "cloud/ai_authoring.py", "cloud/ai_authoring_routes.py",
                 "cloud/server_game_package.py", "cloud/server_game_service.py", "cloud/server_game_routes.py",
-                "cloud/marketplace.py",
+                "cloud/marketplace.py", "cloud/marketplace_payments.py",
                 "cloud/server_game_build.py", "cloud/server_game_cloud.py", "cloud/server_game_gateway.js",
                 "cloud/run-server-game.template.yaml",
                 "서버/classroom_security.js", "게임_서버/game_gateway.js", "교사용_프로그램/qrcode.min.js")

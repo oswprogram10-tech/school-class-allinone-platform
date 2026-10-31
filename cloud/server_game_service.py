@@ -29,6 +29,7 @@ import uuid
 from urllib.parse import urlsplit
 
 from .identity import IdentityError
+from .marketplace_payments import require_marketplace_access
 from .server_game_package import inspect_server_package
 from .server_game_build import cleanup_build_context, prepare_build, verified_image
 from .server_game_cloud import ready_service, runtime_identity_token, v2_service
@@ -662,6 +663,9 @@ class ServerGameService:
         if not self._marketplace_share_is_current(doc):
             raise IdentityError("공유 중인 서버형 게임을 찾을 수 없습니다.", 404,
                                 "SERVER_GAME_SHARE_NOT_FOUND")
+        require_marketplace_access(self.db, teacher_id, "game", submission_id,
+                                   {"owner_id": doc.get("owner_id"),
+                                    "marketplace_share": share})
         if not self._approval_deployment_is_current({**doc, "id": snap.id}):
             raise IdentityError("승인·배포 해시 연결을 확인할 수 없어 설치·배정할 수 없습니다.",
                                 409, "SERVER_GAME_APPROVAL_INVALID")

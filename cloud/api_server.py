@@ -13,6 +13,7 @@ from .config import Settings
 from .identity import IdentityError
 from .game_routes import dispatch_game_route
 from .marketplace import MarketplaceService, dispatch_marketplace_route
+from .marketplace_payments import MarketplacePaymentService
 from .game_content_routes import dispatch_game_content_route
 from .curriculum_routes import dispatch_curriculum_route
 from .teacher_tools_routes import dispatch_teacher_tools_route
@@ -95,7 +96,9 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
     game_service = services.game
 
     def marketplace_service():
-        return MarketplaceService(learning(), game_service(), services.server_game)
+        service = MarketplaceService(learning(), game_service(), services.server_game)
+        service.payment_service = MarketplacePaymentService(settings, service)
+        return service
     game_content_service = services.game_content
     inquiry_service = services.inquiry
     tasks_announcements_service = services.tasks_announcements

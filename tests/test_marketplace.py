@@ -259,6 +259,32 @@ class MarketplaceApiWiringTests(MarketplaceTestBase):
             self.assertEqual(status, 200, payload)
             self.assertEqual(payload[key], [])
 
+    def test_payment_config_is_safe_and_payment_writes_require_same_origin(self):
+        status, payload = self.request("/api/marketplace/payments/config")
+        self.assertEqual(status, 200, payload)
+        self.assertFalse(payload["enabled"])
+        self.assertFalse(payload["live_payments"])
+        self.assertNotIn("api_secret", payload)
+        self.assertNotIn("webhook_secret", payload)
+
+        from cloud.api_server import handler_for
+        from cloud.config import Settings
+
+        self.identity.session = lambda value: TEACHER_B if value == "synthetic-teacher" else TEACHER_A
+        handler_class = handler_for(Settings.load({}), identity_service=self.identity)
+        handler = handler_class.__new__(handler_class)
+        handler.command = "POST"
+        handler.path = "/api/marketplace/payments/orders"
+        handler.headers = {"Cookie": "__session=synthetic-teacher", "Content-Type": "application/json",
+                           "Content-Length": "2", "Origin": "https://attacker.example"}
+        handler.read_json = lambda max_bytes=0: {}
+        handler.cookie_value = lambda: "synthetic-teacher"
+        replies = []
+        handler.send_json = lambda status, body, headers=(): replies.append((status, body))
+        self.assertTrue(handler.marketplace_route(handler.path))
+        self.assertEqual(replies[0][0], 403)
+        self.assertEqual(replies[0][1]["code"], "ORIGIN_REJECTED")
+
     def test_auth_role_and_query_errors_keep_their_status(self):
         for path, cookie, expected in (
                 ("/api/marketplace/search", "", 401),

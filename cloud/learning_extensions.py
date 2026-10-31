@@ -22,6 +22,7 @@ from urllib.parse import urlsplit
 
 from .identity import IdentityError, _digest, _email_key, _timestamp
 from .marketplace import search_blob_from_fields
+from .marketplace_payments import require_marketplace_access
 from .assessment_data import REVIEW_KEYS, _compute_state, _date
 from .learning_common import iso as _iso, safe_id as _safe_id, text as _text
 from .learning_peer_review import DEFAULT_PEER_ALIASES, PeerReviewMixin
@@ -3017,6 +3018,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         share = snap.to_dict() if snap.exists else None
         if not share or share.get("status") != "published":
             raise IdentityError("공유 중인 문제를 찾을 수 없습니다.", 404, "SHARED_PROBLEM_NOT_FOUND")
+        require_marketplace_access(self.db, teacher_id, "problem", share_id, share)
         package = share.get("package")
         if not isinstance(package, dict):
             raise IdentityError("공유 자료를 확인할 수 없습니다.", 409, "SHARED_PROBLEM_INVALID")
@@ -3558,6 +3560,8 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                                     "SHARED_PROBLEM_SOURCE_REQUIRED")
             share_snap = self.db.collection("problemShares").document(_safe_id(share_id, "공유 자료 ID")).get()
             share = share_snap.to_dict() if share_snap.exists else None
+            if share:
+                require_marketplace_access(self.db, teacher_id, "problem", share_id, share)
             if (not share or share.get("status") != "published"
                     or _canonical_json(share.get("package")) != _canonical_json(pkg)):
                 raise IdentityError("문제 묶음이 철회되었거나 미리 본 버전과 다릅니다.", 409,
@@ -3585,6 +3589,8 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         if share_id:
             share_snap = self.db.collection("problemShares").document(_safe_id(share_id, "공유 자료 ID")).get()
             share = share_snap.to_dict() if share_snap.exists else None
+            if share:
+                require_marketplace_access(self.db, teacher_id, "problem", share_id, share)
             share_package = share.get("package") if share else None
             problem_index = payload.get("problem_index", 0)
             if type(problem_index) is not int or not 0 <= problem_index < PROBLEM_BUNDLE_MAX_ITEMS:

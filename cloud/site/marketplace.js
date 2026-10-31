@@ -8,11 +8,13 @@ const sessionState = $('session-state'), statusLine = $('market-status'), grid =
   moreButton = $('more-button'), detailDialog = $('detail-dialog'), detailBody = $('detail-body'),
   shareDialog = $('share-dialog'), mineDialog = $('mine-dialog'), mineBody = $('mine-body'),
   reportDialog = $('report-dialog'), reportBody = $('report-body'),
+  paymentOrdersDialog = $('payment-orders-dialog'), paymentOrdersBody = $('payment-orders-body'),
   collectionsDialog = $('collections-dialog'), collectionList = $('collection-list'),
   collectionDetail = $('collection-detail'), collectionItems = $('collection-items'),
   copyDialog = $('copy-dialog'), copyResult = $('copy-result');
 
 let actor = null;
+let paymentConfig = { enabled: false };
 let handledHash = '';
 let state = { tab: 'all', q: '', subject: '', grade: '', bundle: '', qtype: '', category: '',
   runtime: '', ready: '', standard: '', duration: '', device: '', material: '', review: '',
@@ -50,6 +52,84 @@ function fmtBytes(value) {
   if (n < 1024) return n + ' B';
   if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
   return (n / 1024 / 1024).toFixed(1) + ' MB';
+}
+function won(value) { return Number(value || 0).toLocaleString('ko-KR') + '원'; }
+
+async function loadPortOneSdk() {
+  if (window.PortOne?.requestPayment) return window.PortOne;
+  await new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://cdn.portone.io/v2/browser-sdk.js';
+    script.async = true;
+    script.onload = resolve;
+    script.onerror = () => reject(Error('PortOne 결제 화면을 불러오지 못했습니다.'));
+    document.head.append(script);
+  });
+  if (!window.PortOne?.requestPayment) throw Error('PortOne 결제 화면을 사용할 수 없습니다.');
+  return window.PortOne;
+}
+
+async function buyTestItem(detail) {
+  if (!paymentConfig.enabled) throw Error('PortOne 테스트 결제가 아직 설정되지 않았습니다.');
+  if (!window.crypto?.randomUUID) throw Error('이 브라우저에서는 안전한 주문 키를 만들 수 없습니다.');
+  const order = await call('/api/marketplace/payments/orders', {
+    type: detail.type, id: detail.id, idempotency_key: crypto.randomUUID(),
+  });
+  if (order.already_paid || order.can_access) {
+    popup('이미 이용 권한이 있습니다.');
+    await openDetail(detail.id, detail.type, { writeUrl: false });
+    return;
+  }
+  const portOne = await loadPortOneSdk();
+  const returnUrl = new URL(location.href);
+  returnUrl.searchParams.set('marketplace_payment_order', order.order_id);
+  const result = await portOne.requestPayment({
+    storeId: paymentConfig.store_id,
+    channelKey: paymentConfig.channel_key,
+    paymentId: order.payment_id,
+    orderName: order.title,
+    totalAmount: order.amount_krw,
+    currency: 'CURRENCY_KRW',
+    payMethod: 'CARD',
+    redirectUrl: returnUrl.href,
+  });
+  if (result?.code) throw Error(result.message || '테스트 결제가 완료되지 않았습니다.');
+  const paymentId = result?.paymentId || order.payment_id;
+  const confirmed = await call('/api/marketplace/payments/complete', {
+    order_id: order.order_id, payment_id: paymentId,
+  });
+  popup(confirmed.status === 'paid'
+    ? 'PortOne 테스트 결제를 확인하고 이용 권한을 부여했습니다.'
+    : '결제 상태를 확인했습니다.');
+  await search(true);
+  await openDetail(detail.id, detail.type, { writeUrl: false });
+}
+
+async function finishReturnedPayment() {
+  const params = new URLSearchParams(location.search);
+  const orderId = params.get('marketplace_payment_order');
+  if (!orderId) return;
+  const paymentId = params.get('paymentId');
+  const providerCode = params.get('code');
+  params.delete('marketplace_payment_order');
+  params.delete('paymentId'); params.delete('code'); params.delete('message');
+  history.replaceState(null, '', location.pathname + (params.size ? '?' + params : '') + location.hash);
+  if (providerCode) {
+    popup('PortOne에서 결제가 완료되지 않았습니다. 주문 내역에서 상태를 확인할 수 있습니다.', true);
+    return;
+  }
+  if (!paymentId) {
+    popup('결제 확인 정보가 돌아오지 않았습니다. 테스트 결제 내역에서 상태를 확인해 주세요.', true);
+    return;
+  }
+  try {
+    const result = await call('/api/marketplace/payments/complete', {
+      order_id: orderId, payment_id: paymentId,
+    });
+    popup(result.status === 'paid'
+      ? 'PortOne 테스트 결제를 확인하고 이용 권한을 부여했습니다.'
+      : '결제 상태를 확인했습니다.');
+  } catch (error) { popup(error.message, true); }
 }
 
 /* URL state: everything lives in the hash so refresh/back/login-return keep it. */
@@ -121,6 +201,9 @@ async function boot() {
     return;
   }
   sessionState.textContent = (actor.name || '교사') + ' · 로그인됨';
+  try { paymentConfig = await call('/api/marketplace/payments/config'); }
+  catch { paymentConfig = { enabled: false }; }
+  await finishReturnedPayment();
   try {
     const reportAccess = await call('/api/marketplace/reports');
     $('open-reports').hidden = reportAccess.reviewer !== true;
@@ -266,6 +349,11 @@ function card(item) {
       ready.textContent = item.ready_to_run ? '온라인 실행 준비됨' : (item.not_ready_reason || '소스 패키지만 제공');
     }
     meta.append(ready);
+  }
+  if (item.payment_required) {
+    const chip = document.createElement('span'); chip.className = 'chip payment-chip';
+    chip.textContent = item.can_access ? '테스트 구매 완료' : `테스트 가격 ${won(item.price_krw)}`;
+    meta.append(chip);
   }
   for (const text of fitChips(item)) {
     const chip = document.createElement('span'); chip.className = 'chip fit-chip'; chip.textContent = text; meta.append(chip);
@@ -430,6 +518,8 @@ function renderDetail(detail) {
       : '소스 패키지만 제공 — 파일 수령과 온라인 실행은 별도이며 실행에는 승인된 실행 환경이 필요합니다.']);
     rows.push(['패키지', `${fmtBytes(detail.package_bytes)} · 파일 ${detail.file_count ?? '?'}개 · 해시 ${(detail.package_hash || '').slice(0, 16)}…`]);
   }
+  if (detail.payment_required)
+    rows.push(['이용 권한', detail.can_access ? `테스트 구매 완료 · ${won(detail.price_krw)}` : `테스트 구매 필요 · ${won(detail.price_krw)}`]);
   for (const [key, value] of rows) {
     if (!value) continue;
     const dt = document.createElement('dt'); dt.textContent = key;
@@ -438,6 +528,24 @@ function renderDetail(detail) {
   }
   detailBody.append(meta);
   renderFit(detail);
+
+  if (detail.payment_required && !detail.can_access) {
+    const notice = document.createElement('p');
+    notice.className = 'payment-notice';
+    notice.textContent = '게시자에게 설정된 PortOne 테스트 가격입니다. 서버에서 결제가 확인되기 전에는 본문·게임 파일을 열거나 복사할 수 없습니다. 실제 판매·정산은 지원하지 않습니다.';
+    detailBody.append(notice);
+    const actions = document.createElement('div'); actions.className = 'dialog-actions';
+    if (detail.purchase_available && paymentConfig.enabled) {
+      actions.append(actionButton(`테스트로 구매 · ${won(detail.price_krw)}`, true,
+        async () => buyTestItem(detail)));
+    } else {
+      const disabled = document.createElement('p');
+      disabled.textContent = 'PortOne 테스트 결제가 구성되지 않아 구매할 수 없습니다.';
+      actions.append(disabled);
+    }
+    detailBody.append(actions);
+    return;
+  }
 
   if (isProblem && detail.package) {
     const heading = document.createElement('h3'); heading.textContent = '문항 본문·정답·평가 기준';
@@ -477,6 +585,23 @@ function renderDetail(detail) {
 
   const actions = document.createElement('div'); actions.className = 'dialog-actions';
   const kind = isProblem ? 'problem' : 'game';
+  if (detail.is_owner && paymentConfig.enabled) {
+    const priceControl = document.createElement('div'); priceControl.className = 'test-price-control';
+    const label = document.createElement('label'); label.textContent = '테스트 가격(100~100,000원) ';
+    const input = document.createElement('input'); input.type = 'number'; input.min = '100'; input.max = '100000';
+    input.step = '100'; input.value = detail.price_krw || ''; input.placeholder = '비워 두면 무료';
+    label.append(input); priceControl.append(label);
+    priceControl.append(actionButton('테스트 가격 저장', false, async () => {
+      const raw = input.value.trim();
+      const price = raw ? Number(raw) : null;
+      if (price !== null && (!Number.isInteger(price) || price < 100 || price > 100000))
+        throw Error('100원~100,000원 사이의 정수를 입력해 주세요.');
+      await call('/api/marketplace/price', { type: kind, id: detail.id, price_krw: price });
+      popup(price === null ? '테스트 가격을 해제했습니다.' : 'PortOne 테스트 가격을 설정했습니다. 실제 결제가 아닙니다.');
+      await search(true); await openDetail(detail.id, detail.type, { writeUrl: false });
+    }));
+    detailBody.append(priceControl);
+  }
   if (isProblem) {
     actions.append(actionButton('내 문제은행에 담기', true, async () => {
       const confirmed = window.confirm('이 자료를 내 문제은행에 독립 사본으로 가져올까요? 상세 내용을 확인했습니다.');
@@ -890,6 +1015,55 @@ detailDialog.addEventListener('close', () => {
 });
 $('mine-close').addEventListener('click', () => mineDialog.close());
 $('open-collections').addEventListener('click', openCollections);
+$('open-payment-orders').addEventListener('click', async () => {
+  paymentOrdersDialog.showModal();
+  paymentOrdersBody.replaceChildren(Object.assign(document.createElement('p'), {
+    textContent: '테스트 결제 내역을 불러오는 중입니다…' }));
+  try {
+    const result = await call('/api/marketplace/payments/orders');
+    paymentOrdersBody.replaceChildren();
+    const intro = document.createElement('p');
+    intro.className = 'payment-notice';
+    intro.textContent = result.live_payments === false
+      ? '이 내역은 PortOne 테스트 결제입니다. 실제 판매 대금이나 판매자 정산이 발생하지 않습니다.'
+      : '결제 내역';
+    paymentOrdersBody.append(intro);
+    const orders = result.orders || [];
+    if (!orders.length) {
+      paymentOrdersBody.append(Object.assign(document.createElement('p'), {
+        textContent: '아직 결제 주문이 없습니다.' }));
+      return;
+    }
+    for (const order of orders) {
+      const box = document.createElement('section'); box.className = 'payment-order';
+      const title = document.createElement('h3'); title.textContent = order.title || '자료';
+      const status = ({ pending: '결제 대기', paid: '이용 가능', refund_pending: '환불 확인 중',
+        refunded: '환불 완료' })[order.status] || order.status;
+      const summary = document.createElement('p');
+      summary.textContent = `${won(order.amount_krw)} · ${status} · ${fmtDate(order.created_at)}`;
+      box.append(title, summary);
+      if (order.status === 'paid') {
+        box.append(actionButton('테스트 결제 환불', false, async () => {
+          const reason = window.prompt('환불 사유를 5~500자로 입력해 주세요.');
+          if (!reason || reason.trim().length < 5) return;
+          if (!window.confirm(`${won(order.amount_krw)} 테스트 결제를 환불할까요? 확인된 환불은 이용 권한도 회수됩니다.`)) return;
+          const updated = await call('/api/marketplace/payments/refund', {
+            order_id: order.order_id, reason: reason.trim(),
+          });
+          popup(updated.status === 'refunded'
+            ? '테스트 결제를 환불하고 이용 권한을 회수했습니다.'
+            : '환불을 요청했습니다. PortOne 확인이 끝나면 이용 권한을 회수합니다.');
+          $('open-payment-orders').click();
+          if (state.detail) await openDetail(state.detail, state.detailType, { writeUrl: false });
+        }));
+      }
+      paymentOrdersBody.append(box);
+    }
+  } catch (error) {
+    paymentOrdersBody.replaceChildren(Object.assign(document.createElement('p'), { textContent: error.message }));
+  }
+});
+$('payment-orders-close').addEventListener('click', () => paymentOrdersDialog.close());
 $('collections-close').addEventListener('click', () => collectionsDialog.close());
 $('collection-form').addEventListener('submit', async event => {
   event.preventDefault();

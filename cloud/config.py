@@ -29,6 +29,19 @@ class Settings:
     admin_api_url: str = ""
     admin_service_account_email: str = ""
     service_url: str = ""
+    marketplace_payment_mode: str = "off"
+    portone_store_id: str = ""
+    portone_channel_key: str = ""
+    portone_api_secret: str = ""
+    portone_webhook_secret: str = ""
+
+    @property
+    def marketplace_payment_test_ready(self):
+        return (self.marketplace_payment_mode == "test"
+                and bool(self.portone_store_id)
+                and bool(self.portone_channel_key)
+                and bool(self.portone_api_secret)
+                and bool(self.portone_webhook_secret))
 
     @classmethod
     def load(cls, environment=None):
@@ -108,12 +121,19 @@ class Settings:
             admin_url = urlsplit(admin_api_url)
             if admin_url.scheme != "http" or admin_url.hostname not in {"127.0.0.1", "localhost", "::1"}:
                 raise ValueError("Emulator admin API must use local loopback HTTP")
+        payment_mode = env.get("THINKGROW_MARKETPLACE_PAYMENT_MODE", "off").strip().lower()
+        if payment_mode not in {"off", "test"}:
+            raise ValueError("Marketplace payments support only off or test mode; live payments are disabled")
         return cls(mode, project, port, origin.rstrip("/"),
                    env.get("FIREBASE_WEB_API_KEY", ""), env.get("THINKGROW_TEACHER_SIGNUP_INVITE", ""),
                    env.get("FIREBASE_AUTH_EMULATOR_HOST", EMULATOR_HOSTS["FIREBASE_AUTH_EMULATOR_HOST"]),
                    env.get("FIRESTORE_EMULATOR_HOST", EMULATOR_HOSTS["FIRESTORE_EMULATOR_HOST"]),
                    state, env.get("THINKGROW_PRODUCTION_VERIFIED") == "1", mode == "cloud", mode == "cloud",
-                   signup_mode, admin_api_url, admin_service_account_email, service_url)
+                   signup_mode, admin_api_url, admin_service_account_email, service_url,
+                   payment_mode, env.get("THINKGROW_PORTONE_STORE_ID", "").strip(),
+                   env.get("THINKGROW_PORTONE_CHANNEL_KEY", "").strip(),
+                   env.get("THINKGROW_PORTONE_API_SECRET", "").strip(),
+                   env.get("THINKGROW_PORTONE_WEBHOOK_SECRET", "").strip())
 
     def status(self):
         ready = (self.mode == "cloud" and self.service_state == "active" and self.production_verified
@@ -144,6 +164,7 @@ class Settings:
                 "evaluation_materials": True,
                 "games": True,
                 "vote": True,
+                "marketplace_test_payments": self.marketplace_payment_test_ready,
             },
             "message": "온라인 서비스를 이용할 수 있습니다. 교사별 학교 확인과 개인정보 설정은 최초 로그인 후 진행합니다." if ready else "온라인 운영 검증을 준비하고 있습니다. 교사별 최초 설정과 서비스 전체 운영 상태는 따로 관리됩니다."
         }
