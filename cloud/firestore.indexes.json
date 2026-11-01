@@ -8,7 +8,8 @@
     {"collectionGroup": "problemShares", "queryScope": "COLLECTION", "fields": [{"fieldPath": "status", "order": "ASCENDING"}, {"fieldPath": "published_at", "order": "DESCENDING"}]},
     {"collectionGroup": "gameShares", "queryScope": "COLLECTION", "fields": [{"fieldPath": "status", "order": "ASCENDING"}, {"fieldPath": "published_at", "order": "DESCENDING"}]},
     {"collectionGroup": "gameSubmissions", "queryScope": "COLLECTION", "fields": [{"fieldPath": "status", "order": "ASCENDING"}, {"fieldPath": "created_at", "order": "DESCENDING"}]},
-    {"collectionGroup": "classroomDiagnosticEvents", "queryScope": "COLLECTION", "fields": [{"fieldPath": "session_id", "order": "ASCENDING"}, {"fieldPath": "sequence", "order": "ASCENDING"}]}
+    {"collectionGroup": "classroomDiagnosticEvents", "queryScope": "COLLECTION", "fields": [{"fieldPath": "session_id", "order": "ASCENDING"}, {"fieldPath": "sequence", "order": "ASCENDING"}]},
+    {"collectionGroup": "aiAuthoringJobs", "queryScope": "COLLECTION", "fields": [{"fieldPath": "owner_id", "order": "ASCENDING"}, {"fieldPath": "created_at", "order": "ASCENDING"}]}
   ],
   "fieldOverrides": []
 }

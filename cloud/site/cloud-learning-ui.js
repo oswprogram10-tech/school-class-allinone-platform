@@ -707,7 +707,7 @@ const CloudLearningUI = (() => {
       mediaId=result.media_id; read.disabled=!available;
       if(typeof onMediaAttached==='function') onMediaAttached(mediaId,'ocr_photo'); notice('사진을 등록했습니다. 답안 저장·제출은 별도로 해 주세요.');
     },true),read,button('확인한 초안을 답안 상자에 넣기',()=> {
-      const answer=parent.querySelector('textarea.answer');
+      const answer=parent.parentElement.querySelector('textarea.answer');
       if(!answer||answer.disabled) throw new Error('편집할 답안 상자를 찾을 수 없습니다.');
       if(!transcript.value.trim()) throw new Error('확인한 초안을 입력해 주세요.');
       answer.value=(answer.value?answer.value+'\n':'')+transcript.value.trim(); answer.dispatchEvent(new Event('input',{bubbles:true}));

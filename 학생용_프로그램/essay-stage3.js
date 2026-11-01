@@ -188,38 +188,29 @@ function renderTouchCanvas(parent, assignmentId, onMediaAttached) {
   const altText = field(cardBox, '그림 설명 (키보드 또는 글 대안)', 'drawing_alt', '', 'text');
   altText.placeholder = '그림으로 나타낸 핵심 내용을 간단히 적어 보세요.';
 
-  // Storage key isolated by student identity and assignment
-  function getDraftKey() {
-    const ident = document.getElementById('identity')?.textContent || 'student';
-    return `tg3_canvas_draft_${ident}_${assignmentId}`;
-  }
-
+  // Drawing drafts share authenticated, encrypted device storage with text drafts.
+  const draftAssignment = 'canvas:' + assignmentId;
+  let drawingWrites = Promise.resolve();
   function saveDraftLocal() {
-    try {
-      localStorage.setItem(getDraftKey(), JSON.stringify({
-        dataUrl: canvas.toDataURL(),
-        alt: altText.value,
-        strokes: strokes
-      }));
-    } catch {}
+    if (typeof EssayOffline === 'undefined' || !EssayOffline.ready()) return;
+    const record = {dataUrl: canvas.toDataURL(), alt: altText.value, strokes: JSON.parse(JSON.stringify(strokes)),
+      revision: crypto.randomUUID(), updatedAt: Date.now()};
+    drawingWrites = drawingWrites.catch(() => {}).then(() => EssayOffline.put(draftAssignment, 'drawing', record));
+    drawingWrites.catch(() => notice('그림의 기기 보관에 실패했습니다. 서버에 등록해 주세요.', true));
   }
-
-  function restoreDraftLocal() {
-    try {
-      const raw = localStorage.getItem(getDraftKey());
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed.alt) altText.value = parsed.alt;
-        if (parsed.dataUrl) {
-          const img = new Image();
-          img.src = parsed.dataUrl;
-          img.onload = () => { ctx.drawImage(img, 0, 0); };
-        }
-        if (Array.isArray(parsed.strokes)) strokes = parsed.strokes;
-      }
-    } catch {}
+  async function restoreDraftLocal() {
+    if (typeof EssayOffline === 'undefined' || !EssayOffline.ready()) return;
+    const parsed = (await EssayOffline.list(draftAssignment))[0];
+    if (!parsed) return;
+    if (parsed.alt) altText.value = parsed.alt;
+    if (parsed.dataUrl) {
+      const img = new Image();
+      img.onload = () => { ctx.drawImage(img, 0, 0); };
+      img.src = parsed.dataUrl;
+    }
+    if (Array.isArray(parsed.strokes)) strokes = parsed.strokes;
   }
-  restoreDraftLocal();
+  restoreDraftLocal().catch(() => notice('그림 보관본을 열지 못했습니다.', true));
   altText.oninput = saveDraftLocal;
 
   // Upload/Attach Button
@@ -472,7 +463,7 @@ function renderOcrPhotoComponent(parent, assignmentId, onMediaAttached) {
     if (typeof onMediaAttached === 'function') {
       onMediaAttached(uploadedMediaId, 'ocr_photo');
     }
-    const ansBox = document.querySelector('textarea[name="answer"], textarea.essay-answer-box, #answer_body');
+    const ansBox = parent.parentElement.querySelector('textarea.answer[name="body"]');
     if (ansBox) {
       ansBox.value = ansBox.value ? ansBox.value + '\n' + txt : txt;
       ansBox.dispatchEvent(new Event('input', { bubbles: true }));
@@ -610,7 +601,7 @@ function renderVoiceFeedbackDisplay(parent, voiceFeedback) {
   if (voiceFeedback.media_id) {
     const audio = el('audio', null, {
       controls: true,
-      src: `/api/media-download?id=${encodeURIComponent(voiceFeedback.media_id)}`,
+      src: `/api/essay/media-download?id=${encodeURIComponent(voiceFeedback.media_id)}`,
       style: 'width: 100%; margin: 8px 0;'
     });
     cardBox.append(audio);
@@ -825,7 +816,7 @@ function renderStage3TeacherTools(parent, assignmentId, studentId, studentName) 
 
   const saveSpBtn = button('지원 프로필 저장', async () => {
     try {
-      const clsId = window.classId;
+      const clsId = classId;
       if (!clsId) {
         notice('학급 정보를 찾을 수 없습니다.');
         return;

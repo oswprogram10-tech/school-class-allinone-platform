@@ -1,6 +1,9 @@
 import http.client
 import json
 import mimetypes
+import re
+import secrets
+from http.cookies import SimpleCookie
 from pathlib import Path
 import select
 import socket
@@ -23,6 +26,39 @@ PROHIBITED_STATIC_NAMES = {
     "package-lock.json", "server.js", "node_modules",
 }
 RELAY_SLOTS = threading.BoundedSemaphore(128)
+
+
+STATIC_CAPABILITIES = {}
+STATIC_CAPABILITY_LOCK = threading.Lock()
+
+def static_capability(handler, runtime, key):
+    now = time.monotonic()
+    token = secrets.token_urlsafe(32)
+    with STATIC_CAPABILITY_LOCK:
+        for value, row in list(STATIC_CAPABILITIES.items()):
+            if row['expires'] <= now: STATIC_CAPABILITIES.pop(value, None)
+        if len(STATIC_CAPABILITIES) >= 1024:
+            STATIC_CAPABILITIES.pop(next(iter(STATIC_CAPABILITIES)))
+        STATIC_CAPABILITIES[token] = {'expires': now + 1800, 'runtime': runtime,
+            'key': key, 'scope': dict(runtime.states[key].get('scope') or {}),
+            'cookie': handler.headers.get('Cookie', ''), 'local': handler.local_teacher()}
+    return token
+
+def static_asset_headers(handler, runtime, key, path):
+    if not path.startswith('/__assets/'):
+        return None
+    parts = path.split('/', 3)
+    if len(parts) != 4: raise RuntimeErrorResponse('잘못된 게임 자산 경로입니다.', 403)
+    with STATIC_CAPABILITY_LOCK:
+        row = STATIC_CAPABILITIES.get(parts[2])
+    if (not row or row['expires'] <= time.monotonic() or row['runtime'] is not runtime
+            or row['key'] != key or row['scope'] != (runtime.states[key].get('scope') or {})):
+        raise RuntimeErrorResponse('게임 입장이 만료되었습니다. 다시 열어 주세요.', 403)
+    headers = handler.headers.copy() if hasattr(handler.headers, 'copy') else dict(handler.headers)
+    for name in list(headers):
+        if name.lower() == 'cookie': del headers[name]
+    if row['cookie']: headers['Cookie'] = row['cookie']
+    return '/' + parts[3], headers
 
 
 def resolve_route(path, registry=None):
@@ -137,12 +173,19 @@ def relay(handler, runtime, authorize):
     if not RELAY_SLOTS.acquire(blocking=False):
         handler.json_response(503, {"error": "게임 연결 수가 많습니다. 잠시 후 다시 시도해 주세요."})
         return True
-    if not handler.same_origin():
-        handler.json_response(403, {"error": "다른 사이트의 게임 요청은 허용하지 않습니다."})
+    desc = registry.get(key) if registry else None
+    asset = None
+    try:
+        if desc is not None and desc.runtime_type == 'static':
+            asset = static_asset_headers(handler, runtime, key, path)
+        if not handler.same_origin() and not (asset and handler.headers.get('Origin') == 'null' and handler.command in {'GET', 'HEAD'}):
+            raise RuntimeErrorResponse('다른 사이트의 게임 요청은 허용하지 않습니다.', 403)
+        if asset: path = asset[0]
+    except RuntimeErrorResponse as error:
+        handler.json_response(error.status, {'error': str(error)})
         RELAY_SLOTS.release()
         return True
 
-    desc = registry.get(key) if registry else None
     is_ws_req = handler.headers.get("Upgrade", "").lower() == "websocket"
     is_sse_req = "text/event-stream" in handler.headers.get("Accept", "").lower()
 
@@ -151,15 +194,19 @@ def relay(handler, runtime, authorize):
             check_transport_allowed(desc, key, is_ws=is_ws_req, is_sse=is_sse_req)
             if handler.command not in {"GET", "HEAD"}:
                 raise RuntimeErrorResponse("지원하지 않는 요청입니다.", 405)
-            role = authorize(key)
+            original_headers = handler.headers
+            try:
+                if asset: handler.headers = asset[1]
+                role = authorize(key)
+            finally:
+                handler.headers = original_headers
             if is_teacher_only_path(key, path, desc) and role != "teacher":
                 raise RuntimeErrorResponse("교사 전용 경로에는 학생이 접근할 수 없습니다.", 403)
             if role != "teacher":
                 allowed_roles = desc.permissions.get("allowed_roles", ["teacher", "student"])
                 if role not in allowed_roles:
                     raise RuntimeErrorResponse("이 게임 모듈에 접근할 권한이 없습니다.", 403)
-            if role == 'teacher' and handler.local_teacher() and not runtime.states[key]['scope']:
-                handler.set_session('teacher')
+            establish_teacher_session = role == 'teacher' and handler.local_teacher() and not runtime.states[key]['scope']
             rel = path.split("?", 1)[0].lstrip("/")
             if not rel or rel.endswith("/"):
                 rel = (rel + (desc.entry_file or "index.html")).lstrip("/")
@@ -200,10 +247,15 @@ def relay(handler, runtime, authorize):
 
             handler._game_response_started = True
             handler.send_response(200)
+            if establish_teacher_session:
+                handler.set_session('teacher')
             handler.send_header("Content-Type", content_type)
             handler.send_header("Content-Security-Policy", "sandbox allow-scripts allow-forms; default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self'; frame-ancestors 'self'")
             handler.send_header("X-Content-Type-Options", "nosniff")
-            handler.send_header("Cross-Origin-Resource-Policy", "same-origin")
+            handler.send_header("Cross-Origin-Resource-Policy", "cross-origin")
+            handler.send_header("Access-Control-Allow-Origin", "null")
+            handler.send_header("Cache-Control", "private, no-store")
+            handler.send_header("Vary", "Origin")
             handler.send_header("Referrer-Policy", "no-referrer")
             handler.send_header("Connection", "close")
             handler.close_connection = True
@@ -225,10 +277,16 @@ def relay(handler, runtime, authorize):
                                'Object.defineProperty(storage,"length",{get:()=>values.size});'
                                'Object.defineProperty(window,"localStorage",{configurable:true,value:storage});'
                                '})();</script>')
-                script += '<script src="/game-gateway.js"></script>'
+
                 script = script.encode('utf-8')
                 data = data.replace(b"<head>", b"<head>" + script, 1)
 
+            if ext == '.html' and handler.command != 'HEAD':
+                token = static_capability(handler, runtime, key)
+                prefix = '/play/' + key + '/__assets/' + token + '/'
+                # Relative assets/imports keep this capability prefix as their base.
+                data = re.sub(rb'((?:src|href)=["\'])(?!https?:|data:|blob:|//|#)([^"\']+)',
+                    lambda m: m[1] + (prefix + m[2].decode('utf-8').removeprefix('./').lstrip('/')).encode('utf-8'), data)
             handler.send_header("Content-Length", str(len(data)))
             handler.end_headers()
             if handler.command != "HEAD":
@@ -262,6 +320,14 @@ def relay(handler, runtime, authorize):
             headers = {k: v for k, v in handler.headers.items()
                        if k.lower() not in STRIP_HEADERS
                        and not k.lower().startswith("x-classroom-")}
+            if key == 'edu-runner-3d':
+                from http.cookies import SimpleCookie, CookieError
+                try:
+                    incoming = SimpleCookie(handler.headers.get('Cookie', ''))
+                    if 'tg_edu_session' in incoming:
+                        headers['Cookie'] = 'er_session=' + incoming['tg_edu_session'].coded_value
+                except CookieError:
+                    pass
             headers["Host"] = handler.headers.get("Host", "")
             headers["X-Classroom-Proxy"] = runtime.ticket(key, role, handler.command, path)
             headers["X-Classroom-Role"] = role
@@ -284,8 +350,9 @@ def relay(handler, runtime, authorize):
             body = handler.rfile.read(length) if length else None
             if length:
                 headers["Content-Length"] = str(length)
-            connection_type = http.client.HTTPSConnection if runtime.protocol() == "https" else http.client.HTTPConnection
-            kwargs = {"context": runtime.client_context()} if runtime.protocol() == "https" else {}
+            protocol = runtime.upstream_protocol(key) if hasattr(runtime, "upstream_protocol") else runtime.protocol()
+            connection_type = http.client.HTTPSConnection if protocol == "https" else http.client.HTTPConnection
+            kwargs = {"context": runtime.client_context()} if protocol == "https" else {}
             conn = connection_type("127.0.0.1", port, timeout=8, **kwargs)
             conn.request(handler.command, path, body=body, headers=headers)
             response = conn.getresponse()
@@ -330,6 +397,26 @@ def relay(handler, runtime, authorize):
         for name, value in response.getheaders():
             if name.lower() not in HOP | {"content-length", "set-cookie", "access-control-allow-origin"}:
                 handler.send_header(name, value)
+        if key == 'edu-runner-3d':
+            from http.cookies import SimpleCookie, CookieError
+            for name, value in response.getheaders():
+                if name.lower() != 'set-cookie':
+                    continue
+                try:
+                    native = SimpleCookie(value)
+                    if 'er_session' not in native:
+                        continue
+                    item = native['er_session']
+                    scoped = SimpleCookie()
+                    scoped['tg_edu_session'] = item.value
+                    scoped['tg_edu_session']['path'] = '/play/edu-runner-3d/'
+                    scoped['tg_edu_session']['httponly'] = True
+                    scoped['tg_edu_session']['samesite'] = 'Lax'
+                    if runtime.protocol() == 'https': scoped['tg_edu_session']['secure'] = True
+                    if item['max-age']: scoped['tg_edu_session']['max-age'] = item['max-age']
+                    handler.send_header('Set-Cookie', scoped['tg_edu_session'].OutputString())
+                except CookieError:
+                    pass
         handler.send_header("Connection", "close")
         handler.close_connection = True
         if html and handler.command != "HEAD":

@@ -28,9 +28,9 @@ test('actual bundled engines: admission, role boundaries, snapshot and restart',
   else if(action==='authorize'||action==='lease'){
    if(revoked){res.writeHead(403);res.end(JSON.stringify({error:'revoked'}));return;}
    const classId=classes.get(p.session)||'synthetic-class',scopeKey=p.game_id+'__'+classId;
-   result=action==='lease'?{fence:1,state:p.load?states.get(scopeKey)||null:null}:
+   result=action==='lease'?{fence:1,run_id:'synthetic-run',state:p.load?states.get(scopeKey)||null:null}:
     {game_id:p.game_id,class_id:classId,role:p.session==='student-session'?'student':'teacher',actor_id:p.session==='student-session'?'synthetic-student':'synthetic-teacher',display_name:'합성 시험'};
-  }else if(action==='checkpoint'){states.set(p.game_id+'__'+p.class_id,p.state);result={saved:true};}
+  }else if(action==='renew_lease'){result={fence:1};}else if(action==='checkpoint'){states.set(p.game_id+'__'+p.class_id,p.state);result={saved:true};}
   else throw Error('Unexpected bridge action');
   res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify(result));
  });

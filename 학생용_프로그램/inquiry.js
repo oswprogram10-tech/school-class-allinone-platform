@@ -11,6 +11,7 @@
   let selectedCategory = '생각';
   let pollInterval = null;
   let isEditingConclusion = false;
+  let conclusionDirty = false;
 
   function notice(message, isError = false) {
     const el = $('notice');
@@ -144,6 +145,7 @@
 
     // Shared Conclusion Textarea
     const concText = $('sharedConclusionText');
+    concText?.addEventListener('input', () => { conclusionDirty = true; });
     concText?.addEventListener('focus', () => {
       isEditingConclusion = true;
     });
@@ -216,7 +218,7 @@
     try {
       workspaceData = await api(`/api/inquiry/workspace?activity_id=${currentActivityId}`);
       currentGroupId = workspaceData.group?.id;
-      expectedVersion = workspaceData.shared_notes?.version || 1;
+      if (!conclusionDirty) expectedVersion = workspaceData.shared_notes?.version || 1;
       renderWorkspace();
     } catch (err) {
       notice(err.message, true);
@@ -232,7 +234,7 @@
         // If versions changed or cards changed
         const oldVersion = workspaceData?.shared_notes?.version;
         workspaceData = fresh;
-        expectedVersion = fresh.shared_notes?.version || 1;
+        if (!isEditingConclusion && !conclusionDirty) expectedVersion = fresh.shared_notes?.version || 1;
 
         // Render cards and status
         renderActivityStatus();
@@ -240,7 +242,7 @@
         renderMission();
 
         // Update conclusion only if user is NOT currently typing in the box
-        if (!isEditingConclusion && oldVersion !== expectedVersion) {
+        if (!isEditingConclusion && !conclusionDirty && oldVersion !== expectedVersion) {
           $('sharedConclusionText').value = fresh.shared_notes?.conclusion || '';
           $('syncStatusNotice').textContent = `버전 ${expectedVersion} (동기화됨)`;
         }
@@ -370,7 +372,7 @@
   }
 
   function renderSharedConclusion() {
-    if (!isEditingConclusion) {
+    if (!isEditingConclusion && !conclusionDirty) {
       $('sharedConclusionText').value = workspaceData.shared_notes?.conclusion || '';
       $('syncStatusNotice').textContent = `버전 ${expectedVersion} (동기화됨)`;
     }
@@ -614,12 +616,15 @@
       });
 
       if (res.conflict) {
-        notice('다른 모둠원이 내용을 먼저 수정하여 최신 내용으로 갱신했습니다.', true);
-        expectedVersion = res.current_version;
-        $('sharedConclusionText').value = res.shared_notes?.conclusion || '';
-        $('syncStatusNotice').textContent = `버전 ${expectedVersion} (충돌 후 갱신)`;
+        notice('다른 모둠원이 먼저 저장했습니다. 작성 중인 글을 유지했으니 최신 내용과 비교해 주세요.', true);
+        const serverConclusion = res.shared_notes?.conclusion || '';
+        if (confirm('다른 모둠원의 최신 결론:\n' + serverConclusion + '\n\n현재 작성한 글과 비교한 뒤, 현재 글을 다음 버전으로 저장할 준비가 되었나요? 확인 후 저장 버튼을 다시 눌러 주세요.')) {
+          expectedVersion = res.current_version;
+        }
+        $('syncStatusNotice').textContent = `버전 ${expectedVersion} (충돌 확인 필요)`;
       } else {
         expectedVersion = res.version;
+        conclusionDirty = $('sharedConclusionText').value.trim() !== conclusion;
         notice('모둠 합의 결론이 안전하게 저장되었습니다.');
         $('syncStatusNotice').textContent = `버전 ${expectedVersion} (저장 완료)`;
       }

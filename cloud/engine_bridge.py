@@ -154,7 +154,31 @@ class EngineBridge:
             if not hmac.compare_digest(hashlib.sha256(raw).hexdigest(), record["sha256"]):
                 raise IdentityError("게임 복구 자료 검증에 실패했습니다.", 503, "ENGINE_CHECKPOINT_INVALID")
             snapshot = json.loads(raw)
-        return {"fence": fence, "state": snapshot}
+        room = self.db.collection('gameRooms').document(lease_id).get().to_dict() or {}
+        return {"fence": fence, "state": snapshot, "run_id": room.get('run_id')}
+
+    def renew_lease(self, payload):
+        """Internal-only renewal for an existing fenced class runtime."""
+        gid, cid = payload.get('game_id'), _safe_id(payload.get('class_id'), '학급')
+        if gid not in ENGINES:
+            raise IdentityError('게임을 확인해 주세요.', 404, 'ENGINE_NOT_FOUND')
+        runtime = _safe_id(payload.get('runtime_id'), '실행 ID')
+        ref = self.db.collection('engineLeases').document(gid + '__' + cid)
+        room_ref = self.db.collection('gameRooms').document(gid + '__' + cid)
+        now = datetime.now(timezone.utc)
+        @self.identity._transactional
+        def renew(tx):
+            snap, room = ref.get(transaction=tx), room_ref.get(transaction=tx)
+            lease, state = (snap.to_dict() or {}), (room.to_dict() or {})
+            if (not snap.exists or lease.get('runtime_id') != runtime
+                    or lease.get('fence') != payload.get('fence')
+                    or (_timestamp(lease.get('expires_at')) or 0) <= now.timestamp()
+                    or not room.exists or state.get('status') != 'running'
+                    or state.get('run_id') != payload.get('run_id')):
+                raise IdentityError('게임 실행 권한이 종료되었습니다.', 409, 'ENGINE_LEASE_LOST')
+            tx.update(ref, {'expires_at': now + timedelta(seconds=30)})
+            return {'fence': lease['fence']}
+        return renew(self.db.transaction())
 
     def checkpoint(self, payload):
         gid = payload.get("game_id"); cid = _safe_id(payload.get("class_id"), "학급")

@@ -13,7 +13,7 @@ async function stage4View(parent) {
   wrap.append(el('h1', '🚀 학습 확장·관측·기록 관리 (4단계)'));
   wrap.append(el('p', '교육과정 기반 근거 검색, 가상 협의 피드백, 비용/토큰 관측, 성장 포트폴리오, 2026 교육부 기재요령 연계 및 데이터 보유 정책을 종합 관리합니다.', { className: 'muted' }));
 
-  const currentClassId = window.classId;
+  const currentClassId = classId;
   if (!currentClassId) {
     empty(wrap, '상단에서 먼저 담당 학급을 선택해 주세요.');
     parent.append(wrap);

@@ -461,14 +461,8 @@ def uninstall_module(
     if runtime:
         if hasattr(runtime, "locks") and module_id in runtime.locks:
             with runtime.locks[module_id]:
-                try:
-                    runtime.stop(module_id)
-                except Exception:
-                    pass
-                try:
-                    runtime.release(module_id)
-                except Exception:
-                    pass
+                runtime.stop(module_id)
+                runtime.release(module_id)
                 runtime.states.pop(module_id, None)
             runtime.locks.pop(module_id, None)
 

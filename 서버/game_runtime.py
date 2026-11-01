@@ -261,6 +261,9 @@ class GameRuntime:
         state = self.states[key]
         return proxy_ticket(self.secret, key, state["instance"], state["scope"], role, method, path)
 
+    def upstream_protocol(self, key):
+        return 'http' if key == 'edu-runner-3d' else self.protocol()
+
     def health(self, key):
         self._ensure_game(key)
         desc = self._get_descriptor(key)
@@ -283,7 +286,7 @@ class GameRuntime:
             headers = {"X-Classroom-Proxy": self.ticket(key, "health", "GET", health_path)}
             if state.get("instance_token"):
                 headers["X-Classroom-Internal-Token"] = state["instance_token"]
-            req = urllib.request.Request(f"{self.protocol()}://127.0.0.1:{port}{health_path}",
+            req = urllib.request.Request(f"{self.upstream_protocol(key)}://127.0.0.1:{port}{health_path}",
                 headers=headers)
             with urllib.request.urlopen(req, timeout=.6, context=self.client_context()) as response:
                 data = json.loads(response.read(65536))

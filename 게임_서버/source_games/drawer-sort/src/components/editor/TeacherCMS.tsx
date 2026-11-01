@@ -38,7 +38,7 @@ export const TeacherCMS: React.FC<TeacherCMSProps> = ({ isOpen, onClose, onLoadC
     const newIdx = containers.length + 1;
     setContainers([
       ...containers,
-      { id: `custom_slot_${newIdx}`, label: `서랍 ${newIdx}`, tag: `cat_${newIdx}` },
+      { id: `custom_slot_${crypto.randomUUID()}`, label: `서랍 ${newIdx}`, tag: `cat_${newIdx}` },
     ]);
   };
 
@@ -53,7 +53,7 @@ export const TeacherCMS: React.FC<TeacherCMSProps> = ({ isOpen, onClose, onLoadC
     const defaultTag = containers[0]?.tag || 'cat_1';
     setItems([
       ...items,
-      { id: `custom_item_${newIdx}`, name: `단어 ${newIdx}`, tag: defaultTag, hint: '물건의 특징입니다.' },
+      { id: `custom_item_${crypto.randomUUID()}`, name: `단어 ${newIdx}`, tag: defaultTag, hint: '물건의 특징입니다.' },
     ]);
   };
 
