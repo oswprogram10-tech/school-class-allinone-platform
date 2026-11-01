@@ -350,7 +350,12 @@
     const btns = document.querySelectorAll('.choice-btn');
     btns.forEach(b => b.disabled = true);
 
-    if (ans === currentCorrect) {
+    const rational = value => {
+      const match = String(value).trim().match(/^(-?\d+)\s*\/\s*(\d+)$/);
+      return match && Number(match[2]) !== 0 ? [Number(match[1]), Number(match[2])] : null;
+    };
+    const left = rational(ans), right = rational(currentCorrect);
+    if (ans === currentCorrect || (left && right && left[0] * right[1] === right[0] * left[1])) {
       btn.classList.add('correct');
       combo++;
       const gain = 10 + (combo * 2);

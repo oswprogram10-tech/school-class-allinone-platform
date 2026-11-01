@@ -1018,8 +1018,10 @@ class _EssayCore(EssayStore):
 
             if problem.get('char_limit') and len(body) > problem['char_limit']:
                 raise EssayError('문제에 설정된 글자 수 제한을 초과했습니다.')
+            media_ids = sorted(set(payload.get('media_ids', [])))
+            self.validate_answer_media(db, actor, assignment['id'], media_ids)
             request_id = payload.get('request_id')
-            fingerprint = hashlib.sha256(json.dumps({k: payload.get(k) for k in ['assignment_id','body','expected_version','submit','structured_answer'] if k in payload}, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+            fingerprint = hashlib.sha256(json.dumps({k: payload.get(k) for k in ['assignment_id','body','expected_version','submit','structured_answer','media_ids'] if k in payload}, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
             if request_id is not None:
                 text(request_id, '저장 요청 ID', 100)
                 receipt = db.execute('SELECT * FROM essay_receipts WHERE actor_id=? AND request_id=?', (actor, request_id)).fetchone()
@@ -1031,7 +1033,8 @@ class _EssayCore(EssayStore):
             existing = dict(existing) if existing else None
             latest = self.latest(db, existing)
             if existing and existing['submission_status'] in {'submitted', 'resubmission_complete'}:
-                if submit and latest and latest.get('body') == body and latest.get('structured_answer', {}) == (structured_answer or {}):
+                linked_media = {r['media_id'] for r in db.execute('SELECT media_id FROM answer_version_media WHERE version_id=?', (latest['id'],))} if latest else set()
+                if submit and latest and latest.get('body') == body and latest.get('structured_answer', {}) == (structured_answer or {}) and linked_media == set(media_ids):
                     return {'answer_id': existing['id'], 'version': existing['current_version'], 'status': existing['submission_status'], 'saved_at': latest['saved_at']}
                 raise EssayError('제출된 답안은 수정할 수 없습니다.', 409)
             ex = db.execute('SELECT * FROM essay_exceptions WHERE assignment_id=? AND student_id=?', (assignment['id'], actor)).fetchone()
@@ -1053,6 +1056,7 @@ class _EssayCore(EssayStore):
             version_id = ident()
             struct_str = json.dumps(structured_answer or {}, ensure_ascii=False)
             db.execute('INSERT INTO answer_versions(id,answer_id,version,body,saved_at,submitted_at,structured_answer) VALUES (?,?,?,?,?,?,?)', (version_id, answer_id, version, body, stamp, stamp if submit else None, struct_str))
+            self.link_version_media(db, version_id, media_ids, student_id=actor, assignment_id=assignment['id'])
             status = ('resubmission_complete' if existing and existing['submitted_at'] else 'submitted') if submit else 'draft'
             db.execute("UPDATE answers SET current_version=?,submission_status=?,grading_status='ungraded',submitted_at=COALESCE(?,submitted_at) WHERE id=?", (version, status, stamp if submit else None, answer_id))
             if submit:

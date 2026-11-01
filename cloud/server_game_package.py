@@ -22,6 +22,15 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 from .identity import IdentityError
 from .game_package import _content_digest
 
+def validate_hashed_requirements(requirements):
+    logical = re.sub(r'\\\r?\n', ' ', requirements)
+    for line in logical.splitlines():
+        line = line.strip()
+        if line and not line.startswith('#') and not re.fullmatch(
+                r'[A-Za-z0-9_.-]+(?:\[[A-Za-z0-9_,.-]+\])?==[A-Za-z0-9_.+!-]+(?:\s+--hash=sha256:[a-f0-9]{64})+', line):
+            raise IdentityError('Python 의존성은 정확한 버전과 SHA-256 해시로 고정해 주세요.', 400, 'HASHED_REQUIREMENTS_REQUIRED')
+
+
 # ------------------------------------------------------------------------------
 # Whitelists and Constraints
 # ------------------------------------------------------------------------------
@@ -233,7 +242,7 @@ def validate_server_manifest(manifest: Any, archive_files: Optional[Set[str]] = 
         # Lockfile check
         lockfile_decl = str(manifest.get("lockfile") or "").strip()
         valid_node_locks = {"package-lock.json", "npm-shrinkwrap.json"}
-        valid_python_locks = {"requirements.txt", "poetry.lock", "Pipfile.lock"}
+        valid_python_locks = {"requirements.txt"}
 
         if archive_files is not None:
             if engine.startswith("node:"):
@@ -243,7 +252,7 @@ def validate_server_manifest(manifest: Any, archive_files: Optional[Set[str]] = 
             elif engine.startswith("python:"):
                 has_lock = any(lf in archive_files for lf in valid_python_locks) or (lockfile_decl in archive_files and lockfile_decl in valid_python_locks)
                 if not has_lock:
-                    reasons.append("의존성 버전 고정을 위한 'requirements.txt' 또는 'poetry.lock'이 패키지에 포함되어야 합니다.")
+                    reasons.append("의존성 버전 고정을 위한 해시가 고정된 'requirements.txt'가 패키지에 포함되어야 합니다.")
         else:
             if not lockfile_decl:
                 reasons.append("manifest.json에 의존성 락파일('lockfile') 정의가 필요합니다.")
@@ -415,6 +424,7 @@ def inspect_server_package(payload_or_bytes: Any) -> Dict[str, Any]:
     archive_files: Set[str] = set()
     manifest_raw: Optional[Dict[str, Any]] = None
     manifest_validated: Optional[Dict[str, Any]] = None
+    requirements_bytes = None
 
     try:
         with zipfile.ZipFile(io.BytesIO(source_bytes)) as archive:
@@ -481,6 +491,8 @@ def inspect_server_package(payload_or_bytes: Any) -> Dict[str, Any]:
                 # Read and check content for manifest and secrets
                 file_bytes = archive.read(info)
 
+                if norm_path == "requirements.txt":
+                    requirements_bytes = file_bytes
                 if norm_path == "manifest.json":
                     try:
                         manifest_raw = json.loads(file_bytes.decode("utf-8"))
@@ -516,6 +528,13 @@ def inspect_server_package(payload_or_bytes: Any) -> Dict[str, Any]:
         if not m_valid:
             reasons.extend(m_reasons)
         warnings.extend(m_warnings)
+        if m_valid and str(manifest_raw.get('runtime', {}).get('engine', '')).startswith('python:'):
+            try:
+                if requirements_bytes is None: raise ValueError('requirements.txt')
+                validate_hashed_requirements(requirements_bytes.decode('utf-8'))
+            except (IdentityError, UnicodeDecodeError, ValueError):
+                reasons.append('Python 패키지는 정확한 버전과 SHA-256 해시를 지정한 requirements.txt가 필요합니다.')
+                m_valid = False
         if m_valid:
             manifest_validated = normalize_server_manifest(manifest_raw)
 

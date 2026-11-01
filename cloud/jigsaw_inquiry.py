@@ -892,22 +892,22 @@ class JigsawInquiryMixin:
         now = datetime.now(timezone.utc).isoformat()
 
         note_ref = self.db.collection("inquirySharedNotes").document(group_id)
-        note_doc = note_ref.get()
-        note = note_doc.to_dict() if note_doc.exists else {}
-
-        new_version = int(note.get("version", 1)) + 1
-        mp = dict(note.get("mission_progress") or {})
-        mp["status"] = "submitted"
-        mp["final_submitted_at"] = now
-        mp["final_submitted_by"] = actor["id"]
-
-        note_ref.update({
-            "conclusion": conclusion or note.get("conclusion", ""),
-            "version": new_version,
-            "mission_progress": mp,
-            "updated_by": actor["id"],
-            "updated_at": now,
-        })
+        activity_ref = self.db.collection('inquiryActivities').document(activity_id)
+        @self.identity._transactional
+        def submit(tx):
+            act_doc = activity_ref.get(transaction=tx)
+            note_doc = note_ref.get(transaction=tx)
+            act = act_doc.to_dict() or {}
+            if not act_doc.exists or act.get('status') in ('finished', 'paused'):
+                raise IdentityError('종료되거나 일시정지된 활동에는 제출할 수 없습니다.', 409, 'ACTIVITY_NOT_ACTIVE')
+            note = note_doc.to_dict() if note_doc.exists else {}
+            new_version = int(note.get('version', 1)) + 1
+            mp = dict(note.get('mission_progress') or {})
+            mp.update(status='submitted', final_submitted_at=now, final_submitted_by=actor['id'])
+            tx.update(note_ref, {'conclusion': conclusion or note.get('conclusion', ''),
+                'version': new_version, 'mission_progress': mp, 'updated_by': actor['id'], 'updated_at': now})
+            return new_version
+        new_version = submit(self.db.transaction())
 
         act_doc = self.db.collection("inquiryActivities").document(activity_id).get()
         class_id = (act_doc.to_dict() if act_doc.exists else {}).get("class_id", "")

@@ -453,11 +453,11 @@
       document.getElementById('waitGroupNameText').innerText = `${myGroupId}모둠 대기실`;
       document.getElementById('hudGroupName').innerText = `${myGroupId}모둠`;
 
-      connectWebSocket();
+      connectWebSocket(joinCode);
     }
 
     // ─── 3. WebSocket 실시간 연동 ───
-    function connectWebSocket() {
+    function connectWebSocket(joinCode) {
       if (ws) ws.close();
       ws = new WebSocket(WS_BASE);
 

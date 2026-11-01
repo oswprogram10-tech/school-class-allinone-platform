@@ -118,6 +118,23 @@ test('AT11 save error keeps input, shows failure, and retries the same receipt',
   assert.ok(all(h.elements.workspace).some(n=>n.textContent.startsWith('저장됨')));
 });
 
+test('saved attachment remains in the next draft and final submission',async()=>{
+  const requests=[];
+  const h=harness(async p=>{requests.push(p);return {ok:true,json:async()=>({version:requests.length,saved_at:'2026-10-14T01:00:00Z'})};});
+  let attach;
+  h.context.renderTouchCanvas=(_parent,_id,callback)=>{attach=callback;};
+  await vm.runInContext("studentAnswer($('workspace'),'a')",h.context);
+  attach('drawing-1');
+  const nodes=all(h.elements.workspace),answer=nodes.find(n=>n.tagName==='TEXTAREA');
+  await nodes.find(n=>n.textContent==='지금 저장·재시도').onclick();
+  answer.value='설명을 추가';answer.oninput();
+  await nodes.find(n=>n.textContent==='지금 저장·재시도').onclick();
+  await nodes.find(n=>n.textContent==='제출하기').onclick();
+  assert.equal(requests.length,3);
+  for(const request of requests)assert.deepEqual(request.media_ids,['drawing-1']);
+  assert.equal(requests[2].submit,true);
+});
+
 test('FR12 continuous typing has a 30-second save and 5-second debounce',async()=>{
   const requests=[];
   const h=harness(async p=>{requests.push(p);return {ok:true,json:async()=>({version:requests.length,saved_at:'2026-10-14T01:00:00Z'})};});

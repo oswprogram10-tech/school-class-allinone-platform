@@ -58,7 +58,7 @@ export function csvToQuestions(text: string): Question[] {
 }
 
 export function downloadCsv(filename: string, rows: (string | number)[][]): void {
-  const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  const csv = '\uFEFF' + rows.map(r => r.map(v => `"${(typeof v === 'string' && /^[\s]*[=+@-]/.test(v) ? "'" + v : String(v ?? '')).replace(/"/g, '""')}"`).join(',')).join('\r\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
   a.download = filename; a.click();

@@ -50,11 +50,6 @@ class InquiryFileValidationMixin:
                 if info.file_size > 30 * 1024 * 1024:
                     raise IdentityError("단일 슬라이드 또는 내부 파일 크기가 너무 큽니다.", 413, "ZIP_BOMB_DETECTED")
 
-                if lower_name.endswith(".xml") or lower_name.endswith(".rels"):
-                    entry_bytes = zf.read(info)
-                    entry_upper = entry_bytes.upper()
-                    if b"<!DOCTYPE" in entry_upper or b"<!ENTITY" in entry_upper:
-                        raise IdentityError("보안상 안전하지 않은 XML 선언(DTD/ENTITY)이 포함되어 있습니다.", 400, "XXE_DETECTED")
 
             if total_uncompressed > self.MAX_UNCOMPRESSED_BYTES:
                 raise IdentityError("압축 해제 크기가 안전 기준(60MB)을 초과했습니다.", 413, "ZIP_BOMB_DETECTED")
@@ -62,6 +57,13 @@ class InquiryFileValidationMixin:
             ratio = total_uncompressed / max(1, total_compressed)
             if ratio > 100.0 and total_uncompressed > 1024 * 1024:
                 raise IdentityError("압축률이 비정상적으로 높아 업로드할 수 없습니다.", 400, "SUSPICIOUS_COMPRESSION_RATIO")
+            for info in infolist:
+                lower_name = info.filename.lower()
+                if lower_name.endswith(".xml") or lower_name.endswith(".rels"):
+                    entry_bytes = zf.read(info)
+                    entry_upper = entry_bytes.upper()
+                    if b"<!DOCTYPE" in entry_upper or b"<!ENTITY" in entry_upper:
+                        raise IdentityError("보안상 안전하지 않은 XML 선언(DTD/ENTITY)이 포함되어 있습니다.", 400, "XXE_DETECTED")
 
     def _validate_file_upload(self, filename: str, file_bytes: bytes) -> tuple[str, str]:
         if not file_bytes or len(file_bytes) == 0:
